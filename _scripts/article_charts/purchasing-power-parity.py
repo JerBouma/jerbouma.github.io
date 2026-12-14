@@ -20,7 +20,7 @@ logging.disable(logging.CRITICAL)
 
 SLUG = "purchasing-power-parity"
 OUTPUT = Path(__file__).resolve().parent.parent.parent / "assets" / "data" / "article-charts" / f"{SLUG}.json"
-SOURCE = "Global Macro Database, exchange rates and consumer prices, data to 2024"
+SOURCE = "Global Macro Database, exchange rates and consumer prices, data to 2025"
 US = "United States"
 MAJOR = ["United Kingdom", "Germany", "Japan", "Switzerland", "Sweden", "Norway", "Canada", "Australia", "New Zealand"]
 RICH = [*MAJOR, "France", "Italy", "Spain", "Portugal", "Netherlands", "Belgium", "Austria", "Ireland", "Finland", "Denmark"]
@@ -44,7 +44,7 @@ def r2(x, y) -> float:
 
 def charts() -> tuple[dict, dict]:
     out, facts = {}, {}
-    economics = Economics(start_date="1900-01-01", end_date="2024-12-31")
+    economics = Economics(start_date="1900-01-01", end_date="2025-12-31")
     fx = economics.get_exchange_rates(period="yearly", rounding=20).astype(float)
     cpi = economics.get_consumer_price_index(period="yearly", rounding=20).astype(float)
     fx.index, cpi.index = fx.index.astype(str).astype(int), cpi.index.astype(str).astype(int)
@@ -55,17 +55,17 @@ def charts() -> tuple[dict, dict]:
     real = prices - rate
 
     for c in ("United Kingdom", "Japan", "Switzerland"):
-        facts[c] = {"rate 1950, 2024": [r(np.exp(rate[c][y]), 4) for y in (1950, 2024)], "dollars": [r(np.exp(-rate[c][y]), 4) for y in (1950, 2024)],
-                    "prices over US": r(np.exp(prices[c][2024] - prices[c][1950]), 3), "dollars by prices alone": r(np.exp(-rate[c][1950] - prices[c][2024] + prices[c][1950]), 3)}
+        facts[c] = {"rate 1950, 2025": [r(np.exp(rate[c][y]), 4) for y in (1950, 2025)], "dollars": [r(np.exp(-rate[c][y]), 4) for y in (1950, 2025)],
+                    "prices over US": r(np.exp(prices[c][2025] - prices[c][1950]), 3), "dollars by prices alone": r(np.exp(-rate[c][1950] - prices[c][2025] + prices[c][1950]), 3)}
 
-    # 1. all currencies, 1950 to 2024
-    full = real.loc[1950:2024].dropna(axis=1).drop(columns=[US, "Panama", "Puerto Rico"])
+    # 1. all currencies, 1950 to 2025
+    full = real.loc[1950:2025].dropna(axis=1).drop(columns=[US, "Panama"])
     everything = list(full.columns)
     currencies = [c for c in everything if full[c].diff().abs().max() < np.log(4)]
-    inflation = (prices.loc[2024] - prices.loc[1950])[currencies]
-    change = (rate.loc[2024] - rate.loc[1950])[currencies]
-    allx = (prices.loc[2024] - prices.loc[1950])[everything], (rate.loc[2024] - rate.loc[1950])[everything]
-    table = pd.DataFrame({"x": np.exp(inflation / 74) - 1, "y": np.exp(change / 74) - 1}).sort_values("x")
+    inflation = (prices.loc[2025] - prices.loc[1950])[currencies]
+    change = (rate.loc[2025] - rate.loc[1950])[currencies]
+    allx = (prices.loc[2025] - prices.loc[1950])[everything], (rate.loc[2025] - rate.loc[1950])[everything]
+    table = pd.DataFrame({"x": np.exp(inflation / 75) - 1, "y": np.exp(change / 75) - 1}).sort_values("x")
     close = table["x"].abs() < 0.03
     facts["all"] = {"n": len(table), "left out": sorted(set(everything) - set(currencies)), "R2": r2(inflation, change), "slope": r(np.polyfit(inflation, change, 1)[0], 2),
                     "within 3 points": [int(close.sum()), r2(inflation[close], change[close])], "nothing left out": [len(everything), r2(*allx)],
@@ -78,9 +78,9 @@ def charts() -> tuple[dict, dict]:
     axes = {"type": "scatter", "xname": "Inflation above US inflation", "yname": "Rise in the price of a dollar", "xformat": "percent", "yformat": "percent"}
     out["ppp-long"] = {
         "type": "tabs", "title": "Inflation and exchange rates against the United States",
-        "subtitle": "Per year, 1950 to 2024",
-        "note": ["Both axes are compound changes per year from the yearly average of 1950 to that of 2024. The line is where purchasing power parity puts every currency: the price of a dollar rises by the difference in inflation. Countries with a currency reform are measured in one currency throughout, and euro countries in euros.",
-                 f"Left out are Panama and Puerto Rico, which use the dollar, and {left_out} countries where the rate after prices changes more than fourfold in a single year, such as Ecuador, which switched to the dollar, and Iran and Iraq, where the official rate was far from the market rate. With those {left_out} included the R² is {r2(*allx) * 100:.0f}% instead of {r2(inflation, change) * 100:.0f}%."],
+        "subtitle": "Per year, 1950 to 2025",
+        "note": ["Both axes are compound changes per year from the yearly average of 1950 to that of 2025. The line is where purchasing power parity puts every currency: the price of a dollar rises by the difference in inflation. Countries with a currency reform are measured in one currency throughout, and euro countries in euros.",
+                 f"Left out are Panama, which uses the dollar, and {left_out} countries where the rate after prices changes more than fourfold in a single year, such as Ecuador, which switched to the dollar, and Iran and Iraq, where the official rate was far from the market rate. With those {left_out} included the R² is {r2(*allx) * 100:.0f}% instead of {r2(inflation, change) * 100:.0f}%."],
         "source": SOURCE,
         "tabs": [
             axes | {"label": f"All {len(table)} currencies", "title": f"{len(table)} currencies", "points": points(table, LABELS), "curve": [[-0.02, -0.02], [0.6, 0.6]]},
@@ -89,7 +89,7 @@ def charts() -> tuple[dict, dict]:
     }
 
     # 2. how much inflation explains, by horizon, since 1973
-    def horizon(names: list, start: int = 1973, end: int = 2024, pairs: bool = False) -> pd.DataFrame:
+    def horizon(names: list, start: int = 1973, end: int = 2025, pairs: bool = False) -> pd.DataFrame:
         p, e = prices[names].copy(), rate[names].copy()
         if pairs:
             names = [*names, US]
@@ -97,7 +97,7 @@ def charts() -> tuple[dict, dict]:
             combos = [(a, b) for i, a in enumerate(names) for b in names[:i]]
             p, e = (pd.concat([z[a] - z[b] for a, b in combos], axis=1, keys=range(len(combos))) for z in (p, e))
         rows = {}
-        for h in (h for h in HORIZONS if h <= (end - start) / 2 or (start, end) == (1973, 2024)):
+        for h in (h for h in HORIZONS if h <= (end - start) / 2 or (start, end) == (1973, 2025)):
             x, y = (z.diff(h).loc[start + h:end].to_numpy().ravel() for z in (p, e))
             rows[h] = {"R2": r2(x, y), "slope": r(np.polyfit(x, y, 1)[0], 2), "gap": r(np.median(np.exp(np.abs(y - x)) - 1), 4), "inflation": r(np.median(np.exp(np.abs(x)) - 1), 4),
                        "n": len(x), "error, no change": r(np.sqrt((y**2).mean())), "error, inflation": r(np.sqrt(((y - x) ** 2).mean()))}
@@ -105,14 +105,14 @@ def charts() -> tuple[dict, dict]:
 
     main = horizon(RICH)
     facts["horizon"] = main.to_dict("index")
-    for name, z in (("from 1950", horizon(RICH, 1950)), ("nine", horizon(MAJOR)), ("pairs", horizon(RICH, pairs=True)), ("1973-1998", horizon(RICH, 1973, 1998)), ("1999-2024 nine", horizon(MAJOR, 1999))):
+    for name, z in (("from 1950", horizon(RICH, 1950)), ("nine", horizon(MAJOR)), ("pairs", horizon(RICH, pairs=True)), ("1973-1998", horizon(RICH, 1973, 1998)), ("1999-2025 nine", horizon(MAJOR, 1999))):
         facts["horizon " + name] = z["R2"].to_dict()
     years = [f"{h} year" + ("s" if h > 1 else "") for h in HORIZONS]
     out["ppp-horizon"] = {
         "type": "tabs", "title": "Inflation and exchange rates by length of period",
-        "subtitle": "19 rich countries against the US dollar, all periods of each length between 1973 and 2024",
+        "subtitle": "19 rich countries against the US dollar, all periods of each length between 1973 and 2025",
         "note": ["The R² is the share of the differences in exchange rate changes that goes with the differences in inflation. The median inflation gap is how far prices in the country and the United States moved apart. The median gap to parity is how far the exchange rate ended from where that inflation alone would have put it.",
-                 "The periods overlap, so there are far fewer independent observations than periods: 51 years hold only two and a half periods of 20 years. The ten euro countries in the set share an exchange rate from 1999, but have their own inflation."],
+                 "The periods overlap, so there are far fewer independent observations than periods: 52 years hold only two and a half periods of 20 years. The ten euro countries in the set share an exchange rate from 1999, but have their own inflation."],
         "source": SOURCE,
         "tabs": [
             {"type": "bar", "label": "Share explained", "title": "R² of inflation differences and exchange rate changes", "x": years, "format": "percent", "cards": False, "series": [{"name": "R²", "data": values(main["R2"])}]},
@@ -121,13 +121,13 @@ def charts() -> tuple[dict, dict]:
     }
 
     # 3. the value of three currencies after prices
-    level = np.exp(real.loc[1973:2024, MAJOR])
+    level = np.exp(real.loc[1973:2025, MAJOR])
     level = level / level.mean() * 100
-    facts["level"] = {c: {"max": [int(level[c].idxmax()), r(level[c].max(), 0)], "min": [int(level[c].idxmin()), r(level[c].min(), 0)], "2024": r(level[c][2024], 0)} for c in MAJOR}
+    facts["level"] = {c: {"max": [int(level[c].idxmax()), r(level[c].max(), 0)], "min": [int(level[c].idxmin()), r(level[c].min(), 0)], "2025": r(level[c][2025], 0)} for c in MAJOR}
     facts["level years"] = level[["United Kingdom", "Japan", "Switzerland"]].loc[[1978, 1980, 1985, 1995, 2011, 2022]].round(0).to_dict("index")
     facts["distance"] = {"median abs": r((level / 100 - 1).abs().stack().median(), 3), "share of years over 20%": r(((level / 100 - 1).abs() > 0.2).stack().mean(), 3)}
 
-    def half_life(names: list, start: int, end: int = 2024) -> list:
+    def half_life(names: list, start: int, end: int = 2025) -> list:
         z = real.loc[start:end, names]
         z = z - z.mean()
         x, y = z.iloc[:-1].to_numpy().ravel(), z.iloc[1:].to_numpy().ravel()
@@ -137,17 +137,17 @@ def charts() -> tuple[dict, dict]:
     facts["half-life"] = {"nine": half_life(MAJOR, 1973), "rich": half_life(RICH, 1973)} | {c: half_life([c], 1973) for c in ("United Kingdom", "Switzerland", "Japan")}
     out["ppp-real"] = {
         "type": "line", "title": "Three currencies against the dollar after prices",
-        "subtitle": "Value in dollars adjusted for consumer prices in both countries, average of 1973 to 2024 = 100",
+        "subtitle": "Value in dollars adjusted for consumer prices in both countries, average of 1973 to 2025 = 100",
         "x": [str(y) for y in level.index], "format": "number",
         "series": [{"name": n, "data": values(level[c], 1)} for n, c in (("Pound", "United Kingdom"), ("Yen", "Japan"), ("Swiss franc", "Switzerland"))],
-        "note": ["Yearly averages. Above 100 the currency buys more in the United States than it did on average over these 52 years, compared with what it buys at home. If purchasing power parity held every year, the lines would be flat.",
-                 "The average runs to 2024, so nobody could have known it in an earlier year. The test in the next chart uses only the 20 years before."],
+        "note": ["Yearly averages. Above 100 the currency buys more in the United States than it did on average over these 53 years, compared with what it buys at home. If purchasing power parity held every year, the lines would be flat.",
+                 "The average runs to 2025, so nobody could have known it in an earlier year. The test in the next chart uses only the 20 years before."],
         "source": SOURCE,
     }
 
     # 4. what followed a cheap or expensive currency
     def follow(h: int, window: int = 20, names: list = MAJOR) -> pd.DataFrame:
-        gap = (real[names] - real[names].rolling(window).mean()).loc[1973:2024 - h]
+        gap = (real[names] - real[names].rolling(window).mean()).loc[1973:2025 - h]
         parts = {"gap": gap, "real": real[names].shift(-h) - real[names], "currency": rate[names] - rate[names].shift(-h)}
         return pd.DataFrame({k: v.loc[gap.index].stack() for k, v in parts.items()}).dropna()
 
@@ -172,18 +172,18 @@ def charts() -> tuple[dict, dict]:
     ranks = ["Cheapest two", "3rd and 4th", "5th and 6th", "7th and 8th", "Most expensive two"]
     within = {}
     for h in (1, 5, 10):
-        own = gap.sub(gap.mean(axis=1), axis=0).loc[1973:2024 - h]
+        own = gap.sub(gap.mean(axis=1), axis=0).loc[1973:2025 - h]
         later = ten.shift(-h) - ten
-        later = later.sub(later.mean(axis=1), axis=0).loc[1973:2024 - h]
+        later = later.sub(later.mean(axis=1), axis=0).loc[1973:2025 - h]
         place = ((own.rank(axis=1) - 1) // 2).astype(int)
         within[h] = pd.Series({ranks[k]: np.exp(later.where(place == k).stack().mean()) - 1 for k in range(5)})
         facts[f"within {h}"] = {"mean": within[h].round(3).to_dict(), "slope": r(np.polyfit(own.to_numpy().ravel(), later.to_numpy().ravel(), 1)[0], 2), "R2": r2(own.to_numpy().ravel(), later.to_numpy().ravel()), "n": own.size}
-    cheap = gap[MAJOR].mean(axis=1).loc[1973:2019]
-    facts["dollar years"] = {"share of variance common": r(1 - (gap[MAJOR].sub(gap[MAJOR].mean(axis=1), axis=0).loc[1973:2019] ** 2).to_numpy().sum() / (gap[MAJOR].loc[1973:2019] ** 2).to_numpy().sum(), 2),
-                             "cheapest years": cheap.nsmallest(6).round(2).to_dict(), "below 10% count by year": (gap[MAJOR].loc[1973:2019] < np.log(0.9)).sum(axis=1).pipe(lambda s: s[s > 0]).to_dict()}
+    cheap = gap[MAJOR].mean(axis=1).loc[1973:2020]
+    facts["dollar years"] = {"share of variance common": r(1 - (gap[MAJOR].sub(gap[MAJOR].mean(axis=1), axis=0).loc[1973:2020] ** 2).to_numpy().sum() / (gap[MAJOR].loc[1973:2020] ** 2).to_numpy().sum(), 2),
+                             "cheapest years": cheap.nsmallest(6).round(2).to_dict(), "below 10% count by year": (gap[MAJOR].loc[1973:2020] < np.log(0.9)).sum(axis=1).pipe(lambda s: s[s > 0]).to_dict()}
     out["ppp-after"] = {
         "type": "tabs", "title": "What cheap and expensive currencies did next",
-        "subtitle": "Average change after inflation, starting years 1973 to 2023 for one year and 1973 to 2019 for five",
+        "subtitle": "Average change after inflation, starting years 1973 to 2024 for one year and 1973 to 2020 for five",
         "note": ["The first tab compares the value of each of nine currencies in dollars, after prices, with its own average over the 20 years to that moment. The nine are the pound, the German mark (later the euro), the yen, the Swiss franc, the Swedish and Norwegian krona, and the Canadian, Australian and New Zealand dollars.",
                  "The second tab ranks the nine and the US dollar on that gap each year and measures the change after inflation against the average of all ten. The five-year periods overlap, so the number of independent cases is small."],
         "source": SOURCE,
@@ -193,9 +193,9 @@ def charts() -> tuple[dict, dict]:
         ],
     }
 
-    # the base year: where prices alone would have put the yen in 2024
-    yen = np.exp(rate["Japan"] + prices["Japan"][2024] - prices["Japan"])
-    facts["yen parity 2024 by base"] = {y: r(yen[y], 0) for y in (1950, 1960, 1973, 1980, 1985, 1990, 1995, 2000, 2010)} | {"average 1973-2024": r(np.exp(rate["Japan"][2024] + real["Japan"][2024] - np.log(np.exp(real["Japan"].loc[1973:2024]).mean())), 0)}
+    # the base year: where prices alone would have put the yen in 2025
+    yen = np.exp(rate["Japan"] + prices["Japan"][2025] - prices["Japan"])
+    facts["yen parity 2025 by base"] = {y: r(yen[y], 0) for y in (1950, 1960, 1973, 1980, 1985, 1990, 1995, 2000, 2010)} | {"average 1973-2025": r(np.exp(rate["Japan"][2025] + real["Japan"][2025] - np.log(np.exp(real["Japan"].loc[1973:2025]).mean())), 0)}
     return out, facts
 
 
