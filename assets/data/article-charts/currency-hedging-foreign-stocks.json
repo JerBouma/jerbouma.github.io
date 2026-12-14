@@ -6,6 +6,7 @@
    "source": "Kenneth French Data Library, country returns; OECD and BIS, interest rates, data to 31 December 2025",
    "note": [
     "Each investor holds an equal mix of the eight other markets, rebalanced every January. Returns include dividends and are before costs, taxes and inflation. The hedge is renewed every month and covers the value at the start of the month.",
+    "With an assumed 0.2% a year for transaction costs the average hedged return is 10.8% instead of 11.0%.",
     "The price of the hedge is calculated from three-month interbank rates, and from the policy rate where a country has none yet (Japan to 2002, Switzerland to 1999, the United Kingdom to 1985 and Sweden to 1981).",
     "The t-values of the monthly difference run from -0.7 (Australia) to 1.3 (Sweden), so none of the nine can be told apart from chance.",
     "The second tab has averages over the eight currencies as log changes per year, so the gap between its bars is close to the gap in returns, not equal to it."

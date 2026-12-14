@@ -157,6 +157,7 @@ def charts():
     out["chr-returns"] = {
         "type": "tabs", "title": "Return of foreign shares with and without a currency hedge", "source": SOURCE,
         "note": ["Each investor holds an equal mix of the eight other markets, rebalanced every January. Returns include dividends and are before costs, taxes and inflation. The hedge is renewed every month and covers the value at the start of the month.",
+                 f"With an assumed 0.2% a year for transaction costs the average hedged return is {(hedged - 0.002 / 12).apply(yearly).mean():.1%} instead of {hedged.apply(yearly).mean():.1%}.",
                  "The price of the hedge is calculated from three-month interbank rates, and from the policy rate where a country has none yet (Japan to 2002, Switzerland to 1999, the United Kingdom to 1985 and Sweden to 1981).",
                  f"The t-values of the monthly difference run from {t.min():.1f} ({t.idxmin()}) to {t.max():.1f} ({t.idxmax()}), so none of the nine can be told apart from chance.",
                  "The second tab has averages over the eight currencies as log changes per year, so the gap between its bars is close to the gap in returns, not equal to it."],

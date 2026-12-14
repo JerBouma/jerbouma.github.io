@@ -104,9 +104,9 @@ result = pd.DataFrame(result).T
 {% endcapture %}
 {% include ft-chart.html id="chr-returns" src="/assets/data/article-charts.json" label="Return per year of foreign shares with and without a currency hedge for investors in nine countries, and the interest gap and currency moves behind the difference, January 1980 to December 2025" code=code_returns mcp="Using the monthly country returns of Kenneth French and short-term interest rates, what did an equal mix of the other eight stock markets out of Australia, Canada, Germany, Japan, Norway, Sweden, Switzerland, the United Kingdom and the United States return per year from January 1980 to December 2025 for a Japanese and for an Australian investor, with and without a currency hedge renewed every month?" %}
 
-**On average foreign shares returned 11.3% a year without a hedge and 11.0% with one.** Four of the nine investors were better off without it and five with it. Each of these differences could simply be chance, even after 46 years. With 0.2% a year for transaction costs, which is my assumption, the hedged return is 10.8%.
+**On average foreign shares returned 11.3% a year without a hedge and 11.0% with one.** Four of the nine investors were better off without it and five with it. Each of these differences could simply be chance, even after 46 years.
 
-Japan has the largest gap, at 1.8 percentage points a year, and the second tab shows where it comes from. The rate in the contract follows from [the difference between two interest rates](/articles/forward-premium-puzzle), so a Japanese investor with low rates at home pays that difference and an Australian usually receives it. For Japan it came to 3.2 points a year. The foreign currencies did fall against the yen, but only by 1.5 points. An investor in Tokyo paid for a fall of which less than half came. Nobody could have known in 1980 that Japan would be the country with the largest bill.
+Japan has the largest gap, at 1.8 percentage points a year, and the second tab shows where it comes from. The rate in the contract follows from [the difference between two interest rates](/articles/forward-premium-puzzle), so a Japanese investor with low rates at home pays that difference and an Australian usually receives it. For Japan it came to 3.25 points a year. The foreign currencies did fall against the yen, but only by 1.46 points. An investor in Tokyo paid for a fall of which less than half came. Nobody could have known in 1980 that Japan would be the country with the largest bill.
 
 ## Seven of Nine Investors Had a Calmer Ride
 
@@ -260,7 +260,7 @@ loss = pd.DataFrame({
 
 John Campbell, Karine Serfaty-de Medeiros and Luis Viceira found the same for 1975 to 2005 in [Global Currency Hedging](https://econpapers.repec.org/RePEc:nbr:nberwo:13088){:target="_blank"}. The US dollar, the euro and the Swiss franc moved against world stock markets. They wrote that such currencies should attract investors who want little risk, even if they pay a low return.
 
-The second tab shows the crisis of 2007 to 2009. With a hedge all nine investors lost between 46% and 50%, because they held nearly the same shares. Without one the losses ran from 34% to 64%. From the end of October 2007 to the end of February 2009 the Australian dollar lost 31% against the US dollar and the yen gained 18%.
+The second tab shows the crisis of 2007 to 2009. With a hedge all nine investors lost between 46% and 50%, because they held nearly the same shares. Without one the exchange rate decided. From the end of October 2007 to the end of February 2009 the Australian dollar lost 31% against the US dollar and the yen gained 18%.
 
 ## Foreign Bonds Are the Clearer Case
 
@@ -411,7 +411,7 @@ There is also the matter of cash. The contracts are settled in money, while the 
 
 The horizon matters as well. Kenneth Froot argued in [Currency Hedging over Long Horizons](https://ideas.repec.org/p/nbr/nberwo/4355.html){:target="_blank"} (1993) that a hedge lowers risk over months but not over many years. Here the gain also gets smaller with time. Over ten years the hedged shares were still calmer in six of the nine countries, but with fewer than five separate decades in the data I wouldn't put much weight on either answer.
 
-Two checks didn't change the picture. Before the paper of 1988 a hedge lowered the volatility in all nine countries, and from 1989 in seven. With half of the foreign money in American shares, which is closer to how the world looks, Australia and Canada were again the only two where it didn't help.
+Two checks didn't change the picture. Before the paper of 1988 a hedge lowered the volatility in all nine countries, and from 1989 in seven. With half of the foreign money in American shares, which is closer to the weights of the world market in these years, Australia and Canada were again the only two where it didn't help.
 
 ## What This Means for a Hedge Ratio
 
