@@ -23,7 +23,7 @@ logging.disable(logging.CRITICAL)
 SLUG = "stock-returns-mean-reversion"
 OUTPUT = Path(__file__).resolve().parent.parent.parent / "assets" / "data" / "article-charts" / f"{SLUG}.json"
 
-SOURCE = "Robert Shiller, US stock market data (monthly), data to December 2024"
+SOURCE = "Robert Shiller, US stock market data (monthly), data to December 2025"
 SOURCE_JST = "Jordà-Schularick-Taylor Macrohistory Database (release 6), CC BY-NC-SA 4.0, data to 2020"
 RETURN = (
     "Returns are log changes in Shiller's real total return price of the S&P Composite index, which reinvests "
@@ -67,10 +67,10 @@ def yearly_ratio(returns: pd.Series, k: int = 10) -> float:
 def charts() -> tuple[dict, dict]:
     out, facts = {}, {}
 
-    economics = Economics(start_date="1871-01-01", end_date="2024-12-31")
+    economics = Economics(start_date="1871-01-01", end_date="2025-12-31")
     shiller = economics.get_shiller_stock_market_data().astype(float)
     shiller.index = shiller.index.astype(str)
-    log_price = np.log(shiller["Real Total Return Price"].loc["1871-01":"2024-12"])
+    log_price = np.log(shiller["Real Total Return Price"].loc["1871-01":"2025-12"])
     path = log_price.to_numpy()
     facts["months"] = len(path)
 
@@ -85,7 +85,7 @@ def charts() -> tuple[dict, dict]:
     out["mrv-spread"] = {
         "type": "line",
         "title": "Standard deviation of US stock returns per year, by holding period",
-        "subtitle": "Standard deviation of the return per year after inflation of the S&P Composite index, with dividends reinvested, over holding periods of 1 to 30 years from every month, against what a random walk with the same one-year volatility gives, January 1871 to December 2024",
+        "subtitle": "Standard deviation of the return per year after inflation of the S&P Composite index, with dividends reinvested, over holding periods of 1 to 30 years from every month, against what a random walk with the same one-year volatility gives, January 1871 to December 2025",
         "x": list(frame.index),
         "xname": "Holding period in years",
         "series": [
@@ -97,7 +97,7 @@ def charts() -> tuple[dict, dict]:
         "note": [
             RETURN + " The return per year is the k-year log return divided by k.",
             "A random walk has independent years, so the standard deviation per year falls with the square root of the holding period: ten years give the one-year figure divided by about 3.2.",
-            "Monthly starting points overlap, so 1,728 ten-year periods hold about 15 separate decades.",
+            "Monthly starting points overlap, so 1,740 ten-year periods hold about 15 separate decades.",
         ],
         "source": SOURCE,
     }
@@ -115,7 +115,7 @@ def charts() -> tuple[dict, dict]:
     out["mrv-slope"] = {
         "type": "bar",
         "title": "How the return of the past years related to that of the next years, US shares",
-        "subtitle": "Slope of the log return after inflation of the S&P Composite index over the next 1 to 10 years on its log return over the past 1 to 10 years, monthly starting points, January 1871 to December 2024",
+        "subtitle": "Slope of the log return after inflation of the S&P Composite index over the next 1 to 10 years on its log return over the past 1 to 10 years, monthly starting points, January 1871 to December 2025",
         "x": list(slopes.index),
         "xname": "Years looked back and ahead",
         "series": [{"name": "Slope", "data": values(slopes, 3)}],
@@ -129,7 +129,7 @@ def charts() -> tuple[dict, dict]:
 
     # 3. before and after 1946
     split_rng = np.random.default_rng(SEED)
-    periods = {"1871 to 1945": ("1871-01", "1945-12"), "1946 to 2024": ("1946-01", "2024-12")}
+    periods = {"1871 to 1945": ("1871-01", "1945-12"), "1946 to 2025": ("1946-01", "2025-12")}
     split_years = list(range(1, 16))
     split = {}
     for label, (start, end) in periods.items():
@@ -138,17 +138,17 @@ def charts() -> tuple[dict, dict]:
         nulls = random_walks(part, [10], 3000, split_rng)[:, 0]
         facts[f"ratio {label}"] = {"ten years": round(float(split[label][9]), 3), "random walk median": round(float(np.median(nulls)), 3),
                                    "share of random walks at or below": round(float((nulls <= split[label][9]).mean()), 3)}
-    since = log_price.loc["1988-01":"2024-12"].to_numpy()
-    facts["ratio 1988 to 2024, ten years"] = round(float(variance_ratios(since, [10])[0]), 3)
+    since = log_price.loc["1988-01":"2025-12"].to_numpy()
+    facts["ratio 1988 to 2025, ten years"] = round(float(variance_ratios(since, [10])[0]), 3)
     out["mrv-split"] = {
         "type": "line",
         "title": "Variance ratio of US stock returns before and after 1946",
-        "subtitle": "Variance of the log return after inflation of the S&P Composite index over 1 to 15 years, divided by the holding period times the variance of one-year returns, monthly starting points, January 1871 to December 1945 and January 1946 to December 2024",
+        "subtitle": "Variance of the log return after inflation of the S&P Composite index over 1 to 15 years, divided by the holding period times the variance of one-year returns, monthly starting points, January 1871 to December 1945 and January 1946 to December 2025",
         "x": [f"{k}" for k in split_years],
         "xname": "Holding period in years",
         "series": [
             {"name": "1871 to 1945", "data": values(split["1871 to 1945"], 3)},
-            {"name": "1946 to 2024", "data": values(split["1946 to 2024"], 3)},
+            {"name": "1946 to 2025", "data": values(split["1946 to 2025"], 3)},
             {"name": "Random walk", "data": [1] * len(split_years), "reference": True},
         ],
         "format": "ratio",
@@ -195,7 +195,7 @@ def charts() -> tuple[dict, dict]:
         "tabs": [ranked("1946 to 2020"), ranked("1870 to 1945")],
     }
 
-    # 5. what random walks of the same 154 years show
+    # 5. what random walks of the same 155 years show
     null_years = list(range(1, 31))
     rng = np.random.default_rng(SEED)
     actual = variance_ratios(path, null_years)
@@ -227,10 +227,10 @@ def charts() -> tuple[dict, dict]:
     out["mrv-null"] = {
         "type": "tabs",
         "title": "US variance ratio against random walks of the same length",
-        "subtitle": f"Variance ratio of the log return after inflation of the S&P Composite index over 1 to 30 years, January 1871 to December 2024, against the median of {SIMULATIONS:,} random walks built from the same calendar years of monthly returns in random order",
+        "subtitle": f"Variance ratio of the log return after inflation of the S&P Composite index over 1 to 30 years, January 1871 to December 2025, against the median of {SIMULATIONS:,} random walks built from the same calendar years of monthly returns in random order",
         "note": [
             RATIO,
-            "Each random walk draws 153 calendar years of monthly returns from 1872 to 2024 with replacement, so it has the same volatility and the same pattern within a year but no link between years. Its median falls below 1 at long holding periods because the mean is estimated from the same short sample.",
+            "Each random walk draws 154 calendar years of monthly returns from 1872 to 2025 with replacement, so it has the same volatility and the same pattern within a year but no link between years. Its median falls below 1 at long holding periods because the mean is estimated from the same short sample.",
             f"At ten years {(nulls[:, 9] <= actual[9]).mean():.1%} of the random walks gave a ratio at or below the {actual[9]:.2f} of US shares.",
         ],
         "source": SOURCE,
