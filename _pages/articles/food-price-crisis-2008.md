@@ -34,18 +34,21 @@ What caused the food price crisis of 2007 and 2008? Wheat and maize had been ris
 
 ## Rice Almost Tripled in Six Months
 
-The three grains that feed most of the world did not rise together. Wheat and maize moved first and rice came last, and then went furthest. The monthly prices of Thai rice, US wheat and US maize, in US dollars per tonne:
+The three grains that feed most of the world did not rise together. Wheat and maize moved first and rice came last, and then went furthest. The monthly prices of Thai rice, US wheat and US maize, in US dollars per tonne, and in the second tab the same prices up to December 2025:
 
 {% capture code_grains %}
 ```python
 # pip install financetoolkit
 from financetoolkit import Economics
 
-economics = Economics(start_date="1960-01-01", end_date="2012-12-31")
+economics = Economics(start_date="1960-01-01", end_date="2025-12-31")
 
 grains = economics.get_commodity_prices(commodity=["Rice Thai 5%", "Wheat US HRW", "Maize"])
 grains.index = grains.index.astype(str)
-grains = grains.loc["2005-01":"2010-12"]
+grains = grains.loc["2005-01":"2025-12"]
+
+# the first tab: the years around the crisis
+crisis = grains.loc[:"2010-12"]
 
 # how many times each price rose from its starting month to its peak
 rice = grains.loc["2008-04", "Rice Thai 5%"] / grains.loc["2007-10", "Rice Thai 5%"]
@@ -53,11 +56,13 @@ wheat = grains.loc["2008-03", "Wheat US HRW"] / grains.loc["2007-05", "Wheat US 
 maize = grains.loc["2008-06", "Maize"] / grains.loc["2007-07", "Maize"]
 ```
 {% endcapture %}
-{% include ft-chart.html id="fp-grains" src="/assets/data/article-charts.json" label="Rice, wheat and maize prices, 2005 to 2010" code=code_grains mcp="What were the monthly prices of Thai 5 percent rice, US hard red winter wheat and maize in the World Bank commodity price data from January 2005 to December 2010, and how many times did rice rise between October 2007 and April 2008?" %}
+{% include ft-chart.html id="fp-grains" src="/assets/data/article-charts.json" label="Rice, wheat and maize prices, 2005 to 2010 and 2005 to 2025" code=code_grains mcp="What were the monthly prices of Thai 5 percent rice, US hard red winter wheat and maize in the World Bank commodity price data from January 2005 to December 2025, how many times did rice rise between October 2007 and April 2008, and what did rice cost in December 2025?" %}
 
 Wheat went from $196 a tonne in May 2007 to $440 in March 2008, and maize from $147 in July 2007 to $287 in June 2008. Both roughly doubled. Rice hardly moved for a long time. From January 2005 to October 2007 it stayed between $277 and $329.
 
 **Thai rice went from $329 a tonne in October 2007 to $907 in April 2008, 2.8 times as much.** Three quarters of that rise came in the last two months, from $465 in February. The old record, $604 in April 1974, had stood for 34 years and was passed in a single month.
+
+Rice has not cost that much in any month since. The highest price after 2008 was $660 a tonne in January 2024, and in December 2025 rice cost $424, less than half of the $907 of April 2008.
 
 ## Fertilizer and Oil Rose More Than Wheat and Maize
 
@@ -86,11 +91,11 @@ oil = inputs.loc["2008-07", "Crude oil average"] / inputs.loc["2007-01", "Crude 
 
 Urea, the nitrogen fertilizer made from natural gas, went to 2.8 times its price over the same period, and crude oil from $53.50 a barrel to $132.80. None of the three grains rose as much as DAP.
 
-Oil reaches the price of food along two roads. It raises the cost of diesel, transport and fertilizer, and it makes it more attractive to turn maize into fuel. How much of the rise in food prices each road explains is disputed. Donald Mitchell of the World Bank [gave energy, fertilizer and the weak dollar 25% to 30% of it](https://documents1.worldbank.org/curated/en/229961468140943023/pdf/WP4682.pdf){:target="_blank"} and put most of the rest down to biofuels and what followed from them, while Derek Headey and Shenggen Fan gave more weight to oil and the dollar. The prices in this chart show that the inputs rose together with the grains and can't settle that argument. The inputs also fell together: urea was at $240 in December 2008 and oil at $41.30, and its next long fall is the subject of [the 2014 oil price crash](/articles/oil-price-crash-2014).
+Oil affects the price of food in two ways. It raises the cost of diesel, transport and fertilizer, and it makes it more attractive to turn maize into fuel. How much of the rise in food prices each road explains is disputed. Donald Mitchell of the World Bank [gave energy, fertilizer and the weak dollar 25% to 30% of it](https://documents1.worldbank.org/curated/en/229961468140943023/pdf/WP4682.pdf){:target="_blank"} and put most of the rest down to biofuels and what followed from them, while Derek Headey and Shenggen Fan gave more weight to oil and the dollar. The prices in this chart show that the inputs rose together with the grains, but they can't settle that argument. The inputs also fell together: urea was at $240 in December 2008 and oil at $41.30, and its next long fall is the subject of [the 2014 oil price crash](/articles/oil-price-crash-2014).
 
 ## Rice Rose When the Exporters Stopped Selling
 
-Rice had none of these problems. The harvest of 2007 was [a record, 1.5% above that of 2006](https://www.fao.org/4/ai466e/ai466e05.htm){:target="_blank"}, and stocks were not falling. What rice does have is a thin export market, because only 6% to 7% of the world's rice crosses a border and a handful of countries sell most of it. The three grains set against their own average price of 2006, which makes the order of events visible:
+Rice had none of these problems. The harvest of 2007 was [a record, 1.5% above that of 2006](https://www.fao.org/4/ai466e/ai466e05.htm){:target="_blank"}, and stocks were not falling. However, rice has a thin export market, as only 6% to 7% of the world's rice crosses a border and a handful of countries sell most of it. The three grains set against their own average price of 2006, which makes the order of events visible:
 
 {% capture code_sequence %}
 ```python
@@ -111,11 +116,11 @@ indexed = indexed.loc["2007-01":"2008-12"]
 
 **In October 2007 wheat stood at 174 and rice at 108, with 2006 at 100; in April 2008 rice stood at 297 and wheat at 189.**
 
-The months in between are the months of the export bans, which Tom Slayton has [set out day by day](https://www.cgdev.org/sites/default/files/1421260_file_Slayton_Rice_Crisis_Forensics_FINAL.pdf){:target="_blank"}. India, which sold about a sixth of the rice traded in 2007, banned the export of ordinary rice on 9 October 2007 to keep its own prices down, replaced the ban with a minimum price three weeks later and banned exports again on 1 April 2008. Vietnam stopped new export sales in February 2008 and Egypt banned its exports on 27 March. Each ban left less rice for the importers. The Philippines, the largest buyer in the world, kept tendering and on 17 April paid more than $1,000 a tonne.
+The export bans fall in the months in between, and Tom Slayton has [set them out day by day](https://www.cgdev.org/sites/default/files/1421260_file_Slayton_Rice_Crisis_Forensics_FINAL.pdf){:target="_blank"}. India, which sold about a sixth of the rice traded in 2007, banned the export of ordinary rice on 9 October 2007 to keep its own prices down, replaced the ban with a minimum price three weeks later and banned exports again on 1 April 2008. Vietnam stopped new export sales in February 2008 and Egypt banned its exports on 27 March. Each ban left less rice for the importers. The Philippines, the largest buyer in the world, kept tendering and on 17 April paid more than $1,000 a tonne.
 
 Each government protected its own consumers, and together they drove up the price for everyone else. Will Martin and Kym Anderson [estimate](https://documents1.worldbank.org/curated/en/583201468337175309/pdf/WPS5645.pdf){:target="_blank"} that governments shielding their home markets explain 45% of the rise in the world rice price between 2006 and 2008, and 30% of the rise in wheat.
 
-The spike ended with an announcement, as it had begun with one. On 2 June 2008 Japan's prime minister said that Japan would release more than 300,000 tonnes of its imported rice to the world market. According to Slayton that rice was never shipped, but Thai rice averaged $757 in June and $532 in December.
+The spike also ended with an announcement. On 2 June 2008 Japan's prime minister said that Japan would release more than 300,000 tonnes of its imported rice to the world market. According to Slayton that rice was never shipped, but Thai rice averaged $757 in June and $532 in December.
 
 ## In Real Terms Rice Stayed Far Below Its 1974 Peak
 
@@ -148,9 +153,9 @@ average_2000_2006 = real.loc["2000-01":"2006-12", "Rice Thai 5%"].mean()
 {% endcapture %}
 {% include ft-chart.html id="fp-real" src="/assets/data/article-charts.json" label="Rice and wheat prices in dollars of the day and in dollars of December 2012, 1962 to 2012" code=code_real mcp="Using the World Bank commodity price data with an end date of 31 December 2012, what was the price of Thai 5 percent rice deflated with United States consumer prices in April 1974 and in April 2008, and in which month before 2008 was the real price last higher than in April 2008?" %}
 
-**In dollars of December 2012 the rice price of April 2008 was $969 a tonne, a third of the $2,887 of April 1974.** It was the highest real price since November 1981, a record of 26 years.
+**In dollars of December 2012 the rice price of April 2008 was $969 a tonne, a third of the $2,887 of April 1974.** It was the highest real price in 26 years, since November 1981.
 
-Wheat tells the same story: $473 in March 2008 against $1,073 in February 1974.
+The same holds for wheat, which cost $473 in March 2008 against $1,073 in February 1974.
 
 For the people buying it, 2008 was a large shock all the same. They compare the price of food with what they paid the year before, and rice had been cheap for a long time. Between 2000 and 2006 it averaged $280 in the same dollars, so the price of April 2008 was about three and a half times what buyers were used to.
 
@@ -219,7 +224,7 @@ Taken together, the two episodes say that the harvest is a poor guide to the pri
 
 ### Data and method
 
-**Source:** the World Bank's monthly "[Commodity Price Data](https://www.worldbank.org/en/research/commodity-markets){:target="_blank"}" (the Pink Sheet), 1960 to 2012; yearly inflation from the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} (Müller, Xu, Lehbib and Chen, 2025), 2003 to 2012; and the monthly US consumer price index of the Bank for International Settlements, 1962 to 2012.
+**Source:** the World Bank's monthly "[Commodity Price Data](https://www.worldbank.org/en/research/commodity-markets){:target="_blank"}" (the Pink Sheet), 1960 to 2012, and to December 2025 for the second tab of the first chart; yearly inflation from the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} (Müller, Xu, Lehbib and Chen, 2025), 2003 to 2012; and the monthly US consumer price index of the Bank for International Settlements, 1962 to 2012.
 
 **How the series is built:** every price is the average of a month in US dollars per tonne, and for crude oil per barrel. Rice is Thai white rice with 5% broken grains, wheat is US hard red winter wheat and maize is US No. 2 yellow. The oil price is the World Bank's average of Brent, Dubai and West Texas Intermediate crude. Inflation is the change in the yearly average of consumer prices.
 
