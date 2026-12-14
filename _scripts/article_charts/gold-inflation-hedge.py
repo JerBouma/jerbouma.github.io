@@ -24,10 +24,10 @@ OUTPUT = Path(__file__).resolve().parent.parent.parent / "assets" / "data" / "ar
 GOLD = "World Bank, Commodity Price Data (the Pink Sheet)"
 SHILLER = "Robert Shiller, US stock market data"
 BIS = "Bank for International Settlements"
-TO = "data to December 2024"
-FIRST, LAST = "1971-08", "2024-12"
+TO = "data to December 2025"
+FIRST, LAST = "1971-08", "2025-12"
 DECADES = {"1972-79": ("1971-12", "1979-12"), "1980-89": ("1979-12", "1989-12"), "1990-99": ("1989-12", "1999-12"),
-           "2000-09": ("1999-12", "2009-12"), "2010-19": ("2009-12", "2019-12"), "2020-24": ("2019-12", "2024-12")}
+           "2000-09": ("1999-12", "2009-12"), "2010-19": ("2009-12", "2019-12"), "2020-25": ("2019-12", "2025-12")}
 EDGES, LABELS = [-1, 0.02, 0.04, 0.06, 0.08, np.inf], ["Below 2%", "2-4%", "4-6%", "6-8%", "Above 8%"]
 CURRENCIES = {
     "Australia": "AUD", "Canada": "CAD", "Chile": "CLP", "Colombia": "COP", "Denmark": "DKK", "Egypt": "EGP", "Hungary": "HUF",
@@ -58,7 +58,7 @@ def per_year(x, a: str, b: str):
 
 def charts() -> tuple[dict, dict]:
     out, facts = {}, {}
-    economics = Economics(start_date="1960-01-01", end_date="2024-12-31")
+    economics = Economics(start_date="1960-01-01", end_date="2025-12-31")
     gold = economics.get_commodity_prices(commodity="Gold")["Gold"].astype(float)
     shiller = economics.get_shiller_stock_market_data().astype(float)
     policy = economics.get_central_bank_policy_rate(period="daily")["United States"].dropna()
@@ -84,8 +84,8 @@ def charts() -> tuple[dict, dict]:
     facts["decades"] = table.assign(inflation=inflation, nominal=nominal).round(4).to_dict("index")
     out["ghi-decades"] = {
         "type": "tabs", "title": "Gold and inflation by decade",
-        "subtitle": "Average change per year, United States, December 1971 to December 2024",
-        "note": ["Each period runs from the December before its first year to the December of its last year, with monthly average prices. The last one has five years.",
+        "subtitle": "Average change per year, United States, December 1971 to December 2025",
+        "note": ["Each period runs from the December before its first year to the December of its last year, with monthly average prices. The last one has six years.",
                  "Shares are the S&P Composite with dividends reinvested, government bonds a ten-year bond bought at par and rolled every month, and cash the federal funds rate compounded monthly. Gold pays no income and no storage costs are taken off."],
         "source": f"{GOLD}; {SHILLER}; {BIS}, central bank policy rates; {TO}",
         "tabs": [
@@ -97,8 +97,8 @@ def charts() -> tuple[dict, dict]:
     }
     facts["starts"] = {a: {**per_year(real, a, LAST).round(4).to_dict(), "inflation": r(per_year(prices, a, LAST))} for a in (FIRST, "1971-12", "1974-12", "1979-12", "1980-01", "1980-12", "1999-12")}
     facts["1971-08 to 1980-12"] = per_year(real, FIRST, "1980-12").round(4).to_dict()
-    in_2024 = real["Gold"] * prices[LAST]
-    facts["real price"] = {m: r(in_2024[m], 0) for m in (FIRST, "1974-12", "1980-01", "2001-04", "2011-09", "2012-03", "2022-03", "2012-12", "2022-12", LAST)} | {"low": in_2024.idxmin(), "high": in_2024.idxmax(), "low after 1980": in_2024.loc["1980":].idxmin()}
+    in_2025 = real["Gold"] * prices[LAST]
+    facts["real price"] = {m: r(in_2025[m], 0) for m in (FIRST, "1974-12", "1980-01", "2001-04", "2011-09", "2012-03", "2022-03", "2012-12", "2022-12", LAST)} | {"low": in_2025.idxmin(), "high": in_2025.idxmax(), "low after 1980": in_2025.loc["1980":].idxmin()}
 
     # 2. 12-month windows by the inflation in them
     # inflation a year earlier needs prices from before August 1971
@@ -108,7 +108,7 @@ def charts() -> tuple[dict, dict]:
     d["group"] = pd.cut(d["inflation"], EDGES, right=False, labels=LABELS)
     early, late = d.loc[:"1980-12"], d.loc["1981-12":]
     cells, groups = {}, {}
-    for name, x in (("1971 to 1980", early), ("1980 to 2024", late), ("all", d)):
+    for name, x in (("1971 to 1980", early), ("1980 to 2025", late), ("all", d)):
         groups[name] = x.groupby("group", observed=False)["real"].mean()
         high, up = x["inflation"] >= 0.04, x["change"] > 0
         cells[name] = {"Below 4%": x.loc[~high, "real"].mean(), "Above 4%, falling": x.loc[high & ~up, "real"].mean(), "Above 4%, rising": x.loc[high & up, "real"].mean()}
@@ -116,11 +116,11 @@ def charts() -> tuple[dict, dict]:
             "groups": groups[name].round(4).to_dict(), "n": x.groupby("group", observed=False).size().to_dict(), "direction": {k: r(v) for k, v in cells[name].items()},
             "n direction": [int((~high).sum()), int((high & ~up).sum()), int((high & up).sum())], "below and above 4%": [r(x.loc[~high, "real"].mean()), r(x.loc[high, "real"].mean())],
             "share ahead above 4%": r((x.loc[high, "real"] > 0).mean(), 3), "R2 level": r(x["inflation"].corr(x["real"]) ** 2, 3), "R2 change": r(x["change"].corr(x["real"]) ** 2, 3), "windows": len(x)}
-    names = ["1971 to 1980", "1980 to 2024"]
+    names = ["1971 to 1980", "1980 to 2025"]
     out["ghi-groups"] = {
         "type": "tabs", "title": "Return on gold after inflation by rate of inflation",
         "subtitle": "Average change of the gold price after US inflation over 12 months, grouped by inflation over the same 12 months",
-        "note": [f"The first period has {len(early)} windows ending August 1972 to December 1980, the second {len(late)} windows ending December 1981 to December 2024. Windows that contain parts of both are left out. They start every month and overlap.",
+        "note": [f"The first period has {len(early)} windows ending August 1972 to December 1980, the second {len(late)} windows ending December 1981 to December 2025. Windows that contain parts of both are left out. They start every month and overlap.",
                  "Inflation was never below 2% in the first period. In the second it was above 8% in only 9 windows. Rising means higher than over the 12 months before."],
         "source": f"{GOLD}; {SHILLER} (consumer prices); {TO}",
         "tabs": [
@@ -142,30 +142,30 @@ def charts() -> tuple[dict, dict]:
     facts["spread"] = {n: (s.idxmin(), r(s.min()), s.idxmax(), r(s.max()), int(s.notna().sum())) for n, s in spread.items()}
     out["ghi-horizon"] = {
         "type": "line", "title": "Share of holding periods that beat inflation",
-        "subtitle": "Share of periods with a positive return after inflation, by length in years, periods starting every month, United States, August 1971 to December 2024",
+        "subtitle": "Share of periods with a positive return after inflation, by length in years, periods starting every month, United States, August 1971 to December 2025",
         "xname": "Years", "x": [str(n) for n in ahead.index], "format": "percent",
         "series": [{"name": c, "data": values(ahead[c])} for c in ahead],
-        "note": ["Long periods overlap almost completely: the data has fewer than three separate periods of 20 years. All of the 30-year periods start between August 1971 and December 1994."],
+        "note": ["Long periods overlap almost completely: the data has fewer than three separate periods of 20 years. All of the 30-year periods start between August 1971 and December 1995."],
         "source": f"{GOLD}; {SHILLER}; {BIS}, central bank policy rates; {TO}",
     }
 
     # 4. the real price and the ten years after it
-    position = in_2024.index.get_indexer([m for m in in_2024.index if m.endswith("-12") and m <= "2014-12"])
-    pairs = pd.DataFrame({"price": in_2024.iloc[position].values, "next": [(in_2024.iloc[p + 120] / in_2024.iloc[p]) ** 0.1 - 1 for p in position]}, index=[in_2024.index[p][:4] for p in position])
+    position = in_2025.index.get_indexer([m for m in in_2025.index if m.endswith("-12") and m <= "2015-12"])
+    pairs = pd.DataFrame({"price": in_2025.iloc[position].values, "next": [(in_2025.iloc[p + 120] / in_2025.iloc[p]) ** 0.1 - 1 for p in position]}, index=[in_2025.index[p][:4] for p in position])
     facts["pairs"] = {"n": len(pairs), "R2 log": r(np.log(pairs["price"]).corr(pairs["next"]) ** 2, 3), "R2 without 1971-72": r(np.log(pairs["price"].iloc[2:]).corr(pairs["next"].iloc[2:]) ** 2, 3),
                       "median price": r(pairs["price"].median(), 0), "below median": r(pairs.loc[pairs["price"] < pairs["price"].median(), "next"].mean()), "above median": r(pairs.loc[pairs["price"] >= pairs["price"].median(), "next"].mean()),
                       "above 1500": pairs[pairs["price"] > 1500].round(3).to_dict("index"), "below 800": pairs[pairs["price"] < 800].round(3).to_dict("index")}
-    month = np.log(in_2024)
+    month = np.log(in_2025)
     facts["all months R2"] = r(month.corr((month.shift(-120) - month) / 10) ** 2, 3)
-    facts["ten years from"] = {a: r(per_year(in_2024, a, b)) for a, b in (("2012-03", "2022-03"), ("2012-12", "2022-12"), ("1980-01", "1990-01"), ("2012-03", "2024-12"))}
+    facts["per year between"] = {f"{a} to {b}": r(per_year(in_2025, a, b)) for a, b in (("2012-03", "2022-03"), ("2012-12", "2022-12"), ("1980-01", "1990-01"), ("2012-03", "2025-12"))}
     out["ghi-price"] = {
         "type": "tabs", "title": "Gold price after inflation",
-        "subtitle": "US dollars of December 2024 per troy ounce, deflated with US consumer prices, August 1971 to December 2024",
-        "note": ["The second tab has one point for each December from 1971 to 2014, the last one with ten years of data after it. Ten-year returns of neighbouring points share nine years, so the 44 points hold little more than four separate observations."],
+        "subtitle": "US dollars of December 2025 per troy ounce, deflated with US consumer prices, August 1971 to December 2025",
+        "note": ["The second tab has one point for each December from 1971 to 2015, the last one with ten years of data after it. Ten-year returns of neighbouring points share nine years, so the 45 points hold little more than four separate observations."],
         "source": f"{GOLD}; {SHILLER} (consumer prices); {TO}",
         "tabs": [
-            {"type": "line", "label": "Price", "title": "Monthly average price in dollars of December 2024", "x": list(in_2024.index), "format": "number", "area": True, "series": [{"name": "Gold", "data": values(in_2024, 0)}]},
-            {"type": "scatter", "label": "The next ten years", "title": "Price in December and the return after inflation over the next ten years", "xname": "Price in dollars of December 2024", "yname": "Return per year", "xformat": "number", "yformat": "percent",
+            {"type": "line", "label": "Price", "title": "Monthly average price in dollars of December 2025", "x": list(in_2025.index), "format": "number", "area": True, "series": [{"name": "Gold", "data": values(in_2025, 0)}]},
+            {"type": "scatter", "label": "The next ten years", "title": "Price in December and the return after inflation over the next ten years", "xname": "Price in dollars of December 2025", "yname": "Return per year", "xformat": "number", "yformat": "percent",
              "labels": False, "lines": [{"axis": "y", "value": 0}], "points": [{"name": f"December {y}", "x": r(p, 0), "y": r(n)} for y, p, n in pairs.itertuples()]},
         ],
     }
@@ -177,19 +177,19 @@ def charts() -> tuple[dict, dict]:
     for country, currency in CURRENCIES.items():
         local = economics.get_commodity_prices(commodity="Gold", currency=currency, rounding=12)["Gold"].astype(float)
         local = local.groupby(local.index.astype(str).str[:4]).mean()
-        rise, cpi = (local["2024"] / local["1980"]) ** (1 / 44) - 1, (levels.loc[2024, country] / levels.loc[1980, country]) ** (1 / 44) - 1
+        rise, cpi = (local["2025"] / local["1980"]) ** (1 / 45) - 1, (levels.loc[2025, country] / levels.loc[1980, country]) ** (1 / 45) - 1
         rows[country] = {"inflation": cpi, "gold": rise, "real": (1 + rise) / (1 + cpi) - 1}
     world = pd.DataFrame(rows).T.sort_values("inflation")
     facts["world"] = world.round(4).to_dict("index")
     facts["world summary"] = {"corr inflation, gold": r(world["inflation"].corr(world["gold"]), 3), "corr inflation, real": r(world["inflation"].corr(world["real"]), 3), "slope": r(np.polyfit(world["inflation"], world["gold"], 1)[0], 3), "median real": r(world["real"].median()), "n": len(world), "0 to 2.6%": int(world["real"].between(0, 0.027).sum()), "below 0": list(world.index[world["real"] < 0])}
     out["ghi-countries"] = {
         "type": "scatter", "title": "Inflation and the gold price in 30 countries",
-        "subtitle": "Average change per year from 1980 to 2024, gold in each country's own currency; on the line both rose at the same rate",
+        "subtitle": "Average change per year from 1980 to 2025, gold in each country's own currency; on the line both rose at the same rate",
         "xname": "Consumer prices", "yname": "Gold price", "xformat": "percent", "yformat": "percent", "curve": [[0, 0], [0.38, 0.38]],
         "points": [{"name": c, "x": r(w["inflation"]), "y": r(w["gold"]), **({"pos": NAMED[c]} if c in NAMED else {"label": False})} for c, w in world.iterrows()],
         "note": ["Gold is the average dollar price of each month converted at the average exchange rate of that month, averaged over the year. The exchange rates are the official ones. Where these were fixed at a rate nobody could trade at, as in Poland, Hungary and Nigeria around 1980, the result is less reliable.",
                  "Countries whose price index in 1980 rounds to zero after hyperinflation (Argentina, Brazil and Peru) are left out. Hover a point for its country."],
-        "source": f"{GOLD}; {BIS}, US dollar exchange rates; Global Macro Database, consumer prices; data to 2024",
+        "source": f"{GOLD}; {BIS}, US dollar exchange rates; Global Macro Database, consumer prices; data to 2025",
     }
     return out, facts
 
