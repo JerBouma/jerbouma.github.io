@@ -4,7 +4,7 @@ seo_title: "1979 Oil Crisis Explained: Why the Oil Price Tripled"
 date: 2027-02-02 15:00:00 +0100
 last_modified_at: 2027-02-02
 permalink: /articles/oil-crisis-1979
-excerpt: "In the autumn of 1978 Iranian oil workers went on strike and the Shah fell. The panic about oil that followed reached petrol stations in California, the Federal Reserve and, in the end, Saudi Arabia."
+excerpt: "Strikes stopped Iran's oil exports at the end of 1978, and early the next year the Shah was gone. The world lost little oil, but the panic that followed shook economies for years."
 description: "The 1979 oil crisis explained: crude oil tripled from $12.90 to $40.80 a barrel after Iran's revolution, and in real terms that peak stood until May 2008."
 layout: single
 classes: wide-sidebar article-document
@@ -13,7 +13,7 @@ collection: article
 tags: [Macroeconomics, History]
 share: true
 series: history
-standfirst: "A revolution in Tehran made the whole world nervous about oil. Drivers, central bankers and the exporters themselves all had to live with what came next."
+standfirst: "At the end of the 1970s a revolution in Iran made the whole world nervous about oil. Much of what followed came from that fear."
 cover:
   image: /assets/images/articles/oil-crisis-1979/cover.jpg
   alt: "A black-and-white photo of rows of cars queuing from every side for the pumps of a petrol station in Maryland in June 1979."
@@ -30,7 +30,7 @@ Iran was one of the large oil producers, but it was far from the only one. Why d
 
 ## Buyers Feared the Next Shortage
 
-It was only five years since the embargo of 1973 and 1974, when Arab producers stopped shipping oil to the United States and the price [quadrupled almost overnight](https://www.presidency.ucsb.edu/documents/energy-address-the-nation){:target="_blank"}. After that it had hardly moved for years. The average price of the main crude oils, in both episodes:
+It was only five years since the embargo of 1973 and 1974, when oil shipments to the United States were cut off and the price [quadrupled almost overnight](https://www.presidency.ucsb.edu/documents/energy-address-the-nation){:target="_blank"}. After that it had hardly moved for years. The average price of the main crude oils, in both episodes:
 
 {% capture code_price %}
 ```python
@@ -50,7 +50,7 @@ first_shock = oil.loc["1974-01"] / oil.loc["1973-09"]
 {% endcapture %}
 {% include ft-chart.html id="o79-price" src="/assets/data/article-charts.json" label="Crude oil price, 1970 to 1986" code=code_price mcp="What was the monthly average crude oil price in the World Bank commodity price data from 1970 to 1986, and how many times did it rise between October 1978 and November 1979 and between September 1973 and January 1974?" %}
 
-**In just over a year a barrel went from about $13 to more than $40, while the revolution had taken only [about 7% of the world's oil](https://www.federalreservehistory.org/essays/oil-shock-of-1978-79){:target="_blank"} off the market.**
+**In just over a year the price of a barrel more than tripled, while the revolution had taken only [about 7% of the world's oil](https://www.federalreservehistory.org/essays/oil-shock-of-1978-79){:target="_blank"} off the market.**
 
 The missing barrels can't explain that on their own. The world economy was doing well and used a lot of oil, and according to the Federal Reserve's own history of the episode, buyers were afraid that more supply would be lost. So they bought oil to store it, and by doing that they pushed up the price they were worried about. Some members of OPEC, the group of oil exporting countries, [made use of the panic](https://www.csmonitor.com/1986/0220/opec2.html){:target="_blank"} and asked for more.
 
@@ -194,7 +194,7 @@ low_1986 = oil.loc["1986-07"], real.loc["1986-07"], real.loc["1978-10"]
 
 The Saudis had [seen it coming](https://www.csmonitor.com/1986/0220/opec2.html){:target="_blank"}. In 1979 they were already worried that such a high price would teach the world to save energy and send companies looking for oil elsewhere. Both happened. The world used [less oil in the early 1980s](https://www.brookings.edu/wp-content/uploads/1986/06/1986b_bpea_gately_adelman_griffin.pdf){:target="_blank"}, and more and more of it came from Mexico and the North Sea.
 
-To keep the price up, someone had to pump less, and that was mostly Saudi Arabia. Other exporters enjoyed the high price while the kingdom sold fewer and fewer barrels and lived off its savings. In 1985 King Fahd and his family had had enough. Saudi Arabia [opened the taps](https://www.csmonitor.com/1986/0220/opec2.html){:target="_blank"} to win back its customers, and by July 1986 oil was cheaper than before the revolution in Iran. Japan and Germany, which had gone into deficit when the price went up, had large surpluses again. The kingdom faced a similar choice decades later, which I described in [the 2014 oil price crash](/articles/oil-price-crash-2014).
+To keep the price up, someone had to pump less, and that was mostly Saudi Arabia. Other exporters enjoyed the high price while the kingdom sold fewer and fewer barrels and lived off its savings. By 1985 the Saudis had, according to [observers at the time](https://www.csmonitor.com/1986/0220/opec2.html){:target="_blank"}, had enough of that role. They opened the taps to win back customers, and by July 1986 oil was cheaper than before the revolution in Iran. Japan and Germany, which had gone into deficit when the price went up, had large surpluses again. The kingdom faced a similar choice decades later, which I described in [the 2014 oil price crash](/articles/oil-price-crash-2014).
 
 ## Then and Now: In 1990 Others Filled the Gap
 
