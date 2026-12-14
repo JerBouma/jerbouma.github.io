@@ -58,7 +58,7 @@ end_of_year = rebased.loc[["2015-12-31", "2024-12-31"]]
 
 **The 14.1% of 24 April 2015 was the largest one-day rise in Amazon's shares between 2014 and 2024.** The S&P 500 rose 0.2% that day. The same report also had better results for the North American stores, so the cloud figures were not the only news. At the end of 2015 the shares were 73% above their level before the report, while the index had lost 3%.
 
-The report settled two questions at once. AWS made a profit, with a margin of 16.9% before stock-based compensation, and the rest of Amazon made less than the total had suggested. By the end of 2024 the shares were at 11.3 times their level of 23 April 2015, against 2.8 times for the S&P 500. That is 28% a year against 11%.
+The report showed that AWS made a profit, with a margin of 16.9% before stock-based compensation, and that the rest of Amazon made less than the total had suggested. By the end of 2024 the shares were at 11.3 times their level of 23 April 2015, against 2.8 times for the S&P 500. That is 28% a year against 11%.
 
 ## The Cloud Earned More Than the Company in 2017 and 2022
 
@@ -70,37 +70,44 @@ Amazon reports three segments: North America and International, which hold the s
 import pandas as pd
 from financetoolkit import Toolkit
 
-toolkit = Toolkit(["AMZN"], api_key="FINANCIAL_MODELING_PREP_KEY", start_date="2014-01-01", end_date="2024-12-31", enforce_source="FinancialModelingPrep")
+toolkit = Toolkit(["AMZN"], api_key="FINANCIAL_MODELING_PREP_KEY", start_date="2014-01-01", end_date="2025-12-31", enforce_source="FinancialModelingPrep")
 
 revenue = toolkit.get_income_statement().loc["Revenue"].astype(float) / 1e6
 revenue.index = revenue.index.astype(str)
 
-# millions of dollars, segment information in Amazon's 10-K for 2016, 2019, 2022 and 2024
-years = [str(year) for year in range(2014, 2025)]
+# millions of dollars, segment information in Amazon's 10-K for 2016, 2019, 2022, 2024 and 2025
+years = [str(year) for year in range(2014, 2026)]
 operating_income = pd.DataFrame(
     {
-        "AWS": [458, 1507, 3108, 4331, 7296, 9201, 13531, 18532, 22841, 24631, 39834],
-        "North America": [360, 1425, 2361, 2837, 7267, 7033, 8651, 7271, -2847, 14877, 24967],
-        "International": [-640, -699, -1283, -3062, -2142, -1693, 717, -924, -7746, -2656, 3792],
+        "AWS": [458, 1507, 3108, 4331, 7296, 9201, 13531, 18532, 22841, 24631, 39834, 45606],
+        "North America": [360, 1425, 2361, 2837, 7267, 7033, 8651, 7271, -2847, 14877, 24967, 29619],
+        "International": [-640, -699, -1283, -3062, -2142, -1693, 717, -924, -7746, -2656, 3792, 4750],
     },
     index=years,
 )
-aws_revenue = pd.Series([4644, 7880, 12219, 17459, 25655, 35026, 45370, 62202, 80096, 90757, 107556], index=years)
+aws_revenue = pd.Series([4644, 7880, 12219, 17459, 25655, 35026, 45370, 62202, 80096, 90757, 107556, 128725], index=years)
 
 total = operating_income.sum(axis=1)
 share_of_operating_income = operating_income["AWS"] / total
 share_of_revenue = aws_revenue / revenue
 
-whole_period = operating_income["AWS"].sum() / total.sum(), aws_revenue.sum() / revenue.sum()
+# the period of the text and of the second chart tab; the third tab runs to 2025
+share_to_2024 = share_of_operating_income.loc["2015":"2024"]
+whole_period = (
+    operating_income.loc[:"2024", "AWS"].sum() / total.loc[:"2024"].sum(),
+    aws_revenue.loc[:"2024"].sum() / revenue.loc[:"2024"].sum(),
+)
 ```
 {% endcapture %}
-{% include ft-chart.html id="aws-segments" src="/assets/data/article-charts.json" label="Amazon's operating income by segment per year, 2014 to 2024, in billions of dollars, and AWS as a share of Amazon's operating income and revenue, 2015 to 2024" code=code_segments mcp="What was Amazon's (AMZN) revenue per product segment in each year from 2015 to 2024, what share of total revenue came from Amazon Web Services, and what was the operating income of the whole company in each of those years?" %}
+{% include ft-chart.html id="aws-segments" src="/assets/data/article-charts.json" label="Amazon's operating income by segment per year, 2014 to 2024, in billions of dollars, and AWS as a share of Amazon's operating income and revenue, 2015 to 2024 and 2015 to 2025" code=code_segments mcp="What was Amazon's (AMZN) revenue per product segment in each year from 2015 to 2025, what share of total revenue came from Amazon Web Services, and what was the operating income of the whole company in each of those years?" %}
 
 **Over the eleven years AWS earned $145 billion of the $203 billion in operating income, or 72%.** North America added $74 billion and International lost $16 billion. In 2017 and in 2022 the two store segments together made a loss, so AWS earned more than the whole company did.
 
-2022 shows how much the group came to depend on it. Amazon had expanded its warehouses for the demand of the pandemic, and in 2022 it paid for that capacity, together with higher transport costs and wages, while sales growth slowed. The stores lost $10.6 billion. AWS earned $22.8 billion, and Amazon reported an operating profit of $12.2 billion that would have been a loss without it.
+The group leaned on it most in 2022. Amazon had expanded its warehouses for the demand of the pandemic, and in 2022 it paid for that capacity, together with higher transport costs and wages, while sales growth slowed. The stores lost $10.6 billion. AWS earned $22.8 billion, and Amazon reported an operating profit of $12.2 billion that would have been a loss without it.
 
 The dependence then became smaller. The stores made $28.8 billion in 2024, and the share of AWS came down to 58% even though its own profit reached a record for these years. Leaving 2024 out lifts the share over the whole period from 72% to 78%, so the size of the number depends quite a bit on where you stop counting.
+
+In 2025 AWS earned $45.6 billion of Amazon's $80.0 billion in operating income, or 57%, on 18% of the revenue. The share was a little lower than in 2024, because the profit of the stores grew faster than that of the cloud.
 
 ## A 30% Margin Next to a 2% One
 
@@ -197,7 +204,7 @@ total_left = left_after_investment.sum()
 
 How much AWS invested per dollar of revenue moved in two directions. It fell from 92 cents in 2014 to 27 cents in 2023, the pattern of a business growing into its capacity, and went back up to 50 cents in 2024, when most of what Amazon spent on technology infrastructure was meant for the growth of AWS. In that last year AWS had its highest operating income of the period, and none of it was left after investment.
 
-The stores had their own wave. From 2020 to 2022 North America and International added $116 billion, against $66 billion for AWS, and the company's capital expenditure in 2021 and 2022 was higher than its cash from operations. Amazon had been through a period of heavy spending and thin profits before, as I wrote in [how Amazon's shares fell 94% while its sales doubled](/articles/amazon-dot-com-crash). This time one segment earned enough to carry the other two.
+The stores had a wave of investment of their own. From 2020 to 2022 North America and International added $116 billion, against $66 billion for AWS, and the company's capital expenditure in 2021 and 2022 was higher than its cash from operations. Amazon had been through a period of heavy spending and thin profits before, as I wrote in [how Amazon's shares fell 94% while its sales doubled](/articles/amazon-dot-com-crash). This time one segment earned enough to carry the other two.
 
 ## Then and Now: Google Cloud Went From a $5.6 Billion Loss to a $6.1 Billion Profit
 
@@ -236,13 +243,13 @@ share_of_alphabet = google_cloud["operating income"] / google_cloud["Alphabet"]
 
 **Google Cloud went from a loss of $5.6 billion in 2020 to a profit of $6.1 billion in 2024, which was 5% of Alphabet's operating income.** Alphabet's shares rose 7.3% on the day after the loss was published, when the same report showed strong advertising sales, and by the end of 2024 they had almost doubled, against a rise of 54% for the S&P 500.
 
-In both companies the segment figures split one profit into two businesses with very different economics. At Amazon the new business carried the old one, and at Alphabet advertising paid for the cloud through 2022. The scale was similar by the end: Google Cloud had $43.2 billion of revenue in 2024 with a margin of 14.1%, and AWS had $45.4 billion in 2020 with a margin of 29.8%. So size alone doesn't explain the margin of AWS. My reading is that its head start and its customers' use of more of its services count as well, but the segment notes can't show that.
+In both companies the segment figures showed two businesses with very different margins behind one profit. At Amazon the new business carried the old one, and at Alphabet advertising paid for the cloud through 2022. The scale was similar by the end: Google Cloud had $43.2 billion of revenue in 2024 with a margin of 14.1%, and AWS had $45.4 billion in 2020 with a margin of 29.8%. So size alone doesn't explain the margin of AWS. My reading is that its head start and its customers' use of more of its services count as well, but the segment notes can't show that.
 
 For a company built this way, I would read three series next to the group's profit: each segment's share of operating income, its additions to property and equipment per dollar of revenue, and the number of years over which it writes off its servers. The last one is in the notes on accounting estimates, and at AWS it was worth up to 3 percentage points of margin in one year.
 
 ### Data and method
 
-**Source:** revenue, operating income, additions to property and equipment and depreciation by segment are from the segment information in Amazon's annual reports on Form 10-K for [2016](https://www.sec.gov/Archives/edgar/data/1018724/000101872417000011/amzn-20161231x10k.htm){:target="_blank"}, [2019](https://www.sec.gov/Archives/edgar/data/1018724/000101872420000004/amzn-20191231x10k.htm){:target="_blank"}, [2022](https://www.sec.gov/Archives/edgar/data/1018724/000101872423000004/amzn-20221231.htm){:target="_blank"} and [2024](https://www.sec.gov/Archives/edgar/data/1018724/000101872425000004/amzn-20241231.htm){:target="_blank"}, which together cover 2014 to 2024. The first quarter of 2015 is from [Amazon's release of 23 April 2015](https://www.sec.gov/Archives/edgar/data/1018724/000101872415000036/amzn-20150331xex991.htm){:target="_blank"} and the earlier treatment of AWS from the [10-K for 2014](https://www.sec.gov/Archives/edgar/data/1018724/000101872415000006/amzn-20141231x10k.htm){:target="_blank"}. Google Cloud is from [Alphabet's release of 2 February 2021](https://www.sec.gov/Archives/edgar/data/1652044/000165204421000006/googexhibit991q420.htm){:target="_blank"} and its 10-K for [2020](https://www.sec.gov/Archives/edgar/data/1652044/000165204421000010/goog-20201231.htm){:target="_blank"}, [2023](https://www.sec.gov/Archives/edgar/data/1652044/000165204424000022/goog-20231231.htm){:target="_blank"} and [2024](https://www.sec.gov/Archives/edgar/data/1652044/000165204425000014/goog-20241231.htm){:target="_blank"}. Daily closing prices and Amazon's cash flow statements are from FinancialModelingPrep.
+**Source:** revenue, operating income, additions to property and equipment and depreciation by segment are from the segment information in Amazon's annual reports on Form 10-K for [2016](https://www.sec.gov/Archives/edgar/data/1018724/000101872417000011/amzn-20161231x10k.htm){:target="_blank"}, [2019](https://www.sec.gov/Archives/edgar/data/1018724/000101872420000004/amzn-20191231x10k.htm){:target="_blank"}, [2022](https://www.sec.gov/Archives/edgar/data/1018724/000101872423000004/amzn-20221231.htm){:target="_blank"} and [2024](https://www.sec.gov/Archives/edgar/data/1018724/000101872425000004/amzn-20241231.htm){:target="_blank"}, which together cover 2014 to 2024, and 2025 is from the [10-K for 2025](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm){:target="_blank"}. The first quarter of 2015 is from [Amazon's release of 23 April 2015](https://www.sec.gov/Archives/edgar/data/1018724/000101872415000036/amzn-20150331xex991.htm){:target="_blank"} and the earlier treatment of AWS from the [10-K for 2014](https://www.sec.gov/Archives/edgar/data/1018724/000101872415000006/amzn-20141231x10k.htm){:target="_blank"}. Google Cloud is from [Alphabet's release of 2 February 2021](https://www.sec.gov/Archives/edgar/data/1652044/000165204421000006/googexhibit991q420.htm){:target="_blank"} and its 10-K for [2020](https://www.sec.gov/Archives/edgar/data/1652044/000165204421000010/goog-20201231.htm){:target="_blank"}, [2023](https://www.sec.gov/Archives/edgar/data/1652044/000165204424000022/goog-20231231.htm){:target="_blank"} and [2024](https://www.sec.gov/Archives/edgar/data/1652044/000165204425000014/goog-20241231.htm){:target="_blank"}. Daily closing prices and Amazon's cash flow statements are from FinancialModelingPrep.
 
 **How the series is built:** the segments add up to Amazon's consolidated revenue and operating income in every year. Costs that the segments share, such as data centres, are divided by Amazon according to use, so a segment's profit also depends on that division. Segment operating income is after stock-based compensation, except in the figures for the first quarter of 2015, which Amazon reported before it. Share prices are adjusted for splits and leave out dividends.
 
