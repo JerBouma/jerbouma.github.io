@@ -52543,7 +52543,8 @@
    "note": [
     "The current account deficit of 1994 is 5.4% of GDP in the Global Macro Database. The IMF's own estimate at the time was higher, at about 7% to 8% of GDP.",
     "The real effective exchange rate is the peso against the currencies of Mexico's trading partners, adjusted for the difference in inflation. A higher value means Mexican goods became more expensive compared with foreign goods.",
-    "Reserves are measured once a year, on 31 December, so the 1994 value is the level after the devaluation."
+    "Reserves are measured once a year, on 31 December, so the 1994 value is the level after the devaluation.",
+    "The Federal Reserve raised its policy rate from 3% to 5.5% between February and November 1994."
    ],
    "source": "Global Macro Database (M\u00fcller, Xu, Lehbib and Chen, 2025); World Bank, World Development Indicators (total reserves including gold, from the IMF)",
    "tabs": [
@@ -55469,7 +55470,8 @@
    "subtitle": "Units of each currency per US dollar, daily, 500 trading days from the last day before the peg broke (that day = 100, higher is a weaker currency)",
    "xname": "Trading days after the last day of the peg",
    "note": [
-    "Both lines start on the last trading day before the change: 19 December 1994 for the peso, whose band was widened on 20 December and dropped on 22 December, and 1 July 1997 for the baht, which was floated on 2 July."
+    "Both lines start on the last trading day before the change: 19 December 1994 for the peso, whose band was widened on 20 December and dropped on 22 December, and 1 July 1997 for the baht, which was floated on 2 July.",
+    "At its weakest the peso had lost 56.9% of its dollar value and the baht 56.3%. Yearly inflation peaked at 35.0% in Mexico in 1995 and at 8.0% in Thailand in 1998."
    ],
    "source": "Bank for International Settlements, US dollar exchange rates"
   }
