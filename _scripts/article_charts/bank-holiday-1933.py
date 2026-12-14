@@ -77,6 +77,7 @@ def charts() -> dict:
         "note": [
             "M2 is the money people and companies hold: notes and coin plus their deposits at banks. M0 is the money the central bank makes: notes and coin plus the reserves banks keep.",
             "The Global Macro Database joins several historical sources into one yearly series, so the weeks around the bank holiday are not visible in it.",
+            "The FDIC counts about 1,350 banks that suspended payments in 1930, 2,300 in 1931, 1,450 in 1932 and 4,000 in 1933.",
         ],
         "source": GMDB_SOURCE,
         "tabs": [
@@ -99,7 +100,7 @@ def charts() -> dict:
         "subtitle": "S&P Composite, monthly average of daily closes, January 1929 to December 1937; in index points, and as an index with September 1929 = 100 before and after consumer prices, and in the third tab the same index to December 2025 on a log scale",
         "note": [
             "Each point is the average of the daily closing prices of a month. The New York Stock Exchange was closed from 4 to 14 March 1933, so the figure for March 1933 mixes the three days before the holiday with the days from 15 March.",
-            "The rise of 80.3% between March and July 1933 is the largest over four months in this dataset, which starts in 1871 and is read here to December 2025.",
+            "The rise of 80.3% between March and July 1933 is the largest over four months in this dataset, which starts in 1871 and is read here to December 2025. The next largest that does not overlap with it is the 49.9% to September 1932.",
             "After consumer prices: the share price divided by the consumer price index of the same month.",
             "The index is a price index, so dividends are not in it.",
         ],
