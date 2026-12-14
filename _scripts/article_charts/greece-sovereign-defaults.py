@@ -71,7 +71,7 @@ def default_years() -> pd.DataFrame:
 
 
 def charts() -> dict:
-    economics = Economics(start_date="1800-01-01", end_date="2018-12-31")
+    economics = Economics(start_date="1800-01-01", end_date="2025-12-31")
     out = {}
 
     spells = default_years()
@@ -144,14 +144,15 @@ def charts() -> dict:
     out["gr-then-now"] = {
         "type": "tabs",
         "title": "Greece's debt around the restructuring of 2012",
-        "subtitle": "Government debt as a share of GDP, and government debt and GDP in billions of euros, yearly, 2000 to 2018; the yield on 10-year government bonds, monthly, January 2008 to December 2018",
+        "subtitle": "Government debt as a share of GDP, yearly, 2000 to 2018 and 2000 to 2025; government debt and GDP in billions of euros, yearly, 2000 to 2018; the yield on 10-year government bonds, monthly, January 2008 to December 2018",
         "note": [
             "The debt is the gross debt of the general government at the end of the year. In 2012 private holders gave up about €107 billion, while the government borrowed from the euro area and the IMF to pay for the exchange and to recapitalise the banks, so the debt fell by less.",
             "The yield is the monthly average for bonds of about ten years. No yield is published for July 2015, when the Athens exchange was closed.",
         ],
         "source": GMD + "; OECD, long-term interest rates",
         "tabs": [
-            tab("Debt to GDP", line("Government debt of Greece as a share of GDP", modern, {"Debt to GDP": "Debt to GDP"}, "percent", 4, area=True)),
+            tab("2000 to 2018", line("Government debt of Greece as a share of GDP", modern, {"Debt to GDP": "Debt to GDP"}, "percent", 4, area=True)),
+            tab("2000 to 2025", line("Government debt of Greece as a share of GDP, 2000 to 2025", fiscal.loc["2000":"2025"], {"Debt to GDP": "Debt to GDP"}, "percent", 4, area=True)),
             tab("Debt and GDP", line("Government debt and GDP of Greece in billions of euros", levels, {"Debt": "Government debt", "GDP": "GDP"}, "number", 1)),
             tab("Bond yield", line("Yield on 10-year Greek government bonds", yields, {"Greece": "10-year yield"}, "percent", 4)),
         ],

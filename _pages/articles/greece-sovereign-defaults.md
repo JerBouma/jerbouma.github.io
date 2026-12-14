@@ -114,9 +114,9 @@ budget = data[["Balance", "Revenue", "Spending"]].loc["1880":"1913"]
 
 The government spent 22.3% of GDP a year in that period and collected 14.0%, and foreign loans covered the gap. By 1893 the debt was 157% of GDP, and the new loans were needed to pay the interest on the old ones.
 
-In December 1893 the government of Charilaos Trikoupis declared that the country could not pay, and cut the interest on its foreign bonds to 30% of what was due. The debt ratio went up after the default, to 211% of GDP in 1894. My reading is that this is the drachma: the bonds were owed in gold francs, and a currency that falls makes them larger against an economy measured in drachmas. The data shows the jump and not its cause.
+In December 1893 the government of Charilaos Trikoupis declared that the country could not pay, and cut the interest on its foreign bonds to 30% of what was due. The debt ratio went up after the default, to 211% of GDP in 1894. My reading is that this is the drachma: the bonds were owed in gold francs, and a currency that falls makes them larger against an economy measured in drachmas. The data shows the jump, but not what caused it.
 
-This default was short because the creditors got something that the bondholders of 1826 never had. Greece lost a war against the Ottoman Empire in 1897 and needed a loan for the indemnity, which is the spending of 51.7% of GDP in 1898. Six European powers arranged a guaranteed loan of 150 million gold francs, on the condition that an International Financial Commission with a delegate from each of them supervised the revenue of the state monopolies, the tobacco and stamp duties and the customs of Piraeus, and that the bondholders were paid from it first. Greece could borrow again, and the debt fell to 61% of GDP in 1913.
+This default was short because the creditors got supervision over part of the Greek revenue, which the bondholders of 1826 never had. Greece lost a war against the Ottoman Empire in 1897 and needed a loan for the indemnity, which is the spending of 51.7% of GDP in 1898. Six European powers arranged a guaranteed loan of 150 million gold francs, on the condition that an International Financial Commission with a delegate from each of them supervised the revenue of the state monopolies, the tobacco and stamp duties and the customs of Piraeus, and that the bondholders were paid from it first. Greece could borrow again, and the debt fell to 61% of GDP in 1913.
 
 The fifth default came with the Depression. The debt was back at 100% of GDP in 1931, the year Britain left gold, and on 1 May 1932 Greece suspended its payments. A war, an occupation and a civil war followed, and the settlement with the bondholders came in 1964.
 
@@ -155,7 +155,7 @@ So the number of defaults says little about a borrower. Greece had four or six, 
 
 ## Then and Now: the 2012 Exchange Lowered the Debt Ratio for One Year
 
-Greece then paid for 46 years, from 1965 to 2011, the longest stretch in its history. The default of 2012 came inside the euro, and it was settled within two months. Debt against GDP from 2000 to 2018, with debt and GDP in euros on the second tab and the bond yield on the third:
+Greece then paid for 46 years, from 1965 to 2011, the longest stretch in its history. The default of 2012 came inside the euro, and it was settled within two months. Debt against GDP from 2000 to 2018, with the same ratio up to 2025 on the second tab, debt and GDP in euros on the third and the bond yield on the fourth:
 
 {% capture code_then_now %}
 ```python
@@ -163,7 +163,7 @@ Greece then paid for 46 years, from 1965 to 2011, the longest stretch in its his
 import pandas as pd
 from financetoolkit import Economics
 
-economics = Economics(start_date="2000-01-01", end_date="2018-12-31")
+economics = Economics(start_date="2000-01-01", end_date="2025-12-31")
 
 debt_to_gdp = economics.get_government_debt_to_gdp_ratio(countries="Greece")
 debt = economics.get_government_debt(countries="Greece")
@@ -179,6 +179,10 @@ data = pd.DataFrame(
 )
 data.index = data.index.astype(str)
 
+# 2000 to 2018 for the first and third tab, the whole period for the second
+until_2018 = data.loc["2000":"2018"]
+peak_year = data["Debt to GDP"].idxmax()
+
 change_2011_to_2013 = data.loc["2013"] / data.loc["2011"] - 1
 
 # the monthly yield on 10-year government bonds
@@ -188,20 +192,22 @@ yields = yields.loc["2008-01":"2018-12"]
 highest_yield = yields["Greece"].idxmax()
 ```
 {% endcapture %}
-{% include ft-chart.html id="gr-then-now" src="/assets/data/article-charts.json" label="Government debt of Greece as a share of GDP and in billions of euros next to GDP, 2000 to 2018, and the yield on 10-year Greek government bonds, 2008 to 2018" code=code_then_now mcp="What were the government debt to GDP ratio, the government debt and the gross domestic product of Greece in each year from 2000 to 2018, and the long-term interest rate of Greece in each month from 2008 to 2018?" %}
+{% include ft-chart.html id="gr-then-now" src="/assets/data/article-charts.json" label="Government debt of Greece as a share of GDP, 2000 to 2018 and 2000 to 2025, and in billions of euros next to GDP, 2000 to 2018, and the yield on 10-year Greek government bonds, 2008 to 2018" code=code_then_now mcp="What were the government debt to GDP ratio, the government debt and the gross domestic product of Greece in each year from 2000 to 2025, and the long-term interest rate of Greece in each month from 2008 to 2018?" %}
 
 **The debt fell from 175% of GDP in 2011 to 164% in 2012 and was 180% in 2013.**
 
 Private holders gave up about €107 billion in the exchange, but the debt itself fell by €51 billion in 2012, because the government borrowed from the euro area and the IMF to pay for the exchange and to recapitalise the Greek banks, which held many of the bonds. Between 2011 and 2013 the debt fell 9.8% and GDP fell 12.5%, so the ratio ended higher than where it started.
 
-The yield shows what the exchange did change. Bonds of ten years yielded 29.2% in February 2012, the month before the exchange, and 4.2% in August 2018, when the last of three loan programmes ended. By then most of the debt was owed to other governments, at low rates and over decades, and the debt ratio of 189% in 2018 said little about what Greece paid each year.
+What the exchange did change was the yield. Bonds of ten years yielded 29.2% in February 2012, the month before the exchange, and 4.2% in August 2018, when the last of three loan programmes ended. By then most of the debt was owed to other governments, at low rates and over decades, and the debt ratio of 189% in 2018 said little about what Greece paid each year.
 
-The two short defaults, 1893 and 2012, have the same shape. In both, the creditors wrote off less than the headline suggests, other governments lent the money to get through, and they put their own people next to the Greek treasury, as a commission in 1898 and as the 'troika' of the European Commission, the European Central Bank and the IMF from 2010. The default of 1826 shows the other route, with no supervision and no foreign lending for 53 years. This is why I would look past the number of defaults of a government and at how long the earlier ones took to settle, and at who stands behind the borrower. Where other governments are willing to lend, a default is short or does not happen at all, as in [the Tequila crisis of 1994, when loans from the United States and the IMF kept Mexico paying](/articles/tequila-crisis-1994). The price is that those governments then set the terms.
+The ratio went on to a peak of 209% of GDP in 2020 and then fell in each of the next five years, to 146% in 2025, its lowest since 2009. The debt itself rose from €351 billion to €363 billion between 2020 and 2025, so the fall came from a much larger GDP in euros, which includes higher prices.
+
+The two short defaults, those of 1893 and 2012, went much the same way. In both, the creditors wrote off less than the headline suggests, other governments lent the money to get through, and they put their own people next to the Greek treasury, as a commission in 1898 and as the 'troika' of the European Commission, the European Central Bank and the IMF from 2010. The default of 1826 went differently, with no supervision and no foreign lending for 53 years. This is why I would look past the number of defaults of a government and at how long the earlier ones took to settle, and at who stands behind the borrower. Where other governments are willing to lend, a default is short or does not happen at all, as in [the Tequila crisis of 1994, when loans from the United States and the IMF kept Mexico paying](/articles/tequila-crisis-1994), although those governments then set the terms.
 
 
 ### Data and method
 
-**Source:** the default dates and the years in default are from Carmen Reinhart and Kenneth Rogoff, "This Time Is Different: Eight Centuries of Financial Folly" (Princeton University Press, 2009) and the data published with it. The tables are also in their working paper "[This Time Is Different: A Panoramic View of Eight Centuries of Financial Crises](https://doi.org/10.3386/w13882){:target="_blank"}" (NBER, 2008). The government debt, deficit, revenue, spending and GDP of Greece, yearly from 1848 to 2018, and the sovereign debt crises of 63 countries from 1800 to 2012 are from the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} (Müller, Xu, Lehbib and Chen, 2025). The bond yield is the OECD's monthly long-term interest rate.
+**Source:** the default dates and the years in default are from Carmen Reinhart and Kenneth Rogoff, "This Time Is Different: Eight Centuries of Financial Folly" (Princeton University Press, 2009) and the data published with it. The tables are also in their working paper "[This Time Is Different: A Panoramic View of Eight Centuries of Financial Crises](https://doi.org/10.3386/w13882){:target="_blank"}" (NBER, 2008). The government debt, deficit, revenue, spending and GDP of Greece, yearly from 1848 to 2025, and the sovereign debt crises of 63 countries from 1800 to 2012 are from the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} (Müller, Xu, Lehbib and Chen, 2025). The bond yield is the OECD's monthly long-term interest rate.
 
 **How the series is built:** a default runs from the first missed payment to the settlement with the creditors. In the data of Reinhart and Rogoff, Greece is in default on its foreign debt from 1826 to 1878, from 1894 to 1897, from 1932 to 1964 and in 2012. The Global Macro Database combines historical sources into one series per country. Its crisis variable takes the dates of Laeven and Valencia from 1970 and those of Reinhart and Rogoff before that, and marks only the first year of a crisis.
 
