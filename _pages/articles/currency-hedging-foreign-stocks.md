@@ -28,7 +28,7 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-During the financial crisis, between the end of October 2007 and February 2009, a Japanese investor lost 64% on a spread of foreign shares. An Australian with nearly the same shares lost 34%. The rest was the exchange rate.
+During the financial crisis, between the end of October 2007 and February 2009, a Japanese investor lost 64% on a spread of foreign shares. An Australian with nearly the same shares lost 34%. The difference came from the exchange rate.
 
 Does it pay to hedge that away? For the average of nine countries from 1980 to 2025, a currency hedge made foreign shares calmer and changed the return by very little. That is what the theory promises. The exceptions are Australia and Canada, where the currency falls when shares do and so already gives some protection.
 
