@@ -4,7 +4,7 @@ seo_title: "General Electric's Decline in Numbers: Debt, Losses, Breakup"
 date: 2027-01-26 15:00:00 +0100
 last_modified_at: 2027-01-26
 permalink: /articles/general-electric-decline
-excerpt: "General Electric's shares ended 2024 at 42.0% below their record of August 2000, while the S&P 500 stood at 3.9 times its level. In between, debt reached $524 billion, five times the equity."
+excerpt: "General Electric was once the most valuable company in the world, with a lender inside it that earned almost half the profit and later got the whole company into trouble."
 description: "General Electric's decline in numbers: $524 billion of debt in 2008, a $22.8 billion loss in 2018, the split in three, and shares 42% below their 2000 record."
 layout: single
 classes: wide-sidebar article-document
@@ -13,11 +13,7 @@ collection: article
 tags: [Fundamental Analysis, Company History]
 share: true
 series: company
-standfirst: "For two decades General Electric reported the profits of a manufacturer that never had a bad year. A large part of them came from a lender that borrowed five dollars for every dollar of equity."
-key_points:
-  - "General Electric's net income rose 74.2% in seven years, to $22,208 million in 2007 from $12,746 million in 2000, on a return on assets of 2.7% and assets of 7.1 times the shareholders' equity."
-  - "Debt reached $523.8 billion at the end of 2008, five times the equity, and $193.7 billion of it was due within a year. In 2009 the quarterly dividend was cut to $0.10 from $0.31."
-  - "The losses of 2017 to 2019 added up to $37.2 billion, and on 31 December 2024, after the split in three, the shares stood 42.0% below their record of 28 August 2000."
+standfirst: "It made light bulbs, jet engines and power turbines. A growing part of its profit came from somewhere else."
 cover:
   image: /assets/images/articles/general-electric-decline/cover.jpg
   alt: "Black-and-white photograph of a long, pale factory building with three smoking chimneys behind it and a large car park full of 1940s cars in front."
@@ -28,13 +24,13 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-On 31 December 2024 the shares of General Electric closed 42.0% below their level of 28 August 2000, the day of their record. The S&P 500 ended that day at 3.9 times its level of August 2000.
+In the summer of 2000 the internet bubble had just begun to lose air, Apple was selling [candy-coloured computers](https://www.fa-mag.com/news/ge-s--500-billion-market-loss-is-like-erasing-facebook-41120.html){:target="_blank"} and no company in the world was worth more than General Electric. It traced its roots to Thomas Edison, it had been in the Dow Jones index without a break since 1907, and its chief executive, Jack Welch, had just been named [manager of the century](https://www.pbs.org/newshour/economy/former-ge-ceo-jack-welch-dies-at-84){:target="_blank"} by Fortune magazine.
 
-How did a company that the stock market valued at about $600 billion in August 2000, more than any other, lose that much ground in 24 years? General Electric had a lender inside it, GE Capital, and its debt rose to $523.8 billion at the end of 2008, five times the shareholders' equity. When that funding was tested in the autumn of 2008 the company had to raise capital and cut its dividend, and it spent the next 15 years getting smaller. In the net income line, profits made with borrowed money look the same as any other profits until the lenders are asked to renew. I follow General Electric through its annual statements for 1990 to 2024, its daily share price against the S&P 500 from 2000 to 2025, and the reports it filed with the Securities and Exchange Commission (SEC).
+The years that followed brought a rescue by Warren Buffett, three chief executives in little more than a year and in the end the break-up of the company. This is the story of how that happened, and it starts with the part of General Electric that did not make anything.
 
-## Profit Rose 74% in Seven Years
+## The Company That Never Had a Bad Year
 
-General Electric made jet engines, power turbines, medical scanners, locomotives and light bulbs, and it owned the television network NBC. Under Jack Welch, chief executive from 1981 until 7 September 2001, it became known for profits that rose almost every year. His successor, Jeffrey Immelt, kept that record going. Net income per year:
+Welch, a chemical engineer, had taken over in 1981. He sold and closed businesses that did not lead their market and cut tens of thousands of jobs, which gave him the nickname [Neutron Jack](https://www.kuow.org/2020-03-02/jack-welch-legendary-ceo-of-general-electric-dead-at-84){:target="_blank"}. Under him the profit went up almost every year. Jeffrey Immelt, who succeeded him in September 2001, had been in the job for only a few days when the attacks of 11 September hit both [its jet engine and its insurance business](https://www.fa-mag.com/news/ge-s--500-billion-market-loss-is-like-erasing-facebook-41120.html){:target="_blank"}. Even then the profit kept rising. Net income per year:
 
 {% capture code_income %}
 ```python
@@ -53,15 +49,15 @@ losses_2017_to_2019 = net_income.loc["2017":"2019"].sum()
 {% endcapture %}
 {% include ft-chart.html id="ge-income" src="/assets/data/article-charts.json" label="Net income of General Electric per calendar year, 1990 to 2024" code=code_income mcp="What was the net income of General Electric (GE) in each year from 1990 to 2024, and how much did it rise between 2000 and 2007?" %}
 
-**Net income rose to $22,208 million in 2007 from $12,746 million in 2000, which is 74.2% in seven years.** It rose in 14 of the 16 years from 1992 to 2007, through the recession of 2001 and the fall in air travel after it.
+**By 2007 almost half of the profit came from lending money.**
 
-A manufacturer rarely manages that, and General Electric was only partly a manufacturer. GE Capital had started as the unit that financed the sale of the company's own appliances and equipment. By 2007 it leased aircraft, lent to companies, issued credit cards, wrote mortgages in several countries and owned commercial property. In that year the financial services arm earned $10,301 million, according to the annual report, which is 46.4% of the net income of the whole group. In 2000 it had been 40.8%.
+The lender was called GE Capital. It had started as a way to help customers pay for the company's own appliances and equipment, and under Welch it grew into something much larger. By the time of the financial crisis it leased aircraft, issued credit cards, lent to companies, owned offices and wrote mortgages in several countries, and [the annual report](https://www.sec.gov/Archives/edgar/data/40545/000004054509000012/frm10k.htm){:target="_blank"} shows what that brought in.
 
-A lender can steer its profit from quarter to quarter far more easily than a factory can. It decides when to sell an asset at a gain and how much to set aside for loans that go bad. That is my reading of how the profit line stayed so smooth.
+A lender can steer its profit from quarter to quarter far more easily than a factory can. It decides when to sell a building at a gain, and how much to set aside for loans that may go bad. I think that explains a good part of the smooth profits, although yearly figures can't prove it. The American market regulator, the SEC, later looked at the accounts of 2002 and 2003 and alleged that some of the accounting broke the rules on purpose. General Electric [paid $50 million to settle](https://www.ge.com/news/press-releases/ge-announces-sec-settlement-2002-2003-accounting-issues){:target="_blank"} in 2009, without admitting or denying it.
 
-## Debt Reached Five Times Equity in 2008
+## A Lender Without Savers
 
-Lending needs funding, and General Electric funded GE Capital with borrowed money. The group could borrow cheaply because it carried the highest credit rating, AAA, which it owed to the reputation of its industrial businesses. Debt and shareholders' equity at the end of each year:
+An ordinary bank lends out the savings of its customers. GE Capital borrowed most of its money from investors, and did so cheaply because General Electric carried the highest credit rating there is, AAA, which it owed to its turbines and engines. A large part came from commercial paper, which are loans that run for a few weeks or months and are then replaced by new ones. Debt and shareholders' equity, the owners' own money in the company, at the end of each year:
 
 {% capture code_debt %}
 ```python
@@ -85,17 +81,23 @@ assets_to_equity = balance.loc["Total Assets"] / balance.loc["Total Shareholder 
 {% endcapture %}
 {% include ft-chart.html id="ge-debt" src="/assets/data/article-charts.json" label="Total debt and shareholders' equity of General Electric at the end of each year, 1990 to 2024, and debt as a multiple of equity" code=code_debt mcp="What were the total debt, the short-term debt, the total assets and the total shareholder equity of General Electric (GE) at the end of each year from 1990 to 2024?" %}
 
-**General Electric ended 2008 with $523.8 billion of debt against $104.7 billion of shareholders' equity, which is 5.0 times.** At the end of 2000 the debt had been $201.3 billion, so it grew 160% in eight years. Of the debt of 2008, $193.7 billion was due within a year. That is almost twice the equity, and it had to be borrowed again every year.
+**At the end of 2008 General Electric owed five dollars for every dollar of its own.**
 
-The debt explains the profit. In 2007 General Electric earned 19.2% on its shareholders' equity and 2.7% on its assets, and it held $7.07 of assets for every dollar of equity. Those are the ratios of a lender, and that works for as long as the borrowing can be renewed at a low rate.
+As long as the rating held this worked very well, because the company could borrow at one rate and lend at a higher one. The weak spot was time. More than a third of the debt had to be paid back within a year, while a lease on an aircraft or a mortgage runs for many years. So the company depended on investors who kept lending to it.
 
-In September 2008 it could not be taken for granted any more. After Lehman Brothers failed on 15 September, the market for commercial paper, the short-term notes that GE Capital sold to fund itself, stopped working for most borrowers. On 1 October 2008 General Electric announced that it would sell $3 billion of preferred shares to Berkshire Hathaway, at a dividend of 10% a year, and at least $12 billion of ordinary shares to the public. A week later it had sold 547.8 million shares at $22.25 each. On 12 November 2008 the Federal Deposit Insurance Corporation approved GE Capital for its Temporary Liquidity Guarantee Program, under which the government guaranteed new debt.
+## September 2008: The Phone Call to Washington
 
-The company did not default and did not report a loss. Net income was $17,335 million in 2008 and $10,725 million in 2009. However, it lost the standing that had made the borrowing cheap. On 27 February 2009 it cut the quarterly dividend to $0.10 a share from $0.31, and on 12 March 2009 Standard & Poor's lowered its rating to AA+ from AAA.
+When the investment bank Lehman Brothers failed in September 2008, many of those investors stopped lending. Henry Paulson, who was Treasury Secretary at the time, wrote in his book on the crisis that Immelt had already phoned him a week before to say that General Electric was struggling to sell its commercial paper. On the day Lehman went under he came by in person and said it was [very difficult to borrow for longer than overnight](https://www.propublica.org/article/paulson-ge-timeline){:target="_blank"}.
 
-## $52 Billion Went to Shareholders Before the Losses
+**In public the company kept saying that it had no trouble borrowing.**
 
-After 2008 General Electric went the other way. Debt fell every year, and on 10 April 2015 the company announced that it would sell most of GE Capital. By the end of 2016 the debt was $136.2 billion, 74.0% less than in 2008. What the company did with its cash in those years shows in the dividends and the share buybacks:
+Meanwhile it was raising money wherever it could. Two weeks after Lehman's failure it [sold $3 billion of preferred shares to Warren Buffett's Berkshire Hathaway](https://www.ge.com/news/press-releases/ge-announces-common-stock-offering-warren-buffett-announces-investment-ge){:target="_blank"}, on which it had to pay a dividend of 10% a year, and it sold new ordinary shares to the public as well. The Federal Reserve [stepped in to buy commercial paper](https://www.federalreserve.gov/newsevents/pressreleases/monetary20081007c.htm){:target="_blank"}. In November, after Immelt had made his case in Washington, the government agreed to guarantee new debt of GE Capital as well, under a scheme drawn up for banks.
+
+General Electric survived, and it even reported a profit for that year. In February 2009 it cut its dividend by two-thirds, [the first cut since 1938](https://www.nbcnews.com/id/wbna29431869){:target="_blank"}. Two weeks later it lost its AAA rating, which was the reason it had been able to borrow so cheaply.
+
+## Back to Making Things
+
+Immelt spent the next years making the lender smaller. In the spring of 2015 he went all the way and announced that [most of GE Capital would be sold](https://www.ge.com/news/press-releases/ge-create-simpler-more-valuable-industrial-company-selling-most-ge-capital-assets){:target="_blank"}, so that General Electric would be an industrial company again. Much of the money would go to the shareholders. The dividends and the company's purchases of its own shares:
 
 {% capture code_payout %}
 ```python
@@ -119,19 +121,23 @@ equity = balance.loc["Total Shareholder Equity", "2014":"2019"]
 {% endcapture %}
 {% include ft-chart.html id="ge-payout" src="/assets/data/article-charts.json" label="Dividends paid and shares bought back by General Electric per calendar year, 2005 to 2024" code=code_payout mcp="How much did General Electric (GE) pay in dividends and spend on buying back its own shares in each year from 2005 to 2024?" %}
 
-**In 2015, 2016 and 2017 General Electric paid $51.8 billion to its shareholders in dividends and buybacks, and over those three years it lost $8.2 billion.** The largest single item was the buyback of 2016, $21.4 billion, in the year after the sale of GE Capital's assets began.
+**In three years, from 2015 to 2017, shareholders received about $52 billion from a company that lost money over the same period.**
 
-General Electric was about to need that money. With GE Capital mostly gone, the profit had to come from the industrial businesses, and the largest of them was in trouble. On 2 November 2015 General Electric had completed the purchase of the power and grid businesses of the French company Alstom for €9.2 billion. In 2018 it wrote off $22.0 billion of goodwill in its power business.
+The plan was that the factories would take over from the lender as the source of profit. At the end of 2015 General Electric completed [its largest industrial purchase ever](https://www.ge.com/news/press-releases/ge-completes-acquisition-alstom-power-and-grid-businesses){:target="_blank"}, the power business of the French company Alstom, which supplied gas and coal plants. The money that had gone to shareholders would not be there if the plan failed.
 
-Next to that, GE Capital had reinsured long-term care policies, which pay for nursing care in old age, and the claims on them turned out far higher than expected. On 16 January 2018 General Electric took an after-tax charge of $6.2 billion for them and said it would put $15 billion into its insurance reserves over seven years.
+## Power and Insurance Went Wrong Together
 
-The losses of 2017, 2018 and 2019 added up to $37.2 billion, of which $22.8 billion in 2018 alone. Shareholders' equity fell to $28.3 billion at the end of 2019 from $128.2 billion at the end of 2014. The dividend went the same way: to $0.12 a quarter from $0.24 in November 2017 and to $0.01 in October 2018. General Electric paid $649 million in dividends in 2019, against $12,408 million in 2008.
+It did fail. There were more power plants than needed and [wind and solar were getting cheaper fast](https://ieefa.org/wp-content/uploads/2019/06/General-Electric-Misread-the-Energy-Transition_June-2019.pdf){:target="_blank"}, so orders for large turbines collapsed within two years of the Alstom deal. Immelt left in the summer of 2017. His successor John Flannery had to deal with the consequences, and in December the power division announced that [12,000 people would lose their jobs](https://www.ge.com/news/press-releases/ge-power-announces-global-headcount-reduction-12000-jobs-part-plan-take-out-1){:target="_blank"}.
 
-The chief executives changed as well. Immelt retired as chief executive on 31 July 2017 and was followed by John Flannery, who was replaced by Lawrence Culp on 30 September 2018. On 26 June 2018 General Electric was removed from the Dow Jones Industrial Average, of which it had been a member without interruption since 1907.
+The second blow came from a corner of GE Capital that had taken on no new business for more than ten years. It carried the risk of long-term care policies, sold by other insurers, which pay for a nursing home or help at home in old age. [People lived longer and more of them needed that care than expected](https://www.ge.com/sites/default/files/GE_Insurance_Update_011618_2_0.pdf){:target="_blank"}, and in January 2018 the company said it would have to [put aside about $15 billion](https://www.ge.com/news/press-releases/ge-provides-update-insurance-review-62b-after-tax-gaap-charge-4q17){:target="_blank"} to keep the promises made in those policies.
 
-## The Shares Ended 2024 at 42% Below Their Record
+**The lender was mostly sold, and its old promises were still on the books.**
 
-The share price went through all of this in three falls. Each low was close to the one before, and the last one came 20 years after the record. The shares against the S&P 500, with the record of 28 August 2000 set to 100, and in the third tab the same series up to December 2025:
+General Electric was [taken out of the Dow Jones index](https://www.cnbc.com/2018/06/19/walgreens-replacing-ge-on-the-dow.html){:target="_blank"} that summer and replaced by a chain of drugstores. In the autumn Flannery was sent away after little more than a year, and the company wrote off nearly all the goodwill of its power business, the amount it had paid for acquisitions above the value of what it bought. The dividend went down to a single cent per quarter. The SEC concluded afterwards that investors had been misled about both power and insurance, and the company [paid $200 million](https://www.cnbc.com/2020/12/09/general-electric-pays-200-million-sec-fine-for-misleading-investors.html){:target="_blank"}, again without admitting or denying the findings.
+
+## Twenty-Five Years Back to the Top
+
+For the first time the board picked a chief executive [who had not come up through the company](https://ieefa.org/wp-content/uploads/2019/06/General-Electric-Misread-the-Energy-Transition_June-2019.pdf){:target="_blank"}: Lawrence Culp, who had led the industrial group Danaher. He sold businesses to pay off debt, and then the pandemic of 2020 grounded the airlines. The jet engine division planned to cut [up to a quarter of its staff](https://www.ge.com/news/press-releases/update-covid-19-ge-aviation-business-impact){:target="_blank"}. The shares of General Electric against the S&P 500, the index of large American companies:
 
 {% capture code_shares %}
 ```python
@@ -168,21 +174,17 @@ total_return = with_dividends.loc["2024-12-31"] / with_dividends.loc["2000-08-28
 {% endcapture %}
 {% include ft-chart.html id="ge-shares" src="/assets/data/article-charts.json" label="Share price of General Electric and the S&P 500, daily closing prices with 28 August 2000 set to 100, to the end of 2009, of 2024 and of 2025" code=code_shares mcp="What were the daily closing prices of General Electric (GE) and the S&P 500 from 28 August 2000 to 31 December 2025 when 28 August 2000 is set to 100, on which day did General Electric close lowest, and when did it first close above 100 again?" %}
 
-**On 31 December 2024 General Electric's shares stood at 58.0 with the record of 28 August 2000 at 100, a fall of 42.0%, and the S&P 500 stood at 388.5.** With the dividends reinvested, a shareholder of General Electric was 6.0% ahead after those 24 years.
+**Someone who bought at the top in 2000 and reinvested every dividend was only about 6% ahead at the end of 2024.**
 
-The first fall ended on 5 March 2009 at 11.1, which is 88.9% below the record. The S&P 500 stood at 45.1 that day, so the market had halved and General Electric had lost almost nine-tenths. The shares then recovered to 54.9 by 19 July 2016, the year of the large buyback.
+The index had almost quadrupled in the meantime, even without its dividends. The shares of General Electric fell three times along the way and reached their lowest point in the spring of the pandemic.
 
-The second fall took them to 11.2 on 12 December 2018, a loss of 79.6% in less than two and a half years in which the S&P 500 rose. The shares that General Electric had bought back in 2016 had cost it more than four times that price. The third fall, in the first months of the Covid-19 pandemic, when airlines stopped flying, ended at 9.5 on 15 May 2020. That was the lowest close of the 24 years.
+In November 2021 Culp announced that the company would [split into three](https://www.ge.com/news/press-releases/ge-plans-to-form-three-public-companies-focused-on-growth-sectors-of-aviation){:target="_blank"}. The medical scanners went their own way in early 2023 and the power and wind business in the spring of 2024. What remained makes jet engines and is called GE Aerospace.
 
-By then Culp was selling businesses to pay off debt, and debt fell to $38.0 billion at the end of 2021 from $94.5 billion two years before. On 9 November 2021 General Electric announced that it would split into three listed companies. GE HealthCare was handed to shareholders on 3 January 2023 and GE Vernova, the power and wind business, on 2 April 2024. What remained made jet engines and took the name GE Aerospace.
+By then airlines were flying again and [ordered engines and maintenance](https://www.geaerospace.com/news/press-releases/ge-aerospace-announces-fourth-quarter-2025-results){:target="_blank"} in large numbers, and in September 2025 the share price passed the old record, with the two spin-offs taken into account. In December 2025 it was about 7% above it.
 
-From the low of May 2020 to the end of 2024 the shares rose to 6.1 times their level, and they were not back at the record. The company that closed 2024 had $20.4 billion of debt and $125.8 billion of assets, against $822.4 billion of assets in 2008.
+## Then and Now: Siemens Met the Same Slump With Less Debt
 
-The record of August 2000 lasted 25 years. General Electric, by then the jet engine business alone, rose 84.7% in 2025 and first closed above it on 16 September of that year. On 31 December 2025 the shares stood at 107.1, which is 7.1% above the record, and the S&P 500 stood at 452.1.
-
-## Then and Now: Siemens Split in Three at 0.7 Times Equity
-
-Siemens, the German maker of trains, turbines, factory automation and medical scanners, was the closest European counterpart of General Electric, and it split itself in three in the same years. It listed its medical business, Siemens Healthineers, on 16 March 2018 and handed 55% of Siemens Energy, its power business, to its shareholders on 28 September 2020. Debt as a multiple of equity at both companies, and the debt and net income of Siemens:
+Siemens, the German maker of trains, turbines and medical scanners, was the closest thing General Electric had to a twin in Europe. The collapse in orders for large turbines hit it just as suddenly, and it announced [6,900 job cuts](https://www.cnbc.com/2017/11/16/siemens-to-cut-6900-jobs-worldwide-half-of-them-in-germany.html){:target="_blank"} three weeks before the American company announced its own. It also broke itself up: the medical business was [listed in 2018](https://www.siemens-healthineers.com/press/releases/pr-2018030202coen.html){:target="_blank"} and the power business [followed in 2020](https://assets.new.siemens.com/siemens/assets/api/uuid:3f251b8e-9078-4f9c-b952-d48a8352ca78/HQCOPR202009276009EN.pdf){:target="_blank"}. The debt of both companies compared with their equity:
 
 {% capture code_then_now %}
 ```python
@@ -204,15 +206,15 @@ debt_to_equity = balance.xs("Total Debt", level=1).loc[:, "2005":"2024"] / balan
 {% endcapture %}
 {% include ft-chart.html id="ge-then-now" src="/assets/data/article-charts.json" label="Debt as a multiple of shareholders' equity at Siemens and General Electric, and the debt, equity and net income of Siemens per fiscal year to 30 September, 2005 to 2024" code=code_then_now mcp="What were the total debt, the total shareholder equity and the net income of Siemens (SIE.DE) in euros in each fiscal year from 2005 to 2024, and how does its debt to equity compare with that of General Electric (GE)?" %}
 
-**Siemens had debt of 0.71 times its shareholders' equity on 30 September 2018, the year it listed Healthineers, against 3.34 times at General Electric at the end of that year.** Its highest multiple between 2005 and 2024 was 1.22, in 2020, the year of the Siemens Energy spin-off, in which the equity fell by €11.7 billion.
+**In 2018 the debt of General Electric was more than three times its equity, and at Siemens it was smaller than the equity.**
 
-Siemens made a profit in each of the 20 fiscal years from 2005 to 2024, including €4.0 billion in the year of the spin-off and €1.7 billion in the year to 30 September 2008. It could choose when to split and in which order. General Electric came to the same structure after it had sold what it could to pay its lenders, and Siemens Energy and GE Vernova, the two power businesses, both ended up as separate listed companies.
+Siemens reported a profit in every year of the chart. It could decide for itself when to split and in which order, while General Electric first had to sell what it could to pay off its debts. The two differ in more than their debt, so I would not put everything down to that. However, it did decide how much room each had when things went wrong, much as [the cash on hand decided what Apple had to give up in 1997](/articles/apple-turnaround-1997).
 
-The two companies made much the same products, and the difference was on the liabilities side of the balance sheet. It decided how much room each had, much as [the cash on hand decided what Apple had to give up in 1997](/articles/apple-turnaround-1997). For an industrial company with a finance arm I would therefore read four lines next to the net income: debt as a multiple of equity, the debt due within a year against the equity, the return on assets next to the return on equity, and what is paid out against what is earned. At General Electric in 2007 the first was 4.45, the second was 1.69, and a return on equity of 19.2% stood on a return on assets of 2.7%. Those lines show how much of the profit depends on lenders renewing the debt, which at General Electric was almost half, but they cannot say when the lenders will stop.
+Profits made with borrowed money look the same in the net income line as any other profits. For an industrial company with a finance arm I would therefore look at the balance sheet first: how much debt there is for each dollar of equity, how much of it has to be renewed within a year, and whether more is paid out to shareholders than is earned. At General Electric the first two already looked worrying in 2007, the year of its record profit. They can't tell when lenders will stop lending, but they do show how much depends on them.
 
 ### Data and method
 
-**Source:** the annual income statements, balance sheets and cash flow statements of General Electric for 1990 to 2024 and of Siemens for the fiscal years 2005 to 2024, and the daily closing prices of the S&P 500 from 2000 to 2025, all from FinancialModelingPrep. The daily closing prices of General Electric from 2000 to 2025 are from Yahoo Finance. The dated events, the profit of GE Capital, the terms of the share sales of October 2008, the charges of 2018 and the dividends per share come from General Electric's reports and press releases filed with the SEC, listed under Further reading. The value of about $600 billion in August 2000 is from a [Bloomberg report](https://www.fa-mag.com/news/ge-s--500-billion-market-loss-is-like-erasing-facebook-41120.html){:target="_blank"}. The dates of the Siemens transactions come from the press releases of [Siemens Healthineers](https://www.siemens-healthineers.com/press/releases/pr-2018030202coen.html){:target="_blank"} and [Siemens](https://assets.new.siemens.com/siemens/assets/api/uuid:3f251b8e-9078-4f9c-b952-d48a8352ca78/HQCOPR202009276009EN.pdf){:target="_blank"}.
+**Source:** the annual income statements, balance sheets and cash flow statements of General Electric for 1990 to 2024 and of Siemens for the fiscal years 2005 to 2024, and the daily closing prices of the S&P 500 from 2000 to 2025, all from FinancialModelingPrep. The daily closing prices of General Electric from 2000 to 2025 are from Yahoo Finance. The dated events, the profit of GE Capital, the terms of the share sales of October 2008, the charges of 2018 and the dividends per share come from General Electric's reports and press releases filed with the SEC, listed under Further reading, and the other events from the sources linked in the text. The value of about $600 billion in August 2000 is from a [Bloomberg report](https://www.fa-mag.com/news/ge-s--500-billion-market-loss-is-like-erasing-facebook-41120.html){:target="_blank"}. The dates of the Siemens transactions come from the press releases of [Siemens Healthineers](https://www.siemens-healthineers.com/press/releases/pr-2018030202coen.html){:target="_blank"} and [Siemens](https://assets.new.siemens.com/siemens/assets/api/uuid:3f251b8e-9078-4f9c-b952-d48a8352ca78/HQCOPR202009276009EN.pdf){:target="_blank"}.
 
 **How the series is built:** General Electric's fiscal year is the calendar year, and Siemens' ends on 30 September. Net income is the amount attributed to ordinary shareholders, and some years carry the restated figure of a later annual report. The balance sheet is that of the whole group, with GE Capital consolidated. The share price is adjusted for the 1-for-8 reverse split of 30 July 2021 and for the two spin-offs, and not for dividends, except in the one figure where I say so. The dividends per share in the text are the amounts as declared at the time.
 
