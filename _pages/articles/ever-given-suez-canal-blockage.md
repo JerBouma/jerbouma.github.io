@@ -30,7 +30,7 @@ cover:
 
 On 25 March 2021 two ships passed the Suez Canal. In the eleven weeks before, the average had been 55 a day.
 
-What did six days without the canal cost world trade? Measured in cargo, less than the pictures suggested. About 14.1 million tonnes was held up while the container ship Ever Given lay across the channel, and eleven days after it was freed all of that had passed. A blockage of a few days delays trade, and the delay is made up quickly once the route opens again and the waiting ships can go through. I follow the episode with the daily ship counts of IMF PortWatch for the canal and for the route around the Cape of Good Hope, from 2019 to 2024, and with the New York Fed's Global Supply Chain Pressure Index.
+What did six days without the canal cost world trade? Measured in cargo, less than the pictures suggested. About 14.1 million tonnes was held up while the container ship Ever Given lay across the channel, and eleven days after it was freed all of that had passed. A blockage of a few days delays trade, and the delay is made up quickly once the route opens again and the waiting ships can go through. I follow the episode with the daily ship counts of IMF PortWatch for the canal and for the route around the Cape of Good Hope, from 2019 to 2025, and with the New York Fed's Global Supply Chain Pressure Index.
 
 ## Transits Fell From 55 Ships a Day to 2
 
@@ -58,13 +58,13 @@ catching_up = transits.loc["2021-03-30":"2021-04-11", "Total"].mean()
 {% endcapture %}
 {% include ft-chart.html id="eg-transits" src="/assets/data/article-charts.json" label="Ships through the Suez Canal per day, March and April 2021" code=code_transits mcp="Using the IMF PortWatch chokepoint transits, how many ships passed the Suez Canal on each day from 1 March to 30 April 2021, in total and for container ships, tankers and dry bulk carriers, and what was the daily average from 1 January to 22 March 2021?" %}
 
-**From an average of 55 ships a day the count fell to 14 on 24 March and to 2 on 25 March, the lowest day in the six years of data.**
+**From an average of 55 ships a day the count fell to 14 on 24 March and to 2 on 25 March, the lowest day in the data from 2019 to 2025.**
 
 In the five days from 24 to 28 March 44 ships passed, where an ordinary five days would have brought about 275.
 
 The ships that could not pass waited at both ends. The Suez Canal Authority put the queue at [422 ships](https://www.freightwaves.com/news/suez-canal-still-not-back-to-normal-but-its-getting-closer){:target="_blank"} when the Ever Given came free, and the shipping agent Leth Agencies counted 367 at anchor that day. The other option was the route around Africa, which adds ten days or more to the voyage, and the counts further down show that few ships took it.
 
-Then the canal ran above its usual pace. From 30 March to 11 April it handled 73 ships a day on average, with 88 on both 3 April and 9 April. The data has one busier day, 30 January 2020, with 89.
+Then the canal ran above its usual pace. From 30 March to 11 April it handled 73 ships a day on average, with 88 on both 3 April and 9 April. Until then the data had only one busier day, 30 January 2020, with 89.
 
 The second tab shows the order in which the queue went through: 36 container ships on 30 March, against 17 on an ordinary day, and the tankers and bulk carriers in the days after.
 
@@ -109,7 +109,7 @@ In ships the picture is nearly the same. The shortfall was 270 ships on 29 March
 
 The shortfall in ships was down to 30 on 11 April, so the tonnes caught up before the ships did, which means that the ships that went through in those days were larger or fuller than usual.
 
-Lloyd's List, the shipping journal, valued the traffic through the canal at $5.1 billion a day westbound and $4.5 billion eastbound, and from that came the figure of [$9.6 billion a day](https://www.aljazeera.com/economy/2021/3/25/suez-blockage-seen-halting-9-6-billion-a-day-of-ship-traffic){:target="_blank"} that was widely quoted. The journal called its own numbers rough calculations. Whatever the exact value was, it was the value of goods that arrived late. The first of the waiting cargo went through on the day after the canal reopened and the last of it eleven days after.
+Lloyd's List, the shipping journal, valued the traffic through the canal at $5.1 billion a day westbound and $4.5 billion eastbound, and from that came the figure of [$9.6 billion a day](https://www.aljazeera.com/economy/2021/3/25/suez-blockage-seen-halting-9-6-billion-a-day-of-ship-traffic){:target="_blank"} that was widely quoted. The journal called its own numbers rough calculations. Whatever the exact value was, those goods arrived late. The first of the waiting cargo went through on the day after the canal reopened and the last of it eleven days after.
 
 ## In the Monthly Figures the Blockage Nearly Disappears
 
@@ -143,7 +143,7 @@ The Cape route shows how few ships went round. It carried 46.7 ships a day in Fe
 
 ## Supply Chains Were Already More Strained Than in Any Month Before 2020
 
-The cargo got through. What the transit counts can't show is what happened when it arrived, a week late and all at once, in ports that were busy to begin with. The Global Supply Chain Pressure Index of the Federal Reserve Bank of New York measures that wider strain. It combines the cost of shipping by sea and air with the delivery times, backlogs and stocks that manufacturers report, and it is expressed in standard deviations from its average. The index around the blockage, and since 1998 in the second tab:
+The transit counts show that the cargo got through, but they can't show what happened when it arrived, a week late and all at once, in ports that were busy to begin with. The Global Supply Chain Pressure Index of the Federal Reserve Bank of New York measures that wider strain. It combines the cost of shipping by sea and air with the delivery times, backlogs and stocks that manufacturers report, and it is expressed in standard deviations from its average. The index around the blockage, and since 1998 in the second tab:
 
 {% capture code_pressure %}
 ```python
@@ -167,26 +167,28 @@ peak = pressure.idxmax(), pressure.max()
 
 The index kept rising after the blockage, to 2.25 in March, 2.73 in April and 3.00 in May 2021, and it peaked at 4.43 in December 2021. Some share of that may be the Ever Given's, because a week of delayed ships reached European ports in the same few days.
 
-But the index had been rising since October 2020, when it was 0.08, and it kept rising for seven months after the queue at the canal was gone. The rise from March to May 2021 looks like the months before and after it. That is my reading; a monthly index of 27 series can't separate one week at one canal from everything else that went on in 2021.
+But the index had been rising since October 2020, when it was 0.08, and it kept rising for seven months after the queue at the canal was gone. The rise from March to May 2021 looks like the months before and after it. That is my reading, as a monthly index of 27 series can't separate one week at one canal from everything else that went on in 2021.
 
 ## Then and Now: In 2024 the Canal Lost Half Its Ships for a Year
 
-A blockage that lasts shows up very differently. In November 2023 attacks on ships in the Red Sea began, and shipping lines started to send their ships around Africa. An IMF analysis of the first two months of 2024 found that the detour [added ten days or more](https://www.imf.org/en/Blogs/Articles/2024/03/07/Red-Sea-Attacks-Disrupt-Global-Trade){:target="_blank"} to the average delivery. Ships per day through the canal and around the Cape in 2023 and 2024, with the pressure index in the second tab:
+A blockage that lasts shows up very differently. In November 2023 attacks on ships in the Red Sea began, and shipping lines started to send their ships around Africa. An IMF analysis of the first two months of 2024 found that the detour [added ten days or more](https://www.imf.org/en/Blogs/Articles/2024/03/07/Red-Sea-Attacks-Disrupt-Global-Trade){:target="_blank"} to the average delivery. Ships per day through the canal and around the Cape in 2023 and 2024, in the second tab from 2019 to December 2025, and in the third the pressure index:
 
 {% capture code_then_now %}
 ```python
 # pip install financetoolkit
 from financetoolkit import Economics
 
-economics = Economics(start_date="2019-01-01", end_date="2024-12-31")
+economics = Economics(start_date="2019-01-01", end_date="2025-12-31")
 
 routes = economics.get_chokepoint_transits(chokepoints=["Suez Canal", "Cape of Good Hope"])
 routes = routes.xs("Total", axis=1, level=1)
 routes.index = routes.index.astype(str)
 
 # the average number of ships per day, by month and by year
-per_day = routes.groupby(routes.index.str[:7]).mean().loc["2023-01":"2024-12"]
-per_year = routes.groupby(routes.index.str[:4]).mean().loc["2023":"2024"]
+monthly = routes.groupby(routes.index.str[:7]).mean()
+per_day = monthly.loc["2023-01":"2024-12"]  # the first tab
+since_2019 = monthly.loc["2019-01":"2025-12"]  # the second tab
+per_year = routes.groupby(routes.index.str[:4]).mean().loc["2023":"2025"]
 
 # how many fewer ships passed the canal in 2024 than in 2023
 fewer = routes["Suez Canal"].groupby(routes.index.str[:4]).sum().loc["2023":"2024"].diff().iloc[-1]
@@ -196,28 +198,30 @@ pressure.index = pressure.index.astype(str)
 pressure = pressure.loc["2023-01":"2024-12"]
 ```
 {% endcapture %}
-{% include ft-chart.html id="eg-then-now" src="/assets/data/article-charts.json" label="Ships per day through the Suez Canal and around the Cape of Good Hope, and the Global Supply Chain Pressure Index, 2023 and 2024" code=code_then_now mcp="Using the IMF PortWatch chokepoint transits, what was the average number of ships per day through the Suez Canal and around the Cape of Good Hope in each month of 2023 and 2024 and on average in each of the two years, and what was the New York Fed Global Supply Chain Pressure Index in each month of 2024?" %}
+{% include ft-chart.html id="eg-then-now" src="/assets/data/article-charts.json" label="Ships per day through the Suez Canal and around the Cape of Good Hope, 2023 to 2024 and 2019 to 2025, and the Global Supply Chain Pressure Index, 2023 and 2024" code=code_then_now mcp="Using the IMF PortWatch chokepoint transits, what was the average number of ships per day through the Suez Canal and around the Cape of Good Hope in each month from January 2019 to December 2025 and on average in 2023, 2024 and 2025, and what was the New York Fed Global Supply Chain Pressure Index in each month of 2024?" %}
 
 **The canal averaged 39.6 ships a day in 2024, against 73.7 in 2023, a fall of 46%.**
 
-The Cape route went from 49.1 ships a day to 87.0. There was no catching up, because nothing was waiting: the ships had taken the long way, and the canal ended December 2024 at 35.7 ships a day.
+The Cape route went from 49.1 ships a day to 87.0. There was no catching up, because nothing was waiting. The ships had taken the long way, and the canal ended December 2024 at 35.7 ships a day.
 
-The Ever Given closed the canal completely for six days. The Red Sea attacks took away nearly half its traffic for the whole of 2024: about 12,400 fewer ships than in 2023, against a shortfall of 270 at the end of the six days in 2021.
+Most of them did not come back in 2025. The canal averaged 38.6 ships a day over the year, slightly fewer than in 2024, and in December 2025 it was 40.1, a little over half the 73.7 of 2023. That month 84.7 ships a day went round the Cape.
 
-Yet the pressure index stayed between -0.97 and 0.20 in every month of 2024, around its long-run average, where in 2021 it had been above 2 from March onwards. My reading is that the state of the system counted for more than the size of the disruption. In 2021 demand for goods was high and ports and ships were full, so a week's delay had nowhere to go. In 2024 there were enough ships to sail the longer route. The data shows the two outcomes and can't prove that explanation.
+The Ever Given closed the canal completely for six days. The Red Sea attacks took away nearly half its traffic for the whole of 2024, about 12,400 fewer ships than in 2023, against a shortfall of 270 at the end of the six days in 2021.
 
-For a disruption at a chokepoint I would watch three of the series used here. The daily transits say within days whether ships are waiting or leaving, and the count on the alternative route says which. The running shortfall in tonnes says how much is owed and when it has been made up. And the pressure index, taken before the event, says how much slack there is to absorb it.
+Yet the pressure index stayed between -0.97 and 0.20 in every month of 2024, around its long-run average, where in 2021 it had been above 2 from March onwards. My reading is that the state of the system counted for more than the size of the disruption. In 2021 demand for goods was high and ports and ships were full, so there was no room to absorb a week's delay. In 2024 there were enough ships to sail the longer route. The data shows both outcomes, but it can't prove that explanation.
+
+For a disruption at a chokepoint I would watch three of the series used here. The daily transits show within days whether ships are waiting or leaving, and the count on the alternative route shows which of the two it is. From the running shortfall in tonnes you can see how much is owed and when it has been made up. Next to that, the pressure index from before the event gives an idea of how much slack there is to absorb it.
 
 
 ### Data and method
 
-**Source:** IMF PortWatch, "[Daily Chokepoint Transit Calls and Trade Volume Estimates](https://portwatch.imf.org/pages/chokepoints){:target="_blank"}", for the Suez Canal and the Cape of Good Hope, 1 January 2019 to 31 December 2024; and the Federal Reserve Bank of New York's [Global Supply Chain Pressure Index](https://www.newyorkfed.org/research/policy/gscpi){:target="_blank"}, January 1998 to December 2024.
+**Source:** IMF PortWatch, "[Daily Chokepoint Transit Calls and Trade Volume Estimates](https://portwatch.imf.org/pages/chokepoints){:target="_blank"}", for the Suez Canal and the Cape of Good Hope, 1 January 2019 to 31 December 2025; and the Federal Reserve Bank of New York's [Global Supply Chain Pressure Index](https://www.newyorkfed.org/research/policy/gscpi){:target="_blank"}, January 1998 to December 2024.
 
 **How the series is built:** PortWatch reads the transits from the position signals that ships broadcast, collected by satellite. A ship is counted once when it crosses the boundary drawn around a chokepoint, on that day in UTC. Its cargo is estimated as its carrying capacity times a load factor derived from its draft. The pressure index is the common component of 27 series on transport costs and manufacturers' delivery times, backlogs and stocks, after the part explained by demand is removed.
 
 **What I did to it:** I took the average of 1 January to 22 March 2021 as the ordinary day (55.0 ships and 2.48 million tonnes), subtracted it from each day from 23 March 2021 and added up the differences for the running shortfall. For the monthly charts I divided each month's transits by its number of days. The pressure index is used as published.
 
-**Limits:** the ordinary day is an average of eleven weeks in which daily counts ran from 40 to 69 ships, so a shortfall of a few dozen ships is within the noise; after 11 April 2021 the count drifted a little below that average again. The tonnes are estimates and say nothing about the value of the cargo or about what the delay cost its owners in charter, fuel and late deliveries. The New York Fed estimates the whole index again with each release, so its monthly values can shift by a few hundredths. The reasons I give for the difference between 2021 and 2024 are a reading and are not tested here.
+**Limits:** the ordinary day is an average of eleven weeks in which daily counts ran from 40 to 69 ships, so a shortfall of a few dozen ships is within the noise. After 11 April 2021 the count also drifted a little below that average again. The tonnes are estimates and say nothing about the value of the cargo or about what the delay cost its owners in charter, fuel and late deliveries. The New York Fed estimates the whole index again with each release, so its monthly values can shift by a few hundredths. The reasons I give for the difference between 2021 and 2024 are a reading and are not tested here.
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which reads both datasets directly ([Economics docs](/projects/financetoolkit/docs/economics)). The Python button on each chart shows the code and the MCP button a question that returns the same data.
 
