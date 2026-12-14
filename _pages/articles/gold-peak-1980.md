@@ -24,9 +24,9 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In January 1980 long lines formed outside jewellers and metal refiners in [cities around the world](https://www.csmonitor.com/1980/0124/012408.html){:target="_blank"}. People had brought jewellery, coins and family heirlooms, because gold had never been worth so much. Others were buying just as eagerly. Prices in American shops were rising by more than a tenth a year, there had been a revolution in Iran, and Soviet troops had just marched into Afghanistan.
+In January 1980 long lines formed outside jewellers and metal refiners in [cities around the world](https://www.csmonitor.com/1980/0124/012408.html){:target="_blank"}. People had brought jewellery, coins and family heirlooms, because gold had never been worth so much. Others were buying just as eagerly. Prices in American shops had risen by more than a tenth in a year, and a dollar bought less every month.
 
-A few years earlier most Americans weren't even allowed to own a gold bar. So how did the metal become such an obsession, and why did it end that very month? The story starts with a promise the United States could no longer keep.
+A few years earlier most Americans weren't even allowed to own a gold bar. So how did the metal become such an obsession, and why did the rise end that very month?
 
 ## The Dollar Let Go of Gold
 
@@ -121,15 +121,15 @@ months_above_600 = gold[gold > 600].loc[:"2005-12"].index.tolist()
 
 **Within twelve months gold had almost tripled, and most of that came in the last two months.**
 
-Interest rates can't explain such a jump, since the gap between the Fed's rate and inflation hardly moved during 1979. An economist at the Federal Reserve Bank of Cleveland [wrote that January](https://fraser.stlouisfed.org/files/docs/historical/frbclev/econcomm/econcomm_19800128.pdf){:target="_blank"} who was probably buying. There were people who no longer believed that inflation could be brought under control, which the article called "truly sobering". Next to that, there were buyers in the Middle East and Asia who feared war or revolution and wanted something they could hide and carry. And there were speculators, who bought because the price was going up and planned to sell to somebody else.
+Interest rates can't explain such a jump, since the gap between the Fed's rate and inflation hardly moved during 1979. The Federal Reserve Bank of Cleveland [published an article that January](https://fraser.stlouisfed.org/files/docs/historical/frbclev/econcomm/econcomm_19800128.pdf){:target="_blank"} on who was probably buying. There were people who no longer believed that inflation could be brought under control, which the article called "truly sobering". Next to that, there were buyers in the Middle East and Asia who feared war or revolution and wanted something they could hide and carry. And there were speculators, who bought because the price was going up and planned to sell to somebody else.
 
 Silver had a story of its own. The Hunts, a Texan oil family, had built up an enormous position in it, which a [staff report of the Securities and Exchange Commission](https://www.sechistorical.org/collection/papers/1980/1982_1001_SECSilverCrisis_01.pdf){:target="_blank"} later described, and its price went up even faster than that of gold and came down harder.
 
-On 21 January the London price [reached $850 an ounce](https://www.csmonitor.com/1980/0122/012214.html){:target="_blank"}. The article from Cleveland, published a week later, ended with the remark that what goes up sometimes comes back down. By then it already had begun to.
+On 21 January the London price [reached $850 an ounce](https://www.csmonitor.com/1980/0122/012214.html){:target="_blank"}. The article from Cleveland, published a week later, ended with the remark that what goes up sometimes comes back down.
 
 ## One Man Set Out to Break Inflation
 
-The person who took away the reason to own gold had been in office since the previous summer. Paul Volcker, the new chairman of the Federal Reserve, had [called reporters together](https://www.federalreservehistory.org/essays/anti-inflation-measures){:target="_blank"} on a Saturday evening in October 1979 to say that the Fed would now limit the amount of money itself, and let interest rates go wherever that took them. The gold buyers of that winter do not seem to have been convinced. But by the middle of 1981 the Fed's rate was around 19%, about twice the rate of inflation, and money in the bank clearly gained value again.
+The person who took away the reason to own gold had been in office since the previous summer. Paul Volcker, the new chairman of the Federal Reserve, had [called reporters together](https://www.federalreservehistory.org/essays/anti-inflation-measures){:target="_blank"} on a Saturday evening in October 1979 to say that the Fed would now limit the amount of money itself, and let interest rates go wherever that took them. The gold buyers of that winter do not seem to have been convinced. But by the middle of 1981 the Fed's rate was far above inflation, and money in the bank clearly gained value again.
 
 The country paid dearly for it. Unemployment rose to almost 11% in the recession that followed, farmers protested in front of the Fed's headquarters and car dealers [sent coffins](https://www.federalreservehistory.org/essays/anti-inflation-measures){:target="_blank"} with the keys of the cars they could not sell. Inflation did come down, though, and the fear that had carried gold went with it. The price in dollars of the day and after inflation, with the distance to the peak in the second tab and the years up to 2025 in the third:
 
@@ -178,15 +178,21 @@ gain_per_year = (1 + gain) ** (12 / 551) - 1
 
 **After inflation, an ounce bought at the peak lost more than four fifths of its value in two decades.**
 
-These were also years in which shops raised their prices again and again, only more slowly. Gold is often called a protection against inflation, and for anyone who bought in that frightened January it was nothing of the kind. It had protected them against a loss of trust in money, and that trust was coming back.
+These were also years in which shops raised their prices again and again, only more slowly. Gold is often called a protection against inflation, but anyone who bought in January 1980 lost out to it for twenty years. What buyers had paid for that winter was protection against a loss of trust in money, and that trust was coming back.
 
-In the end even governments had had enough. In May 1999 the British Treasury announced that it would [sell a large part of its gold](https://www.nao.org.uk/reports/the-sale-of-part-of-the-uk-gold-reserves/){:target="_blank"} and hold more foreign currency instead, to [make its reserves less risky](https://api.parliament.uk/historic-hansard/written_answers/2003/jan/14/gold){:target="_blank"}. The first auction was held in July, which turned out to be the month with the lowest dollar price since the 1970s. That autumn a group of European central banks [promised to limit their sales](https://www.ecb.europa.eu/press/pr/date/1999/html/pr990926.en.html){:target="_blank"}, and the long decline was nearly over.
+## Even Governments Sold Their Gold
+
+In May 1999 the British Treasury announced that it would [sell a large part of its gold](https://www.nao.org.uk/reports/the-sale-of-part-of-the-uk-gold-reserves/){:target="_blank"} and hold more foreign currency instead, to [make its reserves less risky](https://api.parliament.uk/historic-hansard/written_answers/2003/jan/14/gold){:target="_blank"}. Gold had been losing value for most of twenty years by then.
+
+**The first auction was held in July, which turned out to be the month with the lowest dollar price since the 1970s.**
+
+That autumn a group of European central banks [promised to limit their sales](https://www.ecb.europa.eu/press/pr/date/1999/html/pr990926.en.html){:target="_blank"}, and the long decline was nearly over.
 
 Early in 2025 the buyer of January 1980 was finally whole again after inflation, 45 years later. The World Gold Council, the trade body of the gold mines, [describes that year](https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-full-year-2025){:target="_blank"} as one of investors looking for safety and central banks that were buyers this time. In December 2025 an ounce averaged about $4,300, roughly half as much again as at the old peak in real terms. For almost half a century of waiting that comes down to less than 1% a year.
 
 ## Then and Now: A Crisis of Banks Instead of Prices
 
-Long before that, gold had already had a second great run. It built up slowly after the turn of the century and gathered speed with the financial crisis of 2008, when banks failed and the Fed cut its rate to almost zero. In the summer of 2011 Greece and other euro countries struggled with their debts and the United States [lost its top credit rating](https://www.wbur.org/news/2011/08/08/gold-record){:target="_blank"} at Standard & Poor's, and investors [fled to gold](https://www.foxbusiness.com/markets/gold-surges-1-percent-to-record-on-growth-woes){:target="_blank"} once more. The real price in the years around both peaks:
+Long before that, gold had already had a second great run, which began after the turn of the century. During the financial crisis of 2008 the Fed [cut its rate to almost zero](https://www.federalreserve.gov/newsevents/pressreleases/monetary20081216b.htm){:target="_blank"}. In the summer of 2011 [several euro countries](https://www.irishtimes.com/business/markets/investors-pour-money-into-gold-and-swiss-franc-1.593930){:target="_blank"} struggled with their debts and the United States [lost its top credit rating](https://www.wbur.org/news/2011/08/08/gold-record){:target="_blank"} at Standard & Poor's, and investors [fled to gold](https://www.foxbusiness.com/markets/gold-surges-1-percent-to-record-on-growth-woes){:target="_blank"} once more. The real price in the years around both peaks:
 
 {% capture code_then_now %}
 ```python
@@ -217,7 +223,7 @@ gap = real.loc["2011-09"] / real.loc["1980-01"] - 1
 
 **Newspapers wrote about record prices in 2011, but after inflation gold had been more expensive in 1980.**
 
-There were similarities. Cash again paid less than inflation, and again people worried about what their money would be worth. This time the great inflation never came. Prices in the United States were hardly rising by 2015, and gold had lost about 40% of its real value by the end of that year, without a Volcker to push it down. The Fed only [raised its rate](https://www.federalreserve.gov/newsevents/pressreleases/monetary20151216a.htm){:target="_blank"} for the first time that December.
+There were similarities. Cash again paid less than inflation, and people worried about what their money would be worth. But this time the great inflation never came. Prices in the United States were hardly rising by 2015, and gold had lost about 40% of its real value by the end of that year, without a Volcker to push it down. The Fed only [raised its rate](https://www.federalreserve.gov/newsevents/pressreleases/monetary20151216a.htm){:target="_blank"} again that December.
 
 What the two have in common, in my reading, is that gold did well when people doubted whether somebody was looking after their money, and lost its shine once that doubt faded. The prices alone can't prove it. When gold is in the news again, I would look at what cash pays after inflation, and then at how fast the price has been rising. By the time people queue around the block, a lot of the fear is already in the price.
 
