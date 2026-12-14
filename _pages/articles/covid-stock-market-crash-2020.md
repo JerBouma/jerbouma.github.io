@@ -14,7 +14,7 @@ share: true
 series: history
 standfirst: "A pandemic closed large parts of the economy within weeks, and share prices fell faster than in 1929. Five months later they were at a record, with one worker in twelve out of a job."
 key_points:
-  - "The S&P 500 fell 33.9% between 19 February and 23 March 2020. It was 30% below its record after 22 trading days, against 31 in 1929 and 38 in 1987."
+  - "The S&P 500 fell 33.9% between 19 February and 23 March 2020. It was 30% below its record after 22 trading days, against 31 in the Wall Street crash of 1929 and 38 in the Black Monday crash of 1987."
   - "On 18 August 2020 the index closed at a new record, 126 trading days after the old one. The next shortest round trip after a fall of 20% or more took 310 trading days."
   - "The recovery came from a higher valuation. Between December 2019 and December 2020 earnings per share fell 32.5% and the price rose 16.3%. In 2022, with interest rates rising, a fall of 25.4% took 513 trading days to make good."
 cover:
@@ -118,9 +118,9 @@ largest_16_days = (close / close.shift(16) - 1).nsmallest(5)
 {% endcapture %}
 {% include ft-chart.html id="cv-speed" src="/assets/data/article-charts.json" label="The S&P 500 over the 60 trading days after its record closes of 1929, 1987 and 2020" code=code_speed mcp="How far had the S&P 500 (^GSPC) fallen from its record close 22 trading days later, for the record closes of 16 September 1929, 25 August 1987 and 19 February 2020, and on which date did each fall first reach 30 percent?" %}
 
-**In 2020 the index was 30% below its record after 22 trading days, against 31 in 1929 and 38 in 1987.**
+**In 2020 the index was 30% below its record after 22 trading days, against 31 in the Wall Street crash of 1929 and 38 in the Black Monday crash of 1987.**
 
-The other four falls of that size, which ended in 1970, 1974, 2002 and 2009, needed between 250 and 373 trading days to get there. The order is the same at 20%, which took 16 trading days in 2020 and 30 in 1929. In 1987 the index crossed both thresholds on one day, 19 October.
+The other four falls of that size, which ended in the recession of 1970, the oil crisis in 1974, the aftermath of the internet bubble in 2002 and the financial crisis in 2009, needed between 250 and 373 trading days to get there. The order is the same at 20%, which took 16 trading days in 2020 and 30 in 1929. In 1987 the index crossed both thresholds on one day, 19 October.
 
 So 2020 holds the record for speed from a peak, but 1929 holds another one. That autumn the index drifted lower for a month after its record and then lost 38.8% in the 16 trading days to 13 November 1929. No stretch of 16 days in 2020 comes close to that. What was new in 2020 is that a market at its highest level ever went straight into a fall of this size, without the weeks of weakness that came first in 1929 and 1987.
 
@@ -170,7 +170,7 @@ From 9 to 18 March it changed direction every day for eight trading days, and th
 
 The fall of 12.0% on 16 March is the third largest in the series, after the 20.5% of 19 October 1987 and the 12.9% of 28 October 1929.
 
-The rises were of the same order. The index gained 9.3% on 13 March and 9.4% on 24 March, the day after the low, and both were the largest rises since October 2008.
+The rises were of the same order. The index gained 9.3% on 13 March and 9.4% on 24 March, the day after the low, and both were the largest rises since October 2008, in the middle of the financial crisis.
 
 In units of volatility the picture is different. The fall of 16 March was 8.3 times the volatility of the year before it, against 9.2 times for 28 October 1929 and 19.4 times for 19 October 1987. The day in 1987 came out of a market that had been fairly calm. In March 2020 the large days came one after another, and each was measured against a volatility that the earlier ones had already raised. A risk estimate built on trailing volatility needed about two weeks to catch up, and by then most of the loss had been made.
 
