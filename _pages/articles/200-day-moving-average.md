@@ -296,7 +296,7 @@ share_with_a_loss = (trades < 0).mean()
 
 At a cost of 0.18% per switch the lead over holding is gone. That is a low bar for most of this period. Charles Jones estimated in [A Century of Stock Market Liquidity and Trading Costs](https://business.columbia.edu/faculty/research/century-stock-market-liquidity-and-trading-costs){:target="_blank"} that buying or selling shares on the New York Stock Exchange cost 0.84% on average from 1925 to 2000. With that in every year the rule would have returned 5.5%. The 10.4% is therefore what the signal was worth on paper. Hardly anyone could have earned it before index funds and futures made trading cheap.
 
-Faber's version only looks at the last day of the month, which brings the number of switches down to 142 from 586. It returned 10.2% after costs and is much less sensitive to them. Its worst fall was slightly larger, at 47%, since a month is a long wait when prices drop quickly.
+Faber tested a version that only looks at the last day of the month, which brings the number of switches down to 142 from 586. In my data it returned 10.2% after costs and is much less sensitive to them. Its worst fall was slightly larger, at 47%, since a month is a long wait when prices drop quickly.
 
 ## One Exit in 1930 Carries the Whole Lead
 
@@ -384,7 +384,7 @@ The second tab shows that other markets disagree. From July 1991 to December 202
 
 ## What This Means for a Drawdown Limit
 
-I would treat the 200-day average as a way to limit losses and give it no extra return in a plan. From 1987 it cost 2.2 percentage points a year compared to holding shares. The comparison with a fixed mix is the more useful one, because the mix also holds fewer shares and needs no signal. Against it the rule gave up 0.4 points a year in return for a worst fall of half the size. For a fund that gets into trouble at a loss of 30% or 40% that can be a fair price, and for a saver with thirty years to go it probably isn't.
+I would treat the 200-day average as a way to limit losses and give it no extra return in a plan. From 1987 it cost 2.2 percentage points a year compared to holding shares. The comparison with a fixed mix is the more useful one, because the mix also holds fewer shares and needs no signal. Against it the rule gave up 0.4 points a year in return for a worst fall of half the size. For a fund that gets into trouble at a loss of 30% or 40% that can be a fair price. Someone who can sit out a fall has much less use for it.
 
 The protection is also not something to count on in a stress test. It depends on a fall that takes its time, and a drop like the one of October 1987 can come before the signal. Next to that it needs someone who keeps following it after a decade like the 2010s, when it was behind by more than 6 points a year.
 
