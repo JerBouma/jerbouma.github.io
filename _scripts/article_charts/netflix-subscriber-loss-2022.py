@@ -39,7 +39,8 @@ NETFLIX_PUBLISHED = {
     "2020Q4": "2021-01-19", "2021Q1": "2021-04-20", "2021Q2": "2021-07-20", "2021Q3": "2021-10-19",
     "2021Q4": "2022-01-20", "2022Q1": "2022-04-19", "2022Q2": "2022-07-19", "2022Q3": "2022-10-18",
     "2022Q4": "2023-01-19", "2023Q1": "2023-04-18", "2023Q2": "2023-07-19", "2023Q3": "2023-10-18",
-    "2023Q4": "2024-01-23", "2024Q1": "2024-04-18", "2024Q2": "2024-07-18", "2024Q3": "2024-10-17",
+    "2023Q4": "2024-01-23", "2024Q1": "2024-04-18", "2024Q2": "2024-07-18", "2024Q3": "2024-10-17", "2024Q4": "2025-01-21", "2025Q1": "2025-04-17",
+    "2025Q2": "2025-07-17", "2025Q3": "2025-10-21",
 }  # fmt: skip
 CHARTER_PUBLISHED = {
     "2021Q2": "2021-07-30", "2021Q3": "2021-10-29", "2021Q4": "2022-01-28", "2022Q1": "2022-04-29",
@@ -109,7 +110,7 @@ def closes(toolkit, names) -> pd.DataFrame:
 
 def published(trailing, dates, index, after_close) -> pd.Series:
     """The trailing earnings per share that had been published on each trading day."""
-    known = pd.Series({pd.Timestamp(day): trailing[quarter] for quarter, day in dates.items()})
+    known = pd.Series({pd.Timestamp(day): trailing[quarter] for quarter, day in dates.items() if quarter in trailing.index})
     if after_close:
         known.index = known.index + pd.Timedelta(days=1)
     return known.reindex(known.index.union(index)).ffill().reindex(index)
@@ -166,10 +167,19 @@ def charts() -> tuple[dict, dict]:
     valuation["eps"] = published(trailing, NETFLIX_PUBLISHED, valuation.index, True)
     valuation["pe"] = valuation["netflix"] / valuation["eps"]
     earnings = pd.DataFrame({"eps": trailing * SPLIT}).loc["2020Q4":"2024Q4"]
+
+    # the same ratio up to December 2025, to show where it stands
+    long = Toolkit(["NFLX"], api_key=key, start_date="2019-01-01", end_date="2025-12-31", quarterly=True, benchmark_ticker="^GSPC", enforce_source="FinancialModelingPrep")
+    long_prices = closes(long, {"NFLX": "netflix", "Benchmark": "index"})
+    long_income = statement(long.get_income_statement())
+    long_trailing = (long_income["Net Income"] / long_income["Weighted Average Shares Diluted"]).rolling(4).sum()
+    long_valuation = long_prices.loc["2021-01-20":"2025-12-31", ["netflix"]].copy()
+    long_valuation["eps"] = published(long_trailing, NETFLIX_PUBLISHED, long_valuation.index, True)
+    long_valuation["pe"] = long_valuation["netflix"] / long_valuation["eps"]
     out["n22-multiple"] = {
         "type": "tabs",
         "title": "Netflix's price-to-earnings ratio and earnings per share",
-        "subtitle": "Share price divided by the earnings per share of the last four published quarters, weekly, 20 January 2021 to 31 December 2024; diluted earnings per share over four quarters in dollars, fourth quarter of 2020 to fourth quarter of 2024",
+        "subtitle": "Share price divided by the earnings per share of the last four published quarters, weekly, 20 January 2021 to 31 December 2024 and, in the third tab, to 31 December 2025; diluted earnings per share over four quarters in dollars, fourth quarter of 2020 to fourth quarter of 2024",
         "note": [
             "The ratio uses only the quarters that had been published on the day, so it steps when Netflix reports. Earnings per share are net income divided by the diluted number of shares, in dollars of before the split of 2025.",
             "Net income includes gains and losses on Netflix's debt in euros, such as a gain of $162 million in the first quarter of 2022.",
@@ -178,6 +188,7 @@ def charts() -> tuple[dict, dict]:
         "tabs": [
             tab("Price-to-earnings ratio", chart("line", "Price-to-earnings ratio", days(weekly(valuation)), {"pe": "Price-to-earnings ratio"}, "multiple", 1)),
             tab("Earnings per share", chart("bar", "Earnings per share over four quarters", quarters(earnings), {"eps": "Earnings per share"}, "price", 2)),
+            tab("Ratio, 2021 to 2025", chart("line", "Price-to-earnings ratio, 2021 to 2025", days(weekly(long_valuation)), {"pe": "Price-to-earnings ratio"}, "multiple", 1)),
         ],
     }
 
@@ -264,6 +275,15 @@ def charts() -> tuple[dict, dict]:
         "charter_shares": [c_income["Weighted Average Shares Diluted"][q] / 1e6 for q in ("2021Q2", "2025Q3")],
         "charter_revenue": per_year(c_income["Revenue"] / 1e9).round(2).to_dict(),
         "check_members": members["total"].diff().sub(members["added"]).abs().max(),
+    }
+    long_end = pd.Timestamp("2025-12-31")
+    summary["end_of_2025"] = {
+        "price_before_split": round(long_prices.loc[long_end, "netflix"] * SPLIT, 2),
+        "eps": round(long_valuation.loc[long_end, "eps"] * SPLIT, 2),
+        "pe": round(long_valuation.loc[long_end, "pe"], 1),
+        "calendar_eps": {y: round(v * SPLIT, 2) for y, v in (long_income["Net Income"] / long_income["Weighted Average Shares Diluted"]).groupby(long_income.index.str[:4]).sum().items()},
+        "price_change_2025": round(long_prices.loc[long_end, "netflix"] / long_prices.loc["2024-12-31", "netflix"] - 1, 4),
+        "pe_range_2025": [round(long_valuation.loc["2025", "pe"].min(), 1), str(long_valuation.loc["2025", "pe"].idxmin().date()), round(long_valuation.loc["2025", "pe"].max(), 1), str(long_valuation.loc["2025", "pe"].idxmax().date())],
     }
     return out, summary
 

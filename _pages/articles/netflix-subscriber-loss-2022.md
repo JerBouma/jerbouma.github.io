@@ -12,7 +12,7 @@ collection: article
 tags: [Fundamental Analysis, Company History]
 share: true
 series: company
-standfirst: "Netflix lost fewer than one in a thousand members and more than a third of its market value overnight. Its profit was about the same as before. What fell was the price investors would pay for it."
+standfirst: "Netflix lost fewer than one in a thousand members and more than a third of its market value overnight. Its profit was about the same, so what fell was the price investors would pay for it."
 key_points:
   - "Netflix's shares fell 35% on 20 April 2022, the day after it reported a loss of 0.2 million memberships out of 222 million and forecast a loss of another 2 million."
   - "Between 17 November 2021 and 11 May 2022 the shares lost 76%, the price-to-earnings ratio went from 62 to 15, and earnings per share over four quarters only moved from $11.09 to $11.02."
@@ -29,7 +29,7 @@ cover:
 
 Netflix lost 0.2 million memberships in the first quarter of 2022, on a total of 222 million. It reported this after the close on 19 April, and the next day its shares fell 35%, from $349 to $226.
 
-What was lost that was worth so much? It wasn't the profit. Between their record of 17 November 2021 and their low of 11 May 2022 the shares fell 76%, and the earnings per share of the last four published quarters went from $11.09 to $11.02. What changed was the price paid for each dollar of those earnings, from 62 times to 15 times. That makes it a useful case for anyone who values a growing company, because the two parts of a share price, the earnings and the multiple, can rarely be told apart this clearly. I follow them through Netflix's daily share price, its quarterly statements and the membership numbers in its letters to shareholders, from 2020 to 2024.
+What was lost that was worth so much? Very little of it was profit, since between their record of 17 November 2021 and their low of 11 May 2022 the shares fell 76%, and the earnings per share of the last four published quarters went from $11.09 to $11.02. What changed was the price paid for each dollar of those earnings, from 62 times to 15 times. That makes it a useful case for anyone who values a growing company, because the two parts of a share price, the earnings and the multiple, can rarely be told apart this clearly. I follow them through Netflix's daily share price, its quarterly statements and the membership numbers in its letters to shareholders, from 2020 to 2024.
 
 ## Half the Fall Came Before the First Lost Member
 
@@ -90,7 +90,7 @@ The slowdown behind it was real, though. Netflix added 37 million memberships in
 
 ## Earnings Stayed at $11 While the Multiple Fell From 62 to 15
 
-A share price is the earnings per share times the price-to-earnings ratio, so a fall can be split between the two. I use the trailing ratio, on the diluted earnings of the last four quarters that had been published on the day. The ratio per week, with the earnings per share in the second tab:
+A share price is the earnings per share times the price-to-earnings ratio, so a fall can be split between the two. I use the trailing ratio, on the diluted earnings of the last four quarters that had been published on the day. The ratio per week, with the earnings per share in the second tab and the ratio up to the end of 2025 in the third:
 
 {% capture code_multiple %}
 ```python
@@ -98,7 +98,7 @@ A share price is the earnings per share times the price-to-earnings ratio, so a 
 import numpy as np
 from financetoolkit import Toolkit
 
-toolkit = Toolkit(["NFLX"], api_key="FINANCIAL_MODELING_PREP_KEY", start_date="2020-01-01", end_date="2024-12-31", quarterly=True, enforce_source="FinancialModelingPrep")
+toolkit = Toolkit(["NFLX"], api_key="FINANCIAL_MODELING_PREP_KEY", start_date="2020-01-01", end_date="2025-12-31", quarterly=True, enforce_source="FinancialModelingPrep")
 
 prices = toolkit.get_historical_data()["Close"]["NFLX"].dropna() * 10
 prices.index = prices.index.astype(str)
@@ -110,7 +110,7 @@ trailing = earnings_per_share.rolling(4).sum()
 trailing.index = trailing.index.astype(str)
 
 # the last quarter that had been published on each day
-last_quarter = {"2021-11-17": "2021Q3", "2022-04-19": "2021Q4", "2022-04-20": "2022Q1", "2022-05-11": "2022Q1", "2024-12-31": "2024Q3"}
+last_quarter = {"2021-11-17": "2021Q3", "2022-04-19": "2021Q4", "2022-04-20": "2022Q1", "2022-05-11": "2022Q1", "2024-12-31": "2024Q3", "2025-12-31": "2025Q3"}
 ratio = {day: prices[day] / trailing[quarter] for day, quarter in last_quarter.items()}
 
 # how much of the fall and of the recovery came from the ratio, in logarithms
@@ -118,11 +118,13 @@ fall = np.log(ratio["2022-05-11"] / ratio["2021-11-17"]) / np.log(prices["2022-0
 recovery = np.log(ratio["2024-12-31"] / ratio["2022-05-11"]) / np.log(prices["2024-12-31"] / prices["2022-05-11"])
 ```
 {% endcapture %}
-{% include ft-chart.html id="n22-multiple" src="/assets/data/article-charts.json" label="Netflix's share price divided by the earnings per share of the last four published quarters, weekly, January 2021 to December 2024, and its diluted earnings per share over four quarters in dollars, fourth quarter of 2020 to fourth quarter of 2024" code=code_multiple mcp="What were Netflix's (NFLX) net income and diluted weighted average shares in each quarter from the first quarter of 2021 to the fourth quarter of 2024, and what were its closing prices on 17 November 2021, 11 May 2022 and 31 December 2024?" %}
+{% include ft-chart.html id="n22-multiple" src="/assets/data/article-charts.json" label="Netflix's share price divided by the earnings per share of the last four published quarters, weekly, January 2021 to December 2024 and, in the third tab, to December 2025, and its diluted earnings per share over four quarters in dollars, fourth quarter of 2020 to fourth quarter of 2024" code=code_multiple mcp="What were Netflix's (NFLX) net income and diluted weighted average shares in each quarter from the first quarter of 2020 to the third quarter of 2025, and what were its closing prices on 17 November 2021, 11 May 2022, 31 December 2024 and 31 December 2025?" %}
 
 **More than 99% of the fall came from the ratio, which went from 62 to 15, and less than 1% from earnings.** On 20 April alone it dropped from 31 to 21. Earnings per share did fall later, to $9.31 over the four quarters to March 2023. By the time that was published the shares were at twice their low.
 
-A trailing ratio puts everything investors expect about the future into the multiple, so this doesn't say they were irrational. At 62 times earnings most of the value sits in profits that are many years away. If those are expected to grow more slowly, the price falls a lot without a single dollar of profit having been lost. Interest rates were going up in the same months, which lowers the value of distant profits too, and the numbers here can't separate that effect from the members.
+A trailing ratio puts everything investors expect about the future into the multiple, so this doesn't say they were irrational. At 62 times earnings most of the value sits in profits that are many years away. If those are expected to grow more slowly, the price can fall a lot without any profit having been lost. Interest rates were going up in the same months, which lowers the value of distant profits too, and the numbers here can't separate that effect from the members.
+
+The ratio climbed back later, as the next section shows, and in December 2025 it was 39, after 51 at the end of 2024. Earnings per share over the last four published quarters had grown from $17.65 to $23.94 in that year, so the share price ended only a little higher.
 
 ## Growth Came Back After Netflix Charged for Sharing
 
@@ -156,7 +158,7 @@ The answer to the slowdown was to charge for what people were already using. A c
 
 Next to that, it kept its costs in hand. The April letter promised to hold the operating margin at around 20%, and after 18% in 2022 it rose to 27% in 2024. Free cash flow, the cash from operations minus capital spending, went from about zero in 2021 to $6.9 billion in 2023. Part of that was one-off, because the strikes of writers and actors in 2023 took about $1 billion out of that year's spending on content.
 
-One detail I find telling is the buybacks. Netflix bought none of its own shares in 2022, when they were at their lowest, and in the April letter it pointed to its acquisitions, its debt and the cash it wanted to keep. It bought $6.0 billion in 2023 and $6.3 billion in 2024, at much higher prices.
+I also find the buybacks telling. Netflix bought none of its own shares in 2022, when they were at their lowest, and in the April letter it pointed to its acquisitions, its debt and the cash it wanted to keep. It bought $6.0 billion in 2023 and $6.3 billion in 2024, at much higher prices.
 
 The shares closed above their old record on 20 August 2024 and ended that year at $891, 5.4 times their low. Here too the ratio did most of the work. It went back from 15 to 51, which explains 72% of the rise, and the growth in earnings per share to $17.65 explains the other 28%.
 
@@ -191,11 +193,11 @@ shares = income.loc["Weighted Average Shares Diluted"] / 1e6
 {% endcapture %}
 {% include ft-chart.html id="n22-then-now" src="/assets/data/article-charts.json" label="Share price of Charter Communications and the S&P 500, weekly closing prices with 2 September 2021 set to 100, and Charter's earnings per share over four quarters and price-to-earnings ratio, September 2021 to December 2025" code=code_then_now mcp="What were the closing prices of Charter Communications (CHTR) and the S&P 500 (^GSPC) on 2 September 2021, 24 July 2025, 25 July 2025 and 31 December 2025, and what were Charter's net income and diluted weighted average shares in each quarter from the third quarter of 2020 to the third quarter of 2025?" %}
 
-**Charter's shares lost 75% in a little over four years, about as much as Netflix's in six months, while its earnings per share rose 91%, from $18.82 to $36.02.** The price-to-earnings ratio went from 44 to 6. Two things lifted the earnings per share: net income over four quarters rose 32%, and buybacks cut the number of shares by 31%. The customer count did not move with them. Charter had 30.1 million internet customers at the end of 2021 and 29.7 million at the end of 2025.
+**Charter's shares lost 75% in a little over four years, about as much as Netflix's in six months, while its earnings per share rose 91%, from $18.82 to $36.02.** The price-to-earnings ratio went from 44 to 6. Two things lifted the earnings per share: net income over four quarters rose 32%, and buybacks cut the number of shares by 31%. In terms of customers there was little change, with 30.1 million internet customers at the end of 2021 and 29.7 million at the end of 2025.
 
-In both cases a small loss of customers came with a much lower multiple, and the earnings at the time gave no warning. The difference is what could be done about it. Netflix had 100 million households watching without paying, and after it started to charge them both the member count and the ratio recovered. Charter's losses went on: 119,000 customers in the last quarter of 2025, and revenue of $54.8 billion that year against $55.1 billion in 2024.
+In both cases a small loss of customers came with a much lower multiple, and the earnings at the time gave no warning. The difference is that Netflix could do something about it. It had 100 million households watching without paying, and after it started to charge them both the member count and the ratio recovered. Charter's losses went on: 119,000 customers in the last quarter of 2025, and revenue of $54.8 billion that year against $55.1 billion in 2024.
 
-For a subscription business I would therefore put the yearly number of added customers next to the price-to-earnings ratio, and look at both before the total turns negative. Netflix's additions had halved in 2021 while the shares still cost 62 times earnings. What would prove this reading wrong is a company whose customer count stops growing and whose ratio holds, because it earns more from each customer it has.
+For a subscription business I would therefore put the yearly number of added customers next to the price-to-earnings ratio, and look at both before the total turns negative. Netflix's additions had halved in 2021 while the shares still cost 62 times earnings. A company whose customer count stops growing while its ratio holds, because it earns more from each customer it has, would prove this reading wrong.
 
 ### Data and method
 
