@@ -154,9 +154,11 @@ falls = pd.DataFrame(falls).T
 {% endcapture %}
 {% include ft-chart.html id="dma-falls" src="/assets/data/article-charts.json" label="Return of the US stock market and of the 200-day moving average rule in sixteen falls of more than 20%, from the peak to the low, November 1928 to December 2025" code=code_falls mcp="What were the close and the 200-day moving average of the S&P 500 ^GSPC at the end of each month from January 2007 to December 2009, and in which months was the index below its average?" %}
 
-**In the six falls that took more than a year the market lost 49% on average and the rule 6%.** In the ten shorter ones it was 25% against 10%. The rule had the smaller loss every time. Between 2007 and 2009, when the financial crisis built up over a year and a half, it lost 7% where the market lost 55%.
+**In the six falls that took more than a year the market lost 49% on average and the rule 6%.** In the ten shorter ones it was 25% against 10%. The rule had the smaller loss every time, and the gap was widest in the largest falls, as in the Depression and the financial crisis.
 
-In late 2018 it barely helped, with a loss of 16% against 20%. In early 2020, while the pandemic spread, the market fell 34% in five weeks and the rule 18%. It was only back in shares at the end of May, after prices had risen 38% from their low. And in October 1987 it was lucky. The index closed below its average on the Thursday before Black Monday, the day on which [the S&P 500 fell by a fifth](/articles/black-monday-1987). Had the signal come two trading days later, the rule would have taken the full loss.
+In early 2020, while the pandemic spread, the market fell 34% in five weeks and the rule 18%. It was only back in shares at the end of May, after the market had risen more than a third from its low.
+
+In October 1987 the rule was lucky. The index closed below its average on the Thursday before Black Monday, the day on which [the S&P 500 fell by a fifth](/articles/black-monday-1987). Had the signal come two trading days later, the rule would have taken the full loss.
 
 ## After 1986 the Signal Said Nothing About Returns
 
@@ -223,9 +225,11 @@ by_decade = pd.DataFrame({
 
 **Up to 1986 shares earned 16.8% a year above the average and lost 1.3% below it, and from 1987 they earned 12% on both sides.** The first gap is too large to be chance. In the second period there is no gap left, so an investor who stepped out missed as much return as they would have on any other day.
 
-Ryan Sullivan, Allan Timmermann and Halbert White noticed this early. In [a paper from 1999](https://bashtage.github.io/kevinsheppard.com/files/teaching/mfe/advanced-econometrics/Sullivan_Timmermann_White.pdf){:target="_blank"} they compared almost 8,000 trading rules. The best ones did beat their benchmark up to 1986, also after correcting for the number of rules tried, but not in the ten years after. Whether investors had learned the rule or trading had become cheaper, the data can't say.
+Ryan Sullivan, Allan Timmermann and Halbert White noticed this early. In [a paper from 1999](https://econpapers.repec.org/RePEc:bla:jfinan:v:54:y:1999:i:5:p:1647-1691){:target="_blank"} they compared almost 8,000 trading rules. The best ones did beat their benchmark up to 1986, also after correcting for the number of rules tried, but not in the ten years after. Whether investors had learned the rule or trading had become cheaper, the data can't say.
 
-What didn't change is the volatility, in the second tab. Below the average the market swung about twice as much as above it from 1987, at 28.5% against 13.2%. [Volatility comes in clusters](/articles/volatility-clustering-garch) and falling markets are restless ones, so a rule that sells after a fall avoids many of the wildest days, the good ones included. This is why it kept lowering the risk after it had stopped adding return. From 1987 a fixed mix with the same share in the market returned 9.5% a year, slightly more than the rule, but its worst fall was 43% against 22%.
+What didn't change is the volatility, in the second tab. Below the average the market swung about twice as much as above it from 1987, at 28.5% against 13.2%. [Volatility comes in clusters](/articles/volatility-clustering-garch) and falling markets are restless ones, so a rule that sells after a fall avoids many of the wildest days, the good ones included. This is why it kept lowering the risk after it had stopped adding return.
+
+From 1987 a fixed mix with the same share in the market returned 9.5% a year, slightly more than the rule, but its worst fall was 43% against 22%.
 
 ## Seven in Ten Purchases Lost Money
 
@@ -292,15 +296,15 @@ share_with_a_loss = (trades < 0).mean()
 {% endcapture %}
 {% include ft-chart.html id="dma-costs" src="/assets/data/article-charts.json" label="Return per year of the 200-day moving average rule checked every day and at month-end, by the cost of a switch, against holding the US stock market, November 1928 to December 2025" code=code_costs mcp="What were the daily closes of the S&P 500 ^GSPC and its 200-day moving average in 2000, and how often did the index cross that average during the year?" %}
 
-**Of the 294 times the rule bought shares, 71% ended in a loss.** Those losses were small, usually around 1%, and the others gained 16% on average. A few long rises pay for everything. Someone who follows the rule has to accept being wrong most of the time, and in 2000, when the dot-com bubble burst, that meant 21 switches in one year.
+**Of the 294 times the rule bought shares, 71% ended in a loss.** Those losses were small, usually around 1%, and a few long rises pay for everything. Someone who follows the rule has to accept being wrong most of the time, and in 2000, when the dot-com bubble burst, that meant a switch every two or three weeks.
 
 At a cost of 0.18% per switch the lead over holding is gone. That is a low bar for most of this period. Charles Jones estimated in [A Century of Stock Market Liquidity and Trading Costs](https://business.columbia.edu/faculty/research/century-stock-market-liquidity-and-trading-costs){:target="_blank"} that buying or selling shares on the New York Stock Exchange cost 0.84% on average from 1925 to 2000. With that in every year the rule would have returned 5.5%. The 10.4% is therefore what the signal was worth on paper. Hardly anyone could have earned it before index funds and futures made trading cheap.
 
-Faber tested a version that only looks at the last day of the month, which brings the number of switches down to 142 from 586. In my data it returned 10.2% after costs and is much less sensitive to them. Its worst fall was slightly larger, at 47%, since a month is a long wait when prices drop quickly.
+You can also look at the average less often. Faber uses a ten-month average and checks it once a month. Doing the same with the 200-day average brings the number of switches down to 142 from 586. That version returned 10.2% after costs and is much less sensitive to them. Its worst fall was slightly larger, at 47%, since a month is a long wait when prices drop quickly.
 
 ## One Exit in 1930 Carries the Whole Lead
 
-The first trap is the starting year. In April 1930, half a year after the crash of 1929, the rule sold and stayed out until August 1932. In between the market lost 67%. If the rule had stayed in shares that one time, its return since 1928 falls to 9.1% a year, below the 9.8% of holding. Measured from 1940 it is behind as well, with 10.7% against 11.3%. The lower risk does hold up from 1940, with a worst fall of 22% against 55%.
+The first trap is the starting year. In April 1930, half a year after the crash of 1929, the rule sold and stayed out until August 1932. In between the market lost 67%. If the rule had stayed in shares that one time, its return since 1928 falls to 9.1% a year, below the 9.8% of holding. Measured from 1940 it is behind holding as well, but with a worst fall of less than half the size. The lower risk doesn't depend on the Depression.
 
 The second is the number 200 itself. The same test with other averages, and in other markets:
 
@@ -380,7 +384,7 @@ without_that_exit = per_year(follow(stayed, market, bills))
 
 **From 1987 every average between 50 and 300 days earned less than holding, by 1.7 to 4.9 percentage points a year.** Up to 1986 all of them earned more. So the result doesn't depend on the choice of 200 days, and neither does its disappearance.
 
-The second tab shows that other markets disagree. From July 1991 to December 2025 the rule came out ahead in the Asian and Pacific markets outside Japan and slightly behind in Europe. In Japan it failed at both jobs. Shares there moved sideways for decades after [the bubble of the 1980s](/articles/japan-bubble-economy-1989), the rule switched 359 times, and it still lost 59% at its worst, about the same as holding. A market that goes nowhere with a lot of movement is the worst case for a moving average, and you only know afterwards that you were in one.
+The second tab shows that other markets disagree. From July 1991 to December 2025 the rule came out ahead in the Asian and Pacific markets outside Japan and slightly behind in Europe. In Japan it earned less and didn't soften the worst fall. Shares there moved sideways for decades after [the bubble of the 1980s](/articles/japan-bubble-economy-1989), the rule switched 359 times, and it lost 59% at its worst, about the same as holding. A market that goes nowhere with a lot of movement is the worst case for a moving average, and you only know afterwards that you were in one.
 
 ## What This Means for a Drawdown Limit
 
@@ -402,6 +406,6 @@ What would change my mind is a gap in average returns above and below the averag
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which has the [moving average](/projects/financetoolkit/docs/technicals/moving-average) in many variants. The Python button on each chart shows the code and the MCP button a question about the data behind it.
 
-**Further reading:** William Brock, Josef Lakonishok and Blake LeBaron, [Simple Technical Trading Rules and the Stochastic Properties of Stock Returns](https://ideas.repec.org/a/bla/jfinan/v47y1992i5p1731-64.html){:target="_blank"} (Journal of Finance, 1992), the test up to 1986. Ryan Sullivan, Allan Timmermann and Halbert White, [Data-Snooping, Technical Trading Rule Performance, and the Bootstrap](https://bashtage.github.io/kevinsheppard.com/files/teaching/mfe/advanced-econometrics/Sullivan_Timmermann_White.pdf){:target="_blank"} (Journal of Finance, 1999), on what is left after counting all the rules that were tried. Mebane Faber, [A Quantitative Approach to Tactical Asset Allocation](https://mebfaber.com/wp-content/uploads/2016/05/SSRN-id962461.pdf){:target="_blank"} (Journal of Wealth Management, 2007, updated in 2013), on the monthly version for several asset classes.
+**Further reading:** William Brock, Josef Lakonishok and Blake LeBaron, [Simple Technical Trading Rules and the Stochastic Properties of Stock Returns](https://ideas.repec.org/a/bla/jfinan/v47y1992i5p1731-64.html){:target="_blank"} (Journal of Finance, 1992), the test up to 1986. Ryan Sullivan, Allan Timmermann and Halbert White, [Data-Snooping, Technical Trading Rule Performance, and the Bootstrap](https://econpapers.repec.org/RePEc:bla:jfinan:v:54:y:1999:i:5:p:1647-1691){:target="_blank"} (Journal of Finance, 1999), on what is left after counting all the rules that were tried. Mebane Faber, [A Quantitative Approach to Tactical Asset Allocation](https://mebfaber.com/wp-content/uploads/2016/05/SSRN-id962461.pdf){:target="_blank"} (Journal of Wealth Management, 2007, updated in 2013), on the monthly version for several asset classes.
 
 {% include ft-charts-script.html %}
