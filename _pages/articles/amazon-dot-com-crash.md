@@ -13,7 +13,7 @@ collection: article
 tags: [Fundamental Analysis, Company History]
 share: true
 series: company
-standfirst: "Between 1999 and 2001 Amazon sold more every year, and the market took almost all of its value away anyway. The shares only turned once the business started to pay for itself."
+standfirst: "Between 1999 and 2001 Amazon sold more every year, while its shares lost almost all of their value. They only turned once the business started to pay for itself."
 key_points:
   - "Amazon's shares closed 94.4% below their record of 10 December 1999 on 28 September 2001, when the S&P 500 was 26.5% lower, while its revenue grew from $1.64 billion in 1999 to $3.12 billion in 2001."
   - "Free cash flow went from minus $378 million in 1999 to plus $135 million in 2002, as capital spending fell from $287 million to $39 million and working capital brought in $176 million."
@@ -30,41 +30,50 @@ cover:
 
 Amazon's shares closed at $106.69 on 10 December 1999, or $5.33 after its share split of 2022. On 28 September 2001 they closed 94.4% lower, while the S&P 500 had lost 26.5% over the same months.
 
-Amazon did not shrink in those 21 months. Its revenue grew from $1.64 billion in 1999 to $3.12 billion in 2001, close to double, and it grew in every year after that. So what did the market take away? Mostly the price it paid for each dollar of sales, which fell from 15.2 times at the end of 1999 to 1.3 times two years later, while Amazon was still burning cash. The shares only began to recover once the company paid for itself: free cash flow, the cash from operations minus capital spending, turned positive in 2002. I follow the episode through Amazon's daily share price against the S&P 500 from January 1999 to December 2003 and its annual statements for 1997 to 2004.
+Amazon did not shrink in those 21 months. Its revenue grew from $1.64 billion in 1999 to $3.12 billion in 2001, close to double, and it grew in every year after that. What the market took away was mostly the price it paid for each dollar of sales, which fell from 15.2 times at the end of 1999 to 1.3 times two years later, while Amazon was still burning cash. The shares only began to recover once the company paid for itself: free cash flow, the cash from operations minus capital spending, turned positive in 2002. I follow the episode through Amazon's daily share price against the S&P 500 from January 1999 to December 2003 and its annual statements for 1997 to 2004.
 
 ## The Shares Lost 94% in 21 Months
 
-Amazon's share price fell much further than the market and for longer, and it did so in three steps: the end of the internet boom in 2000, the losses that followed and the recession of 2001. Amazon and the S&P 500 from January 1999 to December 2003, both set to 100 at Amazon's record close of 10 December 1999:
+Amazon's share price fell much further than the market and for longer, first with the end of the internet boom in 2000, then on the losses that followed and in the recession of 2001. Amazon and the S&P 500 from January 1999 to December 2003, both set to 100 at Amazon's record close of 10 December 1999, and in the second tab the same series up to December 2025:
 
 {% capture code_price %}
 ```python
 # pip install financetoolkit
 from financetoolkit import Toolkit
 
-toolkit = Toolkit(["AMZN"], api_key="FINANCIAL_MODELING_PREP_KEY", start_date="1999-01-01", end_date="2009-12-31", benchmark_ticker="^GSPC", enforce_source="FinancialModelingPrep")
+toolkit = Toolkit(["AMZN"], api_key="FINANCIAL_MODELING_PREP_KEY", start_date="1999-01-01", end_date="2025-12-31", benchmark_ticker="^GSPC", enforce_source="FinancialModelingPrep")
 
 prices = toolkit.get_historical_data()["Close"].dropna()
 prices.index = prices.index.astype(str)
 
 # both set to 100 on 10 December 1999, Amazon's record close
 rebased = prices / prices.loc["1999-12-10"] * 100
+first_tab = rebased.loc["1999-01-01":"2003-12-31"]
+second_tab = rebased.loc["1999-01-01":"2025-12-31"]
 
 lowest = rebased["AMZN"].loc["2000":"2003"].agg(["min", "idxmin"])
 end_of_year = rebased.loc[["2000-12-29", "2001-12-31", "2002-12-31", "2003-12-31"]]
 low_to_end_2003 = prices.loc["2003-12-31", "AMZN"] / prices["AMZN"].loc["2000":"2003"].min()
 at_index_low = prices.loc["2002-10-09", "AMZN"] / prices["AMZN"].loc["2000":"2003"].min()
 back_above_record = prices["AMZN"].loc["2000":].gt(prices.loc["1999-12-10", "AMZN"]).idxmax()
+
+# the years after: the fall of 2022 and the level at the end of 2025
+change_2022 = prices.loc["2022-12-30", "AMZN"] / prices.loc["2021-12-31", "AMZN"] - 1
+end_2025 = prices.loc["2025-12-31", "AMZN"]
+times_record = rebased.loc["2025-12-31"] / 100
 ```
 {% endcapture %}
-{% include ft-chart.html id="amz-price" src="/assets/data/article-charts.json" label="Share price of Amazon and the S&P 500, weekly closing prices with 10 December 1999 set to 100, January 1999 to December 2003" code=code_price mcp="What were the daily closing prices of Amazon (AMZN) and the S&P 500 (^GSPC) from 1 January 1999 to 31 December 2003, how far below its close of 10 December 1999 was Amazon at its lowest close and at the end of 2003, and on which date did it first close above that level again?" %}
+{% include ft-chart.html id="amz-price" src="/assets/data/article-charts.json" label="Share price of Amazon and the S&P 500, weekly closing prices with 10 December 1999 set to 100, January 1999 to December 2003 and January 1999 to December 2025" code=code_price mcp="What were the daily closing prices of Amazon (AMZN) and the S&P 500 (^GSPC) from 1 January 1999 to 31 December 2025, how far below its close of 10 December 1999 was Amazon at its lowest close and at the end of 2003, on which date did it first close above that level again, and how many times that level was it at the end of 2025?" %}
 
 **At its lowest close, on 28 September 2001, Amazon was 94.4% below its record, against 26.5% for the S&P 500.** Most of the fall came in the first year. By the end of 2000 the shares were 85.4% below the record, while the index was 6.8% lower. Early in 2001 Amazon announced a restructuring that cut about 1,300 jobs and closed its fulfilment centre in McDonough, Georgia, and the year after that brought the recession and the attacks of 11 September.
 
 The recovery started before the market's. The S&P 500 made its low on 9 October 2002, 45.2% below its level of 10 December 1999, and by then Amazon was already 2.8 times its own low. At the end of 2003 the shares were 8.8 times their low, which still left them 51% below the 1999 record. They closed above it again on 23 October 2009, almost ten years after they set it.
 
+From there the shares went far above the old record, although they halved in 2022 on the way. In December 2025 they ended the month at $230.82, about 43 times the close of 10 December 1999, while the S&P 500 was 4.8 times its level of that day.
+
 ## Sales Kept Growing Through the Fall
 
-Nothing in the revenue line looks like a company that lost 94% of its value. Revenue per year and the three margins from 1997, Amazon's first year as a listed company, to 2004, where the bars climb every year and the margins turn from deep losses to small profits:
+The revenue line does not look like that of a company that lost 94% of its value. Revenue per year and the three margins from 1997, Amazon's first year as a listed company, to 2004, where the bars climb every year and the margins turn from deep losses to small profits:
 
 {% capture code_revenue %}
 ```python
@@ -122,7 +131,7 @@ I wrote about the bubble around it in [the dot-com crash of 2000](/articles/dot-
 
 ## Then and Now: Zoom Kept Its Cash and Lost 87%
 
-A share price that falls by nine tenths while the business keeps growing showed up again at Zoom. Its shares closed at a record of $568.34 on 19 October 2020, seven months into a pandemic that moved a large part of office work onto video calls. Zoom and the S&P 500 to the end of 2023, and its revenue and free cash flow per fiscal year:
+Zoom later went through something similar, with a share price that fell by about nine tenths while the business kept growing. Its shares closed at a record of $568.34 on 19 October 2020, seven months into a pandemic that moved a large part of office work onto video calls. Zoom and the S&P 500 to the end of 2023, and its revenue and free cash flow per fiscal year:
 
 {% capture code_then_now %}
 ```python
@@ -147,7 +156,7 @@ free_cash_flow = toolkit.get_cash_flow_statement().loc["Free Cash Flow", "2019":
 
 **Zoom's shares ended 2023 87.3% below their record, while the S&P 500 was 39.2% higher.** Over the same years revenue grew from $2.65 billion in the fiscal year to January 2021 to $4.53 billion in the year to January 2024, 71% more, and free cash flow stayed between $1.19 billion and $1.47 billion a year.
 
-The two cases share the arithmetic: the price paid for each dollar of sales collapsed, and growth in sales could not make up for it. They differ in what came after. Amazon's shares turned once its cash flow did, and its growth picked up again to 26% and 34% in 2002 and 2003. Zoom never had a cash problem to solve, and its revenue growth slowed to 3% in its fiscal year to January 2024, so nothing in its accounts gave the market a reason to pay more. From these two cases, the series I would read together are free cash flow, the growth of revenue and the price-to-sales ratio against its own history. None of them says what the shares are worth.
+In both cases the price paid for each dollar of sales collapsed, and growth in sales could not make up for it. However, what came after was quite different. Amazon's shares turned once its cash flow did, and its growth picked up again to 26% and 34% in 2002 and 2003. Zoom never had a cash problem to solve, and its revenue growth slowed to 3% in its fiscal year to January 2024, so nothing in its accounts gave the market a reason to pay more. From these two cases, the series I would read together are free cash flow, the growth of revenue and the price-to-sales ratio against its own history. None of them says what the shares are worth.
 
 ### Data and method
 

@@ -70,26 +70,27 @@ def charts() -> tuple[dict, dict]:
     out = {}
     key = os.environ["FINANCIAL_MODELING_PREP_KEY"]
 
-    toolkit = Toolkit(["AMZN"], api_key=key, start_date="1997-01-01", end_date="2009-12-31", benchmark_ticker="^GSPC", enforce_source="FinancialModelingPrep")
+    toolkit = Toolkit(["AMZN"], api_key=key, start_date="1997-01-01", end_date="2025-12-31", benchmark_ticker="^GSPC", enforce_source="FinancialModelingPrep")
     history = toolkit.get_historical_data()
     prices = history["Close"].astype(float).rename(columns={"AMZN": "amzn", "Benchmark": "index"}).dropna()
     prices.index = pd.to_datetime(prices.index.astype(str))
 
-    # 1. the share price from 1999 to 2003, both set to 100 at Amazon's record close of 10 December 1999
+    # 1. the share price from 1999 to 2003 and on to 2025, both set to 100 at Amazon's record close of 10 December 1999
     rebased = prices / prices.loc[PEAK] * 100
-    weeks = weekly(rebased.loc["1999-01-01":"2003-12-31"])
+    names = {"amzn": "Amazon", "index": "S&P 500"}
     out["amz-price"] = {
-        "type": "line",
+        "type": "tabs",
         "title": "Share price of Amazon and the S&P 500",
-        "subtitle": "Weekly closing prices, 10 December 1999 = 100, January 1999 to December 2003",
+        "subtitle": "Weekly closing prices, 10 December 1999 = 100, January 1999 to December 2003 and, in the second tab, to December 2025",
         "note": [
             "Each point is the last close of a week, so the lowest daily close, 5.6 on 28 September 2001, shows as a slightly higher weekly point. Both lines are set to 100 on 10 December 1999, Amazon's highest close before October 2009.",
-            "Amazon paid no dividends, so the line is its full return. The S&P 500 is a price index without dividends. Amazon's prices are adjusted for its share splits, the last of them in June 2022.",
+            "Amazon paid no dividends, so the line is its full return. The S&P 500 is a price index without dividends. Amazon's prices are adjusted for its share splits, the last of them in June 2022. The second tab has a log scale, on which equal steps are equal percentage moves.",
         ],
         "source": NASDAQ,
-        "x": weeks.index.tolist(),
-        "series": [{"name": "Amazon", "data": values(weeks["amzn"], 1)}, {"name": "S&P 500", "data": values(weeks["index"], 1)}],
-        "format": "number",
+        "tabs": [
+            tab("1999 to 2003", chart("line", "Amazon and the S&P 500, 1999 to 2003", weekly(rebased.loc["1999-01-01":"2003-12-31"]), names, "number", 1)),
+            tab("1999 to 2025", chart("line", "Amazon and the S&P 500, 1999 to 2025", weekly(rebased.loc["1999-01-01":"2025-12-31"]), names, "number", 1, log=True)),
+        ],
     }
 
     # 2. revenue and margins per calendar year, 1997 to 2004
@@ -190,6 +191,8 @@ def charts() -> tuple[dict, dict]:
         "rebased": {d: r.loc[d].round(1).to_dict() for d in ["2000-12-29", "2001-12-31", "2002-12-31", "2003-12-31"]},
         "june_23_2000": round(p.loc["2000-06-23", "amzn"] / p.loc["2000-06-22", "amzn"] - 1, 4),
         "jan_31_2001": round(p.loc["2001-01-31", "amzn"] / p.loc["2001-01-30", "amzn"] - 1, 4),
+        "end_2025": {"close": round(float(p.loc["2025-12-31", "amzn"]), 2), "rebased": r.loc["2025-12-31"].round(1).to_dict()},
+        "record_to_2025": [str(p["amzn"].loc[:"2025-12-31"].idxmax().date()), round(float(p["amzn"].loc[:"2025-12-31"].max()), 2)],
         "low_to_end_2003": round(p.loc["2003-12-31", "amzn"] / p.loc[low, "amzn"], 2),
         "at_index_low": round(p.loc["2002-10-09", "amzn"] / p.loc[low, "amzn"], 2),
         "end_1999_to_end_2001": round(p.loc["2001-12-31", "amzn"] / p.loc["1999-12-31", "amzn"] - 1, 4),
