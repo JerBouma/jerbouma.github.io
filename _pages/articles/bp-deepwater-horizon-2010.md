@@ -4,7 +4,7 @@ seo_title: "BP Deepwater Horizon: What the 2010 Spill Did to BP's Stock"
 date: 2027-04-06 15:00:00 +0200
 last_modified_at: 2027-04-06
 permalink: /articles/bp-deepwater-horizon-2010
-excerpt: "BP's shares closed 53.8% below their level of 20 April 2010 on 29 June, ten weeks after the Deepwater Horizon blowout, and the spill cost BP $40.9 billion before tax in 2010 alone."
+excerpt: "In the spring of 2010 an oil well in the Gulf of Mexico ran out of control, and for a whole summer nobody could say what it would cost BP. This is how the company, its owners and the people on the coast got through it."
 description: "The Deepwater Horizon spill of 2010 in numbers: BP's shares lost 53.8% in ten weeks, a $40.9 billion charge turned profit into a loss and the dividend stopped for a year."
 layout: single
 classes: wide-sidebar article-document
@@ -13,11 +13,7 @@ collection: article
 tags: [Fundamental Analysis, Company History]
 share: true
 series: company
-standfirst: "The oil spill in the Gulf of Mexico took half of BP's market value before anyone knew what it would cost. Five years of accounts later, the bill had grown and the shares had not come back."
-key_points:
-  - "BP's shares closed at 302.9 pence on 29 June 2010, 53.8% below 20 April, while the FTSE 100 was 15.0% lower: in New York that was about $105 billion of market value."
-  - "A pre-tax charge of $40.9 billion turned 2010 into a net loss of $3.72 billion, against an average profit of $20.6 billion a year from 2005 to 2009."
-  - "BP paid no dividend for three quarters and came back at 7 cents a share, half the old 14 cents, and at the end of 2015 the shares were still 46.0% below 20 April 2010."
+standfirst: "An oil rig exploded off Louisiana on an April evening in 2010, and the well below it kept leaking until the middle of July. The coast, the courts and the stock market each had to work out what that would cost."
 cover:
   image: /assets/images/articles/bp-deepwater-horizon-2010/cover.jpg
   alt: "Supply vessels spray water on the burning Deepwater Horizon rig in the Gulf of Mexico, with flames and a tall column of black smoke rising from the platform."
@@ -28,13 +24,13 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-BP's shares closed at 302.9 pence in London on 29 June 2010, 53.8% below where they stood on 20 April. That evening, at about 9.50 local time, the drilling rig Deepwater Horizon exploded above BP's Macondo well in the Gulf of Mexico. Eleven men died, and the rig sank two days later.
+On 20 April 2010 the crew of the Deepwater Horizon, a drilling rig some 40 miles off the coast of Louisiana, was nearly done with a difficult job. The Macondo well was weeks behind schedule and far over budget, and some of the men had started to call it "[the well from hell](https://www.govinfo.gov/app/details/GPO-OILCOMMISSION){:target="_blank"}". Two managers of BP, which had hired the rig, had flown in that day, one of them partly to learn what made its crew so good. It had gone seven years without an accident serious enough to keep anyone from work. Just before ten in the evening gas shot up from the well and exploded. Eleven men died, and two days later the rig sank.
 
-How much did the spill cost BP's shareholders? In the first months far more than the accounts showed. In ten weeks the market took about $105 billion off BP's value in New York, while the charge in the accounts for 2010 came to $40.9 billion before tax. Five years later the charges had grown to $55.5 billion and the shares were still 46.0% below 20 April. With an accident like this the market has to price a bill with no upper limit, and BP shows what that does to the shares, the accounts and the dividend. I follow the company through its daily share price against the FTSE 100 from 2010 to 2015, its annual statements for 2005 to 2015, and BP's own announcements, court rulings and press reports of those years.
+BP was one of the largest companies in the world, and a tenth of its oil came from the Gulf of Mexico. It had money, engineers and lawyers, and no quick, tested way to close a broken well a mile below the surface. This is the story of what happens to a company when everybody can see that it will have to pay, and nobody can say how much.
 
-## The Shares Lost Half in Ten Weeks
+## A Quiet First Week
 
-The first days were calm. On 21 April BP closed 1.1% lower, about as much as the FTSE 100, and the oil leaking from the well a mile below the surface had not yet become the main news. The share price and the index through the rest of 2010, both set to 100 on 20 April:
+The papers had other news in those days. The New York Times [filled part of its front page](https://www.govinfo.gov/app/details/GPO-OILCOMMISSION){:target="_blank"} with travellers in Europe who were stuck without clean socks after a volcano in Iceland had grounded their flights. Investors were calm as well. Then the well turned out to be leaking, and far more than BP had first said. BP's share price next to the FTSE 100, the index of the largest companies in London:
 
 {% capture code_spill %}
 ```python
@@ -56,37 +52,25 @@ largest_falls = prices["BP.L"].pct_change().sort_values().head(5)
 {% endcapture %}
 {% include ft-chart.html id="bp-spill" src="/assets/data/article-charts.json" label="Share price of BP and the FTSE 100, daily closing prices in London with 20 April 2010 set to 100, 1 April to 31 December 2010, and BP divided by the index" code=code_spill mcp="What were the daily closing prices of BP in London (BP.L) in pence and of the FTSE 100 (^FTSE) from 1 April to 31 December 2010, how far below its close of 20 April 2010 did BP close at its lowest, and on which days did it fall most?" %}
 
-**The lowest close came on 29 June 2010, 53.8% below 20 April, while the FTSE 100 was 15.0% lower.** In New York the depositary shares bottomed a few days earlier, on 25 June, at $27.02 against $60.48. With about 3.1 billion of them outstanding, that took BP's market value from $189 billion to $85 billion. The fall came in steps, several of them on days of bad news about the leak. The worst day was 1 June, when the shares lost 13.1% after BP said over the weekend that its "top kill", pumping heavy mud into the well, had not worked.
+**The longer the oil kept flowing, the further the shares fell.**
 
-In those weeks the market had to price a bill that nobody could count yet. On 16 June, after a meeting with President Obama, BP agreed to put $20 billion into a fund for claims and to pay no more dividends in 2010. The shares rose 6.7% the next day. My reading is that a fixed number, even a large one, was easier to price than an open one, though the prices show the timing and not the cause. The leak itself was stopped on 15 July, when a new cap closed the well, and by then the shares had made back more than a quarter of their fall.
+Late in May BP tried a 'top kill', which means pumping heavy mud into the well until the oil can't push back any more. Tony Hayward, the chief executive, put the chance of success at [60 to 70 percent](https://www.govinfo.gov/app/details/GPO-OILCOMMISSION){:target="_blank"}. It failed over a weekend, and the first day of trading after it was the worst of the whole episode. By the end of June the shares had lost more than half of their value, and only a small part of that can be explained by a weak stock market. BP had to [deny talk](https://www.csmonitor.com/From-the-news-wires/2010/0625/BP-stock-plummets-with-oil-spill-clean-up-at-key-stage){:target="_blank"} that it was looking for protection against bankruptcy.
 
-## A $40.9 Billion Charge Turned a Year's Profit Into a Loss
+## A Summer Without Shrimp or Brides
 
-The accounts arrived on 27 July, with a charge of $32.2 billion for the second quarter and the news that Tony Hayward would hand over to Bob Dudley as chief executive on 1 October. By the end of the year the charge for the spill had reached $40.9 billion before tax. BP's profit before tax and its net income from 2005 to 2015:
+On the coast the damage had arrived weeks earlier. Dean Blanchard ran the biggest shrimp business of Louisiana on Grand Isle, and after a cold winter he was counting on a very good catch. The season [was cancelled just as it was about to start](https://www.govinfo.gov/app/details/GPO-OILCOMMISSION){:target="_blank"}. "I don't know what to do with myself," he told the commission that investigated the spill for the president. At the worst point more than a third of the American waters in the Gulf was closed to fishing.
 
-{% capture code_profit %}
-```python
-# pip install financetoolkit
-from financetoolkit import Toolkit
+The fear of oil kept visitors away too. In Orange Beach, Alabama, Sheryl Lindsay organised weddings on the sand, and one bride after the other called to cancel. The beach was dirty for about three weeks, she said, and people stayed away for the rest of the summer.
 
-toolkit = Toolkit(["BP"], api_key="FINANCIAL_MODELING_PREP_KEY", start_date="2005-01-01", end_date="2015-12-31", enforce_source="FinancialModelingPrep")
+**Hayward made the anger worse almost every time he spoke.**
 
-income = toolkit.get_income_statement()
-income = income.loc[["Revenue", "Income Before Tax", "Income Tax Expense", "Net Income"], "2005":"2015"] / 1e9
+He called the spill tiny compared to the size of the ocean. At the end of May, with oil in the marshes of Louisiana, he apologised for the disruption and added: "[I would like my life back](https://www.bbc.com/news/10360084){:target="_blank"}." Eleven men had died on the rig. Three weeks later he was seen at a sailing race around the Isle of Wight. In July BP announced that he would leave, and he said he had been "[demonised and vilified](https://www.channel4.com/news/demonised-and-vilified-tony-haywards-departure){:target="_blank"}".
 
-average_net_income_before = income.loc["Net Income", "2005":"2009"].mean()
-pretax_without_spill_charge_2010 = income.loc["Income Before Tax", "2010"] + 40.9
-```
-{% endcapture %}
-{% include ft-chart.html id="bp-profit" src="/assets/data/article-charts.json" label="Profit before tax and net income of BP per year in billions of US dollars, 2005 to 2015" code=code_profit mcp="What were the revenue, income before tax, income tax expense and net income of BP (BP) in each year from 2005 to 2015?" %}
+## Obama Asked for Twenty Billion
 
-**BP made a net loss of $3.72 billion in 2010, against an average profit of $20.6 billion a year from 2005 to 2009.** Profit before tax was a loss of $4.82 billion. Add the charge of $40.9 billion back and 2010 comes to about $36 billion before tax, more than in any year from 2005 to 2009. The oil price had recovered from 2009 and revenue rose to $302 billion. Next to that, the business that earned the money was untouched: in 2011 net income was $25.2 billion, the highest of the eleven years in the chart.
+In the middle of June President Obama called the leadership of BP to the White House. BP agreed to put $20 billion into a fund for the people and businesses that had lost income, run by somebody from outside the company. Obama [reminded its chairman](https://obamawhitehouse.archives.gov/the-press-office/statement-president-after-meeting-with-bp-executives){:target="_blank"} that the fishermen and shrimpers had only just come through Hurricane Katrina and a deep recession, and that many of them had little to fall back on. He also said that the fund was "not a cap", so the final bill could be higher.
 
-That is also why the market and the accounts were so far apart in June. The $105 billion the shares had lost at the low was about five years of BP's normal net income, and more than the $55.5 billion before tax that BP had booked for the spill by the end of 2015. A provision is a best estimate of what is known, and in 2010 the fines under the Clean Water Act and the claims of businesses along the Gulf coast were not known.
-
-## The Dividend Paid for the Spill
-
-BP had been one of the largest dividend payers in the London market, at 14 US cents a share every quarter since late 2008. BP paid the $20 billion fund out of cash, and the first thing it stopped in order to pay for it was the dividend. The dividend per share by quarter, and BP's cash flow per year:
+On the same day BP [scrapped its dividend](https://www.sec.gov/Archives/edgar/data/313807/000119163810000743/bp201006166k3.htm){:target="_blank"} for the rest of the year. The dividend per share, and the cash that came in and went out:
 
 {% capture code_dividend %}
 ```python
@@ -105,13 +89,43 @@ cash_flow = cash_flow.loc[["Cash Flow from Operations", "Capital Expenditure", "
 {% endcapture %}
 {% include ft-chart.html id="bp-dividend" src="/assets/data/article-charts.json" label="Dividend per ordinary share of BP in US cents by quarter, 2008 to 2015, and cash from operations, capital spending and dividends paid per year in billions of US dollars, 2005 to 2015" code=code_dividend mcp="What dividends did BP (BP) pay per share in each quarter from 2008 to 2015, and what were its cash flow from operations, capital expenditure and dividends paid in each year from 2005 to 2015?" %}
 
-**BP paid no dividend for three quarters, and when it came back in February 2011 it was 7 cents a share, half the 14 cents of before.** In cash that meant $2.63 billion paid to shareholders in 2010, against $10.48 billion in 2009, a saving of $7.9 billion in the year that cash from operations halved to $13.6 billion. The dividend then rose every year or so, to 10 cents in late 2014, and was still below its old level at the end of 2015.
+**Shareholders, many of them British savers, gave up their income so that BP could pay the Gulf.**
 
-The rest of the money came from selling assets. BP set out to sell $30 billion of them in July 2010, and the cash flow shows the result: capital spending stayed at about $18 billion a year and net debt hardly moved, at $26.8 billion at the end of 2010 against $26.3 billion a year earlier. My reading is that the dividend was the one payment that BP could stop on its own, without a buyer or a lender, which is why the shareholders paid for the first year of the spill with their income while the creditors were left almost where they were.
+That was felt far from Louisiana. BP paid [about 12% of all dividends](https://insideclimatenews.org/news/16062010/obama-secures-20-billion-clean-fund-bp-shareholders-forfeit-dividend/){:target="_blank"} of British companies, and most pension funds in the country owned the shares. When the dividend came back early the next year it was half of what it had been, and in the years up to 2015 it never returned to its old level.
 
-## The Bill Kept Growing for Five Years
+Even so, the shares went up on the day after the meeting. My reading is that a fixed amount, even a very large one, was easier to live with than an open one, though the prices only show the timing. A month later a new cap finally closed the well, 87 days after the explosion.
 
-Most of the charges after 2010 were set by courts and settlements. On 15 November 2012 BP pleaded guilty to 14 criminal counts and agreed to pay $4 billion, including a criminal fine of $1.256 billion. On 4 September 2014 Judge Carl Barbier in New Orleans found that BP had been grossly negligent, which raised the maximum fine under the Clean Water Act, and on 2 July 2015 BP agreed to settle the claims of the federal government and five Gulf states for up to $18.7 billion, paid over 18 years. BP's share price against the FTSE 100 over those years, and in the third tab up to December 2025:
+## The Oil Business Kept Earning
+
+At the end of July BP showed for the first time what the spill did to its accounts, together with [a plan to sell oil fields and other assets](https://www.sec.gov/Archives/edgar/data/313807/000119163810000876/bp201007276k.htm){:target="_blank"} to raise cash. By the end of the year it had set aside [about $40 billion](https://www.sec.gov/Archives/edgar/data/313807/000119163811000100/bp201102016k5.htm){:target="_blank"}, roughly two years of its usual profit. BP's profit before and after the spill:
+
+{% capture code_profit %}
+```python
+# pip install financetoolkit
+from financetoolkit import Toolkit
+
+toolkit = Toolkit(["BP"], api_key="FINANCIAL_MODELING_PREP_KEY", start_date="2005-01-01", end_date="2015-12-31", enforce_source="FinancialModelingPrep")
+
+income = toolkit.get_income_statement()
+income = income.loc[["Revenue", "Income Before Tax", "Income Tax Expense", "Net Income"], "2005":"2015"] / 1e9
+
+average_net_income_before = income.loc["Net Income", "2005":"2009"].mean()
+pretax_without_spill_charge_2010 = income.loc["Income Before Tax", "2010"] + 40.9
+```
+{% endcapture %}
+{% include ft-chart.html id="bp-profit" src="/assets/data/article-charts.json" label="Profit before tax and net income of BP per year in billions of US dollars, 2005 to 2015" code=code_profit mcp="What were the revenue, income before tax, income tax expense and net income of BP (BP) in each year from 2005 to 2015?" %}
+
+**The year of the spill ended in a loss, and the year after it was the best of the eleven in the chart.**
+
+The Macondo well was one of many. Everywhere else BP went on pumping and selling oil, and the oil price had recovered from the financial crisis. Without the spill, 2010 would have been an excellent year.
+
+I would not say that investors had simply panicked in June. An amount set aside in the accounts covers what a company can estimate at that moment, and the fines and most of the claims still had to go through the courts. The shareholders had to put a price on that part as well.
+
+## Five Years of Judges
+
+The president's commission concluded that the disaster [could have been prevented](https://www.govinfo.gov/app/details/GPO-OILCOMMISSION){:target="_blank"}. It found mistakes by BP, by Transocean, the owner of the rig, and by Halliburton, which had done the cement work in the well. It also pointed to an explosion at BP's refinery in Texas City, where fifteen people had been killed five years earlier and investigators had already been critical of how the company dealt with safety.
+
+In 2012 BP [agreed to plead guilty to crimes](https://www.sec.gov/Archives/edgar/data/313807/000119163812001476/bp201211156k2.htm){:target="_blank"} over the deaths and the spill. Two years later Judge Carl Barbier in New Orleans blamed the blowout on BP's "[profit-driven decisions](https://www.csmonitor.com/USA/USA-Update/2014/0904/Federal-judge-rules-BP-grossly-negligent-in-Gulf-oil-spill){:target="_blank"}" and found the company grossly negligent, which opened the way to a far higher fine. BP disagreed and said it would appeal. In the summer of 2015 it [settled with the American government and the five states on the Gulf](https://www.sec.gov/Archives/edgar/data/313807/000119163815000881/bp201507026k.htm){:target="_blank"} for up to $18.7 billion, spread over many years. Bob Dudley, who had taken over from Hayward, spoke of "[clarity and certainty for all parties](https://www.pbs.org/newshour/nation/bp-pay-18-7-billion-5-states-gulf-mexico-oil-spill){:target="_blank"}". The shares over those years, and in the third tab up to December 2025:
 
 {% capture code_years %}
 ```python
@@ -138,15 +152,15 @@ end_of_2025 = rebased.loc["2025-12-31"]
 {% endcapture %}
 {% include ft-chart.html id="bp-years" src="/assets/data/article-charts.json" label="Share price of BP and the FTSE 100, weekly closing prices in London with 20 April 2010 set to 100, January 2010 to December 2015 and to December 2025, and BP divided by the index" code=code_years mcp="What were the weekly closing prices of BP in London (BP.L) and of the FTSE 100 (^FTSE) from January 2010 to 31 December 2025 when 20 April 2010 is set to 100, and what was the highest daily close of BP from 2011 to 2015 and from 2016 to 2025?" %}
 
-**At the end of 2015 BP's shares were 46.0% below 20 April 2010, while the FTSE 100 was 7.9% higher.** They never got back to their level of before the blowout in these years: the highest point after 2010 was on 24 June 2014, still 20.1% below it. That summer the oil price started to fall by more than half, which took the shares of every oil company down with it, so the last 18 months of the chart are not about the spill alone.
+**The shares never got back to where they had been on the day of the explosion.**
 
-Before that fall, the gap with the index had settled at about a third. My reading is that the market kept a discount on BP for the bill that the courts had still to set, and the dividend that was smaller than before. With the settlement of July 2015 that bill finally got an upper limit, five years after the market had first tried to put a number on it.
+For a few years they settled well below the rest of the London market, which fits with a company that had a smaller dividend and a court case without an end date. Then, in the summer of 2014, [the oil price collapsed](/articles/oil-price-crash-2014), and that hurt every oil company. From there on the chart is about much more than the spill.
 
-After 2015 the shares came closer to their old level without getting back to it, with a highest daily close 8.7% below it on 4 October 2018. In December 2025 they ended the year at 432.8 pence, 34.0% below 20 April 2010, while the FTSE 100 was 71.7% higher.
+By the end of 2015 BP had booked about $55 billion for the disaster in total. At the low point of June 2010 investors had taken off almost twice as much. They seem to have feared an even larger bill than the one BP had booked by then. In December 2025 the shares stood about a third below their level of before the explosion, while the index was more than 70% above its own. A lot happened to the oil price in those years, so I would not put that gap down to one well.
 
-## Then and Now: PG&E Could Not Pay Its Fire Bill
+## Then and Now: PG&E Could Not Pay for Its Fires
 
-On 8 November 2018 the Camp Fire started in Butte County, California. It killed 85 people and destroyed the town of Paradise, and investigators of the state found in May 2019 that power lines of the utility PG&E had started it. PG&E had already stopped its dividend on 20 December 2017, after the wildfires of October 2017. PG&E's shares against the S&P 500, and its profit in the years around the fire:
+Early on a November morning in 2018 a fire started in the hills of northern California. It reached the town of Paradise within hours, destroyed most of it and killed 85 people. The Camp Fire, as it was called, had been [started by the power lines](https://www.sec.gov/Archives/edgar/data/1004980/000100498020000026/pcg-20200331.htm){:target="_blank"} of PG&E, the electricity company of the region, which later [pleaded guilty to 84 counts of involuntary manslaughter](https://www.nbcnews.com/news/us-news/california-wildfire-survivors-struggle-rebuild-settlement-money-trickl-rcna45049){:target="_blank"}. PG&E's shares and its profit in the years around the fire:
 
 {% capture code_then_now %}
 ```python
@@ -168,11 +182,11 @@ income = income.loc[["Revenue", "Operating Income", "Net Income", "Weighted Aver
 {% endcapture %}
 {% include ft-chart.html id="bp-then-now" src="/assets/data/article-charts.json" label="Share price of PG&E and the S&P 500, daily closing prices with 7 November 2018 set to 100, October 2018 to December 2020, and operating income and net income of PG&E per year in billions of US dollars, 2016 to 2020" code=code_then_now mcp="What were the daily closing prices of PG&E (PCG) and the S&P 500 (^GSPC) from 1 October 2018 to 31 December 2020, how far below its close of 7 November 2018 did PG&E close at its lowest, and what were its operating income, net income and weighted average shares in each year from 2016 to 2020?" %}
 
-**PG&E's shares closed 63.6% below their level of 7 November 2018 one week later, on 15 November, and 92.2% below it at their lowest, on 28 October 2019.** BP had lost 53.8% at its worst. The difference was the size of the bill against the company. PG&E made net losses of $6.85 billion in 2018 and $7.66 billion in 2019, after a profit of $1.65 billion in 2017, and the claims for the fires were widely estimated at more than $30 billion, far more than the company could pay. On 14 January 2019 it said it would file for bankruptcy, and the shares fell 52.4% that day. It filed on 29 January.
+**BP could pay from its profits and the sale of assets, and PG&E was bankrupt within three months.**
 
-PG&E left bankruptcy on 1 July 2020. The trust for the victims of the fires got $13.5 billion, half of it in new PG&E shares, and the company raised $9 billion more in new equity. The number of shares went from 530 million in April 2020 to 1.94 billion at the end of July, and at the end of 2020 the shares stood 74.5% below their level before the fire, against a rise of 33.5% for the S&P 500. BP had paid its bill out of profit, asset sales and a year of dividends, and its shareholders kept the company. PG&E's shareholders had to share it with the people the fire had hurt.
+The claims for this fire and the ones before it were estimated at more than $30 billion, and a utility that earned less than $2 billion in a good year could never pay that. A bankruptcy court had to divide what there was. The victims were promised [$13.5 billion, half of it in new PG&E shares](https://www.sec.gov/Archives/edgar/data/1004980/000100498020000048/pcg-20200630.htm){:target="_blank"}, so people who had lost their house became part owners of the company that had caused the fire. The old shareholders were left with a much smaller slice. Nearly four years after the fire, survivors were [living in trailers and tents](https://www.nbcnews.com/news/us-news/california-wildfire-survivors-struggle-rebuild-settlement-money-trickl-rcna45049){:target="_blank"} while they waited for the rest of their money.
 
-From these two cases I would read three things after an accident with no upper limit on the bill: the first estimate against a normal year's profit, whether the company can put a fixed number on the claims, and how much cash it can raise without its shareholders. BP's charge of $40.9 billion came to about two years of its net income, which it could pay, while PG&E's bill ran to many years of profit. None of the three says what the shares are worth.
+After a disaster like this the first estimate of the bill says little, because it only holds what is known by then. I would look at how it compares with a normal year of profit, and at whether the company can agree on an amount before its cash runs out. BP was rich enough to buy itself that time. The people on the Gulf coast had some benefit from that as well, however angry they were, because a company that earns well can keep paying its claims.
 
 ### Data and method
 
@@ -180,7 +194,7 @@ From these two cases I would read three things after an accident with no upper l
 
 **How the series is built:** the share prices are adjusted for later splits and leave dividends out. BP reports in US dollars, its shares trade in London in pence, and each depositary share in New York stands for six ordinary shares. Both companies report per calendar year.
 
-**What I did to it:** each pair of lines is set to 100 on the last close before the event, which is 20 April 2010 for BP and 7 November 2018 for PG&E. The ratio to the index is the rebased line of the company divided by the rebased index, times 100. BP's market value is the close of its depositary shares times the weighted number of shares of 2010 in the statements, in depositary shares. The dividend per ordinary share is the dividend per depositary share divided by six.
+**What I did to it:** each pair of lines is set to 100 on the last close before the event, which is 20 April 2010 for BP and 7 November 2018 for PG&E. The ratio to the index is the rebased line of the company divided by the rebased index, times 100. BP's market value is the close of its depositary shares times the weighted number of shares of 2010 in the statements, in depositary shares: it went from $189 billion on 20 April to $85 billion on 25 June 2010, the lowest close in New York. The dividend per ordinary share is the dividend per depositary share divided by six.
 
 **Limits:** the spill charges are not a line of their own in these statements, so the $40.9 billion and $55.5 billion are BP's own figures. The price lines leave out dividends, which BP cut and the FTSE 100 companies kept paying, so up to 2015 BP's shareholders did somewhat worse than the gap in the charts. Over the longer period to 2025 dividends count for much more, and the price lines don't show the total return. The reasons I give for the moves of the share price are readings that these numbers can't test.
 
