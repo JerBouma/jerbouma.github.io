@@ -4,7 +4,7 @@ seo_title: "Bank Restriction Act 1797: Prices Rose 73%, Then Fell 37%"
 date: 2027-04-27 15:00:00 +0200
 last_modified_at: 2027-04-27
 permalink: /articles/bank-restriction-act-1797
-excerpt: "The Bank of England stopped paying gold for its notes in 1797 and did not resume until 1821. Consumer prices rose 73% up to 1813 and then fell 37% on the way back to gold."
+excerpt: "In 1797 the Bank of England stopped paying gold for its notes, for what was meant to be a short while. It took a generation to go back, and going back hurt as well."
 description: "After the Bank Restriction Act of 1797 the Bank of England paid no gold for 24 years. UK consumer prices rose 73% to 1813 and fell 37% by 1822, while consol yields stayed near 5%."
 layout: single
 classes: wide-sidebar article-document
@@ -13,11 +13,7 @@ collection: article
 tags: [Macroeconomics, History]
 share: true
 series: history
-standfirst: "In the fifth year of the war with France, the Bank of England was told to stop paying gold for its notes. The pound stayed a paper currency for 24 years."
-key_points:
-  - "Consumer prices in the United Kingdom rose 73% between 1797, the year the Bank of England stopped paying gold for its notes, and 1813, which is 3.5% a year."
-  - "The yield on consols was 5.91% in 1797 and averaged 4.65% from 1799 to 1821, so lenders never asked to be paid for the inflation."
-  - "The return to gold took it back: prices fell 37% between 1813 and 1822, to 9.7% above their level of 1797, and the 1813 level was not passed again until 1917."
+standfirst: "A small French landing in Wales was enough to cut the pound loose from gold. The country had to get used to paper money, and then argue its way back."
 cover:
   image: /assets/images/articles/bank-restriction-act-1797/cover.jpg
   alt: "An engraving of the Bank of England on Threadneedle Street in London in 1797, a long colonnaded stone front with a carriage and two horses passing and people walking in the street."
@@ -28,15 +24,17 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-On 26 February 1797 the Privy Council ordered the Bank of England to stop paying out gold for its notes. Sixteen years later, in 1813, consumer prices in the United Kingdom were 73% higher than in 1797.
+In February 1797 Britain had been at war with revolutionary France for four years, and there were constant rumours of an invasion. On a Wednesday late that month four French ships [put some 1,400 men ashore](https://aber.ac.uk/en/news/archive/2023/02/title-262072-en.html){:target="_blank"} near Fishguard in Wales. More than half of them came out of prison, and they surrendered two days later to a smaller force of local militia and volunteers. The scare travelled faster than that. When the news reached London on Saturday, the ministers met at once, and on Sunday the King himself [came in from Windsor](https://www.gold.org/sites/default/files/documents/1797feb27.pdf){:target="_blank"}, which nobody could remember happening before. By the end of that day it was decided that the Bank of England had to stop paying out gold.
 
-What happens to prices when a central bank no longer has to redeem its money? Here they rose 3.5% a year for 16 years and then fell 37% in nine, because Parliament took the pound back to gold at the old rate. The yield on government debt hardly moved through all of it, which suggests that lenders expected that return from the start. A suspension that everyone takes to be temporary behaves very differently from a currency without an anchor. I follow the Bank's balance sheet, prices, wages and yields from 1790 to 1825 in the Bank of England's "[A millennium of macroeconomic data](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}", and set the episode next to the suspension of 1914.
+Until then, anyone holding one of the Bank's notes could walk in and exchange it for gold coins. The notes were worth something because of that promise, and now the promise was set aside. It was meant to be a short emergency measure. What happens to a country's money when there is nothing behind it any more, and can you go back?
 
-## The Bank's Balance Sheet Grew 85%, in Step With the Economy
+## Paper Money Reached Ordinary People
 
-The suspension began as an emergency. Britain had been at war with France since 1793, the government borrowed heavily from the Bank, and gold left the country to pay armies and allies. When French troops landed near Fishguard in Wales on 22 February 1797, people went to their banks for coin, and four days later the Bank was told to stop paying. Parliament confirmed the order in the Bank Restriction Act of 3 May 1797, which was meant to be temporary and was renewed time after time until 1821.
+The French landing was the last push. Gold had been [flowing out of the country](https://hummedia.manchester.ac.uk/schools/soss/economics/discussionpapers/EDP-1808.pdf){:target="_blank"} for a couple of years, to allies who were paid to fight and to France, which was going back to coins after its own paper money had collapsed. A bank in Newcastle had just stopped paying, and worried people all over the country wanted coins in their hands.
 
-A bank that does not have to pay out gold can lend as much as it likes. The balance sheet is the simplest measure of how far the Bank went: everything it had lent to the government and to merchants, plus its gold. In millions of pounds, and on the second tab against the size of the economy:
+On the Monday after the decision, hundreds of London merchants publicly agreed to keep accepting the notes as if nothing had changed. Within days the Bank was allowed to issue notes for small amounts, and the first of £1 and £2 appeared. A pound was about what a labourer earned in a week, so many people now held a banknote for the first time. The cartoonist James Gillray drew the prime minister, William Pitt, courting [an old lady in a dress of banknotes](https://www.bankofengland.co.uk/explainers/who-is-the-old-lady-of-threadneedle-street){:target="_blank"} while he reached for her gold, and the Bank has been called the Old Lady of Threadneedle Street ever since.
+
+The obvious fear was that a bank which no longer has to pay out gold will print and lend without end. Its balance sheet, which is everything it had lent to the government and to merchants plus its gold, shows how far it went:
 
 {% capture code_bank %}
 ```python
@@ -69,17 +67,13 @@ data = data.loc["1790":"1825"]
 {% endcapture %}
 {% include ft-chart.html id="br-bank" src="/assets/data/article-charts.json" label="Balance sheet of the Bank of England in millions of pounds and as a share of GDP, 1790 to 1825" code=code_bank mcp="How large was the balance sheet of the Bank of England as a share of nominal GDP in each year from 1790 to 1825 in the Bank of England's millennium of macroeconomic data, and what was the nominal GDP of the United Kingdom in those years?" %}
 
-**The balance sheet grew 85% between 1797 and 1813, from £28.0 million to £51.8 million, and nominal GDP grew 88%.**
+**By 1813 the Bank had grown to almost twice its size, and so had the economy around it, measured in pounds.**
 
-It peaked in 1817 at £56.3 million, twice the amount of 1797.
+Compared with the economy it was therefore about as large as before. The Bank [said no to the government more than once](https://hummedia.manchester.ac.uk/schools/soss/economics/discussionpapers/EDP-1808.pdf){:target="_blank"}, even during the war. That doesn't settle the matter, because part of the growth in pounds was simply higher prices, and the figures can't say whether the lending pushed up prices or followed them.
 
-Against the economy the Bank was therefore no larger than before. Its balance sheet was 10.8% of GDP in 1797 and averaged 11.1% over the 25 years to 1821, well below the 16.2% of 1790.
+## Bread Became Expensive and Forgers Were Hanged
 
-That does not clear the Bank, because nominal GDP is itself partly prices. Of the 88%, output at constant prices accounts for 28% and the GDP deflator, the price of everything produced, for 47%. The Bank's lending and prices went up together, and the data can't say which one led. That was the argument of the time. David Ricardo and the Bullion Report of 1810 held that the Bank had issued too much. The Bank's directors answered that they only lent against real trade, and that harvests and the war did the rest.
-
-## Prices Rose 73% in 16 Years, and Wages Did Not Keep Up
-
-Prices moved too unevenly for either side to be wholly right. The consumer price index measures what a household paid, at this time mostly for food. With 1797 at 100, and on the other tabs the change per year and prices against earnings:
+For most families the price that counted was that of bread. Bad weather ruined part of the harvest at the end of the 1790s and the price of grain [tripled](https://www.campop.geog.cam.ac.uk/blog/2024/08/29/hansel-and-gretel/){:target="_blank"}. Parliament tried to stretch the flour by allowing [only wholemeal bread](https://en.wikipedia.org/wiki/Making_of_Bread,_etc._Act_1800){:target="_blank"}, which people hated so much that the law was gone again within two months. In Sussex a group of women went to a mill and took it out on the miller. Prices in those years, with the change per year and the earnings of workers on the other tabs:
 
 {% capture code_prices %}
 ```python
@@ -120,15 +114,19 @@ inflation = data["Inflation"].loc["1790":"1825"]
 {% endcapture %}
 {% include ft-chart.html id="br-prices" src="/assets/data/article-charts.json" label="Consumer price index, GDP deflator and earnings per head in the United Kingdom, 1790 to 1825" code=code_prices mcp="How did the consumer price index, the GDP deflator and earnings per head of the United Kingdom change from 1790 to 1825 in the Bank of England's millennium of macroeconomic data, each as an index with 1797 at 100, and what was consumer price inflation in each of those years?" %}
 
-The rise came in bursts. Prices went up 21% in 1799 and 30% in 1800, after two failed harvests, and fell 23% in 1802 when the harvests recovered and a short peace was signed.
+**By 1813 the cost of living was almost three quarters higher than in 1797, and pay had risen by far less.**
 
-In 12 of the 25 years from 1797 to 1821 prices fell. The Bank's lending can't explain jumps and falls like these, so the path from year to year belongs to the harvests and the war. What they leave unexplained is that every fall ended higher than the one before: prices were 15% above 1797 in 1803 and 31% above it in 1807.
+It went up and down with the harvests and the war, so paper money alone can't be the explanation. When better harvests and a short peace came, prices dropped sharply, although they never fell all the way back. The people who lived on wages paid for most of it. Farmers and merchants could sell at the new prices, and anyone with a debt repaid it in pounds that bought less.
 
-**Earnings per head rose 40% between 1797 and 1813 while consumer prices rose 73%, so what a worker could buy fell 19%.** The inflation of the paper pound was paid for mostly by people who lived on wages. A farmer or a merchant sold at the new prices, and anyone with a debt repaid it in cheaper pounds.
+The small notes brought misery of their own. They were easy to copy, and they ended up with people who [had never used paper money and often could not read](https://www.bankofengland.co.uk/about/history){:target="_blank"}. Passing on a false one could cost you your life. More than 300 people were hanged for forgery in these years, and in 1819 the artist George Cruikshank made [a mock banknote signed by a hangman](https://www.bankofengland.co.uk/museum/online-collections/banknotes/counterfeit-and-imitation-notes){:target="_blank"} to show what he thought of it.
 
-## Consol Yields Stayed Near 5% Through the Inflation
+## Parliament Quarrelled While Lenders Stayed Calm
 
-Someone who lends for ever at a fixed coupon should fear inflation most of all. Consols were perpetual government bonds without a redemption date, so their yield shows what the market expected of the pound over the very long run. The yield, with the rate at which the Bank itself lent:
+The emergency measure was extended again and again. The Bank itself had wanted to pay gold again before the first year was over, and [Pitt did not allow it](https://cgr.sbm.qmul.ac.uk/CGRWP67.pdf){:target="_blank"}. Ten years later the Bank and much of the City had grown used to the situation and preferred to keep it.
+
+Others had lost their patience. The economist David Ricardo was among those who [blamed the rising prices on too many banknotes](https://hetwebsite.net/het/schools/bullion.htm){:target="_blank"}, and in 1810 a committee of the House of Commons agreed with them. It wanted the Bank to [pay gold again within two years](https://www.gold.org/sites/default/files/documents/1810jun8.pdf){:target="_blank"}, war or no war. With Napoleon in control of much of Europe, Parliament voted the idea down.
+
+You would expect the people who lent to the government to be the most worried of all. Many held consols, bonds that paid a fixed amount for ever and had no date on which the money came back, so inflation ate straight into what they received. The yield shows what return they asked for:
 
 {% capture code_yields %}
 ```python
@@ -159,13 +157,13 @@ data = data.loc["1790":"1825"]
 {% endcapture %}
 {% include ft-chart.html id="br-yields" src="/assets/data/article-charts.json" label="Yield on consols and Bank Rate, 1790 to 1825" code=code_yields mcp="What were the yield on consols and Bank Rate in each year from 1790 to 1825 in the Bank of England's millennium of macroeconomic data, and what did the consol yield average from 1799 to 1821?" %}
 
-The yield peaked at the suspension itself. It was 3.33% in 1792, the last year of peace, and 5.91% in 1797 and 5.93% in 1798, which the dataset had not shown since 1714 and does not show again until 1961. It was the worst year of the war for the government's credit.
+**After the scare of the first two years, lenders were satisfied with a little under 5%, even while prices kept rising.**
 
-**From 1799 to 1821 the consol yield averaged 4.65% and was never above 5.25%, while prices rose 3.5% a year up to 1813.** Lenders did not ask for more when the pound lost value. My reading is that they took the old gold price as a promise, because the Act was only ever extended for a limited time. The data shows the calm in yields and can't prove the reason for it. The Bank's own rate says even less. It stood at 5% in every year from 1720 to 1821, so it was not used to manage the currency.
+My reading is that they expected the old pound to come back. The law said so too: as it stood, the Bank had to pay gold again [six months after a peace treaty](https://www.gold.org/sites/default/files/documents/1810jun8.pdf){:target="_blank"}. Next to that, the Bank had built up its good name over a century, which the historians Patrick O'Brien and Nuno Palma see as [the reason the paper pound worked at all](https://hummedia.manchester.ac.uk/schools/soss/economics/discussionpapers/EDP-1808.pdf){:target="_blank"}. The yields show that lenders were calm and can't prove why.
 
-## The Return to Gold Took Prices Down 37%
+## The Way Back Was Paid by Those in Debt
 
-Parliament kept that promise, although the way back had costs of its own. In 1810 the Bullion Report had asked for a return to gold within two years, and Parliament did not follow it while the war lasted. After the war it passed Peel's Act in 1819, and on 1 May 1821 the Bank paid gold coin for its notes again, at the rate of before 1797. Prices, earnings and output with 1813 at 100, on the second tab the coin in circulation and on the third consumer prices up to 2025:
+Napoleon was beaten at Waterloo in 1815, and the old excuse was gone. It still took until 1819 before a committee led by the young Robert Peel, a later prime minister, got a date through Parliament. The return went in steps, at first [only in bars of gold](https://api.parliament.uk/historic-hansard/commons/1819/may/26/resolutions-respecting-the-resumption-of){:target="_blank"} that no ordinary person would ever ask for. The coins were brought forward to the spring of 1821, because the Bank had collected enough gold and because [fewer small notes meant less forgery](https://api.parliament.uk/historic-hansard/commons/1821/mar/19/bank-cash-payments-bill){:target="_blank"}. A pound was again worth the same weight of gold as before the landing at Fishguard. What that did to prices, pay and output, with the coins in circulation and the long run of prices on the other tabs:
 
 {% capture code_return %}
 ```python
@@ -211,17 +209,17 @@ prices_to_2025 = prices_to_2025 / prices.loc["1797"] * 100
 {% endcapture %}
 {% include ft-chart.html id="br-return" src="/assets/data/article-charts.json" label="Consumer price index, earnings per head and real GDP of the United Kingdom from 1813 to 1825, coin in circulation from 1790 to 1830 and consumer prices from 1790 to 2025" code=code_return mcp="Using the Bank of England's millennium of macroeconomic data, how did the consumer price index, earnings per head and real GDP of the United Kingdom change from 1813 to 1825, each as an index with 1813 at 100, and how much coin was in circulation outside the Bank of England in each year from 1790 to 1830? And how did the consumer price index continue from 1790 to 2016 and the consumer price index of the United Kingdom from 2016 to 2025 in the Global Macro Database, as an index with 1797 at 100?" %}
 
-**Consumer prices fell 37% between 1813 and 1822, which left them 9.7% above their level of 1797.** Most of it came before the Bank paid a single coin: by 1820 prices were already 26% below 1813. The price level of 1813 was not passed again until 1917.
+**Between 1813 and 1822 the cost of living fell by more than a third.**
 
-The fall did not stop the economy. Real GDP was 15% higher in 1822 than in 1813, and earnings fell 19%, far less than prices, so the worker who had lost a fifth of his buying power got it back with something on top. The losers were the ones who had gained before. Nominal GDP was 18% lower in 1822 than in 1813, and anyone who had rented land or borrowed at war prices, the government included, owed the same number of pounds out of a smaller income.
+A large part of that came before the law of 1819 was passed, in the years around the end of the war. Pay fell less than prices, so workers who kept their job could buy more than before, and the economy as a whole kept growing.
 
-Gold came back into daily use slowly. The coin in circulation outside the Bank went from £42.4 million in 1797 to £17.9 million in 1817, replaced by paper, and was back at £41.2 million in 1825.
+The pain was on the side of those who had borrowed or rented land when prices were high. They owed the same number of pounds and received far fewer for their crops. In 1822 more than a thousand landowners and farmers in Kent [sent a petition to Parliament](https://api.parliament.uk/historic-hansard/lords/1822/feb/21/agricultural-distress){:target="_blank"}, in which they blamed their taxes and said that the change in the value of money had made these much heavier. Charles Western, a member of the Commons, called the return to gold [one of the most "impolitic, and mischievous measures"](https://api.parliament.uk/historic-hansard/commons/1822/jun/11/resumption-of-cash-payments){:target="_blank"} ever adopted. William Huskisson answered him with the case of someone who had lent money in 1796 and had been paid back in weaker pounds for years. Who had looked after him? Both had a point, I think. A change in the value of money always takes something from one side of a loan and gives it to the other.
 
-Prices stayed near where the return had left them for most of a century, with the index between 99 and 133 from 1822 to 1913 (1797 = 100). From 1914 they rose 4.3% a year, and in 2025 they were 131 times as high as in 1797.
+The old pound then lasted for most of a century, with prices that moved up and down without going anywhere. They only passed their level of 1813 in 1917, in the middle of another great war. After that the direction was up, and in 2025 the cost of living was about 130 times that of 1797.
 
-## Then and Now: In 1925 the Same Road Back Held for Six Years
+## Then and Now: In 1925 Britain Tried It Again
 
-The United Kingdom did the same thing once more. With the outbreak of war in 1914 gold payments stopped in practice, and in 1925 the country went back to gold at the old rate of $4.86 to the pound. Consumer prices by years since each suspension, with the dollar rate and the consol yield after 1914 on the other tabs:
+In August 1914 much the same happened as in 1797. Within days of going to war with Germany the government [issued its own notes](https://www.gold.org/sites/default/files/documents/1914aug6.pdf){:target="_blank"} of a pound and ten shillings, and the gold coins disappeared from people's pockets. When the war was over, hardly anyone in power doubted that the old pound had to come back. Winston Churchill, who was in charge of the country's finances, told the House of Commons in 1925 that it had [always been taken "as a matter of course"](https://api.parliament.uk/historic-hansard/commons/1925/apr/28/return-to-gold-standard){:target="_blank"}. Prices after both suspensions, with the pound against the dollar and the yield on consols after 1914 on the other tabs:
 
 {% capture code_then_now %}
 ```python
@@ -252,15 +250,11 @@ later = data[["Dollars per pound", "Consol yield"]].loc["1914":"1931"]
 {% endcapture %}
 {% include ft-chart.html id="br-then-now" src="/assets/data/article-charts.json" label="Consumer price index of the United Kingdom by years since the suspensions of 1797 and 1914, with dollars per pound and the consol yield from 1914 to 1931" code=code_then_now mcp="Using the Bank of England's millennium of macroeconomic data, how did the consumer price index of the United Kingdom change from 1914 to 1931 as an index with 1914 at 100, compared with 1797 to 1822 as an index with 1797 at 100, and what were the dollar to pound exchange rate and the consol yield in each year from 1914 to 1931?" %}
 
-The second inflation was faster and larger. Prices were 2.6 times their 1914 level by 1920, after six years, where the first episode needed 16 years for 73%. The consol yield again stayed low, with a highest yearly average of 5.37% in 1920.
+**In 1925 prices were still almost twice as high as before the war, where in 1822 they had come nearly all the way back.**
 
-**Prices fell 26% between 1920 and 1923, and in 1925 they were 90% above their level of 1914, where in 1822 they had come back to within 9.7% of 1797.**
+The old rate against gold was possible again because prices in the United States had gone up as well. Officials knew that the pound [might be somewhat too expensive](https://eprints.whiterose.ac.uk/id/eprint/232472/1/Mr%20Churchill%20%20Mr%20Keynes%20and%20the%20UK%20s%20Re-Entry%20to%20and%20Exit%20from%20the%20Gold%20Standard.pdf){:target="_blank"} and thought the rest would sort itself out. It lasted six years. In the crisis of 1931, with money leaving London, the government [gave up gold](https://api.parliament.uk/historic-hansard/commons/1931/sep/21/gold-standard-amendment-bill){:target="_blank"}, and according to his doctor Churchill later spoke of the return as the biggest blunder of his life.
 
-The old rate against gold could be restored because prices in the United States had risen as well, and the pound, which had bought $3.66 on average in 1920, bought $4.86 in 1926. The old price level did not come back with it.
-
-The first return to gold held from 1821 until 1914, which is 93 years, while the second ended in September 1931 after six. The price data can't say why the second one failed. It does show that the first return was made with prices almost back where they started, and the second with prices far above it.
-
-The same two series are useful for any currency whose anchor has been set aside, whether that is gold, a fixed rate or an inflation target. The long yield says whether the market reads the break as temporary, and between 1799 and 1821 it averaged 4.65% with prices rising 3.5% a year. Next to that, I would check how far prices have moved from the old anchor, because that distance is the deflation a return asks for. After 1813 that was 37%, in an economy that kept growing while it happened.
+I would not say that the price level alone decided it, since the world of 1931 had many other problems. It is still the first thing I would look at when a country wants to return to an old promise about its money, whether that is gold or a fixed exchange rate. The further prices have moved away, the more they have to fall to make the old rate fit, and the more people with debts will have to pay for it.
 
 
 ### Data and method
