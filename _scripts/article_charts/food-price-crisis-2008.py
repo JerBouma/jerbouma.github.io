@@ -61,14 +61,24 @@ def charts() -> dict:
     real = economics.get_commodity_prices(commodity=[RICE, WHEAT], deflate_with="United States", rounding=2)
     real.index = real.index.astype(str)
 
-    out["fp-grains"] = line(
-        "Rice, wheat and maize prices", prices.loc["2005-01":"2010-12"], GRAINS, "price", 2,
-        subtitle="US dollars per tonne, monthly average, January 2005 to December 2010",
-        note=[
+    # the second tab of the first chart runs the same series to December 2025
+    later = Economics(start_date="1960-01-01", end_date="2025-12-31").get_commodity_prices(commodity=list(GRAINS))
+    later.index = later.index.astype(str)
+
+    out["fp-grains"] = {
+        "type": "tabs",
+        "title": "Rice, wheat and maize prices",
+        "subtitle": "US dollars per tonne, monthly average, January 2005 to December 2010 and, in the second tab, to December 2025",
+        "note": [
             "Rice is Thai white rice with 5% broken grains, the usual benchmark of the export market. Wheat is US hard red winter wheat and maize is US No. 2 yellow, both priced at the Gulf of Mexico.",
             "Prices are in dollars of the day and not adjusted for inflation.",
         ],
-        source=WB_SOURCE)
+        "source": WB_SOURCE,
+        "tabs": [
+            tab("2005 to 2010", line("Rice, wheat and maize prices, 2005 to 2010", prices.loc["2005-01":"2010-12"], GRAINS, "price", 2)),
+            tab("2005 to 2025", line("Rice, wheat and maize prices, 2005 to 2025", later.loc["2005-01":"2025-12"], GRAINS, "price", 2)),
+        ],
+    }
 
     out["fp-inputs"] = {
         "type": "tabs",
@@ -133,7 +143,7 @@ def charts() -> dict:
     out["fp-then-now"] = {
         "type": "tabs",
         "title": "Grain prices around Russia's export ban of 2010",
-        "subtitle": "US dollars per tonne, monthly average, January 2010 to December 2012; and the price in the 24 months after October 2007 and June 2010, starting month = 100",
+        "subtitle": "US dollars per tonne, monthly average, January 2010 to December 2012, and in the second tab the price in the 24 months after October 2007 and June 2010, starting month = 100",
         "note": [
             "October 2007 is the month in which India first restricted its rice exports, and June 2010 the last month before the drought in Russia moved the wheat price.",
         ],
