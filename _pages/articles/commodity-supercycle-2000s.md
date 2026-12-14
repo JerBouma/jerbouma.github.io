@@ -225,6 +225,11 @@ average_2020_2023 = growth.loc["2020Q1":"2023Q4"].mean()
 
 # copper in dollars a tonne from 2000 to the end of 2025
 copper_since_2000 = prices.loc["2000-01":"2025-12", "Copper"]
+
+# the same prices in dollars of December 2025, to compare the two highs after inflation
+real = economics.get_commodity_prices(commodity=["Copper"], deflate_with="United States", rounding=2)
+real.index = real.index.astype(str)
+real_highs = real.loc[["2011-02", "2025-12"], "Copper"]
 ```
 {% endcapture %}
 {% include ft-chart.html id="cs-then-now" src="/assets/data/article-charts.json" label="Copper, iron ore and crude oil prices from 2019 to 2023, the copper price after October 2001 and April 2020, and the copper price from 2000 to 2025" code=code_then_now mcp="Using the World Bank commodity price data, what was the monthly copper price from April 2020 to December 2023 and from October 2001 to June 2005, and how do the two paths compare when the first month of each is set to 100? What was the monthly copper price from January 2000 to December 2025, and the iron ore price in December 2023 and December 2025?" %}
