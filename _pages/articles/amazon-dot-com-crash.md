@@ -34,7 +34,7 @@ Amazon did not shrink in those 21 months. Its revenue grew from $1.64 billion in
 
 ## The Shares Lost 94% in 21 Months
 
-Amazon's share price fell much further than the market and for longer, first with the end of the internet boom in 2000, then on the losses that followed and in the recession of 2001. Amazon and the S&P 500 from January 1999 to December 2003, both set to 100 at Amazon's record close of 10 December 1999, and in the second tab the same series up to December 2025:
+Amazon's share price fell much further than the market and for longer, first when the internet boom ended in 2000, then with the losses that followed and again in the recession of 2001. Amazon and the S&P 500 from January 1999 to December 2003, both set to 100 at Amazon's record close of 10 December 1999, and in the second tab the same series up to December 2025:
 
 {% capture code_price %}
 ```python
