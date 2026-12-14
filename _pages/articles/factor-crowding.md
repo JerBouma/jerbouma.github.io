@@ -16,7 +16,7 @@ series: ideas
 standfirst: "A good idea in investing is published, copied and sold as a fund. Then everyone owns the same shares, and it matters what the others do when they need their money back."
 key_points:
   - "Size, value, momentum, investment and profitability earned 5.7% a year on average from 1963 until the paper about each of them appeared, and 1.8% after it up to 2025."
-  - "Momentum in the US, Europe, Japan and the rest of developed Asia had an average correlation of 0.40 between 1990 and 2008 and 0.61 after it, so spreading it over markets lowers risk less than it did."
+  - "Momentum in the US, Europe, Japan and the rest of developed Asia had an average correlation of 0.40 from 1990 to 2008 and 0.61 from 2008 to 2025, so spreading it over markets lowered risk less. About half of the rise comes from 2009 alone."
   - "Momentum lost 1.9% a year after the months in which its shares moved together most, against a gain of 12.3% after the months in which they did so least. With only the data of that moment the signal was much weaker."
 cover:
   image: /assets/images/articles/factor-crowding/cover.jpg
@@ -28,7 +28,7 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-On Wednesday, August 8, 2007 the US stock market rose 1.5%. On the same day four of the best-known ways to pick shares lost 0.8% on average, about seven times as much as they moved on a usual day.
+On Wednesday, August 8, 2007, the US stock market rose 1.5%. On the same day four of the best-known ways to pick shares lost 0.8% on average, about seven times as much as they moved on a usual day.
 
 Do factors earn less once everyone knows them? Over the long run they did. Five of them returned 5.7% a year on average before the papers about them appeared and 1.8% after. When it comes to timing, the answer is much less clear. Momentum did poorly after the months in which its shares moved together most, but with the data an investor had at that moment this was only a weak signal.
 
@@ -68,11 +68,9 @@ usual_move = average.loc["2006-08-07":"2007-08-06"].std()
 
 Their explanation is that one or more large funds had to sell in a hurry, possibly after losses on credit while the US subprime mortgage market was falling apart. Those sales pushed down the shares that other funds owned as well, and they then cut their positions too. The authors call this a hypothesis, as they couldn't see anyone's trades. The quick rebound does fit it, because bad news about the companies themselves wouldn't have been gone by Friday.
 
-This is the first meaning of crowding. The shares can be fine, and you still lose because the people next to you have to leave.
-
 ## Factors Earned Less After They Were Published
 
-The second meaning is slower. When more money follows the same idea, the shares it buys become more expensive and there is less left to earn. David McLean and Jeffrey Pontiff tested it on 97 patterns in [Does Academic Research Destroy Stock Return Predictability?](https://doi.org/10.1111/jofi.12365){:target="_blank"} (2016). Returns were 26% lower in the years after the researchers' own data and 58% lower after publication.
+A crowd that has to leave at once does its damage in days. A crowd that stays also costs something, only more slowly: when more money follows the same idea, the shares it buys become more expensive and there is less left to earn. David McLean and Jeffrey Pontiff tested it on 97 patterns in [Does Academic Research Destroy Stock Return Predictability?](https://doi.org/10.1111/jofi.12365){:target="_blank"} (2016). Returns were 26% lower in the years after the researchers' own data and 58% lower after publication.
 
 The five factors that most models use show the same direction:
 
@@ -113,7 +111,7 @@ average = before_and_after.mean()
 
 For most of them, taken one at a time, the drop could simply be chance. It is harder to call it bad luck that all five went the same way. However, part of it has nothing to do with crowding. Researchers write about the patterns that looked good in their data, and some of that was luck to begin with. The 26% of McLean and Pontiff is their upper limit for this part.
 
-## Momentum in Four Markets Is Less of a Spread Than It Was
+## Factors in Four Markets Moved Together More After 2008
 
 It always helps to hold things that don't move together, and you could do that by buying the same factor in different parts of the world. If the same large investors are behind it everywhere, you would expect that protection to become smaller:
 
@@ -306,7 +304,7 @@ For a return assumption I would start from the numbers after publication. The 5.
 
 For risk, August 2007 is the useful part. Usual daily moves say very little about a week in which others have to sell, so a factor portfolio with borrowed money needs a stress test for that, and enough cash to sit it out until the Friday. The funds that cut their positions on the way down missed part of the rebound.
 
-I would not sell momentum because its shares move together. I would hold it next to value and profitability, count momentum in four markets as closer to one position than to four, and watch the correlation between markets, because it decides how much that spread is worth. In a year such as 2009 it was worth very little.
+The co-movement of momentum shares is a weak reason to change a weight, given how little of it was left with the data of the moment. I find it more useful in a risk model, next to the volatility of the market. In the same model I would treat momentum in four markets as closer to one position than to four, at least in the stress scenarios. In 2009 all four of them lost money, between 33% and 51%.
 
 ### Data and method
 
