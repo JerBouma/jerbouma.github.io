@@ -30,9 +30,7 @@ cover:
 
 From January 1928 to December 2025, the S&P 500 rose or fell by more than five standard deviations on 102 days. A normal distribution, the bell curve under most textbook risk models, expects 0.014 such days over the same 24,616 trading days, or one in about 7,000 years of trading.
 
-How fat are the tails of stock returns, and what do they do to a risk model? The bell curve is a fair guide to an ordinary bad day, but it makes the rare, very bad day look close to impossible. Part of the gap comes from volatility that changes over time. Measured against the past year's volatility, 61 five-sigma days remain, still thousands of times what the bell curve allows. The tails are less extreme than Mandelbrot's own model said, though, and over a year they almost disappear.
-
-I use the daily closes of the S&P 500 from 1928 to 2025 and of ten other stock markets from 2000 to 2025. This tests how large the moves of a single day can get. What stocks earn over the long run for that risk is a separate question.
+How fat are the tails of stock returns, and what do they do to a risk model? The bell curve is a fair guide to an ordinary bad day, but it makes the rare, very bad day look close to impossible. Part of the gap comes from volatility that changes over time. Measured against the past year's volatility, 61 five-sigma days remain, still thousands of times what the bell curve allows. The tails are less extreme than Mandelbrot's own model said, though, and over a year they almost disappear. I use the daily closes of the S&P 500 from 1928 to 2025 and of ten other stock markets from 2000 to 2025. This tests how large the moves of a single day can get. What stocks earn over the long run for that risk is a separate question.
 
 ## The S&P 500 Moved More Than Five Standard Deviations on 102 Days
 
@@ -112,7 +110,7 @@ five_sigma_days = {
 
 **Against the past year's volatility, 61 days moved more than five standard deviations, and every decade had at least three of them.** Against the volatility of the whole period, 59 of the 102 fell in the 1930s alone and the 1970s had none. That concentration comes from volatility that moves in clusters, which is what GARCH models describe. But a normal distribution still expects only 0.014 days over the period, so a volatility that is updated with the past year leaves most of the fat tail in place.
 
-The six years from 2020 to 2025 had 10 such days, already more than any full decade. Seven came in 2020 and the other three within a week, on 3, 4 and 9 April 2025, right after the US announced its new import tariffs. The last of those was a rise of 9.5%.
+The six years from 2020 to 2025 had 10 such days, already more than any full decade. Seven came in 2020 and the other three within a week in April 2025: falls on the 3rd and 4th, the two days after the US announced its new import tariffs, and a rise of 9.5% on the 9th, the day most of them were paused.
 
 Next to that, a GARCH(1,1) model updates the volatility every day. Measured against its daily forecast, 26 days moved beyond five standard deviations, and none of the three in April 2025 was among them. So about three quarters of the original 102 come from volatility that changes over time, and about a quarter are shocks that even a daily volatility estimate did not see coming. Black Monday was one of those, at 19.4 standard deviations of the past year and 9.3 of the GARCH forecast.
 
