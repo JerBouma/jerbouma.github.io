@@ -129,6 +129,8 @@ def charts() -> dict:
         "note": [
             "Debt is short-term and long-term borrowing together. A large part of it funds the loans and leases IBM gives to its customers.",
             "Dividends are the cash paid in the year, from 1993 including those on the preferred shares issued in that year.",
+            "The restructuring charges were $3,735 million in 1991, $11,645 million in 1992 and $8,945 million in 1993, together $24,325 million or 56.8% of the equity at the end of 1990. The quarterly dividend went to $0.25 from $1.21 a share in two steps in 1993.",
+            "IBM and its wholly owned subsidiaries had 344,396 employees at the end of 1991, 219,839 at the end of 1994 and 315,889 at the end of 2002.",
         ],
         "source": FILINGS,
         "tabs": [
@@ -155,6 +157,7 @@ def charts() -> dict:
             "The pre-tax margin is income before tax divided by revenue, and includes the restructuring charges of 1991 to 1993.",
             "The costs are selling, general and administrative expenses plus research, development and engineering, without restructuring charges. The data splits them in this way from 1992.",
             REVENUE_NOTE,
+            "According to the annual reports, the gross margin on hardware fell from 49.9% in 1991 to 32.3% in 1993. Services including maintenance were 27.1% of revenue in 1993, and the Global Services segment was 44.8% in 2002.",
         ],
         "source": FILINGS,
         "tabs": [
