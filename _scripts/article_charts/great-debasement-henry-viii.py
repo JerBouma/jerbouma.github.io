@@ -115,7 +115,7 @@ def charts() -> dict:
     out["gd-prices"] = {
         "type": "tabs",
         "title": "Consumer prices in England",
-        "subtitle": f"The price level as an index ({BASE_TEXT}) 1530 to 1570 and, in the second tab, to 2025 on a logarithmic scale, and its change on the year before, 1530 to 1570",
+        "subtitle": f"The price level as an index ({BASE_TEXT}), yearly, 1530 to 1570 and, in the second tab, to 2025 on a logarithmic scale, and its change on the year before, 1530 to 1570",
         "note": [
             "The index follows a basket of what a household bought, most of it food, so single years move with the harvest: prices fell 26.0% in 1547 and 31.2% in 1558, and rose 21.7% in 1556 after two failed harvests. That is why the text compares averages of ten years.",
             "The base is the average of 1534 to 1543, the ten years before the first debased coins were issued in 1544.",
