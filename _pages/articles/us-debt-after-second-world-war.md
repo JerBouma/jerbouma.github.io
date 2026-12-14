@@ -30,7 +30,7 @@ cover:
 
 In 1946 the federal debt of the United States stood at 110.7% of GDP. In 1941, the year the country entered the Second World War, it had been 34.3%.
 
-How did the US pay off its Second World War debt? In fact it never did, as by 1974 the debt was 27.5% of GDP while in dollars it was 69% higher than in 1946. The ratio fell because the economy became 6.8 times as large in dollars, a little over half of that through more output and the rest through higher prices. A government can shrink a debt by repaying it, by growing faster than it or by letting inflation reduce its value, and here the last two did all of the work. I follow the debt, the budget and the economy with the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} from 1940 to 1980, and the bond yield and inflation per month with [Robert Shiller's US market data](https://shillerdata.com/){:target="_blank"}.
+How did the US pay off its Second World War debt? It never did. By 1974 the debt was 27.5% of GDP, and in dollars it was 69% higher than in 1946. The ratio fell because the economy became 6.8 times as large in dollars, a little over half of that through more output and the rest through higher prices. A government can shrink a debt by repaying it, by growing faster than it or by letting inflation reduce its value, and here the last two did all of the work. I follow the debt, the budget and the economy with the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} from 1940 to 1980, and the bond yield and inflation per month with [Robert Shiller's US market data](https://shillerdata.com/){:target="_blank"}.
 
 ## The Debt Fell From 110.7% of GDP in 1946 to 27.5% in 1974
 
@@ -61,11 +61,11 @@ war_deficit = balance["United States"].loc["1942":"1945"].mean()
 {% endcapture %}
 {% include ft-chart.html id="wd-debt" src="/assets/data/article-charts.json" label="Federal debt of the United States as a share of GDP and in dollars, 1940 to 1980, and the share of GDP up to 2025" code=code_debt mcp="What was the central government debt of the United States as a share of GDP in each year from 1940 to 2025 according to the Global Macro Database, in which year was it highest, and how large was the debt in dollars in 1946 and in 1974?" %}
 
-**The ratio peaked at 110.7% in 1946 and reached its lowest point, 27.5%, in 1974.** That fall of 83.2 percentage points in 28 years didn't come evenly, as by 1951 the ratio was already 68.2%, so more than half of it took five years and the rest took 23.
+**The ratio peaked at 110.7% in 1946 and reached its lowest point, 27.5%, in 1974.** The fall of 83.2 percentage points in 28 years didn't come evenly. By 1951 the ratio was already 68.2%, so more than half of it took five years and the rest took 23.
 
 On the second tab the debt in dollars hardly comes down. It fell a little after the war, to $231 billion in 1949, which is 8.3% below 1946. After that it grew again, and in 1974 it was $425 billion.
 
-The third tab shows that the low of 1974 did not last. From 39.1% in 2001 the ratio rose to 61.8% in 2010, after the financial crisis, and to 104.7% in 2021, after the pandemic, and in 2025 it was 103.3%, not far below where it stood in 1946.
+On the third tab the low of 1974 doesn't last. From 39.1% in 2001 the ratio rose to 61.8% in 2010, after the financial crisis of 2008, and to 104.7% in 2021, after the pandemic, and in 2025 it was 103.3%, not far below where it stood in 1946.
 
 ## The Debt Grew 69% and the Economy Became 6.8 Times as Large
 
@@ -118,9 +118,13 @@ average_balance, surplus_years = after_war.mean(), (after_war > 0).sum()
 
 Output at constant prices grew 2.7 times, which is 3.7% a year, and the price level 2.5 times, or 3.3% a year.
 
-In logarithms, where the parts add up, output accounts for 73% of the fall in the ratio and prices for 65%, and the growth of the debt took 38% back, so inflation was almost as large a part of the story as growth. With the debt as it was and no rise in prices after 1946, the ratio would have been 68% in 1974 and not 27.5%.
+In logarithms, where the parts add up, output accounts for 73% of the fall in the ratio and prices for 65%, and the growth of the debt took 38% back, so inflation was almost as large a part of the story as growth.
 
-None of this works if the debt grows as fast as the economy, and here the budget kept the growth of the debt to 1.9% a year against 7.1% for the economy. The deficits stopped when the war did. There were surpluses of 1.6% of GDP in 1947 and 4.3% in 1948, and from 1947 to 1974 the balance averaged a deficit of 0.4% of GDP, interest included, with a surplus in 8 of the 28 years.
+With the debt as it was and no rise in prices after 1946, the ratio would have been 68% in 1974 and not 27.5%.
+
+None of this works if the debt grows as fast as the economy, and here the budget kept the growth of the debt to 1.9% a year against 7.1% for the economy. The deficits stopped when the war did.
+
+There were surpluses of 1.6% of GDP in 1947 and 4.3% in 1948, and from 1947 to 1974 the balance averaged a deficit of 0.4% of GDP, interest included, with a surplus in 8 of the 28 years.
 
 ## Bond Yields Stayed Near 2.5% While Prices Rose 19.7% in a Year
 
@@ -161,7 +165,7 @@ The arrangement ended over the Korean War. Inflation came back in late 1950, the
 
 ## The Real Yield Was Below Zero in 78 of 348 Months
 
-Not all of the debt was inflated away behind capped yields, as the real yield, which is the bond yield minus the inflation of the twelve months before, was positive for most of the period. The real yield per month, and on the second tab the yield against the growth of nominal GDP:
+Not all of the debt was inflated away behind capped yields. The real yield, which is the bond yield minus the inflation of the twelve months before, was positive for most of the period. The real yield per month, and on the second tab the yield against the growth of nominal GDP:
 
 {% capture code_real %}
 ```python
