@@ -80,7 +80,7 @@ The fall also went on after the day itself. By the end of 1997 implied inflation
 
 ## Inflation Was Already Low Before 1997
 
-For inflation itself the large fall came five years earlier. On 16 September 1992 sterling left the European Exchange Rate Mechanism, and in October the government set the country's first inflation target, a range of 1% to 4%. Consumer price inflation per year from 1970, and per month on the second tab:
+The large fall in inflation came five years earlier. On 16 September 1992 sterling left the European Exchange Rate Mechanism, and in October the government set the country's first inflation target, a range of 1% to 4%. Consumer price inflation per year from 1970, and per month on the second tab:
 
 {% capture code_inflation %}
 ```python
