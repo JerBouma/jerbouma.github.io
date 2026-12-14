@@ -4,7 +4,7 @@ seo_title: "Why Was the Federal Reserve Created? The Panics Before 1913"
 date: 2026-12-22 15:00:00 +0100
 last_modified_at: 2026-12-22
 permalink: /articles/why-the-federal-reserve-was-created
-excerpt: "Between 1814 and 1907 the United States had a banking crisis in ten separate years. In the last one, shares fell 38% and a private banker had to stop the run. Six years later the Federal Reserve Act was signed."
+excerpt: "For more than 75 years the United States did without a central bank. Then came the panic of 1907, and a secret meeting on an island off the coast of Georgia."
 description: "Why the Federal Reserve was created in 1913: ten US banking crises in 94 years, $5.75 of money on every dollar of cash, and the panic of 1907, when shares fell 38%."
 layout: single
 classes: wide-sidebar article-document
@@ -13,11 +13,7 @@ collection: article
 tags: [Macroeconomics, History]
 share: true
 series: history
-standfirst: "For most of the nineteenth century the United States had thousands of banks and nobody who could lend them cash in a panic. The data shows how often that went wrong, and how little the new central bank helped the first time it mattered."
-key_points:
-  - "The United States had a banking crisis in ten separate years between 1814 and 1907. From 1867 to 1913 it had four, against two in the United Kingdom."
-  - "Broad money per dollar of cash rose from $3.01 in 1880 to $5.75 in 1907, and in the panic of 1907 share prices fell 37.7% from their high of September 1906."
-  - "The Federal Reserve Act was signed on 23 December 1913, but in the next banking crisis broad money fell 33.5% between 1929 and 1933, against 1.1% in 1908."
+standfirst: "In the autumn of 1907 depositors in New York wanted their money back, and there was no central bank for their banks to turn to."
 cover:
   image: /assets/images/articles/why-the-federal-reserve-was-created/cover.jpg
   alt: "A crowd of men in dark coats and bowler hats fills Wall Street in front of the columns of the Sub-Treasury building in New York during the panic of October 1907."
@@ -28,13 +24,15 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-Between 1814 and 1907, the United States had a banking crisis in ten separate years, which is about one every nine years. For most of that time it had no central bank: the charter of the Second Bank of the United States ran out in 1836, and the Federal Reserve Act was signed on 23 December 1913.
+In 1907 Paul Warburg, a German-born banker in New York, wrote in the New York Times that the American financial system was [at about the same point](https://www.federalreservehistory.org/essays/jekyll-island-conference){:target="_blank"} that Europe had reached in the time of the Medicis. It was quite a thing to say about one of the fastest growing economies in the world. But the country had thousands of banks and no central bank, so when people lost faith in those banks, nobody had the task of helping them.
 
-Why was the Federal Reserve created? By 1907 American banks had $5.75 of money outstanding for every dollar of cash, nobody could make more cash when depositors wanted theirs back, and in October of that year it took a private banker to stop a run in New York. A bank promises cash on demand and keeps only a fraction of it, so a banking system needs someone who can lend cash when everybody asks at once. I follow the United States from 1800 to 1940 with the Global Macro Database's crisis years, money supply and interest rates, and with Robert Shiller's monthly share prices.
+A few months later the panic of 1907 broke out in New York. This is the story of why a country that had let one national bank close decided to build another, and of what happened the first time it was really needed.
 
-## Ten Banking Crises in 94 Years
+## A President Who Did Not Trust Banks
 
-A banking crisis is counted here as a year that the Global Macro Database, which brings together the crisis dates of earlier researchers, marks as one with runs on banks or bank failures across the system. The running total of such years shows how the United States compares with the United Kingdom and Canada, up to 1940 and, in the second tab, up to 2025:
+The United States did once have something that looked like a central bank. The Second Bank of the United States had branches across the country and issued notes that people trusted. President Andrew Jackson [wanted to get rid of it](https://www.federalreservehistory.org/essays/second-bank-of-the-us){:target="_blank"}. He had once sold land for paper notes that turned out to be worthless, and he thought that the Bank gave too much power to a few private citizens. He vetoed its new charter in 1832, won the election of that year and moved the government's money to other banks. The old charter ran out in 1836.
+
+Even the Second Bank had not seen it as its job to rescue other banks, and panics happened while it existed as well as after it. The number of years with a banking crisis since 1800, next to the United Kingdom and Canada:
 
 {% capture code_crises %}
 ```python
@@ -58,17 +56,17 @@ crisis_years = {country: [str(year) for year in crises.index[crises[country] == 
 {% endcapture %}
 {% include ft-chart.html id="fed-crises" src="/assets/data/article-charts.json" label="Banking crises in the United States, the United Kingdom and Canada, running total, 1800 to 1940 and 1800 to 2025" code=code_crises mcp="Using the Global Macro Database, in which years between 1800 and 2025 did the United States, the United Kingdom and Canada have a banking crisis?" %}
 
-**In the 94 years from 1814 to 1907, the United States had a banking crisis in ten of them.** The United Kingdom had eight such years up to 1913 and Canada three. The British total looks close to the American one, but six of the eight came before 1867.
+**By 1907 the United States had been through ten banking crises in less than a century.**
 
-The last of those six was in 1866, and after it the Bank of England came to accept that it should lend freely to sound banks in a panic, which is the rule Walter Bagehot wrote down in Lombard Street in 1873. From 1867 to 1913 the United Kingdom had two crisis years and the United States four. The data only gives the count and says nothing about the cause, but American reformers read it the same way: the commission that Congress set up after 1907 went to study the central banks of Europe.
+Behind each of those steps is a story like that of 1873, when [too many railroads](https://www.federalreservehistory.org/essays/banking-panics-of-the-gilded-age){:target="_blank"} had been built with borrowed money. Jay Cooke and Co., a bank that had put a lot into one of them, went under, and the New York Stock Exchange closed for the first time in its history. The panic spread to banks as far away as Illinois and was blamed for the depression that followed.
 
-The American count is on the low side. The Federal Reserve's own history [counts](https://www.federalreservehistory.org/essays/banking-panics-of-the-gilded-age){:target="_blank"} eight panics in New York between 1863 and 1913, and says that those of 1873, 1893 and 1907 spread through the whole country.
+Britain had known panics of its own, and in 1866 it was level with the United States in this count. That year Overend and Gurney, a London firm that everybody trusted, collapsed, and the Bank of England lent out almost everything it had. Walter Bagehot, the editor of The Economist, drew the lesson in 1873: a central bank should keep a large reserve and lend from it "[very freely in periods of panic](https://www.gutenberg.org/cache/epub/4359/pg4359.txt){:target="_blank"}". From then until the First World War Britain had half as many crisis years as the United States. The count can't prove that lending made the difference.
 
-After the Federal Reserve Act the American count went up more slowly. From 1914 to 2025 the database marks four crisis years in the United States, which are 1930, 1984, 1990 and 2007, and four in the United Kingdom as well. In 2025 the American total since 1800 was 14 and the British total 12.
+The count did not stop at the founding of the Federal Reserve, although it has gone up more slowly since. In 2025 it stood at 14 for the United States, and the last step is the financial crisis that began in 2007.
 
-## Deposits Grew Almost Twice as Fast as the Cash Behind Them
+## The Same Dollar Was Promised Several Times
 
-American banks were easy to topple because so little cash stood behind their deposits. Cash is measured here as M0, notes and coin including what banks keep in reserve, and broad money as M2, which adds the deposits people hold at banks. Broad money per dollar of cash from 1880 to 1913:
+A bank promises to pay cash on demand and keeps only part of it in the vault. That works on any ordinary day. In the late nineteenth century Americans brought more and more of their money to the bank, and the cash did not keep up. The dollars of money, mostly deposits, for every dollar of cash:
 
 {% capture code_money %}
 ```python
@@ -89,15 +87,15 @@ index = money[["M0", "M2"]] / money[["M0", "M2"]].iloc[0] * 100
 {% endcapture %}
 {% include ft-chart.html id="fed-money" src="/assets/data/article-charts.json" label="Broad money per dollar of cash in the United States, 1880 to 1913" code=code_money mcp="What were the M0 and M2 money supply of the United States in each year from 1880 to 1913, and how many dollars of M2 were there for each dollar of M0?" %}
 
-In 1880 there was $3.01 of broad money for every dollar of cash, and in 1907 there was $5.75. **Between 1880 and 1907 broad money grew to 5.7 times its size, and cash to 3.0 times.** The economy ran more and more on deposits, and each deposit was a promise to pay cash that the banks did not have for everybody at once.
+**In 1880 there were three dollars of money for every dollar of cash, and by 1907 almost six.**
 
-The rules for banks made that worse. National banks could only issue notes against government bonds they held, so the amount of notes did not grow when the demand for them did. And banks in the countryside kept part of their reserves as deposits with banks in the cities, which in turn kept theirs in New York. When country banks needed cash, they drew it from New York, and the same dollar turned out to be the reserve of several banks.
+The rules of the time made this more fragile. National banks could only issue notes [backed by government bonds](https://www.federalreservehistory.org/essays/national-banking-acts){:target="_blank"}, so the amount of paper money depended on the bonds and not on how many people wanted notes. Next to that, a bank in a small town was allowed to keep part of its required reserve as a deposit with a bank in a larger city, which could in turn keep part of its own in New York. On paper everybody had a reserve. In a panic it turned out that several banks were counting on the same dollar.
 
-A bank deposit works like a fixed exchange rate in this respect. Both are promises to pay on demand, and both hold for as long as the reserves last, which is what Mexico found out [when the reserves behind the peso ran out in 1994](/articles/tequila-crisis-1994).
+A fixed exchange rate has the same weakness, as Mexico found out [with the peso in 1994](/articles/tequila-crisis-1994).
 
-## Short-Term Rates Swung Twice as Much as in Britain
+## Every Autumn the Harvest Emptied New York's Vaults
 
-If the amount of cash is fixed, a shortage shows up in what it costs to borrow. Every autumn farmers needed currency to bring their crops to market, the banks in New York lost reserves to the countryside, and short-term loans became expensive. The short-term interest rate of the United States next to that of the United Kingdom, where the Bank of England could lend:
+The strain came back every year. In the autumn [farmers needed cash](https://www.federalreservehistory.org/essays/banking-panics-of-the-gilded-age){:target="_blank"} to bring their crops to market, so the country banks asked New York for their money. New York had lent much of it to stockbrokers, who used it to buy shares. With no way to make more notes, the only thing that could give was the price of borrowing. Short-term interest rates in the United States and in the United Kingdom:
 
 {% capture code_rates %}
 ```python
@@ -117,15 +115,13 @@ swing_after = rates.diff().abs().loc["1916":"1929"].mean()
 {% endcapture %}
 {% include ft-chart.html id="fed-rates" src="/assets/data/article-charts.json" label="Short-term interest rates in the United States and the United Kingdom, yearly, 1870 to 1929" code=code_rates mcp="What was the yearly short-term interest rate of the United States and the United Kingdom from 1870 to 1929, and how large was its average change from one year to the next between 1870 and 1913?" %}
 
-From 1870 to 1913 the American rate averaged 4.9% and the British rate 3.4%. **The American rate moved by 1.1 percentage points from one year to the next on average, and the British rate by 0.6.**
+**Until the First World War the American rate moved almost twice as much from one year to the next as the British one.**
 
-American borrowers paid more for short-term money and knew less about what it would cost a year later. The yearly average was 10.3% in 1873 and 1.8% in 1904.
+A loan could be cheap one year and very expensive the next. Higher rates also lowered the value of what the banks owned just when their depositors wanted cash, and anyone who doubted a bank had every reason to be at the counter before the others. It is why panics tended to come in the autumn.
 
-These yearly figures do not show the Federal Reserve calming things down. From 1915 to 1929 the American rate moved by 1.2 points a year on average, with the First World War and a rate of 7.7% in 1920 in between. The pattern within the year did change. Jeffrey Miron [found](https://ideas.repec.org/a/aea/aecrev/v76y1986i1p125-40.html){:target="_blank"} that the seasonal movements in interest rates declined substantially after 1914, and so did the frequency of panics. That is his result from data within the year, and yearly averages can't reproduce it.
+## Wall Street Turned to J.P. Morgan
 
-## In 1907 Shares Fell 38% and a Private Banker Stopped the Run
-
-The crisis that led to the Federal Reserve began on 16 October 1907, when two speculators, F. Augustus Heinze and Charles Morse, failed in an attempt to corner the stock of United Copper. The president of the Knickerbocker Trust Company turned out to be an associate of Morse, and depositors started to take their money out. On 22 October, after they had withdrawn nearly $8 million, the trust suspended payments. Share prices by month and, in the second tab, the unemployment rate by year:
+In October 1907 two speculators, F. Augustus Heinze and Charles Morse, [tried to corner the shares](https://www.federalreservehistory.org/essays/panic-of-1907){:target="_blank"} of a copper company and lost a fortune. Depositors ran from the banks connected to them, and then it came out that the president of the Knickerbocker Trust Company was an associate of Morse. Trust companies did much the same as banks, but kept far less cash. The run on the Knickerbocker came at a bad moment, because share prices had already been falling for a year:
 
 {% capture code_panic %}
 ```python
@@ -149,15 +145,27 @@ unemployment = economics.get_unemployment_rate(countries=["United States"], peri
 {% endcapture %}
 {% include ft-chart.html id="fed-1907" src="/assets/data/article-charts.json" label="US share prices, monthly, 1905 to 1910, and the unemployment rate, yearly, 1900 to 1913" code=code_panic mcp="Using Robert Shiller's stock market data, what was the US stock price index in each month from January 1905 to December 1910, and how far did it fall from its highest month in 1906 to its lowest month in 1907?" %}
 
-**The S&P Composite fell 37.7% between its monthly average of September 1906 and that of November 1907.** Most of that came before the run. In September 1907 the index was already 25.7% below its high, so the panic hit a market that had been falling for a year. The cost showed up in jobs a year later, when unemployment went from 2.8% in 1907 to 8.0% in 1908.
+**From their high in 1906 shares lost almost 40%, and most of that was gone before the run began.**
 
-Jon Moen and Ellis Tallman describe what happened in between in the Federal Reserve's [history of the panic](https://www.federalreservehistory.org/essays/panic-of-1907){:target="_blank"}. The rate on overnight loans to stockbrokers jumped from 9.5% to 70% on the day the Knickerbocker closed and reached 100% two days later. There was no public institution to turn to, so J.P. Morgan collected cash from large banks and companies and decided who would get it. On 26 October the banks of the New York Clearing House restricted the payment of deposits in cash.
+The banks of New York had a club, the Clearing House, that lent to its members in trouble. The Knickerbocker was not a member and got nothing. The next to be asked was the financier J.P. Morgan. He had Benjamin Strong, a vice president at another trust company, look through the books. Strong could not tell in the short time he had whether the Knickerbocker was sound, so Morgan refused, and it closed its doors.
 
-Congress acted within months. The Aldrich-Vreeland Act of 30 May 1908 set up the National Monetary Commission. In November 1910 Senator Nelson Aldrich and five others drafted a plan for a central bank at Jekyll Island. On 23 December 1913 President Woodrow Wilson signed the Federal Reserve Act, which says in [its title](https://www.federalreserve.gov/aboutthefed/officialtitle-preamble.htm){:target="_blank"} what it is for: 'to furnish an elastic currency, to afford means of rediscounting commercial paper'. The twelve Reserve Banks opened on 16 November 1914.
+Then the runs spread to the other trusts and Morgan changed his mind. He collected cash from large banks and companies and had it brought to the floor of the stock exchange, so that brokers could still borrow. It kept the exchange open, but the banks of New York still had to limit how much cash people could take out. A year later unemployment had nearly tripled.
 
-## Then and Now: The Fed Did Not Stop the Banking Crisis of 1930
+## Six Men Went on a Duck Hunt
 
-The next banking crisis in the data came in 1930, when the Federal Reserve was sixteen years old, and it went far worse than the one that had led to its creation. Broad money in the six years after 1907 and after 1929:
+Morgan had helped to end a panic before, in the 1890s, and it was uncomfortable that a whole country depended on [one wealthy man](https://www.federalreservehistory.org/essays/federal-reserve-act-signed){:target="_blank"}. Congress set up a commission under Senator Nelson Aldrich, which travelled to Europe to see how the central banks there worked. Aldrich came back convinced that America needed one too.
+
+He also knew how it would look if Wall Street helped to design it. In November 1910 he invited a few bankers and officials, Warburg among them, to the Jekyll Island Club off the coast of Georgia. The trip was [passed off as a duck hunt](https://www.federalreservehistory.org/essays/jekyll-island-conference){:target="_blank"}. The men had to come to the train one by one and used first names only, so that the staff would not recognise them. After more than a week of work they had a plan. For the next twenty years they denied that the meeting had taken place.
+
+The Democrats wanted nothing to do with Aldrich's plan, which they thought gave the largest banks too much influence, and they campaigned against it in 1912. Woodrow Wilson won that election, and then his own party wrote a law that looked a lot like it.
+
+**The technique stayed nearly the same, and the fight was about who would be in charge.**
+
+The answer was a compromise: twelve regional Reserve Banks, with a board in Washington above them. Wilson signed the Federal Reserve Act on 23 December 1913. Its [official title](https://www.federalreserve.gov/aboutthefed/officialtitle-preamble.htm){:target="_blank"} promises 'an elastic currency', which is money that can grow when people ask for it. When the twelve banks [opened their doors](https://www.federalreservehistory.org/essays/feds-formative-years){:target="_blank"} in November 1914, Europe was already at war. Strong, who had gone through the Knickerbocker's books seven years earlier, was the first head of the one in New York.
+
+## Then and Now: The Fed Failed When It Was Needed Most
+
+At first the new system seemed to do what it was made for. The economist Jeffrey Miron [found](https://ideas.repec.org/a/aea/aecrev/v76y1986i1p125-40.html){:target="_blank"} that the swings in interest rates within the year became much smaller after 1914, and that panics became rarer. Then, a year after the stock market crash of 1929, Caldwell and Company, a large financial group in Nashville, [collapsed](https://www.federalreservehistory.org/essays/banking-panics-1930-31){:target="_blank"}. Its banks closed, people in other towns rushed to theirs, and within weeks hundreds of banks had stopped paying. What happened to the amount of money in the country after 1907 and after 1929:
 
 {% capture code_then_now %}
 ```python
@@ -189,15 +197,13 @@ unemployment = economics.get_unemployment_rate(countries=["United States"], peri
 {% endcapture %}
 {% include ft-chart.html id="fed-then-now" src="/assets/data/article-charts.json" label="US broad money in the six years after 1907 and after 1929" code=code_then_now mcp="How did the M2 money supply of the United States change from 1907 to 1913 and from 1929 to 1935, and what happened to M0 over the same years?" %}
 
-In 1908 broad money was 1.1% below its level of 1907, and a year later it was 9.7% above it. **Between 1929 and 1933, broad money fell 33.5%.**
+**After 1907 the money was back within two years, while after 1929 a third of it disappeared in four.**
 
-Cash was 20.1% higher in 1933 than in 1929, so the money that disappeared was deposits. Banks failed, people held notes instead, and broad money per dollar of cash went from $8.99 to $4.98, which undid thirty years of the rise in the second chart.
+There was even more cash than before. What vanished were deposits, because banks failed and people who still had money preferred to keep it at home. Prices fell along with it, which made every debt harder to pay back.
 
-Share prices fell 84.8% between September 1929 and June 1932, and unemployment reached 24.9% in 1933, three times its level of 1908.
+The Federal Reserve had the tools to lend, but most American banks had never joined it, and the twelve Reserve Banks could not agree on whether those outsiders were their problem. Atlanta thought they were and rushed cash to the towns where people were queuing. St. Louis refused, and hundreds of banks in its district failed. The Federal Reserve's own history calls letting the money supply shrink its "[most serious sin of omission](https://www.federalreservehistory.org/essays/great-depression){:target="_blank"}". It ended in March 1933, when President Roosevelt, in office for little more than a day, [closed every bank in the country](https://www.federalreservehistory.org/essays/bank-holiday-of-1933){:target="_blank"} to stop the runs.
 
-The Act had given the country a bank that could make cash in a panic, and left it to the people running it whether to do so. In 1930 over 8,000 commercial banks were members of the Federal Reserve System and nearly 16,000 were not, and the Reserve Banks disagreed about whom to help. Gary Richardson [describes](https://www.federalreservehistory.org/essays/banking-panics-1930-31){:target="_blank"} how the Atlanta bank lent widely while the St. Louis bank refused to lend for the benefit of banks outside the system. The Federal Reserve's own history calls its failure to stem the decline in the supply of money its 'most serious sin of omission'.
-
-For a banking system under strain, the series to watch is the one in the second chart. Money per dollar of cash rises slowly for decades while confidence lasts. When it falls within a year or two, deposits are being turned back into cash, and how far it falls depends on whether the central bank lends.
+When a banking system is under strain, I would look at the amount of money for every dollar of cash. It creeps up for decades as long as people trust their banks, and when it drops within a year or two, they are taking their deposits out.
 
 
 ### Data and method

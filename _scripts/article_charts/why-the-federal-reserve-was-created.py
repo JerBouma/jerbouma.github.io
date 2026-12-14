@@ -128,7 +128,7 @@ def charts() -> dict:
         "title": "US share prices and unemployment around the panic of 1907",
         "subtitle": "S&P Composite index, monthly average of daily closes, January 1905 to December 1910; unemployment rate, yearly, 1900 to 1913",
         "note": [
-            "The index is the S&P Composite as Robert Shiller carried it back to 1871 with the Cowles Commission's indices. Each month is the average of its daily closing prices, so the lowest single day was lower than the lowest month shown.",
+            "The index is the S&P Composite as Robert Shiller carried it back to 1871 with the Cowles Commission's indices. Each month is the average of its daily closing prices, so the lowest single day was lower than the lowest month shown. From September 1906 the index had fallen 25.7% by September 1907, the month before the run, and 37.7% by November 1907.",
             "Unemployment before 1929 is an estimate made afterwards from employment and labour force figures, not a survey.",
         ],
         "source": f"{SHILLER_SOURCE}; {GMDB_SOURCE}",
