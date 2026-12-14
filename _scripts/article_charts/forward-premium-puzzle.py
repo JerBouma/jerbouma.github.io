@@ -29,8 +29,8 @@ NAMES = {
 NINE = list(NAMES)
 OTHERS = ["Brazil", "Chile", "Colombia", "Czech Republic", "Hungary", "Iceland", "India", "Indonesia", "Israel", "Mexico", "Philippines", "Poland",
           "South Africa", "South Korea", "Turkey"]
-FIRST, SPLIT, LAST = "1979-12", "1989-12", "2024-12"
-SHORT = "Bank for International Settlements, exchange rates and policy rates; OECD, three-month interbank rates; data to 31 December 2024"
+FIRST, SPLIT, LAST = "1979-12", "1989-12", "2025-12"
+SHORT = "Bank for International Settlements, exchange rates and policy rates; OECD, three-month interbank rates; data to 31 December 2025"
 
 
 def r(value, digits: int = 4) -> float:
@@ -38,7 +38,7 @@ def r(value, digits: int = 4) -> float:
 
 
 def values(series, digits: int = 4) -> list:
-    return [None if pd.isna(v) else round(float(v), digits) for v in series]
+    return [None if pd.isna(v) else round(float(v), digits) + 0.0 for v in series]
 
 
 def month(m: str, shift: int) -> str:
@@ -68,7 +68,7 @@ def slope(gap: pd.DataFrame, fall: pd.DataFrame, start: str, end: str, months: i
 
 def charts() -> tuple[dict, dict]:
     out, facts = {}, {}
-    economics = Economics(start_date="1973-01-01", end_date="2024-12-31")
+    economics = Economics(start_date="1973-01-01", end_date="2025-12-31")
     fx = economics.get_exchange_rates(period="daily", rounding=8).astype(float)
     policy = economics.get_central_bank_policy_rate(period="daily", rounding=6).astype(float)
     interbank = economics.get_short_term_interest_rate(period="monthly", rounding=6).astype(float)
@@ -95,7 +95,7 @@ def charts() -> tuple[dict, dict]:
                      "dollar in marks": r(fx["Germany"]["1981-12"] / fx["Germany"]["1980-12"] - 1), "from": r(fx["Germany"]["1980-12"], 2), "to": r(fx["Germany"]["1981-12"], 2)}
     out["uip-paths"] = {
         "type": "tabs", "title": "Three currencies and the path implied by interest rates",
-        "subtitle": "Value in US dollars, December 1979 = 100, month ends to December 2024",
+        "subtitle": "Value in US dollars, December 1979 = 100, month ends to December 2025",
         "note": ["The implied path starts at 100 in December 1979 and moves each month by the gap between the US and the foreign short-term interest rate at the end of the month before. It is what the currency had to do for both countries to pay the same in dollars.",
                  "The German series uses the mark until 1998 and the euro since, at the fixed conversion rate. Three-month interbank rates are used where the OECD has them, and policy rates before that: to March 2002 for Japan."],
         "source": SHORT, "tabs": tabs,
@@ -104,7 +104,7 @@ def charts() -> tuple[dict, dict]:
     # 2. the slope per currency
     gap, fall = pairs(rates, value, NINE, 3)
     end = month(LAST, -3)
-    periods = {"1980 to 2024": (FIRST, end), "The 1980s": (FIRST, month(SPLIT, -1)), "Since 1990": (SPLIT, end)}
+    periods = {"1980 to 2025": (FIRST, end), "The 1980s": (FIRST, month(SPLIT, -1)), "Since 1990": (SPLIT, end)}
     facts["slopes"], tabs = {}, []
     for label, (a, b) in periods.items():
         each = {c: slope(gap[[c]], fall[[c]], a, b) for c in NINE}
@@ -113,9 +113,9 @@ def charts() -> tuple[dict, dict]:
                      "series": [{"name": "Slope", "data": values([each[c]["slope"] for c in NINE], 2)}]})
     out["uip-slopes"] = {
         "type": "tabs", "title": "Fall of a currency per point of extra interest",
-        "subtitle": "Percentage points against the US dollar over three months, per year, December 1979 to December 2024; the theory predicts 1",
+        "subtitle": "Percentage points against the US dollar over three months, per year, December 1979 to December 2025; the theory predicts 1",
         "note": ["Each bar is the slope of a regression of the fall of the currency over the next three months on its interest rate minus the US rate. A value of 1 means that the fall cancels the extra interest. A negative value means that the currency tended to rise when its interest rate was high compared with its own average gap.",
-                 f"With one slope for all nine currencies and a constant for each, the estimate is {facts['slopes']['1980 to 2024']['slope']:.2f} with a standard error of {facts['slopes']['1980 to 2024']['error']:.2f} and an R² of {facts['slopes']['1980 to 2024']['r2']:.1%}, on {facts['slopes']['1980 to 2024']['n']:,} monthly observations that overlap by two months."],
+                 f"With one slope for all nine currencies and a constant for each, the estimate is {facts['slopes']['1980 to 2025']['slope']:.2f} with a standard error of {facts['slopes']['1980 to 2025']['error']:.2f} and an R² of {facts['slopes']['1980 to 2025']['r2']:.1%}, on {facts['slopes']['1980 to 2025']['n']:,.0f} monthly observations that overlap by two months. Since 1990 the estimate is {round(facts['slopes']['Since 1990']['slope'], 2) + 0.0:.2f} with a standard error of {facts['slopes']['Since 1990']['error']:.2f}."],
         "source": SHORT, "tabs": tabs,
     }
 
@@ -132,14 +132,14 @@ def charts() -> tuple[dict, dict]:
     facts["bases"] = {b: {k: [r(v["slope"], 2), r(v["error"], 2)] for k, v in d.items()} for b, d in by_base.items()}
     out["uip-time"] = {
         "type": "tabs", "title": "The slope over time and against other currencies",
-        "subtitle": "One slope for nine currencies, three-month changes, December 1979 to December 2024; the theory predicts 1",
+        "subtitle": "One slope for nine currencies, three-month changes, December 1979 to December 2025; the theory predicts 1",
         "note": ["The first tab repeats the regression for every period of 120 starting months. The date is the end of the period. All nine currencies share one slope and have their own constant.",
                  "The second tab measures the other nine currencies against the dollar, the pound, the Swiss franc, the mark (the euro since 1999) and the yen in turn, with the interest rate of that country."],
         "source": SHORT,
         "tabs": [
             {"type": "line", "label": "Ten-year periods", "title": "Slope over the ten years before", "x": list(rolling.index), "format": "ratio", "series": [{"name": "Slope", "data": values(rolling, 2)}]},
             {"type": "bar", "label": "Other base currencies", "title": "Slope by base currency", "x": ["US dollar", "Pound", "Swiss franc", "Mark and euro", "Yen"], "format": "ratio", "cards": False,
-             "series": [{"name": label, "data": values([by_base[b][label]["slope"] for b in bases], 2)} for label in ("1980 to 2024", "Since 1990")]},
+             "series": [{"name": label, "data": values([by_base[b][label]["slope"] for b in bases], 2)} for label in ("1980 to 2025", "Since 1990")]},
         ],
     }
 
@@ -157,16 +157,16 @@ def charts() -> tuple[dict, dict]:
         facts["errors"][label] = {"interest": r(((b - a) ** 2).mean() ** 0.5), "no change": r((b**2).mean() ** 0.5), "right direction": r((a * b > 0).mean(), 3), "n": len(a)}
     out["uip-horizons"] = {
         "type": "bar", "title": "The slope by horizon",
-        "subtitle": "Nine currencies against the US dollar, changes that end by December 2024; the theory predicts 1",
+        "subtitle": "Nine currencies against the US dollar, changes that end by December 2025; the theory predicts 1",
         "x": list(table), "format": "ratio", "cards": False,
         "series": [{"name": name, "data": values([table[h][name]["slope"] for h in table], 2)} for name in ("Since 1980", "Since 1990")],
         "note": ["The first two horizons use three-month interest rates and the last two the yield on government bonds of about ten years. A five-year bond would fit the third horizon better. The year is that of the first starting month.",
                  "Bond yields start later for some countries: in January 1985 for Norway, December 1986 for Sweden and January 1989 for Japan.",
-                 f"The standard errors for ten years are {table['10 years']['Since 1980']['error']:.2f} and {table['10 years']['Since 1990']['error']:.2f}. They are too small, as 45 years hold only four separate periods of ten years."],
-        "source": "Bank for International Settlements, exchange rates and policy rates; OECD, three-month interbank rates and long-term government bond yields; data to 31 December 2024",
+                 f"The standard errors for ten years are {table['10 years']['Since 1980']['error']:.2f} and {table['10 years']['Since 1990']['error']:.2f}. They are too small, as 46 years hold only four separate periods of ten years."],
+        "source": "Bank for International Settlements, exchange rates and policy rates; OECD, three-month interbank rates and long-term government bond yields; data to 31 December 2025",
     }
 
-    # 5. averages over 25 years, with 15 more currencies
+    # 5. averages over 26 years, with 15 more currencies
     everyone = NINE + OTHERS
     x, y = pairs(rates, value, everyone, 3)
     x, y = x.loc["1999-12":end], y.loc["1999-12":end]
@@ -188,11 +188,12 @@ def charts() -> tuple[dict, dict]:
     named = {"Turkey": "right", "Brazil": "right", "South Africa": "right", "Switzerland": "right", "Japan": "bottom", "Czech Republic": "right", "Germany": "left", "Chile": "bottom", "New Zealand": "top", "Poland": "right", "Colombia": "left"}
     out["uip-averages"] = {
         "type": "scatter", "title": "Interest gap and change of 24 currencies",
-        "subtitle": "Averages per year against the US dollar, December 1999 to December 2024 (Turkey from 2002, Indonesia from 2005)",
+        "subtitle": "Averages per year against the US dollar, December 1999 to December 2025 (Turkey from 2002, Indonesia from 2005)",
         "xname": "Interest rate above the US rate", "yname": "Change against the dollar", "xformat": "percent", "yformat": "percent",
         "points": [{"name": short.get(c, c), "x": r(v["gap"]), "y": r(v["change"])} | ({"pos": named[c]} if c in named else {"label": False}) for c, v in average.iterrows()],
         "note": ["Both axes are averages of monthly observations in logs, times one year. If the fall had cancelled the interest, a country with 5% extra interest would be at -5%.",
-                 "The nine major currencies use three-month interbank rates and the others the policy rate of their central bank. Argentina and Russia are left out, as foreign investors couldn't trade at the published rates for years."],
+                 "The nine major currencies use three-month interbank rates and the others the policy rate of their central bank. Argentina and Russia are left out, as foreign investors couldn't trade at the published rates for years.",
+                 f"A straight line through the 24 points has an R² of {facts['averages']['all']['r2']:.0%}, and of {facts['averages']['without Turkey']['r2']:.0%} without Turkey."],
         "source": SHORT,
     }
 
@@ -200,7 +201,7 @@ def charts() -> tuple[dict, dict]:
     x2, y2 = pairs(policy, value, NINE, 3)
     facts["checks"] = {"policy rates": [r(v, 2) for v in list(slope(x2, y2, FIRST, end).values())[:2]], "from 1973": [r(v, 2) for v in list(slope(gap, fall, "1973-12", end).values())[:2]],
                        "quarters": [r(slope(gap.iloc[k::3], fall.iloc[k::3], FIRST, end)["slope"], 2) for k in range(3)],
-                       "1990-2007": r(slope(gap, fall, SPLIT, "2007-09")["slope"], 2), "2007-2024": [r(v, 2) for v in list(slope(gap, fall, "2007-12", end).values())[:2]],
+                       "1990-2007": r(slope(gap, fall, SPLIT, "2007-09")["slope"], 2), "2007-2025": [r(v, 2) for v in list(slope(gap, fall, "2007-12", end).values())[:2]],
                        "without currency constants": r(np.polyfit(gap.loc[FIRST:end].stack(), fall.loc[FIRST:end].stack(), 1)[0], 2)}
     return out, facts
 
