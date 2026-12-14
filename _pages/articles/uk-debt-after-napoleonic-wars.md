@@ -4,7 +4,7 @@ seo_title: "UK Debt After the Napoleonic Wars: 194% of GDP in 1822"
 date: 2027-03-30 15:00:00 +0200
 last_modified_at: 2027-03-30
 permalink: /articles/uk-debt-after-napoleonic-wars
-excerpt: "The UK's public debt peaked at 194% of GDP in 1822 and was 28% in 1913, without a default. The debt itself fell by only a fifth in those 91 years, while the economy grew 5.5 times."
+excerpt: "When the wars with Napoleon ended, Britain owed close to twice what it produced in a year. It kept paying for a century, and grew until the debt looked small."
 description: "UK debt after the Napoleonic Wars peaked at 194% of GDP in 1822 and fell to 28% by 1913. Growth did most of it, on a budget that paid 6.5% of GDP in interest."
 layout: single
 classes: wide-sidebar article-document
@@ -13,11 +13,7 @@ collection: article
 tags: [Macroeconomics, History]
 share: true
 series: history
-standfirst: "Two decades of war with France left the United Kingdom with a debt close to twice its yearly output. It never defaulted and never inflated the debt away, and the Bank of England's data shows what that took."
-key_points:
-  - "The public debt of the United Kingdom peaked at 194% of GDP in 1822, seven years after Waterloo, and was 28% of GDP in 1913, without a default."
-  - "Between 1822 and 1913 the debt itself fell by a fifth, from £879 million to £707 million, while nominal GDP grew 5.5 times."
-  - "It took 91 years and a budget that paid an estimated 6.5% of GDP in interest in 1822 without borrowing. After 1946, inflation cut a debt of 259% of GDP to 23% in 44 years."
+standfirst: "In 1815 Britain had won the war and still had to pay for it. How it did so took the better part of a century, and cost some people far more than others."
 cover:
   image: /assets/images/articles/uk-debt-after-napoleonic-wars/cover.jpg
   alt: "A hand-coloured print of the Great Hall of the Bank of England in 1808, a high room with tall windows where men and women in coats and bonnets stand at the counters and talk in small groups."
@@ -28,13 +24,13 @@ cover:
   license: "https://creativecommons.org/publicdomain/zero/1.0/"
 ---
 
-In 1822, seven years after the Battle of Waterloo, the public debt of the United Kingdom stood at 194% of GDP. In 1792, the last year of peace before the wars with France, it had been 110.5%.
+When Napoleon was beaten at Waterloo in June 1815, Britain had been at war with France for more than twenty years, with one short break. Victory made it the strongest power in Europe. At home the peace began badly: the economy slumped, there was [unrest in the country](https://lawliberty.org/reforming-a-fiscal-revolution/){:target="_blank"}, and the government had to pay for bringing its army and navy home while it already owed more than it ever had.
 
-How did the UK carry its debt after the Napoleonic Wars without a default? Mostly by outgrowing it. By 1913 the debt was 28% of GDP, although the amount owed had fallen by only a fifth, because the economy had grown 5.5 times. That growth only counted because the budget paid the interest in full every year, and the interest rate was higher than the growth rate for the whole period. A government with a large debt can grow out of it, inflate it away or default, and here it did the first for almost a century. I follow the debt, the budget, the yield and the economy from 1700 to 1913 with the Bank of England's "[A millennium of macroeconomic data](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}", and set it next to the debt the UK had after 1946.
+States in that position have often refused to pay, or paid in money that was worth much less. Britain did neither, and it took until the eve of the First World War before the debt was a small one. This is the story of how that happened and who paid for it, and of a later war debt that ended in a very different way.
 
-## The Debt Peaked at 194% of GDP, Seven Years After the War
+## A War Fought on Borrowed Money
 
-Every war of the eighteenth century left the debt higher than the one before. As a share of GDP it was 20% in 1700, 75% in 1748 after the War of the Austrian Succession, 103% in 1763 after the Seven Years' War and 136% in 1784 after the war in America. Each peace brought it down a little, and never back to where it started. The share of GDP, and on the second tab the debt in pounds:
+Borrowing for wars was an old habit. All through the eighteenth century each war left the debt higher than the one before, and each peace brought it down only a little. The wars with France were of another size. By 1797, four years in, [war spending and people hoarding coins](https://www.bankofengland.co.uk/museum/online-collections/blog/james-gillray-drawing-from-the-economy){:target="_blank"} had drained so much gold that the Bank of England was allowed to stop exchanging its notes for it. The cartoonist James Gillray drew the prime minister, William Pitt, courting an old lady in a dress of banknotes while he [reached for the gold in her pocket](https://www.bankofengland.co.uk/explainers/who-is-the-old-lady-of-threadneedle-street){:target="_blank"}, and the Bank has been the Old Lady of Threadneedle Street ever since. The debt as a share of GDP, which is what the country produced in a year, and on the second tab in pounds:
 
 {% capture code_debt %}
 ```python
@@ -64,17 +60,15 @@ data = data.loc["1700":"1913"]
 {% endcapture %}
 {% include ft-chart.html id="nd-debt" src="/assets/data/article-charts.json" label="Public sector debt of the United Kingdom as a share of GDP and in millions of pounds, 1700 to 1913" code=code_debt mcp="How did the public sector debt of the United Kingdom change from 1700 to 1913 in the Bank of England's millennium of macroeconomic data, as a share of nominal GDP (measure 1) and in millions of pounds, and in which year was it highest against GDP?" %}
 
-The wars with revolutionary and Napoleonic France lasted from 1793 to 1815, with one short break, and they cost more than all the earlier ones together. The debt went from £267 million in 1792 to £889 million in 1815, which is 3.3 times as much.
+**The burden was at its heaviest seven years after the last shot, at almost twice what the country produced in a year.**
 
-Prices and output rose as well during the wars, so against GDP the debt went from 110.5% to 165%.
+In pounds the debt had not grown at all in those seven years, but the value of money had changed. Prices had risen a great deal during the war, and afterwards they came down again, by about a fifth, so the same debt had to be paid out of an economy that was worth less in pounds. Part of this was a choice. In 1819 a committee of the House of Commons saw [no reason to put off preparing the return to gold](https://api.parliament.uk/historic-hansard/commons/1819/may/06/second-report){:target="_blank"} at the old rate from before the war, and two years later the Bank was paying out gold again. How much of the fall in prices came from that decision, and how much from the end of the war itself, these figures can't separate. For the lenders it was good news either way. They had lent in cheap wartime pounds and were now paid in pounds that bought more.
 
-**The borrowing stopped in 1815, and the debt kept rising against GDP until it reached 194% in 1822.** In pounds it was 1.1% lower in 1822 than in 1815, so the rise came from the other side of the ratio. Nominal GDP fell 16.1% in those seven years, because the GDP deflator, the price of everything produced, fell 22.0%.
+## Parliament Voted Its Best Tax Away
 
-That fall in prices was partly a choice. The Bank of England had stopped paying out gold for its notes in 1797, and prices rose during the war. Parliament decided in 1819 to go back to gold at the old rate, and the Bank paid in gold again from 1 May 1821. A debt that had been borrowed in cheap wartime pounds was then owed in pounds that bought more.
+Someone had to pay the interest. During the war Pitt had introduced an income tax, [as an emergency measure](https://lawliberty.org/reforming-a-fiscal-revolution/){:target="_blank"}, and it made the wealthy carry a larger part of the cost than they had for more than a century. The prime minister in 1816, Lord Liverpool, wanted to keep it for a while, although his government had promised to drop it when the war was over.
 
-## The Budget Paid 6.5% of GDP in Interest and Still Balanced
-
-A debt of this size had to be serviced out of taxes that the war had already pushed up. The budget balance is what the public sector takes in minus what it spends, interest included, so a surplus means that the interest was paid without new borrowing. The balance as a share of GDP, and on the second tab my estimate of the interest and of the balance before interest:
+People hated the tax, also because they had to tell an official what they earned. Henry Brougham, an opposition politician, campaigned in the provincial cities to have them send petitions to Parliament. Every petition led to a debate, and the newspaper reports of those debates brought in new petitions. When the vote came, [crowds stood outside waiting for the result](https://lawliberty.org/reforming-a-fiscal-revolution/){:target="_blank"}, and the government lost. The budget balance, which is what the state takes in minus what it spends, and on the second tab the balance before interest is paid:
 
 {% capture code_budget %}
 ```python
@@ -108,19 +102,15 @@ data = data.loc["1790":"1913"]
 {% endcapture %}
 {% include ft-chart.html id="nd-budget" src="/assets/data/article-charts.json" label="Budget balance of the United Kingdom, the estimated interest on the debt and the balance before interest as a share of GDP, 1790 to 1913" code=code_budget mcp="Using the Bank of England's millennium of macroeconomic data, what was the public sector net lending or borrowing of the United Kingdom as a share of nominal GDP in each year from 1790 to 1913, and what were the consol yield and the market value of central government gross debt in those years?" %}
 
-During the wars the budget was in deficit in every one of the 23 years from 1793 to 1815, by 5.0% of GDP on average and by 12.8% in 1797.
+**After 1816 the British state came close to balancing its books for most of the century, with the interest included.**
 
-In 1816 the deficit was 0.4% of GDP and in 1818 there was a small surplus. From 1816 to 1898 the balance averaged 0.0% of GDP, with a surplus in 51 of the 83 years.
+That is harder than it sounds, because in the first years after the war the interest alone took [more than half of all tax revenue](https://doi.org/10.1017/S1053837200004697){:target="_blank"}. Liverpool cut the army, the navy and even the court of the Prince Regent. What remained was paid largely from taxes on things people bought, which [weighed on workers and the poor](https://lawliberty.org/reforming-a-fiscal-revolution/){:target="_blank"}, and the money went to those who had been able to lend to the state. The economist David Ricardo had another idea. He wanted to clear the debt "[by one great effort](https://doi.org/10.1017/S1053837200004697){:target="_blank"}", with a single tax on all property in the country. In the House of Commons another member called it "[the wildest of them all](https://api.parliament.uk/historic-hansard/commons/1823/mar/11/national-debt-reduction-bill){:target="_blank"}" and asked how anyone could divide it fairly over land, houses and goods. Nothing came of it. The income tax itself returned in 1842, when Robert Peel brought it back as a temporary measure.
 
-**A balanced budget meant a great deal with this debt, because the interest came to about 6.5% of GDP in 1822.** That is my estimate, £29.4 million, from the market value of the debt and the yield on it. Before interest the budget therefore ran a surplus of about 7.2% of GDP in that year, and in none of the years from 1816 to 1898 was it in deficit before interest.
+Most of the larger deficits in the chart are wars, such as the one in the Crimea in the 1850s and the Boer War around 1900. The one of 1835 is of another kind. Parliament had abolished slavery in most of the empire, and the state borrowed to compensate the slave owners, while [the freed people received nothing](https://fullfact.org/economy/slavery-abolition-act-loan/){:target="_blank"}. What was left of that loan later became part of another bond, which was repaid in 2015.
 
-Parliament made this harder for itself. It voted the wartime income tax away in 1816, and the tax did not come back until 1842, so for a generation the interest was paid from duties on things like tea, sugar, beer and tobacco. The economist David Ricardo, who sat in Parliament from 1819, proposed to pay off the debt in one go with a levy on property, and found no support for it.
+## A Promise to the Lenders Was Kept
 
-The larger deficits have clear causes. The deficit of 2.8% of GDP in 1835 is the loan that paid the compensation to slave owners under the Slavery Abolition Act of 1833. The one of 2.4% in 1855 is the Crimean War, and the largest, 4.2% in 1901, is the Boer War.
-
-## Creditors Were Paid in Money That Kept Its Value
-
-The other way to get rid of a debt is to pay it back in money that is worth less. Most of the debt was in consols, which were perpetual government bonds: they paid a fixed coupon and had no redemption date. The yield on consols, and on the second tab consumer prices with 1815 at 100:
+Much of the debt was in consols, government bonds that paid a fixed amount of interest every year and had no date on which the loan would be repaid. Whoever bought one had to trust governments that did not exist yet. The yield on consols, which is the yearly interest as a share of the price, and on the second tab consumer prices:
 
 {% capture code_yields %}
 ```python
@@ -146,15 +136,17 @@ data = data.loc["1790":"1913"]
 {% endcapture %}
 {% include ft-chart.html id="nd-yields" src="/assets/data/article-charts.json" label="Yield on consols and the consumer price index of the United Kingdom, 1790 to 1913" code=code_yields mcp="What was the yield on consols in each year from 1790 to 1913 in the Bank of England's millennium of macroeconomic data, and how did the consumer price index of the United Kingdom change over those years, as an index with 1815 at 100?" %}
 
-The yield was 5.0% in 1815 and 3.8% in 1822, and after that year it did not rise above 4% again up to 1913. Its lowest point was 2.3% in 1897. Investors who lend for ever at less than 4% to a state that owes almost twice its GDP expect their interest to be paid, in money that keeps its value.
+**To lend to the British state for ever, investors asked for little more than 3% a year.**
 
-**From 1822 to 1913 the consol yield averaged 3.1%, and consumer prices rose 0.1% a year.** In 1913 prices were 11.8% lower than in 1815. Almost the whole yield was a real return, so the bondholders were paid in full, by taxpayers who mostly owned no bonds.
+They could be satisfied with that because money kept its value. Prices went up and down with harvests and trade, but on the eve of the First World War they were somewhat lower than at the time of Waterloo.
 
-The government did lower its interest bill, but it did so by the rules. When yields had fallen below the coupon of a stock, it offered the holders a lower coupon or their money back at face value. In 1822 the 5% stock was converted to 4% that way, and in 1888 the Chancellor George Goschen converted the 3% consols to 2.75%, with a further step to 2.5% in 1903. A holder who did not like the new coupon could take the cash, which is why none of this counts as a default.
+The state did pay less interest over time, and it was careful about how. When it could borrow more cheaply, it gave the holders of an expensive bond a choice between a lower rate and their money back. In 1822 this was put to [more than 100,000 holders](https://api.parliament.uk/historic-hansard/commons/1822/feb/25/navy-five-per-cents){:target="_blank"} of bonds that paid 5%, half of them with small amounts. They had two weeks to object, which some members of Parliament thought far too short, and hardly anyone did. Those who refused [were paid off](https://api.parliament.uk/historic-hansard/commons/1888/mar/09/committee){:target="_blank"}.
 
-## The Economy Grew 5.5 Times and the Debt Fell by a Fifth
+The last great round came in 1888. The Chancellor, George Goschen, told Parliament that the bondholders thought their bonds were too large a sum for any government to repay. In his words, their answer was "[we smile at you; we defy you](https://api.parliament.uk/historic-hansard/commons/1888/mar/09/committee){:target="_blank"}". He offered them a lower rate as well, and it went down once more in 1903. Nobody could call it a default, since the bonds had always allowed the state to repay them.
 
-With no default and no inflation, the debt ratio could only fall through repayment or through growth. The ratio is the debt divided by nominal GDP, so its fall can be split exactly into the two. Debt and nominal GDP with 1822 at 100, and on the second tab nominal GDP split into output and prices:
+## The Debt Stood Still While the Country Grew
+
+After a century of careful budgets you would expect that a large part of the debt had been paid off. The debt and the size of the economy in pounds, both set to 100 in 1822, and on the second tab output and prices:
 
 {% capture code_growth %}
 ```python
@@ -193,17 +185,15 @@ index = (index / index.loc["1822"] * 100).loc["1822":"1913"]
 {% endcapture %}
 {% include ft-chart.html id="nd-growth" src="/assets/data/article-charts.json" label="Public sector debt, nominal GDP, real GDP and the GDP deflator of the United Kingdom, 1822 to 1913" code=code_growth mcp="Using the Bank of England's millennium of macroeconomic data, how did the public sector debt, nominal GDP and the GDP deflator of the United Kingdom change from 1822 to 1913, each as an index with 1822 at 100?" %}
 
-**Between 1822 and 1913 the debt fell 19.5%, from £879 million to £707 million, and nominal GDP grew 5.5 times.**
+**In the 91 years after the peak the debt shrank by only a fifth, while the economy became more than five times as large.**
 
-In logs, growth accounts for 89% of the fall in the ratio and repayment for 11%. Had not a pound been repaid, the debt would have been 35% of GDP in 1913, where it was 28%.
+These were the decades in which Britain built its railways and its cotton mills grew into a world industry. All of that growth was in what the country made, since prices ended a little lower than they began. The debt that had weighed on the generation of Waterloo was an ordinary sum for its great-grandchildren.
 
-All of that growth was real. Output at constant prices grew 6.1 times, which is 2.0% a year, while the deflator ended 10.1% lower than in 1822. These were the decades of the railways, steam and the cotton mills, and the tax base grew with them.
+Waiting for growth would not have been enough. The interest rate was higher than the growth of the economy, so if the government had borrowed the money for its interest, the debt would have grown faster than the country. Economic historians therefore [give the budgets most of the credit](https://www.economicsobservatory.com/what-can-we-learn-past-about-how-pay-crisis){:target="_blank"} for the nineteenth century. Growth made the debt small, and it could do so because taxpayers paid the interest year after year.
 
-Growth could only do this because the interest was paid, which kept the debt from growing. Nominal GDP grew 1.9% a year and the consol yield averaged 3.1%. A government that had borrowed its interest would have seen the debt grow faster than the economy and the ratio rise year after year. So the 89% for growth understates the part played by the budget, which used 91 years of taxes to keep a debt that cost 3.1% from compounding.
+## Then and Now: After 1945 the Savers Paid
 
-## Then and Now: After 1946, Inflation Did in 44 Years What Growth Did in 91
-
-The dataset has one higher peak. In 1946, after the Second World War, the debt of the United Kingdom was 259% of GDP. The two declines by years since the peak, with the debt, output and prices after 1946 on the second tab, the consol yield on the third and the debt ratio up to 2025 on the fourth:
+The Second World War left Britain with an even larger debt, more than two and a half times what it produced in a year. The government of 1946 had a country to rebuild and a health service to set up. The debt after both peaks, with the period after 1946 in more detail on the other tabs:
 
 {% capture code_then_now %}
 ```python
@@ -245,17 +235,15 @@ recent_ratio = recent.get_government_debt_to_gdp_ratio(countries="United Kingdom
 {% endcapture %}
 {% include ft-chart.html id="nd-then-now" src="/assets/data/article-charts.json" label="Public sector debt of the United Kingdom as a share of GDP after 1822 and after 1946, with debt, real GDP, the GDP deflator and the consol yield from 1946 to 1990, and the debt ratio from 1946 to 2025" code=code_then_now mcp="Using the Bank of England's millennium of macroeconomic data, how did the public sector debt of the United Kingdom as a share of nominal GDP (measure 1) change from 1946 to 1990 compared with 1822 to 1913, and how did the debt in pounds, the GDP deflator and the consol yield change from 1946 to 1990? And what was the government debt to GDP ratio of the United Kingdom in each year from 2016 to 2025 in the Global Macro Database?" %}
 
-By 1990 the debt was 23% of GDP, the lowest value after 1946. The ratio had halved within 10 years, where it took 38 years after 1822, and 44 years after that first peak it was at 76%.
+**This time it took half as long to make the debt small, and prices rose twentyfold along the way.**
 
-**Between 1946 and 1990 the debt in pounds grew 6.0 times, and the price level rose 20 times.**
+The economy grew faster than it had in the nineteenth century, and for a long time the budgets helped as well. What was new was how the lenders were treated. Savers were not free to take their money abroad, and banks were [made to hold large amounts of government debt](https://warwick.ac.uk/fac/soc/economics/research/centres/cage/news/01-07-20-rebuilding_after_the_second_world_war_what_lessons_for_today/){:target="_blank"}, so the state could borrow at rates that barely kept up with prices. Then inflation ran away in the 1970s, with the oil embargo of 1973 as one of the blows. Someone who had bought a consol just after the war, as safe an investment as their grandparents had known, had lost most of their money by then. The state paid every penny it had promised, in pounds that bought very little.
 
-Real GDP grew 3.4 times, or 2.8% a year, which is faster than in the nineteenth century but explains only a small part of a ratio that fell to a tenth. The budget was in surplus in only 10 of the 45 years.
+The years after the First World War show that careful budgets alone may not do it. The government ran surpluses before interest then as well, but [prices fell and the economy was weak](https://www.economicsobservatory.com/what-can-we-learn-past-about-how-pay-crisis){:target="_blank"}, and the debt stayed high.
 
-This time it was the creditors who paid. The consol yield went from 2.6% in 1946 to 15.2% in 1974, so the market price of a consol bought in 1946 fell 83%, and what was left was paid in pounds that bought less every year. After 1822 the holder of a consol kept both the capital and its purchasing power.
+After 1990 the debt rose again, first with the financial crisis of 2008 and then with the pandemic. In 2025 it was 102% of GDP, about as much as the country produced in a year.
 
-After 1990 the ratio rose again. It was 37% of GDP in 2007, before the financial crisis, and 88% in 2016, where the Bank of England's data ends. The Global Macro Database has 105% for 2020, the year of the pandemic, and in 2025 the debt was 102% of GDP.
-
-For anyone who looks at a highly indebted government, the debt ratio therefore says little about who will carry it. The series to put next to it are the yield on the debt against the growth of nominal GDP, the budget balance before interest, and the price level. After 1822 taxpayers carried the debt for three generations through surpluses before interest, with yields above growth and stable prices. After 1946 the bondholders carried it, through inflation. The first route needs an economy that keeps growing and a Parliament that keeps taxing for as long as it takes. It also needs peace, I think, because the surpluses of 83 years are small next to the deficits of one war like the one that ended in 1815.
+So when a government is deep in debt, I would ask who is going to carry it before I look at the size. After Waterloo it was mostly the taxpayer, and after 1945 to a large extent the saver. The first way took a growing economy and three generations of people willing to pay for a war they had not seen. I think it also took peace, because one more war on the scale of the one with Napoleon would have undone decades of careful budgets.
 
 
 ### Data and method
