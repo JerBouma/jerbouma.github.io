@@ -115,7 +115,7 @@ def charts() -> dict:
         "subtitle": "Target for the federal funds rate and the par yield on 2-year US Treasury securities, daily, January 1993 to December 1995; the gap is the yield minus the target",
         "note": [
             "The 2-year yield is roughly the average policy rate that investors expect over the next two years, plus a premium for the risk of holding the note. A yield far above the target therefore means that more increases are priced in.",
-            "The target is the federal funds rate target as the Bank for International Settlements records it. It was raised seven times between 4 February 1994 and 1 February 1995, from 3.00% to 6.00%.",
+            "The target is the federal funds rate target as the Bank for International Settlements records it. It was raised seven times between 4 February 1994 and 1 February 1995, from 3.00% to 6.00%. The gap between the two was 1.05 percentage points on average in 1993 and widest on 9 May 1994, at 2.51 points.",
         ],
         "source": f"{TREASURY_SOURCE}; {BIS_SOURCE}",
         "tabs": [
@@ -135,7 +135,7 @@ def charts() -> dict:
         "subtitle": "Change in the 10-year par yield on the previous trading day, in percentage points, and the same change divided by the volatility of the 252 daily changes before it, January 1993 to December 1994",
         "note": [
             "A change of 0.10 percentage points is 10 basis points. The volatility is the standard deviation of the 252 daily changes before each day, so a day is measured against the year that preceded it.",
-            "The Treasury's series has no yield for Good Friday, 1 April 1994, the day of the employment report, although bonds traded in a short session. The rise of 0.39 points on 4 April is therefore the change since 31 March.",
+            "The Treasury's series has no yield for Good Friday, 1 April 1994, the day of the employment report, although bonds traded in a short session. The rise of 0.39 points on 4 April is therefore the change since 31 March. The yield rose by 0.10 points or more on 23 days in 1994 and on 8 days in 1993. The rise on 4 February 1994 was 0.13 points.",
         ],
         "source": TREASURY_SOURCE,
         "tabs": [
@@ -150,7 +150,7 @@ def charts() -> dict:
         subtitle="Return with coupons on a US Treasury security bought at par on 3 February 1994, daily, to 29 December 1995",
         note=[
             "Each line follows one bond bought at par on 3 February 1994 with a coupon equal to that day's yield: 4.28% for the 2-year note, 5.81% for the 10-year and 6.31% for the 30-year bond. Coupons are paid twice a year and are added without reinvesting them.",
-            "On each later day the bond is priced at the Treasury yield for its remaining life, read between the two nearest maturities of that day's curve. A real bond would trade at a slightly different yield.",
+            "On each later day the bond is priced at the Treasury yield for its remaining life, read between the two nearest maturities of that day's curve. A real bond would trade at a slightly different yield. The largest loss was 15.9% for the 30-year bond, on 4 November 1994, and 9.9% for the 10-year bond and 1.8% for the 2-year note, both on 9 May 1994. They were back at their purchase value on 9 May 1995, 3 May 1995 and 29 July 1994.",
         ],
         source=TREASURY_SOURCE)
 
@@ -171,7 +171,7 @@ def charts() -> dict:
         "note": [
             "Day 0 is the last trading day before the first increase. Day 199 is 21 November 1994 and 30 December 2022.",
             "From December 2008 the target is a range of a quarter point and the Bank for International Settlements records its midpoint, so the 0.00% to 0.25% of March 2022 counts as 0.125%.",
-            "The 10-year bond of 1994 had a coupon of 5.81% and the one of 2022 a coupon of 2.15%.",
+            "The 10-year bond of 1994 had a coupon of 5.81% and the one of 2022 a coupon of 2.15%. On day 199 the target was up 2.50 percentage points in 1994 and 4.25 in 2022, the 10-year yield 2.22 and 1.73 points, and the bond had lost 9.5% and 11.7%.",
         ],
         "source": f"{TREASURY_SOURCE}; {BIS_SOURCE}",
         "tabs": [
