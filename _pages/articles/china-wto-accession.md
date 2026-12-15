@@ -24,17 +24,17 @@ cover:
   license: "https://creativecommons.org/licenses/by/3.0/"
 ---
 
-At the end of the 1990s China was an economy halfway through a rebuild. Along the southern coast, factories, many of them foreign-owned, were turning out toys, clothes and electronics for export. In the older industrial cities, state companies that had looked after their workers for life were being sold, merged or closed. Zhu Rongji, who became premier in 1998, pushed that through, and in his first four years [the state sector in the cities lost tens of millions of jobs](https://www.brookings.edu/articles/zhu-rongjis-promise){:target="_blank"}.
+At the end of the 1990s China was an economy halfway through a rebuild. Along the southern coast, factories, many of them foreign-owned, were turning out toys, clothes and electronics for export. In the older industrial cities, state companies that had looked after their workers for life were being sold, merged or closed. Zhu Rongji, who became premier in 1998, pushed that through, and in his first four years the state sector in the cities lost tens of millions of jobs.[^s1]
 
-Zhu wanted one thing more, which was to get China into the World Trade Organization, the body that sets the rules for trade between countries. He said openly that the competition this would bring [was good for China's own economy](https://www.brookings.edu/articles/issues-in-chinas-wto-accession/){:target="_blank"}. This is the story of how China got in, and of what happened to its trade, and to its trading partners, once it had.
+Zhu wanted one thing more, which was to get China into the World Trade Organization, the body that sets the rules for trade between countries. He said openly that the competition this would bring was good for China's own economy. This is the story of how China got in, and of what happened to its trade, and to its trading partners, once it had.
 
 ## A Deal Was Turned Down, Then Saved on the Last Day
 
-In April 1999 Zhu flew to Washington with an offer to open up large parts of the Chinese economy. Bill Clinton, who feared that Congress and American business would not support the deal, [turned it down](https://www.cbsnews.com/news/china-inches-closer-to-wto){:target="_blank"}. A month later American planes bombed the Chinese embassy in Belgrade during the Kosovo war, by accident according to Washington, and China broke off the talks in anger. In Beijing, opponents called Zhu's offer a sellout, and [his position in the leadership was badly weakened](https://www.iatp.org/files/China_and_the_WTO_The_Politics_Behind_the_Agre.htm){:target="_blank"}.
+In April 1999 Zhu flew to Washington with an offer to open up large parts of the Chinese economy. Bill Clinton, who feared that Congress and American business would not support the deal, turned it down. A month later American planes bombed the Chinese embassy in Belgrade during the Kosovo war, by accident according to Washington, and China broke off the talks in anger. In Beijing, opponents called Zhu's offer a sellout, and his position in the leadership was badly weakened.
 
-It took until November before the American trade negotiator, Charlene Barshefsky, went to Beijing to try again. After six days of hard bargaining her team had given up and packed. By [one account](https://www.ebsco.com/research-starters/history/united-states-and-china-sign-trade-deal){:target="_blank"} she stopped at the trade ministry for a last call on the way to the airport, and found Zhu waiting there to close the deal.
+It took until November before the American trade negotiator, Charlene Barshefsky, went to Beijing to try again. After six days of hard bargaining her team had given up and packed. By one account she stopped at the trade ministry for a last call on the way to the airport, and found Zhu waiting there to close the deal.
 
-Clinton now had to sell it at home. He called it "[the equivalent of a one-way street](https://www.govinfo.gov/content/pkg/PPP-2000-book1/html/PPP-2000-book1-doc-pg404.htm){:target="_blank"}", since China had to open its markets while the United States only had to keep things as they were. He also expected that a freer economy would lead the Chinese to ask for more say in how they were governed. China formally joined on 11 December 2001, with [some 900 pages of legal text](https://www.wto.org/english/news_e/pres01_e/pr243_e.htm){:target="_blank"} that committed it to lower tariffs and to let foreign companies in. Exports of China, Germany and the United States as a share of their GDP, which shows how much of what a country produces is sold abroad:
+Clinton now had to sell it at home. He called it "the equivalent of a one-way street", since China had to open its markets while the United States only had to keep things as they were.[^s2] He also expected that a freer economy would lead the Chinese to ask for more say in how they were governed. China formally joined on 11 December 2001, with some 900 pages of legal text that committed it to lower tariffs and to let foreign companies in.[^s3] Exports of China, Germany and the United States as a share of their GDP, which shows how much of what a country produces is sold abroad:
 
 {% capture code_exports_gdp %}
 ```python
@@ -57,9 +57,9 @@ That is close to Germany, a country that has lived off its exports for decades, 
 
 ## Factories Could Finally Plan Ahead
 
-Clinton was right about the American tariffs. The United States already charged China the same low rates as most other countries, and that did not change. What did change is that the low rates had been [granted for one year at a time](https://www.ebsco.com/research-starters/history/united-states-and-china-sign-trade-deal){:target="_blank"}, with an often bitter debate in Washington before each renewal. Without it, the tariffs would have jumped to a far higher level. A few weeks after China joined, the low rates became [permanent](https://georgewbush-whitehouse.archives.gov/news/releases/2001/12/20011227-2.html){:target="_blank"}.
+Clinton was right about the American tariffs. The United States already charged China the same low rates as most other countries, and that did not change. What did change is that the low rates had been granted for one year at a time, with an often bitter debate in Washington before each renewal. Without it, the tariffs would have jumped to a far higher level. A few weeks after China joined, the low rates became permanent.
 
-For someone about to build a factory, that makes a great difference. A production line takes years to earn back its cost, and nobody likes to build one for a market that could close next year. The economists Kyle Handley and Nuno Limão [estimate](https://www.aeaweb.org/articles?id=10.1257/aer.20141419){:target="_blank"} that taking away this threat explains over a third of the growth in China's exports to the United States in the first half of the 2000s. Exports in US dollars and, in the second tab, China's share of the exports of all countries:
+For someone about to build a factory, that makes a great difference. A production line takes years to earn back its cost, and nobody likes to build one for a market that could close next year. The economists Kyle Handley and Nuno Limão estimate that taking away this threat explains over a third of the growth in China's exports to the United States in the first half of the 2000s.[^s4] Exports in US dollars and, in the second tab, China's share of the exports of all countries:
 
 {% capture code_exports_usd %}
 ```python
@@ -80,9 +80,9 @@ china_share = exports["China"] / world
 
 **China sold more abroad than Germany by 2008, and more than the United States by 2013.**
 
-You could see it in Shenzhen, next to Hong Kong, a fishing village around 1980 that had grown into [a city of millions with miles of factories](https://www.pbs.org/wgbh/pages/frontline/shows/walmart/secrets/wmchina.html){:target="_blank"}. Walmart ran its worldwide buying from there. The people on the production lines had mostly come from the countryside, and by the middle of the decade the factories around the Pearl River [could not find enough of them](https://cecc.gov/publications/commission-analysis/low-wages-and-poor-working-conditions-result-in-migrant-labor){:target="_blank"}, mainly because the pay was so low.
+You could see it in Shenzhen, next to Hong Kong, a fishing village around 1980 that had grown into a city of millions with miles of factories. Walmart ran its worldwide buying from there. The people on the production lines had mostly come from the countryside, and by the middle of the decade the factories around the Pearl River could not find enough of them, mainly because the pay was so low.
 
-American shoppers got cheaper goods, and American towns that made the same goods paid for it. David Autor, David Dorn and Gordon Hanson [looked at those places](https://www.aeaweb.org/articles?id=10.1257/aer.103.6.2121){:target="_blank"} and found more unemployment, lower wages and higher spending on disability and other benefits. They put about a quarter of the decline in American factory jobs up to 2007 down to imports from China.
+American shoppers got cheaper goods, and American towns that made the same goods paid for it. David Autor, David Dorn and Gordon Hanson looked at those places and found more unemployment, lower wages and higher spending on disability and other benefits.[^s5] They put about a quarter of the decline in American factory jobs up to 2007 down to imports from China.
 
 China carried out many other reforms in these years, and it might have become a large exporter without the WTO as well. That membership sped things up is my reading, which the research supports for the trade with the United States.
 
@@ -104,9 +104,9 @@ current_account = economics.get_current_account_balance_to_gdp_ratio(countries=[
 
 **By 2007 China's surplus was close to a tenth of its GDP.**
 
-The United States was the mirror image, with a deficit that was at its largest in 2006. Ben Bernanke, who was then at the Federal Reserve and would soon lead it, gave a speech about this in 2005. Many people blamed the deficit on American policy, while he pointed to a "[global saving glut](https://www.federalreserve.gov/boarddocs/speeches/2005/200503102/){:target="_blank"}" in which countries such as China saved more than they invested at home and lent out the rest. In his view that also helped to explain why long-term interest rates were so low, and with them American mortgage rates.
+The United States was the mirror image, with a deficit that was at its largest in 2006. Ben Bernanke, who was then at the Federal Reserve and would soon lead it, gave a speech about this in 2005. Many people blamed the deficit on American policy, while he pointed to a "global saving glut" in which countries such as China saved more than they invested at home and lent out the rest.[^s6] In his view that also helped to explain why long-term interest rates were so low, and with them American mortgage rates.
 
-Then came the financial crisis of 2008, and customers in the United States and Europe bought far less. By 2009 the surplus was less than half of what it had been two years earlier. In Shenzhen in January 2009 a reporter met [a woman who had lost her job at a DVD factory](https://www.csmonitor.com/World/Asia-Pacific/2009/0128/p04s01-woap.html){:target="_blank"} and was waiting for a train home, one of millions of migrant workers who were sent away. The government answered with an [enormous programme](https://webapps.ilo.org/public/libdoc/jobcrisis/download/g20_china_countrybrief.pdf){:target="_blank"} of railways, roads and housing, partly because it felt the country had come to rely too much on foreign customers.
+Then came the financial crisis of 2008, and customers in the United States and Europe bought far less. By 2009 the surplus was less than half of what it had been two years earlier. In Shenzhen in January 2009 a reporter met a woman who had lost her job at a DVD factory and was waiting for a train home, one of millions of migrant workers who were sent away. The government answered with an enormous programme of railways, roads and housing, partly because it felt the country had come to rely too much on foreign customers.
 
 ## The Central Bank Bought Dollars to Hold the Yuan Down
 
@@ -132,11 +132,11 @@ yuan = yuan.loc["1993-01-01":"2015-12-31"].dropna()
 
 That was far more than Japan, which had been the largest holder before, and a large part of it sat in American government bonds. In that way the money Americans spent on Chinese goods partly came back to them as a loan.
 
-In Washington many politicians saw the cheap yuan as unfair, and in 2005 Congress was considering [a special tariff on Chinese imports](https://china.usc.edu/node/20719){:target="_blank"} if nothing changed. That July, China let go of the fixed rate and allowed the yuan to rise by about 2%. Senator Charles Schumer, one of the loudest critics, called it a welcome "[first baby step](https://www.dawn.com/news/148818/china-revalues-yuan-by-21pc-decade-old-peg-ends){:target="_blank"}". The yuan did keep climbing slowly in the years after, which you can see in the second tab as a falling line. The reserves went on growing even when the trade surplus had shrunk, since money also came in from foreign companies that built in China and from investors who bet on a stronger yuan.
+In Washington many politicians saw the cheap yuan as unfair, and in 2005 Congress was considering a special tariff on Chinese imports if nothing changed. That July, China let go of the fixed rate and allowed the yuan to rise by about 2%. Senator Charles Schumer, one of the loudest critics, called it a welcome "first baby step".[^s7] The yuan did keep climbing slowly in the years after, which you can see in the second tab as a falling line. The reserves went on growing even when the trade surplus had shrunk, since money also came in from foreign companies that built in China and from investors who bet on a stronger yuan.
 
 ## Then and Now: Vietnam Took the Same Road
 
-Bac Ninh, just north of Hanoi, was known for its rice fields and its folk songs. Around 2008 [Samsung built a phone factory there](https://finance.yahoo.com/news/vietnamese-town-boomed-factories-left-061255551.html){:target="_blank"}, and it became one of the busiest industrial areas of Vietnam. The country had joined the WTO [in January 2007](https://www.wto.org/english/thewto_e/acc_e/a1_vietnam_e.htm){:target="_blank"}, five years after China. Exports as a share of GDP of both:
+Bac Ninh, just north of Hanoi, was known for its rice fields and its folk songs. Around 2008 Samsung built a phone factory there, and it became one of the busiest industrial areas of Vietnam. The country had joined the WTO in January 2007, five years after China. Exports as a share of GDP of both:
 
 {% capture code_then_now %}
 ```python
@@ -156,6 +156,15 @@ The share is so much higher than China's ever was because a phone assembled in V
 
 To follow a country on this road, I would start with its exports to GDP and then look at the current account, which tells you whether it spends what it earns. If the surplus keeps growing while the currency hardly moves, the central bank is probably buying dollars. In China's case that led to trouble with its largest customer, although one country is not enough to call it a rule.
 
+
+
+[^s1]: [Brookings, Zhu Rongji's promise](https://www.brookings.edu/articles/zhu-rongjis-promise){:target="_blank"}
+[^s2]: [GovInfo, 2000 public papers book 1, page 404](https://www.govinfo.gov/content/pkg/PPP-2000-book1/html/PPP-2000-book1-doc-pg404.htm){:target="_blank"}
+[^s3]: [WTO, press release on China's accession](https://www.wto.org/english/news_e/pres01_e/pr243_e.htm){:target="_blank"}
+[^s4]: [AEA, Handley and Limão paper on the US tariff threat](https://www.aeaweb.org/articles?id=10.1257/aer.20141419){:target="_blank"}
+[^s5]: [AEA, Autor, Dorn and Hanson paper on local labour markets](https://www.aeaweb.org/articles?id=10.1257/aer.103.6.2121){:target="_blank"}
+[^s6]: [Federal Reserve, speech on the global saving glut](https://www.federalreserve.gov/boarddocs/speeches/2005/200503102/){:target="_blank"}
+[^s7]: [Dawn, report on China revaluing the yuan and ending its peg](https://www.dawn.com/news/148818/china-revalues-yuan-by-21pc-decade-old-peg-ends){:target="_blank"}
 
 ### Data and method
 
