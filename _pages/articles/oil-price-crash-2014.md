@@ -30,7 +30,7 @@ Over the next two years the price collapsed, and there was no world recession to
 
 ## OPEC Met in Vienna and Left the Price Alone
 
-The price was already sliding when the oil ministers of OPEC, the group of exporting countries led by Saudi Arabia, met in Vienna at the end of November 2014. In its [own statement](https://www.opec.org/pr-detail/84-27-nov-2014.html){:target="_blank"} the group described an "extremely well-supplied market". Venezuela and Iran, which needed the money for their state budgets, asked for a cut in production. Saudi Arabia and the other rich Gulf states refused, and [after five hours they had won](https://www.business-standard.com/article/reuters/saudis-win-case-for-no-opec-output-cut-114112701169_1.html){:target="_blank"}. The Saudi minister, Ali al-Naimi, came out smiling and spoke of "a great decision", while Venezuela's Rafael Ramírez left visibly angry. The price of Brent, the North Sea oil that most of the world uses as its benchmark, and of its American counterpart WTI (West Texas Intermediate), with the years up to December 2025 in the second tab:
+The price was already sliding when the oil ministers of OPEC, the group of exporting countries led by Saudi Arabia, met in Vienna at the end of November 2014. In its own statement the group described an "extremely well-supplied market".[^s1] Venezuela and Iran, which needed the money for their state budgets, asked for a cut in production. Saudi Arabia and the other rich Gulf states refused, and after five hours they had won. The Saudi minister, Ali al-Naimi, came out smiling and spoke of "a great decision", while Venezuela's Rafael Ramírez left visibly angry. The price of Brent, the North Sea oil that most of the world uses as its benchmark, and of its American counterpart WTI (West Texas Intermediate), with the years up to December 2025 in the second tab:
 
 {% capture code_brent %}
 ```python
@@ -50,7 +50,7 @@ crash_years = oil.loc["2010-01":"2017-12"]
 
 **From its peak in the summer of 2014 to its low in January 2016, Brent lost almost three quarters of its price.**
 
-Saudi Arabia had long been the country that pumped less when there was too much oil. Al-Naimi explained a few weeks later why he would not do that again: "[If I reduce, what happens to my market share?](https://www.jamaicaobserver.com/2014/12/22/opec-wont-cut-oil-output-even-at-us20-a-barrel-saudi){:target="_blank"}" The Russians, the Brazilians and the American shale companies would take his customers, he said. Saudi oil is cheap to produce and the country had large savings, so it could live with a low price for longer than most. Whether the price went to $20 or to $60 was, in his words, "irrelevant".
+Saudi Arabia had long been the country that pumped less when there was too much oil. Al-Naimi explained a few weeks later why he would not do that again: "If I reduce, what happens to my market share?" The Russians, the Brazilians and the American shale companies would take his customers, he said.[^s2] Saudi oil is cheap to produce and the country had large savings, so it could live with a low price for longer than most. Whether the price went to $20 or to $60 was, in his words, "irrelevant".
 
 ## Copper and Aluminium Told a Different Story
 
@@ -81,13 +81,13 @@ fall_2008 = (prices.loc["2008-12"] / prices.loc["2008-07"] - 1) * 100
 
 **This time copper lost about a third, less than half of what oil lost.**
 
-In 2008 all three had lost more than half of their value within months. The smaller fall of the metals after 2014 points to the oil market itself, and that is also where the World Bank ends up. Its economists [put the first part of the fall](https://blogs.worldbank.org/en/developmenttalk/what-triggered-oil-price-plunge-2014-2016-and-why-it-failed-deliver-economic-impetus-eight-charts){:target="_blank"} mainly down to supply, with booming American production, the new course of OPEC and fading worries about wars in oil countries. Demand became a larger part of it from the middle of 2015, when growth disappointed in China and elsewhere. The metals fit that reading, but they can't prove how much each of these counted for.
+In 2008 all three had lost more than half of their value within months. The smaller fall of the metals after 2014 points to the oil market itself, and that is also where the World Bank ends up. Its economists put the first part of the fall mainly down to supply, with booming American production, the new course of OPEC and fading worries about wars in oil countries.[^s3] Demand became a larger part of it from the middle of 2015, when growth disappointed in China and elsewhere. The metals fit that reading, but they can't prove how much each of these counted for.
 
 ## Shale Oil Found Its Way Out
 
-Drilling sideways through the rock and then breaking it open with water under high pressure, which is known as fracking, had turned places that were of little use before into oil fields. In 2014 American production [grew by more barrels than in any year since 1900](https://www.eia.gov/todayinenergy/detail.php?id=20572){:target="_blank"}, mostly in North Dakota, Texas and New Mexico.
+Drilling sideways through the rock and then breaking it open with water under high pressure, which is known as fracking, had turned places that were of little use before into oil fields. In 2014 American production grew by more barrels than in any year since 1900, mostly in North Dakota, Texas and New Mexico.[^s4]
 
-Getting the oil out was harder. The pipelines at Cushing in Oklahoma, the storage hub where the American price is set, [could not carry it all away](https://www.eia.gov/todayinenergy/detail.php?id=11891){:target="_blank"}. Selling it abroad was mostly forbidden, under a law that Congress had passed in 1975 [in the wake of the Arab oil embargo](https://pillsburylaw.com/en/news-and-insights/us-repeals-longstanding-ban-on-export-of-crude-oil.html){:target="_blank"}. So the oil piled up at home. The gap between Brent and WTI:
+Getting the oil out was harder. The pipelines at Cushing in Oklahoma, the storage hub where the American price is set, could not carry it all away. Selling it abroad was mostly forbidden, under a law that Congress had passed in 1975 in the wake of the Arab oil embargo. So the oil piled up at home. The gap between Brent and WTI:
 
 {% capture code_spread %}
 ```python
@@ -107,9 +107,9 @@ average_2016_2017 = spread.loc["2016":"2017"].mean()
 
 **From 2011 to 2013 American oil sold for about $15 a barrel less than Brent, and a few years later the gap was almost gone.**
 
-Trapped oil still counts in a world market, since American refineries that use cheap oil from home buy less from abroad, and the barrels they no longer need have to find another buyer. New pipelines to the coast then cleared much of the backlog, and in December 2015 Congress [ended the export ban](https://www.energy.senate.gov/2015/12/murkowski-export-ban-repeal-is-a-victory-for-alaska-america-and-the-world){:target="_blank"}.
+Trapped oil still counts in a world market, since American refineries that use cheap oil from home buy less from abroad, and the barrels they no longer need have to find another buyer. New pipelines to the coast then cleared much of the backlog, and in December 2015 Congress ended the export ban.
 
-For the towns in North Dakota the low price was painful. The small town of Crosby had bought land along the highway for the companies that were going to come, and at the start of 2015 [a single building stood there](https://www.csmonitor.com/USA/2015/0124/Low-oil-prices-chill-a-once-hot-oil-town-in-North-Dakota){:target="_blank"} under the new streetlights. "It's like a street to nowhere," the editor of the local newspaper said. The whole oil region [lost thousands of jobs](https://minneapolisfed.org/article/2016/from-red-hot-to-lukewarm-in-the-bakken){:target="_blank"} in the first half of that year, and by the autumn rents had come down sharply in some places. The oil itself kept flowing, partly because the rigs that stayed had become more productive.
+For the towns in North Dakota the low price was painful. The small town of Crosby had bought land along the highway for the companies that were going to come, and at the start of 2015 a single building stood there under the new streetlights. "It's like a street to nowhere," the editor of the local newspaper said. The whole oil region lost thousands of jobs in the first half of that year, and by the autumn rents had come down sharply in some places.[^s5] The oil itself kept flowing, partly because the rigs that stayed had become more productive.
 
 ## Russians Rushed to the Shops to Save Their Money
 
@@ -135,13 +135,13 @@ fx = fx / fx.loc["2014-06-01":"2014-06-30"].mean() * 100
 
 **By January 2016 the rouble had lost more than half of its value against the dollar.**
 
-The worst of the panic came in the middle of December 2014. The Bank of Russia [raised its interest rate to 17% in the middle of the night](https://www.irishtimes.com/business/economy/russia-ups-key-interest-rate-to-17-in-middle-of-night-surprise-1.2038955){:target="_blank"}, and the rouble still collapsed during the day that followed. People with savings went to the shops to turn their roubles into something that would keep its value. An Ikea in Moscow was [packed with customers for fitted kitchens](https://www.rappler.com/world/78235-russians-shopping-splurge-ruble-plunges/){:target="_blank"} on a weekday afternoon, and one shopper had just bought [a washing machine](https://www.euronews.com/2014/12/17/rouble-s-plummet-send-russians-running-to-the-shops-to-buy-buy-buy-before-){:target="_blank"} that had gone up by about a quarter in price. Apple stopped its online sales in Russia because it no longer knew what to charge.
+The worst of the panic came in the middle of December 2014. The Bank of Russia raised its interest rate to 17% in the middle of the night, and the rouble still collapsed during the day that followed. People with savings went to the shops to turn their roubles into something that would keep its value. An Ikea in Moscow was packed with customers for fitted kitchens on a weekday afternoon, and one shopper had just bought a washing machine that had gone up by about a quarter in price. Apple stopped its online sales in Russia because it no longer knew what to charge.
 
-Kazakhstan, Russia's neighbour, held on to its exchange rate until August 2015 and then had to let go, after which its currency fell almost as far. Norway, Canada and Mexico saw theirs weaken as well, although part of that was the dollar, which was rising against nearly everything. Saudi Arabia kept the riyal fixed to the dollar and [fell back on its savings](https://csmonitor.com/World/2016/0927/Amid-faltering-oil-revenues-Saudi-Arabia-cuts-public-salaries-for-the-first-time){:target="_blank"} to make up for the lost income.
+Kazakhstan, Russia's neighbour, held on to its exchange rate until August 2015 and then had to let go, after which its currency fell almost as far. Norway, Canada and Mexico saw theirs weaken as well, although part of that was the dollar, which was rising against nearly everything. Saudi Arabia kept the riyal fixed to the dollar and fell back on its savings to make up for the lost income.
 
 ## The Savings Ran Down Before the Price Came Back
 
-Oil had crashed before. In 1986 it was Saudi Arabia as well that set it off, when it was [fed up with pumping less](https://www.csmonitor.com/1986/0220/opec2.html){:target="_blank"} so that other countries could sell more at a good price. In 2008 demand fell away in the financial crisis, and OPEC answered with [large cuts](https://www.npr.org/2020/04/12/831261657/as-demand-for-oil-dries-up-opec-and-allies-agree-to-historic-cuts-in-output){:target="_blank"} within months. Brent after the three peaks, each as a percentage of its price in the peak month:
+Oil had crashed before. In 1986 it was Saudi Arabia as well that set it off, when it was fed up with pumping less so that other countries could sell more at a good price. In 2008 demand fell away in the financial crisis, and OPEC answered with large cuts within months. Brent after the three peaks, each as a percentage of its price in the peak month:
 
 {% capture code_crashes %}
 ```python
@@ -167,15 +167,15 @@ months_at_half_or_less = (crashes <= 50).sum()
 
 **After 2014 Brent spent almost two and a half years at half its peak price or less, against less than a year in each of the earlier crashes.**
 
-Waiting turned out to be expensive, also for the country that had chosen it. Saudi Arabia had a record budget deficit in 2015, and in September 2016 it [cut the salaries of its ministers by a fifth](https://www.cnbc.com/2016/09/27/saudi-arabia-slashes-ministers-pay-cuts-public-sector-bonuses.html){:target="_blank"} and scaled back the extras of other civil servants. Meanwhile the shale companies had learned to [make money at a lower price](https://blogs.worldbank.org/en/developmenttalk/what-triggered-oil-price-plunge-2014-2016-and-why-it-failed-deliver-economic-impetus-eight-charts){:target="_blank"} than before.
+Waiting turned out to be expensive, also for the country that had chosen it. Saudi Arabia had a record budget deficit in 2015, and in September 2016 it cut the salaries of its ministers by a fifth and scaled back the extras of other civil servants.[^s6] Meanwhile the shale companies had learned to make money at a lower price than before.
 
-At the end of November 2016 the ministers were back in Vienna, with a new Saudi minister at the table. Khalid al-Falih said his country was prepared to take "[a big hit](https://www.voanews.com/a/opec-oil-output-cut-russia-saudi-big-hit/3617987.html){:target="_blank"}" to get a deal done, and it dropped its demand that its rival Iran should cut as well. OPEC agreed to its [first cut since 2008](https://www.npr.org/sections/thetwo-way/2016/11/30/503863756/opec-agrees-to-first-cut-in-oil-production-since-2008){:target="_blank"}, and in December Russia and other producers from outside the group [joined it](https://www.opec.org/pr-detail/457-10-dec-2016.html){:target="_blank"}.
+At the end of November 2016 the ministers were back in Vienna, with a new Saudi minister at the table. Khalid al-Falih said his country was prepared to take "a big hit" to get a deal done, and it dropped its demand that its rival Iran should cut as well.[^s7] OPEC agreed to its first cut since 2008, and in December Russia and other producers from outside the group joined it.
 
 The price recovered from there, but only part of the way. It took until March 2022, the month after Russia invaded Ukraine, before Brent was back above its level of June 2014, and that did not last either. In December 2025 a barrel cost about $63, far below the peak of 2014.
 
 ## Then and Now: In 2020 the Standoff Lasted Five Weeks
 
-The alliance with Russia held for just over three years. In March 2020, with the coronavirus spreading from China to the rest of the world, Saudi Arabia wanted to cut further and Russia [refused](https://www.aljazeera.com/economy/2020/03/06/russia-playing-with-fire-as-opec-talks-collapse/){:target="_blank"}. The Kremlin [reportedly saw](https://www.worldoil.com/news/2020/3/6/putin-dumps-opec-to-start-a-war-with-america-s-shale-oil-industry){:target="_blank"} it much as al-Naimi had in 2014: a higher price would mostly be a gift to the American shale companies. Saudi Arabia raised its production in response, just as planes were grounded and roads emptied. The oil price in 2019 to 2021 and, in the second tab, the rouble and the Norwegian krone:
+The alliance with Russia held for just over three years. In March 2020, with the coronavirus spreading from China to the rest of the world, Saudi Arabia wanted to cut further and Russia refused. The Kremlin reportedly saw it much as al-Naimi had in 2014: a higher price would mostly be a gift to the American shale companies. Saudi Arabia raised its production in response, just as planes were grounded and roads emptied. The oil price in 2019 to 2021 and, in the second tab, the rouble and the Norwegian krone:
 
 {% capture code_then_now %}
 ```python
@@ -199,10 +199,19 @@ fx = fx / fx.loc["2020-01-01":"2020-01-31"].mean() * 100
 
 **This time Brent was back at its old level in a little over a year.**
 
-With so many people at home there was hardly anyone to sell the extra oil to. By the middle of April OPEC, Russia and their partners agreed to [the largest cut they had ever made](https://www.npr.org/2020/04/12/831261657/as-demand-for-oil-dries-up-opec-and-allies-agree-to-historic-cuts-in-output){:target="_blank"}. Demand came back later that year as well, so the cut can't take all the credit for the recovery.
+With so many people at home there was hardly anyone to sell the extra oil to. By the middle of April OPEC, Russia and their partners agreed to the largest cut they had ever made. Demand came back later that year as well, so the cut can't take all the credit for the recovery.
 
 What I take from the two episodes is that the length of an oil crash depends a lot on how long the large exporters can afford it, and on whether they are willing to make room for each other. For anyone who follows the oil price, the state budget of Saudi Arabia is worth a look next to the number of rigs in Texas.
 
+
+
+[^s1]: [OPEC, press release of 27 November 2014](https://www.opec.org/pr-detail/84-27-nov-2014.html){:target="_blank"}
+[^s2]: [Jamaica Observer, Al-Naimi on why OPEC would not cut output](https://www.jamaicaobserver.com/2014/12/22/opec-wont-cut-oil-output-even-at-us20-a-barrel-saudi){:target="_blank"}
+[^s3]: [World Bank blog, what triggered the 2014-2016 oil price plunge](https://blogs.worldbank.org/en/developmenttalk/what-triggered-oil-price-plunge-2014-2016-and-why-it-failed-deliver-economic-impetus-eight-charts){:target="_blank"}
+[^s4]: [EIA, 2014 record growth in American oil production](https://www.eia.gov/todayinenergy/detail.php?id=20572){:target="_blank"}
+[^s5]: [Federal Reserve Bank of Minneapolis, From red hot to lukewarm in the Bakken](https://minneapolisfed.org/article/2016/from-red-hot-to-lukewarm-in-the-bakken){:target="_blank"}
+[^s6]: [CNBC, Saudi Arabia slashes ministers' pay and cuts public sector bonuses](https://www.cnbc.com/2016/09/27/saudi-arabia-slashes-ministers-pay-cuts-public-sector-bonuses.html){:target="_blank"}
+[^s7]: [VOA News, Russia and Saudi Arabia on the OPEC output cut](https://www.voanews.com/a/opec-oil-output-cut-russia-saudi-big-hit/3617987.html){:target="_blank"}
 
 ### Data and method
 

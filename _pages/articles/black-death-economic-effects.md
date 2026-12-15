@@ -23,13 +23,13 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In the summer of 1348 England was a crowded country at war with France. Most people lived off the land, and there were [so many of them](https://www.bbc.co.uk/history/british/middle_ages/blacksocial_01.shtml){:target="_blank"} that a lord who needed his fields ploughed could nearly always find someone to do it cheaply. The older ones remembered the [Great Famine](https://www.campop.geog.cam.ac.uk/blog/2024/08/29/hansel-and-gretel/){:target="_blank"} of their youth, when the harvest failed three years in a row and people starved. And there were [rumours of a terrible disease](https://www.bbc.co.uk/history/british/middle_ages/black_01.shtml){:target="_blank"} moving through Europe.
+In the summer of 1348 England was a crowded country at war with France. Most people lived off the land, and there were so many of them that a lord who needed his fields ploughed could nearly always find someone to do it cheaply. The older ones remembered the Great Famine of their youth, when the harvest failed three years in a row and people starved. And there were rumours of a terrible disease moving through Europe.
 
-What happened next was a catastrophe for nearly everyone who lived through it. It also left the survivors in a position few English labourers had ever been in. The fields and the ploughs were all still there, with far fewer people to work them. This is the story of what they did with that and what became of it later. The figures come from the Bank of England's "[A millennium of macroeconomic data](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}", which reaches back to 1086.
+What happened next was a catastrophe for nearly everyone who lived through it. It also left the survivors in a position few English labourers had ever been in. The fields and the ploughs were all still there, with far fewer people to work them. This is the story of what they did with that and what became of it later. The figures come from the Bank of England's "A millennium of macroeconomic data", which reaches back to 1086.[^s1]
 
 ## A Ship Brought the Plague to Dorset
 
-According to a [chronicle kept by the friars of Lynn](https://www.bbc.co.uk/history/british/middle_ages/black_01.shtml){:target="_blank"}, a sailor had caught it in Gascony and brought it along on a ship that came into the port of Melcombe in Dorset that June. From there it went to Bristol and reached London in the autumn. People fell ill and were often dead within days. Gloucester [closed itself off from the people of Bristol](https://elfinspell.com/ChaucerEngland2a.html){:target="_blank"}, and in January the king's parliament was called off because it was too dangerous to gather. The population of England, in millions:
+According to a chronicle kept by the friars of Lynn, a sailor had caught it in Gascony and brought it along on a ship that came into the port of Melcombe in Dorset that June. From there it went to Bristol and reached London in the autumn. People fell ill and were often dead within days. Gloucester closed itself off from the people of Bristol, and in January the king's parliament was called off because it was too dangerous to gather. The population of England, in millions:
 
 {% capture code_population %}
 ```python
@@ -46,11 +46,11 @@ population = population.loc["1300":"1500"] / 1000  # in millions
 
 **In three years England lost almost half of its people.**
 
-Plague came back in 1361, and chroniclers called that outbreak [the mortality of children](https://www.bbc.co.uk/history/british/middle_ages/black_01.shtml){:target="_blank"}, because it took so many of the young. The historian Philip Slavin even argues that this [second wave](https://www.stir.ac.uk/research/hub/publication/2233876){:target="_blank"} did more lasting damage to the population than the first. A country that keeps losing its children can't grow back, and a century later there were even fewer people in England.
+Plague came back in 1361, and chroniclers called that outbreak the mortality of children, because it took so many of the young. The historian Philip Slavin even argues that this second wave did more lasting damage to the population than the first.[^s2] A country that keeps losing its children can't grow back, and a century later there were even fewer people in England.
 
 ## The Sheep Had No Shepherds
 
-Henry Knighton, a canon in Leicester who wrote his chronicle a generation later, describes what the countryside looked like: "[Sheep and cattle went wandering over fields and through crops, and there was no one to go and drive or gather them](https://sites.uwm.edu/carlin/?p=887){:target="_blank"}." In the autumn crops were left to rot for want of people to bring them in. Anyone who could still hold a scythe could name a price, and landlords started to [let tenants off part of their rent](https://elfinspell.com/ChaucerEngland2a.html){:target="_blank"} out of fear that they would leave.
+Henry Knighton, a canon in Leicester who wrote his chronicle a generation later, describes what the countryside looked like: "Sheep and cattle went wandering over fields and through crops, and there was no one to go and drive or gather them."[^s3] In the autumn crops were left to rot for want of people to bring them in. Anyone who could still hold a scythe could name a price, and landlords started to let tenants off part of their rent out of fear that they would leave.
 
 What counts for a worker is what the wage buys. The real wage measures that: the pay for a day's work divided by the price of what workers bought, mostly food, fuel and clothing. With the years just before the plague at 100:
 
@@ -86,11 +86,11 @@ wages = wages.loc["1300":"1550"]
 
 **A century after the plague, a day's work bought about twice as much as before it.**
 
-The food changed as well. On manors that fed their workers during the harvest, the meal had once been mostly bread, made of barley or rye, with some cheese. By the fifteenth century it had turned into [wheat bread, beef and a good deal of ale](https://www.medievalists.net/2010/10/changes-in-diet-in-the-late-middle-ages-the-case-of-harvest-workers/){:target="_blank"}. That each new outbreak pushed pay up further, by thinning out the workforce again, is my reading. The data shows the timing and can't prove the cause.
+The food changed as well. On manors that fed their workers during the harvest, the meal had once been mostly bread, made of barley or rye, with some cheese. By the fifteenth century it had turned into wheat bread, beef and a good deal of ale. That each new outbreak pushed pay up further, by thinning out the workforce again, is my reading. The data shows the timing and can't prove the cause.
 
 ## The King Ordered Pay Back to the Old Level
 
-For the people who paid the wages this was a disaster, and they had the ear of the king. In June 1349, with the plague still raging, Edward III issued the [Ordinance of Labourers](https://sourcebooks.fordham.edu/seth/ordinance-labourers.asp){:target="_blank"}. Everyone fit to work and under sixty, without land or a trade, had to work for whoever asked, at the pay that was normal before the plague, or go to jail. Two years later parliament turned it into a [statute](https://www.bbc.co.uk/history/british/middle_ages/blacksocial_01.shtml){:target="_blank"}. Pay and consumer prices in the century around it, with the years just before the plague at 100:
+For the people who paid the wages this was a disaster, and they had the ear of the king. In June 1349, with the plague still raging, Edward III issued the Ordinance of Labourers.[^s4] Everyone fit to work and under sixty, without land or a trade, had to work for whoever asked, at the pay that was normal before the plague, or go to jail. Two years later parliament turned it into a statute. Pay and consumer prices in the century around it, with the years just before the plague at 100:
 
 {% capture code_pay_prices %}
 ```python
@@ -112,13 +112,13 @@ data = data.loc["1330":"1450"]
 
 **Pay more than doubled in the end, while prices came out only a little higher.**
 
-Knighton writes that the labourers were "[so arrogant and hostile that they paid no heed to the King's mandate](https://elfinspell.com/ChaucerEngland2a.html){:target="_blank"}", and that whoever wanted them had to give them what they asked or lose the harvest. The king fined abbots and knights who paid too much and locked up workers, many of whom fled into the woods. It didn't work, since no landowner could do without people at harvest time, whatever the law said. At Farnham in Surrey a carpenter who was paid three pence before the plague [got five](https://www.bbc.co.uk/history/british/middle_ages/blacksocial_01.shtml){:target="_blank"} some twenty years later.
+Knighton writes that the labourers were "so arrogant and hostile that they paid no heed to the King's mandate", and that whoever wanted them had to give them what they asked or lose the harvest.[^s5] The king fined abbots and knights who paid too much and locked up workers, many of whom fled into the woods. It didn't work, since no landowner could do without people at harvest time, whatever the law said. At Farnham in Surrey a carpenter who was paid three pence before the plague got five some twenty years later.
 
-The anger over those laws was [one of the grievances](https://www.historyhit.com/key-causes-of-the-peasants-revolt/){:target="_blank"} behind the Peasants' Revolt of 1381, next to a new poll tax, when a crowd led by Wat Tyler marched on London and [demanded of the young Richard II](https://sourcebooks.fordham.edu/source/anon1381.asp){:target="_blank"} that no one in England should be a serf any longer. Tyler was killed in front of the king and the revolt collapsed, but pay did not go back to where the law wanted it.
+The anger over those laws was one of the grievances behind the Peasants' Revolt of 1381, next to a new poll tax, when a crowd led by Wat Tyler marched on London and demanded of the young Richard II that no one in England should be a serf any longer. Tyler was killed in front of the king and the revolt collapsed, but pay did not go back to where the law wanted it.
 
 ## Workers Took Part of the Gain as Rest
 
-The ordinance also complains about people who would rather "[beg in idleness, than by labor to get their living](https://sourcebooks.fordham.edu/seth/ordinance-labourers.asp){:target="_blank"}". For a labourer who could earn a year's living in fewer days than his father, it made sense to stop earlier. Weekly hours and, in the second tab, real pay per hour next to the real wage:
+The ordinance also complains about people who would rather "beg in idleness, than by labor to get their living". For a labourer who could earn a year's living in fewer days than his father, it made sense to stop earlier. Weekly hours and, in the second tab, real pay per hour next to the real wage:
 
 {% capture code_hours %}
 ```python
@@ -149,7 +149,7 @@ Hours had already been falling since the famine, and after the plague they staye
 
 ## Land Became Cheap and Villages Emptied
 
-Much of the rest of the economy simply shrank. [Whole villages were left empty](https://elfinspell.com/ChaucerEngland2a.html){:target="_blank"}, many of them for good, Knighton thought. Output, output per person and exports, with the years just before the plague at 100:
+Much of the rest of the economy simply shrank. Whole villages were left empty, many of them for good, Knighton thought. Output, output per person and exports, with the years just before the plague at 100:
 
 {% capture code_output %}
 ```python
@@ -173,7 +173,7 @@ data = data.loc["1330":"1450"]
 
 **By the early fifteenth century England as a whole produced far less, and each person in it over a third more.**
 
-The people who were left could give up the poorest soil and work the good fields. Land had become cheap, and a farmer with some ambition could [take over the fields of neighbours who had died](https://www.bbc.co.uk/history/british/middle_ages/blacksocial_01.shtml){:target="_blank"}. Some of it was fenced off for sheep, which need far fewer hands than grain. That helps to explain why exports, mostly wool and woollen cloth, held up much better than the number of people. With more and better land to work each worker also brought in more, which is how employers could afford the higher pay.
+The people who were left could give up the poorest soil and work the good fields. Land had become cheap, and a farmer with some ambition could take over the fields of neighbours who had died. Some of it was fenced off for sheep, which need far fewer hands than grain. That helps to explain why exports, mostly wool and woollen cloth, held up much better than the number of people. With more and better land to work each worker also brought in more, which is how employers could afford the higher pay.
 
 ## The Dead Left Their Silver Behind
 
@@ -199,11 +199,11 @@ data["Coin per person"] = data["Coin in circulation outside the Bank of England"
 
 **A generation after the plague there was more than four times as much coin per person.**
 
-You would expect that much money to push up prices, and in the first years it looked that way. By 1380, however, consumer prices were back at about their level of 1348. The total amount of coin had gone up too, so the dead can't explain all of it. It didn't last either. In the fifteenth century silver and gold ran short across Europe, which the historian John Day called "[The Great Bullion Famine](https://academic.oup.com/past/article-abstract/79/1/3/1435469){:target="_blank"}", and much of the coin disappeared again.
+You would expect that much money to push up prices, and in the first years it looked that way. By 1380, however, consumer prices were back at about their level of 1348. The total amount of coin had gone up too, so the dead can't explain all of it. It didn't last either. In the fifteenth century silver and gold ran short across Europe, which the historian John Day called "The Great Bullion Famine", and much of the coin disappeared again.[^s6]
 
 ## In the Sixteenth Century England Filled Up Again
 
-For generations after the plague good pay was normal. Then the [population roughly doubled](https://oyc.yale.edu/history/hist-251/lecture-12){:target="_blank"} between the 1520s and the 1640s, faster than in most of Europe. Population and the real wage up to 1700, and in the second tab up to 2016:
+For generations after the plague good pay was normal. Then the population roughly doubled between the 1520s and the 1640s, faster than in most of Europe. Population and the real wage up to 1700, and in the second tab up to 2016:
 
 {% capture code_long_run %}
 ```python
@@ -228,13 +228,13 @@ until_1700 = data.loc["1250":"1700"]
 
 **By the time of the Stuart kings a day's work bought no more than it had before the plague.**
 
-No law was needed for it this time. There were more mouths to feed and more people looking for work, food became dearer and pay could not keep up. The extra time off went as well. Output per person hardly fell in those years, so somebody else must have received the difference. The data doesn't say who, although landowners are the likely candidates, as land was scarce once more and many of them [raised their rents](https://oyc.yale.edu/history/hist-251/lecture-9){:target="_blank"}.
+No law was needed for it this time. There were more mouths to feed and more people looking for work, food became dearer and pay could not keep up. The extra time off went as well. Output per person hardly fell in those years, so somebody else must have received the difference. The data doesn't say who, although landowners are the likely candidates, as land was scarce once more and many of them raised their rents.
 
-Thomas Malthus described this pattern in [his essay of 1798](https://www.gutenberg.org/ebooks/4239){:target="_blank"}: when there are more workers than work, pay falls and food gets dearer. During the nineteenth century, while Britain industrialised, the pattern broke and wages and population began to rise together. In 2016, the last year of the dataset, the real wage was almost twenty times its level before the plague, in a country with almost twelve times as many people.
+Thomas Malthus described this pattern in his essay of 1798: when there are more workers than work, pay falls and food gets dearer. During the nineteenth century, while Britain industrialised, the pattern broke and wages and population began to rise together. In 2016, the last year of the dataset, the real wage was almost twenty times its level before the plague, in a country with almost twelve times as many people.
 
 ## Then and Now: War Made Labour Scarce Again
 
-In the First World War it was the army that took the workers away. Millions of men left for the front, and from 1916 [single men could be conscripted](https://www.thegazette.co.uk/all-notices/content/100501){:target="_blank"}. The government asked employers to [take on women](https://nrscotland.gov.uk/learning-and-events/first-world-war/the-munitionettes-and-the-work-of-women-in-the-first-world-war/){:target="_blank"} in their place, and unemployment all but vanished. The share of national income that goes to workers, the unemployment rate and weekly hours in the United Kingdom:
+In the First World War it was the army that took the workers away. Millions of men left for the front, and from 1916 single men could be conscripted. The government asked employers to take on women in their place, and unemployment all but vanished. The share of national income that goes to workers, the unemployment rate and weekly hours in the United Kingdom:
 
 {% capture code_then_now %}
 ```python
@@ -253,10 +253,19 @@ data = data.loc["1905":"1925"]
 
 **Workers' share of national income went from two thirds before the war to about three quarters in 1920.**
 
-Once again part of the gain was taken as time off. After the war the eight-hour day spread quickly, and [more than four million British workers](https://www.ilo.org/resource/article/convention-no-1-landmark-workers-rights){:target="_blank"} got shorter days. The shortage itself was over by 1921, when a deep slump put many of them out of work, yet the shorter week stayed.
+Once again part of the gain was taken as time off. After the war the eight-hour day spread quickly, and more than four million British workers got shorter days.[^s7] The shortage itself was over by 1921, when a deep slump put many of them out of work, yet the shorter week stayed.
 
 A factory can replace people with machines more easily than a medieval farm could, but the mechanism is the same. When workers are scarce I would look at unemployment, at hours and at labour's share of income together, because pay alone shows only part of what they gain. In [five large economies after 2022](/articles/macroeconomic-indicators-finance-toolkit) unemployment held up well, even while central banks were raising interest rates.
 
+
+
+[^s1]: [Bank of England, A millennium of macroeconomic data](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}
+[^s2]: [Philip Slavin, the second wave](https://www.stir.ac.uk/research/hub/publication/2233876){:target="_blank"}
+[^s3]: [Henry Knighton, chronicle of the countryside after the plague](https://sites.uwm.edu/carlin/?p=887){:target="_blank"}
+[^s4]: [Fordham University, Ordinance of Labourers](https://sourcebooks.fordham.edu/seth/ordinance-labourers.asp){:target="_blank"}
+[^s5]: [Elfinspell, Chaucer's England and Knighton's chronicle](https://elfinspell.com/ChaucerEngland2a.html){:target="_blank"}
+[^s6]: [Oxford Academic, John Day's The Great Bullion Famine](https://academic.oup.com/past/article-abstract/79/1/3/1435469){:target="_blank"}
+[^s7]: [International Labour Organization, Convention No. 1: a landmark for workers' rights](https://www.ilo.org/resource/article/convention-no-1-landmark-workers-rights){:target="_blank"}
 
 ### Data and method
 
