@@ -82,7 +82,7 @@ real.index = real.index.astype(str)
 # restated in dollars of December 2008
 real = real / real.loc["2008-12"] * nominal.loc["2008-12"]
 
-# the first tab: to the end of 2008
+# to the end of 2008
 nominal_to_2008 = nominal.loc[:"2008-12"]
 real_to_2008 = real.loc[:"2008-12"]
 
@@ -97,7 +97,7 @@ nominal_change = nominal_by_year.loc["1978"] / nominal_by_year.loc["1974"] - 1
 real_change = real_by_year.loc["1978"] / real_by_year.loc["1974"] - 1
 ```
 {% endcapture %}
-{% include ft-chart.html id="o79-real" src="/assets/data/article-charts.json" label="Crude oil price in dollars of the day and in dollars of December 2008, 1960 to 2008 and 1960 to 2025" code=code_real mcp="Using the World Bank commodity price data from January 1960 to December 2025, what was the monthly average crude oil price deflated with United States consumer prices and restated in dollars of December 2008, when a barrel cost $41.30, in November 1979 and in December 2025, and in which months was it above its level of November 1979?" %}
+{% include ft-chart.html id="o79-real" src="/assets/data/article-charts.json" label="Crude oil price in dollars of the day and in dollars of December 2008, 1960 to 2025" code=code_real mcp="Using the World Bank commodity price data from January 1960 to December 2025, what was the monthly average crude oil price deflated with United States consumer prices and restated in dollars of December 2008, when a barrel cost $41.30, in November 1979 and in December 2025, and in which months was it above its level of November 1979?" %}
 
 **After inflation, oil did not get that expensive again until the spring of 2008, almost three decades later.**
 

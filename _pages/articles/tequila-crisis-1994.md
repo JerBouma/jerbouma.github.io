@@ -104,7 +104,7 @@ Several European countries were angry about the way it was done, and some abstai
 
 ## Ordinary Mexicans Got the Bill
 
-The rescue saved the government from default, but it could not undo what the weaker peso did to people at home. Everything that came from abroad, or was made with parts from abroad, became far more expensive. Inflation in the years around the crisis and, in the second tab, up to the end of 2025:
+The rescue saved the government from default, but it could not undo what the weaker peso did to people at home. Everything that came from abroad, or was made with parts from abroad, became far more expensive. Inflation in the years around the crisis and after it, up to the end of 2025:
 
 {% capture code_inflation %}
 ```python
@@ -115,11 +115,11 @@ economics = Economics(start_date="1993-01-01", end_date="2025-12-31")
 
 inflation = economics.get_inflation_rate(countries=["Mexico"])
 
-# the first tab: the crisis years
+# the crisis years
 crisis = inflation.loc["1993":"1998"]
 ```
 {% endcapture %}
-{% include ft-chart.html id="tq-inflation" src="/assets/data/article-charts.json" label="Inflation in Mexico, monthly, 1993 to 1998 and 1993 to 2025" code=code_inflation mcp="What was the inflation rate of Mexico, as the change in consumer prices on a year earlier, in each month from January 1993 to December 2025, and what was its average from 2002 to 2025?" %}
+{% include ft-chart.html id="tq-inflation" src="/assets/data/article-charts.json" label="Inflation in Mexico, monthly, 1993 to 2025" code=code_inflation mcp="What was the inflation rate of Mexico, as the change in consumer prices on a year earlier, in each month from January 1993 to December 2025, and what was its average from 2002 to 2025?" %}
 
 **At the end of 1995 prices were about half as high again as a year before.**
 

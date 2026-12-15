@@ -42,11 +42,11 @@ economics = Economics(start_date="2010-01-01", end_date="2025-12-31")
 prices = economics.get_commodity_prices()
 oil = prices.loc["2010-01":"2025-12", ["Crude oil Brent", "Crude oil WTI"]]
 
-# the first tab: the crash and the years around it
+# the crash and the years around it
 crash_years = oil.loc["2010-01":"2017-12"]
 ```
 {% endcapture %}
-{% include ft-chart.html id="oc-brent" src="/assets/data/article-charts.json" label="Brent and WTI crude oil prices, monthly, 2010 to 2017 and 2010 to 2025" code=code_brent mcp="What were the monthly prices of Brent and WTI crude oil from January 2010 to December 2025 in the World Bank commodity price data, how far did Brent fall between June 2014 and January 2016, and in which month was it first back above its price of June 2014?" %}
+{% include ft-chart.html id="oc-brent" src="/assets/data/article-charts.json" label="Brent and WTI crude oil prices, monthly, 2010 to 2025" code=code_brent mcp="What were the monthly prices of Brent and WTI crude oil from January 2010 to December 2025 in the World Bank commodity price data, how far did Brent fall between June 2014 and January 2016, and in which month was it first back above its price of June 2014?" %}
 
 **From its peak in the summer of 2014 to its low in January 2016, Brent lost almost three quarters of its price.**
 

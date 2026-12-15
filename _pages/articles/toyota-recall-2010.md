@@ -146,7 +146,7 @@ yen.index = yen.index.astype(str)
 yen = yen.loc["2007-01":]
 ```
 {% endcapture %}
-{% include ft-chart.html id="toy-yen" src="/assets/data/article-charts.json" label="Yen per US dollar at the end of each month, January 2007 to December 2013 and to December 2025" code=code_yen mcp="What was the exchange rate of the Japanese yen per US dollar (USDJPY=X) at the end of June 2007, January 2010, October 2011, December 2013 and December 2025?" %}
+{% include ft-chart.html id="toy-yen" src="/assets/data/article-charts.json" label="Yen per US dollar at the end of each month, January 2007 to December 2025" code=code_yen mcp="What was the exchange rate of the Japanese yen per US dollar (USDJPY=X) at the end of June 2007, January 2010, October 2011, December 2013 and December 2025?" %}
 
 Before the financial crisis a dollar bought about 120 yen, and by the autumn of 2011 only 76. Investors all over the world saw the yen as a safe place in bad times, and that made life hard for every exporter in Japan. **In the three years to March 2012 the strong yen took more than ¥800 billion off Toyota's operating profit, far more than everything I could add up for the recall.**
 

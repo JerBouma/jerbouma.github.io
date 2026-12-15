@@ -65,7 +65,7 @@ share = data_centre / segments.sum(axis=1)
 
 In the quarter to July 2023, for which Nvidia had given that forecast, data centre revenue went to $10.3 billion from $4.3 billion. **Over the fiscal year to January 2023 it was $15.0 billion, and two years later it was $115.2 billion.** Gaming grew by about a quarter in the same time, so nearly all the growth came from one segment. In the quarter to January 2025 data centres were about 90% of total revenue.
 
-The second tab goes on to January 2026. In that fiscal year Nvidia had $215.9 billion of revenue in total, eight times as much as three years earlier.
+In the fiscal year to January 2026 Nvidia had $215.9 billion of revenue in total, eight times as much as three years earlier.
 
 ## Costs That Stayed Behind Did Most of the Work
 
