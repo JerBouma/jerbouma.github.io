@@ -36,7 +36,7 @@ This matters because risk models and strategic allocations are built on one corr
 
 ## Six Markets Together Carried 19% Less Risk Than One
 
-The idea comes from Harry Markowitz, whose article [Portfolio Selection](https://doi.org/10.1111/j.1540-6261.1952.tb01525.x){:target="_blank"} appeared in the Journal of Finance in March 1952. The risk of a portfolio, measured as the variance of its return, depends on the variance of each holding and on how the holdings move together. As long as they do not move in step, the portfolio is less risky than the average of its parts, and nothing has to be given up in expected return for it. The argument says nothing about what the holdings are, so theory expects a spread over stock markets in several regions to lower risk, just as it expects a spread over asset classes such as shares and bonds. The question here is how much of either is left in the months in which markets fall. The volatility of each of the six markets and of a portfolio with one sixth in each, and in the second tab the deepest fall from an earlier high:
+The idea comes from Harry Markowitz, whose article Portfolio Selection appeared in the Journal of Finance in March 1952.[^markowitz] The risk of a portfolio, measured as the variance of its return, depends on the variance of each holding and on how the holdings move together. As long as they do not move in step, the portfolio is less risky than the average of its parts, and nothing has to be given up in expected return for it. The argument says nothing about what the holdings are, so theory expects a spread over stock markets in several regions to lower risk, just as it expects a spread over asset classes such as shares and bonds. The question here is how much of either is left in the months in which markets fall. The volatility of each of the six markets and of a portfolio with one sixth in each, and in the second tab the deepest fall from an earlier high:
 
 {% capture code_risk %}
 ```python
@@ -308,7 +308,7 @@ The US count in the first chart also depends on the series used. In the Shiller 
 
 ## Thirty-Five Years of Monthly Returns Overstate the Failure
 
-The first trap is the sorting itself. A group of months picked by its outcome has a different correlation from the whole sample for purely statistical reasons, which Kristin Forbes and Roberto Rigobon worked out in [No Contagion, Only Interdependence](https://doi.org/10.1111/0022-1082.00494){:target="_blank"} (2002). The six markets show it: over all 420 months the average correlation is 0.61, and within the worst tenth of months for the S&P 500 it is 0.53. A fair comparison is one tail against the other, as François Longin and Bruno Solnik did in [Extreme Correlation of International Equity Markets](https://doi.org/10.1111/0022-1082.00340){:target="_blank"} (2001). Within the best tenth of months the correlation is 0.29, so the markets moved together more closely in falls than in rallies, which is what their paper found as well.
+The first trap is the sorting itself. A group of months picked by its outcome has a different correlation from the whole sample for purely statistical reasons, which Kristin Forbes and Roberto Rigobon worked out in No Contagion, Only Interdependence (2002).[^forbes] The six markets show it: over all 420 months the average correlation is 0.61, and within the worst tenth of months for the S&P 500 it is 0.53. A fair comparison is one tail against the other, as François Longin and Bruno Solnik did in Extreme Correlation of International Equity Markets (2001).[^longin] Within the best tenth of months the correlation is 0.29, so the markets moved together more closely in falls than in rallies, which is what their paper found as well.
 
 The second trap is the period. The six indices start in 1991, so as a sensitivity check I ran the same question on yearly returns after inflation for sixteen countries from 1870. The share of the fifteen other markets with a loss in the years in which US shares lost more than 10%, next to all other years, and in the second tab the worst five years in a row of every market:
 
@@ -353,7 +353,7 @@ worst_five_years_together = (np.exp(np.log1p(together).rolling(5).sum()) - 1).mi
 
 **Between 1870 and 1913, 23% of the other markets had a loss in a year in which US shares lost more than 10%, against 21% in any other year.** Between 1990 and 2020 it was 98% against 27%. Markets falling together is mostly something of the last decades of the data. However, the last period has only three such years (2001, 2002 and 2008), so the 98% rests on very little.
 
-The third trap is the horizon. A month or a year measures a panic, and a pension or an endowment lives with the result after five years or more. Clifford Asness, Roni Israelov and John Liew made this point in [International Diversification Works (Eventually)](https://www.aqr.com/Insights/Research/Journal-Article/International-Diversification-Works-Eventually){:target="_blank"} (2011), and the sixteen countries bear it out. The worst five years in a row cost the average country 72.5% after inflation and the United States 48.4%. The sixteen together lost 41.8% in their worst five years, to 1921, which is less than any single one of them.
+The third trap is the horizon. A month or a year measures a panic, and a pension or an endowment lives with the result after five years or more. Clifford Asness, Roni Israelov and John Liew made this point in International Diversification Works (Eventually) (2011), and the sixteen countries bear it out.[^asness] The worst five years in a row cost the average country 72.5% after inflation and the United States 48.4%. The sixteen together lost 41.8% in their worst five years, to 1921, which is less than any single one of them.
 
 ## What This Means for a Risk Model
 
@@ -362,6 +362,11 @@ Markowitz's result holds in this data. Six markets together carried 19% less ris
 For a risk model this means that diversification between stock markets, the regional kind, should be measured where the losses are. A value at risk or a stress test built on a full-sample correlation counts on a benefit that was largely absent in the worst months, and [the worst days were already worse than volatility implied](/articles/risk-exposure-major-indices) for each index alone. The series to watch is the correlation in falling months next to the one in rising months. For bonds it is the rate of inflation in the years in which shares fall, because that separated the 15 years in which the bond helped from the five in which it lost more than 10% as well.
 
 The monthly test covers 35 years and six large markets in their own currencies, and the long test has one observation a year. A period in which stock markets fall separately again, as they did before 1914, would bring the benefit back in the short run too. The lower correlation of the five years to December 2025 points that way, but it has not been tested by a fall like the one of 2008.
+
+[^markowitz]: [Harry Markowitz, Portfolio Selection, Journal of Finance (1952)](https://doi.org/10.1111/j.1540-6261.1952.tb01525.x){:target="_blank"}
+[^forbes]: [Kristin Forbes and Roberto Rigobon, No Contagion, Only Interdependence, Journal of Finance (2002)](https://doi.org/10.1111/0022-1082.00494){:target="_blank"}
+[^longin]: [François Longin and Bruno Solnik, Extreme Correlation of International Equity Markets, Journal of Finance (2001)](https://doi.org/10.1111/0022-1082.00340){:target="_blank"}
+[^asness]: [Clifford Asness, Roni Israelov and John Liew, International Diversification Works (Eventually), Financial Analysts Journal (2011)](https://www.aqr.com/Insights/Research/Journal-Article/International-Diversification-Works-Eventually){:target="_blank"}
 
 ### Data and method
 
