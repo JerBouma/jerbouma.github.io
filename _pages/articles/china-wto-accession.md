@@ -45,11 +45,9 @@ economics = Economics(start_date="1990-01-01", end_date="2025-12-31")
 
 exports_to_gdp = economics.get_exports_to_gdp_ratio(countries=["China", "Germany", "United States"])
 
-# the first tab: up to 2020
-up_to_2020 = exports_to_gdp.loc["1990":"2020"]
 ```
 {% endcapture %}
-{% include ft-chart.html id="wto-exports-gdp" src="/assets/data/article-charts.json" label="Exports as a share of GDP of China, Germany and the United States, 1990 to 2020 and 1990 to 2025" code=code_exports_gdp mcp="Using the Global Macro Database, what were the exports of China, Germany and the United States as a share of their GDP in each year from 1990 to 2025?" %}
+{% include ft-chart.html id="wto-exports-gdp" src="/assets/data/article-charts.json" label="Exports as a share of GDP of China, Germany and the United States, 1990 to 2025" code=code_exports_gdp mcp="Using the Global Macro Database, what were the exports of China, Germany and the United States as a share of their GDP in each year from 1990 to 2025?" %}
 
 **Within five years, exports went from just over a fifth of China's economy to more than a third.**
 

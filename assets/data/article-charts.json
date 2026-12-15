@@ -169,7 +169,7 @@
    ],
    "format": "percent",
    "subtitle": "Yearly change in consumer prices, percent, 2019 to 2025",
-   "source": "Global Macro Database (M\u00fcller, Xu, Lehbib and Chen, 2025), data to 31 December 2025"
+   "source": "Global Macro Database (Müller, Xu, Lehbib and Chen, 2025), data to 31 December 2025"
   },
   "macro-rates": {
    "type": "line",
@@ -247,7 +247,7 @@
    ],
    "format": "percent",
    "subtitle": "Policy rate at the end of each year, percent, 2019 to 2025 (Germany: euro area rate)",
-   "source": "Global Macro Database (M\u00fcller, Xu, Lehbib and Chen, 2025), data to 31 December 2025",
+   "source": "Global Macro Database (Müller, Xu, Lehbib and Chen, 2025), data to 31 December 2025",
    "note": [
     "Policy rates at the end of each year from the Global Macro Database. For Germany it reports the euro area rate.",
     "That rate runs below the ECB's year-end rate in 2022 and 2023: 0.44% against 2.5% at the end of 2022. The monthly comparison later in the article uses the ECB's rates instead."
@@ -257,7 +257,7 @@
    "type": "line",
    "title": "Real central bank policy rates",
    "subtitle": "Year-end policy rate minus the year's consumer price inflation, percent, 2019 to 2025",
-   "source": "Global Macro Database (M\u00fcller, Xu, Lehbib and Chen, 2025), own calculation, data to 31 December 2025",
+   "source": "Global Macro Database (Müller, Xu, Lehbib and Chen, 2025), own calculation, data to 31 December 2025",
    "x": [
     "2019",
     "2020",
@@ -411,7 +411,7 @@
    ],
    "format": "percent",
    "subtitle": "Unemployed as a share of the labour force, percent, 2019 to 2025",
-   "source": "Global Macro Database (M\u00fcller, Xu, Lehbib and Chen, 2025), data to 31 December 2025"
+   "source": "Global Macro Database (Müller, Xu, Lehbib and Chen, 2025), data to 31 December 2025"
   },
   "macro-debt": {
    "type": "line",
@@ -483,7 +483,7 @@
    ],
    "format": "percent",
    "subtitle": "Consolidated government debt, percent of GDP, 2019 to 2024",
-   "source": "Global Macro Database (M\u00fcller, Xu, Lehbib and Chen, 2025), data to 31 December 2024"
+   "source": "Global Macro Database (Müller, Xu, Lehbib and Chen, 2025), data to 31 December 2024"
   },
   "msft-revenue": {
    "type": "line",
@@ -2863,7 +2863,7 @@
   },
   "claude-tesla": {
    "type": "line",
-   "title": "Tesla weekly close with the 10-week (\u224850-day) and 40-week (\u2248200-day) moving averages",
+   "title": "Tesla weekly close with the 10-week (≈50-day) and 40-week (≈200-day) moving averages",
    "x": [
     "Dec 21",
     "Dec 28",
@@ -3825,7 +3825,7 @@
     "Barclays",
     "ING",
     "BNP Paribas",
-    "Soci\u00e9t\u00e9 G\u00e9n\u00e9rale"
+    "Société Générale"
    ],
    "series": [
     {
@@ -3890,7 +3890,7 @@
      "y": 0.0918
     },
     {
-     "name": "Soci\u00e9t\u00e9 G\u00e9n\u00e9rale",
+     "name": "Société Générale",
      "x": 0.8497,
      "y": 0.0724
     }
@@ -3907,7 +3907,7 @@
     "BNP Paribas",
     "Barclays",
     "Deutsche Bank",
-    "Soci\u00e9t\u00e9 G\u00e9n\u00e9rale"
+    "Société Générale"
    ],
    "format": "percent",
    "series": [
@@ -4005,7 +4005,7 @@
    "format": "percent",
    "series": [
     {
-     "name": "10y \u2212 2y",
+     "name": "10y − 2y",
      "data": [
       0.0061,
       0.0039,
@@ -4247,7 +4247,7 @@
   },
   "mcp-div-corr": {
    "type": "heatmap",
-   "title": "Correlation of weekly returns, October 2023 \u2013 October 2026",
+   "title": "Correlation of weekly returns, October 2023 – October 2026",
    "x": [
     "NVDA",
     "MSFT",
@@ -4643,7 +4643,7 @@
      ]
     },
     {
-     "name": "Soci\u00e9t\u00e9 G\u00e9n\u00e9rale",
+     "name": "Société Générale",
      "data": [
       0.272,
       0.2933,
@@ -10586,7 +10586,7 @@
       "Campari",
       "Laurent-Perrier",
       "Marie Brizard",
-      "R\u00e9my Cointreau",
+      "Rémy Cointreau",
       "C&C Group"
      ],
      "series": [
@@ -10622,7 +10622,7 @@
       "A.G. Barr",
       "Royal Unibrew",
       "Olvi",
-      "R\u00e9my Cointreau",
+      "Rémy Cointreau",
       "Fever-Tree",
       "Kofola",
       "Marie Brizard",
@@ -10665,7 +10665,7 @@
       "Malteries Franco-Belges",
       "Campari",
       "Laurent-Perrier",
-      "R\u00e9my Cointreau"
+      "Rémy Cointreau"
      ],
      "series": [
       {
@@ -10697,7 +10697,7 @@
       "Royal Unibrew",
       "C&C Group",
       "Campari",
-      "R\u00e9my Cointreau",
+      "Rémy Cointreau",
       "Laurent-Perrier",
       "Olvi",
       "Spadel",
@@ -10749,7 +10749,7 @@
      "y": 0.0897
     },
     {
-     "name": "R\u00e9my Cointreau",
+     "name": "Rémy Cointreau",
      "x": 1.7829,
      "y": 0.0407,
      "pos": "bottom"
@@ -10821,7 +10821,7 @@
      "y": 0.186
     },
     {
-     "name": "R\u00e9my Cointreau",
+     "name": "Rémy Cointreau",
      "x": 12.1375,
      "y": 0.1768
     },
@@ -10884,7 +10884,7 @@
      "type": "bar",
      "title": "",
      "x": [
-      "R\u00e9my Cointreau",
+      "Rémy Cointreau",
       "C&C Group",
       "Kofola",
       "Campari",
@@ -10934,7 +10934,7 @@
       "Royal Unibrew",
       "C&C Group",
       "Fever-Tree",
-      "R\u00e9my Cointreau"
+      "Rémy Cointreau"
      ],
      "series": [
       {
@@ -10962,7 +10962,7 @@
      "type": "bar",
      "title": "",
      "x": [
-      "R\u00e9my Cointreau",
+      "Rémy Cointreau",
       "Fever-Tree",
       "C&C Group",
       "Campari",
@@ -11046,7 +11046,7 @@
   },
   "fdb-chip-corr": {
    "type": "heatmap",
-   "title": "Correlation of weekly returns, March 2022 \u2013 October 2026",
+   "title": "Correlation of weekly returns, March 2022 – October 2026",
    "x": [
     "ASML",
     "ASMI",
@@ -13398,7 +13398,7 @@
    ],
    "series": [
     {
-     "name": "2014 \u2013 2021",
+     "name": "2014 – 2021",
      "data": [
       -0.38,
       -0.31,
@@ -13407,7 +13407,7 @@
      ]
     },
     {
-     "name": "2022 \u2013 October 2026",
+     "name": "2022 – October 2026",
      "data": [
       0.14,
       0.16,
@@ -14934,15 +14934,15 @@
   },
   "fdb-apple-listings": {
    "type": "hbar",
-   "title": "Apple's return on each listing, January 2025 \u2013 October 2026",
+   "title": "Apple's return on each listing, January 2025 – October 2026",
    "x": [
-    "Buenos Aires \u00b7 ARS",
-    "Nasdaq \u00b7 USD",
-    "Santiago \u00b7 CLP",
-    "Vienna \u00b7 EUR",
-    "Xetra \u00b7 EUR",
-    "Mexico \u00b7 MXN",
-    "S\u00e3o Paulo \u00b7 BRL"
+    "Buenos Aires · ARS",
+    "Nasdaq · USD",
+    "Santiago · CLP",
+    "Vienna · EUR",
+    "Xetra · EUR",
+    "Mexico · MXN",
+    "São Paulo · BRL"
    ],
    "series": [
     {
@@ -14963,7 +14963,7 @@
   },
   "fdb-apple-dollar": {
    "type": "hbar",
-   "title": "The dollar against each currency, January 2025 \u2013 October 2026",
+   "title": "The dollar against each currency, January 2025 – October 2026",
    "x": [
     "Argentine peso",
     "Chilean peso",
@@ -16370,7 +16370,7 @@
      ]
     },
     {
-     "name": "Ita\u00fa",
+     "name": "Itaú",
      "data": [
       0.192,
       0.229,
@@ -16409,7 +16409,7 @@
     "YPF",
     "Vale",
     "Southern Copper",
-    "Ita\u00fa",
+    "Itaú",
     "Bancolombia",
     "MercadoLibre",
     "Gerdau"
@@ -17735,7 +17735,7 @@
     "Petrobras",
     "Bancolombia",
     "YPF",
-    "Ita\u00fa"
+    "Itaú"
    ],
    "series": [
     {
@@ -24804,7 +24804,7 @@
    "tabs": [
     {
      "type": "line",
-     "title": "Coin in circulation per person (\u00a3)",
+     "title": "Coin in circulation per person (£)",
      "x": [
       "1300",
       "1301",
@@ -25222,7 +25222,7 @@
     },
     {
      "type": "line",
-     "title": "Coin in circulation (\u00a3 million)",
+     "title": "Coin in circulation (£ million)",
      "x": [
       "1300",
       "1301",
@@ -25959,7 +25959,7 @@
     "Yearly: the policy rate at the end of each year minus that year's inflation, averaged over 2021 to 2025. Monthly: the policy rate at each month's end minus inflation over the previous twelve months, averaged over the same five years.",
     "For Germany the monthly figures use the euro area rate. The US monthly average covers 59 months, because October 2025 has no figure."
    ],
-   "source": "Global Macro Database (M\u00fcller, Xu, Lehbib and Chen, 2025); BIS policy rates; consumer prices from Eurostat, the ONS, the Statistics Bureau of Japan and the BIS; own calculation, data to 31 December 2025",
+   "source": "Global Macro Database (Müller, Xu, Lehbib and Chen, 2025); BIS policy rates; consumer prices from Eurostat, the ONS, the Statistics Bureau of Japan and the BIS; own calculation, data to 31 December 2025",
    "x": [
     "Brazil",
     "United States",
@@ -38455,333 +38455,177 @@
    "highlight": 4
   },
   "wto-exports-gdp": {
-   "type": "tabs",
+   "type": "line",
    "title": "Exports as a share of GDP",
-   "subtitle": "Exports of goods and services as a percentage of GDP, yearly, 1990 to 2020 and, in the second tab, to 2025",
+   "x": [
+    "1990",
+    "1991",
+    "1992",
+    "1993",
+    "1994",
+    "1995",
+    "1996",
+    "1997",
+    "1998",
+    "1999",
+    "2000",
+    "2001",
+    "2002",
+    "2003",
+    "2004",
+    "2005",
+    "2006",
+    "2007",
+    "2008",
+    "2009",
+    "2010",
+    "2011",
+    "2012",
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ],
+   "series": [
+    {
+     "name": "China",
+     "data": [
+      0.1396,
+      0.1507,
+      0.152,
+      0.1316,
+      0.2002,
+      0.1906,
+      0.1891,
+      0.2141,
+      0.2,
+      0.2002,
+      0.2284,
+      0.221,
+      0.2453,
+      0.288,
+      0.3061,
+      0.3382,
+      0.3603,
+      0.3539,
+      0.3441,
+      0.2613,
+      0.2719,
+      0.2657,
+      0.2549,
+      0.246,
+      0.2351,
+      0.2135,
+      0.1958,
+      0.1969,
+      0.1911,
+      0.185,
+      0.1854,
+      0.1994,
+      0.2077,
+      0.1958,
+      0.2052,
+      0.2115
+     ]
+    },
+    {
+     "name": "Germany",
+     "data": [
+      0.2283,
+      0.2366,
+      0.2206,
+      0.1984,
+      0.2056,
+      0.2149,
+      0.2232,
+      0.2476,
+      0.2563,
+      0.2594,
+      0.2969,
+      0.3065,
+      0.3128,
+      0.3133,
+      0.338,
+      0.3586,
+      0.3899,
+      0.4076,
+      0.409,
+      0.354,
+      0.3935,
+      0.4153,
+      0.4277,
+      0.4179,
+      0.4176,
+      0.4253,
+      0.4154,
+      0.4225,
+      0.4261,
+      0.4245,
+      0.3902,
+      0.4236,
+      0.4549,
+      0.4296,
+      0.4149,
+      0.4035
+     ]
+    },
+    {
+     "name": "United States",
+     "data": [
+      0.0925,
+      0.0966,
+      0.0971,
+      0.0955,
+      0.0989,
+      0.1064,
+      0.1075,
+      0.1112,
+      0.1052,
+      0.1031,
+      0.1069,
+      0.097,
+      0.0913,
+      0.0904,
+      0.0963,
+      0.0998,
+      0.1064,
+      0.1146,
+      0.1243,
+      0.1093,
+      0.1234,
+      0.1356,
+      0.1364,
+      0.1355,
+      0.1351,
+      0.1241,
+      0.1189,
+      0.1218,
+      0.1229,
+      0.1179,
+      0.1012,
+      0.1083,
+      0.1165,
+      0.1105,
+      0.1097,
+      0.1079
+     ]
+    }
+   ],
+   "format": "percent",
+   "subtitle": "Exports of goods and services as a percentage of GDP, yearly, 1990 to 2025",
    "note": [
     "Exports are measured as a share of the country's own GDP, so the ratio can fall while exports keep growing, when the rest of the economy grows faster, which is what happened in China after 2008."
    ],
-   "source": "Global Macro Database (M\u00fcller, Xu, Lehbib and Chen, 2025)",
-   "tabs": [
-    {
-     "type": "line",
-     "title": "Exports as a share of GDP, 1990 to 2020",
-     "x": [
-      "1990",
-      "1991",
-      "1992",
-      "1993",
-      "1994",
-      "1995",
-      "1996",
-      "1997",
-      "1998",
-      "1999",
-      "2000",
-      "2001",
-      "2002",
-      "2003",
-      "2004",
-      "2005",
-      "2006",
-      "2007",
-      "2008",
-      "2009",
-      "2010",
-      "2011",
-      "2012",
-      "2013",
-      "2014",
-      "2015",
-      "2016",
-      "2017",
-      "2018",
-      "2019",
-      "2020"
-     ],
-     "series": [
-      {
-       "name": "China",
-       "data": [
-        0.1396,
-        0.1507,
-        0.152,
-        0.1316,
-        0.2002,
-        0.1906,
-        0.1891,
-        0.2141,
-        0.2,
-        0.2002,
-        0.2284,
-        0.221,
-        0.2453,
-        0.288,
-        0.3061,
-        0.3382,
-        0.3603,
-        0.3539,
-        0.3441,
-        0.2613,
-        0.2719,
-        0.2657,
-        0.2549,
-        0.246,
-        0.2351,
-        0.2135,
-        0.1958,
-        0.1969,
-        0.1911,
-        0.185,
-        0.1854
-       ]
-      },
-      {
-       "name": "Germany",
-       "data": [
-        0.2283,
-        0.2366,
-        0.2206,
-        0.1984,
-        0.2056,
-        0.2149,
-        0.2232,
-        0.2476,
-        0.2563,
-        0.2594,
-        0.2969,
-        0.3065,
-        0.3128,
-        0.3133,
-        0.338,
-        0.3586,
-        0.3899,
-        0.4076,
-        0.409,
-        0.354,
-        0.3935,
-        0.4153,
-        0.4277,
-        0.4179,
-        0.4176,
-        0.4253,
-        0.4154,
-        0.4225,
-        0.4261,
-        0.4245,
-        0.3902
-       ]
-      },
-      {
-       "name": "United States",
-       "data": [
-        0.0925,
-        0.0966,
-        0.0971,
-        0.0955,
-        0.0989,
-        0.1064,
-        0.1075,
-        0.1112,
-        0.1052,
-        0.1031,
-        0.1069,
-        0.097,
-        0.0913,
-        0.0904,
-        0.0963,
-        0.0998,
-        0.1064,
-        0.1146,
-        0.1243,
-        0.1093,
-        0.1234,
-        0.1356,
-        0.1364,
-        0.1355,
-        0.1351,
-        0.1241,
-        0.1189,
-        0.1218,
-        0.1229,
-        0.1179,
-        0.1012
-       ]
-      }
-     ],
-     "format": "percent",
-     "label": "1990 to 2020"
-    },
-    {
-     "type": "line",
-     "title": "Exports as a share of GDP, 1990 to 2025",
-     "x": [
-      "1990",
-      "1991",
-      "1992",
-      "1993",
-      "1994",
-      "1995",
-      "1996",
-      "1997",
-      "1998",
-      "1999",
-      "2000",
-      "2001",
-      "2002",
-      "2003",
-      "2004",
-      "2005",
-      "2006",
-      "2007",
-      "2008",
-      "2009",
-      "2010",
-      "2011",
-      "2012",
-      "2013",
-      "2014",
-      "2015",
-      "2016",
-      "2017",
-      "2018",
-      "2019",
-      "2020",
-      "2021",
-      "2022",
-      "2023",
-      "2024",
-      "2025"
-     ],
-     "series": [
-      {
-       "name": "China",
-       "data": [
-        0.1396,
-        0.1507,
-        0.152,
-        0.1316,
-        0.2002,
-        0.1906,
-        0.1891,
-        0.2141,
-        0.2,
-        0.2002,
-        0.2284,
-        0.221,
-        0.2453,
-        0.288,
-        0.3061,
-        0.3382,
-        0.3603,
-        0.3539,
-        0.3441,
-        0.2613,
-        0.2719,
-        0.2657,
-        0.2549,
-        0.246,
-        0.2351,
-        0.2135,
-        0.1958,
-        0.1969,
-        0.1911,
-        0.185,
-        0.1854,
-        0.1994,
-        0.2077,
-        0.1958,
-        0.2052,
-        0.2115
-       ]
-      },
-      {
-       "name": "Germany",
-       "data": [
-        0.2283,
-        0.2366,
-        0.2206,
-        0.1984,
-        0.2056,
-        0.2149,
-        0.2232,
-        0.2476,
-        0.2563,
-        0.2594,
-        0.2969,
-        0.3065,
-        0.3128,
-        0.3133,
-        0.338,
-        0.3586,
-        0.3899,
-        0.4076,
-        0.409,
-        0.354,
-        0.3935,
-        0.4153,
-        0.4277,
-        0.4179,
-        0.4176,
-        0.4253,
-        0.4154,
-        0.4225,
-        0.4261,
-        0.4245,
-        0.3902,
-        0.4236,
-        0.4549,
-        0.4296,
-        0.4149,
-        0.4035
-       ]
-      },
-      {
-       "name": "United States",
-       "data": [
-        0.0925,
-        0.0966,
-        0.0971,
-        0.0955,
-        0.0989,
-        0.1064,
-        0.1075,
-        0.1112,
-        0.1052,
-        0.1031,
-        0.1069,
-        0.097,
-        0.0913,
-        0.0904,
-        0.0963,
-        0.0998,
-        0.1064,
-        0.1146,
-        0.1243,
-        0.1093,
-        0.1234,
-        0.1356,
-        0.1364,
-        0.1355,
-        0.1351,
-        0.1241,
-        0.1189,
-        0.1218,
-        0.1229,
-        0.1179,
-        0.1012,
-        0.1083,
-        0.1165,
-        0.1105,
-        0.1097,
-        0.1079
-       ]
-      }
-     ],
-     "format": "percent",
-     "label": "1990 to 2025"
-    }
-   ]
+   "source": "Global Macro Database (Müller, Xu, Lehbib and Chen, 2025)"
   },
   "wto-exports-usd": {
    "type": "tabs",
@@ -38791,7 +38635,7 @@
     "The world total adds up the dollar exports of every country in the database, about 215 to 220 a year. Venezuela is left out: its dollar exports jump to over $5 trillion in 2017, a conversion error during its hyperinflation.",
     "Values are in dollars of the time, not adjusted for inflation, so the growth in dollars is larger than the growth in volume."
    ],
-   "source": "Global Macro Database (M\u00fcller, Xu, Lehbib and Chen, 2025)",
+   "source": "Global Macro Database (Müller, Xu, Lehbib and Chen, 2025)",
    "tabs": [
     {
      "type": "line",
@@ -39137,7 +38981,7 @@
    "note": [
     "The current account is the trade balance in goods and services plus income and transfers from abroad. A surplus means a country earns more from the rest of the world than it spends there, and lends the difference abroad."
    ],
-   "source": "Global Macro Database (M\u00fcller, Xu, Lehbib and Chen, 2025)"
+   "source": "Global Macro Database (Müller, Xu, Lehbib and Chen, 2025)"
   },
   "wto-reserves": {
    "type": "tabs",
@@ -51022,7 +50866,7 @@
    "note": [
     "Vietnam joined the WTO on 11 January 2007. Its exports were already large compared with its economy, because much of what it exports is assembled from imported parts, which also makes its import ratio high."
    ],
-   "source": "Global Macro Database (M\u00fcller, Xu, Lehbib and Chen, 2025)"
+   "source": "Global Macro Database (Müller, Xu, Lehbib and Chen, 2025)"
   },
   "tq-peso": {
    "type": "line",
@@ -52546,7 +52390,7 @@
     "Reserves are measured once a year, on 31 December, so the 1994 value is the level after the devaluation.",
     "The Federal Reserve raised its policy rate from 3% to 5.5% between February and November 1994."
    ],
-   "source": "Global Macro Database (M\u00fcller, Xu, Lehbib and Chen, 2025); World Bank, World Development Indicators (total reserves including gold, from the IMF)",
+   "source": "Global Macro Database (Müller, Xu, Lehbib and Chen, 2025); World Bank, World Development Indicators (total reserves including gold, from the IMF)",
    "tabs": [
     {
      "type": "line",
@@ -53660,7 +53504,7 @@
     "Mexico's unemployment rate counts people without any work who are looking for it. Many who lost a job in 1995 moved into informal work and are not counted, so the rate understates the loss of income.",
     "Exports are sold in dollars and GDP is measured in pesos, so part of the jump in exports as a share of GDP in 1995 comes from the devaluation itself: the same dollar of exports was worth more than twice as many pesos."
    ],
-   "source": "OECD, Quarterly National Accounts; OECD, monthly unemployment rates; Global Macro Database (M\u00fcller, Xu, Lehbib and Chen, 2025)",
+   "source": "OECD, Quarterly National Accounts; OECD, monthly unemployment rates; Global Macro Database (Müller, Xu, Lehbib and Chen, 2025)",
    "tabs": [
     {
      "type": "line",
