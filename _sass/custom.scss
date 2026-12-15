@@ -7576,12 +7576,12 @@ body.ft-overview .page__content {
 }
 
 // ── Article reading layout (newsroom study, 18 November 2026) ─────────────────
-// Text at about 76 characters a line (760px) (FT, Reuters, Medium and Our World in Data sit at
+// Text at about 90 characters a line (820px) (FT, Reuters, Medium and Our World in Data sit at
 // 73 to 86; 99 before), at 18px with 1.65 line height; charts, tables, the cover and the
 // key points keep the full 880px column. Kicker, headline, standfirst, byline, cover,
 // key points, in the order FT, WSJ and Bloomberg use.
 body.article-document {
-  --article-measure: 760px;
+  --article-measure: 820px;
 
   .page__content {
     > p, > ul, > ol, > blockquote, > h2, > h3, > h4, > details, > dl {
