@@ -132,7 +132,7 @@ That price left little room. By 14 October 2022 the shares had lost 65%. At the 
 
 ## AMD Passed Intel With 429 Million New Shares
 
-At the end of September 2015 Intel was worth about a hundred times as much as AMD. The two lines meet in 2022, and the second tab goes on to the end of 2025:
+At the end of September 2015 Intel was worth about a hundred times as much as AMD. The two lines meet in 2022 and run on to the end of 2025:
 
 {% capture code_value %}
 ```python
@@ -150,7 +150,7 @@ with_xilinx = 121.47 * 1.628
 without_xilinx = 121.47 * 1.199
 ```
 {% endcapture %}
-{% include ft-chart.html id="amd-value" src="/assets/data/article-charts.json" label="Market value of AMD and Intel in billions of dollars at the end of each quarter, 2014 to 2022 and to 2025" code=code_value mcp="What was the market capitalization of AMD and Intel (INTC) at the end of each quarter from 2014 to 2025, from the enterprise value breakdown?" %}
+{% include ft-chart.html id="amd-value" src="/assets/data/article-charts.json" label="Market value of AMD and Intel in billions of dollars at the end of each quarter, 2014 to 2025" code=code_value mcp="What was the market capitalization of AMD and Intel (INTC) at the end of each quarter from 2014 to 2025, from the enterprise value breakdown?" %}
 
 AMD closed above Intel for the first time on 15 February 2022, at $197.8 billion against $197.2 billion. One day earlier it had completed the purchase of Xilinx, which it paid for completely in shares. The 429 million new ones took the total from 1.2 billion to more than 1.6 billion. **With only the old shares AMD would have been worth $146 billion, about a quarter less than Intel.**
 

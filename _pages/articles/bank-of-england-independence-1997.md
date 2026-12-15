@@ -180,7 +180,7 @@ periods = {
 }
 lowest_and_highest = implied.loc["1998-06":"2007-12"].agg(["min", "idxmin", "max", "idxmax"])
 
-# both series up to December 2007 for the first tab, and up to December 2025 for the second
+# both series up to December 2007 and up to December 2025
 priced = pd.DataFrame({"Implied inflation, 10 years": implied, "CPI inflation": inflation})
 to_2007 = priced.loc["1985-01":"2007-12"]
 to_2025 = priced.loc["1985-01":"2025-12"]
@@ -190,7 +190,7 @@ since_2008 = implied.loc["2008-01":"2025-12"].mean()
 at_the_end = priced.loc["2025-12"]
 ```
 {% endcapture %}
-{% include ft-chart.html id="boe-implied" src="/assets/data/article-charts.json" label="Implied inflation over 10 years and consumer price inflation in the United Kingdom, 1985 to 2007 and 1985 to 2025" code=code_implied mcp="What was the implied inflation of 10-year UK gilts at the end of each month from January 1985 to December 2025, according to the Bank of England's implied inflation curve, and what was its average from October 1992 to April 1997, from June 1998 to December 2007 and from January 2008 to December 2025?" %}
+{% include ft-chart.html id="boe-implied" src="/assets/data/article-charts.json" label="Implied inflation over 10 years and consumer price inflation in the United Kingdom, 1985 to 2025" code=code_implied mcp="What was the implied inflation of 10-year UK gilts at the end of each month from January 1985 to December 2025, according to the Bank of England's implied inflation curve, and what was its average from October 1992 to April 1997, from June 1998 to December 2007 and from January 2008 to December 2025?" %}
 
 Between January 1985 and September 1992 the gilt market priced in 6.07% a year on average. Under the target of 1992 that came down to 4.44%, while CPI inflation in those months averaged 2.4%. Lenders saw low inflation for almost five years and kept asking to be paid for two points more. Apparently a target that a Chancellor could drop or miss before an election was not enough for someone lending for ten years.
 

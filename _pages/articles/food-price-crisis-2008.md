@@ -34,7 +34,7 @@ What caused the food price crisis of 2007 and 2008? Wheat and maize had been ris
 
 ## Rice Almost Tripled in Six Months
 
-The three grains that feed most of the world did not rise together. Wheat and maize moved first and rice came last, and then went furthest. The monthly prices of Thai rice, US wheat and US maize, in US dollars per tonne, and in the second tab the same prices up to December 2025:
+The three grains that feed most of the world did not rise together. Wheat and maize moved first and rice came last, and then went furthest. The monthly prices of Thai rice, US wheat and US maize, in US dollars per tonne, up to December 2025:
 
 {% capture code_grains %}
 ```python
@@ -47,7 +47,7 @@ grains = economics.get_commodity_prices(commodity=["Rice Thai 5%", "Wheat US HRW
 grains.index = grains.index.astype(str)
 grains = grains.loc["2005-01":"2025-12"]
 
-# the first tab: the years around the crisis
+# the years around the crisis
 crisis = grains.loc[:"2010-12"]
 
 # how many times each price rose from its starting month to its peak
@@ -56,7 +56,7 @@ wheat = grains.loc["2008-03", "Wheat US HRW"] / grains.loc["2007-05", "Wheat US 
 maize = grains.loc["2008-06", "Maize"] / grains.loc["2007-07", "Maize"]
 ```
 {% endcapture %}
-{% include ft-chart.html id="fp-grains" src="/assets/data/article-charts.json" label="Rice, wheat and maize prices, 2005 to 2010 and 2005 to 2025" code=code_grains mcp="What were the monthly prices of Thai 5 percent rice, US hard red winter wheat and maize in the World Bank commodity price data from January 2005 to December 2025, how many times did rice rise between October 2007 and April 2008, and what did rice cost in December 2025?" %}
+{% include ft-chart.html id="fp-grains" src="/assets/data/article-charts.json" label="Rice, wheat and maize prices, 2005 to 2025" code=code_grains mcp="What were the monthly prices of Thai 5 percent rice, US hard red winter wheat and maize in the World Bank commodity price data from January 2005 to December 2025, how many times did rice rise between October 2007 and April 2008, and what did rice cost in December 2025?" %}
 
 Wheat went from $196 a tonne in May 2007 to $440 in March 2008, and maize from $147 in July 2007 to $287 in June 2008. Both roughly doubled. Rice hardly moved for a long time. From January 2005 to October 2007 it stayed between $277 and $329.
 

@@ -47,14 +47,14 @@ crises = economics.get_banking_crisis(countries=["United States", "United Kingdo
 crisis_count = crises.cumsum()
 crisis_count.index = crisis_count.index.astype(str)
 
-# the first tab: up to 1940
+# up to 1940
 crisis_count_to_1940 = crisis_count.loc["1800":"1940"]
 
 # the years themselves
 crisis_years = {country: [str(year) for year in crises.index[crises[country] == 1]] for country in crises.columns}
 ```
 {% endcapture %}
-{% include ft-chart.html id="fed-crises" src="/assets/data/article-charts.json" label="Banking crises in the United States, the United Kingdom and Canada, running total, 1800 to 1940 and 1800 to 2025" code=code_crises mcp="Using the Global Macro Database, in which years between 1800 and 2025 did the United States, the United Kingdom and Canada have a banking crisis?" %}
+{% include ft-chart.html id="fed-crises" src="/assets/data/article-charts.json" label="Banking crises in the United States, the United Kingdom and Canada, running total, 1800 to 2025" code=code_crises mcp="Using the Global Macro Database, in which years between 1800 and 2025 did the United States, the United Kingdom and Canada have a banking crisis?" %}
 
 **By 1907 the United States had been through ten banking crises in less than a century.**
 

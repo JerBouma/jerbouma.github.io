@@ -57,7 +57,7 @@ months = close.groupby(close.index.str[:7]).last()
 rebased = months.loc["2006-12":] / months.loc["2006-12"] * 100
 ```
 {% endcapture %}
-{% include ft-chart.html id="aig-price" src="/assets/data/article-charts.json" label="Share price of AIG and the S&P 500, last close of each month with December 2006 set to 100, to December 2010 and to December 2025" code=code_price mcp="What were the closing prices of AIG and the S&P 500 (^GSPC) at the end of December 2006, December 2007, August 2008, February 2009, December 2010 and December 2025?" %}
+{% include ft-chart.html id="aig-price" src="/assets/data/article-charts.json" label="Share price of AIG and the S&P 500, last close of each month with December 2006 set to 100, to December 2025" code=code_price mcp="What were the closing prices of AIG and the S&P 500 (^GSPC) at the end of December 2006, December 2007, August 2008, February 2009, December 2010 and December 2025?" %}
 
 **By the end of August 2008, two weeks before the rescue, AIG had already lost more than two thirds of its value.** Over the same months the stock market as a whole was down by about a tenth.
 
@@ -108,7 +108,7 @@ net_income = income["Net Income before Deductions"]
 earned_before = net_income.loc["1990":"2007"].sum()
 ```
 {% endcapture %}
-{% include ft-chart.html id="aig-result" src="/assets/data/article-charts.json" label="AIG's net income in billions of dollars per year, 1990 to 2010 and 1990 to 2025" code=code_result mcp="What was the net income before deductions of AIG in each year from 1990 to 2025, and how does the loss of 2008 compare with everything it earned from 1990 to 2007?" %}
+{% include ft-chart.html id="aig-result" src="/assets/data/article-charts.json" label="AIG's net income in billions of dollars per year, 1990 to 2025" code=code_result mcp="What was the net income before deductions of AIG in each year from 1990 to 2025, and how does the loss of 2008 compare with everything it earned from 1990 to 2007?" %}
 
 **AIG lost $99 billion in 2008, more than it had earned in the eighteen years before it taken together.** A good part of it came from the swaps and from the mortgages it had bought with the cash for the bonds it lent out. Neither of them had much to do with insuring a car or a house.
 
@@ -131,7 +131,7 @@ balance.index = balance.index.astype(str)
 assets = balance["Total Liabilities and Equity"]
 ```
 {% endcapture %}
-{% include ft-chart.html id="aig-assets" src="/assets/data/article-charts.json" label="AIG's total assets in billions of dollars at the end of each year, 2000 to 2012 and 2000 to 2025" code=code_assets mcp="What were the total liabilities and equity on the balance sheet of AIG at the end of each year from 2000 to 2025?" %}
+{% include ft-chart.html id="aig-assets" src="/assets/data/article-charts.json" label="AIG's total assets in billions of dollars at the end of each year, 2000 to 2025" code=code_assets mcp="What were the total liabilities and equity on the balance sheet of AIG at the end of each year from 2000 to 2025?" %}
 
 **At the end of 2012 AIG was about half the size it had been five years earlier.** That December the government sold its last shares. It got back everything it had put in, with [$22.7 billion on top](https://home.treasury.gov/news/press-releases/tg1805){:target="_blank"}.
 
