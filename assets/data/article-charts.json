@@ -52063,7 +52063,21 @@
     "The loss in the peso's value is measured as the fall in the number of dollars one peso buys: from 3.4662 to 7.60 pesos per dollar is a loss of 54.4%. Measured the other way round, the dollar became 119.3% more expensive in pesos.",
     "Until 19 December 1994 the peso moved inside a band whose weak edge crept up by a small fixed amount each day, which is why the line rises slowly through 1994."
    ],
-   "source": "Bank for International Settlements, US dollar exchange rates"
+   "source": "Bank for International Settlements, US dollar exchange rates",
+   "markers": [
+    {
+     "x": "1994-03-23",
+     "label": "Colosio shot"
+    },
+    {
+     "x": "1994-12-20",
+     "label": "Devaluation"
+    },
+    {
+     "x": "1995-01-31",
+     "label": "US rescue package"
+    }
+   ]
   },
   "tq-setup": {
    "type": "tabs",
@@ -52117,7 +52131,13 @@
       }
      ],
      "format": "percent",
-     "label": "Current account"
+     "label": "Current account",
+     "markers": [
+      {
+       "x": "1994",
+       "label": "Devaluation, December"
+      }
+     ]
     },
     {
      "type": "line",
@@ -52158,7 +52178,13 @@
       }
      ],
      "format": "number",
-     "label": "Real exchange rate"
+     "label": "Real exchange rate",
+     "markers": [
+      {
+       "x": "1994",
+       "label": "Devaluation, December"
+      }
+     ]
     },
     {
      "type": "line",
@@ -52200,7 +52226,13 @@
       }
      ],
      "format": "usd",
-     "label": "Reserves"
+     "label": "Reserves",
+     "markers": [
+      {
+       "x": "1994",
+       "label": "Devaluation, December"
+      }
+     ]
     }
    ]
   },
@@ -53011,7 +53043,13 @@
    "format": "percent",
    "title": "Inflation in Mexico",
    "subtitle": "Consumer prices, change on the same month a year earlier, monthly, January 1993 to December 2025",
-   "source": "Bank for International Settlements, consumer prices"
+   "source": "Bank for International Settlements, consumer prices",
+   "markers": [
+    {
+     "x": "1994-12",
+     "label": "Devaluation"
+    }
+   ]
   },
   "tq-gdp": {
    "type": "tabs",
@@ -53102,7 +53140,13 @@
       }
      ],
      "format": "number",
-     "label": "Real GDP"
+     "label": "Real GDP",
+     "markers": [
+      {
+       "x": "1994Q4",
+       "label": "Devaluation"
+      }
+     ]
     },
     {
      "type": "line",
@@ -53262,7 +53306,13 @@
       }
      ],
      "format": "percent",
-     "label": "Unemployment"
+     "label": "Unemployment",
+     "markers": [
+      {
+       "x": "1994-12",
+       "label": "Devaluation"
+      }
+     ]
     },
     {
      "type": "line",
@@ -53304,7 +53354,13 @@
       }
      ],
      "format": "percent",
-     "label": "Exports"
+     "label": "Exports",
+     "markers": [
+      {
+       "x": "1994",
+       "label": "Devaluation, December"
+      }
+     ]
     }
    ]
   },
