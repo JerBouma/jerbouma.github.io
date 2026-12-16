@@ -15,7 +15,7 @@ sidebar:
 image: /assets/images/projects/FinanceDatabase.jpg
 ---
 
-<div class="page-header-action notebook-viewer-actions"><a href="https://github.com/JerBouma/FinanceDatabase/releases" target="_blank" rel="noopener"><i class="fab fa-github"></i> View on GitHub</a></div>
+<div class="page-header-action"><a href="https://github.com/JerBouma/FinanceDatabase/releases" target="_blank" rel="noopener"><i class="fab fa-github"></i> View on GitHub</a></div>
 
 Every Finance Database release, newest first, with the notes from its [GitHub release](https://github.com/JerBouma/FinanceDatabase/releases){:target="_blank"}. Upgrade with `pip install -U financedatabase`. The data itself is updated every week, separately from these releases.
 
