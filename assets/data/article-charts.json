@@ -18292,7 +18292,17 @@
     "That is why it falls by the same share, about 18.5%, in each year from 1349 to 1351: the data knows the level before and after the Black Death, not the path in between.",
     "Read the level of a single year loosely. The change over a decade is far more reliable, which is why the article mostly compares averages over several years."
    ],
-   "source": "Bank of England, A millennium of macroeconomic data (v3.1)"
+   "source": "Bank of England, A millennium of macroeconomic data (v3.1)",
+   "markers": [
+    {
+     "x": "1348",
+     "label": "Plague arrives"
+    },
+    {
+     "x": "1361",
+     "label": "Second wave"
+    }
+   ]
   },
   "bd-wages": {
    "type": "line",
@@ -18814,7 +18824,17 @@
     "Wages jump from one year to the next with the harvest, by around 11% on average before 1348, so read the line over decades. The real wage averaged 136 in the 1350s, 162 from 1360 to 1399, 193 from 1400 to 1449 and 201 from 1450 to 1499.",
     "Plague returned in 1361 to 1362, 1369 and 1375. Comparing the ten years after each first plague year with the ten years before, the average real wage rose 28.3% around 1348, 2.9% around 1361, 9.5% around 1369 and 22.5% around 1375. The same comparison for every year from 1260 to 1690 gives 0.8% on average."
    ],
-   "source": "Bank of England, A millennium of macroeconomic data (v3.1)"
+   "source": "Bank of England, A millennium of macroeconomic data (v3.1)",
+   "markers": [
+    {
+     "x": "1348",
+     "label": "Plague arrives"
+    },
+    {
+     "x": "1349",
+     "label": "Ordinance of Labourers"
+    }
+   ]
   },
   "bd-pay-prices": {
    "type": "line",
@@ -19198,7 +19218,17 @@
    ],
    "format": "number",
    "subtitle": "Nominal weekly earnings and the consumer price index, England, 1330 to 1450, average of 1340 to 1347 = 100",
-   "source": "Bank of England, A millennium of macroeconomic data (v3.1)"
+   "source": "Bank of England, A millennium of macroeconomic data (v3.1)",
+   "markers": [
+    {
+     "x": "1349",
+     "label": "Ordinance"
+    },
+    {
+     "x": "1351",
+     "label": "Statute"
+    }
+   ]
   },
   "bd-output": {
    "type": "tabs",
@@ -19461,7 +19491,13 @@
       }
      ],
      "format": "number",
-     "label": "Real GDP"
+     "label": "Real GDP",
+     "markers": [
+      {
+       "x": "1348",
+       "label": "Plague arrives"
+      }
+     ]
     },
     {
      "type": "line",
@@ -19718,7 +19754,13 @@
       }
      ],
      "format": "number",
-     "label": "Real GDP per head"
+     "label": "Real GDP per head",
+     "markers": [
+      {
+       "x": "1348",
+       "label": "Plague arrives"
+      }
+     ]
     },
     {
      "type": "line",
@@ -19975,7 +20017,13 @@
       }
      ],
      "format": "number",
-     "label": "Exports"
+     "label": "Exports",
+     "markers": [
+      {
+       "x": "1348",
+       "label": "Plague arrives"
+      }
+     ]
     }
    ]
   },
@@ -24409,7 +24457,13 @@
       }
      ],
      "format": "number",
-     "label": "Weekly hours"
+     "label": "Weekly hours",
+     "markers": [
+      {
+       "x": "1348",
+       "label": "Plague arrives"
+      }
+     ]
     },
     {
      "type": "line",
@@ -24792,7 +24846,13 @@
       }
      ],
      "format": "number",
-     "label": "Pay per hour"
+     "label": "Pay per hour",
+     "markers": [
+      {
+       "x": "1348",
+       "label": "Plague arrives"
+      }
+     ]
     }
    ]
   },
@@ -25218,7 +25278,13 @@
       }
      ],
      "format": "ratio",
-     "label": "Per person"
+     "label": "Per person",
+     "markers": [
+      {
+       "x": "1348",
+       "label": "Plague arrives"
+      }
+     ]
     },
     {
      "type": "line",
@@ -25636,7 +25702,13 @@
       }
      ],
      "format": "ratio",
-     "label": "Total"
+     "label": "Total",
+     "markers": [
+      {
+       "x": "1348",
+       "label": "Plague arrives"
+      }
+     ]
     }
    ]
   },
@@ -27909,7 +27981,17 @@
    "format": "price",
    "title": "Brent and WTI crude oil prices",
    "subtitle": "Monthly average, US dollars per barrel, January 2010 to December 2025",
-   "source": "World Bank, Commodity Price Data (The Pink Sheet)"
+   "source": "World Bank, Commodity Price Data (The Pink Sheet)",
+   "markers": [
+    {
+     "x": "2014-11",
+     "label": "OPEC meeting"
+    },
+    {
+     "x": "2020-03",
+     "label": "Price war with Russia"
+    }
+   ]
   },
   "oc-commodities": {
    "type": "tabs",
@@ -28088,7 +28170,13 @@
       }
      ],
      "format": "number",
-     "label": "2014 to 2016"
+     "label": "2014 to 2016",
+     "markers": [
+      {
+       "x": "2014-11",
+       "label": "OPEC meeting"
+      }
+     ]
     },
     {
      "type": "line",
@@ -28592,7 +28680,13 @@
     "WTI is priced at Cushing, Oklahoma, inland, and Brent at sea in the North Sea. A positive spread means US crude sold at a discount to world prices.",
     "Until December 2015, US law allowed almost no exports of crude oil, so oil produced in the US had to be used in the US."
    ],
-   "source": "World Bank, Commodity Price Data (The Pink Sheet)"
+   "source": "World Bank, Commodity Price Data (The Pink Sheet)",
+   "markers": [
+    {
+     "x": "2015-12",
+     "label": "Export ban ends"
+    }
+   ]
   },
   "oc-currencies": {
    "type": "tabs",
@@ -31835,7 +31929,13 @@
       }
      ],
      "format": "number",
-     "label": "Rouble, tenge, krone"
+     "label": "Rouble, tenge, krone",
+     "markers": [
+      {
+       "x": "2014-11-28",
+       "label": "OPEC meeting"
+      }
+     ]
     },
     {
      "type": "line",
@@ -35068,7 +35168,13 @@
       }
      ],
      "format": "number",
-     "label": "Canada, Mexico, Saudi Arabia"
+     "label": "Canada, Mexico, Saudi Arabia",
+     "markers": [
+      {
+       "x": "2014-11-28",
+       "label": "OPEC meeting"
+      }
+     ]
     }
    ]
   },
@@ -35431,7 +35537,13 @@
       }
      ],
      "format": "price",
-     "label": "Oil price"
+     "label": "Oil price",
+     "markers": [
+      {
+       "x": "2020-04",
+       "label": "Negative WTI price"
+      }
+     ]
     },
     {
      "type": "line",
@@ -38310,7 +38422,17 @@
    "note": [
     "Exports are measured as a share of the country's own GDP, so the ratio can fall while exports keep growing, when the rest of the economy grows faster, which is what happened in China after 2008."
    ],
-   "source": "Global Macro Database (Müller, Xu, Lehbib and Chen, 2025)"
+   "source": "Global Macro Database (Müller, Xu, Lehbib and Chen, 2025)",
+   "markers": [
+    {
+     "x": "2001",
+     "label": "WTO entry"
+    },
+    {
+     "x": "2008",
+     "label": "Financial crisis"
+    }
+   ]
   },
   "wto-exports-usd": {
    "type": "tabs",
@@ -38469,7 +38591,13 @@
       }
      ],
      "format": "usd",
-     "label": "In US dollars"
+     "label": "In US dollars",
+     "markers": [
+      {
+       "x": "2001",
+       "label": "WTO entry"
+      }
+     ]
     },
     {
      "type": "line",
@@ -38547,7 +38675,13 @@
       }
      ],
      "format": "percent",
-     "label": "Share of world exports"
+     "label": "Share of world exports",
+     "markers": [
+      {
+       "x": "2001",
+       "label": "WTO entry"
+      }
+     ]
     }
    ]
   },
@@ -38666,7 +38800,17 @@
    "note": [
     "The current account is the trade balance in goods and services plus income and transfers from abroad. A surplus means a country earns more from the rest of the world than it spends there, and lends the difference abroad."
    ],
-   "source": "Global Macro Database (Müller, Xu, Lehbib and Chen, 2025)"
+   "source": "Global Macro Database (Müller, Xu, Lehbib and Chen, 2025)",
+   "markers": [
+    {
+     "x": "2001",
+     "label": "WTO entry"
+    },
+    {
+     "x": "2008",
+     "label": "Financial crisis"
+    }
+   ]
   },
   "wto-reserves": {
    "type": "tabs",
@@ -38774,7 +38918,13 @@
       }
      ],
      "format": "usd",
-     "label": "Reserves"
+     "label": "Reserves",
+     "markers": [
+      {
+       "x": "2001",
+       "label": "WTO entry"
+      }
+     ]
     },
     {
      "type": "line",
@@ -50447,7 +50597,13 @@
       }
      ],
      "format": "number",
-     "label": "Yuan per dollar"
+     "label": "Yuan per dollar",
+     "markers": [
+      {
+       "x": "2005-07-21",
+       "label": "Yuan unpegged"
+      }
+     ]
     }
    ]
   },
@@ -50551,7 +50707,13 @@
    "note": [
     "Vietnam joined the WTO on 11 January 2007. Its exports were already large compared with its economy, because much of what it exports is assembled from imported parts, which also makes its import ratio high."
    ],
-   "source": "Global Macro Database (Müller, Xu, Lehbib and Chen, 2025)"
+   "source": "Global Macro Database (Müller, Xu, Lehbib and Chen, 2025)",
+   "markers": [
+    {
+     "x": "2007",
+     "label": "Vietnam joins the WTO"
+    }
+   ]
   },
   "tq-peso": {
    "type": "line",
