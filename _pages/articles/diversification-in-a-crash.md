@@ -82,7 +82,7 @@ The second tab shows less of a gain. The average market stood 60.0% below an ear
 
 ## The Correlation Rose From 0.39 to 0.82 and Fell Back to 0.46
 
-How much risk disappears depends on the correlation between the holdings, which changed quite a lot over these years. The average correlation over the fifteen pairs of markets in the 60 months to each month, and in the second tab the S&P 500 against Europe, Japan and Hong Kong:
+How much risk disappears depends on the correlation between the holdings, which changed quite a lot over these years. The average correlation over the fifteen pairs of markets in the 60 months to each month, with the falls of October 2008 and March 2020 marked, and in the second tab the S&P 500 against Europe, Japan and Hong Kong:
 
 {% capture code_correlation %}
 ```python

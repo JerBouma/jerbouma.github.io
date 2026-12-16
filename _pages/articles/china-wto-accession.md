@@ -34,7 +34,7 @@ In April 1999 Zhu flew to Washington with an offer to open up large parts of the
 
 It took until November before the American trade negotiator, Charlene Barshefsky, went to Beijing to try again. After six days of hard bargaining her team had given up and packed. By one account she stopped at the trade ministry for a last call on the way to the airport, and found Zhu waiting there to close the deal.
 
-Clinton now had to sell it at home. He called it "the equivalent of a one-way street", since China had to open its markets while the United States only had to keep things as they were.[^s2] He also expected that a freer economy would lead the Chinese to ask for more say in how they were governed. China formally joined on 11 December 2001, with some 900 pages of legal text that committed it to lower tariffs and to let foreign companies in.[^s3] Exports of China, Germany and the United States as a share of their GDP, which shows how much of what a country produces is sold abroad:
+Clinton now had to sell it at home. He called it "the equivalent of a one-way street", since China had to open its markets while the United States only had to keep things as they were.[^s2] He also expected that a freer economy would lead the Chinese to ask for more say in how they were governed. China formally joined on 11 December 2001, with some 900 pages of legal text that committed it to lower tariffs and to let foreign companies in.[^s3] Exports of China, Germany and the United States as a share of their GDP, which shows how much of what a country produces is sold abroad, with China's entry in 2001 and the financial crisis of 2008 marked:
 
 {% capture code_exports_gdp %}
 ```python
@@ -57,7 +57,7 @@ That is close to Germany, a country that has lived off its exports for decades, 
 
 Clinton was right about the American tariffs. The United States already charged China the same low rates as most other countries, and that did not change. What did change is that the low rates had been granted for one year at a time, with an often bitter debate in Washington before each renewal. Without it, the tariffs would have jumped to a far higher level. A few weeks after China joined, the low rates became permanent.
 
-For someone about to build a factory, that makes a great difference. A production line takes years to earn back its cost, and nobody likes to build one for a market that could close next year. The economists Kyle Handley and Nuno Limão estimate that taking away this threat explains over a third of the growth in China's exports to the United States in the first half of the 2000s.[^s4] Exports in US dollars and, in the second tab, China's share of the exports of all countries:
+For someone about to build a factory, that makes a great difference. A production line takes years to earn back its cost, and nobody likes to build one for a market that could close next year. The economists Kyle Handley and Nuno Limão estimate that taking away this threat explains over a third of the growth in China's exports to the United States in the first half of the 2000s.[^s4] Exports in US dollars and, in the second tab, China's share of the exports of all countries, with its entry marked:
 
 {% capture code_exports_usd %}
 ```python
@@ -86,7 +86,7 @@ China carried out many other reforms in these years, and it might have become a 
 
 ## China Earned Far More Than It Spent
 
-A country that sells so much can spend the money on goods from elsewhere. China did so only in part. The current account shows the difference, because it adds up what a country earns from the rest of the world and what it spends there. For China and the United States, as a percentage of GDP:
+A country that sells so much can spend the money on goods from elsewhere. China did so only in part. The current account shows the difference, because it adds up what a country earns from the rest of the world and what it spends there. For China and the United States, as a percentage of GDP, with the entry in 2001 and the crisis of 2008 marked:
 
 {% capture code_current_account %}
 ```python
@@ -108,7 +108,7 @@ Then came the financial crisis of 2008, and customers in the United States and E
 
 ## The Central Bank Bought Dollars to Hold the Yuan Down
 
-A surplus like this tends to correct itself. Foreigners need yuan to pay for Chinese goods, the yuan becomes more expensive, and the goods with it. China did not let that happen. The central bank kept the yuan at practically the same rate to the dollar for years, and to do so it had to buy the dollars that came in. The total reserves of China and Japan and, in the second tab, the number of yuan per dollar:
+A surplus like this tends to correct itself. Foreigners need yuan to pay for Chinese goods, the yuan becomes more expensive, and the goods with it. China did not let that happen. The central bank kept the yuan at practically the same rate to the dollar for years, and to do so it had to buy the dollars that came in. The total reserves of China and Japan and, in the second tab, the number of yuan per dollar, with the entry in 2001 and the end of the fixed rate in July 2005 marked:
 
 {% capture code_reserves %}
 ```python
@@ -134,7 +134,7 @@ In Washington many politicians saw the cheap yuan as unfair, and in 2005 Congres
 
 ## Then and Now: Vietnam Took the Same Road
 
-Bac Ninh, just north of Hanoi, was known for its rice fields and its folk songs. Around 2008 Samsung built a phone factory there, and it became one of the busiest industrial areas of Vietnam. The country had joined the WTO in January 2007, five years after China. Exports as a share of GDP of both:
+Bac Ninh, just north of Hanoi, was known for its rice fields and its folk songs. Around 2008 Samsung built a phone factory there, and it became one of the busiest industrial areas of Vietnam. The country had joined the WTO in January 2007, five years after China. Exports as a share of GDP of both, with the year Vietnam joined marked:
 
 {% capture code_then_now %}
 ```python
