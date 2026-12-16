@@ -35,7 +35,7 @@ sidebar:
   nav: "financedatabase"
 ---
 
-<div class="page-header-action notebook-viewer-actions"><a href="/projects/financedatabase/explorer"><i class="fas fa-magnifying-glass"></i> Database Explorer</a><a href="https://github.com/JerBouma/FinanceDatabase" target="_blank" rel="noopener"><i class="fab fa-github"></i> View on GitHub</a></div>
+<div class="page-header-action"><a href="/projects/financedatabase/explorer"><i class="fas fa-magnifying-glass"></i> Database Explorer</a><a href="https://github.com/JerBouma/FinanceDatabase" target="_blank" rel="noopener"><i class="fab fa-github"></i> View on GitHub</a></div>
 
 {%- assign fd = site.data.projects.maintained | where: "name", "Finance Database" | first %}
 {%- assign fd_stars = fd.stats | where: "icon", "fa-star" | first %}
@@ -87,7 +87,7 @@ No API key is needed. Each asset class is downloaded once and cached locally, se
 {: .heading-as-h1}
 This section is an introduction to the Finance Database. Search and filter the database in your browser, and copy any selection as Python code, with the Database Explorer.
 
-[Open the Database Explorer](/projects/financedatabase/explorer){: .btn .btn--warning .btn--large .align-center}
+<div class="hp-actions"><a href="/projects/financedatabase/explorer" class="hp-btn hp-btn--primary"><i class="fas fa-magnifying-glass" aria-hidden="true"></i> Open the Database Explorer</a></div>
 
 A basic example of how to use the Finance Database is shown below. Every code snippet in the sections that follow builds on this same `equities` instance. Initialization of each asset class is only required <u>once</u>, so save it to a variable to query the database much more quickly.
 
@@ -300,7 +300,7 @@ The Finance Database has a direct integration with the [Finance Toolkit](/projec
 
 To be able to get started, you need to obtain an API Key from FinancialModelingPrep. This gives access to 30+ years of financial statements, both annual and quarterly. Note that the Free plan is limited to 250 requests each day, 5 years of data and only features companies listed on US exchanges.
 
-[Obtain an API Key from FinancialModelingPrep](/fmp){: .btn .btn--warning .btn--large .align-center target="_blank"}
+<div class="hp-actions"><a href="/fmp" target="_blank" rel="noopener" class="hp-btn hp-btn--ghost"><i class="fas fa-key" aria-hidden="true"></i> Obtain an API Key from FinancialModelingPrep</a></div>
 
 Returning to the three semiconductor companies in the Netherlands:
 
@@ -410,7 +410,7 @@ No. Each dataset is downloaded once and cached in your user cache folder (or the
 {: .heading-as-h1}
 First of all, thank you for taking the time to contribute (or at least read the Contributing Guidelines)!
 
-[Find the Contributing Guidelines](https://github.com/JerBouma/FinanceDatabase/blob/main/CONTRIBUTING.md){: .btn .btn--warning .btn--large .align-center target="_blank"}
+<div class="hp-actions"><a href="https://github.com/JerBouma/FinanceDatabase/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener" class="hp-btn hp-btn--ghost"><i class="fas fa-code-branch" aria-hidden="true"></i> Find the Contributing Guidelines</a></div>
 
 The Finance Database serves the role of providing anyone with any type of financial product categorization entirely for free. To achieve this, it relies on community involvement to add, edit and remove tickers over time. This is made easy enough that anyone, even those with a lack of coding experience, can contribute because of the use of CSV files that can be manually edited with ease.
 

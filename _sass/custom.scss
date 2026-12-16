@@ -1916,7 +1916,8 @@ body.wide-no-sidebar:not(.no-title) {
   }
 }
 
-.notebook-viewer-actions {
+.notebook-viewer-actions,
+.page-header-action {
   display: flex;
   gap: 8px;
   flex-shrink: 0;
@@ -2464,7 +2465,8 @@ body.wide-no-sidebar:not(.no-title) {
     padding: 8px 10px;
   }
 
-  .notebook-viewer-actions {
+  .notebook-viewer-actions,
+  .page-header-action {
     display: none;
   }
 }
@@ -8265,3 +8267,7 @@ body.article-document {
 // the numbered sources of an article (_plugins/article_sources.rb), folded like Data and method
 .page__content .article-sources ol { font-size: 0.85rem; padding-left: 1.4em; }
 .page__content .article-sources li p { margin: 0 0 6px; }
+
+// action buttons inside a page's text (Database Explorer, API key, guidelines): the site's own buttons
+.page__content .hp-actions { margin: 1.4rem 0; }
+.page__content .hp-actions a { text-decoration: none !important; }

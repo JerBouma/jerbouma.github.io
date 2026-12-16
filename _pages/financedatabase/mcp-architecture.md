@@ -12,7 +12,7 @@ sidebar:
   nav: "financedatabase-mcp"
 ---
 
-<div class="page-header-action notebook-viewer-actions"><a href="https://github.com/JerBouma/FinanceDatabase/tree/main/financedatabase/mcp_server" target="_blank" rel="noopener"><i class="fab fa-github"></i> View on GitHub</a></div>
+<div class="page-header-action"><a href="https://github.com/JerBouma/FinanceDatabase/tree/main/financedatabase/mcp_server" target="_blank" rel="noopener"><i class="fab fa-github"></i> View on GitHub</a></div>
 
 The MCP server lives entirely inside `financedatabase/mcp_server/` and is a thin layer over the Finance Database package itself. Each of the five asset classes (equities, ETFs, indices, currencies and cryptocurrencies) becomes one MCP tool, generated from a single `config.yaml`. Three utility tools help the model find symbols and valid filter values. The server needs no API key and keeps no user state.
 
