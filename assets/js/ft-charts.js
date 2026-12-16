@@ -289,8 +289,9 @@
     // markers: vertical lines at events, labelled
     if (spec.markers && series.length) {
       series[0].markLine = { silent: true, symbol: 'none', lineStyle: { color: muted, type: 'dashed', width: 1 },
-        label: { color: muted, fontSize: 11, formatter: '{b}' },
-        data: spec.markers.map(function (m, i) { return { name: m.label || '', xAxis: m.x, label: { distance: 4 + (i % 2) * 16 } }; }) };
+        // the text runs along the line, so labels of events close together do not overlap
+        label: { color: muted, fontSize: 11, formatter: '{b}', position: 'insideEndTop', rotate: 90, align: 'right' },
+        data: spec.markers.map(function (m) { return { name: m.label || '', xAxis: m.x }; }) };
     }
     // zones: shaded ranges of the value axis with a meaning, such as the Altman Z-Score's
     // distress zone; red, amber or green (tone) and labelled at their left edge
