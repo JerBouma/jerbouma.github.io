@@ -132,7 +132,8 @@ def charts() -> tuple[dict, dict]:
         "subtitle": "Closing prices, 17 November 2021 = 100, daily from October 2021 to December 2022 and weekly from January 2021 to December 2024",
         "note": [
             "Both lines are set to 100 on 17 November 2021, Netflix's highest close before the fall. Dividends are left out; Netflix paid none.",
-            "The source adjusts the price for the split of 10 for 1 in November 2025. The amounts in the text are in dollars of before that split.",
+            "The source adjusts the price for the split of 10 for 1 in November 2025. The amounts in these notes are in dollars of before that split.",
+            "In dollars of before the split, the shares fell from $349 to $226 on 20 April 2022 and reached their low of $166 on 11 May. They closed above their record again on 20 August 2024 and ended 2024 at $891.",
         ],
         "source": "Daily closing prices on Nasdaq and of the S&P 500 via FinancialModelingPrep",
         "tabs": [
@@ -151,6 +152,7 @@ def charts() -> tuple[dict, dict]:
         "note": [
             "A paid membership is an account that pays for streaming, so a household that uses someone else's account isn't counted. Extra members, whom an account holder can add for a fee, aren't counted either.",
             "The first quarter of 2022 includes a loss of 0.7 million memberships in Russia, where Netflix suspended its service.",
+            "Netflix added 37 million memberships in 2020, 18 million in 2021, 9 million in 2022, 30 million in 2023 and 41 million in 2024. For the second quarter of 2022 it had forecast a loss of 2.0 million; it lost 1.0 million.",
         ],
         "source": LETTERS,
         "tabs": [
@@ -183,6 +185,7 @@ def charts() -> tuple[dict, dict]:
         "note": [
             "The ratio uses only the quarters that had been published on the day, so it steps when Netflix reports. Earnings per share are net income divided by the diluted number of shares, in dollars of before the split of 2025.",
             "Net income includes gains and losses on Netflix's debt in euros, such as a gain of $162 million in the first quarter of 2022.",
+            "From 17 November 2021 to 11 May 2022 the ratio went from 62 to 15 while earnings per share went from $11.09 to $11.02, so more than 99% of the fall came from the ratio; on 20 April 2022 alone it went from 31 to 21. Earnings per share later fell to $9.31 over the four quarters to March 2023. Of the rise from the low to the end of 2024, 72% came from the ratio and 28% from earnings per share. Over the four quarters to September 2025 earnings per share were $23.94.",
         ],
         "source": "Daily closing prices on Nasdaq and Netflix's quarterly statements via FinancialModelingPrep",
         "tabs": [
@@ -204,6 +207,7 @@ def charts() -> tuple[dict, dict]:
         "note": [
             "Growth is in reported dollars. In the fourth quarter of 2022 revenue grew 1.9% in dollars and 10% at constant exchange rates, according to Netflix.",
             "The fourth quarter has a lower margin in every year because Netflix releases more and markets more in it. Free cash flow is the cash from operations minus capital spending. Netflix's own figure for 2021 is $27 million lower because it also deducts the change in other assets.",
+            "The strikes of writers and actors in 2023 held back about $1 billion of spending on content, which lifted that year's free cash flow.",
         ],
         "source": "Netflix quarterly statements via FinancialModelingPrep",
         "tabs": [
@@ -230,6 +234,7 @@ def charts() -> tuple[dict, dict]:
         "note": [
             "Both lines in the first tab are set to 100 on 2 September 2021, Charter's highest close. Dividends are left out; Charter paid none on its common shares.",
             "Charter bought back shares in every year, which lifts the earnings per share for the same profit.",
+            "Charter lost 117,000 internet customers in the second quarter of 2025, when its shares fell 18% on the day of the results, and 119,000 in the fourth. It had 30.1 million at the end of 2021 and 29.7 million at the end of 2025. Its net income over four quarters rose 32% from September 2021 to December 2025 and its diluted number of shares fell 31%. Revenue was $54.8 billion in 2025 against $55.1 billion in 2024.",
         ],
         "source": "Daily closing prices on Nasdaq and of the S&P 500, and Charter's quarterly statements, via FinancialModelingPrep",
         "tabs": [
