@@ -4,8 +4,8 @@ seo_title: "Monday Effect in Stocks: Tested From 1927 to 2025"
 date: 2027-02-18 15:00:00 +0100
 last_modified_at: 2027-02-18
 permalink: /articles/monday-effect
-excerpt: "From 1953 to 1979 the S&P 500 lost 0.15% on the average Monday and gained 0.07% on the other weekdays. After Kenneth French published the pattern in 1980 it lasted another decade, and from 1990 to 2025 the average US Monday gained 0.03%."
-description: "The Monday effect tested from 1927 to 2025: the S&P 500 lost 0.15% on the average Monday from 1953 to 1979, and after 1980 the weekend effect faded."
+excerpt: "US shares lost money on the average Monday for half a century, from the 1920s to the 1980s. After Kenneth French published the pattern in 1980 it lasted about another decade, and since 1990 Monday has done about as well as any other day."
+description: "The Monday effect tested from 1927 to 2025: US shares lost money on the average Monday until the 1980s, and since 1990 the weekend effect has been gone."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "For half a century American shares fell over the weekend more often than not. Then the pattern was published, and within two decades it was hard to find."
 key_points:
-  - "From 1953 to 1979 the S&P 500 lost 0.15% on the average Monday and gained 0.07% on the average other weekday, and it closed lower on 57% of Mondays."
-  - "From 1990 to 2025 the average Monday in the US market gained 0.03% against 0.05% on the other days, a difference that could simply be chance."
-  - "The limit is cost: before 1980 a rule that left the US market every weekend broke even at a cost of 0.08% per trade, and from 1980 to 2025 at 0.01%."
+  - "From the 1920s to the 1980s US shares lost money on the average Monday and gained on the other weekdays, by far too much to be chance."
+  - "The pattern lasted about ten years after it was published in 1980. Since 1990 Monday has done about as well as the other days in the US market."
+  - "Selling every Friday and buying back on Monday beat holding the market only before trading costs, even when the pattern was strongest."
 cover:
   image: /assets/images/articles/monday-effect/cover.jpg
   alt: "Pointillist painting of Parisians spending a sunny Sunday afternoon on a riverside lawn, with parasols, top hats, a dog and a monkey on a leash, and sailing boats on the Seine."
@@ -28,15 +28,15 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-From 1953 to 1979 the S&P 500 lost 0.15% on the average Monday. On the average Tuesday to Friday it gained 0.07%, and it closed lower on 57% of Mondays against 44% of the other days.
+From 1953 to 1979 the S&P 500 lost 0.15% on the average Monday and gained 0.07% on the average other weekday. That looks small, but over a year of Mondays the weekends cost the index roughly 7% of its price.
 
-Do stocks fall on Mondays? They did for at least half a century, in American data from the 1920s to the 1980s, and then the pattern faded: from 1990 to 2025 the average Monday in the US market gained 0.03% against 0.05% on the other days, a gap that could simply be chance.
+Do stocks fall on Mondays? They did for at least half a century, from the 1920s to the 1980s, and then the pattern faded. Since 1990 the average Monday has done about as well as the other days, and the small gap that is left could simply be chance.
 
-In theory a Monday should earn at least as much as any other day, because an investor who holds shares over the weekend carries the risk for three days instead of one. And a loss that everyone can see coming should disappear once people trade on it. The decades up to the 1980s go against the first idea, and the years from 1990 on are in line with the second. The test is about single days only. It says nothing against holding shares for the long run, since the market rose over these years with its Mondays included. I use the daily closing prices of the S&P 500 from 1953, Kenneth French's daily US market returns from 1927 and eleven other stock indices from 2000, all to December 2025.
+In theory a Monday should earn at least as much as any other day, because whoever holds shares over the weekend carries the risk for three days instead of one. And a loss that everyone can see coming should disappear once people trade on it. The decades up to the 1980s go against the first idea, and the years from 1990 on are in line with the second. The test is about single days only. It says nothing against holding shares for the long run, since the market rose over these years with its Mondays included. I use the daily closing prices of the S&P 500 from 1953, Kenneth French's daily US market returns from 1927 and eleven other stock indices from 2000, all to December 2025.
 
-## Mondays Lost 0.15% From 1953 to 1979
+## Mondays Lost Money Before French Published
 
-[Frank Cross](https://doi.org/10.2469/faj.v29.n6.67){:target="_blank"} described the pattern in the Financial Analysts Journal of November 1973, and [Kenneth French](https://doi.org/10.1016/0304-405X(80)90021-5){:target="_blank"} turned it into a test in the Journal of Financial Economics of March 1980. If returns build up with calendar time, a Monday, which spans three days, should earn three times an ordinary day. If they build up with trading time, it should earn the same as the others. French found that in US stocks from 1953 to 1977 it earned less than either, and that Mondays even lost money on average. The average return of the S&P 500 per weekday, before and after French's article:
+[Frank Cross](https://doi.org/10.2469/faj.v29.n6.67){:target="_blank"} described the pattern in 1973, and [Kenneth French](https://doi.org/10.1016/0304-405X(80)90021-5){:target="_blank"} turned it into a test in 1980. A Monday's return runs from Friday's close, so it covers three days. If shares earn their return with the calendar, a Monday should earn about three times an ordinary day, and if they earn it with trading time, the same as any other day. French found that in US stocks from 1953 to 1977 Mondays earned less than either, and in fact lost money on average. The S&P 500 shows the same in the years up to his article, but not after it:
 
 {% capture code_weekdays %}
 ```python
@@ -65,13 +65,13 @@ calendar_effects_after = toolkit_after.technicals.get_calendar_effects(effect="d
 {% endcapture %}
 {% include ft-chart.html id="mon-weekdays" src="/assets/data/article-charts.json" label="Average daily return of the S&P 500 per day of the week, 1953 to 1979 and 1980 to 2025" code=code_weekdays mcp="Is there a day-of-week effect in the S&P 500 index ^GSPC between January 1953 and December 1979, and what was the average return on each weekday?" %}
 
-**From 1953 to 1979 the S&P 500 lost 0.15% on the average Monday, while Tuesday to Friday gained 0.07%.** With more than 1,300 Mondays in those years, that difference is far too large to be chance. Fridays were the best day, at 0.11%. Over a year of about 49 Mondays, the weekends cost the index roughly 7% in price.
+**In the years up to French's article, the S&P 500 lost money on the average Monday and made money on the other days, by far too much to be chance.** There were more than 1,300 Mondays in those years, and the loss didn't come from a few bad weekends either: the typical Monday, the one in the middle, also lost money.
 
-The second tab is the same calculation for 1980 to 2025. Monday moves up to 0.01%, and Tuesday and Wednesday become the best days at 0.07%. The differences between the five weekdays are now so small that they could simply be chance.
+After 1980 the picture changed. The average Monday made a small gain, and the differences between the five weekdays became so small that they could simply be chance.
 
 ## The Loss Ran From the 1920s to the 1980s
 
-French's data started in 1953, the year after the New York Stock Exchange stopped trading on Saturdays. Kenneth French's daily returns of the whole US market go back to 1927, Saturdays included, which adds 26 years that were not in his sample. The average daily return of the US market on Mondays and on Tuesday to Friday, per decade:
+French's data started in 1953, the year after the New York Stock Exchange stopped trading on Saturdays. The daily returns of the whole US market that he publishes go back to 1927, which adds a quarter of a century he didn't test. Decade by decade, Mondays lagged long before his sample began and for some time after it:
 
 {% capture code_decades %}
 ```python
@@ -99,15 +99,13 @@ before_1953 = monday.loc[:"1952"].mean(), other.loc[:"1952"].mean(), saturdays.m
 {% endcapture %}
 {% include ft-chart.html id="mon-decades" src="/assets/data/article-charts.json" label="Average daily return of the US stock market on Mondays and on Tuesday to Friday per decade, 1927 to 2025" code=code_decades mcp="Using Kenneth French's daily US market return (the market factor plus the Treasury bill rate), what was the average return on Mondays and on Tuesday to Friday in each decade between January 1927 and December 2025?" %}
 
-**In every decade from the 1920s to the 1980s the average Monday lost money, and from 1990 to 2025 it gained 0.03%.** From 1927 to 1952 Mondays lost 0.20% on average, more than in French's own sample, even though a Monday then only covered the Sunday. The Saturdays before it gained 0.14%. So the loss came with the first day after a break in trading, however long that break was.
+**In every decade from the 1920s to the 1980s the average Monday lost money, while the other days gained.** Before 1953 a Monday only followed a Sunday, since the market was open on Saturdays, and it still lost money. So the loss came with the first day after a break in trading, however long that break was.
 
-The pattern didn't stop right after French's article. The 1980s still had an average Monday loss of 0.11%, and that decade alone is enough to keep Mondays clearly behind the other days in this market when you look at 1980 to 2025 as a whole. The 1990s turned the loss into a gain of 0.10%, the 2000s and 2010s came close to zero, and from 2020 to 2025 Monday was the better day again, at 0.11%.
+The pattern also didn't stop when French published it. Mondays still lost money in the 1980s, and only in the 1990s did the loss turn into a gain. Since then Monday has sometimes been the better and sometimes the worse day, and from 1990 to 2025 as a whole its gap to the other days could simply be chance. The data shows when the loss went away, but it can't tell whether investors traded it away or something else changed in how markets open after a weekend.
 
-From 1990 to 2025 the other days averaged 0.05%, and the distance to Monday's 0.03% could simply be chance. The data shows when the loss went away, but it can't tell whether investors traded the pattern away or something else changed in how markets open after a weekend.
+## Other Markets Show at Most a Small Monday Gap
 
-## Monday Was Weaker in 11 of 12 Markets, but Too Little to Stand Out
-
-A pattern that is real should also show up in other markets. The years from 2000 to 2025 start two decades after French's article. The average Monday and the average Tuesday to Friday of twelve stock indices:
+A pattern that is real should also show up in other markets. I looked at twelve stock indices in North America, Europe and Asia from 2000 to 2025, which starts two decades after French's article:
 
 {% capture code_markets %}
 ```python
@@ -141,13 +139,11 @@ t_value_together = (monday.mean() - other.mean()) / np.sqrt(monday.var() / len(m
 {% endcapture %}
 {% include ft-chart.html id="mon-markets" src="/assets/data/article-charts.json" label="Average daily return of twelve stock indices on Mondays and on Tuesday to Friday, 2000 to 2025" code=code_markets mcp="Is there a day-of-week effect in the CAC 40 ^FCHI, the IBEX 35 ^IBEX and the KOSPI ^KS11 between January 2000 and December 2025, and how did the average Monday return compare with the other weekdays?" %}
 
-**From 2000 to 2025 Monday was the weaker day in 11 of the 12 indices, by a median 0.04 percentage points.** In six of them the average Monday was below zero, with the IBEX 35 lowest at -0.05%. The DAX is the exception, with Monday and the other days both at 0.03%. The gap is widest in the KOSPI, at 0.10 percentage points, and even there it could be chance.
-
-Eleven out of twelve sounds convincing, but these indices move together on most days, so they are far from twelve separate tests. Taken together as one average market, the Monday gap could simply be chance as well. My reading is that if a Monday shortfall is left, it is about a sixth of the US gap before 1980, and 26 years of data are not enough to confirm it.
+**Since 2000 Monday was the weaker day in 11 of the 12 markets, but in each of them by so little that it could be chance.** Eleven out of twelve sounds convincing, but these markets move together on most days, so they are far from twelve separate tests. Taken together as one market, the Monday gap could simply be chance as well. My reading is that if a Monday shortfall is left, it is about a sixth of the old US gap, and 26 years of data are not enough to confirm it.
 
 ## Skipping Mondays Only Paid Before Costs
 
-With a pattern this regular, a simple rule would be to sell at Friday's close, hold Treasury bills over the weekend and buy back at Monday's close. The value of a dollar in the US market held every day, and with that rule, before costs and with 0.05% per trade:
+With a pattern this regular, a simple rule would be to sell at Friday's close, hold Treasury bills over the weekend and buy back at Monday's close. Before 1980 that rule ran far ahead of simply holding the market, as long as trading was free:
 
 {% capture code_skip %}
 ```python
@@ -205,19 +201,17 @@ with_and_without = sp500_mondays.mean(), sp500_mondays.drop(pd.Timestamp("1987-1
 {% endcapture %}
 {% include ft-chart.html id="mon-skip" src="/assets/data/article-charts.json" label="Value of one dollar in the US stock market held every day or out of the market on Mondays, before and after costs, 1953 to 2025" code=code_skip mcp="Using Kenneth French's daily US market return and one-month Treasury bill rate, what was the compound return per year from January 1953 to December 1979 and from January 1980 to December 2025 of holding the market every day, and of holding Treasury bills on Mondays and the market on the other days?" %}
 
-**From 1953 to 1979 the rule returned 18.5% a year before costs against 9.6% for holding, and it broke even at a cost of 0.08% per trade.** It trades about 98 times a year, so small costs add up fast. Until May 1975 commissions on the New York Stock Exchange were fixed, and for most investors a round trip cost far more than 0.16%.
+**From 1953 to 1979 the rule earned almost twice as much a year as holding the market, but only before costs.** It trades about a hundred times a year, so small costs add up fast, and at more than 0.08% per trade the lead was gone. Until May 1975 commissions on the New York Stock Exchange were fixed, and for most investors a trade cost far more than that.
 
-From 1980 to 2025 the rule still came out ahead before costs, at 13.4% a year against 12.2%, but the reason had changed. About 0.7 percentage points a year came from the bill interest earned on Mondays, and missing one day, 19 October 1987, when the market fell 17.4%, added most of the rest. Without that day the lead shrinks from 1.2 to 0.8 points. At 0.05% per trade the rule returned 8.1% a year, well behind holding. It broke even at 0.01% per trade, which leaves no room for a bid-ask spread.
-
-That same Monday also moves the averages. The S&P 500 fell 20.5% on [Black Monday](/articles/black-monday-1987), and without it the average Monday from 1980 to 2025 rises from 0.01% to 0.02%. Before 1980 the loss didn't depend on a few bad days, since the median Monday from 1953 to 1979 also lost 0.11% while the median other day gained 0.08%.
+After 1980 the rule stayed only a little ahead before costs, and for a different reason. Most of its lead came from the interest on the bills it held on Mondays and from missing one day, [Black Monday](/articles/black-monday-1987) in October 1987, when the US market fell 17%. After costs it fell well behind holding: it broke even only at 0.01% per trade, which leaves no room even for the gap between the price to buy and the price to sell.
 
 ## What This Means for Trade Timing
 
-From the 1920s to the 1980s the US stock market lost money on the average Monday, in the S&P 500 0.15% from 1953 to 1979. After French's article the loss lasted another decade, and from 1990 to 2025 it was gone from the US data. In the twelve markets from 2000 to 2025 a shortfall of about 0.04 percentage points was left, which could simply be chance.
+From the 1920s to the 1980s the US stock market lost money on the average Monday. The loss lasted about a decade after French published it, and since 1990 it has been gone from the US data. In twelve markets since 2000 Monday was at most a little weaker, by too little to tell from chance.
 
-For a professional the pattern is a question of execution, since it never paid for trading in and out every weekend at the costs most investors faced, even in the decades when it was strongest. It can matter for the timing of a trade that has to happen anyway, such as a rebalance or a cash flow that can go on Monday or on Friday. Even there the median gap from 2000 to 2025 was only 4 basis points, far less than what a market moves on an ordinary day.
+For a professional this is a question of execution. Trading in and out every weekend never paid at the costs most investors faced, even when the pattern was strongest. It can matter a little for the timing of a trade that has to happen anyway, such as a rebalance or a cash flow that can go on Friday or on Monday, but the gap left is far smaller than what a market moves on an ordinary day.
 
-The series to watch is the average Monday against the other weekdays over a rolling ten years. The old effect would be back if Monday fell behind again by as much as before 1980, about 0.2 percentage points a day, and did so in several markets at once. The gaps from 1990 to 2025 are nowhere near that.
+The series to watch is the average Monday against the other weekdays over a rolling ten years. The old effect would be back if Monday fell behind again by as much as before 1980, about 0.2 percentage points a day, and did so in several markets at once. The gaps since 1990 are nowhere near that.
 
 ### Data and method
 
