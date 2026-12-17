@@ -4,7 +4,7 @@ seo_title: "How Britain Paid for WW1: Taxes Covered 27% of the Cost"
 date: 2027-07-06 15:00:00 +0200
 last_modified_at: 2027-07-06
 permalink: /articles/how-britain-paid-for-first-world-war
-excerpt: "The UK's public debt went from 28% of GDP in 1913 to 140% in 1919. Taxes covered 27% of the extra spending of the war years, the rest was borrowed, and prices doubled."
+excerpt: "Britain paid for the First World War mostly with borrowed money and rising prices, and the bill came due in the slump that followed."
 description: "How did Britain pay for WW1? UK public debt rose from 28% of GDP in 1913 to 140% in 1919. Taxes covered 27% of the extra spending, and prices doubled by 1918."
 layout: single
 classes: wide-sidebar article-document
@@ -13,11 +13,7 @@ collection: article
 tags: [Macroeconomics, History]
 share: true
 series: history
-standfirst: "In 1913 the British state spent an eighth of the country's output. Four years later it spent close to half, and somebody had to pay for the difference."
-key_points:
-  - "Public spending in the United Kingdom rose from 12.5% of GDP in 1913 to 46.9% in 1917, and taxes covered 27% of the extra spending of 1914 to 1918."
-  - "The public debt grew 11 times between 1913 and 1919, from £707 million to £7,777 million, or from 28% to 140% of GDP, while consumer prices more than doubled."
-  - "The debt did not come down in peacetime. Falling prices lifted it to 186% of GDP in 1923, and in 1938 it was 153%."
+standfirst: "In August 1914 Britain went to war expecting a short one. It lasted more than four years, and how the country paid for it shaped its budget for the twenty years that followed."
 cover:
   image: /assets/images/articles/how-britain-paid-for-first-world-war/cover.jpg
   alt: "A black and white photograph of a warehouse floor covered with long rows of upright 12-inch artillery shells, with a soldier writing in a notebook and a woman worker tightening the top of a shell."
@@ -28,13 +24,13 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-At the end of 1913 the public debt of the United Kingdom was £707 million, or 28% of GDP. Six years later, at the end of 1919, it was £7,777 million and 140% of GDP.
+In the summer of 1914 the British state was a small one. It paid for the navy, the army, the courts and the first old-age pensions, and it spent about an eighth of what the country produced. London was the financial centre of the world, the pound was as good as gold, and the government could borrow for the long term at little more than 3%. When war with Germany came in August, many people expected it to be over by Christmas.
 
-How did Britain pay for the First World War? Mostly with borrowed money. Taxes covered 27% of the extra spending of the war years, the other 73% was borrowed, and a part of that borrowing was new money, so that prices doubled along the way. How a war is divided between taxes, loans and inflation decides who carries it afterwards. In this case the debt of four years of war was 153% of GDP in 1938, 20 years after it ended. I follow spending, taxes, the debt and prices from 1900 to 1938 in the Bank of England's "[A millennium of macroeconomic data](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}", and set them next to the war that began in 1939.
+It lasted more than four years, and it cost far more than anyone had planned for. A government with a bill that large has three ways to pay it: it can tax, it can borrow, or it can create money and let rising prices do part of the work. Each of those puts the cost on different people, and at a different moment. This is the story of how Britain divided it, and of why the part that was borrowed weighed most heavily after the fighting had stopped.
 
-## Taxes Covered 27% of the Extra Spending
+## A Short War That Kept Getting More Expensive
 
-The size of the war shows best in what the state spent against what the country produced. Public spending was 12.5% of GDP in 1913 and receipts, which are mostly taxes, were 12.9%. Spending against receipts, and on the second tab the gap between them:
+The army that went to France in 1914 was small, and by 1916 Britain had millions of men in uniform, conscription and factories that worked day and night on shells. All of it was paid for by the state. Public spending against receipts, which are mostly taxes, and on the second tab the gap between them:
 
 {% capture code_budget %}
 ```python
@@ -68,19 +64,15 @@ data = data.loc["1900":"1930"]
 {% endcapture %}
 {% include ft-chart.html id="ww1-budget" src="/assets/data/article-charts.json" label="Public spending, receipts and the budget balance of the United Kingdom as a share of GDP, 1900 to 1930" code=code_budget mcp="Using the Bank of England's millennium of macroeconomic data, what were the total managed expenditure, the total receipts and the net lending or borrowing of the public sector of the United Kingdom in each year from 1900 to 1930, in millions of pounds and as a share of nominal GDP?" %}
 
-Spending reached 40.2% of GDP in 1915, the first full year of the war, and 46.9% in 1917. Receipts moved far more slowly and were 20.1% of GDP in 1918.
+**Within two years the state was spending close to half of everything the country produced.**
 
-In each of the four years from 1915 to 1918 the state therefore borrowed about a quarter of everything the country produced, 25.8% of GDP on average.
+The government did raise taxes, and by a lot. By 1918 the standard rate of income tax was five times its level before the war. Next to that, from 1915 companies paid an excess profits duty on what they earned above their profits from before the war, and most of that extra profit went to the state by the end. Firms that made shells, ships and uniforms did very well out of the war, and this was meant to make sure the state got a large part of it.
 
-**Over the five years from 1914 to 1918 the state spent £5,871 million more than it would have at the level of 1913, and collected £1,569 million more, which is 27%.** The other 73% was borrowed.
+Still, taxes could not be raised as fast as the army spent. New taxes take time to set up and collect, and a government that taxes too hard in wartime risks the support it needs. Over the five years of war the extra taxes paid for a little more than a quarter of the extra spending, and the rest had to come from somewhere else.
 
-That 27% took a large change in taxation. The standard rate of income tax went from 1 shilling and 2 pence in the pound before the war, which is about 6%, to 6 shillings, or 30%, in 1918.
+## The Bank of England Secretly Filled the Gap
 
-From 1915 companies paid an excess profits duty on what they earned above their profits from before the war, at 50% at first and at 80% from 1917. Taxes could not be raised as fast as the army spent. Receipts doubled as a share of GDP after 1913, but only by 1921, three years after the fighting stopped.
-
-## The Debt Grew 11 Times in Six Years
-
-What taxes did not cover was borrowed, at home and in the United States. The debt as a share of GDP, with the debt in pounds on the second tab, the yield on government bonds on the third and the debt ratio up to 2025 on the fourth:
+What taxes did not cover was borrowed, mostly from the British public and later also in the United States. The debt as a share of GDP, with the debt in pounds on the second tab, the yield on government bonds on the third and the debt ratio up to 2025 on the fourth:
 
 {% capture code_debt %}
 ```python
@@ -112,19 +104,17 @@ data = data.loc["1900":"1938"]
 {% endcapture %}
 {% include ft-chart.html id="ww1-debt" src="/assets/data/article-charts.json" label="Public sector debt of the United Kingdom as a share of GDP and in millions of pounds, and the yield on consols, 1900 to 1938, and the debt as a share of GDP, 1900 to 2025" code=code_debt mcp="How did the public sector debt of the United Kingdom change from 1900 to 1938 in the Bank of England's millennium of macroeconomic data, as a share of nominal GDP (measure 1) and in millions of pounds, and what was the yield on consols in those years? How did that share of GDP change from 1938 to 2016? And what was the government debt to GDP ratio of the United Kingdom in each year from 2016 to 2025 in the Global Macro Database?" %}
 
-**Between the end of 1913 and the end of 1919 the debt grew 11 times, from £707 million to £7,777 million.**
+**By the end of 1919 the state owed about eleven times what it had owed before the war.**
 
-Against GDP it went from 28% to 140%, a smaller step, because nominal GDP itself more than doubled with the rise in prices.
+The first big War Loan, in November 1914, went badly. The public bought less than a third of what the Treasury had hoped to raise. The Financial Times reported that the loan was oversubscribed, while the Bank of England plugged the gap itself and hid the bonds in its books under the names of its chief cashier and his deputy.[^warloan] A failure in public would have been bad news for a country that had to borrow so much more.
 
-Most of it was raised from the British public in three large War Loans. The first, in November 1914, paid 3.5%. The second, in June 1915, paid 4.5%, and the third, in January 1917, paid 5%. Holders of the earlier loans could convert into the new one each time, so that the higher coupon came to apply to most of what had been lent before.
+The later loans were made more attractive instead, with a higher interest rate each time, up to 5% for the War Loan of January 1917. Holders of the earlier loans could switch into the new one, so the higher rate spread to most of what had been lent before. The state borrowed more and more, and on dearer terms each time. While the war lasted that mattered little next to winning it. After the war it mattered a great deal.
 
-The yield on consols, the perpetual bonds that stood for the state's long-term borrowing cost, rose from 3.4% in 1913 to 4.6% in 1917. So the debt became more expensive while it grew. That mattered little while the war lasted and a great deal after it, because the 5% War Loan of 1917 stayed on the books at that coupon until 1932.
+Britain would carry an even larger debt after the Second World War, but it came down over the decades that followed. In 2025 the debt was about as large as the economy, at 102% of GDP.
 
-After the Second World War the ratio went far higher than the 140% of 1919, to 259% of GDP in 1946. It then fell to 23% in 1990, and in 2025 the debt was 102% of GDP.
+## Paper Money Paid Part of the Bill
 
-## Prices Doubled Before the War Ended
-
-The third source was new money. The government also borrowed from the banks and from the Bank of England, which creates money, and from August 1914 the Treasury printed its own notes of £1 and 10 shillings. Prices and money with 1913 at 100, and on the second tab the yearly inflation:
+The third way to pay was new money. From August 1914 the Treasury printed its own notes of £1 and 10 shillings. The government also borrowed from the banks and from the Bank of England, and that lending created new deposits. Prices and money with 1913 at 100, and on the second tab the yearly inflation:
 
 {% capture code_prices %}
 ```python
@@ -154,13 +144,15 @@ inflation = data["Inflation"].loc["1900":"1930"]
 {% endcapture %}
 {% include ft-chart.html id="ww1-prices" src="/assets/data/article-charts.json" label="Consumer prices, broad money and notes and coin in the United Kingdom as an index, and consumer price inflation, 1900 to 1930" code=code_prices mcp="Using the Bank of England's millennium of macroeconomic data, how did the consumer price index, broad money and notes and coin in circulation of the United Kingdom change from 1900 to 1930, each as an index with 1913 at 100, and what was consumer price inflation in each year?" %}
 
-**Consumer prices in 1918 were 2.1 times their level of 1913, and broad money, which is notes and coin plus bank deposits, had grown just as much.** Notes and coin alone were 2.9 times their level of 1913. Prices kept rising after the armistice and peaked in 1920 at 2.6 times the level of 1913, after six years in which inflation averaged 17.2%.
+**By the last year of the war prices had doubled, and the amount of money in the country had grown just as fast.**
 
-Inflation works as a tax on everyone who holds money or is owed a fixed amount. A consol bought in 1913 paid the same coupon in 1920 in pounds that bought less than half as much, and no yield on offer during the war came near an inflation rate of 17%. Workers did better than lenders. Unemployment was below 1% from 1915 to 1918, a labour shortage of the kind that [doubled English real wages after the Black Death](/articles/black-death-economic-effects), and earnings rose with prices. The data shows how far money and prices rose together, but it cannot say how much of the inflation came from the borrowing. Shipping losses and scarce imports pushed prices up as well.
+Rising prices work like a tax on everyone who holds money or is owed a fixed sum, such as savers and the holders of government bonds, whose interest bought less and less in the shops, and Parliament never had to vote on it. Workers did better. With so many men in the army there was hardly anyone out of work, a shortage of labour of the kind that [doubled English real wages after the Black Death](/articles/black-death-economic-effects), and earnings rose with prices.
 
-## Falling Prices Lifted the Debt to 186% of GDP
+The data shows money and prices rising together, but it cannot say how much of the inflation came from the borrowing. Shipping losses and scarce imports pushed prices up as well.
 
-The budget was back in surplus in 1920, and the debt in pounds hardly moved after that. The debt ratio rose anyway. Debt and nominal GDP with 1920 at 100, with GDP split into output and prices on the second tab and my estimate of the interest on the third:
+## Peace Made the Debt Heavier
+
+The fighting stopped in November 1918, and by 1920 the budget was back in surplus. The debt in pounds hardly moved after that, and the debt ratio rose anyway. Debt and nominal GDP with 1920 at 100, with GDP split into output and prices on the second tab and my estimate of the interest on the third:
 
 {% capture code_after %}
 ```python
@@ -199,19 +191,17 @@ interest = data["Interest"].loc["1913":"1938"]
 {% endcapture %}
 {% include ft-chart.html id="ww1-after" src="/assets/data/article-charts.json" label="Public sector debt, nominal GDP, real GDP and the GDP deflator of the United Kingdom, 1920 to 1938, and the estimated interest on the debt as a share of GDP, 1913 to 1938" code=code_after mcp="Using the Bank of England's millennium of macroeconomic data, how did the public sector debt, nominal GDP and the GDP deflator of the United Kingdom change from 1920 to 1938, each as an index with 1920 at 100, and what were the consol yield and the market value of central government gross debt from 1913 to 1938?" %}
 
-**Between 1920 and 1923 the debt rose 0.6% and nominal GDP fell 32%, which took the debt from 126% to 186% of GDP.**
+**In the slump after the war the debt stayed the same in pounds and still grew heavier.**
 
-Most of that fall was prices. The GDP deflator, the price of everything produced, fell 27.2% and output fell 6.5%. The Bank of England had raised its rate to 7% in April 1920 to stop the inflation, and the government wanted the pound back on gold at its rate from before the war, which it reached in 1925. Both needed lower prices.
+Prices kept climbing for more than a year after the armistice. In the spring of 1920 the Bank of England raised its rate sharply to stop them, and the government wanted the pound back on gold at its value from before the war, which it reached in 1925. Both needed prices to fall, and they did. Prices fell, unemployment rose sharply in the slump of 1921, and the economy measured in pounds shrank while the debt did not. By 1923 the debt was close to twice the size of the economy.
 
-For the taxpayer this was the most expensive combination there is. The debt had been borrowed in the cheap pounds of 1917 and 1918, at 5%, and it was serviced in pounds that bought more each year. I estimate the interest at 7.7% of GDP in 1923, against 0.7% in 1913, which is about 30% of everything the state collected. After the war, taxpayers paid back part of what the lenders had lost during it.
+For the taxpayer this was the most expensive combination there is. The debt had been borrowed in the cheap pounds of the war years, at high rates, and it was serviced in pounds that bought more each year. By my estimate the interest took about 30% of everything the state collected. After the war, taxpayers paid back to the bondholders part of what inflation had taken from them during it.
 
-The ratio did not come down in the years that followed. It was 190% of GDP in 1933, its highest value between the wars, and 153% in 1938, when the debt in pounds was 7.5% higher than in 1920 and prices were 31.6% lower.
+The relief came only in 1932. Neville Chamberlain, then Chancellor of the Exchequer, asked the holders of the War Loan of 1917 to accept a lower rate or be repaid in cash, and appealed to their "good sense and patriotism".[^conversion] The conversion went ahead, and the interest bill came down.
 
-The interest bill came down when the government converted the 5% War Loan into a 3.5% stock in 1932.
+## Then and Now: The Second War Was Paid for Differently
 
-## Then and Now: the Second War Was Taxed Twice as Hard
-
-Britain entered the Second World War with the debt of the first one, and paid for it differently. The two wars by years since the last year of peace, with receipts on the first tab, consumer prices on the second and the consol yield on the third:
+Britain entered the Second World War with the debt of the first one still on its books, and it went about the bill in another way. The two wars by years since the last year of peace, with receipts on the first tab, consumer prices on the second and the consol yield on the third:
 
 {% capture code_then_now %}
 ```python
@@ -254,18 +244,15 @@ yields = pd.DataFrame({"First World War": list(first["Consol yield"]), "Second W
 {% endcapture %}
 {% include ft-chart.html id="ww1-then-now" src="/assets/data/article-charts.json" label="Public sector receipts as a share of GDP, consumer prices and the consol yield of the United Kingdom in the eight years from 1913 and from 1938" code=code_then_now mcp="Using the Bank of England's millennium of macroeconomic data, how did the total receipts of the public sector of the United Kingdom as a share of nominal GDP, the consumer price index and the yield on consols change from 1938 to 1945, compared with 1913 to 1920?" %}
 
-**From 1939 to 1945 extra receipts covered 48% of the extra spending, against 27% from 1914 to 1918.**
+**In the second war extra taxes covered close to half of the extra spending, nearly twice the share of the first.**
 
-Receipts rose from 25.3% of GDP in 1938 to 39.5% in 1945, with a standard rate of income tax of 50% from 1941.
+Income tax went far higher than in the first war, and the deficits were still as large, because spending went even higher. The difference was in the other two lines. Food and clothing were rationed and prices and the movement of capital were controlled, so prices rose by about half over the war years, where they had more than doubled the first time. The government also borrowed far more cheaply than in the first war, from beginning to end. John Maynard Keynes had argued for much of this in 1940, in his pamphlet "How to Pay for the War".
 
-The deficits were as large as in the first war, about a quarter of GDP in each year from 1940 to 1944, because spending went higher too, to 62.3% of GDP in 1944.
+If you look at a government with a sudden, very large bill, this comparison points to three things to follow: the share of the extra spending that taxes cover, the rate at which the rest is borrowed, and how fast money grows next to prices. In the first war all three went the wrong way, and most of the cost came afterwards. The second war left an even larger debt, but at a rate the budget could carry. I would add that a low rate only helps the taxpayer when prices don't fall afterwards, and letting them fall was a choice the governments of the 1920s made themselves.
 
-The other two lines changed more. Consumer prices rose 55.5% between 1938 and 1945, where they had risen 164% between 1913 and 1920.
 
-The consol yield fell from 3.4% to 2.9%, where it had risen to 5.4%. The government rationed goods, controlled prices and capital, and borrowed at 3% or less for the whole war. John Maynard Keynes had argued for much of this in 1940 in "How to Pay for the War".
-
-If you look at a government with a sudden, very large bill, this comparison points to three series to follow: the share of the extra spending that taxes cover, the yield at which the rest is borrowed, and the growth of money next to prices. In the first war all three went the wrong way, and the cost came afterwards, as an interest bill of 30% of receipts while prices fell. The second war left an even larger debt, 242% of GDP in 1945, but at a coupon that the budget could carry. I would add that a low coupon only helps the taxpayer when prices do not fall afterwards, and letting them fall was a choice the governments of the 1920s made themselves.
-
+[^warloan]: [Anson, Cohen, Owens and Todman, "Your country needs funds" (Bank Underground, 2017)](https://bankunderground.co.uk/2017/08/08/your-country-needs-funds-the-extraordinary-story-of-britains-early-efforts-to-finance-the-first-world-war/){:target="_blank"}
+[^conversion]: [Hansard, House of Commons, "Five Per Cent. War Loan (Conversion)", 30 June 1932](https://api.parliament.uk/historic-hansard/commons/1932/jun/30/me-chamberlains-statement){:target="_blank"}
 
 ### Data and method
 
