@@ -26,7 +26,7 @@ TARGET, CAP, COST, SPREAD = 0.15, 1.5, 0.001, 0.005
 SOURCE = "Kenneth French Data Library, US stock market and Treasury bill returns, data to 31 December 2025"
 PERIOD = "August 1926 to December 2025"
 REGIONS = {"Europe": "Europe", "Japan": "Japan", "Asia Pacific ex Japan": "Asia_Pacific_ex_Japan"}
-HOLD, RULE, MIX = "Held all the time", "Volatility target", "Fixed mix, same risk"
+HOLD, RULE, MIX = "Market", "Volatility target", "Fixed mix"
 
 
 def french(name: str) -> pd.DataFrame:
@@ -118,7 +118,7 @@ def charts():
     volatility = all_excess.groupby(all_excess.index.asfreq("M")).std() * 252**0.5
     before = volatility.shift(1).reindex(above.index)
     after = volatility.reindex(above.index)
-    fifth = pd.qcut(before, 5, labels=["Calmest fifth", "Second", "Third", "Fourth", "Most volatile fifth"])
+    fifth = pd.qcut(before, 5, labels=["Calmest", "Second", "Third", "Fourth", "Most volatile"])
     groups = pd.DataFrame({"Return above bills": above, "Volatility": after, "before": before}).groupby(fifth, observed=True).mean()
     groups["Return per unit of risk"] = groups["Return above bills"] / groups["Volatility"]
     facts["calm"] = {"groups": groups.T.to_dict(), "persistence": float(np.corrcoef(np.log(after), np.log(before))[0, 1]),
@@ -126,7 +126,7 @@ def charts():
     out["vtg-calm"] = {
         "type": "tabs", "title": "US shares after calm and after restless months", "source": SOURCE,
         "note": ["Every month from August 1926 is put in one of five equal groups by the volatility of the market's daily returns in the month before. The bars show the average of the month that followed.",
-                 f"The calmest fifth had a volatility of {groups['before'].iloc[0]:.0%} a year in the month before and the most volatile fifth {groups['before'].iloc[-1]:.0%}. The correlation between the volatility of one month and the next, in logarithms, is {facts['calm']['persistence']:.2f}.",
+                 f"The calmest group had a volatility of {groups['before'].iloc[0]:.0%} a year in the month before and the most volatile group {groups['before'].iloc[-1]:.0%}. The correlation between the volatility of one month and the next, in logarithms, is {facts['calm']['persistence']:.2f}.",
                  "Return above bills is the average monthly return above Treasury bills times twelve."],
         "tabs": [chart("bar", "Return and risk", "Return and volatility in the month after", groups[["Return above bills", "Volatility"]], subtitle=f"Per year, by the volatility of the month before, {PERIOD}"),
                  chart("bar", "Return per unit of risk", "Return per unit of risk in the month after", groups[["Return per unit of risk"]], "ratio", subtitle=f"Return above bills divided by volatility, by the volatility of the month before, {PERIOD}")],
@@ -149,7 +149,7 @@ def charts():
     }
 
     # 4. by period, after the paper, and in other markets
-    periods = {"1926 to 1949": ("1926-08", "1949"), "1950 to 1999": ("1950", "1999"), "2000 to 2015": ("2000", "2015"), "2016 to 2025": ("2016", "2025")}
+    periods = {"1926-1949": ("1926-08", "1949"), "1950-1999": ("1950", "1999"), "2000-2015": ("2000", "2015"), "2016-2025": ("2016", "2025")}
     by_period, period_facts = {}, {}
     for name, (a, z) in periods.items():
         r, m, b = rule[a:z], market[a:z], bills[a:z]
@@ -173,7 +173,7 @@ def charts():
     out["vtg-periods"] = {
         "type": "tabs", "title": "Return per unit of risk with and without a volatility target", "source": SOURCE.replace("US stock market", "stock market"),
         "note": ["Return per unit of risk is the average return above Treasury bills divided by the volatility, both per year (the Sharpe ratio).",
-                 f"Alan Moreira and Tyler Muir's paper came out in 2016 as a working paper, so 2016 to 2025 is data their test could not use. Measured against the market, the volatility target earned {period_facts['2016 to 2025']['alpha'][1]:.1%} a year more than its market exposure explains in those years, with a t-value of {period_facts['2016 to 2025']['alpha'][2]:.1f}, against {period_facts['to 2015']['alpha'][1]:.1%} and {period_facts['to 2015']['alpha'][2]:.1f} up to 2015.",
+                 f"Alan Moreira and Tyler Muir's paper came out in 2016 as a working paper, so 2016 to 2025 is data their test could not use. Measured against the market, the volatility target earned {period_facts['2016-2025']['alpha'][1]:.1%} a year more than its market exposure explains in those years, with a t-value of {period_facts['2016-2025']['alpha'][2]:.1f}, against {period_facts['to 2015']['alpha'][1]:.1%} and {period_facts['to 2015']['alpha'][2]:.1f} up to 2015.",
                  "The other markets are Kenneth French's market returns in US dollars, with US Treasury bills as cash, and each target uses the volatility of its own market. The largest falls are between daily values."],
         "tabs": [chart("bar", "By period", "Return per unit of risk in the United States by period", by_period, "ratio", subtitle="Sharpe ratio per year, August 1926 to December 2025"),
                  chart("bar", "Other markets", "Return per unit of risk in four markets", pd.DataFrame(regions).T, "ratio", subtitle="Sharpe ratio per year in US dollars, August 1990 to December 2025"),
@@ -181,8 +181,8 @@ def charts():
     }
 
     # 5. the shocks that came too fast, and the rebounds that followed
-    episodes = {"1929 to 1932": ("1929-09-04", "1932-06-01"), "May 1940": ("1940-05-01", "1940-05-31"), "October 1987": ("1987-10-01", "1987-10-31"),
-                "2007 to 2009": ("2007-10-10", "2009-03-09"), "Early 2020": ("2020-02-20", "2020-03-23"), "Rebound 2020": ("2020-03-24", "2020-08-31")}
+    episodes = {"1929": ("1929-09-04", "1932-06-01"), "1940": ("1940-05-01", "1940-05-31"), "1987": ("1987-10-01", "1987-10-31"),
+                "2008": ("2007-10-10", "2009-03-09"), "2020": ("2020-02-20", "2020-03-23"), "Rebound": ("2020-03-24", "2020-08-31")}
     shocks = pd.DataFrame({name: {HOLD: (1 + market[a:z]).prod() - 1, RULE: (1 + rule[a:z]).prod() - 1} for name, (a, z) in episodes.items()}).T
     without = {}
     for cap in (1.0, 2.0):
@@ -197,8 +197,8 @@ def charts():
     out["vtg-shocks"] = {
         **chart("bar", "", "The US stock market and the volatility target in six episodes", shocks), "source": SOURCE,
         "subtitle": "Return with dividends over each period, September 1929 to August 2020",
-        "note": ["The falls run from the market's peak to its low: 4 September 1929 to 1 June 1932, 10 October 2007 to 9 March 2009 and 20 February to 23 March 2020. The rebound runs from 24 March to 31 August 2020. May 1940 and October 1987 are calendar months.",
-                 f"The volatility target held {facts['shocks']['weights']['May 1940'][0]:.1f} times its money in shares in May 1940 and {facts['shocks']['weights']['October 1987'][0]:.1f} times in October 1987, set by the calm month before."],
+        "note": ["The bars for 1929, 2008 and 2020 run from the market's peak to its low: 4 September 1929 to 1 June 1932, 10 October 2007 to 9 March 2009 and 20 February to 23 March 2020. The rebound runs from 24 March to 31 August 2020. The bars for 1940 and 1987 are the months of May 1940 and October 1987.",
+                 f"The volatility target held {facts['shocks']['weights']['1940'][0]:.1f} times its money in shares in May 1940 and {facts['shocks']['weights']['1987'][0]:.1f} times in October 1987, set by the calm month before."],
     }
     del out["vtg-shocks"]["label"]
     return out, facts

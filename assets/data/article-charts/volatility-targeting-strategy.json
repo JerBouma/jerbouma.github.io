@@ -1213,7 +1213,7 @@
      "format": "price",
      "series": [
       {
-       "name": "Held all the time",
+       "name": "Market",
        "data": [
         102.89,
         103.5,
@@ -3609,7 +3609,7 @@
        ]
       },
       {
-       "name": "Fixed mix, same risk",
+       "name": "Fixed mix",
        "data": [
         102.71,
         103.29,
@@ -6012,7 +6012,7 @@
      "format": "percent",
      "series": [
       {
-       "name": "Held all the time",
+       "name": "Market",
        "data": [
         0.0,
         -0.01018,
@@ -8408,7 +8408,7 @@
        ]
       },
       {
-       "name": "Fixed mix, same risk",
+       "name": "Fixed mix",
        "data": [
         0.0,
         -0.00934,
@@ -9616,7 +9616,7 @@
    "source": "Kenneth French Data Library, US stock market and Treasury bill returns, data to 31 December 2025",
    "note": [
     "Every month from August 1926 is put in one of five equal groups by the volatility of the market's daily returns in the month before. The bars show the average of the month that followed.",
-    "The calmest fifth had a volatility of 6% a year in the month before and the most volatile fifth 28%. The correlation between the volatility of one month and the next, in logarithms, is 0.71.",
+    "The calmest group had a volatility of 6% a year in the month before and the most volatile group 28%. The correlation between the volatility of one month and the next, in logarithms, is 0.71.",
     "Return above bills is the average monthly return above Treasury bills times twelve."
    ],
    "tabs": [
@@ -9625,11 +9625,11 @@
      "label": "Return and risk",
      "title": "Return and volatility in the month after",
      "x": [
-      "Calmest fifth",
+      "Calmest",
       "Second",
       "Third",
       "Fourth",
-      "Most volatile fifth"
+      "Most volatile"
      ],
      "format": "percent",
      "series": [
@@ -9661,11 +9661,11 @@
      "label": "Return per unit of risk",
      "title": "Return per unit of risk in the month after",
      "x": [
-      "Calmest fifth",
+      "Calmest",
       "Second",
       "Third",
       "Fourth",
-      "Most volatile fifth"
+      "Most volatile"
      ],
      "format": "ratio",
      "series": [
@@ -10883,7 +10883,7 @@
      "format": "percent",
      "series": [
       {
-       "name": "Held all the time",
+       "name": "Market",
        "data": [
         0.07283,
         0.07666,
@@ -15712,15 +15712,15 @@
      "label": "By period",
      "title": "Return per unit of risk in the United States by period",
      "x": [
-      "1926 to 1949",
-      "1950 to 1999",
-      "2000 to 2015",
-      "2016 to 2025"
+      "1926-1949",
+      "1950-1999",
+      "2000-2015",
+      "2016-2025"
      ],
      "format": "ratio",
      "series": [
       {
-       "name": "Held all the time",
+       "name": "Market",
        "data": [
         0.33248,
         0.66378,
@@ -15753,7 +15753,7 @@
      "format": "ratio",
      "series": [
       {
-       "name": "Held all the time",
+       "name": "Market",
        "data": [
         0.52483,
         0.34749,
@@ -15786,7 +15786,7 @@
      "format": "percent",
      "series": [
       {
-       "name": "Held all the time",
+       "name": "Market",
        "data": [
         -0.54566,
         -0.62107,
@@ -15812,17 +15812,17 @@
    "type": "bar",
    "title": "The US stock market and the volatility target in six episodes",
    "x": [
-    "1929 to 1932",
-    "May 1940",
-    "October 1987",
-    "2007 to 2009",
-    "Early 2020",
-    "Rebound 2020"
+    "1929",
+    "1940",
+    "1987",
+    "2008",
+    "2020",
+    "Rebound"
    ],
    "format": "percent",
    "series": [
     {
-     "name": "Held all the time",
+     "name": "Market",
      "data": [
       -0.84016,
       -0.21991,
@@ -15847,7 +15847,7 @@
    "source": "Kenneth French Data Library, US stock market and Treasury bill returns, data to 31 December 2025",
    "subtitle": "Return with dividends over each period, September 1929 to August 2020",
    "note": [
-    "The falls run from the market's peak to its low: 4 September 1929 to 1 June 1932, 10 October 2007 to 9 March 2009 and 20 February to 23 March 2020. The rebound runs from 24 March to 31 August 2020. May 1940 and October 1987 are calendar months.",
+    "The bars for 1929, 2008 and 2020 run from the market's peak to its low: 4 September 1929 to 1 June 1932, 10 October 2007 to 9 March 2009 and 20 February to 23 March 2020. The rebound runs from 24 March to 31 August 2020. The bars for 1940 and 1987 are the months of May 1940 and October 1987.",
     "The volatility target held 1.5 times its money in shares in May 1940 and 1.0 times in October 1987, set by the calm month before."
    ]
   }

@@ -82,7 +82,7 @@ target = follow(weight, excess, bills)
 share = target.std() / market.std()
 mix = bills + share * (market - bills)
 
-returns = pd.DataFrame({"Held all the time": market, "Volatility target": target, "Fixed mix, same risk": mix})
+returns = pd.DataFrame({"Market": market, "Volatility target": target, "Fixed mix": mix})
 value = 100 * (1 + returns).cumprod()
 fall_from_peak = value / value.cummax().clip(lower=100) - 1
 
@@ -96,7 +96,7 @@ summary = pd.DataFrame({
 })
 ```
 {% endcapture %}
-{% include ft-chart.html id="vtg-value" src="/assets/data/article-charts.json" label="Value of 100 dollars in the US stock market held all the time, with a volatility target of 15% and in a fixed mix of shares and Treasury bills with the same volatility, and the fall of each from its previous peak, August 1926 to December 2025" code=code_value mcp="Using Kenneth French's daily US market return and Treasury bill rate from August 1926 to December 2025, what were the compound return per year, the volatility and the largest fall of the market, and of a portfolio that holds 0.15 divided by last month's annualised volatility in shares, at most 1.5 times its money, with the rest in Treasury bills?" %}
+{% include ft-chart.html id="vtg-value" src="/assets/data/article-charts.json" label="Value of 100 dollars in the US stock market held all the time, with a volatility target of 15 percent and in a fixed mix of shares and Treasury bills with the same volatility, and the fall of each from its previous peak, August 1926 to December 2025" code=code_value mcp="Using Kenneth French's daily US market return and Treasury bill rate from August 1926 to December 2025, what were the compound return per year, the volatility and the largest fall of the market, and of a portfolio that holds 0.15 divided by last month's annualised volatility in shares, at most 1.5 times its money, with the rest in Treasury bills?" %}
 
 **With the same volatility of 16.3%, the target returned 11.3% a year and the fixed mix 9.8%.** Over a century the gap grows large. A hundred dollars grew to about $4.2 million with the target, $1.6 million by holding shares and $1.1 million in the mix. The worst fall was smaller too, at 67% against 84% for holding and 82% for the mix.
 
@@ -128,7 +128,7 @@ volatility = excess.groupby(month).std() * 252**0.5
 
 before = volatility.shift(1).reindex(above.index)
 after = volatility.reindex(above.index)
-fifth = pd.qcut(before, 5, labels=["Calmest fifth", "Second", "Third", "Fourth", "Most volatile fifth"])
+fifth = pd.qcut(before, 5, labels=["Calmest", "Second", "Third", "Fourth", "Most volatile"])
 
 groups = pd.DataFrame({"Return above bills": above, "Volatility": after}).groupby(fifth, observed=True).mean()
 groups["Return per unit of risk"] = groups["Return above bills"] / groups["Volatility"]
@@ -183,7 +183,7 @@ market = excess + bills
 target = follow(weight, excess, bills)
 
 # volatility over the past 252 trading days, at the end of each month
-returns = pd.DataFrame({"Held all the time": market, "Volatility target": target})
+returns = pd.DataFrame({"Market": market, "Volatility target": target})
 rolling = returns.rolling(252).std() * 252**0.5
 rolling = rolling.groupby(rolling.index.asfreq("M")).last().loc["1927-08":]
 
@@ -195,7 +195,7 @@ per_calendar_year = returns.groupby(returns.index.year).std() * 252**0.5
 share_between_10_and_20 = ((per_calendar_year > 0.10) & (per_calendar_year < 0.20)).mean()
 ```
 {% endcapture %}
-{% include ft-chart.html id="vtg-risk" src="/assets/data/article-charts.json" label="Volatility over the past year of the US stock market held all the time and with a volatility target of 15%, and the money in shares per dollar with the target, 1926 to 2025" code=code_risk mcp="What was the variance of the daily returns of the S&P 500 ^GSPC in each month of 2020?" %}
+{% include ft-chart.html id="vtg-risk" src="/assets/data/article-charts.json" label="Volatility over the past year of the US stock market held all the time and with a volatility target of 15 percent, and the money in shares per dollar with the target, 1926 to 2025" code=code_risk mcp="What was the variance of the daily returns of the S&P 500 ^GSPC in each month of 2020?" %}
 
 **In 93% of the years the volatility of the target was between 10% and 20%, against 56% for holding.** In the worst years the difference is large. In 1932, the third year of the Depression, the market's volatility was 44% and the target's 16%. In 2008, the year Lehman Brothers failed, it was 40% against 19%.
 
@@ -241,10 +241,10 @@ factors = toolkit.performance.get_factor_returns(["Mkt-RF", "RF"]).loc[:"2025-12
 weight = weights(factors["Mkt-RF"])
 target = follow(weight, factors["Mkt-RF"], factors["RF"])
 market = factors["Mkt-RF"] + factors["RF"]
-periods = {"1926 to 1949": ("1926-08", "1949"), "1950 to 1999": ("1950", "1999"), "2000 to 2015": ("2000", "2015"), "2016 to 2025": ("2016", "2025")}
+periods = {"1926-1949": ("1926-08", "1949"), "1950-1999": ("1950", "1999"), "2000-2015": ("2000", "2015"), "2016-2025": ("2016", "2025")}
 by_period = pd.DataFrame({
     name: {
-        "Held all the time": measures(market[a:z], factors["RF"][a:z])["Sharpe ratio"],
+        "Market": measures(market[a:z], factors["RF"][a:z])["Sharpe ratio"],
         "Volatility target": measures(target[a:z], factors["RF"][a:z])["Sharpe ratio"],
     }
     for name, (a, z) in periods.items()
@@ -256,7 +256,7 @@ for region in ("United States", "Europe", "Japan", "Asia Pacific ex Japan"):
     data = toolkit.performance.get_factor_returns(["Mkt-RF", "RF"], region=region).loc[:"2025-12-31"]
     here = weights(data["Mkt-RF"]).loc["1990-08-01":]
     excess, bills = data["Mkt-RF"].loc["1990-08-01":], data["RF"].loc["1990-08-01":]
-    markets[region] = pd.concat({"Held all the time": measures(excess + bills, bills), "Volatility target": measures(follow(here, excess, bills), bills)})
+    markets[region] = pd.concat({"Market": measures(excess + bills, bills), "Volatility target": measures(follow(here, excess, bills), bills)})
 markets = pd.DataFrame(markets).T
 ```
 {% endcapture %}
@@ -313,15 +313,15 @@ market = excess + bills
 target = follow(weight, excess, bills)
 
 episodes = {
-    "1929 to 1932": ("1929-09-04", "1932-06-01"),
-    "May 1940": ("1940-05-01", "1940-05-31"),
-    "October 1987": ("1987-10-01", "1987-10-31"),
-    "2007 to 2009": ("2007-10-10", "2009-03-09"),
-    "Early 2020": ("2020-02-20", "2020-03-23"),
-    "Rebound 2020": ("2020-03-24", "2020-08-31"),
+    "1929": ("1929-09-04", "1932-06-01"),
+    "1940": ("1940-05-01", "1940-05-31"),
+    "1987": ("1987-10-01", "1987-10-31"),
+    "2008": ("2007-10-10", "2009-03-09"),
+    "2020": ("2020-02-20", "2020-03-23"),
+    "Rebound": ("2020-03-24", "2020-08-31"),
 }
 shocks = pd.DataFrame({
-    name: {"Held all the time": (1 + market[a:z]).prod() - 1, "Volatility target": (1 + target[a:z]).prod() - 1}
+    name: {"Market": (1 + market[a:z]).prod() - 1, "Volatility target": (1 + target[a:z]).prod() - 1}
     for name, (a, z) in episodes.items()
 }).T
 
@@ -329,14 +329,14 @@ shocks = pd.DataFrame({
 no_borrowing = follow(weights(all_excess, cap=1.0).loc[start:], excess, bills)
 daily_weight = (0.15 / (all_excess.rolling(21).std() * 252**0.5)).clip(upper=1.5).shift(1).loc[start:]
 variants = {
-    "Held all the time": per_year(market),
+    "Market": per_year(market),
     "Volatility target": per_year(target),
     "Without borrowing": per_year(no_borrowing),
     "Set every day": per_year(follow(daily_weight, excess, bills)),
 }
 ```
 {% endcapture %}
-{% include ft-chart.html id="vtg-shocks" src="/assets/data/article-charts.json" label="Return of the US stock market held all the time and with a volatility target of 15% in six episodes, from the fall of 1929 to 1932 to the rebound of 2020" code=code_shocks mcp="Using Kenneth French's daily US market return, what was the return of the US stock market in May 1940, in October 1987 and from 24 March to 31 August 2020?" %}
+{% include ft-chart.html id="vtg-shocks" src="/assets/data/article-charts.json" label="Return of the US stock market held all the time and with a volatility target of 15 percent in six episodes, from the fall of 1929 to 1932 to the rebound of 2020" code=code_shocks mcp="Using Kenneth French's daily US market return, what was the return of the US stock market in May 1940, in October 1987 and from 24 March to 31 August 2020?" %}
 
 **The target's worst month, May 1940, was worse than the market's worst month.** Germany invaded France and the Low Countries that month. April had been calm, so the rule held one and a half times its money in shares and lost 32%, against 22% for the market. In October 1987 it held exactly its money in shares and took the full loss of Black Monday, 19 October, when [the market fell by a fifth in a day](/articles/black-monday-1987).
 
