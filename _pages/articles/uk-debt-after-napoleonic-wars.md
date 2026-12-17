@@ -24,13 +24,13 @@ cover:
   license: "https://creativecommons.org/publicdomain/zero/1.0/"
 ---
 
-When Napoleon was beaten at Waterloo in June 1815, Britain had been at war with France for more than twenty years, with one short break. Victory made it the strongest power in Europe. At home the peace began badly: the economy slumped, there was [unrest in the country](https://lawliberty.org/reforming-a-fiscal-revolution/){:target="_blank"}, and the government had to pay for bringing its army and navy home while it already owed more than it ever had.
+When Napoleon was beaten at Waterloo in June 1815, Britain had been at war with France for more than twenty years, with one short break. Victory made it the strongest power in Europe. At home the peace began badly: the economy slumped, there was unrest in the country, and the government had to pay for bringing its army and navy home while it already owed more than it ever had.
 
 States in that position have often refused to pay, or paid in money that was worth much less. Britain did neither, and it took until the eve of the First World War before the debt was a small one. This is the story of how that happened and who paid for it, and of a later war debt that ended in a very different way.
 
 ## A War Fought on Borrowed Money
 
-Borrowing for wars was an old habit. All through the eighteenth century each war left the debt higher than the one before, and each peace brought it down only a little. The wars with France were of another size. By 1797, four years in, [war spending and people hoarding coins](https://www.bankofengland.co.uk/museum/online-collections/blog/james-gillray-drawing-from-the-economy){:target="_blank"} had drained so much gold that the Bank of England was allowed to stop exchanging its notes for it. The cartoonist James Gillray drew the prime minister, William Pitt, courting an old lady in a dress of banknotes while he [reached for the gold in her pocket](https://www.bankofengland.co.uk/explainers/who-is-the-old-lady-of-threadneedle-street){:target="_blank"}, and the Bank has been the Old Lady of Threadneedle Street ever since. The debt as a share of GDP, which is what the country produced in a year, and on the second tab in pounds:
+Borrowing for wars was an old habit. All through the eighteenth century each war left the debt higher than the one before, and each peace brought it down only a little. The wars with France were of another size. By 1797, four years in, war spending and people hoarding coins had drained so much gold that the Bank of England was allowed to stop exchanging its notes for it. The cartoonist James Gillray drew the prime minister, William Pitt, courting an old lady in a dress of banknotes while he reached for the gold in her pocket, and the Bank has been the Old Lady of Threadneedle Street ever since. The debt as a share of GDP, which is what the country produced in a year, and on the second tab in pounds:
 
 {% capture code_debt %}
 ```python
@@ -62,13 +62,13 @@ data = data.loc["1700":"1913"]
 
 **The burden was at its heaviest seven years after the last shot, at almost twice what the country produced in a year.**
 
-In pounds the debt had not grown at all in those seven years, but the value of money had changed. Prices had risen a great deal during the war, and afterwards they came down again, by about a fifth, so the same debt had to be paid out of an economy that was worth less in pounds. Part of this was a choice. In 1819 a committee of the House of Commons saw [no reason to put off preparing the return to gold](https://api.parliament.uk/historic-hansard/commons/1819/may/06/second-report){:target="_blank"} at the old rate from before the war, and two years later the Bank was paying out gold again. How much of the fall in prices came from that decision, and how much from the end of the war itself, these figures can't separate. For the lenders it was good news either way. They had lent in cheap wartime pounds and were now paid in pounds that bought more.
+In pounds the debt had not grown at all in those seven years, but the value of money had changed. Prices had risen a great deal during the war, and afterwards they came down again, by about a fifth, so the same debt had to be paid out of an economy that was worth less in pounds. Part of this was a choice. In 1819 a committee of the House of Commons saw no reason to put off preparing the return to gold at the old rate from before the war, and two years later the Bank was paying out gold again. How much of the fall in prices came from that decision, and how much from the end of the war itself, these figures can't separate. For the lenders it was good news either way. They had lent in cheap wartime pounds and were now paid in pounds that bought more.
 
 ## Parliament Voted Its Best Tax Away
 
-Someone had to pay the interest. During the war Pitt had introduced an income tax, [as an emergency measure](https://lawliberty.org/reforming-a-fiscal-revolution/){:target="_blank"}, and it made the wealthy carry a larger part of the cost than they had for more than a century. The prime minister in 1816, Lord Liverpool, wanted to keep it for a while, although his government had promised to drop it when the war was over.
+Someone had to pay the interest. During the war Pitt had introduced an income tax, as an emergency measure, and it made the wealthy carry a larger part of the cost than they had for more than a century. The prime minister in 1816, Lord Liverpool, wanted to keep it for a while, although his government had promised to drop it when the war was over.
 
-People hated the tax, also because they had to tell an official what they earned. Henry Brougham, an opposition politician, campaigned in the provincial cities to have them send petitions to Parliament. Every petition led to a debate, and the newspaper reports of those debates brought in new petitions. When the vote came, [crowds stood outside waiting for the result](https://lawliberty.org/reforming-a-fiscal-revolution/){:target="_blank"}, and the government lost. The budget balance, which is what the state takes in minus what it spends, and on the second tab the balance before interest is paid:
+People hated the tax, also because they had to tell an official what they earned. Henry Brougham, an opposition politician, campaigned in the provincial cities to have them send petitions to Parliament. Every petition led to a debate, and the newspaper reports of those debates brought in new petitions. When the vote came, crowds stood outside waiting for the result, and the government lost.[^petition] The budget balance, which is what the state takes in minus what it spends, and on the second tab the balance before interest is paid:
 
 {% capture code_budget %}
 ```python
@@ -104,9 +104,9 @@ data = data.loc["1790":"1913"]
 
 **After 1816 the British state came close to balancing its books for most of the century, with the interest included.**
 
-That is harder than it sounds, because in the first years after the war the interest alone took [more than half of all tax revenue](https://doi.org/10.1017/S1053837200004697){:target="_blank"}. Liverpool cut the army, the navy and even the court of the Prince Regent. What remained was paid largely from taxes on things people bought, which [weighed on workers and the poor](https://lawliberty.org/reforming-a-fiscal-revolution/){:target="_blank"}, and the money went to those who had been able to lend to the state. The economist David Ricardo had another idea. He wanted to clear the debt "[by one great effort](https://doi.org/10.1017/S1053837200004697){:target="_blank"}", with a single tax on all property in the country. In the House of Commons another member called it "[the wildest of them all](https://api.parliament.uk/historic-hansard/commons/1823/mar/11/national-debt-reduction-bill){:target="_blank"}" and asked how anyone could divide it fairly over land, houses and goods. Nothing came of it. The income tax itself returned in 1842, when Robert Peel brought it back as a temporary measure.
+That is harder than it sounds, because in the first years after the war the interest alone took more than half of all tax revenue. Liverpool cut the army, the navy and even the court of the Prince Regent. What remained was paid largely from taxes on things people bought, which weighed on workers and the poor, and the money went to those who had been able to lend to the state.[^ricardo] The economist David Ricardo had another idea. He wanted to clear the debt "by one great effort", with a single tax on all property in the country.[^ricardo] In the House of Commons another member called it "the wildest of them all" and asked how anyone could divide it fairly over land, houses and goods.[^wildest] Nothing came of it. The income tax itself returned in 1842, when Robert Peel brought it back as a temporary measure.
 
-Most of the larger deficits in the chart are wars, such as the one in the Crimea in the 1850s and the Boer War around 1900. The one of 1835 is of another kind. Parliament had abolished slavery in most of the empire, and the state borrowed to compensate the slave owners, while [the freed people received nothing](https://fullfact.org/economy/slavery-abolition-act-loan/){:target="_blank"}. What was left of that loan later became part of another bond, which was repaid in 2015.
+Most of the larger deficits in the chart are wars, such as the one in the Crimea in the 1850s and the Boer War around 1900. The one of 1835 is of another kind. Parliament had abolished slavery in most of the empire, and the state borrowed to compensate the slave owners, while the freed people received nothing. What was left of that loan later became part of another bond, which was repaid in 2015.[^compensation]
 
 ## A Promise to the Lenders Was Kept
 
@@ -140,9 +140,9 @@ data = data.loc["1790":"1913"]
 
 They could be satisfied with that because money kept its value. Prices went up and down with harvests and trade, but on the eve of the First World War they were somewhat lower than at the time of Waterloo.
 
-The state did pay less interest over time, and it was careful about how. When it could borrow more cheaply, it gave the holders of an expensive bond a choice between a lower rate and their money back. In 1822 this was put to [more than 100,000 holders](https://api.parliament.uk/historic-hansard/commons/1822/feb/25/navy-five-per-cents){:target="_blank"} of bonds that paid 5%, half of them with small amounts. They had two weeks to object, which some members of Parliament thought far too short, and hardly anyone did. Those who refused [were paid off](https://api.parliament.uk/historic-hansard/commons/1888/mar/09/committee){:target="_blank"}.
+The state did pay less interest over time, and it was careful about how. When it could borrow more cheaply, it gave the holders of an expensive bond a choice between a lower rate and their money back. In 1822 this was put to more than 100,000 holders of bonds that paid 5%, half of them with small amounts. They had two weeks to object, which some members of Parliament thought far too short, and hardly anyone did.[^conversion] Those who refused were paid off.
 
-The last great round came in 1888. The Chancellor, George Goschen, told Parliament that the bondholders thought their bonds were too large a sum for any government to repay. In his words, their answer was "[we smile at you; we defy you](https://api.parliament.uk/historic-hansard/commons/1888/mar/09/committee){:target="_blank"}". He offered them a lower rate as well, and it went down once more in 1903. Nobody could call it a default, since the bonds had always allowed the state to repay them.
+The last great round came in 1888. The Chancellor, George Goschen, told Parliament that the bondholders thought their bonds were too large a sum for any government to repay. In his words, their answer was "we smile at you; we defy you".[^goschen] He offered them a lower rate as well, and it went down once more in 1903. Nobody could call it a default, since the bonds had always allowed the state to repay them.
 
 ## The Debt Stood Still While the Country Grew
 
@@ -189,7 +189,7 @@ index = (index / index.loc["1822"] * 100).loc["1822":"1913"]
 
 These were the decades in which Britain built its railways and its cotton mills grew into a world industry. All of that growth was in what the country made, since prices ended a little lower than they began. The debt that had weighed on the generation of Waterloo was an ordinary sum for its great-grandchildren.
 
-Waiting for growth would not have been enough. The interest rate was higher than the growth of the economy, so if the government had borrowed the money for its interest, the debt would have grown faster than the country. Economic historians therefore [give the budgets most of the credit](https://www.economicsobservatory.com/what-can-we-learn-past-about-how-pay-crisis){:target="_blank"} for the nineteenth century. Growth made the debt small, and it could do so because taxpayers paid the interest year after year.
+Waiting for growth would not have been enough. The interest rate was higher than the growth of the economy, so if the government had borrowed the money for its interest, the debt would have grown faster than the country. Economic historians therefore give the budgets most of the credit for the nineteenth century.[^budgets] Growth made the debt small, and it could do so because taxpayers paid the interest year after year.
 
 ## Then and Now: After 1945 the Savers Paid
 
@@ -237,14 +237,21 @@ recent_ratio = recent.get_government_debt_to_gdp_ratio(countries="United Kingdom
 
 **This time it took half as long to make the debt small, and prices rose twentyfold along the way.**
 
-The economy grew faster than it had in the nineteenth century, and for a long time the budgets helped as well. What was new was how the lenders were treated. Savers were not free to take their money abroad, and banks were [made to hold large amounts of government debt](https://warwick.ac.uk/fac/soc/economics/research/centres/cage/news/01-07-20-rebuilding_after_the_second_world_war_what_lessons_for_today/){:target="_blank"}, so the state could borrow at rates that barely kept up with prices. Then inflation ran away in the 1970s, with the oil embargo of 1973 as one of the blows. Someone who had bought a consol just after the war, as safe an investment as their grandparents had known, had lost most of their money by then. The state paid every penny it had promised, in pounds that bought very little.
+The economy grew faster than it had in the nineteenth century, and for a long time the budgets helped as well. What was new was how the lenders were treated. Savers were not free to take their money abroad, and banks were made to hold large amounts of government debt, so the state could borrow at rates that barely kept up with prices. Then inflation ran away in the 1970s, with the oil embargo of 1973 as one of the blows. Someone who had bought a consol just after the war, as safe an investment as their grandparents had known, had lost most of their money by then. The state paid every penny it had promised, in pounds that bought very little.
 
-The years after the First World War show that careful budgets alone may not do it. The government ran surpluses before interest then as well, but [prices fell and the economy was weak](https://www.economicsobservatory.com/what-can-we-learn-past-about-how-pay-crisis){:target="_blank"}, and the debt stayed high.
+The years after the First World War show that careful budgets alone may not do it. The government ran surpluses before interest then as well, but prices fell and the economy was weak, and the debt stayed high.
 
 After 1990 the debt rose again, first with the financial crisis of 2008 and then with the pandemic. In 2025 it was 102% of GDP, about as much as the country produced in a year.
 
 So when a government is deep in debt, I would ask who is going to carry it before I look at the size. After Waterloo it was mostly the taxpayer, and after 1945 to a large extent the saver. The first way took a growing economy and three generations of people willing to pay for a war they had not seen. I think it also took peace, because one more war on the scale of the one with Napoleon would have undone decades of careful budgets.
 
+[^petition]: [Law & Liberty, "Reforming a Fiscal Revolution"](https://lawliberty.org/reforming-a-fiscal-revolution/){:target="_blank"}
+[^ricardo]: [Journal of the Society for the History of Economic Thought, on Ricardo and the national debt](https://doi.org/10.1017/S1053837200004697){:target="_blank"}
+[^wildest]: [House of Commons, National Debt Reduction Bill, 11 March 1823](https://api.parliament.uk/historic-hansard/commons/1823/mar/11/national-debt-reduction-bill){:target="_blank"}
+[^compensation]: [Full Fact, the Slavery Abolition Act loan](https://fullfact.org/economy/slavery-abolition-act-loan/){:target="_blank"}
+[^conversion]: [House of Commons, Navy Five Per Cents, 25 February 1822](https://api.parliament.uk/historic-hansard/commons/1822/feb/25/navy-five-per-cents){:target="_blank"}
+[^goschen]: [House of Commons, Committee, 9 March 1888](https://api.parliament.uk/historic-hansard/commons/1888/mar/09/committee){:target="_blank"}
+[^budgets]: [Economics Observatory, what can we learn from the past about how to pay for a crisis](https://www.economicsobservatory.com/what-can-we-learn-past-about-how-pay-crisis){:target="_blank"}
 
 ### Data and method
 
