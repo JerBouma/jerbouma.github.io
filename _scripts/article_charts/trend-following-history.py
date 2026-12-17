@@ -26,8 +26,9 @@ SLUG = "trend-following-history"
 OUTPUT = Path(__file__).resolve().parent.parent.parent / "assets" / "data" / "article-charts" / f"{SLUG}.json"
 START, END = "1961-01", "2025-12"
 TARGET, CAP, CENTER = 0.40, 5.0, 6
-SOURCE = ("OECD share prices and long-term interest rates, central bank exchange rates and World Bank commodity prices; "
+SOURCE = ("OECD share prices and long-term interest rates, Bank for International Settlements exchange rates and World Bank commodity prices; "
           "Kenneth French Data Library, US stock market and Treasury bill returns; data to 31 December 2025")
+FUND_SOURCE = SOURCE.replace("; data to", "; exchange-traded fund prices via Yahoo Finance; data to")
 
 STOCKS = ["United States", "United Kingdom", "Japan", "Germany", "France", "Canada", "Switzerland", "Australia", "Netherlands", "Sweden", "Italy"]
 BONDS = ["United States", "Canada", "Germany", "United Kingdom", "France", "Switzerland", "Netherlands", "Australia", "Japan", "Italy"]
@@ -254,7 +255,7 @@ def charts():
         "funds largest fall": largest_fall(fund_rule),
     }
     out["tf-periods"] = {
-        "type": "tabs", "title": "Trend following before and after 2010", "source": SOURCE,
+        "type": "tabs", "title": "Trend following before and after 2010", "source": FUND_SOURCE,
         "note": [f"The paper of Moskowitz, Ooi and Pedersen used data to December 2009 and was published in 2012. From 2010 the average return above "
                  f"Treasury bills has a t-value of {t_value(after):.1f}, and the difference with 1961 to 2009 one of {difference:.1f}.",
                  "Return per unit of risk is the Sharpe ratio: the average return above Treasury bills per year divided by its volatility.",

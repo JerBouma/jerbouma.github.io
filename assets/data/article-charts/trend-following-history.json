@@ -3,7 +3,7 @@
   "tf-value": {
    "type": "tabs",
    "title": "Trend following in 51 markets against US stocks",
-   "source": "OECD share prices and long-term interest rates, central bank exchange rates and World Bank commodity prices; Kenneth French Data Library, US stock market and Treasury bill returns; data to 31 December 2025",
+   "source": "OECD share prices and long-term interest rates, Bank for International Settlements exchange rates and World Bank commodity prices; Kenneth French Data Library, US stock market and Treasury bill returns; data to 31 December 2025",
    "note": [
     "Each month the portfolio holds every asset long when its price rose over the twelve months to the month before last, and short when it fell. Exchange rates are month-end closes and use the twelve months to the last month. Each position is sized so its volatility is 40% a year, with no position larger than five times the capital, and the portfolio is the average over all assets traded that month.",
     "Returns are above one-month Treasury bills, before costs, fees and taxes. The trend portfolio holds 12 assets in 1961, 41 in 1980 and 50 from the 1990s; an asset joins once its price moved in at least 32 of the past 36 months.",
@@ -5099,7 +5099,7 @@
      "y": 0.2378
     }
    ],
-   "source": "OECD share prices and long-term interest rates, central bank exchange rates and World Bank commodity prices; Kenneth French Data Library, US stock market and Treasury bill returns; data to 31 December 2025",
+   "source": "OECD share prices and long-term interest rates, Bank for International Settlements exchange rates and World Bank commodity prices; Kenneth French Data Library, US stock market and Treasury bill returns; data to 31 December 2025",
    "note": [
     "Each point is one calendar year. The trend portfolio's return is above Treasury bills, before costs and fees; the stock market's is the total return of all US shares with dividends.",
     "In the 9 years in which US stocks lost more than 10%, trend following returned 21% on average."
@@ -5108,7 +5108,7 @@
   "tf-periods": {
    "type": "tabs",
    "title": "Trend following before and after 2010",
-   "source": "OECD share prices and long-term interest rates, central bank exchange rates and World Bank commodity prices; Kenneth French Data Library, US stock market and Treasury bill returns; data to 31 December 2025",
+   "source": "OECD share prices and long-term interest rates, Bank for International Settlements exchange rates and World Bank commodity prices; Kenneth French Data Library, US stock market and Treasury bill returns; exchange-traded fund prices via Yahoo Finance; data to 31 December 2025",
    "note": [
     "The paper of Moskowitz, Ooi and Pedersen used data to December 2009 and was published in 2012. From 2010 the average return above Treasury bills has a t-value of 0.4, and the difference with 1961 to 2009 one of 2.6.",
     "Return per unit of risk is the Sharpe ratio: the average return above Treasury bills per year divided by its volatility.",
@@ -5481,7 +5481,7 @@
         1.2829,
         1.2565,
         1.2362,
-        1.3227,
+        1.3226,
         1.3016,
         1.4513,
         1.3851,
@@ -5545,7 +5545,7 @@
         1.3827,
         1.3375,
         1.3526,
-        1.3491,
+        1.349,
         1.3606,
         1.3354,
         1.3634,
@@ -5581,7 +5581,7 @@
         1.463,
         1.4715,
         1.5675,
-        1.4428,
+        1.4427,
         1.4958,
         1.6339,
         1.5333,
@@ -5647,7 +5647,7 @@
         1.9772,
         1.8298,
         1.8208,
-        1.7855,
+        1.7854,
         1.8492,
         1.7975,
         1.7902,
@@ -6146,7 +6146,7 @@
   "tf-checks": {
    "type": "tabs",
    "title": "Trend following with other choices",
-   "source": "OECD share prices and long-term interest rates, central bank exchange rates and World Bank commodity prices; Kenneth French Data Library, US stock market and Treasury bill returns; data to 31 December 2025",
+   "source": "OECD share prices and long-term interest rates, Bank for International Settlements exchange rates and World Bank commodity prices; Kenneth French Data Library, US stock market and Treasury bill returns; data to 31 December 2025",
    "note": [
     "World Bank commodity prices, OECD share prices and long-term interest rates are averages over each month. Their monthly changes carry a correlation with the previous month's change of about 0.25, against 0.02 for exchange rates at month-end, which makes a trend look stronger than it was.",
     "A cost of 0.1% means 0.1% of the value of every position bought or sold, on top of the cost in the return above Treasury bills."
