@@ -3,7 +3,7 @@ title: "Dot-Com Bubble Explained: The Nasdaq's 78% Fall"
 date: 2027-05-25 15:00:00 +0200
 last_modified_at: 2027-05-25
 permalink: /articles/dot-com-bubble-2000
-excerpt: "Between 10 March 1995 and 10 March 2000 the Nasdaq Composite rose 6.3 times. By 9 October 2002 it had lost 77.9%, and the next record came on 23 April 2015."
+excerpt: "Investors paid for the profits of the internet before they were made, and when that ended the Nasdaq lost close to four-fifths of its value and needed fifteen years to get back."
 description: "The dot-com bubble explained with daily data: the Nasdaq rose 6.3 times in five years, lost 77.9% in 647 trading days and needed 15 years for a new record."
 layout: single
 classes: wide-sidebar article-document
@@ -12,11 +12,7 @@ collection: article
 tags: [Risk & Derivatives, History]
 share: true
 series: history
-standfirst: "In the late 1990s investors paid more for a dollar of earnings than in 1929. The fall that followed took two and a half years, and the way back took fifteen."
-key_points:
-  - "The Nasdaq Composite closed at a record 5,048.62 on 10 March 2000, 6.3 times its level of five years earlier. On 9 October 2002 it closed at 1,114.11, which is 77.9% lower."
-  - "In December 1999 the S&P 500 cost 44.2 times its average earnings of the previous ten years, against a record of 32.6 before the 1990s and an average of 14.8 between 1881 and 1994."
-  - "The next record close came on 23 April 2015, 3,802 trading days after the old one. After the record of November 2021 a fall of 36.4% was made good in 570 trading days, with earnings that held up."
+standfirst: "In the late 1990s the internet seemed set to change every business, and the stock market paid for that future years before it arrived."
 cover:
   image: /assets/images/articles/dot-com-bubble-2000/cover.jpg
   alt: "Aerial photograph of Silicon Valley: rows of low office buildings and car parks along a motorway in north San Jose, with the towers of the city centre and a range of hills behind them."
@@ -27,13 +23,11 @@ cover:
   license: "https://creativecommons.org/licenses/by-sa/3.0/"
 ---
 
-On 10 March 2000 the Nasdaq Composite closed at a record of 5,048.62. Five years earlier, on 10 March 1995, it had closed at 802.22, so the index had risen 6.3 times.
+In the second half of the 1990s the internet went from something used at universities to something in millions of offices and homes. The American economy was in the longest expansion it had known,[^nber] inflation was low, and investors were eager to buy into almost any company with a plan for the internet. Most of those young companies were listed on the Nasdaq, an electronic stock market, and its index, the Nasdaq Composite, rose year after year until it reached a record in March 2000. How much of that rise rested on profits, and how long did it take investors to get their money back once it ended? I follow the episode with the daily closes of the Nasdaq Composite from 1971 to 2025, Robert Shiller's monthly data on the earnings and valuation of the S&P 500, and the policy rate of the Federal Reserve.
 
-What was the dot-com bubble, and how long did it take investors to get their money back? The record of March 2000 was followed by a fall of 77.9% in two and a half years, and the index did not close above 5,048.62 again until 23 April 2015. The rise had come from valuation far more than from profits, as investors paid a higher price for each dollar of earnings every year, on the expectation that the internet would deliver the earnings later. When that expectation gave way, there was little underneath the price to hold it. I follow the episode with the daily closes of the Nasdaq Composite from 1971 to 2025, Robert Shiller's monthly data on the earnings and valuation of the S&P 500, and the policy rate of the Federal Reserve.
+## The Rise Got Steeper Every Year
 
-## The Nasdaq Rose 6.3 Times in Five Years
-
-The index needed 24 years, from its start at 100 in February 1971 to July 1995, to reach 1,000 points. It closed above 2,000 three years later, in July 1998, and from there the steps got shorter. It passed 3,000 on 3 November 1999, 4,000 on 29 December and 5,000 on 9 March 2000. The Nasdaq Composite from 1995 to 2003, with the S&P 500 next to it in the second tab:
+Many investors believed that computers and the internet would make companies far more productive for years to come, and they wanted to own the companies that would profit from it. The Nasdaq had started in 1971 and needed almost a quarter of a century to reach a thousand points. After that the steps got shorter, and in the winter of 1999 it went from three thousand to five thousand points in a little over four months. The Nasdaq from 1995 to 2003, with the S&P 500 of the large American companies next to it in the second tab:
 
 {% capture code_index %}
 ```python
@@ -65,15 +59,13 @@ from_1998_low = nasdaq.loc["2000-03-10"] / nasdaq.loc["1998-10-08"] - 1
 {% endcapture %}
 {% include ft-chart.html id="dc-index" src="/assets/data/article-charts.json" label="Daily close of the Nasdaq Composite, 1995 to 2003, and the Nasdaq Composite next to the S&P 500" code=code_index mcp="What was the daily close of the Nasdaq Composite (^IXIC) and of the S&P 500 (^GSPC) on 10 March 1995, 10 March 2000 and 9 October 2002, and by how much did each index change between those dates?" %}
 
-**From 802.22 on 10 March 1995 to 5,048.62 on 10 March 2000 the Nasdaq Composite rose 6.3 times.** The S&P 500 rose 2.8 times over the same five years.
+**In five years the Nasdaq rose more than six times, while the broad market did not quite triple.** In more than fifty years of Nasdaq data no other five years come close.
 
-In the Nasdaq series from 1971 to 2024 no other five years come close. Outside the years 1996 to 2003, the largest rise over five years was 3.4 times, in the five years to March 2014, and that one started at the low of the financial crisis.
+Most of the rise came at the very end. In the autumn of 1998 Russia defaulted on its debt, and a large American hedge fund, Long-Term Capital Management, lost so much that the Federal Reserve Bank of New York brought its creditors together to take it over, out of fear that a forced sale of its positions would disrupt markets far beyond the fund itself.[^ltcm] Share prices fell sharply that autumn. From that low the Nasdaq more than tripled in the year and a half up to its record, and since the index is weighted by market value, its largest companies set most of that course.
 
-Most of the rise came at the end. On 8 October 1998, after Russia's default and the rescue of the hedge fund LTCM, the index closed at 1,419.12. In the 358 trading days from that low to the record it rose 255.8%, and in the calendar year 1999 alone it gained 85.6%. The index is weighted by market value, so its largest companies set most of its course.
+## Prices Ran Far Ahead of Profits
 
-## Investors Paid 44 Times Ten Years of Earnings
-
-A price can rise because earnings rise, or because investors pay more for the same earnings. To see which it was, I use the cyclically adjusted price-to-earnings ratio of Robert Shiller, the price divided by the average earnings of the previous ten years, both adjusted for inflation. The ten-year average evens out the business cycle. Shiller's data covers the S&P 500 and has no earnings for the Nasdaq, so this is the valuation of the broad market and not of technology shares alone. The ratio from 1881 to 2003, with the price and the earnings in the second tab:
+A price can rise because profits rise, or because investors pay more for the same profits. Robert Shiller of Yale University measures which of the two it is with his cyclically adjusted price-to-earnings ratio: the price divided by the average earnings of the previous ten years, both after inflation, which evens out the ups and downs of the business cycle. His data covers the S&P 500 and has no earnings for the Nasdaq, so it shows the broad market, where valuations were lower than among the technology companies. The ratio from 1881 to 2003, with the late 1990s far above 1929, the year of the crash that opened the Great Depression:
 
 {% capture code_cape %}
 ```python
@@ -104,19 +96,17 @@ long_rate = shiller["Long Interest Rate"].loc["1999-12"]
 {% endcapture %}
 {% include ft-chart.html id="dc-cape" src="/assets/data/article-charts.json" label="Cyclically adjusted price-to-earnings ratio of the S&P 500, 1881 to 2003, and its price and earnings from 1994 to 2003" code=code_cape mcp="According to Robert Shiller's US stock market data, what was the cyclically adjusted price-to-earnings ratio (CAPE) of the S&P 500 in September 1929, December 1994, December 1996 and December 1999, and what was its average from 1881 to 1994?" %}
 
-**In December 1999 the S&P 500 cost 44.2 times its average earnings of the previous ten years.** Until the 1990s the record had been 32.6, set in September 1929, and between 1881 and 1994 the ratio averaged 14.8. At the end of 1994 it stood at 19.9.
+**At the end of 1999 investors paid about three times as much for a dollar of profit as they had on average for more than a century.**
 
-The split between earnings and valuation is easiest to see on the earnings of one year. Between December 1994 and December 1999 the price of the index rose 213.9% and its earnings per share over the previous twelve months rose 57.4%. The rest was the ratio between the two, which doubled to 29.7 from 14.9. Earnings growth of 57% in five years is good, but it is far short of a price that tripled.
+Profits did grow. Between the end of 1994 and the end of 1999 the earnings per share of the S&P 500 rose by more than half, which is a good result for five years. The price of the index more than tripled in the same time, so most of the rise came from investors paying more for each dollar of profit, on the expectation that the internet would deliver far higher profits later.
 
-Next to that, the ratio gave no signal about timing. On 5 December 1996 Alan Greenspan, the chairman of the Federal Reserve, asked in a speech how a central bank could know when "[irrational exuberance](https://www.federalreserve.gov/boarddocs/speeches/1996/19961205.htm){:target="_blank"}" had pushed up asset prices. The ratio was 27.7 that month. It passed the record of 1929 in July 1997, and from the end of that month the Nasdaq went on to rise another 3.2 times. An investor who sold on valuation then was right in the end, but looked wrong for almost three years.
+Some of the warnings came early. In December 1996 Alan Greenspan, the chairman of the Federal Reserve, asked in a speech how a central bank could know "when irrational exuberance has unduly escalated asset values".[^greenspan] In the summer of 1997 the ratio passed its record of 1929, and from there the Nasdaq still more than tripled. An investor who sold on valuation was right in the end, but looked wrong for almost three years.
 
-Bonds made the price of shares stand out even more. In December 1999 the long-term government bond yield in Shiller's data was 6.3%, while a ratio of 44.2 comes down to an earnings yield of 2.3%. Shares only made sense at that price with far higher earnings in the years ahead.
+Bonds made shares look expensive as well. A long-term government bond paid more than twice as much a year as the profits of the S&P 500 came to against its price. Shares at that price only made sense if profits would grow much faster than before.
 
-## The Index Lost 77.9% in 647 Trading Days
+## A Slow Fall With Sharp Rallies
 
-The turn came without a single event to pin it on. The Federal Reserve had been raising its target for the federal funds rate since 30 June 1999, to 6.5% from 4.75% in six steps, and the last step came on 16 May 2000.
-
-In the week of 10 to 14 April 2000 the Nasdaq lost 25.3%, and on the Friday of that week it fell 9.7%, its largest fall on one day since 19 October 1987. The distance of the index to its record from 2000 to 2002, with the number of large daily moves per year and the policy rate in the other tabs:
+There was no single event that ended the boom. The Federal Reserve had been raising its rate since the summer of 1999, worried that demand was growing faster than the economy could supply, and took its last and largest step in May 2000.[^may2000] Eli Ofek and Matthew Richardson, in a paper under Further reading, point to another pressure: early in 2000 the lock-up periods of many young internet companies ran out, which freed their insiders to sell shares they had been barred from selling since the listing. In the middle of April the Nasdaq lost a quarter of its value in a single week, which ended with its worst day since Black Monday, the crash of October 1987. The way down from the record, with the days of large moves and the rate of the Federal Reserve in the other tabs:
 
 {% capture code_fall %}
 ```python
@@ -169,21 +159,17 @@ policy = policy.reindex(nasdaq.index).ffill().loc["1999-01-04":"2002-12-31"]
 {% endcapture %}
 {% include ft-chart.html id="dc-fall" src="/assets/data/article-charts.json" label="Distance of the Nasdaq Composite to its record close, 2000 to 2002, days with a move of 3 percent or more per year, and the federal funds target" code=code_fall mcp="What was the largest drawdown of the Nasdaq Composite (^IXIC) between 10 March 2000 and 31 December 2002 and on which date was its low, and how unusual was its daily move on 14 April 2000 in units of its trailing one-year volatility?" %}
 
-**Between 10 March 2000 and 9 October 2002 the index fell to 1,114.11 from 5,048.62, a loss of 77.9% in 647 trading days.**
+**By the autumn of 2002 the Nasdaq had lost close to four-fifths of its value, and the broad market about half.**
 
-The S&P 500 lost 49.1% between its own record of 24 March 2000 and the same low. A fall of 20% from a record is the usual threshold for a bear market, and the Nasdaq passed it on 12 April 2000, 23 trading days after its record.
+The fall did not go in a straight line, which made it hard to sit through. Four times the index rallied by a fifth or more, and each rally peaked lower than the one before. Large daily moves, which had been rare in the calm of 1995, came on almost one trading day in three in 2000.
 
-The fall was also hard to sit through because it did not go in a straight line. On the way down the index rallied by 20% or more four times, and the largest of those rallies was a rise of 44.7% between 21 September 2001 and 4 January 2002. Each one peaked below the peak of the one before.
+Lower interest rates did not stop it. In January 2001 the Federal Reserve cut its rate between two of its scheduled meetings, and the Nasdaq had its best day in the whole series.[^jan2001] By then the economy itself was turning, and a recession started in March 2001. The attacks of 11 September closed the American stock markets for several days, and on the day they reopened the Federal Reserve cut once more.[^sept2001] By the end of that year its rate had come down to below 2%, and the index still went on falling for another nine months.
 
-The daily moves show the same unrest. In 1995 the index had moved 3% or more on one trading day. In 2000 it did so on 75 days, and in 2001 on 58.
+Profits had now started to fall as well. So the fall began with investors paying less for the same profits and was then confirmed by the profits themselves. Even at its lowest, the ten-year ratio of the broad market was still well above its long-run average.
 
-Lower interest rates did not stop it. On 3 January 2001 the Fed [lowered its target by half a percentage point](https://www.federalreserve.gov/boarddocs/press/general/2001/20010103/){:target="_blank"} between two meetings, and the Nasdaq rose 14.2% that day, the largest daily rise in the series from 1971 to 2024. Ten more cuts followed that year, to 1.75% on 11 December 2001. The index ended 2001 at 61.4% below its record and went on falling for another nine months.
+## The Long Way Back
 
-By then the earnings had fallen as well. The twelve-month earnings per share of the S&P 500 fell 54.0% between September 2000 and December 2001. So the fall in share prices started as a fall in valuation and was then confirmed by profits. At its lowest, in February 2003, the ten-year ratio of the S&P 500 was 21.2, which is less than half its peak and still well above the 14.8 it had averaged before 1995.
-
-## The Next Record Came 15 Years Later
-
-A fall of 77.9% needs a rise of 353% to undo it. A drawdown, the distance of a price to its highest earlier level, shows how long that takes, which is [what volatility leaves out of a fall that runs over months](/articles/risk-exposure-major-indices). The Nasdaq against its close of 10 March 2000, in dollars and adjusted for consumer prices:
+A fall of close to four-fifths needs the index to grow to four and a half times its low before it is back where it started. A drawdown, the distance of a price to its highest earlier level, shows how long that takes, which is [what volatility leaves out of a fall that runs over months](/articles/risk-exposure-major-indices). The Nasdaq against its record of March 2000, in dollars and after consumer prices:
 
 {% capture code_recovery %}
 ```python
@@ -237,19 +223,17 @@ falls = pd.DataFrame(falls)
 {% endcapture %}
 {% include ft-chart.html id="dc-recovery" src="/assets/data/article-charts.json" label="The Nasdaq Composite as a percentage above or below its close of 10 March 2000, in dollars and adjusted for consumer prices, 2000 to January 2018 and 2000 to 2025" code=code_recovery mcp="On which date did the Nasdaq Composite (^IXIC) first close above its record close of 10 March 2000, how many trading days was that after the record, how far below that record did it close on 31 October 2007 and on 9 March 2009, and how many times that record was its close on 31 December 2025, in dollars and adjusted for consumer prices with Robert Shiller's data?" %}
 
-**The first close above the record of March 2000 came on 23 April 2015, at 5,056.06, which is 3,802 trading days and a little over 15 years later.**
+**It took until the spring of 2015 for the Nasdaq to close above its record of March 2000 again.** Between 1971 and 2024 no other fall of the index came close to that.
 
-Between 1971 and 2024 the index fell 20% or more from a record 12 times. The second longest of those round trips, after the record of January 1973, took 1,428 trading days.
+The first recovery did not get far. By the autumn of 2007 the index had made up only part of the loss, and in the financial crisis that followed, when Lehman Brothers went bankrupt and banks around the world had to be rescued, it fell back almost to its low of 2002.
 
-The first recovery did not get far. At its highest close before the financial crisis, on 31 October 2007, the index was 43.4% below the record of 2000. On 9 March 2009 it was 74.9% below it, almost back at the low of 2002. Consumer prices had risen in the meantime, so in purchasing power the low of 2009 was the deeper of the two, at 79.8% below the record.
+Prices in the shops had risen by more than a third over those fifteen years, so the record of 2015 was a record in dollars only. After consumer prices the index first closed above its level of March 2000 early in 2018, almost eighteen years after the peak.
 
-Inflation also moves the date of the recovery. Consumer prices rose 38.2% between March 2000 and April 2015, so the record of 2015 was a record in dollars only. Adjusted for consumer prices the index first closed above its level of March 2000 on 19 January 2018, almost 18 years after the peak. Dividends work the other way, and the index does not include them.
+From there it went much further. In December 2025 the Nasdaq closed at more than four and a half times its record of March 2000, or almost two and a half times after consumer prices.
 
-The index went much further in the years after. In December 2025 it closed at 23,241.99, which is 4.6 times its record of March 2000, or 2.4 times after consumer prices.
+## Then and Now: The Fall After 2021 Was Over Quickly
 
-## Then and Now: After 2021 the Record Was Back in 570 Days
-
-The fall that looks most like it came two decades later. On 19 November 2021 the Nasdaq closed at a record of 16,057.44, three times its level of five years before, and the ten-year ratio of the S&P 500 was 38.6 that month, its highest since 2000. The index then fell 36.4%, to a low on 28 December 2022. Both falls over the 1,000 trading days after the record, with the earnings and the valuation of the S&P 500 in the other tabs:
+Two decades later the Nasdaq had a run that looked much like it. Technology shares led the market through the pandemic years, and in November 2021 the index set a record at about three times its level of five years before, while the ten-year ratio of the broad market was at its highest since 2000. Then the Federal Reserve began to raise its rate to fight inflation, and the index lost more than a third over the following year. Both falls day by day from their record, with the profits and the valuation of the S&P 500 in the other tabs:
 
 {% capture code_then_now %}
 ```python
@@ -296,18 +280,18 @@ long_rates = shiller["Long Interest Rate"].loc[["2000-03", "2021-11"]]
 {% endcapture %}
 {% include ft-chart.html id="dc-then-now" src="/assets/data/article-charts.json" label="The Nasdaq Composite after its record closes of 10 March 2000 and 19 November 2021, with the earnings and valuation of the S&P 500 after each" code=code_then_now mcp="How far did the Nasdaq Composite (^IXIC) fall from its record close of 19 November 2021 to its low of 28 December 2022, on which date did it first close above that record again, and how does that compare with its fall from 10 March 2000 to 9 October 2002?" %}
 
-**After the record of November 2021 the index was back at a record on 29 February 2024, 570 trading days later, against 3,802 trading days after the record of March 2000.**
+**This time the index was back at a record after a little over two years.** Its low came about a year after the record, at a point where the index of 2000 still had more than a year of falling ahead of it.
 
-The fall was less than half as deep, 36.4% against 77.9%, and it was over after 277 trading days. On day 277 after the record of 2000 the index was 61.9% down and had 370 trading days of falling still to go.
+The largest difference was in the profits. Within two years of the record of 2000 the earnings of the S&P 500 had roughly halved. After the record of 2021 they barely dipped, and three years on they were higher than at the record. The valuation followed: after 2000 the ten-year ratio fell by half, while after 2021 it dipped and then came back close to where it had been.
 
-The starting points were closer than the outcomes. Both records came after years of rising technology shares, at a valuation of the broad market far above its long-run average, and with a central bank that was about to raise rates or was already doing so. The run-up before 2021 was half the size, three times in five years against 6.3 times.
+My reading of these two episodes is that a high valuation says how far prices can fall, and little about when or whether they will, although two episodes are a small sample. What I would watch next to a high ratio is the profits underneath it. In 2000 a large part of the price rested on profits that had yet to be made, and when they did not come, the way back took most of a generation. In 2021 the profits were there and kept growing. The ten-year ratio, the twelve-month earnings and the long-term interest rate show which of the two a market is in, though only the profits of the years after can settle it.
 
-The largest difference was in the earnings. Twenty-one months after the record of 2000 the twelve-month earnings of the S&P 500 were 51.5% below their level in the record month. After the record of 2021 they were never more than 9.3% below it, and after 36 months they were 8.7% above it.
-
-The valuation followed. The ten-year ratio fell to 21.2 after 2000 and to 27.1 after 2021, and three years after the record of 2021 it was back at 37.4.
-
-My reading of these two episodes is that a high valuation says how far prices can fall, and little about when or whether they will, although two is a small sample. What I would watch next to a high ratio is the earnings underneath it. In 2000 a large part of the price rested on profits that had yet to be made, and when the profits of the whole market halved, there were fifteen years between one record and the next. In 2021 the profits were there and kept growing, and the same kind of fall was made good in a little over two years. The ten-year ratio, the twelve-month earnings and the long-term interest rate show which of the two a market is in, though only the earnings of the years after can settle it.
-
+[^nber]: [National Bureau of Economic Research, US business cycle expansions and contractions](https://www.nber.org/research/data/us-business-cycle-expansions-and-contractions){:target="_blank"}
+[^ltcm]: [Alan Greenspan, testimony on Long-Term Capital Management, 1 October 1998](https://www.federalreserve.gov/boarddocs/testimony/1998/19981001.htm){:target="_blank"}
+[^greenspan]: [Alan Greenspan, speech on central banking in a democratic society, 5 December 1996](https://www.federalreserve.gov/boarddocs/speeches/1996/19961205.htm){:target="_blank"}
+[^may2000]: [Federal Reserve, statement of 16 May 2000](https://www.federalreserve.gov/boarddocs/press/general/2000/20000516/){:target="_blank"}
+[^jan2001]: [Federal Reserve, statement of 3 January 2001](https://www.federalreserve.gov/boarddocs/press/general/2001/20010103/){:target="_blank"}
+[^sept2001]: [Federal Reserve, statement of 17 September 2001](https://www.federalreserve.gov/boarddocs/press/general/2001/20010917/){:target="_blank"}
 
 ### Data and method
 
