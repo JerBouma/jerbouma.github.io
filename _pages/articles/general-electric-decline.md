@@ -24,13 +24,13 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In the summer of 2000 the internet bubble had just begun to lose air, Apple was selling [candy-coloured computers](https://www.fa-mag.com/news/ge-s--500-billion-market-loss-is-like-erasing-facebook-41120.html){:target="_blank"} and no company in the world was worth more than General Electric. It traced its roots to Thomas Edison, it had been in the Dow Jones index without a break since 1907, and its chief executive, Jack Welch, had just been named [manager of the century](https://www.pbs.org/newshour/economy/former-ge-ceo-jack-welch-dies-at-84){:target="_blank"} by Fortune magazine.
+In the summer of 2000 the internet bubble had just begun to lose air, Apple was selling candy-coloured computers and no company in the world was worth more than General Electric.[^value] It traced its roots to Thomas Edison, it had been in the Dow Jones index without a break since 1907, and its chief executive, Jack Welch, had just been named manager of the century by Fortune magazine.
 
 The years that followed brought a rescue by Warren Buffett, three chief executives in little more than a year and in the end the break-up of the company. This is the story of how that happened, and it starts with the part of General Electric that did not make anything.
 
 ## The Company That Never Had a Bad Year
 
-Welch, a chemical engineer, had taken over in 1981. He sold and closed businesses that did not lead their market and cut tens of thousands of jobs, which gave him the nickname [Neutron Jack](https://www.kuow.org/2020-03-02/jack-welch-legendary-ceo-of-general-electric-dead-at-84){:target="_blank"}. Under him the profit went up almost every year. Jeffrey Immelt, who succeeded him in September 2001, had been in the job for only a few days when the attacks of 11 September hit both [its jet engine and its insurance business](https://www.fa-mag.com/news/ge-s--500-billion-market-loss-is-like-erasing-facebook-41120.html){:target="_blank"}. Even then the profit kept rising. Net income per year:
+Welch, a chemical engineer, had taken over in 1981. He sold and closed businesses that did not lead their market and cut tens of thousands of jobs, which gave him the nickname Neutron Jack. Under him the profit went up almost every year. Jeffrey Immelt, who succeeded him in September 2001, had been in the job for only a few days when the attacks of 11 September hit both its jet engine and its insurance business. Even then the profit kept rising. Net income per year:
 
 {% capture code_income %}
 ```python
@@ -51,9 +51,9 @@ losses_2017_to_2019 = net_income.loc["2017":"2019"].sum()
 
 **By 2007 almost half of the profit came from lending money.**
 
-The lender was called GE Capital. It had started as a way to help customers pay for the company's own appliances and equipment, and under Welch it grew into something much larger. By the time of the financial crisis it leased aircraft, issued credit cards, lent to companies, owned offices and wrote mortgages in several countries, and [the annual report](https://www.sec.gov/Archives/edgar/data/40545/000004054509000012/frm10k.htm){:target="_blank"} shows what that brought in.
+The lender was called GE Capital. It had started as a way to help customers pay for the company's own appliances and equipment, and under Welch it grew into something much larger. By the time of the financial crisis it leased aircraft, issued credit cards, lent to companies, owned offices and wrote mortgages in several countries, and the annual report shows what that brought in.
 
-A lender can steer its profit from quarter to quarter far more easily than a factory can. It decides when to sell a building at a gain, and how much to set aside for loans that may go bad. I think that explains a good part of the smooth profits, although yearly figures can't prove it. The American market regulator, the SEC, later looked at the accounts of 2002 and 2003 and alleged that some of the accounting broke the rules on purpose. General Electric [paid $50 million to settle](https://www.ge.com/news/press-releases/ge-announces-sec-settlement-2002-2003-accounting-issues){:target="_blank"} in 2009, without admitting or denying it.
+A lender can steer its profit from quarter to quarter far more easily than a factory can. It decides when to sell a building at a gain, and how much to set aside for loans that may go bad. I think that explains a good part of the smooth profits, although yearly figures can't prove it. The American market regulator, the SEC, later looked at the accounts of 2002 and 2003 and alleged that some of the accounting broke the rules on purpose. General Electric paid $50 million to settle in 2009, without admitting or denying it.[^sec2009]
 
 ## A Lender Without Savers
 
@@ -87,17 +87,17 @@ As long as the rating held this worked very well, because the company could borr
 
 ## September 2008: The Phone Call to Washington
 
-When the investment bank Lehman Brothers failed in September 2008, many of those investors stopped lending. Henry Paulson, who was Treasury Secretary at the time, wrote in his book on the crisis that Immelt had already phoned him a week before to say that General Electric was struggling to sell its commercial paper. On the day Lehman went under he came by in person and said it was [very difficult to borrow for longer than overnight](https://www.propublica.org/article/paulson-ge-timeline){:target="_blank"}.
+When the investment bank Lehman Brothers failed in September 2008, many of those investors stopped lending. Henry Paulson, who was Treasury Secretary at the time, wrote in his book on the crisis that Immelt had already phoned him a week before to say that General Electric was struggling to sell its commercial paper. On the day Lehman went under he came by in person and said it was very difficult to borrow for longer than overnight.[^paulson]
 
 **In public the company kept saying that it had no trouble borrowing.**
 
-Meanwhile it was raising money wherever it could. Two weeks after Lehman's failure it [sold $3 billion of preferred shares to Warren Buffett's Berkshire Hathaway](https://www.ge.com/news/press-releases/ge-announces-common-stock-offering-warren-buffett-announces-investment-ge){:target="_blank"}, on which it had to pay a dividend of 10% a year, and it sold new ordinary shares to the public as well. The Federal Reserve [stepped in to buy commercial paper](https://www.federalreserve.gov/newsevents/pressreleases/monetary20081007c.htm){:target="_blank"}. In November, after Immelt had made his case in Washington, the government agreed to guarantee new debt of GE Capital as well, under a scheme drawn up for banks.
+Meanwhile it was raising money wherever it could. Two weeks after Lehman's failure it sold $3 billion of preferred shares to Warren Buffett's Berkshire Hathaway, on which it had to pay a dividend of 10% a year, and it sold new ordinary shares to the public as well.[^buffett] The Federal Reserve stepped in to buy commercial paper. In November, after Immelt had made his case in Washington, the government agreed to guarantee new debt of GE Capital as well, under a scheme drawn up for banks.
 
-General Electric survived, and it even reported a profit for that year. In February 2009 it cut its dividend by two-thirds, [the first cut since 1938](https://www.nbcnews.com/id/wbna29431869){:target="_blank"}. Two weeks later it lost its AAA rating, which was the reason it had been able to borrow so cheaply.
+General Electric survived, and it even reported a profit for that year. In February 2009 it cut its dividend by two-thirds, the first cut since 1938.[^cut] Two weeks later it lost its AAA rating, which was the reason it had been able to borrow so cheaply.
 
 ## Back to Making Things
 
-Immelt spent the next years making the lender smaller. In the spring of 2015 he went all the way and announced that [most of GE Capital would be sold](https://www.ge.com/news/press-releases/ge-create-simpler-more-valuable-industrial-company-selling-most-ge-capital-assets){:target="_blank"}, so that General Electric would be an industrial company again. Much of the money would go to the shareholders. The dividends and the company's purchases of its own shares:
+Immelt spent the next years making the lender smaller. In the spring of 2015 he went all the way and announced that most of GE Capital would be sold, so that General Electric would be an industrial company again. Much of the money would go to the shareholders. The dividends and the company's purchases of its own shares:
 
 {% capture code_payout %}
 ```python
@@ -123,21 +123,21 @@ equity = balance.loc["Total Shareholder Equity", "2014":"2019"]
 
 **In three years, from 2015 to 2017, shareholders received about $52 billion from a company that lost money over the same period.**
 
-The plan was that the factories would take over from the lender as the source of profit. At the end of 2015 General Electric completed [its largest industrial purchase ever](https://www.ge.com/news/press-releases/ge-completes-acquisition-alstom-power-and-grid-businesses){:target="_blank"}, the power business of the French company Alstom, which supplied gas and coal plants. The money that had gone to shareholders would not be there if the plan failed.
+The plan was that the factories would take over from the lender as the source of profit. At the end of 2015 General Electric completed its largest industrial purchase ever, the power business of the French company Alstom, which supplied gas and coal plants. The money that had gone to shareholders would not be there if the plan failed.
 
 ## Power and Insurance Went Wrong Together
 
-It did fail. There were more power plants than needed and [wind and solar were getting cheaper fast](https://ieefa.org/wp-content/uploads/2019/06/General-Electric-Misread-the-Energy-Transition_June-2019.pdf){:target="_blank"}, so orders for large turbines collapsed within two years of the Alstom deal. Immelt left in the summer of 2017. His successor John Flannery had to deal with the consequences, and in December the power division announced that [12,000 people would lose their jobs](https://www.ge.com/news/press-releases/ge-power-announces-global-headcount-reduction-12000-jobs-part-plan-take-out-1){:target="_blank"}.
+It did fail. There were more power plants than needed and wind and solar were getting cheaper fast, so orders for large turbines collapsed within two years of the Alstom deal. Immelt left in the summer of 2017. His successor John Flannery had to deal with the consequences, and in December the power division announced that 12,000 people would lose their jobs.
 
-The second blow came from a corner of GE Capital that had taken on no new business for more than ten years. It carried the risk of long-term care policies, sold by other insurers, which pay for a nursing home or help at home in old age. [People lived longer and more of them needed that care than expected](https://www.ge.com/sites/default/files/GE_Insurance_Update_011618_2_0.pdf){:target="_blank"}, and in January 2018 the company said it would have to [put aside about $15 billion](https://www.ge.com/news/press-releases/ge-provides-update-insurance-review-62b-after-tax-gaap-charge-4q17){:target="_blank"} to keep the promises made in those policies.
+The second blow came from a corner of GE Capital that had taken on no new business for more than ten years. It carried the risk of long-term care policies, sold by other insurers, which pay for a nursing home or help at home in old age. People lived longer and more of them needed that care than expected, and in January 2018 the company said it would have to put aside about $15 billion to keep the promises made in those policies.[^ltc]
 
 **The lender was mostly sold, and its old promises were still on the books.**
 
-General Electric was [taken out of the Dow Jones index](https://www.cnbc.com/2018/06/19/walgreens-replacing-ge-on-the-dow.html){:target="_blank"} that summer and replaced by a chain of drugstores. In the autumn Flannery was sent away after little more than a year, and the company wrote off nearly all the goodwill of its power business, the amount it had paid for acquisitions above the value of what it bought. The dividend went down to a single cent per quarter. The SEC concluded afterwards that investors had been misled about both power and insurance, and the company [paid $200 million](https://www.cnbc.com/2020/12/09/general-electric-pays-200-million-sec-fine-for-misleading-investors.html){:target="_blank"}, again without admitting or denying the findings.
+General Electric was taken out of the Dow Jones index that summer and replaced by a chain of drugstores. In the autumn Flannery was sent away after little more than a year, and the company wrote off nearly all the goodwill of its power business, the amount it had paid for acquisitions above the value of what it bought. The dividend went down to a single cent per quarter. The SEC concluded afterwards that investors had been misled about both power and insurance, and the company paid $200 million, again without admitting or denying the findings.[^sec2018]
 
 ## Twenty-Five Years Back to the Top
 
-For the first time the board picked a chief executive [who had not come up through the company](https://ieefa.org/wp-content/uploads/2019/06/General-Electric-Misread-the-Energy-Transition_June-2019.pdf){:target="_blank"}: Lawrence Culp, who had led the industrial group Danaher. He sold businesses to pay off debt, and then the pandemic of 2020 grounded the airlines. The jet engine division planned to cut [up to a quarter of its staff](https://www.ge.com/news/press-releases/update-covid-19-ge-aviation-business-impact){:target="_blank"}. The shares of General Electric against the S&P 500, the index of large American companies:
+For the first time the board picked a chief executive who had not come up through the company: Lawrence Culp, who had led the industrial group Danaher. He sold businesses to pay off debt, and then the pandemic of 2020 grounded the airlines. The jet engine division planned to cut up to a quarter of its staff. The shares of General Electric against the S&P 500, the index of large American companies:
 
 {% capture code_shares %}
 ```python
@@ -178,13 +178,13 @@ total_return = with_dividends.loc["2024-12-31"] / with_dividends.loc["2000-08-28
 
 The index had almost quadrupled in the meantime, even without its dividends. The shares of General Electric fell three times along the way and reached their lowest point in the spring of the pandemic.
 
-In November 2021 Culp announced that the company would [split into three](https://www.ge.com/news/press-releases/ge-plans-to-form-three-public-companies-focused-on-growth-sectors-of-aviation){:target="_blank"}. The medical scanners went their own way in early 2023 and the power and wind business in the spring of 2024. What remained makes jet engines and is called GE Aerospace.
+In November 2021 Culp announced that the company would split into three. The medical scanners went their own way in early 2023 and the power and wind business in the spring of 2024. What remained makes jet engines and is called GE Aerospace.
 
-By then airlines were flying again and [ordered engines and maintenance](https://www.geaerospace.com/news/press-releases/ge-aerospace-announces-fourth-quarter-2025-results){:target="_blank"} in large numbers, and in September 2025 the share price passed the old record, with the two spin-offs taken into account. In December 2025 it was about 7% above it.
+By then airlines were flying again and ordered engines and maintenance in large numbers, and in September 2025 the share price passed the old record, with the two spin-offs taken into account. In December 2025 it was about 7% above it.
 
 ## Then and Now: Siemens Met the Same Slump With Less Debt
 
-Siemens, the German maker of trains, turbines and medical scanners, was the closest thing General Electric had to a twin in Europe. The collapse in orders for large turbines hit it just as suddenly, and it announced [6,900 job cuts](https://www.cnbc.com/2017/11/16/siemens-to-cut-6900-jobs-worldwide-half-of-them-in-germany.html){:target="_blank"} three weeks before the American company announced its own. It also broke itself up: the medical business was [listed in 2018](https://www.siemens-healthineers.com/press/releases/pr-2018030202coen.html){:target="_blank"} and the power business [followed in 2020](https://assets.new.siemens.com/siemens/assets/api/uuid:3f251b8e-9078-4f9c-b952-d48a8352ca78/HQCOPR202009276009EN.pdf){:target="_blank"}. The debt of both companies compared with their equity:
+Siemens, the German maker of trains, turbines and medical scanners, was the closest thing General Electric had to a twin in Europe. The collapse in orders for large turbines hit it just as suddenly, and it announced 6,900 job cuts three weeks before the American company announced its own. It also broke itself up: the medical business was listed in 2018 and the power business followed in 2020. The debt of both companies compared with their equity:
 
 {% capture code_then_now %}
 ```python
@@ -211,6 +211,14 @@ debt_to_equity = balance.xs("Total Debt", level=1).loc[:, "2005":"2024"] / balan
 Siemens reported a profit in every year of the chart. It could decide for itself when to split and in which order, while General Electric first had to sell what it could to pay off its debts. The two differ in more than their debt, so I would not put everything down to that. However, it did decide how much room each had when things went wrong, much as [the cash on hand decided what Apple had to give up in 1997](/articles/apple-turnaround-1997).
 
 Profits made with borrowed money look the same in the net income line as any other profits. For an industrial company with a finance arm I would therefore look at the balance sheet first: how much debt there is for each dollar of equity, how much of it has to be renewed within a year, and whether more is paid out to shareholders than is earned. At General Electric the first two already looked worrying in 2007, the year of its record profit. They can't tell when lenders will stop lending, but they do show how much depends on them.
+
+[^value]: [Financial Advisor magazine on the market value of General Electric in 2000](https://www.fa-mag.com/news/ge-s--500-billion-market-loss-is-like-erasing-facebook-41120.html){:target="_blank"}
+[^sec2009]: [General Electric, press release on the SEC settlement of the 2002 and 2003 accounting issues, 2009](https://www.ge.com/news/press-releases/ge-announces-sec-settlement-2002-2003-accounting-issues){:target="_blank"}
+[^paulson]: [ProPublica, timeline of Paulson's contacts with General Electric, 2008](https://www.propublica.org/article/paulson-ge-timeline){:target="_blank"}
+[^buffett]: [General Electric, press release on the common stock offering and Berkshire Hathaway's investment, 1 October 2008](https://www.ge.com/news/press-releases/ge-announces-common-stock-offering-warren-buffett-announces-investment-ge){:target="_blank"}
+[^cut]: [NBC News on the General Electric dividend cut, February 2009](https://www.nbcnews.com/id/wbna29431869){:target="_blank"}
+[^ltc]: [General Electric, press release on the insurance review and the charge, 16 January 2018](https://www.ge.com/news/press-releases/ge-provides-update-insurance-review-62b-after-tax-gaap-charge-4q17){:target="_blank"}
+[^sec2018]: [CNBC on the $200 million SEC settlement, 9 December 2020](https://www.cnbc.com/2020/12/09/general-electric-pays-200-million-sec-fine-for-misleading-investors.html){:target="_blank"}
 
 ### Data and method
 
