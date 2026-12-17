@@ -91,7 +91,7 @@ def main() -> None:
         "title": "Sharpe ratio of US shares, bonds and a 60/40 mix",
         "source": US_SOURCE,
         "note": [
-            "The Sharpe ratio is the average yearly return above one-month Treasury bills divided by the standard deviation of that excess return, from calendar-year returns. Bills are the yardstick, so their own ratio is zero.",
+            "The Sharpe ratio is the average yearly return above one-month Treasury bills divided by the standard deviation of that excess return, from calendar-year returns. Bills are the yardstick, so their own excess return is zero.",
             "Shares are the whole US market with dividends. The bond is a ten-year Treasury bought at par each month at Shiller's yield and sold a month later. The 60/40 mix is set back to 60% shares and 40% bonds every month. Before 1953 Shiller's yields are yearly values spread over the months, which makes the bond return smoother than it was.",
         ],
         "tabs": [
@@ -189,6 +189,7 @@ def main() -> None:
         "source": JST_SOURCE,
         "note": [
             "Each ratio is the average yearly total return above short-term bills divided by the standard deviation of that excess return, after inflation in each market's own currency, over the years the database has for that market from 1870 to 2020, where it ends.",
+            "The US ratio here, 0.36, is lower than the 0.44 from Kenneth French's data, partly because these returns start in 1871 and include the decades before the First World War, when shares earned less above bills, and partly because the database's bill rates are higher before 1950. Neither changes the ranking.",
             "Returns after inflation keep the German hyperinflation of 1922 from swamping the average: in nominal terms German shares rose more than 20-fold that year. Years without data are left out, among them 1923 in Germany and gaps around the world wars, and some markets start later.",
         ],
         "tabs": [
@@ -225,8 +226,8 @@ def main() -> None:
         "format": "ratio",
         "x": order_h,
         "series": [
-            {"name": "Housing, as measured", "data": [r(table.loc[m, "housing"]) for m in order_h]},
-            {"name": "Housing, unsmoothed", "data": [r(table.loc[m, "housing_unsmoothed"]) for m in order_h]},
+            {"name": "Housing", "data": [r(table.loc[m, "housing"]) for m in order_h]},
+            {"name": "Unsmoothed housing", "data": [r(table.loc[m, "housing_unsmoothed"]) for m in order_h]},
             {"name": "Shares", "data": [r(table.loc[m, "equity"]) for m in order_h]},
         ],
     }
