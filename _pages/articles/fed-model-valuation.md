@@ -4,8 +4,8 @@ seo_title: "Fed Model Valuation: Earnings Yield vs Bond Yield Since 1871"
 date: 2027-04-08 15:00:00 +0200
 last_modified_at: 2027-04-08
 permalink: /articles/fed-model-valuation
-excerpt: "From 1960 to 2015 the gap between the earnings yield of US shares and the 10-year bond yield explained 0.6% of the variation in the return of the next ten years. The earnings yield on its own explained 14.9%."
-description: "The Fed model tested on US data from 1871 to 2025: the gap between earnings yield and bond yield explained 0.6% of ten-year returns, the earnings yield alone 14.9%."
+excerpt: "Comparing the earnings yield of US shares with the bond yield, as the Fed model does, said almost nothing about what shares would return over the next ten years. The earnings yield on its own said far more."
+description: "The Fed model tested on US data from 1871 to 2025: the gap between earnings yield and bond yield said almost nothing about the next ten years of returns, the earnings yield alone far more."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "Comparing what shares earn with what bonds pay looks like common sense, and it tracked the market for four decades. As a forecast of what shares would return, it added nothing to the earnings yield alone."
 key_points:
-  - "From 1960 to 1997 the earnings yield of US shares and the 10-year bond yield had a correlation of 0.70, against 0.06 from 1871 to 1959 and -0.23 from 1998 to 2025."
-  - "For starting months from 1960 to 2015 the Fed model gap explained 0.6% of the variation in the return of the next ten years after inflation, and the earnings yield on its own 14.9%."
-  - "From July 1997 to December 2015 the gap explained 56.1%, but those 222 months hold less than two separate decades, most of them a long fall in bond yields."
+  - "The earnings yield of US shares and the bond yield moved together only from about 1960 to 1997, when inflation pushed both up and then down."
+  - "As a forecast of the next ten years, the gap between the two yields said almost nothing, while the earnings yield on its own said far more: shares bought cheap on their earnings did better."
+  - "After 1997 the gap looked like a good forecast, but that rests on one long fall in bond yields and less than two separate decades."
 cover:
   image: /assets/images/articles/fed-model-valuation/cover.jpg
   alt: "Painting of a woman in a blue jacket and white headscarf standing at a table by a window, holding a small empty balance in her right hand, with pearls and gold on the table."
@@ -28,17 +28,17 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In September 1981 the 10-year US Treasury yield reached 15.3%, the highest in data that starts in 1871, while US shares earned 12.9% of their price. By the Fed model that made shares 2.4 percentage points dearer than bonds, and over the next ten years they returned 12.6% a year after inflation.
+In September 1981 the 10-year US Treasury yield reached 15.3%, the highest in data that starts in 1871. Shares earned 12.9% of their price, which is a lot, but by the Fed model, which compares the two, they were still dearer than bonds. Over the next ten years they returned more than 12% a year after inflation.
 
-Does the gap between the earnings yield of shares and the bond yield say what shares will return? For starting months from 1960 to 2015 it explained 0.6% of the variation in the return of the next ten years, against 14.9% for the earnings yield on its own. The comparison sits behind many arguments that low interest rates justify high prices, so it matters which half of it carries the information.
+Does the gap between what shares earn and what bonds pay tell you what shares will return? On this data it hardly did. Since 1960 it explained almost none of the difference between good and bad ten-year returns, while the earnings yield on its own explained about a seventh of it. The comparison sits behind many arguments that low interest rates justify high share prices, so it matters which half of it carries the information.
 
 Theory says that lower interest rates make future earnings worth more, and that buying at a lower price for the same earnings gives a higher return later. Nothing here contradicts either. The test is narrower: does subtracting the bond yield improve the forecast of what shares return after inflation? It doesn't cover whether shares then did better than bonds. I use Robert Shiller's monthly US stock market data from January 1871 to December 2025.
 
 ## The Two Yields Moved Together From 1960 to 1997
 
-The model takes its name from a Federal Reserve report. In its [Monetary Policy Report to the Congress of July 22, 1997](https://www.federalreserve.gov/boarddocs/hh/1997/july/reportsection2.htm){:target="_blank"} the Board of Governors showed a chart of the ratio of S&P 500 prices to the earnings analysts expected for the next twelve months, and wrote that "changes in this ratio have often been inversely related to changes in long-term Treasury yields". In July 1997 the 10-year yield exceeded the earnings-to-price ratio "by the largest amount since 1991". The Fed never presented it as a model, but strategists picked it up, and the version that spread compares the earnings yield, earnings over price, with the 10-year yield: shares are cheap when the earnings yield is higher and dear when it is lower.
+The model takes its name from a Federal Reserve report. In its [Monetary Policy Report to the Congress of July 22, 1997](https://www.federalreserve.gov/boarddocs/hh/1997/july/reportsection2.htm){:target="_blank"} the Board of Governors compared share prices with the earnings analysts expected, and wrote that "changes in this ratio have often been inversely related to changes in long-term Treasury yields". The Fed never presented it as a model, but strategists picked it up. The version that spread compares the earnings yield, a year's earnings divided by the share price, with the 10-year bond yield. Shares count as cheap when the earnings yield is the higher of the two and as dear when it is lower.
 
-I use trailing earnings, the past twelve months, because analysts' forecasts don't go back to 1871. The two yields, the gap between them and their correlation over rolling ten-year windows:
+I use the earnings of the past twelve months, because analysts' forecasts don't go back to 1871. How closely the two yields moved is measured by their correlation, where 1 means they move in step and 0 means they have nothing to do with each other. Over a century and a half the two yields went quite different ways:
 
 {% capture code_yields %}
 ```python
@@ -66,13 +66,13 @@ average_gap = {"1871 to 1959": gap.loc["1871-01":"1959-12"].mean(), "1960 to 202
 {% endcapture %}
 {% include ft-chart.html id="fm-yields" src="/assets/data/article-charts.json" label="Earnings yield of the S&P Composite index and the 10-year US bond yield from 1871 to 2025, the gap between them and their ten-year rolling correlation" code=code_yields mcp="Using Robert Shiller's US stock market data, what were the earnings yield of the S&P Composite index, the 10-year bond yield and the equity-bond yield gap in September 1981, July 1997, December 1999 and July 2012?" %}
 
-**From 1960 to 1997 the two yields had a correlation of 0.70, against 0.06 from 1871 to 1959 and -0.23 from 1998 to 2025.** In the ten years to October 1990 it reached 0.92. So the Fed wrote down the relationship near the end of the one stretch of history in which it held.
+**The two yields moved closely together only from about 1960 to 1997, hardly at all before that and slightly the other way after it.** So the Fed wrote the relationship down near the end of the one stretch of history in which it held.
 
-Next to that, the level of the gap moved. From 1871 to 1959 shares earned 4.5 percentage points more than bonds paid, on average. From 1960 to 2025 the difference averaged 0.3 points. A rule that called shares fair at a gap of zero would have called them cheap in almost every month of the first 89 years.
+Next to that, the gap itself was far from zero for a long time. Before 1960 shares earned about 4.5 percentage points more than bonds paid, on average. A rule that called shares fair at a gap of zero would have called them cheap in almost every month of those years.
 
-## The Gap Explained 0.6% of the Next Ten Years
+## The Gap Said Almost Nothing About the Next Ten Years
 
-A valuation measure earns its place by what it says about later returns. I set each measure against the return per year of the next ten years, with dividends reinvested and after consumer prices, and use R-squared, the share of the variation in that return a straight line through the measure explains. The four measures for starting months from 1960 to 2015, with the full history from 1881 in the other tab:
+A valuation measure earns its place by what it says about later returns. So for every month I took the return per year of the next ten years, with dividends reinvested and after inflation, and asked how much of the difference between good and bad decades each measure could account for. That share is called R-squared: 0% means the measure says nothing about the decade ahead and 100% that it explains it completely. For starting months from 1960 to 2015:
 
 {% capture code_fit %}
 ```python
@@ -129,15 +129,15 @@ for name, series in measures.items():
 {% endcapture %}
 {% include ft-chart.html id="fm-fit" src="/assets/data/article-charts.json" label="Share of the variation in the return after inflation of the next ten years explained by the earnings yield, the Fed model gap, the bond yield and the gap with a real bond yield, starting months 1960 to 2015 and 1881 to 2015" code=code_fit mcp="Using Robert Shiller's US stock market data, what were the earnings yield, the 10-year bond yield and the real total return price of the S&P Composite index in September 1981 and September 1991, and in December 1999 and December 2009?" %}
 
-**For starting months from 1960 to 2015 the Fed model gap explained 0.6% of the variation in the return of the next ten years, and the earnings yield on its own 14.9%.** What the gap explained could simply be chance, while the link with the earnings yield is too strong for that. Over the full history from 1881 the gap did better, at 11.0%, and still explained half as much as the earnings yield, at 21.8%.
+**The Fed model gap accounted for less than 1% of the difference between good and bad decades, and the earnings yield on its own for about 15%.** What the gap explained could simply be chance, while the link with the earnings yield is too strong for that. Over the full history from 1881 the gap did better, but it still explained only half as much as the earnings yield.
 
-The reason is in the third bar. From 1960 to 2015 a high bond yield tended to come before a high return on shares, and the bond yield alone explained 9.7%. A high earnings yield came before high returns as well, so when the Fed model subtracts one from the other, the two largely cancel out. The bond yield also had nothing to add: over 1881 to 2015, once the earnings yield is known, its effect on the next ten years was close to zero.
+The reason is that both halves of the gap pointed the same way. From 1960 to 2015 a high bond yield tended to come before good years for shares, and so did a high earnings yield. When the Fed model subtracts one from the other, the two largely cancel out. Once the earnings yield is known, the bond yield added nothing: over the full history its effect on the next ten years was close to zero.
 
 Clifford Asness reached the same result in [Fight the Fed Model](https://www.aqr.com/Insights/Research/Journal-Article/Fight-the-Fed-Model){:target="_blank"} (Journal of Portfolio Management, 2003). His summary was that the model "has no power to forecast long-term real stock returns", while "the market's unadjusted P/E alone" had been very effective.
 
-## The Dearest Fifth by the Fed Model Returned 7.0% a Year
+## Shares the Fed Model Called Dear Still Did Well
 
-R-squared is hard to use in a return assumption, so the next view sorts the 672 starting months from 1960 to 2015 into five groups of equal size, once by the gap and once by the earnings yield. The average return of the next ten years per group:
+A share of explained variation is hard to use in a return assumption. So I also sorted the starting months from 1960 to 2015 into five groups of equal size, from dear to cheap, once by the gap and once by the earnings yield, and took the average return of the next ten years in each group:
 
 {% capture code_fifths %}
 ```python
@@ -174,11 +174,9 @@ episodes = pd.DataFrame({"Earnings yield": earnings_yield, "Gap": gap, "Next ten
 {% endcapture %}
 {% include ft-chart.html id="fm-fifths" src="/assets/data/article-charts.json" label="Average return per year after inflation of the S&P Composite index over the next ten years for five groups of months sorted by the Fed model gap and by the earnings yield, 1960 to 2015" code=code_fifths mcp="Using Robert Shiller's US stock market data, what were the earnings yield, the 10-year bond yield and the equity-bond yield gap of the S&P Composite index in December of every year from 1960 to 2015?" %}
 
-**The fifth of months the Fed model called dearest returned 7.0% a year after inflation over the next ten years, twice the 3.3% of the middle fifth.** The gap did pick out the best starting months: its cheapest fifth returned 9.4% a year without a losing decade. But the two fifths it called dearest came next, ahead of the two in between.
+**The months the Fed model called dearest went on to return about 7% a year after inflation, twice as much as the months in the middle.** Its cheapest group did best, but the two groups it called dearest came next, well ahead of the two in the middle, so its ranking said little about which starting months would turn out well. Sorted by the earnings yield the picture is much clearer: the two cheapest groups returned about 9% a year and the other three about 4%.
 
-The earnings yield separated cheap from dear more clearly. Its three lowest fifths returned between 3.4% and 5.2% a year and its two highest 8.7% and 9.5%. The highest fifth had no losing decade in 135 months.
-
-September 1981 and December 1999 show where the gap went wrong. In both months it gave the same signal, shares more than 2 points dearer than bonds. After September 1981 shares returned 12.6% a year, after December 1999 they lost 3.2% a year. The earnings yield told the two apart, at 12.9% in 1981 and 3.4% in 1999. The gap made them look alike because the bond yield was 15.3% in the first month and 6.3% in the second.
+Two months show where the gap went wrong. In September 1981 and in December 1999, near the top of the dot-com bubble, it gave the same signal: shares a little dearer than bonds. After 1981 shares returned more than 12% a year over the next decade, and after 1999 they lost about 3% a year. The earnings yield told the two apart, high in 1981 and very low in 1999. The gap made them look alike only because the bond yield was so much higher in 1981.
 
 ## Inflation Moved Both Yields, but Only One Is Real
 
@@ -209,15 +207,15 @@ peaks = inflation_and_yields.idxmax()
 {% endcapture %}
 {% include ft-chart.html id="fm-inflation" src="/assets/data/article-charts.json" label="Consumer price inflation, the earnings yield of the S&P Composite index and the 10-year US Treasury yield from 1960 to 2025" code=code_inflation mcp="Using Robert Shiller's US stock market data, what were the consumer price index, the earnings yield of the S&P Composite index and the 10-year bond yield in March 1980, April 1980 and September 1981, and what was the inflation over the twelve months to March 1980?" %}
 
-**From 1960 to 2025 the earnings yield had a correlation of 0.76 with inflation over the past twelve months.** Inflation peaked at 14.8% in March 1980, the earnings yield at 14.7% a month later and the bond yield at 15.3% in September 1981. The bond yield followed the inflation of the past ten years even more closely, with a correlation of 0.89.
+**From 1960 to 2025 the earnings yield rose and fell with inflation, and the bond yield did so even more closely.** Inflation peaked at almost 15% in March 1980, and both yields reached their highest point within about a year and a half of it.
 
-Franco Modigliani and Richard Cohn saw the error in this at the top of that inflation, in [Inflation, Rational Valuation and the Market](https://doi.org/10.2469/faj.v35.n2.24){:target="_blank"} (Financial Analysts Journal, 1979). A bond pays a fixed coupon, so its yield has to cover inflation. A company's earnings rise with the prices it charges, so the earnings yield is closer to a real yield. Investors who discount earnings at a nominal rate push share prices too low when inflation is high and too high when it is low. Tying the earnings yield to the nominal bond yield, as the Fed model does, builds that mistake in.
+Franco Modigliani and Richard Cohn saw the error in this at the top of that inflation, in [Inflation, Rational Valuation and the Market](https://doi.org/10.2469/faj.v35.n2.24){:target="_blank"} (Financial Analysts Journal, 1979). A bond pays a fixed coupon, so its yield has to cover inflation. A company's earnings rise with the prices it charges, so the earnings yield is closer to a yield after inflation. Investors who compare it with a bond yield that includes inflation push share prices too low when inflation is high and too high when it is low. The Fed model builds that mistake in.
 
-Take inflation out of the bond yield and the comparison works better. With the average inflation of the past ten years taken off, the gap explained 25.4% of the next ten years from 1960 to 2015, against 14.9% for the earnings yield alone. Past inflation is a rough stand-in for the inflation investors expected, so I would only read this as a direction.
+Take inflation out of the bond yield and the comparison works better. With the average inflation of the past ten years taken off the bond yield, the gap explained about a quarter of the difference between good and bad decades from 1960 to 2015, more than the earnings yield alone. Past inflation is only a rough stand-in for the inflation investors expected, so I would read this as a direction and no more.
 
-## After 1997 the Gap Worked, on Less Than Two Decades
+## After 1997 the Gap Looked Good Because Bond Yields Fell
 
-The sensitivity check splits the history at July 1997, the month of the Fed's report. If the gap carried information, it should show in the years after the idea spread. The share of the next ten years explained by the earnings yield and by the gap in three periods, on trailing earnings and on the ten-year average of earnings behind CAPE:
+As a check I split the history at July 1997, the month of the Fed's report. If the gap carried information, it should show in the years after the idea spread:
 
 {% capture code_check %}
 ```python
@@ -262,19 +260,17 @@ months = pd.DataFrame({"Earnings yield": earnings_yield, "Bond yield": bond_yiel
 {% endcapture %}
 {% include ft-chart.html id="fm-check" src="/assets/data/article-charts.json" label="Share of the variation in the return of the next ten years explained by the earnings yield and the Fed model gap for starting months 1881 to 1959, 1960 to 1996 and July 1997 to 2015, on trailing earnings and on CAPE earnings" code=code_check mcp="Using Robert Shiller's US stock market data, what were the earnings yield, the 10-year bond yield, the equity-bond yield gap and the CAPE of the S&P Composite index in July 1997, March 2009 and July 2012?" %}
 
-**From July 1997 to December 2015 the gap explained 56.1% of the next ten years, against 19.6% for the earnings yield, while from 1960 to 1996 it explained 7.0%.** That is the first trap. The 222 months after the report hold less than two separate decades, and most of them were one long fall in bond yields, from 6.2% in July 1997 to 1.5% in July 2012. In that month the gap was 4.9 points, and shares returned 10.4% a year over the next ten. Any measure that subtracts the bond yield was bound to look good over a stretch like that.
+**After 1997 the gap explained more than half of the difference between good and bad decades, far more than the earnings yield, but that rests on one long fall in bond yields.** The months after the report hold less than two separate decades, and in most of them the 10-year yield went down, to 1.5% in the summer of 2012. Any measure that subtracts the bond yield was bound to look good over a stretch like that. From 1960 to 1996 the gap explained very little, and before 1960, when the bond yield hardly moved, it did about as well as the earnings yield.
 
-The second trap is the earnings. In March 2009 trailing earnings had collapsed with the write-offs of the banking crisis, the earnings yield was 0.9%, and the gap said shares were 1.9 points dearer than bonds. They returned 14.3% a year over the next ten years. The ten-year average of earnings smooths that out, and on it the long-run result is the same: from 1881 to 2015 the CAPE earnings yield explained 26.3% and the gap on it 16.4%, and from 1960 to 1996 the gap explained 3.4%.
-
-Before 1960 the gap matched the earnings yield, 30.2% against 27.4%, because the bond yield moved little in those years. The gap only beat the earnings yield in the two periods when bond yields barely moved or fell for years.
+The earnings can mislead as well. In March 2009, in the middle of the financial crisis, the write-offs of the banks had wiped out most of the past year's earnings. The earnings yield fell below 1%, so the gap called shares dear, and over the next ten years they returned about 14% a year. The ten-year average of earnings behind CAPE, the cyclically adjusted price-to-earnings ratio, smooths out a year like that. On it the long-run result is the same: the earnings yield explained more than the gap.
 
 ## What This Means for a Stocks-Against-Bonds Comparison
 
-The Fed model described the market from 1960 to 1997, when inflation pushed both yields up and then down. As a forecast of share returns it added nothing that the earnings yield didn't already give: from 1960 to 2015 the gap explained 0.6% of the next ten years against 14.9%. Low interest rates can explain why prices are high. On this data, shares bought at a high price still tended to return less afterwards, so a low nominal bond yield is not a reason to expect more from a low earnings yield.
+The Fed model described the market from 1960 to 1997, when inflation pushed both yields up and then down. As a forecast of share returns it added nothing that the earnings yield didn't already give. Low interest rates can explain why share prices are high. On this data, though, shares bought at a high price still tended to return less afterwards, so a low bond yield is no reason to expect more from expensive shares.
 
-Where a comparison with bonds is needed, in a strategic asset mix or an equity risk premium, the data points to a real bond yield. The version with ten years of past inflation taken off explained 25.4% from 1960 to 2015. The inflation-linked Treasury yield, which exists from 1997, and the excess CAPE yield do the same job with less guesswork about expected inflation.
+Where a comparison with bonds is needed, in a strategic asset mix or an equity risk premium, the data points to a real bond yield, the yield after inflation. The inflation-linked Treasury yield, which exists from 1997, and the excess CAPE yield, the CAPE earnings yield minus the real bond yield, do that job with less guesswork about expected inflation.
 
-The years after 1997 are a warning for any test like this one, because a single long fall in rates made the gap look like the best measure in the data. In December 2025, where this data ends, the earnings yield was 3.4% and the bond yield 4.1%, a gap of -0.7 points. The series to watch are the earnings yield on its own, the real bond yield and the ten-year correlation of the two yields. That correlation was below zero for most of the time from 2006 to 2019 and stood at 0.1 in December 2025, far from the 0.92 of 1990.
+The years after 1997 are a warning for any test like this one, because a single long fall in rates made the gap look like the best measure in the data. In December 2025, where this data ends, the earnings yield was 3.4% and the bond yield 4.1%, so by the Fed model shares were dear. The series to watch are the earnings yield on its own, the real bond yield and how closely the two yields move together, which at the end of 2025 was hardly at all.
 
 ### Data and method
 
