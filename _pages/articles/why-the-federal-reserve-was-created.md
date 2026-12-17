@@ -24,13 +24,13 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In 1907 Paul Warburg, a German-born banker in New York, wrote in the New York Times that the American financial system was [at about the same point](https://www.federalreservehistory.org/essays/jekyll-island-conference){:target="_blank"} that Europe had reached in the time of the Medicis. It was quite a thing to say about one of the fastest growing economies in the world. But the country had thousands of banks and no central bank, so when people lost faith in those banks, nobody had the task of helping them.
+In 1907 Paul Warburg, a German-born banker in New York, wrote in the New York Times that the American financial system was at about the same point that Europe had reached in the time of the Medicis.[^warburg] It was quite a thing to say about one of the fastest growing economies in the world. But the country had thousands of banks and no central bank, so when people lost faith in those banks, nobody had the task of helping them.
 
 A few months later the panic of 1907 broke out in New York. This is the story of why a country that had let one national bank close decided to build another, and of what happened the first time it was really needed.
 
 ## A President Who Did Not Trust Banks
 
-The United States did once have something that looked like a central bank. The Second Bank of the United States had branches across the country and issued notes that people trusted. President Andrew Jackson [wanted to get rid of it](https://www.federalreservehistory.org/essays/second-bank-of-the-us){:target="_blank"}. He had once sold land for paper notes that turned out to be worthless, and he thought that the Bank gave too much power to a few private citizens. He vetoed its new charter in 1832, won the election of that year and moved the government's money to other banks. The old charter ran out in 1836.
+The United States did once have something that looked like a central bank. The Second Bank of the United States had branches across the country and issued notes that people trusted. President Andrew Jackson wanted to get rid of it. He had once sold land for paper notes that turned out to be worthless, and he thought that the Bank gave too much power to a few private citizens. He vetoed its new charter in 1832, won the election of that year and moved the government's money to other banks. The old charter ran out in 1836.
 
 Even the Second Bank had not seen it as its job to rescue other banks, and panics happened while it existed as well as after it. The number of years with a banking crisis since 1800, next to the United Kingdom and Canada:
 
@@ -58,9 +58,9 @@ crisis_years = {country: [str(year) for year in crises.index[crises[country] == 
 
 **By 1907 the United States had been through ten banking crises in less than a century.**
 
-Behind each of those steps is a story like that of 1873, when [too many railroads](https://www.federalreservehistory.org/essays/banking-panics-of-the-gilded-age){:target="_blank"} had been built with borrowed money. Jay Cooke and Co., a bank that had put a lot into one of them, went under, and the New York Stock Exchange closed for the first time in its history. The panic spread to banks as far away as Illinois and was blamed for the depression that followed.
+Behind each of those steps is a story like that of 1873, when too many railroads had been built with borrowed money. Jay Cooke and Co., a bank that had put a lot into one of them, went under, and the New York Stock Exchange closed for the first time in its history. The panic spread to banks as far away as Illinois and was blamed for the depression that followed.
 
-Britain had known panics of its own, and in 1866 it was level with the United States in this count. That year Overend and Gurney, a London firm that everybody trusted, collapsed, and the Bank of England lent out almost everything it had. Walter Bagehot, the editor of The Economist, drew the lesson in 1873: a central bank should keep a large reserve and lend from it "[very freely in periods of panic](https://www.gutenberg.org/cache/epub/4359/pg4359.txt){:target="_blank"}". From then until the First World War Britain had half as many crisis years as the United States. The count can't prove that lending made the difference.
+Britain had known panics of its own, and in 1866 it was level with the United States in this count. That year Overend and Gurney, a London firm that everybody trusted, collapsed, and the Bank of England lent out almost everything it had. Walter Bagehot, the editor of The Economist, drew the lesson in 1873: a central bank should keep a large reserve and lend from it "very freely in periods of panic".[^bagehot] From then until the First World War Britain had half as many crisis years as the United States. The count can't prove that lending made the difference.
 
 The count did not stop at the founding of the Federal Reserve, although it has gone up more slowly since. In 2025 it stood at 14 for the United States, and the last step is the financial crisis that began in 2007.
 
@@ -89,13 +89,13 @@ index = money[["M0", "M2"]] / money[["M0", "M2"]].iloc[0] * 100
 
 **In 1880 there were three dollars of money for every dollar of cash, and by 1907 almost six.**
 
-The rules of the time made this more fragile. National banks could only issue notes [backed by government bonds](https://www.federalreservehistory.org/essays/national-banking-acts){:target="_blank"}, so the amount of paper money depended on the bonds and not on how many people wanted notes. Next to that, a bank in a small town was allowed to keep part of its required reserve as a deposit with a bank in a larger city, which could in turn keep part of its own in New York. On paper everybody had a reserve. In a panic it turned out that several banks were counting on the same dollar.
+The rules of the time made this more fragile. National banks could only issue notes backed by government bonds, so the amount of paper money depended on the bonds and not on how many people wanted notes. Next to that, a bank in a small town was allowed to keep part of its required reserve as a deposit with a bank in a larger city, which could in turn keep part of its own in New York. On paper everybody had a reserve. In a panic it turned out that several banks were counting on the same dollar.
 
 A fixed exchange rate has the same weakness, as Mexico found out [with the peso in 1994](/articles/tequila-crisis-1994).
 
 ## Every Autumn the Harvest Emptied New York's Vaults
 
-The strain came back every year. In the autumn [farmers needed cash](https://www.federalreservehistory.org/essays/banking-panics-of-the-gilded-age){:target="_blank"} to bring their crops to market, so the country banks asked New York for their money. New York had lent much of it to stockbrokers, who used it to buy shares. With no way to make more notes, the only thing that could give was the price of borrowing. Short-term interest rates in the United States and in the United Kingdom:
+The strain came back every year. In the autumn farmers needed cash to bring their crops to market, so the country banks asked New York for their money. New York had lent much of it to stockbrokers, who used it to buy shares. With no way to make more notes, the only thing that could give was the price of borrowing. Short-term interest rates in the United States and in the United Kingdom:
 
 {% capture code_rates %}
 ```python
@@ -121,7 +121,7 @@ A loan could be cheap one year and very expensive the next. Higher rates also lo
 
 ## Wall Street Turned to J.P. Morgan
 
-In October 1907 two speculators, F. Augustus Heinze and Charles Morse, [tried to corner the shares](https://www.federalreservehistory.org/essays/panic-of-1907){:target="_blank"} of a copper company and lost a fortune. Depositors ran from the banks connected to them, and then it came out that the president of the Knickerbocker Trust Company was an associate of Morse. Trust companies did much the same as banks, but kept far less cash. The run on the Knickerbocker came at a bad moment, because share prices had already been falling for a year:
+In October 1907 two speculators, F. Augustus Heinze and Charles Morse, tried to corner the shares of a copper company and lost a fortune.[^panic] Depositors ran from the banks connected to them, and then it came out that the president of the Knickerbocker Trust Company was an associate of Morse. Trust companies did much the same as banks, but kept far less cash. The run on the Knickerbocker came at a bad moment, because share prices had already been falling for a year:
 
 {% capture code_panic %}
 ```python
@@ -153,19 +153,19 @@ Then the runs spread to the other trusts and Morgan changed his mind. He collect
 
 ## Six Men Went on a Duck Hunt
 
-Morgan had helped to end a panic before, in the 1890s, and it was uncomfortable that a whole country depended on [one wealthy man](https://www.federalreservehistory.org/essays/federal-reserve-act-signed){:target="_blank"}. Congress set up a commission under Senator Nelson Aldrich, which travelled to Europe to see how the central banks there worked. Aldrich came back convinced that America needed one too.
+Morgan had helped to end a panic before, in the 1890s, and it was uncomfortable that a whole country depended on one wealthy man. Congress set up a commission under Senator Nelson Aldrich, which travelled to Europe to see how the central banks there worked. Aldrich came back convinced that America needed one too.
 
-He also knew how it would look if Wall Street helped to design it. In November 1910 he invited a few bankers and officials, Warburg among them, to the Jekyll Island Club off the coast of Georgia. The trip was [passed off as a duck hunt](https://www.federalreservehistory.org/essays/jekyll-island-conference){:target="_blank"}. The men had to come to the train one by one and used first names only, so that the staff would not recognise them. After more than a week of work they had a plan. For the next twenty years they denied that the meeting had taken place.
+He also knew how it would look if Wall Street helped to design it. In November 1910 he invited a few bankers and officials, Warburg among them, to the Jekyll Island Club off the coast of Georgia. The trip was passed off as a duck hunt. The men had to come to the train one by one and used first names only, so that the staff would not recognise them. After more than a week of work they had a plan. For the next twenty years they denied that the meeting had taken place.
 
 The Democrats wanted nothing to do with Aldrich's plan, which they thought gave the largest banks too much influence, and they campaigned against it in 1912. Woodrow Wilson won that election, and then his own party wrote a law that looked a lot like it.
 
 **The technique stayed nearly the same, and the fight was about who would be in charge.**
 
-The answer was a compromise: twelve regional Reserve Banks, with a board in Washington above them. Wilson signed the Federal Reserve Act on 23 December 1913. Its [official title](https://www.federalreserve.gov/aboutthefed/officialtitle-preamble.htm){:target="_blank"} promises 'an elastic currency', which is money that can grow when people ask for it. When the twelve banks [opened their doors](https://www.federalreservehistory.org/essays/feds-formative-years){:target="_blank"} in November 1914, Europe was already at war. Strong, who had gone through the Knickerbocker's books seven years earlier, was the first head of the one in New York.
+The answer was a compromise: twelve regional Reserve Banks, with a board in Washington above them. Wilson signed the Federal Reserve Act on 23 December 1913. Its official title promises 'an elastic currency', which is money that can grow when people ask for it. When the twelve banks opened their doors in November 1914, Europe was already at war. Strong, who had gone through the Knickerbocker's books seven years earlier, was the first head of the one in New York.
 
 ## Then and Now: The Fed Failed When It Was Needed Most
 
-At first the new system seemed to do what it was made for. The economist Jeffrey Miron [found](https://ideas.repec.org/a/aea/aecrev/v76y1986i1p125-40.html){:target="_blank"} that the swings in interest rates within the year became much smaller after 1914, and that panics became rarer. Then, a year after the stock market crash of 1929, Caldwell and Company, a large financial group in Nashville, [collapsed](https://www.federalreservehistory.org/essays/banking-panics-1930-31){:target="_blank"}. Its banks closed, people in other towns rushed to theirs, and within weeks hundreds of banks had stopped paying. What happened to the amount of money in the country after 1907 and after 1929:
+At first the new system seemed to do what it was made for. The economist Jeffrey Miron found that the swings in interest rates within the year became much smaller after 1914, and that panics became rarer.[^miron] Then, a year after the stock market crash of 1929, Caldwell and Company, a large financial group in Nashville, collapsed. Its banks closed, people in other towns rushed to theirs, and within weeks hundreds of banks had stopped paying. What happened to the amount of money in the country after 1907 and after 1929:
 
 {% capture code_then_now %}
 ```python
@@ -201,10 +201,15 @@ unemployment = economics.get_unemployment_rate(countries=["United States"], peri
 
 There was even more cash than before. What vanished were deposits, because banks failed and people who still had money preferred to keep it at home. Prices fell along with it, which made every debt harder to pay back.
 
-The Federal Reserve had the tools to lend, but most American banks had never joined it, and the twelve Reserve Banks could not agree on whether those outsiders were their problem. Atlanta thought they were and rushed cash to the towns where people were queuing. St. Louis refused, and hundreds of banks in its district failed. The Federal Reserve's own history calls letting the money supply shrink its "[most serious sin of omission](https://www.federalreservehistory.org/essays/great-depression){:target="_blank"}". It ended in March 1933, when President Roosevelt, in office for little more than a day, [closed every bank in the country](https://www.federalreservehistory.org/essays/bank-holiday-of-1933){:target="_blank"} to stop the runs.
+The Federal Reserve had the tools to lend, but most American banks had never joined it, and the twelve Reserve Banks could not agree on whether those outsiders were their problem. Atlanta thought they were and rushed cash to the towns where people were queuing. St. Louis refused, and hundreds of banks in its district failed. The Federal Reserve's own history calls letting the money supply shrink its "most serious sin of omission".[^sin] It ended in March 1933, when President Roosevelt, in office for little more than a day, closed every bank in the country to stop the runs.
 
 When a banking system is under strain, I would look at the amount of money for every dollar of cash. It creeps up for decades as long as people trust their banks, and when it drops within a year or two, they are taking their deposits out.
 
+[^warburg]: [Federal Reserve History, the Jekyll Island conference](https://www.federalreservehistory.org/essays/jekyll-island-conference){:target="_blank"}
+[^bagehot]: [Walter Bagehot, Lombard Street (1873)](https://www.gutenberg.org/cache/epub/4359/pg4359.txt){:target="_blank"}
+[^panic]: [Federal Reserve History, the panic of 1907](https://www.federalreservehistory.org/essays/panic-of-1907){:target="_blank"}
+[^miron]: [Jeffrey Miron, American Economic Review, 1986](https://ideas.repec.org/a/aea/aecrev/v76y1986i1p125-40.html){:target="_blank"}
+[^sin]: [Federal Reserve History, the Great Depression](https://www.federalreservehistory.org/essays/great-depression){:target="_blank"}
 
 ### Data and method
 
