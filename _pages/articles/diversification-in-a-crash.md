@@ -4,8 +4,8 @@ seo_title: "Diversification in a Crash: Stock Market Correlations Tested"
 date: 2026-12-17 15:00:00 +0100
 last_modified_at: 2026-12-17
 permalink: /articles/diversification-in-a-crash
-excerpt: "In the S&P 500's worst fifth of months between 1991 and 2025 it lost 5.4% on average and five other stock markets lost 5.1%. Government bonds held their value in 15 of the 24 worst years for US shares since 1872."
-description: "Diversification in a crash, tested: five stock markets fell 5.1% when the S&P 500 fell 5.4%, while bonds held up in 15 of the 24 worst years for US shares."
+excerpt: "In the S&P 500's worst fifth of months between 1991 and 2025 it lost 5.4% on average and five other stock markets lost 5.1%. Since 1872 US shares have lost more than a tenth after inflation in 24 years, and in 15 of them a government bond still made money."
+description: "Diversification in a crash, tested: five stock markets fell 5.1% when the S&P 500 fell 5.4%, while a government bond made money in 15 of the 24 years since 1872 in which US shares lost more than a tenth."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -16,8 +16,8 @@ series: ideas
 standfirst: "Harry Markowitz showed in 1952 that spreading money over assets lowers risk without lowering the expected return. I looked at how much of that is left in the months in which markets fall."
 key_points:
   - "Between 1991 and 2025 a portfolio of six stock markets had a volatility of 14.8% a year against 18.2% for the average single market, which is 19% less risk."
-  - "In the fifth of months with the lowest return on the S&P 500 it lost 5.4% on average and the other five markets lost 5.1%. The correlation between the six rose from 0.39 in the five years to December 1995 to 0.82 in the five years to May 2009, and was back at 0.46 in the five years to December 2025."
-  - "US government bonds had a gain after inflation in 15 of the 24 calendar years since 1872 in which US shares lost more than 10%, but across sixteen countries bonds had a gain in 41% of such years, 82% since 1990 and 31% in 1950 to 1989, against 68% for housing."
+  - "In the fifth of months with the lowest return on the S&P 500 it lost 5.4% on average and the other five markets lost 5.1%. Measured over the five years before each date, the correlation between the six rose from 0.39 in December 1995 to 0.82 in May 2009 and was back at 0.46 in December 2025."
+  - "Since 1872 US shares lost more than 10% after inflation in 24 years, and in 15 of them a US government bond still made money. Across sixteen countries bonds made money in 41% of such years: 82% since 1990 and 31% from 1950 to 1989, against 68% for housing."
 cover:
   image: /assets/images/articles/diversification-in-a-crash/cover.jpg
   alt: "Oil painting from the 1560s of a young woman in a red dress holding a large wicker basket piled high with white eggs, with a hen looking on from the right against a dark background."
@@ -30,7 +30,7 @@ cover:
 
 In October 2008 the S&P 500 lost 16.9%. The FTSE 100, the DAX, the CAC 40, the Nikkei 225 and the Hang Seng lost between 10.7% and 23.8% in the same month. Over all months from 1991 to 2025 the average correlation between the six indices was 0.61.
 
-Does diversification work in a crash? Over all months it did what theory says: the six markets together carried 19% less risk than one. In a crash it depends on what you spread the money over. Across regions, by owning several stock markets, little of the benefit was left. In the fifth of months with the lowest return on the S&P 500, that index lost 5.4% on average and the other five lost 5.1%. Across asset classes, by owning bonds next to shares, it did better in the United States: government bonds had a gain in 15 of the 24 worst calendar years for US shares. In sixteen countries since 1870 the answer depended on the period, with bonds protecting only since 1990 and housing holding up best. Over periods of five years a spread over many countries did lower the loss as well.
+Does diversification work in a crash? Over all months it did what theory says: the six markets together carried 19% less risk than one. In a crash it depends on what you spread the money over. Across regions, by owning several stock markets, little of the benefit was left. In the fifth of months with the lowest return on the S&P 500, that index lost 5.4% on average and the other five lost 5.1%. Across asset classes, by owning bonds next to shares, it did better in the United States: in 24 years since 1872 US shares lost more than a tenth after inflation, and in 15 of them a government bond still made money. In sixteen countries since 1870 the answer depended on the period, with bonds protecting only since 1990 and housing holding up best. Over periods of five years a spread over many countries did lower the loss as well.
 
 This matters because risk models and strategic allocations are built on one correlation per pair of assets, measured over all months, while the losses come in a small number of them. The test is about whole stock markets in the months in which US shares fell, so it says nothing about the other well-known kind of diversification, owning many companies instead of a few. I use the month-end closes of six stock indices from 1991 to 2025, Robert Shiller's US stock market data from 1871 to 2025 and the yearly returns of sixteen countries in the Jordà-Schularick-Taylor Macrohistory Database from 1870 to 2020.
 
@@ -131,11 +131,11 @@ since_2020 = np.mean([matrix.loc[a, b] for a, b in pairs])
 {% endcapture %}
 {% include ft-chart.html id="dv-correlation" src="/assets/data/article-charts.json" label="Average correlation of the monthly returns of six stock markets over the 60 months to each month, 1995 to 2025" code=code_correlation mcp="With Yahoo Finance as the source and monthly periods, what were the closes of the S&P 500, FTSE 100, DAX, CAC 40, Nikkei 225 and Hang Seng indices (^GSPC, ^FTSE, ^GDAXI, ^FCHI, ^N225, ^HSI) from December 1990 to December 2025, and what was the average correlation between their monthly returns from January 1991 to December 1995, from June 2004 to May 2009 and from January 2021 to December 2025?" %}
 
-**The average correlation was 0.39 in the five years to December 1995 and 0.82 in the five years to May 2009.** For six markets with the same volatility, a correlation of 0.39 takes 30% off the risk of a single market and a correlation of 0.82 takes 8% off. By the measure Markowitz used, three quarters of the benefit was gone in the five years that included the falls of 2008.
+**Measured over the five years before each date, the average correlation was 0.39 in December 1995 and 0.82 in May 2009.** For six markets with the same volatility, a correlation of 0.39 takes 30% off the risk of a single market and a correlation of 0.82 takes 8% off. By the measure Markowitz used, three quarters of the benefit was gone in the five years that included the falls of 2008.
 
-The correlation came down after that, to 0.60 in the five years to December 2024 and 0.46 in the five years to December 2025, the lowest since September 1997. Most of the benefit was back at that level, with 26% off the risk of a single market. Part of the last drop has a simple cause, because the five years to December 2025 no longer include March 2020, when all six markets fell by about 10% or more. With 2020 included the correlation is 0.57.
+The correlation came down after that, to 0.60 in December 2024 and 0.46 in December 2025, the lowest since September 1997. Most of the benefit was back at that level, with 26% off the risk of a single market. Part of the last drop has a simple cause, because the five years before December 2025 no longer include March 2020, when all six markets fell by about 10% or more. With 2020 included the correlation is 0.57.
 
-The second tab shows which markets moved closer together. The S&P 500 and the three European indices went from 0.44 to 0.89, and Japan, which moved on its own in the 1990s, joined them. Hong Kong moved furthest away again, to 0.18 at the end of 2025.
+Some markets moved closer together than others. The S&P 500 and the three European indices went from 0.44 to 0.89, and Japan, which moved on its own in the 1990s, joined them. Hong Kong moved furthest away again, to 0.18 at the end of 2025.
 
 ## In the Worst Fifth of Months the Other Markets Fell 5.1%
 
@@ -197,7 +197,7 @@ The second tab shows how often the other markets fell. In the worst fifth, 86% o
 
 The last five years were milder. In the twelve worst months for the S&P 500 between 2021 and 2025 it lost 5.6% on average and the other five markets 2.6%, so a spread over regions did help there. Twelve months are few, however, and none of them was a fall like the one of October 2008.
 
-## Bonds Had a Gain in 15 of the 24 Worst Years for Shares
+## Bonds Made Money in 15 of the 24 Years Shares Fell Hard
 
 Markowitz's argument was about holdings that do not move in step, and by 2009 another stock market hardly qualified. A different asset class is a better candidate. A government bond is the obvious one, and for the United States it can be followed for a century and a half, so I looked at how it did in the years in which shares lost more than 10%:
 
@@ -241,7 +241,7 @@ gains_before_inflation = (worst_years_before_inflation["Bonds before inflation"]
 {% endcapture %}
 {% include ft-chart.html id="dv-bonds" src="/assets/data/article-charts.json" label="Return after inflation of US shares and of a ten-year US government bond in the 24 calendar years between 1872 and 2025 in which shares lost more than a tenth" code=code_bonds mcp="Using Robert Shiller's US stock market data, what were the real total return price of the S&P Composite index, the long interest rate and the consumer price index in December 2007, December 2008, December 2021 and December 2022, and how much did shares lose after inflation in 2008 and in 2022?" %}
 
-**Shares lost more than 10% after inflation in 24 of the 154 calendar years, and in 15 of them the bond had a gain.** On average shares lost 20.3% in those years and the bond returned 0.0%. In 2008 shares lost 39.3% and the bond gained 19.3%. That is the difference between the two kinds of diversification: another stock market is another share price that mostly fell with the others, while a bond was a different asset that, in the United States, often did not.
+**In 24 of the 154 years since 1872 shares lost more than 10% after inflation, and in 15 of those years a government bond still made money.** On average shares lost 20.3% in those years and the bond returned 0.0%. In 2008 shares lost 39.3% and the bond gained 19.3%. That is the difference between the two kinds of diversification: another stock market is another share price that mostly fell with the others, while a bond was a different asset that, in the United States, often did not.
 
 In five of the 24 years both lost more than 10%: 1917, 1941, 1946, 1969 and 2022, the last with a loss of 20.1% on shares and 20.2% on the bond. Consumer prices rose between 6.2% and 18.1% in each of those years. My reading is that a bond protects against a fall in shares that comes with falling interest rates, and does nothing against one that comes with inflation. The data shows the inflation in those five years, but it can't show the cause.
 
@@ -304,7 +304,7 @@ correlation = pd.DataFrame(correlation).T
 
 The averages hide a change of period. Between 1914 and 1949 bonds had a gain in 24% of the falls in shares, and between 1950 and 1989 in 31%, against 82% between 1990 and 2020. Before 1914 another stock market had a gain in 67% of the falls, against 25% for bonds, and since 1990 it has had one in only 17%. The correlation of bonds with a country's shares was 0.39 between 1950 and 1989 and 0.04 since 1990, while that between stock markets rose from 0.31 to 0.71. Housing had a gain in 80% of the falls between 1950 and 1989, but its returns are built from house price indices and rents, which move more slowly than a traded price, so its falls are probably understated.
 
-The US count in the first chart also depends on the series used. In the Shiller data bonds had a gain in 15 of the 24 years, and in the database's returns in 11 of 25. The two series do move together: the correlation of their yearly returns after inflation is 0.83, and the average return is 3.1% a year on Shiller's and 2.8% on the database's. Since 1950 they are close (a correlation of 0.94), before it they are not (0.68), and four of the six years that make the difference below fall before 1950. In the 21 years that both count it is 13 of 21 on Shiller's series and 9 of 21 on the database's, with 1907, 1920 and 1981 among the years that differ, and a bond return close to zero can flip from a gain to a loss between them. The data can't say which one is closer to what an investor earned, so the result for one country is better read as a range.
+The US count in the first chart also depends on the series used. In the Shiller data a bond made money in 15 of those 24 years, and in the database's returns in 11 of its 25. The two series do move together: the correlation of their yearly returns after inflation is 0.83, and the average return is 3.1% a year on Shiller's and 2.8% on the database's. Since 1950 they are close (a correlation of 0.94), before it they are not (0.68), and four of the six years that make the difference below fall before 1950. In the 21 years that both count it is 13 of 21 on Shiller's series and 9 of 21 on the database's, with 1907, 1920 and 1981 among the years that differ, and a bond return close to zero can flip from a gain to a loss between them. The data can't say which one is closer to what an investor earned, so the result for one country is better read as a range.
 
 ## Thirty-Five Years of Monthly Returns Overstate the Failure
 
