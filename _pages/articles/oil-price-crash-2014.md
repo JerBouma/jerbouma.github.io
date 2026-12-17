@@ -30,7 +30,7 @@ Over the next two years the price collapsed, and there was no world recession to
 
 ## OPEC Met in Vienna and Left the Price Alone
 
-The price was already sliding when the oil ministers of OPEC, the group of exporting countries led by Saudi Arabia, met in Vienna at the end of November 2014. In its own statement the group described an "extremely well-supplied market".[^s1] Venezuela and Iran, which needed the money for their state budgets, asked for a cut in production. Saudi Arabia and the other rich Gulf states refused, and after five hours they had won. The Saudi minister, Ali al-Naimi, came out smiling and spoke of "a great decision", while Venezuela's Rafael Ramírez left visibly angry. The price of Brent, the North Sea oil that most of the world uses as its benchmark, and of its American counterpart WTI (West Texas Intermediate), with the OPEC meeting of November 2014 and the price war with Russia in March 2020 marked:
+The price was already sliding when the oil ministers of OPEC, the group of exporting countries led by Saudi Arabia, met in Vienna at the end of November 2014. In its own statement the group described an "extremely well-supplied market".[^s1] Venezuela and Iran, which needed the money for their state budgets, asked for a cut in production. Saudi Arabia and the other rich Gulf states refused, and after five hours they had won. The Saudi minister, Ali al-Naimi, came out smiling and spoke of "a great decision", while Venezuela's Rafael Ramírez left visibly angry. The price kept falling for more than a year:
 
 {% capture code_brent %}
 ```python
@@ -54,7 +54,7 @@ Saudi Arabia had long been the country that pumped less when there was too much 
 
 ## Copper and Aluminium Told a Different Story
 
-Oil can become cheaper because the world needs less of it, or because there is more of it. One way to tell the two apart is to look at metals such as copper and aluminium, which go into buildings, cars and machines. When factories and builders slow down, the metals fall as well. That is what happened in 2008, when the financial crisis pushed much of the world into a recession. Oil and the two metals in 2014 to 2016, with the OPEC meeting marked, and, in the second tab, in 2008 to 2010:
+Oil can become cheaper because the world needs less of it, or because there is more of it. One way to tell the two apart is to look at metals such as copper and aluminium, which go into buildings, cars and machines. When factories and builders slow down, the metals fall as well. That is what happened in 2008, when the financial crisis pushed much of the world into a recession. In 2008 oil and the metals fell together, and in 2014 the metals fell far less than oil:
 
 {% capture code_commodities %}
 ```python
@@ -87,7 +87,7 @@ In 2008 all three had lost more than half of their value within months. The smal
 
 Drilling sideways through the rock and then breaking it open with water under high pressure, which is known as fracking, had turned places that were of little use before into oil fields. In 2014 American production grew by more barrels than in any year since 1900, mostly in North Dakota, Texas and New Mexico.[^s4]
 
-Getting the oil out was harder. The pipelines at Cushing in Oklahoma, the storage hub where the American price is set, could not carry it all away. Selling it abroad was mostly forbidden, under a law that Congress had passed in 1975 in the wake of the Arab oil embargo. So the oil piled up at home. The gap between Brent and WTI, with the end of the American export ban in December 2015 marked:
+Getting the oil out was harder. The pipelines at Cushing in Oklahoma, the storage hub where the American price is set, could not carry it all away. Selling it abroad was mostly forbidden, under a law that Congress had passed in 1975 in the wake of the Arab oil embargo. So the oil piled up at home. American oil sold at a discount to the rest of the world's for years, and the gap closed once the ban ended:
 
 {% capture code_spread %}
 ```python
@@ -113,7 +113,7 @@ For the towns in North Dakota the low price was painful. The small town of Crosb
 
 ## Russians Rushed to the Shops to Save Their Money
 
-A country that sells oil gets fewer dollars when the price drops, and its currency usually feels it. Russia was in a worse position than most, as it was also under Western sanctions over Ukraine. What a dollar cost in the currencies of six oil exporters, where a higher line means a weaker currency, with the day of the OPEC meeting marked:
+A country that sells oil gets fewer dollars when the price drops, and its currency usually feels it. Russia was in a worse position than most, as it was also under Western sanctions over Ukraine. The rouble and the tenge lost more than half of their value against the dollar, while the Saudi riyal, tied to the dollar, did not move:
 
 {% capture code_currencies %}
 ```python
@@ -141,7 +141,7 @@ Kazakhstan, Russia's neighbour, held on to its exchange rate until August 2015 a
 
 ## The Savings Ran Down Before the Price Came Back
 
-Oil had crashed before. In 1986 it was Saudi Arabia as well that set it off, when it was fed up with pumping less so that other countries could sell more at a good price. In 2008 demand fell away in the financial crisis, and OPEC answered with large cuts within months. Brent after the three peaks, each as a percentage of its price in the peak month:
+Oil had crashed before. In 1986 it was Saudi Arabia as well that set it off, when it was fed up with pumping less so that other countries could sell more at a good price. In 2008 demand fell away in the financial crisis, and OPEC answered with large cuts within months:
 
 {% capture code_crashes %}
 ```python
@@ -175,7 +175,7 @@ The price recovered from there, but only part of the way. It took until March 20
 
 ## Then and Now: In 2020 the Standoff Lasted Five Weeks
 
-The alliance with Russia held for just over three years. In March 2020, with the coronavirus spreading from China to the rest of the world, Saudi Arabia wanted to cut further and Russia refused. The Kremlin reportedly saw it much as al-Naimi had in 2014: a higher price would mostly be a gift to the American shale companies. Saudi Arabia raised its production in response, just as planes were grounded and roads emptied. The oil price in 2019 to 2021 and, in the second tab, the rouble and the Norwegian krone, with the negative WTI price of April 2020 marked:
+The alliance with Russia held for just over three years. In March 2020, with the coronavirus spreading from China to the rest of the world, Saudi Arabia wanted to cut further and Russia refused. The Kremlin reportedly saw it much as al-Naimi had in 2014: a higher price would mostly be a gift to the American shale companies. Saudi Arabia raised its production in response, just as planes were grounded and roads emptied. The price fell within weeks, and for a day American oil cost less than nothing:
 
 {% capture code_then_now %}
 ```python
