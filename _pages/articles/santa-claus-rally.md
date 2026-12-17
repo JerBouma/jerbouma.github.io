@@ -4,8 +4,8 @@ seo_title: "Santa Claus Rally Statistics: Tested From 1926 to 2025"
 date: 2027-03-04 15:00:00 +0100
 last_modified_at: 2027-03-04
 permalink: /articles/santa-claus-rally
-excerpt: "From December 1950 to January 2025 the S&P 500 gained 1.3% on average over the last five trading days of December and the first two of January, five times an ordinary seven days. From 1990 three year-ends carry the whole gap."
-description: "The Santa Claus rally tested from 1926 to 2025: the S&P 500 gained 1.3% on average in the seven days, five times a normal stretch, but the gap faded after 1990."
+excerpt: "For decades the S&P 500 rose about five times as much as usual in the last days of December and the first days of January. Since 1990 that Santa Claus rally has faded, in most other markets it went after 2013, and a year without it was no warning."
+description: "The Santa Claus rally tested from 1926 to 2025: the seven days at the turn of the year beat ordinary days for decades, then faded in US shares after 1990 and in most other markets after 2013."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "Seven trading days at the turn of the year once earned five times an ordinary stretch, and an old Wall Street verse says a miss means trouble. Seventy-five year-ends of the S&P 500 test both claims."
 key_points:
-  - "From December 1950 to January 2025 the S&P 500 rose 1.3% on average in the last five trading days of December and the first two of January, against 0.25% for any seven trading days, and ended higher in 58 of 75 years."
-  - "From 2000 to 2013 the window beat the other days in all 12 stock indices tested, by a median 0.30 percentage points a day. From 2014 to 2025 it did so in only five of them."
-  - "The limit is that from 1990 three year-ends carry the American gap: without them the average window falls from 0.7% to 0.2%, and a window with a loss was still followed by an average gain of 8.2% in the rest of the year."
+  - "From 1950 to 2025 the S&P 500 rose 1.3% on average in the last five trading days of December and the first two of January, about five times as much as any seven trading days in a row, and it ended higher in 58 of 75 year-ends."
+  - "Since 1990 the American lead has been small and rests on a few rebounds after a crash. In eleven other stock markets the rally lasted until 2013 and has mostly gone since."
+  - "A window with a loss was no warning: in the rest of the year the S&P 500 did about as well after it as after a window with a gain."
 cover:
   image: /assets/images/articles/santa-claus-rally/cover.jpg
   alt: "Hand-coloured lithograph of a crowded frozen pond in Central Park, New York: skaters in top hats, long coats and wide skirts, a woman pushed on a sled chair, a small dog barking in the foreground, and a cast-iron bridge, snowy hills and a flagged skating house behind them."
@@ -28,15 +28,15 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-From December 1950 to January 2025 the S&P 500 rose 1.3% on average over the last five trading days of December and the first two of January. Any seven trading days in a row gained 0.25% on average in those years, so the turn of the year earned about five times an ordinary stretch, and it ended higher in 58 of the 75 year-ends.
+Every December, Wall Street waits for the Santa Claus rally, the idea that shares rise in the last days of the year and the first days of the next. For the S&P 500 it was real for a long time. From December 1950 to January 2025 the seven trading days around the turn of the year rose 1.3% on average, about five times as much as any other seven trading days in a row.
 
-Is there a Santa Claus rally? In American data there was, and it faded: the seven days averaged 1.7% in the year-ends up to 1989 and 0.7% after, and without three of those later year-ends nothing is left of the lead. In other countries it lasted longer, but from 2014 it was gone in most of them too.
+Is there still a Santa Claus rally? In American shares it has faded. Before 1990 the seven days rose in most years, and each of the seven days did well on average. Since then the lead has been small, and a few large rebounds after a crash carry most of it. Other stock markets kept the rally longer, until about 2013, and in most of them it has gone since. The old warning that a year without the rally ends badly didn't hold up either.
 
-That is close to what the textbook predicts. The window falls on the same days every year, so in an efficient market a pattern this well known should be traded away, and the return on shares goes to those who stay invested. This article tests only those seven days, with the daily closing prices of the S&P 500 from 1950, Kenneth French's daily US market returns from 1926 and eleven other stock indices from late 1999, all to December 2025.
+That is close to what the textbook predicts. In an efficient market a pattern this well known, which falls on the same days every year, should be traded away, and the return on shares goes to those who stay invested. This article tests only those seven days, with the daily closing prices of the S&P 500 from 1950, Kenneth French's daily US market returns from 1926 and eleven other stock indices from late 1999, all to December 2025.
 
-## Seven Days Earned Five Times an Ordinary Stretch
+## Seven Days at the Turn of the Year Usually Rose
 
-The window and its name come from Yale Hirsch's Stock Trader's Almanac, which his son Jeffrey Hirsch calls ["Yale Hirsch's Santa Claus Rally"](https://jeffhirsch.tumblr.com/post/834187092819083264/small-cap-feast-thanksgiving-to-santa-claus-rally){:target="_blank"}: the last five trading days of the year and the first two of the next. The Almanac added a warning in verse, ["If Santa Claus should fail to call, bears may come to Broad and Wall"](https://jeffhirsch.tumblr.com/post/834922538231627776/santa-claus-rally-year-end-outlook){:target="_blank"}, so it makes two claims: the seven days rise, and a year in which they don't is a bad sign. The price return of the S&P 500 over every year-end window:
+The window and its name come from Yale Hirsch's Stock Trader's Almanac, which his son Jeffrey Hirsch calls ["Yale Hirsch's Santa Claus Rally"](https://jeffhirsch.tumblr.com/post/834187092819083264/small-cap-feast-thanksgiving-to-santa-claus-rally){:target="_blank"}: the last five trading days of the year and the first two of the next. The Almanac added a warning in verse, ["If Santa Claus should fail to call, bears may come to Broad and Wall"](https://jeffhirsch.tumblr.com/post/834922538231627776/santa-claus-rally-year-end-outlook){:target="_blank"}, so it makes two claims: the seven days rise, and a year in which they don't is a bad sign. The S&P 500 has gone through 75 of these year-ends since December 1950, and most of them were good ones:
 
 {% capture code_years %}
 ```python
@@ -68,13 +68,13 @@ any_seven = (1 + returns).rolling(7).apply(np.prod, raw=True) - 1
 {% endcapture %}
 {% include ft-chart.html id="scr-years" src="/assets/data/article-charts.json" label="Return of the S&P 500 over the last five trading days of December and the first two of January, December 1950 to January 2025" code=code_years mcp="What was the daily return of the S&P 500 index ^GSPC on each trading day from 20 December 2024 to 6 January 2025, and what did the last five trading days of December and the first two of January return together?" %}
 
-**From December 1950 to January 2025 the seven days averaged 1.3% and ended higher in 58 of 75 year-ends, against 0.25% and 58% of the time for any seven trading days.** The median window is 1.2%, so a few large years don't make the average. Per day the window gained 0.18% against 0.03% on the other days, a difference too large to be chance over the whole period.
+**In 58 of those 75 year-ends the seven days ended higher, with an average gain of 1.3%, about five times what any seven trading days in a row earned.** The typical year-end gained about as much as the average, so a few big years don't explain it, and over the whole period the gap is too large to be chance.
 
-The largest windows came in bad markets: 7.5% in the year-end of 2008 and 2009, 7.2% in 1974 and 1975. The worst was the turn of the millennium, -4.0%. That spread is wide next to an average of 1.3%, which is why a single year says little and the count of years says more.
+The largest gains came in bad markets, such as the turn of 2008 to 2009, in the middle of the financial crisis, when the S&P 500 rose 7.5% in the seven days. The worst was the turn of the millennium, with a loss of 4%. With swings that wide a single year says little, which is why the count of good years matters more than any one of them.
 
-## The Lead Faded in the 2010s
+## In American Shares the Lead Faded After 1990
 
-The S&P 500 data starts in 1950, while Kenneth French's daily returns of the whole US market go back to July 1926 and include dividends. The average daily return of the US market in the window and on all other days, per decade:
+Kenneth French's daily returns of the whole US market, with dividends, go back to July 1926, so the rally can be followed for almost a century:
 
 {% capture code_decades %}
 ```python
@@ -131,13 +131,15 @@ summary = pd.DataFrame({
 {% endcapture %}
 {% include ft-chart.html id="scr-decades" src="/assets/data/article-charts.json" label="Average daily return of the US stock market in the Santa Claus window and on other days per decade, 1926 to 2025" code=code_decades mcp="Using Kenneth French's daily US market return (the market factor plus the Treasury bill rate), what was the average return on the last five trading days of December and the first two of January, and on all other days, in each decade between July 1926 and December 2025?" %}
 
-**From the 1920s to the 2000s the window beat the other days in every decade, and in the 2010s it averaged 0.08% a day against 0.05%.** From 2020 to 2025 the window was lower than the other days, at 0.03% against 0.07%, though on only five year-ends. Over the whole period from 1926 to 2025 the 99 windows averaged 1.5%, far more than chance would give.
+**From the 1920s to the 2000s the seven days beat the other days in every decade, and in the 2010s the lead became small.** In the year-ends since 2020 the window did worse than other days, though five of them are very few to go on.
 
-In the S&P 500 the break comes earlier. From 1950 to 1989 the window averaged 0.24% a day against 0.03%, and 33 of 40 year-ends ended higher. From 1990 to 2025 it was 0.11% against 0.04%, a lead that could simply be chance, and 25 of 35 ended higher. The data dates the narrowing, but it can't say why. The usual explanations are tax-loss selling, year-end bonuses and thin holiday trading, and returns alone can't tell them apart.
+In the S&P 500 the break comes earlier, around 1990. In the year-ends from 1950 to 1989 the seven days rose 1.7% on average, and in those from 1990 to 2024 they rose 0.7%, a lead over ordinary days that could simply be chance. Most of that later lead comes from three year-ends that followed a hard year in the market: 1991, after a recession, 2000, when the dot-com bubble burst, and 2008, in the financial crisis. Without them the average window since 1990 falls to 0.2%, no more than any seven days.
+
+The data dates the narrowing, but it can't say why. The usual explanations are tax-loss selling, year-end bonuses and thin holiday trading, and returns alone can't tell them apart.
 
 ## From 1990 the Last Day of December Lost Money
 
-The window is seven separate days, and they didn't all behave the same way. The average S&P 500 return on each day of the window, before and after 1990:
+The seven days didn't all change in the same way:
 
 {% capture code_days %}
 ```python
@@ -171,13 +173,13 @@ average_per_day = pd.DataFrame({
 {% endcapture %}
 {% include ft-chart.html id="scr-days" src="/assets/data/article-charts.json" label="Average return of the S&P 500 on each day of the Santa Claus window, December 1950 to January 2025" code=code_days mcp="What was the daily return of the S&P 500 index ^GSPC on the last trading day of December in each year from 2015 to 2024?" %}
 
-**In the year-ends from 1950 to 1989 every one of the seven days gained on average, and from 1990 to 2024 the last day of December averaged -0.17% and rose in only 34% of years.** Before 1990 that last day was among the strongest, up in 80% of years, and only the second trading day of January was better, at 0.51%. After 1990 the strongest day was the fourth-last of December, often the first session after Christmas, at 0.34%. The fifth-last, in many years the session before Christmas and part of the [pre-holiday effect](/articles/pre-holiday-effect), averaged 0.15%.
+**Before 1990 every one of the seven days rose on average, and since then the last trading day of December has fallen in about two of every three years.** The strongest day is now usually the first session after Christmas. The session before Christmas still did well, which is part of the [pre-holiday effect](/articles/pre-holiday-effect).
 
-The shift fits a change in who trades at the turn of the year. Small companies did much of the early work: French's small-minus-big factor, which buys small companies and sells large ones, gained 0.13% a day in the window from 1926 to 1989. From 1990 to 2025 that was 0.06%, which could simply be chance. It is the same turn-of-the-year buying of small companies that drove the [January effect](/articles/january-effect), and it faded in the same years. My reading is that much of the old American rally was the end of tax-loss selling and the rebound after it. The timing fits, but the data can't prove it.
+Much of the old rally came from small companies. French's small-minus-big factor, which buys small companies and sells large ones, gained clearly in the window before 1990, and since then its lead could simply be chance. It is the same turn-of-the-year buying of small companies that drove the [January effect](/articles/january-effect), and it faded in the same years. My reading is that much of the old American rally was the end of tax-loss selling and the rebound after it. The timing fits, but the data can't prove it.
 
 ## Outside the US the Window Led Until 2013
 
-[Srinivas Nippani, Kenneth Washer and Robert Johnson](https://financialplanningassociation.org/article/journal/MAR15-yes-virginia-there-santa-claus-rally-statistical-evidence-supports-higher-returns-globally){:target="_blank"} gave the Almanac's window its first broad academic test in the Journal of Financial Planning of March 2015, with 18 indices from 16 countries up to January 2014, and found a gap too large to be chance in 14 of them. The average day in the window against the average other day in twelve stock indices, from December 1999 to December 2025:
+[Srinivas Nippani, Kenneth Washer and Robert Johnson](https://financialplanningassociation.org/article/journal/MAR15-yes-virginia-there-santa-claus-rally-statistical-evidence-supports-higher-returns-globally){:target="_blank"} gave the Almanac's window its first broad academic test in the Journal of Financial Planning of March 2015, with indices from 16 countries up to January 2014, and found the rally in most of them. Twelve stock indices since 1999 show whether it lasted after their data ended:
 
 {% capture code_markets %}
 ```python
@@ -215,15 +217,13 @@ table = pd.DataFrame(table).T
 {% endcapture %}
 {% include ft-chart.html id="scr-markets" src="/assets/data/article-charts.json" label="Average daily return of twelve stock indices in the Santa Claus window and on other days, December 1999 to December 2025" code=code_markets mcp="What were the daily returns of the FTSE 100 ^FTSE, the DAX ^GDAXI and the CAC 40 ^FCHI from 20 December 2024 to 6 January 2025?" %}
 
-**Over the whole period the window beat the other days in all 12 indices, by a median 0.16 percentage points a day, and in seven of them the lead is too large to be chance.** The Sensex gained 0.39% on the average window day and the FTSE 100 0.24%, against almost nothing on its other days. The S&P 500 was among the weakest, next to the IBEX 35 and the KOSPI, and its lead could simply be chance.
+**Over the whole period the seven days beat the other days in all twelve indices, but nearly all of that lead dates from before 2014.** Up to the end of 2013 the window was ahead everywhere. From 2014 it was ahead in only five of the twelve, and only in Switzerland by more than chance would give. The S&P 500 was among the weakest throughout.
 
-Nearly all of that lead dates from before 2014, where the data of Nippani, Washer and Johnson ended. Up to then the window was ahead in all 12 indices, by a median 0.30 percentage points a day. From 2014 to 2025 it was ahead in only five, and the Swiss SMI is the only one where the lead is too large to be chance.
+These indices move together, so twelve out of twelve is weaker evidence than it sounds. Next to that, the tax year ends in April in the UK and in March in India, and the window was strong in both, so American tax-loss selling can't be the whole story.
 
-These indices move together, so twelve out of twelve is weaker evidence than it sounds, and each has only 26 windows. Next to that, the tax year ends in April in the UK and in March in India, and the window was strong in both, so American tax-loss selling can't be the whole story.
+## A Year Without the Rally Was No Warning
 
-## The Warning Failed and Three Year-Ends Carry the Gap
-
-The second claim is the verse: a window that loses warns of a bad year. The return of each window against the return of the S&P 500 in the rest of the following year:
+The second claim is the verse, that a window with a loss warns of a bad year. It is remembered for 2008, when a small loss in the window came before a fall of more than a third in the rest of the year:
 
 {% capture code_signal %}
 ```python
@@ -263,19 +263,15 @@ without_top_three = {period: signal["Window"].loc[start:end].sort_values().iloc[
 {% endcapture %}
 {% include ft-chart.html id="scr-signal" src="/assets/data/article-charts.json" label="Return of the S&P 500 in the Santa Claus window and in the rest of the following year, December 1950 to December 2025" code=code_signal mcp="What was the yearly return of the S&P 500 index ^GSPC in each year from 2000 to 2025?" %}
 
-**After the 17 windows that lost money the S&P 500 gained 8.2% on average in the rest of the year and fell in four of them, against 9.1% and 17 falls out of 58 after the other windows.** There is practically no relation between the two. The verse is remembered for 2008, when a window of -2.5% came before a fall of 37.6%, and for 2000. But a loss in the window was also followed by gains of 29.0% in 1980 and 29.6% in 1991, and the two most recent losses, at the start of 2024 and of 2025, came before two good years.
-
-The American average after 1990 rests on a few year-ends. Without the three largest windows, those of 2008 and 2009, 2000 and 2001, and 1991 and 1992, the average from 1990 to 2024 drops from 0.7% to 0.2%, no more than any seven days. Before 1990 the same check lowers it from 1.7% to 1.4%. The early rally was broad, while the later one is a handful of large rebounds. And in the eleven year-ends after the 2015 study's data ended, from December 2014 to January 2025, the average S&P 500 window was close to zero.
-
-Costs take most of what is left. Holding the US market only during the window, with Treasury bills on all other days, returned 3.6% a year from 1990 to 2025 before costs, against 10.9% for holding the market and 2.7% for bills. With two trades a year the rule broke even with bills at 0.42% per trade, so it could pay for its trades, but it missed most of what shares earned over bills. With dozens of calendar rules tested on the same data, [Ryan Sullivan, Allan Timmermann and Halbert White](https://doi.org/10.1016/S0304-4076(01)00077-X){:target="_blank"} showed that some will look significant by chance, which is why the years after publication count more than the ones before.
+**After a window with a loss the S&P 500 did about as well in the rest of the year as after a window with a gain, so the verse holds no warning.** In 17 year-ends since 1950 the window lost money, and in the rest of the following year the S&P 500 still gained 8.2% on average, close to the 9.1% after the other windows. A loss in the window also came before some of the best years, and the two most recent losses, at the start of 2024 and of 2025, came before two good years.
 
 ## What This Means for a Year-End Calendar
 
-From the 1920s to the 1980s the turn of the year earned several times an ordinary week in American shares, with small companies doing much of the work. For the S&P 500 that was 1.7% in the year-ends from 1950 to 1989. From 1990 the window averaged 0.7%, and without three large rebounds it is an ordinary week. Other markets kept a clear lead until 2013, and most have lost it since.
+From the 1920s to the 1980s the turn of the year earned several times an ordinary week in American shares, with small companies doing much of the work. Since 1990 the lead has been small and rests on a few rebounds after a crash, and in most other markets it has gone since 2013.
 
-For a professional the window says little about the year ahead: a loss in it was followed by much the same returns as a gain, 8.2% against 9.1%. Where it could matter is a trade that has to happen at the year-end anyway, such as a rebalance, a tax-loss sale or a year-end cash flow. Before 1990 a purchase placed a week before the year-end caught most of the window. The later years give little reason to move such a trade, in the US or in most other markets, and staying invested earned far more than the seven days did.
+For a professional the window says nothing about the year ahead, and trading it doesn't pay either. Holding the US market only in the seven days and Treasury bills the rest of the year earned about a third of what staying invested did from 1990 to 2025. Where the window could still matter is a trade that has to happen at the year-end anyway, such as a rebalance or a tax-loss sale, but the later years give little reason to move it. With dozens of calendar rules tested on the same data, [Ryan Sullivan, Allan Timmermann and Halbert White](https://doi.org/10.1016/S0304-4076(01)00077-X){:target="_blank"} showed that some will look significant by chance, which is why the years after a pattern is published count for more than the ones before.
 
-The series to watch is the window's daily return against the other days over a rolling ten years, per market. If the old effect came back, the lead would show up in most year-ends and in most markets at once, as it did in the S&P 500 before 1990 and in the other indices up to 2013. A gap that rests on two or three rebounds after a crisis, as in the S&P 500 since 1990, is not one to plan around.
+The series to watch is the window's daily return against the other days over a rolling ten years, per market. If the old effect came back, it would show up in most year-ends and in most markets at once, as it did in the S&P 500 before 1990. A gap that rests on two or three rebounds after a crisis is not one to plan around.
 
 ### Data and method
 
@@ -283,7 +279,7 @@ The series to watch is the window's daily return against the other days over a r
 
 **How the series is built:** the index returns are daily changes in the closing price, without dividends, apart from the DAX, which reinvests them. French's market is the value-weighted return of all US shares on the NYSE, AMEX and NASDAQ, with dividends, and his bill rate is the one-month Treasury bill. The window is the Almanac's: the last five trading days of December and the first two of January, read from each index's own trading dates and labelled by the year of its December.
 
-**What I did to it:** I left out the rows on which an index repeated the previous close, which Yahoo Finance adds on holidays; for the S&P 500 only those without volume. A window's return compounds its seven daily returns. The daily averages and t-statistics come from a regression on a window dummy with Newey-West standard errors, which allow for calm and volatile spells. I call a difference too large to be chance when its t-statistic is above 2; the values are in the chart notes. The last five December days of 2025 are left out of the tests because their January is outside the data, so the last complete window is December 2024 to January 2025. For the rule I held French's market in the window and his bill rate on all other days.
+**What I did to it:** I left out the rows on which an index repeated the previous close, which Yahoo Finance adds on holidays; for the S&P 500 only those without volume. A window's return compounds its seven daily returns. The daily averages and t-statistics come from a regression on a window dummy with Newey-West standard errors, which allow for calm and volatile spells. I call a difference too large to be chance when its t-statistic is above 2; the values are in the chart notes. The last five December days of 2025 are left out of the tests because their January is outside the data, so the last complete window is December 2024 to January 2025. For the rule I held French's market in the window and his bill rate on all other days. From 1990 to 2025 it returned 3.6% a year before costs, against 10.9% for holding the market every day and 2.7% for bills.
 
 **Limits:** index returns are before costs and taxes, and the rule is a test, not a strategy that could have been run at index level before index funds existed. There are only 75 American windows from 1950, or 26 per market from December 1999, so a few large years move its average. The twelve markets move together, so they are not twelve separate tests, and French updates his library with new versions of the underlying database, which can move earlier figures slightly.
 
