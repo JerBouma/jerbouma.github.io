@@ -4,8 +4,8 @@ seo_title: "Kelly Criterion for Stocks: Tested Since 1928"
 date: 2027-04-22 15:00:00 +0200
 last_modified_at: 2027-04-22
 permalink: /articles/kelly-criterion-stocks
-excerpt: "The Kelly criterion put about 2.5 times the capital in US stocks from 1928 to 2025, which grew 14.1% a year against 10.0% for the market. On the way it lost 99.6% by July 1932."
-description: "The Kelly criterion on US stocks, 1928 to 2025: 2.5 times the capital grew 14.1% a year but fell 99.6% by 1932. Half Kelly kept 75% of the extra growth."
+excerpt: "Held at about two and a half times its capital, the US stock market grew faster from 1928 to 2025 than at any other fixed leverage. On the way that bet lost almost everything by 1932."
+description: "The Kelly criterion on US stocks, 1928 to 2025: about 2.5 times the capital grew fastest in hindsight but lost almost everything by 1932. Half Kelly kept most of the extra growth."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "The Kelly criterion says how much to bet to grow wealth fastest. Over 98 years of US stocks it found the leverage that grew fastest, along a path almost nobody could have held."
 key_points:
-  - "Held at 2.5 times the capital and rebalanced daily, the US stock market grew 14.1% a year from 1928 to 2025, against 10.0% without leverage and 3.2% for Treasury bills."
-  - "That full Kelly bet lost 99.6% by July 1932 and stayed below its 1929 peak until January 1954. Half Kelly kept 75% of the extra growth over bills with a largest fall of 91.2%."
-  - "The fraction depends on an average return nobody knows in advance: it ran from -0.1 in the 2000s to 14.9 in the 1950s, and a bet set on the past ten years was wiped out on 28 May 1962."
+  - "In hindsight, the US stock market held at about 2.5 times the capital grew fastest from 1928 to 2025, about 14% a year against 10% without leverage. More leverage than that grew more slowly."
+  - "That bet lost almost everything by 1932 and only got back above its 1929 peak in 1954. Half the bet kept most of the extra growth, but it still fell by about nine tenths."
+  - "The right bet depends on an average return nobody knows in advance, so it swung widely from decade to decade. The Kelly criterion works best as a ceiling: above it, more leverage only costs growth."
 cover:
   image: /assets/images/articles/kelly-criterion-stocks/cover.jpg
   alt: "Painting of jockeys in coloured silks on horseback gathered on a green field before a race, with a town, church spires and factory chimneys under a grey sky behind them."
@@ -28,17 +28,17 @@ cover:
   license: "https://creativecommons.org/publicdomain/zero/1.0/"
 ---
 
-A portfolio that held 2.5 times its capital in the US stock market from January 1928, rebalanced every day, grew 14.1% a year to December 2025. No other fixed amount of leverage grew faster, and the market itself grew 10.0%. By July 1932 the same portfolio had lost 99.6%.
+A portfolio that held 2.5 times its capital in the US stock market from January 1928, brought back to that level every day, grew about 14% a year to December 2025, against 10% for the market itself. No other fixed amount of leverage grew faster. By July 1932, however, the same portfolio had lost 99.6% of its value.
 
-How much should you bet when the odds are in your favour? More risk brings a higher average return, and leverage is no exception. But what an investor ends up with is the compounded return, and large swings eat into that. The Kelly criterion gives the bet that makes wealth grow fastest over time, and on 98 years of US shares that was about 2.5 times the capital.
+How much should you bet when the odds are in your favour? More risk brings a higher average return, and borrowing to buy more shares is no exception. But what an investor ends up with is the return compounded over the years, and large swings eat into that. The Kelly criterion gives the bet that makes wealth grow fastest over time.
 
-That number is only known in hindsight. It moved from decade to decade, and a full Kelly bet set with the data of the time either lost almost everything on the way or was wiped out. Anyone who sizes a position or sets the leverage of a fund faces the same choice between growth and the size of the falls on the way. I use Kenneth French's daily returns of the whole US stock market from January 1928 to December 2025. It is a test on one market that did well, before costs, with money borrowed at the Treasury bill rate.
+That bet is only known in hindsight. It changed a lot from decade to decade, and a full Kelly bet set with the data of the time either lost almost everything on the way or was wiped out. Anyone who sizes a position or sets the leverage of a fund faces the same choice between growth and the size of the falls on the way. I use Kenneth French's daily returns of the whole US stock market from January 1928 to December 2025. It is a test on one market that did well, before costs, with money borrowed at the Treasury bill rate.
 
-## Kelly's Bet Was 2.5 Times the Capital
+## Kelly's Bet Was Two and a Half Times the Capital
 
-John Kelly worked at Bell Labs on the theory of information. In [A New Interpretation of Information Rate](https://doi.org/10.1002/j.1538-7305.1956.tb03809.x){:target="_blank"} (Bell System Technical Journal, 1956) he looked at a gambler who receives tips over a noisy private wire and asked how much of his money he should bet each time. Betting everything maximises the expected gain and almost surely ends in ruin. Betting the fraction that maximises the expected logarithm of wealth makes wealth grow fastest in the long run. Henry Latané brought the idea to investing in [Criteria for Choice Among Risky Ventures](https://doi.org/10.1086/258157){:target="_blank"} (Journal of Political Economy, 1959), and Edward Thorp used it at the blackjack table and then in his funds.
+John Kelly worked at Bell Labs on the theory of information. In [A New Interpretation of Information Rate](https://doi.org/10.1002/j.1538-7305.1956.tb03809.x){:target="_blank"} (Bell System Technical Journal, 1956) he looked at a gambler who receives tips over a noisy private wire and asked how much of his money he should bet each time. Betting everything maximises the expected gain and almost surely ends in ruin. Betting a fixed fraction of his money, chosen to balance the gain against the risk of a heavy loss, makes wealth grow fastest in the long run. Henry Latané brought the idea to investing in [Criteria for Choice Among Risky Ventures](https://doi.org/10.1086/258157){:target="_blank"} (Journal of Political Economy, 1959), and Edward Thorp used it at the blackjack table and then in his funds.
 
-For returns that are close to normal, the Kelly fraction is the average return above the risk-free rate divided by its variance. For US shares from 1928 to 2025 the market returned 7.9% a year above Treasury bills with a volatility of 17.6%, which gives 2.56. The growth per year of the market held at each multiple of the capital from zero to five times:
+For shares, the Kelly fraction, the share of capital to put at risk, comes from two numbers: how much the market earned above Treasury bills on average, and how much it swung around that average, which is its volatility. A higher return asks for a larger bet and wider swings for a smaller one. For US shares from 1928 to 2025 the formula gives about 2.5 times the capital. The data can also test that directly, by holding the market at every amount of leverage from none to five times the capital:
 
 {% capture code_growth %}
 ```python
@@ -78,13 +78,13 @@ growth = pd.DataFrame({
 {% endcapture %}
 {% include ft-chart.html id="kc-growth" src="/assets/data/article-charts.json" label="Growth per year of the US stock market held at a fixed multiple of the capital from 0 to 5 times and rebalanced daily, 1928 to 2025" code=code_growth mcp="Using Kenneth French's daily US market return above the one-month Treasury bill rate, what were the average return per year, the volatility and the continuous Kelly criterion (average over variance) of US stocks from January 1928 to December 2025?" %}
 
-**The highest growth, 14.1% a year, came at 2.5 times the capital, against 10.0% for the market without leverage.** The curve is flat near the top: twice and three times the capital both grew 13.6%. Past that point more leverage only cost growth. At about 4.9 times the capital, close to twice the Kelly fraction, the portfolio grew no faster than bills, 3.2% a year, and above 5.7 times the 17.4% fall of 19 October 1987 would have wiped it out.
+**In hindsight the highest growth, 14.1% a year, came at 2.5 times the capital, just where the formula pointed.** The top of the curve is flat, so twice or three times the capital grew almost as fast. Past that point more leverage only cost growth, and at about twice the Kelly fraction the portfolio grew no faster than Treasury bills.
 
-This shape follows from how leverage works. The average return keeps rising with every step of leverage, so more risk does pay more on average. But volatility takes roughly half the variance of the portfolio from its growth, and the variance rises with the square of the leverage. Beyond the Kelly fraction the extra return no longer pays for that.
+This doesn't overturn the rule that more risk pays more on average. The average return did keep rising with every step of leverage. The swings grew faster than the return, though, and a portfolio that loses half has to double to get back, so large swings eat into the growth an investor actually ends up with. Beyond the Kelly fraction the extra return no longer paid for them.
 
-## Full Kelly Lost 99.6% by 1932
+## Full Kelly Lost Almost Everything by 1932
 
-The Kelly bet maximises growth over a very long run. Kelly's paper says nothing about the path. The value of $1 at full Kelly, at half Kelly and in the market without leverage, with the falls from each previous peak:
+Kelly's paper is about growth over a very long run and says nothing about the path on the way. For anyone who started in 1928, that path was very hard to live through:
 
 {% capture code_paths %}
 ```python
@@ -126,15 +126,15 @@ full_kelly_behind = (stretches["Full Kelly"] < stretches["Market"]).mean()
 {% endcapture %}
 {% include ft-chart.html id="kc-paths" src="/assets/data/article-charts.json" label="Value of 1 dollar invested in January 1928 and the fall from the previous peak of the US stock market at full Kelly, half Kelly and without leverage, 1928 to 2025" code=code_paths mcp="Using Kenneth French's daily US market return (the market factor plus the Treasury bill rate), what was the maximum drawdown of US stocks from January 1928 to December 2025, and what was 1 dollar invested in January 1928 worth at the end?" %}
 
-**At full Kelly the portfolio fell 99.6% from September 1929 to July 1932, and it took until January 1954 to pass its 1929 peak.** The market without leverage fell 84.1% and was back above its peak in February 1945. On 19 October 1987 full Kelly lost 44.6% in a single day. A dollar at full Kelly still ended at about $404,000 in December 2025, against about $11,100 in the market, but that assumes someone held on through 24 years below the peak.
+**At full Kelly the portfolio lost 99.6% between September 1929 and July 1932, and it took until 1954 to get back above its 1929 peak.** The market without leverage also fell hard, but it was back above its peak by 1945. A dollar at full Kelly still ended at about $400,000 in 2025, against about $11,000 in the market, but only for someone who held on through 24 years below the peak.
 
-Half Kelly, 1.28 times the capital, is the usual answer to this. It grew 11.3% a year, which is 75% of the extra growth of full Kelly over bills, with a largest fall of 91.2%. Leonard MacLean, Edward Thorp and William Ziemba set out this trade in [Long-Term Capital Growth: The Good and Bad Properties of the Kelly and Fractional Kelly Capital Growth Criteria](https://doi.org/10.1080/14697688.2010.506108){:target="_blank"} (Quantitative Finance, 2010): a fraction of Kelly gives up a little growth for much smaller swings.
+Half Kelly, about 1.3 times the capital, is the usual answer to this. It kept three quarters of the extra growth that full Kelly earned over bills, but it still fell by about nine tenths in the early 1930s. Leonard MacLean, Edward Thorp and William Ziemba set out this trade in [Long-Term Capital Growth: The Good and Bad Properties of the Kelly and Fractional Kelly Capital Growth Criteria](https://doi.org/10.1080/14697688.2010.506108){:target="_blank"} (Quantitative Finance, 2010): a fraction of Kelly gives up a little growth for much smaller swings.
 
-The long run is also longer than it sounds. Of the 1,057 ten-year stretches that start in a month from January 1928, full Kelly ended behind the unleveraged market in 23% and lost money in 15%. Over 30 years it never ended behind the market. Paul Samuelson's objection in [Why We Should Not Make Mean Log of Wealth Big Though Years to Act Are Long](https://doi.org/10.1016/0378-4266(79)90023-2){:target="_blank"} (Journal of Banking & Finance, 1979), which he wrote almost entirely in words of one syllable, was exactly this: the fastest growth on average still leaves a real chance of ending far behind over the years an investor actually has.
+The long run is also longer than it sounds. Over ten years, starting in any month since 1928, full Kelly ended behind the unleveraged market almost a quarter of the time. Over 30 years it never did. Paul Samuelson's objection in [Why We Should Not Make Mean Log of Wealth Big Though Years to Act Are Long](https://doi.org/10.1016/0378-4266(79)90023-2){:target="_blank"} (Journal of Banking & Finance, 1979), which he wrote almost entirely in words of one syllable, was exactly this: the fastest growth on average still leaves a real chance of ending far behind over the years an investor actually has.
 
-## The Kelly Fraction Ran From -0.1 to 14.9 by Decade
+## The Right Bet Changed a Lot From Decade to Decade
 
-Everything above uses the 2.56 that only the full 98 years reveal. The same calculation per decade, the average return above bills over its variance:
+Everything so far uses a Kelly fraction that only the full 98 years reveal. An investor looking at any single decade would have seen a very different number:
 
 {% capture code_decades %}
 ```python
@@ -167,13 +167,13 @@ before_and_after = {"1928 to 1956": get_kelly_criterion(excess.loc["1928":"1956"
 {% endcapture %}
 {% include ft-chart.html id="kc-decades" src="/assets/data/article-charts.json" label="Kelly fraction of the US stock market per decade, average daily return above Treasury bills over its variance, 1928 to 2025" code=code_decades mcp="Using Kenneth French's daily US market return above the one-month Treasury bill rate, what was the continuous Kelly criterion (average over variance) of US stocks from 1928 to 1939, in each decade from the 1940s to the 2010s, and from 2020 to 2025?" %}
 
-**By decade the Kelly fraction ran from -0.1 in the 2000s to 14.9 in the 1950s.** Seven of the ten periods were below 1 or above 5. The 1950s, with strong returns and low volatility, would have asked for nearly 15 times the capital, and the 2000s for a small short position.
+**Decade by decade the Kelly fraction swung from a small short position in the 2000s to almost 15 times the capital in the 1950s.** Most decades were far from the long-run 2.5.
 
-The reason is the average return, which is the hardest input to measure, and the fraction moves in proportion to it. Even 98 years of daily data can't pin the fraction down more closely than somewhere between about 1.4 and 3.7 times the capital. With 30 years, a long track record by any standard, the range is nearly twice as wide. Split at Kelly's paper, the fraction was 2.08 from 1928 to 1956 and 2.92 from 1957 to 2025. The rule kept working after it was published, but the best fraction was higher than the one that could be seen in 1956, and a gap of that size could simply be chance.
+The reason is the average return. It is the hardest input to measure, and the Kelly fraction moves in proportion to it. Even 98 years of daily data only narrow the right bet down to somewhere between about one and a half and almost four times the capital, and a shorter track record leaves a far wider range.
 
-## With the Data of the Time, Full Kelly Fell 95.6%
+## With the Data of the Time, Full Kelly Nearly Lost Everything
 
-The sensitivity check gives each year only what was known at its start. From 1937 the portfolio holds the fraction estimated at the end of the year before, either from all daily returns since July 1926 or from the past ten years, and brings itself back to it every day. The estimates and what $1 did at them:
+An investor at the time could only use the data up to that point. So from 1937 the portfolio sets its bet each year from what was known at the end of the year before, from all daily returns since 1926 or from the past ten years only, and brings itself back to that bet every day:
 
 {% capture code_time %}
 ```python
@@ -215,13 +215,13 @@ wiped_out = (returns <= -1).idxmax().where((returns <= -1).any())
 {% endcapture %}
 {% include ft-chart.html id="kc-time" src="/assets/data/article-charts.json" label="Kelly fraction of the US stock market estimated each year from all past data and from the past ten years, and the value of 1 dollar invested in January 1937 at that fraction, 1937 to 2025" code=code_time mcp="Using Kenneth French's daily US market return above the one-month Treasury bill rate, what was the continuous Kelly criterion (average over variance) of US stocks over the past ten years and over all years since July 1926, at the end of 1961, 1999, 2007 and 2025?" %}
 
-**At the fraction estimated from all past data, full Kelly grew 14.5% a year from 1937 to 2025, against 10.7% for the market, and fell 95.6% to March 2009.** The estimate itself was fairly stable, between 0.56 in 1938 and 2.95 in 2000, because each year adds little to a long history. It was also highest after the good 1990s, so the portfolio went into the falls of 2000 and 2008 with 2.9 and 2.6 times its capital. Half Kelly on the same estimate grew 10.7% a year, the same as the market, with a deeper fall: 64.8% against 54.6%.
+**Set with all the data up to each year, full Kelly grew faster than the market from 1937 to 2025, but it lost 95.6% of its value by March 2009.** The estimate moved slowly, because each year adds little to a long history. It was highest after the strong 1990s, so the portfolio went into the falls of 2000 and 2008 with between two and a half and three times its capital. Half Kelly on the same estimate grew no faster than the market and fell further.
 
-The ten-year estimate swung from -2.4 in 1975 to 15.5 in 1959. In 1962 it said 14.3 times the capital, and on 28 May 1962 the market fell 7.0%, which took the portfolio below zero. Half of that bet survived, with a fall of 94.3% from its peak by October 1962, and still grew 14.6% a year over the whole period, for anyone who held on through that year.
+An estimate from only the past ten years swung far more. In 1962 it said to hold about 14 times the capital, and on 28 May 1962 the market fell 7%, which wiped the portfolio out. Half of that bet survived, but only after losing more than nine tenths of its value that year.
 
 ## Without Dividends the Bet Halves
 
-The first trap is the return series. Many backtests use a price index because it is the easiest to get, and for the Kelly fraction that matters more than for most measures, since it scales with the average return. The leverage with the highest growth under other assumptions:
+The first trap is the return series. Many backtests use a price index because it is the easiest to get, and since the Kelly fraction moves with the average return, leaving out the dividends matters a great deal. Each of the traps moved the best leverage:
 
 {% capture code_check %}
 ```python
@@ -273,21 +273,21 @@ checks["S&P 500 price index, no dividends"] = best_leverage(sp500.iloc[:, 0] - s
 {% endcapture %}
 {% include ft-chart.html id="kc-check" src="/assets/data/article-charts.json" label="Fixed multiple of the capital in the US stock market with the highest growth in hindsight under other assumptions, 1928 to 2025" code=code_check mcp="Using Kenneth French's daily US market return above the one-month Treasury bill rate, what was the continuous Kelly criterion (average over variance) of US stocks from 1928 to 1956, from 1957 to 2025 and from 1933 to 2025?" %}
 
-**On the S&P 500 price index, without dividends, the leverage with the highest growth was 1.3 times the capital, about half of the 2.5 on the total return of the market.** The price index returned 4.8% a year above bills, against 7.9% for the market with dividends, and was a little more volatile, 18.9% against 17.6%. Most of that gap is the dividend, and the rest is the difference between the largest companies and the whole market. The fraction from a price index therefore measures a different asset, one without its income.
+**On the S&P 500 price index, without dividends, the leverage with the highest growth was 1.3 times the capital, about half of the 2.5 on the whole market with dividends.** The price index earned about three percentage points a year less above bills, and most of that gap is the dividend. A fraction from a price index therefore measures a different asset, one without its income.
 
-The second trap is the cost of the leverage. A broker or a futures position doesn't lend at the Treasury bill rate. With a spread of 1 percentage point on the borrowed part, the best leverage fell to 2.2 times and its growth to 12.5% a year, and with 2 points to 1.85 times and 11.3%.
+The second trap is the cost of borrowing. A broker or a futures position doesn't lend at the Treasury bill rate, and every extra point of interest on the borrowed money brought the best leverage down, to about 1.85 times the capital at two points above bills.
 
-Daily rebalancing at 2.5 times also means trading every day, and none of these numbers takes off a cent of trading cost. Rebalancing once a month instead gave 2.15 times, and the 29.1% fall of September 1931 would have wiped out anything held above 3.4 times the capital that month.
+Daily rebalancing also means trading every day, and none of these numbers takes off a cent of trading cost. Rebalancing once a month instead brought the best leverage down a little, to about 2.15 times.
 
-The third is the sample. Leave out 1928 to 1932 and the best leverage from 1933 to 2025 was 3.3 times, with growth of 20.2% a year. The answer depends heavily on whether the worst years are in the window, and a risk budget has to be set before anyone knows which years those will be.
+The third trap is the sample. Leave out 1928 to 1932, the years of the crash and the slump that followed, and the best leverage rose to 3.3 times the capital. The answer depends heavily on whether the worst years are in the window, and a risk budget has to be set before anyone knows which years those will be.
 
 ## What This Means for a Position Size
 
-Over 98 years of US shares the Kelly formula pointed to the right leverage in hindsight. About 2.5 times the capital gave the highest growth, 14.1% a year, and growth fell away on both sides of it, back to the bill rate at about twice the fraction. Every variant I tried had the same shape, a peak and then lower growth for more leverage, even where the peak moved.
+In hindsight the Kelly formula pointed to the right leverage for US shares: about 2.5 times the capital grew fastest, and more than that grew more slowly. Every variant I tried had that same shape, a peak and then lower growth for more leverage, even where the peak moved.
 
-As a target it is far too much. The full Kelly bet lost 99.6%, spent 24 years below its peak and ended behind the unleveraged market in nearly a quarter of ten-year stretches. With the data of the time it either fell 95.6% or was wiped out in a day. Half Kelly kept three quarters of the extra growth, but it fell more than 90% as well. The fraction itself is also uncertain, since 98 years of data fit anything from about 1.4 to 3.7, and costs and a missing dividend shift it further.
+As a target it is far too much. Full Kelly lost almost everything in the early 1930s and spent 24 years below its peak, and set with the data of the time it either fell 95% or was wiped out in a single day. Half Kelly kept most of the extra growth, but it fell by about nine tenths as well. Next to that, the right bet itself is uncertain, and borrowing costs and a missing dividend shift it further.
 
-For a professional the useful reading is as a ceiling. A position or a strategy run above its Kelly fraction gives up growth for risk, so an estimate of that fraction, made with the average return and volatility of the asset, tells you where leverage stops paying. The series to watch are the volatility, which moves the fraction quickly and can be measured well, and the average return, which can't, so a fraction from a short track record says little. Everything here is one market, before costs and taxes, and with leverage on terms that few investors could get.
+For a professional the useful reading is as a ceiling. A position or a strategy run above its Kelly fraction gives up growth for risk, so an estimate of that fraction tells you where leverage stops paying. Volatility can be measured well and moves the fraction quickly. The average return can't, so a fraction from a short track record says little. Everything here is one market, before costs and taxes, and with leverage on terms that few investors could get.
 
 ### Data and method
 
