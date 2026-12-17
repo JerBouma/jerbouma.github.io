@@ -4,7 +4,7 @@ seo_title: "Microsoft Under Nadella: Cloud Growth and the Share Price"
 date: 2027-06-01 15:00:00 +0200
 last_modified_at: 2027-06-01
 permalink: /articles/microsoft-under-nadella
-excerpt: "Microsoft's shares rose 12.3 times between Satya Nadella's appointment in February 2014 and the end of June 2024. Earnings per share grew 4.5 times, and the price-to-earnings ratio rose from 16 to 38."
+excerpt: "Satya Nadella took over a Microsoft whose shares had gone nowhere since 1999. Ten years later the cloud was the largest part of its business, and investors paid far more for each dollar it earned."
 description: "Microsoft under Satya Nadella in numbers: server and cloud grew to 40% of revenue, operating margin reached 45% and the P/E rose from 16 to 38 by June 2024."
 layout: single
 classes: wide-sidebar article-document
@@ -13,11 +13,7 @@ collection: article
 tags: [Fundamental Analysis, Company History]
 share: true
 series: company
-standfirst: "Satya Nadella took over a company whose shares had gone nowhere for 14 years. Ten years later the market paid more than twice as much for each dollar of its earnings."
-key_points:
-  - "Microsoft's shares closed at $36.48 on 3 February 2014, the day before Satya Nadella became chief executive, and at $446.95 on 28 June 2024, 12.3 times as much, against 3.1 times for the S&P 500."
-  - "Server products and cloud services grew from $21.6 billion in the fiscal year to June 2017 to $97.7 billion in the year to June 2024, from 22% to 40% of revenue, while Windows fell from 19% to 9.5%."
-  - "Almost two thirds of the rise came from earnings per share, which grew 4.5 times, and the rest from a price-to-earnings ratio that went from 15.9 to 37.9, the part of the price that can fall again without any change in profit."
+standfirst: "By 2014 people did more and more of their computing on phones and tablets that did not run Windows. Microsoft gave the job of chief executive to the engineer who ran its servers."
 cover:
   image: /assets/images/articles/microsoft-under-nadella/cover.jpg
   alt: "A long row of grey and green data centre halls with cooling units and exhaust stacks behind a black steel fence, next to an empty road and a strip of grass under a cloudy sky."
@@ -28,13 +24,13 @@ cover:
   license: "https://creativecommons.org/licenses/by/4.0/"
 ---
 
-On 3 February 2014 Microsoft's shares closed at $36.48. The next day Satya Nadella became its chief executive, and on 28 June 2024, the last trading day of its fiscal year, the shares closed at $446.95, 12.3 times as much.
+By the beginning of 2014 the computer had moved into people's pockets. Phones and tablets had become everyday computers, almost none of them ran Windows, and the PC market that Microsoft had been built on had stopped growing. Its shares were still below their record of December 1999, and in the summer of 2013 Steve Ballmer, chief executive since 2000, had said he would retire once a successor was found.
 
-Where did that rise come from? Earnings per share grew 4.5 times over those ten fiscal years, and the price the market paid for each dollar of earnings rose from 16 times to 38 times. The earnings came from the business, where revenue moved from Windows licences to servers and cloud services and the operating margin went from 32% to 45%. The higher multiple is the market's view of that business, and since that view can change without any change in profit, I keep the two apart. I follow it through Microsoft's daily share price against the S&P 500 from January 2014 to June 2024 and its annual statements for the fiscal years to June 2010 to 2024.
+Early in February 2014 the board chose Satya Nadella, an engineer who had joined Microsoft in 1992 and ran its Cloud and Enterprise group, the part of the company that sold server software to businesses and had built the data centres behind Bing, Xbox and Office. Bill Gates stepped down as chairman to advise him on technology.[^nadella] How does a company whose shares have stood still for 14 years get investors to pay for its growth again? I follow that question through Microsoft's share price from 2014 and its annual accounts for the fiscal years to June 2010 to 2024.
 
-## The Shares Rose Twelvefold in Ten Years
+## The Market Took a While to Believe It
 
-Nadella took over a company whose earnings had grown for years while its share price stood still. Microsoft and the S&P 500, both set to 100 on the last close before his appointment, where the two lines part ways from the second half of 2015:
+Nadella's first months were not a turning point for the shares, and to investors Microsoft still looked like the PC company it had been. Microsoft and the S&P 500, both set to 100 on the last close before his appointment:
 
 {% capture code_price %}
 ```python
@@ -59,15 +55,15 @@ market_value = toolkit.ratios.get_market_cap().loc[:, :"2024"]
 {% endcapture %}
 {% include ft-chart.html id="msn-price" src="/assets/data/article-charts.json" label="Share price of Microsoft and the S&P 500, weekly closing prices with 3 February 2014 set to 100, January 2014 to June 2024 and to December 2025, and Microsoft's market value per fiscal year to June, 2010 to 2024" code=code_price mcp="What were the daily closing prices of Microsoft (MSFT) and the S&P 500 (^GSPC) from 1 January 2014 to 31 December 2025, how much did each rise between 3 February 2014 and 28 June 2024, where did both stand at the end of 2025 compared with 3 February 2014, and what was Microsoft's market capitalisation at the end of each fiscal year from 2010 to 2024?" %}
 
-**Between 3 February 2014 and 28 June 2024 Microsoft's shares rose 12.3 times, while the S&P 500 rose 3.1 times.** That is 27% a year against 12%, both without dividends. Until the middle of 2015 Microsoft stayed within a few points of the index, and most of the gap opened in the years after that.
+**Over his first ten years Microsoft's shares rose about twelvefold, while the S&P 500 roughly tripled.**
 
-From June 2024 to the end of 2025 the shares rose less than the index. They reached a closing high of $542.07 on 28 October 2025, and in December 2025 they ended the year at $483.62, 13.3 times their close of 3 February 2014, while the S&P 500 stood at 3.9 times its level of that day, both without dividends.
+For about a year and a half the two lines stayed close together. Most of the gap opened from the second half of 2015, in the years when the cloud grew into the largest part of Microsoft's business, which the next sections follow.
 
-Microsoft's market value went from $350 billion at the end of the fiscal year to June 2014 to $3.3 trillion at the end of the year to June 2024. That is a little less than the rise in the share price, because Microsoft bought back shares over these years and the number of shares fell by about 11%.
+The shares kept rising after June 2024, but for a while more slowly than the market. They set a record late in October 2025, and in December 2025 they ended the year at about 13 times their level of February 2014, against about 4 times for the S&P 500 (the third tab).
 
-## Server and Cloud Grew to 40% of Revenue
+## Renting Out Computers Instead of Selling Copies
 
-Microsoft splits its revenue into product lines, and the one that carried the growth is server products and cloud services, which holds Azure, its cloud platform, next to the server software it sells to companies. Its revenue per product line for the fiscal years to June 2017 to 2024, where the bottom layer grows far faster than the rest:
+The old Microsoft sold licences: a copy of Windows with each new PC, a box of Office, a server program that a company installed in its own building. The business Nadella came from worked differently. Through Azure, its cloud platform, companies rented computing power and storage in Microsoft's data centres and paid for what they used, and Office moved the same way to subscriptions under the name Office 365. Microsoft's revenue per product line, as it has reported them since the fiscal year to June 2017, with servers and cloud as the bottom layer:
 
 {% capture code_mix %}
 ```python
@@ -85,13 +81,15 @@ share_of_revenue = products.div(revenue, axis=1).loc[:, "2017":"2024"]
 {% endcapture %}
 {% include ft-chart.html id="msn-mix" src="/assets/data/article-charts.json" label="Microsoft's revenue by product line per fiscal year to June, 2017 to 2024, in billions of dollars and as a share of revenue" code=code_mix mcp="What was Microsoft's (MSFT) revenue per product segment in each fiscal year from 2017 to 2024, and what share of total revenue did server products and cloud services, Office and Windows have in 2017 and in 2024?" %}
 
-**Server products and cloud services grew from $21.6 billion in the fiscal year to June 2017 to $97.7 billion in the year to June 2024, from 22% of revenue to 40%.** Over the same years Office went from $25.6 billion to $54.9 billion, while Windows grew by only a quarter, to $23.2 billion, and its share of revenue halved from 19% to 9.5%.
+**Servers and cloud went from about a fifth of Microsoft's revenue to two fifths.**
 
-Next to that, Microsoft bought revenue. LinkedIn joined on 8 December 2016 for $27.0 billion, and Activision Blizzard followed in October 2023, which explains most of the jump in everything else in the last year. Total revenue grew from $86.8 billion in the year to June 2014 to $245.1 billion in the year to June 2024, 2.8 times as much.
+Windows went the other way. It still sold a quarter more than in 2017, but its share of revenue halved to less than a tenth, and the product that had defined Microsoft for three decades became one line among several. Next to that, Microsoft bought revenue. It paid $27 billion for LinkedIn, the professional network, at the end of 2016,[^linkedin] and in October 2023 it completed its purchase of the video game maker Activision Blizzard,[^activision] which explains most of the jump in everything else in the last year.
 
-## The Operating Margin Rose From 32% to 45%
+## A Phone Written Off, Data Centres Built
 
-A cloud business runs on data centres, servers and power, which a licence business doesn't need, so moving to the cloud cost Microsoft margin before it added any. Gross margin is revenue minus the direct cost of delivering it, as a share of revenue, and operating margin also takes off research, sales and administration. Both for the fiscal years to June 2010 to 2024, with the gross margin falling first and the operating margin rising later:
+Nadella also inherited a bet that went the other way. Under Ballmer, Microsoft had agreed to buy Nokia's phone business to give Windows a place on phones, and the purchase was completed in April 2014, a few weeks after Nadella took over. In the summer of 2015 Microsoft wrote off most of it and announced a plan to cut up to 7,800 jobs, a retreat from making phones of its own.[^nokia]
+
+The cloud had a cost of its own. Gross margin is revenue minus the direct cost of delivering it, as a share of revenue, and the operating margin also takes off research, sales and administration. A licence costs almost nothing to copy, while a cloud runs on servers, buildings and electricity. Both margins, with the phone write-off as the deep dip in the operating margin:
 
 {% capture code_margins %}
 ```python
@@ -110,13 +108,13 @@ capital_spending = -cash_flow.loc["Capital Expenditure", "2010":"2024"] / income
 {% endcapture %}
 {% include ft-chart.html id="msn-margins" src="/assets/data/article-charts.json" label="Microsoft's gross and operating margin and its capital spending as a share of revenue per fiscal year to June, 2010 to 2024" code=code_margins mcp="What were Microsoft's (MSFT) gross margin and operating margin in each fiscal year from 2010 to 2024, and how much did it spend on capital expenditure as a share of revenue in each of those years?" %}
 
-**The operating margin was 32.0% in the fiscal year to June 2014 and 44.6% in the year to June 2024, while the gross margin fell from 80.2% in 2010 to a low of 64.0% in 2016.** The deepest dip in the operating margin came from a purchase agreed before Nadella started. Microsoft completed the purchase of Nokia's phone business on 25 April 2014, and in the fiscal year to June 2015 it wrote off $7.5 billion of it and set out a plan to cut up to 7,800 jobs. With integration and restructuring costs, that took $10.0 billion off operating income and the margin down to 19.4%.
+**Over his first ten years the operating margin rose from about 32% of revenue to about 45%.**
 
-After 2016 the gross margin came back to 69.8%, and the operating margin rose further, because research, sales and administration grew much more slowly than revenue. What the cloud cost in investment is in the second tab: capital spending, most of it on data centres, went from $5.5 billion, or 6.3% of revenue, in the year to June 2014 to $44.5 billion, or 18.1%, in the year to June 2024.
+The gross margin fell first, as more of what Microsoft sold had to be delivered from its own data centres, and it came back only part of the way. The operating margin still rose, because research, sales and administration grew far more slowly than revenue: a cloud service, once it is built, can be sold to the next customer at little extra cost. What it took to build is in the second tab. Capital spending, most of it on data centres, roughly tripled as a share of revenue, to almost a fifth in the fiscal year to June 2024.
 
-## The Multiple More Than Doubled
+## Investors Changed Their Minds About Microsoft
 
-The price-to-earnings ratio is the share price divided by earnings per share, here the price on the last trading day of June divided by the diluted earnings of the fiscal year that ended that day. It shows how many years of current earnings the market pays for a share. Microsoft's ratio for the fiscal years 2010 to 2024, and the share price split into its two parts:
+A share price can rise for two reasons: the company earns more per share, or investors pay more for each dollar of those earnings. The second is the price-to-earnings ratio, the share price divided by the earnings per share of the year, or the number of years of current earnings a buyer pays for. Under Ballmer that ratio had fallen by two thirds while earnings tripled, which is why the shares went nowhere in those years, as I described in [Microsoft's lost decade](/articles/microsoft-lost-decade). Microsoft's ratio at the end of each fiscal year, and the share price split into its two parts:
 
 {% capture code_pe %}
 ```python
@@ -140,15 +138,15 @@ split["share price"] = split["earnings per share"] * split["price-to-earnings"]
 {% endcapture %}
 {% include ft-chart.html id="msn-pe" src="/assets/data/article-charts.json" label="Price-to-earnings ratio of Microsoft at the end of each fiscal year, 2010 to 2024, and the share price, earnings per share and ratio with 2014 set to 100" code=code_pe mcp="What was the price-to-earnings ratio of Microsoft (MSFT) at the end of each fiscal year from 2010 to 2024, and how much did its diluted earnings per share and its share price on the last day of each fiscal year change between 2014 and 2024?" %}
 
-**Diluted earnings per share went from $2.63 in the fiscal year to June 2014 to $11.80 in the year to June 2024, 4.5 times as much, and the price-to-earnings ratio went from 15.9 to 37.9, 2.4 times as much.** Multiply the two and the share price at the end of the fiscal year comes out 10.7 times higher, from $41.70 to $446.95. Measured in log terms, which lets the two parts add up, earnings explain 63% of the rise and the higher multiple 37%. The spikes in 2015 and 2018 are one-off charges that pushed earnings down for a year, the Nokia write-off and a $13.7 billion charge for the US tax reform of December 2017.
+**Earnings per share grew four and a half times in ten years, and the ratio more than doubled to almost 38.**
 
-My reading is that the market came to value Microsoft as a company with recurring revenue, paid every month or year under contracts, where in 2014 it had priced it as a seller of PC software in a PC market that had stopped growing. The data shows the ratio rising together with the share of cloud revenue, not which one drove the other. A multiple of 38 also leaves the shares more exposed to a change in that view than a multiple of 16 did: if the ratio had gone back to 15.9 at the end of June 2024, the share price would have been $188 with the same earnings.
+Together the two make up the rise in the price, about two thirds of it from earnings and a third from the higher multiple. My reading is that investors came to value Microsoft as a company with recurring revenue, paid every month or year under contracts, where in 2014 they had priced it as a seller of PC software in a market that no longer grew. The data shows the ratio rising together with the share of cloud revenue, not which one drove the other.
 
-I looked at Microsoft's whole history as a listed company, from the IPO onwards, in [how Microsoft has changed since its IPO](/articles/microsoft-financial-history-finance-toolkit).
+A higher multiple also leaves more of the price exposed to a change of mind. Had the ratio gone back to its level of 2014 at the end of June 2024, the shares would have been worth less than half as much with the same earnings. I looked at Microsoft's whole history as a listed company, from the IPO onwards, in [how Microsoft has changed since its IPO](/articles/microsoft-financial-history-finance-toolkit).
 
-## Then and Now: SAP Fell 22% in a Day and Ended 2024 89% Higher
+## Then and Now: SAP Warned That the Cloud Would Cost It Margin
 
-SAP made the same move from licences to cloud subscriptions, and said so in a warning. On Sunday 25 October 2020 it lowered its outlook for 2020, dropped its targets for 2023 and said customers were moving to the cloud faster than planned, which would take 4 to 5 percentage points off its operating margin for 2023 compared with its earlier ambition. SAP's shares against the DAX from September 2020 to the end of 2024, and its margins per year:
+SAP, the German maker of the software large companies use for their accounts, purchasing and payroll, made the same move a few years later and said so out loud. On Sunday 25 October 2020, in the middle of the pandemic, it lowered its outlook for the year, dropped its targets for 2023 and said customers were moving to the cloud faster than planned, which would cost it several points of operating margin on the way.[^sap] SAP's shares against the DAX, the index of large German companies, from the autumn of 2020 to the end of 2024, and its margins:
 
 {% capture code_then_now %}
 ```python
@@ -172,9 +170,18 @@ gross_margin = income.loc["Gross Profit"] / income.loc["Revenue"]
 {% endcapture %}
 {% include ft-chart.html id="msn-then-now" src="/assets/data/article-charts.json" label="Share price of SAP and the DAX, weekly closing prices with 23 October 2020 set to 100, September 2020 to December 2024, and SAP's gross and operating margin per year, 2018 to 2024" code=code_then_now mcp="What were the daily closing prices of SAP (SAP.DE) and the DAX (^GDAXI) from 1 September 2020 to 31 December 2024, how much did SAP fall on 26 October 2020, how far was it above its close of 23 October 2020 on 30 December 2024, and what were its gross and operating margins in each year from 2018 to 2024?" %}
 
-**SAP's shares fell 21.9% on 26 October 2020, while the DAX fell 3.7%, and they closed 2024 89.2% above their level of 23 October 2020, against 57.4% for the DAX.** The low came on 23 September 2022, 35.1% below the level before the warning. From there the shares rose 2.9 times by the end of 2024. Over the same years SAP's operating margin went from 24.2% in 2020 to 13.6% in 2024, which includes the restructuring it announced in January 2024, and its gross margin rose from 71.2% to 73.0%.
+**SAP's shares lost more than a fifth of their value the next day, and by the end of 2024 they stood almost 90% above their level before the warning.**
 
-The two cases share the order of events. The move to the cloud first cost margin, at Microsoft through the gross margin and at SAP through its operating margin and a warning that said so, and the market paid more for the business once the recurring revenue was large enough to see. SAP's re-rating came faster, and with a reported margin that was still lower at the end than at the start. From these two cases, the series I would read together are the share of revenue that recurs under contract, the gross margin of the new business and the price-to-earnings ratio against its own history, though none of them says what the shares are worth.
+The fall went on for almost two years, to a low in the autumn of 2022 about a third below that level, and from there the shares rose far faster than the DAX. SAP's operating margin was lower at the end than at the start, partly because of a restructuring it announced early in 2024,[^restructuring] so in its case investors paid more even though the reported margin had not come back.
+
+In both cases the move to the cloud cost margin first, at Microsoft through the cost of its data centres and at SAP through a warning that said so in advance, and the market paid more for the business once the revenue that recurs under contract was large enough to see. From these two cases, the series I would read together are the share of revenue that recurs under contract, the margin of the new business and the price-to-earnings ratio against its own history. None of them says what the shares are worth.
+
+[^nadella]: [Microsoft, release of 4 February 2014](https://news.microsoft.com/2014/02/04/microsoft-board-names-satya-nadella-as-ceo/){:target="_blank"}
+[^linkedin]: [Microsoft, annual report on Form 10-K for the fiscal year to June 2017](https://www.sec.gov/Archives/edgar/data/789019/000156459017014900/msft-10k_20170630.htm){:target="_blank"}
+[^activision]: [Microsoft, annual report on Form 10-K for the fiscal year to June 2024](https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/msft-20240630.htm){:target="_blank"}
+[^nokia]: [Microsoft, annual report on Form 10-K for the fiscal year to June 2015](https://www.sec.gov/Archives/edgar/data/789019/000119312515272806/d918813d10k.htm){:target="_blank"}
+[^sap]: [SAP, ad hoc announcement of 25 October 2020](https://www.sap.com/investors/en/financial-news/ad-hoc-news/2020/10/87bc8870-6f7e-4b2d-8100-6098cf09b0c7.html){:target="_blank"}
+[^restructuring]: [SAP, release of 23 January 2024](https://news.sap.com/germany/2024/01/sap-aktualisiert-zielsetzungen-fuer-2025-und-kuendigt-transformationsprogramm-fuer-2024-an/){:target="_blank"}
 
 ### Data and method
 
