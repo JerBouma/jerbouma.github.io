@@ -24,7 +24,7 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-On a Tuesday at the end of March 1993, managers at the IBM plants in the Hudson Valley, north of New York, started to call in their people. Thousands of them [received a short letter](https://prospect.org/1994/01/01/system-crash/){:target="_blank"} that said they were 'surplus', handed in their badge and were walked out of the building. Local officials had asked the gun shops to close for the day. International Business Machines (IBM) had been proud of never laying off a single employee, and in towns such as Poughkeepsie whole families had built their lives around that.
+On a Tuesday at the end of March 1993, managers at the IBM plants in the Hudson Valley, north of New York, started to call in their people. Thousands of them received a short letter that said they were 'surplus', handed in their badge and were walked out of the building.[^letter] Local officials had asked the gun shops to close for the day. International Business Machines (IBM) had been proud of never laying off a single employee, and in towns such as Poughkeepsie whole families had built their lives around that.
 
 Later that week a new chief executive started, who had never worked in the computer industry. The company he took over was on its way to a loss of more than $8 billion, and the plan on the table was to break it up. How did a company that had been a model for American business get there, and what did it take to get out?
 
@@ -61,11 +61,11 @@ pre_tax_margin_2025 = income.loc["Income Before Tax", "2025"] / income.loc["Reve
 
 **IBM kept nine tenths of its sales and lost all of its profit.**
 
-Customers did not walk away all at once. They could compare prices, though, and IBM had to lower those of its [most profitable machines](https://www.sec.gov/Archives/edgar/data/51143/0000950112-94-000794.txt){:target="_blank"} while its factories, laboratories and offices cost as much as before. A company in that position does not need to lose many sales to get into trouble. In 1993 it sold far more personal computers than the year before, which held up revenue and did little for the profit.
+Customers did not walk away all at once. They could compare prices, though, and IBM had to lower those of its most profitable machines while its factories, laboratories and offices cost as much as before. A company in that position does not need to lose many sales to get into trouble. In 1993 it sold far more personal computers than the year before, which held up revenue and did little for the profit.
 
 ## A Job for Life Came to an End
 
-John Akers, the chief executive since 1985, saw the problem. He had joined IBM after serving as a navy pilot and had been [promoted 16 times in 23 years](https://www.ibm.com/history/john-akers){:target="_blank"}. He wanted to split the company into more than a dozen independent businesses that could move faster. What he resisted was laying people off, so for years he offered older employees money to retire early. It brought the numbers down, but slowly, and every round had to be paid for first. Equity, debt and the dividend through those years:
+John Akers, the chief executive since 1985, saw the problem. He had joined IBM after serving as a navy pilot and had been promoted 16 times in 23 years. He wanted to split the company into more than a dozen independent businesses that could move faster. What he resisted was laying people off, so for years he offered older employees money to retire early. It brought the numbers down, but slowly, and every round had to be paid for first. Equity, debt and the dividend through those years:
 
 {% capture code_equity %}
 ```python
@@ -94,13 +94,13 @@ share_of_equity = charges / equity["1990"]
 
 These bills are called restructuring charges: the expected cost of redundancies, closed factories and written-off equipment, booked in the year of the decision. IBM took one in each of three years in a row, and each time it turned out that the one before had not been enough. Early in 1993 Akers announced that he would leave, and the dividend was cut twice within the year.
 
-The layoffs in the Hudson Valley came in the last days of his time. "There was a feeling it wasn't supposed to happen to this community," [a local estate agent said](https://www.csmonitor.com/1993/0722/22081.html){:target="_blank"} that summer. House prices were falling, the school districts worried about their tax income and the United Way, a charity that had received more than half of its donations in the county through IBM, let some of its own staff go. By the end of 1994 the whole company had more than a third fewer employees than three years earlier.
+The layoffs in the Hudson Valley came in the last days of his time. "There was a feeling it wasn't supposed to happen to this community," a local estate agent said that summer.[^estate] House prices were falling, the school districts worried about their tax income and the United Way, a charity that had received more than half of its donations in the county through IBM, let some of its own staff go. By the end of 1994 the whole company had more than a third fewer employees than three years earlier.
 
 ## An Outsider Kept the Company Whole
 
-Louis Gerstner came from RJR Nabisco, a maker of biscuits and cigarettes, and he [turned the job down at first](https://www.theregister.com/on-prem/2025/12/29/former-ibm-ceo-lou-gerstner-passes-aged-83/2847525){:target="_blank"}. He did know IBM as a customer. When he worked at American Express, one of its divisions had bought computers from a competitor, and IBM had threatened to stop supporting its own machines there.
+Louis Gerstner came from RJR Nabisco, a maker of biscuits and cigarettes, and he turned the job down at first.[^gerstner] He did know IBM as a customer. When he worked at American Express, one of its divisions had bought computers from a competitor, and IBM had threatened to stop supporting its own machines there.
 
-Experts quoted in the press [said he would have to carry out the break-up](https://www.csmonitor.com/1993/0329/29091.html){:target="_blank"}. He stopped it. The idea was that customers were better off with [one company that could look after all of their systems](https://www.sec.gov/Archives/edgar/data/51143/0000950112-95-000774.txt){:target="_blank"} than with a dozen that each sold a part. "Some of the media thought that I really lost my mind, but [thinking] as a customer, it was an easy decision," [he said years later](https://www.thecrimson.com/article/2002/11/21/former-ibm-chief-shares-rescue-recipe/){:target="_blank"}. He also lowered the price of the mainframe, the product IBM depended on, and cut costs once more, with a last charge and [further job losses](https://www.sec.gov/Archives/edgar/data/51143/0000950112-95-000774.txt){:target="_blank"}. The share of revenue that was left as profit before tax, and in the second tab what IBM spent on sales, administration and research:
+Experts quoted in the press said he would have to carry out the break-up.[^breakup] He stopped it. The idea was that customers were better off with one company that could look after all of their systems than with a dozen that each sold a part. "Some of the media thought that I really lost my mind, but [thinking] as a customer, it was an easy decision," he said years later.[^crimson] He also lowered the price of the mainframe, the product IBM depended on, and cut costs once more, with a last charge and further job losses. The share of revenue that was left as profit before tax, and in the second tab what IBM spent on sales, administration and research:
 
 {% capture code_margin %}
 ```python
@@ -129,7 +129,7 @@ share_of_revenue = running_costs / income.loc["Revenue", "1992":"2002"]
 
 **Between 1992 and 1994 IBM cut its running costs by about a fifth, and it made a profit again.**
 
-The price cuts did not sink the company this time, because new technology had also made the [mainframes cheaper to build](https://www.sec.gov/Archives/edgar/data/51143/0000950112-95-000774.txt){:target="_blank"}. The old margins never returned, since the prices that had paid for them were gone. Growth came from somewhere else: IBM installed, connected and ran computer systems for other companies, whoever had made them. These services went from about a quarter of revenue in 1993 to [almost half in 2002](https://www.sec.gov/Archives/edgar/data/51143/0001047469-03-008194.txt){:target="_blank"}. They earn less on each dollar than a mainframe did in its best days, but they bring in money for years and need people more than factories. By then IBM was hiring again.
+The price cuts did not sink the company this time, because new technology had also made the mainframes cheaper to build. The old margins never returned, since the prices that had paid for them were gone. Growth came from somewhere else: IBM installed, connected and ran computer systems for other companies, whoever had made them. These services went from about a quarter of revenue in 1993 to almost half in 2002.[^services] They earn less on each dollar than a mainframe did in its best days, but they bring in money for years and need people more than factories. By then IBM was hiring again.
 
 It did not stay that way. Revenue reached its highest level in 2011 and then fell for years. In 2021 IBM split off Kyndryl, which manages computer systems for other companies and had been part of the services that carried the recovery. Without it, revenue was about $68 billion in 2025, close to what IBM had sold in 1990, before any of this started and before 35 years of inflation.
 
@@ -164,7 +164,7 @@ per_share_growth = (net_income["2000"] / shares["2000"]) / (net_income["1995"] /
 
 **In six good years IBM paid out slightly more than it earned.**
 
-With fewer shares, the same profit counts for more per share, so the recovery looked even stronger to shareholders than it was for the company as a whole. The other side is that the equity lost in the bad years did not come back and that debt went up. The accounts can't tell whether this was the best use of the money. They do show how different the company had become: it no longer needed to put as much into factories, and at the end of 2002 it [sold its disk drive business](https://www.sec.gov/Archives/edgar/data/51143/0001047469-03-008194.txt){:target="_blank"} to Hitachi.
+With fewer shares, the same profit counts for more per share, so the recovery looked even stronger to shareholders than it was for the company as a whole. The other side is that the equity lost in the bad years did not come back and that debt went up. The accounts can't tell whether this was the best use of the money. They do show how different the company had become: it no longer needed to put as much into factories, and at the end of 2002 it sold its disk drive business to Hitachi.
 
 ## Investors Gave Up Just Before the Turn
 
@@ -199,7 +199,7 @@ Not everyone was made whole. Someone who had bought at the top in 1987 needed al
 
 ## Then and Now: Hitachi Was a 'Sinking Battleship'
 
-The buyer of those disk drives went through something similar some years later. Hitachi made everything from refrigerators and televisions to nuclear power stations, and its employees used to think of it as [an unsinkable battleship](https://rudlinconsulting.com/the-man-who-turned-hitachi-around/){:target="_blank"}. Then the financial crisis of 2008 hit its customers, and the company reported [the largest loss a Japanese manufacturer had ever made](https://www.industryweek.com/leadership/companies-executives/article/21944404/hitachi-posts-biggest-loss-for-japanese-manufacturer){:target="_blank"}. Its revenue and profit per fiscal year:
+The buyer of those disk drives went through something similar some years later. Hitachi made everything from refrigerators and televisions to nuclear power stations, and its employees used to think of it as an unsinkable battleship. Then the financial crisis of 2008 hit its customers, and the company reported the largest loss a Japanese manufacturer had ever made.[^hitachi] Its revenue and profit per fiscal year:
 
 {% capture code_then_now %}
 ```python
@@ -226,9 +226,17 @@ losses_in_four_years = net_income["2006":"2009"].sum()
 
 **Ten years later Hitachi earned about six times as much from its operations, on slightly lower revenue.**
 
-The job went to Takashi Kawamura, who was 69 and the chairman of a subsidiary. He was no outsider like Gerstner, but he had been away from head office and was older than most of the managers he had to overrule. In his view the profitable divisions had been hiding the bad ones for years, and nobody had wanted to say so. Hitachi stopped making plasma screens, [agreed to sell the disk drives](https://www.sec.gov/Archives/edgar/data/47710/0001193125-11-172867.txt){:target="_blank"} it had bought from IBM and put its money into infrastructure, such as power and railways, and the computer systems that run it.
+The job went to Takashi Kawamura, who was 69 and the chairman of a subsidiary. He was no outsider like Gerstner, but he had been away from head office and was older than most of the managers he had to overrule. In his view the profitable divisions had been hiding the bad ones for years, and nobody had wanted to say so. Hitachi stopped making plasma screens, agreed to sell the disk drives it had bought from IBM and put its money into infrastructure, such as power and railways, and the computer systems that run it.
 
 In both companies the sales figures gave little warning. I would look at the margin on the product that earns the money and at the costs that stay when its price falls. Those can tell you that a company is in trouble, and later that the repair has been paid for. Whether customers want what it sells afterwards is something the accounts only show in hindsight. At IBM it came down to keeping the company together, which part of the press had called a mistake.
+
+[^letter]: [The American Prospect, "System Crash", January 1994](https://prospect.org/1994/01/01/system-crash/){:target="_blank"}
+[^estate]: [Christian Science Monitor on the Hudson Valley layoffs, 22 July 1993](https://www.csmonitor.com/1993/0722/22081.html){:target="_blank"}
+[^gerstner]: [The Register, obituary of Louis Gerstner, 29 December 2025](https://www.theregister.com/on-prem/2025/12/29/former-ibm-ceo-lou-gerstner-passes-aged-83/2847525){:target="_blank"}
+[^breakup]: [Christian Science Monitor on IBM's choice of a chief executive, 29 March 1993](https://www.csmonitor.com/1993/0329/29091.html){:target="_blank"}
+[^crimson]: [The Harvard Crimson, Gerstner on the rescue of IBM, 21 November 2002](https://www.thecrimson.com/article/2002/11/21/former-ibm-chief-shares-rescue-recipe/){:target="_blank"}
+[^services]: [IBM, annual report on Form 10-K for 2002](https://www.sec.gov/Archives/edgar/data/51143/0001047469-03-008194.txt){:target="_blank"}
+[^hitachi]: [IndustryWeek, "Hitachi Posts Biggest Loss for Japanese Manufacturer"](https://www.industryweek.com/leadership/companies-executives/article/21944404/hitachi-posts-biggest-loss-for-japanese-manufacturer){:target="_blank"}
 
 ### Data and method
 
