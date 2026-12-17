@@ -4,8 +4,8 @@ seo_title: "January Effect in Stocks: Tested From 1927 to 2025"
 date: 2027-02-04 15:00:00 +0100
 last_modified_at: 2027-02-04
 permalink: /articles/january-effect
-excerpt: "The smallest tenth of US shares returned 7.2% in the average January between 1926 and 2025, against 1.0% for the largest. The S&P 500 rose 1.2% in the average January and 0.6% in other months, a gap the data can't tell apart from chance."
-description: "The January effect tested from 1927 to 2025: the smallest US shares beat the largest by 9.1% in the average January before 1977 and by 3.1% after, with no clear effect in the S&P 500."
+excerpt: "In the S&P 500 January was not clearly better than the other months. The smallest US companies did earn far more in January, though that lead shrank to about a third after the effect was published in 1976."
+description: "The January effect tested from 1927 to 2025: no clear effect in the S&P 500, and a January lead of the smallest US shares that shrank to about a third after it was published in 1976."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "Stocks are said to do well in January. In the S&P 500 it was a good month, as were several others. The effect came from the smallest US companies, and it shrank after Rozeff and Kinney published it in 1976."
 key_points:
-  - "From 1928 to 2025 the S&P 500 rose 1.2% in the average January and 0.6% in the average other month, a difference that could simply be chance. January ranks fourth of the twelve months."
-  - "The smallest tenth of US shares beat the largest by 9.1% in the average January from 1927 to 1976, and by 3.1% from 1977 to 2025. In the other months the gap was close to zero."
-  - "The limit is who could earn it: from 1988 to 2025 the Russell 2000 did no better than the S&P 500 in January, and in six of eight stock indices January returned no more than the average other month."
+  - "From 1928 to 2025 the S&P 500 rose 1.2% in the average January and 0.6% in the average other month, a difference that could simply be chance."
+  - "The smallest tenth of US shares earned its whole lead over the largest in January: about 9% in the average January before 1977 and about 3% after it."
+  - "That lead sat in tiny shares that were expensive to trade, mostly in the first days of January. The Russell 2000, the usual small-cap index, did no better than the S&P 500 in January, and in most other markets January was an ordinary month."
 cover:
   image: /assets/images/articles/january-effect/cover.jpg
   alt: "Painting of hunters and their dogs walking down a snowy hill in winter, with bare trees, a village and people skating on frozen ponds in the valley below, and jagged mountains in the distance."
@@ -28,15 +28,15 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-Between July 1926 and December 2025 the smallest tenth of US companies returned 7.2% in the average January, against 1.0% for the largest tenth. In the other eleven months the two were almost level, at 0.8% and 0.9% a month.
+Between July 1926 and December 2025 the smallest tenth of US companies returned about 7% in the average January, against about 1% for the largest tenth. In the other eleven months the two were almost level.
 
-Do stocks earn more in January? For large companies the data hardly shows it. The S&P 500 rose 1.2% in the average January and 0.6% in the average other month, a gap that 98 years of data can't tell apart from chance. Small companies did earn far more in January, but their lead over the largest fell from 9.1% in the average January before 1977 to 3.1% after it, and from 2010 to 2025 it was too small to tell apart from chance.
+Do stocks earn more in January? For large companies the data hardly shows it. The S&P 500 rose 1.2% in the average January and 0.6% in the average other month, a gap that 98 years of data can't tell apart from chance. Small companies did earn far more in January, but their lead shrank to about a third after the effect was published in 1976, and since 2010 it could simply be chance.
 
-In theory small companies earn more because they are riskier, but that reward should come throughout the year. And a pattern that everyone knows should disappear, because investors buy before it starts. A seasonal pattern that holds anyway would change when you rebalance, how you read a January rally and how you build a small-cap backtest. The test covers the calendar month only, before costs. It doesn't say that small companies are a poor investment, or that stocks don't pay in the long run. I use the month-end prices of the S&P 500 from 1928, Kenneth French's daily returns of US shares sorted on size from July 1926, and seven other stock indices from the 1960s to the 1990s, all to December 2025.
+The textbook says that small companies earn more because they are riskier, and that reward should be spread over the year. A pattern that everyone knows about should also fade, because investors buy before it starts. The test covers the calendar month only, before costs, so it doesn't say that small companies are a poor investment or that stocks don't pay in the long run. I use the month-end prices of the S&P 500 from 1928, Kenneth French's daily returns of US shares sorted on size from July 1926, and seven other stock indices from the 1960s to the 1990s, all to December 2025.
 
-## The S&P 500 Rose 1.2% in the Average January
+## January Was Not Clearly Better in the S&P 500
 
-[Sidney Wachtel](https://doi.org/10.1086/232617){:target="_blank"} noticed in 1942 that US stocks tended to rise from December into January, and [Michael Rozeff and William Kinney](https://doi.org/10.1016/0304-405X(76)90028-3){:target="_blank"} tested it properly in the Journal of Financial Economics of October 1976. On an equal-weighted index of New York Stock Exchange shares from 1904 to 1974 they found January returns far above those of any other month. If the market as a whole has a January effect, the S&P 500 should show it. The average price return of the index in each calendar month, and January minus the other months per decade:
+[Sidney Wachtel](https://doi.org/10.1086/232617){:target="_blank"} noticed in 1942 that US stocks tended to rise from December into January, and [Michael Rozeff and William Kinney](https://doi.org/10.1016/0304-405X(76)90028-3){:target="_blank"} tested it properly in 1976. On New York Stock Exchange shares from 1904 to 1974 they found January returns far above those of any other month. If the whole market has a January effect, the S&P 500 should show it:
 
 {% capture code_sp500 %}
 ```python
@@ -66,13 +66,11 @@ per_decade = returns.groupby(returns.index.year // 10 * 10).apply(
 {% endcapture %}
 {% include ft-chart.html id="je-sp500" src="/assets/data/article-charts.json" label="Average return of the S&P 500 per calendar month, January 1928 to December 2025, and January minus the other months per decade" code=code_sp500 mcp="Using the monthly closing prices of the S&P 500 index ^GSPC from Yahoo Finance between December 1927 and December 2025, what was the average return in each calendar month?" %}
 
-**Over the 98 Januaries from 1928 to 2025 the S&P 500 rose 1.2% on average, against 0.6% in the average other month.** That difference could simply be chance. January ranks fourth of the twelve months, behind July, December and April, and the index rose in 62% of Januaries.
-
-The January gap also differs a lot per decade. January beat the other months by 2.5 percentage points in the 1980s and trailed them by 1.8 points in the 2000s.
+**Over the 98 Januaries from 1928 to 2025 the S&P 500 rose 1.2% on average, against 0.6% in the average other month, a difference that could simply be chance.** January was a good month, but July, December and April did slightly better. The January gap also swung from decade to decade: it was well ahead in the 1980s and behind in the 2000s.
 
 ## The Smallest Companies Earned It in January
 
-Rozeff and Kinney used an equal-weighted index, which gives a tiny company the same weight as a giant and so leans towards small shares. [Donald Keim](https://doi.org/10.1016/0304-405X(83)90025-9){:target="_blank"} showed in 1983 that the January returns were concentrated in small companies. The average return per calendar month of the smallest and the largest tenth of US shares by market value:
+Rozeff and Kinney used an index that gives a tiny company the same weight as a giant, so it leans towards small shares. [Donald Keim](https://doi.org/10.1016/0304-405X(83)90025-9){:target="_blank"} showed in 1983 that the January returns came mostly from small companies. French sorts all US shares into ten groups by market value, from the smallest tenth to the largest:
 
 {% capture code_size %}
 ```python
@@ -101,13 +99,13 @@ share_in_january = gap[gap.index.month == 1].sum() / gap.sum()
 {% endcapture %}
 {% include ft-chart.html id="je-size" src="/assets/data/article-charts.json" label="Average return per calendar month of the smallest and the largest tenth of US shares by market value, July 1926 to December 2025" code=code_size mcp="Using Kenneth French's ten US portfolios formed on size (value-weighted, daily), compounded to months, what was the average return in each calendar month of the smallest tenth and of the largest tenth between July 1926 and December 2025?" %}
 
-**The smallest tenth of US shares returned 7.2% in the average January, against 1.0% for the largest tenth.** The next best month for small shares is July, at 2.0%. Over the other eleven months the small companies averaged 0.8% a month and the large ones 0.9%, so the whole lead of small shares over large ones in this data came from January.
+**The smallest tenth of US shares returned about 7% in the average January, against about 1% for the largest tenth.** In the other months the two were about level, so the whole lead of small shares over large ones in this data came from January.
 
-In the United States the January effect was therefore mostly an effect of small companies, and a large part of the size effect was earned in January. Marc Reinganum tested the usual explanation in [The Anomalous Stock Market Behavior of Small Firms in January](https://doi.org/10.1016/0304-405X(83)90029-6){:target="_blank"} (1983): investors sell their losers in December for the tax loss and buy back in January. He found that tax-loss selling explains part of the pattern, but small companies that had no losses to sell also rose in January.
+The usual explanation is that investors sell their losing shares in December for the tax loss and buy them back in January. Marc Reinganum tested that in [The Anomalous Stock Market Behavior of Small Firms in January](https://doi.org/10.1016/0304-405X(83)90029-6){:target="_blank"} (1983). He found that it explains part of the pattern, but small companies without losses to sell rose in January as well.
 
-## After 1976 the January Gap Shrank to a Third
+## After It Was Published the January Gap Shrank
 
-If investors read Rozeff and Kinney and traded on it, the gap should have narrowed after 1976. The January return of the smallest tenth minus the largest per decade, and its average before and after the article next to the other months:
+If investors read Rozeff and Kinney's article of 1976 and traded on it, the January lead of small companies should have narrowed after it:
 
 {% capture code_periods %}
 ```python
@@ -155,15 +153,13 @@ without_1930s_and_1940s = january_gap[(january_gap.index.year < 1930) | (january
 {% endcapture %}
 {% include ft-chart.html id="je-periods" src="/assets/data/article-charts.json" label="January return of the smallest tenth of US shares minus the largest tenth per decade, and before and after October 1976, January 1927 to January 2025" code=code_periods mcp="Using Kenneth French's ten US portfolios formed on size (value-weighted, daily), compounded to months, what was the average January return of the smallest tenth minus the largest tenth in each decade, and from 1927 to 1976, 1977 to 2025 and 2010 to 2025?" %}
 
-**From 1927 to 1976 the smallest tenth beat the largest by 9.1% in the average January, and from 1977 to 2025 by 3.1%.** That drop is too large to be chance. In the 50 Januaries before the article the small companies came out ahead 88% of the time, and in the 49 after it 67% of the time. The smaller gap after 1976 is still a real effect.
+**Before 1977 the smallest tenth beat the largest by about 9% in the average January, and after it by about 3%.** That drop is too large to be chance, and the smaller lead after 1976 is still a real effect. It kept shrinking, though. From 2010 to 2025 the small companies came out ahead in fewer than half of the Januaries, and their lead could simply be chance. In the other months the gap stayed close to zero all along.
 
-The gap was 13.4% in the 1930s and 9.6% in the 1970s, then between 2.8% and 5.3% in the three decades after 1980, and 0.3% in the 2010s. From 2010 to 2025 the small companies were ahead in only 7 of 16 Januaries, and their average lead of 0.9% could simply be chance. In the other months the gap stayed close to zero in each of these periods.
-
-That fits the idea that a published pattern gets traded away, although the data only shows when the gap narrowed and can't prove why. My reading is that it has to do with Keim's article, which followed in 1983, and with the small-cap funds and index products that grew in the decades after it.
+The data only shows when the gap narrowed and can't prove why. My reading is that it has to do with Keim's article of 1983 and with the small-cap funds and index products that grew in the decades after it.
 
 ## Other Markets Showed No Clear January Effect
 
-As a check I also looked at other markets, with data that for most of them starts after the effect was known. [Mustafa Gultekin and Bulent Gultekin](https://doi.org/10.1016/0304-405X(83)90044-2){:target="_blank"} found unusually large January returns in most of the major industrial countries they studied, in data that ended in 1979. The average price return in January and in the average other month for eight stock indices, each to December 2025 and most from their first full month:
+As a check I looked at seven other stock indices next to the S&P 500. [Mustafa Gultekin and Bulent Gultekin](https://doi.org/10.1016/0304-405X(83)90044-2){:target="_blank"} found unusually large January returns in most of the major industrial countries, in data that ended in 1979. Most of the histories here start after the effect was known:
 
 {% capture code_markets %}
 ```python
@@ -199,15 +195,13 @@ russell_minus_sp500_in_january = gap[gap.index.month == 1].mean()
 {% endcapture %}
 {% include ft-chart.html id="je-markets" src="/assets/data/article-charts.json" label="Average return in January and in the other months of eight stock indices, to December 2025" code=code_markets mcp="Using the monthly closing prices from Yahoo Finance of the FTSE 100 ^FTSE, the DAX ^GDAXI, the CAC 40 ^FCHI and the Hang Seng ^HSI between January 1984 and December 2025, what was the average return in January and in the other eleven months?" %}
 
-**In six of the eight indices January returned no more than the average other month.** The Hang Seng rose 0.3% in the average January from 1987 against 0.8% in other months, and in the DAX the two were level at 0.9%. The exceptions are the CAC 40 and the Nikkei 225. The Nikkei rose 1.3% in the average January from 1965 against 0.6% in other months, close to the S&P 500's long-run gap. Both exceptions could simply be chance.
-
-These are large-company indices, so what they test is the claim about the market as a whole. On that claim the result outside the United States matches the S&P 500, and in most of these indices January was an ordinary month.
+**In six of the eight indices January returned no more than the average other month.** The two exceptions, the CAC 40 and the Nikkei 225, did better in January, and in both that could simply be chance. These are indices of large companies, so they test the claim about the market as a whole, and on that claim they match the S&P 500. In most of them January was an ordinary month.
 
 ## The Small-Cap January Lived in Shares Few Could Trade
 
-The smallest tenth in French's data holds the tiniest listed US companies, far below the ones in a small-cap index. From January 1988 to December 2025 that tenth beat the largest by 2.6% in the average January. Over the same years the Russell 2000 and the S&P 500 were almost level in January, at 0.6% and 0.7%. An investor who held the usual small-cap index therefore got none of the effect.
+The smallest tenth in French's data holds the tiniest listed US companies, far smaller than the ones in a small-cap index such as the Russell 2000. From 1988 to 2025 that tenth still beat the largest by 2.6% in the average January. Over the same years the Russell 2000 did no better than the S&P 500 in January, so an investor in the usual small-cap index got none of the effect.
 
-Then there is the timing. Keim found that much of the January return came in the first days of the year. The average daily return of the smallest tenth minus the largest, added up from the fifth-last trading day of December to the 20th trading day of January:
+Keim also found that much of the January return came in the first days of the year:
 
 {% capture code_days %}
 ```python
@@ -240,17 +234,15 @@ for start, end in [(1927, 1976), (1977, 2025)]:
 {% endcapture %}
 {% include ft-chart.html id="je-days" src="/assets/data/article-charts.json" label="Sum of the average daily return of the smallest minus the largest tenth of US shares around the turn of the year, Januaries of 1927 to 1976 and of 1977 to 2025" code=code_days mcp="Using Kenneth French's ten US portfolios formed on size (value-weighted, daily), what was the average daily return of the smallest tenth minus the largest tenth on each of the last five trading days of December and the first 20 trading days of January, for the Januaries of 1927 to 1976 and of 1977 to 2025?" %}
 
-**In both periods more than half of the January gap came in the first five trading days of the year: 58% before 1977 and 56% after.** The lines climb steeply in the first week and flatten after. These are the days when the spreads between bid and ask prices of tiny shares are wide and trading is thin, so a return measured from closing prices overstates what a buyer could have earned.
-
-A few decades also carry much of the average. The 1930s and 1940s had January gaps of 13.4% and 11.9%. Without those 20 years the average January gap from 1927 to 2025 falls from 6.1% to 4.5%. That is still large, but more than half of it comes from the years before the effect was widely known.
+**Both before and after 1977, more than half of the January lead of small companies came in the first five trading days of the year.** On those days trading in tiny shares is thin and the gap between the price to buy and the price to sell is wide, so a return measured from closing prices overstates what a buyer could have earned.
 
 ## What This Means for a Seasonal Assumption
 
-For the market as a whole, in the United States since 1928 and in seven other indices since the 1960s to the 1990s, January was not clearly better than the other months. For the smallest US companies it was by far the best month of the year, though their lead over the largest shrank from 9.1% to 3.1% after Rozeff and Kinney's article and could simply be chance from 2010 to 2025.
+For the market as a whole, in the United States and in seven other indices, January was not clearly better than the other months. For the smallest US companies it was by far the best month of the year. That lead shrank to about a third after it was published and could simply be chance since 2010. It also sat mostly in shares that few investors could trade cheaply.
 
-A January rally in a broad index therefore says little on its own, because the month had no reliable edge there. Next to that, a small-cap backtest that compounds from closing prices should also be run without January and without the first trading days, because both the return and the trading costs of tiny shares are concentrated there. A size premium in a cost of equity also partly assumes a calendar pattern that the investable small-cap index did not show from 1988 to 2025.
+A January rally in a broad index therefore says little on its own. Next to that, a small-cap backtest built on closing prices should also be run without January and without its first trading days, because that is where both the return and the trading costs of tiny shares sit. A size premium in a cost of equity partly rests on this calendar pattern as well, and the small-cap index an investor can buy did not show it from 1988 to 2025.
 
-The series to watch is the January return of the smallest tenth minus the largest, next to the same gap in an index that can be bought. If the gap returns in both, the effect is back in a form an investor can use. The test can't say why the pattern faded, and it covers price returns of large-company indices outside the United States, not their small companies.
+The series to watch is the January lead of the smallest tenth over the largest, next to the same lead in an index that can be bought. If it comes back in both, the effect is back in a form an investor can use. The test can't say why the pattern faded, and outside the United States it covers large companies only.
 
 ### Data and method
 
