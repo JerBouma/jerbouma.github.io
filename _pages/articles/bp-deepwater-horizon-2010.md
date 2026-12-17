@@ -24,13 +24,13 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-On 20 April 2010 the crew of the Deepwater Horizon, a drilling rig some 40 miles off the coast of Louisiana, was nearly done with a difficult job. The Macondo well was weeks behind schedule and far over budget, and some of the men had started to call it "[the well from hell](https://www.govinfo.gov/app/details/GPO-OILCOMMISSION){:target="_blank"}". Two managers of BP, which had hired the rig, had flown in that day, one of them partly to learn what made its crew so good. It had gone seven years without an accident serious enough to keep anyone from work. Just before ten in the evening gas shot up from the well and exploded. Eleven men died, and two days later the rig sank.
+On 20 April 2010 the crew of the Deepwater Horizon, a drilling rig some 40 miles off the coast of Louisiana, was nearly done with a difficult job. The Macondo well was weeks behind schedule and far over budget, and some of the men had started to call it "the well from hell". Two managers of BP, which had hired the rig, had flown in that day, one of them partly to learn what made its crew so good. It had gone seven years without an accident serious enough to keep anyone from work. Just before ten in the evening gas shot up from the well and exploded. Eleven men died, and two days later the rig sank.[^commission]
 
 BP was one of the largest companies in the world, and a tenth of its oil came from the Gulf of Mexico. It had money, engineers and lawyers, and no quick, tested way to close a broken well a mile below the surface. This is the story of what happens to a company when everybody can see that it will have to pay, and nobody can say how much.
 
 ## A Quiet First Week
 
-The papers had other news in those days. The New York Times [filled part of its front page](https://www.govinfo.gov/app/details/GPO-OILCOMMISSION){:target="_blank"} with travellers in Europe who were stuck without clean socks after a volcano in Iceland had grounded their flights. Investors were calm as well. Then the well turned out to be leaking, and far more than BP had first said. BP's share price next to the FTSE 100, the index of the largest companies in London:
+The papers had other news in those days. The New York Times filled part of its front page with travellers in Europe who were stuck without clean socks after a volcano in Iceland had grounded their flights. Investors were calm as well. Then the well turned out to be leaking, and far more than BP had first said. BP's share price next to the FTSE 100, the index of the largest companies in London:
 
 {% capture code_spill %}
 ```python
@@ -54,23 +54,23 @@ largest_falls = prices["BP.L"].pct_change().sort_values().head(5)
 
 **The longer the oil kept flowing, the further the shares fell.**
 
-Late in May BP tried a 'top kill', which means pumping heavy mud into the well until the oil can't push back any more. Tony Hayward, the chief executive, put the chance of success at [60 to 70 percent](https://www.govinfo.gov/app/details/GPO-OILCOMMISSION){:target="_blank"}. It failed over a weekend, and the first day of trading after it was the worst of the whole episode. By the end of June the shares had lost more than half of their value, and only a small part of that can be explained by a weak stock market. BP had to [deny talk](https://www.csmonitor.com/From-the-news-wires/2010/0625/BP-stock-plummets-with-oil-spill-clean-up-at-key-stage){:target="_blank"} that it was looking for protection against bankruptcy.
+Late in May BP tried a 'top kill', which means pumping heavy mud into the well until the oil can't push back any more. Tony Hayward, the chief executive, put the chance of success at 60 to 70 percent. It failed over a weekend, and the first day of trading after it was the worst of the whole episode. By the end of June the shares had lost more than half of their value, and only a small part of that can be explained by a weak stock market. BP had to deny talk that it was looking for protection against bankruptcy.
 
 ## A Summer Without Shrimp or Brides
 
-On the coast the damage had arrived weeks earlier. Dean Blanchard ran the biggest shrimp business of Louisiana on Grand Isle, and after a cold winter he was counting on a very good catch. The season [was cancelled just as it was about to start](https://www.govinfo.gov/app/details/GPO-OILCOMMISSION){:target="_blank"}. "I don't know what to do with myself," he told the commission that investigated the spill for the president. At the worst point more than a third of the American waters in the Gulf was closed to fishing.
+On the coast the damage had arrived weeks earlier. Dean Blanchard ran the biggest shrimp business of Louisiana on Grand Isle, and after a cold winter he was counting on a very good catch. The season was cancelled just as it was about to start. "I don't know what to do with myself," he told the commission that investigated the spill for the president. At the worst point more than a third of the American waters in the Gulf was closed to fishing.
 
 The fear of oil kept visitors away too. In Orange Beach, Alabama, Sheryl Lindsay organised weddings on the sand, and one bride after the other called to cancel. The beach was dirty for about three weeks, she said, and people stayed away for the rest of the summer.
 
 **Hayward made the anger worse almost every time he spoke.**
 
-He called the spill tiny compared to the size of the ocean. At the end of May, with oil in the marshes of Louisiana, he apologised for the disruption and added: "[I would like my life back](https://www.bbc.com/news/10360084){:target="_blank"}." Eleven men had died on the rig. Three weeks later he was seen at a sailing race around the Isle of Wight. In July BP announced that he would leave, and he said he had been "[demonised and vilified](https://www.channel4.com/news/demonised-and-vilified-tony-haywards-departure){:target="_blank"}".
+He called the spill tiny compared to the size of the ocean. At the end of May, with oil in the marshes of Louisiana, he apologised for the disruption and added: "I would like my life back."[^bbc] Eleven men had died on the rig. Three weeks later he was seen at a sailing race around the Isle of Wight. In July BP announced that he would leave, and he said he had been "demonised and vilified".[^channel4]
 
 ## Obama Asked for Twenty Billion
 
-In the middle of June President Obama called the leadership of BP to the White House. BP agreed to put $20 billion into a fund for the people and businesses that had lost income, run by somebody from outside the company. Obama [reminded its chairman](https://obamawhitehouse.archives.gov/the-press-office/statement-president-after-meeting-with-bp-executives){:target="_blank"} that the fishermen and shrimpers had only just come through Hurricane Katrina and a deep recession, and that many of them had little to fall back on. He also said that the fund was "not a cap", so the final bill could be higher.
+In the middle of June President Obama called the leadership of BP to the White House. BP agreed to put $20 billion into a fund for the people and businesses that had lost income, run by somebody from outside the company. Obama reminded its chairman that the fishermen and shrimpers had only just come through Hurricane Katrina and a deep recession, and that many of them had little to fall back on. He also said that the fund was "not a cap", so the final bill could be higher.[^obama]
 
-On the same day BP [scrapped its dividend](https://www.sec.gov/Archives/edgar/data/313807/000119163810000743/bp201006166k3.htm){:target="_blank"} for the rest of the year. The dividend per share, and the cash that came in and went out:
+On the same day BP scrapped its dividend for the rest of the year. The dividend per share, and the cash that came in and went out:
 
 {% capture code_dividend %}
 ```python
@@ -91,13 +91,13 @@ cash_flow = cash_flow.loc[["Cash Flow from Operations", "Capital Expenditure", "
 
 **Shareholders, many of them British savers, gave up their income so that BP could pay the Gulf.**
 
-That was felt far from Louisiana. BP paid [about 12% of all dividends](https://insideclimatenews.org/news/16062010/obama-secures-20-billion-clean-fund-bp-shareholders-forfeit-dividend/){:target="_blank"} of British companies, and most pension funds in the country owned the shares. When the dividend came back early the next year it was half of what it had been, and in the years up to 2015 it never returned to its old level.
+That was felt far from Louisiana. BP paid about 12% of all dividends of British companies, and most pension funds in the country owned the shares. When the dividend came back early the next year it was half of what it had been, and in the years up to 2015 it never returned to its old level.
 
 Even so, the shares went up on the day after the meeting. My reading is that a fixed amount, even a very large one, was easier to live with than an open one, though the prices only show the timing. A month later a new cap finally closed the well, 87 days after the explosion.
 
 ## The Oil Business Kept Earning
 
-At the end of July BP showed for the first time what the spill did to its accounts, together with [a plan to sell oil fields and other assets](https://www.sec.gov/Archives/edgar/data/313807/000119163810000876/bp201007276k.htm){:target="_blank"} to raise cash. By the end of the year it had set aside [about $40 billion](https://www.sec.gov/Archives/edgar/data/313807/000119163811000100/bp201102016k5.htm){:target="_blank"}, roughly two years of its usual profit. BP's profit before and after the spill:
+At the end of July BP showed for the first time what the spill did to its accounts, together with a plan to sell oil fields and other assets to raise cash. By the end of the year it had set aside about $40 billion, roughly two years of its usual profit.[^results] BP's profit before and after the spill:
 
 {% capture code_profit %}
 ```python
@@ -123,9 +123,9 @@ I would not say that investors had simply panicked in June. An amount set aside 
 
 ## Five Years of Judges
 
-The president's commission concluded that the disaster [could have been prevented](https://www.govinfo.gov/app/details/GPO-OILCOMMISSION){:target="_blank"}. It found mistakes by BP, by Transocean, the owner of the rig, and by Halliburton, which had done the cement work in the well. It also pointed to an explosion at BP's refinery in Texas City, where fifteen people had been killed five years earlier and investigators had already been critical of how the company dealt with safety.
+The president's commission concluded that the disaster could have been prevented. It found mistakes by BP, by Transocean, the owner of the rig, and by Halliburton, which had done the cement work in the well. It also pointed to an explosion at BP's refinery in Texas City, where fifteen people had been killed five years earlier and investigators had already been critical of how the company dealt with safety.
 
-In 2012 BP [agreed to plead guilty to crimes](https://www.sec.gov/Archives/edgar/data/313807/000119163812001476/bp201211156k2.htm){:target="_blank"} over the deaths and the spill. Two years later Judge Carl Barbier in New Orleans blamed the blowout on BP's "[profit-driven decisions](https://www.csmonitor.com/USA/USA-Update/2014/0904/Federal-judge-rules-BP-grossly-negligent-in-Gulf-oil-spill){:target="_blank"}" and found the company grossly negligent, which opened the way to a far higher fine. BP disagreed and said it would appeal. In the summer of 2015 it [settled with the American government and the five states on the Gulf](https://www.sec.gov/Archives/edgar/data/313807/000119163815000881/bp201507026k.htm){:target="_blank"} for up to $18.7 billion, spread over many years. Bob Dudley, who had taken over from Hayward, spoke of "[clarity and certainty for all parties](https://www.pbs.org/newshour/nation/bp-pay-18-7-billion-5-states-gulf-mexico-oil-spill){:target="_blank"}". The shares over those years, and in the third tab up to December 2025:
+In 2012 BP agreed to plead guilty to crimes over the deaths and the spill. Two years later Judge Carl Barbier in New Orleans blamed the blowout on BP's "profit-driven decisions" and found the company grossly negligent, which opened the way to a far higher fine.[^ruling] BP disagreed and said it would appeal. In the summer of 2015 it settled with the American government and the five states on the Gulf for up to $18.7 billion, spread over many years.[^settle] Bob Dudley, who had taken over from Hayward, spoke of "clarity and certainty for all parties". The shares over those years, and in the third tab up to December 2025:
 
 {% capture code_years %}
 ```python
@@ -160,7 +160,7 @@ By the end of 2015 BP had booked about $55 billion for the disaster in total. At
 
 ## Then and Now: PG&E Could Not Pay for Its Fires
 
-Early on a November morning in 2018 a fire started in the hills of northern California. It reached the town of Paradise within hours, destroyed most of it and killed 85 people. The Camp Fire, as it was called, had been [started by the power lines](https://www.sec.gov/Archives/edgar/data/1004980/000100498020000026/pcg-20200331.htm){:target="_blank"} of PG&E, the electricity company of the region, which later [pleaded guilty to 84 counts of involuntary manslaughter](https://www.nbcnews.com/news/us-news/california-wildfire-survivors-struggle-rebuild-settlement-money-trickl-rcna45049){:target="_blank"}. PG&E's shares and its profit in the years around the fire:
+Early on a November morning in 2018 a fire started in the hills of northern California. It reached the town of Paradise within hours, destroyed most of it and killed 85 people. The Camp Fire, as it was called, had been started by the power lines of PG&E, the electricity company of the region, which later pleaded guilty to 84 counts of involuntary manslaughter. PG&E's shares and its profit in the years around the fire:
 
 {% capture code_then_now %}
 ```python
@@ -184,9 +184,18 @@ income = income.loc[["Revenue", "Operating Income", "Net Income", "Weighted Aver
 
 **BP could pay from its profits and the sale of assets, and PG&E was bankrupt within three months.**
 
-The claims for this fire and the ones before it were estimated at more than $30 billion, and a utility that earned less than $2 billion in a good year could never pay that. A bankruptcy court had to divide what there was. The victims were promised [$13.5 billion, half of it in new PG&E shares](https://www.sec.gov/Archives/edgar/data/1004980/000100498020000048/pcg-20200630.htm){:target="_blank"}, so people who had lost their house became part owners of the company that had caused the fire. The old shareholders were left with a much smaller slice. Nearly four years after the fire, survivors were [living in trailers and tents](https://www.nbcnews.com/news/us-news/california-wildfire-survivors-struggle-rebuild-settlement-money-trickl-rcna45049){:target="_blank"} while they waited for the rest of their money.
+The claims for this fire and the ones before it were estimated at more than $30 billion, and a utility that earned less than $2 billion in a good year could never pay that. A bankruptcy court had to divide what there was. The victims were promised $13.5 billion, half of it in new PG&E shares, so people who had lost their house became part owners of the company that had caused the fire.[^pge] The old shareholders were left with a much smaller slice. Nearly four years after the fire, survivors were living in trailers and tents while they waited for the rest of their money.
 
 After a disaster like this the first estimate of the bill says little, because it only holds what is known by then. I would look at how it compares with a normal year of profit, and at whether the company can agree on an amount before its cash runs out. BP was rich enough to buy itself that time. The people on the Gulf coast had some benefit from that as well, however angry they were, because a company that earns well can keep paying its claims.
+
+[^commission]: [National Commission on the BP Deepwater Horizon Oil Spill and Offshore Drilling, report to the President, January 2011](https://www.govinfo.gov/app/details/GPO-OILCOMMISSION){:target="_blank"}
+[^bbc]: [BBC, Tony Hayward apologises for the disruption, 30 May 2010](https://www.bbc.com/news/10360084){:target="_blank"}
+[^channel4]: [Channel 4 News, "Demonised and vilified": Tony Hayward's departure](https://www.channel4.com/news/demonised-and-vilified-tony-haywards-departure){:target="_blank"}
+[^obama]: [White House, statement by the President after meeting with BP executives, 16 June 2010](https://obamawhitehouse.archives.gov/the-press-office/statement-president-after-meeting-with-bp-executives){:target="_blank"}
+[^results]: [BP, results for 2010 (filing with the SEC, 1 February 2011)](https://www.sec.gov/Archives/edgar/data/313807/000119163811000100/bp201102016k5.htm){:target="_blank"}
+[^ruling]: [Christian Science Monitor on the ruling of Judge Barbier, 4 September 2014](https://www.csmonitor.com/USA/USA-Update/2014/0904/Federal-judge-rules-BP-grossly-negligent-in-Gulf-oil-spill){:target="_blank"}
+[^settle]: [PBS NewsHour, BP to pay $18.7 billion to five Gulf states, July 2015](https://www.pbs.org/newshour/nation/bp-pay-18-7-billion-5-states-gulf-mexico-oil-spill){:target="_blank"}
+[^pge]: [PG&E, report for the second quarter of 2020 (filing with the SEC)](https://www.sec.gov/Archives/edgar/data/1004980/000100498020000048/pcg-20200630.htm){:target="_blank"}
 
 ### Data and method
 
