@@ -30,7 +30,7 @@ cover:
 
 In the worst fifth of months for US shares between 2000 and 2021, ten-year government bonds gained 1.4% on average. From the mid-1960s to 1999, and again since 2022, they lost money in such months.
 
-Why did bonds protect shares in some decades and not in others? Inflation is part of the answer. When prices had risen by less than 2% over the past year, shares and bonds tended to move in opposite directions, and when prices rose faster they moved together. But low inflation did not turn bonds into a hedge before 1914, when most large economies were on the gold standard.
+Why did bonds protect shares in some decades and not in others? Inflation is part of the answer. When prices had risen by less than 2% over the past year, shares and bonds tended to move in opposite directions, and when they rose by more than about 3% they moved together. But low inflation did not turn bonds into a hedge before 1914, when most large economies were on the gold standard.
 
 Adding bonds made a portfolio of shares calmer in all of these periods, because bonds move far less than shares do. My question is whether bonds also gained when shares fell, which is what a balanced portfolio and the risk models behind it count on. I use Robert Shiller's US data from 1871 to 2025, OECD data for eleven markets from 1971 and the yearly returns of 16 markets from 1871 to 2020.
 
@@ -93,13 +93,13 @@ mix = {
 {% endcapture %}
 {% include ft-chart.html id="sbc-history" src="/assets/data/article-charts.json" label="Correlation between the returns of US shares and ten-year government bonds, over five years of monthly returns and 20 years of yearly returns, to December 2025" code=code_history mcp="Using Robert Shiller's US stock market data, what was the correlation between the monthly change in the real total return price and the monthly change in the long interest rate from 1966 to 1999 and from 2000 to 2021?" %}
 
-**Shares and bonds moved together from the mid-1960s to 1999, moved apart from 2000 to 2021, and have moved together again since 2022.** Their correlation went from about 0.3 to about -0.3 and back. The late 1960s were when inflation in the United States started to rise, 2000 was the end of the dot-com boom, and 2022 the year in which the Federal Reserve raised rates faster than it had in decades. Measured over all years at once, the correlation is close to zero, a figure that describes none of these periods.
+**Shares and bonds moved together from the mid-1960s to 1999, moved apart from 2000 to 2021, and have moved together again since 2022.** Their correlation went from about 0.3 to about -0.3 and back. The mid-1960s were when inflation in the United States started to rise, 2000 was the end of the dot-com boom, and 2022 the year in which the Federal Reserve raised rates faster than it had in decades. Measured over all years at once, the correlation is close to zero, a figure that describes none of these periods.
 
 In 2024 and 2025 alone the correlation was slightly below zero again. Two years are too short to call that another change, because a figure this close to zero could simply be chance.
 
 The yearly returns go back to 1872, and for most of that record shares and bonds had a weak tendency to move together. The negative correlation that many risk models were built on in the 2010s, at its most negative around 2015, was the exception.
 
-## Bonds Paid Off in Bad Months Only From 2000 to 2021
+## The Bond Rose in Bad Months From 2000 to 2021 and Fell Since
 
 A correlation covers all months, and a hedge has to work in the bad ones. So I took the fifth of months with the lowest return on shares in each period, and the bond did very different things in them:
 
