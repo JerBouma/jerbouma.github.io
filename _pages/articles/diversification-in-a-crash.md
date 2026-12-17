@@ -16,7 +16,7 @@ series: ideas
 standfirst: "Harry Markowitz showed in 1952 that spreading money over assets lowers risk without lowering the expected return. I looked at how much of that is left in the months in which markets fall."
 key_points:
   - "Between 1991 and 2025 a portfolio of six stock markets had a volatility of 14.8% a year against 18.2% for the average single market, which is 19% less risk."
-  - "In the fifth of months with the lowest return on the S&P 500 it lost 5.4% on average and the other five markets lost 5.1%. The correlation between the six rose from 0.39 in the five years to December 1995 to 0.82 in the five years to May 2009, and was back at 0.46 in the five years to December 2025."
+  - "In the fifth of months with the lowest return on the S&P 500 it lost 5.4% on average and the other five markets lost 5.1%. Measured over the five years before each date, the correlation between the six rose from 0.39 in December 1995 to 0.82 in May 2009 and was back at 0.46 in December 2025."
   - "US government bonds had a gain after inflation in 15 of the 24 calendar years since 1872 in which US shares lost more than 10%, but across sixteen countries bonds had a gain in 41% of such years, 82% since 1990 and 31% in 1950 to 1989, against 68% for housing."
 cover:
   image: /assets/images/articles/diversification-in-a-crash/cover.jpg
@@ -131,11 +131,11 @@ since_2020 = np.mean([matrix.loc[a, b] for a, b in pairs])
 {% endcapture %}
 {% include ft-chart.html id="dv-correlation" src="/assets/data/article-charts.json" label="Average correlation of the monthly returns of six stock markets over the 60 months to each month, 1995 to 2025" code=code_correlation mcp="With Yahoo Finance as the source and monthly periods, what were the closes of the S&P 500, FTSE 100, DAX, CAC 40, Nikkei 225 and Hang Seng indices (^GSPC, ^FTSE, ^GDAXI, ^FCHI, ^N225, ^HSI) from December 1990 to December 2025, and what was the average correlation between their monthly returns from January 1991 to December 1995, from June 2004 to May 2009 and from January 2021 to December 2025?" %}
 
-**The average correlation was 0.39 in the five years to December 1995 and 0.82 in the five years to May 2009.** For six markets with the same volatility, a correlation of 0.39 takes 30% off the risk of a single market and a correlation of 0.82 takes 8% off. By the measure Markowitz used, three quarters of the benefit was gone in the five years that included the falls of 2008.
+**Measured over the five years before each date, the average correlation was 0.39 in December 1995 and 0.82 in May 2009.** For six markets with the same volatility, a correlation of 0.39 takes 30% off the risk of a single market and a correlation of 0.82 takes 8% off. By the measure Markowitz used, three quarters of the benefit was gone in the five years that included the falls of 2008.
 
-The correlation came down after that, to 0.60 in the five years to December 2024 and 0.46 in the five years to December 2025, the lowest since September 1997. Most of the benefit was back at that level, with 26% off the risk of a single market. Part of the last drop has a simple cause, because the five years to December 2025 no longer include March 2020, when all six markets fell by about 10% or more. With 2020 included the correlation is 0.57.
+The correlation came down after that, to 0.60 in December 2024 and 0.46 in December 2025, the lowest since September 1997. Most of the benefit was back at that level, with 26% off the risk of a single market. Part of the last drop has a simple cause, because the five years before December 2025 no longer include March 2020, when all six markets fell by about 10% or more. With 2020 included the correlation is 0.57.
 
-The second tab shows which markets moved closer together. The S&P 500 and the three European indices went from 0.44 to 0.89, and Japan, which moved on its own in the 1990s, joined them. Hong Kong moved furthest away again, to 0.18 at the end of 2025.
+Some markets moved closer together than others. The S&P 500 and the three European indices went from 0.44 to 0.89, and Japan, which moved on its own in the 1990s, joined them. Hong Kong moved furthest away again, to 0.18 at the end of 2025.
 
 ## In the Worst Fifth of Months the Other Markets Fell 5.1%
 
