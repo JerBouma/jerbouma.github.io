@@ -61,7 +61,9 @@ financedatabase:
     url: /projects/financedatabase#site-nav
   - title: "Installation"
     url: /projects/financedatabase#installation
-  - title: <font color="#8b5cf6">Database Explorer</font>
+  - title: <font color="#8b5cf6">MCP Server</font>
+    url: /projects/financedatabase/mcp
+  - title: <font color="#d67f05">Database Explorer</font>
     url: /projects/financedatabase/explorer
   - title: "Functionality"
     url: /projects/financedatabase#functionality
@@ -76,8 +78,6 @@ financedatabase:
         url: /projects/financedatabase#exploring-other-asset-classes
       - title: Combining with the Finance Toolkit
         url: /projects/financedatabase#combining-with-the-finance-toolkit
-  - title: "MCP Server"
-    url: /projects/financedatabase/mcp
   - title: "Questions & Answers"
     url: /projects/financedatabase#questions--answers
   - title: "Contributing"
