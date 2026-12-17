@@ -4,7 +4,7 @@ seo_title: "Amazon After the Dot-Com Crash: Shares Down 94%, Sales Up"
 date: 2027-06-15 15:00:00 +0200
 last_modified_at: 2027-06-15
 permalink: /articles/amazon-dot-com-crash
-excerpt: "Amazon's shares fell 94.4% between 10 December 1999 and 28 September 2001, while its revenue grew from $1.64 billion in 1999 to $3.12 billion in 2001. Its free cash flow turned positive in 2002, and the shares were 8.8 times their low by the end of 2003."
+excerpt: "When the internet bubble burst, Amazon's shares lost almost all of their value while its sales kept growing. They turned once the business started to pay for itself."
 description: "Amazon after the dot-com crash in numbers: the shares fell 94% from 1999 to 2001 while revenue nearly doubled, and free cash flow turned positive in 2002."
 layout: single
 classes: wide-sidebar article-document
@@ -13,11 +13,7 @@ collection: article
 tags: [Fundamental Analysis, Company History]
 share: true
 series: company
-standfirst: "Between 1999 and 2001 Amazon sold more every year, while its shares lost almost all of their value. They only turned once the business started to pay for itself."
-key_points:
-  - "Amazon's shares closed 94.4% below their record of 10 December 1999 on 28 September 2001, when the S&P 500 was 26.5% lower, while its revenue grew from $1.64 billion in 1999 to $3.12 billion in 2001."
-  - "Free cash flow went from minus $378 million in 1999 to plus $135 million in 2002, as capital spending fell from $287 million to $39 million and working capital brought in $176 million."
-  - "By the end of 2003 the shares were 8.8 times their low and still 51% below the 1999 record, which they only passed again on 23 October 2009."
+standfirst: "At the end of 1999 Amazon was the best-known company of the internet boom, and its founder was TIME's Person of the Year. Then the boom ended."
 cover:
   image: /assets/images/articles/amazon-dot-com-crash/cover.jpg
   alt: "A tall art deco brick building with stepped towers and a newer glass wing on top of a wooded hill in Seattle, under a clear blue sky."
@@ -28,13 +24,13 @@ cover:
   license: "https://creativecommons.org/licenses/by-sa/3.0/"
 ---
 
-Amazon's shares closed at $106.69 on 10 December 1999, or $5.33 after its share split of 2022. On 28 September 2001 they closed 94.4% lower, while the S&P 500 had lost 26.5% over the same months.
+In the last week of 1999 TIME magazine named Jeff Bezos its Person of the Year.[^time] Five years earlier he had started Amazon in Seattle as a bookshop on the internet, and by then it sold far more than books to people who had only just started shopping online. On 10 December 1999 its shares closed at a record, although Amazon lost a lot of money every year.
 
-Amazon did not shrink in those 21 months. Its revenue grew from $1.64 billion in 1999 to $3.12 billion in 2001, close to double, and it grew in every year after that. What the market took away was mostly the price it paid for each dollar of sales, which fell from 15.2 times at the end of 1999 to 1.3 times two years later, while Amazon was still burning cash. The shares only began to recover once the company paid for itself: free cash flow, the cash from operations minus capital spending, turned positive in 2002. I follow the episode through Amazon's daily share price against the S&P 500 from January 1999 to December 2003 and its annual statements for 1997 to 2004.
+When the internet bubble burst, Amazon's shares lost almost everything over the next two years, while the company kept selling more. How does a business that keeps growing come so close to being written off by the stock market, and what brought it back? I follow that question through Amazon's share price against the S&P 500 from 1999 to 2003 and its annual accounts from 1997, its first year on the stock market, to 2004.
 
-## The Shares Lost 94% in 21 Months
+## The Bubble Burst and Amazon Fell With It
 
-Amazon's share price fell much further than the market and for longer, first when the internet boom ended in 2000, then with the losses that followed and again in the recession of 2001. Amazon and the S&P 500 from January 1999 to December 2003, both set to 100 at Amazon's record close of 10 December 1999, and in the second tab the same series up to December 2025:
+In March 2000 the Nasdaq Composite, the index of the exchange where most internet companies were listed, reached its peak and began to fall. For years investors had bought almost any company with '.com' in its name, on the promise that it would one day earn a lot of money. Now they started to ask when that day would come, and which of these companies would still have the cash to get there. Amazon had grown fast with borrowed money and was still losing a great deal of it. Amazon's share price and the S&P 500, both set to 100 at Amazon's record close:
 
 {% capture code_price %}
 ```python
@@ -65,15 +61,13 @@ times_record = rebased.loc["2025-12-31"] / 100
 {% endcapture %}
 {% include ft-chart.html id="amz-price" src="/assets/data/article-charts.json" label="Share price of Amazon and the S&P 500, weekly closing prices with 10 December 1999 set to 100, January 1999 to December 2003 and January 1999 to December 2025" code=code_price mcp="What were the daily closing prices of Amazon (AMZN) and the S&P 500 (^GSPC) from 1 January 1999 to 31 December 2025, how far below its close of 10 December 1999 was Amazon at its lowest close and at the end of 2003, on which date did it first close above that level again, and how many times that level was it at the end of 2025?" %}
 
-**At its lowest close, on 28 September 2001, Amazon was 94.4% below its record, against 26.5% for the S&P 500.** Most of the fall came in the first year. By the end of 2000 the shares were 85.4% below the record, while the index was 6.8% lower. Early in 2001 Amazon announced a restructuring that cut about 1,300 jobs and closed its fulfilment centre in McDonough, Georgia, and the year after that brought the recession and the attacks of 11 September.
+**Within two years Amazon's shares had lost almost all of their value, while the wider market lost about a quarter.**
 
-The recovery started before the market's. The S&P 500 made its low on 9 October 2002, 45.2% below its level of 10 December 1999, and by then Amazon was already 2.8 times its own low. At the end of 2003 the shares were 8.8 times their low, which still left them 51% below the 1999 record. They closed above it again on 23 October 2009, almost ten years after they set it.
+Most of the fall came in 2000 itself, as investors turned away from internet companies in general. Early in 2001 Amazon cut jobs and closed one of its distribution centres, in McDonough, Georgia.[^restructuring] Then the American economy slipped into recession, and after the attacks of 11 September the shares reached their lowest close at the end of that month, 94% below the record. I wrote about the wider bubble in [the dot-com crash of 2000](/articles/dot-com-bubble-2000).
 
-From there the shares went far above the old record, although they halved in 2022 on the way. In December 2025 they ended the month at $230.82, about 43 times the close of 10 December 1999, while the S&P 500 was 4.8 times its level of that day.
+## Customers Kept Buying More
 
-## Sales Kept Growing Through the Fall
-
-The revenue line does not look like that of a company that lost 94% of its value. Revenue per year and the three margins from 1997, Amazon's first year as a listed company, to 2004, where the bars climb every year and the margins turn from deep losses to small profits:
+Anyone who looked only at Amazon's shop in those years would have seen a very different company. Its revenue and its margins from 1997 to 2004:
 
 {% capture code_revenue %}
 ```python
@@ -95,13 +89,15 @@ sales_per_share = income.loc["Revenue"] / income.loc["Weighted Average Shares"]
 {% endcapture %}
 {% include ft-chart.html id="amz-revenue" src="/assets/data/article-charts.json" label="Revenue of Amazon in billions of dollars and its gross, operating and net margin per year, 1997 to 2004" code=code_revenue mcp="What were the revenue, gross margin, operating margin and net margin of Amazon (AMZN) in each year from 1997 to 2004, and what was its price-to-sales ratio at the end of each year?" %}
 
-**Revenue grew from $1.64 billion in 1999 to $3.12 billion in 2001, and the price-to-sales ratio at the end of those years fell from 15.2 to 1.3.** That ratio is the market value of the shares divided by a year's revenue. Between the end of 1999 and the end of 2001 sales per share rose 71% and the ratio fell by more than nine tenths, so the share price, the product of the two, ended 86% lower. Almost the whole fall came from the multiple.
+**In the two years its shares collapsed, Amazon's sales nearly doubled.**
 
-The growth did slow. Revenue rose 68% in 2000 and only 13% in 2001, the slowest year in Amazon's history up to then, and the market had priced in far more. But the margins moved the other way. The gross margin went from 17.7% in 1999 to 25.6% in 2001, and the operating margin from minus 36.9% to minus 13.2%. Part of the losses of 2000 and 2001 were charges for the companies Amazon had bought in 1999 and for the restructuring, which the note to the chart lists. In 2002 the operating margin turned positive, at 1.6%, and growth picked up again to 26%.
+The price-to-sales ratio, the market value of the shares divided by a year's revenue, shows where the fall came from. At the end of 1999 investors paid about 15 times a year's sales for Amazon, and two years later little more than one, so almost the whole fall of the shares came from that ratio. The price of 1999 only made sense if very fast growth carried on for many years, and in 2001, the year of the recession, growth slowed sharply instead.
 
-## Free Cash Flow Turned Positive in 2002
+Next to that, the business itself got better. Amazon kept a larger part of each sale as gross profit in 2001 than in 1999, and its operating losses shrank quickly as a share of revenue. Part of the losses of those years were charges for the companies Amazon had bought at the height of the boom and for the restructuring, which the note to the chart lists. In 2002 it made an operating profit over a full year for the first time as a listed company, if a small one.
 
-For a company losing money, the cash matters more than the margin. Amazon's cash from operations, its capital spending and the free cash flow left over, and in the second tab its cash against its debt:
+## The Question Was Whether the Cash Would Last
+
+A company that loses money can only keep going as long as its cash does, and Amazon owed a lot. It had raised much of its money with bonds, most of them convertible notes that could be swapped for shares, and by the end of 2000 its debt was about twice its cash. Its cash from operations, its capital spending and the free cash flow left over, and in the second tab its cash against its debt:
 
 {% capture code_cash %}
 ```python
@@ -121,17 +117,17 @@ interest = toolkit.get_income_statement().loc["Interest Expense", "1997":"2004"]
 {% endcapture %}
 {% include ft-chart.html id="amz-cash" src="/assets/data/article-charts.json" label="Cash from operations, capital spending and free cash flow of Amazon, and its cash and short-term investments against total debt, per year in billions of dollars, 1997 to 2004" code=code_cash mcp="What were the operating cash flow, capital expenditure and free cash flow of Amazon (AMZN) in each year from 1997 to 2004, and what were its cash and short-term investments, total debt, total equity and interest expense at the end of each year?" %}
 
-**Free cash flow went from minus $378 million in 1999 to plus $135 million in 2002.** Capital spending fell from $287 million to $39 million over those years. Next to that, the money Amazon owed its suppliers grew with its sales: its accounts payable rose by $157 million in 2002 alone, and that money stayed in the business until it was paid. In total, working capital brought in $176 million in 2002, more than the net loss of $149 million, so the business produced cash a year before it reported a profit.
+**In 2002 Amazon's business began to bring in more cash than it spent.**
 
-The debt explains why the cash mattered so much. Amazon had borrowed through three bond issues between May 1998 and February 2000, most of it convertible notes, and its total debt stood at $2.14 billion at the end of 2000, against $1.10 billion of cash and short-term investments. Interest cost it $131 million that year and $143 million in 2002, and its shareholders' equity was below zero from the end of 2000 to the end of 2004. A company in that position that keeps burning cash has to raise more, on the market's terms. On 22 January 2002 Amazon reported a net profit of $5 million for the fourth quarter of 2001, and in 2003 it paid back $495 million more debt than it took on.
+Free cash flow is the cash from the business minus the money spent on buildings and equipment, a measure Amazon reported itself.[^fcf] Amazon spent far less on new buildings and equipment after 1999, and as its sales grew, so did the money it owed its suppliers, cash that stayed in the business until the bills were paid. In January 2002 Amazon reported a small net profit for the last quarter of 2001.[^q4] A year later it started paying back its debt.
 
-My reading is that this is what turned the shares around: in 2002 the market stopped asking whether Amazon would run out of money. The data shows the timing of the cash flow and the recovery, not what was in investors' minds.
+My reading is that this is what turned the shares. Once the cash came in, the market no longer had to wonder whether Amazon would run out of money and have to raise more on whatever terms it could get. The data shows the timing, not what was in investors' minds.
 
-I wrote about the bubble around it in [the dot-com crash of 2000](/articles/dot-com-bubble-2000), when the Nasdaq Composite lost 78%.
+The shares had started to climb soon after their low, while the S&P 500 kept falling until the autumn of 2002. By the end of 2003 they were many times their low and still well below the record, and only in October 2009, almost ten years after they set it, did they close above it again. From there they went far higher, although they lost half their value in 2022, the year the Federal Reserve raised interest rates quickly to fight inflation. In December 2025 they stood at about 43 times their record close of 1999, against less than five times for the S&P 500 (the second tab of the first chart).
 
-## Then and Now: Zoom Kept Its Cash and Lost 87%
+## Then and Now: Zoom Never Ran Short of Cash
 
-Zoom later went through something similar, with a share price that fell by about nine tenths while the business kept growing. Its shares closed at a record of $568.34 on 19 October 2020, seven months into a pandemic that moved a large part of office work onto video calls. Zoom and the S&P 500 to the end of 2023, and its revenue and free cash flow per fiscal year:
+Twenty years later Zoom went through something that looked much the same. In 2020 the pandemic sent office work home and onto video calls, and in October that year Zoom's shares reached their record, before offices and schools opened again. Zoom and the S&P 500 to the end of 2023, and its revenue and free cash flow per fiscal year:
 
 {% capture code_then_now %}
 ```python
@@ -154,9 +150,14 @@ free_cash_flow = toolkit.get_cash_flow_statement().loc["Free Cash Flow", "2019":
 {% endcapture %}
 {% include ft-chart.html id="amz-then-now" src="/assets/data/article-charts.json" label="Share price of Zoom and the S&P 500, weekly closing prices with 19 October 2020 set to 100, January 2020 to December 2023, and Zoom's revenue and free cash flow per fiscal year to January, 2020 to 2024" code=code_then_now mcp="What were the daily closing prices of Zoom (ZM) and the S&P 500 (^GSPC) from 1 January 2020 to 31 December 2023, how far below its close of 19 October 2020 was Zoom at the end of 2023, and what were its revenue and free cash flow in each fiscal year from 2020 to 2024?" %}
 
-**Zoom's shares ended 2023 87.3% below their record, while the S&P 500 was 39.2% higher.** Over the same years revenue grew from $2.65 billion in the fiscal year to January 2021 to $4.53 billion in the year to January 2024, 71% more, and free cash flow stayed between $1.19 billion and $1.47 billion a year.
+**By the end of 2023 Zoom's shares had lost close to nine tenths of their value, while the S&P 500 had risen.**
 
-In both cases the price paid for each dollar of sales collapsed, and growth in sales could not make up for it. However, what came after was quite different. Amazon's shares turned once its cash flow did, and its growth picked up again to 26% and 34% in 2002 and 2003. Zoom never had a cash problem to solve, and its revenue growth slowed to 3% in its fiscal year to January 2024, so nothing in its accounts gave the market a reason to pay more. From these two cases, the series I would read together are free cash flow, the growth of revenue and the price-to-sales ratio against its own history. None of them says what the shares are worth.
+Its revenue still grew by about 70% over those years, and its free cash flow stayed above a billion dollars a year. As with Amazon, the price paid for each dollar of sales collapsed, and growth could not make up for it. However, what came after was quite different. Amazon's shares turned once its cash flow did, and its growth picked up again in 2002 and 2003. Zoom never had a cash problem to solve, and by its fiscal year to January 2024 its revenue was barely growing, so nothing in its accounts gave the market a reason to pay more. From these two cases, the series I would read together are free cash flow, the growth of revenue and the price-to-sales ratio against its own history. None of them says what the shares are worth.
+
+[^time]: [TIME, Person of the Year 1999: Jeffrey Preston Bezos, 27 December 1999](https://content.time.com/time/subscriber/article/0,33009,992927,00.html){:target="_blank"}
+[^restructuring]: [Amazon, annual report on Form 10-K for 2001](https://www.sec.gov/Archives/edgar/data/1018724/000103221002000059/d10k405.htm){:target="_blank"}
+[^q4]: [Amazon, results for the fourth quarter of 2001, 22 January 2002](https://www.sec.gov/Archives/edgar/data/1018724/000103221002000059/dex991.htm){:target="_blank"}
+[^fcf]: [Amazon, annual report on Form 10-K for 2002](https://www.sec.gov/Archives/edgar/data/1018724/000095014903000355/v87419ore10vk.htm){:target="_blank"}
 
 ### Data and method
 
