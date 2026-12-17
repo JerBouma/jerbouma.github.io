@@ -32,7 +32,7 @@ Less than three months later the peso collapsed, and at the end of January some 
 
 On New Year's Day 1994, the day the trade agreement took effect, an armed group calling itself the Zapatistas took over towns in Chiapas, a poor state in the far south.[^harvard] In March Luis Donaldo Colosio, the ruling party's candidate for president, was shot dead at a public rally. Foreign investors became nervous.
 
-That was a problem, because the country depended on them. Mexico bought far more abroad than it sold, and foreign investors lent it the difference. The government also promised to keep the peso within a narrow band against the dollar, which had helped to bring inflation down. However, Mexican prices still rose faster than American ones, so Mexican goods became more and more expensive for foreigners while imports looked cheap. All three show up in the numbers: the balance with the rest of the world, the real exchange rate, which shows how expensive the country had become, and the reserves of foreign currency, with the devaluation of December 1994 marked:
+That was a problem, because the country depended on them. Mexico bought far more abroad than it sold, and foreign investors lent it the difference. The government also promised to keep the peso within a narrow band against the dollar, which had helped to bring inflation down. However, Mexican prices still rose faster than American ones, so Mexican goods became more and more expensive for foreigners while imports looked cheap. By 1994 the deficit was large, the peso had become expensive and the reserves were running out:
 
 {% capture code_setup %}
 ```python
@@ -66,7 +66,7 @@ Some economists said openly that the peso was too expensive. Rudiger Dornbusch o
 
 Zedillo had been president for less than three weeks when the Zapatistas came out of hiding again, on Monday 19 December. Share prices fell and the peso came under pressure at once. His new finance minister, Jaime Serra Puche, had made his name negotiating the trade agreement and had little experience with financial markets.
 
-Serra could not act on his own. Since the late 1980s the government had worked with employers and unions in a pact against inflation, and it had promised not to touch the exchange rate without asking them first. So he called them together that same evening. According to the IMF's history of the crisis, he proposed to let the peso float freely, both groups refused, and they settled on a devaluation of 15% for the next morning. The peso price of a dollar in those years, with the shooting of Colosio, the devaluation and the American rescue package marked:
+Serra could not act on his own. Since the late 1980s the government had worked with employers and unions in a pact against inflation, and it had promised not to touch the exchange rate without asking them first. So he called them together that same evening. According to the IMF's history of the crisis, he proposed to let the peso float freely, both groups refused, and they settled on a devaluation of 15% for the next morning. The peso held until the devaluation and then went on falling for months, even after the American rescue package:
 
 {% capture code_peso %}
 ```python
@@ -104,7 +104,7 @@ Several European countries were angry about the way it was done, and some abstai
 
 ## Ordinary Mexicans Got the Bill
 
-The rescue saved the government from default, but it could not undo what the weaker peso did to people at home. Everything that came from abroad, or was made with parts from abroad, became far more expensive. Prices show it too. Inflation month by month, with the devaluation marked:
+The rescue saved the government from default, but it could not undo what the weaker peso did to people at home. Everything that came from abroad, or was made with parts from abroad, became far more expensive. Prices showed it within months:
 
 {% capture code_inflation %}
 ```python
@@ -129,7 +129,7 @@ The higher prices also ate away the advantage of a cheap currency. By 2000 Mexic
 
 ## Selling to the United States Pulled Mexico Out
 
-The first half of 1995 was the worst of it. Companies let people go, and unemployment nearly doubled by the summer. The economy through the same months, with unemployment and exports in the other tabs and the devaluation marked:
+The first half of 1995 was the worst of it. Companies let people go, and unemployment nearly doubled by the summer. The economy shrank and unemployment rose, and only what Mexico sold to the United States kept growing:
 
 {% capture code_gdp %}
 ```python
@@ -158,7 +158,7 @@ The help came from abroad. The cheap peso made Mexican products attractive at a 
 
 ## Then and Now: Thailand Fell Into the Same Trap
 
-Two and a half years later it was Thailand's turn. It too was a fast-growing economy with a currency held steady against the dollar, which had made it look safe for banks and companies to borrow abroad. In July 1997, after months of pressure, it let the baht go, and the trouble spread to Indonesia and South Korea. Both currencies from the last day before the promise was broken:
+Two and a half years later it was Thailand's turn. It too was a fast-growing economy with a currency held steady against the dollar, which had made it look safe for banks and companies to borrow abroad. In July 1997, after months of pressure, it let the baht go, and the trouble spread to Indonesia and South Korea. The baht went down the same road, though not as far:
 
 {% capture code_then_now %}
 ```python

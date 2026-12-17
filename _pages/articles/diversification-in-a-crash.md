@@ -36,7 +36,7 @@ This matters because risk models and strategic allocations are built on one corr
 
 ## Six Markets Together Carried 19% Less Risk Than One
 
-The idea comes from Harry Markowitz, whose article Portfolio Selection appeared in the Journal of Finance in March 1952.[^markowitz] The risk of a portfolio, measured as the variance of its return, depends on the variance of each holding and on how the holdings move together. As long as they do not move in step, the portfolio is less risky than the average of its parts, and nothing has to be given up in expected return for it. The argument says nothing about what the holdings are, so theory expects a spread over stock markets in several regions to lower risk, just as it expects a spread over asset classes such as shares and bonds. The question here is how much of either is left in the months in which markets fall. The volatility of each of the six markets and of a portfolio with one sixth in each, and in the second tab the deepest fall from an earlier high:
+The idea comes from Harry Markowitz, whose article Portfolio Selection appeared in the Journal of Finance in March 1952.[^markowitz] The risk of a portfolio, measured as the variance of its return, depends on the variance of each holding and on how the holdings move together. As long as they do not move in step, the portfolio is less risky than the average of its parts, and nothing has to be given up in expected return for it. The argument says nothing about what the holdings are, so theory expects a spread over stock markets in several regions to lower risk, just as it expects a spread over asset classes such as shares and bonds. The question here is how much of either is left in the months in which markets fall:
 
 {% capture code_risk %}
 ```python
@@ -82,7 +82,7 @@ The second tab shows less of a gain. The average market stood 60.0% below an ear
 
 ## The Correlation Rose From 0.39 to 0.82 and Fell Back to 0.46
 
-How much risk disappears depends on the correlation between the holdings, which changed quite a lot over these years. The average correlation over the fifteen pairs of markets in the 60 months to each month, with the falls of October 2008 and March 2020 marked, and in the second tab the S&P 500 against Europe, Japan and Hong Kong:
+How much risk disappears depends on the correlation between the holdings, which changed quite a lot over these years:
 
 {% capture code_correlation %}
 ```python
@@ -139,7 +139,7 @@ The second tab shows which markets moved closer together. The S&P 500 and the th
 
 ## In the Worst Fifth of Months the Other Markets Fell 5.1%
 
-A correlation over 60 months mixes the good and the bad ones, and an investor needs the spread in the bad ones. So I sorted the 420 months by the return of the S&P 500 and put them into five groups of equal size. The average return of the S&P 500 and of the other five markets in each group, and in the second tab how many of the five ended the month lower:
+A correlation over 60 months mixes the good and the bad ones, and an investor needs the spread in the bad ones. So I sorted the 420 months by the return of the S&P 500 and put them into five groups of equal size, and looked at what the other five markets did in each group:
 
 {% capture code_months %}
 ```python
@@ -199,7 +199,7 @@ The last five years were milder. In the twelve worst months for the S&P 500 betw
 
 ## Bonds Had a Gain in 15 of the 24 Worst Years for Shares
 
-Markowitz's argument was about holdings that do not move in step, and by 2009 another stock market hardly qualified. A different asset class is a better candidate. A government bond is the obvious one, and for the United States it can be followed for a century and a half. The return after inflation of US shares and of a ten-year government bond, in every calendar year from 1872 to 2025 in which shares lost more than 10%:
+Markowitz's argument was about holdings that do not move in step, and by 2009 another stock market hardly qualified. A different asset class is a better candidate. A government bond is the obvious one, and for the United States it can be followed for a century and a half, so I looked at how it did in the years in which shares lost more than 10%:
 
 {% capture code_bonds %}
 ```python
@@ -247,7 +247,7 @@ In five of the 24 years both lost more than 10%: 1917, 1941, 1946, 1969 and 2022
 
 ## Bonds Protected Against Falls in Shares Only Since 1990
 
-The US result is one country and one bond series. The Jordà-Schularick-Taylor database has the yearly return after inflation of shares, long-term government bonds, short-term bills and housing for sixteen countries from 1870 to 2020, which allows the same question across asset classes and in several countries. The share of the years in which a country's shares lost more than 10% in which another stock market, its bonds, its bills and its housing had a gain, per period, and in the second tab the average correlation of each with the country's shares:
+The US result is one country and one bond series. The Jordà-Schularick-Taylor database has the yearly return after inflation of shares, long-term government bonds, short-term bills and housing for sixteen countries from 1870 to 2020, which allows the same question across asset classes and in several countries, and with it how often each had a gain when a country's shares lost more than 10%:
 
 {% capture code_classes %}
 ```python
@@ -310,7 +310,7 @@ The US count in the first chart also depends on the series used. In the Shiller 
 
 The first trap is the sorting itself. A group of months picked by its outcome has a different correlation from the whole sample for purely statistical reasons, which Kristin Forbes and Roberto Rigobon worked out in No Contagion, Only Interdependence (2002).[^forbes] The six markets show it: over all 420 months the average correlation is 0.61, and within the worst tenth of months for the S&P 500 it is 0.53. A fair comparison is one tail against the other, as François Longin and Bruno Solnik did in Extreme Correlation of International Equity Markets (2001).[^longin] Within the best tenth of months the correlation is 0.29, so the markets moved together more closely in falls than in rallies, which is what their paper found as well.
 
-The second trap is the period. The six indices start in 1991, so as a sensitivity check I ran the same question on yearly returns after inflation for sixteen countries from 1870. The share of the fifteen other markets with a loss in the years in which US shares lost more than 10%, next to all other years, and in the second tab the worst five years in a row of every market:
+The second trap is the period. The six indices start in 1991, so as a sensitivity check I ran the same question on yearly returns after inflation for sixteen countries from 1870 and looked at the same question there:
 
 {% capture code_long %}
 ```python

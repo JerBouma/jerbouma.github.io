@@ -29,7 +29,7 @@ What happened next was a catastrophe for nearly everyone who lived through it. I
 
 ## A Ship Brought the Plague to Dorset
 
-According to a chronicle kept by the friars of Lynn, a sailor had caught it in Gascony and brought it along on a ship that came into the port of Melcombe in Dorset that June. From there it went to Bristol and reached London in the autumn. People fell ill and were often dead within days. Gloucester closed itself off from the people of Bristol, and in January the king's parliament was called off because it was too dangerous to gather. The population of England in millions, with the arrival of the plague and its second wave marked:
+According to a chronicle kept by the friars of Lynn, a sailor had caught it in Gascony and brought it along on a ship that came into the port of Melcombe in Dorset that June. From there it went to Bristol and reached London in the autumn. People fell ill and were often dead within days. Gloucester closed itself off from the people of Bristol, and in January the king's parliament was called off because it was too dangerous to gather. Within three years England had lost close to half of its people, and in 1361 the plague came back:
 
 {% capture code_population %}
 ```python
@@ -52,7 +52,7 @@ Plague came back in 1361, and chroniclers called that outbreak the mortality of 
 
 Henry Knighton, a canon in Leicester who wrote his chronicle a generation later, describes what the countryside looked like: "Sheep and cattle went wandering over fields and through crops, and there was no one to go and drive or gather them."[^s3] In the autumn crops were left to rot for want of people to bring them in. Anyone who could still hold a scythe could name a price, and landlords started to let tenants off part of their rent out of fear that they would leave.
 
-What counts for a worker is what the wage buys. The real wage measures that: the pay for a day's work divided by the price of what workers bought, mostly food, fuel and clothing. With the years just before the plague at 100, and the arrival of the plague and the Ordinance of Labourers marked:
+What counts for a worker is what the wage buys. The real wage measures that: the pay for a day's work divided by the price of what workers bought, mostly food, fuel and clothing. Once the plague had passed, that wage was worth far more than before:
 
 {% capture code_wages %}
 ```python
@@ -90,7 +90,7 @@ The food changed as well. On manors that fed their workers during the harvest, t
 
 ## The King Ordered Pay Back to the Old Level
 
-For the people who paid the wages this was a disaster, and they had the ear of the king. In June 1349, with the plague still raging, Edward III issued the Ordinance of Labourers.[^s4] Everyone fit to work and under sixty, without land or a trade, had to work for whoever asked, at the pay that was normal before the plague, or go to jail. Two years later parliament turned it into a statute. Pay and consumer prices in the century around it, with the years just before the plague at 100 and the ordinance and the statute marked:
+For the people who paid the wages this was a disaster, and they had the ear of the king. In June 1349, with the plague still raging, Edward III issued the Ordinance of Labourers.[^s4] Everyone fit to work and under sixty, without land or a trade, had to work for whoever asked, at the pay that was normal before the plague, or go to jail. Two years later parliament turned it into a statute. Pay did not stay down: within three years earnings per head had nearly doubled, and prices rose along with them for a time:
 
 {% capture code_pay_prices %}
 ```python
@@ -118,7 +118,7 @@ The anger over those laws was one of the grievances behind the Peasants' Revolt 
 
 ## Workers Took Part of the Gain as Rest
 
-The ordinance also complains about people who would rather "beg in idleness, than by labor to get their living". For a labourer who could earn a year's living in fewer days than his father, it made sense to stop earlier. Weekly hours and, in the second tab, real pay per hour next to the real wage, with the arrival of the plague marked:
+The ordinance also complains about people who would rather "beg in idleness, than by labor to get their living". For a labourer who could earn a year's living in fewer days than his father, it made sense to stop earlier. They did stop earlier: by 1400 a week of work was about a quarter shorter than before the plague, while pay for an hour had more than doubled:
 
 {% capture code_hours %}
 ```python
@@ -149,7 +149,7 @@ Hours had already been falling since the famine, and after the plague they staye
 
 ## Land Became Cheap and Villages Emptied
 
-Much of the rest of the economy simply shrank. Whole villages were left empty, many of them for good, Knighton thought. Output, output per person and exports, with the years just before the plague at 100 and the arrival of the plague marked:
+Much of the rest of the economy simply shrank. Whole villages were left empty, many of them for good, Knighton thought. Total output fell with the people, but each person who was left produced more:
 
 {% capture code_output %}
 ```python
@@ -177,7 +177,7 @@ The people who were left could give up the poorest soil and work the good fields
 
 ## The Dead Left Their Silver Behind
 
-The plague took people and left their money, so the same coins were now shared among far fewer hands. The gold and silver coin in use in England, per person and, in the second tab, in total, with the arrival of the plague marked:
+The plague took people and left their money, so the same coins were now shared among far fewer hands. By 1400 there was several times as much coin per person as before the plague, and even the total had grown:
 
 {% capture code_coin %}
 ```python
@@ -203,7 +203,7 @@ You would expect that much money to push up prices, and in the first years it lo
 
 ## In the Sixteenth Century England Filled Up Again
 
-For generations after the plague good pay was normal. Then the population roughly doubled between the 1520s and the 1640s, faster than in most of Europe. Population and the real wage up to 1700, and in the second tab up to 2016:
+For generations after the plague good pay was normal. Then the population roughly doubled between the 1520s and the 1640s, faster than in most of Europe. As the people came back, the high wages of the plague years drained away:
 
 {% capture code_long_run %}
 ```python
@@ -234,7 +234,7 @@ Thomas Malthus described this pattern in his essay of 1798: when there are more 
 
 ## Then and Now: War Made Labour Scarce Again
 
-In the First World War it was the army that took the workers away. Millions of men left for the front, and from 1916 single men could be conscripted. The government asked employers to take on women in their place, and unemployment all but vanished. The share of national income that goes to workers, the unemployment rate and weekly hours in the United Kingdom:
+In the First World War it was the army that took the workers away. Millions of men left for the front, and from 1916 single men could be conscripted. The government asked employers to take on women in their place, and unemployment all but vanished. The share of national income that went to workers rose, and after the war the working week got shorter:
 
 {% capture code_then_now %}
 ```python
