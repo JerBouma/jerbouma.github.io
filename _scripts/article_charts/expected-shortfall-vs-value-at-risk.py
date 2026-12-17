@@ -292,11 +292,11 @@ def main() -> None:
             {
                 "label": "2019 to 2021",
                 "type": "line",
-                "subtitle": "One-day loss, %, daily, July 2019 to December 2021: daily loss and the 97.5% Expected Shortfall from the past 250 trading days",
+                "subtitle": "One-day loss, %, daily, July 2019 to December 2021: loss on each down day and the 97.5% Expected Shortfall from the past 250 trading days",
                 "format": "percent",
                 "x": [str(d) for d in part.index],
                 "series": [
-                    {"name": "Daily loss", "dots": True, "color": "#94a3b8", "data": [r(-v) for v in part["Return"]]},
+                    {"name": "Daily loss", "dots": True, "color": "#94a3b8", "data": [r(-v) if v < 0 else None for v in part["Return"]]},
                     {"name": "97.5% Expected Shortfall", "data": [r(-v) for v in part["ES"]]},
                 ],
                 "markers": [{"x": "2020-03-16", "label": "-12% day"}, {"x": next(str(d) for d in part.index if str(d) >= "2021-03-10"), "label": "Day leaves window"}],
