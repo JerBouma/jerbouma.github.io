@@ -501,7 +501,8 @@
    "note": [
     "Shares are Shiller's real total return price of the S&P Composite index: dividends reinvested, after consumer prices. Holding periods start in every month and run to the same month k years later, so they overlap.",
     "The gap between the two lines is the range of outcomes in money: $0.42 to $2.51 after one year, $1.76 to $23.86 after 30.",
-    "The standard deviation of the log return was 0.18 over one year, 0.48 over ten, 0.55 over 20 and 0.46 over 30."
+    "The standard deviation of the log return was 0.18 over one year, 0.48 over ten, 0.55 over 20 and 0.46 over 30.",
+    "Insurance as in Bodie (1995): a Black-Scholes put that makes shares earn at least the risk-free rate, with the 18.1% yearly volatility of US shares, costs 7.2% of the money for one year, 22.6% for ten and 38.0% for 30."
    ],
    "source": "Robert Shiller, US stock market data (monthly), data to December 2025"
   },
@@ -7121,7 +7122,8 @@
    "note": [
     "Shares are Shiller's real total return price of the S&P Composite index: dividends reinvested, after consumer prices. Holding periods start in every month and run to the same month k years later, so they overlap. Without dividends is Shiller's real price, the index level after consumer prices.",
     "The bond is a ten-year US government bond bought at par at the yield of the month, held for one month and sold at the next month's yield with 119 months left, after consumer prices. The yield is the long interest rate in Shiller's data.",
-    "Neighbouring starting months share 239 of their 240 months, so the 1,620 periods hold 7 separate twenty-year spans."
+    "Neighbouring starting months share 239 of their 240 months, so the 1,620 periods hold 7 separate twenty-year spans.",
+    "Without dividends, 23.7% of twenty-year periods lost money after inflation. With dividends, a yearly cost of 1% raises the share of losing twenty-year periods from one in 1,620 to 1.7%, and a cost of 2% to 6.5%."
    ],
    "source": "Robert Shiller, US stock market data (monthly), data to December 2025"
   }
