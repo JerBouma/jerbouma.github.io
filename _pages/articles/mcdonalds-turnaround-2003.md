@@ -24,15 +24,15 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-On 23 January 2003 McDonald's told its shareholders that it had lost $344 million in the last three months of 2002. In the almost forty years since it had listed its shares, it had never lost money in a quarter.[^loss] The loss came from closing hundreds of restaurants, pulling out of three countries and writing off a computer system it had spent years building. Its chief executive, Jack Greenberg, had already announced his retirement, and the man who replaced him on New Year's Day was a 59-year-old who had left the board only months before.
+On 23 January 2003 McDonald's told its shareholders that it had lost $344 million in the last three months of 2002. In the almost forty years since it had listed its shares, it had never lost money in a quarter.[^loss] The man who had to explain it was Jim Cantalupo, a 59-year-old who had left the board only months before and had been chief executive for just three weeks.
 
 How does a company that has always grown by getting bigger learn to grow by getting better? McDonald's did it by building far fewer restaurants and spending the money on the ones it had, and the cash that freed up went back to shareholders. Within a year the shares had doubled from their low, and by the end of 2007 they were worth almost five times as much. The figures are McDonald's share prices and annual and quarterly accounts from 1985 to 2025, against the S&P 500.
 
 ## Growth Came From New Restaurants
 
-Through the 1990s McDonald's opened restaurants faster than any other chain, many of them outside the United States, and even in 2002 it added more than a thousand, net of the ones it closed.[^plan] Each new restaurant added sales, so total revenue kept rising while the restaurants that already existed were struggling. Customers complained about slow service, cold food and dirty restaurants. Sales in restaurants that had been open for more than a year, the measure the industry watches most closely, fell in 2002.[^tenk]
+Through the 1990s McDonald's opened thousands of restaurants, many of them outside the United States, and even in 2002 it added more than a thousand, net of the ones it closed.[^plan] Each new restaurant added sales, so total revenue kept rising while the restaurants that already existed were struggling. Customers complained about slow service, cold food and dirty restaurants. Sales in restaurants that had been open for more than a year, the measure the industry watches most closely, fell in 2002.[^tenk]
 
-Investors saw it before the accounts did. The shares had peaked in November 1999, and they kept falling after the rest of the market had stopped. In December 2002 Greenberg announced he would retire at the end of the year, and the board brought back Jim Cantalupo, who had joined McDonald's as a controller in 1974 and built up its business outside the United States.
+Investors saw it before the accounts did. The shares had peaked in November 1999, and they kept falling after the rest of the market had stopped. In December 2002 the chief executive, Jack Greenberg, announced he would retire at the end of the year. The board brought back Cantalupo, who had joined McDonald's as a controller in 1974 and built up its business outside the United States.
 
 The share price from the end of 1999 to the end of 2007, with Greenberg's retirement, the new plan and Cantalupo's death marked:
 
@@ -61,7 +61,7 @@ price = price / price.iloc[0] * 100
 
 ## The First Loss Cleared the Ground
 
-Cantalupo's first results were the bad news, all at once. The company would close 719 restaurants, mostly in the United States and Japan, stop operating in three Latin American countries and write off a technology project. Together those charges came to $810 million before tax, which turned a normal quarter into the loss.[^results]
+Cantalupo's first results carried the whole cost of the clean-up. The company would close 719 restaurants, mostly in the United States and Japan, stop operating in three Latin American countries and write off a technology project. Together those charges came to $810 million before tax, which turned a normal quarter into the loss.[^results]
 
 Net income quarter by quarter from 2001 to 2005, with the loss marked:
 
@@ -81,7 +81,7 @@ net_income = income.loc["2001Q1":"2005Q4", "Net Income"] / 1e9
 {% endcapture %}
 {% include ft-chart.html id="mcd-quarters" src="/assets/data/article-charts.json" label="Quarterly net income of McDonald's in billions of dollars, 2001 to 2005" code=code_quarters mcp="What was the net income of McDonald's (MCD) in each quarter from 2001 to 2005?" %}
 
-Taking all the charges in one quarter put the bad news behind the company in one go. The shares still fell a few percent on the day and kept sliding for another seven weeks, to their low in March 2003, a week before the war in Iraq began, when the whole market was close to its lows. **Within two years McDonald's earned more in a quarter than it ever had before.**
+The shares fell a few percent on the day and kept sliding for another seven weeks, to their low in March 2003, a week before the war in Iraq began, when the whole market was close to its lows. **Within two years McDonald's earned more in a quarter than it ever had before.**
 
 ## The Money Went to the Restaurants It Had
 
@@ -118,7 +118,7 @@ flows = pd.DataFrame({
 
 The turnaround was barely a year old when Cantalupo died of a heart attack at the company's franchisee convention in Orlando, in April 2004. The board named Charlie Bell, his second in command, chief executive the same day.[^death] Seven months later Bell stepped down to fight cancer, and Jim Skinner took over. Losing two chief executives in a year could easily have stopped the turnaround. The shares hardly moved, though: by then the whole company knew what the plan was, and Skinner kept to it.
 
-He also took it further. McDonald's sold the businesses that had nothing to do with hamburgers: it took the burrito chain Chipotle to the stock market in 2006 and later that year swapped the rest of its stake for McDonald's shares held by its own shareholders, and it sold Boston Market in 2007. In Latin America it sold all its restaurants to a franchisee. More and more, McDonald's owned the land and the buildings and collected rent and royalties from the people who ran the kitchens.
+He also took it further. McDonald's sold the businesses that had nothing to do with hamburgers: it took the burrito chain Chipotle to the stock market in 2006 and later that year swapped the rest of its stake for McDonald's shares held by its own shareholders, and it sold Boston Market in 2007. In 2007 it also sold its restaurants in Latin America to a licensee. More and more, McDonald's owned the land and the buildings and collected rent and royalties from the people who ran the kitchens.
 
 What that did to the business, from 1985 to 2025, with the plan marked:
 
@@ -139,7 +139,7 @@ revenue = income["Revenue"] / 1e9
 {% endcapture %}
 {% include ft-chart.html id="mcd-margin" src="/assets/data/article-charts.json" label="Operating margin and revenue of McDonald's, 1985 to 2025" code=code_margin mcp="What were the revenue, operating income and operating margin of McDonald's (MCD) in each year from 1985 to 2025?" %}
 
-**McDonald's kept 14 cents of every dollar of revenue as operating profit in 2002, and 46 cents in 2025.** Much of that came from franchising. Each restaurant sold to a franchisee took its sales out of revenue and left the rent and royalties, which cost McDonald's very little to collect. In 2025 its revenue was $26.9 billion, less than in 2013, and its net income $8.6 billion.
+**Through the 1990s McDonald's kept about a quarter of every dollar of revenue as operating profit, and in 2025 it kept 46 cents.** Much of that came from franchising. Each restaurant sold to a franchisee took its sales out of revenue and left the rent and royalties, which cost McDonald's very little to collect. In 2025 its revenue was $26.9 billion, less than in 2013, and its net income $8.6 billion.
 
 ## Then and Now: Starbucks Closed Six Hundred Stores
 
@@ -187,7 +187,7 @@ Both companies had confused opening new outlets with growth. From the outside th
 
 **How the series is built:** prices are adjusted for share splits and leave out dividends. Revenue is the sales of the restaurants McDonald's runs itself plus the rent, royalties and fees from franchisees. Free cash flow is cash from operations minus capital expenditure. Starbucks' fiscal year ends around 30 September.
 
-**What I did to it:** prices are set to 100 at the start of each chart, for Starbucks at the last close before Schultz came back. The low of McDonald's was on 12 March 2003 at $12.38, 74.4% below the close of 12 November 1999, while the S&P 500 fell 42.4% between the same days. From that low to 31 December 2007 the shares rose 4.76 times. Free cash flow was $0.34 billion in 2002 and $1.59 billion in 2003; capital expenditure $2.55 billion and $1.68 billion; dividends paid $0.30 billion and $0.50 billion. The operating margin was 13.7% in 2002 and 46.1% in 2025. Starbucks closed 4 January 2008 to 31 December 2012 at 296 against 101 for the S&P 500, with a low of 39.6 on 20 November 2008.
+**What I did to it:** prices are set to 100 at the start of each chart, for Starbucks at the last close before Schultz came back. The low of McDonald's was on 12 March 2003 at $12.38, 74.4% below the close of 12 November 1999, while the S&P 500 fell 42.4% between the same days. From that low to 31 December 2007 the shares rose 4.76 times. Free cash flow was $0.34 billion in 2002 and $1.59 billion in 2003; capital expenditure $2.55 billion and $1.68 billion; dividends paid $0.30 billion and $0.50 billion. The operating margin was 24.2% in 1999, 13.7% in 2002 and 46.1% in 2025. Starbucks closed 4 January 2008 to 31 December 2012 at 296 against 101 for the S&P 500, with a low of 39.6 on 20 November 2008.
 
 **Limits:** the accounts don't separate sales of existing restaurants from those of new ones, so the comparable sales come from the annual report and not from the data. Operating income in 2002 and 2007 carries large charges for closings and the sale of the Latin American restaurants, and net income in 2006 the gain on Chipotle. The S&P 500 is a price index, so neither line includes dividends.
 
