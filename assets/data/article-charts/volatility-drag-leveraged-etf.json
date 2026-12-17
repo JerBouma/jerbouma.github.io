@@ -11095,7 +11095,7 @@
     "A fund's yearly return is divided by that of its target, 2 or 3 times the daily price change of the S&P 500 compounded over the year, less one. Above zero the fund did better than its target.",
     "The fund holds shares and swaps or futures worth 2 or 3 times its capital: it earns the dividends on that exposure and pays financing on the borrowed part, at a rate that moves with Treasury bills, plus its fees.",
     "SSO's first prices are from 2006-06-22 and UPRO's from 2009-06-26; the chart starts with each fund's first full year.",
-    "The correlation of the yearly gap with the average bill yield was -0.98 for UPRO and -0.97 for SSO."
+    "The correlation of the yearly gap with the average bill yield was -0.98 for UPRO and -0.97 for SSO. Over their whole histories to December 2025, SSO grew 15.2% a year from June 2006 against 14.5% for its target, and UPRO 32.3% from June 2009 against 31.4%; their deepest falls were 84.7% for SSO to March 2009 and 76.8% for UPRO to March 2020."
    ],
    "source": "ProShares Ultra S&P500 (SSO) and UltraPro S&P500 (UPRO), adjusted daily closes, and S&P 500 daily closes via Yahoo Finance; 13-week Treasury bill yield (^IRX) via Yahoo Finance; data to 31 December 2025"
   },
@@ -11158,7 +11158,7 @@
    "note": [
     "The S&P 500 and Nasdaq-100 bars use price indices, without dividends, fees or financing costs.",
     "The last two groups use Kenneth French's value-weighted return of all US shares, dividends included: a fund at 2 or 3 times earns the bill rate plus 2 or 3 times the market's return above bills each day. The fee is taken off the leveraged funds only.",
-    "At 3 times, the Nasdaq-100 fell 99.96% from March 2000 to March 2009."
+    "At 3 times, the Nasdaq-100 fell 99.96% from March 2000 to March 2009. At 2 times it fell 98.6% and only passed its March 2000 peak again in July 2020."
    ],
    "source": "S&P Dow Jones Indices, S&P 500, and Nasdaq, Nasdaq-100 (daily closing prices) via Yahoo Finance; Kenneth French Data Library, Fama/French research factors (daily); data to 31 December 2025"
   }
