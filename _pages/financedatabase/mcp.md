@@ -19,7 +19,9 @@ sidebar:
     items:
       - { name: ChatGPT, logo: openai, url: "#remote-chatgpt" }
       - { name: Claude, logo: claude, url: "#remote-claude-ai" }
-      - { name: Gemini, logo: gemini, url: "#remote-gemini" }
+      - { name: Gemini, logo: gemini, url: "#remote-gemini-app" }
+      - { name: Grok, logo: grok, url: "#remote-grok" }
+      - { name: Copilot, logo: copilot, url: "#remote-copilot" }
   cta:
     - label: See It in Action
       note: Example chats
@@ -75,140 +77,86 @@ Language models are good at reasoning about companies and poor at listing them. 
 </table>
 </div>
 
+### Classifications Here, Numbers in the Toolkit
+
 The Finance Database holds classifications, not prices or financial statements. That makes it the natural first step of an analysis: find the universe here, then pass the tickers to the [Finance Toolkit MCP server](/projects/financetoolkit/mcp) for their financial statements, ratios, valuation and risk.
-
-### 300,000+ Symbols, From Equities to Crypto
-
-You never have to name a tool or a filter value: ask in plain English and the assistant looks up the valid options and picks the right tool. A few examples of what that covers:
-
-<div class="mcp-uses">
-  <div class="mcp-use"><i class="fas fa-building" aria-hidden="true"></i><h3>Screen companies</h3><p>"Which Dutch technology companies are Large or Mega Cap?"</p><span>equities by country, sector, industry, exchange and market cap</span></div>
-  <div class="mcp-use"><i class="fas fa-fingerprint" aria-hidden="true"></i><h3>Find a symbol</h3><p>"Which ticker belongs to ISIN US0378331005, and where is it listed?"</p><span>search by ticker, name, ISIN, CUSIP or FIGI</span></div>
-  <div class="mcp-use"><i class="fas fa-layer-group" aria-hidden="true"></i><h3>ETFs</h3><p>"What bond ETFs does Vanguard list in the US?"</p><span>by category, issuer, currency and exchange</span></div>
-  <div class="mcp-use"><i class="fas fa-earth-europe" aria-hidden="true"></i><h3>Listings and exchanges</h3><p>"On which European exchanges do the large chipmakers trade?"</p><span>exchanges, market identifier codes, primary listings</span></div>
-  <div class="mcp-use"><i class="fas fa-chart-area" aria-hidden="true"></i><h3>Indices, currencies and crypto</h3><p>"Which currency pairs quote against the Swiss franc?"</p><span>indices, currency pairs and cryptocurrencies</span></div>
-  <div class="mcp-use"><i class="fas fa-list-ul" aria-hidden="true"></i><h3>Explore the categories</h3><p>"Which industries are there in the Health Care sector?"</p><span>every valid value of a filter, narrowed by other filters</span></div>
-</div>
-
-The [example conversations](#four-questions-answered) below show what that looks like for four questions, with the real results. The [Playground](/projects/mcp-chat?server=fd) has more of them, with the answers the server gave, so you can see what comes back before you set anything up.
-
-### Four Questions, Answered
-
-Four questions of the kind an analyst or portfolio manager would ask, each answered through the server's tools. Every result below is the server's real output on 2026-10-12, cut down where noted. The database is updated every week, so the counts move over time.
-
-<div class="ca-nav ca-nav--4">
-  <a href="#ex-semiconductors"><i class="fas fa-microchip" aria-hidden="true"></i>Europe's large chipmakers</a>
-  <a href="#ex-isin"><i class="fas fa-fingerprint" aria-hidden="true"></i>One ISIN, many listings</a>
-  <a href="#ex-vanguard"><i class="fas fa-layer-group" aria-hidden="true"></i>Vanguard's bond ETFs</a>
-  <a href="#ex-dutch-tech"><i class="fas fa-microchip" aria-hidden="true"></i>Large Dutch tech</a>
-</div>
-
-<div class="mcp-show" id="ex-semiconductors" markdown="1">
-<div class="ca-q"><span class="ca-q__avatar"><i class="fas fa-user" aria-hidden="true"></i></span><p>Which large European semiconductor companies are there, and on which European exchanges do they trade?</p></div>
-<div class="mcp-show__meta"><span><b>2</b> tool calls</span><span><b>14</b> countries</span><span><b>18</b> listings found</span></div>
-<details class="mcp-show__trace"><summary><i class="fas fa-list-check" aria-hidden="true"></i> What the assistant looked up</summary><ol><li><code>show_options</code><span>The exchanges where large European chipmakers are listed: 23, from Amsterdam and Xetra to US over-the-counter markets</span></li><li><code>equities</code><span>Semiconductors &amp; Chip Equipment, Large and Mega Cap, headquartered in 14 European countries, listed on 13 European exchanges</span></li></ol></details>
-
-<div class="mcp-show__result" markdown="1">
-
-| Company | Headquarters | Market cap | European listings |
-|:---|:---|:---|:---|
-| ASML Holding | Netherlands | Mega Cap | ASML.AS, ASME.DE, ASMF.DE, ASML.MI, ASML.VI |
-| ASM International | Netherlands | Large Cap | ASM.AS |
-| BE Semiconductor Industries | Netherlands | Large Cap | BESI.AS |
-| Infineon Technologies | Germany | Large Cap | IFX.DE, IFX.SW, IFX.VI |
-| NXP Semiconductors | Netherlands | Large Cap | VNX.DE, NXPI.VI, 0EDE.L |
-| STMicroelectronics | Switzerland | Large Cap | STMPA.PA, STMMI.MI, SGM.DE, STMI.VI |
-| Technoprobe | Italy | Large Cap | TPRO.MI |
-
-</div>
-
-<div class="mcp-show__verdict"><p class="mcp-show__label"><i class="fas fa-robot" aria-hidden="true"></i> The answer</p><p>Seven companies, and four of them are Dutch: ASML, ASM International, BE Semiconductor Industries and NXP. ASML is the only Mega Cap and trades on five European venues, from Amsterdam (ASML.AS, its home listing) to Xetra, Milan and Vienna. Without the exchange filter the same search also returns US listings such as ASML and NXPI on Nasdaq and over-the-counter lines such as IFNNY, which is why the assistant first checked where these companies trade.</p></div>
-<div class="ca-nums"><span><b>7</b>large European chipmakers</span><span><b>18</b>listings on European exchanges</span><span><b>5</b>European venues for ASML</span></div>
-</div>
-
-<div class="mcp-show" id="ex-isin" markdown="1">
-<div class="ca-q"><span class="ca-q__avatar"><i class="fas fa-user" aria-hidden="true"></i></span><p>Which ticker belongs to ISIN US0378331005, and where else does it trade?</p></div>
-<div class="mcp-show__meta"><span><b>1</b> tool call</span><span><b>19</b> listings</span><span><b>6</b> currencies</span></div>
-<details class="mcp-show__trace"><summary><i class="fas fa-list-check" aria-hidden="true"></i> What the assistant looked up</summary><ol><li><code>search_instruments</code><span>The ISIN across all asset classes at once: 19 matches, all equities</span></li></ol></details>
-
-<div class="mcp-show__result" markdown="1">
-
-| Market | Listings | Currency |
-|:---|:---|:---|
-| United States (Nasdaq) | AAPL | USD |
-| Germany (8 exchanges, including Xetra and Frankfurt) | APC.DE, APC.F, APC.BE, APC.DU, APC.HM, APC.HA, APC.MU, APC.SG | EUR |
-| Argentina (Buenos Aires) | AAPL.BA, AAPLB.BA, AAPLC.BA, AAPLD.BA | ARS, USD |
-| Chile (Santiago) | AAPL.SN, AAPLCL.SN | USD, CLP |
-| Brazil (B3) | AAPL34.SA | BRL |
-| Mexico, Italy, Austria | AAPL.MX, AAPL.MI, AAPL.VI | MXN, EUR |
-
-</div>
-
-<div class="mcp-show__verdict"><p class="mcp-show__label"><i class="fas fa-robot" aria-hidden="true"></i> The answer</p><p>US0378331005 is Apple Inc., ticker AAPL on Nasdaq. The same share trades on 15 exchanges in 6 currencies: eight German exchanges in euros, four lines in Buenos Aires, two in Santiago, a depositary receipt in São Paulo, and Mexico, Milan and Vienna. The ISIN identifies the security; the ticker you use depends on where and in which currency you want to trade it.</p></div>
-<div class="ca-nums"><span><b>19</b>listings of one ISIN</span><span><b>15</b>exchanges</span><span><b>8</b>of them in Germany</span></div>
-</div>
-
-<div class="mcp-show" id="ex-vanguard" markdown="1">
-<div class="ca-q"><span class="ca-q__avatar"><i class="fas fa-user" aria-hidden="true"></i></span><p>Which bond ETFs does Vanguard list in the US, by category?</p></div>
-<div class="mcp-show__meta"><span><b>2</b> tool calls</span><span><b>10</b> categories checked</span><span><b>35</b> ETFs</span></div>
-<details class="mcp-show__trace"><summary><i class="fas fa-list-check" aria-hidden="true"></i> What the assistant looked up</summary><ol><li><code>show_options</code><span>The categories of Vanguard's Fixed Income ETFs: 10, from Corporate Bonds to Treasury Bonds</span></li><li><code>etfs</code><span>Vanguard, Fixed Income, listed on NYSE Arca, Nasdaq and the NYSE</span></li></ol></details>
-
-<div class="mcp-show__result" markdown="1">
-
-| Category | ETFs | Examples |
-|:---|---:|:---|
-| Corporate Bonds | 15 | VCSH, VCIT, VCLT, VTC, and ten target maturity ETFs for 2027 to 2036 |
-| Investment Grade Bonds | 7 | BND, BNDX, BNDW, BIV, BLV, VCRB, VMBS |
-| Treasury Bonds | 5 | VGSH, VGIT, VGLT, EDV, VTG |
-| Blend | 2 | BNDP, VPLS |
-| Municipal Bonds | 2 | VTEB, VTES |
-| Inflation-Protected Securities | 2 | VTIP, VTP |
-| Government Bonds | 1 | VGVT |
-| Emerging Markets | 1 | VWOB |
-
-</div>
-
-<div class="mcp-show__verdict"><p class="mcp-show__label"><i class="fas fa-robot" aria-hidden="true"></i> The answer</p><p>Vanguard lists 35 bond ETFs on US exchanges. Corporate bonds make up the largest group, 15, and ten of those are the target maturity ETFs that each hold bonds maturing in one year from 2027 to 2036. The broad core is BND for US bonds, BNDX for international bonds and BNDW for both. Without the exchange filter the count rises to 325, because many of these ETFs are also listed in Europe.</p></div>
-<div class="ca-nums"><span><b>35</b>US-listed bond ETFs</span><span><b>10</b>target maturity ETFs</span><span><b>8</b>categories</span></div>
-</div>
-
-<div class="mcp-show" id="ex-dutch-tech" markdown="1">
-<div class="ca-q"><span class="ca-q__avatar"><i class="fas fa-user" aria-hidden="true"></i></span><p>Which Dutch technology and communication companies on Euronext Amsterdam are Large or Mega Cap?</p></div>
-<div class="mcp-show__meta"><span><b>2</b> tool calls</span><span><b>3</b> industry groups</span><span><b>6</b> companies</span></div>
-<details class="mcp-show__trace"><summary><i class="fas fa-list-check" aria-hidden="true"></i> What the assistant looked up</summary><ol><li><code>show_options</code><span>The industry groups of Dutch technology and communication companies on Euronext Amsterdam: Hardware &amp; Electronics, Media, Entertainment &amp; Internet, Semiconductors, Software &amp; IT Services and Telecommunications</span></li><li><code>equities</code><span>Netherlands, Information Technology and Communication Services, Large and Mega Cap, Euronext Amsterdam</span></li></ol></details>
-
-<div class="mcp-show__result" markdown="1">
-
-| Company | Ticker | Industry group | Market cap |
-|:---|:---|:---|:---|
-| ASML | ASML.AS | Semiconductors | Mega Cap |
-| ASM International | ASM.AS | Semiconductors | Large Cap |
-| BE Semiconductor Industries | BESI.AS | Semiconductors | Large Cap |
-| Prosus | PRX.AS | Media, Entertainment & Internet | Large Cap |
-| Universal Music Group | UMG.AS | Media, Entertainment & Internet | Large Cap |
-| KPN | KPN.AS | Telecommunications | Large Cap |
-
-</div>
-
-<div class="mcp-show__verdict"><p class="mcp-show__label"><i class="fas fa-robot" aria-hidden="true"></i> The answer</p><p>Six companies. ASML is the only Mega Cap, at $200 billion or more; the other five are Large Cap. Three are chipmakers (ASML, ASM International and BESI), two are in media and internet (Prosus and Universal Music Group) and one is a telecom operator (KPN). Of the five industry groups that occur among these Dutch companies, hardware and software have none of this size. These tickers go straight into the Finance Toolkit MCP server to compare their margins and returns.</p></div>
-<div class="ca-nums"><span><b>6</b>Large or Mega Caps</span><span><b>3</b>chipmakers</span><span><b>1</b>Mega Cap</span></div>
-</div>
 
 ## Installation
 
-Pick the [remote server](#remote-server) if you want to get going without installing anything, or the [local server](#local-clients) if you prefer to run the process yourself. Neither needs an API key.
+The hosted server needs nothing installed and asks for no API key: pick your assistant below and add the server URL. To run it on your own machine instead, choose [Local Clients](#local-clients). The server and the Finance Database are open source under the MIT license, and the [privacy policy](https://github.com/JerBouma/FinanceDatabase/blob/main/PRIVACY.md){:target="_blank"} describes what the hosted server processes. To see what it does before setting anything up, the [Playground](/projects/mcp-chat?server=fd) replays real answers.
 
-### Remote Server
+Each assistant below connects to the same server URL:
 
-Point your client at the URL below. There is no sign-in step: the tools are available as soon as the connector is added.
+<button type="button" class="mcp-copy mcp-copy--wide mcp-copy--url" data-copy="https://financedatabase.jeroenbouma.com/mcp" title="Copy the server URL"><span class="mcp-copy__tag"><i class="fas fa-plug" aria-hidden="true"></i> Server URL</span><code>https://financedatabase.jeroenbouma.com/mcp</code><span class="mcp-copy__label"><i class="far fa-copy" aria-hidden="true"></i> Copy</span></button>
 
-```
-https://financedatabase.jeroenbouma.com/mcp
-```
+<div class="mcp-main" id="remote-server">
+  <div class="mcp-main__card mcp-main__card--chatgpt">
+    <div class="mcp-main__head"><span class="mcp-main__icon"><img src="/assets/images/logos/openai.svg" alt="" width="26" height="26"></span><div><strong>ChatGPT</strong><span>As a custom plugin</span></div></div>
+    <ol class="mcp-main__steps">
+      <li>Open Plugins, click <b>+</b> and choose <b>Add custom MCP server</b></li>
+      <li>Paste the server URL</li>
+      <li>Choose <b>No authentication</b> and create it as a plugin</li>
+    </ol>
+    <a class="mcp-main__btn" href="https://chatgpt.com/plugins" target="_blank" rel="noopener">Open ChatGPT plugins <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+    <a class="mcp-main__alt" href="#remote-chatgpt">Full steps</a>
+  </div>
+  <div class="mcp-main__card mcp-main__card--claude">
+    <div class="mcp-main__head"><span class="mcp-main__icon"><img src="/assets/images/logos/claude.svg" alt="" width="26" height="26"></span><div><strong>Claude</strong><span>Claude.ai and Claude Desktop</span></div></div>
+    <ol class="mcp-main__steps">
+      <li>Open <b>Customize → Connectors</b></li>
+      <li>Click <b>+ Add</b> and choose <b>Add custom connector</b></li>
+      <li>Paste the server URL and choose <b>No sign in</b></li>
+    </ol>
+    <a class="mcp-main__btn" href="https://claude.ai" target="_blank" rel="noopener">Open Claude <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+    <a class="mcp-main__alt" href="#remote-claude-ai">Full steps</a>
+  </div>
+  <div class="mcp-main__card mcp-main__card--gemini">
+    <div class="mcp-main__head"><span class="mcp-main__icon"><img src="/assets/images/logos/gemini.svg" alt="" width="26" height="26"></span><div><strong>Gemini</strong><span>As a custom MCP server in Developer Mode</span></div></div>
+    <ol class="mcp-main__steps">
+      <li>Open <b>Settings → Developer Mode</b> and click <b>Create new</b></li>
+      <li>Paste the server URL and click <b>Next</b></li>
+      <li>Link your Google account</li>
+    </ol>
+    <a class="mcp-main__btn" href="https://gemini.google.com" target="_blank" rel="noopener">Open Gemini <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+    <a class="mcp-main__alt" href="#remote-gemini-app">Full steps</a>
+  </div>
+  <div class="mcp-main__card mcp-main__card--grok">
+    <div class="mcp-main__head"><span class="mcp-main__icon"><img src="/assets/images/logos/grok.svg" alt="" width="26" height="26"></span><div><strong>Grok</strong><span>As a custom connector</span></div></div>
+    <ol class="mcp-main__steps">
+      <li>Open <b>Connectors</b>, click <b>New connector</b> and choose <b>Custom</b></li>
+      <li>Paste the server URL</li>
+      <li>Save it</li>
+    </ol>
+    <a class="mcp-main__btn" href="https://grok.com/connectors" target="_blank" rel="noopener">Open Grok connectors <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+    <a class="mcp-main__alt" href="#remote-grok">Full steps</a>
+  </div>
+  <div class="mcp-main__card mcp-main__card--copilot mcp-main__card--wide">
+    <div class="mcp-main__head"><span class="mcp-main__icon"><img src="/assets/images/logos/copilot.svg" alt="" width="26" height="26"></span><div><strong>Microsoft Copilot</strong><span>Through a Copilot Studio agent</span></div></div>
+    <ol class="mcp-main__steps">
+      <li>In an agent: <b>Add a tool → Model Context Protocol</b></li>
+      <li>Paste the server URL, choose <b>None</b> for authentication</li>
+      <li>Publish the agent</li>
+    </ol>
+    <div class="mcp-main__actions">
+      <a class="mcp-main__btn" href="https://copilotstudio.microsoft.com" target="_blank" rel="noopener">Open Copilot Studio <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+      <a class="mcp-main__alt" href="#remote-copilot">Full steps</a>
+    </div>
+  </div>
+</div>
 
-Pick your client below for the exact steps; most clients accept the URL through their settings or with a single command. The [privacy policy](https://github.com/JerBouma/FinanceDatabase/blob/main/PRIVACY.md){:target="_blank"} describes what the hosted server processes.
+<div class="ft-tabs ft-tabs--guides" data-label="Step-by-step guides" markdown="1">
+<div class="ft-tabs__hint">Pick your assistant for the steps to add the server.</div>
 
-<div class="ft-tabs" markdown="1">
+<div class="ft-tabs__intro" data-mode="local" id="local-clients" markdown="1">
+
+One command sets it up: it finds your clients' config files and writes the entry, no API key needed:
+
+<button type="button" class="mcp-copy mcp-copy--wide" data-copy="uvx --from &quot;financedatabase[mcp]&quot; financedatabase-mcp-setup" title="Copy the command"><code>uvx --from &quot;financedatabase[mcp]&quot; financedatabase-mcp-setup</code><span class="mcp-copy__label"><i class="far fa-copy" aria-hidden="true"></i> Copy</span></button>
+
+To add it by hand instead, follow the steps below. The database is downloaded on first use, cached on your machine and checked for updates at most once a day, exactly like the Python package.
+
+</div>
+
 
 <details class="ft-details" id="remote-claude-desktop" markdown="1">
   <summary><i class="fas fa-robot"></i> <h3>Claude Desktop</h3></summary>
@@ -241,6 +189,65 @@ Pick your client below for the exact steps; most clients accept the URL through 
   5. Click **Add** and the Finance Database tools are available in your conversations.
 
   On a Team or Enterprise plan, an owner adds the connector once under **Organization settings → Connectors** (**Add → Custom → Web**), after which members click **Connect** next to it under **Customize → Connectors**.
+
+</details>
+
+<details class="ft-details" id="remote-gemini-app" markdown="1">
+  <summary><img class="ft-details__logo" src="/assets/images/logos/gemini.svg" alt=""> <h3>Gemini</h3></summary>
+
+  The Gemini app on the web connects MCP servers through its Developer Mode. Whether it shows up depends on your account and country.
+
+  1. Open [gemini.google.com](https://gemini.google.com){:target="_blank"}, click the gear next to your name at the bottom left and choose **Developer Mode**.
+  2. In **Choose an app**, click **Create new**.
+  3. Under **MCP server URL**, paste the URL and click **Next**:
+     ```
+     https://financedatabase.jeroenbouma.com/mcp
+     ```
+  4. Gemini asks you to link your Google account to the server. Continue; the server itself needs no sign-in.
+  5. In a chat, type **@** to pick the Finance Database, or just ask for a list of companies.
+
+</details>
+
+<details class="ft-details" id="remote-grok" markdown="1">
+  <summary><img class="ft-details__logo ft-details__logo--mono" src="/assets/images/logos/grok.svg" alt=""> <h3>Grok</h3></summary>
+
+  1. Open [Connectors](https://grok.com/connectors){:target="_blank"} on grok.com, click **New connector** and choose **Custom**.
+  2. Enter a name, e.g. *Finance Database*, and paste the URL:
+     ```
+     https://financedatabase.jeroenbouma.com/mcp
+     ```
+  3. Save it. The server needs no sign-in, so the tools are available as soon as the connector is added.
+
+</details>
+
+<details class="ft-details" id="remote-copilot" markdown="1">
+  <summary><img class="ft-details__logo" src="/assets/images/logos/copilot.svg" alt=""> <h3>Microsoft Copilot</h3></summary>
+
+  Microsoft 365 Copilot reaches MCP servers through an agent you build in Copilot Studio, which needs a Copilot Studio licence or trial on your work account.
+
+  1. In [Copilot Studio](https://copilotstudio.microsoft.com){:target="_blank"}, open an agent or click **Create → New agent**.
+  2. Go to **Tools**, click **Add a tool**, then **New tool**, and choose **Model Context Protocol**.
+  3. Enter a server name, e.g. *Finance Database*, a short description such as *Find stocks, ETFs and indices by sector, country or issuer*, and paste the URL:
+     ```
+     https://financedatabase.jeroenbouma.com/mcp
+     ```
+  4. Under **Authentication**, choose **None** and click **Create**.
+  5. Click **Next**, open the **Connection** list and choose **Create new connection**, then click **Add and configure**.
+  6. To use it in Microsoft 365 Copilot or Teams, **Publish** the agent and add it under **Channels → Teams and Microsoft 365 Copilot**.
+
+</details>
+
+<details class="ft-details" id="remote-mistral" markdown="1">
+  <summary><img class="ft-details__logo" src="/assets/images/logos/mistral.svg" alt=""> <h3>Mistral Le Chat</h3></summary>
+
+  On a team plan, only an admin can add connectors.
+
+  1. Open [Le Chat](https://chat.mistral.ai){:target="_blank"}, go to **Connectors** and click **+ Add Connector**.
+  2. Open the **Custom MCP Connector** tab, enter a name, e.g. *Finance Database*, and paste the URL:
+     ```
+     https://financedatabase.jeroenbouma.com/mcp
+     ```
+  3. Connect it. The server needs no sign-in.
 
 </details>
 
@@ -354,19 +361,17 @@ Pick your client below for the exact steps; most clients accept the URL through 
 
 </details>
 
-</div>
+<details class="ft-details" id="remote-other" markdown="1">
+  <summary><i class="fas fa-plug"></i> <h3>Any other client</h3></summary>
 
-### Local Clients
+  Any client that supports remote MCP servers can use the hosted server. Add it as a server with this URL:
+  ```
+  https://financedatabase.jeroenbouma.com/mcp
+  ```
+  The server needs no sign-in or API key.
 
-The local server runs on your own machine through `uvx` and works with every client that supports the `stdio` transport. The setup wizard finds the config file of Claude Desktop, Claude Code, VS Code, Cursor, Gemini CLI or Devin Desktop (Windsurf) and writes the entry for you:
+</details>
 
-```bash
-uvx --from "financedatabase[mcp]" financedatabase-mcp-setup
-```
-
-If you prefer to do it by hand, pick your client below and add the snippet to its config file. The database is downloaded on first use, cached on your machine and checked for updates at most once a day, exactly like the Python package.
-
-<div class="ft-tabs" markdown="1">
 
 <details class="ft-details" id="local-claude-desktop" markdown="1">
   <summary><i class="fas fa-robot"></i> <h3>Claude Desktop</h3></summary>
@@ -766,196 +771,6 @@ To install the bundle or connect a client, see the [installation section](/proje
 </details>
 
 
-## FAQ
-
-The questions that come up most often about the server and the data behind it. Anything missing? Open an issue on [GitHub](https://github.com/JerBouma/FinanceDatabase/issues){:target="_blank"}.
-
-<details class="ft-details" markdown="1">
-  <summary><h3>Is the Finance Database MCP server free?</h3></summary>
-
-  Yes. The server and the [Finance Database](/projects/financedatabase) are open source under the MIT license (see the [repository](https://github.com/JerBouma/FinanceDatabase){:target="_blank"}), the hosted server is free to use and no API key or account is needed.
-
-</details>
-
-<details class="ft-details" markdown="1">
-  <summary><h3>Can I try it before setting it up?</h3></summary>
-
-  Yes, in the [Playground](/projects/mcp-chat?server=fd). It replays the answers the server gave to dozens of example prompts, with the tool calls, the filters and the lists that came back. These are saved answers, not live data: for your own questions, add the server to your assistant as described under [Installation](#installation).
-
-</details>
-
-<details class="ft-details" markdown="1">
-  <summary><h3>Which AI assistants and clients does it work with?</h3></summary>
-
-  Any client that speaks the Model Context Protocol. There are step-by-step cards for Claude Desktop, claude.ai, Claude Code, ChatGPT, Codex CLI, VS Code, Cursor, Devin Desktop (Windsurf) and Gemini CLI under [Remote Server](#remote-server) and [Local Clients](#local-clients).
-
-</details>
-
-<details class="ft-details" markdown="1">
-  <summary><h3>Do I need to install Python?</h3></summary>
-
-  No. The [remote server](#remote-server) needs nothing installed. The [local server](#local-clients) runs through [uv](https://docs.astral.sh/uv/getting-started/installation/){:target="_blank"}, which downloads the right Python and the package by itself, and the Claude Desktop bundle installs everything in one click.
-
-</details>
-
-<details class="ft-details" markdown="1">
-  <summary><h3>What happens when I open the URL in my browser?</h3></summary>
-
-  You get a short setup page: the URL is an endpoint for MCP clients, which talk to it with streaming requests a browser doesn't send, so the page shows how to add it to your assistant in three steps, with the local `uvx` alternative. The same steps are under [Remote Server](#remote-server). To check that the server is up, open [/health](https://financedatabase.jeroenbouma.com/health){:target="_blank"}; [/stats](https://financedatabase.jeroenbouma.com/stats){:target="_blank"} shows the anonymous usage totals as a dashboard.
-
-</details>
-
-<details class="ft-details" markdown="1">
-  <summary><h3>What data does the server cover?</h3></summary>
-
-  The Finance Database: 300,000+ equities, ETFs, indices, currencies and cryptocurrencies with their classifications, such as sector, industry, country, exchange, market cap tier, ETF category and issuer, and identifiers such as ISIN, CUSIP and FIGI. It holds no prices or financial statements; for those, pair it with the [Finance Toolkit MCP server](/projects/financetoolkit/mcp). Mutual funds and money market funds were retired from the database in October 2026, because no public source keeps them current; funds that trade on an exchange are included as ETFs.
-
-</details>
-
-<details class="ft-details" id="faq-tools" markdown="1">
-  <summary><h3>Which tools does the server expose?</h3></summary>
-
-  The server has one tool per asset class and three tools to search and explore. The assistant picks the tool; you only ask the question.
-
-  | Tool | What it does |
-  |:---|:---|
-  | `equities` | Stocks by country, sector, industry group, industry, currency, exchange, market identifier code, market or market cap tier |
-  | `etfs` | ETFs by category group, category, issuer family, currency or exchange |
-  | `indices` | Market indices by category group, category, currency or exchange |
-  | `currencies` | Currency pairs by base and quote currency |
-  | `cryptos` | Cryptocurrency pairs by coin and the currency they are quoted in |
-  | `search_instruments` | Find a symbol by ticker, name, ISIN, CUSIP or FIGI across all asset classes at once |
-  | `show_options` | Every valid value of a filter, such as all sectors or countries, optionally narrowed by other filters |
-  | `search_categories` | The asset classes with their size, filters and description |
-
-  Every filter accepts several comma-separated values and understands the names people actually use: accents are optional and common synonyms work, so "Holland", "USA", "Tech", "Healthcare" or "megacap" find the right category. Every asset class tool also takes a free-text query on symbol and name. Results come back as compact tables of 25 rows by default and at most 200, with a note on how to get the next page, so no answer ever floods the conversation. A value that still doesn't match returns a suggestion: ask for the country "Netherland" and the server answers "Did you mean 'Netherlands'?". The [architecture page](#finding-the-right-search) explains how it works under the hood.
-
-</details>
-
-<details class="ft-details" markdown="1">
-  <summary><h3>How current is the data?</h3></summary>
-
-  The database is maintained on [GitHub](https://github.com/JerBouma/FinanceDatabase){:target="_blank"} and updated automatically every week from public sources: the exchanges' own listing directories for new equities and ETFs (from the US, Hong Kong, India and Japan to Xetra, Euronext and SIX), CoinGecko for cryptocurrencies and the ISO 4217 list for currencies. Each source runs on its own, a check before every update undoes anything that would damage the data, and delisted tickers are kept and marked rather than removed. The server checks for new data at most once a day, so it follows the database without a new release.
-
-</details>
-
-<details class="ft-details" markdown="1">
-  <summary><h3>Can I use it together with the Finance Toolkit MCP server?</h3></summary>
-
-  Yes, and that is what it is designed for. Add both servers to your client: the Finance Database finds the companies, ETFs or indices that match your question, and the [Finance Toolkit MCP server](/projects/financetoolkit/mcp) analyzes them, from financial statements and ratios to valuation and risk.
-
-</details>
-
-<details class="ft-details" markdown="1">
-  <summary><h3>What does the hosted server store about me?</h3></summary>
-
-  It needs no account and stores no personal data. It keeps anonymous usage totals, such as calls per day and per tool, and counts unique users with a keyed hash of the IP address and user agent, which is never stored in readable form. The totals are published at [/stats](https://financedatabase.jeroenbouma.com/stats){:target="_blank"} and the [privacy policy](https://github.com/JerBouma/FinanceDatabase/blob/main/PRIVACY.md){:target="_blank"} has the details. If you prefer to keep everything on your own machine, use the [local server](#local-clients).
-
-</details>
-
-<details class="ft-details" markdown="1">
-  <summary><h3>How do I contribute or report a wrong classification?</h3></summary>
-
-  The Finance Database is community-managed. Open an issue or a pull request on [GitHub](https://github.com/JerBouma/FinanceDatabase){:target="_blank"} with the symbol and the correction; once it is merged, every server picks it up within a day.
-
-</details>
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Is the Finance Database MCP server free?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. The server and the Finance Database are open source under the MIT license (see the repository), the hosted server is free to use and no API key or account is needed."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can I try it before setting it up?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes, in the Playground. It replays the answers the server gave to dozens of example prompts, with the tool calls, the filters and the lists that came back. These are saved answers, not live data: for your own questions, add the server to your assistant as described under Installation."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Which AI assistants and clients does it work with?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Any client that speaks the Model Context Protocol. There are step-by-step cards for Claude Desktop, claude.ai, Claude Code, ChatGPT, Codex CLI, VS Code, Cursor, Devin Desktop (Windsurf) and Gemini CLI under Remote Server and Local Clients."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Do I need to install Python?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. The remote server needs nothing installed. The local server runs through uv, which downloads the right Python and the package by itself, and the Claude Desktop bundle installs everything in one click."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What happens when I open the URL in my browser?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "You get a short setup page: the URL is an endpoint for MCP clients, which talk to it with streaming requests a browser doesn't send, so the page shows how to add it to your assistant in three steps, with the local uvx alternative. To check that the server is up, open https://financedatabase.jeroenbouma.com/health; https://financedatabase.jeroenbouma.com/stats shows the anonymous usage totals as a dashboard."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What data does the server cover?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "The Finance Database: 300,000+ equities, ETFs, indices, currencies and cryptocurrencies with their classifications, such as sector, industry, country, exchange, market cap tier, ETF category and issuer, and identifiers such as ISIN, CUSIP and FIGI. It holds no prices or financial statements; for those, pair it with the Finance Toolkit MCP server. Mutual funds and money market funds were retired from the database in October 2026, because no public source keeps them current; funds that trade on an exchange are included as ETFs."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Which tools does the server expose?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "The server has one tool per asset class and three tools to search and explore. The assistant picks the tool; you only ask the question. They are equities, etfs, indices, currencies and cryptos, plus search_instruments, show_options and search_categories. Every filter accepts several comma-separated values and understands the names people actually use: accents are optional and common synonyms work, so \"Holland\", \"USA\", \"Tech\", \"Healthcare\" or \"megacap\" find the right category. Every asset class tool also takes a free-text query on symbol and name. Results come back as compact tables of 25 rows by default and at most 200, with a note on how to get the next page, so no answer ever floods the conversation. A value that still doesn't match returns a suggestion: ask for the country \"Netherland\" and the server answers \"Did you mean 'Netherlands'?\". The architecture page explains how it works under the hood."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How current is the data?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "The database is maintained on GitHub and updated automatically every week from public sources: the exchanges' own listing directories for new equities and ETFs (from the US, Hong Kong, India and Japan to Xetra, Euronext and SIX), CoinGecko for cryptocurrencies and the ISO 4217 list for currencies. Each source runs on its own, a check before every update undoes anything that would damage the data, and delisted tickers are kept and marked rather than removed. The server checks for new data at most once a day, so it follows the database without a new release."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can I use it together with the Finance Toolkit MCP server?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes, and that is what it is designed for. Add both servers to your client: the Finance Database finds the companies, ETFs or indices that match your question, and the Finance Toolkit MCP server analyzes them, from financial statements and ratios to valuation and risk."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What does the hosted server store about me?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "It needs no account and stores no personal data. It keeps anonymous usage totals, such as calls per day and per tool, and counts unique users with a keyed hash of the IP address and user agent, which is never stored in readable form. The totals are published at /stats and the privacy policy has the details. If you prefer to keep everything on your own machine, use the local server."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How do I contribute or report a wrong classification?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "The Finance Database is community-managed. Open an issue or a pull request on GitHub with the symbol and the correction; once it is merged, every server picks it up within a day."
-      }
-    }
-  ]
-}
-</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",

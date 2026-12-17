@@ -4332,18 +4332,11 @@ financedatabase-mcp:
     children:
       - title: The Model Remembers, the Database Lists
         url: /projects/financedatabase/mcp#the-model-remembers-the-database-lists
-      - title: 300,000+ Symbols
-        url: /projects/financedatabase/mcp#300000-symbols-from-equities-to-crypto
-      - title: Four Questions, Answered
-        url: /projects/financedatabase/mcp#four-questions-answered
+      - title: Classifications Here, Numbers in the Toolkit
+        url: /projects/financedatabase/mcp#classifications-here-numbers-in-the-toolkit
   - title: "Installation"
     url: /projects/financedatabase/mcp#installation
     strong: true
-    children:
-      - title: Remote Server
-        url: /projects/financedatabase/mcp#remote-server
-      - title: Local Clients
-        url: /projects/financedatabase/mcp#local-clients
   - title: "How It Works"
     url: /projects/financedatabase/mcp#how-it-works
     children:
@@ -4355,5 +4348,3 @@ financedatabase-mcp:
         url: /projects/financedatabase/mcp#no-api-key-fresh-data-every-week
       - title: Running It Yourself
         url: /projects/financedatabase/mcp#running-it-yourself
-  - title: "FAQ"
-    url: /projects/financedatabase/mcp#faq
