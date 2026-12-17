@@ -30,7 +30,7 @@ This is the Jekyll site behind jeroenbouma.com (theme: minimal-mistakes, built a
 
 - Formatting and whitespace.
 - Generated or minified files: everything under `assets/data/` that a script writes, `assets/js/lib/`, `assets/fonts/`, `_site/`, the PNGs and SVGs.
-- The Finance Toolkit docs pages under `_pages/financetoolkit/docs/` mirror the docstrings of the Finance Toolkit repository and are changed there, not here.
+- The Finance Toolkit docs pages under `_pages/financetoolkit/documentation/` mirror the docstrings of the Finance Toolkit repository and are changed there, not here.
 
 ## Before a merge
 
