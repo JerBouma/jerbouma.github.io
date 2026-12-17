@@ -24,17 +24,17 @@ cover:
   license: "https://creativecommons.org/licenses/by/2.0/"
 ---
 
-On a sunny morning at the end of September 1982, James Burke, the chairman of Johnson & Johnson, was having a quiet meeting at the head office in New Jersey. The American economy was in a bad state and many companies were struggling, but his was growing steadily. A few weeks earlier he had asked his colleagues, offhand, what would happen if something went wrong with one of their best brands, "[like Tylenol](https://fortune.com/article/the-fight-to-save-tylenol-fortune-1982/){:target="_blank"}". Nobody could come up with anything.
+On a sunny morning at the end of September 1982, James Burke, the chairman of Johnson & Johnson, was having a quiet meeting at the head office in New Jersey. The American economy was in a bad state and many companies were struggling, but his was growing steadily. A few weeks earlier he had asked his colleagues, offhand, what would happen if something went wrong with one of their best brands, "like Tylenol". Nobody could come up with anything.[^fortune]
 
 Then a colleague walked in and told him that people in Chicago had died after taking it. This is the story of what the company did next, and of how its customers and its shareholders responded.
 
 ## The First Call Came From a Reporter
 
-Mary Kellerman was twelve years old and had a cold, so her parents [gave her a Tylenol capsule](https://www.pbs.org/newshour/health/tylenol-murders-1982){:target="_blank"}. She died that same day. In another suburb of Chicago a postal worker, Adam Janus, died of what looked like a heart attack. His brother and sister-in-law came to the house to mourn, both had a headache, and both took capsules from the bottle he had used. They died as well.
+Mary Kellerman was twelve years old and had a cold, so her parents gave her a Tylenol capsule. She died that same day. In another suburb of Chicago a postal worker, Adam Janus, died of what looked like a heart attack. His brother and sister-in-law came to the house to mourn, both had a headache, and both took capsules from the bottle he had used. They died as well.[^pbs]
 
-The head office of Johnson & Johnson [heard about it from the *Chicago Sun-Times*](https://fortune.com/article/the-fight-to-save-tylenol-fortune-1982/){:target="_blank"}, which called for a comment because the medical examiner had reported cyanide in the capsules. "It looked like the plague," said David Collins, who ran the subsidiary that made Tylenol, and who flew to the factory by helicopter that day.
+The head office of Johnson & Johnson heard about it from the *Chicago Sun-Times*, which called for a comment because the medical examiner had reported cyanide in the capsules. "It looked like the plague," said David Collins, who ran the subsidiary that made Tylenol, and who flew to the factory by helicopter that day.[^fortune]
 
-The first question was whether something had gone wrong at the factory. The answer arrived in the middle of the night, when it turned out that one of the victims had taken capsules [made at a second plant, in Texas](https://fortune.com/article/the-fight-to-save-tylenol-fortune-1982/){:target="_blank"}, and poisoning at both was close to impossible.
+The first question was whether something had gone wrong at the factory. The answer arrived in the middle of the night, when it turned out that one of the victims had taken capsules made at a second plant, in Texas, and poisoning at both was close to impossible.
 
 **The poison had been put in after the bottles left the factory, by someone in the Chicago area.**
 
@@ -42,9 +42,9 @@ The police thought that this person had taken bottles from the shelves of shops,
 
 ## The FBI Advised Against a National Recall
 
-At first the company recalled only the batches that were involved. Burke wanted to go further, and went to Washington to discuss it with the FBI and the Food and Drug Administration, which oversees medicines in the United States. Both [advised him not to rush](https://fortune.com/article/the-fight-to-save-tylenol-fortune-1982/){:target="_blank"}. The FBI thought it would tell the killer that he could bring a large company to its knees, and the FDA feared that it would cause more panic than it took away.
+At first the company recalled only the batches that were involved. Burke wanted to go further, and went to Washington to discuss it with the FBI and the Food and Drug Administration, which oversees medicines in the United States. Both advised him not to rush. The FBI thought it would tell the killer that he could bring a large company to its knees, and the FDA feared that it would cause more panic than it took away.
 
-A day later a man in California turned out to have been [poisoned with strychnine](https://www.upi.com/Archives/1982/10/05/Tylenol-capsules-tainted-with-strychnine-poisoned-a-man-in/8803402638400/){:target="_blank"} in Tylenol capsules, probably by someone who copied the idea. Now the FDA agreed, and all Tylenol capsules in the country had to go. The share price around those days, next to the S&P 500:
+A day later a man in California turned out to have been poisoned with strychnine in Tylenol capsules, probably by someone who copied the idea.[^strychnine] Now the FDA agreed, and all Tylenol capsules in the country had to go. The share price around those days, next to the S&P 500:
 
 {% capture code_recall %}
 ```python
@@ -75,23 +75,23 @@ value_lost = (prices.loc["1982-09-29", "JNJ"] - prices.loc["1982-10-05", "JNJ"])
 
 **By the day of the national recall the shares had lost 15% of their value, while the rest of the market had hardly moved.**
 
-Tylenol was good for a large part of the group's profits, and the recall itself explains little of the fall. The value that the shares had lost was roughly 25 times [what the company booked for the recall](https://www.upi.com/Archives/1982/10/28/The-national-withdrawal-of-Tylenol-capsules-reduced-Johnson/7385404625600/){:target="_blank"}. My reading is that investors were mostly afraid that the product would never come back, although the share price can't confirm that.
+Tylenol was good for a large part of the group's profits, and the recall itself explains little of the fall. The value that the shares had lost was roughly 25 times what the company booked for the recall.[^recall] My reading is that investors were mostly afraid that the product would never come back, although the share price can't confirm that.
 
-The company had to pay for the recall itself. It had [cancelled its insurance against recalls](https://www.upi.com/Archives/1986/09/18/JJ-out-100-million-for-1982-Tylenol-recall/4622527400000/){:target="_blank"} before the poisonings because the premium was too high, and a judge later ruled that its other insurance didn't cover it.
+The company had to pay for the recall itself. It had cancelled its insurance against recalls before the poisonings because the premium was too high, and a judge later ruled that its other insurance didn't cover it.[^insurance]
 
 ## Winning Back the Loyal Customers
 
-Among advertising executives in New York the consensus was that the Tylenol name [would never recover](https://time.com/archive/6697900/tylenols-miracle-comeback){:target="_blank"}. The company's own polls showed why. Most users [knew that the maker was not to blame](https://fortune.com/article/the-fight-to-save-tylenol-fortune-1982/){:target="_blank"}, and most of them still said they were unlikely to buy the capsules again.
+Among advertising executives in New York the consensus was that the Tylenol name would never recover. The company's own polls showed why. Most users knew that the maker was not to blame, and most of them still said they were unlikely to buy the capsules again.
 
-Burke refused to bring the product back under another name. The polls had also shown that people who used Tylenol often [were more willing to return](https://fortune.com/article/the-fight-to-save-tylenol-fortune-1982/){:target="_blank"} than people who took it now and then, so the plan was to win back those loyal customers first. Many of them had started with it in a hospital or because their doctor recommended it, and the sales force was sent to doctors and pharmacists to ask for that recommendation again. Burke himself [went on television, and the company gave away millions of coupons](https://time.com/archive/6697900/tylenols-miracle-comeback){:target="_blank"}.
+Burke refused to bring the product back under another name. The polls had also shown that people who used Tylenol often were more willing to return than people who took it now and then, so the plan was to win back those loyal customers first. Many of them had started with it in a hospital or because their doctor recommended it, and the sales force was sent to doctors and pharmacists to ask for that recommendation again. Burke himself went on television, and the company gave away millions of coupons.
 
-The new package looked different. The box was glued shut, the cap had a plastic seal around it and [a layer of foil covered the opening](https://www.upi.com/Archives/1982/11/11/Maker-of-Tylenol-reveal-new-packaging/5407405838800/){:target="_blank"}, with a warning not to use the capsules if a seal was broken. The authorities made packaging of this kind mandatory for most medicines sold without a prescription, and the year after, Congress made it [a federal crime to tamper with consumer products](https://www.pbs.org/newshour/health/tylenol-murders-1982){:target="_blank"}.
+The new package looked different. The box was glued shut, the cap had a plastic seal around it and a layer of foil covered the opening, with a warning not to use the capsules if a seal was broken. The authorities made packaging of this kind mandatory for most medicines sold without a prescription, and the year after, Congress made it a federal crime to tamper with consumer products.
 
-**Within a year Tylenol had won back [more than 80% of the market share](https://time.com/archive/6697900/tylenols-miracle-comeback){:target="_blank"} it had before the poisonings.**
+**Within a year Tylenol had won back more than 80% of the market share it had before the poisonings.[^time]**
 
 Investors did not wait for that. By early November, before the new package had even been presented, the share price was back where it had been on the eve of the news. Part of that was luck, because the whole stock market was rising fast in those weeks, now that [interest rates were coming down from their 1981 high](/articles/volcker-shock-1979).
 
-The killer was never found. A man who had demanded money to stop the poisonings was convicted of extortion, and forty years later investigators were [still testing the evidence for DNA](https://www.cbsnews.com/chicago/news/tylenol-murders-chicago-illinois/){:target="_blank"}.
+The killer was never found. A man who had demanded money to stop the poisonings was convicted of extortion, and forty years later investigators were still testing the evidence for DNA.
 
 ## The Harder Years Came Later
 
@@ -131,13 +131,13 @@ month_ends = long_relative.groupby(long_relative.index.str[:7]).tail(1)
 
 **Two years after the poisonings the shares were worth about half of what they would have been if they had kept up with the index.**
 
-Tylenol is an unlikely cause, since the customers were back by then. Other things had gone wrong. In the spring of 1983 the company withdrew Zomax, a prescription painkiller made by another subsidiary, after [several people had died](https://www.upi.com/Archives/1983/03/05/Five-killed-in-drug-reaction/1351415688400/){:target="_blank"} of what seemed to be allergic reactions to it. This time the problem was the medicine itself. Sales [hardly grew the year after](https://www.sec.gov/Archives/edgar/data/200406/0000950123-94-000687.txt){:target="_blank"}, and the shares had started from a high level, after rising far more than the market in the years before the poisonings. How much each of these mattered can't be read from the prices.
+Tylenol is an unlikely cause, since the customers were back by then. Other things had gone wrong. In the spring of 1983 the company withdrew Zomax, a prescription painkiller made by another subsidiary, after several people had died of what seemed to be allergic reactions to it. This time the problem was the medicine itself. Sales hardly grew the year after, and the shares had started from a high level, after rising far more than the market in the years before the poisonings. How much each of these mattered can't be read from the prices.
 
-It took until 1990 before the shares had caught up with the index. In the decades after that they moved well ahead, and the lead was at its largest early in 2009, when the financial crisis had pulled down most other shares. Much of it was lost again in the years that followed. In December 2025 the shares had done 28% better than the S&P 500 since the day before the news from Chicago. Tylenol was no longer part of that, because Johnson & Johnson had split off its consumer brands as a separate company, Kenvue, [in 2023](https://www.sec.gov/Archives/edgar/data/1944048/000194404824000057/kvue-20231231.htm){:target="_blank"}.
+It took until 1990 before the shares had caught up with the index. In the decades after that they moved well ahead, and the lead was at its largest early in 2009, when the financial crisis had pulled down most other shares. Much of it was lost again in the years that followed. In December 2025 the shares had done 28% better than the S&P 500 since the day before the news from Chicago. Tylenol was no longer part of that, because Johnson & Johnson had split off its consumer brands as a separate company, Kenvue, in 2023.
 
 ## It Happened Again in New York
 
-In February 1986 a young woman, Diane Elsroth, died near New York City after taking Tylenol capsules with cyanide in them. They came from [a supermarket in the suburb of Bronxville](https://www.upi.com/Archives/1986/09/18/JJ-out-100-million-for-1982-Tylenol-recall/4622527400000/){:target="_blank"}. A capsule can be pulled apart and filled with something else, and little more than a week later Johnson & Johnson decided to stop selling any medicine in that form without a prescription. The share price in those weeks, and the profits of the years around it in the second tab:
+In February 1986 a young woman, Diane Elsroth, died near New York City after taking Tylenol capsules with cyanide in them. They came from a supermarket in the suburb of Bronxville.[^insurance] A capsule can be pulled apart and filled with something else, and little more than a week later Johnson & Johnson decided to stop selling any medicine in that form without a prescription. The share price in those weeks, and the profits of the years around it in the second tab:
 
 {% capture code_second %}
 ```python
@@ -162,11 +162,11 @@ change_in_1986 = income["1986"] / income["1985"] - 1
 
 **The second recall cost more than the first, and the shares fell less and were back within five weeks.**
 
-Investors had seen the first time that customers return. I think that explains the calmer reaction, and that it also helped them to look past a bad year in the accounts, in which net income fell by almost half. Most of that drop had nothing to do with Tylenol. It came mainly from the company's business in medical scanners, which it [sold to General Electric](https://insights.citeline.com/PS009973/JampJ-WILL-TAKE-450-MIL-PRETAX-CHARGE-AGAINST-FIRST-QUARTER-EARNINGS/){:target="_blank"} that spring after writing down its value. The ordinary business earned more than the year before, and a year later net income was higher than it had been before all this.
+Investors had seen the first time that customers return. I think that explains the calmer reaction, and that it also helped them to look past a bad year in the accounts, in which net income fell by almost half. Most of that drop had nothing to do with Tylenol. It came mainly from the company's business in medical scanners, which it sold to General Electric that spring after writing down its value. The ordinary business earned more than the year before, and a year later net income was higher than it had been before all this.
 
 ## Then and Now: At Bridgestone the Tyre Was the Problem
 
-In the summer of 2000 it was a car part that Americans had doubts about. The tread came off Firestone tyres while people were driving, most often on the Ford Explorer, a best-selling SUV. Firestone belonged to the Japanese company Bridgestone, and in August it [recalled millions of tyres](https://www.upi.com/Archives/2000/08/09/Firestone-to-replace-millions-of-tires/8041965793600/){:target="_blank"}, after the retailer Sears had already stopped selling them. By the end of that year the American road safety regulator [had reports of more than a hundred deaths](https://www.everycrsreport.com/reports/RL30710.html){:target="_blank"}. Bridgestone's share price against the Nikkei 225, the index of the large Japanese companies, and its profits:
+In the summer of 2000 it was a car part that Americans had doubts about. The tread came off Firestone tyres while people were driving, most often on the Ford Explorer, a best-selling SUV. Firestone belonged to the Japanese company Bridgestone, and in August it recalled millions of tyres, after the retailer Sears had already stopped selling them. By the end of that year the American road safety regulator had reports of more than a hundred deaths.[^crs] Bridgestone's share price against the Nikkei 225, the index of the large Japanese companies, and its profits:
 
 {% capture code_then_now %}
 ```python
@@ -191,9 +191,17 @@ income = income.loc[["Operating Income", "Net Income"], "2000":"2005"] / 1e9
 
 **Bridgestone's shares lost half their value in about a month, and it took five years before they were back.**
 
-Nobody had tampered with these tyres. Firestone and Ford [blamed the design, the way they were made and the way they were used](https://www.everycrsreport.com/reports/RL30710.html){:target="_blank"}, but they did not stay on the same side for long. In the spring of 2001 Firestone [broke with Ford](https://www.govinfo.gov/content/pkg/CHRG-107hhrg73739/html/CHRG-107hhrg73739.htm){:target="_blank"} after a partnership of almost a century, and a day later Ford announced that it would replace millions more of its tyres. The bill for the shareholders kept growing.
+Nobody had tampered with these tyres. Firestone and Ford blamed the design, the way they were made and the way they were used, but they did not stay on the same side for long. In the spring of 2001 Firestone broke with Ford after a partnership of almost a century, and a day later Ford announced that it would replace millions more of its tyres. The bill for the shareholders kept growing.
 
 The story of Tylenol is often told as a lesson in honesty, and the company did act quickly and openly. However, it also had something that Bridgestone lacked, which is a product that was sound. Once the bottles were sealed, customers had far less reason to stay away, and investors knew within weeks what the recall would cost. So with a recall I would first ask whether the product itself is at fault, and then whether the company can say what the whole thing will cost. These are two companies that differ in more than that, so I would not make it a rule.
+
+[^fortune]: [Thomas Moore, "The Fight to Save Tylenol", Fortune, 29 November 1982](https://fortune.com/article/the-fight-to-save-tylenol-fortune-1982/){:target="_blank"}
+[^pbs]: [PBS NewsHour, the Tylenol murders of 1982](https://www.pbs.org/newshour/health/tylenol-murders-1982){:target="_blank"}
+[^strychnine]: [United Press International, 5 October 1982](https://www.upi.com/Archives/1982/10/05/Tylenol-capsules-tainted-with-strychnine-poisoned-a-man-in/8803402638400/){:target="_blank"}
+[^recall]: [United Press International, 28 October 1982](https://www.upi.com/Archives/1982/10/28/The-national-withdrawal-of-Tylenol-capsules-reduced-Johnson/7385404625600/){:target="_blank"}
+[^insurance]: [United Press International, 18 September 1986](https://www.upi.com/Archives/1986/09/18/JJ-out-100-million-for-1982-Tylenol-recall/4622527400000/){:target="_blank"}
+[^time]: [Time, "Tylenol's Miracle Comeback"](https://time.com/archive/6697900/tylenols-miracle-comeback){:target="_blank"}
+[^crs]: [Congressional Research Service, Firestone Tire Recall, report RL30710](https://www.everycrsreport.com/reports/RL30710.html){:target="_blank"}
 
 ### Data and method
 
