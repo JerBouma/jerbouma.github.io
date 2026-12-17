@@ -542,7 +542,6 @@ To add it by hand instead, follow the steps below. The database is downloaded on
 
 </div>
 
-`financedatabase-mcp-inspector` opens the [MCP Inspector](https://github.com/modelcontextprotocol/inspector){:target="_blank"} in your browser, so you can try every tool by hand.
 
 ## How It Works
 
@@ -718,6 +717,8 @@ Setting `FINANCEDATABASE_MCP_LOCAL=1` makes the server read the compression file
 ### Running It Yourself
 
 To serve the database to a team or to a browser-based client, run the server over HTTP:
+
+To try every tool by hand, `financedatabase-mcp-inspector` opens the [MCP Inspector](https://github.com/modelcontextprotocol/inspector){:target="_blank"} in your browser.
 
 ```bash
 uvx --from "financedatabase[mcp]" financedatabase-mcp --transport streamable-http --port 8000
