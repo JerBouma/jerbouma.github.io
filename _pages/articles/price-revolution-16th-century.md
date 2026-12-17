@@ -26,11 +26,11 @@ cover:
 
 Around 1500 a family in England paid about the same for its food, fuel and clothing as its grandparents had done. The [Black Death](/articles/black-death-economic-effects) had killed a large part of the population a century and a half earlier, so there was land enough for those who were left, and their work was well paid. Then prices started to rise, and they kept rising until the middle of the seventeenth century.
 
-Historians call it the price revolution, and it reached all of Europe. The people who lived through it blamed landlords, merchants, the king's mint and the silver of the Americas. I follow England from 1450 to 1700 with the Bank of England's "[A millennium of macroeconomic data](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}", to see which of them had a point and who ended up paying for it.
+Historians call it the price revolution, and it reached all of Europe. The people who lived through it blamed landlords, merchants, the king's mint and the silver of the Americas. I follow England from 1450 to 1700 with the Bank of England's "A millennium of macroeconomic data", to see which of them had a point and who ended up paying for it.
 
 ## A Dearth of All Things, With Scarcity of Nothing
 
-People knew what a bad harvest did. Grain became expensive, and after a good summer it was cheap again. What puzzled them in the sixteenth century was a "[dearth](https://www.cai.cam.ac.uk/library/featured-books/commons-and-commonweal){:target="_blank"}", as they called it, "of all things though there be scarcity of nothing". The price of a household's basket, most of it food, over those years and over the centuries that followed:
+People knew what a bad harvest did. Grain became expensive, and after a good summer it was cheap again. What puzzled them in the sixteenth century was a "dearth", as they called it, "of all things though there be scarcity of nothing".[^dearth] The price of a household's basket, most of it food, over those years and over the centuries that followed:
 
 {% capture code_prices %}
 ```python
@@ -75,13 +75,13 @@ purchasing_power = economics.get_purchasing_power(countries="United Kingdom", pe
 
 In an average year that came to only about 1%, which is less than most central banks aim for. It did not come evenly, however. There were quiet decades and there were bad ones, such as the 1520s, the 1550s and the 1590s, and after each of them prices stayed at their new level.
 
-By the summer of 1549 tempers had run high. In Norfolk thousands of people pulled down the hedges and fences with which landowners had closed off common land, and under the farmer Robert Kett they [camped outside Norwich](https://research.ncl.ac.uk/wastesandstrays/wastesandstraysblog/ketts-rebellion){:target="_blank"} until an army defeated them. That same summer somebody, most likely the scholar and statesman Sir Thomas Smith, wrote "[A Discourse of the Common Weal of this Realm of England](https://www.cai.cam.ac.uk/library/featured-books/commons-and-commonweal){:target="_blank"}". In it a knight, a merchant, a farmer, a cap maker and a doctor discuss the high prices, and each of them has a good explanation for why he had to charge more.
+By the summer of 1549 tempers had run high. In Norfolk thousands of people pulled down the hedges and fences with which landowners had closed off common land, and under the farmer Robert Kett they camped outside Norwich until an army defeated them.[^kett] That same summer somebody, most likely the scholar and statesman Sir Thomas Smith, wrote "A Discourse of the Common Weal of this Realm of England". In it a knight, a merchant, a farmer, a cap maker and a doctor discuss the high prices, and each of them has a good explanation for why he had to charge more.
 
 The rise ended around 1650, and prices then moved rather little until the First World War. The large increase came after that. In 2025 the same basket cost more than 900 times as much as in the second half of the fifteenth century.
 
 ## More Hands, Dearer Bread
 
-Whether higher prices hurt depends on what somebody earns and sells. A farmer with grain to spare [gained from them](https://internetshakespeare.uvic.ca/Library/SLT/society/husbandry/famine.html){:target="_blank"}. A labourer who lived off a day wage and bought his bread had to hope that his pay would follow. What such a day wage could buy, with pay, prices and the size of the population next to it:
+Whether higher prices hurt depends on what somebody earns and sells. A farmer with grain to spare gained from them. A labourer who lived off a day wage and bought his bread had to hope that his pay would follow. What such a day wage could buy, with pay, prices and the size of the population next to it:
 
 {% capture code_wages %}
 ```python
@@ -112,17 +112,17 @@ index = index.loc["1450":"1700"]
 
 **By the 1640s a day of work bought half of what it had bought before the rise began.**
 
-Pay did go up, only far too slowly. The low point came in 1597, when a run of [extremely wet growing seasons](https://www.campop.geog.cam.ac.uk/blog/2024/08/29/hansel-and-gretel/){:target="_blank"} had ruined the crops across western and central Europe. It was the last famine that struck England as a whole, and it was worst in the uplands and the remote parts of the country. Around that time England built up a system of poor laws, under which every parish had to raise taxes to support its own poor.
+Pay did go up, only far too slowly. The low point came in 1597, when a run of extremely wet growing seasons had ruined the crops across western and central Europe. It was the last famine that struck England as a whole, and it was worst in the uplands and the remote parts of the country.[^famine] Around that time England built up a system of poor laws, under which every parish had to raise taxes to support its own poor.
 
-Why did pay stay behind for so long? My reading is that there were simply many more workers. The population more than doubled between 1500 and 1650, and the economy grew about as fast, so there was no more to go round per person than before. With more hands on the same land, food became expensive and labour cheap. The law pushed in the same direction, because the Statute of Artificers of 1563 had the justices of the peace [set wages](https://www.cambridge.org/core/books/publications-of-the-bedfordshire-historical-record-society/bedfordshire-wage-assessment-of-1684/26809A921900BAF4F98803B479C28790){:target="_blank"}, and what they set was a maximum.
+Why did pay stay behind for so long? My reading is that there were simply many more workers. The population more than doubled between 1500 and 1650, and the economy grew about as fast, so there was no more to go round per person than before. With more hands on the same land, food became expensive and labour cheap. The law pushed in the same direction, because the Statute of Artificers of 1563 had the justices of the peace set wages, and what they set was a maximum.
 
 The loss lasted much longer than the price revolution itself. It took until 1865, when there were railways all over the country, before a day of work bought more again than it had in the fifteenth century.
 
 ## A Mountain of Silver in the Andes
 
-In France the same argument was going on. A royal official, the lord of Malestroit, held that prices only seemed higher because the coins contained less gold and silver than before. In 1568 the jurist [Jean Bodin](https://plato.stanford.edu/entries/bodin/){:target="_blank"} answered him that the main cause was the abundance of gold and silver itself. When there is more money and not more to buy, money becomes worth less. Economists would repeat that for centuries.
+In France the same argument was going on. A royal official, the lord of Malestroit, held that prices only seemed higher because the coins contained less gold and silver than before. In 1568 the jurist Jean Bodin answered him that the main cause was the abundance of gold and silver itself. When there is more money and not more to buy, money becomes worth less. Economists would repeat that for centuries.
 
-Much of the new silver came from the Americas. In 1545 the Spanish had come upon the silver of [Potosí](https://press-files.anu.edu.au/downloads/press/p66561/mobile/ch07s04.html){:target="_blank"}, high in the Andes, and for some decades from the 1570s about half of the world's silver came out of that one mountain. The ore was refined with mercury from another mine in Peru, Huancavelica, where men drafted from their villages were poisoned by it. The silver was shipped to Seville and spent all over Europe, and England earned its share through trade, mostly by selling cloth abroad. The coin in England next to what the economy produced and what it cost:
+Much of the new silver came from the Americas. In 1545 the Spanish had come upon the silver of Potosí, high in the Andes, and for some decades from the 1570s about half of the world's silver came out of that one mountain.[^potosi] The ore was refined with mercury from another mine in Peru, Huancavelica, where men drafted from their villages were poisoned by it. The silver was shipped to Seville and spent all over Europe, and England earned its share through trade, mostly by selling cloth abroad. The coin in England next to what the economy produced and what it cost:
 
 {% capture code_money %}
 ```python
@@ -161,11 +161,11 @@ index = index.loc["1450":"1700"]
 
 That is more than enough new money to account for the whole rise in prices, so on the totals Bodin was right. The estimate is a rough one, though, and it leans on the 1640s, when the mint was very busy. If I stop a decade earlier, the coin explains most of the rise and leaves some of it for other causes.
 
-The dates fit less well. Prices in England were already going up in the 1520s, a generation before the Spanish found Potosí. Part of the answer lies closer to home, in the Tyrol, Saxony and Bohemia, where [new silver mines](https://www.economics.utoronto.ca/workingPapers/UT-ECIPA-MUNRO-99-02.pdf){:target="_blank"} had been producing more and more silver since the 1470s. And the worst decade of all, the 1550s, had a cause that was entirely English.
+The dates fit less well. Prices in England were already going up in the 1520s, a generation before the Spanish found Potosí. Part of the answer lies closer to home, in the Tyrol, Saxony and Bohemia, where new silver mines had been producing more and more silver since the 1470s. And the worst decade of all, the 1550s, had a cause that was entirely English.
 
 ## Old Coppernose Waters Down the Coin
 
-Henry VIII was short of money for [his wars](https://www.royalmint.com/collect/coin-history-and-tradition/debasement-and-tudor-coinage/){:target="_blank"}. In 1544 his mint began to replace part of the silver in the coins with copper, so that the same silver made more shillings and the Crown kept the difference. The thin layer of silver wore off first on the highest part of the portrait, and the king became known as 'Old Coppernose'. The government of his young son Edward VI carried on with it, until the worst coins were only a quarter silver. The coin in circulation, counted at face value, and consumer prices around those years:
+Henry VIII was short of money for his wars. In 1544 his mint began to replace part of the silver in the coins with copper, so that the same silver made more shillings and the Crown kept the difference.[^debasement] The thin layer of silver wore off first on the highest part of the portrait, and the king became known as 'Old Coppernose'. The government of his young son Edward VI carried on with it, until the worst coins were only a quarter silver. The coin in circulation, counted at face value, and consumer prices around those years:
 
 {% capture code_debasement %}
 ```python
@@ -188,11 +188,11 @@ data = data.loc["1535":"1565"]
 
 **Within seven years the face value of English coin had nearly doubled, and the silver in it had not.**
 
-The economy hardly grew in that time, so the extra coins went into prices. [Sellers asked for more](https://www.cam.ac.uk/research/features/naughty-money-clippers-and-coiners-in-16th-century-england){:target="_blank"} because they expected the coins to lose value, and at times English money was refused altogether. The doctor in the Discourse of 1549 already saw it that way. In his view the knight, the merchant and the farmer were all reacting to the same thing, which was what the government had done to the coin.
+The economy hardly grew in that time, so the extra coins went into prices. Sellers asked for more because they expected the coins to lose value, and at times English money was refused altogether. The doctor in the Discourse of 1549 already saw it that way. In his view the knight, the merchant and the farmer were all reacting to the same thing, which was what the government had done to the coin.
 
-Elizabeth I made good money one of the first aims of her reign. In 1560 [stamping irons](https://www.cam.ac.uk/research/features/naughty-money-clippers-and-coiners-in-16th-century-england){:target="_blank"} went out to the mayors of the towns, and in front of everybody the better shillings were marked with a portcullis and the worse ones with a greyhound. The bad coins were then called in and [struck again](https://www.royalmintmuseum.org.uk/collection/medals/elizabethan-recoinage-medal/){:target="_blank"} at the old standard.
+Elizabeth I made good money one of the first aims of her reign. In 1560 stamping irons went out to the mayors of the towns, and in front of everybody the better shillings were marked with a portcullis and the worse ones with a greyhound. The bad coins were then called in and struck again at the old standard.[^recoinage]
 
-The old prices did not come back with the old coins. When Smith went through his papers again in the 1570s, the doctor was given a [second explanation](https://www.cai.cam.ac.uk/library/featured-books/commons-and-commonweal){:target="_blank"} for why everything was still so dear, and this time it was the silver and gold of the New World.
+The old prices did not come back with the old coins. When Smith went through his papers again in the 1570s, the doctor was given a second explanation for why everything was still so dear, and this time it was the silver and gold of the New World.
 
 ## Then and Now: In the 1970s Pay Kept Up
 
@@ -235,6 +235,12 @@ The difference lies in what there was to share. Between 1963 and 1982 the Britis
 
 So when prices rise, the rate of inflation says rather little about who pays for it. I would put pay next to it, and then the number of people looking for work and what each of them produces. Had pay in England kept up, the price revolution would have cost its labourers very little.
 
+[^dearth]: [Cambridge, Commons and Commonweal: "A Discourse of the Common Weal of this Realm of England" (1549)](https://www.cai.cam.ac.uk/library/featured-books/commons-and-commonweal){:target="_blank"}
+[^kett]: [Newcastle University, Kett's Rebellion of 1549](https://research.ncl.ac.uk/wastesandstrays/wastesandstraysblog/ketts-rebellion){:target="_blank"}
+[^famine]: [Cambridge Group for the History of Population and Social Structure, the famine of 1597](https://www.campop.geog.cam.ac.uk/blog/2024/08/29/hansel-and-gretel/){:target="_blank"}
+[^potosi]: [Australian National University Press, on the silver of Potosí](https://press-files.anu.edu.au/downloads/press/p66561/mobile/ch07s04.html){:target="_blank"}
+[^debasement]: [Royal Mint, debasement and Tudor coinage](https://www.royalmint.com/collect/coin-history-and-tradition/debasement-and-tudor-coinage/){:target="_blank"}
+[^recoinage]: [University of Cambridge, clippers and coiners in 16th-century England](https://www.cam.ac.uk/research/features/naughty-money-clippers-and-coiners-in-16th-century-england){:target="_blank"}
 
 ### Data and method
 
