@@ -36,7 +36,7 @@ I use Robert Shiller's monthly US data from January 1871 to December 2025 and th
 
 ## Bonds Took a Third Off the Risk
 
-Nobody knows who came up with 60/40. Steve Foerster of the Ivey Business School went looking in [In Search of the 60/40 Stock/Bond Asset Allocation Origin](https://benefitscanada.com/wp-content/uploads/sites/7/2023/11/Steve-60-40-portfolio-IIC-2023-11-12.pdf){:target="_blank"} (a talk from 2023) and ended up with the managers of balanced funds in the early 1960s. The reasoning is simple. Shares bring the return, and when the economy weakens interest rates fall and the bonds go up, as a 'shock absorber' for the portfolio. Over the long run the shares pulled far ahead, and the mix gave up part of that for a calmer ride:
+Nobody knows who came up with 60/40. Steve Foerster of the Ivey Business School went looking in [In Search of the 60/40 Stock/Bond Asset Allocation Origin](https://benefitscanada.com/wp-content/uploads/sites/7/2023/11/Steve-60-40-portfolio-IIC-2023-11-12.pdf){:target="_blank"} (a talk from 2023) and ended up with the managers of balanced funds in the early 1960s. The reasoning is easier to trace. Shares bring the return, and when the economy weakens interest rates fall and the bonds go up, as a 'shock absorber' for the portfolio. Over the long run the shares pulled far ahead, and the mix gave up part of that for a calmer ride:
 
 {% capture code_record %}
 ```python
@@ -96,7 +96,7 @@ after_costs = (real["60/40"].iloc[-1] * 0.99 ** ((len(real) - 1) / 12)) ** (12 /
 {% endcapture %}
 {% include ft-chart.html id="sf-record" src="/assets/data/article-charts.json" label="Value after inflation of 1 dollar in US shares, ten-year bonds and a 60/40 portfolio, January 1871 to December 2025" code=code_record mcp="Using Robert Shiller's US stock market data, what were the real total return price, the long interest rate and the consumer price index in January 1871, December 1981 and December 2025?" %}
 
-Volatility measures how far returns swing around their average, and it is the usual yardstick for risk. **The bonds took about a third off the volatility of shares and a bit less than a quarter off the return, which was 5.5% a year after inflation for the mix against 7.1% for shares alone.** Over 155 years that gap added up, and $1 became about $3,780 in the mix and about $40,300 in shares. The mix did about as well before 1960 as after it, so the idea also worked on the years its inventors never looked at.
+Volatility measures how far returns swing around their average, and it is the usual yardstick for risk. **The bonds took about a third off the volatility of shares and a bit less than a quarter off the return.** The mix returned 5.5% a year after inflation, against 7.1% for shares alone, and over 155 years that gap added up: $1 grew to more than ten times as much in shares as in the mix. The mix did about as well before 1960 as after it, so the idea also worked on the years its inventors never looked at.
 
 For someone who holds on for ten years, the bonds did less. A decade that ended with a loss after inflation was about as common with the mix as with shares alone, around one start in ten, even though the worst decade was milder with bonds.
 
@@ -245,7 +245,7 @@ The American return of 5.5% a year was also the highest of the 16, where the typ
 
 ## Forty Good Years Carry the Reputation
 
-Much of what is written about 60/40 rests on data from the 1980s on, and that period was exceptional. From December 1981 to December 2021 the ten-year yield fell from almost 14% to 1.5%, and when yields fall, a bond that is already held goes up in price. The portfolio returned 7.7% a year after inflation in those 40 years, against 4.8% in the 111 years before. A yield that has already come down that far can't do it again.
+Much of what is written about 60/40 rests on data from the 1980s on, and that period was exceptional. From December 1981 to December 2021 the ten-year yield fell from almost 14% to under 2%, and when yields fall, a bond that is already held goes up in price. The portfolio returned almost 8% a year after inflation in those 40 years, against less than 5% in the 111 years before. A yield that has already come down that far can't do it again.
 
 The second trap is in the name. The 60 and the 40 are shares of the money, and the risk is divided very differently. Edward Qian showed in [Risk Parity Portfolios](https://www.panagora.com/assets/PanAgora-Risk-Parity-Portfolios-Efficient-Portfolios-Through-True-Diversification.pdf){:target="_blank"} (PanAgora, 2005) that shares carried more than 90% of the risk of a 60/40 portfolio, and in Shiller's data it is about 95%. A balanced portfolio is mostly a smaller position in shares.
 
