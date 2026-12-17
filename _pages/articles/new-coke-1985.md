@@ -24,21 +24,21 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In April 1985 the chairman of Coca-Cola, Roberto Goizueta, stood before the press in New York and announced that the company had changed the taste of its drink. The recipe had been [left alone for 99 years](https://www.coca-colacompany.com/about-us/history/new-coke-the-most-memorable-marketing-blunder-ever){:target="_blank"}. Goizueta called the new version "[bolder](https://time.com/3950205/new-coke-history-america/){:target="_blank"}" and "rounder", and the change itself "[the surest move ever made](https://www.ajc.com/news/business/coca-cola-made-its-biggest-flub-40-years-ago-new-coke/LVY627A4YFBWNK3O5LZK3JGRBE){:target="_blank"}".
+In April 1985 the chairman of Coca-Cola, Roberto Goizueta, stood before the press in New York and announced that the company had changed the taste of its drink. The recipe had been left alone for 99 years.[^coke] Goizueta called the new version "bolder" and "rounder", and the change itself "the surest move ever made".[^ajc]
 
 Before the summer was halfway, the old drink was on its way back. New Coke is usually told as a story about marketing. Coca-Cola also had shareholders, and this article follows what they went through in those months and what was left of it afterwards.
 
 ## Pepsi Was Winning the Taste Test
 
-The company had a reason to be nervous. Its lead over its main competitor [had been slipping for 15 years in a row](https://www.coca-colacompany.com/about-us/history/new-coke-the-most-memorable-marketing-blunder-ever){:target="_blank"}. Since the middle of the 1970s Pepsi had been letting people taste both drinks without telling them which was which, and it advertised that [more of them picked Pepsi](https://www.ebsco.com/research-starters/history/coca-cola-introduces-new-formula){:target="_blank"}. In the supermarket, where shoppers could choose between the two, Pepsi [had already overtaken Coca-Cola](https://time.com/archive/6672094/coca-colas-big-fizzle/){:target="_blank"}.
+The company had a reason to be nervous. Its lead over its main competitor had been slipping for 15 years in a row.[^coke] Since the middle of the 1970s Pepsi had been letting people taste both drinks without telling them which was which, and it advertised that more of them picked Pepsi. In the supermarket, where shoppers could choose between the two, Pepsi had already overtaken Coca-Cola.[^fizzle]
 
-Coca-Cola ran its own tests and found much the same, so it developed a sweeter drink and tried that on [nearly 200,000 people](https://www.coca-colacompany.com/about-us/history/new-coke-the-most-memorable-marketing-blunder-ever){:target="_blank"}. Most of them liked it better than the old one.
+Coca-Cola ran its own tests and found much the same, so it developed a sweeter drink and tried that on nearly 200,000 people.[^coke] Most of them liked it better than the old one.
 
 **The testers were never clearly told that the old Coca-Cola would disappear.**
 
-Ira Herbert, one of the company's executives, [admitted this afterwards](https://time.com/archive/6672094/coca-colas-big-fizzle/){:target="_blank"}. People had said which of two drinks they preferred, and that is a different question from whether they were willing to give one of them up.
+Ira Herbert, one of the company's executives, admitted this afterwards.[^fizzle] People had said which of two drinks they preferred, and that is a different question from whether they were willing to give one of them up.
 
-At Pepsi they saw the announcement as a victory. Roger Enrico, who ran the American business, placed an open letter to his employees in the newspapers under the headline "[The Other Guy Blinked](https://www.ebsco.com/research-starters/history/coca-cola-introduces-new-formula){:target="_blank"}", and they [got a day off](https://www.history.co.uk/articles/new-coke-the-cola-wars){:target="_blank"}.
+At Pepsi they saw the announcement as a victory. Roger Enrico, who ran the American business, placed an open letter to his employees in the newspapers under the headline "The Other Guy Blinked", and they got a day off.[^ebsco]
 
 ## Customers Started to Hoard the Old One
 
@@ -79,15 +79,15 @@ average_volume_first_quarter = volume.loc["1985-01-02":"1985-03-29"].mean()
 
 The day of the announcement itself was nothing special, as the shares had days like that more often. The gap grew in the weeks after it, when the market kept rising and Coca-Cola did not. PepsiCo's shares did very well in the same weeks. Part of that may be the customers New Coke sent its way, although a share price carries everything else that happens at a company as well.
 
-Meanwhile the company's telephones kept ringing. By June it received [1,500 calls a day](https://www.coca-colacompany.com/about-us/history/new-coke-the-most-memorable-marketing-blunder-ever){:target="_blank"}, several times the usual number, and one letter was addressed to "Chief Dodo, The Coca-Cola Company". A woman wrote to the bottler in Roanoke, Virginia, that there were only two things in her life, [God and Coca-Cola](https://time.com/archive/6672094/coca-colas-big-fizzle/){:target="_blank"}, and that one of them had now been taken away from her. People filled their basements with the old drink, and some [rented vans](https://www.ebsco.com/research-starters/history/coca-cola-introduces-new-formula){:target="_blank"} to carry it home.
+Meanwhile the company's telephones kept ringing. By June it received 1,500 calls a day, several times the usual number, and one letter was addressed to "Chief Dodo, The Coca-Cola Company".[^coke] A woman wrote to the bottler in Roanoke, Virginia, that there were only two things in her life, God and Coca-Cola, and that one of them had now been taken away from her.[^fizzle] People filled their basements with the old drink, and some rented vans to carry it home.
 
-In Seattle a retired real estate investor, Gay Mullins, set up the Old Cola Drinkers of America, with buttons, T-shirts and a telephone line of its own. He also threatened to go to court. In two blind tests he [turned out to prefer the new one](https://time.com/archive/6672094/coca-colas-big-fizzle/){:target="_blank"}, which suggests that the protest had little to do with the taste itself.
+In Seattle a retired real estate investor, Gay Mullins, set up the Old Cola Drinkers of America, with buttons, T-shirts and a telephone line of its own. He also threatened to go to court. In two blind tests he turned out to prefer the new one, which suggests that the protest had little to do with the taste itself.[^fizzle]
 
 ## A Soap Opera Was Interrupted for the News
 
-The people who noticed the anger most were the bottlers, the local companies that put the drink in bottles and sold it to shops. They [complained to Brian Dyson](https://time.com/archive/6672094/coca-colas-big-fizzle/){:target="_blank"}, who ran Coca-Cola in the United States. He took it to Donald Keough, the company's president, and Keough and Goizueta decided to bring the old drink back.
+The people who noticed the anger most were the bottlers, the local companies that put the drink in bottles and sold it to shops. They complained to Brian Dyson, who ran Coca-Cola in the United States. He took it to Donald Keough, the company's president, and Keough and Goizueta decided to bring the old drink back.
 
-On a Wednesday afternoon in July the television channel ABC [broke into the soap opera General Hospital](https://time.com/3950205/new-coke-history-america/){:target="_blank"} to report it. In the Senate, David Pryor of Arkansas spoke of "[a very meaningful moment in the history of America](https://time.com/archive/6672094/coca-colas-big-fizzle/){:target="_blank"}". A day later the company confirmed it at a press conference, where Keough said that all its research had missed the "[deep and abiding emotional attachment](https://time.com/3950205/new-coke-history-america/){:target="_blank"}" people had to the original. The share prices over a longer period, and both shares divided by the index in the second and third tabs:
+On a Wednesday afternoon in July the television channel ABC broke into the soap opera General Hospital to report it. In the Senate, David Pryor of Arkansas spoke of "a very meaningful moment in the history of America". A day later the company confirmed it at a press conference, where Keough said that all its research had missed the "deep and abiding emotional attachment" people had to the original.[^time] The share prices over a longer period, and both shares divided by the index in the second and third tabs:
 
 {% capture code_years %}
 ```python
@@ -129,13 +129,13 @@ highest_month_end = month_ends["KO"].agg(["max", "idxmax"])
 
 The rise had started two days before the broadcast. Investors may have heard something or may have guessed it, and the prices can't tell which of the two it was. It also wasn't the end of it, because the shares slipped back again during the summer. It took until November before they had caught up with the index, about seven months after the announcement.
 
-Some people suspected that the whole thing had been planned to make everyone love the old drink again. Keough's answer was that the company was "[not that dumb](https://www.ebsco.com/research-starters/history/coca-cola-introduces-new-formula){:target="_blank"}" and also "not that smart".
+Some people suspected that the whole thing had been planned to make everyone love the old drink again. Keough's answer was that the company was "not that dumb" and also "not that smart".[^ebsco]
 
 In the years after, New Coke can no longer be found in the share price. The shares pulled far ahead of the index in the 1990s and lost most of that lead again later on. In December 2025 they were 24% ahead of the S&P 500, measured from the day before the announcement in 1985.
 
 ## The Old Drink Came Back Under a New Name
 
-For a while the two were sold next to each other, the original as Coca-Cola Classic. Sales had [started to fall in June](https://www.ebsco.com/research-starters/history/coca-cola-introduces-new-formula){:target="_blank"}, but with both on the shelf the company went on to sell more than it had before the change. New Coke was later renamed Coke II and [disappeared in the early 2000s](https://www.ajc.com/news/business/coca-cola-made-its-biggest-flub-40-years-ago-new-coke/LVY627A4YFBWNK3O5LZK3JGRBE){:target="_blank"}. If the episode had done lasting damage, the year after should show it in the accounts. Revenue and operating income, which is the profit before interest and tax, per year:
+For a while the two were sold next to each other, the original as Coca-Cola Classic. Sales had started to fall in June, but with both on the shelf the company went on to sell more than it had before the change. New Coke was later renamed Coke II and disappeared in the early 2000s. If the episode had done lasting damage, the year after should show it in the accounts. Revenue and operating income, which is the profit before interest and tax, per year:
 
 {% capture code_accounts %}
 ```python
@@ -155,15 +155,15 @@ operating_margin = income.loc["Operating Income"] / income.loc["Revenue"]
 
 **In 1986, the first full year after New Coke, revenue and operating income both grew by almost 10%.**
 
-That is the growth of a whole group, and Coca-Cola was more than one drink. It also owned bottlers and an entertainment business at the time, and both [left](https://www.sec.gov/Archives/edgar/data/804055/0000950144-94-000599.txt){:target="_blank"} the [accounts](https://www.sec.gov/Archives/edgar/data/21344/0000950144-94-000600.txt){:target="_blank"} in the next two years, which is why revenue drops in 1987. How the drink itself sold can't be read from these figures. They do show that the group kept growing in the year after, in contrast to [Apple in 1997](/articles/apple-turnaround-1997), which had to halve its costs after a heavy loss.
+That is the growth of a whole group, and Coca-Cola was more than one drink. It also owned bottlers and an entertainment business at the time, and both left the accounts in the next two years, which is why revenue drops in 1987. How the drink itself sold can't be read from these figures. They do show that the group kept growing in the year after, in contrast to [Apple in 1997](/articles/apple-turnaround-1997), which had to halve its costs after a heavy loss.
 
 Why was there so little damage? My reading is that this is because the change could be undone. The company had the recipe, the bottlers and the space in the shops, and the people who were angry were the ones who wanted to buy. The figures fit that explanation, but they don't prove it.
 
 ## Then and Now: Sonos Could Not Put the Old App Back
 
-In May 2024 Sonos, the maker of wireless speakers, released [a completely new version of its app](https://www.sec.gov/Archives/edgar/data/1314727/000131472724000007/final2q24earningspressrele.htm){:target="_blank"}. Its customers need that app to control the speakers they have at home. After the launch they ran into [missing features and performance problems](https://www.sec.gov/Archives/edgar/data/1314727/000131472724000026/sono-20240928.htm){:target="_blank"}, and like the Coca-Cola drinkers some of them asked for the old one back.
+In May 2024 Sonos, the maker of wireless speakers, released a completely new version of its app. Its customers need that app to control the speakers they have at home. After the launch they ran into missing features and performance problems, and like the Coca-Cola drinkers some of them asked for the old one back.
 
-The chief executive, Patrick Spence, had hoped to give it to them. However, the app works together with software on the speakers and on the company's own servers, and that had changed too. After testing it, he wrote that bringing the old app back "[would make the problems worse, not better](https://www.macrumors.com/2024/08/20/sonos-not-rereleasing-old-app/){:target="_blank"}". So Sonos had to repair the new one, update by update. Its share price against the S&P 500, and its revenue per quarter in the second tab:
+The chief executive, Patrick Spence, had hoped to give it to them. However, the app works together with software on the speakers and on the company's own servers, and that had changed too. After testing it, he wrote that bringing the old app back "would make the problems worse, not better".[^macrumors] So Sonos had to repair the new one, update by update. Its share price against the S&P 500, and its revenue per quarter in the second tab:
 
 {% capture code_then_now %}
 ```python
@@ -191,11 +191,19 @@ change_on_a_year_earlier = revenue.pct_change(4)
 
 **Eight months after the release Sonos's shares were about a fifth lower, while the market had gone up.**
 
-On the day of that closing price [Spence stepped down](https://www.sec.gov/Archives/edgar/data/1314727/000131472725000003/exhibit991finalsonosannoun.htm){:target="_blank"}. In those eight months the shares never got back to where they had been on the eve of the release.
+On the day of that closing price Spence stepped down. In those eight months the shares never got back to where they had been on the eve of the release.
 
-With Sonos the problems did reach the accounts. The company [lowered its expectations for the year](https://www.sec.gov/Archives/edgar/data/1314727/000131472724000015/final3q24earningspressrele.htm){:target="_blank"} because of the app, and expected [up to $30 million in costs](https://www.sec.gov/Archives/edgar/data/1314727/000131472724000026/sono-20240928.htm){:target="_blank"} to repair it and to help customers. Revenue in the second half of 2024 was lower than a year earlier as well. Some of that was already going on, because sales had also been falling before the new app came out.
+With Sonos the problems did reach the accounts. The company lowered its expectations for the year because of the app, and expected up to $30 million in costs to repair it and to help customers.[^sonos] Revenue in the second half of 2024 was lower than a year earlier as well. Some of that was already going on, because sales had also been falling before the new app came out.
 
 When a company replaces something its customers were content with, I would therefore first ask whether the old version can come back, and how long that would take. A good test result doesn't answer that, as New Coke shows. These are two very different companies, so I would not make it a rule.
+
+[^coke]: [The Coca-Cola Company, "New Coke: The Most Memorable Marketing Blunder Ever?"](https://www.coca-colacompany.com/about-us/history/new-coke-the-most-memorable-marketing-blunder-ever){:target="_blank"}
+[^time]: [Time, "New Coke: The Story of a Marketing Flop" (2015)](https://time.com/3950205/new-coke-history-america/){:target="_blank"}
+[^ajc]: [Atlanta Journal-Constitution, on New Coke 40 years on](https://www.ajc.com/news/business/coca-cola-made-its-biggest-flub-40-years-ago-new-coke/LVY627A4YFBWNK3O5LZK3JGRBE){:target="_blank"}
+[^fizzle]: [Time, "Coca-Cola's Big Fizzle" (1985)](https://time.com/archive/6672094/coca-colas-big-fizzle/){:target="_blank"}
+[^ebsco]: [EBSCO Research Starters, Coca-Cola introduces new formula](https://www.ebsco.com/research-starters/history/coca-cola-introduces-new-formula){:target="_blank"}
+[^macrumors]: [MacRumors, Sonos will not re-release the old app, 20 August 2024](https://www.macrumors.com/2024/08/20/sonos-not-rereleasing-old-app/){:target="_blank"}
+[^sonos]: [Sonos, annual report on Form 10-K for fiscal 2024](https://www.sec.gov/Archives/edgar/data/1314727/000131472724000026/sono-20240928.htm){:target="_blank"}
 
 ### Data and method
 
