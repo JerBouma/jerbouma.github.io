@@ -28,7 +28,7 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-Value at Risk tells you where the bad days start. It says nothing about how far the market falls once it gets there. A 99% one-day Value at Risk of 3% is the same number for a portfolio that loses 3.5% on its worst days and for one that loses 15%. That blind spot is why the Basel Committee replaced it. Under its market risk rules of January 2016, banks set their capital with Expected Shortfall: the average loss on the worst 2.5% of days.
+Value at Risk tells you where the bad days start. It says nothing about how far the market falls once it gets there. Two portfolios with the same Value at Risk can lose very different amounts on their worst days. That blind spot is why the Basel Committee replaced it. Under its market risk rules of January 2016, banks set their capital with Expected Shortfall: the average loss on the worst 2.5% of days.
 
 I tested whether the switch measured crisis losses better. On the S&P 500 from 1990 to 2025, Expected Shortfall got the size of a bad day about right: on the days beyond its threshold, the loss was only about 6% larger than it had said. But it was built from the same past year of returns as Value at Risk, so it reacted just as slowly. In the autumn of 2008, when Lehman Brothers failed, the index went beyond the threshold on 18 days, where about two were expected.
 
@@ -144,7 +144,7 @@ result = pd.DataFrame(result)
 
 **On the days the S&P 500 fell beyond the threshold, the loss was on average 1.06 times the Expected Shortfall.** On the days it fell beyond the 99% Value at Risk, the loss was 1.37 times that number, which is the blind spot from the [Value at Risk backtest](/articles/value-at-risk-backtest) in a single figure. A risk manager who read Expected Shortfall as "what a bad day costs" was close over the 36 years.
 
-The crises were harder. In the crash of early 2020, as the pandemic spread, the loss on those days was 1.37 times the estimate, and in the autumn of 2008 1.16 times. The year behind each estimate had been calm, so its worst days were too mild. Still, in every period the miss was smaller than that of the Value at Risk.
+The crises were harder. In the crash of early 2020, as the pandemic spread, the loss on those days was 1.37 times the estimate, and in the autumn of 2008 1.16 times. The bad days of the year behind each estimate were milder than the ones the crisis brought. Still, in every period the miss was smaller than that of the Value at Risk.
 
 ## Crises Still Brought Too Many Bad Days
 
@@ -266,7 +266,7 @@ The rules also kept Value at Risk for testing. Tilmann Gneiting showed in 2011 t
 
 Expected Shortfall does what the textbook says. It looks past the threshold and never penalises diversification, and over 36 years it described the loss on a bad day within about 6%. Beyond the Value at Risk, the loss was more than a third larger than the estimate. For a limit that should say what a bad day costs, it is the better number.
 
-The test also shows where it doesn't help. Built from one year of data, it was about the same size as the Value at Risk it replaced, and it fell behind in the same crises: 18 days beyond its threshold in the autumn of 2008 against about two. Calibrating on a stressed year closed most of that gap, at about three times the capital. For a risk limit I would set Expected Shortfall on a stressed period, watch the number of days beyond the threshold next to the size of the losses, and check when a single extreme day is about to leave the window.
+The test also shows where it doesn't help. Built from one year of data, it was about the same size as the Value at Risk it replaced, and it fell behind in the same crises: 18 days beyond its threshold in the autumn of 2008 against about two. An estimate from the worst year so far was rarely exceeded, but it asked for about three times the capital. For a risk limit I would set Expected Shortfall on a stressed period, watch the number of days beyond the threshold next to the size of the losses, and check when a single extreme day is about to leave the window.
 
 [^artzner]: [Philippe Artzner, Freddy Delbaen, Jean-Marc Eber and David Heath, Coherent Measures of Risk, Mathematical Finance, 1999](https://doi.org/10.1111/1467-9965.00068){:target="_blank"}
 [^frtb2012]: [Basel Committee on Banking Supervision, Fundamental review of the trading book, consultative document, May 2012](https://www.bis.org/publ/bcbs219.htm){:target="_blank"}
