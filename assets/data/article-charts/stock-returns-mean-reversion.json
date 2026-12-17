@@ -155,7 +155,8 @@
    "format": "ratio",
    "note": [
     "A slope of -0.36 means that a past return 10 percentage points above average went with a next return 3.6 points below average over the same number of years. A random walk gives 0.",
-    "At ten years the t-statistic is -3.3 and the R-squared 13.5%, with Newey-West standard errors over as many lags as the period has months; at three to five years the t-statistics are between -1.3 and -1.1."
+    "At ten years the t-statistic is -3.3 and the R-squared 13.5%, with Newey-West standard errors over as many lags as the period has months; at three to five years the t-statistics are between -1.3 and -1.1.",
+    "In 2,000 random walks built from the same calendar years in random order, 9% of the ten-year slopes were at least as steep, so the overlap makes the standard test too optimistic."
    ],
    "source": "Robert Shiller, US stock market data (monthly), data to December 2025"
   },
@@ -248,7 +249,8 @@
    "min": 0,
    "note": [
     "The variance ratio divides the variance of k-year returns by k times the variance of one-year returns. A random walk gives 1; below 1, long-run returns varied less than a series of independent years would.",
-    "Each period is measured on its own returns only, so a ten-year return starting in 1940 is not in either line."
+    "Each period is measured on its own returns only, so a ten-year return starting in 1940 is not in either line.",
+    "From 1988, the year the first papers on mean reversion came out, the ten-year ratio was 0.96. In 3,000 random walks of 75 years, 9% had a ratio as low as the 0.45 before 1946."
    ],
    "source": "Robert Shiller, US stock market data (monthly), data to December 2025"
   },
@@ -367,7 +369,8 @@
    "note": [
     "The variance ratio divides the variance of k-year returns by k times the variance of one-year returns. A random walk gives 1; below 1, long-run returns varied less than a series of independent years would.",
     "Each random walk draws 154 calendar years of monthly returns from 1872 to 2025 with replacement, so it has the same volatility and the same pattern within a year but no link between years. Its median falls below 1 at long holding periods because the mean is estimated from the same short sample.",
-    "At ten years 11.9% of the random walks gave a ratio at or below the 0.70 of US shares."
+    "At ten years 11.9% of the random walks gave a ratio at or below the 0.70 of US shares.",
+    "At 30 years the US ratio was 0.22 against 0.73 for the median random walk, and 1.2% of the walks came that low."
    ],
    "source": "Robert Shiller, US stock market data (monthly), data to December 2025",
    "tabs": [
