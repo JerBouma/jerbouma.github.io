@@ -72,7 +72,6 @@ def charts() -> tuple[dict, dict]:
         "subtitle": "Daily closing price, 31 December 1999 = 100, to 31 December 2007",
         "markers": [
             {"x": "2002-12-05", "label": "Greenberg retires"},
-            {"x": "2003-01-23", "label": "First loss"},
             {"x": "2003-04-07", "label": "New plan"},
             {"x": "2004-04-19", "label": "Cantalupo dies"},
         ],
@@ -120,11 +119,11 @@ def charts() -> tuple[dict, dict]:
         "payout": -(cash["Dividends Paid"] + cash["Common Stock Purchased"]) / 1e9,
     }).loc["1995":"2010"]
     out["mcd-cash"] = {
-        **chart("bar", "Spending, free cash flow and payouts of McDonald's", flows, {"capex": "Capital expenditure", "fcf": "Free cash flow", "payout": "Dividends and buybacks"}, "billions", 2),
+        **chart("bar", "Spending, free cash flow and payouts of McDonald's", flows, {"capex": "Capital spending", "fcf": "Free cash flow", "payout": "Payouts"}, "billions", 2),
         "subtitle": "Billions of dollars per year, 1995 to 2010",
         "markers": [{"x": "2003", "label": "New plan"}],
         "note": [
-            "Free cash flow is cash from operations minus capital expenditure. Capital expenditure is mostly new restaurants and the rebuilding of existing ones.",
+            "Free cash flow is cash from operations minus capital expenditure. Payouts are dividends paid plus shares bought back. Capital spending is mostly new restaurants and the rebuilding of existing ones.",
         ],
         "source": "Company filings via FinancialModelingPrep",
     }
@@ -159,11 +158,11 @@ def charts() -> tuple[dict, dict]:
 
     # 5. Then and Now: Starbucks after Howard Schultz came back on 7 January 2008
     sbux = history("SBUX", "^GSPC", "2007-01-01", "2012-12-31", key)
-    then = sbux.loc["2008-01-04":"2012-12-31"]
-    then = then / then.iloc[0] * 100
+    then = sbux.loc["2007-07-02":"2012-12-31"]
+    then = then / then.loc["2008-01-04"] * 100
     out["mcd-then-now"] = {
         **chart("line", "Share price of Starbucks", then, {"close": "Starbucks", "index": "S&P 500"}, "number", 1),
-        "subtitle": "Daily closing price, 4 January 2008 = 100, to 31 December 2012",
+        "subtitle": "Daily closing price, 4 January 2008 = 100, July 2007 to December 2012",
         "markers": [{"x": "2008-01-07", "label": "Schultz returns"}, {"x": "2008-07-01", "label": "600 stores to close"}],
         "note": [
             "Prices leave out dividends, which Starbucks first paid in 2010, and are adjusted for share splits. 4 January 2008 is the last close before Howard Schultz came back as chief executive.",
@@ -171,7 +170,7 @@ def charts() -> tuple[dict, dict]:
         ],
         "source": "Daily prices and company filings via FinancialModelingPrep",
     }
-    low = then["close"].idxmin()
+    low = then["close"].loc["2008-01-04":].idxmin()
     facts["sbux low"] = [low, then.loc[low].round(1).to_dict()]
     facts["sbux 2012-12-31"] = then.iloc[-1].round(1).to_dict()
     toolkit = Toolkit(["SBUX"], api_key=key, start_date="2006-01-01", end_date="2012-12-31", **COMMON)

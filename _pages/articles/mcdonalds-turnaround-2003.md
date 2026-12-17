@@ -1,11 +1,11 @@
 ---
-title: "McDonald's 2003 Turnaround: It Stopped Building Restaurants"
+title: "McDonald's 2003 Turnaround: It Built Fewer Restaurants"
 seo_title: "McDonald's 2003 Turnaround: The First Loss and the Plan to Win"
 date: 2028-02-08 15:00:00 +0100
 last_modified_at: 2028-02-08
 permalink: /articles/mcdonalds-turnaround-2003
-excerpt: "In January 2003 McDonald's reported the first quarterly loss in its history. Its new chief executive cut spending on new restaurants by a third, and from the low that March the shares rose almost fivefold by the end of 2007."
-description: "McDonald's 2003 turnaround: the first quarterly loss, the Plan to Win, a third less spent on new restaurants and a share price up almost fivefold by 2007."
+excerpt: "In January 2003 McDonald's reported the first quarterly loss in its history. Its new chief executive cut capital spending by a third and built far fewer restaurants, and from the low that March the shares rose almost fivefold by the end of 2007."
+description: "McDonald's 2003 turnaround: the first quarterly loss, the Plan to Win, capital spending cut by a third and a share price up almost fivefold by 2007."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -34,7 +34,7 @@ Through the 1990s McDonald's opened restaurants faster than any other chain, man
 
 Investors saw it before the accounts did. The shares had peaked in November 1999, and they kept falling after the rest of the market had stopped. In December 2002 Greenberg announced he would retire at the end of the year, and the board brought back Jim Cantalupo, who had joined McDonald's as a controller in 1974 and built up its business outside the United States.
 
-The share price from the end of 1999 to the end of 2007, with Greenberg's retirement, the first loss, the new plan and Cantalupo's death marked:
+The share price from the end of 1999 to the end of 2007, with Greenberg's retirement, the new plan and Cantalupo's death marked:
 
 {% capture code_price %}
 ```python
@@ -55,7 +55,7 @@ price = close.loc["1999-12-31":"2007-12-31"]
 price = price / price.iloc[0] * 100
 ```
 {% endcapture %}
-{% include ft-chart.html id="mcd-price" src="/assets/data/article-charts.json" label="Daily closing price of McDonald's and the S&P 500 with 31 December 1999 set to 100, to 31 December 2007" code=code_price mcp="What were the closing prices of McDonald's (MCD) and the S&P 500 (^GSPC) on 31 December 1999, 5 December 2002, 23 January 2003, 12 March 2003, 19 April 2004 and 31 December 2007?" %}
+{% include ft-chart.html id="mcd-price" src="/assets/data/article-charts.json" label="Daily closing price of McDonald's and the S&P 500 with 31 December 1999 set to 100, to 31 December 2007" code=code_price mcp="What were the closing prices of McDonald's (MCD) and the S&P 500 (^GSPC) on 31 December 1999, 5 December 2002, 12 March 2003, 7 April 2003, 19 April 2004 and 31 December 2007?" %}
 
 **By March 2003 McDonald's shares had lost about three quarters of their value since the peak.** Part of that was the market: the dot-com crash took the S&P 500 down by about 40% over the same years. McDonald's had very little to do with the internet, though, and its shares fell much further than the index.
 
@@ -104,9 +104,9 @@ cash.index = cash.index.astype(str)
 
 # billions of dollars per year, spending and payouts as positive numbers
 flows = pd.DataFrame({
-    "Capital expenditure": -cash["Capital Expenditure"] / 1e9,
+    "Capital spending": -cash["Capital Expenditure"] / 1e9,
     "Free cash flow": cash["Free Cash Flow"] / 1e9,
-    "Dividends and buybacks": -(cash["Dividends Paid"] + cash["Common Stock Purchased"]) / 1e9,
+    "Payouts": -(cash["Dividends Paid"] + cash["Common Stock Purchased"]) / 1e9,
 }).loc["1995":"2010"]
 ```
 {% endcapture %}
@@ -114,7 +114,7 @@ flows = pd.DataFrame({
 
 **Free cash flow went from about $0.3 billion in 2002 to $1.6 billion in 2003.** Through the late 1990s McDonald's had spent almost every dollar its restaurants earned on building new ones, and paid for its buybacks by borrowing. Once the building slowed, the same restaurants threw off far more cash than the company needed, and the dividend went up by two thirds in the first year alone.
 
-## The Plan Outlived Three Chief Executives
+## The Plan Outlived Two Chief Executives
 
 The turnaround was barely a year old when Cantalupo died of a heart attack at the company's franchisee convention in Orlando, in April 2004. The board named Charlie Bell, his second in command, chief executive the same day.[^death] Seven months later Bell stepped down to fight cancer, and Jim Skinner took over. Losing two chief executives in a year could easily have stopped the turnaround. The shares hardly moved, though: by then the whole company knew what the plan was, and Skinner kept to it.
 
@@ -139,13 +139,13 @@ revenue = income["Revenue"] / 1e9
 {% endcapture %}
 {% include ft-chart.html id="mcd-margin" src="/assets/data/article-charts.json" label="Operating margin and revenue of McDonald's, 1985 to 2025" code=code_margin mcp="What were the revenue, operating income and operating margin of McDonald's (MCD) in each year from 1985 to 2025?" %}
 
-**McDonald's kept 14 cents of every dollar of revenue as operating profit in 2002, and 46 cents in 2025.** Most of that came from franchising. Each restaurant sold to a franchisee took its sales out of revenue and left the rent and royalties, which cost McDonald's very little to collect. In 2025 its revenue was $26.9 billion, less than in 2013, and its net income $8.6 billion.
+**McDonald's kept 14 cents of every dollar of revenue as operating profit in 2002, and 46 cents in 2025.** Much of that came from franchising. Each restaurant sold to a franchisee took its sales out of revenue and left the rent and royalties, which cost McDonald's very little to collect. In 2025 its revenue was $26.9 billion, less than in 2013, and its net income $8.6 billion.
 
 ## Then and Now: Starbucks Closed Six Hundred Stores
 
 Five years later a different chain went through the same thing. Starbucks had opened stores at a pace that matched McDonald's in the 1990s, sometimes several in one street, and by late 2007 fewer customers were coming into its American stores. On 7 January 2008 Howard Schultz, who had built the company and stepped back as chief executive eight years before, took the job again.[^schultz] That summer Starbucks said it would close about 600 stores in the United States.[^closures] Within two years it had cut its capital spending by more than half.
 
-Starbucks against the S&P 500 from the last close before Schultz came back, with his return and the closures marked:
+Starbucks against the S&P 500 from the summer of 2007, set to 100 at the last close before Schultz came back, with his return and the closures marked:
 
 {% capture code_then_now %}
 ```python
@@ -161,12 +161,12 @@ for start, end in [("2007-01-01", "2008-12-31"), ("2009-01-01", "2010-12-31"), (
 close = pd.concat(parts).dropna()
 close.index = close.index.astype(str)
 
-# 4 January 2008 set to 100
-price = close.loc["2008-01-04":"2012-12-31"]
-price = price / price.iloc[0] * 100
+# July 2007 to December 2012, with 4 January 2008 set to 100
+price = close.loc["2007-07-02":"2012-12-31"]
+price = price / price.loc["2008-01-04"] * 100
 ```
 {% endcapture %}
-{% include ft-chart.html id="mcd-then-now" src="/assets/data/article-charts.json" label="Daily closing price of Starbucks and the S&P 500 with 4 January 2008 set to 100, to 31 December 2012" code=code_then_now mcp="What were the closing prices of Starbucks (SBUX) and the S&P 500 (^GSPC) on 4 January 2008, 1 July 2008, 20 November 2008 and 31 December 2012?" %}
+{% include ft-chart.html id="mcd-then-now" src="/assets/data/article-charts.json" label="Daily closing price of Starbucks and the S&P 500 with 4 January 2008 set to 100, July 2007 to December 2012" code=code_then_now mcp="What were the closing prices of Starbucks (SBUX) and the S&P 500 (^GSPC) on 2 July 2007, 4 January 2008, 1 July 2008, 20 November 2008 and 31 December 2012?" %}
 
 **By the end of 2012 Starbucks' shares were worth about three times as much as before Schultz came back, while the S&P 500 was where it had started.** The first year was worse than for McDonald's, because the financial crisis hit at the same time and the shares lost about 60% by November 2008. After that the pattern is the same one: fewer new stores, more cash and, by 2012, a higher operating margin than before the trouble.
 
@@ -187,7 +187,7 @@ Both companies had confused opening new outlets with growth. From the outside th
 
 **How the series is built:** prices are adjusted for share splits and leave out dividends. Revenue is the sales of the restaurants McDonald's runs itself plus the rent, royalties and fees from franchisees. Free cash flow is cash from operations minus capital expenditure. Starbucks' fiscal year ends around 30 September.
 
-**What I did to it:** prices are set to 100 at the start of each chart. The low of McDonald's was on 12 March 2003 at $12.38, 74.4% below the close of 12 November 1999, while the S&P 500 fell 42.4% between the same days. From that low to 31 December 2007 the shares rose 4.76 times. Free cash flow was $0.34 billion in 2002 and $1.59 billion in 2003; capital expenditure $2.55 billion and $1.68 billion; dividends paid $0.30 billion and $0.50 billion. The operating margin was 13.7% in 2002 and 46.1% in 2025. Starbucks closed 4 January 2008 to 31 December 2012 at 296 against 101 for the S&P 500, with a low of 39.6 on 20 November 2008.
+**What I did to it:** prices are set to 100 at the start of each chart, for Starbucks at the last close before Schultz came back. The low of McDonald's was on 12 March 2003 at $12.38, 74.4% below the close of 12 November 1999, while the S&P 500 fell 42.4% between the same days. From that low to 31 December 2007 the shares rose 4.76 times. Free cash flow was $0.34 billion in 2002 and $1.59 billion in 2003; capital expenditure $2.55 billion and $1.68 billion; dividends paid $0.30 billion and $0.50 billion. The operating margin was 13.7% in 2002 and 46.1% in 2025. Starbucks closed 4 January 2008 to 31 December 2012 at 296 against 101 for the S&P 500, with a low of 39.6 on 20 November 2008.
 
 **Limits:** the accounts don't separate sales of existing restaurants from those of new ones, so the comparable sales come from the annual report and not from the data. Operating income in 2002 and 2007 carries large charges for closings and the sale of the Latin American restaurants, and net income in 2006 the gain on Chipotle. The S&P 500 is a price index, so neither line includes dividends.
 
