@@ -5,7 +5,7 @@ date: 2028-02-17 15:00:00 +0100
 last_modified_at: 2028-02-17
 permalink: /articles/volatility-targeting-strategy
 excerpt: "Holding fewer US shares after restless months and more after calm ones returned 11.3% a year from 1926 to 2025, against 9.8% for a fixed mix with the same risk. Nearly all of that gain came from the most turbulent decades."
-description: "Volatility targeting tested on US stocks from 1926 to 2025 after costs: 11.3% a year against 9.8% at the same risk, with steadier volatility but no clear gain after 1950."
+description: "Volatility targeting tested on US stocks from 1926 to 2025: 11.3% a year after costs against 9.8% at the same risk, and no gain from 1950 to 1999."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -30,7 +30,7 @@ cover:
 
 In the year to March 1933, at the bottom of the Great Depression, US shares had a volatility of 46%. In the year to November 1964 it was 5%. Someone who held the same amount of shares in both years carried more than nine times as much risk in the first as in the second, without ever deciding to.
 
-Does it pay to hold fewer shares when markets are restless and more when they are calm? Over the whole period it did. From August 1926 to December 2025 a portfolio that aimed for a volatility of 15% returned 11.3% a year after costs, against 10.2% for holding US shares and 9.8% for a fixed mix of shares and Treasury bills with the same risk. That gap is too large to be chance. But it came almost entirely from the restless decades, and from 1950 to 1999 the rule added nothing.
+Does it pay to hold fewer shares when markets are restless and more when they are calm? Over the whole period it did. From August 1926 to December 2025 a portfolio that aimed for a volatility of 15% returned 11.3% a year after costs, against 10.2% for holding US shares. Part of that lead came from borrowing, so the fair comparison is a fixed mix of shares and Treasury bills with the same risk, which returned 9.8%. The gap with that mix is too large to be chance, but it came almost entirely from the restless decades, and from 1950 to 1999 the rule added nothing.
 
 This doesn't go against the textbook rule that more risk brings more return. Shares still beat bills, and restless months still earned slightly more than calm ones on average. They just didn't earn enough more to pay for the extra risk, and that is the gap the rule uses. The test uses Kenneth French's daily returns of the US stock market with dividends. At the start of each month the rule holds 15% divided by last month's volatility in shares, at most one and a half times its money, borrowed at the Treasury bill rate plus 0.5% a year. Every dollar of shares bought or sold costs 0.1%.
 
@@ -98,9 +98,9 @@ summary = pd.DataFrame({
 {% endcapture %}
 {% include ft-chart.html id="vtg-value" src="/assets/data/article-charts.json" label="Value of 100 dollars in the US stock market held all the time, with a volatility target of 15 percent and in a fixed mix of shares and Treasury bills with the same volatility, and the fall of each from its previous peak, August 1926 to December 2025" code=code_value mcp="Using Kenneth French's daily US market return and Treasury bill rate from August 1926 to December 2025, what were the compound return per year, the volatility and the largest fall of the market, and of a portfolio that holds 0.15 divided by last month's annualised volatility in shares, at most 1.5 times its money, with the rest in Treasury bills?" %}
 
-**With the same volatility of 16.3%, the target returned 11.3% a year and the fixed mix 9.8%.** Over a century the gap grows large. A hundred dollars grew to about $4.2 million with the target, $1.6 million by holding shares and $1.1 million in the mix. The worst fall was smaller too, at 67% against 84% for holding and 82% for the mix.
+**At the same volatility, the target returned 11.3% a year and the fixed mix 9.8%.** Its worst fall was smaller too, at 67% against 84% for holding shares. The mix lost almost as much as holding, so the smaller fall came from the timing of the rule and had little to do with owning fewer shares.
 
-The mix is the fair comparison, and the reason is borrowing. On average the target held 1.18 times its money in shares, and it borrowed in 70% of the months. Leverage raises the return of anything with a return above the cost of borrowing, so beating plain shares says little. Beating a mix with the same risk is what Moreira and Muir meant by alpha.
+The mix is the fair comparison because of borrowing. On average the target held 1.18 times its money in shares, and it borrowed in 70% of the months. Borrowing raises the return of anything that earns more than the cost of the loan, so beating plain shares says little. Beating a mix with the same risk is what Moreira and Muir meant by alpha.
 
 ## Restless Months Paid Little for Their Risk
 
@@ -139,9 +139,9 @@ persistence = np.corrcoef(np.log(after), np.log(before))[0, 1]
 {% endcapture %}
 {% include ft-chart.html id="vtg-calm" src="/assets/data/article-charts.json" label="Average return above Treasury bills and volatility of the US stock market in the month after, by the volatility of the month before, in five groups, August 1926 to December 2025" code=code_calm mcp="Using Kenneth French's daily US market return from July 1926 to December 2025, sort the months into five equal groups by the volatility of the daily returns in the month before. What were the average return above Treasury bills and the volatility in the month that followed, for each group?" %}
 
-**After the calmest fifth of months shares earned 0.92 of return per unit of risk, and after the most volatile fifth 0.42.** The volatility in the month after was almost three times as high in the restless group, at 24.5% against 8.5%. The return above bills was only about a quarter higher, at 10.3% against 7.9%. Campbell Harvey of Duke University and five co-authors from Man Group found the same pattern when they [sorted US shares this way](https://people.duke.edu/~charvey/Research/Published_Papers/P135_The_impact_of.pdf){:target="_blank"} on data to 2017.
+**After the calmest fifth of months shares earned 0.92 of return per unit of risk, and after the most volatile fifth 0.42.** In the restless group the volatility of the next month was almost three times as high, while the return above bills was only about 30% higher. Campbell Harvey of Duke University and five co-authors from Man Group [sorted US shares the same way](https://people.duke.edu/~charvey/Research/Published_Papers/P135_The_impact_of.pdf){:target="_blank"} on data to 2017 and found no clear pattern in the returns across the groups.
 
-A rule that moves money from restless months to calm ones therefore buys more return per unit of risk, as long as the volatility of last month says enough about the next. Since 1926 it did, as the volatility of one month and the next moved closely together over the whole period. The returns, on the other hand, swing so much from month to month that the middle groups are out of order, which is a reminder that the pattern is clear only over many decades.
+A rule that moves money from restless months to calm ones therefore buys more return per unit of risk, as long as last month's volatility says enough about the next. Over the whole period it did, with the volatility of one month and the next moving closely together. The returns, on the other hand, swing so much from month to month that the middle groups are out of order, which is a reminder that the pattern is clear only over many decades.
 
 ## The Risk Stayed Close to 15%
 
@@ -197,9 +197,11 @@ share_between_10_and_20 = ((per_calendar_year > 0.10) & (per_calendar_year < 0.2
 {% endcapture %}
 {% include ft-chart.html id="vtg-risk" src="/assets/data/article-charts.json" label="Volatility over the past year of the US stock market held all the time and with a volatility target of 15 percent, and the money in shares per dollar with the target, 1926 to 2025" code=code_risk mcp="What was the variance of the daily returns of the S&P 500 ^GSPC in each month of 2020?" %}
 
-**In 93% of the years the volatility of the target was between 10% and 20%, against 56% for holding.** In the worst years the difference is large. In 1932, the third year of the Depression, the market's volatility was 44% and the target's 16%. In 2008, the year Lehman Brothers failed, it was 40% against 19%.
+**In 93% of the years the volatility of the target was between 10% and 20%, against 56% for holding.**
 
-Harvey and his co-authors make this their main point: across more than 60 assets, volatility targeting consistently made extreme returns less likely. For anyone who has a risk budget to stay within, that is the part of the rule that worked in every era. The second tab shows the price of it. After the market's wildest months the rule held very little in shares, at its lowest 0.16 of its money in April 2020, the month after the pandemic crash.
+The difference was largest in the worst years. In 1932, the third year of the Depression, the market's volatility was 44% and the target's 16%, and in 2008, the year Lehman Brothers failed, it was 40% against 19%.
+
+Across more than 60 assets, Harvey and his co-authors found that volatility targeting consistently made extreme returns less likely. For anyone with a risk budget to stay within, this is the part of the rule that held in every period. The second tab shows what it costs. After the market's wildest months the rule held very little in shares, at its lowest 0.16 of its money in April 2020, the month after the pandemic crash.
 
 ## The Gain Came From the Restless Decades
 
@@ -342,15 +344,17 @@ variants = {
 
 The other side shows in 2020. The rule went into the pandemic crash with more than its money in shares after a calm January, and still lost less than the market, 29% against 34%. Then it had cut its shares so far that it gained 28% in the rebound up to August, when the market gained 61%. In 1929 to 1932 and 2007 to 2009 the falls took long enough for the rule to step aside, and there it lost far less.
 
-Borrowing is the second trap. Without it, so with at most its own money in shares, the rule returned 9.8% a year, less than the 10.2% of holding, and the worst fall was still 67%. It did beat a mix with the same risk, which returned 8.8%, so the edge per unit of risk survives, but the higher return needs leverage. Setting the money in shares every day, on the past 21 days, gave about the same result, 11.0% a year, with more than twice the trading.
+Borrowing is the second trap. Without it, with at most its own money in shares, the rule returned 9.8% a year, less than the 10.2% of holding. It still beat a mix with the same risk, which returned 8.8%, so the edge per unit of risk survives, but the higher return needs leverage.
+
+Setting the money in shares every day, on the past 21 days, changed little: the rule returned 11.0% a year and traded more than twice as much.
 
 ## What This Means for a Risk Budget
 
 I would use volatility targeting to keep the risk of a portfolio within its budget, and count on very little extra return from it. That is the part that held in every period and market here. The return gain over a mix with the same risk came mostly from the Depression and the 2000s, disappeared from 1950 to 1999 and could be chance in the ten years after the idea was published.
 
-For a stress test the lesson is the timing. The rule protects against falls that take months, as in 1929 to 1932 and 2008, and does little against a shock out of a calm month, when it may even be at its largest position. A stress test of a volatility-targeted portfolio should therefore take a sudden fall at the highest weight the rule allows, and it should count the rebound it is likely to miss.
+In a stress test it is the speed of the fall that matters. The rule protects against falls that take months, as in 1929 to 1932 and 2008, and does little against a shock out of a calm month, when it may even be at its largest position. A stress test of a volatility-targeted portfolio should therefore take a sudden fall at the highest weight the rule allows, and it should count the rebound it is likely to miss.
 
-What would change my mind is a clear gain per unit of risk in the years after the paper, in more markets than the United States. Until then, the steadier volatility is what I would pay for.
+What would change my mind is a clear gain per unit of risk in the years after the paper, in more markets than the United States. Without that, I would pay for the steadier volatility and leave the extra return out of the plan.
 
 ### Data and method
 
