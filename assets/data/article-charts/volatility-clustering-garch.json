@@ -772,7 +772,8 @@
    "format": "ratio",
    "note": [
     "The size of a return is its absolute value: a fall of 2% and a rise of 2% are both 0.02.",
-    "With 24,616 trading days, a correlation within about 0.012 of zero is what chance alone gives at the 95% level."
+    "With 24,616 trading days, a correlation within about 0.012 of zero is what chance alone gives at the 95% level.",
+    "From 1950 on, the size of the daily move was correlated 0.05 with the same day a year earlier, against 0.14 over 1928 to 2025, while the correlation with the day before was still 0.27."
    ],
    "source": "S&P Dow Jones Indices, S&P 500 (daily closing prices) via Yahoo Finance, data to 31 December 2025"
   },
@@ -4325,7 +4326,8 @@
    "format": "percent",
    "note": [
     "The GARCH(1,1) model is fitted once to all 24,616 daily returns, with a mean of zero and normal shocks: the weight on the last squared return (alpha) is 0.095 and on the last variance (beta) 0.900.",
-    "Realised volatility is the root of the average squared daily return in the month, times the root of 252."
+    "Realised volatility is the root of the average squared daily return in the month, times the root of 252.",
+    "Day by day, the expected volatility ran from 6.1% in February 1964 to 108% three days after Black Monday in October 1987. For 19 October 1987 the model expected 34.8%, and the 20.5% fall that day was 9.3 of its standard deviations."
    ],
    "source": "S&P Dow Jones Indices, S&P 500 (daily closing prices) via Yahoo Finance, data to 31 December 2025"
   },
@@ -4367,7 +4369,8 @@
    "format": "percent",
    "note": [
     "At every month end from January 1938 each forecast uses only the data up to that day. The GARCH(1,1) is refitted at every year end on all returns since January 1928 and projects the variance forward as it fades to its long-run level.",
-    "The share explained is the squared correlation between forecast and realised volatility over 1,055 month ends. The average volatility since 1928, the forecast that ignores clustering, explained 0.1%."
+    "The share explained is the squared correlation between forecast and realised volatility over 1,055 month ends. The average volatility since 1928, the forecast that ignores clustering, explained 0.1%.",
+    "A year ahead the GARCH forecast averaged 24.4% against a realised 14.7%. Refitted on only the past ten years at each year end, it explained 12% over the next twelve months instead of 5%, with an average forecast of 17.6%."
    ],
    "source": "S&P Dow Jones Indices, S&P 500 (daily closing prices) via Yahoo Finance, data to 31 December 2025"
   },
@@ -4377,7 +4380,9 @@
    "subtitle": "US stock market with dividends, and a portfolio that holds 15% divided by last month's volatility of the market (at most 1.5 times) with the rest in Treasury bills, January 1927 to December 2025",
    "note": [
     "The weight in shares is set at each month end: 15% divided by the market's realised volatility in the month just ended, capped at 1.5, with the rest in (or borrowed at) the one-month Treasury bill rate. No trading costs.",
-    "The weight averaged 1.17 and changed by about 2.3 times the portfolio a year in total."
+    "The weight averaged 1.17 and changed by about 2.3 times the portfolio a year in total.",
+    "Sharpe ratio (return above bills per unit of volatility) 0.56 for the portfolio against 0.45 for the market, and growth of 11.6% a year against 10.2%. From 2017 to 2025 both had a Sharpe ratio of 0.70. The original rule of Moreira and Muir, sized by last month's variance without a cap (up to 15 times the capital), had 0.51 against 0.55 for the market over 1950 to 2025 and 0.53 against 0.80 from 2017 to 2025.",
+    "September 1987 had a volatility of 17.4%, so the portfolio held about its full weight in October 1987 and lost 23.0%, against 22.6% for the market. In March 2020 it held 0.63 times the market and lost 7.6% against 13.2%."
    ],
    "source": "Kenneth French Data Library, Fama/French research factors (daily), data to 31 December 2025",
    "tabs": [
