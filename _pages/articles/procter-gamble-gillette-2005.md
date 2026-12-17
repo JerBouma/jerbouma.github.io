@@ -4,8 +4,8 @@ seo_title: "Procter & Gamble Buys Gillette: The 2005 Merger and Its Results"
 date: 2028-03-07 15:00:00 +0100
 last_modified_at: 2028-03-07
 permalink: /articles/procter-gamble-gillette-2005
-excerpt: "In 2005 Procter & Gamble paid about $57 billion in shares for Gillette. Its sales grew by almost half in three years and then stopped growing, and in 2019 it wrote down Gillette's shaving business by $8 billion."
-description: "Procter & Gamble's 2005 merger with Gillette: a $57 billion deal paid in shares, goodwill of $89 billion, higher margins, flat sales and an $8 billion write-down in 2019."
+excerpt: "In 2005 Procter & Gamble agreed to buy Gillette for shares worth about $57 billion. Its sales grew by almost half in three years and then stopped growing, and in 2019 it wrote down Gillette's shaving business by $8 billion."
+description: "Procter & Gamble's 2005 merger with Gillette: a $57 billion deal paid in shares, $89 billion of goodwill and brands, flat sales and an $8 billion write-down."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -30,7 +30,7 @@ What did P&G get for its money? It got a larger company that kept more of every 
 
 ## Two Giants Facing the Same Customer
 
-By 2005 the customers that mattered most to P&G were the big retail chains. Walmart alone sold a large part of everything P&G made in America, and the big chains had started to sell their own cheaper versions of detergent, nappies and shampoo next to the brands. A. G. Lafley, P&G's chief executive since 2000, wanted the company to be so large and so full of brands that no shop could do without it. Gillette's chief executive, Jim Kilts, had come to the same conclusion from the other side: on its own Gillette was big in razors and small everywhere else.
+By 2005 the customers that mattered most to P&G were the big retail chains. Walmart alone sold a large part of everything P&G made in America, and the big chains had started to sell their own cheaper versions of detergent, nappies and shampoo next to the brands. A. G. Lafley, P&G's chief executive since 2000, wanted the company to be so large and so full of brands that no shop could do without it.
 
 Gillette's shareholders were offered 18% more than their shares had been worth the evening before. P&G's own shareholders, who were paying for it, were less pleased:
 
@@ -59,7 +59,7 @@ price = price / price.loc["2005-01-27"] * 100
 
 ## Paying in Shares Filled the Balance Sheet With Brands
 
-Because P&G paid with shares and not with cash, it took on hardly any debt for the deal itself. It issued new shares instead, so many that its share count went up by about a fifth, and right away it said it would buy back $18 to $22 billion of its own shares over the next year and a half to undo part of that.[^deal]
+P&G paid with new shares, and right away it said it would buy back $18 to $22 billion of its own shares over the next year and a half to undo part of the dilution.[^deal] Even after those buybacks it had about a quarter more shares in fiscal 2007 than two years before, and its total debt had gone from about $24 billion to $38 billion in the year Gillette came in.
 
 What it bought, in accounting terms, was mostly things it could not touch:
 
@@ -107,7 +107,7 @@ revenue = income.loc["1995":"2025", "Revenue"] / 1e9
 
 **From the fiscal year to June 2005 to the one to June 2008, revenue rose from $57 billion to $82 billion.** Most of that was simply Gillette's sales added to P&G's. After 2008 sales stopped growing, and for a few years they even fell. Part of that was the dollar, which made sales abroad worth less, and part was P&G itself: from 2014 it sold or spun off about a hundred brands it no longer wanted, among them its pet food, a large group of beauty brands and Duracell, which went to Buffett's Berkshire Hathaway in 2016 in exchange for the P&G shares Berkshire had received for Gillette.[^duracell]
 
-In the fiscal year to June 2025 P&G's revenue was $84.3 billion, a little more than in 2008. Measured by sales, P&G hardly grew after its first years with Gillette. The profit it made on those sales did grow, though.
+In the fiscal year to June 2025 P&G's revenue was $84.3 billion, a little more than in 2008. Measured by sales, P&G hardly grew after its first years with Gillette. The profit it made on those sales did grow, though. The share price did less well than the market: by the end of 2025 it was about two and a half times what it had been before the deal, while the S&P 500 had risen almost sixfold, both without dividends.
 
 ## The Margins Held, the Razors Did Not
 
@@ -135,7 +135,7 @@ margins = pd.DataFrame({
 
 The operating margin went from about 18.5% in the last year before Gillette to almost 21% three years later, and it stayed around 20% until 2011. In the years after it dipped whenever P&G wrote down the value of brands it had bought. Gillette had been worth so much because of shaving. It sold the razor handle cheaply and the blades for years at a high price. That model came under pressure in the 2010s. Men shaved less often, and new firms such as Dollar Shave Club sold blades by post for far less.
 
-In July 2019 P&G wrote down the goodwill and the brand value of Gillette's shaving business by about $8 billion after tax. It said most of that came from currencies that had fallen against the dollar since the price was set in 2005, and the rest from a shrinking market for blades and from cheaper competitors.[^impairment] **Fourteen years after the deal, P&G wrote off about a seventh of what it had paid for Gillette.** The shares rose on the day, because the write-down cost no cash and the rest of the business was doing well. In the fiscal year to June 2025 the operating margin was 24.3%, the highest in the forty years of data.
+In July 2019 P&G wrote down the goodwill and the brand value of Gillette's shaving business by about $8 billion after tax. It said most of that came from currencies that had fallen against the dollar since the price was set in 2005, and the rest from a shrinking market for blades and from cheaper competitors.[^impairment] **Fourteen years after the deal, P&G wrote off about a seventh of what it had paid for Gillette.** The shares rose on the day, because the write-down cost no cash and the rest of the business was doing well. In the fiscal year to June 2025 the operating margin was 24.3%, the highest since 1986, where the data starts.
 
 ## Then and Now: Kraft Heinz Wrote Off Its Brands
 
@@ -178,7 +178,7 @@ P&G came off far better than Kraft Heinz. My reading is that it kept spending on
 
 **How the series is built:** P&G's fiscal year ends on 30 June, so fiscal 2006 holds nine months of Gillette and fiscal 2007 is the first full year. Prices are adjusted for share splits and leave out dividends. Goodwill and other intangible assets are one figure in the data up to fiscal 2005 and two separate ones from fiscal 2006, so the chart adds them up in every year.
 
-**What I did to it:** prices are set to 100 at the last close before the announcement (27 January 2005, $55.32) and, for Kraft Heinz, at its first close on 6 July 2015. P&G closed 2.1% lower on 28 January 2005 and was 32.7% higher at the end of 2007, against 25.0% for the S&P 500. On 31 December 2025 the two stood at 259 and 583. Goodwill and other intangibles were $24.2 billion at the end of fiscal 2005 and $89.0 billion a year later, total assets $61.5 billion and $135.7 billion, and equity $18.5 billion and $62.9 billion. The diluted share count averaged 2.74 billion in fiscal 2005, 3.40 billion in fiscal 2007 and 2.45 billion in fiscal 2025. The operating margin was 18.5% in fiscal 2005, 20.7% in fiscal 2008, 8.1% in fiscal 2019 and 24.3% in fiscal 2025. Kraft Heinz closed 27.5% lower on 22 February 2019 and ended 2019 at 44, against 156 for the S&P 500.
+**What I did to it:** prices are set to 100 at the last close before the announcement (27 January 2005, $55.32) and, for Kraft Heinz, at its first close on 6 July 2015. P&G closed 2.1% lower on 28 January 2005 and was 32.7% higher at the end of 2007, against 25.0% for the S&P 500. On 31 December 2025 the two stood at 259 and 583. Goodwill and other intangibles were $24.2 billion at the end of fiscal 2005 and $89.0 billion a year later, total assets $61.5 billion and $135.7 billion, equity $18.5 billion and $62.9 billion, and total debt $24.3 billion and $38.1 billion. The diluted share count averaged 2.74 billion in fiscal 2005, 3.40 billion in fiscal 2007 and 2.45 billion in fiscal 2025. The operating margin was 18.5% in fiscal 2005, 20.7% in fiscal 2008, 8.1% in fiscal 2019 and 24.3% in fiscal 2025. Kraft Heinz closed 27.5% lower on 22 February 2019 and ended 2019 at 44, against 156 for the S&P 500.
 
 **Limits:** Gillette's own shares stopped trading in 2005, so the returns of the people who sold it can't be followed in the data, and P&G no longer reports Gillette's figures as a whole, so its sales after the deal can't be separated from P&G's. Neither price line includes dividends, which matter a lot for a company like P&G over twenty years. Revenue after 2014 is lowered by the brands P&G sold, so it understates what the remaining business did.
 
