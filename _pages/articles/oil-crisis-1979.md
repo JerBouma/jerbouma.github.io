@@ -24,13 +24,13 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In the autumn of 1978 the workers in Iran's oil fields went on strike. The government quickly gave them better pay, and then they [asked for a different political system](https://www.globalsecurity.org/military/world/iran/history-pahlavi-9.htm){:target="_blank"}. Demonstrations against the Shah, the country's monarch, had been growing all year. By the end of December Iran exported no oil at all, and even at home fuel was running short. In the middle of January the Shah boarded a plane for what he called a short holiday and never returned. Two weeks later Ayatollah Khomeini, the religious leader of the revolution, flew into Tehran, where millions of people were waiting for him.
+In the autumn of 1978 the workers in Iran's oil fields went on strike. The government quickly gave them better pay, and then they asked for a different political system.[^iran] Demonstrations against the Shah, the country's monarch, had been growing all year. By the end of December Iran exported no oil at all, and even at home fuel was running short. In the middle of January the Shah boarded a plane for what he called a short holiday and never returned. Two weeks later Ayatollah Khomeini, the religious leader of the revolution, flew into Tehran, where millions of people were waiting for him.
 
 Iran was one of the large oil producers, but it was far from the only one. Why did a revolution in one country lead to queues at American petrol stations, to record interest rates, and in the end to trouble for the oil exporters themselves?
 
 ## Buyers Feared the Next Shortage
 
-It was only five years since the embargo of 1973 and 1974, when oil shipments to the United States were cut off and the price [quadrupled almost overnight](https://www.presidency.ucsb.edu/documents/energy-address-the-nation){:target="_blank"}. After that it had hardly moved for years. The average price of the main crude oils, in both episodes:
+It was only five years since the embargo of 1973 and 1974, when oil shipments to the United States were cut off and the price quadrupled almost overnight. After that it had hardly moved for years. The average price of the main crude oils, in both episodes:
 
 {% capture code_price %}
 ```python
@@ -50,17 +50,17 @@ first_shock = oil.loc["1974-01"] / oil.loc["1973-09"]
 {% endcapture %}
 {% include ft-chart.html id="o79-price" src="/assets/data/article-charts.json" label="Crude oil price, 1970 to 1986" code=code_price mcp="What was the monthly average crude oil price in the World Bank commodity price data from 1970 to 1986, and how many times did it rise between October 1978 and November 1979 and between September 1973 and January 1974?" %}
 
-**In just over a year the price of a barrel more than tripled, while the revolution had taken only [about 7% of the world's oil](https://www.federalreservehistory.org/essays/oil-shock-of-1978-79){:target="_blank"} off the market.**
+**In just over a year the price of a barrel more than tripled, while the revolution had taken only about 7% of the world's oil off the market.**[^fedhist]
 
-The missing barrels can't explain that on their own. The world economy was doing well and used a lot of oil, and according to the Federal Reserve's own history of the episode, buyers were afraid that more supply would be lost. So they bought oil to store it, and by doing that they pushed up the price they were worried about. Some members of OPEC, the group of oil exporting countries, [made use of the panic](https://www.csmonitor.com/1986/0220/opec2.html){:target="_blank"} and asked for more.
+The missing barrels can't explain that on their own. The world economy was doing well and used a lot of oil, and according to the Federal Reserve's own history of the episode, buyers were afraid that more supply would be lost. So they bought oil to store it, and by doing that they pushed up the price they were worried about. Some members of OPEC, the group of oil exporting countries, made use of the panic and asked for more.[^csm]
 
 The fear was not unfounded either. In September 1980 Iraq invaded Iran, and two large exporters were at war with each other. The price had started to slip that summer and went up once more.
 
 ## Americans Lined Up for Petrol
 
-For most people the crisis was something that happened at the pump. In May 1979 nine counties in California [started to ration petrol](https://www.federalreservehistory.org/essays/oil-shock-of-1978-79){:target="_blank"}, and cars stood in line outside the filling stations. President Jimmy Carter [asked drivers there](https://www.presidency.ucsb.edu/documents/gasoline-shortages-california-statement-the-president){:target="_blank"} to stop trying to keep their tanks full at all times, because that only made the shortage worse. It was the same thing the oil buyers were doing, on the scale of a family car. In Levittown, Pennsylvania, residents [rioted and set cars on fire](https://www.smithsonianmag.com/smart-news/1970s-gas-shortages-changed-america-180977726/){:target="_blank"} while chanting "More gas!"
+For most people the crisis was something that happened at the pump. In May 1979 nine counties in California started to ration petrol, and cars stood in line outside the filling stations.[^fedhist] President Jimmy Carter asked drivers there to stop trying to keep their tanks full at all times, because that only made the shortage worse. It was the same thing the oil buyers were doing, on the scale of a family car. In Levittown, Pennsylvania, residents rioted and set cars on fire while chanting "More gas!"[^riots]
 
-Washington had made things harder for itself. The government still controlled the price of American oil, and Carter [told the country](https://www.presidency.ucsb.edu/documents/energy-address-the-nation){:target="_blank"} that this held back production at home and encouraged waste. The controls would be lifted step by step from June, he said, and prices would go up as a result.
+Washington had made things harder for itself. The government still controlled the price of American oil, and Carter told the country that this held back production at home and encouraged waste.[^carter] The controls would be lifted step by step from June, he said, and prices would go up as a result.
 
 How expensive was oil really? Prices in general rose quickly in the 1970s, so a dollar of 1979 bought far more than a dollar of thirty years later. The price in dollars of the day, and in dollars with the same buying power throughout:
 
@@ -105,7 +105,7 @@ Even then it lasted only a few months, and the price fell again as the financial
 
 ## Japan Had Learned From the First Time
 
-Of the rich countries Japan had been [hurt the most](https://www.mof.go.jp/english/pri/publication/policy_1972-1990/Introduction.pdf){:target="_blank"} by the first oil crisis, according to its own Ministry of Finance. This time it came through with the least damage. Inflation in four large economies, through both oil shocks:
+Of the rich countries Japan had been hurt the most by the first oil crisis, according to its own Ministry of Finance. This time it came through with the least damage. Inflation in four large economies, through both oil shocks:
 
 {% capture code_inflation %}
 ```python
@@ -131,7 +131,7 @@ The United States and the United Kingdom went into 1979 with prices already risi
 
 ## Volcker Let Interest Rates Go
 
-In the United States the job of stopping inflation fell to Paul Volcker, whom Carter had made chairman of the Federal Reserve, the central bank, in the summer of 1979. On a Saturday evening in October he [called reporters in](https://www.federalreservehistory.org/essays/anti-inflation-measures){:target="_blank"} for a rare press conference. The Fed would limit the amount of money in the banking system, he said, and let the interest rate move more freely. The rates that central banks set or steered in the four countries and, in the second tab, unemployment:
+In the United States the job of stopping inflation fell to Paul Volcker, whom Carter had made chairman of the Federal Reserve, the central bank, in the summer of 1979. On a Saturday evening in October he called reporters in for a rare press conference.[^volcker] The Fed would limit the amount of money in the banking system, he said, and let the interest rate move more freely. The rates that central banks set or steered in the four countries and, in the second tab, unemployment:
 
 {% capture code_rates %}
 ```python
@@ -162,9 +162,9 @@ real_rate = policy_by_year - inflation.loc["1977":"1984", "United States"]
 
 **By the summer of 1981 banks in the United States paid about 19% to borrow from each other overnight.**
 
-In 1979 such a loan had in effect been free, since prices rose about as fast as the interest on it. Now borrowing hurt. Farmers protested at the Fed's headquarters, and car dealers sent it coffins with the keys of the cars they could not sell. People who had saved for years to buy a house [wrote to Volcker](https://www.federalreservehistory.org/essays/anti-inflation-measures){:target="_blank"} that they could no longer afford one.
+In 1979 such a loan had in effect been free, since prices rose about as fast as the interest on it. Now borrowing hurt. Farmers protested at the Fed's headquarters, and car dealers sent it coffins with the keys of the cars they could not sell. People who had saved for years to buy a house wrote to Volcker that they could no longer afford one.
 
-Inflation did come down, at a high price. Almost one in ten American workers was without a job in 1982, and in the United Kingdom unemployment more than doubled in five years. The Fed's history [blames the recession](https://www.federalreservehistory.org/essays/oil-shock-of-1978-79){:target="_blank"} on the high interest rates and the oil price together, and I can't separate the two with these figures either.
+Inflation did come down, at a high price. Almost one in ten American workers was without a job in 1982, and in the United Kingdom unemployment more than doubled in five years. The Fed's history blames the recession on the high interest rates and the oil price together, and I can't separate the two with these figures either.[^fedhist]
 
 ## The High Price Turned Against Saudi Arabia
 
@@ -192,9 +192,9 @@ low_1986 = oil.loc["1986-07"], real.loc["1986-07"], real.loc["1978-10"]
 
 **Saudi Arabia had a surplus of a quarter of its economy in 1980, and four years later a deficit of about 15%.**
 
-The Saudis had [seen it coming](https://www.csmonitor.com/1986/0220/opec2.html){:target="_blank"}. In 1979 they were already worried that such a high price would teach the world to save energy and send companies looking for oil elsewhere. Both happened. The world used [less oil in the early 1980s](https://www.brookings.edu/wp-content/uploads/1986/06/1986b_bpea_gately_adelman_griffin.pdf){:target="_blank"}, and more and more of it came from Mexico and the North Sea.
+The Saudis had seen it coming. In 1979 they were already worried that such a high price would teach the world to save energy and send companies looking for oil elsewhere. Both happened. The world used less oil in the early 1980s, and more and more of it came from Mexico and the North Sea.
 
-To keep the price up, someone had to pump less, and that was mostly Saudi Arabia. Other exporters enjoyed the high price while the kingdom sold fewer and fewer barrels and lived off its savings. By 1985 the Saudis had, according to [observers at the time](https://www.csmonitor.com/1986/0220/opec2.html){:target="_blank"}, had enough of that role. They opened the taps to win back customers, and by July 1986 oil was cheaper than before the revolution in Iran. Japan and Germany, which had gone into deficit when the price went up, had large surpluses again. The kingdom faced a similar choice decades later, which I described in [the 2014 oil price crash](/articles/oil-price-crash-2014).
+To keep the price up, someone had to pump less, and that was mostly Saudi Arabia. Other exporters enjoyed the high price while the kingdom sold fewer and fewer barrels and lived off its savings. By 1985 the Saudis had, according to observers at the time, had enough of that role.[^csm] They opened the taps to win back customers, and by July 1986 oil was cheaper than before the revolution in Iran. Japan and Germany, which had gone into deficit when the price went up, had large surpluses again. The kingdom faced a similar choice decades later, which I described in [the 2014 oil price crash](/articles/oil-price-crash-2014).
 
 ## Then and Now: In 1990 Others Filled the Gap
 
@@ -226,10 +226,18 @@ paths = pd.DataFrame({"From October 1978": path("1978-10"), "From July 1990": pa
 
 **The price doubled in three months, and four months after that it was almost back where it had started.**
 
-This time the lost oil was replaced, and buyers could see it happen. Saudi Arabia [brought back wells and installations](https://www.ogj.com/home/article/17238693/saudi-aramco-details-1990-surge-in-oil-production){:target="_blank"} that it had taken out of use. The International Energy Agency, which the importing countries had founded after the embargo of the 1970s, prepared to [release emergency stocks together](https://www.iea.org/about/history){:target="_blank"} for the first time. When the war to free Kuwait began in January 1991 and the first reports were good, the price [dropped by about a third in a day](https://www.ogj.com/general-interest/companies/article/17238743/oil-prices-log-record-plunge-despite-war-start){:target="_blank"}.
+This time the lost oil was replaced, and buyers could see it happen. Saudi Arabia brought back wells and installations that it had taken out of use. The International Energy Agency, which the importing countries had founded after the embargo of the 1970s, prepared to release emergency stocks together for the first time. When the war to free Kuwait began in January 1991 and the first reports were good, the price dropped by about a third in a day.[^ogj]
 
 My reading is that this is the main difference between the two episodes, although a price can't tell you why people bought. When an oil exporter drops out, I would therefore look first at who has oil to spare and whether buyers trust that it will come. The number of barrels lost says far less.
 
+
+[^iran]: [GlobalSecurity.org, history of the Pahlavi dynasty](https://www.globalsecurity.org/military/world/iran/history-pahlavi-9.htm){:target="_blank"}
+[^fedhist]: [Federal Reserve History, the oil shock of 1978-79](https://www.federalreservehistory.org/essays/oil-shock-of-1978-79){:target="_blank"}
+[^riots]: [Smithsonian Magazine, how the 1970s gas shortages changed America](https://www.smithsonianmag.com/smart-news/1970s-gas-shortages-changed-america-180977726/){:target="_blank"}
+[^carter]: [Jimmy Carter, energy address to the nation, 5 April 1979](https://www.presidency.ucsb.edu/documents/energy-address-the-nation){:target="_blank"}
+[^volcker]: [Federal Reserve History, anti-inflation measures](https://www.federalreservehistory.org/essays/anti-inflation-measures){:target="_blank"}
+[^csm]: [Christian Science Monitor on OPEC, 20 February 1986](https://www.csmonitor.com/1986/0220/opec2.html){:target="_blank"}
+[^ogj]: [Oil & Gas Journal, oil prices log record plunge despite war start](https://www.ogj.com/general-interest/companies/article/17238743/oil-prices-log-record-plunge-despite-war-start){:target="_blank"}
 
 ### Data and method
 
