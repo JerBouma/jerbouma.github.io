@@ -4,8 +4,8 @@ seo_title: "Time Diversification: Are Stocks Safer Long Term?"
 date: 2027-06-17 15:00:00 +0200
 last_modified_at: 2027-06-17
 permalink: /articles/time-diversification
-excerpt: "From 1871 to 2025, US shares lost money after inflation in 31% of one-year periods and in one of 1,620 twenty-year periods. In 16 markets, 13% of twenty-year periods lost money."
-description: "Are stocks safer in the long run? US data from 1871 to 2025 and 16 markets: 20-year losses after inflation were rare in the US, common elsewhere, and often large."
+excerpt: "US shares held for twenty years almost never lost money after inflation between 1871 and 2025. Across 16 markets, about one in eight twenty-year periods did, and those losses were large."
+description: "Are stocks safer in the long run? In US data from 1871 to 2025 a twenty-year loss after inflation happened only once, but across 16 markets about one in eight twenty-year periods lost money, often a lot of it."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "Holding more shares when the horizon is long rests on the idea that losses wash out over time. US history backs that up, but most other stock markets don't."
 key_points:
-  - "From 1871 to 2025, US shares lost money after inflation in 30.5% of one-year periods, 11.1% of ten-year periods and one of 1,620 twenty-year periods, against 23.9% of twenty-year periods for ten-year government bonds."
-  - "The range of outcomes in money widened with the horizon: $1 became $0.42 to $2.51 after one year and $1.76 to $23.86 after 30, and insuring a return of at least the risk-free rate costs 7.2% of the money for one year and 38.0% for 30."
-  - "In 16 markets from 1871 to 2020, 12.9% of twenty-year periods and 10.2% of thirty-year periods lost money after inflation, with France at 45% over 20 years; the average losing twenty-year period cost 43% of the money, against 15% for the average losing year."
+  - "In US data since 1871, shares lost money after inflation in about three of ten single years and in only one twenty-year period, while a government bond still lost in about a quarter of twenty-year periods."
+  - "A long horizon made a loss less likely but the end amount harder to predict, and insuring shares against falling short of a safe return got more expensive the longer the horizon."
+  - "Across 16 markets, about one in eight twenty-year periods lost money after inflation, in France almost half of them, and a losing twenty years cost more than two fifths of the money on average."
 cover:
   image: /assets/images/articles/time-diversification/cover.jpg
   alt: "Painting of a man standing in a small golden boat on fast, rough water between dark rocks, with storm clouds above and a calm sea under a yellow sky in the distance."
@@ -28,15 +28,15 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-From 1871 to 2025, US shares lost money after inflation in 30.5% of all one-year holding periods. Over twenty years that happened once in 1,620 periods, from June 1901 to June 1921, by 0.2% a year.
+Between 1871 and 2025, US shares lost money after inflation in about three of every ten one-year holding periods. Over twenty years that happened only once, from June 1901 to June 1921, and by a fraction of a percent a year.
 
-Do stocks get safer the longer you hold them? In US data the chance of a loss fell with every year added, to zero from 21 years, and shares trailed government bonds in 1.9% of twenty-year periods. Both fit what any textbook says: shares earn more than bonds over long periods, and patience makes a loss less likely. That still leaves a real chance of a loss outside the US: across 16 markets, 12.9% of twenty-year periods lost money after inflation.
+Do stocks get safer the longer you hold them? In the US data the chance of a loss fell with every year added, and from 21 years on it was zero. That fits what any textbook says: over long periods shares earn more than bonds, and patience makes a loss less likely. Outside the United States it often went differently. Across 16 markets, about one in eight twenty-year periods still lost money after inflation, and the amount at stake grew with the horizon.
 
-This matters because the idea, called time diversification, is behind target-date funds, the glide paths of pension plans and the advice that young savers can carry more equity. The test here is only about time, with all the money in one country's stock market. It says nothing against spreading money over countries or asset classes, which is a different kind of diversification. I use Robert Shiller's monthly US stock market data from January 1871 to December 2025 and the yearly returns of 16 markets in the Jordà-Schularick-Taylor Macrohistory Database, 1871 to 2020.
+This matters because the idea, called time diversification, is behind target-date funds, the glide paths of pension plans and the advice that young savers can carry more equity. The test here is only about time, with all the money in one country's stock market, so it says nothing against spreading money over countries or asset classes. I use Robert Shiller's monthly US stock market data from 1871 to 2025 and the yearly returns of 16 markets in the Jordà-Schularick-Taylor Macrohistory Database, 1871 to 2020.
 
 ## A Real Loss Over 20 Years Happened Once
 
-Jeremy Siegel built the case on US returns back to 1802, in [The Equity Premium: Stock and Bond Returns Since 1802](https://doi.org/10.2469/faj.v48.n1.28){:target="_blank"} (Financial Analysts Journal, 1992) and then in his book Stocks for the Long Run (1994). Over long holding periods, shares had done better after inflation than bonds and lost money less often. The same test on Shiller's data counts how often a holding period of 1 to 30 years, started in any month, ended below where it began after inflation:
+Jeremy Siegel built the case on US returns back to 1802, in [The Equity Premium: Stock and Bond Returns Since 1802](https://doi.org/10.2469/faj.v48.n1.28){:target="_blank"} (Financial Analysts Journal, 1992) and then in his book Stocks for the Long Run (1994): over long holding periods, shares had done better after inflation than bonds and lost money less often. The same test on Shiller's data asks how often a holding period of 1 to 30 years ended below where it began after inflation:
 
 {% capture code_loss %}
 ```python
@@ -70,13 +70,13 @@ loss = pd.DataFrame(loss).T
 {% endcapture %}
 {% include ft-chart.html id="td-loss" src="/assets/data/article-charts.json" label="Share of holding periods of 1 to 30 years in which US shares and bonds lost money after inflation, 1871 to 2025" code=code_loss mcp="Using Robert Shiller's US stock market data, what were the real total return price of the S&P Composite index and the long interest rate at the end of each year from 1901 to 1921?" %}
 
-**Shares lost money after inflation in 30.5% of one-year periods, 11.1% of ten-year periods and one of 1,620 twenty-year periods.** Bonds went the other way. A ten-year government bond lost money after inflation in 36.1% of one-year periods and still in 23.9% of twenty-year periods, because the inflation of the 1910s, 1940s and 1970s ate up the coupons for years on end.
+**Shares lost money after inflation in about three of ten single years, one in ten ten-year periods and only one twenty-year period.** Bonds improved much less. A ten-year government bond lost money after inflation in about a third of single years and still in about a quarter of twenty-year periods, because the inflation of the 1910s, 1940s and 1970s ate up the coupons for years on end.
 
-Shares trailed bonds in 37.1% of single years and in 1.9% of twenty-year periods. On this record the long-run investor who held bonds for safety took the larger risk of losing purchasing power, which is the point Siegel made.
+Over twenty years shares almost always ended ahead of bonds as well. On this record the long-run investor who held bonds for safety took the larger risk of losing purchasing power, which is the point Siegel made.
 
-## The Worst Year Was a 58% Loss, the Worst 30 Years a Gain
+## The Worst Year Cost More Than Half, the Worst 30 Years Still Gained
 
-The same periods can be read by their worst and best outcome. The return per year at both ends, for shares and bonds:
+Another way to look at the same periods is to ask how bad the worst one was, and how good the best:
 
 {% capture code_range %}
 ```python
@@ -112,13 +112,13 @@ extremes = pd.DataFrame(extremes).T
 {% endcapture %}
 {% include ft-chart.html id="td-range" src="/assets/data/article-charts.json" label="Worst and best return per year after inflation of US shares and bonds over holding periods of 1 to 30 years, 1871 to 2025" code=code_range mcp="Using Robert Shiller's US stock market data, what was the real total return price of the S&P Composite index in June 1902, June 1931, June 1932, March 1999 and March 2009?" %}
 
-**The worst single year cost shares 58.1% after inflation, from June 1931 to June 1932, and the worst 30 years still gained 1.9% a year.** The worst decade, March 1999 to March 2009, lost 5.9% a year, and from 21 years the worst outcome turned positive. For bonds the worst return per year also narrowed, but it stayed below zero at every horizon, at -2.6% a year over 20 years and -1.5% over 30.
+**The worst single year, from June 1931 to June 1932, cost shares more than half their value after inflation, and even the worst 30 years still ended with a small gain.** From 21 years on, the worst outcome for shares was a gain. Bonds never got there: their worst outcome stayed a loss at every horizon, 30 years included.
 
-This is the picture behind the usual chart in a client presentation: a funnel of returns per year that narrows as the horizon grows. But a return per year doesn't show what happens to the money itself.
+This is the picture behind the usual chart in a client presentation, a funnel of returns per year that narrows as the horizon grows. A return per year doesn't show what happens to the money itself, though.
 
 ## The Range of Outcomes in Money Kept Widening
 
-Paul Samuelson objected to this reasoning before it became popular. In Risk and Uncertainty: A Fallacy of Large Numbers (Scientia, 1963) he argued that repeating a risky bet doesn't make the total safer: the chance of ending behind falls, but the amount you can lose grows. Zvi Bodie put a price on that in [On the Risk of Stocks in the Long Run](https://doi.org/10.2469/faj.v51.n3.1901){:target="_blank"} (Financial Analysts Journal, 1995): if stocks became less risky with time, "the cost of insuring against earning less than the risk-free rate of interest should decline as the investment horizon lengthens", and he showed "that the opposite is true". The end value of $1 in shares after inflation, in the worst and best period of each length:
+Paul Samuelson objected to this reasoning before it became popular. In Risk and Uncertainty: A Fallacy of Large Numbers (Scientia, 1963) he argued that repeating a risky bet doesn't make the total safer: the chance of ending behind falls, but the amount you can lose grows. Zvi Bodie put a price on that in [On the Risk of Stocks in the Long Run](https://doi.org/10.2469/faj.v51.n3.1901){:target="_blank"} (Financial Analysts Journal, 1995), by asking what it costs to insure shares against earning less than a safe interest rate. First, what a dollar in shares became after inflation in the worst and the best period of each length:
 
 {% capture code_wealth %}
 ```python
@@ -150,13 +150,13 @@ put_cost = pd.Series({years: norm.cdf(volatility * np.sqrt(years) / 2) - norm.cd
 {% endcapture %}
 {% include ft-chart.html id="td-wealth" src="/assets/data/article-charts.json" label="Lowest and highest end value of one dollar in US shares after inflation over holding periods of 1 to 30 years, 1871 to 2025" code=code_wealth mcp="Using Robert Shiller's US stock market data, what was the real total return price of the S&P Composite index in June 1901, June 1921, September 1929 and September 1949?" %}
 
-**After one year, $1 in shares ended between $0.42 and $2.51 after inflation; after 30 years, between $1.76 and $23.86.** Most of that widening is good news, because it sits on the side of the gains. The worst case improved too, although slowly: the worst ten years still lost 46% of the money. An investor with a long horizon was far less likely to lose, and at the same time far less sure of what the end amount would be.
+**The longer the horizon, the wider the range of what a dollar in shares became after inflation.** After 30 years the worst period had turned it into less than $2 and the best into almost $24. Most of that widening sits on the side of the gains, but the worst case improved only slowly, and the worst ten years still cost almost half the money. An investor with a long horizon was far less likely to lose, and at the same time far less sure of the end amount.
 
-Bodie's price follows from the same volatility. With the 18.1% a year of US shares, a put option that guarantees at least the risk-free return costs 7.2% of the money invested for one year, 22.6% for ten and 38.0% for 30, in the Black-Scholes model he used. A pension fund that holds shares and promises at least the risk-free return therefore pays more for that promise over 30 years than over ten.
+Bodie's insurance puts a price on that uncertainty. A put option, which here pays out when shares earn less than the safe interest rate, would have cost about 7% of the money for one year and close to 40% for 30 years, in the Black-Scholes model he used. A pension fund that holds shares and promises a minimum return pays more for that promise the longer it runs.
 
-## Most Other Markets Lost Money Over 20 Years
+## Most Other Markets Had Losing Twenty-Year Periods
 
-Siegel used the US record, and of the 16 markets in the Macrohistory Database the United States had the highest return from 1900 to 2000. The same count for all 16, with yearly returns after inflation in local currency:
+Siegel used the US record, and of the 16 markets in the Macrohistory Database the United States had the highest return from 1900 to 2000. In most of the other countries, waiting twenty years was not always enough:
 
 {% capture code_markets %}
 ```python
@@ -187,13 +187,13 @@ average_loss = {years: 1 - np.exp(window[window < 0]).mean() for years, window i
 {% endcapture %}
 {% include ft-chart.html id="td-markets" src="/assets/data/article-charts.json" label="Share of 20-year and 30-year periods with a loss after inflation in 16 stock markets, 1871 to 2020" code=code_markets mcp="Using the long-run asset returns of the Jorda-Schularick-Taylor Macrohistory Database (accept the non-commercial licence), what was the real total return on equity of France, Portugal, Italy, Germany and the United States in each year from 1911 to 1950?" %}
 
-**Across the 16 markets, 12.9% of twenty-year periods and 10.2% of thirty-year periods lost money after inflation, and 13 of the 16 markets had at least one losing twenty-year period.** In France 45% of twenty-year periods lost money, in Portugal 34% and in Italy 33%. Only the United States, Australia and Denmark had none. Over 30 years, 11 of the 16 still had a loss somewhere, and France was below zero in 58% of its thirty-year windows.
+**Across the 16 markets, about one in eight twenty-year periods lost money after inflation, and 13 of the 16 markets had at least one such period.** France was the worst, with a loss in almost half of its twenty-year periods. Only the United States, Australia and Denmark never had one, and even over 30 years most markets still had a loss somewhere.
 
-The losses were also larger when the horizon was longer. The average losing year cost 15% of the money, the average losing twenty-year period 43%. The worst twenty years in Portugal lost 13.9% a year after inflation and in France 12.6%, which leaves less than a tenth of the starting amount. Many of the losing periods run through the world wars and the inflations that followed them. My reading is that an investor in Paris or Lisbon in 1900 had little reason to expect them more than one in New York did, which is why the US record is a poor guide on its own. Aizhan Anarkulova, Scott Cederburg and Michael O'Doherty reach the same kind of result with a broader sample of developed markets in [Stocks for the Long Run? Evidence from a Broad Sample of Developed Markets](https://doi.org/10.1016/j.jfineco.2021.06.040){:target="_blank"} (Journal of Financial Economics, 2022).
+Those long losses were also large. A losing year cost about a seventh of the money on average, and a losing twenty years more than two fifths. Many of them run through the world wars and the inflations that followed. My reading is that an investor in Paris or Lisbon in 1900 had little reason to expect them more than one in New York did, which is why the US record is a poor guide on its own. Aizhan Anarkulova, Scott Cederburg and Michael O'Doherty reach the same kind of result with a broader sample of developed markets in [Stocks for the Long Run? Evidence from a Broad Sample of Developed Markets](https://doi.org/10.1016/j.jfineco.2021.06.040){:target="_blank"} (Journal of Financial Economics, 2022).
 
-## Dividends and Seven Separate Periods Carry the US Result
+## Dividends and a Few Long Swings Carry the US Result
 
-The first trap is the dividend. The US result holds for a total return, with every dividend reinvested. The real price index alone lost money in 23.7% of twenty-year periods and 17.3% of thirty-year periods. The return per year over the next 20 years from every month, with and without dividends, against bonds:
+The first trap is the dividend. The US result holds only when every dividend is reinvested, and a price index on its own tells a different story:
 
 {% capture code_rolling %}
 ```python
@@ -229,17 +229,17 @@ after_costs = {cost: (log_twenty - 20 * np.log1p(cost) < 0).mean() for cost in (
 {% endcapture %}
 {% include ft-chart.html id="td-rolling" src="/assets/data/article-charts.json" label="Return per year after inflation over the next 20 years of US shares with and without dividends and of bonds, by starting month, 1871 to 2005" code=code_rolling mcp="Using Robert Shiller's US stock market data, what were the real price and the real total return price of the S&P Composite index in January 1966, January 1982, January 1986 and January 2002?" %}
 
-**Without dividends, 23.7% of twenty-year periods lost money after inflation, against one in 1,620 with them.** Next to that, costs eat into the result. A yearly charge of 1% raises the share of losing twenty-year periods to 1.7%, and 2% raises it to 6.5%. An investor who took the dividends out, or paid an active fee, had a far less safe twenty years than the headline suggests.
+**Without dividends, about a quarter of twenty-year periods lost money after inflation.** Next to that, costs eat into the result: after a yearly charge of 2%, about one in fifteen twenty-year periods lost money. An investor who took the dividends out, or paid an active fee, had a far less safe twenty years than the headline suggests.
 
-The second trap is the count itself. The 1,620 twenty-year periods overlap, and neighbouring months share 239 of their 240 months, so 155 years hold only seven separate twenty-year spans. The chart shows a handful of slow swings, and three of them came close to zero: the twenty years from June 1912 (0.6% a year), from September 1929 (0.4%) and from March 1962 (0.3%). "Never lost over 20 years" rests on a few episodes that ended just above the line. Ľuboš Pástor and Robert Stambaugh make the wider point in [Are Stocks Really Less Volatile in the Long Run?](https://doi.org/10.1111/j.1540-6261.2012.01722.x){:target="_blank"} (Journal of Finance, 2012): once the uncertainty about the expected return itself is counted, "stocks are substantially more volatile over long horizons from an investor's perspective", even with two centuries of data.
+The second trap is the count itself. A twenty-year period that starts in one month shares almost all of its years with the one that starts a month later, so 155 years hold only seven separate twenty-year spans. Three of the slow swings came close to zero, the twenty years from 1912, from 1929 and from 1962, so "never lost over 20 years" rests on a few episodes that ended just above the line. Ľuboš Pástor and Robert Stambaugh make a wider point in [Are Stocks Really Less Volatile in the Long Run?](https://doi.org/10.1111/j.1540-6261.2012.01722.x){:target="_blank"} (Journal of Finance, 2012): once the uncertainty about the expected return itself is counted, "stocks are substantially more volatile over long horizons from an investor's perspective", even with two centuries of data.
 
 ## What This Means for a Long-Horizon Allocation
 
-Over 155 years of US data, the probability of losing money after inflation fell from 30.5% over one year to zero over 21 years and more, and shares beat bonds in 98.1% of twenty-year periods. On that record, time did diversify the chance of a loss.
+Over 155 years of US data the chance of losing money after inflation fell from about three in ten over one year to zero over 21 years and more, and over twenty years shares almost always beat bonds. On that record, time did lower the chance of a loss.
 
-I don't think that supports the stronger claim that shares become safe. The end amount got harder to predict, insurance against a shortfall got more expensive, and in the wider set of 16 markets about one in eight twenty-year periods lost money, with France below zero almost half the time. The US result also leans on reinvested dividends, low costs and seven separate twenty-year spans. For a pension fund, an insurer or a target-date glide path, my reading is that a long horizon does support holding shares, as long as the model also carries the smaller chance of a much larger loss.
+I don't think that supports the stronger claim that shares become safe. The end amount got harder to predict, insurance against a shortfall got more expensive, and across 16 markets about one in eight twenty-year periods lost money. The US result also leans on reinvested dividends, low costs and a handful of separate twenty-year spans. For a pension fund, an insurer or a target-date glide path, my reading is that a long horizon does support holding shares, as long as the model also carries the smaller chance of a much larger loss.
 
-The numbers to watch are the share of losing periods in your own market, measured on total return after costs and inflation, next to the spread of end wealth and the cost of a floor at the horizon you promise. All figures here are before taxes.
+The numbers to watch are the share of losing periods in your own market, measured on total return after costs and inflation, the range of end amounts at the horizon you promise and what it costs to insure a minimum over it. All figures here are before taxes.
 
 ### Data and method
 
