@@ -30,7 +30,7 @@ This is the story of what happened when Amazon showed what that business earned,
 
 ## A Business Hidden in a Line Called 'Other'
 
-Amazon launched AWS in the spring of 2006, so that "even a kid in a college dorm room" could use the same computing power as the largest companies.[^origins] It started with storage and, a few months later, added computers that customers could use over the internet. For nine years Amazon gave no profit figure for it. AWS was part of the North America segment, and its sales sat in a line called 'Other' together with advertising and credit card agreements. In its annual report for 2014 the company said that it would report AWS on its own from the first quarter of 2015.[^10k2014] Amazon and the S&P 500 around that first report, both set to 100 on the last close before it:
+Amazon launched AWS in the spring of 2006. In Amazon's own words, the idea was that "even a kid in a college dorm room" could use the same computing power as the largest companies.[^origins] It started with storage and, a few months later, added computers that customers could use over the internet. For nine years Amazon gave no profit figure for it. AWS was part of the North America segment, and its sales sat in a line called 'Other' together with advertising and credit card agreements. In its annual report for 2014 the company said that it would report AWS on its own from the first quarter of 2015.[^10k2014] Amazon and the S&P 500 around that first report, both set to 100 on the last close before it:
 
 {% capture code_price %}
 ```python
@@ -54,7 +54,7 @@ end_of_year = rebased.loc[["2015-12-31", "2024-12-31"]]
 
 **The next day Amazon's shares rose 14%, their largest one-day rise in the eleven years shown.**
 
-The figures came out on the evening of 23 April 2015, and they showed that AWS was clearly profitable.[^q1] It kept about one dollar in six of its sales as operating income, counted before the shares it paid its staff with, and it earned a large part of the company's profit on a small part of its sales. That also meant the rest of Amazon made less than the total had suggested. The S&P 500 hardly moved that day. The same report had better results for the North American stores as well, so the cloud was not the only news. By the end of the year Amazon's shares were far above their level before the report, while the index had lost a little.
+The figures came out after the market closed on 23 April 2015, and they showed that AWS was clearly profitable.[^q1] It kept about one dollar in six of its sales as operating income, counted before the shares it paid its staff with, and it earned a large part of the company's profit on a small part of its sales. That also meant the rest of Amazon made less than the total had suggested. The S&P 500 hardly moved that day. The same report had better results for the North American stores as well, so the cloud was not the only news. By the end of the year Amazon's shares were far above their level before the report, while the index had lost a little.
 
 ## The Cloud Carried the Stores Through Their Bad Years
 
@@ -149,7 +149,7 @@ margin_before_change = (operating_income.loc["2024", "AWS"] - 3200) / revenue.lo
 
 A shop has to buy what it sells, store it and bring it to the door, and those costs come back with every order. AWS rents out the use of its data centres to many customers at the same time. Its revenue also grew far faster than that of the stores, so the more profitable business became a larger part of the whole. Even so, the stores did almost as much as the cloud to lift Amazon's margin over these years. Much of that came from services to other sellers and from advertising, for which Amazon publishes revenue but no profit, which is easy to miss when only the cloud's share is quoted.
 
-Part of the jump in the AWS margin in 2024 came from the accounting. A server is written off over the years it is expected to last, and from January 2024 Amazon set that at six years instead of five.[^10k2024] That lowered depreciation by $3.2 billion in 2024, mostly at AWS, which is up to a third of the rise in its margin that year. Amazon had made similar changes in 2020 and 2022, and in the same report it took part of the last one back, with five years again for some of its equipment from 2025.
+Part of the jump in the AWS margin in 2024 came from the accounting. A server is written off over the years it is expected to last, and from January 2024 Amazon set that at six years instead of five.[^10k2024] That lowered depreciation by $3.2 billion in 2024, mostly at AWS. Amazon had made similar changes in 2020 and 2022, and in the same report it took part of the last one back, with five years again for some of its equipment from 2025.
 
 ## Most of the Cloud's Profit Went Into New Data Centres
 
@@ -239,7 +239,7 @@ share_of_alphabet = google_cloud["operating income"] / google_cloud["Alphabet"]
 
 **Google Cloud first made a profit in 2023, and in 2024 it earned 5% of Alphabet's operating income.**
 
-Investors hardly minded the loss. Alphabet's shares rose 7% the next day, because the same report showed strong advertising sales, and by the end of 2024 they had almost doubled, well ahead of the S&P 500.
+Alphabet's shares still rose 7% the next day, when the same report showed strong advertising sales, and by the end of 2024 they had almost doubled, well ahead of the S&P 500.
 
 In both companies the segment figures showed two businesses with very different margins behind one profit. At Amazon the new business carried the old one, and at Alphabet advertising paid for the cloud for years. At about the same size, Google Cloud in 2024 kept some 14 cents of each dollar of sales and AWS in 2020 about 30. So size alone doesn't explain the margin of AWS. My reading is that its head start and its customers' use of more of its services count as well, but the segment notes can't show that.
 
