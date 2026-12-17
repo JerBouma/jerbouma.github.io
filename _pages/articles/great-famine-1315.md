@@ -24,9 +24,9 @@ cover:
   license: "https://creativecommons.org/publicdomain/zero/1.0/"
 ---
 
-In the summer of 1315 King Edward II stopped at St Albans, north of London, and his household needed bread. According to [a chronicler at the abbey there](https://sourcebooks.web.fordham.edu/source/famin1315a.asp){:target="_blank"}, there was hardly any for sale. It had been raining since May, the grain in the fields would not ripen, and if the king's own table was hard to fill, everyone else's was a good deal harder.
+In the summer of 1315 King Edward II stopped at St Albans, north of London, and his household needed bread. According to a chronicler at the abbey there, there was hardly any for sale.[^abbey] It had been raining since May, the grain in the fields would not ripen, and if the king's own table was hard to fill, everyone else's was a good deal harder.
 
-England was a country of farmers at the time, with more than four and a half million people who ate mostly what the last harvest had brought in. Things were not going well before the rain either. The year before, the king had lost the battle of [Bannockburn](https://www.nts.org.uk/visit/places/bannockburn){:target="_blank"} against the Scots, whose raids went on to [wreck much of the north](https://pureadmin.qub.ac.uk/ws/files/1641202/4_Famines_a_pestilence.pdf){:target="_blank"}. What happens to such a country when the harvest fails, and then fails again?
+England was a country of farmers at the time, with more than four and a half million people who ate mostly what the last harvest had brought in. Things were not going well before the rain either. The year before, the king had lost the battle of Bannockburn against the Scots, whose raids went on to wreck much of the north. What happens to such a country when the harvest fails, and then fails again?
 
 ## It Rained From May Until the Autumn
 
@@ -68,9 +68,9 @@ England had many more bad harvests after this one, and for centuries a year of s
 
 ## The King Tried to Forbid High Prices
 
-Food was already getting more expensive before the rain came, and in March 1315 the crown set maximum prices for oxen, cows, sheep, poultry and eggs. It went the way such rules often go: traders [would not sell](https://edwardthesecond.blogspot.com/2009/01/great-famine-1315-to-1317.html){:target="_blank"} at the official price, and there was less on the market than before. A chronicler in Bridlington thought the whole idea was against reason, since it was God who decided whether the land was fertile. Early in 1316 the parliament at Lincoln withdrew the rules.
+Food was already getting more expensive before the rain came, and in March 1315 the crown set maximum prices for oxen, cows, sheep, poultry and eggs. It went the way such rules often go: traders would not sell at the official price, and there was less on the market than before. A chronicler in Bridlington thought the whole idea was against reason, since it was God who decided whether the land was fertile. Early in 1316 the parliament at Lincoln withdrew the rules.
 
-**Next to that, the government did much of what a modern one would try.** It [encouraged imports of grain, banned exports and limited what could be used to brew beer](https://ehs.org.uk/article/royal-paternalism-and-the-moral-economy-in-the-reign-of-edward-ii-the-response-to-the-great-famine/){:target="_blank"}, and it asked the bishops to persuade people who were hoarding grain to sell whatever their own family did not need. The historian Buchanan Sharp, who studied these measures, finds no older evidence of a government trying to fight a famine, and says it is unclear whether it helped much. Grain had to come from somewhere, and the countries across the sea had stood in the same rain.
+**Next to that, the government did much of what a modern one would try.** It encouraged imports of grain, banned exports and limited what could be used to brew beer, and it asked the bishops to persuade people who were hoarding grain to sell whatever their own family did not need.[^ehs] The historian Buchanan Sharp, who studied these measures, finds no older evidence of a government trying to fight a famine, and says it is unclear whether it helped much. Grain had to come from somewhere, and the countries across the sea had stood in the same rain.
 
 ## A Day's Work Bought Less and Less Food
 
@@ -101,7 +101,7 @@ data = data.loc["1300":"1330"]
 
 Pay itself hardly moved. With so many people looking for work at the same time, an employer had little reason to offer more. A labourer already spent most of his money on bread and ale, so there was not much else to save on, and these figures only count those who still had work.
 
-The records show what people did next. All over the country, smallholders [sold small pieces of land](https://pureadmin.qub.ac.uk/ws/files/1641202/4_Famines_a_pestilence.pdf){:target="_blank"} to pay their debts and buy food, which helped for a while and left them with less to live on afterwards. Theft went up as well. Trokelowe writes that horse meat became precious and that plump dogs were stolen. He also passes on reports of people who ate their own children, which nobody can check.
+The records show what people did next. All over the country, smallholders sold small pieces of land to pay their debts and buy food, which helped for a while and left them with less to live on afterwards. Theft went up as well. Trokelowe writes that horse meat became precious and that plump dogs were stolen. He also passes on reports of people who ate their own children, which nobody can check.
 
 The harvest of 1318 was finally a good one. Bread became cheap again, and by the next year a day's work bought more than it had before the rain.
 
@@ -129,7 +129,7 @@ data = data.loc["1300":"1330"]
 {% endcapture %}
 {% include ft-chart.html id="gf-output" src="/assets/data/article-charts.json" label="Real GDP and real GDP per head of England, 1300 to 1330" code=code_output mcp="How did real GDP of England and real GDP divided by the population of England change from 1300 to 1330 in the Bank of England's millennium of macroeconomic data, compared to the average of 1300 to 1314?" %}
 
-**The historian Philip Slavin estimates that it [killed about six in ten](https://storre.stir.ac.uk/handle/1893/30401){:target="_blank"} of the cattle and oxen in England and Wales.**
+**The historian Philip Slavin estimates that it killed about six in ten of the cattle and oxen in England and Wales.**[^slavin]
 
 Next to the milk and the meat, this took away the animals that pulled the ploughs. A farmer who had come through the famine with his land and his seed could still be left with no way to work his fields. And in 1321, after a hard winter and a late spring, the harvest failed once more. Output fell by as much in that one year as it had in the two famine years together.
 
@@ -137,7 +137,7 @@ So while the famine is usually dated from 1315 to 1317, people at the time lived
 
 ## Nobody Counted the Dead
 
-How many people died is the least certain part of this story. There was no census and no register of deaths, so historians depend on the manors that kept good records of their tenants. On some of them, such as Halesowen in the Midlands, [10% to 15% of the people](https://pureadmin.qub.ac.uk/ws/files/1641202/4_Famines_a_pestilence.pdf){:target="_blank"} were gone after the famine, with the poorest hit hardest. The estimate for the whole country:
+How many people died is the least certain part of this story. There was no census and no register of deaths, so historians depend on the manors that kept good records of their tenants. On some of them, such as Halesowen in the Midlands, 10% to 15% of the people were gone after the famine, with the poorest hit hardest.[^campbell] The estimate for the whole country:
 
 {% capture code_population %}
 ```python
@@ -160,7 +160,7 @@ It took until the 1340s before the country had as many people as before the rain
 
 ## Then and Now: In 1800 the Harvest Failed and the Country Got Through
 
-Almost five centuries later it happened again. The harvests of 1799 and 1800 were both poor, England was at war with France, and for a while [Russia put an embargo on British ships](https://gutenberg.org/cache/epub/16594/pg16594-images.html){:target="_blank"}. Both episodes, counted from the last year before prices took off:
+Almost five centuries later it happened again. The harvests of 1799 and 1800 were both poor, England was at war with France, and for a while Russia put an embargo on British ships. Both episodes, counted from the last year before prices took off:
 
 {% capture code_then_now %}
 ```python
@@ -192,12 +192,19 @@ then_now = {
 
 **The blow to households was about as heavy as in 1316, but this time there was no famine.**
 
-Prices rose by more than half once again, and a day's pay lost almost a third of its value. The agricultural writer Arthur Young described a man near Bury [who could once buy his weekly wheat, malt, butter, cheese and tobacco for five shillings](https://gutenberg.org/cache/epub/16594/pg16594-images.html){:target="_blank"}. In 1801 he earned nine, received another six from his parish, and still could not pay for the same basket. Yet the economy kept growing, and according to the historian Bruce Campbell the [death rate rose only a little](https://pureadmin.qub.ac.uk/ws/files/1641202/4_Famines_a_pestilence.pdf){:target="_blank"}.
+Prices rose by more than half once again, and a day's pay lost almost a third of its value. The agricultural writer Arthur Young described a man near Bury who could once buy his weekly wheat, malt, butter, cheese and tobacco for five shillings. In 1801 he earned nine, received another six from his parish, and still could not pay for the same basket.[^young] Yet the economy kept growing, and according to the historian Bruce Campbell the death rate rose only a little.
 
-Those six shillings are a large part of the answer, I think. In 1315 the poor depended on the [charity of the church, which fell well short](https://pureadmin.qub.ac.uk/ws/files/1641202/4_Famines_a_pestilence.pdf){:target="_blank"}. By 1800 every parish had to support its poor by law, and in the years right after the crisis [about one in nine people](https://eh.net/encyclopedia/english-poor-laws/){:target="_blank"} in England and Wales received something. Next to that, there was grain to buy abroad, mostly from Germany and Denmark, and according to the price historian Thomas Tooke, Parliament guaranteed importers a minimum price. Farming had also become a smaller part of the economy, so a lost harvest no longer dragged everything else down with it. How much each of these counted is my reading, as the data only shows how it ended.
+Those six shillings are a large part of the answer, I think. In 1315 the poor depended on the charity of the church, which fell well short. By 1800 every parish had to support its poor by law, and in the years right after the crisis about one in nine people in England and Wales received something.[^poor] Next to that, there was grain to buy abroad, mostly from Germany and Denmark, and according to the price historian Thomas Tooke, Parliament guaranteed importers a minimum price. Farming had also become a smaller part of the economy, so a lost harvest no longer dragged everything else down with it. How much each of these counted is my reading, as the data only shows how it ended.
 
 That is also why I would not judge a food crisis by the price of bread alone. The price says how bad the harvest was. Whether people go hungry also depends on what the poorest earn or are given, and on whether there is grain to bring in from elsewhere.
 
+
+[^abbey]: [Chronicle of St Albans on the harvest of 1315, Fordham Medieval Sourcebook](https://sourcebooks.web.fordham.edu/source/famin1315a.asp){:target="_blank"}
+[^campbell]: [Bruce Campbell, "Four famines and a pestilence" (2009)](https://pureadmin.qub.ac.uk/ws/files/1641202/4_Famines_a_pestilence.pdf){:target="_blank"}
+[^ehs]: [Economic History Society, royal paternalism in the reign of Edward II](https://ehs.org.uk/article/royal-paternalism-and-the-moral-economy-in-the-reign-of-edward-ii-the-response-to-the-great-famine/){:target="_blank"}
+[^slavin]: [Philip Slavin, "The Great Bovine Pestilence" (2012)](https://storre.stir.ac.uk/handle/1893/30401){:target="_blank"}
+[^young]: [Arthur Young on the harvests of 1799 to 1801, Project Gutenberg](https://gutenberg.org/cache/epub/16594/pg16594-images.html){:target="_blank"}
+[^poor]: [EH.net, English poor laws](https://eh.net/encyclopedia/english-poor-laws/){:target="_blank"}
 
 ### Data and method
 
