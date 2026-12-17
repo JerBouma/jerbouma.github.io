@@ -11,6 +11,23 @@ layout: single
 last_modified_at: 2026-10-12
 sidebar:
   nav: "financedatabase-mcp"
+  connect:
+    title: Add it to your assistant
+    items:
+      - { name: ChatGPT, logo: openai, url: "#remote-chatgpt" }
+      - { name: Claude, logo: claude, url: "#remote-claude-ai" }
+      - { name: Gemini, logo: gemini, url: "#remote-gemini" }
+  cta:
+    - label: See It in Action
+      note: Example chats
+      url: /projects/mcp-chat?server=fd
+      icon: fas fa-comments
+      color: "#0284c7"
+    - label: Database Explorer
+      note: Search all 300,000+ symbols
+      url: /projects/financedatabase/explorer
+      icon: fas fa-magnifying-glass
+      color: "#d67f05"
 image: /assets/images/projects/FinanceDatabaseMCP.jpg
 ---
 
