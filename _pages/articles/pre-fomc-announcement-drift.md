@@ -4,7 +4,7 @@ seo_title: "Pre-FOMC Announcement Drift: S&P 500 Tested From 1980 to 2025"
 date: 2027-03-18 15:00:00 +0100
 last_modified_at: 2027-03-18
 permalink: /articles/pre-fomc-announcement-drift
-excerpt: "From 1994 to 2011 the S&P 500 gained 0.34% on the average day of a scheduled Fed announcement and 0.02% on the other days, so eight days a year carried about half of its price gain. From 2012 to 2025 the gap was so small that it could simply be chance."
+excerpt: "From 1994 to 2011 the eight days a year on which the Fed announced its decisions carried about half of the S&P 500's price gain. From 2012 to 2025 so little of that was left in American data that it could simply be chance."
 description: "The pre-FOMC announcement drift tested from 1980 to 2025: eight Fed days a year carried half the S&P 500's gain from 1994 to 2011, and the US gap faded after."
 layout: single
 classes: wide-sidebar article-document
@@ -13,11 +13,11 @@ collection: article
 tags: [Macroeconomics, Tested on Data]
 share: true
 series: ideas
-standfirst: "Stocks rose so much on the days the Federal Reserve announced its decisions that, from 1994 to 2011, those eight days a year earned about half of the S&P 500's return. The pattern was published in 2011, faded in American data afterwards and held on in Europe at less than half its size."
+standfirst: "From 1994 to 2011 the S&P 500 earned about half of its gain on the eight days a year on which the Federal Reserve announced its decisions. The pattern was published in 2011 and has since faded in American data, while Europe kept a smaller part of it."
 key_points:
-  - "From 1994 to 2011 the S&P 500 gained 0.34% on the average day of a scheduled FOMC announcement and 0.02% on the other days: 144 days, about 3% of the sessions, carried 48% of its price gain."
-  - "From 2012 to 2025 the S&P 500 gained 0.15% on those days against 0.05% on the others, a gap that could simply be chance. Five European indices together kept less than half of their drift: 0.16% on the average FOMC day, against 0.41% before 2012."
-  - "The limit is that holding the US market only on announcement days returned 6.0% a year from 1994 to 2011, against 7.8% for holding it every day, and 2.8% from 2012 to 2025, against 15.0%."
+  - "From 1994 to 2011 the S&P 500 gained about a third of a percent on the average day of a scheduled Fed decision and almost nothing on the other days, so eight days a year carried about half of its gain."
+  - "After the pattern was published in 2011 the American gap shrank to a size that could simply be chance. European markets kept a smaller drift, but the evidence for it is thin."
+  - "Holding shares only on Fed days earned less than staying invested, both before and after 2011."
 cover:
   image: /assets/images/articles/pre-fomc-announcement-drift/cover.jpg
   alt: "Members of the Federal Open Market Committee seated around a long oval table in a high-ceilinged board room with tall curtained windows, a large map on the wall and staff seated along the sides."
@@ -28,15 +28,15 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-From 1994 to 2011 the S&P 500 gained 0.34% on the average day the Federal Reserve announced the decision of a scheduled meeting of its Federal Open Market Committee (FOMC). On all other days it gained 0.02%. There were 144 such days, about 3% of the trading sessions, and they carried 48% of the index's price gain over those 18 years.
+From 1994 to 2011 the S&P 500 gained 0.34% on the average day the Federal Reserve announced the decision of a scheduled meeting of its Federal Open Market Committee (FOMC), and 0.02% on all other days. There are only eight such days a year, but they carried about half of the index's price gain over those 18 years.
 
-In theory a pattern like this shouldn't last. The meeting dates are known a year ahead, so once investors know about it they buy earlier and the gain disappears from the day itself. In American data that is roughly what happened: the gap was there from the 1980s until 2011, and from 2012 to 2025 the announcement day averaged 0.15% against 0.05% for the other days, a difference that could simply be chance. European markets, which close before the Fed speaks, kept less than half of their drift.
+In theory a pattern like this shouldn't last. The meeting dates are known a year ahead, so once investors know about it they buy earlier and the gain disappears from the day itself. In American data that is roughly what happened after the pattern was published in 2011: the gap shrank to a size that could simply be chance. European markets, which close before the Fed speaks, kept a smaller part of it.
 
-The test covers the return on the days of scheduled decisions, which says something about how investors are paid for the risk of policy news. It is no case for being in the market on those days only, as that earned less than staying invested in both periods. I use the S&P 500's daily closing prices from 1980, Kenneth French's daily US market returns from 1994, seven other stock indices and the Fed's own meeting calendars, all to December 2025.
+The test is about how investors are paid for the risk of policy news. It is no case for being in the market on those days only, which earned less than staying invested both before and after 2011. I use the S&P 500's daily closing prices from 1980, Kenneth French's daily US market returns from 1994, seven other stock indices and the Fed's own meeting calendars, all to December 2025.
 
 ## Eight Days a Year Carried Half the Gain
 
-[David Lucca and Emanuel Moench](https://www.newyorkfed.org/research/staff_reports/sr512.html){:target="_blank"} of the New York Fed described the pattern in a staff report in September 2011, published in the Journal of Finance in 2015. From September 1994 to March 2011 the S&P 500 rose 49 basis points on average in the 24 hours before a scheduled announcement, which accounted for about 80% of the annual excess return of US stocks over that time. They found no such drift in Treasuries or before other big US economic releases. The average return of the S&P 500 on the day of each scheduled decision and on all other days, close to close:
+[David Lucca and Emanuel Moench](https://www.newyorkfed.org/research/staff_reports/sr512.html){:target="_blank"} of the New York Fed described the pattern in a staff report in September 2011, published in the Journal of Finance in 2015. From 1994 to early 2011 the S&P 500 rose about half a percent on average in the 24 hours before a scheduled announcement, which was about four fifths of what US stocks earned above Treasury bills in those years. The same test on closing prices, over three periods:
 
 {% capture code_periods %}
 ```python
@@ -67,13 +67,13 @@ calendar_effects = {
 {% endcapture %}
 {% include ft-chart.html id="pfd-periods" src="/assets/data/article-charts.json" label="Average daily return of the S&P 500 on FOMC days and on other days, 1980 to 1993, 1994 to 2011 and 2012 to 2025" code=code_periods mcp="Is there an FOMC effect in the S&P 500 index ^GSPC, and how did the average return on the days of scheduled FOMC announcements compare with the other days from January 1980 to December 1993, from January 1994 to December 2011 and from January 2012 to December 2025?" %}
 
-**From 1994 to 2011 the S&P 500 gained 0.34% on the average FOMC day and 0.02% on the other days.** That gap is too large to be chance, and the index closed higher on 60% of announcement days against 53% of the rest. Without those eight days a year it would have risen 2.9% a year instead of 5.7%. My close-to-close figure is lower than the 49 basis points of the paper because it adds the afternoon after the announcement and drops the afternoon before.
+**From 1994 to 2011 the S&P 500 gained 0.34% on the average FOMC day and 0.02% on the other days, a gap too large to be chance.** My figure is lower than the paper's because it runs from one day's close to the next, which adds the afternoon after the announcement and drops the afternoon before.
 
-The paper's own check is the years before the Fed announced anything. Until February 1994 a decision wasn't published, and investors had to read it from the Fed's market operations in the days after. On the last day of the scheduled meetings from 1980 to 1993 the index still averaged 0.26% against 0.04%, close to the 20 basis points Lucca and Moench report for those years. From 2012 to 2025 little of it was left: 0.15% against 0.05%, a gap that could simply be chance, and the index closed higher on only half of the announcement days.
+The same pattern was there before the Fed announced anything. Until February 1994 its decisions weren't published, and investors had to read them from the Fed's market operations in the days after. Still, the last day of the scheduled meetings from 1980 to 1993 averaged 0.26%. From 2012 to 2025 little was left: the Fed day averaged 0.15%, and its gap with ordinary days could simply be chance.
 
 ## The Gain Came Before the Decision
 
-Lucca and Moench measured intraday and found that the S&P 500 did nothing on average from 2 pm on the day of the decision to the close: the gain was all in the hours before the statement. With closing prices the drift shows up across the days around a meeting. The average return of the S&P 500 on each of the five trading days before an announcement, the day itself and the five days after:
+Lucca and Moench measured during the day and found that the gain came in the hours before the Fed's statement, and that prices did nothing on average after it. With closing prices, the run-up shows in the days around a meeting:
 
 {% capture code_window %}
 ```python
@@ -111,15 +111,13 @@ window = pd.DataFrame({
 {% endcapture %}
 {% include ft-chart.html id="pfd-window" src="/assets/data/article-charts.json" label="Average return of the S&P 500 in the five trading days before and after an FOMC announcement, 1994 to 2011 and 2012 to 2025" code=code_window mcp="What was the average return of the S&P 500 index ^GSPC on the trading day before a scheduled FOMC announcement, on the day itself and on the day after it, from January 1994 to December 2011 and from January 2012 to December 2025?" %}
 
-**From 1994 to 2011 the announcement day itself averaged 0.34% and the day before 0.13%, while the five days after came to about zero together.** The gain didn't reverse, which is what Lucca and Moench found as well: prices rose into the decision and stayed there.
+**From 1994 to 2011 prices rose into the decision and stayed there.** The announcement day averaged 0.34% and the day before 0.13%, while the five days after came to about zero together, so the gain didn't reverse.
 
-From 2012 to 2025 the announcement day no longer stands out. It averaged 0.15%, the day before 0.13%, and three other days in the window came to about the same, while the day after gave back 0.14%. With 111 meetings each bar is an average of about a hundred days, so one large day moves it by a few hundredths of a point and I wouldn't read a new pattern into it.
-
-My reading is that the closing price now also carries more of the reaction to the decision. From April 2011 the Fed Chair held press conferences after some of the meetings, and after every meeting from 2019, and the time of the statement varied more. The data shows the timing, not the cause.
+From 2012 to 2025 the announcement day no longer stood out from the days around it. Each of these averages rests on about a hundred days, so one large day moves it, and I wouldn't read a new pattern into it. My reading is that the closing price now carries more of the reaction to the decision itself, as the Fed Chair has held a press conference after some meetings since 2011 and after every meeting since 2019. The data shows the timing, not the cause.
 
 ## Europe Kept Less Than Half of It
 
-The paper found the same drift in the DAX, FTSE 100, CAC 40, IBEX 35 and SMI, between 29 and 52 basis points from 1994 to 2011, and none in the Nikkei 225. Those markets help because they close before the Fed announces, so their return on an FOMC day is all from before the decision. The average return of eight stock indices on the day of a scheduled FOMC announcement, before and after 2012:
+The paper found the same drift in the DAX, FTSE 100, CAC 40, IBEX 35 and SMI from 1994 to 2011, and none in Japan's Nikkei 225. These markets help because they close before the Fed announces, so their gain on a Fed day all comes before the decision:
 
 {% capture code_markets %}
 ```python
@@ -166,15 +164,15 @@ for start, end in [("1994", "2011"), ("2012", "2025"), ("2012", "2018")]:
 {% endcapture %}
 {% include ft-chart.html id="pfd-markets" src="/assets/data/article-charts.json" label="Average daily return of eight stock indices on FOMC days, 1994 to 2011 and 2012 to 2025" code=code_markets mcp="Is there an FOMC effect in the DAX ^GDAXI, the CAC 40 ^FCHI and the FTSE 100 ^FTSE, and how did the average return on the days of scheduled FOMC announcements compare with the other days from January 1994 to December 2011 and from January 2012 to December 2025?" %}
 
-**The five European indices together gained 0.41% on the average FOMC day from 1994 to 2011 and 0.16% from 2012 to 2025.** The DAX kept the most, at 0.24% against 0.49% before, and the SMI hardly anything. On the other days these indices averaged a few hundredths of a percent in both periods, so the FOMC day still stands out in European data.
+**The five European indices together gained 0.41% on the average FOMC day from 1994 to 2011 and 0.16% from 2012 to 2025.** On the other days they averaged close to zero in both periods, so the Fed day still stands out, with the DAX keeping the most and the Swiss SMI hardly anything.
 
-A note of caution is due here. The later European gap is only just too large to be chance, and in the years from 2012 to 2018 on their own it isn't. These markets also move together, so five indices say less than five separate tests would.
+A note of caution is due here. The later European gap is only just too large to be chance, and in the years 2012 to 2018 on their own it could be chance. These markets also move together, so five indices say less than five separate tests would.
 
-The Nikkei 225 turned the other way. It showed nothing from 1994 to 2011 and 0.37% from 2012 to 2025, a gap that looks too large to be chance. But Tokyo closes before New York opens, most of a day before the decision, and with eight indices and several periods one of them can stand out by luck, so I wouldn't read much into it.
+Japan went the other way, with nothing before 2012 and a large gain on Fed days after it. But Tokyo closes most of a day before the decision, and with eight markets and two periods one of them can stand out by luck, so I wouldn't read much into it.
 
-## Five Days Carry the Later Average
+## Staying Invested Earned More
 
-A pattern this large invites a rule: buy the US market at the close the day before a scheduled announcement, sell at the close on the day, and hold Treasury bills in between. It trades eight times a year in each direction. The value of a dollar in the US market held every day, with that rule and in bills, before costs:
+A pattern this large invites a rule: buy the US market at the close the day before a scheduled announcement, sell at the close on the day, and hold Treasury bills in between. Here is how a dollar would have done with that rule before costs, against simply holding the market:
 
 {% capture code_rule %}
 ```python
@@ -216,19 +214,19 @@ summary = pd.DataFrame({
 {% endcapture %}
 {% include ft-chart.html id="pfd-rule" src="/assets/data/article-charts.json" label="Value of one dollar in the US stock market held every day, only on FOMC days, and in Treasury bills, 1994 to 2025" code=code_rule mcp="Using Kenneth French's daily US market return and one-month Treasury bill rate, what was the compound return per year of holding the market every day, of holding it only on the days of scheduled FOMC announcements with Treasury bills on the other days, and of holding Treasury bills, from January 1994 to December 2011 and from January 2012 to December 2025?" %}
 
-**From 1994 to 2011 the rule returned 6.0% a year before costs, against 7.8% for holding the market, and from 2012 to 2025 it returned 2.8% against 15.0%.** In the early years it came close to the market while it held shares on 3% of the days, with a yearly volatility of 3.6% against 19.9%. Against bills it broke even at a cost of 0.17% per trade. From 2012 the break-even fell to 0.08%, and the rule earned little more than the 1.6% a year of bills. Staying invested earned more in both periods, which is what theory says as well: the return on stocks is mostly a reward for holding them, and the rule holds them on eight days a year.
+**Holding shares only on Fed days earned less than staying invested, in both periods.** From 1994 to 2011 the rule came close, at 6.0% a year against 7.8%, while it held shares on only about 3% of the days. From 2012 to 2025 it earned 2.8% a year against 15.0%, little more than Treasury bills. That is what theory says as well: the return on stocks is mostly a reward for holding them, and the rule holds them on eight days a year.
 
-The sensitivity check splits the two periods. Without its five largest FOMC days, two of them in 2008, the 1994 to 2011 average still comes to 0.21%, and without 2008 altogether 0.27%. From 2012 to 2025 the five largest were 17 December 2014, 29 April 2020 and three days in 2022, each between 2.0% and 3.0%. Without them the FOMC average falls to 0.04%, below the 0.05% of an ordinary day, so the later gap rests on those five days.
+The later gap also rests on very few days. From 2012 to 2025 the five largest Fed days, one in December 2014, one in April 2020 and three in 2022, each added between 2% and 3%, and without them a Fed day did no better than an ordinary one. The early gap is still clear without its largest days, including those of 2008.
 
-The other trap is the sample. There are only eight meetings a year, so 18 years give 144 observations, and a few crisis days such as 16 December 2008, when the index rose 5.1% on the day the Fed cut its target to a range of 0 to 0.25%, weigh heavily on any average. Even the fall in the American gap after 2011 is not large enough to rule out chance. [Alexander Kurov, Marketa Halova Wolfe and Thomas Gilbert](https://doi.org/10.1016/j.frl.2020.101781){:target="_blank"} extended the paper's sample to 2019 and found the drift had essentially disappeared after 2015.
+The other trap is the sample. With only eight meetings a year, a few crisis days weigh heavily on any average, such as 16 December 2008, when the index rose 5.1% as the Fed cut its rate to almost zero. Even the fall in the American gap after 2011 is not large enough to rule out chance. [Alexander Kurov, Marketa Halova Wolfe and Thomas Gilbert](https://doi.org/10.1016/j.frl.2020.101781){:target="_blank"} extended the paper's sample to 2019 and found the drift had essentially disappeared after 2015.
 
 ## What This Means for Positioning Around Fed Days
 
-From 1994 to 2011 eight days a year carried about half of the S&P 500's price gain, and the same pattern was there on meeting days from 1980 to 1993, before the Fed announced anything. After the paper of 2011 the American gap shrank to a size that could simply be chance, and without its five largest days it was gone. The large European markets kept a smaller drift, and the evidence for it is thin.
+From 1994 to 2011 eight days a year carried about half of the S&P 500's price gain, and the same pattern was there in the years before the Fed announced its decisions. After the paper of 2011 the American gap shrank to a size that could simply be chance, and without its five largest days it was gone. The large European markets kept a smaller drift, and the evidence for it is thin.
 
-For a professional the result is mostly about risk. From 1994 to 2011 investors were paid for holding US stocks into a Fed decision, and from 2012 to 2025 that payment was too uneven to count on. A trade or a hedge placed the day before a decision no longer comes with a tailwind in American data, and a backtest that includes FOMC days should show its result with and without them, per decade. For a long-term investor there is little to act on, because staying out of the market between the meetings cost more than the Fed days brought in.
+For a professional the result is mostly about risk. From 1994 to 2011 investors were paid for holding US stocks into a Fed decision, and since 2012 that payment has been too uneven to count on. A trade placed the day before a decision no longer comes with a tailwind in American data, and a backtest that includes Fed days should show its result with and without them. For a long-term investor there is little to act on, as staying out of the market between the meetings cost more than the Fed days brought in.
 
-The series to watch is the return on FOMC days against other days over a rolling ten years, per market, with the European indices next to the S&P 500. A gap of a tenth of a percentage point, as in the US from 2012 to 2025, leaves little after costs. In the DAX the gap was 0.20 points over the same years, and a few more years in which it falls towards zero would mean that the last part of the old pattern has gone as well.
+The thing to watch is the gap between Fed days and other days over a rolling ten years, with the European indices next to the S&P 500. In the US it is already too small to trade on after costs. If the DAX's gap falls towards zero over the next few years as well, the last part of the old pattern has gone.
 
 ### Data and method
 
