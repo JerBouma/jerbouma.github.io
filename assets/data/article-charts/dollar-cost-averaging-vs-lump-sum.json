@@ -3714,6 +3714,7 @@
    "note": [
     "The lump sum goes into the S&P Composite index in the starting month, with dividends reinvested. The averaged plan puts the same amount in by equal monthly instalments from that month on, and the part not yet invested earns the bill rate. Both are compared one month after the last instalment.",
     "The bill rate is the yearly US rate of the Macrohistory Database, spread over the months, until June 1926 and Kenneth French's one-month Treasury bill after that.",
+    "The lump sum was worth more in 64.9% of the 1,848 starting months, by 7.9% on average when ahead and 7.0% behind on average when not, with a median difference of 2.9% in its favour. Averaging gained most from August 1931 (the lump sum 43.0% behind) and the lump sum from March 1933 (53.3% ahead).",
     "Above zero the lump sum was worth more. The difference in percent stays the same for as long as both remain fully invested, and inflation doesn't change it."
    ],
    "source": "Robert Shiller, US stock market data (monthly); Jordà-Schularick-Taylor Macrohistory Database (release 6), CC BY-NC-SA 4.0, and Kenneth French Data Library for the bill rate; data to December 2025"
@@ -3724,6 +3725,7 @@
    "subtitle": "All starting months from January 1871, plans of 2 to 36 equal monthly instalments, compared one month after the last instalment, US shares with dividends",
    "note": [
     "The lump sum goes into the S&P Composite index in the starting month, with dividends reinvested. The averaged plan puts the same amount in by equal monthly instalments from that month on, and the part not yet invested earns the bill rate. Both are compared one month after the last instalment.",
+    "Over the year US shares returned 7.4 percentage points more than bills. A plan of twelve instalments has 45.8% of the money in cash on average, and 45.8% of 7.4 is 3.4 points, against a measured gap in average return of 3.5 points.",
     "The bill rate is the yearly US rate of the Macrohistory Database, spread over the months, until June 1926 and Kenneth French's one-month Treasury bill after that."
    ],
    "source": "Robert Shiller, US stock market data (monthly); Jordà-Schularick-Taylor Macrohistory Database (release 6), CC BY-NC-SA 4.0, and Kenneth French Data Library for the bill rate; data to December 2025",
@@ -3855,6 +3857,7 @@
    "note": [
     "The lump sum goes into the S&P Composite index in the starting month, with dividends reinvested. The averaged plan puts the same amount in by equal monthly instalments from that month on, and the part not yet invested earns the bill rate. Both are compared one month after the last instalment.",
     "A plan of twelve instalments has 54.2% of the money in shares on average over the year (one twelfth in the first month, all of it in the last). The fixed mix holds that share from the first month and is brought back to it every month.",
+    "The lump sum ended the year with a loss in 27.4% of starting months and averaging in 22.6%. In the starting months in which the lump sum lost money, averaging did better in 86.8%. The fixed mix ended ahead of averaging in 51.7% of starting months.",
     "Return above bills per unit of risk (Sharpe ratio) over the year: 0.35 for averaging, 0.37 for the fixed mix and 0.38 for the lump sum.",
     "5% tail: in 5% of the starting months the return was lower than this. Worst: the lowest return of all starting months.",
     "The bill rate is the yearly US rate of the Macrohistory Database, spread over the months, until June 1926 and Kenneth French's one-month Treasury bill after that."
@@ -3868,6 +3871,7 @@
    "note": [
     "The lump sum goes into the S&P Composite index in the starting month, with dividends reinvested. The averaged plan puts the same amount in by equal monthly instalments from that month on, and the part not yet invested earns the bill rate. Both are compared one month after the last instalment.",
     "CAPE is Shiller's price over ten-year average real earnings in the starting month, split into five groups with the same number of months. The record is the highest earlier level of the index with dividends reinvested, on monthly averages. The 2020s run to December 2024.",
+    "The average gain of the lump sum was 5.6% from the cheapest fifth of CAPE and 2.2% from the most expensive. For starts before June 1979 the lump sum won 61.2% of the time, and 73.8% after it.",
     "The bill rate is the yearly US rate of the Macrohistory Database, spread over the months, until June 1926 and Kenneth French's one-month Treasury bill after that."
    ],
    "source": "Robert Shiller, US stock market data (monthly); Jordà-Schularick-Taylor Macrohistory Database (release 6), CC BY-NC-SA 4.0, and Kenneth French Data Library for the bill rate; data to December 2025",
@@ -4020,6 +4024,7 @@
    "highlight": 3,
    "note": [
     "The lump sum goes in at the start of the first year. The averaged plan puts in a third at the start of each of three years, and the part not yet invested earns the country's bill rate. Both are compared at the end of the third year.",
+    "Across all 2,165 starting years the lump sum won 63.6% of the time. The worst case was Portugal, where a lump sum at the start of 1976 was worth 56.7% less after three years than the averaged plan.",
     "Only starting years with a return on shares and bills in all three years count. Periods overlap by two years, and the 16 markets move together."
    ],
    "source": "Jordà-Schularick-Taylor Macrohistory Database (release 6), CC BY-NC-SA 4.0, data to 2020"
