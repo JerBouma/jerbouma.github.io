@@ -4,8 +4,8 @@ seo_title: "Turn-of-the-Month Effect in Stocks: Tested From 1926 to 2025"
 date: 2027-03-11 15:00:00 +0100
 last_modified_at: 2027-03-11
 permalink: /articles/turn-of-the-month-effect
-excerpt: "From 1950 to 1987 the S&P 500 gained 0.14% on the average day at the turn of the month and 0.01% on the other days, so four days a month carried about 90% of its price gain. From 2013 to 2025 no clear sign of it was left in any of 12 stock markets."
-description: "The turn-of-the-month effect tested from 1926 to 2025: four days a month carried 90% of the S&P 500's gain from 1950 to 1987, and from 2013 the gap was gone."
+excerpt: "From 1950 to 1987 four days around the turn of each month carried about nine-tenths of the S&P 500's price gain. Once the pattern was published it faded, and from 2013 to 2025 none of 12 stock markets showed it clearly."
+description: "The turn-of-the-month effect tested from 1926 to 2025: four days a month once carried nine-tenths of the S&P 500's gain, and from 2013 the pattern was gone."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -13,11 +13,11 @@ collection: article
 tags: [Risk & Derivatives, Tested on Data]
 share: true
 series: ideas
-standfirst: "Four days around the end of the month once earned nearly all of the US stock market's price gain. The pattern was published in 1987 and 1988, faded in the US after 2000 and lasted until about 2012 elsewhere."
+standfirst: "Four days around the end of the month once earned nearly all of the US stock market's price gain. After the pattern was published in 1987 and 1988 it faded, first in the US and by 2013 in other markets too."
 key_points:
-  - "From 1950 to 1987 the S&P 500 gained 0.14% on the average turn-of-the-month day and 0.01% on the other days: without those four days a month its price rise would have been 0.6% a year instead of 7.3%."
-  - "From 2000 to 2012 the turn of the month beat the other days in all 12 stock markets tested, by a median 0.15 percentage points a day. From 2013 to 2025 it did so in only two, by gaps that could simply be chance."
-  - "A rule that holds US shares only on those days returned 10.9% a year from 1926 to 1987 against 9.4% for holding every day, and then fell behind from 1988 to 2025, at 6.9% against 11.5%, before costs."
+  - "From 1950 to 1987 the last trading day of each month and the first three of the next carried about nine-tenths of the S&P 500's price gain, on a fifth of the trading days."
+  - "In the US the pattern faded after 2000. In eleven other stock markets it held until about 2012, and from 2013 to 2025 none of them showed it clearly."
+  - "Holding US shares only on those four days beat holding them every day until 1987, and fell far behind after 1988, even before trading costs."
 cover:
   image: /assets/images/articles/turn-of-the-month-effect/cover.jpg
   alt: "Black-and-white photograph of coal miners in hats and work shirts sitting on the wooden edge of a company store porch, two men in the middle talking, others beside and behind them."
@@ -28,15 +28,15 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-From 1950 to 1987 the S&P 500 gained 0.14% on the average trading day at the turn of the month: the last trading day of a month and the first three of the next. On all other days it gained 0.01%. Those four days a month carried about 90% of the index's price gain over 38 years.
+Every month has a turn: its last trading day and the first three trading days of the next one. From 1950 to 1987 those four days, about a fifth of all trading days, carried about nine-tenths of the S&P 500's price gain. On the other days the index barely moved.
 
-Does the stock market earn its return around the turn of the month? In American data it did for six decades, and then the gap narrowed: in the S&P 500 from 2000 to 2025 the turn of the month averaged 0.05% against 0.03% for the other days, a difference that could simply be chance. Outside the US the pattern lasted until about 2012, and from 2013 to 2025 nothing clear was left of it there either.
+Does the stock market still earn its return around the turn of the month? In American data it did for six decades, and after that the gap shrank until it could simply be chance. Outside the US the pattern lasted until about 2012, and from 2013 to 2025 nothing clear was left of it there either.
 
-In theory a pattern like this shouldn't last. The turn of the month comes twelve times a year on known dates, so in an efficient market investors would buy a few days earlier until the extra return is gone. The years before 1988 go against that idea and the later years are in line with it. The test is about when in the month the return came in, and it says nothing against holding shares for the long run. I use the daily closing prices of the S&P 500 from 1950, Kenneth French's daily US market returns from 1926 and eleven other stock indices from 2000, all to December 2025.
+In theory a pattern like this shouldn't last. The turn of the month comes twelve times a year on known dates, so in an efficient market investors would buy a few days earlier until the extra return is gone. The years before 1988 go against that idea and the later years are in line with it. The test is only about when in the month the return came in, and it says nothing against holding shares for the long run. I use the daily closing prices of the S&P 500 from 1950, Kenneth French's daily US market returns from 1926 and eleven other stock indices from 2000, all to December 2025.
 
 ## Before 1988 Four Days a Month Earned Nine-Tenths of the Gain
 
-[Robert Ariel](https://doi.org/10.1016/0304-405X(87)90066-3){:target="_blank"} described the pattern in the Journal of Financial Economics in March 1987 as a monthly effect: US stocks rose in the first half of the month, counted from its last trading day, and barely at all in the second half. In October 1988 [Josef Lakonishok and Seymour Smidt](https://doi.org/10.1093/rfs/1.4.403){:target="_blank"} narrowed it in 90 years of the Dow Jones Industrial Average to the last trading day and the first three of the next month, the window I use here. The average return of the S&P 500 on those four days and on all others, before and after the papers:
+[Robert Ariel](https://doi.org/10.1016/0304-405X(87)90066-3){:target="_blank"} described the pattern in the Journal of Financial Economics in March 1987: US stocks rose in the first half of the month, counted from its last trading day, and barely at all in the second half. In October 1988 [Josef Lakonishok and Seymour Smidt](https://doi.org/10.1093/rfs/1.4.403){:target="_blank"} narrowed it, in 90 years of the Dow Jones Industrial Average, to the last trading day and the first three of the next month, the window I use here. The papers came out at the end of a long stretch in which those days did almost all the work:
 
 {% capture code_periods %}
 ```python
@@ -84,13 +84,13 @@ summary = with_and_without("1950", "1987"), with_and_without("1988", "2025")
 {% endcapture %}
 {% include ft-chart.html id="tom-periods" src="/assets/data/article-charts.json" label="Average daily return of the S&P 500 at the turn of the month and on other days, 1950 to 1987 and 1988 to 2025" code=code_periods mcp="Is there a turn-of-the-month effect in the S&P 500 index ^GSPC between January 1950 and December 1987, and how did the average return on the turn-of-the-month days compare with the other days?" %}
 
-**From 1950 to 1987 the S&P 500 gained 0.14% on the average turn-of-the-month day and 0.01% on the other days.** That gap is far too large to be chance, and the index closed higher on 59% of those days against 51% of the rest. The four days are about a fifth of the sessions, yet without them the index would have risen 0.6% a year instead of 7.3%. In Ariel's own years, 1963 to 1981, the other days averaged slightly below zero, so the turn of the month carried the whole gain.
+**From 1950 to 1987 the S&P 500 gained 0.14% on the average turn-of-the-month day and close to nothing on the other days.** That gap is far too large to be chance. Without those four days a month the index would hardly have risen at all over 38 years.
 
-From 1988 to 2025 the turn of the month still did better, at 0.08% against 0.03%, but a gap of that size could simply be chance. The other days had started to pay: without the turn of the month the index would still have risen 5.3% a year, against 9.1% with it.
+From 1988 to 2025 the turn of the month still did a little better, but by a gap that could simply be chance. The other days had started to pay as well, so leaving out the turn of the month no longer meant leaving out the gain.
 
 ## The Gain Moved From the Last Day to the First
 
-A window of four days is a choice, and the average per trading day shows whether it still fits. The average return of the S&P 500 on each of the last five and first five trading days of a month:
+A window of four days is a choice, and it is worth checking day by day whether it still fits. In the later years the gain moved:
 
 {% capture code_days %}
 ```python
@@ -123,13 +123,13 @@ per_day = pd.DataFrame({
 {% endcapture %}
 {% include ft-chart.html id="tom-days" src="/assets/data/article-charts.json" label="Average return of the S&P 500 on the last five and first five trading days of a month, 1950 to 1987 and 1988 to 2025" code=code_days mcp="What was the average return of the S&P 500 index ^GSPC on the last trading day of the month, and on the first trading day of the month, between January 1988 and December 2025, each against all other days?" %}
 
-**From 1950 to 1987 the last trading day and the second and third of the next month each averaged 0.14% to 0.18%. From 1988 to 2025 the last day averaged 0.02%, and the first day of the month 0.19%.** The window kept its first day and lost its last. In the later period the fourth and second last days averaged 0.14% and 0.12%, so part of the gain moved a few days earlier, out of the window the papers had drawn.
+**Up to 1987 the last trading day of the month was one of the best days of all. From 1988 it earned almost nothing, while the first day of the new month became the best day.** Part of the gain also moved a few days earlier, to the days before the window the papers had drawn.
 
-A note of caution is due here. With about 450 days per bar, one large day moves an average by a few hundredths of a point: the 5th last day of 1950 to 1987 includes 26 October 1987, when the index fell 8.3%, though even without it that day averaged -0.12%. What holds up is that the gain stayed near the turn of the month after 1988 but spread over more days.
+A note of caution is due here. Each of these averages rests on about 450 days, so one large day can move it, such as the crash of 26 October 1987. What holds up is that after 1988 the gain still came near the turn of the month, but spread over more days.
 
 ## In the US the Gap Faded After 2000
 
-[John McConnell and Wei Xu](https://doi.org/10.2469/faj.v64.n2.11){:target="_blank"} took the test back to 1926 in the Financial Analysts Journal in 2008. In daily US market returns from 1926 to 2005 they found an average of 0.15% at the turn of the month and -0.001% on the other days, so "investors received no reward for bearing market risk except at turns of the month". French's daily market returns cover the same span. The average return of the US market at the turn of the month and on other days, per decade:
+[John McConnell and Wei Xu](https://doi.org/10.2469/faj.v64.n2.11){:target="_blank"} took the test back to 1926 in the Financial Analysts Journal in 2008. In US market returns up to 2005 they concluded that "investors received no reward for bearing market risk except at turns of the month". Kenneth French's daily returns for the whole US market cover the same years and give nearly the same result. Decade by decade, the lead held for a long time and then shrank:
 
 {% capture code_decades %}
 ```python
@@ -157,13 +157,13 @@ calendar_effect = seasonality_model.get_calendar_effect(market.loc[:"2005"], tur
 {% endcapture %}
 {% include ft-chart.html id="tom-decades" src="/assets/data/article-charts.json" label="Average daily return of the US stock market at the turn of the month and on other days per decade, 1926 to 2025" code=code_decades mcp="Using Kenneth French's daily US market return (the market factor plus the Treasury bill rate), what was the average return on the last trading day of a month and the first three of the next, and on all other days, in each decade between July 1926 and December 2025?" %}
 
-**From the 1920s to the 1990s the turn of the month averaged between 0.12% and 0.23% a day in every decade. From the 2000s it averaged 0.05% to 0.07%, and from 2010 the other days earned about as much.** French's data comes close to McConnell and Xu: from 1926 to 2005, 0.16% at the turn of the month against 0.01% on the rest. In the S&P 500 from 2000 to 2025 the gap was 0.05% against 0.03%, which could simply be chance.
+**From the late 1920s to the 1990s the turn of the month earned far more than the other days in every decade. From 2000 that lead shrank to a fraction, and from 2010 the other days earned about as much.** The fade came about a decade after the papers, since the 1990s still showed a clear lead.
 
-Two things changed: the turn of the month earned less, and from 2010 the other days earned more, 0.05% to 0.07% a day against less than 0.04% in most decades before. The fade came about a decade after publication, since the 1990s still averaged 0.15%. My reading is that the pattern was traded away once it was known and cheap to trade, but the data only dates the change and can't name its cause. [Joseph Ogden](https://doi.org/10.1111/j.1540-6261.1990.tb02435.x){:target="_blank"} tied the effect to the way payments in the US are standardised at the turn of each calendar month, which leaves investors with cash to put into shares. McConnell and Xu found that month-end trading volume and fund flows didn't explain it.
+My reading is that the pattern was traded away once it was known and cheap to trade, but the data only dates the change and can't name its cause. [Joseph Ogden](https://doi.org/10.1111/j.1540-6261.1990.tb02435.x){:target="_blank"} tied the effect to the way payments in the US are made at the turn of each calendar month, which leaves investors with cash to put into shares. McConnell and Xu, however, found that month-end trading volume and fund flows didn't explain it.
 
 ## Outside the US the Pattern Held Until 2012
 
-McConnell and Xu found the effect in 31 of 35 countries, so it was never only American. Over the full period from 2000 to 2025 the turn of the month still beat the other days in 11 of 12 stock indices, but the two halves of that period look nothing alike. The lead of the average turn-of-the-month day over the average other day, before and after the end of 2012:
+McConnell and Xu found the effect in most of the countries they tested, so it was never only American. In twelve stock markets from 2000 on, the first and second half of the period look nothing alike:
 
 {% capture code_markets %}
 ```python
@@ -212,13 +212,13 @@ outside_us = {f"{start} to {end}": average_gap(start, end) for start, end in [("
 {% endcapture %}
 {% include ft-chart.html id="tom-markets" src="/assets/data/article-charts.json" label="Lead of the turn of the month over the other days in twelve stock indices, 2000 to 2012 and 2013 to 2025" code=code_markets mcp="Is there a turn-of-the-month effect in the DAX ^GDAXI, the CAC 40 ^FCHI and the IBEX 35 ^IBEX between January 2000 and December 2012, and between January 2013 and December 2025, and how did the average return on the turn-of-the-month days compare with the other days?" %}
 
-**From 2000 to 2012 the turn of the month beat the other days in all 12 indices, by a median 0.15 percentage points a day. From 2013 to 2025 it did so in only two, the Hang Seng and the Sensex.** In the early half the KOSPI and the Sensex led by about 0.3 points and the European indices by 0.11 to 0.19. Markets move together, so twelve indices are not twelve separate tests, but even with that taken into account the early lead outside the US is too large to be chance.
+**From 2000 to 2012 the turn of the month beat the other days in all 12 markets. From 2013 to 2025 it did so in only two, Hong Kong and India, and there by gaps that could simply be chance.** Stock markets move together, so twelve markets are not twelve separate tests, but even with that taken into account the early lead is too large to be chance.
 
-In the later half the lead could be chance in every one of them. The other days did the earning: in all 12 indices they averaged above zero from 2013 to 2025, while from 2000 to 2012, with two large bear markets, they had averaged zero or less. I split the period in two equal halves, so 2012 is where I cut the data and the fade itself may have started somewhat earlier or later.
+The change came mostly from the other days. From 2000 to 2012, a period with two large bear markets, they earned nothing or lost a little on average, and from 2013 to 2025 they earned money in every one of the twelve markets. I split the period into two equal halves, so 2012 is where I cut the data, and the fade itself may have started somewhat earlier or later.
 
-## Four Days Matched the Market Until 1987, Then Fell Behind
+## Trading the Four Days Paid Until 1987, Then Fell Behind
 
-With a pattern this large, a simple rule would be to buy at the close two days before the end of the month, sell at the close of the third trading day of the next, and hold Treasury bills in between. The value of a dollar in the US market held every day, with that rule and in bills, before costs:
+With a pattern this large, a simple rule would be to own US shares only at the turn of the month and keep the money in Treasury bills on all other days. That rule looked very different before and after the papers:
 
 {% capture code_rule %}
 ```python
@@ -262,23 +262,19 @@ break_even = ((1 + summary["Only at the turn of the month"]) / (1 + summary["Tre
 {% endcapture %}
 {% include ft-chart.html id="tom-rule" src="/assets/data/article-charts.json" label="Value of one dollar in the US stock market held every day, only at the turn of the month, and in Treasury bills, 1926 to 2025" code=code_rule mcp="Using Kenneth French's daily US market return and one-month Treasury bill rate, what was the compound return per year from July 1926 to December 2025 of holding the market every day, of holding it only on the last trading day of a month and the first three of the next with Treasury bills on the other days, and of holding Treasury bills?" %}
 
-**From 1926 to 1987 the rule returned 10.9% a year before costs, against 9.4% for holding the market, and from 1988 to 2025 it returned 6.9% against 11.5%.** After 1988 the other days earned too much to leave out.
+**From 1926 to 1987 the rule returned about 11% a year before costs, against about 9% for holding the market every day. From 1988 to 2025 it returned about 7% a year, against more than 11% for holding.** After 1988 the other days earned too much to leave out.
 
-In the early years the rule held shares on fewer than one day in five, so its largest fall was also much smaller, at 23% against 84%. Over the whole period it returned 9.3% a year against 10.2%, which looks close only because the early years carry it.
+Costs make it worse, because the rule buys and sells every month, which adds up to 24 trades a year. At best the pattern was a reason to place a planned purchase a few days before the end of the month instead of after it.
 
-Costs take a further part, since the rule trades 24 times a year. Against bills it broke even at 0.29% per trade from 1926 to 1987 and at 0.16% from 1988 to 2025. At best the pattern was a reason to place a planned purchase a few days before the end of the month instead of after it.
-
-The window itself is the second trap. From 1988 to 2025 the standard four days give a gap that could be chance, while a window from the fourth last day to the third looks like a real effect. But picking that window after seeing which days did well is fitting the noise, and with dozens of calendar rules tested on the same data, [Ryan Sullivan, Allan Timmermann and Halbert White](https://doi.org/10.1016/S0304-4076(01)00077-X){:target="_blank"} showed that a few will look significant by chance. Ariel's own wider window, from the last day to the ninth, gave nothing at all after 1988: 0.04% against 0.04%.
-
-The early result passes a check of its own. Without the December and January turns, 1950 to 1987 still gives 0.14% against 0.01%, so the pattern is more than the [January effect](/articles/january-effect) under another name.
+The choice of days is the second trap. After 1988 a slightly wider window, picked after seeing which days did well, still makes the effect look real. But that is fitting the noise, and with dozens of calendar rules tested on the same data, [Ryan Sullivan, Allan Timmermann and Halbert White](https://doi.org/10.1016/S0304-4076(01)00077-X){:target="_blank"} showed that a few will look significant by chance. The early result does pass a check of its own. Without the December and January turns the years 1950 to 1987 give the same result, so the pattern is more than the [January effect](/articles/january-effect) under another name.
 
 ## What This Means for Rebalancing Dates
 
-For six decades the US stock market earned most of its price gain around the turn of the month, and from 1950 to 1987 about 90% of the S&P 500's rise came on a fifth of the sessions. The gap held through the 1990s in the US and until about 2012 elsewhere. From 2013 to 2025 none of the twelve markets showed a lead that stands apart from chance.
+For six decades the US stock market earned most of its price gain in four days around the turn of each month. The pattern held through the 1990s in the US and until about 2012 elsewhere. From 2013 to 2025 none of the twelve markets showed a lead that stands apart from chance.
 
-For a professional this is a question for the calendar of trades that have to happen anyway. A monthly rebalance, a pension contribution or a fund subscription at the end of the month used to buy just before the best days. In the later data that advantage is gone, so the date can be chosen on trading costs and liquidity. As a strategy the pattern lost against holding the US market by 4.6 percentage points a year from 1988 to 2025, in line with the textbook: most of the return on shares goes to those who stay invested. A backtest that times the turn of the month should show its result per decade as well as over the whole period.
+For a professional this is a question for the calendar of trades that have to happen anyway. A monthly rebalance, a pension contribution or a fund subscription at the end of the month used to buy just before the best days. In the later data that advantage is gone, so the date can be chosen on trading costs and liquidity. As a strategy the pattern lost against simply holding the US market after 1988, which is in line with the textbook: most of the return on shares goes to those who stay invested. A backtest that times the turn of the month should show its result per decade, next to the result over the whole period.
 
-The series to watch is the return at the turn of the month against the other days over a rolling ten years, per market, with the window fixed in advance. A lead of about 0.15 percentage points a day in most markets at once, as from 2000 to 2012, would mean the old effect is back. A few hundredths of a point, as in the S&P 500 from 2000 to 2025, is too small to trade on after costs.
+The series to watch is the return at the turn of the month against the other days over a rolling ten years, per market, with the four days fixed in advance. A clear lead in most markets at once, as from 2000 to 2012, would mean the old effect is back.
 
 ### Data and method
 
