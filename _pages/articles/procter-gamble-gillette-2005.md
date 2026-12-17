@@ -13,7 +13,7 @@ collection: article
 tags: [Fundamental Analysis, Company History]
 share: true
 series: company
-standfirst: "The maker of Tide and Pampers bought the maker of razors, toothbrushes and batteries, and it paid in its own shares. It became the largest consumer-goods company in the world, and it had to live with the price for the next twenty years."
+standfirst: "The maker of Tide and Pampers bought the maker of razors, toothbrushes and batteries, and it paid in its own shares. The deal made P&G far bigger, and it lived with the price it paid for the next twenty years."
 cover:
   image: /assets/images/articles/procter-gamble-gillette-2005/cover.jpg
   alt: "A chrome safety razor and a shaving brush with an ivory-coloured handle on a polished metal stand, against a white background."
@@ -111,7 +111,7 @@ In the fiscal year to June 2025 P&G's revenue was $84.3 billion, a little more t
 
 ## The Margins Held, the Razors Did Not
 
-Next to the extra sales, the deal was meant to save money: one sales force instead of two, fewer factories and warehouses, and more weight in talks with suppliers and retailers. Within three years most of those savings had come through:
+Next to the extra sales, the deal was meant to save money: one sales force instead of two, fewer factories and warehouses, and more weight in talks with suppliers and retailers. Within three years P&G was keeping more of every dollar it sold:
 
 {% capture code_margins %}
 ```python
@@ -135,7 +135,7 @@ margins = pd.DataFrame({
 
 The operating margin went from about 18.5% in the last year before Gillette to almost 21% three years later, and it stayed around 20% until 2011. In the years after it dipped whenever P&G wrote down the value of brands it had bought. Gillette had been worth so much because of shaving. It sold the razor handle cheaply and the blades for years at a high price. That model came under pressure in the 2010s. Men shaved less often, and new firms such as Dollar Shave Club sold blades by post for far less.
 
-In July 2019 P&G wrote down the goodwill and the brand value of Gillette's shaving business by about $8 billion after tax. It said most of that came from currencies that had fallen against the dollar since the price was set in 2005, and the rest from a shrinking market for blades and from cheaper competitors.[^impairment] **Fourteen years after the deal, P&G wrote off about a seventh of what it had paid for Gillette.** The shares rose on the day, because the write-down cost no cash and the rest of the business was doing well. In the fiscal year to June 2025 the operating margin was 24.3%, the highest in the thirty years of data.
+In July 2019 P&G wrote down the goodwill and the brand value of Gillette's shaving business by about $8 billion after tax. It said most of that came from currencies that had fallen against the dollar since the price was set in 2005, and the rest from a shrinking market for blades and from cheaper competitors.[^impairment] **Fourteen years after the deal, P&G wrote off about a seventh of what it had paid for Gillette.** The shares rose on the day, because the write-down cost no cash and the rest of the business was doing well. In the fiscal year to June 2025 the operating margin was 24.3%, the highest in the forty years of data.
 
 ## Then and Now: Kraft Heinz Wrote Off Its Brands
 
@@ -164,7 +164,7 @@ price = price / price.iloc[0] * 100
 
 In February 2019 Kraft Heinz wrote down the goodwill and brand value of Kraft and Oscar Mayer by $15.4 billion, cut its dividend and said the SEC was looking into its accounting for purchases.[^kraft] **The shares lost 27% in a day, and by the end of 2019 they were worth less than half of what they had been when the merged company first traded.** The S&P 500 had risen by more than half in the same years.
 
-P&G came off far better than Kraft Heinz. My reading is that it kept spending on its brands where Kraft Heinz mostly cut, though the data shows the outcome and not the cause. Both show the same thing. In both cases the merger made a larger company with lower costs, and at P&G that showed in the margins within a few years. Neither deal made people buy more razors or ketchup, and the test of the price came much later, in a write-down. What I would watch is goodwill and brands as a share of total assets against the growth of sales: when the first stays high and the second stays flat, the price paid is likely too high.
+P&G came off far better than Kraft Heinz. My reading is that it kept spending on its brands where Kraft Heinz mostly cut, though the data shows the outcome and not the cause. In both cases the merger made a larger company with lower costs, and at P&G that showed in the margins within a few years. Neither deal made people buy more razors or ketchup, and the test of the price came much later, in a write-down. What I would watch is goodwill and brands as a share of total assets against the growth of sales: when the first stays high and the second stays flat, the price paid is likely too high.
 
 [^deal]: [Procter & Gamble and Gillette, joint press release on the merger agreement, 28 January 2005 (SEC filing)](https://www.sec.gov/Archives/edgar/data/0000080424/000091412105000257/pr705153-ex99_1.txt){:target="_blank"}
 [^ftc]: [Federal Trade Commission, The Procter & Gamble Company and The Gillette Company, in the matter of (case 051-0115)](https://www.ftc.gov/legal-library/browse/cases-proceedings/0510115-procter-gamble-company-gillette-company-matter){:target="_blank"}
