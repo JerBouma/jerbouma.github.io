@@ -127,6 +127,7 @@ def charts() -> tuple[dict, dict]:
         "note": [
             "Both lines are set to 100 on 23 April 2015. Amazon published its results for the first quarter of 2015 after the close of that day, so the first price that reflects them is the close of 24 April.",
             "Prices are adjusted for Amazon's 20-for-1 share split of June 2022 and leave out dividends, which Amazon didn't pay in these years. The S&P 500 is a price index.",
+            "At the end of 2015 Amazon was 73% above its close of 23 April 2015 and the S&P 500 3% below it. At the end of 2024 Amazon was at 11.3 times that close and the S&P 500 at 2.8 times, or 28% and 11% a year.",
         ],
         "source": PRICES,
         "tabs": [
