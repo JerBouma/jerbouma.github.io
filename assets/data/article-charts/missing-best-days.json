@@ -130,7 +130,7 @@
    "source": "Kenneth French Data Library, US stock market and Treasury bill returns, data to 31 December 2025",
    "note": [
     "The best and worst days are the 50 highest and 50 lowest daily returns of the US stock market with dividends, July 1926 to December 2025, out of 26,151 trading days.",
-    "50% of the best days came within five trading days of one of the worst, before or after. For an ordinary day that share is 1%.",
+    "50% of the best days came within five trading days of one of the worst, before or after. For an ordinary day that share is 1.5%.",
     "In the second tab every day is put in a tenth by the volatility of the 21 trading days before it, so each tenth holds the same number of days."
    ],
    "tabs": [
@@ -534,7 +534,8 @@
    "note": [
     "The seller holds Treasury bills for 21 trading days, about a month, after every day on which the US stock market fell 3% or more, and the market on all other days. That happened on 280 days, and the seller was out of the market 12% of the time.",
     "The fixed mix holds 88% shares and 12% Treasury bills every day, the same average amount in shares as the seller.",
-    "Returns include dividends and are before costs, taxes and inflation. The lines show the last day of each month."
+    "Returns include dividends and are before costs, taxes and inflation. The lines show the last day of each month. With 0.1% per trade the seller returns 9.7% a year, 9.7% up to 1986 and 9.7% from 1987.",
+    "The gap with holding has a t-value of 0.2 up to 1986 and -0.6 from 1987, so both could be chance."
    ],
    "tabs": [
     {

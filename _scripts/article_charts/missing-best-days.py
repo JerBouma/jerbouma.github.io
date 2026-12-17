@@ -128,7 +128,7 @@ def charts():
     out["mbd-cluster"] = {
         "type": "tabs", "title": "When the 50 best and 50 worst days came", "source": SOURCE,
         "note": [f"The best and worst days are the 50 highest and 50 lowest daily returns of the US stock market with dividends, {PERIOD}, out of {len(market):,} trading days.",
-                 f"{near[5]:.0%} of the best days came within five trading days of one of the worst, before or after. For an ordinary day that share is {ordinary[5]:.0%}.",
+                 f"{near[5]:.0%} of the best days came within five trading days of one of the worst, before or after. For an ordinary day that share is {ordinary[5]:.1%}.",
                  "In the second tab every day is put in a tenth by the volatility of the 21 trading days before it, so each tenth holds the same number of days."],
         "tabs": [chart("bar", "By year", "Number of the 50 best and 50 worst days in each year", count, "number", 0, subtitle=f"US stock market with dividends, {PERIOD}", markers=marks),
                  chart("bar", "By volatility", "Number of the 50 best and 50 worst days by the volatility of the month before", by_tenth, "number", 0, subtitle=f"Tenths of all trading days by the volatility of the past 21 days, {PERIOD}", xname="Volatility of the month before")],
@@ -158,12 +158,15 @@ def charts():
                        "best10 missed": float(out_of[market.nlargest(10).index].mean()), "worst10 missed": float(out_of[market.nsmallest(10).index].mean()),
                        **{c: {"return": yearly(frame[c]), "volatility": frame[c].std() * 252**0.5, "fall": largest_fall(frame[c])} for c in frame},
                        "split": split.T.to_dict(), "three months": {"return": yearly(seller3), "split": {k: yearly(seller3.loc[a:z]) for k, (a, z) in parts.items()}, "best50 missed": float(three[best].mean())},
+                       "t": {k: float((lambda d: d.mean() / d.std() * len(d) ** 0.5)((np.log1p(seller) - np.log1p(market)).loc[a:z])) for k, (a, z) in parts.items()},
+                       "costs": {"all": yearly(seller - out_of.diff().abs().fillna(0) * 0.001), **{k: yearly((seller - out_of.diff().abs().fillna(0) * 0.001).loc[a:z]) for k, (a, z) in parts.items()}},
                        "falls per period": {k: int(((market.loc[a:z]) <= FALL).sum()) for k, (a, z) in parts.items()}}
     out["mbd-seller"] = {
         "type": "tabs", "title": "Stepping out after a bad day against holding US shares", "source": SOURCE,
         "note": [f"The seller holds Treasury bills for 21 trading days, about a month, after every day on which the US stock market fell 3% or more, and the market on all other days. That happened on {len(falls)} days, and the seller was out of the market {out_of.mean():.0%} of the time.",
                  f"The fixed mix holds {share:.0%} shares and {1 - share:.0%} Treasury bills every day, the same average amount in shares as the seller.",
-                 "Returns include dividends and are before costs, taxes and inflation. The lines show the last day of each month."],
+                 f"Returns include dividends and are before costs, taxes and inflation. The lines show the last day of each month. With 0.1% per trade the seller returns {facts['seller']['costs']['all']:.1%} a year, {facts['seller']['costs']['Up to 1986']:.1%} up to 1986 and {facts['seller']['costs']['From 1987']:.1%} from 1987.",
+                 f"The gap with holding has a t-value of {facts['seller']['t']['Up to 1986']:.1f} up to 1986 and {facts['seller']['t']['From 1987']:.1f} from 1987, so both could be chance."],
         "tabs": [chart("line", "Value of $100", "Value of $100", worth.groupby(month).last(), "price", 2, subtitle=f"Dividends reinvested, logarithmic scale, end of month, {PERIOD}", log=True,
                        markers=[{"x": "1987-10", "label": "Black Monday"}]),
                  chart("bar", "Before and after 1987", "Return per year before and after 1987", split, subtitle="Compound return per year with dividends, July 1926 to December 1986 and January 1987 to December 2025")],

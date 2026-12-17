@@ -36,7 +36,7 @@ None of this makes market timing a good idea. Staying invested is the sound defa
 
 ## Ten Days Out of 26,151 Cost a Ninth of the Return
 
-Javier Estrada made the idea precise in [Black Swans and Market Timing: How Not to Generate Alpha](https://doi.org/10.3905/joi.2008.710917){:target="_blank"} (Journal of Investing, 2008). On the Dow Jones Industrial Average from 1900 to 2006, $100 grew to $25,746. Without the ten best days it was $9,008, and without the ten worst $78,781. His conclusion was that the odds against successful timing are staggering. Here is the same test on the whole US market, with Treasury bills on the days left out:
+Javier Estrada tested the idea on the Dow and 15 other markets in [Black Swans and Market Timing: How Not to Generate Alpha](https://doi.org/10.3905/joi.2008.710917){:target="_blank"} (Journal of Investing, 2008). On the Dow Jones Industrial Average from 1900 to 2006, $100 grew to $25,746. Without the ten best days it was $9,008, and without the ten worst $78,781. His conclusion was that the odds against successful timing are staggering. Here is the same test on the whole US market, with Treasury bills on the days left out:
 
 {% capture code_days %}
 ```python
@@ -175,11 +175,11 @@ missed_best = out[market.nlargest(10).index].mean()
 missed_worst = out[market.nsmallest(10).index].mean()
 ```
 {% endcapture %}
-{% include ft-chart.html id="mbd-seller" src="/assets/data/article-charts.json" label="Value of 100 dollars in the US stock market held every day, out for a month after every fall of 3% in a day and in a fixed mix of shares and Treasury bills, and their return per year before and after 1987, July 1926 to December 2025" code=code_seller mcp="Using Kenneth French's daily US market return and Treasury bill rate, what was the compound return per year from July 1926 to December 2025 of holding the US stock market every day, and of holding Treasury bills for 21 trading days after every day on which the market fell 3% or more?" %}
+{% include ft-chart.html id="mbd-seller" src="/assets/data/article-charts.json" label="Value of 100 dollars in the US stock market held every day, out for a month after every fall of 3% in a day and in a fixed mix of shares and Treasury bills, and their return per year before and after 1987, July 1926 to December 2025" code=code_seller mcp="Using Kenneth French's daily US market return and Treasury bill rate, what was the compound return per year from July 1926 to December 2025 of holding the US stock market every day, and of holding Treasury bills for 21 trading days after every day on which the market fell 3 percent or more?" %}
 
 **The seller missed nine of the ten best days and all ten of the worst, and earned 9.9% a year against 10.2%.** The best days came so soon after a large fall that someone who left after one was almost always still out. The same went for the worst days, which is why the gap is small. Their worst fall was 60% instead of 84%.
 
-The split in the second tab matters more. Up to 1986 the seller was slightly ahead of holding. From 1987, the year of Black Monday, when the market fell 17.4% on 19 October, they earned 10.0% a year against 11.2%, and less than the fixed mix too. Waiting three months instead of one makes it worse: from 1987 that seller earned 7.3% a year. After a crash, the rebound came sooner than most sellers came back.
+The split in the second tab matters more. Up to 1986 the seller was slightly ahead of holding, also after a cost of 0.1% per trade. From 1987, the year of the Black Monday crash, they earned 10.0% a year against 11.2%, and less than the fixed mix too. Neither gap is large enough to rule out chance, so the fair reading is that stepping out after a fall added no return. Waiting three months instead of one makes it worse: from 1987 that seller earned 7.3% a year. After a crash, the rebound came sooner than most sellers came back.
 
 This matches what I found for [the 200-day moving average](/articles/200-day-moving-average). Stepping out after falls lowered the risk, but from the late 1980s it added no return, and the fixed mix gets the lower risk without a signal.
 
@@ -241,7 +241,7 @@ The third trap is what the missed days earn. The test puts the money in Treasury
 
 ## What This Means for an Investment Policy
 
-Staying invested remains the sensible default. The missing-the-best-days number is a weak argument for it, though, because it measures something no investor can do: miss a list of days picked afterwards. The fair question for any rule that takes risk off after a fall is what it earns next to a fixed mix with the same share in shares, over a full cycle and after the rebound. On US data that rule lowered the risk and, from 1987, cost more than a point a year in return.
+Staying invested remains the sensible default. The missing-the-best-days number is a weak argument for it, though, because it measures something no investor can do: miss a list of days picked afterwards. The fair question for any rule that takes risk off after a fall is what it earns next to a fixed mix with the same share in shares, over a full cycle and after the rebound. On US data that rule lowered the risk and added no return, and from 1987 it was more than a point a year behind.
 
 For an investment policy I would draw two things from it. Decide in advance how much risk the portfolio carries and rebalance to it, so a bad week doesn't become a decision. And if the policy allows a de-risking trigger, write down when you go back in, because the cost came from the waiting: a month out cost 1.3 points a year from 1987, three months nearly 4 points.
 
