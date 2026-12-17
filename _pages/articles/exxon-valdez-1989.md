@@ -24,17 +24,17 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In the late evening of 23 March 1989 the Exxon Valdez left the port of Valdez in Alaska, where the pipeline from the northern oil fields ends, with its tanks full of crude for the rest of the United States. There was ice in the shipping lane, so the captain steered around it, which was a normal thing to do. He then went down to his cabin and left the third mate to turn the ship back. [The turn came too late](https://www.law.cornell.edu/supct/html/07-219.ZO.html){:target="_blank"}, and shortly after midnight, on Good Friday, the tanker ran onto Bligh Reef and tore open.
+In the late evening of 23 March 1989 the Exxon Valdez left the port of Valdez in Alaska, where the pipeline from the northern oil fields ends, with its tanks full of crude for the rest of the United States. There was ice in the shipping lane, so the captain steered around it, which was a normal thing to do. He then went down to his cabin and left the third mate to turn the ship back. The turn came too late, and shortly after midnight, on Good Friday, the tanker ran onto Bligh Reef and tore open.[^court]
 
 About 11 million gallons of oil ran into Prince William Sound, a remote stretch of sea and islands where the towns depended on fishing. It was the largest spill the country had seen. Exxon was the largest energy company in the country, and everybody could see that it would have to pay. What nobody could say was how much, or for how long. This is the story of how investors dealt with that question, and of how long the answer took for the people on the coast.
 
 ## Nobody Was Ready for the Oil
 
-The first days went badly. A [report to President Bush](https://www.epa.gov/archive/epa/aboutepa/exxon-valdez-oil-spill-report-president-executive-summary.html){:target="_blank"} concluded two months later that getting equipment to the ship had been unreasonably slow, and that the equipment couldn't cope once it was there. It blamed more than one party: Exxon, the company that ran the pipeline terminal, the state of Alaska and the federal government had all been unprepared for a spill of this size. Meanwhile the slick spread along the coast, and an estimated [250,000 seabirds](https://darrp.noaa.gov/oil-spills/exxon-valdez){:target="_blank"} died, next to thousands of sea otters and the eggs of salmon and herring.
+The first days went badly. A report to President Bush concluded two months later that getting equipment to the ship had been unreasonably slow, and that the equipment couldn't cope once it was there.[^report] It blamed more than one party: Exxon, the company that ran the pipeline terminal, the state of Alaska and the federal government had all been unprepared for a spill of this size. Meanwhile the slick spread along the coast, and an estimated 250,000 seabirds died, next to thousands of sea otters and the eggs of salmon and herring.[^birds]
 
 **The anger at Exxon spread far beyond Alaska.**
 
-The captain, Joseph Hazelwood, had been treated for alcohol abuse, and [his superiors knew it](https://www.law.cornell.edu/supct/html/07-219.ZO.html){:target="_blank"}. Whether he was drunk that night was disputed, and a criminal court later [acquitted him of that charge](https://www.insurancejournal.com/news/national/2008/02/27/87711.htm){:target="_blank"}. Environmental groups called for a boycott, and [thousands of customers sent back their Exxon credit cards](https://multinationalmonitor.org/hyper/issues/1989/05/front.html){:target="_blank"}. Some of the owners were angry as well. Large public pension funds, those of New York City among them, pressed the company until it agreed to [appoint an environmentalist to its board](https://www.csmonitor.com/1989/0623/fexo.html){:target="_blank"}. At the annual meeting in May a speaker said that shareholders would be willing to give something up for a better clean-up, and others in the room shouted "No! No!".
+The captain, Joseph Hazelwood, had been treated for alcohol abuse, and his superiors knew it. Whether he was drunk that night was disputed, and a criminal court later acquitted him of that charge. Environmental groups called for a boycott, and thousands of customers sent back their Exxon credit cards. Some of the owners were angry as well. Large public pension funds, those of New York City among them, pressed the company until it agreed to appoint an environmentalist to its board. At the annual meeting in May a speaker said that shareholders would be willing to give something up for a better clean-up, and others in the room shouted "No! No!".
 
 ## Investors Had a Long Weekend to Think
 
@@ -71,11 +71,11 @@ value_lost = (prices.loc["1989-03-23", "XOM"] - prices.loc["1989-04-11", "XOM"])
 
 What followed was a slow slide of a few weeks, without a rush for the exit, and it ended about 6% lower. By the third week of April the loss was made good. That flatters Exxon a little, because the rest of the market was rising and the shares lagged behind it well into the summer.
 
-Why so calm? [Patten and Nance (1998)](https://bearworks.missouristate.edu/articles-cob/1176){:target="_blank"} found that the shares of other oil companies did better than the market in the weeks after the spill. My reading is that investors saw an accident that would cost Exxon money once, and a worry about supply for the whole industry, which supports the price of the oil that Exxon sells. The share prices fit with that, but they can't prove it.
+Why so calm? Patten and Nance (1998) found that the shares of other oil companies did better than the market in the weeks after the spill.[^patten] My reading is that investors saw an accident that would cost Exxon money once, and a worry about supply for the whole industry, which supports the price of the oil that Exxon sells. The share prices fit with that, but they can't prove it.
 
 ## The Bill Arrived Over the Summer
 
-The clean-up of the beaches went on for months, and in July Exxon told its shareholders what that did to the accounts: [most of the profit of the second quarter was gone](https://www.upi.com/Archives/1989/07/25/Exxon-to-write-off-nearly-400-million-in-spill-costs/5038617342400/){:target="_blank"}. Early the next year, in the same week that a grand jury [charged the company with crimes](https://www.ogj.com/general-interest/hse/article/17213920/exxon-bp-grapple-with-oil-spill-problems){:target="_blank"} over the spill, it set aside more. The profit of Exxon before and after:
+The clean-up of the beaches went on for months, and in July Exxon told its shareholders what that did to the accounts: most of the profit of the second quarter was gone.[^q2] Early the next year, in the same week that a grand jury charged the company with crimes over the spill, it set aside more. The profit of Exxon before and after:
 
 {% capture code_profit %}
 ```python
@@ -95,19 +95,19 @@ net_income_without_provision = income.loc["Net Income", "1989"] + 1.68
 
 **The spill took about a third of the profit of 1989, and a year later most of it was back.**
 
-The chart also helps to explain the calm of the spring. Operating income, what Exxon earned with its oil wells, refineries and petrol stations before the special items, hardly changed. The damage sat in one line below it, for one year. Exxon even [raised its dividend](https://www.upi.com/Archives/1989/10/23/Exxon-earnings-drop-94-percent/2515625118400/){:target="_blank"} later that year, which is about the clearest way a board can tell shareholders that it isn't worried.
+The chart also helps to explain the calm of the spring. Operating income, what Exxon earned with its oil wells, refineries and petrol stations before the special items, hardly changed. The damage sat in one line below it, for one year. Exxon even raised its dividend later that year, which is about the clearest way a board can tell shareholders that it isn't worried.
 
 At their lowest point in April the shares had lost about $3.5 billion in value, roughly twice what Exxon ended up setting aside for the year. So investors had allowed for more than the first bill. What they couldn't look up anywhere was the part that still had to go through the courts.
 
 ## Cordova Waited for the Courts
 
-The governments were done first. In 1991 Exxon [pleaded guilty and settled](https://www.upi.com/Archives/1991/10/08/Exxon-pleads-guilty-judge-accepts-1-billion-settlement/7997686894400/){:target="_blank"} with the United States and Alaska, and most of the money went to restoring the sound. Washington had changed the rules by then too: after the Oil Pollution Act of 1990, new tankers [had to have a double hull](https://response.restoration.noaa.gov/node/1825){:target="_blank"}, so that a rock has to get through two layers of steel instead of one.
+The governments were done first. In 1991 Exxon pleaded guilty and settled with the United States and Alaska, and most of the money went to restoring the sound. Washington had changed the rules by then too: after the Oil Pollution Act of 1990, new tankers had to have a double hull, so that a rock has to get through two layers of steel instead of one.
 
-The fishermen, native Alaskans and landowners had a case of their own. In September 1994 a jury in Anchorage awarded them $5 billion in punitive damages, money meant to punish Exxon on top of the losses it had to make good. Their lawyer said it would let people "[make a new start on their lives](https://www.deseret.com/1994/9/17/19131402/exxon-ordered-to-pay-5-billion-in-damages/){:target="_blank"}". Exxon's lawyers announced an appeal, and the shares went up within minutes.
+The fishermen, native Alaskans and landowners had a case of their own. In September 1994 a jury in Anchorage awarded them $5 billion in punitive damages, money meant to punish Exxon on top of the losses it had to make good. Their lawyer said it would let people "make a new start on their lives".[^verdict] Exxon's lawyers announced an appeal, and the shares went up within minutes.
 
 **The new start stayed in the courts for another fourteen years.**
 
-In Cordova, a fishing town on the sound, the herring had collapsed a few years after the spill and [did not come back](https://www.insurancejournal.com/news/national/2008/02/27/87711.htm){:target="_blank"}. Local researchers blamed the oil, which Exxon disputed. People there told reporters about broken marriages, drinking and suicides, and about the waiting. The appeals court first halved the award. Then, in the summer of 2008, the [Supreme Court](https://www.law.cornell.edu/supct/html/07-219.ZO.html){:target="_blank"} ruled that the punishment could be no larger than the damages themselves, which left about a tenth of what the jury had wanted. The mayor of Cordova called it "[a slap on the wrist](https://www.csmonitor.com/USA/Justice/2008/0627/p03s06-usju.html){:target="_blank"}". Exxon's answer was that it had already spent billions on the clean-up, fines and compensation, and that further punishment wasn't needed.
+In Cordova, a fishing town on the sound, the herring had collapsed a few years after the spill and did not come back. Local researchers blamed the oil, which Exxon disputed. People there told reporters about broken marriages, drinking and suicides, and about the waiting. The appeals court first halved the award. Then, in the summer of 2008, the Supreme Court ruled that the punishment could be no larger than the damages themselves, which left about a tenth of what the jury had wanted. The mayor of Cordova called it "a slap on the wrist".[^slap] Exxon's answer was that it had already spent billions on the clean-up, fines and compensation, and that further punishment wasn't needed.
 
 ## In the Shares the Spill Soon Faded
 
@@ -155,7 +155,7 @@ The third tab carries on from there. Exxon merged with Mobil in 1999, and when t
 
 ## Then and Now: Vale Lost a Quarter in a Day
 
-Thirty years later investors did run. On a Friday in January 2019 a dam that held back mining waste gave way above Brumadinho, in the Brazilian state of Minas Gerais. Workers of the mining company Vale [were having lunch](https://komonews.com/news/nation-world/death-toll-in-brazil-mine-disaster-increases-to-34){:target="_blank"} when the mud reached them, and 270 people died. The stock exchange in São Paulo happened to be closed that day as well, and over the weekend Vale's board suspended the dividend. The shares and the profit of the years around it:
+Thirty years later investors did run. On a Friday in January 2019 a dam that held back mining waste gave way above Brumadinho, in the Brazilian state of Minas Gerais. Workers of the mining company Vale were having lunch when the mud reached them, and 270 people died. The stock exchange in São Paulo happened to be closed that day as well, and over the weekend Vale's board suspended the dividend. The shares and the profit of the years around it:
 
 {% capture code_then_now %}
 ```python
@@ -180,9 +180,18 @@ income = income.loc[["Revenue", "Operating Income", "Net Income"], "2016":"2020"
 
 **Vale's shares needed about a year to get back to where they had been, where Exxon's had needed a month.**
 
-The human loss was of another order, and so was the threat to the business. It was also the second time. Little more than three years earlier a dam of a company that Vale owned together with BHP had collapsed in the same state, and Vale's chief executive had taken the job [with a vow that it would never happen again](https://www.mining.com/web/from-mining-savior-to-homicide-charges-the-fall-of-vales-chief/){:target="_blank"}. He left within weeks and was later charged with homicide. Where Exxon had still made a good profit in the year of the spill, Vale made a loss. And it took two years before the company signed a settlement with the state.
+The human loss was of another order, and so was the threat to the business. It was also the second time. Little more than three years earlier a dam of a company that Vale owned together with BHP had collapsed in the same state, and Vale's chief executive had taken the job with a vow that it would never happen again.[^vale] He left within weeks and was later charged with homicide. Where Exxon had still made a good profit in the year of the spill, Vale made a loss. And it took two years before the company signed a settlement with the state.
 
 After a disaster like this I would put the first estimate of the costs next to a normal year's profit, and look at what the board does with the dividend. In both cases that said a lot within a few months. The courts are another matter, as the fishermen of Cordova found out. A share price can tell you what investors think a disaster will cost the company. It says very little about what the same disaster costs the people who live next to it.
+
+[^court]: [Supreme Court, Exxon Shipping Co. v. Baker, 25 June 2008](https://www.law.cornell.edu/supct/html/07-219.ZO.html){:target="_blank"}
+[^report]: [Report to President Bush on the Exxon Valdez oil spill, executive summary](https://www.epa.gov/archive/epa/aboutepa/exxon-valdez-oil-spill-report-president-executive-summary.html){:target="_blank"}
+[^birds]: [NOAA, Exxon Valdez oil spill](https://darrp.noaa.gov/oil-spills/exxon-valdez){:target="_blank"}
+[^patten]: [Patten and Nance, intra-industry reaction to the Alaskan oil spill, 1998](https://bearworks.missouristate.edu/articles-cob/1176){:target="_blank"}
+[^q2]: [UPI, Exxon to write off nearly $400 million in spill costs, 25 July 1989](https://www.upi.com/Archives/1989/07/25/Exxon-to-write-off-nearly-400-million-in-spill-costs/5038617342400/){:target="_blank"}
+[^verdict]: [Deseret News, Exxon ordered to pay $5 billion in damages, 17 September 1994](https://www.deseret.com/1994/9/17/19131402/exxon-ordered-to-pay-5-billion-in-damages/){:target="_blank"}
+[^slap]: [Christian Science Monitor, 27 June 2008](https://www.csmonitor.com/USA/Justice/2008/0627/p03s06-usju.html){:target="_blank"}
+[^vale]: [Mining.com, from mining savior to homicide charges: the fall of Vale's chief](https://www.mining.com/web/from-mining-savior-to-homicide-charges-the-fall-of-vales-chief/){:target="_blank"}
 
 ### Data and method
 
