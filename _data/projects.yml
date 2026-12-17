@@ -48,7 +48,7 @@ maintained:
       since: "2026"
       lead: "The Finance Database for AI assistants. Ask for every company, ETF or index that fits a description and the assistant searches all 300,000+ instruments, with no API key needed."
       links:
-        - { label: "Example conversations", url: "/projects/financedatabase/mcp#example-conversations" }
+        - { label: "See it in action", url: "/projects/mcp-chat?server=fd" }
 
 contributed:
   - name: "OpenBB"
