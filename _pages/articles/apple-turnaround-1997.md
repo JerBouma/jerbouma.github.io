@@ -24,13 +24,13 @@ cover:
   license: "https://creativecommons.org/licenses/by-sa/4.0/"
 ---
 
-In October 1997 Michael Dell, whose company sold more and more computers every year, was asked on a stage what he would do with Apple. "[I'd shut it down and give the money back to the shareholders](https://www.cnet.com/tech/tech-industry/dell-apple-should-close-shop/){:target="_blank"}", he said. It was a harsh thing to say about a competitor, and he was far from alone in doubting the company. Apple had just lost more than $1 billion in a year, and Steve Jobs, one of its founders, was running it until a new chief executive could be found.
+In October 1997 Michael Dell, whose company sold more and more computers every year, was asked on a stage what he would do with Apple. "I'd shut it down and give the money back to the shareholders", he said.[^dell] It was a harsh thing to say about a competitor, and he was far from alone in doubting the company. Apple had just lost more than $1 billion in a year, and Steve Jobs, one of its founders, was running it until a new chief executive could be found.
 
 Apple never did find somebody else, and Jobs stayed. What did he and the people around him change in those first months, and why did it take so many more years before Apple was a growing company again?
 
 ## A World That Ran on Windows
 
-Apple built its own computers and also wrote the operating system that ran on them, which few others did. In the early 1990s people paid extra for that, and the company grew. However, most computers ran on Microsoft's Windows, and those were made by dozens of companies that competed on price. As Windows improved, the [difference with a Macintosh became smaller](https://www.sec.gov/Archives/edgar/data/320193/0001047469-97-006960.txt){:target="_blank"}, and Apple had to lower its own prices to keep up. Revenue and net income per fiscal year, which at Apple ends in September, and in the third tab revenue up to fiscal 2026:
+Apple built its own computers and also wrote the operating system that ran on them, which few others did. In the early 1990s people paid extra for that, and the company grew. However, most computers ran on Microsoft's Windows, and those were made by dozens of companies that competed on price. As Windows improved, the difference with a Macintosh became smaller, and Apple had to lower its own prices to keep up.[^k97] Revenue and net income per fiscal year, which at Apple ends in September, and in the third tab revenue up to fiscal 2026:
 
 {% capture code_sales %}
 ```python
@@ -58,15 +58,15 @@ equity = balance.loc["Total Shareholder Equity", "1995":"1997"]
 
 **In three years Apple lost almost half of its sales.**
 
-A shrinking computer maker has a problem that feeds on itself. [Fewer customers meant fewer companies writing programs for the Macintosh](https://csmonitor.com/1997/0808/080897.econ.econ.1.html){:target="_blank"}, and fewer programs gave the next customer a reason to buy something else. By the summer of 1997 about nine in ten personal computers ran on Windows.
+A shrinking computer maker has a problem that feeds on itself. Fewer customers meant fewer companies writing programs for the Macintosh, and fewer programs gave the next customer a reason to buy something else.[^csm] By the summer of 1997 about nine in ten personal computers ran on Windows.
 
-Apple's own attempt at a modern operating system, Copland, had failed as well. Gilbert Amelio, the chief executive since early 1996, [gave up on it and bought NeXT instead](https://tidbits.com/1997/07/14/amelio-hancock-resign-from-apple/){:target="_blank"}, a small software company run by Steve Jobs. That brought Jobs back as an adviser, and when Amelio resigned in July 1997 he took over in practice.
+Apple's own attempt at a modern operating system, Copland, had failed as well. Gilbert Amelio, the chief executive since early 1996, gave up on it and bought NeXT instead, a small software company run by Steve Jobs. That brought Jobs back as an adviser, and when Amelio resigned in July 1997 he took over in practice.
 
 ## Boos for Bill Gates
 
-In early August Apple's most loyal customers packed a hall in Boston to hear what Jobs was going to do. He told them that Apple had found a partner, and it was the company many of them saw as the enemy. Then the face of Bill Gates, the head of Microsoft, appeared on a giant screen above the stage, and [the hisses and boos drowned out his first sentences](https://csmonitor.com/1997/0808/080897.econ.econ.1.html){:target="_blank"}. Jobs later called it his "[worst and stupidest staging mistake](https://fortune.com/2011/10/24/steve-jobs-my-worst-and-stupidest-staging-event/){:target="_blank"}", because it made Apple look small.
+In early August Apple's most loyal customers packed a hall in Boston to hear what Jobs was going to do. He told them that Apple had found a partner, and it was the company many of them saw as the enemy. Then the face of Bill Gates, the head of Microsoft, appeared on a giant screen above the stage, and the hisses and boos drowned out his first sentences.[^csm] Jobs later called it his "worst and stupidest staging mistake", because it made Apple look small.[^staging]
 
-Microsoft [bought $150 million of Apple shares without voting rights](https://www.sec.gov/Archives/edgar/data/320193/0001047469-97-006960.txt){:target="_blank"}, and it promised to keep making its Office programs for the Macintosh for five years. Apple would ship its computers with Microsoft's internet browser, and the two companies put their long fight over patents aside. The money became the famous part of the story. Cash and debt at the end of each fiscal year:
+Microsoft bought $150 million of Apple shares without voting rights, and it promised to keep making its Office programs for the Macintosh for five years.[^k97] Apple would ship its computers with Microsoft's internet browser, and the two companies put their long fight over patents aside. The money became the famous part of the story. Cash and debt at the end of each fiscal year:
 
 {% capture code_cash %}
 ```python
@@ -93,15 +93,15 @@ cash_from_operations_1998 = cash_flow.loc["Cash Flow from Operations", "1998"]
 
 **The cheque was worth about a tenth of the cash Apple already had.**
 
-So it was welcome, but it can't have saved the company by itself. The promise about Office was worth more, I think. A school or a business that is about to buy computers wants to know that the programs everybody uses will run on them a few years later, and Microsoft had just told them so. An analyst at Goldman Sachs [saw it in a similar way that week](https://csmonitor.com/1997/0808/080897.econ.econ.1.html){:target="_blank"}, calling it a comfort to people thinking of buying a Macintosh. The accounts can't confirm it, since they only show the money.
+So it was welcome, but it can't have saved the company by itself. The promise about Office was worth more, I think. A school or a business that is about to buy computers wants to know that the programs everybody uses will run on them a few years later, and Microsoft had just told them so. An analyst at Goldman Sachs saw it in a similar way that week, calling it a comfort to people thinking of buying a Macintosh.[^csm] The accounts can't confirm it, since they only show the money.
 
 ## Fewer Products and Empty Warehouses
 
-With the customers somewhat reassured, Jobs turned to the company itself. "[Apple is executing wonderfully on many of the wrong things](https://tidbits.com/1997/08/11/boston-macworld-less-flash-less-trash-more-questions/){:target="_blank"}", he had said in Boston, and over the next year many of those things were stopped. [Most of the products disappeared](https://www.industryweek.com/leadership/companies-executives/article/21960994/whats-really-driving-apples-recovery){:target="_blank"}, among them the printers and the Newton, a handheld computer that sold slowly. Apple also ended the licences that let other companies [make and sell computers with its operating system](https://www.sec.gov/Archives/edgar/data/320193/0001047469-97-006960.txt){:target="_blank"}, since the programme cost it more than it brought in.
+With the customers somewhat reassured, Jobs turned to the company itself. "Apple is executing wonderfully on many of the wrong things", he had said in Boston, and over the next year many of those things were stopped.[^tidbits] Most of the products disappeared, among them the printers and the Newton, a handheld computer that sold slowly. Apple also ended the licences that let other companies make and sell computers with its operating system, since the programme cost it more than it brought in.
 
-For the people who worked there it was a hard year, in which [plants were closed and thousands of them lost their jobs](https://www.industryweek.com/leadership/companies-executives/article/21960994/whats-really-driving-apples-recovery){:target="_blank"}.
+For the people who worked there it was a hard year, in which plants were closed and thousands of them lost their jobs.[^iw]
 
-Next to that, there was a problem few customers ever saw. Apple was bad at guessing how many computers it would sell, so it either had too few of a popular model or warehouses full of one nobody wanted. In 1998 Jobs hired Tim Cook from Compaq, the largest maker of personal computers, to run the factories and the supply of parts. "[The product gets stale as fast as milk](https://www.industryweek.com/leadership/companies-executives/article/21960994/whats-really-driving-apples-recovery){:target="_blank"}", Cook said of computers. The parts get cheaper all the time and the next model is always on its way. He handed much of the manufacturing to outside companies and had suppliers hold standard parts until Apple needed them. Margins, and the inventory at the end of each year:
+Next to that, there was a problem few customers ever saw. Apple was bad at guessing how many computers it would sell, so it either had too few of a popular model or warehouses full of one nobody wanted. In 1998 Jobs hired Tim Cook from Compaq, the largest maker of personal computers, to run the factories and the supply of parts. "The product gets stale as fast as milk", Cook said of computers.[^iw] The parts get cheaper all the time and the next model is always on its way. He handed much of the manufacturing to outside companies and had suppliers hold standard parts until Apple needed them. Margins, and the inventory at the end of each year:
 
 {% capture code_margins %}
 ```python
@@ -129,7 +129,7 @@ days_of_inventory = balance.loc["Inventory"] / income.loc["Cost of Goods Sold"] 
 
 Every computer that didn't sit in a warehouse was money back in the bank, and one less to write off later. The costs of research, sales and offices fell sharply as well. Part of that fall was on paper, because the purchase of NeXT had been charged to the year before. Even so, Apple was profitable again within a year of Dell's advice, on lower sales than in the year of the loss.
 
-The iMac, a rounded computer in see-through blue-green plastic, is often given the credit. It reached the shops in August 1998, when that financial year had only weeks left to run, so most of the repair was done before anyone could buy one. In its first weeks it [sold faster than Apple could make it](https://www.industryweek.com/leadership/companies-executives/article/21960994/whats-really-driving-apples-recovery){:target="_blank"}.
+The iMac, a rounded computer in see-through blue-green plastic, is often given the credit. It reached the shops in August 1998, when that financial year had only weeks left to run, so most of the repair was done before anyone could buy one. In its first weeks it sold faster than Apple could make it.
 
 ## The Long Wait for Something New
 
@@ -160,17 +160,17 @@ lowest_close = prices["AAPL"].agg(["min", "idxmin"])
 
 **In September 2000 the shares lost half of their value in a single day.**
 
-The evening before, Apple had warned that [sales in September had been disappointing, also to schools](https://www.apple.com/newsroom/2000/09/28Apple-to-Report-Lower-than-Expected-Fourth-Quarter-Earnings/){:target="_blank"}, one of the markets it depended on. The year that followed ended in a loss again. Apple had become a healthy company, but it was a small one in a market that belonged to others, and it needed something new to sell.
+The evening before, Apple had warned that sales in September had been disappointing, also to schools, one of the markets it depended on. The year that followed ended in a loss again. Apple had become a healthy company, but it was a small one in a market that belonged to others, and it needed something new to sell.
 
-However, it had put money aside since 1998, which paid for a few years of building with hardly any profit. In May 2001 it [opened its first two shops](https://www.apple.com/newsroom/2001/05/15Apple-to-Open-25-Retail-Stores-in-2001/){:target="_blank"}, where people could try a computer before they bought it. In October of that year Jobs showed a small group of journalists [a music player called the iPod](https://www.macworld.com/article/1053499/ipodtimeline.html){:target="_blank"}.
+However, it had put money aside since 1998, which paid for a few years of building with hardly any profit. In May 2001 it opened its first two shops, where people could try a computer before they bought it. In October of that year Jobs showed a small group of journalists a music player called the iPod.
 
-It was no instant success. The first iPod was expensive and [worked only with a Macintosh](https://fortune.com/2007/04/10/the-myth-of-the-instant-ipod-revolution/){:target="_blank"}, which left out nearly everyone, and some people at Apple saw it mainly as a way to sell more computers. That changed step by step. A version for Windows came in 2002, and in the next year [a shop that sold songs one at a time](https://www.apple.com/newsroom/2003/04/28Apple-Launches-the-iTunes-Music-Store/){:target="_blank"} opened, first for Apple's own customers and then for Windows users as well. The company that had nearly gone under against Windows now grew by selling to the people who used it.
+It was no instant success. The first iPod was expensive and worked only with a Macintosh, which left out nearly everyone, and some people at Apple saw it mainly as a way to sell more computers. That changed step by step. A version for Windows came in 2002, and in the next year a shop that sold songs one at a time opened, first for Apple's own customers and then for Windows users as well. The company that had nearly gone under against Windows now grew by selling to the people who used it.
 
-Only in 2005 did Apple sell more than it had in its best year before the crisis. By 2007 the iPod brought in [a large part of all revenue](https://www.sec.gov/Archives/edgar/data/320193/000104746907009340/0001047469-07-009340.txt){:target="_blank"}, and in January of that year Jobs [presented the iPhone](https://www.apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone/){:target="_blank"}. In the fiscal year that ended in September 2026 Apple's revenue was about $479 billion, more than 40 times what it had been in 1995.
+Only in 2005 did Apple sell more than it had in its best year before the crisis. By 2007 the iPod brought in a large part of all revenue, and in January of that year Jobs presented the iPhone. In the fiscal year that ended in September 2026 Apple's revenue was about $479 billion, more than 40 times what it had been in 1995.
 
 ## Then and Now: Nintendo Could Afford to Wait
 
-A Japanese company went through a similar dry spell with far less drama. Around 2008 Nintendo could hardly have done better, since its Wii console was a great success. Its successor, the Wii U, came out in 2012 without [the big new games people were waiting for](https://www.nbcnews.com/tech/video-games/dismal-wii-u-sales-prompt-pay-cuts-nintendo-execs-n18881){:target="_blank"}, and it sold [only a fraction as well](https://www.nintendo.co.jp/ir/en/finance/hard_soft/index.html){:target="_blank"}. Revenue, operating income and cash per fiscal year:
+A Japanese company went through a similar dry spell with far less drama. Around 2008 Nintendo could hardly have done better, since its Wii console was a great success. Its successor, the Wii U, came out in 2012 without the big new games people were waiting for, and it sold only a fraction as well. Revenue, operating income and cash per fiscal year:
 
 {% capture code_then_now %}
 ```python
@@ -196,9 +196,17 @@ cash_in_months_of_revenue = cash / revenue * 12
 
 **At its lowest point Nintendo had almost two years of revenue in the bank, where Apple in 1997 had less than three months.**
 
-Its revenue had fallen even further than Apple's, and it hardly had any debt. When the losses came, its president Satoru Iwata [halved his own pay for a while](https://www.ibtimes.co.uk/nintendo-boss-cuts-salary-save-jobs-lower-paid-workers-1434268){:target="_blank"} to spare the jobs of the people below him, and Nintendo kept working on what came next. That was the Switch, which went on sale in March 2017 and more than doubled Nintendo's sales within a year.
+Its revenue had fallen even further than Apple's, and it hardly had any debt. When the losses came, its president Satoru Iwata halved his own pay for a while to spare the jobs of the people below him, and Nintendo kept working on what came next.[^iwata] That was the Switch, which went on sale in March 2017 and more than doubled Nintendo's sales within a year.
 
 In both cases it was a new product that brought the growth back, and the cash decided how much had to be given up before it arrived. So when a company's sales are falling, I would look first at how long it can keep paying its bills, and then at whether its warehouses are filling up. That tells you something about its chances of surviving, although you can't read from it whether the next product will be an iPod or a Wii U.
+
+[^dell]: [CNET, "Dell: Apple should close shop", October 1997](https://www.cnet.com/tech/tech-industry/dell-apple-should-close-shop/){:target="_blank"}
+[^k97]: [Apple Computer, Form 10-K for the fiscal year ended September 26, 1997](https://www.sec.gov/Archives/edgar/data/320193/0001047469-97-006960.txt){:target="_blank"}
+[^csm]: [Christian Science Monitor, on Macworld Boston and the Microsoft deal, 8 August 1997](https://csmonitor.com/1997/0808/080897.econ.econ.1.html){:target="_blank"}
+[^staging]: [Fortune, "Steve Jobs: my worst and stupidest staging event", 24 October 2011](https://fortune.com/2011/10/24/steve-jobs-my-worst-and-stupidest-staging-event/){:target="_blank"}
+[^tidbits]: [TidBITS, on the Boston Macworld keynote, 11 August 1997](https://tidbits.com/1997/08/11/boston-macworld-less-flash-less-trash-more-questions/){:target="_blank"}
+[^iw]: [IndustryWeek, "What's really driving Apple's recovery"](https://www.industryweek.com/leadership/companies-executives/article/21960994/whats-really-driving-apples-recovery){:target="_blank"}
+[^iwata]: [IBTimes, on the pay cut of Nintendo's president](https://www.ibtimes.co.uk/nintendo-boss-cuts-salary-save-jobs-lower-paid-workers-1434268){:target="_blank"}
 
 ### Data and method
 
