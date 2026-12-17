@@ -4,7 +4,7 @@ seo_title: "Value at Risk Backtest: How VaR Models Did in 2008 and 2020"
 date: 2028-03-16 15:00:00 +0100
 last_modified_at: 2028-03-16
 permalink: /articles/value-at-risk-backtest
-excerpt: "A 99% one-day Value at Risk of the S&P 500 built from the past year of returns was breached on 10 days from September to December 2008, where about one was expected. Faster models halved that, but were caught out when markets turned from calm in 2020."
+excerpt: "A 99% one-day Value at Risk of the S&P 500 built from the past year of returns was breached on 10 days from September to December 2008, where about one was expected. Faster models halved that, but over 2020 as a whole they were breached more often than the slow one."
 description: "Value at Risk backtest on the S&P 500, 1990 to 2025: historical simulation, RiskMetrics EWMA and GARCH in 2008, 2020 and 2022, against the Basel traffic light."
 layout: single
 classes: wide-sidebar article-document
@@ -17,7 +17,7 @@ standfirst: "Since 1996 banks have been tested on how often their Value at Risk 
 key_points:
   - "From September to December 2008 a 99% one-day Value at Risk of the S&P 500 built from the past 250 days was breached on 10 days, against about one expected. RiskMetrics' faster EWMA model was breached on five."
   - "From 1990 to 2025 every model was breached more often than 1% of days: historical simulation 1.6 times as often, the EWMA and GARCH models about twice. In the DAX, FTSE 100 and Nikkei 225 it was the same."
-  - "The fast models lost their lead when markets turned from calm: on the eve of the 2020 sell-off the EWMA model expected a smaller worst day than historical simulation (1.6% against 2.5%)."
+  - "Over 2020 the EWMA model was breached 12 times and historical simulation eight: the fast model's estimate shrinks whenever markets calm down, and it was breached in the quiet weeks before the crash and in the months after it."
 cover:
   image: /assets/images/articles/value-at-risk-backtest/cover.jpg
   alt: "Painting of water pouring through a broken dike at night under a dark storm sky, with people in red standing on the bank to the left and houses on the dike to the right."
@@ -28,9 +28,9 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-From September to December 2008, the months in which Lehman Brothers failed and credit markets froze, the S&P 500 fell by more than its 99% one-day Value at Risk on 10 days. That Value at Risk was built the way most banks built theirs, from the returns of the past year. It should have been breached about once in those four months.
+From September to December 2008, the months in which Lehman Brothers failed and credit markets froze, the S&P 500 fell by more than its 99% one-day Value at Risk on 10 days. That Value at Risk was built in one of the most common ways, from the returns of the past year. It should have been breached about once in those four months.
 
-How did Value at Risk models hold up in a crisis? None of the four I tested passed. The model based on the past year's returns was breached in bunches whenever a crisis dragged on, in 2008 and again in 2022, when the Federal Reserve raised rates to fight inflation. Models that weigh recent days more, such as J.P. Morgan's RiskMetrics, adapted within days and halved the breaches in 2008. They were caught out instead by sudden falls from calm markets, such as the one in February 2020 when the pandemic reached Europe.
+How did Value at Risk models hold up in a crisis? None of the four I tested passed. The model based on the past year's returns was breached in bunches whenever a crisis dragged on, in 2008 and again in 2022, when the Federal Reserve raised rates to fight inflation. Models that weigh recent days more, such as J.P. Morgan's RiskMetrics, adapted within days and halved the breaches in 2008. Over 2020 as a whole, though, they were breached more often than the slow model, because their estimate shrank whenever markets calmed down, in the quiet weeks before the pandemic crash and in the months after it.
 
 Value at Risk is meant to describe the ordinary bad day, and the textbook already says that returns have fatter tails than the normal distribution assumes. What this test adds is how quickly a model notices that the ordinary has changed.
 
@@ -38,7 +38,7 @@ I use daily S&P 500 returns from 1990 to 2025, and the DAX, FTSE 100 and Nikkei 
 
 ## Value at Risk Promised One Bad Day in a Hundred
 
-Value at Risk became the industry's number in October 1994, when J.P. Morgan published RiskMetrics, its method and data for estimating it, free for anyone to use.[^rm] A 99% one-day Value at Risk is the loss that a portfolio should only exceed on one day in a hundred. In January 1996 the Basel Committee let banks set their market risk capital with their own Value at Risk models: at 99%, over ten days and with at least a year of data.[^amend] It also told supervisors how to check them.[^backtest] Count the days in the past 250 on which the loss went beyond the Value at Risk: up to four is the green zone, five to nine the yellow zone, and ten or more the red zone, which the Committee said "almost certainly indicates a problem" with the model. Paul Kupiec turned that count into a statistical test in 1995, and Peter Christoffersen added a second one in 1998 for whether breaches follow each other, which they should not.
+Value at Risk became the industry's number in October 1994, when J.P. Morgan published RiskMetrics, its method and data for estimating it, free for anyone to use.[^rm] A 99% one-day Value at Risk is the loss that a portfolio should only exceed on one day in a hundred. In January 1996 the Basel Committee let banks set their market risk capital with their own Value at Risk models: at 99%, over ten days and with at least a year of data.[^amend] It also told supervisors how to check them.[^backtest] Count the days in the past 250 on which the loss went beyond the Value at Risk: up to four is the green zone, five to nine the yellow zone, and ten or more the red zone, which the Committee said "almost certainly indicates a problem" with the model. Paul Kupiec had published a statistical test of that count in 1995, and Peter Christoffersen added one in 1998 for whether breaches follow each other, which they should not.
 
 The prediction is plain. A correct 99% model is breached on 1% of days, about 2.5 times a year, spread out at random. I tested four models on the S&P 500, each set with only the returns before the day it is tested on. Historical simulation takes the 1% worst return of the past 250 days. The normal model uses the average and volatility of the same 250 days. RiskMetrics' EWMA model uses a volatility in which recent days weigh most, and GARCH(1,1) a volatility model fitted to the past two years. Over 36 years none came close to 1%, and the crises tell why:
 
@@ -79,9 +79,9 @@ backtest = toolkit.risk.get_var_backtest(method="historic", alpha=0.01, window=2
 {% endcapture %}
 {% include ft-chart.html id="vbt-models" src="/assets/data/article-charts.json" label="Breaches of a one-day 99 percent Value at Risk of the S&P 500 for four models, as a multiple of the number expected from 1990 to 2025, and in three crises" code=code_models mcp="Backtest the one-day historical Value at Risk of the S&P 500 ^GSPC at a 0.01 tail probability with a 250-day window from January 1989 to December 2025: how many breaches were there against the number expected?" %}
 
-**Historical simulation was breached 1.6 times as often as it should have been over 36 years, and the three faster or normal models about twice as often.** Part of that is the fat tails I tested in [an earlier article](/articles/fat-tails-stock-returns): the normal distribution that three of the models lean on expects far fewer large falls than stocks deliver. Historical simulation takes its tail from the data itself, which is why it did best over the whole period.
+**Historical simulation was breached 1.6 times as often as it should have been over 36 years, and the three faster or normal models about twice as often.** Part of that is [fat tails](/articles/fat-tails-stock-returns): the normal distribution that three of the models lean on expects far fewer large falls than stocks deliver. Historical simulation takes its tail from the data itself, which is why it did best over the whole period.
 
-The crises turned that order around. In 2022, when the Federal Reserve raised rates faster than it had in four decades and the S&P 500 fell for most of the year, historical simulation had 10 breaches against four for EWMA. The sudden fall of early 2020 caught all of them: eight breaches for historical simulation, six for EWMA and three for GARCH in about ten weeks, where half a breach was expected.
+The crises turned that order around. In 2022, when the Federal Reserve raised rates faster than it had in four decades and the S&P 500 fell for most of the year, historical simulation was breached 10 times and the EWMA model four. The ten weeks of the 2020 crash caught every model several times, GARCH least often, where half a breach was expected.
 
 ## The Past Year Was Too Slow in 2008
 
@@ -118,7 +118,7 @@ The faster model is not the one banks were allowed to use for capital, though. T
 
 ## The Fast Models Were Caught Out by the Calm
 
-The EWMA model's speed works in both directions. After a quiet stretch its estimate shrinks to match, and a sudden fall then finds it at its narrowest. On 21 February 2020, the last trading day before the S&P 500 started its fall as the virus spread beyond China, the EWMA model put the worst day in a hundred at a loss of 1.6%, against 2.5% for historical simulation, which still held the falls of August 2019, when the trade war between the US and China escalated.
+The EWMA model's speed works in both directions. After a quiet stretch its estimate shrinks to match, and a sudden fall then finds it at its narrowest. On 21 February 2020, two days after a record close and just before the sharp falls of late February, when the virus spread to Italy, the EWMA model put the worst day in a hundred at a loss of 1.6%. Historical simulation said 2.5%, because it still held the falls of August 2019, when the trade war between the US and China escalated. In the crash itself the EWMA model was still breached less often than historical simulation. Over the whole of 2020 it was breached 12 times against eight: in the quiet of January and in the swings of June, September and October, each time after its estimate had come down.
 
 Counted the Basel way, over the past 250 trading days, historical simulation sat in the red zone for long stretches and the EWMA model for shorter ones:
 
@@ -151,7 +151,7 @@ share_in_red_zone = (past_250_days >= 10).mean()
 
 **Historical simulation spent 6.8% of the days from 1990 to 2025 in the red zone, the EWMA model 4.7%.** Historical simulation was there for almost two years from late 2007, again from the summer of 2022 into 2023, and briefly in the spring of 2025, after the US announced sweeping tariffs in April. The EWMA model's longest stay started in late February 2020 and, with a short break, lasted into 2021, because the market kept swinging after the crash while its estimate kept falling back. GARCH, the other fast model, was in the red zone more often than either, 8.9% of days, among others after the calm of 2017 ended in a jump in volatility in February 2018.
 
-The pattern is the same in all three: a model is breached in bunches when the market changes faster than the model's memory. A one-year window misses a crisis that builds over weeks, and a three-week memory misses the first fall after a quiet year.
+The pattern is the same for all three models: a model is breached in bunches when the market changes faster than its memory. A one-year window misses a crisis that builds over weeks, and a three-week memory misses the first fall after a quiet year. A risk manager who took the larger of the historical and EWMA estimates each day would never have been in the red zone.
 
 ## The DAX, FTSE 100 and Nikkei 225 Tell the Same Story
 
@@ -194,17 +194,15 @@ for ticker in returns.columns:
 
 ## Passing the Count Is Not Enough
 
-Three things make the test less reassuring than a green zone suggests.
-
 **The count says nothing about the size of the loss.** On the days a model was breached, the S&P 500 lost on average about 1.4 times the Value at Risk, for every model. Two models with the same number of breaches can leave very different losses behind them. That is why the Basel Committee's later market risk rules replaced Value at Risk with Expected Shortfall at 97.5%, the average loss beyond the threshold.[^frtb]
 
-**A count over a whole period hides when the breaches came.** Historical simulation came closest to 1% over 36 years, but it collected most of its excess in a few crisis stretches, when a risk limit matters most. A model that is right on average and wrong in a crisis gives the least protection exactly when it is needed. Christoffersen's test catches that; the Basel count over 250 days only partly does.
+A count over a whole period also hides when the breaches came. Historical simulation came closest to 1% over 36 years, but it collected most of its excess in a few crisis stretches, when a risk limit matters most. A model that is right on average and wrong in a crisis gives the least protection exactly when it is needed. Christoffersen's test catches that, and the Basel count over 250 days only partly does.
 
-**The test is one day; capital was set on ten.** The 1996 rules allowed banks to scale a one-day estimate to ten days with the square root of time, which assumes that today's return says nothing about tomorrow's. In a crisis, volatility clusters, as I showed in the article on [volatility clustering](/articles/volatility-clustering-garch), so bad days come in runs and a ten-day loss can be much larger than the scaled number. After 2008 the Basel Committee added a stressed Value at Risk, calibrated on a year of large losses, on top of the normal one for that reason.[^stressed]
+The test is also one day, while capital was set on ten. The 1996 rules allowed banks to scale a one-day estimate to ten days with the square root of time, which assumes that today's return says nothing about tomorrow's. In a crisis, volatility clusters, as I showed in the article on [volatility clustering](/articles/volatility-clustering-garch), so bad days come in runs and a ten-day loss can be much larger than the scaled number. After 2008 the Basel Committee added a stressed Value at Risk, calibrated on a year of large losses, on top of the normal one, because the trading losses of the crisis had been far larger than the capital set aside for them.[^stressed]
 
 ## What This Means for a Risk Limit
 
-The textbook view holds: a 99% Value at Risk is a reasonable measure of an ordinary bad day, and over long periods historical simulation came within reach of its promise. The test shows where it breaks. No model I tested kept its breaches spread out through 2008, 2020 and 2022, and the reasons differ by model. A one-year window adapts too slowly to a crisis that builds, and a model with a short memory is at its narrowest when a quiet market turns.
+Value at Risk does what the textbook says for the ordinary bad day: at 95%, even a Value at Risk based on the normal distribution was breached about as often as it should be, as the [fat tails test](/articles/fat-tails-stock-returns) showed. At 99% no model passed. Historical simulation came closest, at 1.6 times the expected count, and the crises show where each model breaks. No model I tested kept its breaches spread out through 2008, 2020 and 2022, and the reasons differ by model. A one-year window adapts too slowly to a crisis that builds, and a model with a short memory is at its narrowest when a quiet market turns.
 
 For a risk limit I would not rely on one Value at Risk alone. Taking the larger of the historical and EWMA estimates each day was breached 1.15 times as often as it should have been from 1990 to 2025, and never more than nine times in 250 days, so it never reached the red zone. The price was a Value at Risk about 0.2 percentage points higher than that of historical simulation on an average day. Next to that, a stressed figure from a known bad year and a measure of the loss beyond the threshold cover what the count leaves out. The series to watch is the number of breaches over the past 250 days, together with how close together they come: three breaches in a week say more about a model than three in a year.
 
@@ -218,11 +216,11 @@ For a risk limit I would not rely on one Value at Risk alone. Taking the larger 
 
 **Source:** daily closes of the S&P 500 from January 1985 to December 2025, and of the DAX (from March 1996), FTSE 100 (from February 1996) and Nikkei 225 (from March 2000) to December 2025, from FinancialModelingPrep. These are price indices, without dividends.
 
-**How the series is built:** daily returns from the closes. The data repeat the last close on exchange holidays from the late 1990s, which gives a return of exactly zero; I drop those days, so each window of 250 is 250 trading days.
+**How the series is built:** daily returns from the closes. The data repeat the last close on exchange holidays from the late 1990s, which gives a return of exactly zero. I leave those days out of the test, so they never count as a day without a breach, but the rolling estimates run over the full series, holidays included.
 
-**What I did to it:** four one-day 99% Value at Risk models, each set from the returns before the day it is tested on. Historical simulation is the 1% quantile of the past 250 returns. The normal model is the average plus 2.33 standard deviations below it, over the same 250 days. RiskMetrics EWMA is 2.33 times an exponentially weighted volatility with a decay factor of 0.94 and a mean of zero. GARCH(1,1) has normal shocks, is fitted on the past 504 days and refitted every 21 days. A breach is a day on which the return fell below the estimate. The S&P 500 test runs from January 1990 to December 2025 (8,988 days), the four-market test from January 2001. The Basel count is the number of breaches in the past 250 trading days, with the zones of the 1996 framework. Kupiec's likelihood ratio rejects all four models over 1990 to 2025 (30, 118, 81 and 95 for historical simulation, normal, EWMA and GARCH, against 3.8 at the 5% level), and Christoffersen's test finds bunching in all four (21.0, 19.5, 7.1 and 5.9), strongest for historical simulation: after one of its breaches, the chance of another the next day was 8.2%.
+**What I did to it:** four one-day 99% Value at Risk models, each set from the returns before the day it is tested on. Historical simulation is the 1% quantile of the past 250 returns. The normal model is the average minus 2.33 standard deviations, over the same 250 days. RiskMetrics EWMA is 2.33 times an exponentially weighted volatility with a decay factor of 0.94 and a mean of zero. GARCH(1,1) has normal shocks, is fitted on the past 504 days and refitted every 21 days. A breach is a day on which the return fell below the estimate. The S&P 500 test runs from January 1990 to December 2025 (8,988 days), the four-market test from January 2001. The Basel count is the number of breaches in the past 250 trading days, with the zones of the 1996 framework.
 
-**Limits:** an index is not a trading book. Banks hold options, bonds and currencies, rebalance daily and test against their actual or hypothetical profit and loss, so their results differ from these. The test is one day at 99%, while the 1996 rules set capital on ten days. The models use a normal distribution where noted; a Student t distribution would fatten their tails and lower the counts, which I did not test here.
+**Limits:** an index is not a trading book. Banks hold options, bonds and currencies, rebalance daily and test against their actual or hypothetical profit and loss, so their results differ from these. The test is one day at 99%, while the 1996 rules set capital on ten days. Three of the models use a normal distribution. A Student t distribution would fatten their tails and lower the counts, which I did not test here.
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, with its [Value at Risk](/projects/financetoolkit/docs/risk/value-at-risk-var), [VaR backtest](/projects/financetoolkit/docs/risk/value-at-risk-backtest) and [EWMA volatility](/projects/financetoolkit/docs/risk/ewma-volatility) functions. The Python button on each chart shows the code and the MCP button a question about the data behind it.
 

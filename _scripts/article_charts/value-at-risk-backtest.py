@@ -163,7 +163,7 @@ def main() -> None:
                     f"December 2008, {expected['Mid-February to April 2020']} in mid-February to April 2020 and "
                     f"{expected['2022']} in 2022"
                 ),
-                "format": "number",
+                "format": "count",
                 "x": list(MODELS.values()),
                 "series": [
                     {"name": k, "data": [int(hits[m].loc[a:b].sum()) for m in MODELS]} for k, (a, b) in windows.items()
@@ -227,7 +227,7 @@ def main() -> None:
             f"average Value at Risk of {-sp[['Historical', 'EWMA']].min(axis=1).mean():.1%}, against "
             f"{-sp['Historical'].mean():.1%} for historical simulation and {-sp['EWMA'].mean():.1%} for EWMA.",
         ],
-        "format": "number",
+        "format": "count",
         "x": weekly_dates,
         "series": [
             {"name": MODELS["Historical"], "data": [int(v) for v in weekly["Historical"]]},
@@ -265,7 +265,7 @@ def main() -> None:
                 "label": label,
                 "type": "bar",
                 "subtitle": f"Number of breaches in {label}, daily; about 2.5 expected",
-                "format": "number",
+                "format": "count",
                 "x": [NAMES[t] for t in mhits],
                 "series": [
                     {"name": MODELS[m], "data": [int(h[m].loc[label].sum()) for h in mhits.values()]}
