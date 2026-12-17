@@ -79,7 +79,46 @@ Language models are good at reasoning about companies and poor at listing them. 
 
 ### Classifications Here, Numbers in the Toolkit
 
-The Finance Database holds classifications, not prices or financial statements. That makes it the natural first step of an analysis: find the universe here, then pass the tickers to the [Finance Toolkit MCP server](/projects/financetoolkit/mcp) for their financial statements, ratios, valuation and risk.
+The Finance Database holds classifications, not prices or financial statements. That makes it the first step of an analysis: it finds the companies, and the [Finance Toolkit MCP server](/projects/financetoolkit/mcp) calculates what you want to know about them. A question that needs both shows the difference:
+
+<div class="mcp-flow">
+  <p class="mcp-flow__q"><i class="fas fa-comment-dots" aria-hidden="true"></i> Which large Dutch technology companies earn the most on the capital they invest?</p>
+  <p class="mcp-flow__legend"><span class="mcp-flow__who--model"><i class="fas fa-brain" aria-hidden="true"></i> Model</span><span class="mcp-flow__who--server"><i class="fas fa-database" aria-hidden="true"></i> Finance Database</span><span class="mcp-flow__who--ft"><i class="fas fa-calculator" aria-hidden="true"></i> Finance Toolkit</span></p>
+  <div class="mcp-flow__lanes">
+  <div class="mcp-flow__lane mcp-flow__lane--none">
+    <div class="mcp-flow__head"><strong>Model alone</strong></div>
+    <ol>
+    <li class="mcp-flow__step"><span class="mcp-flow__who mcp-flow__who--model"><i class="fas fa-brain" aria-hidden="true"></i><span class="visually-hidden">Model</span></span><span class="mcp-flow__text">Reads your question</span></li>
+    <li class="mcp-flow__step mcp-flow__step--risk"><span class="mcp-flow__who mcp-flow__who--model"><i class="fas fa-brain" aria-hidden="true"></i><span class="visually-hidden">Model</span></span><span class="mcp-flow__text">Lists companies from memory</span><b class="mcp-flow__mark" aria-label="Room for error">!</b></li>
+    <li class="mcp-flow__step mcp-flow__step--risk"><span class="mcp-flow__who mcp-flow__who--model"><i class="fas fa-brain" aria-hidden="true"></i><span class="visually-hidden">Model</span></span><span class="mcp-flow__text">Looks up the numbers on the web</span><b class="mcp-flow__mark" aria-label="Room for error">!</b></li>
+    <li class="mcp-flow__step"><span class="mcp-flow__who mcp-flow__who--model"><i class="fas fa-brain" aria-hidden="true"></i><span class="visually-hidden">Model</span></span><span class="mcp-flow__text">Explains the result</span></li>
+    </ol>
+    <p class="mcp-flow__sum">A list that misses names, with numbers of unknown definition</p>
+  </div>
+  <div class="mcp-flow__lane mcp-flow__lane--raw">
+    <div class="mcp-flow__head"><strong>Finance Toolkit alone</strong></div>
+    <ol>
+    <li class="mcp-flow__step"><span class="mcp-flow__who mcp-flow__who--model"><i class="fas fa-brain" aria-hidden="true"></i><span class="visually-hidden">Model</span></span><span class="mcp-flow__text">Reads your question</span></li>
+    <li class="mcp-flow__step mcp-flow__step--risk"><span class="mcp-flow__who mcp-flow__who--model"><i class="fas fa-brain" aria-hidden="true"></i><span class="visually-hidden">Model</span></span><span class="mcp-flow__text">Has to guess the tickers</span><b class="mcp-flow__mark" aria-label="Room for error">!</b></li>
+    <li class="mcp-flow__step mcp-flow__step--safe"><span class="mcp-flow__who mcp-flow__who--ft"><i class="fas fa-calculator" aria-hidden="true"></i><span class="visually-hidden">Finance Toolkit</span></span><span class="mcp-flow__text">Calculates the return on invested capital</span><b class="mcp-flow__mark"><i class="fas fa-check" aria-hidden="true"></i></b></li>
+    <li class="mcp-flow__step"><span class="mcp-flow__who mcp-flow__who--model"><i class="fas fa-brain" aria-hidden="true"></i><span class="visually-hidden">Model</span></span><span class="mcp-flow__text">Explains the result</span></li>
+    </ol>
+    <p class="mcp-flow__sum">Exact numbers, for whichever companies it was given</p>
+  </div>
+  <div class="mcp-flow__lane mcp-flow__lane--ft">
+    <div class="mcp-flow__head"><strong>Database and Toolkit</strong></div>
+    <ol>
+    <li class="mcp-flow__step"><span class="mcp-flow__who mcp-flow__who--model"><i class="fas fa-brain" aria-hidden="true"></i><span class="visually-hidden">Model</span></span><span class="mcp-flow__text">Reads your question</span></li>
+    <li class="mcp-flow__step mcp-flow__step--safe"><span class="mcp-flow__who mcp-flow__who--server"><i class="fas fa-database" aria-hidden="true"></i><span class="visually-hidden">Finance Database</span></span><span class="mcp-flow__text">Finds every matching company and its listings</span><b class="mcp-flow__mark"><i class="fas fa-check" aria-hidden="true"></i></b></li>
+    <li class="mcp-flow__step mcp-flow__step--safe"><span class="mcp-flow__who mcp-flow__who--ft"><i class="fas fa-calculator" aria-hidden="true"></i><span class="visually-hidden">Finance Toolkit</span></span><span class="mcp-flow__text">Calculates the return on invested capital</span><b class="mcp-flow__mark"><i class="fas fa-check" aria-hidden="true"></i></b></li>
+    <li class="mcp-flow__step"><span class="mcp-flow__who mcp-flow__who--model"><i class="fas fa-brain" aria-hidden="true"></i><span class="visually-hidden">Model</span></span><span class="mcp-flow__text">Explains the result</span></li>
+    </ol>
+    <p class="mcp-flow__sum">The full list first, then documented numbers</p>
+  </div>
+  </div>
+</div>
+
+The model still decides what to ask and writes the answer. The Database makes sure no company is missing and that each ticker is the right listing, and the Toolkit does the calculation. The Database needs no key. The Toolkit asks for one once, and both servers take the same few minutes to add.
 
 ## Installation
 
