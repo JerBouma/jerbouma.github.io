@@ -4,7 +4,7 @@ seo_title: "Microsoft's Lost Decade: Why the Stock Went Nowhere"
 date: 2027-05-18 15:00:00 +0200
 last_modified_at: 2027-05-18
 permalink: /articles/microsoft-lost-decade
-excerpt: "Microsoft's earnings per share tripled between the fiscal years to June 2000 and June 2014, while the share price rose 4%. The price-to-earnings ratio fell from 47 to 16, and the shares only closed above their record of 27 December 1999 again on 21 October 2016."
+excerpt: "Under Steve Ballmer, Microsoft earned more every year, and its shareholders waited almost 17 years for the share price to pass its 1999 record."
 description: "Microsoft's lost decade in numbers: earnings per share tripled from 2000 to 2014, the P/E fell from 47 to 16 and the share price took until 2016 to pass its 1999 high."
 layout: single
 classes: wide-sidebar article-document
@@ -13,11 +13,7 @@ collection: article
 tags: [Fundamental Analysis, Company History]
 share: true
 series: company
-standfirst: "Under Steve Ballmer, Microsoft kept selling more software and earning more on every share. For 14 years its shareholders had almost nothing to show for it in the share price."
-key_points:
-  - "Microsoft's diluted earnings per share rose from $0.85 in the fiscal year to June 2000 to $2.63 in the year to June 2014, while the share price on the last day of those years went from $40.00 to $41.70."
-  - "The price-to-earnings ratio fell from 47.1 to 15.9 over those years, which took about two thirds off the price and cancelled the tripling of earnings."
-  - "Microsoft paid $227.6 billion in buybacks and dividends in the fiscal years 2001 to 2014, and with dividends reinvested the shares passed their 1999 high on 16 July 2014, more than two years before the share price did."
+standfirst: "At the end of 1999 Microsoft's software ran on almost every office computer in the world, and its shares had never been worth more. Then a new chief executive took over."
 cover:
   image: /assets/images/articles/microsoft-lost-decade/cover.jpg
   alt: "The glass and brick entrance of building 17 on Microsoft's main campus in Redmond, with wide concrete steps, a paved forecourt and white flowers in a planter on the right."
@@ -28,13 +24,13 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-Microsoft's shares closed at $59.56 on 27 December 1999, adjusted for later splits. They did not close higher again until 21 October 2016, almost 17 years later, and in the meantime its earnings per share tripled.
+At the end of the 1990s Microsoft was the company of the personal computer. Windows started up almost every office and home computer in the world, Office was the software people used on it, and the shares had risen year after year as more of those computers were sold. On 27 December 1999 they closed at a record, adjusted for later splits. A few weeks later, in January 2000, Bill Gates handed the job of chief executive to Steve Ballmer, his friend from Harvard, who had joined Microsoft in 1980 as one of its first managers.
 
-How can a company earn three times as much per share while its share price goes nowhere? This is because of the multiple, the price investors pay for each dollar of earnings. At the end of its fiscal year to June 2000, Microsoft's shares cost 47 times its earnings per share of that year, and by June 2014 they cost 16 times. The fall in the multiple took away about everything the growth in earnings added. That makes Microsoft under Steve Ballmer, who became chief executive in January 2000 and handed over to Satya Nadella on 4 February 2014, the clearest case I know of a growing business whose shares had been priced for far more growth. I follow it through Microsoft's daily share price against the S&P 500 from March 1998 to 2016 and its annual statements for the fiscal years to June 1995 to 2014.
+What followed is one of the odder stretches in the history of a large company. Under Ballmer Microsoft kept selling more software and earning more on each share, and the people who owned those shares had almost nothing to show for it. How can a business keep growing while its share price goes nowhere for so long? I follow that question through Microsoft's share price from 1998 and its annual accounts up to 2014, the year Ballmer left.
 
-## The Shares Lost 64% in One Year
+## A Courtroom and a Bursting Bubble
 
-Microsoft entered 2000 at 84 times the earnings per share of its fiscal year to June 1999. Microsoft and the S&P 500 from March 1998 to 2016, both set to 100 at that record close, where Microsoft falls much further and stays down for much longer:
+The first year under Ballmer went wrong on two fronts at once. The American government had taken Microsoft to court for the way it used its hold over Windows against rivals such as the Netscape browser, and in the spring of 2000 the case came to a ruling. Microsoft's share price and the S&P 500, both set to 100 at the record of December 1999:
 
 {% capture code_price %}
 ```python
@@ -64,15 +60,15 @@ close_2025 = prices.loc["2025-12-31", ("Close", "MSFT")]
 {% endcapture %}
 {% include ft-chart.html id="mld-price" src="/assets/data/article-charts.json" label="Share price of Microsoft and the S&P 500, weekly closing prices with 27 December 1999 set to 100, March 1998 to December 2016 and to December 2025, and Microsoft with dividends reinvested to December 2016" code=code_price mcp="What were the daily closing prices of Microsoft (MSFT) and the S&P 500 (^GSPC) from 1 March 1998 to 31 December 2025 according to Yahoo Finance, how far below its close of 27 December 1999 was Microsoft at the end of 2000 and at its lowest, on which date did it first close above that level again, and where did both stand at the end of 2025 compared with 27 December 1999?" %}
 
-**By the end of 2000 Microsoft's shares were 63.6% below their record, while the S&P 500 was 9.4% lower.** The court and the market turned against it in the same months. On 3 April 2000 Judge Thomas Penfield Jackson ruled that Microsoft had broken the Sherman Act by protecting its Windows monopoly, and the shares lost 14.5% that day while the S&P 500 rose 0.5%. Next to that, the technology bubble of the late 1990s was deflating, which took the multiples of every large software and hardware company down with it.
+**Within a year Microsoft's shares had lost almost two thirds of their value, a far deeper fall than the market as a whole.**
 
-The lowest close came on 9 March 2009, at $15.15, or 74.6% below the record, when the S&P 500 was 53.6% down. On the day Nadella took over, the shares were still 39.0% below their 1999 level, while the S&P 500 was 20.5% above it.
+On 3 April 2000 Judge Thomas Penfield Jackson ruled that Microsoft had broken the Sherman Act, the American competition law, by protecting its Windows monopoly, and the shares lost about a seventh of their value that day while the S&P 500 rose.[^ruling] Next to that, the internet bubble of the late 1990s was bursting. Investors had paid almost any price for technology companies, and as that faith went, the prices of the largest software and hardware companies came down with everything else.
 
-Under Nadella the shares climbed far past their old record. In December 2025 they ended the year at $483.62, 8.1 times their close of 27 December 1999, while the S&P 500 was at 4.7 times its level of that day, both without dividends.
+The shares never really recovered under Ballmer. In March 2009, in the depths of the financial crisis, they were three quarters below their record. When he handed over to Satya Nadella in February 2014, Microsoft was still well below its level of December 1999, while the S&P 500 stood above it.[^nadella] Only in the autumn of 2016 did the share price close above its old record. In December 2025, after more than a decade under Nadella, the shares were worth about eight times their record close of 1999, while the S&P 500 was at less than five times its level of that day (the third tab), in both cases without dividends.
 
-## Earnings Per Share Tripled
+## The Business Kept Growing
 
-Nothing in Microsoft's accounts points to a company in trouble. Revenue grew in every fiscal year but one, and profits went up with it. Its revenue, net income and diluted earnings per share for the fiscal years to June 1995 to 2014, where both lines keep climbing through the years the shares went nowhere:
+Anyone who read only Microsoft's annual reports in those years would have seen a company in good health. Its revenue, net income and earnings per share for the fiscal years to June 1995 to 2014:
 
 {% capture code_earnings %}
 ```python
@@ -89,13 +85,13 @@ growth_2000_to_2014 = income["2014"] / income["2000"]
 {% endcapture %}
 {% include ft-chart.html id="mld-earnings" src="/assets/data/article-charts.json" label="Revenue, net income and diluted earnings per share of Microsoft per fiscal year to June, 1995 to 2014" code=code_earnings mcp="What were the revenue, net income, diluted earnings per share and diluted number of shares of Microsoft (MSFT) in each fiscal year from 1995 to 2014, and how much did each change between 2000 and 2014?" %}
 
-**Diluted earnings per share went from $0.85 in the fiscal year to June 2000 to $2.63 in the year to June 2014, 3.1 times as much.** Revenue grew from $23.0 billion to $86.8 billion. The one year it fell was the year to June 2009, the recession year in which companies stopped buying new computers.
+**Under Ballmer Microsoft's earnings per share tripled.**
 
-Net income grew more slowly than earnings per share, from $9.4 billion to $22.1 billion, or 2.3 times as much. The rest came from a smaller number of shares: the diluted count fell from 11.1 billion to 8.4 billion, so each share held a 32% larger part of the profit. The dip in the year to June 2012 is a $6.2 billion write-down of goodwill in Microsoft's online services business, which took $0.73 off earnings per share.
+Revenue rose from about $23 billion to almost four times as much. Windows and Office kept selling with every new computer, its server and database software grew into a business that companies came to depend on, and in 2001 it launched the Xbox. The only year revenue fell was the one to June 2009, the recession, when companies put off buying new computers. Earnings per share grew faster than profit itself, because Microsoft had fewer shares at the end of these years than at the start, so each share held a larger part of the profit. Where those shares went is a story of its own, and I come back to it below.
 
-## The Multiple Fell From 47 to 16
+## Investors Stopped Paying for the Future
 
-The price-to-earnings ratio is the share price divided by earnings per share, here the price on the last trading day of June divided by the earnings of the fiscal year that ended that day. It says how many years of current earnings the market pays for a share. Microsoft's ratio for the fiscal years 1998 to 2014, and the price split into its two parts:
+The share price is the earnings per share times the price-to-earnings ratio, the number of years of current earnings that investors are willing to pay for a share. If earnings triple and the price stays put, the ratio has to fall by two thirds. Microsoft's ratio at the end of each fiscal year, and the price split into those two parts:
 
 {% capture code_pe %}
 ```python
@@ -119,15 +115,17 @@ split["share price"] = split["earnings per share"] * split["price-to-earnings"]
 {% endcapture %}
 {% include ft-chart.html id="mld-pe" src="/assets/data/article-charts.json" label="Price-to-earnings ratio of Microsoft at the end of each fiscal year, 1998 to 2014, and the share price, earnings per share and ratio with 2000 set to 100" code=code_pe mcp="What was the price-to-earnings ratio of Microsoft (MSFT) at the end of each fiscal year from 1998 to 2014, and how much did its diluted earnings per share and its share price on the last day of each fiscal year change between 2000 and 2014?" %}
 
-**The ratio fell from 47.1 in June 2000 to 15.9 in June 2014, a fall of 66%, and earnings per share rose 209%.** Multiply the two and the share price comes out 4% higher, from $40.00 to $41.70 over 14 years. The low point of the ratio was 9.7, in June 2011.
+**In the summer of 2000 a Microsoft share cost 47 times its yearly earnings, and by 2014 it cost 16 times.**
 
-My reading is that the market of 1999 priced Microsoft as if the growth of the 1990s would carry on for another decade or two. In the fiscal years 1995 to 2000, net income grew more than sixfold. From 2000 to 2014 it grew at about 6% a year, which is a good rate for a mature company and far from what a ratio of 47 assumes. The rest was the market moving Microsoft from one group of companies to the other: in the late 1990s it was priced as the platform of the internet, and by 2011 as a seller of Windows and Office licences to a PC market that had stopped growing. The data shows that the ratio fell, but it can't show which of those reasons weighed most.
+The two movements cancelled each other almost exactly, which left the share price 4% higher after 14 years. My reading is that the market of 1999 had priced Microsoft as if the growth of the 1990s would carry on for another decade or two. In the second half of the 1990s its net income grew more than sixfold, as the PC spread from offices into homes. From 2000 its profit grew at about 6% a year, which is a good rate for a mature company and far below what a ratio of 47 assumes.
 
-I wrote about the same arithmetic for a group of companies in [the 1973 and 1974 bear market](/articles/stock-market-crash-1973-1974), when the Nifty Fifty kept growing their profits as their multiples halved.
+Next to that, the market changed its mind about what Microsoft was. In the late 1990s it was priced as the platform the internet would run on. Then Google took search, Apple's iPhone of 2007 and iPad of 2010 put computing in people's pockets, and those devices did not run Windows. By the time the ratio reached its low in 2011, investors seemed to see Microsoft as a seller of licences to a PC market that had stopped growing. The numbers show that the ratio fell, but they can't show which of those reasons weighed most.
 
-## Microsoft Handed Back $228 Billion
+I wrote about the same arithmetic for a group of companies in [the 1973 and 1974 bear market](/articles/stock-market-crash-1973-1974), when the Nifty Fifty kept growing their profits while their multiples halved.
 
-A company that earns more than it can reinvest at a high return gives the cash back, and Microsoft became such a company in these years. Its buybacks and dividends per fiscal year, and its number of shares:
+## The Cash Went Back to the Shareholders
+
+A company that earns more than it can put to good use inside the business has little choice but to hand the money back, and in these years Microsoft became such a company. Its buybacks and dividends per fiscal year, and its number of shares:
 
 {% capture code_payout %}
 ```python
@@ -145,13 +143,15 @@ free_cash_flow_2001_to_2014 = cash_flow.loc["Free Cash Flow", "2001":"2014"].sum
 {% endcapture %}
 {% include ft-chart.html id="mld-payout" src="/assets/data/article-charts.json" label="Buybacks and dividends paid by Microsoft per fiscal year to June in billions of dollars, and its diluted number of shares, 1995 to 2014" code=code_payout mcp="How much did Microsoft (MSFT) spend on buying back its own shares and on dividends in each fiscal year from 1995 to 2014, how did its diluted number of shares change, and what was its free cash flow over the fiscal years 2001 to 2014?" %}
 
-**In the fiscal years 2001 to 2014 Microsoft spent $140.6 billion on buybacks and $87.0 billion on dividends, $227.6 billion in total and 87% of its free cash flow of those years.** In January 2003 it declared its first dividend on its common shares. On 20 July 2004 its board approved a special dividend of $3.00 a share and a plan to buy back up to $30 billion of shares over four years. The special dividend came to $32.6 billion, paid on 2 December 2004, and it took Microsoft's cash and short-term investments from $60.6 billion to $37.8 billion in a year.
+**From 2001 to 2014 Microsoft spent close to $230 billion on buybacks and dividends, the large majority of the cash its business brought in.**
 
-The share price on its own leaves that cash out. With every dividend reinvested in the shares, Microsoft passed its record of 27 December 1999 on 16 July 2014, more than two years before the share price did (the second tab of the first chart). For shareholders who held on through those 14 and a half years, that is a return of about zero, dividends included.
+For most of its history Microsoft had paid no dividend at all, as a growing company that kept its cash. That changed in January 2003, when it declared its first dividend on its common shares. In the summer of 2004 the board went much further, with a one-off special dividend of $3 a share and a plan to buy back up to $30 billion of shares over four years.[^special] The special dividend, paid that December, came to more than $32 billion and took a large bite out of the cash pile Microsoft had built up in the 1990s. Buybacks then became a fixed part of the years under Ballmer, which is where the shrinking number of shares in the earnings chart came from.
 
-## Then and Now: Disney Earned 71% More and Its Shares Fell
+That cash is missing from the share price alone. With every dividend put back into the shares, an investor from December 1999 was back at the old record in the summer of 2014, more than two years before the share price got there (the second tab of the first chart). Over 14 and a half years that is a return of about nothing, dividends included, for someone who held on through all of it.
 
-The same mechanism, a business that keeps growing while the market cuts what it pays for that growth, showed up at Disney. After the close on 4 August 2015 Disney lowered its forecast for operating income growth at its cable networks to the mid-single digits from the high single digits, and its chief executive, Bob Iger, said ESPN had seen 'modest' subscriber losses as viewing moved to digital platforms. Disney's shares against the S&P 500 to the end of 2018, and its earnings per share and price-to-earnings ratio per fiscal year:
+## Then and Now: Disney and the Cable Bundle
+
+A business that keeps growing while the market cuts what it pays for that growth is not unique to Microsoft. In the summer of 2015 the same thing started at Disney. Its cable channels, with ESPN as the largest, earned much of its profit, because almost every American household with cable television paid for them in its monthly bill. More and more people, though, were cancelling cable and watching online. In August 2015 Disney lowered its outlook for the profit growth of its cable networks, and its chief executive, Bob Iger, spoke of 'modest' subscriber losses at ESPN.[^disney] Disney's shares against the S&P 500 to the end of 2018, and its earnings per share and price-to-earnings ratio:
 
 {% capture code_then_now %}
 ```python
@@ -174,11 +174,18 @@ price_to_earnings = toolkit.ratios.get_price_to_earnings_ratio()
 {% endcapture %}
 {% include ft-chart.html id="mld-then-now" src="/assets/data/article-charts.json" label="Share price of Disney and the S&P 500, weekly closing prices with 4 August 2015 set to 100, August 2015 to December 2018, and Disney's diluted earnings per share and price-to-earnings ratio per fiscal year, 2014 to 2018" code=code_then_now mcp="What were the daily closing prices of Disney (DIS) and the S&P 500 (^GSPC) from 1 August 2015 to 31 December 2018, how much did Disney fall on 5 August 2015, and what were its diluted earnings per share and price-to-earnings ratio in each fiscal year from 2014 to 2018?" %}
 
-**Disney's shares fell 9.2% on 5 August 2015 and closed 2018 9.9% below their level of 4 August 2015, while the S&P 500 was 19.8% higher.** Over the same years diluted earnings per share rose from $4.90 in fiscal 2015 to $8.36 in fiscal 2018, 71% more, and the price-to-earnings ratio fell from 21.0 to 14.0. Part of the rise in 2018 came from the lower US corporate tax rate that applied from January of that year, but operating income, before tax, still grew 12% over the three years, and the number of shares fell 12%.
+**Disney earned about 70% more per share over the next three years, and its shares still ended 2018 lower than before that announcement.**
 
-The two cases differ in size and in where the multiple started. Microsoft began at 47 times earnings and needed 14 years for its earnings to make up the fall in the ratio. Disney began at 21 times, and three years of earnings growth almost made up for a ratio that fell by a third. In both the market had stopped paying for the growth of the old business, the PC for Microsoft and the cable bundle for Disney, and the accounts showed no sign of it yet. Based on these two cases, I would read the price-to-earnings ratio against its own history, together with the growth of earnings per share as a whole and of the part of the business the market worries about, here Windows licences and cable subscribers. However, none of these says what the shares are worth.
+The ratio investors paid for its earnings fell by a third in those years, while the market around it rose. Part of the jump in 2018 came from the lower American corporate tax rate, but Disney's operating profit before tax kept growing as well. The two cases differ in size and in where the ratio started. Microsoft began at 47 times earnings and needed 14 years of growth to make up for the fall, while Disney began at 21 times and almost made it up in three.
+
+In both, the market stopped paying for the growth of the old business, the PC for Microsoft and the cable bundle for Disney, before the accounts showed any sign of trouble. Based on these two cases, I would read a company's price-to-earnings ratio against its own history, together with the growth of the part of the business that investors worry about, here Windows licences and cable subscribers. However, none of these says what the shares are worth.
 
 I wrote about Microsoft's whole history as a listed company, including the years under Nadella, in [how Microsoft has changed since its IPO](/articles/microsoft-financial-history-finance-toolkit).
+
+[^ruling]: [US Department of Justice, Conclusions of Law in U.S. v. Microsoft, 3 April 2000](https://www.justice.gov/atr/cases/ms_conclusions.htm){:target="_blank"}
+[^nadella]: [Microsoft, release of 4 February 2014](https://news.microsoft.com/2014/02/04/microsoft-board-names-satya-nadella-as-ceo/){:target="_blank"}
+[^special]: [Microsoft, annual report on Form 10-K for the fiscal year to June 2004](https://www.sec.gov/Archives/edgar/data/789019/000119312504150689/0001193125-04-150689-index.htm){:target="_blank"}
+[^disney]: [Reuters on Disney's results of 4 August 2015, as republished by Business Standard](https://www.business-standard.com/article/reuters/disney-shares-drop-after-company-lowers-cable-outlook-115080500062_1.html){:target="_blank"}
 
 ### Data and method
 
@@ -186,7 +193,7 @@ I wrote about Microsoft's whole history as a listed company, including the years
 
 **How the series is built:** the share prices are in dollars, adjusted for splits and without dividends, except the second tab of the first chart, which reinvests Microsoft's dividends. The S&P 500 is a price index. Microsoft's fiscal year ends on 30 June and Disney's on the Saturday nearest 30 September. Earnings per share are diluted.
 
-**What I did to it:** the share prices are set to 100 on 27 December 1999 for Microsoft and on 4 August 2015 for Disney, and the charts show the last close of each week. The price-to-earnings ratio divides the share price on the last trading day of the fiscal year by the diluted earnings per share of that year. In the split of the share price, price, earnings per share and ratio are each set to 100 in the fiscal year to June 2000, so the price line is the product of the other two. Buybacks are the cash paid for Microsoft's own shares in the cash flow statement, and the $227.6 billion adds them to the dividends paid for the fiscal years 2001 to 2014, the first full fiscal year under Ballmer to his last. The 84 times earnings divides the close of 27 December 1999 by the earnings per share of the fiscal year to June 1999.
+**What I did to it:** the share prices are set to 100 on 27 December 1999 for Microsoft and on 4 August 2015 for Disney, and the charts show the last close of each week. The price-to-earnings ratio divides the share price on the last trading day of the fiscal year by the diluted earnings per share of that year. In the split of the share price, price, earnings per share and ratio are each set to 100 in the fiscal year to June 2000, so the price line is the product of the other two. Buybacks are the cash paid for Microsoft's own shares in the cash flow statement, and the $227.6 billion adds them to the dividends paid for the fiscal years 2001 to 2014, the first full fiscal year under Ballmer to his last.
 
 **Limits:** the daily prices of Microsoft in the source start in February 1998, so the share price chart and the price-to-earnings ratio start in 1998. The price-to-earnings ratio uses the earnings of the year just ended, so one-off charges such as the write-down of 2012 lift it for a year. Microsoft's statements for the early 2000s are as restated later, including the expense for employee stock options, so they can differ from the figures first published. The reasons I give for the fall in the ratio are readings that these numbers can't test.
 
