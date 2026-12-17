@@ -73,7 +73,6 @@ def charts() -> tuple[dict, dict]:
     events = [
         {"x": "2004-01-09", "label": "Reserves cut"},
         {"x": "2004-03-03", "label": "Chairman out"},
-        {"x": "2004-04-19", "label": "Report published"},
         {"x": "2005-07-20", "label": "One company"},
     ]
     out["srs-price"] = {
@@ -127,7 +126,7 @@ def charts() -> tuple[dict, dict]:
     out["srs-then-now"] = {
         **chart("line", "Share price of Rio Tinto", then, {"RIO.L": "Rio Tinto", "Benchmark": "FTSE 100"}, "number", 1),
         "subtitle": "Daily closing price in London, 16 January 2013 = 100, to 31 December 2017",
-        "markers": [{"x": "2013-01-17", "label": "Write-down, CEO out"}, {"x": "2016-01-20", "label": "Commodity low"}, {"x": "2017-10-17", "label": "SEC and FCA"}],
+        "markers": [{"x": "2013-01-17", "label": "Write-down"}, {"x": "2016-01-20", "label": "Commodity low"}, {"x": "2017-10-17", "label": "SEC and FCA"}],
         "note": [
             "Prices leave out dividends. 16 January 2013 is the last close before Rio Tinto announced the write-down and the departure of its chief executive.",
         ],

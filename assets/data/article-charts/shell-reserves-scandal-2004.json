@@ -3083,10 +3083,6 @@
        "label": "Chairman out"
       },
       {
-       "x": "2004-04-19",
-       "label": "Report published"
-      },
-      {
        "x": "2005-07-20",
        "label": "One company"
       }
@@ -30361,7 +30357,7 @@
    "markers": [
     {
      "x": "2013-01-17",
-     "label": "Write-down, CEO out"
+     "label": "Write-down"
     },
     {
      "x": "2016-01-20",
