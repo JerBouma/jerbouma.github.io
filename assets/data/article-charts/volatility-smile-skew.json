@@ -1485,7 +1485,8 @@
    ],
    "format": "percent",
    "note": [
-    "The past-month yardstick is the standard deviation of the S&P 500's daily log returns over the 21 trading days before each day, scaled to 21 days. It is lower than the VIX on most days, so the same fall counts as more standard deviations."
+    "The past-month yardstick is the standard deviation of the S&P 500's daily log returns over the 21 trading days before each day, scaled to 21 days. It is lower than the VIX on most days, so the same fall counts as more standard deviations.",
+        "The VIX was above the volatility of the next 21 trading days on 85% of days. At three standard deviations, falls came after 1.4% of days with the past-month yardstick, against 1.5% priced."
    ],
    "source": "Cboe, SKEW Index and VIX Index, and S&P Dow Jones Indices, S&P 500 (daily closes) via Yahoo Finance, data to 31 December 2025"
   }
