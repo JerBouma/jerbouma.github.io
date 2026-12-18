@@ -4,8 +4,8 @@ seo_title: "DuPont Analysis Tested on the S&P 500 Since 1990"
 date: 2028-06-22 15:00:00 +0200
 last_modified_at: 2028-06-22
 permalink: /articles/dupont-analysis-roe
-excerpt: "From 1990 to 2024 the typical S&P 500 company more than doubled its profit margin, yet its return on equity hardly moved, because its assets turned over half as often."
-description: "DuPont analysis tested on S&P 500 companies from 1990 to 2024: margins doubled, asset turnover halved, return on equity stayed near 15%, and turnover lasted longest."
+excerpt: "From 1990 to 2024 the typical S&P 500 company more than doubled its profit margin, yet its return on equity hardly moved, because each dollar of its assets brought in half as much in sales."
+description: "DuPont analysis tested on S&P 500 companies from 1990 to 2024: margins more than doubled, asset turnover halved, return on equity hardly moved, and turnover was the part that lasted."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "The DuPont formula splits a company's return on equity into its profit margin, how hard its assets work and how much it borrows. I used it on the largest US companies to see where their returns came from, and which part lasts."
 key_points:
-  - "The typical S&P 500 company kept about 5 cents of each dollar of sales as profit in 1990 and almost 12 cents in 2024, yet its return on equity stayed close to 15%, because its assets turned over half as often."
-  - "Asset turnover was the part that lasted: more than four in five companies in its top fifth were still there five years later, against half for return on equity itself."
-  - "A high return on equity faded toward the middle within a few years and did not earn a higher share return. Companies with negative equity, about one in fifteen members by 2024, turn the ratio upside down."
+  - "The typical S&P 500 company more than doubled its profit margin from 1990 to 2024, yet its return on equity hardly moved, because each dollar of its assets brought in half as much in sales."
+  - "How hard a company's assets work was the part that lasted: more than four in five companies in the top fifth on asset turnover were still there five years later, against half on return on equity."
+  - "A high return on equity faded toward the middle and did not earn a higher share return. When equity turns negative, as it did at McDonald's, the ratio stops meaning anything."
 cover:
   image: /assets/images/articles/dupont-analysis-roe/cover.jpg
   alt: "A black and white photograph of two women pushing a wooden cart loaded with powder along a plank walkway between wooden sheds and trees."
@@ -30,13 +30,13 @@ cover:
 
 In the years before the First World War, the DuPont powder company already judged each of its businesses by one number: the net earnings it made on the assets put into it.[^johnson] Splitting that return on investment into the profit on each dollar of sales and the sales on each dollar of assets became known as the DuPont formula. Add a third number, how much of the assets is paid for with the shareholders' own money, and you have the DuPont analysis of return on equity that every finance course teaches.
 
-What does it say about the largest US companies? From 1990 to 2024 the typical member of the S&P 500 more than doubled its profit margin, yet its return on equity hardly moved, because its assets turned over half as often. Of the three parts, turnover lasted longest, and a high return on equity mostly faded back toward the middle within five years.
+What does it say about the largest US companies? From 1990 to 2024 the typical member of the S&P 500 more than doubled its profit margin, yet the return on its shareholders' money hardly moved, because each dollar of its assets brought in half as much in sales. Of the three parts, how hard the assets work lasted longest, and a high return on equity mostly faded back toward the middle within five years.
 
-Return on equity is where many stock screens start, and a high one is often read as the sign of a good business. The DuPont split shows whether it comes from pricing, from using few assets or from borrowing, and those differ in how long they last. I used the members of the S&P 500 from 1990 onwards, including the companies that later left the index, and left out banks, insurers and real estate, whose balance sheets work differently. That leaves about 600 companies and their yearly accounts.
+Return on equity is where many stock screens start, and a high one is often read as the sign of a good business. The DuPont split shows whether it comes from pricing, from needing few assets or from borrowing, and those don't last equally long. I used the yearly accounts of about 600 companies that were in the S&P 500 at some point since 1990, including those that later left it. Banks, insurers and real estate are left out, as their balance sheets work differently.
 
 ## Three Ways to the Same Return on Equity
 
-The formula has three parts. The net profit margin is the share of each dollar of sales that is left as profit. Asset turnover is the sales a company makes in a year for each dollar of assets. The equity multiplier is the assets for each dollar of the shareholders' own money, so it rises as a company borrows more. Multiply the three and you get the return on equity, the profit on the shareholders' money.
+The formula has three parts. The net profit margin is the share of each dollar of sales that is left as profit. Asset turnover is how many dollars of sales a company makes in a year for each dollar of assets. The equity multiplier is the assets for each dollar of the shareholders' own money, so it rises as a company borrows more. Multiply the three and you get the return on equity, the yearly profit on the shareholders' money.
 
 Across sectors the parts differed far more than the result:
 
@@ -103,9 +103,9 @@ by_sector = study.groupby("Sector")[["Margin", "Turnover", "Leverage", "ROE"]].m
 {% endcapture %}
 {% include ft-chart.html id="dpa-sectors" src="/assets/data/article-charts.json" label="Median net profit margin, asset turnover, equity multiplier and return on equity by sector, S&P 500 non-financial members, fiscal years 1990 to 2024" code=code_sectors mcp="For the S&P 500 members from 1990 to 2024, including companies that left the index later and leaving out financial companies and real estate, run the DuPont analysis on the yearly accounts and give per sector the median net profit margin, asset turnover, equity multiplier and return on equity over all company-years." %}
 
-**Technology companies and retailers earned about the same on their equity, one through its margin and the other through its turnover.** The typical technology company kept about 14 cents of each dollar of sales as profit, a retailer or carmaker about 6 cents. The retailer turned its assets over almost twice as often, so both came out at about 17%.
+**Technology companies and retailers earned about the same on their equity, one through its margin and the other through its turnover.** The typical technology company kept more than twice as much of each dollar of sales as profit as a retailer or carmaker, while the retailer turned its assets over almost twice as often. Both came out at about 17%.
 
-Utilities show the third route. A power company needs about three dollars of plants and grids for each dollar of yearly sales, so its turnover was the lowest of all sectors. It made up part of that by borrowing: a typical utility had almost four dollars of assets for each dollar of equity, twice as much as a technology company. With all that debt it still earned the lowest return on equity, about 10%.
+Utilities took the third route. A power company needs a lot of plants and grids for its sales, so its assets turned over more slowly than in any other sector. It made up part of that by borrowing, with about twice as many assets for each dollar of equity as a technology company, and with all that debt it still earned the lowest return on equity, about 10%.
 
 ## Margins More Than Doubled, Return on Equity Barely Moved
 
@@ -183,15 +183,15 @@ share_of_rise = change / change.sum()
 {% endcapture %}
 {% include ft-chart.html id="dpa-trend" src="/assets/data/article-charts.json" label="Median net profit margin, asset turnover, equity multiplier and return on equity of S&P 500 non-financial members by fiscal year, 1990 = 100, and the parts of the net margin, 1990 to 2024" code=code_trend mcp="For the S&P 500 members from 1990 to 2024, including companies that left the index later and leaving out financial companies and real estate, run the standard and the extended DuPont analysis on the yearly accounts and give per fiscal year the median net profit margin, asset turnover, equity multiplier, return on equity, operating margin, interest burden and tax burden, each also indexed to 1990 = 100." %}
 
-**The typical company kept about 5 cents of each dollar of sales as profit in 1990 and almost 12 cents in 2024, but its return on equity only went from about 15% to 16%.** The wider margin was almost all used up by the slower turnover: by 2024 a dollar of assets brought in about 60 cents of sales a year, half of what it did in 1990. Borrowing rose a little over the period and did not change the picture.
+**The typical company more than doubled its profit margin from 1990 to 2024, yet its return on equity only went from about 15% to 16%.** Slower turnover used up almost all of the wider margin. By 2024 a dollar of assets brought in about 60 cents of sales a year, half as much as in 1990. Borrowing rose a little and did not change the picture.
 
-Higher margins and slower turnover showed up in every one of the nine sectors, so the index filling up with software companies explains at most part of it. My reading is that companies came to own more of what doesn't show up in sales right away, such as goodwill and other intangible assets from takeovers, and cash, but the data shows the shift, not its cause.
+Margins went up and turnover went down in every one of the nine sectors, so the index filling up with software companies is at most part of the story. My reading is that companies came to own more of what doesn't bring in sales right away, such as goodwill from takeovers and cash, but the data shows the shift, not its cause.
 
-Part of the wider margin came from lower taxes. The extended version of the formula splits the net margin into the operating margin, what is left after interest and what is left after tax. In 1990 the typical company kept 62 cents of each dollar of profit before tax, and in 2024 about 80 cents. The largest step came in 2018, after Congress cut the federal corporate tax rate from 35% to 21%. Lower tax accounts for about a third of the rise in the net margin, and the wider operating margin for most of the rest. Michael Smolyansky of the Federal Reserve found that lower interest and tax rates explain over 40% of the real growth in US corporate profits from 1989 to 2019.[^smolyansky]
+Part of the wider margin came from lower taxes. The typical company kept about 62 cents of each dollar of profit before tax in 1990 and about 80 cents in 2024, with the largest step in 2018, when Congress cut the federal corporate tax rate. Lower tax explains about a third of the rise in the margin, and a wider profit on the business itself most of the rest. Michael Smolyansky of the Federal Reserve found that lower interest and tax rates explain over 40% of the growth in US corporate profits after inflation from 1989 to 2019.[^smolyansky]
 
 ## Turnover Lasts, Margins Do Not
 
-The next question for an analyst is which part of a high return on equity will still be there in a few years. Patricia Fairfield and Teri Yohn found that a change in asset turnover tells you something about next year's profitability, and Mark Soliman showed that investors and analysts don't take that information in fully.[^soliman] To test which part lasts, I sorted the members each year into five groups of equal size on each part, and checked how many companies in the top group were back in it five years later. Turnover was by far the most stable:
+The next question for an analyst is which part of a high return on equity will still be there in a few years. Patricia Fairfield and Teri Yohn found that a change in asset turnover helps to forecast next year's profitability, and Mark Soliman showed that investors and analysts don't fully take that in.[^soliman] To test which part lasts, I sorted the members each year into five groups of equal size on each part, and checked how many companies in the top group were still there five years later:
 
 {% capture code_persist %}
 ```python
@@ -272,13 +272,13 @@ for column in ["Turnover change", "Margin change"]:
 {% endcapture %}
 {% include ft-chart.html id="dpa-persist" src="/assets/data/article-charts.json" label="Share of S&P 500 non-financial members in the top fifth on each DuPont part that are in the top fifth again five years later, and the change in return on assets the year after a change in turnover or margin, fiscal years 1990 to 2024" code=code_persist mcp="For the S&P 500 members from 1990 to 2024, including companies that left the index later and leaving out financial companies, real estate and companies with negative equity, run the DuPont analysis on the yearly accounts. Each year, sort the members into five equal groups on asset turnover, the equity multiplier, the net profit margin and the return on equity, and give for each the share of the top group that is in the top group again five years later. Then sort them each year on the change in asset turnover and on the change in net profit margin over the year, and give per group the median change in return on assets over the next year." %}
 
-**More than four in five companies in the top fifth for asset turnover were still there five years later, against about half for return on equity.** Margins changed places more often, and the equity multiplier sat in between. How fast a company turns over its assets follows from what kind of business it is, a supermarket or a chemical plant, and that rarely changes in five years, while a high margin draws in competitors.
+**More than four in five companies in the top fifth for asset turnover were still there five years later, against half for return on equity.** Margins changed places more often. How fast a company turns over its assets follows from what kind of business it is, a supermarket or a chemical plant, and that rarely changes in five years, while a high margin draws in competitors.
 
-The year-to-year changes point the same way. Companies whose turnover rose most in a year also saw their return on assets rise a little the year after. The companies whose margin jumped most gave part of it back the next year, and those whose margin fell most won part of it back. Both patterns are too large to be chance. In the share price the signal didn't show, though: the companies whose turnover rose most did about half a point a year better than those whose turnover fell most, a difference that could simply be chance.
+The changes from one year to the next point the same way. A company whose turnover rose a lot tended to become a little more profitable the year after, and one whose margin jumped tended to give part of it back. Both patterns are too large to be chance. Shareholders didn't gain from it, though, as the shares of the companies whose turnover rose most did hardly better than those whose turnover fell most, a difference that could simply be chance.
 
 ## A High Return on Equity Fades Toward the Middle
 
-Eugene Fama and Kenneth French showed that profitability is pulled back toward the average, at a rate of about 40% a year in their simple model, because competition goes after high returns.[^ff] The largest US companies were pulled back too, the most profitable ones slowly and the least profitable ones fast:
+Eugene Fama and Kenneth French showed that profitability is pulled back toward the average, because competition goes after high returns.[^ff] The largest US companies were pulled back too, the most profitable ones slowly and the least profitable ones fast:
 
 {% capture code_fade %}
 ```python
@@ -386,13 +386,13 @@ rise_minus_fall = (by_turnover[5] - by_turnover[1]).mean()
 {% endcapture %}
 {% include ft-chart.html id="dpa-fade" src="/assets/data/article-charts.json" label="Median return on equity in the five years after the sort, by fifth on return on equity, and the return in the year after the accounts, S&P 500 non-financial members, fiscal years 1990 to 2023" code=code_fade mcp="For the S&P 500 members from 1990 to 2024, including companies that left the index later and leaving out financial companies, real estate and companies with negative equity, take the return on equity from the DuPont analysis of the yearly accounts. Each year, sort the members into five equal groups by it and give per group the median return on equity in that year and in each of the five years after, and the average total return over the year from 1 May of the next year minus that of the equally weighted average member." %}
 
-**The companies with the highest return on equity earned about 37% in the year they were sorted and about 27% five years later.** That is still well above the average, so a high return on equity is partly lasting. The weakest group came back faster, from about 1% to about 10%, which fits Fama and French's finding that a low profitability recovers more quickly than a high one fades.
+**The fifth of companies with the highest return on equity earned about 37% in the year they were sorted and still about 27% five years later.** That is well above the middle, so a high return on equity partly lasts. The weakest fifth came back faster, from about 1% to about 10%, as Fama and French also found.
 
-Investors seem to know this. In the year after the accounts came out, the members with the highest return on equity did about a point worse than those with the lowest, a difference that could simply be chance. My reading is that a high return on equity is so easy to see that it is already in the price.
+Investors seem to know this. In the year after the accounts came out, the shares of the companies with the highest return on equity did no better than those with the lowest, and the small gap could simply be chance. My reading is that a high return on equity is so easy to see that it is already in the price.
 
 ## Negative Equity Turns the Ratio Upside Down
 
-The largest trap in the formula is its denominator. A company that pays out more in buybacks and dividends over the years than it earns and raises, or that makes large losses, ends up with negative equity, and its return on equity then stops meaning anything. In the 1990s this happened to about one or two in a hundred members. By 2024 it was 27 companies, about one in fifteen:
+The largest trap in the formula is its denominator. A company that pays out more in buybacks and dividends over the years than it earns and raises, or that makes large losses, ends up with negative equity, and its return on equity then stops meaning anything. In the 1990s that was rare, and by 2024 it was true of about one in fifteen members:
 
 {% capture code_negative %}
 ```python
@@ -458,17 +458,17 @@ debt = balance_sheet.loc["Total Debt", ["2014", "2018"]] / 1e9
 {% endcapture %}
 {% include ft-chart.html id="dpa-negative" src="/assets/data/article-charts.json" label="Share of S&P 500 non-financial members with negative equity by fiscal year, 1990 to 2024, and McDonald's return on equity and net profit margin, 2000 to 2024" code=code_negative mcp="For the S&P 500 members from 1990 to 2024, including companies that left the index later and leaving out financial companies and real estate, run the DuPont analysis on the yearly accounts and give per fiscal year the share of members with a negative equity multiplier. Then give the DuPont analysis of McDonald's (MCD) from 2000 to 2024." %}
 
-**McDonald's earned 192% on its equity in 2016 and a negative return every year from 2017, while its profit margin rose from about 19% to over 30%.** The business itself did well. From 2014 to 2018 McDonald's spent about $30 billion on its own shares, more than its profit over those years, and its debt doubled to about $31 billion. Its equity fell below zero, and the formula divided a growing profit by a negative number. Boeing, after years of losses, and Starbucks, Lowe's and the tobacco company Philip Morris, after years of payouts, were among the members in the same position at the end of the period.
+**McDonald's earned 192% on its equity in 2016 and a negative return every year after that, while its profit margin kept rising.** From 2014 to 2018 McDonald's spent about $30 billion on its own shares, more than its profit over those years, and its debt doubled. Its equity fell below zero, so the formula divided a growing profit by a negative number. Boeing, after years of losses, and Starbucks, Lowe's and the tobacco company Philip Morris, after years of payouts, were in the same position at the end of the period.
 
-The same small denominators distort averages. In the top fifth of members on return on equity, the median company earned about 37% on its equity, the plain average about 96%, pulled up by a handful of companies with almost no equity left. That is why every number in this article is a median, and why a screen should exclude negative equity or switch to return on assets.
+Thin equity distorts averages too. In the top fifth on return on equity, the middle company earned about 37% on its equity, but the plain average was almost 100%, pulled up by a handful of companies with almost no equity left. That is why every number in this article is a median, the middle company, and why a screen should leave out negative equity or switch to return on assets.
 
-The 1990 accounts cover only about 150 members with full data and came in a recession year, so the starting point matters. Starting in 1998 instead, when about 220 members are covered, the typical return on equity was about 17% then and 16% in 2024, while margins still went up and turnover down.
+The 1990 accounts cover only about 150 members and come from a recession year, so the starting point matters. Starting in 1998 instead gives the same picture, with margins going up, turnover going down and return on equity hardly moving.
 
 ## What This Means for a Return on Equity Screen
 
-The textbook says that leverage raises a company's return on equity and its risk with it, and that high profitability attracts competition and fades. The data for the largest US companies agrees with both. Research also finds that more profitable companies have earned higher share returns, as in the [gross profitability](/articles/gross-profitability-premium) and [quality](/articles/quality-factor-returns) premiums. This test doesn't show that for return on equity, but it sorts on that one ratio alone, weighs companies equally, covers only large ones and doesn't take the share price into account, so it is no evidence against those findings.
+The textbook says that borrowing raises a company's return on equity and its risk with it, and that high profitability draws in competition and fades. The data for the largest US companies agrees with both. Research also finds that more profitable companies have earned higher share returns, as in the [gross profitability](/articles/gross-profitability-premium) and [quality](/articles/quality-factor-returns) premiums. This test doesn't show that for return on equity, but it sorts on that one ratio alone, weighs companies equally and covers only large ones, so it is no evidence against those findings.
 
-For an analyst, my reading is that a return on equity should be compared only within a sector and read through its parts. Turnover is the part most likely to still be there in five years, a margin that just jumped tends to give some of it back, and a ratio built on thin or negative equity says more about the balance sheet than about the business. Over these 35 years the margin of the typical large company more than doubled with the help of lower taxes and interest, while its return on equity stayed where it was. A forecast that assumes margins keep widening should also say what happens to turnover and to the tax rate.
+For an analyst, my reading is that a return on equity should be compared only within a sector and read through its parts. Turnover is the part most likely to still be there in five years, a margin that just jumped tends to give some of it back, and a ratio built on thin or negative equity says more about the balance sheet than about the business. A forecast that assumes margins keep widening should also say what happens to turnover and to the tax rate.
 
 [^johnson]: [Johnson, H. T. (1975). Management Accounting in an Early Integrated Industrial: E. I. duPont de Nemours Powder Company, 1903-1912. Business History Review, 49(2), 184-204](https://doi.org/10.2307/3113699){:target="_blank"}
 [^smolyansky]: [Smolyansky, M. (2023). End of an Era: The Coming Long-Run Slowdown in Corporate Profit Growth and Stock Returns. Finance and Economics Discussion Series 2023-041, Federal Reserve Board](https://doi.org/10.17016/feds.2023.041){:target="_blank"}
