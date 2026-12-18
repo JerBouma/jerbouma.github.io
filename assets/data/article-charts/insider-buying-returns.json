@@ -205,7 +205,7 @@
     }
    ],
    "note": [
-    "A purchase is an open market or private purchase reported on SEC Form 4 (transaction code P). Awards, option exercises and gifts are not purchases.",
+    "A purchase is an open market purchase by an officer, director or large shareholder, counted by FinancialModelingPrep from the SEC Form 4 filings.",
     "The share is of the S&P 500 members at the quarter's end that the data holds insider statistics for: 270 to 502 companies a quarter. A quarter without any reported trade counts as no purchase.",
     "Across the quarters the share moved against the S&P 500's return over the year before (correlation -0.44): insiders bought more after prices fell."
    ]

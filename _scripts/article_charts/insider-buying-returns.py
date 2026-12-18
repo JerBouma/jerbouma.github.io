@@ -13,7 +13,7 @@ The members and prices are the same as those of /articles/post-earnings-announce
 (PRICE_CACHE); the insider statistics are fetched in groups of 40 tickers and kept in CACHE, both outside the
 repository, so a second run only redoes the calculations.
 
-A company counts in a quarter from 2004 (the first full year with Form 4 filed within two business days) when it was
+A company counts in a quarter from 2004 (the data holds few insider statistics before it; Form 4 is filed electronically from mid-2003) when it was
 a member at the quarter's last month-end and the data holds insider statistics for it. A quarter without a row
 between a company's first and last row has no reported trades and counts as zero. Each quarter the members are split
 into those whose insiders made at least one open market purchase in the quarter and the rest, and each group is held
@@ -198,7 +198,7 @@ def main():
         ],
         "series": [{"name": "Companies with insider purchases", "data": [r(v) for v in share]}],
         "note": [
-            "A purchase is an open market or private purchase reported on SEC Form 4 (transaction code P). Awards, option exercises and gifts are not purchases.",
+            "A purchase is an open market purchase by an officer, director or large shareholder, counted by FinancialModelingPrep from the SEC Form 4 filings.",
             f"The share is of the S&P 500 members at the quarter's end that the data holds insider statistics for: {count.min()} to {count.max()} companies a quarter. A quarter without any reported trade counts as no purchase.",
             f"Across the quarters the share moved against the S&P 500's return over the year before (correlation {share.corr(past):.2f}): insiders bought more after prices fell.",
         ],
