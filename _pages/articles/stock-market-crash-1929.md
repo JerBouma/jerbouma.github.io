@@ -3,7 +3,7 @@ title: "What Caused the 1929 Stock Market Crash and Its 86% Fall"
 date: 2028-08-15 15:00:00 +0200
 last_modified_at: 2028-08-15
 permalink: /articles/stock-market-crash-1929
-excerpt: "On 28 and 29 October 1929 the S&P 500 lost 21.8% in two days. By 1 June 1932 it was 86.2% below its record of 16 September 1929, and the next record came on 22 September 1954."
+excerpt: "In the autumn of 1929 American shares crashed after years of buying with borrowed money, and the long fall that followed took 25 years to make good."
 description: "What caused the 1929 stock market crash, in daily data: shares at 32.6 times ten-year earnings, a fall of 21.8% in two days and a loss of 86.2% by June 1932."
 layout: single
 classes: wide-sidebar article-document
@@ -12,11 +12,7 @@ collection: article
 tags: [Risk & Derivatives, History]
 share: true
 series: history
-standfirst: "The two days that gave the crash its name took a fifth off American shares. Most of the loss came in the two years after them, when company profits fell by three quarters."
-key_points:
-  - "The S&P 500 fell 12.9% on 28 October 1929 and 10.2% on 29 October, which is 21.8% in two days. On 1 June 1932 it closed at 4.40, 86.2% below its record of 31.86 on 16 September 1929."
-  - "In September 1929 shares cost 32.6 times their average earnings of the previous ten years, against an average of 14.6 between 1881 and 1928, and brokers paid 8.5% for the loans behind them."
-  - "On 10 April 1930 the index was back at 18.6% below its record. The fall of 83.0% that followed came with a fall in earnings of 74.5%. After the crash of 1987 earnings kept rising and the record was back in 485 trading days."
+standfirst: "In the late 1920s ordinary Americans bought shares with borrowed money while prices kept rising. The days in October 1929 that gave the crash its name were only the start."
 cover:
   image: /assets/images/articles/stock-market-crash-1929/cover.jpg
   alt: "Black-and-white photograph of a dense crowd of men in hats and coats filling the street beside the New York Stock Exchange, with a policeman on the steps in the foreground."
@@ -27,13 +23,11 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-On Monday 28 October 1929 the S&P 500 fell 12.9%, and on Tuesday 29 October it fell another 10.2%. Six weeks earlier, on 16 September, the index had closed at a record of 31.86, and after those two days it stood at 20.43.
+In the summer of 1929 the American stock market had been rising for most of a decade. The Dow Jones index had gone up six-fold since 1921, and new brokerage houses, investment trusts and margin accounts had brought ordinary people into the market, often with money they borrowed against the shares they bought.[^fed29] Within a few weeks that autumn the mood turned to panic. This is the story of how that happened, and of why the worst of it came long after the days that gave the crash its name.
 
-What caused the 1929 stock market crash, and why did it end 86.2% below the record? Shares had become expensive, at 32.6 times their average earnings of the previous ten years, and a large part of them had been bought with borrowed money that cost more than the shares earned. That explains how prices could fall by a fifth in two days. It does not explain the depth. By April 1930 the index had made up most of the crash, and the larger part of the loss came afterwards, when the profits of American companies fell by three quarters. Valuation and borrowed money decide how fast prices can fall, and the earnings of the years after decide how far. I follow the episode with the daily closes of the S&P 500 from 1928 to 2024, Robert Shiller's monthly data on its earnings and valuation from 1881, and the interest rates on brokers' loans collected by the National Bureau of Economic Research.
+## Shares Bought With Borrowed Money
 
-## Shares Cost 32.6 Times Ten Years of Earnings
-
-Between December 1924 and September 1929 the price of the index tripled, a rise of 208.1%, while its earnings per share over the previous twelve months rose 66.9%. The rest was valuation: the price as a multiple of those earnings went to 20.2 from 10.9. A measure that looks through the business cycle is the cyclically adjusted price-to-earnings ratio of Robert Shiller, the price divided by the average earnings of the previous ten years, both adjusted for inflation. The ratio from 1881 to 1940, with the price and the earnings in the second tab:
+A buyer on margin typically put down a tenth of the price and borrowed the rest from a broker, with the shares as collateral. The broker in turn borrowed on the call money market, where banks, companies and other lenders put growing sums to work.[^fed29] How much investors were willing to pay for a dollar of profit shows how far the optimism had gone. Robert Shiller's measure divides the price of the index by its average profits of the ten years before, both adjusted for inflation, which looks through good and bad years. That ratio from 1881 to 1940, and the price and profits of the late 1920s:
 
 {% capture code_cape %}
 ```python
@@ -65,17 +59,13 @@ long_rate = shiller["Long Interest Rate"].loc["1929-09"]
 {% endcapture %}
 {% include ft-chart.html id="c29-cape" src="/assets/data/article-charts.json" label="Cyclically adjusted price-to-earnings ratio of US shares, 1881 to 1940, and their price and earnings from 1924 to 1932" code=code_cape mcp="According to Robert Shiller's US stock market data, what was the cyclically adjusted price-to-earnings ratio (CAPE) of the S&P Composite in December 1924, September 1929 and June 1932, and what was its average from 1881 to 1928?" %}
 
-**In September 1929 the index cost 32.6 times its average earnings of the previous ten years.** The record until then had been 25.2, set in June 1901, and between 1881 and 1928 the ratio averaged 14.6. It would not be higher than in 1929 until July 1997.
+**By September 1929 shares cost more than twice what investors had paid, on average, for the same profits over the half century before.** The price had run far ahead of what the companies earned, and the ratio would not be that high again until the internet boom of the late 1990s.
 
-Next to that, a large part of the buying was done with borrowed money. A buyer on margin typically put down a tenth of the price and borrowed the rest from a broker, who borrowed it in turn on the call money market, according to the Federal Reserve's [history of the crash](https://www.federalreservehistory.org/essays/stock-market-crash-of-1929){:target="_blank"}. The loans on securities of the banks that reported to the Federal Reserve [rose to $7.65 billion in September 1929 from $5.92 billion in January 1927](https://fred.stlouisfed.org/series/M14074USM027NNBR){:target="_blank"}, and companies and other lenders outside the banks put growing sums into the same market.
+The Federal Reserve saw the danger, but its leaders disagreed about what to do. The Board in Washington wanted to stop banks from lending to speculators by pressing them directly. George Harrison of the Federal Reserve Bank of New York wanted to raise the interest rate instead, and the Board turned down his requests several times before it agreed in August 1929.[^fed29] By then brokers paid more than 8% for call money, while the shares bought with it earned about 5% of their price. Holding shares on borrowed money only paid as long as prices kept going up.
 
-The price of that money shows how much buyers counted on rising prices. The [rate on call money](https://fred.stlouisfed.org/series/M13001USM156NNBR){:target="_blank"} averaged 8.5% in September 1929, twice its 4.2% of January 1928, and in August the Federal Reserve Bank of New York had raised its discount rate to 6% from 5%.
+## The Bankers Could Not Stop the Selling
 
-The shares bought with that money paid a dividend of 3.0% of their price and earned 5.0%. Holding shares on borrowed money cost more than they brought in, so it only paid as long as prices went up.
-
-## Two Days Took 21.8% off the Index
-
-The fall started slowly. After the record of 16 September the index drifted down for five weeks, lost 5.9% on Wednesday 23 October and another 3.2% on the Thursday that became known as Black Thursday. On Friday 25 October it closed at 26.12, which was 18.0% below the record. The daily closes of the autumn of 1929, with the largest daily falls of the whole series and the number of large moves per year in the other tabs:
+The record came in the middle of September, and for five weeks prices drifted lower without much alarm. In October the selling grew. A group of leading New York bankers, among them Charles Mitchell of National City Bank, publicly bought large blocks of shares at high prices to calm the market. It did not work, and investors began to sell in a rush.[^fed29] The daily closes of the autumn of 1929, with the largest daily falls since 1928 and the number of large moves per year in the other tabs:
 
 {% capture code_crash %}
 ```python
@@ -117,19 +107,15 @@ large_days = pd.DataFrame({
 {% endcapture %}
 {% include ft-chart.html id="c29-crash" src="/assets/data/article-charts.json" label="Daily close of the S&P 500 in the autumn of 1929, its largest falls on one day between 1928 and 2024, and the days with a move of 3 percent or more per year" code=code_crash mcp="What was the daily close of the S&P 500 (^GSPC) on 16 September, 25 October, 28 October, 29 October and 13 November 1929, and how unusual was its daily move on 28 October 1929 in units of its trailing one-year volatility?" %}
 
-**On 28 and 29 October 1929 the index fell to 20.43 from 26.12, a loss of 21.8% in two days.** Between 1928 and 2024 only 19 October 1987 was a worse day than that Monday, and the Tuesday ranks fourth. The Monday's fall was 9.2 times the standard deviation of the daily changes of the year before it, in a market that had already become restless. A fall of 20% from a record is the usual threshold for a bear market, and the index passed it on that Monday.
+**On Monday 28 and Tuesday 29 October the index lost a fifth of its value.** Of all the days since 1928, only Black Monday of 19 October 1987, a crash I come back to at the end, was worse than that Monday. By the middle of November prices were almost half below the record.
 
 Borrowed money is the usual explanation for the speed. When prices fall, a broker asks a margin buyer for more collateral, and whoever can't deliver it is sold out at whatever price the market gives, which pushes prices down for the next buyer on margin. That is my reading, taken from the accounts of the time; the closes show how fast it went and not who sold.
 
-The low of that autumn came on 13 November, at 17.66. That was 44.6% below the record, reached in 40 trading days, and it was exactly the close of 30 December 1927. In between, on 30 October, the index had risen 12.5% in a day.
+The New York Fed acted largely on its own. It bought government securities, made it easier for banks to borrow from it, lowered its rate and told banks it would supply the money they needed. The Board and several other reserve banks complained that New York had gone beyond its authority, but the measures helped to contain the crisis in the short run.[^fed29]
 
-The large moves stayed. In 1928 the index moved 3% or more on two trading days, in 1929 on 29, and of the 15 largest daily falls between 1928 and 2024, seven came between 1929 and 1933.
+## A Calm Winter, Then the Profits Went
 
-The central bank did what a central bank can do in a crash. The New York Fed bought government securities, made it easier for banks to borrow from it and lowered its discount rate, which averaged 4.5% in December 1929. Call money cost 4.8% that month.
-
-## Most of the 86.2% Came After April 1930
-
-At the end of 1929 the damage looked limited. The index closed the year at 21.45, which was 11.9% lower than a year before, and from the low of November it rose 46.8% to 25.92 on 10 April 1930. At that point it was 18.6% below its record. The index from 1928 to 1932, with its distance to the record and the earnings and dividends of its companies in the other tabs:
+At the end of 1929 the damage looked limited. Prices recovered over the winter, and by the spring of 1930 the index was less than a fifth below its record. Ford slowed production and sent workers home, and people put off buying cars and other goods on credit, but as late as the autumn of 1930 a recovery seemed near.[^fed29] The index from 1928 to 1932, with its distance to the record and the earnings and dividends of its companies in the other tabs:
 
 {% capture code_fall %}
 ```python
@@ -175,15 +161,15 @@ consumer_prices = shiller["Consumer Price Index"].loc["1933-03"] / shiller["Cons
 {% endcapture %}
 {% include ft-chart.html id="c29-fall" src="/assets/data/article-charts.json" label="Daily close of the S&P 500, 1928 to 1932, its distance to the record close of 16 September 1929, and the earnings and dividends per share of the index" code=code_fall mcp="What was the largest drawdown of the S&P 500 (^GSPC) between 16 September 1929 and 31 December 1932 and on which date was its low, and how far below its close of 16 September 1929 did it close on 10 April 1930?" %}
 
-**From 10 April 1930 to 1 June 1932 the index fell 83.0%, to 4.40, which put it 86.2% below the record of September 1929.** It did not go in a straight line. Three more times the index rallied by 20% or more, the largest a rise of 30.6% in five weeks of the autumn of 1931, and each rally ended below the one before.
+**From that spring the index fell for more than two years, until it stood 86% below its record of 1929.** It did not go in a straight line. Three more times prices rallied by a fifth or more, and each rally ended lower than the one before.
 
-This second fall had a different cause from the first. In the autumn of 1929 earnings were at a record and the price fell because investors paid less for them. After April 1930 the earnings went. The twelve-month earnings per share of the index fell 74.5% between December 1929 and December 1932 and the dividends fell 48.5%. Banks failed by the thousand in those years and consumer prices fell 27.2% between September 1929 and March 1933, so companies sold less at lower prices while their debts stayed the same.
+This second fall had a different cause from the first. In the autumn of 1929 company profits were at a record, and prices fell because investors were no longer willing to pay as much for them. After 1930 the profits themselves went, and by the end of 1932 they were about three quarters lower. The banking panics of the early 1930s closed thousands of banks and prices in the shops fell, so companies sold less at lower prices while their debts stayed the same.
 
-Splitting the fall shows both at work. On Shiller's monthly prices the index fell 84.8% between September 1929 and June 1932. Earnings were 67.1% lower, and the multiple paid for them halved. In June 1932 the ten-year ratio was 5.6, about a sixth of its level at the peak. How much of the depression the crash itself caused is a debate among economic historians that share prices can't settle. What the prices show is the order: first the valuation fell, and then the profits.
+How much of the Depression the crash itself caused is still debated among economic historians, and some see it as a symptom of a downturn that had already begun in the summer of 1929.[^fed29] Share prices can't settle that. What they do show is the order: first the valuation fell, and then the profits.
 
-## The Record of 1929 Stood for 25 Years
+## A Quarter of a Century Back to the Record
 
-A fall of 86.2% needs a rise of 624% to undo it. A drawdown, the distance of a price to its highest earlier level, shows how long that takes, which is [what volatility leaves out of a fall that runs over years](/articles/risk-exposure-major-indices). The level of September 1929 as a starting point, for the price in dollars, the price after consumer prices and the price after consumer prices with dividends reinvested:
+A fall that deep needs the price to rise more than sevenfold before it is made good. Shares against their level of September 1929, in dollars, after consumer prices and after consumer prices with dividends reinvested, up to 1958 and up to 2025:
 
 {% capture code_recovery %}
 ```python
@@ -191,7 +177,7 @@ A fall of 86.2% needs a rise of 624% to undo it. A drawdown, the distance of a p
 import pandas as pd
 from financetoolkit import Economics, Toolkit
 
-economics = Economics(start_date="1871-01-01", end_date="2024-12-31")
+economics = Economics(start_date="1871-01-01", end_date="2025-12-31")
 
 shiller = economics.get_shiller_stock_market_data()
 shiller.index = shiller.index.astype(str)
@@ -200,6 +186,10 @@ shiller = shiller[["Price", "Dividend", "Consumer Price Index", "Real Price", "R
 # price, price after consumer prices and the same with dividends reinvested, against September 1929
 since_1929 = shiller.loc["1929-09":"1958-12", ["Price", "Real Price", "Real Total Return Price"]]
 since_1929 = since_1929 / since_1929.loc["1929-09"] - 1
+
+# the same three as an index with September 1929 at 100, to December 2025
+to_2025 = shiller.loc["1929-09":"2025-12", ["Price", "Real Price", "Real Total Return Price"]]
+to_2025 = to_2025 / to_2025.loc["1929-09"] * 100
 lowest = since_1929.agg(["min", "idxmin"])
 first_above = since_1929.iloc[1:].apply(lambda column: column[column > 0].index[0])
 dividend_yield_1932 = shiller["Dividend"].loc["1932-06"] / shiller["Price"].loc["1932-06"]
@@ -231,19 +221,17 @@ for position, level in enumerate(sp500.to_numpy()):
 falls = pd.DataFrame(falls)
 ```
 {% endcapture %}
-{% include ft-chart.html id="c29-recovery" src="/assets/data/article-charts.json" label="US shares as a percentage above or below their level of September 1929, in dollars, adjusted for consumer prices, and adjusted with dividends reinvested, 1929 to 1958" code=code_recovery mcp="On which date did the S&P 500 (^GSPC) first close above its record close of 16 September 1929, and according to Robert Shiller's US stock market data in which month was its real total return price first above the level of September 1929?" %}
+{% include ft-chart.html id="c29-recovery" src="/assets/data/article-charts.json" label="US shares against their level of September 1929, in dollars, adjusted for consumer prices, and adjusted with dividends reinvested, 1929 to 1958 and 1929 to 2025" code=code_recovery mcp="On which date did the S&P 500 (^GSPC) first close above its record close of 16 September 1929, and according to Robert Shiller's US stock market data in which month was its real total return price first above the level of September 1929, and how many times their level of September 1929 were its price, real price and real total return price in December 2025?" %}
 
-**On 22 September 1954 the index closed at 32.00, its first close above the record of 16 September 1929, 25 years later.** Between 1928 and 2024 it fell 20% or more from a record 12 times, and the second longest of those round trips, after the record of January 1973, took seven and a half years.
+**The index did not close above its record of 1929 until September 1954, 25 years later.** That is how the crash is usually remembered, but it overstates what a patient investor went through. Prices in the shops fell along with shares, so the loss in purchasing power was smaller than the loss in dollars. Next to that, companies kept paying dividends, which bought many more shares at the low prices of 1932.
 
-Those 25 years overstate what an investor went through, for two reasons that the price index leaves out. Prices in the shops fell along with shares, so the loss in purchasing power was smaller than the loss in dollars. And companies kept paying dividends, which bought far more shares at the prices of 1932. At the low of June 1932 the dividends of the previous twelve months were 13.8% of the price.
+With both counted, someone who had bought at the top and reinvested every dividend was back where they started late in 1936. It did not last. A new recession in 1937 sent shares down again, and during the Second World War the same investor fell far behind once more, before getting back above the start in 1945. After the war it went the other way, as prices in the shops rose quickly, and the price alone, adjusted for them, was back only in 1958.
 
-With both counted, an investor who had bought in September 1929 and reinvested every dividend was back at the purchasing power of the start in November 1936, a little over seven years later. That did not last, because shares fell again in 1937. The same measure was 44.8% below its start in April 1942, and it was above it again in January 1945.
+Over the long run the record of 1929 became a footnote. In December 2025 the index stood about 219 times its level of September 1929 in dollars, and about 12 times after consumer prices. With dividends reinvested, the investor who had bought at the top in 1929 had about 370 times their purchasing power.
 
-Inflation then worked the other way. After the Second World War consumer prices rose quickly, and by September 1954 they were 54.9% above their level of 1929. The price alone, adjusted for consumer prices, was back at its level of September 1929 only in November 1958.
+## Then and Now: 1987 Fell Harder and Came Back Faster
 
-## Then and Now: After 1987 the Record Was Back in 485 Trading Days
-
-The crash that looks most like October 1929 on the day itself is 19 October 1987, when the index fell 20.5%, its largest fall on one day between 1928 and 2024. That fall was 19.4 times the volatility of the year before, against 9.2 times in 1929. Both falls over the 500 trading days after the record, with the earnings and the valuation in the other tabs:
+Almost sixty years later, on Black Monday in October 1987, the index lost a fifth of its value in a single day, and for a few weeks it looked like 1929 all over again. Both falls over the 500 trading days after the record, with the earnings and the valuation in the other tabs:
 
 {% capture code_then_now %}
 ```python
@@ -288,26 +276,24 @@ after = pd.DataFrame(after)
 {% endcapture %}
 {% include ft-chart.html id="c29-then-now" src="/assets/data/article-charts.json" label="The S&P 500 after its record closes of 16 September 1929 and 25 August 1987, with its earnings and valuation after each" code=code_then_now mcp="How far did the S&P 500 (^GSPC) fall from its record close of 25 August 1987 to its low of 4 December 1987, on which date did it first close above that record again, and how does that compare with its fall from 16 September 1929 to 1 June 1932?" %}
 
-**After the record of August 1987 the index was back at a record on 26 July 1989, 485 trading days later, and on day 485 after the record of 1929 it was 56.8% below it.** The low of 1987 came on 4 December, at 33.5% below the record, which is less than the 44.6% of November 1929. Up to that point the two lines are hard to tell apart, and after it they go separate ways.
+**After 1987 the index was at a new record in less than two years, and at the same point after 1929 it was more than half below its record.** Two things were different at the start. In August 1987 shares cost a little over half as much for their ten years of profits as in September 1929. And the Federal Reserve spoke on the first morning after the crash, saying it was ready "to serve as a source of liquidity to support the economic and financial system".[^fed87]
 
-The run-up had been of the same order. In the 428 trading days before its record of 25 August 1987 the index rose 60.4%, against 80.4% in the 428 trading days before the record of 1929, which go back to the first close in the series.
+After that the profits went the other way. A year after the record of 1987 the earnings of the index were almost half higher, while a year after the record of 1929 they were more than a quarter lower.
 
-Two things differed at the start and one after it. In August 1987 the index cost 18.3 times its ten-year earnings, a little over half the 32.6 of September 1929. The central bank also spoke on the first morning: on 20 October 1987 the Federal Reserve said it was ready "[to serve as a source of liquidity](https://www.federalreservehistory.org/essays/stock-market-crash-of-1987){:target="_blank"} to support the economic and financial system".
+So the size of a crash says little about what follows it. The worst day in the series was made good in under two years, and the second worst opened a fall that took 25. That is my reading of two episodes, and two is a small sample. What I would watch after a crash is the starting valuation and then the profits: the ten-year ratio shows how much of the price rests on optimism, and the profits of the following year show whether the economy underneath is giving way. Next to that, the cost of borrowing against shares compared with what they earn shows how many holders can be forced to sell. In 1929 the first and the last of these were visible before October.
 
-And the earnings went the other way. Twelve months after the record of 1987 the earnings per share of the index were 45.5% higher than in the record month, and twelve months after the record of 1929 they were 27.2% lower. After three years the gap was 40.3% up against 70.4% down.
-
-So the size of a crash says little about what follows it. The worst day in the series was made good in under two years, and the second worst opened a fall that took 25. That is my reading of two episodes, and two is a small sample. What I would watch after a crash is the starting valuation and then the earnings: the ten-year ratio shows how much of the price rests on optimism, and the twelve-month earnings of the following year show whether the economy underneath is giving way. Next to that, the cost of borrowing against shares compared with what they yield shows how many holders can be forced to sell. In 1929 the first and the last of these were visible before October, and the fall in earnings followed in the year after.
-
+[^fed29]: [Federal Reserve History, "Stock Market Crash of 1929"](https://www.federalreservehistory.org/essays/stock-market-crash-of-1929){:target="_blank"}
+[^fed87]: [Federal Reserve History, "Stock Market Crash of 1987"](https://www.federalreservehistory.org/essays/stock-market-crash-of-1987){:target="_blank"}
 
 ### Data and method
 
-**Source:** the daily closes of the S&P 500 from 30 December 1927 to 31 December 2024, from S&P Dow Jones Indices via FinancialModelingPrep. Robert Shiller's [US stock market data](http://www.econ.yale.edu/~shiller/data.htm){:target="_blank"}, monthly, 1881 to 2024: price, earnings, dividends, consumer prices, the real total return price and the cyclically adjusted price-to-earnings ratio. The rates on call money, the discount rate of the Federal Reserve Bank of New York and the loans on securities of reporting member banks are monthly series of the NBER Macrohistory Database, read from FRED at the links in the text.
+**Source:** the daily closes of the S&P 500 from 30 December 1927 to 31 December 2024, from S&P Dow Jones Indices via FinancialModelingPrep. Robert Shiller's [US stock market data](http://www.econ.yale.edu/~shiller/data.htm){:target="_blank"}, monthly, 1881 to 2024, and to December 2025 for the second tab of the fourth chart: price, earnings, dividends, consumer prices, the real total return price and the cyclically adjusted price-to-earnings ratio. The rates on call money, the discount rate of the Federal Reserve Bank of New York and the loans on securities of reporting member banks are monthly series of the NBER Macrohistory Database, read from FRED: the [rate on call money](https://fred.stlouisfed.org/series/M13001USM156NNBR){:target="_blank"} and the [loans on securities](https://fred.stlouisfed.org/series/M14074USM027NNBR){:target="_blank"}.
 
 **How the series is built:** before March 1957 the S&P 500 is its predecessor, a composite of 90 shares that was calculated daily. It is a price index without dividends. Shiller's price is the average of the daily closes in a month, his earnings and dividends are those of the previous twelve months, interpolated between yearly figures for these years, and his ten-year ratio divides the real price by the average real earnings of the previous ten years. His real total return price reinvests the dividends every month.
 
 **What I did to it:** a fall is counted from a record close to the lowest close before the next record. Daily moves are percentage changes of the close, and the volatility a move is compared with is the standard deviation of the 252 changes before it. I left out five closes (7 January 1931, 16 April, 16 May and 16 August 1935 and 10 October 1938) that jump 6% to 10% and are back the next day, which I read as errors in the series. In the last chart the earnings are set at 100 in the month of each record, and the run-up before each record is measured over 428 trading days, the distance from the first close in the series to the record of 1929.
 
-**Limits:** the daily series has no Saturday sessions, which the exchange held until 1952, so a Monday's change includes the Saturday before and counts of trading days in those years are counts of weekdays. The index of 1929 held 90 large companies, and the index of 1954 was not the same set. The return with dividends leaves out taxes and costs and assumes an investor who never had to sell. The loans on securities cover the banks that reported to the Federal Reserve and not the lenders outside them, and the three NBER series are not part of the charts. What the Federal Reserve did comes from the sources named in the text, and its effect can't be measured from the prices.
+**Limits:** the daily series has no Saturday sessions, which the exchange held until 1952, so a Monday's change includes the Saturday before and counts of trading days in those years are counts of weekdays. The index of 1929 held 90 large companies, and the index of 1954 was not the same set. The return with dividends leaves out taxes and costs and assumes an investor who never had to sell. The loans on securities cover the banks that reported to the Federal Reserve and not the lenders outside them, and the three NBER series are not part of the charts. What the Federal Reserve and the bankers did comes from the sources in the notes, and its effect can't be measured from the prices.
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which reads these datasets directly ([Econometrics docs](/projects/financetoolkit/docs/econometrics), [Economics docs](/projects/financetoolkit/docs/economics)). The Python button on each chart shows the code and the MCP button a question that returns the same data.
 
