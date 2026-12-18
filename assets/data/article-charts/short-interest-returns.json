@@ -739,7 +739,7 @@
    "source": "S&P 500 members and daily prices via FinancialModelingPrep, short interest from FINRA; data to 31 December 2025",
    "note": [
     "Days to cover is the short interest divided by the average daily volume over the two weeks before: the number of trading days it would take the short sellers to buy back their shares. FINRA calculates it with the short interest.",
-    "Highest minus lowest fifth: days to cover -6.5% a year (t-value -2.7), share of shares sold short -1.4% (t-value -0.4), averages of the monthly gaps times 12. Sorted on days to cover within fifths of the share sold short, the gap stays -6.3%; sorted the other way round it is 0.8%.",
+    "Highest minus lowest fifth: days to cover -6.5% a year (t-value -2.7), share of shares sold short -1.4% (t-value -0.4), averages of the monthly gaps times 12. Sorted on days to cover within fifths of the share sold short, the gap stays -6.3%; sorted the other way round it is 0.8%. Split in two, the days-to-cover gap was about -3% a year from 2018 to 2021, which could be chance, and almost -10% from 2022 to 2025.",
     "Equal-weighted, held over the month after the sort, dividends included, before costs, February 2018 to December 2025."
    ],
    "tabs": [
