@@ -4,7 +4,7 @@ seo_title: "Repeal of the Corn Laws: Effects on Prices and Wages"
 date: 2028-03-14 15:00:00 +0100
 last_modified_at: 2028-03-14
 permalink: /articles/repeal-of-the-corn-laws
-excerpt: "Twenty-five years after Britain repealed the Corn Laws in 1846, wheat cost 54s 8d a quarter, one penny less than before. Import volumes had tripled and the real wage was 13.6% higher."
+excerpt: "In 1846 Britain let in foreign grain to give its workers cheap bread. The bread stayed dear for a generation, and the workers gained in another way."
 description: "The effects of the repeal of the Corn Laws in 1846: wheat cost one penny less 25 years later, consumer prices were 14.9% higher, import volumes tripled and real wages rose 13.6%."
 layout: single
 classes: wide-sidebar article-document
@@ -13,11 +13,7 @@ collection: article
 tags: [Macroeconomics, History]
 share: true
 series: history
-standfirst: "Free trade in grain was sold to British workers as cheap bread. The bread took a generation to get cheaper, and by then cheap shipping was the cause."
-key_points:
-  - "British wheat averaged 54s 8d a quarter between 1866 and 1870, against 54s 9d in the five years before the repeal of 1846, and consumer prices were 14.9% higher."
-  - "Import volumes tripled over those 25 years and the real wage rose 13.6%, because earnings per head went up 30.6%."
-  - "Prices fell after 1873, when cheap grain arrived from overseas: import prices dropped 40.0% by 1896 and the real wage rose 40.0%."
+standfirst: "In 1846, with famine in Ireland, Britain opened its ports to foreign grain. The campaigners had promised cheap bread, and what followed was not quite that."
 cover:
   image: /assets/images/articles/repeal-of-the-corn-laws/cover.jpg
   alt: "Reapers cut and bind sheaves of wheat on a sloping field under tall trees and a sky of heavy clouds, in an oil painting by John Linnell from about 1860."
@@ -28,15 +24,15 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-Between 1866 and 1870 a quarter of British wheat cost 54 shillings and 8 pence on average. In the five years before the Corn Laws were repealed on 26 June 1846, it had cost 54 shillings and 9 pence.
+In 1845 a new disease spoiled much of the potato crop in Ireland and across Europe, and in Ireland, where the poor depended on the potato, it was the start of a famine. For years the Anti-Corn Law League had argued that the duties on foreign grain kept bread dear for the sake of the landowners, and now the Conservative prime minister, Robert Peel, whose own party stood for those duties, came round to the same view. In the summer of 1846 Parliament repealed the Corn Laws. This is the story of what free trade in grain did for the British worker it was meant to help.
 
-What did the repeal of the Corn Laws do to prices and wages? For the price of bread it did very little for a generation, and consumer prices in the late 1860s were 14.9% above their level before repeal. The change was in the quantity: import volumes tripled in 25 years and the real wage rose 13.6%, on higher pay. A tariff is only one of the things that hold a price up, so removing it can change how much is traded long before it changes what the buyer pays. I follow prices, trade and wages from 1830 to 1870 with the Bank of England's "[A millennium of macroeconomic data](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}", and then the fall in prices between 1873 and 1896.
+## Foreign Wheat Kept Out at the Ports
 
-## Prices Were 14.9% Higher 25 Years After Repeal
+The Corn Law of 1815 was passed in the year of Waterloo, when the wars with France ended and the price of wheat had started to fall. It kept foreign wheat out of the country until the home price was very high, and English farmers still went through twenty years of hard times.[^curtler] The historian C. R. Fay later called it the one serious break in centuries of corn-law policy, and it met protests from the start.[^sharp] In 1828 a sliding scale took its place, with a duty that went down as the price of wheat went up.
 
-The Corn Law of 1815 kept foreign wheat out of Britain as long as the home price was below 80 shillings a quarter, and from 1828 a sliding scale replaced that with a duty that went down as the price went up. The Anti-Corn Law League, founded in 1838, campaigned against it with the promise of cheaper bread. After the potato crop failed in 1845 the prime minister, Robert Peel, gave in. The House of Commons passed his bill on 15 May 1846 by 327 votes to 229. The duties were cut at once, and from 1 February 1849 only a fixed duty of 1 shilling a quarter was left, which stayed until 1 June 1869.
+When prices rose again at the end of the 1830s, a group of Manchester merchants and manufacturers founded the League, led by Richard Cobden and John Bright. Their promise was cheap bread, and next to that a bigger market for their cloth: a country that could sell its grain in Britain would have the money to buy British goods. After the famine began Peel gave in. The duties were cut at once, and from 1849 only a small fixed duty of a shilling a quarter was left, which was dropped in 1869.
 
-Consumer prices before and after, with the average of the five years before repeal at 100:
+In the shops, the change the League had promised was slow to come:
 
 {% capture code_prices %}
 ```python
@@ -61,15 +57,21 @@ below_base = below_base[below_base < 100]
 {% endcapture %}
 {% include ft-chart.html id="cl-prices" src="/assets/data/article-charts.json" label="Consumer and wholesale prices in the United Kingdom, 1830 to 1870" code=code_prices mcp="Using the Bank of England's millennium of macroeconomic data, how did the consumer price index and the wholesale price index of the United Kingdom develop from 1830 to 1870, as an index with the average of 1841 to 1845 at 100?" %}
 
-**Consumer prices averaged 114.9 between 1866 and 1870, which is 14.9% above the five years before repeal.** Of the 25 years from 1846 to 1870, only the four from 1849 to 1852 came in under the base.
+**A generation after repeal, the British household paid more for its basket than before it.**
 
-The price of wheat itself moved the same way. In the yearly averages that W. H. R. Curtler reprints in his [history of English agriculture](https://www.gutenberg.org/files/16594/16594-h/16594-h.htm){:target="_blank"}, wheat fell to 38 shillings and 6 pence in 1851, which looked like the cheap bread that had been promised. Then the Crimean War cut off Russian grain and the price went to 74 shillings and 8 pence in 1855, higher than in any year of the 1840s. Over the whole of 1846 to 1870 the average was 52 shillings and 8 pence, two shillings under that of the five years before repeal.
+Consumer prices in the late 1860s were about a seventh higher than in the five years before 1846, and a quarter of wheat cost almost to the penny what it had cost then. For a few years it looked as if the League had been right, since wheat was cheap around 1851. Then the Crimean War of the mid-1850s, in which Britain and France fought Russia, cut off Russian grain, and by the middle of the 1850s wheat was dearer than in any year of the 1840s.
 
-Two things explain why so little happened. The economic historian Paul Sharp [shows](https://www.economics.ku.dk/research/publications/wp/2006/0614.pdf){:target="_blank"} that the law protected less than its duty table suggests, because merchants kept foreign wheat in bonded warehouses and released it when the duty was at its lowest. In one stretch of 1838 that he documents, 96.6% of the wheat released paid 1 shilling a quarter. Next to that, there was no large store of cheap grain abroad waiting to come in. Until 1846, Curtler writes, Germany supplied more than half of Britain's imported wheat and the United States hardly any.
+## Why Bread Stayed Dear
 
-## Import Volumes Tripled
+**The law had been worked around for years, and abroad there was little cheap grain to take its place.**
 
-The repeal shows up in the quantities. A volume index measures how much was traded with the price changes taken out. Import and export volumes on the same base:
+The Corn Laws had protected less than their tables of duties suggest. Foreign wheat could be landed and kept in bonded warehouses, where no duty was paid, and merchants released it when the duty was at its lowest. The economic historian Paul Sharp shows that in one stretch of 1838 nearly all the wheat that came out of bond paid only the lowest duty of a shilling.[^sharp] Removing a law that had already been worked around could only lower the price so far.
+
+Next to that, there was no large store of cheap grain abroad waiting to come in. Until 1846, according to the agricultural historian W. H. R. Curtler, Germany supplied more than half of the wheat Britain imported and the United States hardly any.[^curtler] The countries that would later send Britain most of its wheat were hardly in the trade yet.
+
+## The Ports Filled Up
+
+Where the repeal does show up is in how much came in. Britain bought ever more from abroad, and sold more in return:
 
 {% capture code_trade %}
 ```python
@@ -91,21 +93,29 @@ after = (data["Import volumes"].loc["1870"] / data["Import volumes"].loc["1845"]
 trade = data / data.loc["1841":"1845"].mean() * 100
 trade = trade.loc["1830":"1870"]
 late_1860s = trade.loc["1866":"1870"].mean()
+
+# imports as a share of GDP up to 2025, from the Global Macro Database
+recent = Economics(start_date="1800-01-01", end_date="2025-12-31")
+share = recent.get_imports_to_gdp_ratio(countries="United Kingdom")["United Kingdom"].astype(float)
+share.index = share.index.astype(str)
+share = share.loc["1830":"2025"]
+before_repeal = share.loc["1841":"1845"].mean()
+share_2025 = share.loc["2025"]
 ```
 {% endcapture %}
-{% include ft-chart.html id="cl-trade" src="/assets/data/article-charts.json" label="Import and export volumes of the United Kingdom, 1830 to 1870" code=code_trade mcp="How did the import volumes and export volumes of the United Kingdom change between 1830 and 1870 in the Bank of England's millennium of macroeconomic data, as an index with the average of 1841 to 1845 at 100?" %}
+{% include ft-chart.html id="cl-trade" src="/assets/data/article-charts.json" label="Import and export volumes of the United Kingdom, 1830 to 1870, and imports as a share of GDP, 1830 to 2025" code=code_trade mcp="How did the import volumes and export volumes of the United Kingdom change between 1830 and 1870 in the Bank of England's millennium of macroeconomic data, as an index with the average of 1841 to 1845 at 100? And what were imports as a share of GDP of the United Kingdom from 1830 to 2025 according to the Global Macro Database?" %}
 
-**Import volumes averaged 308.5 between 1866 and 1870, three times the level of the five years before repeal.** The population grew 29.0% in the same years, so imports per head more than doubled. For wheat and flour alone, Curtler gives an average of 2.2 million quarters a year from 1837 to 1846 and 4.4 million from 1848 to 1853.
+**In the 25 years after repeal the volume of goods Britain imported tripled.**
 
-Seen that way, a flat price is a result. Britain had about 6 million more people to feed in the late 1860s than in the early 1840s, and they ate bread that cost what it had cost before. What the price would have been with the ports closed cannot be read from the data. With that many more mouths and the same fields, my reading is that it would have been a good deal higher.
+In the same years the population grew by about six million, so imports per head more than doubled. Seen that way, a price that held still is a result in itself. Many more people ate it, from the same English fields. What the price would have been with the ports closed cannot be read from the data, but my reading is that it would have been a good deal higher.
 
-Exports went up even more, to 333.5. That was the other half of the League's argument, which came from the cotton manufacturers of Manchester: a country that is allowed to sell its grain in Britain has the money to buy British cloth. Trade answering to an opening before prices do is a pattern that returned much later, when [China's exports rose to 36% of GDP after its WTO entry](/articles/china-wto-accession).
+Exports grew even faster, which was the other half of the League's argument. A note of caution is due here, though. Trade was growing quickly before 1846 as well, and the railways and the steamship were at work in the same decades, so the repeal accounts for part of the tripling and the data cannot say which part. A country opening up and trade answering long before prices do is a pattern that returned much later, when [China joined the WTO](/articles/china-wto-accession).
 
-A note of caution is due here. Trade was growing fast before 1846 as well: import volumes rose 3.8% a year between 1820 and 1845 and 4.4% a year between 1845 and 1870. The railways and the steamship were at work in the same decades, so the repeal accounts for part of the tripling, and the series cannot say which part.
+Britain stayed an open economy after that. Before repeal imports were worth about 15% of everything the country earned, and by the late 1860s almost twice that. The share dropped back in the 1930s, when the depression came and Britain gave up free trade, and in 2025 imports were 32% of GDP, not far from the level the Victorians reached within a generation of 1846.
 
-## Britain Paid More for What It Bought
+## Some of the Gain Went Abroad
 
-Opening a market of that size also moved the price abroad. The terms of trade are export prices divided by import prices, so a fall means that a given amount of exports pays for fewer imports. The first tab has the ratio, the second its two parts:
+Opening a market as large as Britain's also changed what the rest of the world could ask for its goods. The terms of trade, export prices divided by import prices, say how much a country gets for what it sells. In the years after repeal Britain had to pay more for the things it bought, while its own goods did not get dearer:
 
 {% capture code_terms %}
 ```python
@@ -129,15 +139,13 @@ late_1860s = terms.loc["1866":"1870"].mean()
 {% endcapture %}
 {% include ft-chart.html id="cl-terms" src="/assets/data/article-charts.json" label="Terms of trade, import prices and export prices of the United Kingdom, 1830 to 1870" code=code_terms mcp="What happened to the terms of trade, import prices and export prices of the United Kingdom between 1830 and 1870 according to the Bank of England's millennium of macroeconomic data, as an index with the average of 1841 to 1845 at 100?" %}
 
-**Between 1856 and 1860 the terms of trade averaged 87.0, which is 13.0% below the five years before repeal.** Import prices were 14.9% higher by then, while export prices were back where they had started, at 99.9.
+**By the late 1850s a given amount of British exports paid for about an eighth less in imports than before repeal.**
 
-This is what trade theory expects of a large buyer. Part of a tariff is paid by the foreign seller, who has to accept a lower price to get into the market. Take the tariff away and that seller's price goes up, so the gain of the repeal is shared with the farmers abroad. The higher import prices of the 1850s fit that, although the data cannot prove it.
+This is what trade theory expects of a large buyer. Part of a duty is paid by the foreign seller, who accepts a lower price to get into the market. Take the duty away and that seller can ask more, so the gain is shared with farmers abroad. The higher import prices of the 1850s fit that, although the data cannot prove it, and war played its part as well, since the American Civil War of the 1860s made cotton far dearer.
 
-Other things raised import prices as well. The Crimean War pushed up import prices in the middle of the 1850s, and the American Civil War did the same for cotton in the 1860s. By the years from 1866 to 1870 the terms of trade were back at 94.8.
+## The Worker Gained Through Pay
 
-## The Real Wage Rose 13.6%, and Pay Did the Work
-
-So the worker did not get cheaper bread. The real consumption wage, which is pay divided by consumer prices, went up all the same. The second tab splits it into earnings per head and prices:
+Workers did end up better off all the same, because a factory hand or a labourer earned more than before:
 
 {% capture code_wages %}
 ```python
@@ -161,15 +169,15 @@ late_1860s = wages.loc["1866":"1870"].mean()
 {% endcapture %}
 {% include ft-chart.html id="cl-wages" src="/assets/data/article-charts.json" label="Real consumption wages, earnings per head and consumer prices in the United Kingdom, 1830 to 1870" code=code_wages mcp="Using the Bank of England's millennium of macroeconomic data, how did real consumption wages, earnings per head and the consumer price index of the United Kingdom change between 1830 and 1870, as an index with the average of 1841 to 1845 at 100?" %}
 
-**The real wage averaged 113.6 between 1866 and 1870, a rise of 13.6% in 25 years.** Earnings per head were 30.6% higher and consumer prices 14.9%, so the whole gain came from pay and prices took part of it back.
+**The real wage, which is pay divided by prices, rose about an eighth in the 25 years after repeal, and all of that came from higher pay.**
 
-For a few years it went the way the League had said it would. Between 1849 and 1852 prices were low, earnings were flat at 100.8 and the real wage averaged 109.1. By 1854 it was back at 100.0. What lasted came later, in the 1860s, with pay rising in an economy that sold three times as much abroad.
+Earnings per head rose by about a third, and higher prices took part of that back. For a few years around 1850, when prices were low, the real wage went the way the League had said it would, but by the middle of the 1850s that gain was gone. What lasted came in the 1860s, with pay rising in an economy that sold far more abroad.
 
-The split matters for how the episode is remembered. The repeal is often credited with the higher living standards of the Victorian worker, and the data doesn't contradict that. But the route went through employment and pay in the export industries, which is a slower and less certain route than a lower price in the shop.
+The repeal is often credited with the higher living standards of the Victorian worker, and the data doesn't contradict that. The route went through jobs and pay in the export industries, though, which is slower and less certain than a lower price in the shop.
 
-## Then and Now: Cheap Bread Came After 1873
+## Then and Now: Cheap Bread Came From America
 
-The fall in prices that the campaigners had expected did come, a generation late and with a different cause. From the 1870s railways and steamships brought American grain to Europe at an ever lower cost. Prices, wages and import volumes with 1873 at 100:
+It came a generation late and for a different reason. In 1873 a financial crash in Vienna and New York came at the start of two decades of falling prices across Europe and America. In the same years railways opened up the American prairies and steamships carried their grain across the Atlantic at an ever lower cost. Prices fell and wages bought more:
 
 {% capture code_then_now %}
 ```python
@@ -200,22 +208,24 @@ change = later.loc["1896"] / 100 - 1
 {% endcapture %}
 {% include ft-chart.html id="cl-then-now" src="/assets/data/article-charts.json" label="Import prices, consumer prices, real wages, earnings and import volumes of the United Kingdom, 1870 to 1896" code=code_then_now mcp="Using the Bank of England's millennium of macroeconomic data, how did import prices, the consumer price index, real consumption wages, earnings per head and import volumes of the United Kingdom change between 1873 and 1896, as an index with 1873 at 100?" %}
 
-**Import prices fell 40.0% between 1873 and 1896 and consumer prices 23.5%.** Wheat went from 58 shillings and 8 pence a quarter in 1873 to 22 shillings and 10 pence in 1894.
+**Between 1873 and 1896 the price of what Britain imported fell by two fifths, and the real wage rose by the same share.**
 
-The real wage rose 40.0% while earnings per head went up only 7.2%, so this time nearly all of the gain came from prices.
+This time nearly all of the gain came from lower prices, since pay hardly rose. The economic historian Kevin O'Rourke, who studied this "grain invasion", finds that cheaper transport closed much of the gap between American and British grain prices, and that the cheap grain raised real wages in Britain and lowered rents across Europe.[^orourke] Other European countries put up duties to protect their farmers. Britain kept the choice it had made in 1846, and wheat came in free until the Wheat Act of 1932, apart from a short duty during the Boer War.[^sharp] The cost fell on the land: Curtler puts the loss of British farmers' capital in these years at between 30% and 50%.[^curtler]
 
-Kevin O'Rourke, who studied this [grain invasion](https://doi.org/10.1017/S0022050700019537){:target="_blank"}, finds that falling transport costs closed much of the gap between American and British grain prices, and that the cheap grain raised real wages in Britain and lowered rents across Europe. Other countries protected their farmers. Britain kept the rule of 1846: wheat came in free of duty until 1932, apart from a little over a year in 1902 and 1903. The cost fell on the land. Curtler puts the loss of farmers' capital in these years at 30% to 50%, with rents and land values down by a similar share.
+The two episodes belong together. The repeal decided that foreign grain could come in, and it took a fall in shipping costs thirty years later for there to be enough of it to move the price. When a country removes a tariff, I would watch the volume of trade first, then the terms of trade, which show how much of the gain goes abroad, and then whether a rise in the real wage comes from pay or from prices. Whether the price in the shop follows depends on how much the rest of the world can supply, and on what it costs to bring it in.
 
-The two episodes belong together. The repeal of 1846 decided that foreign grain could come in, and it took a fall in transport costs thirty years later for there to be enough of it to move the price. When a tariff is removed, the first series to watch is therefore the volume of trade. After that come the terms of trade, which show how much of the gain goes abroad, and the split of the real wage into pay and prices. Whether the price in the shop follows depends on how much the rest of the world can supply and on what it costs to ship it.
 
+[^sharp]: [Paul Sharp, "1846 and All That: The Rise and Fall of British Wheat Protection in the Nineteenth Century", University of Copenhagen, 2006](https://www.economics.ku.dk/research/publications/wp/2006/0614.pdf){:target="_blank"}
+[^curtler]: [W. H. R. Curtler, "A Short History of English Agriculture", Clarendon Press, 1909](https://www.gutenberg.org/files/16594/16594-h/16594-h.htm){:target="_blank"}
+[^orourke]: [Kevin H. O'Rourke, "The European Grain Invasion, 1870–1913", Journal of Economic History, 1997](https://doi.org/10.1017/S0022050700019537){:target="_blank"}
 
 ### Data and method
 
-**Source:** the Bank of England's "[A millennium of macroeconomic data for the UK](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}" (version 3.1), 1830 to 1870 and 1870 to 1896, with 1820 to 1845 for the growth of import volumes before repeal.
+**Source:** the Bank of England's "[A millennium of macroeconomic data for the UK](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}" (version 3.1), 1830 to 1870 and 1870 to 1896, with 1820 to 1845 for the growth of import volumes before repeal. Imports as a share of GDP, 1830 to 2025, from the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} of Müller, Xu, Lehbib and Chen (2025).
 
-**How the series is built:** the consumer price index follows a household basket, and the real consumption wage divides pay by it. Import and export volumes cover all goods. The terms of trade are export prices over import prices.
+**How the series is built:** the consumer price index follows a household basket, and the real consumption wage divides pay by it. Import and export volumes cover all goods. The terms of trade are export prices over import prices. The import share of GDP is at current prices.
 
-**What I did to it:** I indexed every series to the average of 1841 to 1845, the five years before the Act of 26 June 1846, and compared that with five-year averages after it, because single years swing with the harvest. For the years after 1873 the base is 1873 itself, the year consumer prices reached their high, and the lines end in 1896, the year of their low. The wheat prices and the quantities of wheat and flour are quoted from Curtler, the dates and duties of the Corn Laws from Sharp, and neither is in the dataset. I averaged Curtler's yearly wheat prices over the same five-year periods.
+**What I did to it:** I indexed every series to the average of 1841 to 1845, the five years before the Act of 26 June 1846, and compared that with five-year averages after it, because single years swing with the harvest. The import share of GDP is shown as it is, from 1830 to 2025, the latest year in the database. For the years after 1873 the base is 1873 itself, the year consumer prices reached their high, and the lines end in 1896, the year of their low. The wheat prices and the quantities of wheat and flour are quoted from Curtler, the dates and duties of the Corn Laws from Sharp, and neither is in the dataset. I averaged Curtler's yearly wheat prices over the same five-year periods; they are in the notes of the price charts.
 
 **Limits:** the data shows what happened after repeal, not what would have happened without it. Import volumes and import prices are those of all goods, not of grain alone. War years (1854 to 1856, 1861 to 1865) and the failed harvests of 1846 and 1847 sit inside the period. With 1845 alone as the base instead of the five-year average, consumer prices in 1870 are 13.1% higher and the real wage 15.7%.
 
