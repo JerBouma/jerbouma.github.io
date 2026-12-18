@@ -66,6 +66,17 @@ def monthly_path(closes: pd.Series, start: str, months: int = 120) -> pd.Series:
     return pd.Series(path) / closes.loc[start] * 100
 
 
+def long_run() -> pd.DataFrame:
+    """The FTSE 100 and the S&P 500 from 24 October 1986 to December 2025, last close of each month, 24 October 1986 = 100."""
+    toolkit = Toolkit(["^FTSE", "^GSPC"], start_date="1984-01-01", end_date="2025-12-31", benchmark_ticker=None, progress_bar=False, enforce_source="YahooFinance")
+    closes = toolkit.get_historical_data()["Close"].astype(float)
+    closes.index = closes.index.astype(str)
+    both = pd.DataFrame({"ftse": closes["^FTSE"], "sp500": closes["^GSPC"]}).loc["1986-10-24":"2025-12-31"].ffill()
+    both = both / both.loc["1986-10-24"] * 100
+    month_ends = both.index.to_series().groupby(both.index.str[:7]).last()
+    return both.loc[["1986-10-24"] + list(month_ends)]
+
+
 def charts() -> dict:
     if not API_KEY:
         raise SystemExit("Set FINANCIAL_MODELING_PREP_KEY first.")
@@ -134,18 +145,23 @@ def charts() -> dict:
     year_ends = pd.DataFrame({"ftse": ftse, "sp500": sp500}).ffill()
     year_ends = year_ends.groupby(year_ends.index.str[:4]).last()
     per_year = year_ends.pct_change().loc["1987":"1996"]
+    # where it stands: both indices to December 2025, last close of each month. FinancialModelingPrep
+    # now starts the FTSE 100 in 1996, so the long run comes from Yahoo Finance through the same Toolkit.
+    since = long_run()
     out["bb-decade"] = {
         "type": "tabs",
         "title": "The FTSE 100 and the S&P 500 after Big Bang",
-        "subtitle": "Daily closes with 24 October 1986 at 100, to 25 October 1996, each in its own currency, and the change per calendar year, 1987 to 1996",
+        "subtitle": "Daily closes with 24 October 1986 at 100, to 25 October 1996, each in its own currency, the change per calendar year, 1987 to 1996, and the last close of each month to December 2025",
         "note": [
             "Day 0 is Friday 24 October 1986, the last close before Big Bang. On 25 October 1996 the FTSE 100 closed at 4,022.4, which is 155.1% higher, and the S&P 500 at 700.92, which is 194.2% higher.",
+            "The third tab reads the last close of each month. On 31 December 2025 the FTSE 100 closed at 9,931.4, 6.3 times its close of 24 October 1986, and the S&P 500 at 6,845.49, 28.7 times. Without dividends, which were higher in London, the gap overstates the difference in what investors earned.",
             "The FTSE 100 is in pounds and the S&P 500 in dollars. " + PRICE_INDEX,
         ],
-        "source": f"{FTSE_SOURCE}; {SP_SOURCE}",
+        "source": f"{FTSE_SOURCE}; {SP_SOURCE}; FTSE Russell and S&P Dow Jones Indices via Yahoo Finance for the third tab",
         "tabs": [
             tab("24 October 1986 = 100", chart("line", "FTSE 100 and S&P 500, 24 October 1986 = 100", decade, {"ftse": "FTSE 100", "sp500": "S&P 500"}, "number", 1)),
             tab("Per year", chart("bar", "Change per calendar year", per_year, {"ftse": "FTSE 100", "sp500": "S&P 500"}, "percent", 4)),
+            tab("1986 to 2025", chart("line", "FTSE 100 and S&P 500, 24 October 1986 = 100, to December 2025", since, {"ftse": "FTSE 100", "sp500": "S&P 500"}, "number", 1)),
         ],
     }
 
