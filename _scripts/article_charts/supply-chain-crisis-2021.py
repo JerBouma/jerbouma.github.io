@@ -61,7 +61,7 @@ def months(frame):
 
 
 def charts() -> dict:
-    economics = Economics(start_date="1957-01-01", end_date="2024-12-31")
+    economics = Economics(start_date="1957-01-01", end_date="2025-12-31")
     out = {}
 
     pressure = months(economics.get_supply_chain_pressure_index())
@@ -69,15 +69,16 @@ def charts() -> dict:
     out["sc-pressure"] = {
         "type": "tabs",
         "title": "Global Supply Chain Pressure Index",
-        "subtitle": "Standard deviations from the average, monthly, January 1998 to December 2024 and January 2019 to December 2023",
+        "subtitle": "Standard deviations from the average, monthly, January 1998 to December 2024, January 2019 to December 2023 and January 1998 to December 2025",
         "note": [
             "The index combines 27 series: the cost of shipping by sea and air, and the delivery times, backlogs and purchased stocks that manufacturers report in seven economies. The part of each series that follows demand is taken out first. Zero is the average and 1 is one standard deviation above it.",
-            "The New York Fed estimates the whole history again with every release, so a month's value can differ slightly between releases. These are the values of the release that ran to the end of 2024.",
+            "The New York Fed estimates the whole history again with every release, so a month's value can differ slightly between releases. These are the values of the release that ran to the end of 2025; up to December 2024 they are the same as in the release before it.",
         ],
         "source": GSCPI,
         "tabs": [
-            tab("Since 1998", line("Global Supply Chain Pressure Index", pressure.loc["1998-01":"2024-12"], index_name, "ratio", 2)),
+            tab("1998 to 2024", line("Global Supply Chain Pressure Index", pressure.loc["1998-01":"2024-12"], index_name, "ratio", 2)),
             tab("2019 to 2023", line("Global Supply Chain Pressure Index", pressure.loc["2019-01":"2023-12"], index_name, "ratio", 2)),
+            tab("1998 to 2025", line("Global Supply Chain Pressure Index", pressure.loc["1998-01":"2025-12"], index_name, "ratio", 2)),
         ],
     }
 
