@@ -26,7 +26,7 @@ cover:
 
 In the autumn of 2021 a European satellite passed over the bay outside Los Angeles and Long Beach, the two ports through which a large part of what Americans buy from Asia arrives. It photographed more than seventy cargo ships lying at anchor, waiting for a berth, where one or two used to wait.[^ships] The lockdowns of the year before were over and the factories in China were working again. Still, orders took months to arrive and the prices of things in the shops rose faster than most people had ever seen. This is the story of where that queue came from, and of why it cleared long before the inflation it helped set off.
 
-## The Strain Went Far Beyond Anything Before 2020
+## The Factories Reopened and the Queues Grew
 
 Economists at the Federal Reserve Bank of New York built a single measure of that strain early in 2022. It combines what it costs to ship goods by sea and air with the delivery times, backlogs and stocks that manufacturers report in seven large economies, from China and Japan to the euro area and the United States.[^gscpi] It is expressed in standard deviations, so zero is an ordinary month and one is a clearly strained one. The index since 1998:
 
@@ -63,7 +63,7 @@ highest_since_2023 = pressure.loc["2023-02":].idxmax(), pressure.loc["2023-02":]
 
 **At the end of 2021 the strain was nearly three times as high as in the worst month before the pandemic.**
 
-That earlier high came in 2011, when the earthquake and tsunami in Japan and the floods in Thailand stopped car and electronics plants, and it was gone within a few months. The pandemic brought two rises, and they were not the same event. The first came in the spring of 2020, when lockdowns closed factories in China and then in Europe and North America. By the autumn of that year the index was back at an ordinary level. The second rise began early in 2021 and lasted well over a year, at a time when most factories had reopened. Something other than closed factories has to explain it.
+That earlier high came in the spring of 2011, after the earthquake and tsunami in Japan stopped car and electronics plants, and it was gone within two months. The pandemic brought two rises, and they were not the same event. The first came in the spring of 2020, when lockdowns closed factories in China and then in Europe and North America. By the autumn of that year the index was back at an ordinary level. The second rise began early in 2021 and lasted well over a year, at a time when most factories had reopened. Something other than closed factories has to explain it.
 
 ## Households Bought Things Instead of Trips
 
@@ -134,7 +134,7 @@ end_2021 = index.loc["2021-12"]
 
 Copper and aluminium were about half as expensive again. In the months of 2020 in which mines, smelters and factories were closed, all three prices had fallen, and they rose when the buying came back, which points to demand more than to closed supply. Tin went on to the highest monthly price in the World Bank's data, which goes back to 1960. Of the three, it is the metal most tied to electronics, the goods households added most of in those years.
 
-## Goods Became Dearer Than Services
+## The Shortage Reached the Shops
 
 If goods are short, their prices should rise first, while haircuts and rents carry on as before. The Bureau of Labor Statistics splits the consumer price index into goods, which it calls commodities, and services. Inflation of both, as the change on the same month a year earlier:
 
@@ -178,7 +178,7 @@ How much of this was a shortage of supply and how much a surge in demand can't b
 
 ## The Ports Cleared but Inflation Moved On
 
-The queues were gone within about a year. Through 2022 the index came down, and early in 2023 it fell below zero, which means transport and factories were less strained than in an average month. Tin, which had risen most, was back near its 2019 price by the autumn of 2022, and by the summer of 2023 goods were cheaper than a year before. Americans did not buy less, but their purchases had stopped growing in the spring of 2021. My reading is that this was enough: once the amount to be carried stopped rising, the extra ships and longer hours at the ports caught up with it. The data shows the timing and can't prove that explanation.
+The queues were gone within about a year. Through 2022 the index came down, and early in 2023 it fell below zero, which means transport and factories were less strained than in an average month. Tin, which had risen most, was back near its 2019 price by the autumn of 2022, and by the summer of 2023 goods were cheaper than a year before. Americans still bought far more than before the pandemic, but their purchases had stopped growing in the spring of 2021. My reading is that this was enough: once the amount to be carried stopped rising, the extra ships and longer hours at the ports caught up with it. The data shows the timing and can't prove that explanation.
 
 **Services inflation peaked a year after the supply strain did, and it came down far more slowly.**
 
