@@ -71,6 +71,14 @@ def yearly() -> dict:
     return out
 
 
+def inflation_to_2025() -> pd.Series:
+    """Yearly inflation of Bolivia, 1975 to 2025, for where it stands."""
+    economics = Economics(start_date="1975-01-01", end_date="2025-12-31")
+    inflation = economics.get_inflation_rate(period="yearly")["Bolivia"].astype(float)
+    inflation.index = inflation.index.astype(str)
+    return inflation.loc["1975":"2025"]
+
+
 def tin_price() -> pd.Series:
     """Tin in US dollars per tonne, per month, 1980 to 1990."""
     economics = Economics(start_date="1980-01-01", end_date="1990-12-31")
@@ -105,15 +113,17 @@ def charts() -> dict:
     out["bol-inflation"] = {
         "type": "tabs",
         "title": "Consumer prices in Bolivia",
-        "subtitle": "Change in consumer prices per year on a log scale, and the price level with 1980 = 100 on a log scale, 1975 to 1995",
+        "subtitle": "Change in consumer prices per year on a log scale, and the price level with 1980 = 100 on a log scale, 1975 to 1995, and the change per year from 1975 to 2025",
         "note": [
             "The yearly figure compares the average price level of one year with that of the year before. That is why 1986 shows 273.6% although prices were stable for most of that year: the average of 1985 was still far below the level at which prices came to rest.",
             "On a log scale every step up is the same multiple. A value of 100% means prices doubled in a year, and 10,000% that they became 101 times as high.",
+            "The average price level of 1985 was about 118 times that of 1984, the same as a rise of 48.8% a month for twelve months, and the price level of 1986 was about 68,500 times that of 1980.",
         ],
         "source": GMD,
         "tabs": [
             tab("Per year", line("Consumer price inflation in Bolivia per year", prices, {"Inflation": "Inflation"}, "percent", log=True)),
             tab("Price level", line("Consumer price level in Bolivia", prices, {"Price level": "Price level, 1980 = 100"}, "number", 0, log=True)),
+            tab("1975 to 2025", line("Consumer price inflation in Bolivia per year", pd.DataFrame({"Inflation": inflation_to_2025()}), {"Inflation": "Inflation"}, "percent", log=True)),
         ],
     }
 
