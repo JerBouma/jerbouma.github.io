@@ -174,7 +174,8 @@
    "source": "Kenneth French Data Library, factors of the US, Europe, Japan and Asia Pacific ex Japan (daily), data to 31 December 2025",
    "note": [
     "The average of the six correlations between the United States, Europe, Japan and the rest of developed Asia, from monthly returns in dollars. 0 means that the markets moved separately and 1 that they moved together. The two periods are equally long: November 1990 to May 2008 and June 2008 to December 2025.",
-    "Without 2009 the correlation of momentum in the second period is 0.51."
+    "Without 2009 the correlation of momentum in the second period is 0.51.",
+    "Spreading momentum over the four markets lowered its volatility by 26% compared with holding one market in the first period and by 15% in the second. An equal mix of the four US factors was 33% and 47% less volatile than the average single factor in the two periods."
    ],
    "tabs": [
     {
@@ -2840,7 +2841,8 @@
    "source": "Kenneth French Data Library, 25 portfolios formed on size and prior return and Fama/French three factors (daily), data to 31 December 2025",
    "note": [
     "Kenneth French splits past winners and past losers into five groups by company size. The line is the average correlation among the five winner groups and among the five loser groups, over 52 weeks, after a regression on the market, size and value factors. It is a simpler version of the measure of Lou and Polk, who use the correlations between individual shares.",
-    "The average is 0.41. The highest reading is 0.71 (March 2010) and the lowest 0.07 (February 1990)."
+    "The average is 0.41. The highest reading is 0.71 (March 2010) and the lowest 0.07 (February 1990).",
+    "The average reading was 0.28 in the 1990s and 0.48 from 2000. At the end of July 2007 it stood at 0.37."
    ]
   },
   "crw-after": {
@@ -2848,8 +2850,8 @@
    "title": "Factor returns after low and high co-movement",
    "source": "Kenneth French Data Library, 25 portfolios formed on size and prior return and on size and book-to-market, and Fama/French factors (daily), data to 31 December 2025",
    "note": [
-    "The months are split into five groups by how closely the shares in the factor moved together over the past year. For value the correlation is measured after the market and the size factor only, because the value factor itself would remove nearly all of it.",
-    "The t-value of the link with the next twelve months, corrected for overlapping periods, is -3.1 for momentum and 0.2 for value. With market volatility and the market return of the past two years next to it, it is -1.5 for momentum.",
+    "The months are split into five groups by how closely the shares in the factor moved together over the past year. For value the correlation is measured after the market and the size factor only, because the value factor itself would remove nearly all of it. The market was about twice as volatile in the highest fifth as in the lowest.",
+    "The t-value of the link with the next twelve months, corrected for overlapping periods, is -3.1 for momentum and 0.2 for value. With market volatility and the market return of the past two years next to it, it is -1.5 for momentum. Without 1999 to 2002 and 2008 to 2009, momentum earned 1.5% a year after the highest fifth of readings and 12.7% after the lowest.",
     "In the second tab a reading counts as high when it is above 80% of all earlier readings since 1927. That was the case in 352 of 749 months for momentum and 392 for value. The t-value of the difference is 2.0 for momentum and 0.8 for value. When the reading is only compared with the twenty years before it, momentum earned 6.2% a year after high readings and 7.9% after the others (t-value 0.4)."
    ],
    "tabs": [
