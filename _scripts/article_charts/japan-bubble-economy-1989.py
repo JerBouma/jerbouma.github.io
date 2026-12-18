@@ -148,6 +148,12 @@ def charts() -> dict:
 
     # 3. the long view: the index, next to the S&P 500, and after consumer prices
     level = month_ends(nikkei.loc["1985-01-01":"2024-12-31"]).to_frame("close")
+    # where it stands: the same month-end closes with 2025 added from a separate fetch, so the
+    # history up to 2024 stays exactly as above
+    recent = Toolkit(["^N225"], api_key=API_KEY, start_date="2024-12-01", end_date="2025-12-31", benchmark_ticker=None, progress_bar=False)
+    recent_closes = recent.get_historical_data()["Close"].dropna().astype(float)
+    recent_closes.index = recent_closes.index.astype(str)
+    level_2025 = pd.concat([level["close"], month_ends(recent_closes.loc["2025-01-01":"2025-12-31"])]).to_frame("close")
     both = pd.DataFrame({"nikkei": nikkei, "sp500": sp500}).ffill().loc[PEAK:"2024-12-31"]
     both = both / both.loc[PEAK] * 100
     both = pd.concat([both.loc[[PEAK]].rename(index={PEAK: "1989-12"}), month_ends(both.loc["1990-01-01":])])
@@ -158,11 +164,12 @@ def charts() -> dict:
     after_prices = pd.DataFrame({"nominal": nominal, "real": nominal / consumer_prices})
     out["jpb-long"] = {
         "type": "tabs",
-        "title": "The Nikkei 225 from 1985 to 2024",
-        "subtitle": "Close of the Nikkei 225 at the end of each month, January 1985 to December 2024, the Nikkei 225 and the S&P 500 with 29 December 1989 at 100 on a log scale, and the Nikkei 225 at the end of each year before and after consumer prices, 1989 = 100",
+        "title": "The Nikkei 225 from 1985 to 2025",
+        "subtitle": "Close of the Nikkei 225 at the end of each month, January 1985 to December 2024, the Nikkei 225 and the S&P 500 with 29 December 1989 at 100 on a log scale, the Nikkei 225 at the end of each year before and after consumer prices, 1989 = 100, and the close at the end of each month from January 1985 to December 2025",
         "note": [
             "On 22 February 2024 the Nikkei 225 closed at 39,098.68, which is 0.5% above its 38,915.87 of 29 December 1989. The S&P 500 closed that day at 14.4 times its level of 29 December 1989.",
             "After consumer prices: the close at the end of each year divided by the level of Japanese consumer prices, built from the yearly inflation rates with 1989 at 1. Consumer prices were 24.1% higher in 2024 than in 1989.",
+            "The Nikkei 225 closed 2025 at 50,339.48 on 30 December, 29.4% above its record of 29 December 1989.",
             "Each index is in its own currency. " + PRICE_INDEX,
         ],
         "source": f"{NIKKEI_SOURCE}; {SP_SOURCE}; {GMD_SOURCE}",
@@ -170,6 +177,7 @@ def charts() -> dict:
             tab("Nikkei 225", chart("line", "Nikkei 225, close at the end of the month", level, {"close": "Nikkei 225"}, "number", 2)),
             tab("Next to the S&P 500", chart("line", "Nikkei 225 and S&P 500, 29 December 1989 = 100", both, {"nikkei": "Nikkei 225", "sp500": "S&P 500"}, "number", 1, log=True)),
             tab("After consumer prices", chart("line", "Nikkei 225 at the end of the year, 1989 = 100", after_prices, {"nominal": "Nikkei 225", "real": "After consumer prices"}, "number", 1)),
+            tab("1985 to 2025", chart("line", "Nikkei 225, close at the end of the month, 1985 to 2025", level_2025, {"close": "Nikkei 225"}, "number", 2)),
         ],
     }
 
