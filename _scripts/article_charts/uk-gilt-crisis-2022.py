@@ -52,8 +52,8 @@ def tab(label, spec) -> dict:
 
 def charts() -> dict:
     out = {}
-    fixedincome = FixedIncome(start_date="1985-01-01", end_date="2025-06-30")
-    economics = Economics(start_date="1971-01-01", end_date="2025-06-30")
+    fixedincome = FixedIncome(start_date="1985-01-01", end_date="2025-12-31")
+    economics = Economics(start_date="1971-01-01", end_date="2025-12-31")
 
     # the Bank of England's spot curves: gilts, index-linked gilts and overnight index swaps
     nominal = fixedincome.get_bank_of_england_yield_curve()
@@ -170,12 +170,12 @@ def charts() -> dict:
         "format": "percent",
     }
 
-    # 6. then and now: the 20-year yield to June 2025
-    later = pd.DataFrame({"level": twenty, "change": change}).loc["2022-01-04":"2025-06-30"]
+    # 6. then and now: the 20-year yield to December 2025
+    later = pd.DataFrame({"level": twenty, "change": change}).loc["2022-01-04":"2025-12-31"]
     out["gilt-then-now"] = {
         "type": "tabs",
         "title": "The 20-year gilt yield and its daily changes",
-        "subtitle": "20-year spot yield of UK government bonds, daily, 4 January 2022 to 30 June 2025; and its change from one trading day to the next, in percentage points",
+        "subtitle": "20-year spot yield of UK government bonds, daily, 4 January 2022 to 31 December 2025; and its change from one trading day to the next, in percentage points",
         "note": [
             "Both tabs use the Bank of England's fitted 20-year zero-coupon rate, continuously compounded.",
         ],
@@ -263,6 +263,12 @@ def charts() -> dict:
         "20y rise 2 Dec 2024 -> Jan 2025 max": (twenty["2024-12-02"], twenty.loc["2025-01-02":"2025-01-31"].max()),
         "trading days 2 Dec 2024 to 14 Jan 2025": len(twenty.loc["2024-12-03":"2025-01-14"]),
         "uk10 2025 max": (uk10.loc["2025-01-02":"2025-06-30"].idxmax(), uk10.loc["2025-01-02":"2025-06-30"].max()),
+        "20y Dec 2025": twenty.loc["2025-12-01":"2025-12-31"].round(4).to_dict(),
+        "20y 2025 max": (twenty.loc["2025-01-02":"2025-12-31"].idxmax(), twenty.loc["2025-01-02":"2025-12-31"].max()),
+        "largest moves 2023-01..2025-12": (change.loc["2023-01-03":"2025-12-31"].nlargest(3).round(4).to_dict(), change.loc["2023-01-03":"2025-12-31"].nsmallest(3).round(4).to_dict()),
+        "days abs change >= 0.25pp, 2023-01..2025-12": int((change.loc["2023-01-03":"2025-12-31"].abs() >= 0.00245).sum()),
+        "trading days 2023-01..2025-12": len(change.loc["2023-01-03":"2025-12-31"]),
+        "bank rate Dec 2025": policy.loc["2025-12-01":"2025-12-31"].iloc[-1],
     }
     for name, value in facts.items():
         print(name, value)
