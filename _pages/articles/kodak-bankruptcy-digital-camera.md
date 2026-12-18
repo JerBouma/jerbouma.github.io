@@ -3,7 +3,7 @@ title: "Kodak's Bankruptcy: It Went Digital and Lost the Profit"
 date: 2027-08-24 15:00:00 +0200
 last_modified_at: 2027-08-24
 permalink: /articles/kodak-bankruptcy-digital-camera
-excerpt: "Kodak's digital sales went from $3.0 billion in 2002 to $7.8 billion in 2005 and passed those of film. With total sales back at the level of 2000, it made $2 billion less gross profit."
+excerpt: "Kodak built the first digital camera and moved to digital faster than its customers, but the new products kept far less of each sale."
 description: "Kodak's bankruptcy and the digital camera in numbers: digital sales passed film in 2005, yet gross profit fell $2 billion and patents covered the losses."
 layout: single
 classes: wide-sidebar article-document
@@ -12,11 +12,7 @@ collection: article
 tags: [Fundamental Analysis, Company History]
 share: true
 series: company
-standfirst: "Kodak is remembered as the company that invented the digital camera and then ignored it. Its annual reports show a company that did switch to digital, and found much less profit there."
-key_points:
-  - "Kodak's digital sales went from $3.0 billion in 2002 to $7.8 billion in 2005, when they were 54% of the total and larger than those of film and other traditional products."
-  - "Its sales were slightly higher in 2005 than in 2000, but gross profit fell from $5.6 billion to $3.7 billion, because the gross margin went from 40% to 26%."
-  - "Without patent licences, the consumer digital business lost between $400 million and $560 million in every year from 2008 to 2011. Kodak filed for bankruptcy on 19 January 2012."
+standfirst: "For most of the 20th century a holiday photo meant a roll of Kodak film. One of its own engineers built the first digital camera, and what the company did with it is not quite the story people remember."
 cover:
   image: /assets/images/articles/kodak-bankruptcy-digital-camera/cover.jpg
   alt: "A brick film factory with a tall white chimney, pipes and tanks behind an empty, overgrown lot under a blue sky with clouds."
@@ -27,13 +23,13 @@ cover:
   license: "https://creativecommons.org/licenses/by/2.0/"
 ---
 
-Kodak sold $7.8 billion of digital products in 2005, more than two and a half times as much as in 2002. For the first time in its history they brought in more than film, paper and everything else that came from the darkroom.
+For most of the 20th century Kodak was photography for millions of families. George Eastman had founded the company in Rochester, New York, in 1880, and its film, cameras and paper went along to holidays, weddings and birthday parties. A roll held a few dozen pictures, after which the customer took it to a shop to be developed and bought a new one.
 
-So why did the company that built the first digital camera go bankrupt on 19 January 2012? Its sales in 2005 were slightly higher than in 2000, but it kept $2 billion less of them as gross profit. The new products sold well and earned far less than the old ones. This is a useful case for anyone who follows a company in transition, because the share of sales from new products is the number such a company likes to show, and it says little about what those sales are worth. I use Kodak's annual reports for 1999 to 2011, next to its yearly statements from 1985.
+In 1975 one of its engineers, Steve Sasson, built the first portable digital camera. Kodak is usually remembered as the company that then ignored it, and on 19 January 2012 it filed for bankruptcy.[^ch11] I follow what happened in between through Kodak's annual reports from 1999 to 2011, next to its yearly statements from 1985, and they tell a rather different story.
 
-## Profit Peaked 25 Years After the First Digital Camera
+## Film Was a Wonderful Business
 
-Steve Sasson, an engineer at Kodak, built the first portable digital camera in 1975. For the next 25 years that did the company no harm at all. Kodak's net income per year, with its highest bar in 2000 and its sales in the second tab:
+Film was hard to make. Colour film was coated with as many as 24 thin layers of chemicals, in the dark, and only Fujifilm and Agfa-Gevaert could match Kodak at that scale.[^shih] Kodak's net income and sales per year:
 
 {% capture code_history %}
 ```python
@@ -61,15 +57,15 @@ paid = cash_flow.loc["1996":"2000", ["Common Dividends Paid", "Common Stock Purc
 {% endcapture %}
 {% include ft-chart.html id="kdk-history" src="/assets/data/article-charts.json" label="Net income and net sales of Eastman Kodak in billions of dollars per year, 1985 to 2011" code=code_history mcp="What were the revenue and net income of Eastman Kodak (KODK) in each year from 1985 to 2004, in US dollars?" %}
 
-**Kodak earned $1.4 billion in each of the years 1998, 1999 and 2000, and the $1,407 million of 2000 was its highest net income between 1985 and 2011.** Film was a wonderful product for its owner. It was hard to make, so only Fujifilm and Agfa-Gevaert could compete at scale, and customers had to buy it again after every 36 pictures.
+**Kodak's profit was at its highest in 2000, a quarter of a century after its own engineer built the first digital camera.**
 
-The profits of the good years were also paid out. From 1996 to 2000 Kodak spent $7.2 billion on dividends and its own shares, while its free cash flow over those five years was $3.0 billion. Its debt went from $1.3 billion to $3.4 billion in the same period. [Nokia did something similar](/articles/nokia-decline-smartphones) just before its own market changed.
+Customers bought film again after every roll and paid again to have it developed, and Kodak earned on each step. Much of that profit went straight back to the shareholders. In the five years up to 2000 Kodak paid out more than twice its free cash flow in dividends and buybacks, and its debt more than doubled. [Nokia did something similar](/articles/nokia-decline-smartphones) just before its own market changed.
 
-Kodak's managers did know what was coming. Willy Shih, who ran its consumer digital business from 1997 to 2003, wrote later that they were "acutely aware of the approaching storm" and constantly tracked how fast digital was replacing film. He has a side in this story, of course, but the sales figures support him.
+The managers knew what was coming. Willy Shih, who ran Kodak's consumer digital business from 1997 to 2003, wrote later that its senior leaders "were acutely aware of the approaching storm" and constantly tracked how quickly digital was replacing film.[^shih] He has a side in this story, of course, but what the company did next supports him.
 
-## Digital Sales Passed Film in 2005
+## Kodak Moved Faster Than Its Customers
 
-The volume of film sold to American consumers fell by about 3% in 2002, 8% in 2003, 18% in 2004 and 25% in 2005. Kodak grew its digital sales faster than that. The two halves of the company, with the lead changing in 2005:
+From 2002 American consumers bought less film every year, and in 2005 about a quarter less than the year before. Kodak's sales of digital and traditional products:
 
 {% capture code_digital %}
 ```python
@@ -87,13 +83,15 @@ growth_to_2005 = sales.loc[2005] / sales.loc[2002]
 {% endcapture %}
 {% include ft-chart.html id="kdk-digital" src="/assets/data/article-charts.json" label="Kodak's net sales of digital and traditional products in billions of dollars per year, 2002 to 2006" code=code_digital mcp="What were the revenue and gross margin of Eastman Kodak (KODK) in each year from 2000 to 2004?" %}
 
-**Digital products went from 24% of sales in 2002 to 54% in 2005.** Between those two years Kodak lost $3.1 billion of traditional sales and gained $4.8 billion of digital ones. In the United States it sold more digital cameras than anyone else in 2004, with a market share of 22% according to the research firm IDC.
+**By 2005 more than half of Kodak's sales came from digital products, up from about a quarter three years earlier.**
 
-Part of this growth was bought. In 2005 Kodak took over Creo and the other half of Kodak Polychrome Graphics, which both supply commercial printers, and that division accounts for $1.4 billion of the $2.2 billion that digital sales grew that year. Still, anyone who looked only at the mix of sales would have called the transition a success.
+It sold cameras, printers for photos at home, kiosks where people printed their own pictures in the shop, and equipment for hospitals and commercial printers. In 2004 it sold more digital cameras in the United States than anyone else.
 
-## The Same Sales Earned $2 Billion Less
+Part of the growth was bought. In 2005 Kodak took over Creo and the other half of Kodak Polychrome Graphics, which both supplied commercial printers, and those deals account for almost two thirds of that year's growth in digital sales.[^k2005] Still, anyone who looked only at the mix of sales would have called the move to digital a success.
 
-A digital camera is made of parts that any electronics company can buy, and its owner doesn't need film. Kodak's gross margin, which is what is left of each dollar of sales after the cost of making the product, shows what that means:
+## The New Products Kept Far Less of Each Sale
+
+Shih explains why that wasn't enough. A digital camera was built from parts that suppliers sold to anyone who would pay, and "a good engineer could buy all the building blocks and put together a camera."[^shih] Once bought, it needed no film. Kodak's gross margin, which is what is left of each dollar of sales after the cost of making the product:
 
 {% capture code_margin %}
 ```python
@@ -131,15 +129,15 @@ first_tabs = to_2025.loc[2000:2011]
 {% endcapture %}
 {% include ft-chart.html id="kdk-margin" src="/assets/data/article-charts.json" label="Kodak's gross margin, and its gross profit in billions of dollars, per year, 2000 to 2011, and its gross margin to 2025" code=code_margin mcp="What was the gross margin of Eastman Kodak (KODK) in each year from 2000 to 2025?" %}
 
-**In 2000 Kodak sold $14.0 billion and kept 40% of it as gross profit, and in 2005 it sold $14.3 billion and kept 26%.** Gross profit went from $5.6 billion to $3.7 billion. The slightly higher sales added $0.1 billion and the lower margin took away $2.1 billion, so the whole decline came from the margin.
+**Kodak sold about as much in 2005 as in 2000, and kept about $2 billion less of it as gross profit.**
 
-That gross profit had to pay for a company built around film. Kodak employed 80,650 people at the end of 1999 and still 51,100 at the end of 2005, and the years in between are full of restructuring costs. Shih describes why this is so hard: film is coated in very large batches, and when volumes drop, the cost per roll goes up. Prices of both film and cameras were falling as well, and I can't separate that from the change in products with these figures.
+Its sales hardly changed, so the whole decline came from the margin, which fell from about 40 cents on the dollar to about a quarter. Next to that, the film factories became more expensive to run as they shrank. Film was coated in very large batches, and as Shih puts it, at a certain point there isn't enough volume left to absorb the fixed costs. Kodak cut tens of thousands of jobs in those years, and restructuring costs come back in almost every annual report. Prices of film and cameras were falling as well, and with these figures I can't separate that from the change in products.
 
-The company that came out of bankruptcy was far smaller than the one of 2000. In 2025 Kodak sold $1.07 billion and kept $232 million of it as gross profit, a gross margin of 22% compared with 40% in 2000.
+The company that came out of bankruptcy is far smaller. In 2025 it sold just over a billion dollars' worth of products, and its gross margin was about half that of 2000.
 
 ## Patents Paid for the Digital Business
 
-Did digital start to earn money once film was small? Kodak reported the two separately, and one part of the digital business did very well. The earnings of consumer digital split into patent licences and everything else, with film in the second tab:
+By the end of the decade film was small, and phones with built-in cameras were taking over the camera market as well.[^shih] Digital was where Kodak had to make its money. It was also spending heavily to sell its own inkjet printers, against HP, Canon and Epson, which already had that market. The earnings of the consumer digital business, split into patent licences and everything else, next to those of film:
 
 {% capture code_patents %}
 ```python
@@ -160,15 +158,15 @@ total = segments.loc[2008:2011].sum()
 {% endcapture %}
 {% include ft-chart.html id="kdk-patents" src="/assets/data/article-charts.json" label="Earnings of Kodak's consumer digital business, split into patent licences and everything else, and of its film business, in millions of dollars per year, 2007 to 2011" code=code_patents mcp="What were the operating income and net income of Eastman Kodak (KODK) in each year from 2007 to 2009?" %}
 
-In 2010 the consumer digital business reported a profit of $278 million, its only one in these five years. That year included $838 million from licensing its digital imaging patents. **Without the patents, the business lost between $400 million and $560 million in every year from 2008 to 2011, or $1.8 billion in total.** Some of that was a choice, because Kodak was spending heavily to enter the market for inkjet printers.
+**Without its patent licences, the consumer digital business lost money in every one of these years.**
 
-Film, the business that was disappearing, made a profit in each of these years, although it went from $281 million in 2007 to $34 million in 2011. So Kodak's digital inventions did pay in the end, but mostly when other companies used them.
+Its only profit came in 2010, a year with exceptionally large payments from other companies for the use of Kodak's digital imaging patents. Without them the business lost close to $2 billion from 2008 to 2011. Kodak's digital inventions did pay in the end, but mostly when other companies used them. Film, the business that was disappearing, still made a profit every year, though less each time.
 
-Patent income has an awkward property, which is that it arrives in large one-off deals. In 2011 the licences brought in $82 million for the whole company, a tenth of the year before, and the loss was visible to everyone.
+Patent income has the awkward habit of arriving in large one-off deals. In 2011 the licences brought in only a fraction of what they had the year before, and the loss was there for everyone to see.
 
-## The Shares Fell 99% and the Cash Ran Out
+## Then the Cash Ran Out
 
-Investors had started to leave long before that. The highest and lowest share price in each quarter, with cash flow and cash in the other tabs:
+Losses like these have to be paid for with cash. Kodak's share price, its cash flow and its cash:
 
 {% capture code_cash %}
 ```python
@@ -207,15 +205,15 @@ fall = prices["Low"].min() / prices["High"].max() - 1
 {% endcapture %}
 {% include ft-chart.html id="kdk-cash" src="/assets/data/article-charts.json" label="Kodak's highest and lowest share price per quarter, 1998 to 2011, and its cash flow from operations and cash at the end of the year in billions of dollars, 2001 to 2011" code=code_cash mcp="What were the cash flow from operations and the cash and short-term investments of Eastman Kodak (KODK) in each year from 2001 to 2011?" %}
 
-The shares reached $88.94 in the third quarter of 1998 and $0.54 in the third quarter of 2011, a fall of 99%. In 2000, the year of the highest profit, the price was already down 60% at its lowest. It then stayed mostly between $20 and $40 from 2002 to 2007, the years in which the operations still brought in cash.
+**From 2009, the year after the financial crisis, Kodak's business used more cash than it brought in.**
 
-**That ended in 2008: over the next four years the operations used $1.2 billion more cash than they brought in.** The $2.35 billion Kodak had received for its Health Group in 2007 helped it through, and at the end of 2007 it held $2.9 billion. Four years later $861 million was left, next to $1.5 billion of debt and $3.1 billion of obligations for pensions and other benefits of retired employees. Kodak had made many of those promises when it was a much larger employer than the 17,100 people it had left.
+The shares had lost most of their value long before. They peaked in 1998 and fell hard in 2000, the year of the record profit. The money from selling its Health Group in 2007 kept Kodak going for a while, but by the end of 2011 less than a billion dollars of cash was left. Against that stood its debt and the pensions and health care it had promised retired employees, many of them from the years when it employed far more people. Shih counts such legacy costs among the weights on the digital business.[^shih]
 
-In July 2011 Kodak put its digital imaging patents up for sale, and it hadn't found a buyer when it filed for bankruptcy six months later. They were sold on 1 February 2013 for $527 million, which is less than the licences had brought in during 2010 alone. Kodak left bankruptcy on 3 September 2013 as a much smaller company that mainly served commercial printers.
+In the summer of 2011 Kodak put its digital imaging patents up for sale. It hadn't found a buyer when it filed for bankruptcy six months later. A year after the filing they went for $527 million, less than the licences had brought in during 2010 alone.[^patents] Kodak came out of bankruptcy in the late summer of 2013 as a much smaller company that mainly served commercial printers, and its consumer film business ended up with its British pension plan.
 
 ## Then and Now: Garmin's New Products Earned More
 
-On 28 October 2009 Google announced free turn-by-turn navigation on phones, and the shares of Garmin fell 16% that day. Garmin made navigation devices for cars, which were 73% of its sales in 2008. Like Kodak, it saw its main product become a feature of something else. Its sales of car navigation and of everything else from 2007 to 2019, with the gross margin and the share price in the other tabs:
+In October 2009 Google announced free turn-by-turn navigation on phones, and Garmin's shares lost about a sixth of their value that day.[^google] Garmin made navigation devices for cars, which were most of its sales. Like Kodak, it saw its main product become a feature of something else. Its sales of car navigation and of everything else, its gross margin and its share price:
 
 {% capture code_then_now %}
 ```python
@@ -248,11 +246,17 @@ change = sales.loc[2019] / sales.loc[2008]
 {% endcapture %}
 {% include ft-chart.html id="kdk-then-now" src="/assets/data/article-charts.json" label="Garmin's net sales of car navigation and of everything else in billions of dollars and its gross margin per year, 2007 to 2019, and its share price against the S&P 500, weekly, with 29 October 2007 set to 100" code=code_then_now mcp="What were the closing prices of Garmin (GRMN) on 29 October 2007, 27 October 2009, 28 October 2009 and 31 December 2019, and what was its gross margin in each year from 2007 to 2019?" %}
 
-Garmin lost 78% of its car navigation sales between 2008 and 2019. But the sales of everything else, such as sports watches and equipment for boats and aircraft, went from $1.0 billion to $3.2 billion. **Garmin's gross margin rose from 44% to 59% in the same period, so each dollar of new sales was worth more than the one it replaced.**
+**Garmin's gross margin rose while its car navigation sales shrank, so each dollar of new sales was worth more than the one it replaced.**
 
-Shareholders still needed patience. Garmin closed 2019 at $97.56, 21% below its high of October 2007, while the S&P 500 had doubled. The comparison isn't entirely fair to Kodak either. Garmin was much smaller, it already made these other products in 2008, and it didn't have a century of pensions to pay.
+Car navigation lost about four fifths of its sales between 2008 and 2019. The rest, such as sports watches and equipment for boats and aircraft, grew to take its place. Shareholders still needed patience, because at the end of 2019 Garmin's shares were below their high of 2007 while the S&P 500 had about doubled. The comparison isn't entirely fair to Kodak either. Garmin was much smaller, it already made these other products in 2008, and it didn't have a century of pensions to pay.
 
-For a company that replaces its main product I would therefore put gross profit next to the share of sales from new products. At Kodak that share passed 50% while gross profit had fallen by a third in five years. At Garmin both went up. I would also take licences and other one-off income out of the new business before judging it. If Kodak's digital products had earned even a small profit without the patents, I'd have to read its story differently, but between 2007 and 2011 there was no such year.
+For a company that replaces its main product I would therefore put gross profit next to the share of sales from new products. At Kodak that share passed half while gross profit fell. At Garmin both went up. I would also take licences and other one-off income out of the new business before judging it. If Kodak's digital products had earned even a small profit without the patents, I'd have to read its story differently, but between 2007 and 2011 there was no such year.
+
+[^ch11]: [Eastman Kodak, annual report on Form 10-K for 2011](https://www.sec.gov/Archives/edgar/data/31235/000003123512000036/ek2011_10k.htm){:target="_blank"}
+[^shih]: [Willy Shih, "The Real Lessons From Kodak's Decline", MIT Sloan Management Review, 2016](https://sloanreview.mit.edu/article/the-real-lessons-from-kodaks-decline/){:target="_blank"}
+[^k2005]: [Eastman Kodak, annual report on Form 10-K for 2005](https://www.sec.gov/Archives/edgar/data/31235/000120677406000357/ek111562.htm){:target="_blank"}
+[^patents]: [Printing Impressions on the sale of Kodak's patents, 8 February 2013](https://www.piworld.com/article/sales-enables-kodak-repay-much-its-initial-debtor-in-process-loan/){:target="_blank"}
+[^google]: [CNBC on Google's free navigation, 29 October 2009](https://www.cnbc.com/id/33532163){:target="_blank"}
 
 ### Data and method
 
