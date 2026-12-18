@@ -95,19 +95,26 @@ def charts() -> dict:
     # 2. the fall: yen and D-marks per dollar from 1985 to 1988
     fall = pd.DataFrame({"Japan": yen, "Germany": mark}).loc["1985-01-02":"1988-12-30"].dropna()
     indexed = fall / fall.loc["1985-09-20"] * 100
+    # where it stands: yen per dollar at the end of each month up to December 2025
+    long_rates = Economics(start_date="1975-01-01", end_date="2025-12-31").get_exchange_rates(period="daily")
+    long_rates.index = long_rates.index.astype(str)
+    long_yen = long_rates["Japan"].dropna().loc["1985-01-02":"2025-12-31"]
+    month_end = long_yen.groupby(long_yen.index.str[:7]).last()
     out["plz-dollar"] = {
         "type": "tabs",
         "title": "Yen and D-marks per US dollar",
-        "subtitle": "Daily, 2 January 1985 to 30 December 1988; in the third tab 20 September 1985 = 100",
+        "subtitle": "Daily, 2 January 1985 to 30 December 1988; in the third tab 20 September 1985 = 100; in the fourth tab yen per dollar at the end of each month, January 1985 to December 2025",
         "note": [
             "The rate is the number of yen or D-marks one dollar buys, so a falling line is a dollar that loses value. 20 September 1985 is the last trading day before the announcement of Sunday 22 September.",
             "A dollar cost 242.05 yen on 20 September 1985 and 230.50 on 23 September, 4.8% less. In D-marks it went from 2.8841 to 2.7075, 6.1% less. The D-mark series is the BIS series for Germany multiplied by the fixed rate of 1.95583 D-marks per euro.",
+            "The fourth tab shows the last daily rate of each month. The dollar's lowest daily level in yen was 75.77 on 28 October 2011, and on 31 December 2025 it cost 156.67 yen, 35.3% less than on 20 September 1985.",
         ],
         "source": BIS_FX_SOURCE,
         "tabs": [
             tab("Yen", chart("line", "Yen per US dollar", fall, {"Japan": "Yen per dollar"}, "ratio", 2)),
             tab("D-mark", chart("line", "D-marks per US dollar", fall, {"Germany": "D-marks per dollar"}, "ratio", 4)),
             tab("Both, indexed", chart("line", "Price of a US dollar in yen and D-marks", indexed, {"Japan": "In yen", "Germany": "In D-marks"}, "number", 1)),
+            tab("Yen, 1985 to 2025", chart("line", "Yen per US dollar, 1985 to 2025", month_end.to_frame("yen"), {"yen": "Yen per dollar"}, "ratio", 2, subtitle="End of each month, January 1985 to December 2025", markers=[{"x": "1985-09", "label": "Plaza Accord"}])),
         ],
     }
 
@@ -267,6 +274,7 @@ def charts() -> dict:
         "first German increase": (german[german.diff() > 0].index[0], german.iloc[0], german[german.diff() > 0].iloc[0]),
         "nikkei on rate days": (nikkei.get("1987-02-23"), nikkei.get("1989-05-31"), nikkei.get("1985-09-23")),
         "counts": (len(yen), len(mark), len(nikkei), len(euro)),
+        "yen to 2025": (long_yen.idxmin(), long_yen.min(), month_end.idxmin(), month_end.min(), long_yen.index[-1], long_yen.iloc[-1], long_yen.iloc[-1] / long_yen["1985-09-20"] - 1),
     }
     for name, value in facts.items():
         print(name, value)
