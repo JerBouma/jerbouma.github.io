@@ -22,6 +22,7 @@ sitemap: false
   box.className = "ft-chart";
   box.setAttribute("data-chart", id);
   box.setAttribute("data-src", "/assets/data/charts/articles-" + slug + ".json?v={{ site.time | date: '%s' }}");
+  box.setAttribute("data-tab", /^[0-9]{1,2}$/.test(q.get("tab") || "") ? q.get("tab") : "0");
   box.setAttribute("role", "figure");
   box.innerHTML = '<div class="ft-chart__loading" aria-hidden="true"></div>';
   root.appendChild(box);

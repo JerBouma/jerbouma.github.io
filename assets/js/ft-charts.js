@@ -1556,7 +1556,25 @@
       wrap.appendChild(copy);
       return wrap;
     }
-    card.appendChild(row(code, 'Copy embed code'));
+    if (spec.type === 'tabs' && spec.tabs && spec.tabs.length > 1) {
+      // an embed shows one view, so every tab gets its own address
+      var tp = document.createElement('p');
+      tp.className = 'ft-chart-panel__text';
+      tp.textContent = 'This chart has ' + spec.tabs.length + ' views. Each one has its own embed code:';
+      card.appendChild(tp);
+      spec.tabs.forEach(function (t, i) {
+        var u = url + '&tab=' + i;
+        var name = (t.label || 'View ' + (i + 1));
+        var l = document.createElement('p');
+        l.className = 'ft-chart-panel__text';
+        l.innerHTML = '<strong></strong>';
+        l.firstChild.textContent = name;
+        card.appendChild(l);
+        card.appendChild(row('<iframe src="' + u + '" title="' + label + ': ' + name.replace(/"/g, "'") + '" width="100%" height="520" style="border:0" loading="lazy"></iframe>', 'Copy embed code'));
+      });
+    } else {
+      card.appendChild(row(code, 'Copy embed code'));
+    }
     var cp = document.createElement('p');
     cp.className = 'ft-chart-panel__text';
     cp.textContent = 'Credit line for the text around it:';
@@ -1659,6 +1677,20 @@
     actions.appendChild(button);
   }
 
+  // /embed shows one view per address: a chart with tabs is cut down to the tab named in
+  // data-tab (its number), with the chart's own title, subtitle and source when the tab has none
+  function oneView(box, spec) {
+    var n = box.getAttribute('data-tab');
+    if (n === null || spec.type !== 'tabs' || !spec.tabs) return spec;
+    var tab = spec.tabs[Math.min(Math.max(parseInt(n, 10) || 0, 0), spec.tabs.length - 1)];
+    return Object.assign({}, tab, {
+      title: tab.title || spec.title,
+      subtitle: tab.subtitle || spec.subtitle,
+      source: tab.source || spec.source,
+      note: tab.note || spec.note
+    });
+  }
+
   function show(box) {
     if (box.ftShown) return;
     box.ftShown = true;
@@ -1673,7 +1705,7 @@
     }
     start(src).then(function (data) {
       var id = box.getAttribute('data-chart');
-      if (data.charts[id]) return draw(box, data.charts[id]);
+      if (data.charts[id]) return draw(box, oneView(box, data.charts[id]));
       // not in this copy of the data (a cached file from before a deploy):
       // fetch it once more past every cache, and show an error if it is still missing
       if (!fresh[src]) {
@@ -1681,7 +1713,7 @@
       }
       return fresh[src].then(function (d) {
         if (!d.charts[id]) throw new Error('missing chart ' + id);
-        draw(box, d.charts[id]);
+        draw(box, oneView(box, d.charts[id]));
       });
     }).catch(function () {
       box.innerHTML = '<p class="ft-chart__error">The chart could not be loaded.</p>';
