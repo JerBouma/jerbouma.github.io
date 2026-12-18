@@ -24,13 +24,13 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In the summer of 1979 Americans queued for gasoline again. The revolution in Iran had taken a large part of the world's oil off the market, and prices in the shops had been rising faster almost every year for over a decade. In August President Jimmy Carter appointed Paul Volcker, the president of the Federal Reserve Bank of New York, to lead the central bank, in large part because of his views on inflation.[^recession]
+In May 1979 cars lined up outside filling stations in California on the first day of gasoline rationing. The revolution in Iran had cut the world's supply of oil, and Americans were short of fuel for the second time in six years.[^oilshock] In August President Jimmy Carter appointed Paul Volcker, the president of the Federal Reserve Bank of New York, to lead the central bank, in large part because of his views on inflation.[^recession]
 
-How do you stop an inflation that everybody has come to expect? A central bank can always do it if it is prepared to make money expensive enough, so the real question is how expensive and for how long, and who pays for it. This is the story of the years in which the United States found out. I follow it from 1975 to 1986 with the daily policy rates of the Bank for International Settlements, the OECD's consumer prices, unemployment and output, and the Global Macro Database.
+How do you stop an inflation that has run for more than a decade? A central bank can always do it if it is prepared to make money expensive enough, so the real question is how expensive and for how long, and who pays for it. This is the story of the years in which the United States found out. I follow it from 1975 to 1986 with the daily policy rates of the Bank for International Settlements, the OECD's consumer prices, unemployment and output, and the Global Macro Database.
 
 ## Inflation Had Become a Habit
 
-Prices had started to rise faster in the late 1960s, and since then the Federal Reserve had switched back and forth between fighting inflation and fighting unemployment, letting go each time jobs were lost. Then oil came back. The revolution in Iran tripled the price of a barrel, a few years after the first oil crisis of 1973 had quadrupled it.[^greatinf] By the time Volcker took office, prices were already rising at more than a tenth a year, and they kept speeding up:
+Prices had started to rise faster in the late 1960s, and since then the Federal Reserve had switched back and forth between fighting inflation and fighting unemployment, letting go each time jobs were lost. The second oil crisis then tripled the price of a barrel, a few years after the first one of 1973 had quadrupled it.[^greatinf] By the time Volcker took office, prices were already rising at more than a tenth a year, and they kept speeding up:
 
 {% capture code_inflation %}
 ```python
@@ -56,11 +56,11 @@ yearly = yearly.loc["1970":"1986"]
 
 **In the spring of 1980 consumer prices were almost 15% higher than a year before.**
 
-Oil alone doesn't explain it. Germany and Japan paid the same price for a barrel, and their prices rose far less. Japan had been the worst of the three after the first oil shock, but this time it kept the oil bill from running on into wages and other prices, and the United States did not. That is the usual account, and the price series can only show the result and not the reason. In America, after more than ten years of it, people had come to expect inflation and planned around it, in their wages, their prices and their loans.
+Oil alone doesn't explain it. Germany and Japan paid the same price for a barrel, and their prices rose far less. Japan had been the worst of the three after the first oil shock, but this time it kept the oil bill from running on into wages and other prices, and the United States did not. That is the usual account, although the price series shows what happened and can't tell us why. In America people had come to expect inflation and planned around it when they asked for a raise or took out a loan.
 
 ## A Saturday Evening Changed the Rules
 
-On a Saturday evening in October 1979, the weekend before Columbus Day, Volcker called a rare press conference. The Federal Reserve had held an unscheduled meeting that day and would no longer set the federal funds rate, the rate at which banks lend each other money overnight. It would aim at the amount of reserves in the banking system instead, and with that at the growth of money, and let the rate go wherever the market took it.[^fedhist] The rate on each day of the next three years:
+On a Saturday evening in October 1979, the weekend before Columbus Day, Volcker called a rare press conference. The Federal Reserve had held an unscheduled meeting that day and would no longer set the federal funds rate, the rate at which banks lend each other money overnight. It would aim at the amount of reserves in the banking system instead, and with that at the growth of money, and let the rate go wherever the market took it.[^fedhist] Within days banks paid each other far more for money:
 
 {% capture code_rate %}
 ```python
@@ -99,7 +99,7 @@ The first attempt ran into politics. In March 1980 the Carter administration add
 
 ## Lenders Did Not Believe It Yet
 
-A rate of 20% says little without the inflation next to it. What a lender keeps after inflation is called the real rate, and here it is the funds rate of a month minus the rise in prices over the twelve months before. In the years before Volcker that real rate had mostly been below zero, so borrowing money was in effect cheaper than free. Within two years that had turned around completely:
+A high rate says little without the inflation next to it. What a lender keeps after inflation is called the real rate, and here it is the funds rate of a month minus the rise in prices over the twelve months before. In the years before Volcker that real rate had mostly been below zero, so borrowing money was in effect cheaper than free. Within two years that had turned around completely:
 
 {% capture code_real %}
 ```python
@@ -139,11 +139,11 @@ mortgage_monthly = mortgage_rate.groupby(mortgage_rate.index.str[:7]).mean().loc
 
 **By the summer of 1981 money cost more than 9 points above the rise in prices.**
 
-Households felt it in the rates they paid. In the autumn of 1981, a year and a half after inflation had peaked, a new 30-year mortgage cost more than 18% and the government paid about 15% to borrow for ten years. Many people wrote to Volcker that they had saved for years to buy a home and now could not.[^fedhist] Lenders still asked that much because they did not yet believe that this time the Federal Reserve would hold on. The data shows how high the long rates stayed, and that explanation is mine.
+Households felt it in the rates they paid. In the autumn of 1981, long after inflation had peaked, a new 30-year mortgage cost more than 18%. Many people wrote to Volcker that they had saved for years to buy a home and now could not. Lenders still asked that much because they did not yet believe that this time the Federal Reserve would hold on. The data shows how high the long rates stayed, and that explanation is mine.
 
 ## Factories, Farms and Car Dealers Paid the Bill
 
-What that did to the economy is the other half of the story. The National Bureau of Economic Research dates two recessions in these years, a short one in 1980 and a long one from the summer of 1981 to late 1982, and output stood still for three years. Unemployment per quarter:
+What that did to the economy is the other half of the story. The National Bureau of Economic Research dates two recessions in these years, a short one in 1980 and a long one from the summer of 1981 to late 1982, and output stood still for three years. People lost their jobs by the million:
 
 {% capture code_cost %}
 ```python
@@ -184,11 +184,11 @@ sacrifice_ratio = extra_unemployment / fall_in_inflation
 
 **At the end of 1982 more than one in ten Americans who wanted a job did not have one.**
 
-The pain fell hardest on everyone who borrowed to work: builders, car makers, farmers and the dealers who sold on credit. Car dealers sent the Federal Reserve coffins with the keys of cars they could not sell, farmers protested at its headquarters in Washington, and in Congress one member threatened to start impeachment proceedings against Volcker.[^fedhist] Economists put the two sides of the trade in one number, the sacrifice ratio: how much extra unemployment it took to bring inflation down by a point. In my version it is about a year and a third of one point of extra unemployment for every point of inflation that went away, and that leaves out what was lost abroad. Mexico had borrowed heavily in dollars, and in August 1982 it told its lenders that it could no longer keep up the payments on its debt.[^mexico] Dollar debt and rising American rates met again in [Mexico's peso crisis of 1994](/articles/tequila-crisis-1994).
+The pain fell hardest on everyone who borrowed to work: builders, car makers, farmers and the dealers who sold on credit. Car dealers sent the Federal Reserve coffins with the keys of cars they could not sell, farmers protested at its headquarters in Washington, and in Congress one member threatened to start impeachment proceedings against Volcker. Economists put the two sides of the trade in one number, the sacrifice ratio, which measures how much extra unemployment it took to bring inflation down by a point. In my version it is about a year and a third of one point of extra unemployment for every point of inflation that went away, and that leaves out what was lost abroad. Mexico had borrowed heavily in dollars, and in August 1982 it told its lenders that it could no longer keep up the payments on its debt.[^mexico] Dollar debt and rising American rates met again in [Mexico's peso crisis of 1994](/articles/tequila-crisis-1994).
 
 ## The Fed Let Go in the Summer of 1982
 
-In July 1982 the figures showed that the recession had reached its low, and Volcker told Congress that the Federal Reserve was backing off its targets.[^fedhist] Within weeks the funds rate was below 9%, and inflation was on its way to about 4% by the end of the year. Whether the trade had been worth it can be read from the misery index, which simply adds the unemployment rate of a year to its inflation rate:
+In the summer of 1982 Volcker told Congress that the Federal Reserve was backing off its targets.[^fedhist] Within weeks the funds rate was below 9%, and inflation was on its way to about 4% by the end of the year. The misery index, which simply adds the unemployment rate of a year to its inflation rate, which makes it a rough score for the whole trade:
 
 {% capture code_misery %}
 ```python
@@ -219,13 +219,13 @@ parts = pd.DataFrame(
 {% endcapture %}
 {% include ft-chart.html id="vk-misery" src="/assets/data/article-charts.json" label="Misery index of the United States from 1970 to 1990 and its two parts, the unemployment rate and consumer price inflation" code=code_misery mcp="What were the misery index, the yearly unemployment rate and the yearly inflation rate of the United States in each year from 1970 to 1990, and in which year was the misery index highest?" %}
 
-**The trade only paid off once unemployment came down and inflation stayed low.**
+**By 1986 the misery index was less than half what it had been in 1980.**
 
-Between 1980 and 1983 inflation fell a long way, but part of that gain went to the people who lost their jobs. The reward came in the years that followed, when unemployment fell and inflation did not come back. By 1986 the index was less than half what it had been in 1980. It did not come back with easy money either: after 1983 the funds rate stayed well above inflation for years. So the shock lasted longer than the months above 20% suggest, because money stayed expensive long after inflation was gone.
+Between 1980 and 1983 inflation fell a long way, but the rise in unemployment took back part of that gain. Most of the improvement came later, when people went back to work and prices kept rising slowly. After 1983 the funds rate still stayed well above inflation for years, so the shock lasted longer than the months above 20% suggest. Money stayed expensive long after inflation was gone.
 
 ## Then and Now: In 2022 Inflation Fell Without a Recession
 
-Four decades later the United States had its highest inflation since Volcker's time. The economy had reopened after the pandemic, supply chains were tangled and the war in Ukraine drove up the price of energy. This time it went away at a fraction of the cost:
+Four decades later the United States had its highest inflation since Volcker's time. The economy had reopened after the pandemic, supply chains were tangled and the war in Ukraine drove up the price of energy. This time the central bank waited longer before it raised its rate:
 
 {% capture code_then_now %}
 ```python
@@ -284,13 +284,14 @@ december_2025 = since_1979.loc["2025-12"]
 
 **Prices rose about 9% in the year to June 2022, and unemployment never went much above 4%.**
 
-The National Bureau of Economic Research dates no recession in those years, and money never got as expensive as it did under Volcker. After inflation the policy rate only turned positive in the spring of 2023, when most of the rise in prices had already gone. My reading is that part of the rise came from supply chains and energy and went away with them, and that the second episode was cheap because the first one was expensive: after 1982 people expected the Federal Reserve to bring inflation back down, so workers and shops did not have to plan around it. The data fits that reading and cannot prove it.
+Money never got as expensive as it did under Volcker. After inflation the policy rate only turned positive in the spring of 2023, when most of the rise in prices had already gone. My reading is that part of the rise came from those supply chains and from energy and went away with them, and that the second episode was cheap because the first one was expensive: after 1982 people expected the Federal Reserve to bring inflation back down, so workers and shops did not have to plan around it. The data fits that reading and cannot prove it.
 
 The rate never came close to the levels of 1981 again, and from the mid-1980s it stayed below 10%. In December 2025 the policy rate was 3.7%, and prices were 2.7% higher than a year earlier, the same as their average yearly rise from 1983 to 2019.
 
 For the next inflation I would watch two things from this story. The first is the policy rate after inflation, which shows whether money is tight at all. The second is the gap between the 10-year yield and current inflation, which shows whether lenders believe the central bank. A gap that widens while inflation falls is what 1981 looked like.
 
 [^recession]: [Federal Reserve History, "Recession of 1981-82"](https://www.federalreservehistory.org/essays/recession-of-1981-82){:target="_blank"}
+[^oilshock]: [Federal Reserve History, "Oil Shock of 1978-79"](https://www.federalreservehistory.org/essays/oil-shock-of-1978-79){:target="_blank"}
 [^greatinf]: [Federal Reserve History, "The Great Inflation"](https://www.federalreservehistory.org/essays/great-inflation){:target="_blank"}
 [^fedhist]: [Federal Reserve History, "Volcker's Announcement of Anti-Inflation Measures"](https://www.federalreservehistory.org/essays/anti-inflation-measures){:target="_blank"}
 [^controls]: [Stacey Schreft, "Credit Controls: 1980", Federal Reserve Bank of Richmond Economic Review, 1990](https://www.richmondfed.org/publications/research/economic_review/1990/er760603){:target="_blank"}
