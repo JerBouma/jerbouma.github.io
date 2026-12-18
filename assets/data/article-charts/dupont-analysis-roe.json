@@ -18,7 +18,8 @@
       {
        "name": "Basic Materials",
        "x": 0.84,
-       "y": 0.072
+       "y": 0.072,
+       "pos": "bottom"
       },
       {
        "name": "Communication Services",
@@ -48,7 +49,8 @@
       {
        "name": "Industrials",
        "x": 0.92,
-       "y": 0.073
+       "y": 0.073,
+       "pos": "top"
       },
       {
        "name": "Technology",
@@ -58,7 +60,8 @@
       {
        "name": "Utilities",
        "x": 0.31,
-       "y": 0.093
+       "y": 0.093,
+       "pos": "top"
       }
      ]
     },
@@ -187,6 +190,7 @@
       "2023",
       "2024"
      ],
+     "directLabels": false,
      "series": [
       {
        "name": "Net profit margin",

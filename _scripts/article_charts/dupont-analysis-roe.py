@@ -140,7 +140,9 @@ def main():
 
     # 1. the sectors: margin against turnover, leverage and return on equity
     by_sector = study.groupby("Sector")[["Margin", "Turnover", "Leverage", "ROE"]].median()
-    points = [{"name": s, "x": r(v["Turnover"], 2), "y": r(v["Margin"], 3)} for s, v in by_sector.iterrows()]
+    label_position = {"Industrials": "top", "Basic Materials": "bottom", "Utilities": "top"}
+    points = [{"name": s, "x": r(v["Turnover"], 2), "y": r(v["Margin"], 3), **({"pos": label_position[s]} if s in label_position else {})}
+              for s, v in by_sector.iterrows()]
     lev = by_sector["Leverage"].sort_values(ascending=False)
     roe = by_sector["ROE"].sort_values(ascending=False)
     charts["dpa-sectors"] = {
@@ -177,7 +179,7 @@ def main():
         "title": "The parts of return on equity over time", "type": "tabs", "tabs": [
             {"label": "The three parts", "title": "The parts of return on equity over time",
              "subtitle": "S&P 500 non-financial members, median of each part by fiscal year, 1990 = 100, 1990 to 2024",
-             "source": SOURCE, "type": "line", "format": "number", "digits": 0, "x": x, "series": [
+             "source": SOURCE, "type": "line", "format": "number", "digits": 0, "x": x, "directLabels": False, "series": [
                  {"name": "Net profit margin", "data": index(med["Margin"])},
                  {"name": "Return on equity", "data": index(med["ROE"])},
                  {"name": "Equity multiplier", "data": index(med["Leverage"])},
