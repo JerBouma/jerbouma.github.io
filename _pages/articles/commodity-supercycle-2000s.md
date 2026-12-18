@@ -4,7 +4,7 @@ seo_title: "Commodity Supercycle Explained: The 2000s Metals Boom"
 date: 2027-09-28 15:00:00 +0200
 last_modified_at: 2027-09-28
 permalink: /articles/commodity-supercycle-2000s
-excerpt: "Copper cost $1,560 a tonne on average in 2002 and $9,868 in February 2011, 6.3 times as much. China grew 10.7% a year in between, and iron ore lost 78% of its price once that growth slowed."
+excerpt: "In the 2000s China built cities, railways and power lines at a speed the world's mines could not keep up with, and metal prices rose for almost a decade."
 description: "The commodity supercycle explained: copper rose from $1,560 a tonne in 2002 to $9,868 in February 2011 while China grew 10.7% a year, then iron ore fell 78%."
 layout: single
 classes: wide-sidebar article-document
@@ -13,11 +13,7 @@ collection: article
 tags: [Macroeconomics, History]
 share: true
 series: history
-standfirst: "For nine years one country built cities, railways and power lines faster than the world's mines could supply the metal. Metal prices rose all that time, and so did the currencies of the countries that sold it."
-key_points:
-  - "Copper went from an average of $1,560 a tonne in 2002 to $9,868 in February 2011, 6.3 times as much, and the average of six base metals stood at 483 with 2002 at 100."
-  - "China's economy grew 10.7% a year on average from 2002 to 2011 and invested 46.3% of its GDP in 2011, up from 34.1% in 2000."
-  - "From 2012 to 2016 China grew 7.4% a year, and iron ore fell 78%, from $187.20 a tonne in February 2011 to $40.50 in December 2015."
+standfirst: "For nine years one country built cities, railways and power lines faster than the world's mines could supply the metal. Mining towns, metal traders and the currencies of a few faraway countries felt it."
 cover:
   image: /assets/images/articles/commodity-supercycle-2000s/cover.jpg
   alt: "A large yellow electric shovel loads broken rock into a mining truck on a pale grey bench of the Chuquicamata open-pit copper mine in Chile."
@@ -28,13 +24,11 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In February 2011 a tonne of copper cost $9,868 on average. In 2002 it had cost $1,560, so in nine years the price had risen to 6.3 times its old level.
+At the start of the 2000s metal was cheap, and it had been for a long time. After inflation, copper cost less than half as much through the 1980s and 1990s as in the decade that ended with the oil crisis of 1973. At the end of 2001 China [joined the World Trade Organization](/articles/china-wto-accession), and over the next years it started to build at a pace no large economy had reached before. What followed was a rise in the prices of almost every raw material at once that lasted close to a decade, the kind of rise economists call a supercycle. This is the story of where it came from and how it ended.
 
-What is a commodity supercycle, and what drove the one of the 2000s? A supercycle is a rise in the prices of many raw materials at once that lasts for a decade or longer, because demand grows faster than mines and wells can be opened. Bilge Erten and José Antonio Ocampo [count four of them since 1865](https://econpapers.repec.org/RePEc:eee:wdevel:v:44:y:2013:i:c:p:14-30){:target="_blank"}. The one that started around 2002 had a single large buyer, which was China, and it ended when China's growth slowed. That matters for anyone who holds mining shares or the bonds and currencies of the countries that export raw materials, because those move with the same demand. I follow the prices, China's growth and the currencies of three exporters from 2000 to 2016, with the World Bank's monthly commodity prices, the OECD's national accounts and exchange rates, and the Global Macro Database.
+## Prices Started to Climb and Kept Climbing
 
-## Copper Rose to Six Times Its Price of 2002
-
-Copper, iron ore and crude oil are priced in different units, so I set each against its own average price of 2002, the last quiet year before the rise. The three prices with 2002 at 100, and in dollars in the other tabs:
+Bilge Erten and José Antonio Ocampo count four such supercycles since the middle of the nineteenth century.[^erten] Copper, iron ore and crude oil are priced in different units, so I set each against its own average price of 2002, the last quiet year before the rise. The three prices, with 2002 at 100:
 
 {% capture code_prices %}
 ```python
@@ -58,13 +52,13 @@ iron_ore_fall = prices.loc["2015-12", "Iron ore cfr spot"] / prices.loc["2011-02
 {% endcapture %}
 {% include ft-chart.html id="cs-prices" src="/assets/data/article-charts.json" label="Copper, iron ore and crude oil prices against their average of 2002, 2000 to 2016" code=code_prices mcp="Using the World Bank commodity price data, what were the monthly prices of copper, iron ore and the average crude oil price from January 2000 to December 2016 when the average price of each in 2002 is set to 100, and in which month did each peak?" %}
 
-**Copper stood at 633 in February 2011, with 2002 at 100.** Iron ore reached 673 in March 2008, and crude oil 533 in July 2008, at $132.80 a barrel.
+**By early 2011 copper cost six times as much as in 2002.**
 
-The rise came in two parts. In the second half of 2008, during the financial crisis, copper lost 63% of its price in five months, from $8,414 a tonne in July to $3,072 in December. Two years later it was above its old peak. A fall that large, undone so quickly, tells me that the demand underneath was still there.
+Iron ore and oil rose just as steeply, although they peaked earlier, in 2008. A mine takes many years to find, finance and open, so when buyers suddenly want more, the price has to rise until enough of them give up or until new supply finally arrives. For most of the decade the buyers kept coming.
 
-## China Grew 10.7% a Year for a Decade
+## China Built a Country Within a Decade
 
-That demand came from one country more than from any other. China [joined the World Trade Organization on 11 December 2001](/articles/china-wto-accession), and in the decade that followed it built factories, housing, railways and a power grid at a pace no large economy had reached before. All of that takes steel, copper and energy. The growth of China's economy next to that of the United States, and in the second tab the share of each economy that went to investment:
+Most of those buyers were in China. Once it was inside the WTO, the country built factories, housing, motorways, railways and a power grid, year after year. All of that takes steel, copper and energy. China's growth next to that of the United States:
 
 {% capture code_china %}
 ```python
@@ -89,17 +83,15 @@ investment = investment.loc["1990":"2016"]
 {% endcapture %}
 {% include ft-chart.html id="cs-china" src="/assets/data/article-charts.json" label="Real GDP growth and investment as a share of GDP in China and the United States" code=code_china mcp="What was the year over year real GDP growth of China and the United States per quarter from 2002 to 2016, what was the average for each from 2002 to 2011 and from 2012 to 2016, and what was the investment to GDP ratio of both countries in 2000 and 2011 in the Global Macro Database?" %}
 
-**China's economy grew 10.7% a year on average from 2002 to 2011, against 1.8% for the United States.** Next to the speed, it matters what the growth consisted of.
+**For a decade China's economy grew by about a tenth every year.**
 
-China invested 34.1% of its GDP in 2000 and 46.3% in 2011, while the United States invested 19.0% in that year. An economy that puts almost half of its output into buildings, infrastructure and machines uses far more metal per dollar than one that spends it on services.
+What it grew on mattered as much as the speed. By 2011 China put almost half of its output into buildings, infrastructure and machines, more than twice the American share, and an economy built that way uses far more metal per dollar than one that spends its income on services. At the end of the 1990s China used about a tenth of the world's copper.[^unctad] By 2012 it used more than two fifths of the world's refined copper.[^usgs]
 
-The metal statistics show the same thing. According to UNCTAD, China's share of the world's copper use [rose from 10.5% in 1998 to 19.5% in 2003](https://unctad.org/node/13122){:target="_blank"}, and the US Geological Survey put it at [about 43% of world demand for refined copper in 2012](https://apps.usgs.gov/minerals-information-archives/copper/mis/mis-201212-coppe.pdf){:target="_blank"}.
+Then, in the autumn of 2008, the American financial crisis spread to the rest of the world after the collapse of Lehman Brothers, and copper lost almost two thirds of its price in five months. Beijing answered in November with a spending programme of four trillion yuan, much of it for railways, roads and power lines.[^stimulus] Within a year China's growth was back above a tenth, and copper soon passed its old high. That the second half of the rise came from this programme is my reading. The data shows the timing but can't prove the cause.
 
-When the crisis of 2008 cut China's growth to 6.4% in the first quarter of 2009, the government answered with a spending programme of [4 trillion yuan, announced in November 2008](https://treasury.gov.au/publication/chinese-macroeconomic-management-through-the-crisis-and-beyond/2011-01-chinese-macroeconomic-management-through-the-crisis-and-beyond/4-chinas-stimulus-package){:target="_blank"}, much of it for infrastructure. A year later growth was back at 12.2%. That the second half of the price rise followed from this programme is my reading. The data shows the timing but can't prove the cause.
+## Every Base Metal Joined In, Some Far More Than Others
 
-## The Average Base Metal Rose to Almost Five Times Its Price
-
-One metal can rise for its own reasons, such as a strike or a mine that floods. A supercycle shows in all of them at once. To check that, I took the six base metals traded in London, set each against its average of 2002 and averaged the six lines. That average, and the six metals in the other tabs:
+A single metal can rise for its own reasons, such as a strike or a mine that floods. A supercycle shows in all of them at once. To check that, I took the six base metals traded on the London Metal Exchange, set each against its average of 2002 and averaged the six lines. The average of the six:
 
 {% capture code_metals %}
 ```python
@@ -123,13 +115,13 @@ peak_months = indexed.idxmax()
 {% endcapture %}
 {% include ft-chart.html id="cs-metals" src="/assets/data/article-charts.json" label="Prices of six base metals against their average of 2002, 2000 to 2016" code=code_metals mcp="Using the World Bank commodity price data, what were the monthly prices of copper, aluminum, nickel, zinc, lead and tin from January 2000 to December 2016 when the average price of each in 2002 is set to 100, and what was the highest value of each and of their plain average?" %}
 
-**The average of the six metals stood at 483 in February 2011, with 2002 at 100.** It had been at 462 in May 2007 already, and in between it fell to 180 in December 2008.
+**The average of the six rose to almost five times its price of 2002.**
 
-The six did not rise by the same amount. Lead peaked at 822, tin at 797 and nickel at 771, all above copper, while aluminium never came above 228. The metals that rose most are the ones for which a new mine takes many years to open. Aluminium is made from bauxite, of which there is plenty, in smelters that can be built in a few years where power is cheap. I think that explains most of the difference, but the prices alone can't confirm it.
+The metals did not rise by the same amount. Lead, tin and nickel went up even more than copper, while aluminium only just doubled. The metals that rose most are the ones for which a new mine takes many years to open. Aluminium is made from bauxite, of which there is plenty, in smelters that can be built in a few years wherever power is cheap. I think that explains most of the difference, but the prices alone can't confirm it.
 
-## In Real Terms Copper Stayed Below 1974 and Oil Did Not
+## After Inflation, Copper Did Not Set a Record and Oil Did
 
-Nine years of rising prices also contain nine years of inflation. The real price takes that out: each month's price is restated in the dollars of one fixed month with US consumer prices. Copper in dollars of the day and in dollars of December 2016, with crude oil in the second tab:
+Nine years of rising prices also contain nine years of inflation. The real price takes that out: each month's price is restated in the dollars of one fixed month with US consumer prices. Copper in dollars of the day and in dollars of December 2016:
 
 {% capture code_real %}
 ```python
@@ -157,13 +149,13 @@ average_1975_2003 = real.loc["1975-01":"2003-12", "Copper"].mean()
 {% endcapture %}
 {% include ft-chart.html id="cs-real" src="/assets/data/article-charts.json" label="Copper and crude oil prices in dollars of the day and in dollars of December 2016, 1962 to 2016" code=code_real mcp="Using the World Bank commodity price data with an end date of 31 December 2016, what was the copper price deflated with United States consumer prices in April 1974 and in February 2011, what was the real crude oil price in November 1979 and July 2008, and in which month before 2011 was the real copper price last higher than in February 2011?" %}
 
-**In dollars of December 2016 the copper price of February 2011 was $10,765 a tonne, 71% of the $15,250 of April 1974.** It was the highest real price since June 1974, a stretch of almost 37 years, but copper had been more expensive in many months between 1964 and 1974.
+**In real terms copper in 2011 still cost almost a third less than in 1974.**
 
-Oil did set a record. In the same dollars a barrel cost $145.76 in July 2008, above the $129.78 of November 1979, the highest price in the series before then. For copper, what made the 2000s unusual is how long the price stayed high. Between 1975 and 2003 the real price averaged $4,015. The earlier peaks were over within months, and this time the price stayed far above that average for years.
+Its high point in the data came in the spring of 1974, half a year into the oil crisis that began when Arab producers cut off supplies in the autumn of 1973. Oil was different. Its peak of the summer of 2008 was higher after inflation than in 1979, the year of the revolution in Iran, which had been its record until then. For copper, what made the 2000s unusual was how long the price stayed high. The earlier peaks were over within months, and this time the price stayed far above its long average for years.
 
-## The Exporters' Currencies Rose and Fell With the Prices
+## The Exporters Rose With Their Metal, and Fell With It
 
-A country that sells raw materials earns more dollars for the same shipments when prices rise, and its currency tends to rise with them. Australia is the largest exporter of iron ore, Chile mines more copper than any other country and Brazil sells iron ore, soybeans and oil. The value of their currencies in US dollars, with the average of 2002 at 100:
+The boom was felt far from China. A country that sells raw materials earns more dollars for the same shipments when prices rise, and its currency tends to rise with them. Australia is the largest exporter of iron ore, Chile mines more copper than any other country and Brazil sells iron ore, soybeans and oil. The value of their currencies in US dollars, with the average of 2002 at 100:
 
 {% capture code_currencies %}
 ```python
@@ -184,15 +176,13 @@ currencies = currencies.loc["2000-01":"2016-12"]
 {% endcapture %}
 {% include ft-chart.html id="cs-currencies" src="/assets/data/article-charts.json" label="Value of the Australian dollar, the Brazilian real and the Chilean peso in US dollars against 2002, 2000 to 2016" code=code_currencies mcp="What were the monthly average exchange rates of Australia, Brazil and Chile against the US dollar from January 2000 to December 2016 according to the OECD, and how much was each currency worth in US dollars in July 2011 and in January 2016 compared with its average of 2002?" %}
 
-**In July 2011 the Australian dollar bought 198% of the US dollars it had bought in 2002, and the Brazilian real 181%.** The Chilean peso had peaked earlier, at 155 in March 2008.
+**By the summer of 2011 the Australian dollar bought about twice as many US dollars as in 2002.**
 
-From 2012 to 2016 China's economy grew 7.4% a year on average, which is fast by any other standard but more than 3 percentage points below the decade before. Iron ore fell 78% from February 2011 to December 2015, and copper 55% to January 2016.
+Then China slowed down. From 2012 its economy grew by about seven percent a year, which is fast by any other standard but well below the decade before. Metal prices fell for almost five years: iron ore lost almost four fifths of its price by the end of 2015, and copper more than half by early 2016. The currencies followed, and by early 2016 the Brazilian real was worth less in dollars than in 2002. Oil held out until the middle of 2014, and its fall is the subject of [the 2014 oil price crash](/articles/oil-price-crash-2014).
 
-In January 2016 the Australian dollar stood at 129 and the peso at 95, and the real, at 70, was worth less than in 2002. Oil held out until the middle of 2014, and its fall is the subject of [the 2014 oil price crash](/articles/oil-price-crash-2014).
+## Then and Now: From 2020 Copper Doubled and Fell Back
 
-## Then and Now: From 2020 Copper Doubled in Two Years and Fell Back
-
-The next large rise in metal prices started in the spring of 2020. Copper cost $5,058 a tonne in April 2020, when the pandemic had closed factories across the world, and $10,231 in March 2022, a month after Russia invaded Ukraine and the World Bank spoke of [one of the largest supply shocks to commodity markets in decades](https://www.worldbank.org/en/news/press-release/2022/04/26/food-and-energy-price-shocks-from-ukraine-war){:target="_blank"}. That was above the $9,868 of February 2011. The prices from 2019 to 2023 and, in the second tab, copper after its low of April 2020 set against copper after its low of October 2001:
+The next large rise in metal prices started in the spring of 2020, when the pandemic had closed factories across the world. As economies reopened prices shot up, and in early 2022, a month after Russia invaded Ukraine, the World Bank spoke of "one of the largest supply shocks to commodity markets in decades".[^worldbank] Copper briefly cost more than at its peak of 2011. The prices from 2019 to 2023:
 
 {% capture code_then_now %}
 ```python
@@ -234,12 +224,17 @@ real_highs = real.loc[["2011-02", "2025-12"], "Copper"]
 {% endcapture %}
 {% include ft-chart.html id="cs-then-now" src="/assets/data/article-charts.json" label="Copper, iron ore and crude oil prices from 2019 to 2023, the copper price after October 2001 and April 2020, and the copper price from 2000 to 2025" code=code_then_now mcp="Using the World Bank commodity price data, what was the monthly copper price from April 2020 to December 2023 and from October 2001 to June 2005, and how do the two paths compare when the first month of each is set to 100? What was the monthly copper price from January 2000 to December 2025, and the iron ore price in December 2023 and December 2025?" %}
 
-**After 23 months copper stood at 202% of its price of April 2020, and after 44 months, in December 2023, at 166%.** In the 2000s it went the other way. Copper was at 130% of its price of October 2001 after 23 months and at 256% after 44, and it went on rising until February 2011.
+**This time copper was already falling back after two years, where in the 2000s it was still rising after four.**
 
-The difference, as I read it, lies in the demand behind the price. The rise that began in 2020 came with the reopening of the world economy and with supply that was cut off, and neither lasts for a decade. China's economy grew 4.9% a year on average from 2020 to 2023, less than half its pace of the 2000s. To tell a supercycle from a spike I would watch the growth of the largest buyer and the share of its economy that goes into investment, then the real price against its own long average, and whether all the metals move or only one.
+The difference, as I read it, lies in the demand behind the price. The rise that began in 2020 came from economies that reopened and from supply that was cut off, and neither lasts for a decade. China's economy, meanwhile, grew less than half as fast as in the 2000s. To tell a supercycle from a spike I would watch the growth of the largest buyer and the share of its economy that goes into investment, then the real price against its own long average, and whether all the metals move or only one.
 
-After 2023 copper rose again. In December 2025 it averaged $11,785 a tonne, above the $9,868 of February 2011 and the highest month in the series in dollars of the day, although after inflation it was still below February 2011. Iron ore did not follow, at $104.60 a dry tonne that month against $137.10 in December 2023.
+After 2023 copper rose again. In December 2025 it averaged $11,785 a tonne, the highest month in the series in dollars of the day, although after inflation it was still about a fifth below its peak of 2011. Iron ore, the metal of China's building boom, did not follow, and that month it cost less than two years earlier.
 
+[^erten]: [Bilge Erten and José Antonio Ocampo, Super Cycles of Commodity Prices Since the Mid-Nineteenth Century, World Development, 2013](https://econpapers.repec.org/RePEc:eee:wdevel:v:44:y:2013:i:c:p:14-30){:target="_blank"}
+[^unctad]: [UNCTAD, Commodity Atlas: Copper](https://unctad.org/node/13122){:target="_blank"}
+[^usgs]: [US Geological Survey, Mineral Industry Surveys: Copper, December 2012](https://apps.usgs.gov/minerals-information-archives/copper/mis/mis-201212-coppe.pdf){:target="_blank"}
+[^stimulus]: [Australian Treasury, China's stimulus package](https://treasury.gov.au/publication/chinese-macroeconomic-management-through-the-crisis-and-beyond/2011-01-chinese-macroeconomic-management-through-the-crisis-and-beyond/4-chinas-stimulus-package){:target="_blank"}
+[^worldbank]: [World Bank, Food and energy price shocks from Ukraine war, 26 April 2022](https://www.worldbank.org/en/news/press-release/2022/04/26/food-and-energy-price-shocks-from-ukraine-war){:target="_blank"}
 
 ### Data and method
 
