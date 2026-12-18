@@ -111,6 +111,7 @@ def charts() -> tuple[dict, dict]:
         "subtitle": "Billions of dollars per year, 2017 to 2021 and to 2025, and millions of dollars per quarter, Q3 2019 to Q4 2021",
         "note": [
             "The net income of 2020 is the $721 million that Tesla reported. Data providers often show $690 million, which is after $31 million for buying out minority investors.",
+            "In 2020 Tesla earned $1.15 billion before tax, after an $838 million charge for Musk's stock options, which cost no cash. Without the credits that would have been a loss of about $0.4 billion, and without both the credits and that charge a profit of about $0.4 billion.",
             "The net income of 2023 includes a one-off, non-cash tax benefit of $5.9 billion.",
             "Regulatory credits are part of automotive revenue. They are shown before tax, so the two bars can't be subtracted exactly.",
         ],
@@ -156,7 +157,7 @@ def charts() -> tuple[dict, dict]:
         "type": "tabs",
         "title": "Tesla's operating margin and revenue",
         "subtitle": "Operating income as a share of revenue, with and without regulatory credits, and billions of dollars, 2017 to 2025",
-        "note": ["For the line without credits, the credits are taken off both revenue and operating income. Credits cost Tesla next to nothing to make, as they come with cars that it sells anyway."],
+        "note": ["For the line without credits, the credits are taken off both revenue and operating income. Credits cost Tesla next to nothing to make, as they come with cars that it sells anyway.", "Tesla delivered 499,647 cars in 2020 and 936,222 in 2021."],
         "source": "Tesla's annual reports, company filings via FinancialModelingPrep, data to fiscal 2025",
         "tabs": [
             tab("Operating margin", chart("line", "Operating margin", results, {"margin": "As reported", "without": "Without credits"}, "percent")),

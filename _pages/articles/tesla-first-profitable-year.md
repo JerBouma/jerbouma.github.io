@@ -3,7 +3,7 @@ title: "Tesla's First Profitable Year: Credits Were Twice the Profit"
 date: 2027-11-16 15:00:00 +0100
 last_modified_at: 2027-11-16
 permalink: /articles/tesla-first-profitable-year
-excerpt: "Tesla earned $721 million in 2020, its first profit over a full year. It sold $1.58 billion of regulatory credits to other carmakers in the same year, and $12.3 billion of new shares."
+excerpt: "Tesla lost money for 17 years and nearly ran out of cash building the Model 3. Its first profitable year came in 2020, with a lot of help from its rivals."
 description: "Tesla's first profitable year was 2020, with $721 million of net income against $1.58 billion of regulatory credits. From 2021 the profit came from its cars."
 layout: single
 classes: wide-sidebar article-document
@@ -12,11 +12,7 @@ collection: article
 tags: [Fundamental Analysis, Company History]
 share: true
 series: company
-standfirst: "After 17 years of losses Tesla made a profit, helped by carmakers that had to pay it for their own emissions. A year later it no longer needed them."
-key_points:
-  - "Tesla reported a net profit of $721 million for 2020, its first over a full year. Its sales of regulatory credits to other carmakers were $1.58 billion, or 2.2 times as much."
-  - "It also sold $12.3 billion of new shares in 2020, more than four times its free cash flow. The share price became 8.4 times as high that year, while sales per share grew by 5%."
-  - "In 2021 net income was $5.5 billion with fewer credits than the year before. By 2025 it was down to $3.8 billion, and the credits were equal to about half of it again."
+standfirst: "Tesla spent its first 17 years losing money and nearly ran out of cash along the way. When a profitable year finally came, part of the money came from an unexpected place."
 cover:
   image: /assets/images/articles/tesla-first-profitable-year/cover.jpg
   alt: "A large red robot arm stands behind the bare metal body of a car without wheels or windows, on a white factory floor."
@@ -27,13 +23,13 @@ cover:
   license: "https://creativecommons.org/licenses/by/2.0/"
 ---
 
-Tesla earned $721 million in 2020, its first profit over a full year since it was founded in 2003. In the same year it sold $1.58 billion of regulatory credits to other carmakers.
+In the summer of 2017 Tesla handed the first Model 3s to their buyers. It was the car that was supposed to turn a maker of expensive electric cars for a few into a carmaker for a large public, at a starting price of $35,000. Tesla had been founded in 2003 and had not made a profit over a full year since. The Model 3 had to change that, and for a while it looked as if it might take the company down with it.
 
-So did Tesla make money on its cars? In 2020 hardly, as without the credits the $1.15 billion it earned before tax would have been a loss of about $0.4 billion. In 2021 it did, because net income rose to $5.5 billion while the credits went down. I use Tesla's statements from 2015 to 2025, the credits from its own reports and its share price, to see where the money came from before and after that first profit.
+Three years later, in 2020, Tesla did report its first profitable year. Where did that money come from, and did it say anything about the business behind it? I follow that question through Tesla's statements from 2015 to 2025, the credits it reports in its own filings and its share price, and end with a younger company that went through the same thing.
 
-## The Model 3 Took $6 Billion in Six Quarters
+## The Model 3 Nearly Ran Tesla Out of Cash
 
-The Model 3 was supposed to turn Tesla into a carmaker for a large public, at a starting price of $35,000. The first ones were delivered in July 2017, but the factory couldn't build them at the speed Tesla had planned. Free cash flow, the cash from operations minus what is spent on factories and equipment, shows what that did:
+The factory in California couldn't build the new car at anything like the speed Tesla had planned, and while the numbers stayed low the company kept paying for the factory, its staff and its suppliers. Free cash flow, the cash from running the business minus what is spent on factories and equipment, shows what those months cost:
 
 {% capture code_cash %}
 ```python
@@ -54,15 +50,15 @@ model_3 = free_cash_flow.loc["2017Q1":"2018Q2"].sum()
 {% endcapture %}
 {% include ft-chart.html id="tes-cash" src="/assets/data/article-charts.json" label="Tesla's free cash flow per quarter and its cash at the end of each quarter, in billions of dollars, 2017 to 2020" code=code_cash mcp="What were the free cash flow and the cash and short-term investments of Tesla in each quarter from 2017 to 2020?" %}
 
-**From January 2017 to June 2018 Tesla spent $6.1 billion more than came in.** At the end of that period it had $2.2 billion left, or about two quarters at the rate of those 18 months. Elon Musk wrote in November 2020 that the closest Tesla got to bankruptcy was "about a month", and he called the period from mid-2017 to mid-2019 "production & logistics hell".
+**For a year and a half far more cash went out than came in, about $6 billion in total.** By the middle of 2018 what was left would have lasted for roughly two more quarters like that. Elon Musk later wrote that Tesla came within "about a month" of bankruptcy in those years, which he called "production & logistics hell".[^musk]
 
-It then went better quite suddenly. Tesla delivered 245,506 cars in 2018, 138% more than a year earlier, and in the third quarter it had both a profit and a positive free cash flow. The profit didn't last, with a loss of $702 million in the first quarter of 2019. In that quarter Tesla also repaid a convertible bond of $920 million, which brought its cash back to $2.2 billion. One more quarter with a loss followed, and from July 2019 Tesla made a small profit in every quarter.
+Then production caught up quite suddenly. Tesla delivered far more cars in 2018 than a year earlier, and in the third quarter of that year it had both a profit and more cash coming in than going out. The relief didn't last long. Early in 2019 it made a loss again and had to repay a convertible bond, which brought its cash back to the low of a year before. From the summer of 2019, though, Tesla made a small profit in every quarter, and the question became whether those small profits would add up to a full year.
 
-## Other Carmakers Paid $1.58 Billion in 2020
+## Other Carmakers Paid for Tesla's Clean Cars
 
-Carmakers have to stay below certain emissions over all the cars they sell, in California, in the European Union and in China, for example. A company that stays far below the limit earns credits, and one that doesn't can buy them. Tesla only makes electric cars, so it always has credits left. Fiat Chrysler said in 2019 that it would pay Tesla close to €2 billion to count Tesla's cars together with its own in Europe.
+Part of the answer lay with Tesla's rivals. In California, in the European Union and in China, carmakers have to stay below a limit on the emissions of all the cars they sell together. A company that stays far below it earns credits, and one that goes over can buy credits from another. Tesla only makes electric cars, so it always has credits to spare. Fiat Chrysler, which had hardly any electric cars of its own, agreed in 2019 to pay Tesla close to €2 billion so that Tesla's cars would count together with its own in Europe.[^fca]
 
-The credits come with cars that Tesla sells anyway, so almost all of that revenue ends up in the profit. The two next to each other:
+Those credits come with cars Tesla sells anyway, so almost every dollar they bring in ends up in the profit. Tesla's profit and its credits next to each other:
 
 {% capture code_credits %}
 ```python
@@ -91,15 +87,13 @@ four_quarters = per_quarter.loc["2019Q3":"2020Q2"].sum()
 {% endcapture %}
 {% include ft-chart.html id="tes-credits" src="/assets/data/article-charts.json" label="Tesla's net income and its sales of regulatory credits, per year from 2017 to 2025 and per quarter from 2019 to 2021" code=code_credits mcp="What was the net income of Tesla in each year from 2017 to 2025?" %}
 
-The credits were larger than the profit in every quarter of 2020. **Over the whole year they were 2.2 times the net income.** They had also grown by almost $1 billion in one year, which is more than the profit itself.
+**In every quarter of 2020 Tesla earned more from selling credits than it made in profit.** Over the year the credits were more than twice the profit, and without them Tesla would have made a loss before tax.
 
-But it is a bit too simple to say that the profit wasn't real. The credits are a sale like any other and the buyers paid for them in cash. Next to that, the costs of 2020 include $838 million for Musk's pay package, which Tesla paid in stock options and not in cash. Leave out both and Tesla was above zero before tax, by about $0.4 billion. To me the credits mostly say that this profit depended on rules that Tesla doesn't set.
+Still, I think it is too simple to say that the profit wasn't real. Credits are a sale like any other, and the buyers paid cash for them. Next to that, Tesla's costs that year included a large charge for Musk's pay package, which was paid in stock options and not in cash. Leave out both and Tesla was still a little above zero before tax. To me the credits mostly say that this first profit depended on rules that Tesla doesn't set.
 
 ## A Small Profit Opened the Door to the S&P 500
 
-For the S&P 500 even a small profit counts. A company can only join when its last quarter was profitable and its last four quarters together were as well, and Tesla got there with the results of June 2020. Those four quarters had $368 million of profit in total, and $1,049 million of credits.
-
-The index committee first passed over Tesla in September. On 16 November 2020 it announced that Tesla would join on 21 December, and the shares rose 8% the next day. In the chart you can see how far they had come by then:
+For one group of investors even a small profit mattered a lot. A company can only join the S&P 500, the index of large American companies that many funds copy, once its latest quarter and its last four quarters together show a profit, and Tesla got there with its results for the spring of 2020. The committee that picks the companies first passed it over in September. In mid-November it announced that Tesla would join just before Christmas, and funds that follow the index would have to buy the shares.[^sp] The share price against the index that year:
 
 {% capture code_price %}
 ```python
@@ -128,15 +122,15 @@ from_valuation = price / from_sales
 {% endcapture %}
 {% include ft-chart.html id="tes-price" src="/assets/data/article-charts.json" label="Tesla's share price and the S&P 500 with 31 December 2019 set to 100, to December 2020 and to December 2025, and Tesla's sales of new shares and free cash flow per year from 2015 to 2021" code=code_price mcp="What were the closing prices of Tesla and the S&P 500 (^GSPC) on 31 December 2019, 16 November 2020, 31 December 2020 and 31 December 2025?" %}
 
-The price became 8.4 times as high in 2020, against a rise of 16% for the index. Sales per share only grew by 5%, so nearly all of it came from the price-to-sales ratio, the market value divided by a year of revenue. That went from 3 to 24. It is the same split as for [AMD, whose shares rose 100-fold in six years](/articles/amd-turnaround-lisa-su), only here it took one.
+**In 2020 Tesla's share price rose more than eightfold, while its sales per share grew by only about 5%.** Almost all of the rise came from what investors were willing to pay for each dollar of sales, which went from about three times to about 24 times a year's revenue. I saw the same split at [AMD, whose shares rose 100-fold in six years](/articles/amd-turnaround-lisa-su), only at Tesla it happened in one.
 
-Tesla made good use of that price. It sold new shares in February, September and December, and **the $12.3 billion they brought in was more than four times the free cash flow of $2.7 billion.** The shares issued in September and December were about 2% of the total, which is what makes a high share price so useful for a company that still has factories to build. Cash went from $6.3 billion to $19.4 billion, and Tesla paid off $2.5 billion more debt than it took on.
+Tesla made good use of that price. It sold new shares three times that year and raised about $12 billion, more than four times the cash its business brought in. Because the price was so high, it had to give up only a small part of the company for that money. A company that had nearly run out of cash two years earlier ended 2020 with about three times as much as a year before, and it paid off part of its debt as well.
 
-At the end of 2025 the shares closed at $449.72, or 16 times the price at the end of 2019. The road there was rough, as they lost 65% in 2022.
+The road from there was rough, as the shares lost about two thirds of their value in 2022. In December 2025 they were still about 16 times their price at the end of 2019.
 
-## In 2021 the Cars Made the Money
+## In 2021 the Cars Paid Their Own Way
 
-What changed in 2021 is easiest to see in the operating margin, the part of revenue that is left after all costs of running the company. The second line leaves the credits out:
+What changed after that first year is easiest to see in the operating margin, the part of revenue that is left after all the costs of running the company, with and without the credits:
 
 {% capture code_margin %}
 ```python
@@ -163,15 +157,15 @@ change = gross_profit["2021"] - gross_profit["2020"], expenses["2021"] - expense
 {% endcapture %}
 {% include ft-chart.html id="tes-margin" src="/assets/data/article-charts.json" label="Tesla's operating margin with and without regulatory credits, and its revenue in billions of dollars, per year, 2017 to 2025" code=code_margin mcp="What were the operating margin and the revenue of Tesla in each year from 2017 to 2025?" %}
 
-**Without credits the operating margin went from 1.4% in 2020 to 9.7% in 2021.** Tesla delivered 936,222 cars that year, against 499,647 in 2020, and the factory in Shanghai did a large part of the extra work. Gross profit rose by $7.0 billion and the expenses for research, sales and administration by only $2.4 billion. That is what you hope for with a factory, as the cost of the building and of the engineers hardly changes with the number of cars.
+**Without credits, Tesla's operating margin went from about 1% in 2020 to almost 10% in 2021.** It delivered almost twice as many cars, and its new factory in Shanghai built a large part of the extra ones. A factory and a team of engineers cost about the same whether they turn out half a million cars or close to a million, so most of the extra sales ended up as profit. That year net income rose more than sevenfold, while the credits went slightly down.
 
-The best year was 2022, with an operating margin of 16.8% and credits that were only 14% of net income. After that Tesla cut its prices and spent much more on research, and the margin came down every year.
+The best year came in 2022, when the credits were only a small part of the profit. After that Tesla cut its prices and spent far more on research. The margin came down in every year after that.
 
-In 2025 Tesla had $94.8 billion of revenue, which was 3% less than in 2024, and a net income of $3.8 billion. Its credits brought in $2.0 billion, so they were equal to about half of the profit. They are also worth less to the buyers, because an American law of July 2025 set the fine for missing the fuel economy standards to zero. Without credits the operating margin was 2.5%, closer to 2020 than to 2022.
+In 2025 Tesla's revenue was about $95 billion, a little lower than a year earlier, and the profit was about $3.8 billion, of which the credits were again equal to about half. They were also worth less to the buyers, because an American law of July 2025 set the fine for missing the fuel economy standards to zero.[^cafe] Without credits the margin was about 2.5%, closer to 2020 than to 2022.
 
 ## Then and Now: Carvana's First Profit Came From Its Lenders
 
-Carvana sells used cars online in the United States and had lost money every year up to 2022. In that year alone it lost $2.9 billion, and its shares fell to $3.72 on 27 December, 99% below the top of August 2021. A year later it reported its first profit over a full year:
+Carvana sells used cars online in the United States and had lost money every year since it went public. In 2022 it nearly went under. It lost close to $3 billion that year, and by late December its shares were 99% below their top of the summer before. A year later it reported its first profit over a full year:
 
 {% capture code_then_now %}
 ```python
@@ -193,15 +187,22 @@ rebased = close.loc["2022-12-27":] / close.loc["2022-12-27"] * 100
 {% endcapture %}
 {% include ft-chart.html id="tes-then-now" src="/assets/data/article-charts.json" label="Carvana's net income per year with and without the gain on the exchange of debt, 2017 to 2025, and its share price and the S&P 500 with 27 December 2022 set to 100" code=code_then_now mcp="What was the net income of Carvana (CVNA) in the cash flow statement of each year from 2017 to 2025?" %}
 
-In September 2023 its lenders exchanged $5.5 billion of bonds for $4.2 billion of new ones and some cash. Most of that difference is booked as a gain, which was $878 million here. **Carvana's profit for 2023 was $150 million, so without that gain it would have lost about $0.7 billion.**
+The help came from its lenders this time. In September 2023 they agreed to swap their bonds for new ones with a lower face value and some cash, and Carvana could book most of that difference as a gain.[^carvana] **Without that gain on its debt, Carvana's first profitable year would have been a loss of about $0.7 billion.**
 
-The profit without help came a year later, just like at Tesla: $404 million in 2024. In 2025 it was $1.9 billion, although about $0.7 billion of that was a tax benefit that doesn't come back every year. Carvana joined the S&P 500 on 22 December 2025, five years and a day after Tesla. By the end of that month its shares were at 113 times their low.
+The profit without help came a year later, just as at Tesla, and it grew again in 2025, although part of that was a tax benefit that won't come back every year. In December 2025 Carvana joined the S&P 500, five years and a day after Tesla.[^cvna-sp] By the end of that month its shares were worth more than a hundred times their low.
 
-In both cases the first profit said little about the business, and the second said a lot more. I did pick two companies that made it, and there are plenty where the second profit never came. So with a first profit I would look for the one item that is larger than the profit itself, and check in the next year whether the company still needs it. For Tesla that item is easy to follow, since it is on a separate line in every annual report.
+In both cases the first profit said little about the business, and the second said a lot more. I did pick two companies that made it, and there are plenty where the second profit never came. So with a first profit I would look for the one item that is larger than the profit itself, and check a year later whether the company still needs it. For Tesla that item is easy to follow, since the credits have their own line in every annual report.
+
+[^musk]: [CNBC on Musk's message about the Model 3 years, 3 November 2020](https://www.cnbc.com/amp/2020/11/03/musk-tesla-was-about-a-month-from-bankruptcy-during-model-3-ramp.html){:target="_blank"}
+[^fca]: [Electrek on the agreement with Fiat Chrysler, 7 May 2019](https://electrek.co/2019/05/07/tesla-tsla-2-billion-fiat-chrysler-emission-standards/){:target="_blank"}
+[^sp]: [Fortune on Tesla joining the S&P 500, 16 November 2020](https://fortune.com/2020/11/16/tesla-joining-sp-500-tsla-stock-market-profits-spx-index/){:target="_blank"}
+[^cafe]: [Sidley on the end of the fuel economy penalties, 8 July 2025](https://environmentalhealthsafetybrief.sidley.com/2025/07/08/congress-eliminates-corporate-average-fuel-economy-cafe-penalties-for-passenger-cars-and-light-trucks/){:target="_blank"}
+[^carvana]: [Carvana, annual report for 2023](https://www.sec.gov/Archives/edgar/data/1690820/000169082024000093/cvna-20231231.htm){:target="_blank"}
+[^cvna-sp]: [S&P Dow Jones Indices, Carvana set to join the S&P 500](https://www.nasdaq.com/press-release/crh-carvana-and-comfort-systems-usa-set-join-sp-500-others-join-sp-midcap-400-and-sp){:target="_blank"}
 
 ### Data and method
 
-**Source:** the share prices, the index and the statements of Tesla and Carvana are from FinancialModelingPrep. The credits, the number of cars, the share sales and the cost of Musk's pay package are in Tesla's annual reports for [2018](https://www.sec.gov/Archives/edgar/data/1318605/000156459019003165/tsla-10k_20181231.htm){:target="_blank"}, [2020](https://www.sec.gov/Archives/edgar/data/1318605/000156459021004599/tsla-10k_20201231.htm){:target="_blank"}, [2021](https://www.sec.gov/Archives/edgar/data/1318605/000095017022000796/tsla-20211231.htm){:target="_blank"}, [2022](https://www.sec.gov/Archives/edgar/data/1318605/000095017023001409/tsla-20221231.htm){:target="_blank"}, [2023](https://www.sec.gov/Archives/edgar/data/1318605/000162828024002390/tsla-20231231.htm){:target="_blank"} and [2025](https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/tsla-20251231.htm){:target="_blank"}, and the credits per quarter in its updates for the fourth quarter of [2020](https://digitalassets.tesla.com/tesla-contents/image/upload/IR/TSLA-Q4-2020-Update){:target="_blank"} and [2021](https://digitalassets.tesla.com/tesla-contents/image/upload/IR/TSLA-Q4-2021-Update){:target="_blank"}. Musk's message is quoted by [CNBC](https://www.cnbc.com/amp/2020/11/03/musk-tesla-was-about-a-month-from-bankruptcy-during-model-3-ramp.html){:target="_blank"}, the agreement with Fiat Chrysler is described by [Electrek](https://electrek.co/2019/05/07/tesla-tsla-2-billion-fiat-chrysler-emission-standards/){:target="_blank"} and the admission to the S&P 500 by [Fortune](https://fortune.com/2020/11/16/tesla-joining-sp-500-tsla-stock-market-profits-spx-index/){:target="_blank"}. The American law of 2025 is explained by [Sidley](https://environmentalhealthsafetybrief.sidley.com/2025/07/08/congress-eliminates-corporate-average-fuel-economy-cafe-penalties-for-passenger-cars-and-light-trucks/){:target="_blank"}. For Carvana I used its annual report for [2023](https://www.sec.gov/Archives/edgar/data/1690820/000169082024000093/cvna-20231231.htm){:target="_blank"}, its [results for 2025](https://www.businesswire.com/news/home/20260218365089/en/Carvana-Announces-Record-Fourth-Quarter-and-Full-Year-2025-Results){:target="_blank"} and the [announcement of the index change](https://www.nasdaq.com/press-release/crh-carvana-and-comfort-systems-usa-set-join-sp-500-others-join-sp-midcap-400-and-sp){:target="_blank"}.
+**Source:** the share prices, the index and the statements of Tesla and Carvana are from FinancialModelingPrep. The credits, the number of cars, the share sales and the cost of Musk's pay package are in Tesla's annual reports for [2018](https://www.sec.gov/Archives/edgar/data/1318605/000156459019003165/tsla-10k_20181231.htm){:target="_blank"}, [2020](https://www.sec.gov/Archives/edgar/data/1318605/000156459021004599/tsla-10k_20201231.htm){:target="_blank"}, [2021](https://www.sec.gov/Archives/edgar/data/1318605/000095017022000796/tsla-20211231.htm){:target="_blank"}, [2022](https://www.sec.gov/Archives/edgar/data/1318605/000095017023001409/tsla-20221231.htm){:target="_blank"}, [2023](https://www.sec.gov/Archives/edgar/data/1318605/000162828024002390/tsla-20231231.htm){:target="_blank"} and [2025](https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/tsla-20251231.htm){:target="_blank"}, and the credits per quarter in its updates for the fourth quarter of [2020](https://digitalassets.tesla.com/tesla-contents/image/upload/IR/TSLA-Q4-2020-Update){:target="_blank"} and [2021](https://digitalassets.tesla.com/tesla-contents/image/upload/IR/TSLA-Q4-2021-Update){:target="_blank"}. For Carvana I used its annual report for 2023 and its [results for 2025](https://www.businesswire.com/news/home/20260218365089/en/Carvana-Announces-Record-Fourth-Quarter-and-Full-Year-2025-Results){:target="_blank"}.
 
 **How the series is built:** the fiscal years of both companies end on 31 December. Share prices are adjusted for splits and neither company paid a dividend. Tesla's net income is the part for its shareholders, and that of 2020 is the $721 million it reported. Carvana's is for the whole company, as a part of it belongs to holders of another class of units.
 
