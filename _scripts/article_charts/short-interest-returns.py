@@ -218,7 +218,6 @@ def main():
         "source": SOURCE,
         "format": "percent",
         "x": labels,
-        "markers": [{"x": "Mar 2020", "label": "Pandemic"}],
         "series": [
             {"name": "Most shorted fifth", "data": [r(v) for v in most]},
             {"name": "Typical member", "data": [r(v) for v in median]},
