@@ -24,7 +24,7 @@ cover:
   license: "https://creativecommons.org/publicdomain/zero/1.0/"
 ---
 
-In the spring of 1976 Britain had just been through a year in which prices rose faster than in any year since the First World War. The Labour government and the unions had agreed a flat limit on pay rises the summer before to slow them down, and in March Harold Wilson unexpectedly stepped down as Prime Minister. James Callaghan took over, with Denis Healey staying on as Chancellor of the Exchequer. By the end of the year the two of them were negotiating with the International Monetary Fund over how much the British state was allowed to spend.
+In the spring of 1976 Britain had just been through a year in which prices rose faster than in any year since the First World War. In March Harold Wilson unexpectedly stepped down as Prime Minister. James Callaghan took over, with Denis Healey staying on as Chancellor of the Exchequer. By the end of the year the two of them were negotiating with the International Monetary Fund over how much the British state was allowed to spend.
 
 A country that borrows in its own currency can always print the money to pay its own citizens. It cannot print the dollars that foreigners ask for when they want out, and that is where Britain got stuck. To see how, I follow the episode from 1970 to 1982 through prices, public borrowing, the pound, interest rates and the country's reserves.
 
@@ -100,7 +100,7 @@ budget = millennium[
 
 The country's borrowing from the rest of the world tells a different story from the one I expected. The current account, which measures what Britain earned abroad against what it spent there, had its worst year in 1974, when the oil bill arrived, and it was getting smaller by 1976. So the pressure on the pound came less from new borrowing abroad and more from pounds that foreigners already held. Central banks around the world, among them those of the oil-exporting countries, kept part of their reserves in London as 'sterling balances', and they could sell those at any moment. In 1976 many of them did.[^balances]
 
-## Foreigners Sold Their Pounds
+## The Central Banks Could Only Buy Time
 
 The pound had floated freely since 1972 and lost some ground in most years, but in 1976 it fell at a different speed:
 
@@ -144,9 +144,9 @@ The last step came in the autumn. At the end of September, with the pound fallin
 
 **By its low at the end of October a pound bought more than a fifth fewer dollars than at the start of the year.** Taken over a longer stretch, that looks less dramatic. Once the difference between British and American inflation is taken out, the pound of 1976 was hardly cheaper than that of 1972. Most of the fall made up for prices that had already risen, and the pound covered four years of that in ten months.
 
-The pound was back above two dollars at times, around 1980 and again in 2007, before the financial crisis. It never stayed there. At the end of December 2025 a pound cost $1.35, less than at its low of October 1976.
+The pound was back above two dollars at times, for the last time in 2008, before the financial crisis. At the end of December 2025 a pound cost $1.35, less than at its low of October 1976.
 
-## The Bank of England Raised Its Rate to a Record
+## Britain Paid With Higher Rates and Spending Cuts
 
 With few reserves left to defend the currency, the Bank of England had one tool left, its Minimum Lending Rate, the rate at which it lent to the money market. From the spring it pushed that rate up, and the cost of long-term borrowing followed:
 
@@ -206,13 +206,13 @@ import_cover = import_cover.loc["1970":"1982"]
 {% endcapture %}
 {% include ft-chart.html id="imf-reserves" src="/assets/data/article-charts.json" label="Total reserves of the United Kingdom at the end of each year from 1970 to 1982, in US dollars and in months of imports" code=code_reserves mcp="What were the total reserves including gold of the United Kingdom at the end of each year from 1970 to 1982 according to the World Bank, and how many months of imports did they cover in each of those years?" %}
 
-**At the end of 1976 the reserves paid for less than a month of imports, and a year later they were almost four times as large.** The Fund approved the loan in the first days of 1977. Once it was in place the selling stopped and money flowed back into London, so the reserves grew by far more than Britain had borrowed. In October 1977 Healey told Parliament that the next instalment of the loan would not be needed, with just under half of it drawn.[^standby] By then the Bank of England had cut its rate a long way, and a year later the pound was above two dollars again.
+**At the end of 1976 the reserves paid for less than a month of imports, and a year later they were almost four times as large.** The Fund approved the loan in the first days of 1977. Once it was in place the selling stopped, so the reserves grew by far more than Britain had borrowed. In October 1977 Healey told Parliament that the next instalment of the loan would not be needed, with just under half of it drawn.[^standby] By then the Bank of England had cut its rate a long way, and a year later the pound was above two dollars again.
 
 How much of this the loan did is a matter of judgement. The current account was already improving before the Fund's team arrived, and oil from the North Sea had started to flow. My reading is that the money mattered less than the conditions attached to it, which gave foreign holders of pounds a reason to believe the borrowing would come down. The data shows the timing and can't prove that. It does show the limit of what was achieved: inflation fell for a while, and after the second oil shock of 1979 it was above 20% again.
 
 ## Then and Now: In 1985 the Pound Fell Further and No Loan Was Needed
 
-Eight years later the pound fell by more, and nobody called the IMF. This time it was mostly the dollar that moved. Helped by high American interest rates, it rose against almost every large currency in the first half of the 1980s, until early 1985. The pound was caught up in that rise:
+Eight years later the pound came under pressure again. This time it was mostly the dollar that moved. Helped by high American interest rates, it rose against almost every large currency in the first half of the 1980s, until early 1985. The pound was caught up in that rise:
 
 {% capture code_then_now %}
 ```python
@@ -257,9 +257,9 @@ pound = pound.loc["1984-01-03":"1985-12-31"]
 {% endcapture %}
 {% include ft-chart.html id="imf-then-now" src="/assets/data/article-charts.json" label="US dollars per pound and the Bank of England's policy rate in 1984 and 1985, and the pound around its lows of October 1976 and February 1985" code=code_then_now mcp="What was the daily BIS exchange rate of the United Kingdom against the US dollar from 3 January 1984 to 31 December 1985 expressed as dollars per pound, on which day was it lowest, by how much did it change between 3 January 1984 and 26 February 1985, and on which days did the central bank policy rate of the United Kingdom change in the daily BIS data over the same period?" %}
 
-**In early 1985 a pound cost little more than a dollar, a deeper fall than that of 1976.** The Bank of England raised its rate sharply in January, and within a year the pound had made up most of the loss, which it had not done after 1976.
+**This time the pound made up most of its loss within a year, which it had not done after 1976.** At its low in early 1985 a pound cost little more than a dollar, and the Bank of England raised its rate sharply that January, as it had in 1976.
 
-The reserves were about as thin as in 1976, but the rest had changed. The public sector borrowed less than half as much, inflation was about a third of what it had been, and Britain had become an exporter of oil. Against the D-mark the pound fell far less, so this was a strong dollar more than a weak Britain.
+The reserves were about as thin as in 1976, but the rest had changed. The public sector borrowed less than half as much, inflation was about a third of what it had been in 1976, and Britain had become an exporter of oil. Against the D-mark the pound fell far less, so this was a strong dollar more than a weak Britain.
 
 So a falling currency and thin reserves did not send a country to the Fund on their own. In 1976 they came together with a deficit that had to be financed every week and with pounds abroad that could be sold at once, the same mix of short-term claims and small reserves that undid [Mexico's peso in 1994](/articles/tequila-crisis-1994). For a currency under pressure I would therefore first look at its rate against more than one currency, which shows whether the country or the dollar is moving, and next at public borrowing and the inflation gap with trading partners. Next to that, I would set the reserves against what foreigners can withdraw at short notice, because months of imports gave the same answer for 1976 and for 1984.
 
