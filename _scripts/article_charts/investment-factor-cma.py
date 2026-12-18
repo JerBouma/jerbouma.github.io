@@ -140,7 +140,7 @@ def charts():
     out["inv-fifths"] = {
         "type": "tabs", "title": "US shares sorted on the asset growth of the company", "source": f"{LIBRARY}, portfolios formed on investment (monthly) and Fama/French factors (daily), {END}",
         "note": [SORTING,
-                 f"The slowest fifth beat the fastest one by {facts['gap']['all'][0]:.1%} a year in average monthly returns (t-value {facts['gap']['all'][1]:.1f}). Adjusted for market risk the slowest fifth earned {facts[SLOW]['alpha']:.1%} a year (t-value {facts[SLOW]['t']:.1f}) and the fastest one {facts[FAST]['alpha']:.1%} (t-value {facts[FAST]['t']:.1f})."],
+                 f"The slowest fifth beat the fastest one by {facts['gap']['all'][0]:.1%} a year in average monthly returns (t-value {facts['gap']['all'][1]:.1f}). Adjusted for market risk the slowest fifth earned {facts[SLOW]['alpha']:.1%} a year (t-value {facts[SLOW]['t']:.1f}) and the fastest one {facts[FAST]['alpha']:.1%} (t-value {facts[FAST]['t']:.1f}). The fastest fifth had a beta of {facts[FAST]['beta']:.1f}: it moved by about that much for every 1% of the market."],
         "tabs": [chart("bar", "Return and volatility", "Return and volatility by asset growth", returns, digits=5, subtitle="Per year, compound return with dividends, July 1963 to December 2025"),
                  chart("line", "Value of $1", "Value of $1 by asset growth", year_ends(growth(groups[[SLOW, "Market", FAST]])), "price", 2, log=True, subtitle="Year-end values with dividends, from the end of June 1963, log scale")],
     }
@@ -161,7 +161,7 @@ def charts():
     out["inv-size"] = {
         "type": "tabs", "title": "Slow and fast asset growth among small and large companies", "source": f"{LIBRARY}, 25 portfolios formed on size and investment (monthly), {END}",
         "note": ["Shares are sorted every June on market value and, separately, on the growth of total assets. The limits come from NYSE shares, so the smallest fifth has many more companies than the largest. Each bar is one of the 25 combinations, weighted by market value.",
-                 f"The t-values of the gaps between slow and fast, from the smallest to the largest companies, are: {ts}."],
+                 f"The t-values of the gaps between slow and fast, from the smallest to the largest companies, are: {ts}. The smallest fifth held about {round(facts['firms by size']['Smallest'][1], -2):.0f} fast-growing companies on average."],
         "tabs": [chart("bar", p, "Return on slow and fast growers by company size", cells(s), digits=5, subtitle=f"Compound return per year with dividends, US shares in five groups by market value, {starts[p]}") for p, s in periods.items()],
     }
 
@@ -184,7 +184,8 @@ def charts():
         "type": "tabs", "title": "The investment factor (CMA)", "source": f"{LIBRARY}, Fama/French five factors of the US, Europe, Japan and Asia Pacific ex Japan (daily), {END}",
         "note": ["The factor buys the 30% of companies with the slowest asset growth and sells the 30% with the fastest, half in small and half in large companies. Returns are before costs.",
                  f"The average for the US is {facts['factor']['to 2013'][0]:.1%} a year to 2013 (t-value {facts['factor']['to 2013'][1]:.1f}) and {facts['factor']['from 2014'][0]:.1%} from 2014 (t-value {facts['factor']['from 2014'][1]:.1f}). The t-value of the difference is {abs(facts['factor']['t of the difference']):.1f}.",
-                 "The factors outside the US start in July 1990 and are in dollars. The t-values before and after 2013 are: " + "; ".join(f"{n} {f['to 2013'][1]:.1f} and {f['from 2014'][1]:.1f}" for n, f in facts["regions"].items()) + "."],
+                 "The factors outside the US start in July 1990 and are in dollars. The t-values before and after 2013 are: " + "; ".join(f"{n} {f['to 2013'][1]:.1f} and {f['from 2014'][1]:.1f}" for n, f in facts["regions"].items()) + ".",
+                 f"From April 2000 to September 2002 the fastest fifth lost {-facts[FAST]['Apr 2000 to Sep 2002']:.1%} and the slowest {-facts[SLOW]['Apr 2000 to Sep 2002']:.1%}. Without those 30 months the US factor averaged {facts['factor']['without Apr 2000 to Sep 2002'][0]:.1%} a year from 1963 to 2025 instead of {facts['factor']['all'][0]:.1%}. In 2022 it gained {facts['factor']['2022']:.1%}."],
         "tabs": [chart("line", "Value of $1", "Value of $1 in the US investment factor", year_ends(wealth), "price", 2, area=True, subtitle="Year-end values, from the end of June 1963"),
                  chart("bar", "By decade", "Return on the US investment factor by decade", decades, subtitle="Average monthly return times twelve, July 1963 to December 2025"),
                  chart("bar", "Four markets", "Return on the investment factor in four markets", split, subtitle="Average monthly return times twelve, before and after the end of 2013")],
@@ -210,7 +211,8 @@ def charts():
         **chart("line", "", "Asset growth of Amazon and Apple", lines), "subtitle": "Growth of total assets per fiscal year, 2013 to 2024, with the limit above which a company joins the fastest fifth",
         "source": f"Company filings via FinancialModelingPrep; {LIBRARY}, investment breakpoints (yearly), {END}",
         "note": ["The limit is the growth that 80% of the companies on the New York Stock Exchange stayed below. Kenneth French sorts every June on the fiscal year that ended in the calendar year before, so the growth of 2024 decides the group from July 2025. Apple's fiscal year ends in September.",
-                 "The number of years above the limit, out of twelve: " + ", ".join(f"{n} {k}" for n, k in facts["years among the fastest fifth, of 12"].items()) + "."],
+                 "The number of years above the limit, out of twelve: " + ", ".join(f"{n} {k}" for n, k in facts["years among the fastest fifth, of 12"].items()) + ".",
+                 "Share returns per year from July 2014 to December 2025: " + f"Amazon {facts['shares Jul 2014 to 2025']['Amazon']:.1%}, Apple {facts['shares Jul 2014 to 2025']['Apple']:.1%}, the US market {facts['shares Jul 2014 to 2025']['Market']:.1%}."],
     }
     del out["inv-companies"]["label"]
 
