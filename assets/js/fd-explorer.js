@@ -67,6 +67,7 @@
     more: root.querySelector('.fdx-more'),
     download: root.querySelector('.fdx-download'),
     code: root.querySelector('.fdx-code code'),
+    prompt: root.querySelector('.fdx-mcp-prompt'),
     status: root.querySelector('.fdx-status')
   };
 
@@ -294,12 +295,50 @@
       span('n', conf.variable) + span('p', '.') + span('nf', method) + span('p', '(') + argHtml + span('p', ')');
   }
 
+  // the same selection as a plain-English question for an assistant with the MCP server
+  function renderPrompt() {
+    var cls = state.cls, f = {};
+    CLASSES[cls].filters.forEach(function (c) {
+      if (state.filters[c] !== undefined) f[c] = data.values[c][state.filters[c]];
+    });
+    var lc = function (v) { return String(v).toLowerCase(); };
+    var q = state.q.trim(), text;
+    var the = function (n) { return /^(Netherlands|United States|United Kingdom|Philippines|Czech Republic|United Arab Emirates|Bahamas|Cayman Islands)$/.test(n) ? 'the ' + n : n; };
+    var also = q ? ' with "' + q + '" in the name or symbol' : '';
+    if (cls === 'equities') {
+      var lvl = f.industry ? [f.industry, 'industry'] : f.industry_group ? [f.industry_group, 'industry group'] : f.sector ? [f.sector, 'sector'] : null;
+      var tail = [];
+      if (f.country) tail.push('in ' + the(f.country));
+      if (f.market) tail.push('on the ' + f.market + ' market');
+      if (f.currency) tail.push('quoted in ' + f.currency);
+      text = 'which ' + (f.market_cap ? lc(f.market_cap) + ' ' : '') + (lvl ? 'companies in the ' + lvl[0] + ' ' + lvl[1] : 'equities') +
+        (tail.length ? ' are listed ' + tail.join(' ') : ' are in the database') + (also ? ',' + also : '') + '?';
+    } else if (cls === 'etfs') {
+      text = 'which ETFs' + (f.category ? ' in the ' + f.category + ' category' : f.category_group ? ' in the ' + f.category_group + ' group' : '') +
+        (f.family ? ' from ' + f.family : '') + (f.exchange || f.currency ? ' are listed' + (f.exchange ? ' on ' + f.exchange : '') + (f.currency ? ', quoted in ' + f.currency : '') : ' are in the database') + (also ? ',' + also : '') + '?';
+    } else if (cls === 'indices') {
+      text = 'which indices' + (f.category ? ' in the ' + f.category + ' category' : f.category_group ? ' in the ' + f.category_group + ' group' : '') +
+        (f.exchange ? ' on ' + f.exchange : '') + (f.currency ? ' in ' + f.currency : '') + ' are in the database' + (also ? ',' + also : '') + '?';
+    } else if (cls === 'currencies') {
+      text = 'which currency pairs' + (f.base_currency ? ' have ' + f.base_currency + ' as the base currency' : '') +
+        (f.quote_currency ? (f.base_currency ? ' and' : ' have') + ' ' + f.quote_currency + ' as the quote currency' : '') + (also ? ',' + also : '') + '?';
+    } else {
+      text = 'which ' + (f.cryptocurrency || 'cryptocurrency') + ' pairs' + (f.currency ? ' are quoted in ' + f.currency : ' are in the database') + (also ? ',' + also : '') + '?';
+    }
+    text = text.replace(/\s+/g, ' ').replace(' ,', ',');
+    if (state.primary && data.primaryAt >= 0) text += ' Show only the primary listing of each.';
+    text = 'Using the Finance Database, ' + text;
+    el.prompt.dataset.copy = text;
+    el.prompt.querySelector('code').textContent = text;
+  }
+
   function render(filtersToo) {
     select();
     if (filtersToo !== false) renderFilters();
     renderInsights();
     renderTable();
     renderCode();
+    renderPrompt();
     writeUrl();
   }
 
@@ -414,6 +453,25 @@
     panel.hidden = !show;
     python.setAttribute('aria-expanded', show ? 'true' : 'false');
     python.classList.toggle('is-on', show);
+  });
+
+  // the MCP prompt of the selection, shown and hidden with its button
+  var mcp = root.querySelector('.fdx-mcp'), mcpPanel = root.querySelector('.fdx-mcp-panel');
+  mcp.addEventListener('click', function () {
+    var show = mcpPanel.hidden;
+    mcpPanel.hidden = !show;
+    mcp.setAttribute('aria-expanded', show ? 'true' : 'false');
+    mcp.classList.toggle('is-on', show);
+  });
+  mcpPanel.querySelectorAll('.mcp-copy[data-copy]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var label = b.querySelector('.mcp-copy__label');
+      var done = function () {
+        if (label) { label.dataset.text = label.dataset.text || label.innerHTML; label.innerHTML = '<i class="fas fa-check" aria-hidden="true"></i> Copied'; }
+        setTimeout(function () { if (label) label.innerHTML = label.dataset.text; }, 1600);
+      };
+      if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.copy).then(done, function () {});
+    });
   });
 
   el.download.addEventListener('click', function () {

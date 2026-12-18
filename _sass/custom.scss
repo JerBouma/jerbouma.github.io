@@ -7395,11 +7395,11 @@ body.ft-overview .page__content {
     input { margin: 0; accent-color: var(--accent-orange); }
   }
 
-  .fdx-python.is-on { color: var(--accent-orange); border-color: var(--accent-orange); background: rgba(249, 115, 22, 0.1); }
+  .fdx-mcp.is-on, .fdx-python.is-on { color: var(--accent-orange); border-color: var(--accent-orange); background: rgba(249, 115, 22, 0.1); }
 
   .fdx-code-panel { margin: 0 0 16px; }
 
-  .fdx-reset, .fdx-download, .fdx-more, .fdx-python {
+  .fdx-reset, .fdx-download, .fdx-more, .fdx-python, .fdx-mcp {
     font: inherit;
     font-size: 0.85rem;
     font-weight: 600;
@@ -7453,6 +7453,9 @@ body.ft-overview .page__content {
   .fdx-more { display: block; margin: 12px auto 0; }
 
   .fdx-code-lead { margin: 4px 0 8px; }
+  .fdx-mcp-panel .fdx-code-lead + button.mcp-copy { margin-bottom: 12px; }
+  .fdx-mcp-prompt code { white-space: normal; text-align: left; }
+  .fdx-mcp-links { margin: 0 0 4px; font-size: 0.9rem; }
 }
 
 .fdx-stats {
