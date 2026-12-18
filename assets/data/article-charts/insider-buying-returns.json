@@ -496,7 +496,7 @@
     }
    ],
    "note": [
-    "Insiders bought: 10.9% a year, volatility 18.8%. No insider purchase: 11.0% a year, volatility 16.8%. The gap could simply be chance (t-value 0.3 over 87 quarters).",
+    "Insiders bought: 10.9% a year, volatility 18.8%. No insider purchase: 11.0% a year, volatility 16.8%. The gap could simply be chance (t-value 0.3 over 87 quarters). The buyers led in 39 of the 87 quarters and swung more: in the last quarter of 2008 they lost 28% against 25% for the rest, and in the second quarter of 2009 they gained 32% against 22%.",
     "A company enters the portfolio at the end of the quarter in which its insiders bought and is held for the next quarter. The purchases are public by then: Form 4 is due within two business days of the trade.",
     "Before costs. A company that leaves the data while held keeps its last price."
    ]
