@@ -105,19 +105,30 @@ def charts() -> dict:
     gap_all = (short[places] - policy_monthly[places])
     gap = gap_all.loc["2006-01":"2009-12"]
     us = pd.DataFrame({"interbank": short["United States"], "policy": policy_monthly["United States"]}).loc["2006-01":"2009-12"]
+    # the same gap up to December 2025, for where it stands
+    recent = Economics(start_date="2005-01-01", end_date="2025-12-31")
+    short_2025 = recent.get_short_term_interest_rate(period="monthly")
+    short_2025.index = short_2025.index.astype(str)
+    policy_2025 = recent.get_central_bank_policy_rate(period="daily")
+    policy_2025.index = pd.to_datetime(policy_2025.index.astype(str))
+    policy_2025 = policy_2025.resample("ME").mean()
+    policy_2025.index = policy_2025.index.strftime("%Y-%m")
+    gap_2025 = (short_2025[places] - policy_2025[places]).loc["2006-01":"2025-12"]
     out["lb-funding"] = {
         "type": "tabs",
         "title": "Three-month interbank rates and central bank policy rates",
-        "subtitle": "United States, monthly average, January 2006 to December 2009; and the three-month interbank rate minus the policy rate in the United States, the euro area and the United Kingdom, in percentage points",
+        "subtitle": "United States, monthly average, January 2006 to December 2009; and the three-month interbank rate minus the policy rate in the United States, the euro area and the United Kingdom, in percentage points, 2006 to 2009 and January 2006 to December 2025",
         "note": [
             "The interbank rate is the monthly average of what banks paid to borrow for three months without collateral, as the OECD publishes it. The policy rate is the federal funds target, the European Central Bank's main refinancing rate and Bank Rate, averaged over the days of each month.",
             "Part of the gap in any month is the expected path of the policy rate over the next three months. In January 2008 the US gap was negative because the Federal Reserve cut by 1.25 percentage points within nine days and the monthly averages lag.",
             "From 16 December 2008 the federal funds target is a range of 0% to 0.25%, shown at its middle.",
+            "The third tab runs the same gap to December 2025. In 2022 part of the gap came from central banks raising their rates quickly, since a three-month rate prices in the steps expected over those months. In December 2025 the US interbank rate was 3.74%, against 3.71% for the federal funds target averaged over the days of the month, with a cut to a range of 3.5% to 3.75% from 11 December.",
         ],
         "source": f"{OECD_RATE_SOURCE}; {BIS_RATE_SOURCE}",
         "tabs": [
             tab("United States", chart("line", "Three-month interbank rate and federal funds target", us, {"interbank": "Three-month interbank rate", "policy": "Federal funds target"}, "percent", 4, directLabels=False)),
             tab("Gap", chart("line", "Three-month interbank rate minus the policy rate", gap, {"United States": "United States", "Euro Area": "Euro area", "United Kingdom": "United Kingdom"}, "percent", 4)),
+            tab("2006 to 2025", chart("line", "Three-month interbank rate minus the policy rate, 2006 to 2025", gap_2025, {"United States": "United States", "Euro Area": "Euro area", "United Kingdom": "United Kingdom"}, "percent", 4)),
         ],
     }
 
@@ -265,6 +276,8 @@ def charts() -> dict:
         "fed 2020 bn": (fed_2020 / 1e9).round(0).to_dict(),
         "rate 2020 steps": rate_2020[rate_2020.diff() != 0].to_dict(),
         "gap 2020": gap_all["United States"].loc["2020-01":"2020-06"].round(4).to_dict(),
+        "gap 2025-12": gap_2025.loc["2025-12"].round(4).to_dict(),
+        "us 2025-12": (short_2025["United States"].loc["2025-12"], policy_2025["United States"].loc["2025-12"]),
     }
     for name, value in facts.items():
         print(name, value)
