@@ -94,6 +94,7 @@
    "source": "Bureau of Economic Analysis; Bureau of Labor Statistics and Congressional Budget Office via FRED; Bank for International Settlements, data to 31 December 2025",
    "note": [
     "The rule is 2% plus inflation, plus half of inflation above 2%, minus the unemployment rate above its natural rate. This is the form in which the Federal Reserve printed Taylor's rule in its Monetary Policy Report of June 2025. Taylor himself used the GDP deflator and the deviation of real GDP from a trend of 2.2% a year.",
+    "From 1987 to 1992 the federal funds rate was within 1 percentage point of the rule in 18 of the 24 quarters, and 0.5 points above it on average.",
     "Inflation is the twelve-month change of consumer prices without food and energy in the personal consumption expenditures index (core PCE). The natural rate of unemployment is the estimate of the Congressional Budget Office."
    ]
   },
@@ -104,7 +105,8 @@
    "source": "Bureau of Economic Analysis; Bureau of Labor Statistics and Congressional Budget Office via FRED; Bank for International Settlements, data to 31 December 2025",
    "note": [
     "The policy rate of the Bank for International Settlements follows the rate at which banks lent to each other until about 1985, and the Federal Reserve's target after that (the middle of the range from December 2008).",
-    "All inputs are the figures after later revisions, not those the Federal Reserve saw when it decided. October 2025 has no unemployment rate, so that quarter is the average of November and December."
+    "All inputs are the figures after later revisions, not those the Federal Reserve saw when it decided. October 2025 has no unemployment rate, so that quarter is the average of November and December.",
+    "In the quarters up to 2016, so that the next three years end before the pandemic, core inflation was 0.8 points higher three years later on average when the rate was more than 2 points below the rule, and 0.4 points lower after a rate above the rule."
    ],
    "tabs": [
     {
