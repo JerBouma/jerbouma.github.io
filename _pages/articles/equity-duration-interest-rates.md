@@ -4,8 +4,8 @@ seo_title: "Equity Duration: Growth vs Value Stocks When Rates Rise"
 date: 2027-12-02 15:00:00 +0100
 last_modified_at: 2027-12-02
 permalink: /articles/equity-duration-interest-rates
-excerpt: "In 2022 the 10-year US yield rose to 3.9% from 1.6%, and growth shares lost 26.3% while value shares lost 1.0%. A discounted cash flow model explains about 4 of those 25 points, and from 1971 to 2009 there was no link between the two at all."
-description: "Equity duration tested on US shares from 1971 to 2025: when rates rise, growth stocks trailed value stocks from 2010 onwards, and not in the 38 years before."
+excerpt: "When rates rose in 2022, US growth shares lost about a quarter and value shares hardly moved. A valuation model explains only a small part of that gap, and before 2010 rising yields didn't favour value shares at all."
+description: "Do rising interest rates hurt growth stocks more? A little on paper, a lot in 2022, and on US shares from 1971 to 2025 only since 2010."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "Shares whose profits lie far ahead should suffer most when rates go up. The arithmetic behind that is right, but the effect is much smaller than 2022 made it look."
 key_points:
-  - "In a discounted cash flow model a rate that goes from 8% to 9% takes 19% off a fast-growing company and 17% off a slow one."
-  - "In 2022 US growth shares lost 26.3% and value shares 1.0%, a gap of 25 points where the same model gives about 4."
-  - "From September 1971 to 2009 the lead of growth over value had no link with the 10-year yield. From 2010 to 2025 it was 4.5 points lower for every point that the yield rose."
+  - "A higher rate takes a large part off the value of every company, and only a little more off a fast-growing one than off a slow one."
+  - "In 2022 growth shares lost about a quarter and value shares hardly moved, a far larger gap than the arithmetic gives."
+  - "Before 2010 rising yields said nothing about whether growth or value shares would do better. Since then growth shares have trailed in months when yields rose, and banks and oil companies carry much of that."
 cover:
   image: /assets/images/articles/equity-duration-interest-rates/cover.jpg
   alt: "Painting of a plum tree covered in white blossom in a green meadow with yellow flowers, with more fruit trees, a low wall and a red roof behind it."
@@ -28,17 +28,17 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In 2022 the yield on a 10-year US Treasury went up to 3.9% from 1.6%. American growth shares lost 26.3% in that year and value shares 1.0%.
+In 2022 the yield on a 10-year US Treasury went up to 3.9% from 1.6%. American growth shares lost about a quarter of their value in that year, and value shares hardly moved.
 
-Do rising rates hurt growth shares more than value shares? In a discounted cash flow model they do, because more of the money a growth company will pay lies far in the future. But the model only gives a gap of about 4 points for the rise of 2022, and the real gap was 25. Over a longer period the link is also less stable than it seems. Between 1971 and 2009 the yield said nothing about which of the two would do better.
+Do rising rates hurt growth shares more than value shares? The textbook says they do: a higher rate lowers the value of every share, and more so for a company whose profits lie far ahead. The direction holds up in the data, but the size and the timing don't. The arithmetic explains only a small part of the gap of 2022, and between 1971 and 2009 the yield said nothing about which of the two would do better.
 
-This matters for anyone who shifts between growth and value because of a view on rates. A higher discount rate lowers the value of any share, and I take that as given. I only test whether it separates one group of shares from the other. [What real rates do to the price of the whole market](/articles/real-interest-rates-stock-valuations) is a different question. I use the Federal Reserve's yields and Kenneth French's portfolios of US shares from September 1971 to December 2025.
+This matters for anyone who shifts between growth and value because of a view on rates. I take it as given that a higher rate lowers the value of any share, and only test whether it separates one group of shares from the other. [What real rates do to the price of the whole market](/articles/real-interest-rates-stock-valuations) is a different question. I use the Federal Reserve's yields and Kenneth French's portfolios of US shares from September 1971 to December 2025.
 
-## On Paper the Gap Is Small: 19% Against 17%
+## On Paper a Growth Company Loses Only a Little More
 
-Frederick Macaulay came up with duration for bonds in 1938. It is the average time an investor waits for the money, and the longer that is, the more the price reacts to a change in the rate. Patricia Dechow, Richard Sloan and Mark Soliman brought the same idea to shares in [Implied Equity Duration](https://doi.org/10.1023/B:RAST.0000028186.44328.3f){:target="_blank"} (2004).
+Frederick Macaulay came up with duration for bonds in 1938. It is the average time an investor waits for the money, and the longer that wait, the more the price reacts to a change in the rate. Patricia Dechow, Richard Sloan and Mark Soliman brought the same idea to shares in [Implied Equity Duration](https://doi.org/10.1023/B:RAST.0000028186.44328.3f){:target="_blank"} (2004).
 
-Take two companies that are valued at a discount rate of 8%. The dividend of one grows by 15% a year for ten years and by 3% after that, and the dividend of the other grows by 3% from the start. What they lose when only the rate goes up:
+Take two companies that are valued at a discount rate of 8%. One raises its dividend by 15% a year for ten years and by 3% after that, and the other by 3% from the start. Then the rate goes up, and nothing else changes:
 
 {% capture code_model %}
 ```python
@@ -75,13 +75,11 @@ by_years[0] = value(0.09, 0.03) / value(0.08, 0.03) - 1
 {% endcapture %}
 {% include ft-chart.html id="eqd-model" src="/assets/data/article-charts.json" label="Fall in the value of a fast-growing and a slow-growing company when the discount rate rises from 8%" code=code_model mcp="What is the value of Microsoft at the end of 2021 in the two-stage dividend discount model with a stable growth rate of 0.03 and 10 high-growth years, for a high growth rate of 0.15 and of 0.03, at a rate of return of 0.08 and of 0.09?" %}
 
-**One point more on the rate costs the growth company 19% of its value and the slow one 17%.** Both lose a lot. Even the slow company pays its dividends forever, so most of its value also lies far ahead. Growth adds to that, but ten years of it only makes a small difference. With twenty years the loss goes to 23%.
+**One point more on the rate costs the growth company 19% of its value and the slow one 17%.** Both lose a lot, because even the slow company pays its dividends forever, so most of its value also lies far ahead. Ten years of fast growth add only a little to that. A rise as large as the one of 2022 would take roughly a third off both.
 
-The yield rose by 2.3 points in 2022. If the discount rate had followed it completely, the model would take 36% off the growth company and 32% off the slow one.
+## In 2022 Growth Shares Fell Far More Than the Model Says
 
-## In 2022 Growth Shares Lost 25 Points More
-
-Kenneth French sorts all US shares on their book value for the price. Growth shares are the 30% with the lowest, which are the expensive ones, and value shares the 30% with the highest. In 2022 only one of the two looked anything like the model:
+Kenneth French sorts all US shares on their book value for the price. Growth shares are the 30% with the lowest, which are the expensive ones, and value shares the 30% with the highest. In 2022 only one of the two behaved anything like the model:
 
 {% capture code_year %}
 ```python
@@ -116,15 +114,13 @@ ten_year = daily_yield.groupby(daily_yield.index.asfreq("M")).last().loc["2021-1
 {% endcapture %}
 {% include ft-chart.html id="eqd-2022" src="/assets/data/article-charts.json" label="Value of 100 dollars in US growth and value shares and the 10-year US yield, December 2021 to December 2022" code=code_year mcp="Using Kenneth French's six US portfolios on size and book-to-market, what did the two growth and the two value portfolios return per month in 2022, and what was the Federal Reserve's 10-year zero-coupon yield at the end of each month from December 2021 to December 2022?" %}
 
-**Growth shares lost 26.3% and value shares 1.0%, so the model got the order right and the size wrong.** The value shares are the odd ones here. With a discount rate that goes up by this much they should have lost about a third, and they hardly moved.
+**Growth shares lost about a quarter and value shares about 1%, so the model got the order right and the size wrong.** For the rise in yields of that year it gives a gap of about 4 points between the two companies, and the real gap was about 25.
 
-So something else must have helped them. Either investors expected more profit from these companies, or they asked a smaller premium for the risk. The returns don't show which of the two it was, but the sectors give a hint. Oil and gas companies returned 65% in 2022, while software companies lost 37%.
+The value shares are the odd ones. With a discount rate that goes up this much they should have lost about a third, and they hardly moved. So something else must have helped them. Either investors expected more profit from these companies, or they asked a smaller premium for the risk. The returns don't show which, but the sectors give a hint: oil and gas companies returned 65% in 2022 while software companies lost 37%.
 
-There was also more to undo. In 2020 growth shares had returned 47.6% and value shares 0.4%.
+## Large Companies Differ Little in Duration
 
-## Equity Duration of Large Companies Runs From 14 to 19 Years
-
-The measure of Dechow, Sloan and Soliman uses real accounts instead of a made-up company. It starts from the profitability and growth of a company, lets both move back to a long-run level and calculates how long shareholders wait for the cash in the price. For the companies in the Dow Jones Industrial Average at the end of 2021, next to what they returned in 2022:
+The measure of Dechow, Sloan and Soliman uses real accounts instead of a made-up company. It starts from the profitability and growth of a company, lets both move back to a long-run level and estimates how many years shareholders wait, on average, for the cash they pay for. For the large companies of the Dow Jones Industrial Average, that wait at the end of 2021 said little about how 2022 would go:
 
 {% capture code_companies %}
 ```python
@@ -156,13 +152,13 @@ rank_correlation = table.corr("spearman")
 {% endcapture %}
 {% include ft-chart.html id="eqd-companies" src="/assets/data/article-charts.json" label="Equity duration of 27 large US companies at the end of 2021 and their return in 2022" code=code_companies mcp="What was the equity duration of Goldman Sachs, JPMorgan Chase, Chevron, Merck, Microsoft, Salesforce, Apple and Visa in 2021, and what did each of these shares return in 2022?" %}
 
-**The shortest duration is 13.9 years, for Goldman Sachs, and the longest 18.6 years, for Visa.** In this measure one point on the rate costs Goldman Sachs 12% and Visa 17%. This is a similar picture as with the two made-up companies, in which everyone has a long duration and the differences are small.
+**All of these companies had a long duration, from about 14 years for Goldman Sachs to 19 for Visa, so the differences between them were small, just as with the two made-up companies.**
 
-The returns of 2022 went from -48% for Salesforce to 58% for Chevron, and they had no clear relation with duration. I wouldn't read too much into that, as these are 27 companies in one year and the measure pulls all of them towards the same long-run numbers. What it does show is that a few years more or less of duration are easily overshadowed by what happens to profits.
+Their returns in 2022 ran from a loss of about half for Salesforce to a gain of more than half for Chevron, with no clear relation to duration. These are 27 companies in one year, and the measure pulls all of them towards the same long-run numbers, so I wouldn't read too much into it. What it does show is that a few years more or less of duration are easily outweighed by what happens to profits.
 
 ## Value Won Most Years, Whatever Yields Did
 
-One year can't settle this, so the next step is every calendar year since 1972. If duration decides, growth shares should lead when the yield falls and trail when it rises:
+One year can't settle this, so the next step is every calendar year since 1972. If duration decides, growth shares should lead in the years in which the yield falls and trail in the years in which it rises:
 
 {% capture code_history %}
 ```python
@@ -207,15 +203,15 @@ per_year = pd.DataFrame({
 {% endcapture %}
 {% include ft-chart.html id="eqd-history" src="/assets/data/article-charts.json" label="Change in the 10-year US yield and the return of growth minus value shares per calendar year from 1972 to 2025, and their returns over four long periods" code=code_history mcp="What was the Federal Reserve's 10-year zero-coupon yield at the end of every year from 1971 to 2025, and using Kenneth French's six US portfolios on size and book-to-market, what did the growth and the value portfolios return in each of those years?" %}
 
-**Value shares won in 18 of the 29 years in which the yield rose, and in 15 of the 25 in which it fell.** That is about 60% both times, so knowing the direction of the yield would not have helped.
+**Value shares beat growth shares in about six of every ten years, whether the yield rose or fell.** Knowing the direction of the yield would not have helped.
 
-In 2000, for example, the yield came down to 5.5% from 6.9%, which should have been good for growth shares. They lost 16.5% and value shares gained 28.7%, as that was the year in which [the dot-com bubble](/articles/dot-com-bubble-2000) ended.
+In 2000, for example, the yield fell, which should have been good for growth shares. They lost about a sixth and value shares gained more than a quarter, as that was the year in which [the dot-com bubble](/articles/dot-com-bubble-2000) ended.
 
-The second tab shows the long periods. From October 1981 to December 2006 the yield went from 16.1% to 4.9%, the best conditions for growth shares that this theory can think of. Value shares returned 18.0% a year in that period and growth shares 10.5%. From 2007 to July 2020 the yield kept falling, and then growth shares did win by a wide margin. This last period is the one most investors remember, and it is also [the long drought of the value premium](/articles/value-premium-drawdown).
+The long periods tell the same story. From 1981 to 2006 the yield came down from 16% to 5%, the best conditions for growth shares that this theory can think of, and value shares still earned far more each year. Only from 2007 to 2020, as the yield kept falling, did growth shares win by a wide margin. That is the period most investors remember, and it is also [the long drought of the value premium](/articles/value-premium-drawdown).
 
 ## The Link With Yields Started in 2010
 
-Months show more than years, because there are 652 of them. For every month I take the return of growth shares minus value shares and look at how much it changes when the yield goes up by one point. Over five years at a time:
+Months show more than years. For every month I compare the lead of growth shares over value shares with the change in the 10-year yield, which I call the link: how much worse growth shares did than value shares in a month in which the yield rose by one percentage point. For almost forty years there was hardly any link, and then it appeared:
 
 {% capture code_link %}
 ```python
@@ -269,17 +265,15 @@ for region in ("Europe", "Japan"):
 {% endcapture %}
 {% include ft-chart.html id="eqd-link" src="/assets/data/article-charts.json" label="Return of growth minus value shares per percentage point rise of the 10-year US yield, over five-year windows from 1976 to 2025, per period and in Europe and Japan" code=code_link mcp="Using Kenneth French's six US portfolios on size and book-to-market and the Federal Reserve's 10-year zero-coupon yield at month-end, how much did the monthly return of growth minus value shares change per percentage point rise in the yield from September 1971 to December 2009, and from January 2010 to December 2025?" %}
 
-**From September 1971 to 2009 the lead of growth shares didn't react to the yield at all, and from 2010 to 2025 it was 4.5 points lower for every point that the yield rose.** The second number is too large to be chance, although the link got weaker again and was 2.3 points over the five years to December 2025. It is also there in Europe and Japan, which had no such link before 2010 either.
+**From 1971 to 2009 the lead of growth shares didn't react to the yield, and from 2010 to 2025 they did about 4.5 points worse than value shares for every point that the yield rose.** That second result is too large to be chance. It shows up in Europe and Japan as well, which had no such link before 2010 either.
 
-Duration can't be the whole story, as the second tab shows. In the 2010s growth shares went up in months when the yield rose, by 8.2% per point, and value shares went up more, by 13.1%. A higher discount rate by itself would have brought both down. In those years the yield mostly rose when the outlook for the economy got better, and that helped the cheap companies the most. This is my reading, as the returns by themselves don't show the reason.
+Duration can't be the whole story, though. In the 2010s both growth and value shares tended to rise in months when the yield rose, and value shares rose more. A higher discount rate by itself would have pushed both down. In those years the yield mostly rose when the outlook for the economy got better, and that helped the cheap companies the most. This is my reading, as the returns by themselves don't show the reason. Only from 2020 to 2025 did growth shares really fall when the yield rose, which fits the theory, but that is six years of data with 2022 in the middle.
 
-Only from 2020 to 2025 did growth shares really fall with a higher yield, by 7.2% per point. That fits the theory, and it is six years of data with 2022 in the middle.
-
-Thomas Maloney and Tobias Moskowitz looked at the same question in [Value and Interest Rates](https://doi.org/10.3905/jpm.2021.1.236){:target="_blank"} (2021), before the rise in yields. They found links that were modest and changed with the measure used, and called falling rates 'a mild headwind' for value shares in the years up to 2020. Together with the five years after it I come to much the same conclusion.
+Thomas Maloney and Tobias Moskowitz looked at the same question in [Value and Interest Rates](https://doi.org/10.3905/jpm.2021.1.236){:target="_blank"} (2021), before the rise in yields. They found links that were modest and changed with the measure used, and called falling rates 'a mild headwind' for value shares in the years up to 2020. With the five years since, I come to much the same conclusion.
 
 ## Banks and Oil Companies Carry Much of the Link
 
-The first trap is that growth and value are also a choice of sectors. Value portfolios usually hold many banks and energy companies, and those react to yields for reasons that have little to do with duration. The return of nine industries compared with the market:
+The first trap is that growth and value are also a choice of sectors. Value portfolios usually hold many banks and energy companies, and those react to yields for reasons that have little to do with duration. Since 2010 the industries have split clearly on the yield:
 
 {% capture code_industries %}
 ```python
@@ -323,19 +317,19 @@ returns_2022 = (1 + industries[names].loc["2022-01":"2022-12"]).prod() - 1
 {% endcapture %}
 {% include ft-chart.html id="eqd-industries" src="/assets/data/article-charts.json" label="Monthly return of nine US industries minus the market per percentage point rise of the 10-year yield, 1971 to 1999 and 2010 to 2025" code=code_industries mcp="Using Kenneth French's 49 US industry portfolios and the Federal Reserve's 10-year zero-coupon yield at month-end, how much did the monthly return of utilities, software, banks and oil minus the market change per percentage point rise in the yield from January 2010 to December 2025?" %}
 
-**From 2010 to 2025 banks beat the market by 5.3% for every point that the yield rose, and oil and gas companies by 7.5%.** Software was only 0.9% behind, which could simply be chance. The shares that really suffered next to the market were utilities, at 4.4% per point. They are seldom called growth shares, but their steady dividends look a lot like the coupons of a long bond.
+**Since 2010 banks and oil companies did better than the market in months in which the yield rose, and value portfolios hold many of them.** Software, the obvious growth industry, hardly trailed the market at all. The shares that really suffered were utilities. They are seldom called growth shares, but their steady dividends look a lot like the coupons of a long bond.
 
-The second trap is that these numbers don't stay the same. Banks trailed the market by 2.5% per point before 2000, so someone who had estimated the link on three decades of data would have had the sign wrong for the next ones.
+The second trap is that these links don't stay put. Before 2000 banks did worse than the market when the yield rose, so someone who had measured the link over three decades would have had the sign wrong for the next ones.
 
-The third is the choice of shares and years. For large companies alone the link over the whole period since 1971 is stronger, at 1.2 points instead of 0.7, and that one is too large to be chance. Most of it comes from after 2009 as well. Leaving out 2022 changes little, since the link from 2010 only goes from 4.5 to 4.4 points.
+The third is the choice of shares and years. For large companies alone the link over the whole period since 1971 is stronger, and too large to be chance, but most of it again comes from after 2009. Leaving out 2022 changes little.
 
 ## What This Means for a Rate Scenario
 
 For the market as a whole a higher discount rate is the part to worry about. Every company in the model loses a large part of its value when only the rate goes up, and the same formula shows [how much growth an expensive market needs](/articles/gordon-growth-model-test). The difference between growth and value is a detail next to that.
 
-If a scenario needs separate returns for growth and value, I wouldn't derive them from duration alone. With the link from 2010 to 2021, which is what an analyst could have measured at the time, the rise of 2022 gives a gap of about 16 points. With the data since 1971 it gives less than 2. Both are honest estimates and the real number was 25, so I would show the range and write down which period it comes from.
+If a scenario needs separate returns for growth and value, I wouldn't derive them from duration alone. A link measured on the years 2010 to 2021, which an analyst could have done at the time, would have come much closer to the gap of 2022 than one measured on all the data since 1971, and both fell short of it. I would show the range and write down which period it comes from.
 
-Next to that, the reason for the rise matters. When yields go up because the economy is doing better, the 2010s show that growth shares can rise with them. When they go up because of inflation and a central bank that has to act, 2022 is the better example. I would therefore watch whether growth shares fall in months when the yield rises, and not only whether they trail value shares. If both groups go up and value goes up more, it is more likely about the economy than about the discount rate.
+Next to that, the reason for the rise matters. When yields go up because the economy is doing better, the 2010s show that growth shares can rise with them. When they go up because of inflation and a central bank that has to act, 2022 is the better example. So I would watch whether growth shares fall in months when the yield rises, and not only whether they trail value shares.
 
 ### Data and method
 
