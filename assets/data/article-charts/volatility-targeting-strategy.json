@@ -9,6 +9,7 @@
     "The fixed mix holds 93% in the market and the rest in Treasury bills every day, which gives it the same volatility as the volatility target, without costs.",
     "Measured against the market, the volatility target earned 2.2% a year more than its market exposure explains, with a t-value of 2.9.",
     "A hundred dollars grew to about $4.2 million with the volatility target, $1.6 million in the market and $1.1 million in the fixed mix. The largest fall of the fixed mix was 82%.",
+    "On average the volatility target held 1.18 times its money in shares, and it borrowed in 70% of the months. With at most its own money in shares it returned 9.8% a year, against 10.2% for the market and 8.8% for a fixed mix with the same volatility.",
     "The lines show the last day of each month. The largest falls in the text are between daily values."
    ],
    "tabs": [
@@ -9691,7 +9692,8 @@
    "source": "Kenneth French Data Library, US stock market and Treasury bill returns, data to 31 December 2025",
    "note": [
     "Volatility is the standard deviation of daily returns over the past 252 trading days, times the square root of 252, shown at the end of each month. The target is 15%.",
-    "The money in shares is set on the first day of each month and stays the same during the month. It never goes above 1.5."
+    "The money in shares is set on the first day of each month and stays the same during the month. It never goes above 1.5.",
+    "In 93% of the years the volatility of the target over the past year was between 10% and 20%, against 56% for the market."
    ],
    "tabs": [
     {
