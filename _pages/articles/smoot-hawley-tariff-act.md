@@ -24,7 +24,7 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In the 1920s, while American cities boomed, the farms did badly. Crop prices had fallen through the decade, and Republicans in Congress saw higher duties on farm imports as a way to help farmers and to win their votes.[^cfr] The bill that came out of it carries the names of its two sponsors: Willis Hawley of Oregon, who chaired the committee of the House that writes tax laws, and Reed Smoot of Utah, who chaired the finance committee of the Senate. While it was still in Congress, the stock market crashed in October 1929, and by the time it reached President Herbert Hoover the country was sliding into the Great Depression.
+In the 1920s, while American cities boomed, the farms did badly. Crop prices had fallen through the decade, and Republicans in Congress saw higher duties on farm imports as a way to help farmers and to win their votes. The bill that came out of it carries the names of its two sponsors: Willis Hawley of Oregon, who chaired the committee of the House that writes tax laws, and Reed Smoot of Utah, who chaired the finance committee of the Senate. While it was still in Congress, the stock market crashed in October 1929, and by the time it reached President Herbert Hoover the country was sliding into the Great Depression.
 
 This is the story of what happened to American trade after Hoover signed it, and of how much of that the tariff can be blamed for. I follow exports, imports, GDP and prices of the United States per year with the Global Macro Database, and the exports of 65 countries in dollars.
 
@@ -66,11 +66,11 @@ index = (data / data.loc["1929"] * 100).loc["1925":"1940"]
 
 **Within three years two thirds of American exports were gone, and imports fell just as far.**
 
-A tariff is a tax on imports, so the act by itself would explain fewer imports. Exports fell for two other reasons. Other countries bought less because their own incomes were falling, and many of them saw the act as an attempt to shut out their goods and raised their own duties against American products in return.[^cfr] The damage took a long time to repair, and only during the Second World War did American exports and imports pass their dollar value of 1929 again.
+A tariff is a tax on imports, so the act by itself would explain fewer imports. Exports fell as well, because other countries bought less when their own incomes were falling, and because many of them saw the act as an attempt to shut out their goods. The damage took a long time to repair, and only during the Second World War did American exports and imports pass their dollar value of 1929 again.
 
 ## Trade Shrank Faster Than the Economy
 
-A country in a depression buys less of everything, foreign goods included, so part of the fall is simply the depression. The American economy, measured by its GDP in dollars, shrank by about two fifths in the same three years. Dividing trade by GDP takes the size of the economy and the price level out of the picture, and what is left still fell:
+A country in a depression buys less of everything, foreign goods included, so part of the fall is simply the depression. The American economy, measured by its GDP in dollars, shrank by more than two fifths in the same three years. Dividing trade by GDP takes the size of the economy and the price level out of the picture, and what is left still fell:
 
 {% capture code_share %}
 ```python
@@ -149,13 +149,13 @@ index = (data / data.loc["1929"] * 100).loc["1925":"1940"]
 {% endcapture %}
 {% include ft-chart.html id="sh-prices" src="/assets/data/article-charts.json" label="Consumer price inflation in the United States per year, 1925 to 1940, the consumer price index and the GDP deflator with 1929 at 100, and exports in dollars and after inflation" code=code_prices mcp="Using the Global Macro Database, what were the consumer price index and the GDP deflator of the United States in each year from 1929 to 1933, how much did each fall between 1929 and 1933, and how much did exports fall between 1929 and 1932 after dividing them by the GDP deflator?" %}
 
-**Prices fell by about a quarter in four years, and every fixed duty grew heavier without Congress voting on it.**
+**Prices in the United States fell by about a quarter in four years.**
 
-That makes the effect of the act hard to read from its text. Douglas Irwin, an economist who has written the standard history of the tariff, estimated that the higher rates of 1930 cut American imports by a few percent on their own, and that falling prices working on the fixed duties cut them by somewhat more. Of the fall in the amount of goods the country imported in the two years after the act, he puts nearly a quarter on the higher tariff.[^irwin] These are estimates from a model, since yearly figures show how far trade fell but can't split that into its causes.
+That makes the effect of the act hard to read from its text. Douglas Irwin, an economist who has studied the tariff in detail, estimated that the higher rates of 1930 cut American imports by a few percent on their own, and that falling prices working on the fixed duties cut them by somewhat more. Of the fall in the amount of goods the country imported in the two years after the act, he puts nearly a quarter on the two together.[^irwin] These are estimates from a model, since yearly figures show how far trade fell but can't split that into its causes.
 
 ## The Rest of the World Answered
 
-One country's imports are another country's exports, so the fall spread. Governments raised their own duties and set quotas on how much could come in, and after the pound left gold in 1931 currencies moved against each other as well. Even Britain, which had stood for free trade for most of a century, introduced a general tariff of its own in 1932. Countries that were run very differently lost their exports almost in step:
+One country's imports are another country's exports, so the fall spread. Angry at what they saw as an American attack on their exports, governments raised their own duties against American goods and others and set quotas on how much could come in.[^cfr] After the pound left gold in 1931, currencies moved against each other as well. Even Britain, which had stood for free trade for most of a century, introduced a general tariff of its own in 1932.[^britain] Countries that were run very differently lost their exports almost in step:
 
 {% capture code_world %}
 ```python
@@ -233,15 +233,16 @@ share_of_gdp = data["Exports to GDP"].loc["2008":"2011"]
 {% endcapture %}
 {% include ft-chart.html id="sh-then-now" src="/assets/data/article-charts.json" label="Exports, imports and exports as a share of GDP of the United States by years since 1929 and since 2008, with the first year at 100" code=code_then_now mcp="Using the Global Macro Database, what were the exports, the imports and exports as a share of GDP of the United States in each year from 2008 to 2016, and how do they compare, as an index with the first year at 100, with the same series from 1929 to 1937?" %}
 
-**Trade fell steeply in 2009 as well, and within two years it was back above its level of 2008.**
+**The fall after 1929 took until after the war to undo, and the fall of 2009 about two years.**
 
-Both episodes start alike, with trade falling much more than the economy, but the years after differ. After 2008 exports were back at their share of GDP within three years, where after 1929 that took until the war was over. Prices hardly fell this time, so no duty grew heavier on its own.
+Both episodes start alike, with trade falling much more than the economy. This time prices hardly fell, so no duty grew heavier on its own, and trade recovered as soon as incomes did.
 
 Two episodes prove little, and the depression of the 1930s was far deeper than the recession of 2009. But they point the same way as the work of Irwin and Madsen: a fall in income takes trade down quickly and trade returns when income does, while barriers keep it down for much longer. Taking barriers away works the other way, as [China's exports after it joined the WTO in 2001](/articles/china-wto-accession) showed. In 2025 the United States raised its duties again, to the highest average level since the 1930s.[^yale] For anyone who follows what that does, the series to watch is trade as a share of GDP, because trade in dollars also moves with incomes and prices. Next to that, I would follow the price level wherever duties are fixed amounts, and what the trading partners do with their own duties in the year after.
 
 [^cfr]: [James M. Lindsay, "TWE Remembers: Herbert Hoover Signs the Smoot-Hawley Tariff Law", Council on Foreign Relations, 17 June 2013](https://www.cfr.org/blog/twe-remembers-herbert-hoover-signs-smoot-hawley-tariff-law){:target="_blank"}
 [^irwin]: [Douglas Irwin, "The Smoot-Hawley Tariff: A Quantitative Assessment", The Review of Economics and Statistics, 1998](https://ideas.repec.org/a/tpr/restat/v80y1998i2p326-334.html){:target="_blank"}
 [^madsen]: [Jakob Madsen, "Trade Barriers and the Collapse of World Trade During the Great Depression", Southern Economic Journal, 2001](https://ideas.repec.org/a/wly/soecon/v67y2001i4p848-868.html){:target="_blank"}
+[^britain]: [UK Parliament, Hansard, debate on the Import Duties Act, 5 May 1932](https://api.parliament.uk/historic-hansard/commons/1932/may/05/import-duties-act-1932){:target="_blank"}
 [^yale]: [The Budget Lab at Yale, "State of U.S. Tariffs: August 7, 2025"](https://budgetlab.yale.edu/research/state-us-tariffs-august-7-2025){:target="_blank"}
 
 ### Data and method
