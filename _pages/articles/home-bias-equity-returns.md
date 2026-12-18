@@ -4,8 +4,8 @@ seo_title: "Home Bias in Investing: 15 Stock Markets Tested Since 1975"
 date: 2027-12-30 15:00:00 +0100
 last_modified_at: 2027-12-30
 permalink: /articles/home-bias-equity-returns
-excerpt: "Eleven of fifteen stock markets returned less than an equal mix of all of them between 1975 and 2025. The surer gain was in risk: with 30% of the money abroad, the swings were smaller in every one of the fifteen countries."
-description: "Home bias tested on 15 stock markets from 1975 to 2025: 11 returned less than an equal mix of all, and 30% abroad lowered volatility in every country."
+excerpt: "Most stock markets returned less than an equal mix of fifteen between 1975 and 2025, but nobody knew beforehand which ones would beat it. The surer gain was lower risk: with 30% of the money abroad, the swings were smaller in every one of the fifteen countries."
+description: "Home bias tested on 15 stock markets from 1975 to 2025: most returned less than an equal mix of all fifteen, and 30% abroad made the swings smaller in every country."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -13,11 +13,11 @@ collection: article
 tags: [Risk & Derivatives, Tested on Data]
 share: true
 series: ideas
-standfirst: "Most people own far more shares of their own country than its size in the world explains. Theory says they carry risk they aren't paid for, and fifty years of returns show how much."
+standfirst: "Most people own far more shares of their own country than its size in the world explains. Theory says they carry risk they aren't paid for, and fifty years of returns show that this holds for the risk far more than for the return."
 key_points:
-  - "An equal mix of fifteen stock markets returned 12.1% a year in dollars from 1975 to 2025. Eleven of the fifteen returned less on their own, and the average one returned 10.9%."
-  - "From 1975 to 2025 the volatility was lower for investors in all fifteen countries with 30% of the money abroad. With everything in the mix it was lower in twelve of them, and higher in the US, Japan and Switzerland."
-  - "Against a mix in which large markets weigh more, the own market was ahead in 61% of all periods of twenty years ending between 1994 and 2025, so a higher return from going abroad is not something to count on."
+  - "From 1975 to 2025 most of fifteen stock markets returned less than an equal mix of all of them, but the few that did better could not be picked in advance."
+  - "With 30% of the money abroad the swings were smaller for investors in every one of the fifteen countries, and no one lost money over twenty years in the mix."
+  - "Against a mix in which large markets weigh more, the own market was ahead in most periods of twenty years, so a higher return from going abroad is not something to count on."
 cover:
   image: /assets/images/articles/home-bias-equity-returns/cover.jpg
   alt: "Painting of the front of an old brick house in Delft with green and red shutters, a woman sewing in the doorway, two children kneeling on the pavement and a maid in the alley next to it."
@@ -30,21 +30,21 @@ cover:
 
 In December 1989 Japanese investors held 98% of their shares in Japan. In the same month the Nikkei 225 reached a peak that it wouldn't pass for 34 years.
 
-What does it cost to keep your shares at home? Between 1975 and 2025 eleven of fifteen stock markets returned less than an equal mix of all fifteen. That sounds like a clear win for going abroad, but the return is the less certain half of the answer, because the four others did better and nobody knew beforehand which four. What did hold up almost everywhere is the lower risk. With 30% of the money abroad the swings were smaller for investors in every one of the fifteen countries.
+What does it cost to keep your shares at home? Spreading money over countries is meant to lower the risk, and the data shows that it did. With 30% of the money abroad the swings were smaller for investors in every one of the fifteen countries I tested. The return is the less certain half. Most markets did earn less than a mix of all fifteen, but a few did better, and nobody knew beforehand which ones.
 
-This preference for shares from your own country is known as home bias. It matters because it is a choice most people never really make. I use monthly returns with dividends of fifteen markets, from Kenneth French's library, from January 1975 to December 2025. A second test covers 1900 to 2015.
+This preference for shares from your own country is known as home bias. It matters because it is a choice most people never really make. I use monthly returns with dividends of fifteen markets from Kenneth French's library, from 1975 to 2025, and a second test that goes back to 1900.
 
 ## In 1989 American, Japanese and British Investors Mostly Stayed Home
 
 In the simplest theory everyone holds the same portfolio of shares, the whole world, with each country at its size. Kenneth French and James Poterba estimated what investors really held in [Investor Diversification and International Equity Markets](https://economics.mit.edu/sites/default/files/publications/2006858.pdf){:target="_blank"} (1991). Americans had 94% of their shares at home at the end of 1989 and the British 82%.
 
-They then turned the question around. What would these investors have to believe for such a portfolio to make sense? Americans would have to expect 2.5 percentage points a year more from US shares than from Japanese ones. The Japanese would have to expect 3.5 points more from Japanese shares than from American ones. They can't both be right. The authors concluded that staying home was "the result of investor choices, rather than institutional constraints".
+They then turned the question around. What would these investors have to believe for such a portfolio to make sense? Americans would have to expect clearly more from US shares than from Japanese ones, and the Japanese clearly more from Japanese shares than from American ones. They can't both be right. The authors concluded that staying home was "the result of investor choices, rather than institutional constraints".
 
-The habit weakened after that. Pension funds held 67% of their shares in domestic companies on average in 2000 and 38.5% in 2020, according to figures of the Thinking Ahead Institute [quoted by MSCI](https://www.msci.com/research-and-insights/quick-take/did-home-bias-help){:target="_blank"}.
+The habit weakened after that. Pension funds held about two thirds of their shares in domestic companies in 2000 and less than 40% in 2020, according to figures of the Thinking Ahead Institute [quoted by MSCI](https://www.msci.com/research-and-insights/quick-take/did-home-bias-help){:target="_blank"}.
 
-## Eleven of Fifteen Markets Trailed the Mix
+## Most Markets Trailed the Mix
 
-The mix puts one fifteenth of the money in each market and returns to those weights every January. A market can then only beat the mix by beating the average of the others:
+The mix I compare with puts one fifteenth of the money in each market and returns to those weights every January. A market can then only beat the mix by beating the average of the others, and from 1975 to 2025 eleven of the fifteen didn't:
 
 {% capture code_returns %}
 ```python
@@ -92,15 +92,15 @@ average_month = dollars.mean().mean() * 12, mix.mean() * 12
 {% endcapture %}
 {% include ft-chart.html id="hmb-returns" src="/assets/data/article-charts.json" label="Return per year of fifteen stock markets and of an equal mix of them, in US dollars and in the investor's own currency, January 1975 to December 2025" code=code_returns mcp="Using the monthly country returns of Kenneth French in US dollars, what did the stock markets of Australia, Belgium, France, Germany, Hong Kong, Italy, Japan, the Netherlands, Norway, Singapore, Spain, Sweden, Switzerland, the United Kingdom and the United States return per year from January 1975 to December 2025, and what did an equal mix of the fifteen return?" %}
 
-**The mix returned 12.1% a year in dollars and the average market 10.9%.** Only the Netherlands, Sweden, Hong Kong and the United States did better than the mix.
+**The mix returned about 12% a year in dollars, about one percentage point more than the average market.** Only the Netherlands, Sweden, Hong Kong and the United States did better.
 
-How can a mix earn more than the average of its parts? In the average month it doesn't, because there both returned about the same. The difference comes from the swings. A market that loses half its value has to double to get back, so the same average month leaves less behind when the road is bumpier. The mix had a smoother road, and that is worth about one percentage point a year here.
+How can a mix earn more than the average of its parts? In the average month it doesn't. The difference comes from the swings. A market that loses half its value has to double to get back, so the same average month leaves less behind when the road is bumpier, and the mix had the smoother road.
 
-The gap between any single country and the mix could simply be chance, even after 51 years. So I wouldn't read the list as a ranking of good and bad countries. Ahead of time, an investor in Amsterdam had no more reason to expect first place than one in Tokyo.
+The gap between any single country and the mix could simply be chance, even after fifty years. So I wouldn't read the list as a ranking of good and bad countries. Ahead of time, an investor in Amsterdam had no more reason to expect first place than one in Tokyo.
 
 ## A Little Abroad Lowered the Risk in Every Country
 
-Risk is where theory makes its real promise. Markets don't rise and fall in step, so part of the swings cancels out when you hold several of them. Measured by volatility, the usual size of the swings over a year, and in the currency each investor lives in:
+Risk is where theory makes its real promise. Markets don't rise and fall in step, so part of the swings cancels out when you hold several of them. I measure the swings by volatility, the usual size of the ups and downs over a year, in the currency each investor lives in. For most countries the whole step abroad made them smaller:
 
 {% capture code_risk %}
 ```python
@@ -160,15 +160,15 @@ foreign_currency = pd.DataFrame({c: (1 + currency.mean(axis=1)) / (1 + currency[
 {% endcapture %}
 {% include ft-chart.html id="hmb-risk" src="/assets/data/article-charts.json" label="Volatility per year of the own stock market and of an equal mix for investors in fifteen countries, and volatility by the share of the portfolio held abroad, January 1975 to December 2025" code=code_risk mcp="Using the monthly country returns of Kenneth French in local currency and in US dollars, what was the volatility per year of the stock markets of the United States, Japan, Switzerland, Germany and Sweden from January 1975 to December 2025, and what was that of an equal mix of fifteen developed markets seen in the currency of each of these countries?" %}
 
-**On average the volatility fell from 19.1% at home to 15.5% with the mix.** Twelve of the fifteen countries gained. In the United States, Japan and Switzerland the mix was the bumpier choice, so for them the whole step abroad was too much.
+**On average the volatility fell by about a fifth, from 19% at home to 15.5% with the mix.** In the United States, Japan and Switzerland, though, the mix was the bumpier choice.
 
-The second tab shows that this is a matter of how much. With 30% abroad the volatility was lower in all fifteen countries, also in those three. And the first steps do most of the work. Going to half abroad already gives most of what there is to gain, and for the average country the line hardly moves beyond 70%.
+For those three it is a matter of how much. With 30% abroad the swings were smaller in all fifteen countries, these three included. The first steps abroad do most of the work, and beyond 70% abroad the average country gained almost nothing more.
 
 Why those three? Their own markets were among the calmer ones to begin with. Next to that, the Swiss franc and the yen tend to rise in months in which shares fall. An investor in Zurich then loses on foreign shares and again on the foreign currency. An Australian had the opposite, because the Australian dollar tends to fall with the stock market and that softens the blow.
 
-## Two Countries Had Twenty Years Without a Gain at Home
+## Only at Home Did Twenty Years End in a Loss
 
-Volatility is an abstract number for someone saving for a pension. The lowest return over any twenty years says more, at home and in the mix:
+Volatility is an abstract number for someone saving for a pension. What a saver wants to know is how bad the worst twenty years could get, and here home and the mix were furthest apart:
 
 {% capture code_twenty %}
 ```python
@@ -211,15 +211,15 @@ value_in_yen = (1 + japan).cumprod() * 100
 {% endcapture %}
 {% include ft-chart.html id="hmb-twenty" src="/assets/data/article-charts.json" label="Lowest return per year over any twenty years in the own stock market and in an equal mix for fifteen countries, and the value in yen of Japanese shares and of the mix from December 1989 to December 2025" code=code_twenty mcp="Using the monthly country returns of Kenneth French, what were 100 yen in Japanese shares at the end of December 1989 worth at the end of December 2025 with dividends, and what were 100 yen in an equal mix of fifteen developed markets worth, seen in yen?" %}
 
-**The worst twenty years cost a Japanese investor 4.2% a year at home.** Italian shares also ended slightly lower than they started, in the twenty years to March 2020, when the pandemic reached Europe. With the mix no investor in any of the fifteen countries lost money over twenty years, although the Swiss earned only 1.7% a year in their worst stretch.
+**In its worst twenty years at home a Japanese investor lost about 4% a year.** Italian shares also ended slightly lower than they started, in the twenty years to March 2020, when the pandemic reached Europe. With the mix no investor in any of the fifteen countries lost money over twenty years.
 
-The second tab follows the Japanese investor of 1989. Every 100 yen at home became 249 yen in 36 years, dividends included, and most of that came at the very end. In the mix it became 2,275 yen. No other country in the test had a gap this large from that month on, and it starts at the top of a bubble. But that was also the moment at which the Japanese were most at home. Their market had just had fifteen very good years, and I can imagine that nobody in Tokyo felt a need to look elsewhere.
+For the Japanese investor of 1989 the gap was largest. Every 100 yen in Japanese shares at the end of that year had become about 250 yen by the end of 2025, dividends included, and in the mix about 2,300 yen. That comparison starts at the top of a bubble, but that was also the moment at which the Japanese were most at home. Their market had just had fifteen very good years, and I can imagine that nobody in Tokyo felt a need to look elsewhere.
 
-The mix didn't help everyone. In five of the fifteen countries, with the US and Switzerland among them, the worst twenty years in the mix were worse than the worst twenty at home. But none of those five came close to a loss, and the two countries that did have one were spared it by the mix.
+The mix didn't help everyone. In five countries, the US and Switzerland among them, the worst twenty years in the mix were worse than the worst twenty at home. But none of those five came close to a loss.
 
 ## Most of the American Lead Came After 2009
 
-The strongest case for staying home is an American one. One dollar in US shares grew faster than one dollar in the rest of the developed world, at 12.7% a year against 10.2%. The lead didn't build up evenly:
+The strongest case for staying home is an American one. From 1975 to 2025 US shares returned about 2.5 percentage points a year more than those of the rest of the developed world. The lead didn't build up evenly, and the US was sometimes far behind:
 
 {% capture code_us %}
 ```python
@@ -248,9 +248,9 @@ until_2009 = [(1 + r.loc[:"2009"]).prod() ** (12 / len(r.loc[:"2009"])) - 1 for 
 {% endcapture %}
 {% include ft-chart.html id="hmb-us" src="/assets/data/article-charts.json" label="Return per year of US shares minus that of the rest of the developed world over the past ten years, December 1984 to December 2025" code=code_us mcp="Using the monthly returns of Kenneth French in US dollars, what did the US stock market and the index of developed markets outside the US return per year from January 1975 to December 2009, and from January 2010 to December 2025?" %}
 
-From 1975 to 2009 the two were close, at 12.0% for the US and 11.5% for the rest. **Nearly the whole American lead dates from 2010 to 2025, when US shares returned 14.1% a year and the others 7.3%.** Those years started after the financial crisis and ended with the rise of the large technology companies.
+Until 2009 the two were close. **Nearly the whole American lead dates from 2010 to 2025, when US shares returned about twice as much a year as the others.** Those years started after the financial crisis and ended with the rise of the large technology companies.
 
-An American who looked back over ten years in late 1987 had been 7 percentage points a year worse off at home. One who looked back at the end of 1998, during the dot-com boom, was 12 points better off. Both would have been tempted to expect more of the same, and for both it turned around within about ten years. Over the full 51 years the difference between the two could still be chance.
+An American who looked back over ten years in late 1987 had done clearly worse at home. One who looked back at the end of 1998, during the dot-com boom, had done far better. Both would have been tempted to expect more of the same, and for both it turned around within about ten years. Over the full fifty years the American lead could still be chance.
 
 ## Which Mix You Compare With Changes the Answer
 
@@ -315,11 +315,9 @@ loss_in_mix_without = (np.log1p(rest.mean(axis=1)).rolling(20).sum().dropna() < 
 {% endcapture %}
 {% include ft-chart.html id="hmb-checks" src="/assets/data/article-charts.json" label="Return per year of fifteen stock markets against a mix of half US and half other developed markets, 1975 to 2025, and return after inflation of fifteen markets and their equal mix, 1900 to 2015" code=code_checks mcp="Using the long-run asset returns of the Jorda-Schularick-Taylor Macrohistory Database (accept the non-commercial licence), what was the real total return on equity per year from 1900 to 2015 of the United States, Australia, the United Kingdom, Germany, Italy and France?" %}
 
-**Against this mix the own market was ahead in 61% of all periods of twenty years.** With the equal mix that was 37%. Ten of the fifteen countries still trailed over the full 51 years. My reading is that Japan explains much of this, because a mix by size holds most of a market when it is most expensive. Either way, nobody should expect a higher return just from going abroad.
+**Against this mix the own market was ahead in about three of every five periods of twenty years.** Over the full fifty years most countries still trailed it. My reading is that Japan explains much of this, because a mix by size holds most of a market when it is most expensive. Either way, nobody should expect a higher return just from going abroad. The lower risk did survive this check: only Switzerland was still calmer at home.
 
-The lower risk survived this check, with an average volatility of 14.9% and a gain in fourteen of the fifteen countries. Only Switzerland was still better off at home.
-
-The second trap is the period. Nothing after 1975 compares to the two world wars, which closed or ruined several of these markets. The second tab therefore goes back to 1900. Four of fifteen markets beat the mix, close to the result since 1975. One in five periods of twenty years ended with a loss after inflation at home, against one in fifty for the mix. The figures for France and Portugal are far lower here than in another long dataset, but the mix also wins clearly without those two countries.
+The second trap is the period. Nothing after 1975 compares to the two world wars, which closed or ruined several of these markets, so I also went back to 1900. Again only four of fifteen markets beat the mix. At home, one in five periods of twenty years ended with a loss after inflation, and in the mix one in fifty. The long data for France and Portugal is uncertain, but the mix also wins clearly without those two.
 
 Even that is too kind to staying at home, because both tests only cover markets that survived to the end of their data. Shareholders in Russia in 1917 and in China in 1949 lost everything after the revolutions there, as the [Credit Suisse Global Investment Returns Yearbook](https://assets.london.edu/hxo16fanegqh/17qoDLtNQRLq7vMWg7fvqb/aeb1575bd2edd4b963c65277c5bfbd7a/global-investment-returns-yearbook-2015.pdf){:target="_blank"} (2015) records.
 
