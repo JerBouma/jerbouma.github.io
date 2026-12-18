@@ -4,8 +4,8 @@ seo_title: "GDP Growth and Stock Returns: 47 Markets Tested Since 2000"
 date: 2028-01-06 15:00:00 +0100
 last_modified_at: 2028-01-06
 permalink: /articles/gdp-growth-stock-returns
-excerpt: "From 2001 to 2025 share prices in the countries that had grown fastest rose 4.2% a year after inflation, and 4.9% in the slowest. Only growth that nobody could know yet came with a clearly higher return."
-description: "GDP growth and stock returns tested on 47 markets since 2000 and on 16 countries since 1900: past growth said nothing about returns, future growth did."
+excerpt: "China's economy grew almost tenfold from 2004 and its shares only tripled. In 47 countries, those that had grown fast did no better on the stock market. Only growth that nobody could know yet came with a higher return."
+description: "Does GDP growth lead to higher stock returns? Tested on 47 markets since 2000 and sixteen countries since 1900: countries that had grown fast did no better, and only growth that came as a surprise paid off."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "Fast growth is one of the main reasons to buy shares in emerging markets. The growth came, but shareholders only get part of it, and they often pay for it when they buy."
 key_points:
-  - "Between 2004 and 2025 China's economy became 9.8 times as large in dollars, and a fund of large Chinese shares 3.3 times with dividends. For the United States it was 2.5 and 8.3 times."
-  - "In 47 markets from 2001 to 2025, share prices rose 4.2% a year after inflation in the countries that had grown fastest over the past five years and 4.9% in the slowest, a difference that could simply be chance."
-  - "Countries about to grow fastest over the next five years did far better, with 9.4% a year from 2001 to 2021 against a loss of 0.9% for the slowest. But nobody could know that ranking at the time."
+  - "From 2004 to 2025 China's economy grew almost tenfold in dollars, while a fund of large Chinese shares only tripled. The US economy grew far more slowly and its shares did far better."
+  - "Countries that had grown fastest did no better on the stock market than those that had grown slowest, in 47 markets since 2001 and in sixteen countries since 1900."
+  - "Countries that were about to grow fast did much better, but nobody could know that in advance. Much of China's growth also went to new shares that the existing shareholders didn't own."
 cover:
   image: /assets/images/articles/gdp-growth-stock-returns/cover.jpg
   alt: "Painting of the waterfront of Canton around 1806, with a row of white trading houses, five tall flagpoles with the flags of Western countries and a river full of Chinese boats."
@@ -28,15 +28,15 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-Between 2004 and 2025 the Chinese economy became 9.8 times as large, measured in dollars. A fund with the largest Chinese companies became 3.3 times as large over the same years, dividends included. The American economy grew to 2.5 times its size and American shares to 8.3 times.
+Between 2004 and 2025 the Chinese economy became almost ten times as large, measured in dollars. A fund with the largest Chinese companies grew to a little more than three times its value over the same years, dividends included. The American economy grew far more slowly, and American shares became more than eight times as valuable.
 
-Does economic growth lead to higher stock returns? Growth that everyone already knew about didn't. Countries that had grown fast did no better on the stock market than countries that had grown slowly, both in 47 markets since 2001 and in a smaller group since 1900. Countries that were about to grow fast did much better, but that was only visible afterwards.
+Does economic growth lead to higher stock returns? Growth that everyone already knew about didn't. Countries that had grown fast did no better on the stock market than countries that had grown slowly, both in 47 markets since 2001 and in sixteen countries since 1900. Countries that were about to grow fast did much better, but that was only visible afterwards.
 
 This doesn't make growth bad for investors. It raises incomes and profits, and share prices fall when a recession is coming. The question is what an investor still gets once the growth is already expected. I use GDP, consumer prices and share prices of 47 countries up to the end of 2025, and the returns of sixteen developed countries from 1900 to 2015.
 
-## China's Economy Grew Tenfold and Its Shares Threefold
+## China's Economy Raced Ahead and Its Shares Fell Behind
 
-China is the case most people have in mind. The size of both economies in dollars, and in the second tab the value of their shares:
+China is the case most people have in mind. Its economy grew far faster than the American one, and its shareholders still earned far less:
 
 {% capture code_china %}
 ```python
@@ -61,15 +61,15 @@ shares = shares / shares.loc["2004-12"].squeeze() * 100
 {% endcapture %}
 {% include ft-chart.html id="emg-china" src="/assets/data/article-charts.json" label="GDP of China and the United States in dollars and the value of Chinese and US shares with dividends, 2004 to 2025" code=code_china mcp="What was the GDP of China and the United States in US dollars in 2004 and 2025, and what was the compound annual growth rate of FXI and SPY with dividends from 31 December 2004 to 31 December 2025?" %}
 
-**The Chinese fund returned 5.8% a year and the American one 10.6%, while China's economy grew far faster.** Everything here is in dollars, and the dividends are included for both funds.
+**The Chinese fund returned about 6% a year and the American one about 11%, while China's economy grew far faster.** Both are in dollars and include dividends.
 
-One country proves little, of course. China has state companies, limits on foreign ownership and a stock market that was young in 2004. So the next step is to see whether other countries show the same.
+One country proves little, of course. China has state companies, limits on foreign ownership and a stock market that was still young in 2004. So the next step is to see whether other countries show the same.
 
 ## Growth Didn't Separate the Winners From the Rest
 
-Jay Ritter asked this question in [Economic Growth and Equity Returns](https://site.warrington.ufl.edu/ritter/files/2015/04/Economic-growth-and-equity-returns-2005.pdf){:target="_blank"} (2005). In sixteen countries from 1900 to 2002, those with faster growth per person had somewhat lower returns on shares. Ritter concluded that countries with high growth potential aren't good investments 'unless valuations are low'.
+Jay Ritter asked this question in [Economic Growth and Equity Returns](https://site.warrington.ufl.edu/ritter/files/2015/04/Economic-growth-and-equity-returns-2005.pdf){:target="_blank"} (2005). In sixteen countries from 1900 to 2002, those with faster growth per person had somewhat lower returns on shares. He concluded that countries with high growth potential aren't good investments 'unless valuations are low'.
 
-I repeated it with the share price indices of 47 countries. The emerging markets here are the 22 countries with less than $11,000 of GDP per person in 2000. If growth decides, the points should run from the bottom left to the top right:
+I repeated it with the share prices of 47 countries since 2000, and called the 22 poorest of them in 2000 emerging markets. If growth decides, the countries that grew fastest should also have the fastest-rising share prices:
 
 {% capture code_markets %}
 ```python
@@ -118,13 +118,13 @@ long_returns = (1 + returns).prod() ** (1 / 116) - 1
 {% endcapture %}
 {% include ft-chart.html id="emg-markets" src="/assets/data/article-charts.json" label="Growth of real GDP against the rise of share prices after inflation in 22 emerging and 25 developed markets, 2000 to 2025, and against returns in fifteen countries, 1900 to 2015" code=code_markets mcp="Using the yearly OECD share prices, the yearly consumer price index and the inflation-adjusted GDP of China, India, Romania, Poland and Mexico, how much did share prices after inflation and the economy of each country grow per year from 2000 to 2025?" %}
 
-**Among the emerging markets, faster growth went with a slightly smaller rise in share prices, and the link is weak enough to be chance.** Romania and Poland grew at nearly the same pace, yet Romanian share prices rose twice as fast. Among the developed markets the link was positive and also weak.
+**Among the emerging markets, the faster-growing countries did not have faster-rising share prices.** Romania and Poland grew at nearly the same pace, yet Romanian share prices rose twice as fast. India fits the growth story perfectly, and China, the fastest grower of all, is the largest exception. Among the developed markets the link was weak as well.
 
-All 47 together do show a link that is probably more than chance. Emerging markets grew faster as a group, and their share prices rose 3.9% a year after inflation against 0.6% in the developed ones. Even so, growth explains less than a tenth of the differences between countries. India fits the story perfectly, with both its economy and its share prices up 6.3% a year, and China is the largest exception.
+Taken together, the 47 markets do show a link that is probably more than chance. Emerging markets grew faster as a group, and their share prices rose about 4% a year after inflation, against less than 1% in the developed ones. Even so, growth explains only a small part of why one country did better than another.
 
 ## Much of China's New Market Value Came From New Shares
 
-Where did the Chinese growth go? A good part of it did reach the stock market, only not the shareholders of 2004:
+Where did the Chinese growth go? A good part of it did reach the stock market, only not the people who owned shares in 2004:
 
 {% capture code_value %}
 ```python
@@ -154,17 +154,17 @@ multiples["GDP"] = gdp / gdp.iloc[0]
 {% endcapture %}
 {% include ft-chart.html id="emg-value" src="/assets/data/article-charts.json" label="Market value of Chinese listed companies, GDP of China and the share price index of Shanghai as a multiple of 2004, to 2025" code=code_value mcp="What was the yearly stock market capitalization to GDP ratio of China in 2004 and 2025, its nominal GDP in those years, and the close of the Shanghai Composite (000001.SS) at the end of both years?" %}
 
-**The value of all listed companies became 30 times as large, while the index of Shanghai tripled.** The index of Shenzhen, the other exchange, became eight times as large. That leaves a factor of roughly four to ten that prices don't explain, depending on which index you take. It came from companies that were listed later and from new shares of companies that were already there.
+**The value of all listed Chinese companies became 30 times as large, while the Shanghai index only tripled.** The difference came from companies that were listed later and from new shares sold by companies that were already there.
 
-The clearest example is the Industrial and Commercial Bank of China, the country's largest bank. It came to the market in October 2006 with what was then [the largest share sale in the world](https://www.aljazeera.com/news/2006/10/27/chinese-bank-shares-soar-on-debut){:target="_blank"}. The bank was already part of the economy and became part of the stock market on one day. Someone who owned Chinese shares before that didn't get any of it, unless they put in more money.
+The clearest example is the Industrial and Commercial Bank of China, the country's largest bank. It came to the market in October 2006 with what was then [the largest share sale in the world](https://www.aljazeera.com/news/2006/10/27/chinese-bank-shares-soar-on-debut){:target="_blank"}. The bank was already part of the economy and became part of the stock market in one day. Someone who already owned Chinese shares got none of that, unless they put in more money.
 
-This happens everywhere to some degree. In the United States it was the main reason why [earnings per share grew more slowly than the economy](/articles/earnings-growth-vs-gdp-growth) for more than a century. In a country that builds up its stock market from almost nothing, the effect is far larger.
+This happens everywhere to some degree. In the United States it was the main reason why [earnings per share grew more slowly than the economy](/articles/earnings-growth-vs-gdp-growth) for more than a century. In a country that builds its stock market up from almost nothing, the effect is far larger.
 
 ## Known Growth Earned Nothing Extra
 
-The other explanation is the price. On the day the Chinese bank was listed, K.C. Chan of the financial firm KDB International told Reuters that investors expected growth of 10% every year up to the Olympics of 2008, and were buying bank shares 'to access that growth'. But when everyone expects it, the seller expects it too.
+The other explanation is the price. On the day the Chinese bank was listed, K.C. Chan of the financial firm KDB International told Reuters that investors expected growth of 10% every year up to the Olympics of 2008, and were buying bank shares 'to access that growth'. When everyone expects that growth, the seller expects it too, and asks a price for it.
 
-That can be tested. At the start of every year I ranked the 47 countries by their growth over the past five years and split them in three groups. Then I did the same with the growth of the five years to come, which no one could have done at the time:
+That can be tested. At the start of every year I split the 47 countries into the third that had grown fastest over the past five years, the slowest third and the rest. As a comparison, I did the same with the growth of the five years to come, which nobody could have known at the time:
 
 {% capture code_sorts %}
 ```python
@@ -228,15 +228,15 @@ to_come_since_1900 = thirds(long_five_years.shift(-4), long_returns, 1900, 2011)
 {% endcapture %}
 {% include ft-chart.html id="emg-sorts" src="/assets/data/article-charts.json" label="Share returns after inflation of the slowest, middle and fastest growing third of countries, by growth of the past five years and of the five years to come" code=code_sorts mcp="Using the inflation-adjusted GDP and the yearly OECD share prices of China, India, Brazil, Poland, Mexico, Germany, Japan and the United States, which of them had the fastest growth from 2005 to 2010, and which had the largest rise in share prices from 2010 to 2015?" %}
 
-**Share prices of the past winners rose 4.2% a year after inflation and those of the slowest growers 4.9%.** That difference could simply be chance, so growth that was already known didn't help and didn't clearly hurt either. Between the countries that were about to grow fastest and slowest, the gap was more than ten percentage points a year up to 2021, the last year with five years of growth after it. That one is too large to be chance.
+**Share prices of the countries that had grown fastest rose about 4% a year after inflation, and those of the slowest growers about 5%.** That difference could simply be chance, so growth that was already known didn't help. The countries that were about to grow fastest did gain about 9% a year, and the slowest lost money, a gap far too large to be chance.
 
-Within the emerging markets and in the developed countries since 1900, knowing the future was also worth a lot, although less than in all 47 markets. Past growth looks worse there. The fastest growers among the emerging markets rose 4.0% a year against 7.5% for the slowest, a gap that could still be chance. This is in line with earlier work of Elroy Dimson, Paul Marsh and Mike Staunton, who also found that past growth doesn't predict returns.
+The emerging markets on their own and sixteen developed countries since 1900 show the same pattern. That is in line with the work of Elroy Dimson, Paul Marsh and Mike Staunton, who also found that past growth doesn't predict returns.
 
-So growth does matter to shareholders, as long as it comes as a surprise. My reading is that prices move when the outlook for an economy changes, and that an investor pays in advance for a good outlook that everyone knows. Part of the second result is also a matter of order, because share prices tend to fall before a recession shows up in GDP.
+So growth does matter to shareholders, as long as it comes as a surprise. My reading is that prices move when the outlook for an economy changes, and that an investor pays in advance for a good outlook that everyone knows. Part of it is also a matter of order, because share prices tend to fall before a recession shows up in GDP.
 
 ## Emerging Markets Won the 2000s and Lost the Years After
 
-Any answer to this question depends a lot on the period. One hundred dollars in an emerging markets fund and in a fund of large American companies, from the end of 1994:
+Any answer to this question depends a lot on the period. Emerging markets and American shares took turns, each leading for a decade or more:
 
 {% capture code_checks %}
 ```python
@@ -302,13 +302,13 @@ for name, measure in (("GDP", long_gdp), ("GDP per person", long_per_person)):
 {% endcapture %}
 {% include ft-chart.html id="emg-checks" src="/assets/data/article-charts.json" label="Value of 100 dollars in an emerging markets fund and a US fund, December 1994 to December 2025, and the correlation between growth and shares in other periods and samples" code=code_checks mcp="What was the compound annual growth rate with dividends of the emerging markets fund VEIEX and the S&P 500 fund VFINX from 31 December 1999 to 31 December 2009, and from 31 December 2009 to 31 December 2025?" %}
 
-**In the ten years from the end of 1999 the emerging markets fund returned 10.1% a year and the US fund lost 1.0%.** Those years started at the top of the dot-com boom and included the financial crisis. From the end of 2009 to 2025 it was the other way around, with 4.4% against 14.0%.
+**In the ten years from the end of 1999 the emerging markets fund returned about 10% a year, while the US fund lost money.** Those years started at the top of the dot-com boom and included the financial crisis. From the end of 2009 it was the other way around, with about 14% a year for the US fund and about 4% for the emerging one.
 
-Growth may have played a part in that turn. The average emerging economy here grew 4.3% a year in the first period and 3.0% in the second, while American growth went up from 1.9% to 2.4%. That fits the idea that surprises count, but two periods are far too few to prove it.
+Growth may have played a part in that turn, because it slowed in the emerging economies after 2009 and picked up a little in the United States. That fits the idea that surprises count, but two periods are far too few to prove it.
 
-The second trap is the measure. From 1900 to 2015 total GDP has a weak positive link with returns and GDP per person a weak negative one, as the second tab shows. Both could be chance. So with any strong claim in either direction, check which of the two was used. Next to that, the link over 47 markets comes mostly from the first half of the period and hardly anything of it is left after 2012.
+The answer also depends on how growth is measured. Since 1900, total GDP growth and growth per person point in opposite directions, and both links are weak enough to be chance, so for any strong claim it is worth checking which of the two was used. Next to that, the link across the 47 markets is hardly there after 2012.
 
-The third is the list of shares. The 47 indices leave out dividends, which differ a lot between countries. With twelve country funds, in dollars and with dividends, there is no link at all. And 'Chinese shares' can mean several things. The index of Shanghai tripled from the end of 2004, while the index of Chinese companies in Hong Kong rose to 1.9 times its level. Jason Hsu, Jay Ritter and two co-authors ran into this as well. The sign of their result for emerging markets depended on which of the two kinds of shares they used.
+Finally, it depends on which shares you count. With twelve country funds that include dividends, there is no link at all. Chinese shares listed in Shanghai and in Hong Kong also did quite differently, and Jason Hsu, Jay Ritter and two co-authors found that the sign of their result for emerging markets depended on which of the two they used.
 
 ## What This Means for a Country Allocation
 
