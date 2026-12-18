@@ -6,7 +6,7 @@
    "source": "Kenneth French Data Library, portfolios formed on investment (monthly) and Fama/French factors (daily), data to 31 December 2025",
    "note": [
     "Every June Kenneth French sorts all US shares on investment: the growth of total assets over the last fiscal year that ended in the calendar year before. The limits between the groups come from NYSE shares and the groups are weighted by market value. Returns include dividends and are before costs.",
-    "The slowest fifth beat the fastest one by 2.6% a year in average monthly returns (t-value 2.0). Adjusted for market risk the slowest fifth earned 2.3% a year (t-value 2.9) and the fastest one -1.7% (t-value -2.4)."
+    "The slowest fifth beat the fastest one by 2.6% a year in average monthly returns (t-value 2.0). Adjusted for market risk the slowest fifth earned 2.3% a year (t-value 2.9) and the fastest one -1.7% (t-value -2.4). The fastest fifth had a beta of 1.2: it moved by about that much for every 1% of the market."
    ],
    "tabs": [
     {
@@ -339,7 +339,7 @@
    "source": "Kenneth French Data Library, 25 portfolios formed on size and investment (monthly), data to 31 December 2025",
    "note": [
     "Shares are sorted every June on market value and, separately, on the growth of total assets. The limits come from NYSE shares, so the smallest fifth has many more companies than the largest. Each bar is one of the 25 combinations, weighted by market value.",
-    "The t-values of the gaps between slow and fast, from the smallest to the largest companies, are: 1963 to 2025 5.7, 3.3, 3.2, 1.4, 1.2; 1963 to 2013 7.0, 3.8, 3.3, 1.6, 2.1; 2014 to 2025 0.6, -0.1, 0.5, -0.2, -1.2."
+    "The t-values of the gaps between slow and fast, from the smallest to the largest companies, are: 1963 to 2025 5.7, 3.3, 3.2, 1.4, 1.2; 1963 to 2013 7.0, 3.8, 3.3, 1.6, 2.1; 2014 to 2025 0.6, -0.1, 0.5, -0.2, -1.2. The smallest fifth held about 600 fast-growing companies on average."
    ],
    "tabs": [
     {
@@ -459,7 +459,8 @@
    "note": [
     "The factor buys the 30% of companies with the slowest asset growth and sells the 30% with the fastest, half in small and half in large companies. Returns are before costs.",
     "The average for the US is 4.1% a year to 2013 (t-value 4.1) and -1.6% from 2014 (t-value -0.7). The t-value of the difference is 2.3.",
-    "The factors outside the US start in July 1990 and are in dollars. The t-values before and after 2013 are: United States 2.5 and -0.7; Europe 2.2 and -0.3; Asia Pacific ex Japan 2.5 and 0.6; Japan 0.6 and 0.8."
+    "The factors outside the US start in July 1990 and are in dollars. The t-values before and after 2013 are: United States 2.5 and -0.7; Europe 2.2 and -0.3; Asia Pacific ex Japan 2.5 and 0.6; Japan 0.6 and 0.8.",
+    "From April 2000 to September 2002 the fastest fifth lost 67.8% and the slowest 23.0%. Without those 30 months the US factor averaged 2.2% a year from 1963 to 2025 instead of 3.0%. In 2022 it gained 27.7%."
    ],
    "tabs": [
     {
@@ -747,7 +748,8 @@
    "source": "Company filings via FinancialModelingPrep; Kenneth French Data Library, investment breakpoints (yearly), data to 31 December 2025",
    "note": [
     "The limit is the growth that 80% of the companies on the New York Stock Exchange stayed below. Kenneth French sorts every June on the fiscal year that ended in the calendar year before, so the growth of 2024 decides the group from July 2025. Apple's fiscal year ends in September.",
-    "The number of years above the limit, out of twelve: Apple 1, Amazon 11, Alphabet 5, Meta 8, Microsoft 4."
+    "The number of years above the limit, out of twelve: Apple 1, Amazon 11, Alphabet 5, Meta 8, Microsoft 4.",
+    "Share returns per year from July 2014 to December 2025: Amazon 26.0%, Apple 25.3%, the US market 13.3%."
    ]
   },
   "inv-value": {

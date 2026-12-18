@@ -4,8 +4,8 @@ seo_title: "Investment Factor (CMA): Asset Growth and US Shares Since 1963"
 date: 2027-12-16 15:00:00 +0100
 last_modified_at: 2027-12-16
 permalink: /articles/investment-factor-cma
-excerpt: "One dollar in the fifth of US companies that expanded the least grew to $2,328 between July 1963 and the end of 2025, against $329 in the fifth that expanded the fastest. From 2014 the order turned around, led by the largest companies."
-description: "The investment factor (CMA) tested on US shares from 1963 to 2025: slow-growing companies returned 13.2% a year and fast-growing ones 9.7%, but not after 2013."
+excerpt: "For half a century, US companies that grew their balance sheet the least were better for their shareholders than those that grew it the fastest. Since 2014 the order has turned around, led by a few very large companies such as Amazon."
+description: "The investment factor (CMA) tested on US shares from 1963 to 2025: slow-growing companies returned about 13% a year and fast-growing ones less than 10%, but not after 2013."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "A company that builds, buys and hires looks like a good one to own. For half a century the companies that held back did better for their shareholders, until a few very large ones kept expanding and did well anyway."
 key_points:
-  - "From July 1963 to December 2025 the fifth of US companies with the slowest asset growth returned 13.2% a year, the market 10.8% and the fifth with the fastest growth 9.7%."
-  - "The gap is widest among small companies, where fast growers returned 6.3% a year and slow growers 13.5%. Among the largest companies it could simply be chance."
-  - "The investment factor earned 4.1% a year up to 2013 and lost 1.6% a year from 2014 to 2025, a loss that could simply be chance."
+  - "From 1963 to 2025 the US companies that grew their assets the slowest returned about 13% a year, and those that grew the fastest less than 10%."
+  - "The gap came mostly from small companies. Among the largest it could simply be chance."
+  - "A portfolio that bought the slow growers and sold the fast ones made money until 2013 and lost some after it, because a few very large fast growers such as Amazon did very well."
 cover:
   image: /assets/images/articles/investment-factor-cma/cover.jpg
   alt: "Painting of a half-finished railway bridge on iron pillars with three workers on top of it, above a fenced yard with sheds, loose beams and trees."
@@ -28,15 +28,15 @@ cover:
   license: "https://creativecommons.org/publicdomain/zero/1.0/"
 ---
 
-One dollar in the fifth of American companies that expanded the least grew to $2,328 between July 1963 and the end of 2025. In the market as a whole it became $602, and in the fifth that expanded the fastest $329.
+One dollar in the fifth of American companies that expanded the least grew to about $2,300 between 1963 and the end of 2025. In the fifth that expanded the fastest it became about $330.
 
-Do companies that grow quickly return less to their shareholders? Over these 62 years they did, with 9.7% a year against 13.2% for the slowest growers. Nearly all of that was earned before 2014. In the twelve years after, the fast growers were ahead, and the largest companies made the difference.
+Do companies that grow quickly return less to their shareholders? Over these 62 years they did. Nearly all of that gap was earned before 2014, though. In the twelve years after, the fast growers were ahead, and a few of the largest companies made the difference.
 
-A company needs to invest to have a future, and nothing here says that it shouldn't. Shares as a whole also paid for their risk, as the market returned far more than the 4.4% a year of Treasury bills. I only test whether the growth of a company's balance sheet separates one share from the next. The data comes from Kenneth French's portfolios of US companies from July 1963 and his factors for Europe, Japan and the rest of developed Asia from July 1990, all to December 2025.
+A company needs to invest to have a future, and nothing here says that it shouldn't. I only test whether the growth of a company's balance sheet tells one share apart from the next, with Kenneth French's data for US companies from 1963 and for other regions from 1990.
 
-## The Slowest Growers Returned 3.5 Points a Year More
+## The Slowest Growers Earned the Most
 
-'Investment' means something specific here: how much the total assets of a company grew in its last fiscal year. A new factory counts, and so does a takeover, a larger stock of unsold goods or cash raised by issuing shares. Every June all US companies are sorted on that number, and the fastest fifth stands out:
+'Investment' means something specific here: how much the total assets of a company grew in its last fiscal year. A new factory counts, and so does a takeover, a larger stock of unsold goods or cash raised by issuing shares. Every June all US companies are sorted on that number into five groups:
 
 {% capture code_fifths %}
 ```python
@@ -74,15 +74,15 @@ alpha = {name: fit.params["const"] * 12 for name, fit in fits.items()}
 {% endcapture %}
 {% include ft-chart.html id="inv-fifths" src="/assets/data/article-charts.json" label="Compound return and volatility per year of five groups of US shares sorted on asset growth and of the market, July 1963 to December 2025, and the value of one dollar" code=code_fifths mcp="Using Kenneth French's five US portfolios formed on investment (asset growth, value-weighted, monthly), what were the compound return and the annualized volatility per year of each fifth, from the slowest to the fastest growth, between July 1963 and December 2025?" %}
 
-**The slowest fifth returned 3.5 points a year more than the fastest, 2.4 of them ahead of the market and 1.1 behind it.** The fast growers also had the roughest ride, with a volatility of 19.5% against 15.3% for the market. The three groups in between are close together, so this is mostly a story about the two ends.
+**The slowest growers returned about 13% a year and the fastest less than 10%.** The three groups in between are close together, so this is mostly a story about the two ends.
 
-You would expect the riskier group to earn more, and for shares against Treasury bills that holds. It doesn't hold between these groups, just as it didn't between [shares with a high and a low beta](/articles/capm-beta-test).
+The fast growers also had the roughest ride. Their volatility, how much the return swings up and down, was about a quarter higher than the market's. You would expect the riskier group to earn more, and for shares as a whole against Treasury bills that holds. It doesn't hold between these groups, just as it didn't between [shares with a high and a low beta](/articles/capm-beta-test).
 
 ## Two Explanations That Agree on the Numbers
 
-Sheridan Titman, John Wei and Feixue Xie noticed in [Capital Investments and Stock Returns](https://www.nber.org/papers/w9951){:target="_blank"} (2004) that companies lagged their benchmark after a large increase in capital spending. They connect it to 'empire building', managers who like a larger company more than a profitable one, which investors are slow to see through. It was stronger for companies with high cash flows and little debt, and it only showed up in years when hostile takeovers were less common. Michael Cooper, Huseyin Gulen and Michael Schill then used the growth of all assets in [Asset Growth and the Cross-Section of Stock Returns](https://doi.org/10.1111/j.1540-6261.2008.01370.x){:target="_blank"} (2008), and found that it predicts returns as well.
+The first explanation is about mistakes. Sheridan Titman, John Wei and Feixue Xie found in [Capital Investments and Stock Returns](https://www.nber.org/papers/w9951){:target="_blank"} (2004) that companies lagged their benchmark after a large increase in capital spending. They connect it to 'empire building', managers who like a larger company more than a profitable one, which investors are slow to see through. Michael Cooper, Huseyin Gulen and Michael Schill showed the same for the growth of all assets in [Asset Growth and the Cross-Section of Stock Returns](https://doi.org/10.1111/j.1540-6261.2008.01370.x){:target="_blank"} (2008).
 
-The other explanation needs no mistakes by anyone. A company builds what earns more than its cost of capital. When investors ask for a low return, more plans pass that test, so a lot of investment and a low expected return belong together. Eugene Fama and Kenneth French get there from the price of a share in [A Five-Factor Asset Pricing Model](https://doi.org/10.1016/j.jfineco.2014.10.010){:target="_blank"} (2015). For the same price, book value and expected earnings, they write, higher expected growth in book equity "implies a lower expected return". Money that goes into growth can't be paid out to shareholders.
+The other explanation needs no mistakes by anyone. A company builds what earns more than its cost of capital, and when investors ask for a low return, more plans pass that test. So a lot of investment and a low expected return belong together. Eugene Fama and Kenneth French make this argument in [A Five-Factor Asset Pricing Model](https://doi.org/10.1016/j.jfineco.2014.10.010){:target="_blank"} (2015), where higher expected growth "implies a lower expected return".
 
 If managers waste money or investors overlook something, I would expect it to be worst where fewer people are watching. That is where the gap is largest:
 
@@ -116,13 +116,13 @@ by_size = {
 {% endcapture %}
 {% include ft-chart.html id="inv-size" src="/assets/data/article-charts.json" label="Compound return per year of US companies with the slowest and the fastest asset growth within five size groups, July 1963 to December 2025 and before and after the end of 2013" code=code_size mcp="Using Kenneth French's 25 US portfolios formed on size and investment (value-weighted, monthly), what was the compound return per year of the lowest and the highest investment portfolio within each size fifth between July 1963 and December 2025, and from January 2014?" %}
 
-**Among the smallest companies the fast growers returned 6.3% a year and the slow ones 13.5%.** Among the largest it was 10.0% against 12.8%, and that difference could simply be chance. This fits the story of overlooked mistakes better, but small companies also tend to pay more for their capital, so it doesn't settle the matter.
+**Among the smallest companies the slow growers returned about twice as much a year as the fast ones.** Among the largest the gap was much smaller, small enough that it could simply be chance. That fits the story of overlooked mistakes better, but small companies also tend to pay more for their capital, so it doesn't settle the matter.
 
-The practical side is less open. The smallest fifth held about 600 fast-growing companies on average, with little trading in many of them. A large investor can avoid those, but can't do much more with them.
+The practical side is less open. Many of those small fast growers hardly trade, so a large investor can avoid them but can't do much more with them.
 
 ## The Factor Lost Money After 2013
 
-Fama and French call their version CMA, for conservative minus aggressive. It buys the 30% of companies with the slowest growth and sells the 30% with the fastest, half in small and half in large companies. Their sample ends in December 2013, so the twelve years after it are a fair test:
+Fama and French turned the pattern into a factor, a portfolio that buys the companies with the slowest growth and sells those with the fastest. They call it CMA, for conservative minus aggressive. Their sample ends in December 2013, so the twelve years after it are a fair test:
 
 {% capture code_factor %}
 ```python
@@ -160,17 +160,15 @@ by_market = pd.DataFrame({
 {% endcapture %}
 {% include ft-chart.html id="inv-factor" src="/assets/data/article-charts.json" label="Value of one dollar in the US investment factor from 1963 to 2025, its average return by decade, and in four markets before and after 2013" code=code_factor mcp="What was the average return per year of Fama and French's investment factor CMA from July 1963 to December 2013 and from January 2014 to December 2025 in the United States, and from July 1990 in Europe, Japan and Asia Pacific ex Japan?" %}
 
-**The factor earned 4.1% a year up to 2013 and lost 1.6% a year from 2014 to 2025.** The first number is too large to be chance. The loss after it isn't, but the drop from one to the other is larger than chance usually gives. So I can't say that slow growers will keep losing, and I also can't treat the old 4.1% as the number to expect.
+**The factor earned about 4% a year up to 2013 and lost money after it.** The gain before 2014 is too large to be chance, and so is the change from one period to the next. The loss itself is small enough to be chance, so I can't say that slow growers will keep losing.
 
-Its best year in those twelve was 2022, when inflation was high and the Federal Reserve raised its interest rate quickly. The factor gained 27.7% that year, and all of that was gone again by the end of 2025.
+Its best year since was 2022, when inflation was high and the Federal Reserve raised its interest rate quickly. By the end of 2025 that gain was gone again.
 
-Europe looks much the same, with 3.0% a year before 2014 and slightly less than nothing after. The rest of developed Asia kept about 1%, down from 4.7%. Japan never had a premium that was clearly more than chance. The decades in the second tab show that a long wait is normal for this factor, as the 1990s had also brought close to nothing.
+Europe looks much the same, and in Japan the factor never earned clearly more than chance. Long dry spells are normal for this factor: the 1990s had also brought close to nothing.
 
-## Amazon Was in the 'Wrong' Group for Eleven of Twelve Years
+## Amazon Was in the 'Wrong' Group Almost Every Year
 
-In the last tab of the chart on company size you can see where the turn came from. After 2013 the fast growers among the largest companies returned 16.9% a year and the slow ones 12.0%. Among the smallest companies the slow growers stayed ahead.
-
-A few very large companies weigh heavily in that group, and Amazon is the clearest example. Next to it is Apple, and the limit above which a company joins the fastest fifth:
+The turn came from the largest companies, where the fast growers were clearly ahead after 2013. Among the smallest the slow growers stayed in front. A few very large companies weigh heavily in that group, and Amazon is the clearest example. Here it is next to Apple, with the growth above which a company joins the fastest fifth:
 
 {% capture code_companies %}
 ```python
@@ -200,9 +198,9 @@ return_per_year = (1 + returns).prod() ** (12 / len(returns)) - 1
 {% endcapture %}
 {% include ft-chart.html id="inv-companies" src="/assets/data/article-charts.json" label="Growth of total assets of Amazon and Apple per fiscal year from 2013 to 2024, with the limit of the fastest fifth of US companies" code=code_companies mcp="What were the total assets of Amazon and Apple per fiscal year from 2012 to 2024, and by how much did they grow each year?" %}
 
-**Amazon grew its assets fast enough for the fastest fifth in eleven of these twelve years, and its shares returned 26.0% a year from July 2014.** The market returned 13.3% a year over the same period. A rule that sells fast growers was selling Amazon nearly all the way, and Meta in eight of the twelve years.
+**Amazon grew fast enough for the fastest fifth in eleven of these twelve years, and its shares returned about twice as much a year as the market.** A rule that sells fast growers was selling Amazon nearly all the way, and Meta in most years as well.
 
-Apple shows that fast growth wasn't needed either. It passed the limit only once, and in 2024 its balance sheet was about the same size as six years earlier, partly because it [bought back so many of its own shares](/articles/buyback-yield-history). Its shares returned 25.3% a year. I picked these two knowing how it ended, so they explain the result without proving anything about the next twelve years.
+Apple shows that fast growth wasn't needed either: its balance sheet was about the same size in 2024 as six years earlier, partly because it [bought back so many of its own shares](/articles/buyback-yield-history), and its shares did about as well as Amazon's. I picked these two knowing how it ended, so they explain the result without proving anything about the next twelve years.
 
 ## Much of It Is Value Under Another Name
 
@@ -231,19 +229,19 @@ value_after_investment = sm.OLS(factors["HML"], sm.add_constant(factors[["Mkt-RF
 {% endcapture %}
 {% include ft-chart.html id="inv-value" src="/assets/data/article-charts.json" label="Value of one dollar in the US investment factor and the US value factor from 1963 to 2025" code=code_value mcp="What was the correlation between the monthly returns of Fama and French's US factors CMA and HML from July 1963 to December 2025, and what would one dollar in each have become?" %}
 
-The first trap is to count these two as separate ideas. **The correlation between them is 0.69, and the market and value together explain about half of the movements of the investment factor.** Fama and French went further and called value "redundant" once investment and profitability are in the model, at least in US data for 1963 to 2013. A portfolio with both factors is therefore less spread out than two names suggest. After 2013 both of them lost money, at about the same pace.
+The first trap is to count these two as separate ideas. A correlation measures how closely two returns move together, from 1 for always in step to 0 for no relation at all. **The two factors have a correlation of about 0.7, so a portfolio with both is less spread out than two names suggest.** Fama and French went further and called value "redundant" once investment and profitability are in the model, at least in US data up to 2013. After 2013 both of them lost money, at about the same pace.
 
-The second trap is the word 'investment'. Cooper, Gulen and Mihai Ion show that the factor [explains much less](https://ideas.repec.org/a/eee/jfinec/v151y2024ics0304405x23001861.html){:target="_blank"} when it is built on traditional measures of investment, or on measures that include intangibles. Most of the information sits in the growth of inventories and unpaid customer bills. Those can pile up when sales disappoint, which is a different thing than a new factory.
+The second trap is the word 'investment'. Cooper, Gulen and Mihai Ion show that the factor [explains much less](https://ideas.repec.org/a/eee/jfinec/v151y2024ics0304405x23001861.html){:target="_blank"} when it is built on traditional measures of investment. Most of the information sits in the growth of inventories and unpaid customer bills, which can pile up when sales disappoint.
 
-The third is one period. When [the dot-com bubble](/articles/dot-com-bubble-2000) burst, the fastest fifth lost 67.8% between April 2000 and September 2002 and the slowest 23.0%. Without those 30 months, out of 750, the factor earned 2.2% a year over the whole period and not 3.0%. That is still more than chance usually gives, but more than a quarter of it came from one fall.
+The third is one period. When [the dot-com bubble](/articles/dot-com-bubble-2000) burst in 2000, the fastest growers lost about two thirds of their value in two and a half years, and the slowest less than a quarter. More than a quarter of everything the factor earned since 1963 came from that one fall. Without it the factor still earned more than chance would give.
 
 ## What This Means for a Factor Allocation
 
-I would not put 4.1% a year in a return assumption for this factor. The average over all 62 years is 3.0%, before the costs of trading and of selling many small companies short, and the twelve years that Fama and French hadn't seen were negative. For a portfolio that also holds value, only the part that value doesn't explain is new. That was 2.1% a year over the whole period and close to nothing after 2013.
+I would not put the old 4% a year in a return assumption for this factor. The average over all 62 years is about 3%, before the costs of trading and of selling many small companies short, and the twelve years that Fama and French hadn't seen were negative. For a portfolio that already holds value, only the part that value doesn't explain is new, and that was about 2% a year over the whole period and close to nothing after 2013.
 
-For risk the data is more useful. The fastest fifth moved by about 1.2% for every 1% of the market, so a portfolio with many fast growers needs a larger equity shock than the index. It also lost a third in the first nine months of 2022, when the market lost a quarter.
+For risk the data is more useful. Fast growers fell harder than the market: in the first nine months of 2022 they lost about a third, when the market lost a quarter. A portfolio with many of them needs a larger equity shock than the index.
 
-As a check on a single company I find asset growth more helpful than as a factor. When the balance sheet grows by 20% or 30% in a year, I want to know what was bought, how it was paid for and whether inventories grew faster than sales. Among small companies the average answer to those questions was poor. Among the largest the answer depended on the company, and the size of the gap between fast and slow growers in that group is what I would watch to see whether the old pattern returns.
+As a check on a single company I find asset growth more helpful than as a factor. When the balance sheet grows by 20% or 30% in a year, I want to know what was bought, how it was paid for and whether inventories grew faster than sales. Among small companies the average answer was poor, and among the largest it depended on the company. The gap between fast and slow growers among the largest is what I would watch to see whether the old pattern returns.
 
 ### Data and method
 
