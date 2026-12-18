@@ -106,17 +106,35 @@ def charts() -> tuple[dict, dict]:
         "real_high_before_1997": (prices["real"].loc[:"1996Q4"].idxmax(), prices["real"].loc[:"1996Q4"].max() / prices["real"]["1997Q1"]),
     }
     rebased = prices / prices.loc[peak] * 100
+
+    # the same index up to the fourth quarter of 2025, where it stands at the end of the data
+    recent = Economics(start_date="1970-01-01", end_date="2025-12-31")
+    nominal_2025 = text_index(recent.get_house_prices(countries=COUNTRY, quarterly=True))[COUNTRY]
+    real_2025 = text_index(recent.get_house_prices(countries=COUNTRY, quarterly=True, inflation_adjusted=True))[COUNTRY]
+    longer = pd.DataFrame({"nominal": nominal_2025, "real": real_2025}).loc["1975Q1":"2025Q4"]
+    real_past_peak = longer["real"].loc[real_peak:]
+    facts["where_it_stands"] = {
+        "end": longer.index[-1],
+        "nominal_vs_peak": longer["nominal"].iloc[-1] / longer["nominal"][peak] - 1,
+        "real_vs_real_peak": longer["real"].iloc[-1] / longer["real"][real_peak] - 1,
+        "real_back_above_peak": real_past_peak[real_past_peak > longer["real"][real_peak]].index[0],
+    }
+    longer = longer / longer.loc[peak] * 100
+    names = {"nominal": "Nominal", "real": "After inflation"}
     out["hb-prices"] = {
-        "type": "line",
+        "type": "tabs",
         "title": "House prices in the United States",
-        "subtitle": "Quarterly, seasonally adjusted, first quarter of 1975 to fourth quarter of 2019, first quarter of 2007 = 100",
+        "subtitle": "Quarterly, seasonally adjusted, first quarter of 1975 to fourth quarter of 2019 and to fourth quarter of 2025, first quarter of 2007 = 100",
         "note": [
-            "The nominal index follows the prices paid for homes. The real index divides it by the deflator of consumer spending, so it shows prices after inflation. Both are set to 100 in the first quarter of 2007, the quarter in which the nominal index was highest.",
+            "The nominal index follows the prices paid for homes. The real index divides it by the deflator of consumer spending, so it shows prices after inflation. Both are set to 100 in the first quarter of 2007, the quarter in which the nominal index was highest before the fall.",
             "The index is a national average of repeat sales of single-family homes with a conforming mortgage. Indices that weigh homes by value and include homes bought with subprime and jumbo loans, such as the S&P CoreLogic Case-Shiller index, rose further and fell further.",
             "Florida, Arizona, Nevada and California rose and fell far more than the national average, and much of the middle of the country hardly had a boom.",
         ],
         "source": OECD_HOUSE_SOURCE,
-        **{k: v for k, v in chart("line", "", rebased, {"nominal": "Nominal", "real": "After inflation"}, "number", 1).items() if k in ("x", "series", "format")},
+        "tabs": [
+            tab("1975 to 2019", chart("line", "House prices, nominal and after inflation", rebased, names, "number", 1)),
+            tab("1975 to 2025", chart("line", "House prices, nominal and after inflation", longer, names, "number", 1)),
+        ],
     }
 
     # 2. prices against rents and incomes, and the rise split into rents and the ratio
@@ -193,6 +211,7 @@ def charts() -> tuple[dict, dict]:
         "subtitle": "Average rate on a new 30-year fixed mortgage and ten-year government bond yield, monthly averages, and the Federal Reserve's target for the federal funds rate at the end of the month, January 2000 to December 2009; and the mortgage rate from January 1975 to December 2009",
         "note": [
             "The mortgage rate is what lenders offered on a 30-year fixed-rate loan to a borrower with good credit and a 20% down payment, averaged over the weeks of each month. Subprime borrowers and borrowers with an adjustable rate paid different rates, and those are not in this series.",
+            "At 5.23%, the low of June 2003, the same monthly payment on a 30-year loan carries a loan about 40% larger than at 8.52%, the rate of May 2000 (the standard annuity formula for 360 monthly payments).",
             "The policy rate is the Federal Reserve's target for the federal funds rate on the last day of the month. From 16 December 2008 the target is a range of 0% to 0.25%, shown at its midpoint.",
         ],
         "source": f"{MORTGAGE_SOURCE}; {POLICY_SOURCE}; {OECD_RATE_SOURCE}",

@@ -4,7 +4,7 @@ seo_title: "What Caused the Housing Bubble of 2008? US House Prices in Data"
 date: 2028-10-24 15:00:00 +0200
 last_modified_at: 2028-10-24
 permalink: /articles/us-housing-bubble-2008
-excerpt: "US house prices rose 91.3% between early 1997 and early 2007 and then fell 21.3%, or 28.0% after inflation. Rents rose 36.7% in those ten years, and household debt went from 65.3% to 98.4% of GDP."
+excerpt: "In the ten years to 2007 American house prices almost doubled on cheap mortgages and easy loans. When they fell, the loans made on the way up brought down the banks that held them."
 description: "The US housing bubble in data: house prices rose 91.3% from 1997 to 2007 and fell 21.3%, household debt reached 98.4% of GDP and housing starts fell 79%."
 layout: single
 classes: wide-sidebar article-document
@@ -13,11 +13,7 @@ collection: article
 tags: [Macroeconomics, History]
 share: true
 series: history
-standfirst: "For thirty years the national price of an American home had not fallen in any twelve months. Then it fell for four years, and the mortgages written on the way up took the banks with them."
-key_points:
-  - "US house prices rose 91.3% between the first quarter of 1997 and the first quarter of 2007, while rents rose 36.7%, and then fell 21.3% to the second quarter of 2011."
-  - "Household debt went from 65.3% of GDP in early 1997 to 98.4% at the end of 2007, and in 2006 subprime loans were 23.5% of all new mortgages."
-  - "Housing starts fell 79% between January 2006 and April 2009, unemployment reached 10.0% in October 2009, and after inflation prices were not back at their 2006 level by the end of 2019."
+standfirst: "In the early 2000s an American home looked like the safest thing a family could own. Buyers, lenders and the agencies that rated mortgage bonds all built on that, until it stopped being true."
 cover:
   image: /assets/images/articles/us-housing-bubble-2008/cover.jpg
   alt: "Aerial view of rows of near-identical houses with red tile roofs along curving streets, stretching across the desert plain towards the skyline of Las Vegas and the mountains behind it."
@@ -28,13 +24,11 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In the first quarter of 2007 an American home cost 91.3% more than in the first quarter of 1997. Rents had risen 36.7% in the same ten years, and by the second quarter of 2011 the price of that home had fallen 21.3%.
+In the late 1990s the United States was in a long boom, with internet shares at the centre of attention. Homes were the quiet part of people's wealth, and a bank that lent against a house rarely had to ask what would happen if prices fell across the whole country. Over the next ten years prices climbed faster than at any time in those decades, fastest of all in Nevada, Arizona, Florida and California, and lenders found ever easier ways to keep the buying going. Then the climb stopped. This is the story of how a market that was not supposed to fall did, and of why it brought the banks down with it.
 
-What caused the housing bubble that ended in the financial crisis of 2008? The data points to credit. Mortgage rates fell to their lowest level in more than thirty years, lenders gave loans to people they would have turned away before, and household debt went from 65.3% to 98.4% of GDP. A house bought with borrowed money is only worth what the next buyer can borrow, so the price depended on the lending and fell when the lending stopped. I follow the episode with the house prices and rents of the OECD, Freddie Mac's mortgage rate, the debt figures of the Bank for International Settlements and the housing starts of the Census Bureau, from 1975 to 2019, and compare it with the rise in prices from 2020 to 2022, followed to the end of 2024.
+## A Home Was Not Supposed to Lose Value
 
-## House Prices Rose 91.3% in Ten Years and Fell 21.3%
-
-Before 1997 there was little to see. After inflation, house prices rose 21.5% in the 22 years from 1975 to 1997, which is less than 1% a year. US house prices in money and after inflation, with the peak quarter at 100:
+For a long time American house prices moved slowly. After inflation, prices rose by less than 1% a year in the two decades before 1997. From the late 1990s they started to climb, and they kept climbing for a decade:
 
 {% capture code_prices %}
 ```python
@@ -42,13 +36,16 @@ Before 1997 there was little to see. After inflation, house prices rose 21.5% in
 import pandas as pd
 from financetoolkit import Economics
 
-economics = Economics(start_date="1975-01-01", end_date="2019-12-31")
+economics = Economics(start_date="1975-01-01", end_date="2025-12-31")
 
 nominal = economics.get_house_prices(countries="United States", quarterly=True)["United States"]
 real = economics.get_house_prices(countries="United States", quarterly=True, inflation_adjusted=True)["United States"]
 
 prices = pd.DataFrame({"Nominal": nominal, "After inflation": real})
 prices.index = prices.index.astype(str)
+
+# the first tab ends in 2019, the second runs to the end of 2025
+to_2025 = prices.loc["1975Q1":"2025Q4"]
 prices = prices.loc["1975Q1":"2019Q4"]
 
 # the highest quarter before 2013, the lowest quarter after it and the fall between them
@@ -61,21 +58,26 @@ fall = prices["Nominal"].loc[low_quarter] / prices["Nominal"].loc[peak_quarter] 
 real_peak = prices["After inflation"].loc[:"2012Q4"].idxmax()
 real_fall = prices["After inflation"].loc[real_peak:].min() / prices["After inflation"].loc[real_peak] - 1
 
+# where prices stood at the end of 2025 against the nominal and the real peak
+nominal_vs_peak = to_2025["Nominal"].loc["2025Q4"] / to_2025["Nominal"].loc[peak_quarter] - 1
+real_vs_peak = to_2025["After inflation"].loc["2025Q4"] / to_2025["After inflation"].loc[real_peak] - 1
+
 # both lines with the peak quarter of the nominal index at 100
 prices = prices / prices.loc[peak_quarter] * 100
+to_2025 = to_2025 / to_2025.loc[peak_quarter] * 100
 ```
 {% endcapture %}
-{% include ft-chart.html id="hb-prices" src="/assets/data/article-charts.json" label="Nominal and real house prices in the United States from 1975 to 2019, with the first quarter of 2007 at 100" code=code_prices mcp="How did the quarterly OECD house price index of the United States move from the first quarter of 1975 to the fourth quarter of 2019, in nominal terms and after inflation, in which quarter between 1997 and 2012 did it peak, and how far did it fall from that peak to its lowest quarter afterwards?" %}
+{% include ft-chart.html id="hb-prices" src="/assets/data/article-charts.json" label="Nominal and real house prices in the United States from 1975 to 2019 and from 1975 to 2025, with the first quarter of 2007 at 100" code=code_prices mcp="How did the quarterly OECD house price index of the United States move from the first quarter of 1975 to the fourth quarter of 2025, in nominal terms and after inflation, in which quarter between 1997 and 2012 did it peak, how far did it fall from that peak to its lowest quarter afterwards, and how far above that peak was it in the fourth quarter of 2025?" %}
 
-**Prices rose 91.3% between the first quarter of 1997 and the first quarter of 2007, and fell 21.3% to the second quarter of 2011.** After inflation the rise was 57.4% to a peak a year earlier, in the first quarter of 2006, and the fall was 28.0%. That took real prices back to their level of the year 2000.
+**Prices nearly doubled in ten years, and then fell for four.**
 
-The fall itself was the new thing. In no quarter from 1976 to 2006 was the national index lower than a year before. Lenders, rating agencies and buyers had thirty years of data in which a home, on average across the country, had never lost value over twelve months.
+The fall was the new part. Not once between the mid-1970s and 2006 had the national index been lower than a year before. Lenders, the agencies that rated mortgage bonds and buyers had all lived through thirty years in which a home, on average across the country, did not lose value, and much of the lending of the next years assumed it would stay that way. After inflation, the fall took prices back to where they had been in 2000.
 
-Getting back took long. In money, prices passed the old peak in the second quarter of 2016, nine years later. After inflation they were still 0.2% below it at the end of 2019.
+Getting back took a long time. In money, prices passed their old high in 2016. After inflation it took until early 2020, just before the pandemic set off the next rise, which comes at the end of this story. In the fourth quarter of 2025 a home cost almost twice as much in money as at the peak of 2007, and after inflation close to 30% more than at the high of 2006.
 
-## Prices Rose 43.0% Faster Than Rents
+## Buyers Paid More Years of Rent
 
-A house price can be split in two parts: what it costs to rent the same home, and how many years of rent a buyer is willing to pay for it. The second part is the price-to-rent ratio, the housing version of a price-earnings ratio. House prices against rents and against incomes, with the average of 1975 to 1999 at 100, and prices next to rents in the second tab:
+The simplest test of whether homes have become expensive is to compare them with rents. A rent is what a home is worth to the person who lives in it, with no hope of a gain, so when prices run far ahead of rents, buyers are paying for something else: the price they expect to sell at. In 2003, three years before the peak, Karl Case and Robert Shiller asked recent buyers in four cities what they expected, and many counted on prices rising quickly for the next ten years.[^caseshiller] House prices measured against rents and against incomes:
 
 {% capture code_valuation %}
 ```python
@@ -110,15 +112,13 @@ ratio_rise = ratios["Price to rent"].loc["2006Q1"] / ratios["Price to rent"].loc
 {% endcapture %}
 {% include ft-chart.html id="hb-valuation" src="/assets/data/article-charts.json" label="House prices against rents and against disposable income per person in the United States from 1975 to 2019, and nominal house prices and rents from 1997 to 2012" code=code_valuation mcp="What were the OECD price-to-rent ratio and price-to-income ratio of house prices in the United States in each quarter from the first quarter of 1975 to the fourth quarter of 2019, in which quarter was each highest, and how much did nominal house prices and the OECD rent price index rise between the first quarter of 1997 and the first quarter of 2006?" %}
 
-**Between the first quarter of 1997 and the first quarter of 2006 prices rose 87.7% and rents 31.2%, so the price-to-rent ratio rose 43.0%.** Rents went up by about 3% a year in those years and kept rising while prices fell, so nearly all of what was unusual about the boom is in the ratio.
+**Rents went up at their usual pace, so almost all of the boom was buyers paying more years of rent for the same home.**
 
-At its highest, in the first quarter of 2006, the ratio stood at 134 against the average of 1975 to 1999. The highest value before the boom was 117, in 1979. By the first quarter of 2012 it was back at 97.
+At its height in early 2006 the ratio of prices to rents was about a third above its average of the last quarter of the century, well above its earlier high in 1979, at the end of a decade of high inflation. Against incomes the boom looked milder and only matched that 1979 high. However, in 1979 a new mortgage cost almost twice as much in interest as in 2005, so the same income carried a far larger loan.
 
-Against incomes the picture is milder, with a peak of 115 at the end of 2005 that only matched the high of 1979. However, a new mortgage cost 11.2% on average in 1979 and 5.9% in 2005, so the same income carried a far larger loan.
+## The Fed Cut Rates and Mortgages Followed
 
-## The Mortgage Rate Fell to 5.23%
-
-The Federal Reserve cut its policy rate from 6.5% at the end of 2000 to 1% in June 2003, after the fall in technology shares and the recession of 2001, and kept it there for a year. The rate on a new 30-year mortgage, the policy rate and the ten-year government bond yield, with the mortgage rate since 1975 in the second tab:
+The story of cheap money starts with [the end of the internet bubble](/articles/dot-com-bubble-2000). After technology shares fell and the economy went into recession in 2001, the Federal Reserve cut its interest rate step by step to 1% in the summer of 2003 and kept it there for a year. The rate on a 30-year mortgage came down with it, lower than at any time since Freddie Mac began its survey in 1971:
 
 {% capture code_rates %}
 ```python
@@ -153,15 +153,15 @@ average_before_2000 = since_1975.loc[:"1999-12"].mean()
 {% endcapture %}
 {% include ft-chart.html id="hb-rates" src="/assets/data/article-charts.json" label="Rate on a new 30-year fixed mortgage, the Federal Reserve's policy rate and the ten-year government bond yield in the United States from 2000 to 2009, and the mortgage rate from 1975 to 2009" code=code_rates mcp="What was the monthly average of Freddie Mac's 30-year fixed mortgage rate in the United States from January 1975 to December 2009 and in which month between 2000 and 2007 was it lowest, and how did the Federal Reserve's policy rate and the monthly long-term interest rate of the United States move from January 2000 to December 2009?" %}
 
-**The mortgage rate went from 8.52% in May 2000 to 5.23% in June 2003, the lowest monthly average since the series began in 1971.** Between 1975 and 1999 it had averaged 10.2%. On a 30-year loan, the same monthly payment at 5.23% carries a loan about 40% larger than at 8.52%, which follows from the annuity formula and is a good part of the 43.0% above.
+**When the Fed started to raise rates again in 2004, the rate that home buyers paid hardly moved.**
 
-What happened next surprised the Fed itself. It raised the policy rate 17 times, from 1% in June 2004 to 5.25% in June 2006, and over those two years the mortgage rate rose only from 6.29% to 6.68%. The ten-year yield went from 4.73% to 5.11%. In February 2005 Alan Greenspan, the Fed's chairman, [told Congress](https://www.federalreserve.gov/boarddocs/hh/2005/february/testimony.htm){:target="_blank"} that this behaviour of bond markets "remains a conundrum".
+A lower rate means a larger loan for the same monthly payment, which is how cheaper money turned into higher prices. The Fed then raised its rate at every meeting for two years, by more than 4 percentage points in all, and to its own surprise the mortgage rate barely went up. Alan Greenspan, the Fed's chairman, told Congress in early 2005 that this behaviour of the bond market "remains a conundrum".[^greenspan]
 
-So the short rate went up 4.25 percentage points and the rate that home buyers paid by 0.39. Why long rates stayed low is something these series can't settle. The usual explanation is the savings of Asia and the oil exporters that were invested in American bonds.
+Why long-term rates stayed low is something these series can't settle. The usual explanation is the savings of Asia and the oil exporters, which were invested in American government and mortgage bonds and kept their yields down.
 
-## Household Debt Reached 98.4% of GDP
+## Loans for People Who Had Been Turned Away
 
-Low rates explain why people could borrow more, and the lending figures show that they did. Household debt as a share of GDP since 1975, with the share of income that goes to interest and repayments in the second tab:
+Low rates explain why people could borrow more, and they did. Households took on debt much faster than the economy grew:
 
 {% capture code_debt %}
 ```python
@@ -188,17 +188,15 @@ service = service.loc["1999Q1":"2019Q4"]
 {% endcapture %}
 {% include ft-chart.html id="hb-debt" src="/assets/data/article-charts.json" label="Household debt as a percentage of GDP in the United States from 1975 to 2019, and the household debt service ratio from 1999 to 2019" code=code_debt mcp="What was total credit to households as a share of GDP in the United States in each quarter from the first quarter of 1975 to the fourth quarter of 2019 according to the BIS and in which quarter was it highest, and what was the debt service ratio of US households from the first quarter of 1999 to the fourth quarter of 2019?" %}
 
-**Households owed 65.3% of GDP in the first quarter of 1997 and 98.4% in the fourth quarter of 2007.** That is 33.1 percentage points in under eleven years. The 22 years before had added 21.5 points.
+**In ten years households added more debt, measured against the size of the economy, than in the twenty years before.**
 
-The cost of that debt rose in spite of the low rates. Interest and repayments took 9.5% of household income at the start of 1999 and 11.6% in the middle of 2007.
+Even at those low rates, interest and repayments took a growing share of household income. Much of the new lending went to people who could not have had a mortgage before. In 2006 almost a quarter of all new mortgages were subprime loans, made to borrowers with a weak credit record, and most of them were sold on to investors as mortgage bonds.[^fcic] The lender who approved the loan was then no longer the one who lost money when it went wrong, and the report of the commission that later investigated the crisis describes how that changed the care with which loans were made.
 
-Much of the new lending went to borrowers who could not have had a mortgage before. The [report of the Financial Crisis Inquiry Commission](https://www.govinfo.gov/content/pkg/GPO-FCIC/pdf/GPO-FCIC.pdf){:target="_blank"} counts $600 billion of subprime loans in 2006, which was 23.5% of all new mortgages, and most of them were sold on to investors as securities. The lender who decided on the loan was then no longer the one who lost money when it went wrong.
+Many of these loans also had a low 'teaser' rate for the first two or three years and a higher one after that. They worked as long as the borrower could refinance or sell at a higher price before the rate went up. In that sense the loans were themselves a bet that prices would keep rising.
 
-Many of these loans had a low rate for the first two or three years and a higher one after that. They worked as long as the borrower could refinance or sell at a higher price before the rate went up, which makes the loans themselves a bet on rising prices.
+## Builders Stopped First
 
-## Housing Starts Fell 79%
-
-Builders noticed first. Housing starts count the homes on which building began in a month, expressed as a yearly pace. Starts from 1990 to 2015, with the unemployment rate in the second tab:
+The first to notice were the builders. Housing starts count the new homes on which work began, and they turned before anything else:
 
 {% capture code_bust %}
 ```python
@@ -226,17 +224,15 @@ growth = growth.loc["2007Q1":"2010Q4"]
 {% endcapture %}
 {% include ft-chart.html id="hb-bust" src="/assets/data/article-charts.json" label="Housing starts in the United States from January 1990 to December 2015, and the unemployment rate from January 2000 to December 2015" code=code_bust mcp="How many new homes were started in the United States in each month from January 1990 to December 2015 according to the Census Bureau, in which months were housing starts highest and lowest, and what was the monthly unemployment rate of the United States from January 2000 to December 2015?" %}
 
-**Starts fell from a pace of 2.27 million homes a year in January 2006 to 478,000 in April 2009, a fall of 79%.** In the 1990s the average had been 1.37 million. In 2015, six years after the low, builders started 1.11 million homes.
+**Building fell by four fifths in three years, and the rest of the economy followed.**
 
-The series turned in a clear order. Starts, real prices and the price-to-rent ratio all peaked in the first quarter of 2006. Prices in money followed a year later and household debt at the end of 2007. Unemployment was still 4.4% in March 2007.
+The turn came in a clear order. Building, prices after inflation and prices against rents all peaked early in 2006, and prices in money a year later. Unemployment was still low in the spring of 2007, when Ben Bernanke, Greenspan's successor, told Congress that the effect of the problems in the subprime market on the wider economy "seems likely to be contained".[^bernanke] A few days later the subprime lender New Century filed for bankruptcy, and by the end of the year most of the others had failed or been taken over.
 
-In that month Ben Bernanke, Greenspan's successor, [told Congress](https://www.federalreserve.gov/newsevents/testimony/bernanke20070328a.htm){:target="_blank"} that the impact of the problems in the subprime market on the broader economy and financial markets "seems likely to be contained". The subprime lender New Century filed for bankruptcy in April.
+It was not contained, because the losses sat in mortgage bonds that banks around the world held with borrowed money. When [Lehman Brothers failed in September 2008](/articles/lehman-brothers-2008-financial-crisis), the trouble in housing had become a crisis of the whole financial system. Unemployment reached 10% a year later. By the time the commission reported, in early 2011, about four million families had lost their homes to foreclosure.[^fcic]
 
-It was not contained, because the losses sat in securities that banks around the world held with borrowed money. Unemployment reached 10.0% in October 2009 and was back at 5.0% only in September 2015. The economy was smaller than a year earlier for four quarters in a row, by 4.0% in the second quarter of 2009. When the commission reported in January 2011, about four million families had lost their homes to foreclosure.
+## Then and Now: A Second Boom Without a Bust
 
-## Then and Now: Prices Rose 40.3% and Barely Fell After 2022
-
-In 2022 the price-to-rent ratio was higher than in 2006, and the mortgage rate then rose far more than it had during the bubble. House prices from 2015 to 2024, with mortgage rates and household debt in the other tabs:
+During the pandemic prices rose again, and in a single year faster than in any year of the bubble:
 
 {% capture code_then_now %}
 ```python
@@ -279,25 +275,28 @@ service = economics.get_debt_service_ratio(countries="United States", borrowers=
 {% endcapture %}
 {% include ft-chart.html id="hb-then-now" src="/assets/data/article-charts.json" label="House prices in the United States from 2015 to 2024 in nominal terms and after inflation, the rate on a new mortgage against the average rate on existing mortgages, and household debt as a percentage of GDP" code=code_then_now mcp="How did the quarterly OECD house price index of the United States move from the first quarter of 2015 to the fourth quarter of 2024, in nominal terms and after inflation, what were the market rate on a new 30-year mortgage and the average rate on outstanding mortgages in each quarter according to the National Mortgage Database, and what was total credit to households as a share of GDP over the same quarters?" %}
 
-**Prices rose 40.3% between the fourth quarter of 2019 and the second quarter of 2022, and then fell in one quarter only, by 0.1%.** The rise took ten quarters, where the bubble had needed ten years for 91.3%. The price-to-rent ratio reached 146 on the same base as before, against 134 in 2006.
+**This time prices barely fell, because few owners were forced to sell.**
 
-The rate shock was larger as well. The mortgage rate went from 2.68% in December 2020 to 7.62% in October 2023, after the Fed had raised its policy rate by more than 5 percentage points in the course of [the inflation of 2021 and 2022 and the answer of five central banks to it](/articles/macroeconomic-indicators-finance-toolkit). After inflation, prices fell 2.3% to the first quarter of 2023. At the end of 2024 they were 11.0% higher in money than at the high of 2022.
+On paper 2022 looked worse than 2006. Prices against rents went higher than at the peak of the bubble, and when [inflation took off in 2021 and 2022 and the central banks answered it](/articles/macroeconomic-indicators-finance-toolkit), the mortgage rate went from under 3% to almost 8%. Yet prices dipped for one quarter only.
 
-The debt figures were different in this episode. Households owed 74.4% of GDP in the second quarter of 2022, against 98.4% at the end of 2007, and the ratio went down to 68.9% at the end of 2024. Debt service took at most 8.1% of income, against 11.6%.
+The difference was the debt. Households owed far less against the size of the economy than in 2007, and the loans were of another kind. Most American mortgages have a rate fixed for 30 years, and in early 2022 about two thirds of them cost less than 4%. Nobody's payment went up, so few had to sell, and an owner who moved would give up a cheap loan. My reading is that this kept homes off the market and prices up, but the series only show the rates and the prices.
 
-The loans were different too. Most American mortgages had a rate fixed for 30 years, so the average rate that owners paid on existing mortgages went from 3.9% at the end of 2021 to 4.3% at the end of 2024, while a new loan cost 7.3% in the last quarter of 2023. In early 2022, 65.2% of all mortgages had a rate below 4%. Nobody's payment went up, so few had to sell, and an owner who moved gave up a cheap loan. My reading is that this kept homes off the market and prices up, but the series only show the rates and the prices.
+For anyone judging a housing market, a high price against rents is a poor warning by itself, since it was higher in 2022 than in 2006 and nothing like 2008 followed. A fall in house prices becomes a banking problem when owners are forced to sell and lenders lose money on what is left, and the debt figures showed years ahead that this could happen.
 
-For anyone judging a housing market, the comparison says that a high price-to-rent ratio is a poor signal by itself, because it was higher in 2022 than in 2006 and nothing like 2008 followed within the period shown. The series that separated the two episodes were household debt against GDP, the share of income going to debt service, and the kind of loan behind them. In 2006 it was housing starts that turned first, a year before prices in money did. A fall in the price of homes becomes a banking problem when owners are forced to sell and lenders lose money on what is left, and the debt figures showed years ahead that this could happen.
+[^greenspan]: [Alan Greenspan, testimony to Congress, 16 February 2005](https://www.federalreserve.gov/boarddocs/hh/2005/february/testimony.htm){:target="_blank"}
+[^bernanke]: [Ben Bernanke, testimony to Congress, 28 March 2007](https://www.federalreserve.gov/newsevents/testimony/bernanke20070328a.htm){:target="_blank"}
+[^fcic]: [Financial Crisis Inquiry Commission, The Financial Crisis Inquiry Report, January 2011](https://www.govinfo.gov/content/pkg/GPO-FCIC/pdf/GPO-FCIC.pdf){:target="_blank"}
+[^caseshiller]: [Karl Case and Robert Shiller, Is There a Bubble in the Housing Market?, Brookings Papers on Economic Activity, 2003](https://www.brookings.edu/articles/is-there-a-bubble-in-the-housing-market/){:target="_blank"}
 
 ### Data and method
 
-**Source:** the OECD's quarterly analytical house price indicators for the United States (nominal and real house prices, rents, price-to-rent and price-to-income), 1975 to 2024, and its monthly long-term interest rate, 2000 to 2009; Freddie Mac's Primary Mortgage Market Survey, weekly, 1975 to 2024; the Bank for International Settlements' policy rates, total credit to households and debt service ratios, 1975 to 2024; the Census Bureau's housing starts, 1990 to 2015; the unemployment rate of the Bureau of Labor Statistics, 2000 to 2015; and the National Mortgage Database of the Federal Housing Finance Agency, 2015 to 2024.
+**Source:** the OECD's quarterly analytical house price indicators for the United States (nominal and real house prices, rents, price-to-rent and price-to-income), 1975 to 2025, and its monthly long-term interest rate, 2000 to 2009; Freddie Mac's Primary Mortgage Market Survey, weekly, 1975 to 2024; the Bank for International Settlements' policy rates, total credit to households and debt service ratios, 1975 to 2024; the Census Bureau's housing starts, 1990 to 2015; the unemployment rate of the Bureau of Labor Statistics, 2000 to 2015; and the National Mortgage Database of the Federal Housing Finance Agency, 2015 to 2024.
 
 **How the series is built:** the house price index is a seasonally adjusted national average, and the real index divides it by the prices of consumer spending. The rent index is the rent component of the consumer price index. The mortgage rate is what lenders offer on a 30-year fixed-rate loan to a borrower with good credit and a 20% down payment. Household debt counts every loan a household owes, whoever the lender is.
 
 **What I did to it:** I rebased house prices to the first quarter of 2007, their highest quarter before 2013, and to the fourth quarter of 2019 for the later episode, the two ratios to their average of 1975 to 1999, and prices and rents to the first quarter of 1997. I averaged the weekly mortgage rate per month and took the policy rate on the last day of each month. The loan that a fixed monthly payment can carry at two mortgage rates comes from the standard annuity formula for 360 monthly payments.
 
-**Limits:** a national average hides that prices in Nevada, Arizona, Florida and California rose and fell far more, and that large parts of the country had no boom. The index used here follows homes with a standard mortgage. Indices that include homes bought with subprime and very large loans, such as the S&P CoreLogic Case-Shiller index, show a larger rise and a larger fall. The mortgage rate is the rate for a good borrower, so it says nothing about what subprime borrowers paid. Nothing here comes from the accounts of the banks or from the mortgage securities. The subprime figures and the number of foreclosures are taken from the report linked in the text.
+**Limits:** a national average hides that prices in Nevada, Arizona, Florida and California rose and fell far more, and that large parts of the country had no boom. The index used here follows homes with a standard mortgage. Indices that include homes bought with subprime and very large loans, such as the S&P CoreLogic Case-Shiller index, show a larger rise and a larger fall. The mortgage rate is the rate for a good borrower, so it says nothing about what subprime borrowers paid. Nothing here comes from the accounts of the banks or from the mortgage securities. The subprime figures and the number of foreclosures are taken from the report of the Financial Crisis Inquiry Commission in the sources.
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which reads all of these datasets directly ([Economics docs](/projects/financetoolkit/docs/economics)). The Python button on each chart shows the code and the MCP button a question that returns the same data.
 
