@@ -66,19 +66,21 @@ def millennium() -> pd.DataFrame:
     return data
 
 
-def after_2016() -> tuple[pd.DataFrame, pd.DataFrame]:
-    economics = Economics(start_date="2016-01-01", end_date="2024-12-31")
+def after_2016() -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    economics = Economics(start_date="2016-01-01", end_date="2025-12-31")
     nominal = economics.get_house_prices(countries="United Kingdom", quarterly=True)["United Kingdom"]
     real = economics.get_house_prices(countries="United Kingdom", quarterly=True, inflation_adjusted=True)["United Kingdom"]
-    prices = pd.DataFrame({"House prices": nominal, "Real house prices": real}).loc["2016Q4":"2024Q4"]
-    prices = prices / prices.loc["2022Q1"] * 100
-    prices.index = [f"Q{period.quarter} {period.year}" for period in prices.index]
+    to_2025 = pd.DataFrame({"House prices": nominal, "Real house prices": real}).loc["2016Q4":"2025Q4"]
+    to_2025 = to_2025 / to_2025.loc["2022Q1"] * 100
+    to_2025.index = [f"Q{period.quarter} {period.year}" for period in to_2025.index]
+    # the original period of the article, to the fourth quarter of 2024
+    prices = to_2025.loc[:"Q4 2024"]
 
     rate = economics.get_central_bank_policy_rate(period="daily")["United Kingdom"]
     rate.index = pd.PeriodIndex(rate.index.astype(str), freq="D").to_timestamp()
     rate = rate.loc["2016-12-01":"2024-12-31"].resample("ME").last().to_frame("Bank Rate")
     rate.index = rate.index.strftime("%b %Y")
-    return prices, rate
+    return prices, to_2025, rate
 
 
 def charts() -> dict:
@@ -155,6 +157,7 @@ def charts() -> dict:
         "note": [
             "Zero means that house prices were at their highest level up to that year. Both lines start at their own high of 1845.",
             "The fall of 1899 to 1918 is measured on the index for London, and the First World War doubled consumer prices in its last four years.",
+            "After 1945 real house prices fell by more than a fifth four times: 38.1% between 1948 and 1958, 28.8% between 1973 and 1977, 26.8% between 1989 and 1995 and 22.5% between 2007 and 2012. In money the largest fall was 13.0%, between 2007 and 2009.",
         ],
         "source": SOURCE,
         "tabs": [
@@ -163,19 +166,21 @@ def charts() -> dict:
         ],
     }
 
-    prices, rate = after_2016()
+    prices, to_2025, rate = after_2016()
     out["hp-then-now"] = {
         "type": "tabs",
         "title": "House prices and Bank Rate in the United Kingdom",
-        "subtitle": "House prices in money and after inflation, quarterly, fourth quarter of 2016 to fourth quarter of 2024 (first quarter of 2022 = 100), and Bank Rate at the end of each month, December 2016 to December 2024",
+        "subtitle": "House prices in money and after inflation, quarterly, fourth quarter of 2016 to fourth quarter of 2024 and to fourth quarter of 2025 (first quarter of 2022 = 100), and Bank Rate at the end of each month, December 2016 to December 2024",
         "note": [
             "The OECD's real index is its nominal house price index divided by the deflator of consumer spending from the national accounts. Both are seasonally adjusted.",
             "This is a different index from the Bank of England's dataset, which ends in 2016, so the two aren't joined into one series.",
         ],
         "source": "OECD, Analytical house price indicators; Bank for International Settlements, central bank policy rates",
         "tabs": [
-            tab("House prices", line(
+            tab("2016 to 2024", line(
                 "House prices in the United Kingdom", prices, {"House prices": "House prices", "Real house prices": "Real house prices"}, "number", 1)),
+            tab("2016 to 2025", line(
+                "House prices in the United Kingdom", to_2025, {"House prices": "House prices", "Real house prices": "Real house prices"}, "number", 1)),
             tab("Bank Rate", line("Bank Rate", rate, {"Bank Rate": "Bank Rate"}, "percent", 4, area=True)),
         ],
     }
