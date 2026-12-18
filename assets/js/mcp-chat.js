@@ -309,10 +309,10 @@
     var p = pool();
     var feat = shuffle(p.filter(function (it) { return r.ids.indexOf(it.id) >= 0; }));
     var rest = shuffle(p.filter(function (it) { return it.kind !== 'featured' && r.topics.indexOf(it.topic) >= 0; }));
-    // a conversation first, then lookups from different topics
     var seen = {}, spread = rest.filter(function (it) { if (seen[it.topic]) return false; seen[it.topic] = true; return true; });
     spread = spread.concat(rest.filter(function (it) { return spread.indexOf(it) < 0; }));
-    return feat.slice(0, 1).concat(spread).slice(0, 4);
+    // two full analyses first, then lookups from different topics
+    return feat.slice(0, 2).concat(spread).slice(0, 4);
   }
   function renderRoles() {
     var box = $('.mcpc-roles');
@@ -330,6 +330,14 @@
     });
   }
 
+  // n full analyses from the pool, in a random order: the picked server's own first, then the
+  // ones that combine both servers
+  function analyses(p, n) {
+    var f = p.filter(function (it) { return it.kind === 'featured'; });
+    var mine = shuffle(f.filter(function (it) { return it.server === server; }));
+    var both = shuffle(f.filter(function (it) { return it.server !== server; }));
+    return mine.slice(0, Math.max(n - 1, n - both.length)).concat(both).slice(0, n);
+  }
   function renderWelcome() {
     var p = pool();
     var list = topic ? p.filter(function (it) { return it.topic === topic; }) : p;
@@ -338,7 +346,7 @@
     $('.mcpc-welcome__text').textContent = topic || SERVERS[server].hello;
     $('.mcpc-welcome__sub').innerHTML = (topic
       ? list.length + ' example prompts on ' + esc(topic.toLowerCase()) + ', with answers saved from the real server.'
-      : p.length + ' example prompts, with answers saved from the real server. Type your own and I will find the closest one.') +
+      : (function () { var n = p.filter(function (it) { return it.kind === 'featured'; }).length; return n + ' full analyses and ' + (p.length - n) + ' quick lookups'; })() + ', with answers saved from the real server. Type your own and I will find the closest one.') +
       ' <a href="' + mcpPage(server) + '">Connect the server</a> to ask anything with live data.';
     var box = $('.mcpc-chips');
     box.innerHTML = '';
@@ -346,13 +354,10 @@
     if (topic) picks = shuffle(list).slice(0, 4);
     else if (role) picks = rolePicks(role);
     else {
-      // one of the picked server's conversations, one that combines both servers, two others
-      var f = featured();
-      var mine = shuffle(f.filter(function (it) { return it.server === server; }));
-      var both = shuffle(f.filter(function (it) { return it.server === 'both'; }));
-      picks = mine.slice(0, 1).concat(both.slice(0, 1))
-        .concat(shuffle(p.filter(function (it) { return it.kind !== 'featured'; })).slice(0, 2));
-      if (picks.length < 4) picks = picks.concat(f.filter(function (it) { return picks.indexOf(it) < 0; }).slice(0, 4 - picks.length));
+      // the full analyses lead: three of them (the picked server's own first, then those that
+      // combine both servers), and one lookup
+      picks = analyses(p, 3).concat(shuffle(p.filter(function (it) { return it.kind !== 'featured'; })).slice(0, 1));
+      if (picks.length < 4) picks = picks.concat(shuffle(p.filter(function (it) { return picks.indexOf(it) < 0; })).slice(0, 4 - picks.length));
     }
     picks.forEach(function (it) { box.appendChild(chip(it)); });
     $('.mcpc-shuffle').hidden = p.length <= 4;
@@ -368,7 +373,10 @@
     var p = topic ? pool().filter(function (it) { return it.topic === topic; }) : pool();
     var box = $('.mcpc-chips');
     box.innerHTML = '';
-    (role && !topic ? rolePicks(role) : shuffle(p).slice(0, 4)).forEach(function (it) { box.appendChild(chip(it)); });
+    var picks = role && !topic ? rolePicks(role)
+      : topic ? shuffle(p).slice(0, 4)
+      : analyses(p, 3).concat(shuffle(p.filter(function (it) { return it.kind !== 'featured'; })).slice(0, 1));
+    picks.forEach(function (it) { box.appendChild(chip(it)); });
   });
 
   // ---- suggestions while typing ----------------------------------------------------------
