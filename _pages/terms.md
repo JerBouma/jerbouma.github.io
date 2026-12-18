@@ -42,6 +42,12 @@ How these tools handle data is described in my [Privacy Policy](/privacy#youtube
 - **Open-source projects.** My open-source projects, such as the Finance Toolkit and the Finance Database, are covered by their own licences, which you can find in each repository on [GitHub](https://github.com/JerBouma).
 - **Other sites.** Links to other websites are there for convenience; their own terms and policies apply.
 
+## Reusing charts and text {#reuse}
+
+The text of my articles and the charts in them are free to reuse, also commercially, under the [Creative Commons Attribution 4.0 licence](https://creativecommons.org/licenses/by/4.0/){:target="_blank"} (CC BY 4.0). Credit me and link to the article the chart or text comes from. Under every article chart, the Embed button gives you the code to show the chart on your own page and a credit line to copy.
+
+The data behind a chart comes from the source named under it, such as the Bank of England or the Kenneth French Data Library, and stays under that source's own terms. Prices and company data from Financial Modeling Prep are there to be seen in the chart: please don't extract them to build a data product of your own. Cover photos keep the licence shown on their Wikimedia Commons page. The code of this website is open source under the GNU General Public License v3, see the [repository](https://github.com/JerBouma/jerbouma.github.io){:target="_blank"}.
+
 ## Questions
 
 For any question about these terms, email me at [info@jeroenbouma.com](mailto:info@jeroenbouma.com). If these terms change, I update this page and its effective date.
