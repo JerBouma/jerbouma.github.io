@@ -3,7 +3,7 @@ title: "Nvidia's 2018 Crypto Crash: The Shares Halved in 12 Weeks"
 date: 2027-10-19 15:00:00 +0200
 last_modified_at: 2027-10-19
 permalink: /articles/nvidia-crypto-crash-2018
-excerpt: "Nvidia's shares lost 56% between 1 October and 24 December 2018, while its profit over the last four quarters was the highest it had ever been. The price of ether had peaked more than eight months earlier."
+excerpt: "In 2018 cryptocurrency miners stopped buying graphics cards, and Nvidia's shares lost more than half their value while its profit was still at a record."
 description: "Nvidia's 2018 crypto crash in numbers: the shares fell 56% in 12 weeks and revenue fell 31% in one quarter, months after the price of ether had collapsed."
 layout: single
 classes: wide-sidebar article-document
@@ -12,11 +12,7 @@ collection: article
 tags: [Fundamental Analysis, Company History]
 share: true
 series: company
-standfirst: "Crypto miners bought graphics cards that were made for gamers, and Nvidia didn't tell investors how many. When they stopped, the company had to wait until the shops had sold what was left."
-key_points:
-  - "Nvidia's shares fell 56% from 1 October to 24 December 2018, against 20% for the S&P 500, and were back at their old level on 14 February 2020."
-  - "Revenue went from $3.18 billion to $2.21 billion in one quarter. Gaming revenue fell 46%, as Nvidia stopped shipping cards that shops still had plenty of."
-  - "Nvidia put its normal gaming revenue at about $1.4 billion per quarter, after two quarters near $1.8 billion. That is its own estimate, and nobody outside the company can check how many cards went to miners."
+standfirst: "In 2017 and early 2018 gamers could hardly find a graphics card at a normal price, because cryptocurrency miners were buying them too. Nvidia, the company behind the chips, had never earned more."
 cover:
   image: /assets/images/articles/nvidia-crypto-crash-2018/cover.jpg
   alt: "Two bare graphics chips next to each other on a black background, with their circuits visible in blue, green, orange and purple."
@@ -27,13 +23,13 @@ cover:
   license: "https://creativecommons.org/publicdomain/zero/1.0/"
 ---
 
-On 16 November 2018 Nvidia's shares fell 19% in one day. The evening before, the company had said it expected $2.70 billion of revenue in the quarter that had just started, where analysts had counted on $3.40 billion. The reason it gave was a pile of unsold graphics cards, left over from the time that people used them to mine cryptocurrency.
+In 2017 the price of ether, the coin of the Ethereum network, rose so fast that people started to set up computers just to earn more of it. Those computers ran on graphics cards, the same cards gamers buy to play on a PC, and soon a gamer couldn't find one for a normal price. Most of those cards were built around chips from Nvidia, an American company that designs the chips and sells them to card makers, which in turn sell to shops. For Nvidia it was the best time it had ever had, and its shares followed.
 
-How can a company that had just reported a profit of $1.2 billion lose half of its market value? The shares fell 56% between 1 October and 24 December 2018, and in those twelve weeks the reported profit didn't go down at all. Investors paid far less for each dollar of it, because a part of the sales behind that profit wasn't going to come back. I use Nvidia's quarterly statements from 2017 to January 2026, its share price and the price of ether.
+Then, on 16 November 2018, the shares lost almost a fifth of their value in one day. The evening before, Nvidia had said that its revenue in the quarter that had just started would be far below what analysts were counting on, and it blamed a pile of unsold cards in the shops.[^cnbc] How did a company whose profit over the past year had never been higher lose more than half of its market value in a few months, and why did nobody see it coming? I use Nvidia's quarterly statements from 2017 to January 2026, its share price and the price of ether to follow it.
 
-## Almost a Third of Revenue Was Gone in One Quarter
+## Gamers Were Not the Only Ones Buying
 
-Mining means that computers compete to solve a calculation, and the winner is paid in new coins. For ether, the coin of the Ethereum network, graphics cards were very good at this. In 2017 and early 2018 miners bought so many of them that gamers couldn't find one for a normal price. You can see the end of that in the quarter to January 2019:
+Mining means that computers compete to solve a calculation, and the winner is paid in new coins. Graphics cards happened to be very good at the calculation for ether, so every miner wanted as many of them as possible. Nvidia's revenue and profit per quarter, through the boom and after it:
 
 {% capture code_revenue %}
 ```python
@@ -53,17 +49,13 @@ change = revenue.loc["2018Q4"] / revenue.loc["2018Q3"] - 1
 {% endcapture %}
 {% include ft-chart.html id="n18-revenue" src="/assets/data/article-charts.json" label="Nvidia's revenue, net income and gross margin per quarter, April 2017 to January 2020" code=code_revenue mcp="What were the revenue, gross profit and net income of Nvidia (NVDA) in each quarter from 2017 to January 2020?" %}
 
-**Revenue went from $3.18 billion to $2.21 billion, a fall of 31% in three months.** Net income fell by more than half. The gross margin went down as well, partly because Nvidia wrote off about $128 million of its own inventory.
+**When the miners stopped buying, almost a third of Nvidia's revenue disappeared in one quarter.** Most of the loss was in gaming, and Nvidia also wrote off a part of its own stock of chips, so profit fell by more than half.
 
-More than 80% of the fall in revenue came from gaming, which went down 46% to $954 million.
-
-Nvidia had given investors a number for crypto, but a small one. It sold special cards for miners, and these brought in $289 million in the quarter to April 2018 and only $18 million in the quarter after that. Nvidia then left crypto out of its forecasts completely. If that had been all of it, the problem would have been over by the summer.
-
-Miners had also bought normal gaming cards in shops, though, and those sales were counted as gaming. In August 2018 an analyst asked how much that was. Jensen Huang, the chief executive, answered that it was hard to say whether somebody had bought a card for gaming or for mining. The Securities and Exchange Commission, the American regulator, came back to this in 2022. It found that Nvidia should have told investors in two quarterly reports of 2017 that mining was a significant part of the growth in gaming. Nvidia paid $5.5 million without admitting or denying it.
+Investors had been told about crypto, but only about a small part of it. Nvidia sold special cards for miners and reported those separately, and when they had almost stopped selling by the summer of 2018, it left crypto out of its forecasts altogether. Miners had also bought ordinary gaming cards in shops, though, and those sales were simply counted as gaming. When an analyst asked in August how large that part was, Jensen Huang, Nvidia's co-founder and chief executive, answered that it was hard to tell whether somebody had bought a card to play or to mine.[^aug] The Securities and Exchange Commission, the American regulator, came back to this in 2022. It found that Nvidia should have told investors in 2017 that mining was a significant part of its growth in gaming, and Nvidia paid a fine of $5.5 million without admitting or denying that.[^sec]
 
 ## Ether Fell Long Before the Shares Did
 
-There was a public number that said something about how attractive mining was. Both prices start at 100 on 2 January 2018:
+There was one public figure that said something about how much mining paid, which is the price of the coin itself. Ether and Nvidia's shares in 2018, both starting at 100:
 
 {% capture code_ether %}
 ```python
@@ -88,13 +80,13 @@ loss = ether.loc["2018-08-16"] / ether.max() - 1
 {% endcapture %}
 {% include ft-chart.html id="n18-ether" src="/assets/data/article-charts.json" label="The price of ether and Nvidia's share price in 2018, with 2 January 2018 set to 100" code=code_ether mcp="What were the closing prices of ether (ETHUSD) and Nvidia (NVDA) at the end of each week in 2018?" %}
 
-Ether had its highest close on 13 January 2018. **By 16 August, when Nvidia said that it expected nothing more from crypto, the coin had lost 79%.** Nvidia's shares were 29% higher than at the start of the year on that same day, and they kept rising until 1 October.
+**By the summer the coin had lost about four-fifths of its value, and Nvidia's shares were still going up.** Ether peaked in the middle of January, and Nvidia's shares only turned at the start of October.
 
-That seems hard to miss, but I think it's easier to see afterwards. The company itself told investors in August that it wasn't concerned about the number of cards in shops, as the start of the school year was still to come. What went wrong is that shops lowered their prices more slowly than Nvidia had expected, and gamers waited. In November Huang called it a setback and said he wished they had seen it earlier.
+That looks hard to miss, but I think it's far easier to see afterwards. In August Nvidia told investors that it wasn't worried about the number of cards in the shops, as the start of the school year was still to come.[^aug] What went wrong is that shops lowered their prices more slowly than Nvidia had expected, and gamers waited for them to come down. In November Huang called it a setback and said he wished they had seen it earlier.[^nov]
 
-## Nvidia Had Sold Its Cards Too Early
+## The Cards Were Sold, but Nobody Had Bought Them
 
-The cards had left Nvidia and were counted as revenue, while they were still on a shelf somewhere. To clear those shelves, Nvidia decided in November to stop shipping its mid-range cards for a quarter. Its own inventory went up at the same time:
+Nvidia counts a chip as revenue once it leaves for a card maker, which can be months before a gamer takes the card home. So the cards in the shops had already been booked as sales, while they were still sitting on a shelf. To clear those shelves, Nvidia decided in November to stop shipping its mid-range cards for a whole quarter. Its own stock of chips over the same months:
 
 {% capture code_inventory %}
 ```python
@@ -119,15 +111,13 @@ whole_period = days.loc["2017Q1":"2025Q4"]
 {% endcapture %}
 {% include ft-chart.html id="n18-inventory" src="/assets/data/article-charts.json" label="Nvidia's inventory in billions of dollars and in days, April 2017 to January 2020, and in days to January 2026" code=code_inventory mcp="What were the days of inventory outstanding of Nvidia (NVDA) in each quarter from 2017 to January 2026?" %}
 
-**In April 2018 Nvidia had enough inventory for 64 days of sales, and a year later for 148 days.** The amount doubled in nine months, from $0.80 billion to $1.58 billion. A good part of this was planned, as Nvidia was building up its new Turing chips. The cards at the shops aren't in these figures at all, so the balance sheet only shows a part of the problem.
+**Within a year Nvidia's own stock had gone from enough for about two months of sales to enough for about five.** A good part of that was planned, as it was building up its new Turing chips. The cards in the shops aren't in these figures at all, so the balance sheet only shows a piece of the problem.
 
-In February 2019 Nvidia explained how large the rest was. It put normal gaming revenue at about $1.4 billion per quarter, the average of the four quarters to April 2019. In the first two of those it had sold $1.80 billion and $1.76 billion, which together is almost $0.8 billion too much. In the next two it sold that same amount too little. In effect, a part of the sales of one half year had been booked in the half year before it.
-
-It took until the quarter to January 2020 before the days were back at 85. The third tab goes on to January 2026, when Nvidia had 110 days of inventory, worth $21.4 billion. The highest point of the whole period is January 2023 with 198 days, after another boom in graphics cards had ended.
+Nvidia explained the rest in February 2019. It estimated what a normal quarter of gaming sales looked like, and by that measure it had sold too much in the two quarters before the warning and too little in the two after it.[^feb] That is Nvidia's own estimate, as nobody outside the company can count how many cards went to miners. The stock was back to a normal level by early 2020. In January 2026, at the end of Nvidia's latest fiscal year, it was enough for about 110 days, after a peak in early 2023 when another boom in graphics cards had ended.
 
 ## The Price Fell Before the Profit Did
 
-The stock market as a whole also had a bad end of 2018, so not everything here is about crypto:
+The end of 2018 was a bad time for the whole stock market, so not all of this is about crypto. Nvidia's shares next to the S&P 500, the index of the large American companies, from the start of October:
 
 {% capture code_price %}
 ```python
@@ -159,15 +149,13 @@ at_low = close["NVDA"].loc["2018-12-24"] * shares.loc["2018Q3"] / profit.loc["20
 {% endcapture %}
 {% include ft-chart.html id="n18-price" src="/assets/data/article-charts.json" label="Nvidia's share price and the S&P 500 with 1 October 2018 set to 100, to February 2020 and to December 2025, and Nvidia's price-to-earnings ratio" code=code_price mcp="How did the share price of Nvidia (NVDA) compare with the S&P 500 (^GSPC) from 1 October 2018 to 28 February 2020?" %}
 
-The S&P 500 fell 20% between 1 October and 24 December 2018. Nvidia had already lost 30% when the stock market closed on 15 November, a few hours before its forecast. The three worst days after that have a clear link to the company: 19% on 16 November, another 12% on the next trading day, and 14% on 28 January 2019, when it lowered its forecast again, to $2.20 billion. That second time it also pointed to weaker demand in China and to disappointing sales of its new, expensive cards.
+**Investors were soon paying less than half as much for each dollar of Nvidia's profit, while that profit had not gone down yet.** The S&P 500 lost a fifth by Christmas Eve, and Nvidia had already lost nearly a third before its warning came out. The worst days after that were about the company itself: the day of the warning, and a day in late January 2019 when it lowered its forecast again, this time pointing to weaker demand in China and disappointing sales of its new, expensive cards.[^update]
 
-**Nvidia's price-to-earnings ratio went from 42 to 17 in those twelve weeks, while the profit over four quarters went up 9%.** So the whole fall came from what investors were willing to pay, and the profit followed. One year later that profit had halved, from $4.7 billion to $2.4 billion, and the ratio was back above 50 without the shares reaching their old price. Anyone who thought the shares were cheap at 17 times earnings was looking at a profit that included the miners.
+The profit followed the price a year later, when the profit over four quarters had halved. Anyone who thought the shares were cheap at the end of 2018 was looking at a profit that still included the miners. The shares only got back to their level of October 2018 in February 2020, more than sixteen months later. By December 2025 they were about 26 times as high, which has everything to do with data centres and AI, as I describe in my article on [Nvidia's revenue and profit since 2023](/articles/nvidia-ai-boom-2023).
 
-The shares were back at the level of 1 October 2018 on 14 February 2020, after more than sixteen months. The second tab runs to the end of 2025, when they were almost 26 times as high. That has everything to do with data centres and AI, which I describe in my article on [Nvidia's revenue and profit since 2023](/articles/nvidia-ai-boom-2023).
+## Then and Now: Enphase's Customers Stopped Buying
 
-## Then and Now: Enphase's Sales Stayed at About Half
-
-Enphase, an American company, makes the small devices that turn the power of a solar panel into power for your house. It sells them to distributors and installers, so it can also book revenue long before a product is on a roof. In 2023 those distributors had bought more than they could sell:
+Enphase, also an American company, makes the small devices that turn the power of a solar panel into power for a house. It sells them to distributors and installers, so it can also book revenue long before a product is on a roof. In 2023 those distributors had bought far more than they could sell:
 
 {% capture code_then_now %}
 ```python
@@ -188,15 +176,21 @@ rebased = close.loc["2022-12-02":] / close.loc["2022-12-02"] * 100
 {% endcapture %}
 {% include ft-chart.html id="n18-then-now" src="/assets/data/article-charts.json" label="Enphase's revenue in millions of dollars per quarter, 2022 to 2025, and its share price next to the S&P 500 with 2 December 2022 set to 100" code=code_then_now mcp="What was the revenue of Enphase Energy (ENPH) in each quarter from 2022 to 2025?" %}
 
-Quarterly revenue went from $726 million at the start of 2023 to $263 million a year later. Enphase did what Nvidia had done and shipped less than its customers were selling. For that last quarter it planned a difference of about $130 million. **That explains less than a third of the fall, so most of it was demand that had really gone down.** California had started to pay households much less for the solar power they deliver to the grid, and high interest rates made the panels expensive to finance.
+**Full warehouses explain only a small part of Enphase's fall, and the rest was demand that had really gone.** Like Nvidia, it shipped less than its customers were selling for a while, so that they could clear their stock.[^enph] California had started to pay households much less for the solar power they deliver to the grid, and high interest rates made the panels expensive to finance. At the end of 2025 its revenue was still less than half of its peak and its shares were about 90% below their highest price, while Nvidia's revenue was close to its old peak again within two years.
 
-In the last quarter of 2025 revenue was $343 million, less than half of the peak. The shares closed that year 90% below their highest price, which was on 2 December 2022. Nvidia's revenue had come back to about 3% below its old peak less than two years after it.
+Both companies pointed to unsold products at their customers, and in both cases that was true. My reading is that the demand underneath made the difference, as Nvidia's gamers kept buying once the miners had left. For a company that sells through shops or distributors I would therefore look at its sales to the end customer, when it reports them, and otherwise at inventory and unpaid invoices that grow faster than revenue. Nvidia showed that in the summer of 2018, three months before the warning, although a new product was a perfectly normal explanation for it as well.
 
-Both companies pointed to unsold products at their customers, and in both cases that was true. My reading is that the demand underneath made the difference, as Nvidia's gamers kept buying after the miners had left. For a company that sells through shops or distributors I would therefore look at sales to the end customer, when it reports them, and otherwise at inventory and unpaid invoices that grow faster than revenue. In the quarter to July 2018 Nvidia's inventory rose 37% and its receivables 36%, while revenue fell 3%. That was three months before the warning, although a new product was a normal explanation for it as well.
+[^cnbc]: [CNBC on Nvidia's results and forecast, 15 November 2018](https://www.cnbc.com/2018/11/15/nvidia-earnings-q3-2019.html){:target="_blank"}
+[^aug]: [Nvidia, earnings call of 16 August 2018](https://huggingface.co/spaces/awinml/2-qa-earnings-sentencewise/raw/main/Transcripts/NVDA/2018-Aug-16-NVDA.txt){:target="_blank"}
+[^sec]: [Securities and Exchange Commission, charges against Nvidia, 6 May 2022](https://www.sec.gov/news/press-release/2022-79){:target="_blank"}
+[^nov]: [Nvidia, earnings call of 15 November 2018](https://huggingface.co/spaces/awinml/2-qa-earnings-sentencewise/raw/main/Transcripts/NVDA/2018-Nov-15-NVDA.txt){:target="_blank"}
+[^feb]: [Nvidia, earnings call of 14 February 2019](https://huggingface.co/spaces/awinml/2-qa-earnings-sentencewise/raw/main/Transcripts/NVDA/2019-Feb-14-NVDA.txt){:target="_blank"}
+[^update]: [Nvidia, update of its forecast, 28 January 2019](https://nvidianews.nvidia.com/news/nvidia-updates-financial-guidance-for-fourth-quarter-of-fiscal-year-2019){:target="_blank"}
+[^enph]: [Enphase Energy, earnings call of February 2024](https://finance.yahoo.com/news/enphase-energy-inc-nasdaq-enph-155052227.html){:target="_blank"}
 
 ### Data and method
 
-**Source:** the statements and the prices of the shares, the S&P 500 and ether are from FinancialModelingPrep. The forecast and the reason for it are in Nvidia's [results of 15 November 2018](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2019){:target="_blank"}, and the estimate of analysts in [CNBC's report](https://www.cnbc.com/2018/11/15/nvidia-earnings-q3-2019.html){:target="_blank"}. The second warning is in the [update of 28 January 2019](https://nvidianews.nvidia.com/news/nvidia-updates-financial-guidance-for-fourth-quarter-of-fiscal-year-2019){:target="_blank"}. Gaming revenue, the $18 million of crypto products and the write-offs are in the comments of the chief financial officer on the quarters to [July 2018](https://www.sec.gov/Archives/edgar/data/1045810/000104581018000113/q2fy19cfocommentary.htm){:target="_blank"}, [October 2018](https://www.sec.gov/Archives/edgar/data/1045810/000104581018000148/q3fy19cfocommentary.htm){:target="_blank"} and [January 2019](https://www.sec.gov/Archives/edgar/data/1045810/000104581019000007/q4fy19cfocommentary.htm){:target="_blank"}. The $289 million, the normal level of gaming revenue and the answers of Jensen Huang are from the earnings calls of [May](https://huggingface.co/spaces/awinml/2-qa-earnings-sentencewise/raw/main/Transcripts/NVDA/2018-May-10-NVDA.txt){:target="_blank"}, [August](https://huggingface.co/spaces/awinml/2-qa-earnings-sentencewise/raw/main/Transcripts/NVDA/2018-Aug-16-NVDA.txt){:target="_blank"} and [November 2018](https://huggingface.co/spaces/awinml/2-qa-earnings-sentencewise/raw/main/Transcripts/NVDA/2018-Nov-15-NVDA.txt){:target="_blank"} and [February 2019](https://huggingface.co/spaces/awinml/2-qa-earnings-sentencewise/raw/main/Transcripts/NVDA/2019-Feb-14-NVDA.txt){:target="_blank"}. The fine is in the [announcement of the regulator](https://www.sec.gov/news/press-release/2022-79){:target="_blank"}, and the figures on Enphase's customers are in its [call of February 2024](https://finance.yahoo.com/news/enphase-energy-inc-nasdaq-enph-155052227.html){:target="_blank"}.
+**Source:** the quarterly statements of Nvidia and Enphase and the daily prices of their shares, the S&P 500 and ether, from FinancialModelingPrep. The forecasts, the comments of Nvidia's management and the regulator's findings are from the sources in the notes, and gaming revenue, the sales of crypto products and the write-offs are from the comments of Nvidia's chief financial officer on the quarters to [July 2018](https://www.sec.gov/Archives/edgar/data/1045810/000104581018000113/q2fy19cfocommentary.htm){:target="_blank"}, [October 2018](https://www.sec.gov/Archives/edgar/data/1045810/000104581018000148/q3fy19cfocommentary.htm){:target="_blank"} and [January 2019](https://www.sec.gov/Archives/edgar/data/1045810/000104581019000007/q4fy19cfocommentary.htm){:target="_blank"}. The $289 million of crypto products is from the [earnings call of May 2018](https://huggingface.co/spaces/awinml/2-qa-earnings-sentencewise/raw/main/Transcripts/NVDA/2018-May-10-NVDA.txt){:target="_blank"}.
 
 **How the series is built:** Nvidia's fiscal year ends on the last Sunday of January, and its quarters end in April, July, October and January. Share prices are adjusted for splits and leave out dividends.
 
