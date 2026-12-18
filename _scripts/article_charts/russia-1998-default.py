@@ -62,23 +62,28 @@ def charts() -> dict:
     out = {}
     economics = Economics(start_date="1992-01-01", end_date="2016-12-31")
 
-    # 1. roubles per dollar, in 1998 and from 1995 to 1999
-    rates = economics.get_exchange_rates(period="daily")
+    # 1. roubles per dollar, in 1998, from 1995 to 1999 and, at the end of each month, from 1995 to 2025
+    rates = Economics(start_date="1992-01-01", end_date="2025-12-31").get_exchange_rates(period="daily")
     rates.index = rates.index.astype(str)
-    rouble = rates["Russia"].dropna()
+    rouble_to_2025 = rates["Russia"].dropna().loc[:"2025-12-31"]
+    rouble = rouble_to_2025.loc[:"2016-12-31"]
+    month_end = rouble_to_2025.loc["1995-01-03":]
+    month_end = month_end.groupby(month_end.index.str[:7]).last()
     out["ru-rouble"] = {
         "type": "tabs",
         "title": "Russian roubles per US dollar",
-        "subtitle": "Daily, 5 January to 31 December 1998; and 3 January 1995 to 30 December 1999",
+        "subtitle": "Daily, 5 January to 31 December 1998, and 3 January 1995 to 30 December 1999; last trading day of each month, January 1995 to December 2025",
         "note": [
             "The rate is the number of roubles one dollar buys, so a higher line is a weaker rouble. On 1 January 1998 Russia took three zeros off its currency; the years before are shown in the new roubles.",
             "A dollar cost 6.29 roubles on 14 August 1998 and 20.65 on 31 December. A rouble that bought 15.9 US cents in August bought 4.8 cents at the end of the year, 69.5% less.",
             "In the first weeks of September 1998 few dollars changed hands and the rate went from 20.83 on 8 September to 8.67 on 14 September and back to 16.38 on 18 September.",
+            "The third tab shows the rate on the last trading day of each month. A dollar cost 32.87 roubles at the end of 2013, 120.38 on 11 March 2022, the highest daily rate in the series, and 78.23 on 31 December 2025.",
         ],
         "source": BIS_FX_SOURCE,
         "tabs": [
             tab("1998", chart("line", "Roubles per US dollar", rouble.loc["1998-01-05":"1998-12-31"].to_frame("rouble"), {"rouble": "Roubles per dollar"}, "ratio", 4)),
             tab("1995 to 1999", chart("line", "Roubles per US dollar", rouble.loc["1995-01-03":"1999-12-30"].to_frame("rouble"), {"rouble": "Roubles per dollar"}, "ratio", 4)),
+            tab("1995 to 2025", chart("line", "Roubles per US dollar, end of month", month_end.to_frame("rouble"), {"rouble": "Roubles per dollar"}, "ratio", 4)),
         ],
     }
 
@@ -117,6 +122,7 @@ def charts() -> dict:
         "note": [
             "The refinancing rate is the rate at which the Bank of Russia lent to banks, as a yearly percentage. It was 21% from 6 October 1997, 150% from 27 May to 4 June 1998 and 60% from 24 July 1998.",
             "The share price index is a monthly average in roubles and has no dividends in it. It starts in September 1997. In August 1998 it stood at 24.3 against 100 in October 1997.",
+            "The government's own borrowing cost rose with it: Kharas, Pinto and Ulatov (2001) record a yield on one-year treasury bills of 39.3% on 15 May 1998 and 144.9% on 14 August.",
         ],
         "source": f"{BIS_RATE_SOURCE}; {OECD_SOURCE}",
         "tabs": [
@@ -136,6 +142,7 @@ def charts() -> dict:
         "subtitle": "Gross government debt as a percentage of GDP, end of year, 1995 to 2003; and total reserves including gold, US dollars, end of year, 1993 to 2001",
         "note": [
             "Debt is the gross debt of the government in roubles and in foreign currency together, at the end of the year, divided by that year's GDP. The series doesn't split the debt by currency. Debt owed in dollars counts for more roubles when the rouble falls, without any new borrowing.",
+            "Kharas, Pinto and Ulatov (2001) put the face value of the rouble bills and bonds covered by the restructuring of 17 August 1998 at some $44 billion at the exchange rate of just before, 30% of it held by foreigners.",
             "Reserves are the foreign assets the central bank can use at once: foreign currency, gold, special drawing rights and the reserve position at the IMF.",
         ],
         "source": f"{GMDB_SOURCE}; {WB_RESERVES_SOURCE}",
@@ -181,6 +188,7 @@ def charts() -> dict:
         "note": [
             "In the first tab the rouble line is the number of US cents a rouble buys, so a falling line is a weaker rouble. Both lines are monthly averages divided by their level of June 2014.",
             "Reserves in months of imports are the reserves at the end of the year divided by one month of that year's imports of goods and services.",
+            "Brent averaged $111.90 a barrel in June 2014 and $30.80 in January 2016, 72.5% less. The Bank of Russia raised its rate to 17% on 16 December 2014.",
         ],
         "source": f"{WB_PINK_SOURCE}; {BIS_FX_SOURCE}; World Bank, total reserves in months of imports; {GMDB_SOURCE}",
         "tabs": [
@@ -228,6 +236,7 @@ def charts() -> dict:
         "pair min": (pair.idxmin().to_dict(), pair.min().round(1).to_dict()),
         "monthly rouble 2014-06, 2016-01, 2016-12": (monthly_rouble["2014-06"], monthly_rouble["2016-01"], monthly_rouble["2016-12"]),
         "cover": cover.loc["1994":"2016"].round(1).to_dict(),
+        "rouble 2013, max, 2025": (rouble_to_2025["2013-12-31"], rouble_to_2025.idxmax(), rouble_to_2025.max(), rouble_to_2025["2025-12-31"], month_end.iloc[-1]),
         "sovereign debt crisis years": [y for y, v in crisis["Russia"].items() if v == 1],
     }
     for name, value in facts.items():
