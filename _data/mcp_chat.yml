@@ -470,3 +470,259 @@
     label: EDV in 2022
   - value: +8.9% vs −49.2%
     label: VGSH vs EDV, 2021 to 2025
+- id: ex-mag7
+  server: ft
+  asof: 18 December 2026
+  question: Which of the Magnificent Seven earns its valuation? Compare Apple, Microsoft, Alphabet, Amazon, Nvidia, Meta and Tesla on return on invested capital, free cash flow margin and price-to-earnings, and on how far each fell in 2022.
+  intro: "Whether a company earns its valuation comes down to two things: how much it makes on the capital it uses and how much of its revenue turns into free cash, set against the price the market pays for its earnings. I put the seven on those measures and on how far each fell in 2022."
+  metrics:
+  - /projects/financetoolkit/docs/ratios/return-on-invested-capital-roic
+  - /projects/financetoolkit/docs/ratios#get_free_cash_flow_margin
+  - /projects/financetoolkit/docs/ratios/price-to-earnings-ratio-pe
+  - /projects/financetoolkit/docs/performance#get_calendar_returns
+  tools:
+  - tool: profitability
+    detail: Return on invested capital and free cash flow margin, 2025, the latest full year for all seven
+  - tool: valuation
+    detail: Price to earnings at the latest price, 18 December 2026
+  - tool: performance
+    detail: Calendar returns for 2022, against the S&P 500 (SPY)
+  charts:
+  - id: mcp-mag7-value
+    label: Return on invested capital against price to earnings
+    wide: false
+  - id: mcp-mag7-quality
+    label: Return on invested capital and free cash flow margin, 2025
+    wide: false
+  - id: mcp-mag7-fall
+    label: Return in 2022
+    wide: true
+  table: null
+  answer: 'The market pays most clearly for Apple''s returns: it earns 62% on the capital it uses and keeps 24% of revenue as free cash, and still trades at 37.6 times earnings. Nvidia earns more on capital than any of the seven (86%, with a 45% cash margin) at 28 times earnings, a lower multiple than Apple''s despite the higher returns. Microsoft and Alphabet earn about 26% on capital at 25 and 26 times earnings, the two lowest multiples of the group. Amazon and Tesla are priced on what they may become: Amazon kept 1% of its revenue as free cash in 2025, and Tesla trades at 361 times earnings on a 3.6% return. The 2022 fall says little about any of this: Tesla and Meta lost around 65% that year, Apple and Microsoft the least. Seven companies is a small sample, and the multiples are one day''s prices set against 2025 results, so read this as a pattern, not a verdict.'
+  nums:
+  - value: 86%
+    label: Nvidia ROIC 2025, the highest
+  - value: 25.0x vs 37.6x
+    label: P/E, Microsoft vs Apple
+  - value: −65%
+    label: Tesla's 2022 return, the worst
+  title: Which Magnificent Seven earns its valuation?
+  icon: fa-scale-balanced
+  keywords: magnificent seven mag7 apple aapl microsoft msft alphabet google googl amazon amzn nvidia nvda meta facebook tesla tsla valuation expensive cheap roic return on invested capital free cash flow margin price earnings pe 2022 drawdown fell compare market pays premium
+- id: ex-2022-shelter
+  server: ft
+  asof: 18 December 2026
+  question: 'In 2022 shares and bonds fell together. What actually held up: gold, commodities, short-term Treasury bills, energy shares, value shares, the dollar?'
+  intro: "The usual hedge for a stock portfolio is a bond, and in 2022 it did not work. The question is which assets moved differently from the S&P 500 in that year. I compared nine funds on three things: the calendar return, the largest fall inside the year, and how closely each moved with the S&P 500 month by month."
+  metrics:
+  - /projects/financetoolkit/docs/performance/returns
+  - /projects/financetoolkit/docs/risk/maximum-drawdown-mdd
+  - /projects/financetoolkit/docs/performance/correlation-matrix
+  tools:
+  - tool: performance
+    detail: Calendar returns of nine funds, 2022 and 2023
+  - tool: risk
+    detail: Largest peak-to-trough fall inside 2022
+  - tool: performance
+    detail: Correlation matrix of monthly returns, January to December 2022
+  charts:
+  - id: mcp-shelter-returns
+    label: Return in 2022, the worst fall inside it, and the return in 2023
+    wide: true
+  - id: mcp-shelter-corr
+    label: Correlation with the S&P 500 of monthly returns in 2022
+    wide: false
+  - id: mcp-shelter-matrix
+    label: Correlation of all nine funds in 2022
+    wide: false
+  table: null
+  answer: 'Energy shares rose 66.1% in 2022 and the dollar 9.5%, while long-term Treasuries fell 31.2%. Commodities gained 19.3% and short-term bills 1.4%, and gold ended the year almost flat, down 0.8%. The ride was rough, though: inside the year energy fell as much as 26.1%, commodities 23.2% and gold 21.0%. Value shares lost 2.1% over the year and moved almost in step with the S&P 500 (a correlation of 0.94), so they gave no protection. The assets that moved apart from stocks were the dollar (a correlation of −0.53), gold (0.20) and bills (0.03). That is what held up in this year, not a rule: it covers one year and one inflation shock, and each correlation rests on twelve monthly returns. In 2023 bonds recovered alongside stocks, so the picture changed after the shock.'
+  nums:
+  - value: −18.2% vs +66.1%
+    label: S&P 500 vs energy shares, 2022
+  - value: '−0.53'
+    label: dollar correlation with the S&P 500
+  - value: −31.2%
+    label: long-term Treasuries, 2022, the worst
+  title: What held up in 2022?
+  icon: fa-shield-halved
+  keywords: 2022 shelter hedge diversify diversification bonds stocks fell together gold commodities bills treasury energy value dollar correlation drawdown inflation shock 2023 portfolio
+- id: ex-eu-pharma
+  server: both
+  asof: 18 December 2026
+  title: European pharma ranking
+  icon: fa-pills
+  question: Find Europe's large pharmaceutical companies and tell me which has the strongest finances and the cheapest valuation.
+  intro: "This takes both servers. The Finance Database finds the companies with the filters below, and the Finance Toolkit compares their debt, returns and valuation over 2023 to 2025. I kept seven companies with a European primary listing:"
+  filters:
+  - "country = Germany, France, Switzerland, Denmark, Netherlands, United Kingdom, Italy, Spain, Belgium, Sweden, Ireland, Finland, Norway, Austria"
+  - "sector = Health Care"
+  - "industry_group = Pharma, Biotech & Life Sciences"
+  - "market_cap = Large Cap, Mega Cap"
+  - "primary listing only, on a European exchange"
+  metrics:
+  - /projects/financetoolkit/docs/ratios/return-on-invested-capital-roic
+  - /projects/financetoolkit/docs/ratios/ev-to-ebitda-ratio
+  - /projects/financetoolkit/docs/ratios/price-to-earnings-ratio-pe
+  keywords: pharma pharmaceutical pharmaceuticals drugmaker drug drugs biotech europe european switzerland denmark novo nordisk novartis roche sanofi recordati ucb genmab large companies strongest finances balance sheet debt leverage valuation cheapest cheap ev ebitda price earnings pe roic return on invested capital ranking compare both servers combine together
+  tools:
+  - tool: equities
+    detail: 'Finance Database: 14 European countries, Health Care, Pharma, Biotech and Life Sciences, Large and Mega Cap, primary listings: 31 companies, of which 7 have a European primary listing and were kept'
+    server: fd
+  - tool: solvency
+    detail: 'Finance Toolkit: net debt to EBITDA and EBITDA interest cover of the 7 tickers, 2023 to 2025'
+    server: ft
+  - tool: profitability
+    detail: 'Finance Toolkit: return on invested capital of the 7 tickers, 2023 to 2025'
+    server: ft
+  - tool: valuation
+    detail: 'Finance Toolkit: EV/EBITDA and P/E of the 7 tickers, 2023 to 2025'
+    server: ft
+  charts:
+  - id: mcp-pharma-roic
+    label: Return on invested capital of seven European pharma companies, 2023 to 2025
+    wide: false
+  - id: mcp-pharma-price
+    label: Return on invested capital against EV/EBITDA, 2025
+    wide: false
+  - id: mcp-pharma-debt
+    label: Net debt to EBITDA of seven European pharma companies, 2025
+    wide: false
+  table: null
+  answer: 'Novo Nordisk is the one that is both strong and cheap. Its return on invested capital was 35.1% in 2025, the highest of the seven, and its net debt is less than one year of EBITDA. It trades at 10.9 times EBITDA and 14.1 times earnings, second cheapest on both after Sanofi. Sanofi is the cheapest at 9.4 times EBITDA, but it earns 5.6% on its capital, the lowest of the group. Roche and Novartis have strong returns and low debt but cost more, and UCB has almost no net debt yet trades at 25.2 times EBITDA. The ranking uses one year of accounts in each company''s own currency and cannot see where each drug sits in its patent cycle: Novo''s return on capital fell from 67.5% in 2023, so its low multiple may already price in lower profits.'
+  nums:
+  - value: 35.1%
+    label: Novo Nordisk ROIC 2025, the highest
+  - value: 10.9x vs 9.4x
+    label: EV/EBITDA, Novo Nordisk vs Sanofi
+  - value: 5.6%
+    label: Sanofi ROIC 2025, the lowest
+- id: ex-sector-etfs
+  server: ft
+  asof: 18 December 2026
+  question: Which US sector earned the best return for its risk over the last ten years, and how much did each fall in 2022? Compare the eleven Select Sector SPDR ETFs with SPY.
+  intro: "The question comes down to return per unit of risk, measured by the Sharpe ratio: the return above the 10-year Treasury yield, divided by how much the price moved. The eleven sector ETFs share a history only from 19 June 2018, when the youngest of them, XLC, has data, so the window is eight and a half years, not ten."
+  metrics:
+  - /projects/financetoolkit/docs/performance/returns
+  - /projects/financetoolkit/docs/performance/sharpe-ratio
+  - /projects/financetoolkit/docs/risk/maximum-drawdown-mdd
+  tools:
+  - tool: performance
+    detail: Calendar-year returns of the 11 sector ETFs and SPY, 2018 to 2026
+  - tool: performance
+    detail: Compound annual growth, Sharpe ratio and Sortino ratio, June 2018 to December 2026
+  - tool: volatility_models
+    detail: Annualised volatility of daily returns, June 2018 to December 2026
+  - tool: risk
+    detail: Maximum drawdown, June 2018 to December 2026
+  charts:
+  - id: mcp-sectors-risk
+    label: Annual return against volatility of the sector ETFs and SPY
+    wide: false
+  - id: mcp-sectors-sharpe
+    label: Sharpe ratio of the sector ETFs and SPY
+    wide: false
+  - id: mcp-sectors-2022
+    label: 2022 return and maximum drawdown of the sector ETFs and SPY
+    wide: true
+  table: null
+  answer: 'Technology paid best for its risk: XLK returned 21.1% a year with a Sharpe ratio of 0.73, the only sector with a ratio above SPY''s 0.61. Utilities (0.54) and health care (0.51) came next, but both trailed the index. Energy, real estate and materials did not pay for their risk: energy was the most volatile of the eleven at 31.5% a year and had the deepest drop, 66.8% from peak to trough. In 2022 most sectors fell along with the market, which lost 18.2%: communication services fell 37.6%, consumer discretionary 36.3% and technology 27.5%. Energy was the one big gainer, up 66%, and utilities rose 4.5%. Eight and a half years that include the technology boom of 2019 to 2021 and the rally of 2023 are one history, not a rule: technology needed those strong years to lead, and it still fell 27.5% in 2022.'
+  nums:
+  - value: 0.73 vs 0.61
+    label: Sharpe ratio, technology vs S&amp;P 500
+  - value: −66.8%
+    label: energy, deepest drop since 2018
+  - value: +66%
+    label: energy in 2022, the one big gain
+  title: Which sector paid for its risk?
+  icon: fa-scale-balanced
+  keywords: sector sectors etf etfs select sector spdr xlk xlv xlf xly xlp xle xli xlb xlu xlre xlc spy technology tech health care healthcare utilities energy financials industrials materials real estate communication consumer staples discretionary sharpe ratio return risk volatility drawdown 2022 bear market portfolio
+- id: ex-japan-banks
+  server: both
+  asof: 18 December 2026
+  title: Japanese bank returns and prices
+  icon: fa-building-columns
+  question: Which of Japan's large banks earns the most on its equity and is the cheapest against its book value?
+  intro: "This takes both servers. The Finance Database finds the large banks with five filters, and the Finance Toolkit measures what they earn on their equity and what the market pays for their book value:"
+  filters:
+  - country = Japan
+  - sector = Financials
+  - industry = Banks
+  - market_cap = Large Cap, Mega Cap
+  - only_primary_listing = true
+  metrics:
+  - /projects/financetoolkit/docs/ratios/return-on-equity-roe
+  - /projects/financetoolkit/docs/ratios/price-to-book-ratio-pb
+  keywords: japan japanese tokyo bank banks banking megabank mizuho mufg mitsubishi ufj smfg sumitomo mitsui financial trust resona mebuki concordia chiba shizuoka japan post shinkin return on equity roe price to book pb book value cheap cheapest earns most large companies compare both servers combine together
+  tools:
+  - tool: equities
+    detail: 'Finance Database: Japan, Financials, Banks, Large and Mega Cap, primary listings: 12 companies'
+    server: fd
+  - tool: profitability
+    detail: 'Finance Toolkit: return on equity of the 12 tickers, 2020 to 2025'
+    server: ft
+  - tool: valuation
+    detail: 'Finance Toolkit: price to book of the 12 tickers, 2020 to 2025'
+    server: ft
+  charts:
+  - id: mcp-jpbanks-roe
+    label: Return on equity of twelve Japanese banks, 2025
+    wide: false
+  - id: mcp-jpbanks-value
+    label: Return on equity against price to book, 2025
+    wide: false
+  - id: mcp-jpbanks-trend
+    label: Return on equity of four large banks, 2020 to 2025
+    wide: true
+  table: null
+  answer: 'Mizuho earns the most on its equity, 11.5% in 2025, with Mitsubishi UFJ close behind at 11.3%. Both trade at about 1.3 times book value, so the best earner is not the cheapest. Sumitomo Mitsui Trust is the cheapest of the large banks against book: 0.97 times, with a return of 9.5%. Divide the price to book by the return and you get what the market pays for each unit of that return: about 10 for Sumitomo Mitsui Trust, against about 12 for Mizuho and Mitsubishi UFJ. That is a rough measure, and a low multiple can also mean the market doubts the return will last. The ranking rests on one year of accounts per bank, in yen, and rising Japanese interest rates could lift these banks'' earnings and change the order.'
+  nums:
+  - value: 11.5%
+    label: Mizuho return on equity, 2025
+  - value: 0.97x vs 1.34x
+    label: price to book, Sumitomo Mitsui Trust vs Mizuho
+  - value: 10x vs 12x
+    label: price to book per point of return, Trust vs Mizuho
+- id: ex-yield-curve
+  server: ft
+  asof: 18 December 2026
+  question: The US yield curve was inverted for longer than ever. What did earlier inversions predict, and where is the curve now?
+  intro: "Whether an inverted curve still means a recession comes down to two things: how often an inversion came before a downturn, and how long the wait was. The 10-year minus 3-month spread goes back to 1976, so I used it for the history and the 10-year minus 2-year spread for the latest reading."
+  metrics:
+  - /projects/financetoolkit/docs/fixedincome/yield-curve-spread
+  - /projects/financetoolkit/docs/risk/maximum-drawdown-mdd
+  tools:
+  - tool: rates
+    detail: US 10-year minus 3-month spread, monthly, 1976 to November 2026
+  - tool: macroeconomics
+    detail: US recession indicator, monthly, 1976 to 2026
+  - tool: macroeconomics
+    detail: S&P 500 price index (Shiller), monthly, 1976 to December 2026
+  - tool: search_metrics
+    detail: Which spread the rates tool calculates
+  - tool: fixed_income
+    detail: US 10-year minus 2-year spread, monthly, 1990 to December 2026 (the earliest 2-year series)
+  - tool: rates
+    detail: The 10-year minus 3-month spread, sampled quarterly for the chart
+  charts:
+  - id: mcp-curve-spread
+    label: US 10-year minus 3-month spread, 1976 to 2026
+    wide: true
+  - id: mcp-curve-lead
+    label: Months from the first inversion to the next recession
+    wide: false
+  - id: mcp-curve-dd
+    label: Largest fall in the S&P 500 within 48 months of the first inversion
+    wide: false
+  table: null
+  answer: 'The inversion of late 2022 is the longest since 1976: on the 10-year minus 3-month spread the curve stayed below zero for 26 months, where the longest earlier run lasted 20 months, from 1978 to 1980. Earlier inversions did what the textbook says. Every US recession in the data was preceded by one, and in six cases the downturn came 10 to 20 months after the first inverted month. The S&P 500 fell between 15% and 51% in the 48 months after those six inversions. This time no recession has come in the four years since the curve first inverted, and the index fell 11% in spring 2025 before making new highs in 2026. The 10-year minus 2-year spread has been positive since September 2024; in December 2026 it was +0.18 percentage points, down from +0.71 a year earlier. Six cases is a handful, not a statistic: the signal said a downturn was likely, not when, and the 1998 inversion lasted seven months with no recession until 2001.'
+  nums:
+  - value: 26 months
+    label: longest inversion since 1976
+  - value: 10 to 20
+    label: months to the next recession, six cases
+  - value: +0.18 pp
+    label: 10y − 2y spread, December 2026
+  title: Does an inverted curve still warn?
+  icon: fa-chart-line
+  keywords: yield curve inversion inverted inverts 10 year 2 year 3 month spread slope recession recessions downturn warning signal predict forecast predicts stock market drawdown s&p 500 sp500 history us treasury rates term spread
