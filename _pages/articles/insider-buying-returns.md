@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "When a chief executive buys shares of their own company with their own money, it is read as a sign that the shares are cheap. The research agrees, mostly for small companies. I looked at what an investor could have done with that signal in the S&P 500 over 22 years."
 key_points:
-  - "In an average quarter from 2004 to 2025, insiders bought shares on the open market at about a fifth of S&P 500 companies, and at about a third after the collapse of Lehman Brothers, in the summer of 2011 and at the start of the pandemic."
-  - "Bought each quarter after the purchases were public, the companies whose insiders bought returned 10.9% a year and the rest 11.0%, with more ups and downs for the buyers."
-  - "First purchases, repeated purchases and purchases without sales did no better beyond what could be chance, and the share of companies with insider buying said nothing about the index in the year after."
+  - "In an average quarter, insiders bought shares at about a fifth of S&P 500 companies, and at about a third after the three sharpest falls of the period: the collapse of Lehman Brothers, the summer of 2011 and the start of the pandemic."
+  - "The companies whose insiders had bought returned about 11% a year afterwards, the same as the rest of the index, with larger ups and downs."
+  - "No kind of insider buying did clearly better, and a wave of buying across the index said nothing about how the market did in the year after."
 cover:
   image: /assets/images/articles/insider-buying-returns/cover.jpg
   alt: "Portrait of a young merchant in a black cap and red silk sleeves at a table with a patterned carpet, opening a letter, with notes, scales and a seal pinned to the green wall of his office."
@@ -30,17 +30,15 @@ cover:
 
 From 2004 to 2025, the insiders of an average S&P 500 company bought shares on the open market in about one quarter out of five. Those purchases are public within two business days of the trade, and a whole industry of newsletters and screens follows them.
 
-Does insider buying predict returns? In the S&P 500 it did not. Held from the end of each quarter in which their insiders had bought, those companies returned 10.9% a year from 2004 to 2025, and the companies where nobody bought returned 11.0%. That matters for anyone who uses insider buying as a reason to look closer at a large company, because the signal that the research found in the whole market left little behind in its largest names.
+Does insider buying predict returns? In the S&P 500 it did not. From 2004 to 2025 the companies whose insiders had just bought returned about 11% a year afterwards, and so did the companies where nobody bought.
 
-The textbook claim is that insiders know more about their company than anyone outside it, and that their purchases have been followed by higher returns. This test does not overturn that. It covers large companies only, where the research already found the effect weakest, and it uses what an outside investor sees: the count of purchases per quarter, from the members of the S&P 500 at the time, including the companies that left the index later.
+The textbook claim is that insiders know more about their company than anyone outside it, and that their purchases have been followed by higher returns. This test does not overturn that. It covers only large companies, where the research already found the effect weakest, and only what an outside investor could see at the time.
 
 ## Insiders Know More, Mostly About Small Companies
 
-Insiders are the officers, directors and large shareholders of a company. In the US they report their trades in its shares to the Securities and Exchange Commission on Form 4. Whether those trades carry information is an old question. Jeffrey Jaffe tested it in 1974 on the monthly official summary of insider trades, after earlier studies had found that shares rose more than the market in the months after several insiders bought.[^jaffe]
+Insiders are the officers, directors and large shareholders of a company, and in the US they report their trades in its shares to the Securities and Exchange Commission. Jeffrey Jaffe tested whether those trades carry information as early as 1974.[^jaffe] The most cited test is that of Josef Lakonishok and Inmoo Lee, on all US listed companies from 1975 to 1995.[^lakonishok] Purchases predicted returns and sales did not, which fits the reasons people trade: an insider sells to pay for a house or to spread their wealth, but buys for one reason only. The effect came from smaller companies. They also found that insiders buy after prices have fallen.
 
-The most cited test is that of Josef Lakonishok and Inmoo Lee, who studied the insider trades in all companies on the New York, American and Nasdaq exchanges from 1975 to 1995.[^lakonishok] Purchases predicted returns and sales did not, which fits the reasons people trade: an insider sells to pay for a house or to spread their wealth, but buys for one reason only. The effect came from smaller companies. They also found that insiders as a group are contrarians, who buy after prices have fallen, and that they called the market's moves better than a simple contrarian rule.
-
-That last point is the first thing the S&P 500 shows. Insider buying came in waves, and the waves came after sharp falls:
+In the S&P 500, insider buying came in waves, and each wave followed a sharp fall:
 
 {% capture code_share %}
 ```python
@@ -81,13 +79,15 @@ share = insiders.groupby("Quarter")["Buyer"].mean()
 {% endcapture %}
 {% include ft-chart.html id="ins-share" src="/assets/data/article-charts.json" label="Share of S&P 500 companies whose insiders bought shares on the open market, by quarter, 2004 to 2025" code=code_share mcp="For the S&P 500 members at each quarter-end from 2004 to 2025, including companies that left the index later, give per quarter the share of companies whose insiders made at least one open market purchase, from the insider trade statistics." %}
 
-**In an average quarter, insiders bought at about a fifth of S&P 500 companies, and at about a third in three quarters: at the end of 2008, in the summer of 2011 and at the start of 2020.** Those were the quarters after Lehman Brothers collapsed, after Standard & Poor's cut the credit rating of the United States while the euro crisis spread, and in which the pandemic closed much of the economy.
+**In an average quarter, insiders bought at about a fifth of S&P 500 companies, and at about a third after each of the three sharpest falls.** The first wave came at the end of 2008, after Lehman Brothers collapsed. The second came in the summer of 2011, when Standard & Poor's cut the credit rating of the United States while the euro crisis spread, and the third at the start of 2020, when the pandemic closed much of the economy.
 
-The companies themselves followed the same pattern. Over the year before a purchase, the median buyer's shares had risen about 4%, against about 13% for the companies where nobody bought. Insiders in large companies bought shares that had fallen behind, as Lakonishok and Lee found for the whole market.
+The same held company by company. In the year before a purchase, the shares of the typical buyer had risen about 4%, against about 13% at the companies where nobody bought. Insiders bought shares that had fallen behind, as Lakonishok and Lee found for the whole market.
 
 ## Buyers and Non-Buyers Earned the Same
 
-The simplest way to use the signal is to hold the companies whose insiders bought. At the end of every quarter I split the members into those with at least one insider purchase in that quarter, about 70 companies in a typical quarter, and the rest. Each group is held with equal weights over the next quarter, by which time every purchase was public, and then rebuilt:
+The simplest way to use the signal is to own the companies whose insiders bought, about 70 in a typical quarter. At the end of every quarter I split the index into those companies and the rest, and held each group for the next quarter, by which time every purchase was public.
+
+Over 22 years the two groups ended up in almost the same place:
 
 {% capture code_growth %}
 ```python
@@ -135,15 +135,15 @@ per_year = growth.iloc[-1] ** (4 / len(returns)) - 1
 {% endcapture %}
 {% include ft-chart.html id="ins-growth" src="/assets/data/article-charts.json" label="Growth of 1 dollar in S&P 500 companies with and without insider purchases, rebuilt every quarter, 2004 to 2025" code=code_growth mcp="For the S&P 500 members at each quarter-end from 2004 to 2025, split the companies into those whose insiders made an open market purchase in the quarter and the rest, hold each group with equal weights over the next quarter with dividends, and give the growth of 1 dollar and the return per year of both groups." %}
 
-**From the spring of 2004 to the end of 2025, the companies whose insiders bought returned 10.9% a year, and the companies without an insider purchase 11.0%.** The buyers led in just under half of the quarters, and a gap this small could simply be chance. Their ups and downs were larger: in 2008 and again in 2020 they fell further and rose faster.
+**From 2004 to the end of 2025, the companies whose insiders bought returned about 11% a year, the same as the companies without an insider purchase.** The small gap between them could simply be chance.
 
-An investor would have felt the difference along the way. The buyers were heavy in shares that had just fallen, so the group swung more with the cycle: in the last quarter of 2008 it lost 28% against 25% for the rest, and in the spring of 2009 it gained 32% against 22%. Over 22 years those swings added up to the same result as holding the rest of the index.
+Along the way the buyers had a rougher ride. They were mostly shares that had just fallen, so they fell a little further at the end of 2008 and rose much faster in the spring of 2009.
 
 ## Neither Repeated Buys Nor First Buys Did Better
 
-A purchase can mean little. A new director buys a few shares to show commitment, or an executive buys every year in the same month. Lauren Cohen, Christopher Malloy and Lukasz Pomorski separated such routine trades from opportunistic ones. The routine trades were followed by essentially no extra return, and all of the information sat in the opportunistic ones.[^cohen] The quarterly counts here can't follow one insider, but they can pick out the companies that bought for the first time in two years, those with several purchases, and those where insiders bought without anyone selling.
+A purchase can mean little: a new director buys a few shares to show commitment, or an executive buys every year in the same month. Lauren Cohen, Christopher Malloy and Lukasz Pomorski found that all of the information sat in the other, opportunistic trades.[^cohen] The data here can't follow one insider, but it can pick out first purchases in two years, companies with several purchases, and companies where insiders bought and nobody sold.
 
-Held the same way, none of them pulled clearly ahead of the companies without purchases:
+Held the same way, none of them did clearly better than the companies without purchases:
 
 {% capture code_checks %}
 ```python
@@ -205,13 +205,11 @@ gaps["Same fall in the year before"] = (within[True] - within[False]).mean() * 4
 {% endcapture %}
 {% include ft-chart.html id="ins-checks" src="/assets/data/article-charts.json" label="Return per year of S&P 500 companies with insider purchases above those without, for several kinds of purchase and periods, 2004 to 2025" code=code_checks mcp="For the S&P 500 members at each quarter-end from 2004 to 2025, compare the equal-weighted return over the next quarter of companies whose insiders bought for the first time in two years, made three or more open market purchases, or bought without any insider sales, with the companies without an insider purchase, and give each gap per year." %}
 
-**The largest gap, for companies where insiders bought and nobody sold, was 1.8 points a year, and like every other gap here it could simply be chance.** The first purchases in two years, closest to Cohen and his co-authors' opportunistic trades, did slightly worse than the companies without purchases.
-
-Comparing buyers with companies whose shares had fallen as much in the year before changes nothing either, so the contrarian timing doesn't hide a gain. Insider sales, which the research expects to say little, said little: the fifth of members with the most insider sales earned about the same as those with none.
+**The best of them, the companies where insiders bought and nobody sold, earned almost 2% a year more, and even that gap could simply be chance.** The first purchases in two years, closest to the opportunistic trades, did slightly worse than the companies without purchases. Comparing the buyers only with companies whose shares had fallen as far did not change the result either.
 
 ## Where It Misleads: Insiders Bought Early in 2008
 
-Insider buying is also read as a signal for the market as a whole: when many insiders buy at once, the market should be near a low, and Lakonishok and Lee found that insiders as a group did call the market's moves in 1975 to 1995. The three peaks of buying did come shortly before strong years. But the same signal was flashing a year earlier, when the fall had only begun:
+Insider buying is also read as a signal for the whole market: when many insiders buy at once, the market should be near a low, and Lakonishok and Lee found that insiders as a group did call the market's moves. In the S&P 500 the three peaks of buying did come shortly before strong years, but the same signal was already flashing a year earlier, when the fall had only begun:
 
 {% capture code_market %}
 ```python
@@ -256,19 +254,17 @@ correlation = share.corr(next_year)
 {% endcapture %}
 {% include ft-chart.html id="ins-market" src="/assets/data/article-charts.json" label="Share of S&P 500 companies with insider purchases against the return of the S&P 500 in the year after, by quarter, 2004 to 2024" code=code_market mcp="For each quarter from 2004 to 2024, give the share of S&P 500 members whose insiders made an open market purchase and the return of SPY with dividends over the 12 months after the quarter-end, and the correlation between the two." %}
 
-**Across the quarters, the share of companies with insider buying said nothing about the year after: the correlation between the two was zero.** At the end of 2007 insiders bought at more than a quarter of the companies, and the index fell 37% in the year that followed. A year later the share was about a third and the index rose 26%. Insiders were right that prices had become low, but they were early by a year in 2008.
+**Across all the quarters, more insider buying in the index did not point to a better year for the market.** At the end of 2007 insiders bought at more than a quarter of the companies, and the index lost more than a third in the year that followed. A year later they bought at about a third, and the index rose about a quarter. Insiders were right that prices had become low, but in 2008 they were a year early.
 
-Next to that, the data counts purchases, not their size. A director's purchase of a few thousand dollars counts the same as a chief executive's purchase of millions. A test on the dollar value per company might find more. The quarterly counts also start the clock at the quarter-end, up to three months after a trade. Lakonishok and Lee found that prices moved little around the trades and the reports themselves, so the delay should cost little, but an investor who follows each filing would buy sooner.
-
-The sensitivity check splits the 22 years in two halves. From 2004 to 2014 the buyers led by half a point a year, and from 2015 to 2025 by 0.15 points. Both halves point the same way, with a gap close to zero.
+The data counts purchases, not their size, so a director's purchase of a few thousand dollars counts the same as a chief executive's purchase of millions, and a test on the dollar value might find more. The test also buys at the end of the quarter, up to three months after a trade. Lakonishok and Lee found that prices moved little around the trades themselves, so that delay should cost little. Splitting the 22 years into two halves gives the same answer in both: a gap close to zero.
 
 ## What This Means for an Insider Signal
 
-In large US companies, the insider purchases an outside investor can see did not lead to higher returns from 2004 to 2025. The companies whose insiders bought earned what the rest of the S&P 500 earned, with larger swings, because insiders bought what had fallen. That holds for first purchases, repeated purchases and purchases without sales, in both halves of the period.
+In large US companies, the insider purchases an outside investor can see did not lead to higher returns from 2004 to 2025. The companies whose insiders bought earned what the rest of the S&P 500 earned, with larger swings, because insiders bought what had fallen. No kind of purchase changed that, in either half of the period.
 
-For a professional, insider buying in a large company says something about the people running it. It shows that the board is willing to put its own money in after a fall, which can matter for a credit view or an engagement. In the S&P 500 it was not something the price had missed, so on its own it did not add return. Where the research found the effect, in smaller and less followed companies, the signal is worth testing on its own terms, with the size of each purchase and the date of each filing.
+For a professional, insider buying in a large company still says something about the people running it: the board is willing to put its own money in after a fall. It was not something the price had missed, though, so on its own it did not add return. Where the research found the effect, in smaller and less followed companies, the signal is worth testing on its own terms, with the size of each purchase and the date of each filing.
 
-The number to watch is the share of companies with insider buying. A rise towards a third has marked the deepest falls of the period, but it came both before and after the low, so it tells you that prices have fallen a lot, and very little about whether they have stopped falling.
+The number to watch is the share of companies with insider buying. A rise towards a third marked the deepest falls of the period, but it came both before and after the low, so it tells you that prices have fallen a lot and very little about whether they have stopped falling.
 
 [^jaffe]: [Jaffe (1974), Special Information and Insider Trading, Journal of Business 47(3)](https://doi.org/10.1086/295655){:target="_blank"}
 [^lakonishok]: [Lakonishok and Lee (2001), Are Insider Trades Informative?, Review of Financial Studies 14(1)](https://doi.org/10.1093/rfs/14.1.79){:target="_blank"}
