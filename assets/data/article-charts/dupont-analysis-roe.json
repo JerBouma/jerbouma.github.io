@@ -1,0 +1,1046 @@
+{
+ "charts": {
+  "dpa-sectors": {
+   "title": "Profit margin and asset turnover by sector",
+   "type": "tabs",
+   "tabs": [
+    {
+     "label": "Margin and turnover",
+     "title": "Profit margin and asset turnover by sector",
+     "subtitle": "S&P 500 non-financial members, median net profit margin and median asset turnover (revenue over average total assets), fiscal years 1990 to 2024",
+     "source": "S&P 500 members and financial statements via FinancialModelingPrep; data to 31 December 2025",
+     "type": "scatter",
+     "xname": "Asset turnover (times a year)",
+     "yname": "Net profit margin",
+     "xformat": "number",
+     "yformat": "percent",
+     "points": [
+      {
+       "name": "Basic Materials",
+       "x": 0.84,
+       "y": 0.072
+      },
+      {
+       "name": "Communication Services",
+       "x": 0.55,
+       "y": 0.091
+      },
+      {
+       "name": "Consumer Cyclical",
+       "x": 1.19,
+       "y": 0.058
+      },
+      {
+       "name": "Consumer Defensive",
+       "x": 1.16,
+       "y": 0.079
+      },
+      {
+       "name": "Energy",
+       "x": 0.54,
+       "y": 0.066
+      },
+      {
+       "name": "Healthcare",
+       "x": 0.72,
+       "y": 0.098
+      },
+      {
+       "name": "Industrials",
+       "x": 0.92,
+       "y": 0.073
+      },
+      {
+       "name": "Technology",
+       "x": 0.65,
+       "y": 0.136
+      },
+      {
+       "name": "Utilities",
+       "x": 0.31,
+       "y": 0.093
+      }
+     ]
+    },
+    {
+     "label": "Leverage",
+     "title": "Equity multiplier by sector",
+     "subtitle": "S&P 500 non-financial members, median average total assets over average equity, fiscal years 1990 to 2024",
+     "source": "S&P 500 members and financial statements via FinancialModelingPrep; data to 31 December 2025",
+     "type": "hbar",
+     "format": "number",
+     "x": [
+      "Utilities",
+      "Communication Services",
+      "Industrials",
+      "Consumer Defensive",
+      "Basic Materials",
+      "Consumer Cyclical",
+      "Energy",
+      "Healthcare",
+      "Technology"
+     ],
+     "series": [
+      {
+       "name": "Median equity multiplier",
+       "data": [
+        3.72,
+        2.76,
+        2.69,
+        2.65,
+        2.61,
+        2.49,
+        2.23,
+        2.2,
+        1.89
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Return on equity",
+     "title": "Return on equity by sector",
+     "subtitle": "S&P 500 non-financial members, median net income over average equity, fiscal years 1990 to 2024",
+     "source": "S&P 500 members and financial statements via FinancialModelingPrep; data to 31 December 2025",
+     "type": "hbar",
+     "format": "percent",
+     "x": [
+      "Consumer Defensive",
+      "Industrials",
+      "Consumer Cyclical",
+      "Technology",
+      "Healthcare",
+      "Basic Materials",
+      "Communication Services",
+      "Energy",
+      "Utilities"
+     ],
+     "series": [
+      {
+       "name": "Median return on equity",
+       "data": [
+        0.216,
+        0.182,
+        0.174,
+        0.172,
+        0.165,
+        0.16,
+        0.147,
+        0.119,
+        0.102
+       ]
+      }
+     ]
+    }
+   ],
+   "note": [
+    "Each point is the median of all company-years in the sector, fiscal years 1990 to 2024 (10,199 company-years of 598 companies). The DuPont analysis multiplies net profit margin, asset turnover and the equity multiplier into the return on equity; medians of the three parts don't multiply exactly to the median return on equity.",
+    "Sectors are those of the company profiles. Financial companies and real estate are left out, as their assets and debt work differently."
+   ]
+  },
+  "dpa-trend": {
+   "title": "The parts of return on equity over time",
+   "type": "tabs",
+   "tabs": [
+    {
+     "label": "The three parts",
+     "title": "The parts of return on equity over time",
+     "subtitle": "S&P 500 non-financial members, median of each part by fiscal year, 1990 = 100, 1990 to 2024",
+     "source": "S&P 500 members and financial statements via FinancialModelingPrep; data to 31 December 2025",
+     "type": "line",
+     "format": "number",
+     "digits": 0,
+     "x": [
+      "1990",
+      "1991",
+      "1992",
+      "1993",
+      "1994",
+      "1995",
+      "1996",
+      "1997",
+      "1998",
+      "1999",
+      "2000",
+      "2001",
+      "2002",
+      "2003",
+      "2004",
+      "2005",
+      "2006",
+      "2007",
+      "2008",
+      "2009",
+      "2010",
+      "2011",
+      "2012",
+      "2013",
+      "2014",
+      "2015",
+      "2016",
+      "2017",
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024"
+     ],
+     "series": [
+      {
+       "name": "Net profit margin",
+       "data": [
+        100.0,
+        84.0,
+        75.6,
+        84.5,
+        122.7,
+        122.9,
+        137.8,
+        135.3,
+        134.6,
+        132.7,
+        138.7,
+        102.1,
+        102.2,
+        128.6,
+        151.9,
+        169.1,
+        166.6,
+        167.0,
+        159.5,
+        137.8,
+        180.0,
+        188.9,
+        182.8,
+        198.6,
+        188.4,
+        180.7,
+        176.9,
+        192.8,
+        210.9,
+        216.8,
+        197.1,
+        248.5,
+        229.5,
+        240.2,
+        242.2
+       ]
+      },
+      {
+       "name": "Return on equity",
+       "data": [
+        100.0,
+        84.8,
+        86.2,
+        91.9,
+        110.1,
+        108.1,
+        111.7,
+        113.5,
+        116.0,
+        120.9,
+        118.1,
+        92.2,
+        78.8,
+        95.2,
+        112.7,
+        123.2,
+        121.6,
+        127.0,
+        113.8,
+        89.8,
+        110.6,
+        120.5,
+        108.2,
+        108.0,
+        109.8,
+        105.9,
+        105.9,
+        112.1,
+        123.2,
+        114.1,
+        90.7,
+        138.1,
+        118.5,
+        115.2,
+        110.0
+       ]
+      },
+      {
+       "name": "Equity multiplier",
+       "data": [
+        100.0,
+        100.6,
+        101.5,
+        105.3,
+        105.0,
+        108.5,
+        111.2,
+        112.0,
+        120.4,
+        116.2,
+        117.0,
+        120.0,
+        122.0,
+        116.8,
+        112.5,
+        104.6,
+        101.6,
+        102.8,
+        110.5,
+        108.9,
+        105.5,
+        107.9,
+        107.0,
+        105.7,
+        107.5,
+        116.0,
+        119.4,
+        118.0,
+        113.5,
+        118.9,
+        120.5,
+        120.0,
+        115.1,
+        112.0,
+        112.4
+       ]
+      },
+      {
+       "name": "Asset turnover",
+       "data": [
+        100.0,
+        98.4,
+        96.6,
+        95.3,
+        94.8,
+        93.2,
+        90.7,
+        87.8,
+        83.2,
+        84.3,
+        81.9,
+        73.5,
+        71.8,
+        71.9,
+        72.9,
+        70.3,
+        73.0,
+        71.1,
+        69.3,
+        62.7,
+        63.7,
+        66.0,
+        59.8,
+        56.8,
+        58.2,
+        54.5,
+        52.1,
+        53.4,
+        54.5,
+        52.1,
+        47.2,
+        50.8,
+        53.2,
+        52.3,
+        50.1
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Levels",
+     "title": "Return on equity and net profit margin",
+     "subtitle": "S&P 500 non-financial members, median by fiscal year, 1990 to 2024",
+     "source": "S&P 500 members and financial statements via FinancialModelingPrep; data to 31 December 2025",
+     "type": "line",
+     "format": "percent",
+     "digits": 0,
+     "x": [
+      "1990",
+      "1991",
+      "1992",
+      "1993",
+      "1994",
+      "1995",
+      "1996",
+      "1997",
+      "1998",
+      "1999",
+      "2000",
+      "2001",
+      "2002",
+      "2003",
+      "2004",
+      "2005",
+      "2006",
+      "2007",
+      "2008",
+      "2009",
+      "2010",
+      "2011",
+      "2012",
+      "2013",
+      "2014",
+      "2015",
+      "2016",
+      "2017",
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024"
+     ],
+     "series": [
+      {
+       "name": "Return on equity",
+       "data": [
+        0.148,
+        0.126,
+        0.128,
+        0.136,
+        0.164,
+        0.161,
+        0.166,
+        0.169,
+        0.172,
+        0.179,
+        0.175,
+        0.137,
+        0.117,
+        0.141,
+        0.167,
+        0.183,
+        0.181,
+        0.189,
+        0.169,
+        0.133,
+        0.164,
+        0.179,
+        0.161,
+        0.16,
+        0.163,
+        0.157,
+        0.157,
+        0.166,
+        0.183,
+        0.169,
+        0.135,
+        0.205,
+        0.176,
+        0.171,
+        0.163
+       ]
+      },
+      {
+       "name": "Net profit margin",
+       "data": [
+        0.048,
+        0.04,
+        0.036,
+        0.04,
+        0.058,
+        0.059,
+        0.066,
+        0.064,
+        0.064,
+        0.063,
+        0.066,
+        0.049,
+        0.049,
+        0.061,
+        0.072,
+        0.081,
+        0.079,
+        0.08,
+        0.076,
+        0.066,
+        0.086,
+        0.09,
+        0.087,
+        0.095,
+        0.09,
+        0.086,
+        0.084,
+        0.092,
+        0.1,
+        0.103,
+        0.094,
+        0.118,
+        0.109,
+        0.114,
+        0.115
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Net margin",
+     "title": "What lifted the net profit margin",
+     "subtitle": "S&P 500 non-financial members, median by fiscal year, 1990 = 100, 1990 to 2024: operating margin, share of operating profit left after interest, and share of pre-tax profit left after tax",
+     "source": "S&P 500 members and financial statements via FinancialModelingPrep; data to 31 December 2025",
+     "type": "line",
+     "format": "number",
+     "digits": 0,
+     "x": [
+      "1990",
+      "1991",
+      "1992",
+      "1993",
+      "1994",
+      "1995",
+      "1996",
+      "1997",
+      "1998",
+      "1999",
+      "2000",
+      "2001",
+      "2002",
+      "2003",
+      "2004",
+      "2005",
+      "2006",
+      "2007",
+      "2008",
+      "2009",
+      "2010",
+      "2011",
+      "2012",
+      "2013",
+      "2014",
+      "2015",
+      "2016",
+      "2017",
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024"
+     ],
+     "series": [
+      {
+       "name": "Operating margin",
+       "data": [
+        100.0,
+        78.3,
+        90.1,
+        95.2,
+        109.9,
+        113.0,
+        116.9,
+        123.7,
+        119.8,
+        121.4,
+        127.9,
+        110.6,
+        111.2,
+        111.0,
+        131.8,
+        136.9,
+        135.1,
+        140.1,
+        132.6,
+        133.8,
+        154.7,
+        157.3,
+        150.9,
+        147.7,
+        149.1,
+        148.9,
+        145.5,
+        147.4,
+        147.8,
+        149.2,
+        150.2,
+        170.7,
+        166.9,
+        173.7,
+        172.6
+       ]
+      },
+      {
+       "name": "Kept after tax",
+       "data": [
+        100.0,
+        102.8,
+        99.0,
+        99.1,
+        99.6,
+        100.4,
+        101.3,
+        100.3,
+        102.0,
+        101.5,
+        102.0,
+        102.3,
+        103.4,
+        109.2,
+        108.5,
+        110.1,
+        110.2,
+        109.8,
+        109.7,
+        109.3,
+        109.2,
+        109.8,
+        110.6,
+        111.6,
+        110.8,
+        112.8,
+        114.8,
+        116.5,
+        127.3,
+        128.9,
+        131.5,
+        129.0,
+        127.1,
+        127.2,
+        127.8
+       ]
+      },
+      {
+       "name": "Kept after interest",
+       "data": [
+        100.0,
+        98.7,
+        100.4,
+        103.0,
+        104.7,
+        100.3,
+        102.6,
+        101.1,
+        101.9,
+        103.7,
+        101.6,
+        99.1,
+        103.1,
+        105.3,
+        106.6,
+        109.7,
+        109.3,
+        107.6,
+        105.1,
+        104.1,
+        105.1,
+        105.5,
+        104.7,
+        105.8,
+        104.7,
+        103.0,
+        102.2,
+        104.4,
+        103.5,
+        102.3,
+        103.9,
+        107.3,
+        105.4,
+        105.9,
+        104.0
+       ]
+      }
+     ],
+     "markers": [
+      {
+       "x": "2018",
+       "label": "US tax cut"
+      }
+     ]
+    }
+   ],
+   "note": [
+    "Medians of the members of each fiscal year (154 companies in 1990, about 400 from 2020), so the line also moves as the index changes. The medians of the three parts don't multiply exactly to the median return on equity.",
+    "The extended DuPont analysis splits the net margin into the operating margin, the interest burden (pre-tax profit over operating profit) and the tax burden (net income over pre-tax profit). The US corporate tax rate fell from 35% to 21% from 2018."
+   ]
+  },
+  "dpa-persist": {
+   "title": "How long each part lasts",
+   "type": "tabs",
+   "tabs": [
+    {
+     "label": "Five years later",
+     "title": "Top fifth still in the top fifth five years later",
+     "subtitle": "S&P 500 non-financial members with positive equity in the top fifth of each part, share in the top fifth again five years later, fiscal years 1990 to 2019 (followed to 2024)",
+     "source": "S&P 500 members and financial statements via FinancialModelingPrep; data to 31 December 2025",
+     "type": "bar",
+     "format": "percent",
+     "digits": 0,
+     "x": [
+      "Asset turnover",
+      "Equity multiplier",
+      "Net profit margin",
+      "Return on equity"
+     ],
+     "series": [
+      {
+       "name": "Still in the top fifth",
+       "data": [
+        0.833,
+        0.679,
+        0.568,
+        0.5
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Next year",
+     "title": "Change in return on assets the year after, by change in turnover and in margin",
+     "subtitle": "S&P 500 non-financial members, fifths on the change in asset turnover or in net profit margin over the fiscal year, median change in return on assets over the next fiscal year in percentage points, fiscal years 1990 to 2023",
+     "source": "S&P 500 members and financial statements via FinancialModelingPrep; data to 31 December 2025",
+     "type": "bar",
+     "format": "number",
+     "digits": 2,
+     "x": [
+      "Lowest",
+      "2",
+      "3",
+      "4",
+      "Highest"
+     ],
+     "xname": "Change over the year, fifth",
+     "series": [
+      {
+       "name": "Fifths on the change in turnover",
+       "data": [
+        -0.2,
+        -0.18,
+        -0.13,
+        0.33,
+        0.45
+       ]
+      },
+      {
+       "name": "Fifths on the change in margin",
+       "data": [
+        1.73,
+        0.1,
+        -0.1,
+        -0.14,
+        -0.61
+       ]
+      }
+     ]
+    }
+   ],
+   "note": [
+    "Five years later: the fifths are formed among the members of each fiscal year with positive equity; a company counts when it is a member with positive equity in both years (1,415 company-years for return on equity).",
+    "Next year: return on assets is the net profit margin times the asset turnover. The fifths are formed each year, the median change per fifth is averaged over the years. The highest minus the lowest fifth is +0.65 percentage points for turnover (t-value 3.5) and -2.34 for margin (t-value -6.8), both too large to be chance."
+   ]
+  },
+  "dpa-fade": {
+   "title": "Return on equity in the five years after, by fifth",
+   "type": "tabs",
+   "tabs": [
+    {
+     "label": "Five years",
+     "title": "Return on equity in the five years after, by fifth",
+     "subtitle": "S&P 500 non-financial members with positive equity, median return on equity in the year of the sort and the five fiscal years after, by fifth on return on equity, fiscal years 1990 to 2019",
+     "source": "S&P 500 members and financial statements via FinancialModelingPrep; data to 31 December 2025",
+     "type": "line",
+     "format": "percent",
+     "digits": 0,
+     "xname": "Years after the sort",
+     "x": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+     ],
+     "series": [
+      {
+       "name": "Highest fifth",
+       "data": [
+        0.369,
+        0.333,
+        0.308,
+        0.294,
+        0.282,
+        0.271
+       ]
+      },
+      {
+       "name": "Fifth 4",
+       "data": [
+        0.226,
+        0.213,
+        0.208,
+        0.207,
+        0.198,
+        0.194
+       ]
+      },
+      {
+       "name": "Fifth 3",
+       "data": [
+        0.166,
+        0.16,
+        0.157,
+        0.157,
+        0.159,
+        0.158
+       ]
+      },
+      {
+       "name": "Fifth 2",
+       "data": [
+        0.11,
+        0.112,
+        0.116,
+        0.119,
+        0.122,
+        0.123
+       ]
+      },
+      {
+       "name": "Lowest fifth",
+       "data": [
+        0.013,
+        0.063,
+        0.083,
+        0.091,
+        0.098,
+        0.103
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Return",
+     "title": "Return in the year after the accounts, by fifth on return on equity",
+     "subtitle": "S&P 500 non-financial members with positive equity, average return with dividends over the year from 1 May after the fiscal year, minus that of the equally weighted average member, fiscal years 1990 to 2023",
+     "source": "S&P 500 members, financial statements and daily prices via FinancialModelingPrep; data to 31 December 2025",
+     "type": "bar",
+     "format": "percent",
+     "digits": 1,
+     "x": [
+      "Lowest",
+      "2",
+      "3",
+      "4",
+      "Highest"
+     ],
+     "xname": "Return on equity, fifth",
+     "series": [
+      {
+       "name": "1990 to 2023",
+       "data": [
+        0.0137,
+        -0.0066,
+        -0.0149,
+        -0.0092,
+        0.0018
+       ]
+      }
+     ]
+    }
+   ],
+   "note": [
+    "Five years: a company is followed in its own accounts after the sort, also after it left the index; companies taken over or delisted drop out of the later years, which lifts the lower fifths a little.",
+    "Return: the highest minus the lowest fifth is -1.2 percentage points a year (t-value -0.5), a gap that could be chance. A day without a price, such as after a takeover, earns the average member."
+   ]
+  },
+  "dpa-negative": {
+   "title": "Members with negative equity",
+   "type": "tabs",
+   "tabs": [
+    {
+     "label": "Share of members",
+     "title": "Members with negative equity",
+     "subtitle": "S&P 500 non-financial members, share with average equity below zero, by fiscal year, 1990 to 2024",
+     "source": "S&P 500 members and financial statements via FinancialModelingPrep; data to 31 December 2025",
+     "type": "bar",
+     "format": "percent",
+     "digits": 0,
+     "x": [
+      "1990",
+      "1991",
+      "1992",
+      "1993",
+      "1994",
+      "1995",
+      "1996",
+      "1997",
+      "1998",
+      "1999",
+      "2000",
+      "2001",
+      "2002",
+      "2003",
+      "2004",
+      "2005",
+      "2006",
+      "2007",
+      "2008",
+      "2009",
+      "2010",
+      "2011",
+      "2012",
+      "2013",
+      "2014",
+      "2015",
+      "2016",
+      "2017",
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024"
+     ],
+     "series": [
+      {
+       "name": "Negative equity",
+       "data": [
+        0.019,
+        0.019,
+        0.019,
+        0.012,
+        0.012,
+        0.01,
+        0.01,
+        0.01,
+        0.009,
+        0.018,
+        0.008,
+        0.008,
+        0.004,
+        0.004,
+        0.004,
+        0.0,
+        0.014,
+        0.003,
+        0.013,
+        0.019,
+        0.019,
+        0.012,
+        0.021,
+        0.017,
+        0.025,
+        0.022,
+        0.04,
+        0.035,
+        0.052,
+        0.048,
+        0.047,
+        0.062,
+        0.07,
+        0.074,
+        0.067
+       ]
+      }
+     ]
+    },
+    {
+     "label": "McDonald's",
+     "title": "McDonald's return on equity and net profit margin",
+     "subtitle": "Net income over average equity and net income over revenue, fiscal years 2000 to 2024",
+     "source": "Company filings via FinancialModelingPrep; data to 31 December 2025",
+     "type": "line",
+     "format": "percent",
+     "digits": 0,
+     "x": [
+      "2000",
+      "2001",
+      "2002",
+      "2003",
+      "2004",
+      "2005",
+      "2006",
+      "2007",
+      "2008",
+      "2009",
+      "2010",
+      "2011",
+      "2012",
+      "2013",
+      "2014",
+      "2015",
+      "2016",
+      "2017",
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024"
+     ],
+     "series": [
+      {
+       "name": "Return on equity",
+       "data": [
+        0.21,
+        0.175,
+        0.09,
+        0.132,
+        0.174,
+        0.177,
+        0.232,
+        0.156,
+        0.301,
+        0.332,
+        0.345,
+        0.379,
+        0.368,
+        0.357,
+        0.33,
+        0.454,
+        1.919,
+        -1.898,
+        -1.244,
+        -0.833,
+        -0.59,
+        -1.214,
+        -1.165,
+        -1.581,
+        -1.934
+       ]
+      },
+      {
+       "name": "Net profit margin",
+       "data": [
+        0.139,
+        0.11,
+        0.058,
+        0.086,
+        0.122,
+        0.136,
+        0.17,
+        0.105,
+        0.183,
+        0.2,
+        0.205,
+        0.204,
+        0.198,
+        0.199,
+        0.173,
+        0.178,
+        0.19,
+        0.228,
+        0.282,
+        0.286,
+        0.246,
+        0.325,
+        0.267,
+        0.332,
+        0.317
+       ]
+      }
+     ]
+    }
+   ],
+   "note": [
+    "Equity turns negative when a company pays out more in buybacks and dividends over the years than it has earned and raised. The return on equity then has a negative denominator: a profitable company shows a negative return, and one close to zero equity an enormous one."
+   ]
+  }
+ }
+}
