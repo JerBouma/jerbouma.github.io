@@ -61,7 +61,7 @@ def text_index(frame):
 
 def charts() -> dict:
     out = {}
-    economics = Economics(start_date="1990-01-01", end_date="2024-12-31")
+    economics = Economics(start_date="1990-01-01", end_date="2025-12-31")
     three = ["Ireland", "Spain", "United States"]
 
     # 1. house prices: in money, after inflation, against incomes and next to Spain and the US
@@ -71,6 +71,9 @@ def charts() -> dict:
     houses = pd.DataFrame({"nominal": nominal_all["Ireland"], "real": real_all["Ireland"]}).loc["1995Q1":"2016Q4"]
     peak_quarter = houses["nominal"].idxmax()
     houses = houses / houses.loc[peak_quarter] * 100
+    # the same two indices up to the end of 2025, with the same 2007 peak at 100
+    houses_2025 = pd.DataFrame({"nominal": nominal_all["Ireland"], "real": real_all["Ireland"]}).loc["1995Q1":"2025Q4"]
+    houses_2025 = houses_2025 / houses_2025.loc[peak_quarter] * 100
     income = to_income.loc["1995Q1":"2016Q4"]
     income = income / income.mean() * 100
     countries = nominal_all[three].loc["1995Q1":"2016Q4"]
@@ -78,15 +81,17 @@ def charts() -> dict:
     out["ie-houses"] = {
         "type": "tabs",
         "title": "House prices in Ireland",
-        "subtitle": "Quarterly, seasonally adjusted, first quarter of 1995 to fourth quarter of 2016, second quarter of 2007 = 100; house prices against disposable income per person, average of 1995 to 2016 = 100; and nominal house prices in Ireland, Spain and the United States, first quarter of 1995 = 100",
+        "subtitle": "Quarterly, seasonally adjusted, first quarter of 1995 to fourth quarter of 2016 and, in the second tab, to fourth quarter of 2025, second quarter of 2007 = 100; house prices against disposable income per person, average of 1995 to 2016 = 100; and nominal house prices in Ireland, Spain and the United States, first quarter of 1995 = 100",
         "note": [
             "The nominal index follows the prices paid for homes. The real index divides it by the deflator of consumer spending, so it shows prices after inflation. Both are set to 100 in the second quarter of 2007, the quarter in which the nominal index was highest.",
-            "The second tab divides the nominal index by disposable income per person. A value of 120 means homes cost 20% more against incomes than on average over the 22 years shown.",
+            "In the last quarter of 2025 the nominal index stood at 123.2 and the real index at 94.9, both against the second quarter of 2007. The nominal index first passed its 2007 peak in the third quarter of 2022.",
+            "The third tab divides the nominal index by disposable income per person. A value of 120 means homes cost 20% more against incomes than on average over the 22 years shown.",
             "The index is a national average. Prices in Dublin rose further and fell further than prices in the rest of the country.",
         ],
         "source": OECD_HOUSE_SOURCE,
         "tabs": [
-            tab("Prices", chart("line", "House prices, nominal and after inflation", houses, {"nominal": "Nominal", "real": "After inflation"}, "number", 1)),
+            tab("Prices, 1995 to 2016", chart("line", "House prices, nominal and after inflation, 1995 to 2016", houses, {"nominal": "Nominal", "real": "After inflation"}, "number", 1)),
+            tab("Prices, 1995 to 2025", chart("line", "House prices, nominal and after inflation, 1995 to 2025", houses_2025, {"nominal": "Nominal", "real": "After inflation"}, "number", 1)),
             tab("Against incomes", chart("line", "House prices against disposable income per person", income.to_frame("ratio"), {"ratio": "Price to income"}, "number", 1)),
             tab("Three countries", chart("line", "Nominal house prices in Ireland, Spain and the United States", countries, {"Ireland": "Ireland", "Spain": "Spain", "United States": "United States"}, "number", 1)),
         ],

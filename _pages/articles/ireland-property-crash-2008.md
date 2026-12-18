@@ -4,7 +4,7 @@ seo_title: "Irish Property Crash 2008 Explained: Housing Boom to Bailout"
 date: 2028-09-12 15:00:00 +0200
 last_modified_at: 2028-09-12
 permalink: /articles/ireland-property-crash-2008
-excerpt: "Irish house prices fell 54.3% between the second quarter of 2007 and the first quarter of 2013. Government debt went from 23.7% of GDP in 2006 to 118.9% in 2012, because the state had guaranteed what its banks owed."
+excerpt: "Through the 2000s Ireland borrowed and built, and when house prices fell, the debts of its banks became the debts of the state."
 description: "The Irish property crash of 2008 in data: house prices fell 54.3%, unemployment rose from 5.0% to 16.1% and government debt went from 23.7% to 118.9% of GDP."
 layout: single
 classes: wide-sidebar article-document
@@ -13,11 +13,7 @@ collection: article
 tags: [Macroeconomics, History]
 share: true
 series: history
-standfirst: "In 2006 Ireland had a budget surplus and a public debt of less than a quarter of GDP. Four years later it needed a loan from the European Union and the IMF."
-key_points:
-  - "Irish house prices were 4.9 times their level of early 1995 in the second quarter of 2007, and then fell 54.3% to the first quarter of 2013."
-  - "Household debt rose from 50.5% of GDP in early 2002 to 93.9% in mid-2007, and unemployment went from 5.0% in June 2007 to 16.1% in December 2011."
-  - "Government debt went from 23.7% of GDP at the end of 2006 to 118.9% at the end of 2012, with a deficit of 32.1% of GDP in 2010, the year the largest sums went into the banks."
+standfirst: "In the middle of the 2000s Ireland had a growing economy, cheap loans and a government that owed very little. A few years later it had to ask Europe and the IMF for help."
 cover:
   image: /assets/images/articles/ireland-property-crash-2008/cover.jpg
   alt: "Three newly built houses with boarded-up windows stand on bare ground behind a steel gate and a wire fence, under a blue sky."
@@ -28,13 +24,11 @@ cover:
   license: "https://creativecommons.org/publicdomain/zero/1.0/"
 ---
 
-In the second quarter of 2007 a home in Ireland cost 4.9 times what it had cost at the start of 1995. By the first quarter of 2013 the price had fallen 54.3%, back to the level of the year 2000.
+In the middle of the 2000s Ireland was one of the success stories of Europe. The 'Celtic Tiger', as its fast-growing economy had been called since the 1990s, had grown quickly for more than a decade, and the government ran a budget surplus in most years. In the last years of the boom much of that growth came from building and selling homes. This is the story of how it ended, and of how a fall in house prices brought down a state that had hardly any debt of its own.
 
-How does a fall in house prices bring down a state that had a budget surplus and a debt of 23.7% of GDP? It went through the banks. Irish households and developers had borrowed the money for the boom from Irish banks, the banks had borrowed much of it abroad, and on 30 September 2008 the government guaranteed what the banks owed. From then on the losses on property loans were the taxpayer's, and at the end of 2012 the government owed 118.9% of GDP. A low public debt therefore says little about how safe a state is when its banks owe more than twice the national income and have lent most of it against property. I follow the episode with the house prices of the OECD, the credit data of the Bank for International Settlements, Eurostat's unemployment rate and the public finances in the Global Macro Database, from 1995 to 2016, and compare it with China's property downturn from 2021 to the end of 2024.
+## Twelve Years in Which Prices Only Rose
 
-## House Prices Fell 54.3% in Six Years
-
-The boom ran for twelve years before it turned. It started with good reasons. The population grew from 3.6 million in 1995 to 4.4 million in 2007, and the ten-year interest rate came down from 8.3% in 1995 to 4.7% in 1999, the year Ireland joined the euro. Irish house prices with the peak quarter at 100, against incomes in the second tab and next to Spain and the United States in the third:
+The boom started for good reasons. Ireland's population grew by more than a fifth between 1995 and 2007, and when the country joined the euro in 1999 the interest it paid to borrow fell to close to what Germany paid. More people in work and cheaper loans meant more demand for homes, and prices rose year after year. Irish house prices from 1995, with the highest quarter of the boom at 100:
 
 {% capture code_houses %}
 ```python
@@ -42,42 +36,49 @@ The boom ran for twelve years before it turned. It started with good reasons. Th
 import pandas as pd
 from financetoolkit import Economics
 
-economics = Economics(start_date="1995-01-01", end_date="2016-12-31")
+economics = Economics(start_date="1995-01-01", end_date="2025-12-31")
 
 nominal = economics.get_house_prices(countries=["Ireland", "Spain", "United States"], quarterly=True)
 real = economics.get_house_prices(countries="Ireland", quarterly=True, inflation_adjusted=True)["Ireland"]
 to_income = economics.get_house_prices(countries="Ireland", quarterly=True, measure="price_to_income")["Ireland"]
 
-# Irish prices with the highest quarter of the nominal index at 100
-prices = pd.DataFrame({"Nominal": nominal["Ireland"], "After inflation": real})
-prices.index = prices.index.astype(str)
-peak_quarter = prices["Nominal"].idxmax()
-prices = prices / prices.loc[peak_quarter] * 100
+# Irish prices with the highest quarter of the nominal index up to 2016 at 100
+prices_2025 = pd.DataFrame({"Nominal": nominal["Ireland"], "After inflation": real})
+prices_2025.index = prices_2025.index.astype(str)
+prices_2025 = prices_2025.loc["1995Q1":"2025Q4"]
+peak_quarter = prices_2025["Nominal"].loc[:"2016Q4"].idxmax()
+prices_2025 = prices_2025 / prices_2025.loc[peak_quarter] * 100
 
-# the fall from the peak to the lowest quarter after it
+# the first tab stops in 2016, the second runs to the end of 2025
+prices = prices_2025.loc[:"2016Q4"]
+
+# the fall from the peak to the lowest quarter after it, and where prices stood at the end of 2025
 fall = prices["Nominal"].loc[peak_quarter:].min() / 100 - 1
+end_2025 = prices_2025.loc["2025Q4"]
 
-# prices against income per person, with the average of the period at 100
+# prices against income per person, with the average of 1995 to 2016 at 100
 to_income.index = to_income.index.astype(str)
+to_income = to_income.loc["1995Q1":"2016Q4"]
 to_income = to_income / to_income.mean() * 100
 
 # the three countries with the first quarter of 1995 at 100
 countries = nominal.copy()
 countries.index = countries.index.astype(str)
+countries = countries.loc["1995Q1":"2016Q4"]
 countries = countries / countries.loc["1995Q1"] * 100
 ```
 {% endcapture %}
-{% include ft-chart.html id="ie-houses" src="/assets/data/article-charts.json" label="Nominal and real house prices in Ireland from 1995 to 2016, house prices against disposable income per person, and nominal house prices in Ireland, Spain and the United States" code=code_houses mcp="How did the quarterly OECD house price index of Ireland move from the first quarter of 1995 to the fourth quarter of 2016, in nominal terms and after inflation, in which quarter did it peak and how far did it fall afterwards, what did the price-to-income ratio do, and how do nominal prices in Spain and the United States compare when the first quarter of 1995 is set to 100?" %}
+{% include ft-chart.html id="ie-houses" src="/assets/data/article-charts.json" label="Nominal and real house prices in Ireland from 1995 to 2016 and from 1995 to 2025, house prices against disposable income per person, and nominal house prices in Ireland, Spain and the United States" code=code_houses mcp="How did the quarterly OECD house price index of Ireland move from the first quarter of 1995 to the fourth quarter of 2025, in nominal terms and after inflation, in which quarter up to 2016 did it peak, how far did it fall afterwards and where did it stand in the fourth quarter of 2025 against that peak, what did the price-to-income ratio do from 1995 to 2016, and how do nominal prices in Spain and the United States compare when the first quarter of 1995 is set to 100?" %}
 
-**The index peaked in the second quarter of 2007 and fell 54.3% to the first quarter of 2013.** After inflation the fall was 51.7%, measured from the real peak a quarter earlier. The low was at the level of the second quarter of 2000, so seven years of price rises were undone, and at the end of 2016 prices were 32.2% below the peak.
+**By the spring of 2007 a home cost almost five times what it had cost in 1995, and over the next six years it lost more than half of that price.**
 
-The comparison with the two other housing busts of those years shows how far Ireland had gone. With early 1995 at 100, Irish prices stood at 491 at their peak and Spanish prices at 343. The falls that followed were 36.5% in Spain and 21.3% in the United States on the same OECD measure.
+Incomes had not kept up with this. Measured against what people earned, homes had become far more expensive than usual, and buyers closed the gap with larger mortgages. What a family could pay for a house therefore came to depend on how much a bank was willing to lend, and when the banks stopped lending, prices fell back to where they had been in 2000.
 
-Incomes had not kept up with any of this. At the start of 2007 a home cost 48.5% more against disposable income per person than on average between 1995 and 2016. Buyers closed that gap with mortgages, and the price they paid depended on how much a bank was willing to lend.
+The recovery took a long time. Prices started to climb again after 2013 and passed their old peak in 2022. In the last quarter of 2025 they were about a quarter above the level of 2007, although after inflation they were still about 5% below it.
 
-## Fixed Investment Reached 31.0% of GDP
+## Ireland Became a Building Site
 
-Rising prices made building pay, and Ireland built. Fixed investment is everything a country spends in a year on homes, offices, roads and machines, and in Ireland much of the growth was homes. Investment as a share of GDP in Ireland, Spain and Germany:
+Rising prices made building pay, and developers borrowed to put up homes and offices across the country. Fixed investment is everything a country spends in a year on homes, offices, roads and machines. As a share of GDP in Ireland, Spain and Germany:
 
 {% capture code_building %}
 ```python
@@ -94,17 +95,15 @@ investment = investment.loc["1995":"2014"]
 {% endcapture %}
 {% include ft-chart.html id="ie-building" src="/assets/data/article-charts.json" label="Fixed investment as a percentage of GDP in Ireland, Spain and Germany, 1995 to 2014" code=code_building mcp="What was gross fixed capital formation as a share of GDP in Ireland, Spain and Germany in each year from 1995 to 2014 according to the Global Macro Database, and in which year did the Irish share peak?" %}
 
-**Irish fixed investment went from 18.1% of GDP in 1995 to 31.0% in 2006, and was down to 16.5% in 2011.** Germany invested 19.5% of GDP in 2006. Spain, with its own housing boom, reached 30.1%.
+**In 2006 almost a third of Irish GDP went into fixed investment, against about a fifth in Germany.**
 
-Karl Whelan's [account of the crisis](https://www.karlwhelan.com/Papers/Whelan-IrelandPaper-June2013.pdf){:target="_blank"} counts 93,000 homes completed in 2006, against 50,000 in 2000 and 19,000 in 1990. That was in a country of 4.4 million people.
+Much of it was homes, and the jobs followed. Patrick Honohan, governor of the central bank when he reviewed the crisis in 2010, found that construction went from about one in fourteen workers in the mid-1990s to more than one in eight by 2007.[^honohan]
 
-The workforce moved with it. The [report of Patrick Honohan](https://assets.gov.ie/static/documents/the-irish-banking-crisis-regulatory-and-financial-stability-policy-2003-2008-honohan-r.pdf){:target="_blank"}, then governor of the central bank, puts the share of workers in construction at about 7% in the early and mid-1990s and at over 13% by 2007. The commission of investigation under Peter Nyberg [found](https://assets.gov.ie/static/documents/misjudging-risk-causes-of-the-systemic-banking-crisis-in-ireland-nyberg-report.pdf){:target="_blank"} that construction output was 20% of GDP at the end of 2005.
+A large part of the economy therefore depended on buyers who kept coming. When they stopped, half-finished estates like the one in the photo above stayed that way, and the builder's job, the tax on each sale and the developer's loan were lost at the same time.
 
-A fifth of the economy and an eighth of the jobs therefore depended on buyers who kept coming. When they stopped, half-finished estates like the one in the photo above stayed that way, and the builders' jobs, the tax on each sale and the developer's loan were lost together.
+## The Banks Borrowed Abroad to Lend at Home
 
-## Household Debt Rose From 50.5% to 93.9% of GDP in Five Years
-
-The money for the homes was borrowed. The Bank for International Settlements counts every loan and debt security that households owe, whoever the lender is. Household debt as a share of GDP in Ireland, Spain and the United States, with the debt of companies added in the second tab:
+The money for all of this was borrowed, by families for their homes and by developers for their projects. The Bank for International Settlements counts every loan and debt security that households owe, whoever the lender is. Household debt as a share of GDP in Ireland, Spain and the United States:
 
 {% capture code_credit %}
 ```python
@@ -130,15 +129,15 @@ current_account = economics.get_current_account_balance_to_gdp_ratio(countries="
 {% endcapture %}
 {% include ft-chart.html id="ie-credit" src="/assets/data/article-charts.json" label="Household debt as a percentage of GDP in Ireland, Spain and the United States from 2002 to 2014, and the debt of households and non-financial companies together from 1995 to 2014" code=code_credit mcp="What was total credit to households as a share of GDP in Ireland, Spain and the United States in each quarter from the first quarter of 2002 to the fourth quarter of 2014 according to the BIS, and what was total credit to the private non-financial sector in the same countries from the first quarter of 1995?" %}
 
-**Irish households owed 50.5% of GDP in the first quarter of 2002 and 93.9% in the second quarter of 2007, the quarter in which prices peaked.** Spanish households ended those five years at 81.1% and American households at 97.8%. Ireland had started close to Spain and ended close to the United States.
+**In five years Irish households went from owing about half of a year's GDP to owing almost all of it.**
 
-Irish savers did not have that kind of money, so the banks got it elsewhere. The country as a whole had a small surplus on its current account in 2003, which means it lent a little to the rest of the world, and a deficit of 6.5% of GDP in 2007. Honohan's report shows where that went. At the end of 2003 Irish banks owed the rest of the world a net 10% of GDP, and by early 2008 "borrowing, mainly for property, had jumped to over 60 per cent of GDP".
+Irish savers did not have that kind of money, so the banks raised it abroad, from other banks and from investors who bought their bonds. In his report Honohan wrote that by early 2008 the banks' net borrowing from the rest of the world, "mainly for property, had jumped to over 60 per cent of GDP".[^honohan]
 
-That made the banks depend on lenders who could leave. [Mexico had the same weakness as a government in 1994](/articles/tequila-crisis-1994), with short-term paper that foreign investors stopped renewing. In Ireland the borrowers were private banks and the paper was deposits and bonds, but the effect of a stop was the same.
+That made the banks depend on lenders who could leave at short notice. [Mexico had the same weakness in 1994](/articles/tequila-crisis-1994), when foreign investors stopped renewing the government's short-term debt. In Ireland the borrowers were private banks, but a lender who stops lending has the same effect on both.
 
-## Unemployment Went From 5.0% to 16.1%
+## The Builders Lost Their Jobs First
 
-The building stopped first, and the jobs went with it. The unemployment rate from 2000 to 2016, with the growth of the economy in the second tab:
+From the summer of 2007 prices slipped, developers could no longer sell what they had built and the building sites went quiet. Unemployment in Ireland from 2000:
 
 {% capture code_jobs %}
 ```python
@@ -161,15 +160,25 @@ growth = growth.loc["2000Q1":"2014Q4"]
 {% endcapture %}
 {% include ft-chart.html id="ie-jobs" src="/assets/data/article-charts.json" label="Unemployment rate of Ireland from January 2000 to December 2016, and real GDP growth against a year earlier from 2000 to 2014" code=code_jobs mcp="What was the monthly unemployment rate of Ireland from January 2000 to December 2016 according to Eurostat, in which month was it highest, and how did Irish real GDP grow against the same quarter a year earlier from the first quarter of 2000 to the fourth quarter of 2014?" %}
 
-**Unemployment was 5.0% in June 2007 and 16.1% in December 2011.** Between 2000 and 2007 it had averaged 4.7%. It passed 10% in January 2009, four months after the guarantee, and stayed at or above that level until May 2015.
+**Unemployment went from about one worker in twenty in 2007 to about one in six at the end of 2011.**
 
-The economy shrank for nine quarters in a row. From the first quarter of 2008 to the first quarter of 2010 GDP was lower than a year earlier in every quarter, and in the last quarter of 2008 it was 9.6% lower.
+From the start of 2008 the economy shrank for more than two years without a break. Many people left the country to find work elsewhere, which the unemployment rate doesn't show, since it only counts those who stayed and were looking.
 
-For the government this was the first of two bills. Fewer people in work meant less income tax and more benefits, and the taxes on property sales disappeared with the sales. The budget went from a surplus of 2.8% of GDP in 2006 to a deficit of 7.0% in 2008, the year of the guarantee and before the state had put capital into a bank.
+For the government this was the first bill. Fewer people in work meant less income tax and more benefits, and the taxes on property sales disappeared with the sales. In 2008, before the state had put any capital into a bank, the surplus of the boom years had already turned into a deficit.
 
-## Government Debt Went From 23.7% to 118.9% of GDP
+## One Night in September 2008
 
-The second bill came from the banks. Government debt and the budget balance from 1995 to 2014, with what investors asked on Irish and German ten-year bonds in the third tab:
+The second bill came from the banks. In the middle of September 2008 Lehman Brothers, an American investment bank, collapsed, and banks around the world stopped lending to each other. The Irish banks had funded their property loans with exactly that kind of borrowing.
+
+**Two weeks after Lehman, on the night of 29 September, the Irish government decided to guarantee what its banks owed.**
+
+The guarantee covered the deposits and most other debts of six banks. The commission of investigation under Peter Nyberg later put the sum at €375 billion, "well over twice GNP".[^nyberg] It kept the banks funded. It also meant that whatever the banks lost on their property loans, the state would have to make good.
+
+How much that was became clear over the next two years. In 2009 the government set up NAMA, an agency that took the largest property loans off the banks, and it paid less than half of what they were worth on paper.[^nama] The rest of the loss stayed with the banks, which needed new capital, and most of it came from the state.
+
+## The Banks' Losses Became the State's Debt
+
+By 2011 the state had put about €64 billion of capital into the banks.[^inquiry] Government debt and the budget balance of Ireland from 1995:
 
 {% capture code_debt %}
 ```python
@@ -198,21 +207,15 @@ gap = yields["Ireland"] - yields["Germany"]
 {% endcapture %}
 {% include ft-chart.html id="ie-debt" src="/assets/data/article-charts.json" label="Government debt and budget balance of Ireland as a percentage of GDP from 1995 to 2014, and ten-year government bond yields of Ireland and Germany from 2007 to 2014" code=code_debt mcp="What were the government debt and the government budget balance of Ireland as a share of GDP in each year from 1995 to 2014 according to the Global Macro Database, and what was the monthly long-term interest rate of Ireland and of Germany from January 2007 to December 2014 according to the OECD?" %}
 
-On the night of 29 September 2008, two weeks after Lehman Brothers failed, the government decided to guarantee the deposits and most other liabilities of six Irish banks. Nyberg's report puts the amount at €375 billion, "well over twice GNP". The guarantee kept the banks funded, and it made their losses the state's problem.
+**Government debt went from less than a quarter of GDP in 2006 to more than the whole of GDP in 2012.**
 
-Those losses were large. NAMA, the agency set up to take the property loans off the banks, [paid €31.8 billion for loans of €74 billion](https://www.nama.ie/our-work/loan-acquisition){:target="_blank"}, a discount of 57%. By 2011 the state had put €64.2 billion of capital into the banks, according to the [report of the parliamentary inquiry](https://inquiries.oireachtas.ie/banking/wp-content/uploads/2016/01/02106-HOI-BE-Report-Volume1.pdf){:target="_blank"}.
+The deficit was largest in 2010, the year the most money went into the banks. A shrinking economy made the ratio worse on its own, since the same debt weighs more against a smaller GDP.
 
-**Government debt went from 23.7% of GDP at the end of 2006 to 118.9% at the end of 2012.** The deficits of 2008 to 2012 add up to 74.9% of GDP, and the economy was 10.6% smaller in euros in 2012 than in 2007, which raises the ratio on its own.
+Bond investors had been relaxed about Ireland for a long time, and in 2007 it borrowed at almost the same rate as Germany. By the autumn of 2010 they asked far more, and in November of that year Ireland agreed a rescue loan with the European Union and the IMF.[^imf] Part of it was Ireland's own cash and pension reserves, and a large part was meant for the banks. When the programme ended, in December 2013, Ireland paid less to borrow for ten years than it had in 2007.
 
-The deficit of 2010 alone was 32.1% of GDP. An [article in the central bank's Quarterly Bulletin](https://www.centralbank.ie/docs/default-source/publications/quarterly-bulletins/quarterly-bulletin-signed-articles/treatment-of-special-bank-interventions.pdf?sfvrsn=4){:target="_blank"} attributes 20 percentage points of it to support for the banks.
+## Then and Now: China Built Even More, With Its Own Savings
 
-Bond investors took a while to see it coming. In 2007 Ireland paid 0.09 percentage points more than Germany to borrow for ten years. The yield went to 8.22% in November 2010, the month Ireland agreed a loan with the European Union and the IMF, and to 12.45% in July 2011, which was 9.71 points above the German yield.
-
-The [loan](https://www.imf.org/en/News/Articles/2015/09/14/01/49/pr10496){:target="_blank"} was €85 billion, of which €17.5 billion was Ireland's own cash and pension reserves, and the inquiry report puts the part meant for the banks at some €35 billion. The IMF arrangement [expired on 15 December 2013](https://www.imf.org/en/News/Articles/2015/09/14/01/49/pr13507){:target="_blank"}. In that month Ireland paid 3.48% on ten-year bonds.
-
-## Then and Now: China's House Prices Fell 15.9% in Three Years
-
-Fourteen years after the Irish peak, house prices turned in a much larger economy that had built even more. Chinese house prices from 2015 to 2024, with investment and debt in the other tabs:
+About fourteen years after the Irish peak, house prices turned in a far larger economy that had built even more. In 2020 the Chinese authorities limited how much property developers could borrow, with rules known as the 'three red lines'. Late in 2021 China Evergrande, one of the largest developers, warned investors that it might not be able to pay what it owed.[^evergrande] In early 2024 a court in Hong Kong ordered it to be wound up. By then the IMF estimated that property and the activity around it made up about a fifth of the Chinese economy.[^imfchina] Chinese house prices from 2015, with the highest quarter at 100:
 
 {% capture code_then_now %}
 ```python
@@ -247,27 +250,31 @@ current_account = economics.get_current_account_balance_to_gdp_ratio(countries="
 {% endcapture %}
 {% include ft-chart.html id="ie-then-now" src="/assets/data/article-charts.json" label="Prices of newly built homes in China from 2015 to 2024, fixed investment as a percentage of GDP from 2000 to 2024 and debt of households and companies as a percentage of GDP from 2008 to 2024" code=code_then_now mcp="How did the BIS residential property price index of China move from the first quarter of 2015 to the fourth quarter of 2024, in nominal terms and after inflation, in which quarter did it peak, what was gross fixed capital formation as a share of GDP in China from 2000 to 2024, and what was total credit to households and to the private non-financial sector as a share of GDP from the first quarter of 2008 to the fourth quarter of 2024?" %}
 
-In August 2020 the Chinese authorities put limits on what property developers could borrow, known as the three red lines. On 3 December 2021 China Evergrande, one of the largest developers, [told investors](https://www1.hkexnews.hk/listedco/listconews/sehk/2021/1203/2021120302119.pdf){:target="_blank"} it might not have the funds to meet its obligations, and on 29 January 2024 a Hong Kong court [ordered it to be wound up](https://www.hkexnews.hk/listedco/listconews/sehk/2024/0129/2024012900565.pdf){:target="_blank"}. The IMF's [country report of January 2022](https://www.imf.org/-/media/files/publications/cr/2022/english/1chnea2022001.pdf){:target="_blank"} put its liabilities at over $300 billion, and a [later IMF study](https://www.imf.org/-/media/files/publications/cr/2024/english/1chnea2024002.pdf){:target="_blank"} estimates that property-related activity made up about 20% of Chinese GDP.
+**Three years after their peak, Chinese prices had fallen about a sixth, less than half as far as Irish prices in the same time.**
 
-**Prices of new homes in 70 Chinese cities peaked in the third quarter of 2021 and were 15.9% lower in the fourth quarter of 2024.** After inflation the fall was 18.0%. Irish prices were 36.4% lower thirteen quarters after their own peak, so the Chinese fall was less than half as fast.
+The build-up looks familiar. China invested an even larger share of its GDP than Ireland did at its peak, and its households had more than tripled their debt against GDP in the thirteen years before the peak. China, however, lent more to the rest of the world than it borrowed in every year from 2015 to 2024, so its banks lent out the savings of Chinese families and had no foreign lenders who could leave.
 
-The run-up looks familiar. Chinese fixed investment was 41.4% of GDP in 2021, ten points above the Irish peak, and household debt had gone from 18.5% of GDP in early 2008 to 60.1% in the third quarter of 2021.
+My reading is that this is why the Chinese downturn was slow where the Irish one was sudden, but the data can't prove it, and three years is short for a property cycle. The cost did show up in the debt of the Chinese government, which grew by close to a fifth of GDP from 2021 to 2024.
 
-What differs is who funded it. China ran a current account surplus in every year from 2015 to 2024, 1.6% of GDP in 2021, so its banks lent out savings from home and had no foreign lenders who could leave. Household debt stood at 60.0% of GDP at the end of 2024, almost exactly where it was at the peak, while in Ireland it kept rising for more than two years against a shrinking economy.
+For a country in a property boom I would therefore look past the government's own debt. In Ireland the warnings were in the share of the economy that went into building, in what households owed and in how much the country borrowed from abroad, and all of them had moved years before the peak. The government's debt gave no warning at all, because it was at its lowest in the last full year of the boom.
 
-My reading is that this explains why the Chinese downturn was slow where the Irish one was sudden, but the series can't show it, and three years is short for a property cycle. The costs also showed up in another place. Chinese government debt went from 72.1% of GDP in 2021 to 90.4% in 2024.
-
-For a country in a property boom I would therefore look past the government's own debt. The Irish numbers that gave a warning were the share of the economy going into investment, household debt against GDP and the current account, and all three had moved years before the peak. The public debt ratio was the last to move and gave no warning at all, because it was at its lowest in the last full year of the boom.
+[^honohan]: [Patrick Honohan, The Irish Banking Crisis: Regulatory and Financial Stability Policy 2003-2008, May 2010](https://assets.gov.ie/static/documents/the-irish-banking-crisis-regulatory-and-financial-stability-policy-2003-2008-honohan-r.pdf){:target="_blank"}
+[^nyberg]: [Commission of Investigation into the Banking Sector in Ireland, Misjudging Risk, March 2011](https://assets.gov.ie/static/documents/misjudging-risk-causes-of-the-systemic-banking-crisis-in-ireland-nyberg-report.pdf){:target="_blank"}
+[^nama]: [NAMA, loan acquisition](https://www.nama.ie/our-work/loan-acquisition){:target="_blank"}
+[^inquiry]: [Houses of the Oireachtas, report of the Joint Committee of Inquiry into the Banking Crisis, volume 1, January 2016](https://inquiries.oireachtas.ie/banking/wp-content/uploads/2016/01/02106-HOI-BE-Report-Volume1.pdf){:target="_blank"}
+[^imf]: [IMF, press release on the arrangement with Ireland, December 2010](https://www.imf.org/en/News/Articles/2015/09/14/01/49/pr10496){:target="_blank"}
+[^evergrande]: [China Evergrande, announcement to the Hong Kong stock exchange, 3 December 2021](https://www1.hkexnews.hk/listedco/listconews/sehk/2021/1203/2021120302119.pdf){:target="_blank"}
+[^imfchina]: [IMF, People's Republic of China: country report, February 2024](https://www.imf.org/-/media/files/publications/cr/2024/english/1chnea2024002.pdf){:target="_blank"}
 
 ### Data and method
 
-**Source:** the OECD's quarterly analytical house price indicators for Ireland, Spain and the United States, 1995 to 2016, and its monthly long-term interest rates for Ireland and Germany, 2007 to 2014; the Bank for International Settlements' total credit to the non-financial sector, 1995 to 2024, and its residential property prices for China, 2015 to 2024; Eurostat's monthly unemployment rate and quarterly national accounts for Ireland, 2000 to 2016; fixed investment, government debt, the budget balance and the current account as shares of GDP from the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} (Müller, Xu, Lehbib and Chen, 2025), 1995 to 2024.
+**Source:** the OECD's quarterly analytical house price indicators for Ireland, Spain and the United States, 1995 to 2016, and for Ireland up to the fourth quarter of 2025 in the second tab of the first chart, and its monthly long-term interest rates for Ireland and Germany, 2007 to 2014; the Bank for International Settlements' total credit to the non-financial sector, 1995 to 2024, and its residential property prices for China, 2015 to 2024; Eurostat's monthly unemployment rate and quarterly national accounts for Ireland, 2000 to 2016; fixed investment, government debt, the budget balance and the current account as shares of GDP from the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} (Müller, Xu, Lehbib and Chen, 2025), 1995 to 2024.
 
 **How the series is built:** the house price indices are seasonally adjusted national averages, and the real index is deflated with the prices of consumer spending. China's index follows newly built homes in 70 cities, as published by its National Bureau of Statistics. Credit counts every loan and debt security a sector owes, whoever the lender is. Government debt is the gross debt of the whole government at the end of the year.
 
-**What I did to it:** I rebased Irish house prices to the second quarter of 2007 and Chinese prices to the third quarter of 2021, their highest quarters, the price-to-income ratio to its average of 1995 to 2016 and the three-country comparison to the first quarter of 1995. I added up the budget balances of 2008 to 2012 and subtracted the German from the Irish bond yield. The Irish series on investment and the public finances stop in 2014, because from 2015 Irish GDP is raised by the assets multinational companies moved there.
+**What I did to it:** I rebased Irish house prices to the second quarter of 2007, also in the tab that runs to 2025, and Chinese prices to the third quarter of 2021, their highest quarters, the price-to-income ratio to its average of 1995 to 2016 and the three-country comparison to the first quarter of 1995. I added up the budget balances of 2008 to 2012 and subtracted the German from the Irish bond yield. The Irish series on investment and the public finances stop in 2014, because from 2015 Irish GDP is raised by the assets multinational companies moved there.
 
-**Limits:** a national house price index hides that Dublin rose and fell more than the rest of the country, and that some unfinished estates had no buyers at any price. Irish GDP includes the profits of multinational companies, so every ratio to GDP flatters Ireland somewhat, also before 2015. Nothing here comes from the banks' own accounts. The size of the guarantee, the cost of the banks, the terms of the loan and the figures on construction are taken from the documents linked in the text.
+**Limits:** a national house price index hides that Dublin rose and fell more than the rest of the country, and that some unfinished estates had no buyers at any price. Irish GDP includes the profits of multinational companies, so every ratio to GDP flatters Ireland somewhat, also before 2015. Nothing here comes from the banks' own accounts. The size of the guarantee, the cost of the banks, the terms of the loan and the figures on construction are taken from the reports and filings listed under Sources.
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which reads all of these datasets directly ([Economics docs](/projects/financetoolkit/docs/economics)). The Python button on each chart shows the code and the MCP button a question that returns the same data.
 
