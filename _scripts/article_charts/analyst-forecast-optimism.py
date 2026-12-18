@@ -158,7 +158,7 @@ def main():
         "subtitle": "Share of the earnings reports of S&P 500 members by reported minus consensus earnings per share, in cents, 2000 to 2025",
         "source": SOURCE,
         "note": [
-            f"Reports {e['Cents'].between(-10, 10).mean():.0%} of all fall within 10 cents either way. A one-cent beat: {share[1]:.1%} of reports; a one-cent miss: {share[-1]:.1%}; an exact match: {share[0]:.1%}.",
+            f"{e['Cents'].between(-10, 10).mean():.0%} of all reports fall within 10 cents either way. A one-cent beat: {share[1]:.1%} of reports; a one-cent miss: {share[-1]:.1%}; an exact match: {share[0]:.1%}.",
             f"Counting only consensus numbers that were whole cents before rounding gives the same picture: {(e.loc[np.isclose(e['Estimated EPS'] * 100, np.round(e['Estimated EPS'] * 100)), 'Cents'] == 1).mean():.1%} one-cent beats against {(e.loc[np.isclose(e['Estimated EPS'] * 100, np.round(e['Estimated EPS'] * 100)), 'Cents'] == -1).mean():.1%} one-cent misses.",
         ],
         "format": "percent",
@@ -180,7 +180,8 @@ def main():
         "source": TARGET_SOURCE,
         "note": [
             f"{len(p):,} price targets of {p['Ticker'].nunique()} companies. The implied rise is the target over the share price when it was published; the return is the dividend-adjusted price one year later over the close before publication, so it includes dividends that the target leaves out.",
-            f"Averaged over the {len(upside)} months, the targets implied {upside.mean():.1%} and the shares returned {realised.mean():.1%}; the target was above the return in {above} of {len(upside)} months. {reached:.0%} of the targets were reached one year later. A month counts each target the same, so months with many targets weigh no more than others.",
+            f"Over all targets, the average target implied {p['Implied Upside'].mean():.1%} and the shares returned {p['Realised'].mean():.1%}; {reached:.0%} of the targets were reached one year later. Averaged per month first, as plotted, the targets implied {upside.mean():.1%} and the shares returned {realised.mean():.1%}, with the target above the return in {above} of {len(upside)} months.",
+            f"The data holds far fewer targets for some years than for others: {(p['Date'].dt.year == 2022).sum():,} published in 2022 and {(p['Date'].dt.year == 2024).sum():,} in 2024, against {(p['Date'].dt.year == 2023).sum():,} in 2023, the year the shares beat their targets. The average per month gives 2023 more weight than the average over all targets does.",
         ],
         "format": "percent",
         "x": [str(m) for m in upside.index],

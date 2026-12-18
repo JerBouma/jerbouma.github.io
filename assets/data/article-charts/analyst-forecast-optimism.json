@@ -140,7 +140,7 @@
    "subtitle": "Share of the earnings reports of S&P 500 members by reported minus consensus earnings per share, in cents, 2000 to 2025",
    "source": "S&P 500 members, earnings and analyst consensus via FinancialModelingPrep; data to 31 December 2025",
    "note": [
-    "Reports 71% of all fall within 10 cents either way. A one-cent beat: 10.5% of reports; a one-cent miss: 3.8%; an exact match: 10.2%.",
+    "71% of all reports fall within 10 cents either way. A one-cent beat: 10.5% of reports; a one-cent miss: 3.8%; an exact match: 10.2%.",
     "Counting only consensus numbers that were whole cents before rounding gives the same picture: 10.5% one-cent beats against 3.8% one-cent misses."
    ],
    "format": "percent",
@@ -204,7 +204,8 @@
    "source": "S&P 500 members, analyst price targets and daily prices via FinancialModelingPrep; data to 31 December 2025",
    "note": [
     "18,927 price targets of 535 companies. The implied rise is the target over the share price when it was published; the return is the dividend-adjusted price one year later over the close before publication, so it includes dividends that the target leaves out.",
-    "Averaged over the 45 months, the targets implied 16.7% and the shares returned 11.4%; the target was above the return in 29 of 45 months. 38% of the targets were reached one year later. A month counts each target the same, so months with many targets weigh no more than others."
+    "Over all targets, the average target implied 16.8% and the shares returned 8.3%; 38% of the targets were reached one year later. Averaged per month first, as plotted, the targets implied 16.7% and the shares returned 11.4%, with the target above the return in 29 of 45 months.",
+    "The data holds far fewer targets for some years than for others: 7,542 published in 2022 and 7,654 in 2024, against 1,991 in 2023, the year the shares beat their targets. The average per month gives 2023 more weight than the average over all targets does."
    ],
    "format": "percent",
    "x": [
