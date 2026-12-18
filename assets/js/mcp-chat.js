@@ -336,7 +336,7 @@
     var f = p.filter(function (it) { return it.kind === 'featured'; });
     var mine = shuffle(f.filter(function (it) { return it.server === server; }));
     var both = shuffle(f.filter(function (it) { return it.server !== server; }));
-    return mine.slice(0, Math.max(n - 1, n - both.length)).concat(both).slice(0, n);
+    return mine.slice(0, Math.max(n - 1, n - both.length)).concat(both).concat(mine.slice(Math.max(n - 1, n - both.length))).slice(0, n);
   }
   function renderWelcome() {
     var p = pool();
@@ -354,9 +354,9 @@
     if (topic) picks = shuffle(list).slice(0, 4);
     else if (role) picks = rolePicks(role);
     else {
-      // the full analyses lead: three of them (the picked server's own first, then those that
-      // combine both servers), and one lookup
-      picks = analyses(p, 3).concat(shuffle(p.filter(function (it) { return it.kind !== 'featured'; })).slice(0, 1));
+      // four full analyses (the picked server's own first, then those that combine both servers),
+      // with lookups only when there are fewer than four
+      picks = analyses(p, 4);
       if (picks.length < 4) picks = picks.concat(shuffle(p.filter(function (it) { return picks.indexOf(it) < 0; })).slice(0, 4 - picks.length));
     }
     picks.forEach(function (it) { box.appendChild(chip(it)); });
@@ -375,7 +375,7 @@
     box.innerHTML = '';
     var picks = role && !topic ? rolePicks(role)
       : topic ? shuffle(p).slice(0, 4)
-      : analyses(p, 3).concat(shuffle(p.filter(function (it) { return it.kind !== 'featured'; })).slice(0, 1));
+      : analyses(p, 4);
     picks.forEach(function (it) { box.appendChild(chip(it)); });
   });
 
