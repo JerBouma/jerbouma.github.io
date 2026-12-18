@@ -1471,6 +1471,7 @@
     }
     addNotes(box, spec);
     addDataButton(box, spec);
+    addEmbed(box, spec);
     var holder = box.closest('.ft-chart-box');
     if (holder && holder.ftFit) holder.ftFit();
   }
@@ -1509,6 +1510,71 @@
     button.setAttribute('aria-expanded', 'false');
     button.title = 'How this chart is built and what to keep in mind';
     button.innerHTML = '<i class="fas fa-circle-info" aria-hidden="true"></i><span>Notes</span>';
+    actions.appendChild(button);
+  }
+
+  // An "Embed" button for the charts in the articles: the one line of HTML that shows this
+  // chart on another page (the /embed page draws it from the same data), a credit line to copy,
+  // and the licence, in a panel over the chart
+  function addEmbed(box, spec) {
+    var holder = box.closest('.ft-chart-box');
+    var actions = holder && holder.querySelector('.ft-chart-actions');
+    var at = location.pathname.match(/^\/articles\/([a-z0-9-]+?)(?:\.html)?\/?$/);
+    var id = box.getAttribute('data-chart');
+    if (!at || !actions || !id || actions.querySelector('[data-panel="embed"]')) return;
+    var url = location.origin + '/embed?a=' + at[1] + '&c=' + encodeURIComponent(id);
+    var label = (box.getAttribute('aria-label') || spec.title || id).replace(/"/g, "'");
+    var code = '<iframe src="' + url + '" title="' + label + '" width="100%" height="520" style="border:0" loading="lazy"></iframe>';
+    var credit = 'Source: ' + (spec.source || 'jeroenbouma.com') + ', via Jeroen Bouma, ' + location.origin + '/articles/' + at[1];
+    var panel = document.createElement('div');
+    panel.className = 'ft-chart-panel';
+    panel.setAttribute('data-panel', 'embed');
+    panel.hidden = true;
+    var card = document.createElement('div');
+    card.className = 'ft-chart-panel__card';
+    card.innerHTML = '<p class="ft-chart-panel__label"><i class="fas fa-code" aria-hidden="true"></i> Use this chart on your own page</p>' +
+      '<p class="ft-chart-panel__text">Paste this where the chart should appear. It stays interactive and keeps its source and a link to the article. Add <code>&amp;theme=dark</code> to the address for a dark background, and change the height if the chart needs more room.</p>';
+    function row(text, name) {
+      var wrap = document.createElement('div');
+      wrap.className = 'ft-embed-row';
+      var field = document.createElement('code');
+      field.className = 'ft-embed-row__text';
+      field.textContent = text;
+      var copy = document.createElement('button');
+      copy.type = 'button';
+      copy.className = 'ft-chart-panel__copy';
+      copy.innerHTML = '<i class="fas fa-copy" aria-hidden="true"></i><span>' + name + '</span>';
+      copy.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var span = copy.querySelector('span');
+        (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(function () {
+          span.textContent = 'Copied';
+          setTimeout(function () { span.textContent = name; }, 1600);
+        }, function () {});
+      });
+      wrap.appendChild(field);
+      wrap.appendChild(copy);
+      return wrap;
+    }
+    card.appendChild(row(code, 'Copy embed code'));
+    var cp = document.createElement('p');
+    cp.className = 'ft-chart-panel__text';
+    cp.textContent = 'Credit line for the text around it:';
+    card.appendChild(cp);
+    card.appendChild(row(credit, 'Copy credit'));
+    var lic = document.createElement('p');
+    lic.className = 'ft-chart-panel__note';
+    lic.innerHTML = 'Free to reuse with credit under <a href="/terms#reuse">CC BY 4.0</a>. The data behind a chart stays under its original source\u2019s terms. <a href="' + url + '" target="_blank" rel="noopener">Open the embedded chart</a>.';
+    card.appendChild(lic);
+    panel.appendChild(card);
+    holder.appendChild(panel);
+    var button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'ft-chart-action';
+    button.setAttribute('data-panel', 'embed');
+    button.setAttribute('aria-expanded', 'false');
+    button.title = 'Show this chart on your own page';
+    button.innerHTML = '<i class="fas fa-code" aria-hidden="true"></i><span>Embed</span>';
     actions.appendChild(button);
   }
 

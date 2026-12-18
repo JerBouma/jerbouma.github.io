@@ -438,6 +438,42 @@
   &:hover { color: var(--accent-color); border-color: var(--accent-color); }
 }
 
+// the Embed panel: the code and the credit line, each with its copy button
+.ft-embed-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 8px 0;
+  .ft-embed-row__text {
+    flex: 1;
+    min-width: 0;
+    padding: 8px 10px;
+    border: 1px solid var(--card-border);
+    border-radius: 6px;
+    font-size: 0.75rem;
+    line-height: 1.45;
+    white-space: normal;
+    word-break: break-all;
+    user-select: all;
+  }
+}
+
+// /embed: the chart on its own, in somebody else's page
+html[data-theme="dark"] .layout--embed { background: #0f172a; }
+html.embed-document { background: transparent; }
+.layout--embed {
+  margin: 0;
+  padding: 12px 14px 8px;
+  background: #fff;
+  .embed__chart .ft-chart { margin: 0; }
+  .embed__credit {
+    margin: 10px 0 0;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    a { color: inherit; text-decoration: underline; }
+  }
+}
+
 // folded into one menu button when they would crowd the title (ft-charts.js measures it):
 // the button opens them as a small list with their labels
 .ft-chart-actions__toggle {
