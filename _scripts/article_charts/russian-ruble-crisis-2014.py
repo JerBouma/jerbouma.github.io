@@ -74,17 +74,22 @@ def charts() -> dict:
     # 1. roubles per dollar, 2014 to 2015 and around 16 December 2014
     rates = economics.get_exchange_rates(period="daily")
     rouble = text_index(rates)
+    # the same series up to the end of 2025, for where the rouble stood a decade later
+    to_2025 = text_index(Economics(start_date="2008-01-01", end_date="2025-12-31").get_exchange_rates(period="daily")).loc["2014-01-02":"2025-12-31"]
     out["rbl-rouble"] = {
         "type": "tabs",
         "title": "Russian roubles per US dollar",
-        "subtitle": "Daily, 2 January 2014 to 31 December 2015; and 3 November 2014 to 30 January 2015",
+        "subtitle": "Daily, 2 January 2014 to 31 December 2015, 2 January 2014 to 31 December 2025 and 3 November 2014 to 30 January 2015",
         "note": [
             "The rate is the number of roubles one dollar buys, so a higher line is a weaker rouble. There is one figure per day, so moves within a day are not in it.",
             "A dollar cost 32.87 roubles on 31 December 2013 and 73.00 on 16 December 2014. A rouble that bought 3.04 US cents at the start bought 1.37 cents on that day, 55.0% less.",
+            "On 16 December 2014 the dollar rose 21.3% against the rouble. The largest rise on a single day from January 2008 to the end of 2013 had been 3.7%, in January 2009. On 22 December a dollar cost 54.78 roubles.",
+            "After 2014 the strongest rouble was 49.17 per dollar, on 18 May 2015. On 31 December 2025 a dollar cost 78.23 roubles. From 28 February 2022 the rouble traded under capital controls.",
         ],
         "source": BIS_FX_SOURCE,
         "tabs": [
             tab("2014 to 2015", chart("line", "Roubles per US dollar", rouble.loc["2014-01-02":"2015-12-31"].to_frame("rouble"), {"rouble": "Roubles per dollar"}, "ratio", 4)),
+            tab("2014 to 2025", chart("line", "Roubles per US dollar", to_2025.to_frame("rouble"), {"rouble": "Roubles per dollar"}, "ratio", 4)),
             tab("November 2014 to January 2015", chart("line", "Roubles per US dollar", rouble.loc["2014-11-03":"2015-01-30"].to_frame("rouble"), {"rouble": "Roubles per dollar"}, "ratio", 4)),
         ],
     }
@@ -144,7 +149,8 @@ def charts() -> dict:
         "subtitle": "Key rate, daily, 1 January 2014 to 29 December 2017; and the key rate at the end of each month next to the change in consumer prices on a year before, January 2014 to December 2017",
         "note": [
             "The key rate is the rate of the Bank of Russia's one-week auctions, its main policy rate since 13 September 2013. It was 10.5% from 12 December 2014, 17% from 16 December 2014 and 15% from 2 February 2015.",
-            "Inflation is the change in the consumer price index on the same month a year before. It was highest in March 2015, at 16.9%.",
+            "Inflation is the change in the consumer price index on the same month a year before. It was highest in March 2015, at 16.9%, and was 2.5% in December 2017.",
+            "The rate stayed at 17% for 48 days and returned to 10.5% on 14 June 2016, 546 days after the increase.",
         ],
         "source": f"{BIS_RATE_SOURCE}; {OECD_CPI_SOURCE}",
         "tabs": [
@@ -185,6 +191,7 @@ def charts() -> dict:
         "note": [
             "From 28 February 2022 the rouble traded under capital controls, so the rate of these months is not a price at which money could move freely in and out of the country.",
             "The key rate was 9.5% from 14 February 2022, 20% from 28 February, 17% from 11 April and 7.5% from 19 September.",
+            "A dollar cost 80.11 roubles on 23 February 2022, the day before the invasion of Ukraine, and 120.38 on 11 March. On 8 April it was cheaper than on 23 February, and on 30 June it cost 51.16 roubles. The key rate was back at 9.5% on 14 June, 106 days after the increase.",
         ],
         "source": f"{BIS_FX_SOURCE}; {BIS_RATE_SOURCE}",
         "tabs": [
@@ -200,6 +207,7 @@ def charts() -> dict:
     year_2022 = rouble.loc["2022-01-03":"2022-12-30"]
     days_at_17 = policy.loc["2014-12-16":"2015-02-01"]
     facts = {
+        "rouble 2025": (to_2025.index[-1], to_2025.iloc[-1], to_2025.loc["2025-12-01":].mean(), to_2025.loc["2023":].idxmax(), to_2025.loc["2023":].max(), to_2025.loc["2025-01":"2025-01-10"].iloc[0], 1 - rouble["2013-12-31"] / to_2025.iloc[-1], to_2025.loc["2015":].idxmax(), to_2025.loc["2015":].max()),
         "rouble days": {d: rouble[d] for d in ("2013-12-31", "2014-06-30", "2014-07-31", "2014-10-31", "2014-11-07", "2014-11-10", "2014-11-28", "2014-12-12", "2014-12-15", "2014-12-16", "2014-12-17", "2014-12-22", "2014-12-31", "2015-01-30", "2015-05-19", "2015-12-31")},
         "rouble low 2015 (strongest)": (rouble.loc["2015-01-02":"2015-12-31"].idxmin(), rouble.loc["2015-01-02":"2015-12-31"].min()),
         "rouble max 2014-2015": (rouble.loc["2014":"2015-12-31"].idxmax(), rouble.loc["2014":"2015-12-31"].max()),

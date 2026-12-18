@@ -4,7 +4,7 @@ seo_title: "Russian Ruble Crisis 2014: Oil, Sanctions and a 17% Rate"
 date: 2028-12-05 15:00:00 +0100
 last_modified_at: 2028-12-05
 permalink: /articles/russian-ruble-crisis-2014
-excerpt: "On 16 December 2014 the Bank of Russia raised its key rate to 17% from 10.5%, and the dollar still went from 60 to 73 roubles that day. In less than a year a rouble had lost 55.0% of its dollar value."
+excerpt: "In 2014 falling oil and Western sanctions halved the rouble, and the central bank chose to let it fall and keep its reserves."
 description: "The Russian ruble crisis of 2014 explained: oil fell 57%, sanctions closed foreign lending, the key rate went to 17% and the rouble lost 55% against the dollar."
 layout: single
 classes: wide-sidebar article-document
@@ -13,11 +13,7 @@ collection: article
 tags: [Macroeconomics, History]
 share: true
 series: history
-standfirst: "Oil was falling, sanctions kept Russian companies from refinancing their dollar debt, and the central bank had stopped defending the exchange rate five weeks before."
-key_points:
-  - "A dollar cost 32.87 roubles on 31 December 2013 and 73.00 on 16 December 2014, so a rouble lost 55.0% of its dollar value, of which 17.6% on the last day."
-  - "Brent was 57.0% cheaper in dollars in January 2015 than in June 2014, but only 19.2% cheaper in roubles, because the rouble fell along with it."
-  - "The key rate stayed at 17% for 48 days and only returned to 10.5% on 14 June 2016, after inflation had reached 16.9% in March 2015 and output per person had fallen 2.2%."
+standfirst: "In 2014 Russia annexed Crimea, the West answered with sanctions and the price of oil began to slide. By December the rouble could not hold."
 cover:
   image: /assets/images/articles/russian-ruble-crisis-2014/cover.jpg
   alt: "Three glass office towers, one of them twisted around its own axis, seen from below against a grey sky."
@@ -28,20 +24,20 @@ cover:
   license: "https://creativecommons.org/publicdomain/zero/1.0/"
 ---
 
-On 16 December 2014 the key rate of the Bank of Russia went to 17% from 10.5%, a decision the bank had announced overnight. That same day a dollar went from 60.17 to 73.00 roubles. At the end of 2013 it had cost 32.87, which means a rouble had lost 55.0% of its dollar value in less than a year.
+Russia began 2014 as the host of the Winter Olympics in Sochi. Oil sold for more than $100 a barrel, and the central bank was preparing to let the rouble move more freely against other currencies. Within weeks of the Games Russia had annexed Crimea, and as the fighting in eastern Ukraine went on, the United States and Europe answered with sanctions. In the second half of the year the oil price started to fall as well.
 
-Why did a rate of 17% not stop the fall on the day itself? The rouble was following the oil price, which had fallen 44% between June and December, and Russian banks and companies had to repay dollar debt that sanctions kept them from borrowing again. An interest rate changes neither of those. It did help in the days after, together with dollar loans from the central bank, and four trading days later a dollar cost 54.78 roubles. An oil exporter with a floating currency adjusts through its exchange rate, and its central bank has to decide how much inflation and recession it accepts on the way. I follow the episode from 2014 to 2018 with the daily exchange rates and policy rates of the Bank for International Settlements, the World Bank's commodity prices and reserve figures, the OECD's consumer and share prices and the yearly series of the Global Macro Database.
+In the middle of December the Bank of Russia raised its interest rate to 17% overnight, a step that would normally stop a currency in its tracks, and that same day the rouble had its worst day in years. Why did the rate rise not work at first, and who paid for the fall in the end?
 
-## A Rouble Lost 55% of Its Dollar Value in Under a Year
+## The Rouble Slid All Autumn and Broke in December
 
-The first half of 2014 gave little warning. Roubles per dollar in 2014 and 2015, and the weeks around 16 December in the second tab:
+The first half of the year gave little warning. From the summer the rouble slid a little further every month, until it gave way in December. How many roubles a dollar bought, day by day:
 
 {% capture code_rouble %}
 ```python
 # pip install financetoolkit
 from financetoolkit import Economics
 
-economics = Economics(start_date="2008-01-01", end_date="2022-12-31")
+economics = Economics(start_date="2008-01-01", end_date="2025-12-31")
 
 rates = economics.get_exchange_rates(period="daily")
 rates.index = rates.index.astype(str)
@@ -57,22 +53,22 @@ on_16_december = change.loc["2014-12-16"]
 largest_before_2014 = change.loc[:"2013-12-31"].max()
 
 both_years = rouble.loc["2014-01-02":"2015-12-31"]
+to_2025 = rouble.loc["2014-01-02":"2025-12-31"]
+end_of_2025 = rouble.loc["2025-12-31"]
 around_december = rouble.loc["2014-11-03":"2015-01-30"]
 ```
 {% endcapture %}
-{% include ft-chart.html id="rbl-rouble" src="/assets/data/article-charts.json" label="Russian roubles per US dollar in 2014 and 2015, and from November 2014 to January 2015" code=code_rouble mcp="What was the daily exchange rate of the Russian rouble against the US dollar in the BIS data from 2 January 2014 to 31 December 2015, and how much of its dollar value did a rouble lose between 31 December 2013 and 16 December 2014?" %}
+{% include ft-chart.html id="rbl-rouble" src="/assets/data/article-charts.json" label="Russian roubles per US dollar in 2014 and 2015, from 2014 to 2025, and from November 2014 to January 2015" code=code_rouble mcp="What was the daily exchange rate of the Russian rouble against the US dollar in the BIS data from 2 January 2014 to 31 December 2015, how much of its dollar value did a rouble lose between 31 December 2013 and 16 December 2014, and what was the rate on 31 December 2025?" %}
 
-On 30 June 2014 a dollar cost 33.96 roubles, 3.3% more than at the end of 2013. After that the price went one way. It was 43.00 on 31 October, 49.14 on 28 November and 60.17 on Monday 15 December.
+**In less than a year a rouble lost more than half of its value in dollars.**
 
-The next day the dollar rose 21.3% against the rouble. Between January 2008 and the end of 2013 the largest rise on a single day had been 3.7%, in January 2009.
+For Russians it meant that anything priced abroad, from a holiday to a foreign car, cost close to twice as many roubles as a year before. In the middle of December so many savers took their deposits out that the banks ran short of cash, a short-lived run that the International Monetary Fund describes in its report on the year.[^imf]
 
-**A rouble bought 3.04 US cents on 31 December 2013 and 1.37 cents on 16 December 2014, 55.0% less.** The peak itself lasted a day, and a dollar cost 54.78 roubles on 22 December.
+The roubles of early 2014 never came back. Even at its strongest in the following years a dollar cost about 50 roubles, and in December 2025 it cost about 78, more than twice the 33 of the end of 2013.
 
-It did not stay there. The rate was back at 70.70 on 30 January 2015, the rouble's best day of 2015 was 18 May at 49.17, and the year ended at 74.10. The 33 roubles of early 2014 did not come back in any year up to 2022.
+## Oil Took the Rouble Down With It
 
-## In Roubles a Barrel of Oil Lost a Fifth, in Dollars 57%
-
-The fall of the rouble makes more sense next to the oil price. The price of a barrel of Brent in dollars and in roubles, both against June 2014:
+To see why the rouble slid, it helps to put it next to the oil price, which fell from the summer onwards for reasons I describe in the article on [how US shale and OPEC's decision not to cut halved the oil price](/articles/oil-price-crash-2014). The price of a barrel of Brent in dollars and in roubles, both against June 2014:
 
 {% capture code_oil %}
 ```python
@@ -103,17 +99,15 @@ indexed = barrel.loc["2014-01":"2016-12"] / barrel.loc["2014-06"] * 100
 {% endcapture %}
 {% include ft-chart.html id="rbl-oil" src="/assets/data/article-charts.json" label="Price of a barrel of Brent in US dollars and in roubles from 2014 to 2016, and in roubles per barrel from 2012 to 2016" code=code_oil mcp="What was the monthly average price of Brent crude oil in the World Bank commodity data from January 2014 to December 2016, and what was that price in roubles when it is multiplied by the monthly average BIS exchange rate of the Russian rouble against the US dollar, with June 2014 set to 100?" %}
 
-Brent averaged $111.90 a barrel in June 2014, $62.30 in December and $48.10 in January 2015. I describe the causes in the article on [how US shale and OPEC's decision not to cut halved the oil price](/articles/oil-price-crash-2014).
+**Paid for in roubles, a barrel lost only about a fifth of its value, where in dollars it lost more than half.**
 
-**In January 2015 a barrel was 57.0% cheaper in dollars than in June 2014 and 19.2% cheaper in roubles.** It cost 3,849 roubles in June and 3,108 in January, against an average of 3,470 roubles over 2012 and 2013. The government taxes oil that is sold in dollars and pays its wages and pensions in roubles. With a rouble that falls with the oil price, the budget loses a fifth of its oil income per barrel where it would otherwise lose more than half.
+For an oil exporter that gap is what a floating currency is for. The Russian state taxes oil that is sold for dollars and pays its wages and pensions in roubles, so a cheaper rouble kept the budget much closer to whole than the dollar price suggests. Someone still had to carry the loss. It landed on everyone who bought imported goods with roubles, and it arrived as higher prices in the shops.
 
-The cost lands on everyone who buys imported goods with roubles. The fall of the currency moves the loss from the state and the oil companies to households and importers, where it arrives as higher prices.
+How much of the fall oil explains is less clear than the chart makes it look. Christian Dreger and his co-authors relate "the bulk of the depreciation" to the oil price and find that sanctions mainly made the rouble more volatile.[^dreger] The chart shows only that the two moved together, and oil doesn't explain why the collapse came in the middle of December.
 
-Oil does not explain the timing within December. Christian Dreger and his co-authors [relate](https://ideas.repec.org/a/eee/jcecon/v44y2016i2p295-308.html){:target="_blank"} "the bulk of the depreciation" to the fall in oil prices and find that sanctions mainly added to the volatility. The chart here shows that the two moved together and no more than that.
+## Sanctions Shut the Door to Foreign Lenders
 
-## Reserves Fell by $123 Billion in 2014
-
-The second cause was debt. On 16 July 2014 the US Treasury [barred](https://home.treasury.gov/news/press-releases/jl2572){:target="_blank"} Americans from providing new debt of longer than 90 days to Gazprombank, VEB, Rosneft and Novatek. The International Monetary Fund's [report on Russia of August 2015](https://www.imf.org/external/pubs/ft/scr/2015/cr15211.pdf){:target="_blank"} describes the American and European rules as they stood a year later, with no new debt of more than 30 days for the large state-owned banks and energy companies. The same report puts Russia's foreign debt at about $730 billion at the end of 2013. What fell due after that had to be repaid in dollars and could not be borrowed again. Russia's reserves in dollars, and in months of imports in the second tab:
+The other half of the story is debt. Russian banks and companies owed foreign lenders about $730 billion at the end of 2013.[^imf] In July 2014, in response to what it called Russia's attempts to destabilise eastern Ukraine, the US Treasury barred Americans from lending for more than 90 days to Gazprombank, VEB, Rosneft and Novatek.[^treasury] Europe followed, and within a year no large state-owned Russian bank or energy company could borrow in the West for longer than a month. Whatever fell due had to be repaid in dollars, and a large part of it fell due in December. What the central bank had in reserve to meet that demand for dollars:
 
 {% capture code_reserves %}
 ```python
@@ -138,17 +132,15 @@ import_cover = import_cover.loc["2008":"2018"]
 {% endcapture %}
 {% include ft-chart.html id="rbl-reserves" src="/assets/data/article-charts.json" label="Foreign exchange reserves of Russia in US dollars and in months of imports from 2008 to 2018" code=code_reserves mcp="What were the total foreign exchange reserves of Russia including gold at the end of each year from 2008 to 2018 according to the World Bank, and how many months of imports did they cover?" %}
 
-**Reserves were $509.7 billion at the end of 2013 and $386.2 billion at the end of 2014, $123 billion or 24.2% less.**
+**In November the central bank stopped spending its reserves on the rouble and let the market set the price.**
 
-The IMF puts the net outflow of private capital in 2014 at $154 billion, about 8% of GDP. By the end of March 2015 the foreign debt had come down to $560 billion.
+Until then the Bank of Russia had kept the rouble within a band against a basket of dollars and euros, and sold foreign currency whenever it touched the edge. Money was leaving the country faster than at any time since the end of the 1990s, and over the year the reserves fell by about a quarter. On 10 November the bank announced that it had "abolished the exchange rate policy mechanism".[^band] From then on the price of a dollar was set by whoever needed dollars that day.
 
-Until November the Bank of Russia sold foreign currency whenever the rouble reached the edge of a band around a basket of dollars and euros. On 10 November 2014 it [announced](https://www.cbr.ru/eng/press/pr/?file=10112014_122958eng_dkp2014-11-10T12_26_04.htm){:target="_blank"} that it had "abolished the exchange rate policy mechanism", meaning the band and the regular sales, and kept the option to step in when financial stability was at risk. From then on the price of the dollar was set by whoever needed dollars that day.
+That decision protected what was left of the reserves. The price was paid in the exchange rate, by every company with a dollar loan to repay in December, no lender abroad willing to roll it over and a central bank that had just stepped out of the market.
 
-The decision is why the reserves survived. At the end of 2014 they covered 8.5 months of imports, against 10.3 months a year before. The price was paid in the exchange rate. A company with a dollar loan to repay in December and no lender abroad had to buy its dollars on a market the central bank had just left.
+## A Rate Rise in the Middle of the Night
 
-## The Key Rate Went From 5.5% to 17% in Ten Months
-
-What the central bank had left to work with was its interest rate. The key rate from 2014 to 2017, and next to inflation in the second tab:
+What the central bank still had was its interest rate, which it had raised in small steps through the year before that night in December. How the bank moved its rate, and how prices followed:
 
 {% capture code_rate %}
 ```python
@@ -184,17 +176,15 @@ key_rate = key_rate.loc["2014-01-01":"2017-12-29"]
 {% endcapture %}
 {% include ft-chart.html id="rbl-rate" src="/assets/data/article-charts.json" label="Key rate of the Bank of Russia from 2014 to 2017, and the key rate next to consumer price inflation" code=code_rate mcp="What was the central bank policy rate of Russia on each day from 1 January 2014 to 29 December 2017 according to the BIS, and how did the OECD consumer price index of Russia change on the same month a year before from January 2014 to December 2017?" %}
 
-The rate stood at 5.5% when 2014 began. It went to 7% on 3 March, and in steps to 9.5% on 5 November and 10.5% on Friday 12 December. Four days later it was 17%.
+**The rate rise alone did not stop the fall.**
 
-On the day itself the 17% did little for the rouble. The IMF notes that the increase of 650 basis points came with "a temporary drying up of liquidity in the interbank market", and that this eased once the other measures were announced. The Bank of Russia lent banks dollars for longer periods and against more kinds of collateral. The government told five large state-owned exporters to bring their foreign assets back to the level of 1 October, and it set aside about 2% of GDP for the capital of banks. My reading is that the dollar loans and the exporters' sales did more for the exchange rate than the interest rate did, but the daily series can't separate them.
+A higher rate makes it more attractive to hold roubles, but it does nothing about a falling oil price or a dollar loan that can't be refinanced. The IMF notes that the jump came with "a temporary drying up of liquidity in the interbank market", which eased once the other measures were announced.[^imf] The central bank lent banks dollars for longer and against more kinds of collateral. The government told five large state-owned exporters to bring their foreign assets back to where they had been in early October, which meant selling dollars, and it set money aside for the capital of the banks. Within a week a dollar was cheaper than it had been before the worst day. My reading is that the dollar loans and the exporters' sales did more for the exchange rate than the interest rate did, but the daily series can't separate them.
 
-**The rate stayed at 17% for 48 days, and it took until 14 June 2016, 546 days after the increase, to get back to 10.5%.** The first cut, to 15%, came on 2 February 2015, and by 3 August the rate was 11%.
+Then the bank accepted what central banks usually fight. Prices rose quickly through the winter, pushed up by the cheaper rouble and by Russia's own ban on food imports from the countries that had imposed sanctions, which it had introduced that August. By the spring of 2015 consumer prices were about a sixth higher than a year before, and the bank was already cutting its rate. The IMF's staff saw the rise as a one-off effect and supported the cuts. It took a year and a half before the rate was back where it had been before the night of the increase, and by the end of 2017 inflation was lower than it had been before the crisis.
 
-The second tab shows what the bank accepted in the meantime. Consumer prices were 9.1% higher than a year before in November 2014 and 16.9% higher in March 2015. From February to December 2015 the key rate was below inflation, by as much as 4.8 percentage points in August. The IMF's staff saw the price rises as mostly the one-off effect of the cheaper rouble and of Russia's own ban on food imports, and supported the cuts. Inflation was 5.4% in December 2016 and 2.5% a year later.
+## A Mild Recession for a Currency That Halved
 
-## Output per Person Fell 2.2% and Shares Lost 40% in Dollars
-
-Next to the inflation there was a recession, and it was a small one for a currency that had lost half its value. The change in output per person, share prices in two currencies and the current account:
+Next to the inflation came a recession. The change in output per person, share prices in two currencies and the current account:
 
 {% capture code_after %}
 ```python
@@ -235,15 +225,15 @@ debt_to_gdp.index = debt_to_gdp.index.astype(str)
 {% endcapture %}
 {% include ft-chart.html id="rbl-after" src="/assets/data/article-charts.json" label="Change in real GDP per person of Russia from 2010 to 2018, Russian share prices in roubles and in dollars from 2014 to 2016 and the current account balance from 2010 to 2018" code=code_after mcp="What was the real GDP per capita of Russia in each year from 2010 to 2018 and its current account balance as a share of GDP in the Global Macro Database, and how did the monthly OECD share price index of Russia move from January 2014 to December 2016 when June 2014 is set to 100?" %}
 
-**Real GDP per person fell 2.2% in 2015 and another 0.1% in 2016.** Growth had already slowed to 0.4% in 2014, and in 2018 output per person was 2.0% above its level of 2014.
+**Output per person fell about 2% in 2015, and by 2018 it was back above its level of 2014.**
 
-Share prices show the same split as the oil price. In roubles the index stood at 98.7 in December 2014 with June at 100, so a Russian investor had lost almost nothing. In dollars it stood at 59.5, a loss of 40.5%, and at 51.2 at its lowest in January 2016. Russian companies with dollar income and rouble costs were worth about as many roubles as before, and far fewer dollars.
+Share prices show the same split as the oil price. A Russian investor counting in roubles had lost almost nothing by the end of 2014, while in dollars the same shares were worth about two fifths less. Companies with dollar income and rouble costs were worth as many roubles as before and far fewer dollars. Abroad the cheaper rouble did the adjusting, as imports became expensive and fell and the surplus on the current account grew.
 
-The cheaper rouble also did the adjusting abroad. Imports became expensive and fell, and the surplus on the current account went from 1.5% of GDP in 2013 to 5.0% in 2015. Government debt was 15.1% of GDP at the end of 2014, and the IMF's summary of the banks is that "a banking crisis was avoided". After the oil price fall of 1998 Russia had defended its exchange rate and defaulted. In 2014 the exchange rate took the loss.
+The banks came through as well, and the IMF's verdict was that "a banking crisis was avoided".[^imf] That is a different ending from [1998, when Russia defended its exchange rate and ended up defaulting on its debt](/articles/russia-1998-default). In 2014 the exchange rate took the loss instead.
 
-## Then and Now: In 2022 the Rate Went to 20% and the Rouble Came Back
+## Then and Now: In 2022 Capital Controls Brought the Rouble Back
 
-Eight years later the Bank of Russia did the same thing again, and it worked much faster. Roubles per dollar in 2022, with the key rate in the second tab:
+Eight years later, after Russia invaded Ukraine in February 2022, the Bank of Russia faced a falling rouble again and reached for the same tool. What a dollar cost that year, and where the bank set its rate:
 
 {% capture code_then_now %}
 ```python
@@ -271,20 +261,25 @@ steps = key_rate[key_rate.diff() != 0]
 {% endcapture %}
 {% include ft-chart.html id="rbl-then-now" src="/assets/data/article-charts.json" label="Russian roubles per US dollar and the key rate of the Bank of Russia in 2022" code=code_then_now mcp="What was the daily exchange rate of the Russian rouble against the US dollar in the BIS data from 3 January 2022 to 30 December 2022, and what was the central bank policy rate of Russia on each of those days?" %}
 
-A dollar cost 80.11 roubles on 23 February 2022, the day before the invasion of Ukraine, and 120.38 on 11 March, so a rouble lost 33.4% of its dollar value in two and a half weeks. On 28 February the Bank of Russia [raised](https://www.cbr.ru/eng/press/pr/?file=28022022_094500Key_eng.htm){:target="_blank"} the key rate to 20% from 9.5%, to bring deposit rates "to levels needed to compensate for the increased depreciation and inflation risks".
+**This time the rouble was back at its pre-war level by early April.**
 
-**On 8 April 2022 a dollar was cheaper than on the day before the invasion, and on 14 June the key rate was back at 9.5%, 106 days after the increase against 546 days in 2014.** On 30 June a dollar cost 51.16 roubles, and on 30 December 71.98.
+The central bank raised its rate to 20%, to bring deposit rates "to levels needed to compensate for the increased depreciation and inflation risks".[^cbr2022] The interest rate was the smaller part of the recovery. In the same days a decree made exporters sell 80% of their foreign currency earnings and limited what could be moved abroad, as the Bank of Finland's institute for emerging economies describes.[^bofit] In 2014 there had been no such limits. Oil helped too, since it was rising in the spring of 2022 where it had been falling all through the second half of 2014.
 
-The interest rate was the smaller part of this. The Bank of Finland's institute for emerging economies [describes](https://www.bofit.fi/en/monitoring/weekly/2022/vw202209_1/){:target="_blank"} the decree of the same days that made exporters sell 80% of their foreign currency earnings and limited what could be moved abroad. In 2014 there had been no such limits. Oil helped as well. Brent averaged $115.60 in March 2022 and $120.10 in June, where it had been falling throughout the second half of 2014.
+That makes the two exchange rates hard to compare. The rate of 2014 was a price at which money could leave the country, and it showed what the fall in oil and the closed credit lines had cost. The rate of 2022 was set by the few who were still allowed to trade, and my reading is that the strong rouble of that summer mostly shows how few dollars were needed for imports and for moving money abroad, which the exchange rate alone can't confirm.
 
-That makes the two exchange rates hard to compare. The rate of 2014 was a price at which money could leave, and it showed what the fall in oil and the closed credit lines had cost. The rate of 2022 was set on a market that few could use. My reading is that the strong rouble of June 2022 mostly shows how few dollars were needed for imports and for moving money abroad, which the exchange rate alone can't confirm.
+For an oil exporter with a floating currency I would therefore watch the oil price in its own currency, which shows how much of the loss the exchange rate is taking over from the budget. Next to that I would set the foreign debt of banks and companies that falls due within a year against the reserves, and look at the policy rate minus inflation, which shows whether the central bank is defending the currency or letting the price rises pass. Russia's government owed only about 15% of GDP at the end of 2014, which told very little about that December, because the debt that mattered was owed by companies.
 
-For an oil exporter with a floating currency I would therefore watch three things. The first is the oil price in local currency, which shows how much of the loss the exchange rate is taking over from the budget. Next to that comes the foreign debt of banks and companies that falls due within a year, set against the reserves. The last is the policy rate minus inflation, which shows whether the central bank is defending the currency or letting the price rises pass. A debt ratio of 15% of GDP told very little about December 2014, because the debt that mattered was owed by companies.
 
+[^imf]: [International Monetary Fund, Russian Federation: 2015 Article IV Consultation, August 2015](https://www.imf.org/external/pubs/ft/scr/2015/cr15211.pdf){:target="_blank"}
+[^dreger]: [Dreger, Kholodilin, Ulbricht and Fidrmuc, Between the hammer and the anvil, Journal of Comparative Economics, 2016](https://ideas.repec.org/a/eee/jcecon/v44y2016i2p295-308.html){:target="_blank"}
+[^treasury]: [US Treasury, sanctions on Russian financial and energy companies, 16 July 2014](https://home.treasury.gov/news/press-releases/jl2572){:target="_blank"}
+[^band]: [Bank of Russia, on parameters of its exchange rate policy, 10 November 2014](https://www.cbr.ru/eng/press/pr/?file=10112014_122958eng_dkp2014-11-10T12_26_04.htm){:target="_blank"}
+[^cbr2022]: [Bank of Russia, key rate decision of 28 February 2022](https://www.cbr.ru/eng/press/pr/?file=28022022_094500Key_eng.htm){:target="_blank"}
+[^bofit]: [Bank of Finland Institute for Emerging Economies, weekly review, March 2022](https://www.bofit.fi/en/monitoring/weekly/2022/vw202209_1/){:target="_blank"}
 
 ### Data and method
 
-**Source:** the daily US dollar exchange rates and central bank policy rates of the Bank for International Settlements, 2008 to 2022; the World Bank's monthly commodity prices (the Pink Sheet), 2012 to 2022, and its figures for total reserves including gold and reserves in months of imports, 2008 to 2018; the OECD's monthly consumer price index and share price index for Russia, 2013 to 2017; and real GDP per person, the current account and government debt from the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} (Müller, Xu, Lehbib and Chen, 2025), 2009 to 2018.
+**Source:** the daily US dollar exchange rates and central bank policy rates of the Bank for International Settlements, 2008 to 2022, and the rouble up to 31 December 2025 for the second tab of the first chart; the World Bank's monthly commodity prices (the Pink Sheet), 2012 to 2022, and its figures for total reserves including gold and reserves in months of imports, 2008 to 2018; the OECD's monthly consumer price index and share price index for Russia, 2013 to 2017; and real GDP per person, the current account and government debt from the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} (Müller, Xu, Lehbib and Chen, 2025), 2009 to 2018.
 
 **How the series is built:** the exchange rate is the number of roubles a dollar buys on each day. The policy rate is the key rate of the Bank of Russia, the rate of its one-week auctions. Brent is a monthly average of spot prices in dollars of the time. Reserves and debt are levels at the end of the year. The share price index is a monthly average in roubles without dividends.
 
