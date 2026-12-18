@@ -177,6 +177,7 @@ def main():
     roa_up = study.groupby("Flag")["ROA up next year"].mean()
     gap, per_fifth = fifth_gap(returns)
     flagged = flag_gap(returns, "Flag")
+    per_flag = returns.groupby(["Year", "Flag"])["Excess"].mean().unstack().mean()
     before, after = gap[gap.index <= 2001], gap[gap.index >= 2002]
     fifths_before, fifths_after = per_fifth[per_fifth.index <= 2001].mean(), per_fifth[per_fifth.index >= 2002].mean()
     by_growth = study.groupby("Growth fifth")["Flag"].mean()
@@ -207,7 +208,7 @@ def main():
         "after": [round(after.mean(), 4), round(t_value(after), 2), len(after)],
         "fifths before": fifths_before.round(4).to_dict(), "fifths after": fifths_after.round(4).to_dict(),
         "flag gap": [round(flagged.mean(), 4), round(t_value(flagged), 2)],
-        "flag excess": returns.groupby("Flag")["Excess"].mean().round(4).to_dict(),
+        "flag excess": per_flag.round(4).to_dict(),
         "flag volatility": returns.groupby("Flag")["Return"].std().round(3).to_dict(),
         "flag gap without growth": [round(gap_no_growth.mean(), 4), round(t_value(gap_no_growth), 2)],
         "fifth gap without growth": [round(gap_ng_fifths.mean(), 4), round(t_value(gap_ng_fifths), 2)],
@@ -247,7 +248,7 @@ def main():
             {"label": "Flagged or not", "title": "Return against the average member, flagged or not",
              "subtitle": "average return with dividends over the year from 1 May after the fiscal year, minus that of the equally weighted average member, fiscal years 1990 to 2023",
              "source": SOURCE, "type": "bar", "format": "percent", "digits": 1, "x": ["Flagged (above -1.78)", "Not flagged"],
-             "series": [{"name": "1990 to 2023", "data": [round(returns[returns["Flag"]]["Excess"].mean(), 4), round(returns[~returns['Flag']]['Excess'].mean(), 4)]}]},
+             "series": [{"name": "1990 to 2023", "data": [round(per_flag[True], 4), round(per_flag[False], 4)]}]},
         ],
         "note": [
             f"The fifths are formed on the M-Score among the members of each fiscal year. Averaged per fiscal year, the highest fifth trailed the lowest by {-gap.mean() * 100:.1f} percentage points a year over {len(gap)} years (t-value {t_value(gap):.1f}), too large to be chance.",
@@ -271,7 +272,7 @@ def main():
         ],
         "note": [
             "Each bar is the return over the year from 1 May after the fiscal year: the bar of 2001 runs from May 2002 to April 2003.",
-            f"Fiscal years 1990 to 2001: {before.mean() * 100:.1f} percentage points a year (t-value {t_value(before):.1f}); 2002 to 2023: {after.mean() * 100:.1f} points (t-value {t_value(after):.1f}). Beneish, Lee and Nichols (2013) report a similar split for flagged companies in all US stocks: a large gap from 1993 to 2001 and none from 2002 to 2010.",
+            f"Fiscal years 1990 to 2001: {before.mean() * 100:.1f} percentage points a year (t-value {t_value(before):.1f}); 2002 to 2023: {after.mean() * 100:.1f} points (t-value {t_value(after):.1f}). Beneish, Lee and Nichols (2013) report a similar weakening for flagged companies in all US stocks: they trailed the others by 14.6 percentage points a year from 1993 to 2001 and by 2.7 points from 2002 to 2010, in size-adjusted returns.",
         ],
     }
     charts["bms-growth"] = {

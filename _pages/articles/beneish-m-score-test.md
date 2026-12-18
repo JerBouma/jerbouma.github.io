@@ -4,7 +4,7 @@ seo_title: "Beneish M-Score Tested on S&P 500 Companies Since 1990"
 date: 2028-06-01 15:00:00 +0200
 last_modified_at: 2028-06-01
 permalink: /articles/beneish-m-score-test
-excerpt: "In the 1990s, S&P 500 companies with the highest Beneish M-Score trailed those with the lowest by about 15 percentage points a year. On accounts from 2002 onwards, the gap was gone."
+excerpt: "On accounts up to 2001, S&P 500 companies with the highest Beneish M-Score trailed those with the lowest by about 15 percentage points a year. From 2002 the gap was almost gone."
 description: "The Beneish M-Score tested on S&P 500 companies from 1990 to 2025: high scores trailed low ones by about 15 points a year until 2001, and hardly at all after."
 layout: single
 classes: wide-sidebar article-document
@@ -28,7 +28,7 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In the spring of 1998, a group of MBA students at Cornell University ran Enron's accounts through a model built by the accounting professor Messod Beneish and warned that the company might be manipulating its earnings.[^bln] Enron filed for bankruptcy more than three years later, in December 2001.
+In the spring of 1998, a group of MBA students at Cornell University went through Enron's accounts with a model built by the accounting professor Messod Beneish and concluded that the company might be manipulating its earnings.[^cornell] [^bln] Enron filed for bankruptcy more than three years later, in December 2001.
 
 That model is the Beneish M-Score, one of the best-known checks on the quality of a company's earnings. A high score is a reason to read the accounts more closely, and no proof of fraud: Beneish found that it caught about half of the manipulators in his sample before they were found out, and it also flags many companies that did nothing wrong. The question here is the one Beneish, Charles Lee and Craig Nichols asked in 2013: do the shares of companies with a high score earn less? Among the largest US companies they did, by about 15 percentage points a year on accounts up to 2001. On accounts from 2002 onwards, the gap was small enough to be chance.
 
@@ -126,7 +126,7 @@ flags = study.groupby("Year")["Flag"].mean()
 {% endcapture %}
 {% include ft-chart.html id="bms-flags" src="/assets/data/article-charts.json" label="Share of S&P 500 non-financial members with a Beneish M-Score above -1.78, by fiscal year, 1990 to 2024" code=code_flags mcp="For the S&P 500 members from 1990 to 2024, including companies that left the index later and leaving out financial companies and real estate, take the eight-variable Beneish M-Score on the yearly accounts. Give per fiscal year the share of members with a score above -1.78, and the number of company-years in total." %}
 
-**In an average year about 1 in 20 S&P 500 companies scored above -1.78, or about 13 companies.** The share was highest on the accounts of 1998, at the height of the dot-com boom, when fast-growing companies were everywhere. That fits how the score is built, as sales growth is one of its eight signs, which I come back to below.
+**In an average year about 1 in 20 of the companies in the test scored above -1.78.** The share was highest on the accounts of 1998, during the dot-com boom, when fast-growing companies were everywhere. That fits how the score is built, as sales growth is one of its eight signs, which I come back to below.
 
 ## Flagged Profits Fell Back More Often
 
@@ -308,7 +308,7 @@ study["Flag"] = study["M"] > -1.78
 returns = study.dropna(subset=["Excess"]).copy()
 returns["Fifth"] = returns.groupby("Year")["M"].transform(lambda m: pd.qcut(m.rank(method="first"), 5, labels=False)) + 1
 by_fifth = returns.groupby(["Year", "Fifth"])["Excess"].mean().unstack().mean()
-by_flag = returns.groupby("Flag")["Excess"].mean()
+by_flag = returns.groupby(["Year", "Flag"])["Excess"].mean().unstack().mean()
 ```
 {% endcapture %}
 {% include ft-chart.html id="bms-returns" src="/assets/data/article-charts.json" label="Return against the average S&P 500 member in the year after the Beneish M-Score, by fifth and flagged or not, fiscal years 1990 to 2023" code=code_returns mcp="For the S&P 500 members from 1990 to 2024, including companies that left the index later and leaving out financial companies and real estate, take the eight-variable Beneish M-Score on the yearly accounts. Each year, sort the members into five equal groups by the score and give per group the average total return over the year from 1 May of the next year minus that of the equally weighted average member, averaged over the fiscal years 1990 to 2023. Do the same for the companies above -1.78 and the rest." %}
@@ -317,7 +317,7 @@ by_flag = returns.groupby("Flag")["Excess"].mean()
 
 ## The Gap Closed After 2002
 
-Many patterns in share prices weaken once they are published, because investors start trading on them.[^mclean] The M-Score had two such moments: Beneish's paper of 1999, and 2002, when the Sarbanes-Oxley Act, passed after the collapse of Enron and WorldCom, made chief executives and finance chiefs personally sign off on their company's accounts. The highest scores fell behind in almost every year of the 1990s, and far less often afterwards:
+Many patterns in share prices weaken once they are published, because investors start trading on them.[^mclean] The M-Score had two such moments: Beneish's paper of 1999, and 2002, when the Sarbanes-Oxley Act, passed after the collapse of Enron and WorldCom, made chief executives and finance chiefs personally sign off on their company's accounts. The highest scores fell behind in almost every year up to 2001, and less often afterwards:
 
 {% capture code_years %}
 ```python
@@ -410,7 +410,7 @@ fifths_before, fifths_after = per_year.loc[:2001].mean(), per_year.loc[2002:].me
 {% endcapture %}
 {% include ft-chart.html id="bms-years" src="/assets/data/article-charts.json" label="Return of the S&P 500 members with the highest Beneish M-Score minus those with the lowest, by fiscal year, 1990 to 2023" code=code_years mcp="For the S&P 500 members from 1990 to 2024, including companies that left the index later and leaving out financial companies and real estate, take the eight-variable Beneish M-Score on the yearly accounts. Each year, sort the members into five equal groups by the score and give per fiscal year the average total return over the year from 1 May of the next year of the highest group minus that of the lowest, from 1990 to 2023, and the average of that gap for 1990 to 2001 and 2002 to 2023." %}
 
-**On accounts up to 2001, the highest scores trailed the lowest by about 15 percentage points a year. From 2002 the gap was about 1 point, which could simply be chance.** Beneish, Lee and Nichols found the same break in their data on all US stocks: a large gap from 1993 to 2001 and none from 2002 to 2010. My reading is that investors and auditors became far more alert to the signs the score looks for after the scandals of 2001 and 2002, and that the price of a large company took them in quickly from then on. The data shows the timing, not the reason.
+**On accounts up to 2001, the highest scores trailed the lowest by about 15 percentage points a year. From 2002 the gap was about 1 point, which could simply be chance.** Beneish, Lee and Nichols found the same weakening in their data on all US stocks, where flagged companies trailed by about 15 points a year from 1993 to 2001 and by under 3 points from 2002 to 2010. My reading is that investors and auditors became far more alert to the signs the score looks for after the scandals of 2001 and 2002, and that the price of a large company took them in quickly from then on. The data shows the timing, not the reason.
 
 ## Where It Misleads: Fast Growth Sets Off the Alarm
 
@@ -511,7 +511,7 @@ gap_without_growth = (per_year[True] - per_year[False]).mean()
 
 **Half of the flagged companies were in the fastest-growing fifth of the index, where about 1 in 8 crossed the line.** That makes the sensitivity check an obvious one: with sales growth set to no change in the score, the flagged companies earned about the same as the others. Sorted into fifths on that score without growth, the highest still trailed the lowest by about 4 points a year. So the score holds more than growth alone. The warning line of -1.78, though, mostly picked out the fast growers.
 
-The second trap is the data. The best-known manipulators of the period, Enron, WorldCom, Qwest and Computer Associates among them, were members of the S&P 500 but have no accounts in the data, so the test misses the very cases the score was built for. Where a company later corrected its accounts, the data can also hold the corrected figures. The profit of Xerox for 1998 is the restated one, after the SEC charged the company over its accounts of 1997 to 2000.[^xerox] Of the companies the SEC charged that the data does hold, the score flagged Kraft Heinz on its accounts of 2017 and Under Armour on those of 2015,[^khc] [^ua] and missed Xerox and Bristol-Myers Squibb.[^bmy] Testing whether the score catches manipulators needs the accounts as they were first published, which this data doesn't give.
+The second trap is the data. The best-known manipulators of the period, Enron, WorldCom, Qwest and Computer Associates among them, were members of the S&P 500 but have no accounts in the data, so the test misses the very cases the score was built for. Where a company later corrected its accounts, the data can also hold the corrected figures. The profit of Xerox for 1998 is the figure the company restated in 2001, and the SEC charged it the next year over its accounts of 1997 to 2000.[^xerox] Of the companies the SEC charged that the data does hold, the score crossed the line for Under Armour on its accounts of 2015, when its receivables and sales grew fast,[^ua] and missed Xerox and Bristol-Myers Squibb.[^bmy] It also flagged Kraft Heinz on its accounts of 2017, but mainly because of a one-off tax gain in that year's profit, after the US tax reform, and not because of the costs the SEC looked at.[^khc] Testing whether the score catches manipulators needs the accounts as they were first published, which this data doesn't give.
 
 ## What This Means for an Earnings Quality Screen
 
@@ -520,6 +520,7 @@ For large US companies from 1990 to 2025, the M-Score did what an accounting sco
 My reading is that for a portfolio of large companies, the M-Score belongs with the questions an analyst asks of the accounts, next to the [Piotroski F-Score](/articles/piotroski-f-score-test) and the [Altman Z-Score](/articles/altman-z-score-test), and not in the expected return. A score above -1.78 is a reason to look at the receivables, the margins and the cash flow behind the profit, after first checking whether the company simply grew fast. Anyone who wants more from it should test it on the accounts as first published, and on the smaller companies this test leaves out.
 
 [^bln]: [Beneish, M. D., Lee, C. M. C., and Nichols, D. C. (2013). Earnings Manipulation and Expected Returns. Financial Analysts Journal, 69(2), 57-82](https://ideas.repec.org/a/taf/ufajxx/v69y2013i2p57-82.html){:target="_blank"}
+[^cornell]: [The Cornell Daily Sun, Business School Students Caught Enron Early, 29 January 2007](https://cornellsun.com/2007/01/29/business-school-students-caught-enron-early/){:target="_blank"}
 [^beneish]: [Beneish, M. D. (1999). The Detection of Earnings Manipulation. Financial Analysts Journal, 55(5), 24-36](https://doi.org/10.2469/faj.v55.n5.2296){:target="_blank"}
 [^mclean]: [McLean, R. D., and Pontiff, J. (2016). Does Academic Research Destroy Stock Return Predictability? Journal of Finance, 71(1), 5-32](https://doi.org/10.1111/jofi.12365){:target="_blank"}
 [^xerox]: [SEC, Litigation Release 17465, Xerox, 11 April 2002](https://www.sec.gov/litigation/litreleases/lr-17465){:target="_blank"}
