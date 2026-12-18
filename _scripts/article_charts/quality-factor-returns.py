@@ -137,7 +137,8 @@ def charts():
     out["qf-fifths"] = {
         "type": "tabs", "title": "US shares sorted on the profitability of the company", "source": f"{LIBRARY}, portfolios formed on operating profitability (monthly) and Fama/French factors (daily), {END}",
         "note": [SORTING,
-                 f"The most profitable fifth beat the least profitable one by {facts['gap'][0]:.1%} a year in average monthly returns (t-value {facts['gap'][1]:.1f}). Adjusted for market risk the most profitable fifth earned {facts[MOST]['alpha']:.1%} a year (t-value {facts[MOST]['t']:.1f}) and the least profitable one {facts[LEAST]['alpha']:.1%} (t-value {facts[LEAST]['t']:.1f})."],
+                 f"The most profitable fifth beat the least profitable one by {facts['gap'][0]:.1%} a year in average monthly returns (t-value {facts['gap'][1]:.1f}). Adjusted for market risk the most profitable fifth earned {facts[MOST]['alpha']:.1%} a year (t-value {facts[MOST]['t']:.1f}) and the least profitable one {facts[LEAST]['alpha']:.1%} (t-value {facts[LEAST]['t']:.1f}).",
+                 f"With the same weight for every company, the gap between the most and the least profitable fifth in compound return shrinks to {facts['equal weights'][MOST] - facts['equal weights'][LEAST]:.1%} a year from {facts[MOST]['per year'] - facts[LEAST]['per year']:.1%}. At the end of 2025 the least profitable fifth held {facts['firms'][LEAST]:,.0f} companies and the most profitable one {facts['firms'][MOST]:,.0f}."],
         "tabs": [chart("bar", "Return and volatility", "Return and volatility by profitability", returns, subtitle="Per year, compound return with dividends, July 1963 to December 2025"),
                  chart("line", "Value of $1", "Value of $1 by profitability", year_ends(growth(groups[[MOST, "Market", LEAST]])), "price", 2, log=True, subtitle="Year-end values with dividends, from the end of June 1963, log scale")],
     }
@@ -154,7 +155,8 @@ def charts():
         **chart("bar", "", "Return on profitable and unprofitable companies at a similar valuation", cells),
         "subtitle": "Compound return per year with dividends, US shares in five groups by book value for the price, July 1963 to December 2025", "source": f"{LIBRARY}, 25 portfolios formed on book-to-market and operating profitability (monthly), {END}",
         "note": ["Shares are sorted every June on book value divided by market value and, separately, on operating profitability. The most expensive fifth has the lowest book value for its price. Each bar is one of the 25 combinations, weighted by market value.",
-                 f"The groups differ a lot in size. On average {facts['same price']['Cheapest']['firms'][1]:.0f} companies were both cheapest and most profitable, against {facts['same price']['Cheapest']['firms'][0]:.0f} that were cheapest and least profitable. The t-values of the gaps are, from expensive to cheap, " + ", ".join(f"{facts['same price'][n]['gap'][1]:.1f}" for n in names) + "."],
+                 f"The groups differ a lot in size. On average {facts['same price']['Cheapest']['firms'][1]:.0f} companies were both cheapest and most profitable, against {facts['same price']['Cheapest']['firms'][0]:.0f} that were cheapest and least profitable. The t-values of the gaps are, from expensive to cheap, " + ", ".join(f"{facts['same price'][n]['gap'][1]:.1f}" for n in names) + ".",
+                 f"One-month Treasury bills returned {facts['bills']:.1%} a year over the same period."],
     }
     del out["qf-price"]["label"]
 
@@ -192,7 +194,8 @@ def charts():
     out["qf-factor"] = {
         "type": "tabs", "title": "The profitability factor (RMW)", "source": f"{LIBRARY}, Fama/French five factors of the US, Europe, Japan and Asia Pacific ex Japan (daily), {END}",
         "note": [FACTOR, f"The average for the US is {facts['factor']['to 2013'][0]:.1%} a year to 2013 (t-value {facts['factor']['to 2013'][1]:.1f}) and {facts['factor']['from 2014'][0]:.1%} from 2014 (t-value {facts['factor']['from 2014'][1]:.1f}). The t-value of the difference is {abs(facts['factor t difference']):.1f}.",
-                 f"The factors outside the US start in July 1990 and are in dollars. The t-values before and after 2013 are: {t_values}."],
+                 f"The factors outside the US start in July 1990 and are in dollars. The t-values before and after 2013 are: {t_values}.",
+                 f"The gap between the most and the least profitable fifth was {facts['gap by period']['to 2013'][0]:.1%} a year to 2013 and {facts['gap by period']['from 2014'][0]:.1%} from 2014. The factor's deepest fall was {abs(facts['factor']['fall']):.1%}, from {pd.Period(facts['factor']['high']).strftime('%B %Y')} to {pd.Period(facts['factor']['low']).strftime('%B %Y')}."],
         "tabs": [chart("line", "Value of $1", "Value of $1 in the US profitability factor", year_ends(wealth), "price", 2, area=True, subtitle="Year-end values, from the end of June 1963"),
                  chart("bar", "By decade", "Return on the US profitability factor by decade", decades, subtitle="Average monthly return times twelve, July 1963 to December 2025"),
                  chart("bar", "Four markets", "Return on the profitability factor in four markets", split, subtitle="Average monthly return times twelve, before and after the end of 2013")],
@@ -212,7 +215,8 @@ def charts():
     out["qf-funds"] = {
         "type": "tabs", "title": "Quality funds and the index", "source": f"Fund prices with dividends via FinancialModelingPrep; {LIBRARY}, portfolios formed on operating profitability (monthly), {END}",
         "note": ["QUAL is the iShares MSCI USA Quality Factor ETF, listed in July 2013, and IWQU the world version for European investors, from October 2014. Fund returns are after fees, and those of French's portfolio before costs. The world funds are measured in dollars.",
-                 f"Measured with the five factors of Fama and French, QUAL moved by {fit.params['RMW']:.2f}% for every 1% return on the profitability factor. Its average lead over SPY has a t-value of {facts['fund gaps']['QUAL'][1]:.1f}, and that of IWQU over IWDA {facts['fund gaps']['IWQU'][1]:.1f}."],
+                 f"Measured with the five factors of Fama and French, QUAL moved by {fit.params['RMW']:.2f}% for every 1% return on the profitability factor. Its average lead over SPY has a t-value of {facts['fund gaps']['QUAL'][1]:.1f}, and that of IWQU over IWDA {facts['fund gaps']['IWQU'][1]:.1f}.",
+                 f"From January to September 2022 QUAL lost {abs(facts['funds']['Quality fund (QUAL)']['2022']):.1%} and SPY {abs(facts['funds']['S&P 500 fund (SPY)']['2022']):.1%}."],
         "tabs": [chart("line", "United States", "Value of $100 in US quality", growth(america) * 100, "price", 2, subtitle="Month-end values with dividends, July 2013 to December 2025"),
                  chart("line", "World", "Value of $100 in world quality", growth(world) * 100, "price", 2, subtitle="Month-end values with dividends, October 2014 to December 2025")],
     }

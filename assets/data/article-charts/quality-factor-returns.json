@@ -6,7 +6,8 @@
    "source": "Kenneth French Data Library, portfolios formed on operating profitability (monthly) and Fama/French factors (daily), data to 31 December 2025",
    "note": [
     "Every June Kenneth French sorts all US shares on operating profitability: sales minus the cost of goods sold, overhead and interest, divided by book equity. The five groups use breakpoints from NYSE shares and are weighted by market value. Returns include dividends and are before costs.",
-    "The most profitable fifth beat the least profitable one by 2.9% a year in average monthly returns (t-value 2.2). Adjusted for market risk the most profitable fifth earned 1.4% a year (t-value 2.7) and the least profitable one -3.1% (t-value -3.2)."
+    "The most profitable fifth beat the least profitable one by 2.9% a year in average monthly returns (t-value 2.2). Adjusted for market risk the most profitable fifth earned 1.4% a year (t-value 2.7) and the least profitable one -3.1% (t-value -3.2).",
+    "With the same weight for every company, the gap between the most and the least profitable fifth in compound return shrinks to 2.1% a year from 4.1%. At the end of 2025 the least profitable fifth held 1,353 companies and the most profitable one 365."
    ],
    "tabs": [
     {
@@ -370,7 +371,8 @@
    "source": "Kenneth French Data Library, 25 portfolios formed on book-to-market and operating profitability (monthly), data to 31 December 2025",
    "note": [
     "Shares are sorted every June on book value divided by market value and, separately, on operating profitability. The most expensive fifth has the lowest book value for its price. Each bar is one of the 25 combinations, weighted by market value.",
-    "The groups differ a lot in size. On average 28 companies were both cheapest and most profitable, against 490 that were cheapest and least profitable. The t-values of the gaps are, from expensive to cheap, 2.1, 1.8, 3.4, 2.3, 0.8."
+    "The groups differ a lot in size. On average 28 companies were both cheapest and most profitable, against 490 that were cheapest and least profitable. The t-values of the gaps are, from expensive to cheap, 2.1, 1.8, 3.4, 2.3, 0.8.",
+    "One-month Treasury bills returned 4.4% a year over the same period."
    ]
   },
   "qf-falls": {
@@ -759,7 +761,8 @@
    "note": [
     "The factor buys the 30% of companies with the highest operating profitability and sells the 30% with the lowest, half in small and half in large companies. Returns are before costs.",
     "The average for the US is 3.5% a year to 2013 (t-value 3.2) and 2.3% from 2014 (t-value 1.1). The t-value of the difference is 0.5.",
-    "The factors outside the US start in July 1990 and are in dollars. The t-values before and after 2013 are: United States 2.5 and 1.1; Europe 4.3 and 1.1; Asia Pacific ex Japan 2.2 and 2.2; Japan 0.8 and 0.1."
+    "The factors outside the US start in July 1990 and are in dollars. The t-values before and after 2013 are: United States 2.5 and 1.1; Europe 4.3 and 1.1; Asia Pacific ex Japan 2.2 and 2.2; Japan 0.8 and 0.1.",
+    "The gap between the most and the least profitable fifth was 2.5% a year to 2013 and 4.9% from 2014. The factor's deepest fall was 39.0%, from August 1998 to February 2000."
    ],
    "tabs": [
     {
@@ -978,7 +981,8 @@
    "source": "Fund prices with dividends via FinancialModelingPrep; Kenneth French Data Library, portfolios formed on operating profitability (monthly), data to 31 December 2025",
    "note": [
     "QUAL is the iShares MSCI USA Quality Factor ETF, listed in July 2013, and IWQU the world version for European investors, from October 2014. Fund returns are after fees, and those of French's portfolio before costs. The world funds are measured in dollars.",
-    "Measured with the five factors of Fama and French, QUAL moved by 0.21% for every 1% return on the profitability factor. Its average lead over SPY has a t-value of 0.3, and that of IWQU over IWDA -0.3."
+    "Measured with the five factors of Fama and French, QUAL moved by 0.21% for every 1% return on the profitability factor. Its average lead over SPY has a t-value of 0.3, and that of IWQU over IWDA -0.3.",
+    "From January to September 2022 QUAL lost 27.8% and SPY 23.9%."
    ],
    "tabs": [
     {

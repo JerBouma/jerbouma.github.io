@@ -4,8 +4,8 @@ seo_title: "Quality Factor Returns: Profitable US Shares Since 1963"
 date: 2027-12-09 15:00:00 +0100
 last_modified_at: 2027-12-09
 permalink: /articles/quality-factor-returns
-excerpt: "One dollar in the most profitable fifth of US companies grew to $1,268 between July 1963 and the end of 2025, against $602 in the market and $127 in the least profitable fifth. Most of that gap comes from the weak companies, and a large quality fund only matched the S&P 500."
-description: "Quality factor returns tested on US shares from 1963 to 2025: the most profitable fifth earned 12.1% a year, the market 10.8% and the least profitable 8.1%."
+excerpt: "Between 1963 and 2025 the most profitable US companies did a little better than the market, and the least profitable ones clearly worse. Most of the gap comes from the weak companies, and a large quality fund only matched the S&P 500."
+description: "Quality factor returns tested on US shares from 1963 to 2025: profitable companies beat the market by a little, unprofitable ones fell clearly behind, and a quality fund only matched the index."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "Everyone can look up which companies are profitable, so their shares shouldn't be a bargain. For six decades they did better than the rest anyway, mostly because the unprofitable ones did so badly."
 key_points:
-  - "From July 1963 to December 2025 the most profitable fifth of US companies returned 12.1% a year, the market 10.8% and the least profitable fifth 8.1%."
-  - "Profitable shares can still fall hard. The most profitable fifth lost 50.0% in 1973 and 1974, more than the 46.1% of the market."
-  - "The profitability factor earned 3.5% a year up to 2013 and 2.3% from 2014 to 2025, and the second number could simply be chance."
+  - "Over six decades the most profitable fifth of US companies earned a little more than the market and the least profitable fifth clearly less, so most of the gap came from staying away from weak companies."
+  - "Profitable shares can still fall hard. In 1973 and 1974 they lost half their value, more than the market."
+  - "The advantage was smaller after 2013, and a large quality fund did no better than the S&P 500."
 cover:
   image: /assets/images/articles/quality-factor-returns/cover.jpg
   alt: "Painting of five men in black with white collars and wide hats around a table with a red carpet and an open book, with a servant without a hat standing behind them."
@@ -28,17 +28,17 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-One dollar in the most profitable fifth of American companies grew to $1,268 between July 1963 and the end of 2025. In the market as a whole it became $602, and in the least profitable fifth $127.
+One dollar in the most profitable fifth of American companies grew to almost $1,270 between July 1963 and the end of 2025. In the market as a whole it became about $600, and in the least profitable fifth less than $130.
 
-Do profitable companies earn more for their shareholders? Over these 62 years they did, with 12.1% a year against 10.8% for the market. The larger part of the difference sits at the other end, as the least profitable companies returned only 8.1%. The advantage has also been smaller and less certain since 2014.
+Do profitable companies earn more for their shareholders? Over these six decades they did, by a little more than one point a year over the market. Most of the difference sits at the other end, because the least profitable companies fell almost three points a year behind the market. Since 2014 the advantage has been smaller and less certain.
 
-That is an odd result at first sight. Profits are public, so a good company should simply have a higher price, and more return should come with more risk. Both ideas hold up well for shares as a whole, which returned far more than the 4.4% a year of Treasury bills. I only test whether profit separates one share from the next, and this says nothing about holding fewer shares. I use Kenneth French's portfolios of US companies from July 1963, his factors for Europe, Japan and the rest of developed Asia from July 1990 and two quality funds, all to December 2025.
+That looks odd at first sight. Profits are public, so a good company should simply have a higher price, and a higher return should come with more risk. Both ideas still hold for shares as a whole, which returned far more than Treasury bills over these years. I only test whether profit separates one share from the next. I use Kenneth French's portfolios of US companies from July 1963, his factors for Europe, Japan and the rest of developed Asia from July 1990 and two quality funds, all to December 2025.
 
 ## Most of the Gap Comes From the Weak Companies
 
-'Quality' is a loose word. Robert Novy-Marx made it measurable in [The Other Side of Value](https://doi.org/10.1016/j.jfineco.2013.01.003){:target="_blank"} (2013) with gross profit divided by assets, and found that it said about as much about later returns as the valuation of a company does. Eugene Fama and Kenneth French added a similar measure to their model in [A Five-Factor Asset Pricing Model](https://doi.org/10.1016/j.jfineco.2014.10.010){:target="_blank"} (2015). They take the operating profit after interest and divide it by book equity.
+'Quality' is a loose word. Robert Novy-Marx made it measurable in [The Other Side of Value](https://doi.org/10.1016/j.jfineco.2013.01.003){:target="_blank"} (2013), and found that profitability said about as much about later returns as the valuation of a company does. Eugene Fama and Kenneth French added it to their model in [A Five-Factor Asset Pricing Model](https://doi.org/10.1016/j.jfineco.2014.10.010){:target="_blank"} (2015). Their measure is the operating profit after interest, divided by the money shareholders have put into the company (book equity).
 
-Every June all US companies are sorted on that number. The least profitable fifth is clearly different from the other four:
+Every June all US companies are sorted on that number into five groups. The least profitable fifth is clearly different from the other four:
 
 {% capture code_fifths %}
 ```python
@@ -83,15 +83,13 @@ equal_return_per_year = (1 + equal).prod() ** (12 / len(equal)) - 1
 {% endcapture %}
 {% include ft-chart.html id="qf-fifths" src="/assets/data/article-charts.json" label="Compound return and volatility per year of five groups of US shares sorted on operating profitability and of the market, July 1963 to December 2025, and the value of one dollar" code=code_fifths mcp="Using Kenneth French's five US portfolios formed on operating profitability (value-weighted, monthly), what were the compound return and the annualized volatility per year of each fifth, from the least to the most profitable, between July 1963 and December 2025?" %}
 
-**The most profitable fifth was 1.3 points a year ahead of the market and the least profitable fifth 2.7 points behind it.** The weak companies also had the roughest ride, with a volatility of 19.6% against 15.4% for the most profitable ones, which was about the same as the market.
+**The most profitable fifth was a little over one point a year ahead of the market, and the least profitable fifth almost three points behind it.** The weak companies also had the roughest ride. Volatility measures how much a return swings around its average, and theirs was about a quarter higher than that of the market, while the most profitable companies swung about as much as the market did.
 
-Shares as a group did reward their owners for the risk, but the extra risk of these weak companies wasn't paid for. It is the same picture as with [the calmest and the wildest shares](/articles/low-volatility-anomaly), and the two overlap a lot, because wild shares often belong to companies that earn little.
+So the extra risk of these weak companies wasn't paid for. It is the same picture as with [the calmest and the wildest shares](/articles/low-volatility-anomaly), and the two overlap a lot, because wild shares often belong to companies that earn little.
 
 ## A High Price Needs a Profit Behind It
 
-The theory for this is older than the factor. A share is worth the dividends it will pay. If two companies have the same price and the same book value, and one of them is expected to earn more, its buyers get more for their money. Fama and French write that "higher expected earnings imply a higher expected return" when everything else stays the same.
-
-This only works at the same price. A profitable company that costs twice as much isn't necessarily a better deal, which is the sum that [the Gordon growth model](/articles/gordon-growth-model-test) makes. To get closer to this, the next chart first sorts all shares on their book value for the price and then compares the most and the least profitable ones within each group:
+The theory is simple. A share is worth the dividends it will pay, so if two companies cost the same and one of them is expected to earn more, its buyers get more for their money. Fama and French write that "higher expected earnings imply a higher expected return" when everything else stays the same. That only works at the same price, as [the Gordon growth model](/articles/gordon-growth-model-test) shows, so I first sorted all shares into five groups by how expensive they are, and then compared the most and the least profitable companies within each group:
 
 {% capture code_price %}
 ```python
@@ -121,9 +119,9 @@ same_price = pd.DataFrame({
 {% endcapture %}
 {% include ft-chart.html id="qf-price" src="/assets/data/article-charts.json" label="Compound return per year of the least and the most profitable US companies within five valuation groups, July 1963 to December 2025" code=code_price mcp="Using Kenneth French's 25 US portfolios formed on book-to-market and operating profitability (value-weighted, monthly), what was the compound return per year of the lowest and the highest profitability portfolio within each book-to-market fifth between July 1963 and December 2025?" %}
 
-**Expensive companies with the lowest profits returned 3.4% a year, which is less than Treasury bills, and expensive companies with the highest profits 11.6%.** Investors paid a high price for both. In one case the profits were there already, and in the other they still had to come.
+**Among the most expensive shares, the companies with the lowest profits returned 3.4% a year, less than Treasury bills, and those with the highest profits 11.6%.** Investors paid a high price for both. In one case the profits were there already, and in the other they still had to come.
 
-Among the cheapest shares profit made no difference, with about 12% a year for both groups. I wouldn't lean on that one too much, since only 28 companies on average were very cheap and very profitable at the same time. In the three groups in between, the profitable companies were ahead by 4 to 7 points a year.
+In the groups in between the profitable companies were also ahead. Among the cheapest shares profit made no difference, but very few companies were very cheap and very profitable at the same time, so I wouldn't lean on that.
 
 ## Profitable Shares Still Lost Half in 1973 and 1974
 
@@ -168,15 +166,13 @@ around_the_bubble = 100 * (1 + shares.loc["1998-01":"2003-12"]).cumprod()
 {% endcapture %}
 {% include ft-chart.html id="qf-falls" src="/assets/data/article-charts.json" label="Return of the most and the least profitable fifth of US companies and the market over six market falls, and the value of 100 dollars from 1997 to 2003" code=code_falls mcp="Using Kenneth French's five US portfolios formed on operating profitability (value-weighted, monthly), what did the least and the most profitable fifth return from April 2000 to September 2002, from November 2007 to February 2009 and from January 1973 to September 1974?" %}
 
-**In 1973 and 1974 the most profitable fifth lost 50.0%, more than the market and much more than the least profitable fifth.** It also fell more than the market in 1987. In the four falls from 2000 onwards it held up better, and the largest difference was after [the dot-com bubble](/articles/dot-com-bubble-2000), when it lost 36.4% and the unprofitable companies 72.9%.
+**In 1973 and 1974, the years of the first oil crisis, the most profitable fifth lost half its value, more than the market and more than the least profitable fifth.** In the falls from 2000 onwards it held up better. The largest difference came after [the dot-com bubble](/articles/dot-com-bubble-2000), when the most profitable companies lost about a third and the least profitable almost three quarters.
 
-That last one has a story before it, which is in the second tab. From 1998 to February 2000 the least profitable fifth doubled, while the most profitable one gained 41.5%. Anyone with a portfolio of solid companies looked rather foolish for two years. By the end of 2003 they had $130 left of every $100, and the buyer of the unprofitable ones $91.
-
-I would therefore not call quality a hedge. It protects when the fall starts with companies that make little money, and much less when the expensive and profitable ones are part of the problem.
+Before that fall the least profitable fifth had doubled in two years, while the most profitable one rose far less, so anyone with a portfolio of solid companies looked rather foolish until 2000. I would therefore not call quality a hedge. It protected when a fall started with companies that made little money, and much less when expensive and profitable companies were part of the problem.
 
 ## The Premium Was Smaller After 2013
 
-Fama and French turned the pattern into a factor that they call RMW, for robust minus weak. It buys the 30% most profitable companies and sells the 30% least profitable, half in small and half in large companies. Their sample ends in December 2013, which leaves twelve years that they hadn't seen when they wrote the article:
+Fama and French turned the pattern into a factor that they call RMW, for robust minus weak. It buys the 30% most profitable companies and sells the 30% least profitable, so it earns the difference between the two. Their sample ends in December 2013, which leaves twelve years that they hadn't seen when they wrote the article:
 
 {% capture code_factor %}
 ```python
@@ -214,15 +210,13 @@ by_market = pd.DataFrame({
 {% endcapture %}
 {% include ft-chart.html id="qf-factor" src="/assets/data/article-charts.json" label="Value of one dollar in the US profitability factor from 1963 to 2025, its average return by decade, and in four markets before and after 2013" code=code_factor mcp="What was the average return per year of Fama and French's profitability factor RMW from July 1963 to December 2013 and from January 2014 to December 2025 in the United States, and from July 1990 in Europe, Japan and Asia Pacific ex Japan?" %}
 
-**The factor earned 3.5% a year up to 2013 and 2.3% in the twelve years after.** The first number is too large to be chance. The second one isn't, and the difference between the two could be chance as well, so the data doesn't show that the premium has gone. The plain gap between the most and the least profitable fifth even got wider after 2013, at 4.9 points a year against 2.5, as the factor also counts small companies for half and those did worse.
+**The factor earned 3.5% a year up to 2013 and 2.3% in the twelve years after.** The first number is too large to be chance. The second could simply be chance, and so could the drop between the two, so the data doesn't show that the premium has gone.
 
-The other markets are similar. The premium in Europe went to 1.7% a year from 5.0%, while the rest of developed Asia hardly changed at a bit over 4%. Japan is the exception, because profitable companies never had a clear lead there, not even before 2014.
-
-The decades in the second tab show how uneven this is. The factor returned 9.3% a year in the 2000s and slightly less than nothing in the 1970s. Its worst fall was 39.0%, from August 1998 to February 2000.
+Europe saw a similar drop, while the rest of developed Asia hardly changed, and in Japan profitable companies never had a clear lead. The premium was also very uneven over time, with its best decade in the 2000s and nothing at all in the 1970s.
 
 ## A Quality Fund Only Matched the Index
 
-French's portfolios exist on paper. The iShares MSCI USA Quality Factor ETF (QUAL) is a real fund from July 2013, and it picks companies with a [high return on equity, stable earnings and low debt](https://www.ishares.com/us/products/256101/ishares-msci-usa-quality-factor-etf){:target="_blank"}. Next to a fund on the S&P 500 and French's most profitable fifth:
+French's portfolios exist on paper. The iShares MSCI USA Quality Factor ETF (QUAL) is a real fund from July 2013, and it picks companies with a [high return on equity, stable earnings and low debt](https://www.ishares.com/us/products/256101/ishares-msci-usa-quality-factor-etf){:target="_blank"}. Over its first twelve years it did no better than a plain index fund:
 
 {% capture code_funds %}
 ```python
@@ -253,21 +247,21 @@ return_per_year = {"United States": per_year(america), "World": per_year(world)}
 {% endcapture %}
 {% include ft-chart.html id="qf-funds" src="/assets/data/article-charts.json" label="Value of 100 dollars in quality funds and index funds for the United States from July 2013 and the world from October 2014 to December 2025" code=code_funds mcp="What was the compound annual growth rate with dividends of QUAL and SPY from the end of July 2013 to the end of December 2025, and of IWQU.L and IWDA.L from the end of October 2014 to the end of December 2025?" %}
 
-**QUAL returned 14.0% a year and the S&P 500 fund 13.9%, while French's most profitable fifth made 15.6% on paper.** The world version of the fund ended slightly behind its index fund, with 10.7% against 10.9%. In the first nine months of 2022 QUAL lost 27.8% and the S&P 500 fund 23.9%.
+**QUAL returned 14.0% a year and the S&P 500 fund 13.9%.** French's most profitable fifth did better on paper, before any costs. The world version of the fund ended slightly behind its own index fund.
 
-The first trap is therefore the name. This fund uses a different measure than French, only buys large and mid-sized companies and doesn't sell the weak ones, which is where most of the gap came from. It only moved by about 0.2% for every 1% that the profitability factor made. Two funds with 'quality' in their name can hold quite different companies.
+The first trap is therefore the name. This fund uses a different measure than French, only buys large and mid-sized companies and doesn't sell the weak ones, which is where most of the gap came from. Two funds with 'quality' in their name can hold quite different companies.
 
-The second trap is one period. Leaving out the 30 months of the dot-com fall, out of 750, brings the factor down to 2.0% a year from 3.3%. That is still more than chance usually gives, but a large part of 62 years was earned in those months.
+The second trap is one period. Over all 62 years the factor earned a little over 3% a year, and without the two and a half years of the dot-com fall about 2%. That is still more than chance usually gives, but a large part of the premium was earned in those months.
 
-The third is company size. French gives large companies more weight, as an index does. With the same weight for every company, the gap between the most and the least profitable fifth shrinks to 2.1 points a year from 4.0, and then it could simply be chance. The least profitable group had 1,353 companies at the end of 2025 and the most profitable one 365, so there are many small firms in it, and a few of those do very well.
+The third is company size. French gives large companies more weight, as an index does. With the same weight for every company, the gap between the most and the least profitable fifth roughly halves, and then it could simply be chance. The least profitable group holds many small firms, and a few of those do very well.
 
 ## What This Means for a Quality Allocation
 
-Most of what profitability earned in this data came from staying away from the weakest companies, and the expensive ones without profits in particular. The most profitable fifth was 1.3 points a year ahead of the market, before costs, and a fund that tried to collect something similar ended level with its index. In a return assumption I would give such a fund the return of the index, and treat anything above it as a bonus.
+Most of what profitability earned in this data came from staying away from the weakest companies, and the expensive ones without profits in particular. A real fund that tried to collect it ended level with its index. In a return assumption I would give such a fund the return of the index, and treat anything above it as a bonus.
 
-Nobody has a settled explanation for the premium either. Cliff Asness, Andrea Frazzini and Lasse Pedersen looked at a wider definition of quality in 25 countries, and they write that they [can't tie its returns to risk](https://www.aqr.com/Insights/Research/Working-Paper/Quality-Minus-Junk){:target="_blank"}. If investors simply underestimate how long good companies stay good, the premium could get smaller once enough of them know about it. [Profit margins do fall back](/articles/profit-margins-mean-reversion) over time, but that takes many years.
+Nobody has a settled explanation for the premium either. Cliff Asness, Andrea Frazzini and Lasse Pedersen looked at a wider definition of quality in 25 countries, and they write that they [can't tie its returns to risk](https://www.aqr.com/Insights/Research/Working-Paper/Quality-Minus-Junk){:target="_blank"}. If investors simply underestimate how long good companies stay good, the premium could shrink once enough of them know about it, even though [profit margins do fall back](/articles/profit-margins-mean-reversion) only slowly.
 
-When it comes to risk, a quality portfolio should get the same equity shock as the market. It had about the same volatility, lost half of its value in 1973 and 1974 and more than 40% between 2007 and 2009. The best use of profitability that I see here is as a check on price. If a share is expensive, I want to know whether the profits are there already, and within the expensive fifth that question was worth 8 points a year.
+When it comes to risk, a quality portfolio should get the same equity shock as the market, because it swung as much and lost half of its value in 1973 and 1974. The best use of profitability that I see here is as a check on price. If a share is expensive, I want to know whether the profits are there already, and among the most expensive shares that question was worth about 8 points a year.
 
 ### Data and method
 
