@@ -1,6 +1,6 @@
 ---
 title: Privacy Policy
-description: What data jeroenbouma.com and my own tools collect, including the hosted Finance Toolkit MCP server and my uploader for YouTube (through the YouTube API Services) and Instagram, and how to reach me about it.
+description: What data jeroenbouma.com and my own tools collect, including the hosted Finance Toolkit and Finance Database MCP servers and my uploader for YouTube (through the YouTube API Services) and Instagram, and how to reach me about it.
 permalink: /privacy
 redirect_from:
   - /privacy-policy
@@ -9,9 +9,9 @@ classes: custom-document
 author_profile: false
 ---
 
-**Effective date:** 4 December 2026
+**Effective date:** 18 December 2026
 
-This page explains what data this website (jeroenbouma.com) and my own tools collect and what I do with it. In short: the site has no accounts, forms or comments, the Finance Toolkit MCP server keeps no accounts and stores no API keys, I don't sell or share data, and my uploader only works with my own YouTube channel and Instagram account.
+This page explains what data this website (jeroenbouma.com) and my own tools collect and what I do with it. In short: the site has no accounts, forms or comments, the hosted MCP servers keep no accounts (the Finance Toolkit one stores no API keys), I don't sell or share data, and my uploader only works with my own YouTube channel and Instagram account.
 
 ## This website
 
@@ -38,6 +38,18 @@ The hosted [Finance Toolkit MCP server](/projects/financetoolkit/mcp) at finance
 - **Third parties.** Your Financial Modeling Prep key and the tickers you ask about go to Financial Modeling Prep. The series you ask about go to the Federal Reserve Bank of St. Louis with the server's own FRED key. Tickers and series go to Yahoo Finance and the official statistics sources without any key. Nothing is sold or shared for any other purpose.
 - **How long data is kept.** Your Financial Modeling Prep key stays in the server's memory for at most 5 minutes during sign-in. After that it exists only inside your access token (valid 24 hours) and refresh token (valid 90 days), encrypted with a server secret, and is gone when they expire. It is written to no disk. The usage counts (calls per tool, indicator, day and app, and per user a call count and the date of the first call under a pseudonym) are totals that are kept as long as the server runs, and they contain no key, IP address or ticker. The web server's request logs (IP address, path, status) are kept in a rotating log of at most 30 MB, so they cover the most recent requests only, and they are also removed whenever the server is redeployed. Cached public data (FRED, OECD, Yahoo Finance and other open sources) is kept until its refresh interval has passed and is then replaced. Financial Modeling Prep data is not cached to disk. Removing the connector ends the access at once.
 - **Deleting your data.** There is no account to delete. Removing the connector in your AI assistant ends the access, and the tokens expire on their own.
+
+## Finance Database MCP Server
+
+The hosted [Finance Database MCP server](/projects/financedatabase/mcp) at financedatabase.jeroenbouma.com/mcp lets AI assistants such as Claude and ChatGPT search the Finance Database. It needs no sign-in, no API key and keeps no accounts.
+
+- **What it receives.** The name of the tool and its arguments, for example a country or sector filter or a ticker to search for. It does not receive your conversation or any other content from your assistant. What your assistant does with your conversation is covered by its provider's own privacy policy.
+- **Logs.** The server keeps standard technical logs of requests (time, path and response status) and, when a tool call fails, the error message, which can include the filter value that caused it. They are used only to keep the server running and to fix problems.
+- **Usage statistics.** The server counts how often each tool is called per day, how often calls fail or are refused for invalid input, how long they take, which app the calls come from (Claude, ChatGPT, Cursor and so on; only that app name is kept) and how many different users make calls. To tell users apart it combines your IP address and your client's user agent into a keyed hash with a secret only the server holds, and keeps only that pseudonymous code, never the address or user agent themselves.
+- **Public statistics.** [financedatabase.jeroenbouma.com/stats](https://financedatabase.jeroenbouma.com/stats) shows totals only, with no arguments, IP addresses, codes or other information about who made a call.
+- **Third parties.** Requests reach the server through Cloudflare, which processes them, including your IP address, as described in [Cloudflare's privacy policy](https://www.cloudflare.com/privacypolicy/).
+- **How long data is kept.** The logs are kept in three files of at most 10 MB, so only recent requests are kept, and they are removed when the server's container is recreated, which happens at every update. The usage counts are totals that are kept as long as the server runs.
+- **Deleting your data.** There is no account to delete, and your conversations never reach the server. Removing the connector in your AI assistant ends the access.
 
 ## YouTube and Instagram {#youtube-api-services}
 
