@@ -13,7 +13,7 @@ collection: article
 tags: [Macroeconomics, History]
 share: true
 series: history
-standfirst: "A government that collected almost no taxes paid its bills with new money. This is how a new president stopped it, and what that cost the country."
+standfirst: "Bolivia had only just returned to democracy when its money stopped being worth anything. This is the story of how a new president ended that, and of what came after."
 cover:
   image: /assets/images/articles/bolivia-hyperinflation-1985/cover.jpg
   alt: "Rusting buildings and conveyor towers of an old mine stand on a grey hill of rubble and tailings on the Bolivian high plateau, under a sky with white clouds."
@@ -26,11 +26,11 @@ cover:
 
 In the first half of 1985 money in Bolivia lost its value so fast that people spent their pay the day they got it, or changed it into dollars on the street. Wages, rents and taxes had to be set again every few weeks. The government collected almost no taxes and paid its bills with pesos that the central bank printed for it.
 
-In August a new president signed one decree that ended the printing. How does inflation of this size stop, and what does a country pay for stopping it? What it cost took years to show, and part of the bill came from a direction nobody in La Paz could control. I follow prices, money, the budget and output in the Global Macro Database from 1970 onwards, and the price of tin in the World Bank's commodity price data.
+In August a new president signed one decree that ended the printing. How does inflation of this size stop so quickly? The answer says a lot about how a hyperinflation runs. What the cure cost took years to show, and part of that bill came from the market for tin, far outside Bolivia. I follow prices, money, the budget and output in the Global Macro Database from 1970 onwards, and the price of tin in the World Bank's commodity price data.
 
 ## The Foreign Loans Stopped and the Printing Began
 
-For most of the 1970s Bolivia had ordinary inflation. The country was ruled by the military for much of that decade and borrowed heavily abroad. At the start of the 1980s the loans dried up, as they did across Latin America once Mexico could no longer pay its debts in 1982. In the same year Bolivia returned to civilian rule, and the new government of Hernán Siles Zuazo was left with the same bills, far less money and strong unions that pressed for pay rises to keep up with prices. Each year after that was worse than the one before:
+For most of the 1970s Bolivia had ordinary inflation. Military governments ruled for most of that decade, and the country borrowed heavily abroad. At the start of the 1980s the loans dried up, as they did across Latin America once Mexico could no longer pay its debts in 1982. In the same year the military stepped down, and the new civilian government of Hernán Siles Zuazo was left with the same bills, far less money and unions that staged hundreds of strikes for pay that kept up with prices.[^loc] Each year after that was worse than the one before:
 
 {% capture code_inflation %}
 ```python
@@ -98,7 +98,7 @@ times_as_much = index.loc["1985"] / 100
 
 Someone who expects money to lose half its value within a month spends it at once, and that pushes prices up even faster than the printing alone would. In 1985 base money grew about sixtyfold, and prices rose further still.
 
-The same thing worked the other way once prices held still. Base money kept growing for two years after the crisis, and prices did not follow, because people were willing to keep pesos in their pockets again. Money growth in the first years after a stabilisation therefore says less about the inflation to come than it did before.
+The same thing worked the other way once prices held still. From 1987 base money kept growing far faster than prices, because people were willing to keep pesos in their pockets again. Money growth in the first years after a stabilisation therefore says less about the inflation to come than it did before.
 
 ## One Decree Closed the Budget
 
@@ -127,7 +127,7 @@ around_the_decree = budget.loc["1984":"1987"]
 {% endcapture %}
 {% include ft-chart.html id="bol-budget" src="/assets/data/article-charts.json" label="Government deficit and tax revenue of Bolivia as a share of GDP, 1975 to 1995, and government spending and revenue, 1982 to 1995" code=code_budget mcp="What were the government deficit, government tax revenue, government revenue and government expenditure of Bolivia as a share of GDP in each year from 1982 to 1990 according to the Global Macro Database?" %}
 
-With no foreign lender left, the central bank filled the gap, the new money pushed prices up and higher prices shrank the real value of the taxes again. Siles agreed to hold elections a year early, and in August 1985 Víctor Paz Estenssoro became president. He was in his late seventies and had led the revolution of 1952 that nationalised the tin mines. Three weeks after taking office he signed Supreme Decree 21060.[^decree] It let the peso float at a single rate, ended most price controls, froze the pay of public employees until the end of the year and let the state oil company raise the price of petrol, which it did several times over. From then on the Treasury was to spend what came in and no more.
+The less the taxes brought in, the more the central bank had to print, and the more it printed, the less the next taxes were worth. After an election in the middle of 1985, Víctor Paz Estenssoro became president in August. He had held the office before, in 1952, when his government nationalised the big tin mines. Three weeks after taking office he signed Supreme Decree 21060.[^decree] It let the peso float at a single rate, ended most price controls, froze the pay of public employees until the end of the year and let the state oil company raise the price of petrol, which it did several times over. From then on the Treasury was to spend what came in and no more.
 
 **By 1986 the deficit was down from more than a fifth of GDP to a few percent.**
 
@@ -166,7 +166,7 @@ tin_fall = tin.loc["1986-06"] / tin.loc["1985-10"] - 1
 
 **Income per person fell nine years in a row, and in 1986 it was about a quarter below its level of 1977.**
 
-Tin was Bolivia's main export next to natural gas, and its price had been held up by the International Tin Council, a group of producing and consuming countries that bought tin whenever the price sagged. In October 1985 the council announced that it could no longer pay its debts to banks and metal brokers.[^tin] By the middle of 1986 tin sold for less than half its old price. The state mining company closed mines and dismissed most of its miners.[^ms] The year after the decree was one of the worst for income in the whole series, and growth after that was slow. Income per person got back to the level of 1977 only in 2006.
+Tin was Bolivia's main export next to natural gas, and its price had been held up by the International Tin Council, a group of producing and consuming countries that bought tin whenever the price sagged. In October 1985 the council announced that it could no longer pay its debts to banks and metal brokers.[^tin] By the middle of 1986 tin sold for less than half its old price. The state mining company cut its workforce from about 27,000 to under 7,000 within a year and shut its mines for months to decide which were worth keeping, and some never reopened.[^mining] The year after the decree was one of the worst for income in the whole series, and growth after that was slow. Income per person got back to the level of 1977 only in 2006.
 
 My reading is that the fall of 1986 belongs to tin at least as much as to the budget cuts, and the data can't split the two. It does show that the stabilisation held through a shock that would have been an easy reason to start printing again.
 
@@ -225,10 +225,11 @@ Bolivia kept its inflation mostly in single figures for three decades after that
 
 For anyone who looks at a country with very high inflation, the price index is the last place where a change shows. The series to watch are the deficit and who pays for it, the growth of base money, and tax revenue as a share of GDP, because that share falls on the way in and comes back first on the way out. A fixed exchange rate only holds as long as the budget behind it does. Bolivia's decree worked because the budget and the peso stopped at the same time, and it kept working because the government didn't go back to the central bank when tin fell.
 
+[^loc]: [Library of Congress, Bolivia: A Country Study (1989), Organized Labor](http://countrystudies.us/bolivia/84.htm){:target="_blank"}
 [^decree]: [Supreme Decree 21060 of 29 August 1985, full text (Lexivox)](https://www.lexivox.org/norms/BO-DS-21060.html){:target="_blank"}
 [^sachs]: [Jeffrey Sachs, "The Bolivian Hyperinflation and Stabilization" (NBER Working Paper 2073, 1986)](https://econpapers.repec.org/paper/nbrnberwo/2073.htm){:target="_blank"}
 [^tin]: [Michael Prest, "The Collapse of the International Tin Agreement" (IDS Bulletin, 1986)](https://www.ids.ac.uk/publications/the-collapse-of-the-international-tin-agreement){:target="_blank"}
-[^ms]: [Juan Antonio Morales and Jeffrey Sachs, "Bolivia's Economic Crisis" (NBER Working Paper 2620, 1988)](https://econpapers.repec.org/paper/nbrnberwo/2620.htm){:target="_blank"}
+[^mining]: [Library of Congress, Bolivia: A Country Study (1989), Mining](http://countrystudies.us/bolivia/62.htm){:target="_blank"}
 [^obs]: [Carlos Gustavo Machicado Salas, "From crisis to stability: what next for Bolivia's economy?" (Economics Observatory, 16 October 2025)](https://www.economicsobservatory.com/from-crisis-to-stability-what-next-for-bolivias-economy){:target="_blank"}
 
 
