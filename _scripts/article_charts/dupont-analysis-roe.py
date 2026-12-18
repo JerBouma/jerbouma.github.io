@@ -263,15 +263,24 @@ def main():
     month = returns.index.to_period("M") - 1
     mask = pd.DataFrame({m: returns.columns.isin(members.get(str(m), [])) for m in month.unique()}, index=returns.columns).T
     average = returns.where(mask.loc[month].to_numpy()).mean(axis=1).fillna(0)
-    excess = []
-    for t, y in zip(positive.Ticker, positive.Year):
+    excess = {}
+    for t, y in zip(study.Ticker, study.Year):
         i = returns.index.searchsorted(pd.Timestamp(f"{y + 1}-05-01"))
         if y > 2023 or t not in returns.columns or returns[t].iloc[max(0, i - 21) : i].notna().sum() < 10:
-            excess.append(np.nan)
             continue
         own = (1 + returns[t].iloc[i : i + 252].fillna(average.iloc[i : i + 252])).prod() - 1
-        excess.append(own - ((1 + average.iloc[i : i + 252]).prod() - 1))
-    positive["Excess"] = excess
+        excess[(t, y)] = own - ((1 + average.iloc[i : i + 252]).prod() - 1)
+    positive["Excess"] = [excess.get(k, np.nan) for k in zip(positive.Ticker, positive.Year)]
+
+    # the return in the year after the accounts, by fifth on the change in turnover (Soliman's return test)
+    turn = change.assign(Excess=[excess.get(k, np.nan) for k in zip(change.Ticker, change.Year)])
+    turn = turn[np.isfinite(turn["dTurnover"])].dropna(subset=["dTurnover", "Excess"])
+    turn_fifth = turn.groupby("Year")["dTurnover"].transform(fifths)
+    turn_years = turn.assign(F=turn_fifth).groupby(["Year", "F"])["Excess"].mean().unstack()
+    turn_gap = turn_years[5] - turn_years[1]
+    t_turn = turn_gap.mean() / turn_gap.std() * np.sqrt(len(turn_gap))
+    charts["dpa-persist"]["note"].append(
+        f"In the share price the change in turnover showed little: the fifth with the largest rise in turnover did {turn_gap.mean() * 100:+.1f} percentage points a year better than the fifth with the largest fall over the year from 1 May after the accounts, against the equally weighted average member (t-value {t_turn:.1f}), a gap that could be chance.")
     per_year = positive.dropna(subset=["Excess"]).groupby(["Year", "Fifth"])["Excess"].mean().unstack()
     gap = per_year[5] - per_year[1]
     t_gap = gap.mean() / gap.std() * np.sqrt(len(gap))
@@ -312,7 +321,7 @@ def main():
                  {"name": "Net profit margin", "data": [r(mcd.at[y, "Margin"], 3) for y in mcd_x]}]},
         ],
         "note": [
-            "Equity turns negative when a company pays out more in buybacks and dividends over the years than it has earned and raised. The return on equity then has a negative denominator: a profitable company shows a negative return, and one close to zero equity an enormous one.",
+            "Equity turns negative when a company pays out more in buybacks and dividends over the years than it has earned and raised, or after large losses. The return on equity then has a negative denominator: a profitable company shows a negative return, and one close to zero equity an enormous one.",
         ],
     }
 
@@ -339,7 +348,9 @@ def main():
     print("negative", share_negative.loc[[1990, 1995, 2000, 2010, 2015, 2020, 2022, 2023, 2024]].round(3).to_dict(),
           "n 2024", int((study[study.Year == 2024].Leverage < 0).sum()))
     print("MCD", mcd.loc[[2000, 2010, 2015, 2016, 2018, 2019, 2024], ["ROE", "Margin", "Leverage"]].round(3).to_string())
-    print("top fifth mean vs median ROE", round(positive[positive.Fifth == 5].ROE.mean(), 3), round(positive[positive.Fifth == 5].ROE.median(), 3))
+    top = base[base["Fifth"] == 5]
+    print("top fifth 1990-2019 mean vs median ROE", round(top.ROE.mean(), 3), round(top.ROE.median(), 3))
+    print("turnover change return gap", round(turn_gap.mean(), 4), round(t_turn, 2), turn_years.mean().round(4).tolist())
 
 
 if __name__ == "__main__":

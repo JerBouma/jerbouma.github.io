@@ -21,14 +21,14 @@ key_points:
 cover:
   image: /assets/images/articles/dupont-analysis-roe/cover.jpg
   alt: "A black and white photograph of two women pushing a wooden cart loaded with powder along a plank walkway between wooden sheds and trees."
-  credit: "Women trucking powder at the DuPont Brandywine works, about 1918, War Industries Board, National Archives, public domain (Wikimedia Commons, cropped)"
+  credit: "Women trucking powder at the Brandywine powder works, about 1918, War Industries Board, National Archives, public domain (Wikimedia Commons, cropped)"
   link: "https://commons.wikimedia.org/wiki/File:Women_at_brandywine_works.jpg"
   position: "50% 40%"
   creator: "War Industries Board"
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In the years before the First World War, the DuPont company, then mostly a maker of gunpowder and explosives, already judged each of its businesses by the return on the money invested in it.[^johnson] F. Donaldson Brown, who had joined the company as an explosives salesman, wrote that return as two numbers multiplied: the profit on each dollar of sales and the sales on each dollar invested. He later took the method to General Motors. Add a third number, how much of the assets is paid for with debt, and you have the DuPont analysis of return on equity that every finance course teaches.
+In the years before the First World War, the DuPont powder company already judged each of its businesses by one number: the net earnings it made on the assets put into it.[^johnson] Splitting that return on investment into the profit on each dollar of sales and the sales on each dollar of assets became known as the DuPont formula. Add a third number, how much of the assets is paid for with the shareholders' own money, and you have the DuPont analysis of return on equity that every finance course teaches.
 
 What does it say about the largest US companies? From 1990 to 2024 the typical member of the S&P 500 more than doubled its profit margin, yet its return on equity hardly moved, because its assets turned over half as often. Of the three parts, turnover lasted longest, and a high return on equity mostly faded back toward the middle within five years.
 
@@ -175,19 +175,23 @@ indexed = median / median.loc[1990] * 100
 # the same split within each sector: the 2015 to 2024 median over the 1990s median
 early, late = study[study["Year"] <= 1999], study[study["Year"] >= 2015]
 within_sector = late.groupby("Sector")[["Margin", "Turnover"]].median() / early.groupby("Sector")[["Margin", "Turnover"]].median()
+
+# the share of the rise in the median net margin from 1990 to 2024 that came from the operating margin, interest and tax
+change = np.log(median.loc[2024, ["Operating", "Interest", "Tax"]] / median.loc[1990, ["Operating", "Interest", "Tax"]])
+share_of_rise = change / change.sum()
 ```
 {% endcapture %}
 {% include ft-chart.html id="dpa-trend" src="/assets/data/article-charts.json" label="Median net profit margin, asset turnover, equity multiplier and return on equity of S&P 500 non-financial members by fiscal year, 1990 = 100, and the parts of the net margin, 1990 to 2024" code=code_trend mcp="For the S&P 500 members from 1990 to 2024, including companies that left the index later and leaving out financial companies and real estate, run the standard and the extended DuPont analysis on the yearly accounts and give per fiscal year the median net profit margin, asset turnover, equity multiplier, return on equity, operating margin, interest burden and tax burden, each also indexed to 1990 = 100." %}
 
 **The typical company kept about 5 cents of each dollar of sales as profit in 1990 and almost 12 cents in 2024, but its return on equity only went from about 15% to 16%.** The wider margin was almost all used up by the slower turnover: by 2024 a dollar of assets brought in about 60 cents of sales a year, half of what it did in 1990. Borrowing rose a little over the period and did not change the picture.
 
-Higher margins and slower turnover showed up in every one of the nine sectors, so the index filling up with software companies explains at most part of it. My reading is that companies came to own more of what doesn't show up in sales right away, such as goodwill from takeovers, brands and cash, but the data shows the shift, not its cause.
+Higher margins and slower turnover showed up in every one of the nine sectors, so the index filling up with software companies explains at most part of it. My reading is that companies came to own more of what doesn't show up in sales right away, such as goodwill and other intangible assets from takeovers, and cash, but the data shows the shift, not its cause.
 
 Part of the wider margin came from lower taxes. The extended version of the formula splits the net margin into the operating margin, what is left after interest and what is left after tax. In 1990 the typical company kept 62 cents of each dollar of profit before tax, and in 2024 about 80 cents. The largest step came in 2018, after Congress cut the federal corporate tax rate from 35% to 21%. Lower tax accounts for about a third of the rise in the net margin, and the wider operating margin for most of the rest. Michael Smolyansky of the Federal Reserve found that lower interest and tax rates explain over 40% of the real growth in US corporate profits from 1989 to 2019.[^smolyansky]
 
 ## Turnover Lasts, Margins Do Not
 
-The next question for an analyst is which part of a high return on equity will still be there in a few years. Patricia Fairfield and Teri Yohn found that a change in asset turnover tells you something about next year's profitability, and Mark Soliman showed that investors and analysts don't take that information in fully.[^soliman] In the S&P 500, turnover was by far the most stable part:
+The next question for an analyst is which part of a high return on equity will still be there in a few years. Patricia Fairfield and Teri Yohn found that a change in asset turnover tells you something about next year's profitability, and Mark Soliman showed that investors and analysts don't take that information in fully.[^soliman] To test which part lasts, I sorted the members each year into five groups of equal size on each part, and checked how many companies in the top group were back in it five years later. Turnover was by far the most stable:
 
 {% capture code_persist %}
 ```python
@@ -270,11 +274,11 @@ for column in ["Turnover change", "Margin change"]:
 
 **More than four in five companies in the top fifth for asset turnover were still there five years later, against about half for return on equity.** Margins changed places more often, and the equity multiplier sat in between. How fast a company turns over its assets follows from what kind of business it is, a supermarket or a chemical plant, and that rarely changes in five years, while a high margin draws in competitors.
 
-The year-to-year changes point the same way. Companies whose turnover rose most in a year also saw their return on assets rise a little the year after. The companies whose margin jumped most gave part of it back the next year, and those whose margin fell most won part of it back. Both patterns are too large to be chance.
+The year-to-year changes point the same way. Companies whose turnover rose most in a year also saw their return on assets rise a little the year after. The companies whose margin jumped most gave part of it back the next year, and those whose margin fell most won part of it back. Both patterns are too large to be chance. In the share price the signal didn't show, though: the companies whose turnover rose most did about half a point a year better than those whose turnover fell most, a difference that could simply be chance.
 
 ## A High Return on Equity Fades Toward the Middle
 
-Eugene Fama and Kenneth French showed that profitability is pulled back toward the average, at a rate of about 40% a year in their simple model, because competition goes after high returns.[^ff] Sorting the members into five groups on their return on equity each year and following each group for five years:
+Eugene Fama and Kenneth French showed that profitability is pulled back toward the average, at a rate of about 40% a year in their simple model, because competition goes after high returns.[^ff] The largest US companies were pulled back too, the most profitable ones slowly and the least profitable ones fast:
 
 {% capture code_fade %}
 ```python
@@ -306,7 +310,8 @@ standard = standard[~standard.index.duplicated()]
 standard.columns = [int(str(year)) for year in standard.columns]
 sector = pd.concat(sectors)
 sector = sector[~sector.index.duplicated()]
-roe, leverage = standard.xs("Return on Equity", level=1), standard.xs("Equity Multiplier", level=1)
+names = {"Net Profit Margin": "Margin", "Asset Turnover": "Turnover", "Equity Multiplier": "Leverage", "Return on Equity": "ROE"}
+part = {name: standard.xs(item, level=1) for item, name in names.items()}
 returns = pd.concat(returns, axis=1)
 returns = returns.loc[:, ~returns.columns.duplicated()]
 returns.index = returns.index.to_timestamp()
@@ -333,12 +338,17 @@ member = pd.DataFrame({m: returns.columns.isin(list(members.get(str(m), set())))
 average = returns.where(member.loc[previous].to_numpy()).mean(axis=1).fillna(0)
 
 
-def get(frame, ticker, year):
+def get(name, ticker, year):
+    frame = part[name]
     return frame.at[ticker, year] if ticker in frame.index and year in frame.columns else np.nan
 
 
-# every fiscal year for the members at the end of April of the next year with positive equity,
-# outside financial companies and real estate
+def fifths(values):
+    return pd.qcut(values.rank(method="first"), 5, labels=False) + 1
+
+
+# every fiscal year for the members at the end of April of the next year, outside financial companies and real estate,
+# with the return over the year from 1 May against the average member
 rows = []
 for year in range(1990, 2025):
     i = returns.index.searchsorted(pd.Timestamp(f"{year + 1}-05-01"))
@@ -346,22 +356,32 @@ for year in range(1990, 2025):
     for ticker in members.get(f"{year + 1}-04", set()):
         if not isinstance(sector.get(ticker), str) or sector.get(ticker) in ["", "Financial Services", "Real Estate"]:
             continue
-        if not get(leverage, ticker, year) > 0 or not np.isfinite(get(roe, ticker, year)):
-            continue
         priced = year <= 2023 and ticker in returns.columns and returns[ticker].iloc[max(0, i - 21) : i].notna().sum() >= 10
         rows.append({
-            "Ticker": ticker, "Year": year, **{f"ROE {k}": get(roe, ticker, year + k) if year + k <= 2024 else np.nan for k in range(6)},
+            "Ticker": ticker, "Year": year, **{name: get(name, ticker, year) for name in part},
+            **{f"ROE {k}": get("ROE", ticker, year + k) if year + k <= 2024 else np.nan for k in range(6)},
+            "Turnover change": get("Turnover", ticker, year) / get("Turnover", ticker, year - 1) - 1,
             "Excess": (1 + returns[ticker].iloc[i : i + 252].fillna(average.iloc[i : i + 252])).prod() - 1 - market if priced else np.nan,
         })
-study = pd.DataFrame(rows)
-study["Fifth"] = study.groupby("Year")["ROE 0"].transform(lambda values: pd.qcut(values.rank(method="first"), 5, labels=False) + 1)
+study = pd.DataFrame(rows).dropna(subset=list(names.values()))
+study = study[np.isfinite(study[list(names.values())]).all(axis=1)]
 
-# the median return on equity of each fifth in the year of the sort and the five years after (fiscal years 1990 to 2019)
-fade = study[study["Year"] <= 2019].groupby("Fifth")[[f"ROE {k}" for k in range(6)]].median()
+# the median return on equity of each fifth in the year of the sort and the five years after (positive equity, fiscal years 1990 to 2019)
+positive = study[study["Leverage"] > 0].copy()
+positive["Fifth"] = positive.groupby("Year")["ROE"].transform(fifths)
+sorted_years = positive[positive["Year"] <= 2019]
+fade = sorted_years.groupby("Fifth")[[f"ROE {k}" for k in range(6)]].median()
+top_fifth_median, top_fifth_mean = sorted_years[sorted_years["Fifth"] == 5]["ROE"].agg(["median", "mean"])
 
 # the return over the year from 1 May against the average member, by fifth, averaged over the fiscal years 1990 to 2023
-by_fifth = study.dropna(subset=["Excess"]).groupby(["Year", "Fifth"])["Excess"].mean().unstack()
+by_fifth = positive.dropna(subset=["Excess"]).groupby(["Year", "Fifth"])["Excess"].mean().unstack()
 highest_minus_lowest = (by_fifth[5] - by_fifth[1]).mean()
+
+# the same return by fifth on the change in asset turnover over the fiscal year (fiscal years 1990 to 2023)
+turnover = study[study["Year"] <= 2023].replace([np.inf, -np.inf], np.nan).dropna(subset=["Turnover change", "Excess"])
+turnover["Fifth"] = turnover.groupby("Year")["Turnover change"].transform(fifths)
+by_turnover = turnover.groupby(["Year", "Fifth"])["Excess"].mean().unstack()
+rise_minus_fall = (by_turnover[5] - by_turnover[1]).mean()
 ```
 {% endcapture %}
 {% include ft-chart.html id="dpa-fade" src="/assets/data/article-charts.json" label="Median return on equity in the five years after the sort, by fifth on return on equity, and the return in the year after the accounts, S&P 500 non-financial members, fiscal years 1990 to 2023" code=code_fade mcp="For the S&P 500 members from 1990 to 2024, including companies that left the index later and leaving out financial companies, real estate and companies with negative equity, take the return on equity from the DuPont analysis of the yearly accounts. Each year, sort the members into five equal groups by it and give per group the median return on equity in that year and in each of the five years after, and the average total return over the year from 1 May of the next year minus that of the equally weighted average member." %}
@@ -372,7 +392,7 @@ Investors seem to know this. In the year after the accounts came out, the member
 
 ## Negative Equity Turns the Ratio Upside Down
 
-The largest trap in the formula is its denominator. A company that pays out more in buybacks and dividends over the years than it earns and raises ends up with negative equity, and its return on equity then stops meaning anything. In the 1990s this happened to about one or two in a hundred members. By 2024 it was 27 companies, about one in fifteen:
+The largest trap in the formula is its denominator. A company that pays out more in buybacks and dividends over the years than it earns and raises, or that makes large losses, ends up with negative equity, and its return on equity then stops meaning anything. In the 1990s this happened to about one or two in a hundred members. By 2024 it was 27 companies, about one in fifteen:
 
 {% capture code_negative %}
 ```python
@@ -424,22 +444,31 @@ study = study[np.isfinite(study[list(names.values())]).all(axis=1)]
 
 # the share of members with negative equity per fiscal year, and McDonald's
 negative = study.groupby("Year")["Leverage"].apply(lambda values: (values < 0).mean())
+negative_in_2024 = (study[study["Year"] == 2024]["Leverage"] < 0).sum()
 mcdonalds = study[study["Ticker"] == "MCD"].set_index("Year").loc[2000:2024, ["ROE", "Margin"]]
+
+# McDonald's buybacks, profit and debt from 2014 to 2018, in billions of dollars
+toolkit = Toolkit(["MCD"], api_key=API_KEY, start_date="2013-01-01", end_date="2025-12-31", benchmark_ticker=None)
+cash_flow = toolkit.get_cash_flow_statement()
+balance_sheet = toolkit.get_balance_sheet_statement()
+buybacks = -cash_flow.loc["Common Stock Purchased", "2014":"2018"].sum() / 1e9
+profit = cash_flow.loc["Net Income", "2014":"2018"].sum() / 1e9
+debt = balance_sheet.loc["Total Debt", ["2014", "2018"]] / 1e9
 ```
 {% endcapture %}
 {% include ft-chart.html id="dpa-negative" src="/assets/data/article-charts.json" label="Share of S&P 500 non-financial members with negative equity by fiscal year, 1990 to 2024, and McDonald's return on equity and net profit margin, 2000 to 2024" code=code_negative mcp="For the S&P 500 members from 1990 to 2024, including companies that left the index later and leaving out financial companies and real estate, run the DuPont analysis on the yearly accounts and give per fiscal year the share of members with a negative equity multiplier. Then give the DuPont analysis of McDonald's (MCD) from 2000 to 2024." %}
 
-**McDonald's earned 192% on its equity in 2016 and a negative return every year from 2017, while its profit margin kept rising.** The business itself did well. McDonald's had borrowed to buy back so many shares that its equity fell below zero, and the formula divided a growing profit by a negative number. Boeing, Starbucks, Lowe's and the tobacco company Philip Morris were among the members in the same position at the end of the period.
+**McDonald's earned 192% on its equity in 2016 and a negative return every year from 2017, while its profit margin rose from about 19% to over 30%.** The business itself did well. From 2014 to 2018 McDonald's spent about $30 billion on its own shares, more than its profit over those years, and its debt doubled to about $31 billion. Its equity fell below zero, and the formula divided a growing profit by a negative number. Boeing, after years of losses, and Starbucks, Lowe's and the tobacco company Philip Morris, after years of payouts, were among the members in the same position at the end of the period.
 
-The same small denominators distort averages. In the top fifth of members on return on equity, the median company earned about 41% on its equity, the plain average 141%, pulled up by a handful of companies with almost no equity left. That is why every number in this article is a median, and why a screen should exclude negative equity or switch to return on assets.
+The same small denominators distort averages. In the top fifth of members on return on equity, the median company earned about 37% on its equity, the plain average about 96%, pulled up by a handful of companies with almost no equity left. That is why every number in this article is a median, and why a screen should exclude negative equity or switch to return on assets.
 
 The 1990 accounts cover only about 150 members with full data and came in a recession year, so the starting point matters. Starting in 1998 instead, when about 220 members are covered, the typical return on equity was about 17% then and 16% in 2024, while margins still went up and turnover down.
 
 ## What This Means for a Return on Equity Screen
 
-The textbook says that leverage raises a company's return on equity and its risk with it, that high profitability attracts competition and fades, and that what everyone can see is already in the share price. The data for the largest US companies agrees with all three. What the DuPont split adds is the reason behind a given number, and that reason decides how long the number lasts.
+The textbook says that leverage raises a company's return on equity and its risk with it, and that high profitability attracts competition and fades. The data for the largest US companies agrees with both. Research also finds that more profitable companies have earned higher share returns, as in the [gross profitability](/articles/gross-profitability-premium) and [quality](/articles/quality-factor-returns) premiums. This test doesn't show that for return on equity, but it sorts on that one ratio alone, weighs companies equally, covers only large ones and doesn't take the share price into account, so it is no evidence against those findings.
 
-For an analyst, my reading is that a return on equity should be compared only within a sector and read through its parts. A high return that rests on asset turnover tends to last, one that rests on a margin that just jumped tends to give some back, and one that rests on debt or on equity worn down by buybacks says more about the balance sheet than the business. Over these 35 years the margin of the typical large company more than doubled with the help of lower taxes and interest, while its return on equity stayed where it was. A forecast that assumes margins keep widening should also say what happens to turnover and to the tax rate.
+For an analyst, my reading is that a return on equity should be compared only within a sector and read through its parts. Turnover is the part most likely to still be there in five years, a margin that just jumped tends to give some of it back, and a ratio built on thin or negative equity says more about the balance sheet than about the business. Over these 35 years the margin of the typical large company more than doubled with the help of lower taxes and interest, while its return on equity stayed where it was. A forecast that assumes margins keep widening should also say what happens to turnover and to the tax rate.
 
 [^johnson]: [Johnson, H. T. (1975). Management Accounting in an Early Integrated Industrial: E. I. duPont de Nemours Powder Company, 1903-1912. Business History Review, 49(2), 184-204](https://doi.org/10.2307/3113699){:target="_blank"}
 [^smolyansky]: [Smolyansky, M. (2023). End of an Era: The Coming Long-Run Slowdown in Corporate Profit Growth and Stock Returns. Finance and Economics Discussion Series 2023-041, Federal Reserve Board](https://doi.org/10.17016/feds.2023.041){:target="_blank"}
@@ -452,11 +481,11 @@ For an analyst, my reading is that a return on equity should be compared only wi
 
 **How the series is built.** The DuPont analysis writes the return on equity as the net profit margin (net income over revenue) times the asset turnover (revenue over the average of the total assets at the start and end of the year) times the equity multiplier (average total assets over average equity). The extended version splits the net margin into the operating margin (operating income over revenue), the interest burden (profit before tax over operating income) and the tax burden (net income over profit before tax). A company counts for a fiscal year when it was a member at the end of April of the next year, when almost every annual report is out. Financial companies and real estate are left out. That leaves 10,199 company-years of 598 companies for fiscal years 1990 to 2024, between 154 and 404 a year.
 
-**What I did to it.** Every figure is a median over the members of the year, or over all company-years for the sectors; the medians of the three parts don't multiply exactly to the median return on equity. The share of net margin growth from lower tax compares the logarithmic change of the median tax burden from 1990 to 2024 with that of the median operating margin and interest burden. For the five-year comparisons the fifths are formed among members with positive equity, and a company counts when it is a member in both years; the five-year paths follow a company in its own accounts, also after it left the index. The change in return on assets is that of the net margin times the turnover, with the fifths formed each year and the median change averaged over the years; the gap between the highest and lowest fifth is 0.65 percentage points for turnover (t-value 3.5) and -2.34 for margin (t-value -6.8). The return over the year from 1 May is set against the equally weighted average member over the same days; the gap between the highest and lowest fifth on return on equity is -1.2 percentage points a year (t-value -0.5). Price errors are removed as in the [lottery stocks article](/articles/lottery-stocks-skewness).
+**What I did to it.** Every figure is a median over the members of the year, or over all company-years for the sectors; the medians of the three parts don't multiply exactly to the median return on equity. The share of net margin growth from lower tax compares the logarithmic change of the median tax burden from 1990 to 2024 with that of the median operating margin and interest burden. For the five-year comparisons the fifths are formed among members with positive equity, and a company counts when it is a member in both years; the five-year paths follow a company in its own accounts, also after it left the index. The change in return on assets is that of the net margin times the turnover, with the fifths formed each year and the median change averaged over the years; the gap between the highest and lowest fifth is 0.65 percentage points for turnover (t-value 3.5) and -2.34 for margin (t-value -6.8). The return over the year from 1 May is set against the equally weighted average member over the same days; the gap between the highest and lowest fifth on return on equity is -1.2 percentage points a year (t-value -0.5), and on the change in turnover +0.5 (t-value 0.2). Price errors are removed as in the [lottery stocks article](/articles/lottery-stocks-skewness).
 
 **Limits.** Soliman, Fairfield and Yohn split the return on net operating assets, which leaves out cash and debt; this test uses the return on equity on total assets, the version most screens use. Many members of the 1990s have no accounts in the data, so those years rest on the companies that survived, and some companies' figures are the restated ones. Goodwill, buybacks and one-off charges move the equity and the margin for reasons unrelated to the business in a given year. The test covers large US companies only.
 
-**Reproduce it.** Everything runs on the [Finance Toolkit](/projects/financetoolkit), my open-source Python library: the index members, the [DuPont analysis](/projects/financetoolkit/docs/models) in its standard and extended form, the company profiles and the daily prices. Each chart's Python button shows the code behind it, and its MCP button a question that returns the same data from the Finance Toolkit MCP server.
+**Reproduce it.** Everything runs on the [Finance Toolkit](/projects/financetoolkit), my open-source Python library: the index members, the [DuPont analysis](/projects/financetoolkit/docs/models/dupont-analysis) in its standard and extended form, the company profiles, McDonald's cash flow statement and balance sheet, and the daily prices. Each chart's Python button shows the code behind it, and its MCP button a question that returns the same data from the Finance Toolkit MCP server.
 
 **Further reading.**
 - Soliman, M. T. (2008). [The Use of DuPont Analysis by Market Participants](https://doi.org/10.2308/accr.2008.83.3.823){:target="_blank"}. The Accounting Review, 83(3), 823-853.

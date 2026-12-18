@@ -734,7 +734,8 @@
    ],
    "note": [
     "Five years later: the fifths are formed among the members of each fiscal year with positive equity; a company counts when it is a member with positive equity in both years (1,415 company-years for return on equity).",
-    "Next year: return on assets is the net profit margin times the asset turnover. The fifths are formed each year, the median change per fifth is averaged over the years. The highest minus the lowest fifth is +0.65 percentage points for turnover (t-value 3.5) and -2.34 for margin (t-value -6.8), both too large to be chance."
+    "Next year: return on assets is the net profit margin times the asset turnover. The fifths are formed each year, the median change per fifth is averaged over the years. The highest minus the lowest fifth is +0.65 percentage points for turnover (t-value 3.5) and -2.34 for margin (t-value -6.8), both too large to be chance.",
+    "In the share price the change in turnover showed little: the fifth with the largest rise in turnover did +0.5 percentage points a year better than the fifth with the largest fall over the year from 1 May after the accounts, against the equally weighted average member (t-value 0.2), a gap that could be chance."
    ]
   },
   "dpa-fade": {
@@ -1043,7 +1044,7 @@
     }
    ],
    "note": [
-    "Equity turns negative when a company pays out more in buybacks and dividends over the years than it has earned and raised. The return on equity then has a negative denominator: a profitable company shows a negative return, and one close to zero equity an enormous one."
+    "Equity turns negative when a company pays out more in buybacks and dividends over the years than it has earned and raised, or after large losses. The return on equity then has a negative denominator: a profitable company shows a negative return, and one close to zero equity an enormous one."
    ]
   }
  }
