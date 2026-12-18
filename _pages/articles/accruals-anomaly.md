@@ -32,7 +32,7 @@ In July 1996, the accounting professor Richard Sloan published a simple test. He
 
 That finding became known as the accruals anomaly, and it rests on an idea every analyst learns early, that profit backed by cash is worth more than profit that only exists on paper. I tested whether it held for the largest US companies, and whether it lasted once everyone could read about it. On accounts up to 2001 it did, by about 8 percentage points a year. From the accounts of 2002, the year after Enron's collapse, the gap was gone.
 
-I used the members of the S&P 500 from 1990 onwards, including the companies that later left the index, and left out banks, insurers and real estate, as Sloan did. The test covers large companies and their share prices, before trading costs.
+I used the members of the S&P 500 from 1990 onwards, including the companies that later left the index. Like Sloan, I left out banks and insurers, and real estate companies as well. The test covers large companies and their share prices, before trading costs.
 
 ## Profit Without Cash Fell Back a Little More Often
 
