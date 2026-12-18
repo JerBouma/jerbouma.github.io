@@ -4,7 +4,7 @@ seo_title: "1967 Pound Devaluation: Why Sterling Fell to $2.40"
 date: 2028-10-10 15:00:00 +0200
 last_modified_at: 2028-10-10
 permalink: /articles/pound-devaluation-1967
-excerpt: "On 18 November 1967 the British government cut the pound from $2.80 to $2.40, 14.3% less. Prices had risen twice as fast as in the United States since 1950, and the reserves were smaller than the credit needed to defend the rate."
+excerpt: "In November 1967 Britain gave up the fight for its exchange rate and cut the pound against the dollar. The government had borrowed for three years to avoid it, and people soon felt it in the shops."
 description: "The 1967 pound devaluation from $2.80 to $2.40: why a 14.3% cut followed 17 years of higher inflation, Bank Rate at 8%, and what happened to trade and prices."
 layout: single
 classes: wide-sidebar article-document
@@ -13,11 +13,7 @@ collection: article
 tags: [Macroeconomics, History]
 share: true
 series: history
-standfirst: "For three years a government borrowed and raised interest rates to keep a pound at $2.80. The data shows why the rate could not hold, and what the 'pound in your pocket' bought once it was gone."
-key_points:
-  - "On 18 November 1967 the pound was cut from $2.80 to $2.40, 14.3% less. The first quote of Monday 20 November was $2.4254, the largest one-day fall of the daily series from 1953 to 1972."
-  - "Consumer prices rose 4.0% a year in the United Kingdom from 1951 to 1967 and 2.0% in the United States, so by 1966 the pound was 3.4% dearer after inflation than before the devaluation of 1949."
-  - "Import prices rose 11.1% in 1968 and the current account stayed in deficit that year. It reached a surplus of 0.8% of GDP in 1969, and inflation went from 1.9% in November 1967 to 5.9% in December 1968."
+standfirst: "For three years a Labour government borrowed abroad and raised interest rates to defend the pound. In the autumn of 1967 it ran out of ways to do so, and the Prime Minister went on television to explain what that meant for the pound in your pocket."
 cover:
   image: /assets/images/articles/pound-devaluation-1967/cover.jpg
   alt: "Colour photograph of Harold Wilson with a pipe in his mouth, seated on a sofa, listening to Lyndon Johnson, who leans towards him in a dark suit below a gilt picture frame."
@@ -28,20 +24,20 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-On Saturday 18 November 1967 the British government announced that a pound would buy $2.40 instead of $2.80, 14.3% less. The rate of $2.80 had stood since September 1949, and the government of Harold Wilson had spent the three years since its election in October 1964 borrowing abroad and raising interest rates to keep it.
+On the evening of Saturday 18 November 1967 the British government announced that the pound would no longer be worth $2.80. From the Monday it would be worth $2.40. Harold Wilson's Labour government had come to power in the autumn of 1964 and had spent the three years since then trying to avoid exactly this, with loans from other central banks, higher interest rates and cuts at home. The next evening Wilson went on television to explain to the country what had happened and what it meant for them.
 
-Why did the rate have to go? Consumer prices had risen 4.0% a year in the United Kingdom from 1951 to 1967 and 2.0% a year in the United States, so at an unchanged exchange rate British goods became dearer abroad every year. A fixed rate holds as long as the central bank can buy every pound that is offered at that price, and the reserves of the United Kingdom were smaller than the $3 billion of credit that came with the devaluation. I follow the episode from 1945 to 1972 with the Bank of England's millennium dataset, the daily exchange rates and policy rates of the Bank for International Settlements, the OECD's monthly consumer prices and the World Bank's reserve data.
+How does a government lose a fight over its own currency, and what does a cheaper pound do to the people who earn and spend it? The answer starts long before that weekend, in the years after the war when the rate of $2.80 was set.
 
-## The Pound Lost 14.3% Over a Weekend
+## The Rate Britain Had Promised to Keep
 
-Under the Bretton Woods system each currency had a fixed price in dollars, the par value, and its central bank kept the market rate within 1% of it. For the pound that meant between $2.78 and $2.82. Dollars per pound from 1945 to 1976, with the daily rate under the two par values in the second tab and the months around the devaluation in the third:
+After the Second World War most Western countries tied their currencies to the dollar under the Bretton Woods system. Each currency had a fixed price in dollars, and its central bank bought or sold it to keep the market close to that price. For Britain the price had been $2.80 since 1949, when the pound was cut from about four dollars. The pound in dollars from the end of the war:
 
 {% capture code_pound %}
 ```python
 # pip install financetoolkit
 from financetoolkit import Economics
 
-economics = Economics(start_date="1940-01-01", end_date="1976-12-31")
+economics = Economics(start_date="1940-01-01", end_date="2025-12-31")
 
 # the yearly rate in the Bank of England's millennium dataset
 yearly_rate = economics.get_millennium_of_macroeconomic_data(series="$/£ exchange rate")
@@ -64,17 +60,23 @@ change_in_the_week = others.loc["1967-11-24"] / others.loc["1967-11-17"] - 1
 
 daily_rate = pound.loc["1953-08-10":"1972-12-29"]
 around_the_devaluation = pound.loc["1967-09-01":"1968-03-29"]
+
+# where the pound stands: the average of the daily rate in each month up to December 2025
+monthly_rate = pound.loc["1953-08-10":"2025-12-31"]
+monthly_rate = monthly_rate.groupby(monthly_rate.index.str[:7]).mean()
 ```
 {% endcapture %}
-{% include ft-chart.html id="p67-pound" src="/assets/data/article-charts.json" label="US dollars per pound, yearly from 1945 to 1976, daily from 1953 to 1972 and daily around the devaluation of November 1967" code=code_pound mcp="What was the dollar exchange rate of the pound in the Bank of England's millennium of macroeconomic data in each year from 1945 to 1976, what was the daily BIS exchange rate of the United Kingdom against the US dollar from 1 September 1967 to 29 March 1968 expressed as dollars per pound, and by how much did it change between 17 November and 20 November 1967?" %}
+{% include ft-chart.html id="p67-pound" src="/assets/data/article-charts.json" label="US dollars per pound, yearly from 1945 to 1976, daily from 1953 to 1972, daily around the devaluation of November 1967 and monthly from 1953 to 2025" code=code_pound mcp="What was the dollar exchange rate of the pound in the Bank of England's millennium of macroeconomic data in each year from 1945 to 1976, what was the daily BIS exchange rate of the United Kingdom against the US dollar from 1 September 1967 to 29 March 1968 expressed as dollars per pound, by how much did it change between 17 November and 20 November 1967, and what was its average in December 2025?" %}
 
-**The last quote at the old rate was $2.7816 on Friday 17 November, and the first at the new one $2.4254 on Monday 20 November, 12.8% lower.** That is the largest one-day fall of the daily series between 1953 and 1972. The next largest is the 2.8% of 23 June 1972, the day the pound was allowed to float. The par value itself went down by 14.3%, a little more than the market rate, because the pound had been trading at the bottom of its old band and opened near the top of the new one.
+**When the markets opened on Monday 20 November, the pound bought about an eighth fewer dollars than on the Friday before.** It was the largest fall in a single day in the two decades of the fixed rate, and for the next four years the pound stayed close to its new price.
 
-It was the second cut since the war. In September 1949 the pound had gone from $4.03 to $2.80, which is 30.5%. Then much of the world followed, and this time few did. In the week of the devaluation the Spanish peseta lost 13.9% against the dollar and the Danish krone 6.9%, while the D-mark, the French franc, the guilder, the lira and the Swiss franc all stayed within 0.2% of where they were. On Monday 20 November the Chancellor of the Exchequer, James Callaghan, [told the House of Commons](https://api.parliament.uk/historic-hansard/commons/1967/nov/20/lbexchange-rate){:target="_blank"} that the new rate "gives us a substantial competitive advantage without leading other countries to follow us". The data bears that out for the countries Britain competed with most.
+In 1949 much of the world had followed Britain down. This time few did. Spain and Denmark cut their currencies in the same week, while the D-mark, the French franc and the other large European currencies stayed where they were. That was what the Chancellor of the Exchequer, James Callaghan, had hoped for. He told the House of Commons that the new rate gave Britain "a substantial competitive advantage without leading other countries to follow us".[^hansard]
+
+The new fixed rate lasted less than five years. In the summer of 1972 the pound was allowed to float, and the market has set its price ever since. In the strong-dollar years of the mid-1980s it fell to about $1.10, and in December 2025 a pound bought $1.34 on average, a little more than half of the rate that was set in 1967.
 
 ## Prices Had Undone the Devaluation of 1949
 
-A fixed exchange rate says nothing about what happens to prices on either side of it. The real exchange rate does: it is the dollar rate of the pound adjusted for the difference between British and American consumer prices, and it rises when British goods get dearer compared with American ones. The nominal and the real rate with 1950 at 100, and the two price levels in the second tab:
+A fixed exchange rate says nothing about what happens to prices on either side of it. If British prices rise faster than American ones at the same rate, British goods slowly become dearer for Americans, and American goods cheaper for the British. The real exchange rate measures that: it is the dollar rate of the pound adjusted for the difference in consumer prices, and it rises when British goods get dearer. The pound before and after that adjustment, from the years just before the cut of 1949:
 
 {% capture code_real %}
 ```python
@@ -106,13 +108,13 @@ price_levels = price_levels.sort_index()
 {% endcapture %}
 {% include ft-chart.html id="p67-real" src="/assets/data/article-charts.json" label="Nominal and real dollar rate of the pound, 1948 to 1972, and consumer prices in the United Kingdom and the United States, 1950 to 1972" code=code_real mcp="What were the nominal and the real dollar exchange rate of the pound in the Bank of England's millennium of macroeconomic data in each year from 1948 to 1972, and what was the yearly inflation rate of the United Kingdom and the United States from 1951 to 1972?" %}
 
-**By 1966 the real rate stood at 139.3, above the 134.7 of 1948, so the pound was 3.4% dearer after inflation than before the devaluation of 1949.** The nominal rate had not moved in those sixteen years. All of the rise came from prices: with 1950 at 100, British consumer prices were at 188.2 in 1966 and American prices at 134.9.
+**By the middle of the 1960s British goods were again as dear in dollars as they had been before the cut of 1949.** The nominal rate had not moved in all those years, so the change came from prices. In the seventeen years before the devaluation British consumer prices rose about twice as fast as American ones.
 
-That is the decomposition behind the 14.3%. The cut of 1949 had made British goods about a quarter cheaper against American ones, and two percentage points of extra inflation a year had used that up by the middle of the 1960s. The devaluation of 1967 brought the real rate to 118.4 in 1968, 15.0% below 1966. That gave back roughly half of what had been lost since 1950. A caution is due here: the real rate compares consumer prices with one country, and Britain traded more with Europe than with the United States.
+The devaluation of 1967 gave back roughly half of what had been lost since 1950. A note of caution is due here, as the real rate compares Britain with one country only, and Britain traded more with Europe than with the United States.
 
-## A Deficit of 0.7% of GDP Was Enough
+## Small Deficits, Thin Reserves
 
-The deficits that brought the rate down were small. The current account, the country's balance with the rest of the world on trade and income, and the trade balance as a share of GDP, with the reserves in the second tab:
+The trade figures that brought the pound down were modest. The current account is the country's balance with the rest of the world on trade and income. That balance, and the reserves the Bank of England held to defend the rate:
 
 {% capture code_current %}
 ```python
@@ -143,13 +145,15 @@ reserves = reserves.loc["1960":"1972"]
 {% endcapture %}
 {% include ft-chart.html id="p67-current" src="/assets/data/article-charts.json" label="Current account and trade balance of the United Kingdom as a share of GDP, 1950 to 1972, and total reserves at the end of each year from 1960 to 1972" code=code_current mcp="In the Bank of England's millennium of macroeconomic data, what were the current account and the trade deficit of the United Kingdom as a share of GDP in every year from 1950 to 1972, and what were the total reserves including gold of the United Kingdom at the end of each year from 1960 to 1972 according to the World Bank?" %}
 
-**The current account deficit of 1967 was 0.7% of GDP, and the largest of the decade, in 1964, was 1.0%.** Over the whole period from 1950 to 1967 the current account was in surplus on average, by 0.4% of GDP. Measured by these numbers alone, nothing in the British accounts looks like a country about to lose its exchange rate.
+**In its worst years of the 1960s Britain spent about one per cent of its income more abroad than it earned there, and that was enough.**
 
-The second tab shows why it was enough. The reserves were $2.7 billion at the end of 1967, against $3.8 billion at the end of 1960, and part of that was borrowed from other central banks. The pound was also a reserve currency: other countries, most of them in the Commonwealth, kept their own reserves in London, and those balances were several times larger than what the Bank of England held against them. With so little behind the rate, a deficit of a few hundred million pounds or a bad month for trade was a reason to sell. In 1967 the bad months came together. In [his broadcast of 19 November](http://news.bbc.co.uk/onthisday/hi/dates/stories/november/19/newsid_3208000/3208396.stm){:target="_blank"} Wilson named the war in the Middle East in June, the closure of the Suez Canal that followed it and the dock strikes of the autumn, which held up exports. According to the BBC's report of that day the Bank of England had spent £200 million of its reserves on the last Friday alone.
+The second tab shows why. A fixed rate holds as long as the central bank can buy every pound that is offered at that price, and the Bank of England had less than $3 billion in reserves at the end of 1967, part of it borrowed. Next to that, the pound was a reserve currency. Many countries, most of them in the Commonwealth, kept their own savings in London, and those balances were several times larger than what the Bank held against them. Every bad month for trade made those holders wonder whether their pounds would keep their value, and selling by some of them made it more likely that they would not.
 
-## Bank Rate Went to 8%
+Wilson's government met four such runs on the pound between the autumn of 1964 and 1967, and each time it borrowed from other central banks to get through it.[^bordo] In 1967 the bad news came together. In June came the Six-Day War between Israel and its neighbours, after which the Suez Canal stayed closed, and in the autumn dock strikes held up exports. Wilson named all three in his broadcast.[^bbc]
 
-Before a government gives up a fixed rate it uses the interest rate, because a higher rate pays people to hold the currency. Bank Rate was the rate at which the Bank of England lent to the London money market. That rate from 1957 to 1972, with 1966 to 1969 in the second tab:
+## Each Run Was Met With a Higher Bank Rate
+
+The other tool a government has is the interest rate, because a higher rate pays people to keep their money in the currency. Bank Rate was the rate at which the Bank of England lent to the London money market. Every move in it from the late 1950s until the pound floated:
 
 {% capture code_rate %}
 ```python
@@ -172,13 +176,13 @@ bank_rate = bank_rate.loc["1957-01-01":"1972-06-30"]
 {% endcapture %}
 {% include ft-chart.html id="p67-rate" src="/assets/data/article-charts.json" label="Bank Rate of the Bank of England, daily from 1957 to 1972" code=code_rate mcp="What was the central bank policy rate of the United Kingdom in the daily BIS data from 1 January 1957 to 30 June 1972, on which days did it change, and what was its highest level before 20 November 1967?" %}
 
-**Bank Rate went from 5.5% in May 1967 to 6% on 19 October, 6.5% on 9 November and 8% with the devaluation.** In the daily series, which starts in 1946, the rate had not been above 7% before. It had been raised to 7% four times, in September 1957, July 1961, November 1964 and July 1966, and each of those was a defence of the pound. The chart reads as a record of them: the rate jumps when the currency is sold and comes down in small steps once the selling stops.
+**With the devaluation Bank Rate went to 8%, higher than at any time since the war.** The chart reads as a record of the pound's troubles: the rate jumps when the currency is sold and comes down in small steps once the selling stops. In the weeks before the devaluation it was raised twice, and that did not stop the selling.
 
-The 8% came after the rate had been given up, which looks odd at first. A devaluation only works if the new rate is believed, and the measures that Callaghan announced with it were meant for that: the higher Bank Rate, limits on bank lending and on hire purchase, and £400 million taken off the planned growth of public spending. Next to that came the credit. The government applied to the IMF for a standby of $1.4 billion, and with the facilities of other central banks the total came to about $3 billion, more than the reserves themselves. The rate stayed at 8% until 21 March 1968.
+Raising the rate after giving up the old price looks odd at first. A devaluation only works if people believe the new rate will hold, and the measures Callaghan announced were meant to convince them. Next to the higher rate came limits on bank lending, larger deposits for cars bought on hire purchase and less growth in public spending, defence included. The government also applied to the IMF for a standby loan, and with the credits of other central banks it had around $3 billion to defend the new rate, more than its own reserves.[^hansard] The rate stayed at 8% until the spring of 1968.
 
 ## The Pound in Your Pocket Bought Less
 
-In his broadcast Wilson said that the pound abroad was worth 14% or so less, and added: "It does not mean, of course, that the pound here in Britain, in your pocket or purse or in your bank, has been devalued." Import and export prices in pounds, with trade volumes in the second tab and consumer price inflation in the third:
+In his broadcast Wilson said that the pound was now worth less abroad, and added a sentence that was quoted back at him for years: "It does not mean, of course, that the pound here in Britain, in your pocket or purse or in your bank, has been devalued."[^bbc] What the cheaper pound did to the prices Britain paid and charged abroad, and to prices in its shops:
 
 {% capture code_after %}
 ```python
@@ -208,17 +212,15 @@ inflation = index["United Kingdom"].pct_change(12).loc["1966-01":"1972-12"]
 {% endcapture %}
 {% include ft-chart.html id="p67-after" src="/assets/data/article-charts.json" label="Import and export prices, export and import volumes and consumer price inflation of the United Kingdom, 1964 to 1972" code=code_after mcp="In the Bank of England's millennium of macroeconomic data, what were import prices, export prices, export volumes, import volumes and the current account of the United Kingdom in each year from 1964 to 1972, and what was the change on a year earlier of the OECD monthly consumer price index of the United Kingdom in each month from January 1966 to December 1972?" %}
 
-**Import prices rose 11.1% in 1968, and consumer prices were 5.9% higher in December 1968 than a year earlier, against 1.9% in November 1967.** A country that imports much of its food and raw materials cannot devalue abroad only. Callaghan had been plainer in the House of Commons, where he said the country "must expect in the coming months a small but noticeable rise in prices".
+**Within a year prices in the shops were rising about three times as fast as before the devaluation.** Britain imported much of its food and raw materials, and those now cost more pounds. Callaghan had been plainer than Wilson in the House of Commons, where he warned of "a small but noticeable rise in prices".[^hansard]
 
-The trade figures moved in the order that textbooks call the J-curve. Imports cost more at once, while the volumes take time. So in 1968 exports grew 12.3% in volume and the current account was no better than the year before, a deficit of 0.7% of GDP in both years. The turn came in 1969, with a surplus of 0.8% of GDP, and by 1971 the surplus was 1.6%.
+Trade improved, but slowly. In the first year exports grew strongly, but imports cost more, and the deficit was about as large as before. Economists call this pattern the J-curve: the balance gets worse or stays the same before the volumes catch up. The turn came in 1969, and by 1971 Britain earned more abroad than it spent there.
 
-In pounds the current account went from a deficit of £298 million in 1967 to a surplus of £411 million in 1969. Callaghan's aim on 20 November had been an improvement "of at least £500 million a year", and the change over those two years was £709 million.
-
-The gain did not last, and my reading is that prices are the reason again. Inflation was 7.9% in November 1970, three years after the devaluation, and the real rate was back at 135.3 in 1972, close to the 139.3 of 1966. On 23 June 1972 the pound was floated. The data shows that sequence and cannot prove the cause: wages, the budget and world prices all moved in those years as well.
+The gain did not last, and my reading is that prices are the reason again. Inflation kept rising into the early 1970s, and by 1972 the real rate was almost back where it had been in 1966. Wages, the budget and world prices all moved in those years as well, so the data shows the order of events and can't prove the cause.
 
 ## Then and Now: In 1992 the Pound Fell as Far and Prices Did Not Follow
 
-Twenty-five years later a British government gave up a fixed rate again. On 16 September 1992 the pound left the Exchange Rate Mechanism of the European Monetary System, in which it had a central rate of 2.95 D-marks. The pound around both dates, with consumer price inflation in the second tab and the Bank of England's rate in the third:
+Twenty-five years later a British government gave up a fixed rate again. In 1990 the pound had joined the Exchange Rate Mechanism, which tied the European currencies to each other and, in practice, to the D-mark. On 16 September 1992, the day that became known as Black Wednesday, the government gave up the defence and the pound left. The pound, prices and the Bank of England's rate after both dates:
 
 {% capture code_then_now %}
 ```python
@@ -290,26 +292,26 @@ import_prices_1993 = millennium.loc["1993", "Import prices"] / millennium.loc["1
 {% endcapture %}
 {% include ft-chart.html id="p67-then-now" src="/assets/data/article-charts.json" label="The pound, consumer price inflation and the Bank of England's rate around the devaluations of November 1967 and September 1992" code=code_then_now mcp="What was the daily BIS exchange rate of the United Kingdom and of Germany against the US dollar from 24 June 1992 to 16 December 1993, by how much did the pound change against the D-mark between 16 September 1992 and 24 February 1993, on which days did the central bank policy rate of the United Kingdom change in 1992 and 1993, and what was the change on a year earlier of the OECD monthly consumer price index of the United Kingdom from September 1991 to September 1995?" %}
 
-**A pound cost 2.7781 D-marks on 16 September 1992 and 2.3335 on 24 February 1993, 16.0% less, against the 14.3% of 1967.**
+**Over the following months the pound lost about a sixth against the D-mark, a little more than the cut of 1967, and this time inflation kept falling.**
 
-In 1967 the fall happened in one step and stayed: 320 trading days later the pound stood at 86.1% of its old level. In 1992 the market set the new rate, and after the same number of days the pound was at 91.6%.
+The Bank of England did the opposite of 1967 as well. Instead of raising its rate to defend the new price, it cut it several times over the following months, and import prices rose less than they had after 1967.
 
-What came after differs more than the falls do. Consumer price inflation was 3.7% in September 1992, 2.7% a year later and 1.9% two years later, where it had gone from 1.9% to 5.2% and 5.4% after November 1967.
+The yearly data points to one difference between the two. In 1967 about one in thirty people in the British workforce was out of work, and in 1992, after a long recession, about one in ten was. In an economy with little spare labour, dearer imports end up in wages and then in all other prices, and the advantage of a lower rate is gone within a few years. With so many people out of work that did not happen. That is my reading of two episodes, and two cases don't prove it. A peg held with borrowed reserves fails in the same way each time, as [Mexico's peso did in 1994](/articles/tequila-crisis-1994). For what a devaluation does afterwards I would watch the real exchange rate, which shows how much of the cut is left, and the import price index, which moves first. Next to that comes the unemployment rate, as a measure of how easily higher import prices pass into wages.
 
-Import prices did rise, by 8.5% in 1993 against 11.1% in 1968. The Bank of England's rate went the other way as well: it was 9.88% on the day the pound left and 5.88% on 26 January 1993, while in 1967 it had been raised to 8%.
-
-The yearly data points to one difference between the two. Unemployment was 3.4% in 1967 and 10.0% in 1992. In an economy with little spare labour, dearer imports end up in wages and then in all other prices, and the advantage of the lower rate is gone within a few years. With a tenth of the workforce out of work that did not happen. That is my reading of the two episodes, and two cases do not prove it. A peg held with borrowed reserves fails in the same way each time, as [Mexico's peso did in 1994](/articles/tequila-crisis-1994). For what a devaluation does afterwards I would therefore watch the real exchange rate next to the nominal one, which shows how much of the cut is left, and the import price index, which moves first. Next to that comes the unemployment rate, as a measure of how easily higher import prices pass into wages.
+[^hansard]: [James Callaghan, statement on the exchange rate, House of Commons, 20 November 1967](https://api.parliament.uk/historic-hansard/commons/1967/nov/20/lbexchange-rate){:target="_blank"}
+[^bbc]: [BBC On This Day, 19 November 1967: Wilson defends 'pound in your pocket'](http://news.bbc.co.uk/onthisday/hi/dates/stories/november/19/newsid_3208000/3208396.stm){:target="_blank"}
+[^bordo]: [Michael Bordo, Ronald MacDonald and Michael Oliver, Sterling in Crisis: 1964-1967, NBER Working Paper 14657, 2009](https://www.nber.org/papers/w14657){:target="_blank"}
 
 
 ### Data and method
 
-**Source:** the Bank of England's "[A millennium of macroeconomic data](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}" (version 3.1) for the yearly nominal and real dollar rate, the current account, the trade balance, import and export prices and volumes and unemployment, 1945 to 1993; the daily US dollar exchange rates and central bank policy rates of the Bank for International Settlements, 1953 to 1993; the OECD's monthly consumer price index, 1966 to 1995; yearly inflation from the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} (Müller, Xu, Lehbib and Chen, 2025), 1951 to 1972; and the World Bank's total reserves, which come from the IMF's International Financial Statistics, 1960 to 1972.
+**Source:** the Bank of England's "[A millennium of macroeconomic data](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}" (version 3.1) for the yearly nominal and real dollar rate, the current account, the trade balance, import and export prices and volumes and unemployment, 1945 to 1993; the daily US dollar exchange rates and central bank policy rates of the Bank for International Settlements, 1953 to 1993, and the exchange rate up to December 2025 for the last tab of the first chart; the OECD's monthly consumer price index, 1966 to 1995; yearly inflation from the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} (Müller, Xu, Lehbib and Chen, 2025), 1951 to 1972; and the World Bank's total reserves, which come from the IMF's International Financial Statistics, 1960 to 1972.
 
 **How the series is built:** the exchange rate is one quote per trading day, published as pounds per dollar to four decimals. The policy rate is Bank Rate on the days the source shows a new rate, so the 8% that was announced on Saturday 18 November 1967 appears on Monday 20 November. The real dollar rate is the Bank of England's own series, the yearly rate adjusted for consumer prices in both countries. Reserves are the end-of-year total including gold, and they include borrowed money.
 
-**What I did to it:** I took the inverse of the BIS series to get dollars per pound, multiplied the pound by the German series and by 1.95583 to get D-marks per pound, rebased the nominal and real rate to 1950 and the trade prices and volumes to 1967, built the two price levels from the yearly inflation rates, calculated monthly inflation as the change of the index on the same month a year earlier and converted the reserves from millions of dollars to dollars. For the comparison of 1967 and 1992 each line is the pound divided by its quote on the last day at the old rate, 17 November 1967 in dollars and 16 September 1992 in D-marks.
+**What I did to it:** I took the inverse of the BIS series to get dollars per pound, multiplied the pound by the German series and by 1.95583 to get D-marks per pound, rebased the nominal and real rate to 1950 and the trade prices and volumes to 1967, built the two price levels from the yearly inflation rates, calculated monthly inflation as the change of the index on the same month a year earlier and converted the reserves from millions of dollars to dollars. The last tab of the first chart is the average of the daily rate in each month. For the comparison of 1967 and 1992 each line is the pound divided by its quote on the last day at the old rate, 17 November 1967 in dollars and 16 September 1992 in D-marks.
 
-**Limits:** the balance of payments figures are the revised ones, which differ from what ministers saw in 1967. Reserves on one day a year hide what the Bank of England spent and borrowed in between, and say nothing about the pounds that other countries held in London. The real rate compares prices with the United States only. The amounts of the credits, the measures of 18 November and the quotations come from the sources linked in the text and are not in the datasets. The series show when things moved. Why they moved is the reading of those sources and mine.
+**Limits:** the balance of payments figures are the revised ones, which differ from what ministers saw in 1967. Reserves on one day a year hide what the Bank of England spent and borrowed in between, and say nothing about the pounds that other countries held in London. The real rate compares prices with the United States only. The amounts of the credits, the measures of 18 November and the quotations come from the sources in the notes and are not in the datasets. The series show when things moved. Why they moved is the reading of those sources and mine.
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which reads all of these datasets directly ([Economics docs](/projects/financetoolkit/docs/economics)). The Python button on each chart shows the code and the MCP button a question that returns the same data.
 
