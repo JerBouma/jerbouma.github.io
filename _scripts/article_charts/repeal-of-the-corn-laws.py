@@ -82,6 +82,7 @@ def charts() -> dict:
         "note": [
             "The consumer price index follows the basket of a household, in which bread and flour weigh heavily. The wholesale index leans on traded goods and raw materials.",
             "The peaks of 1847, 1854 to 1856 and 1867 follow poor harvests and, in the middle case, the Crimean War, which cut off Russian grain.",
+            "In the yearly averages that Curtler reprints, a quarter of wheat cost 54s 9d from 1841 to 1845 and 54s 8d from 1866 to 1870. It fell to 38s 6d in 1851 and rose to 74s 8d in 1855, higher than in any year of the 1840s.",
         ],
         "source": SOURCE,
         "tabs": [
@@ -90,21 +91,47 @@ def charts() -> dict:
         ],
     }
 
+    # imports as a share of GDP from the Global Macro Database, up to 2025
+    recent = Economics(start_date="1800-01-01", end_date="2025-12-31")
+    share = recent.get_imports_to_gdp_ratio(countries="United Kingdom")["United Kingdom"].astype(float)
+    share.index = share.index.astype(str)
+    share = share.loc[PERIOD[0] : "2025"]
+
     out["cl-trade"] = {
-        "type": "line",
-        "title": "Import and export volumes of the United Kingdom",
-        "subtitle": f"Volume of goods imported and exported ({BASE_TEXT}), yearly, 1830 to 1870",
+        "type": "tabs",
+        "title": "Imports and exports of the United Kingdom",
+        "subtitle": f"Volume of goods imported and exported ({BASE_TEXT}), yearly, 1830 to 1870, and imports of goods and services as a share of GDP, yearly, 1830 to 2025",
         "note": [
-            "The volumes cover all goods, not grain alone. Cotton, timber, sugar and tea are in the imports next to wheat and flour.",
-            "A volume index leaves prices out: it measures how much came in and went out, not what it cost.",
+            "The volumes cover all goods, not grain alone. Cotton, timber, sugar and tea are in the imports next to wheat and flour. A volume index leaves prices out: it measures how much came in and went out, not what it cost.",
+            "Curtler gives an average of 2.2 million quarters of imported wheat and flour a year from 1837 to 1846, and 4.4 million from 1848 to 1853. Import volumes grew 3.8% a year between 1820 and 1845 and 4.4% a year between 1845 and 1870.",
+            f"The share of GDP is from the Global Macro Database, at current prices. Imports were 15.1% of GDP on average from 1841 to 1845, 28.7% from 1866 to 1870 and {share.loc['2025'] * 100:.1f}% in 2025, the latest year in the database.",
         ],
-        "source": SOURCE,
-        "x": [str(label) for label in index.index],
-        "series": [
-            {"name": "Import volumes", "data": values(index["Import volumes"])},
-            {"name": "Export volumes", "data": values(index["Export volumes"])},
+        "source": "Bank of England, A millennium of macroeconomic data (v3.1); Global Macro Database",
+        "tabs": [
+            tab(
+                "1830 to 1870",
+                {
+                    "type": "line",
+                    "title": "Import and export volumes of the United Kingdom",
+                    "x": [str(label) for label in index.index],
+                    "series": [
+                        {"name": "Import volumes", "data": values(index["Import volumes"])},
+                        {"name": "Export volumes", "data": values(index["Export volumes"])},
+                    ],
+                    "format": "number",
+                },
+            ),
+            tab(
+                "1830 to 2025",
+                {
+                    "type": "line",
+                    "title": "Imports as a share of GDP in the United Kingdom",
+                    "x": [str(label) for label in share.index],
+                    "series": [{"name": "Imports", "data": values(share, 4), "area": True}],
+                    "format": "percent",
+                },
+            ),
         ],
-        "format": "number",
     }
 
     out["cl-terms"] = {
@@ -144,6 +171,7 @@ def charts() -> dict:
         "note": [
             "1873 is the year in which consumer prices reached their high. The lines end in 1896, the year in which they reached their low.",
             "Prices fell across the board in these years, not only for grain: the wholesale index of the same dataset fell 45.1% between 1873 and 1896.",
+            "In Curtler's yearly averages, a quarter of wheat cost 58s 8d in 1873 and 22s 10d in 1894.",
         ],
         "source": SOURCE,
         "tabs": [
