@@ -4,7 +4,7 @@ seo_title: "Stock Splits and Returns Tested on the S&P 500 Since 1991"
 date: 2028-05-04 15:00:00 +0200
 last_modified_at: 2028-05-04
 permalink: /articles/stock-split-returns
-excerpt: "From 1991 to 2025, S&P 500 companies that split their shares had beaten the average member by about 19 points in the year before. In the year after, they trailed it by about 1 point, a gap that could be chance."
+excerpt: "S&P 500 companies that split their shares from 1991 to 2025 had beaten the index by a wide margin in the year before. In the year after, they did about as well as the index."
 description: "Stock splits tested on 626 S&P 500 splits from 1991 to 2025: the gain came in the year before the split, and in the year after splitting stocks earned what the index did."
 layout: single
 classes: wide-sidebar article-document
@@ -13,11 +13,11 @@ collection: article
 tags: [Fundamental Analysis, Tested on Data]
 share: true
 series: ideas
-standfirst: "A stock split gives shareholders more shares at a lower price and leaves the company exactly as it was. Some studies still found that splitting stocks went on to beat the market for years. I tested that on 35 years of splits in the S&P 500."
+standfirst: "A stock split gives shareholders more shares at a lower price and leaves the company exactly as it was. Some studies still found that splitting stocks went on to beat the market. I tested that on 35 years of splits in the S&P 500."
 key_points:
-  - "Members of the S&P 500 split their shares 626 times from 1991 to 2025, 66 times in 1997 alone and fewer than ten times a year in the 2010s."
-  - "In the year before its split, the typical splitting company beat the average member of the index by about 19 percentage points."
-  - "In the year after, splitting companies trailed the average member by 1.4 points and companies with a similar run-up by 0.9 points, gaps that could simply be chance. Without the splits of 1999 and 2000 there was no gap at all."
+  - "Companies split most in rising markets: far more often in the late 1990s than in the 2010s."
+  - "In the year before its split, the typical splitting company beat the average company in the index by about 19 percentage points."
+  - "In the year after, splitting companies did about as well as the index, and the small shortfall comes almost entirely from the splits at the top of the dot-com boom."
 cover:
   image: /assets/images/articles/stock-split-returns/cover.jpg
   alt: "A still life on a white tablecloth: a round pie with a wedge cut out and a spoon in it, a slice on a pewter plate beside a knife, a cut loaf of bread, butter, walnuts, olives and tall glasses of wine."
@@ -28,17 +28,17 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In June 2024 Nvidia split each of its shares into ten. A shareholder with one share worth about $1,200 woke up with ten shares worth about $120 each, and the company was worth exactly as much as the day before. Nothing about its business had changed. Even so, a split is followed closely, because a company tends to do it after its shares have risen a lot and when its board expects them to keep rising.
+In June 2024 Nvidia split each of its shares into ten. A shareholder with one share worth about $1,200 woke up with ten shares worth about $120 each, and the company was worth exactly as much as the day before. Even so, investors follow splits closely, because a company tends to split after its shares have risen a lot, when its board expects them to keep rising.
 
-Do stock splits lift returns? In the S&P 500 from 1991 to 2025, the gain came before the split and not after it. In the year before its split, the typical splitting company beat the average member of the index by about 19 percentage points. In the year after, it trailed by about 1 point, a gap that could simply be chance. That matters for anyone who reads a split as good news, because the strong run that led to it is already in the price.
+Do stock splits lift returns? In the S&P 500 from 1991 to 2025, the gain came before the split and not after it. In the year before, the typical splitting company beat the average company in the index by about 19 percentage points. In the year after, it did about as well as the index. Anyone who reads a split as good news should know that the strong run behind it is already in the price.
 
-The textbook view is that a split changes the number of shares and the price of each one, not the value of the company. The data agrees with that. The academic question is a narrower one: whether a split carries information about the future that the market takes time to absorb. I tested it on the 626 splits of 5-for-4 or more by members of the S&P 500 from 1991 to 2025, with returns measured from the day the split took effect, including the companies that later left the index.
+The textbook view is that a split changes the number of shares and the price of each one, not the value of the company, and the data agrees. The question studied by academics is narrower: whether a split tells the market something about the future that it takes time to believe. I tested that on 626 splits by S&P 500 members from 1991 to 2025, including the companies that later left the index.
 
 ## A Split Changes the Price, Not the Company
 
-The first study of splits is also one of the best known papers in finance. In 1969, Eugene Fama, Lawrence Fisher, Michael Jensen and Richard Roll used them to see how quickly prices take in new information. Splitting companies had beaten the market in the months before the split, and on average nothing unusual happened after it.[^ffjr] Prices had already adjusted, which became an early piece of evidence for efficient markets.
+The first study of splits is one of the best known papers in finance. In 1969, Eugene Fama, Lawrence Fisher, Michael Jensen and Richard Roll found that splitting companies had beaten the market in the months before the split, and that on average nothing unusual happened after it.[^ffjr] Prices had already adjusted, which became an early piece of evidence that markets take in news quickly.
 
-David Ikenberry, Graeme Rankine and Earl Stice came to another answer in 1996. In two-for-one splits, the shares rose about 3% when the split was announced and then earned excess returns of 7.93% in the first year, and more over three years.[^ikenberry] Their reading was that managers split when they expect good results, and that the market only slowly believes them. Jinho Byun and Michael Rozeff then tested almost 13,000 splits from 1927 to 1996 with two methods and found the returns after them too small to rule out chance.[^byun]
+David Ikenberry, Graeme Rankine and Earl Stice came to another answer in 1996. In their sample, companies that split two-for-one beat the market by about 8% in the following year.[^ikenberry] Their reading was that managers split when they expect good results, and that the market is slow to believe them. Jinho Byun and Michael Rozeff later tested almost 13,000 splits from 1927 to 1996 and found that the returns after them could just as well be chance.[^byun]
 
 Splits came in waves, and they followed the market up:
 
@@ -106,11 +106,11 @@ count = splits.groupby(splits["Date"].dt.year).size().reindex(range(1991, 2026),
 {% endcapture %}
 {% include ft-chart.html id="spl-count" src="/assets/data/article-charts.json" label="Stock splits of 5-for-4 or more by S&P 500 companies per year, 1991 to 2025" code=code_count mcp="For the S&P 500 members at each month-end from 1991 to 2025, including companies that left the index later, take their stock splits and keep those of 5-for-4 or more, with a whole number of new shares for one to four old ones, made while the company was a member, and count them per year." %}
 
-**Members of the S&P 500 split their shares 626 times from 1991 to 2025, with 66 in 1997 alone and only one in 2009.** The late 1990s, when the dot-com boom carried share prices to records, were the high point. After the financial crisis of 2008, splits became rare, at fewer than ten a year in the 2010s. Malcolm Baker, Robin Greenwood and Jeffrey Wurgler linked such waves to what investors are willing to pay for low-priced shares: when they value them more, companies supply more of them.[^baker]
+**Splits came in waves, with by far the most in the late 1990s and few in the years after the financial crisis of 2008.** The late 1990s, when the dot-com boom carried share prices to records, saw several times as many splits a year as the 2010s. Malcolm Baker, Robin Greenwood and Jeffrey Wurgler linked such waves to what investors are willing to pay for low-priced shares: when they value them more, companies supply more of them.[^baker]
 
 ## The Gains Came Before the Split
 
-To measure what a split did for a shareholder, I compared each splitting company with the average member of the index over the same days, from a year before the split to a year after it. The difference in their cumulative returns shows how far the company pulled ahead or fell behind. A split is usually announced some weeks before it takes effect, so the reaction to the news falls inside the year before. The run-up stopped once the new shares were trading:
+To see what a split did for a shareholder, I compared each splitting company with the average company in the index over the same days, from a year before the split to a year after it. A split is usually announced some weeks before it takes effect, so the reaction to the news falls in the year before. The lead stopped growing once the new shares were trading:
 
 {% capture code_path %}
 ```python
@@ -186,13 +186,13 @@ path = pd.DataFrame({"Average split": paths.mean(), "Median split": paths.median
 {% endcapture %}
 {% include ft-chart.html id="spl-path" src="/assets/data/article-charts.json" label="Cumulative return of splitting S&P 500 companies minus that of the average member, a year before to a year after the split, 1991 to 2024" code=code_path mcp="For the S&P 500 members at each month-end from 1991 to 2025, including companies that left the index later, take their stock splits and keep those of 5-for-4 or more, with a whole number of new shares for one to four old ones, made while the company was a member. For each split from 1991 to 2024, compare the cumulative daily return with dividends of the company with that of the equally weighted average member, from 250 trading days before the split to 250 after it, and give the average and the median of the difference for every day." %}
 
-**In the year before the split, the typical company beat the average member by about 19 percentage points, and almost four in five beat it.** The average was larger, more than a third, lifted by a few companies whose shares had doubled or tripled, such as Nvidia before its split of 2024. Around the day the split took effect, the shares gained about half a percent more than the index over three days, too large to be chance but small.
+**In the year before the split, the typical company beat the average company in the index by about 19 percentage points.** A few companies whose shares had doubled or tripled, such as Nvidia before its split of 2024, pulled the average even higher. Around the day of the split itself, the shares gained a little extra, about half a percent, which is small.
 
-That run-up is what a split usually responds to. A company splits after its share price has climbed well above where it started, so the companies that split are mostly last year's winners. Half of them came from the fifth of the index with the highest return over the year before.
+That run-up is the reason for most splits. A company splits after its share price has climbed far above where it started, so the companies that split are mostly last year's winners: half of them came from the fifth of the index that had risen most over the year before.
 
 ## After the Split, Nothing Extra
 
-The question for an investor is what came next. Over the year after the split, splitting companies trailed the average member by about 1 point, and a little over two in five of them beat it. Because they were mostly last year's winners, I also compared each one with the members that had a similar return over the year before. That comparison removes momentum, the tendency of recent winners to keep winning for a while:
+The question for an investor is what came next. Because splitting companies were mostly last year's winners, they should not only be compared with the average company. Recent winners tend to keep winning for a while, which is called momentum, so I also compared each one with the companies that had risen about as much over the year before:
 
 {% capture code_peers %}
 ```python
@@ -274,11 +274,11 @@ after = pd.DataFrame({"Against similar run-up": np.mean(against_peers, axis=0), 
 {% endcapture %}
 {% include ft-chart.html id="spl-peers" src="/assets/data/article-charts.json" label="Cumulative return of splitting S&P 500 companies in the year after the split minus that of companies with a similar run-up and of the average member, 1991 to 2024" code=code_peers mcp="For the S&P 500 members at each month-end from 1991 to 2025, including companies that left the index later, take their stock splits and keep those of 5-for-4 or more, with a whole number of new shares for one to four old ones, made while the company was a member. For each split from 1991 to 2024, give the cumulative return with dividends over the 250 trading days after the split minus that of the members in the same fifth of returns over the 250 trading days before it, and minus that of the equally weighted average member, averaged over the splits for every day." %}
 
-**In the year after the split, splitting companies trailed the average member by 1.4 points and the companies with a similar run-up by 0.9 points, and both gaps could simply be chance.** The 7.93% of Ikenberry, Rankine and Stice does not show up in large US companies after 1991. Holding every member that had split in the past year, rebuilt each month, gives the same verdict. From 1991 to 2025 such a portfolio returned 12.2% a year against 13.0% for the average member, and after adjusting for market risk and the common factors of size, value, profitability and momentum, what was left could also be chance.
+**In the year after the split, splitting companies did about as well as the index and as other recent winners, falling behind by about 1 point, a gap that could simply be chance.** The 8% that Ikenberry, Rankine and Stice found does not show up in large US companies after 1991. A portfolio that held every recent splitter, rebuilt each month, gives the same answer.
 
 ## Where It Misleads: One Year of Splits Carries the Losses
 
-Averages over many splits hide how much depends on when they happened. Splits bunch up after markets have risen for years, so a single bad year can decide the result:
+An average over many splits hides how much depends on when they happened. Splits bunch up after markets have risen for years, so one bad year can decide the result:
 
 {% capture code_years %}
 ```python
@@ -352,19 +352,19 @@ by_year = pd.DataFrame(rows).groupby("Year")["After"].mean()
 {% endcapture %}
 {% include ft-chart.html id="spl-years" src="/assets/data/article-charts.json" label="Return of splitting S&P 500 companies in the year after the split minus that of the average member, by year of the split, 1991 to 2024" code=code_years mcp="For the S&P 500 members at each month-end from 1991 to 2025, including companies that left the index later, take their stock splits and keep those of 5-for-4 or more, with a whole number of new shares for one to four old ones, made while the company was a member. For each split from 1991 to 2024, take the return with dividends over the 250 trading days after the split minus that of the equally weighted average member, and average it by year of the split." %}
 
-**The companies that split in 2000, at the top of the dot-com boom, trailed the average member by about 39 points in the year after, and without the splits of 1999 and 2000 the year after shows no gap at all.** Cisco, Apple and NetApp split in the spring and summer of 2000 and lost most of their value when the technology bubble burst. Those are the cases that make splits look like a warning. The 1990s before them leaned slightly the other way, at about 2 points ahead, a gap that could be chance.
+**The companies that split in 2000, at the top of the dot-com boom, trailed the average company by almost 40 points in the year after, and without the splits of 1999 and 2000 there is no gap at all.** Cisco, Apple and NetApp split in the spring and summer of 2000 and lost most of their value when the technology bubble burst. Those are the cases that make splits look like a warning sign.
 
-The sensitivity check splits the sample at the publication of Ikenberry, Rankine and Stice in 1996. Splits from 1991 to 1996 trailed the average member by about 1 point in the year after, and splits from 1997 to 2024 by about 2 points. Neither period shows the drift they found, so this is not a pattern that faded once it was published.
+The result also does not depend on when the 1996 study came out: splits before and after its publication both show no lasting gain, so this is not a pattern that faded once people knew about it.
 
-The typical split also did worse than the average one. In the year after, the median splitting company trailed the average member by about 4 points, while a few large winners lifted the mean. A professional who follows split stocks should expect most of them to do a little worse than the index and a few to do much better.
+The typical split did a little worse than the average one. In the year after, the median splitting company, the one in the middle, trailed the index by about 4 points, while a few big winners lifted the average. Someone who follows split stocks should expect most of them to do slightly worse than the index and a few to do much better.
 
 ## What This Means for a Split Announcement
 
-For large US companies from 1991 to 2025, a stock split came at the end of a strong run, and the run did not carry on after it. Splitting companies had beaten the index by about 19 points in the year before, gained half a percent around the split, and then earned about what the index and comparable winners earned. That fits the textbook view. A split changes the price per share, and the market had already priced the company's good news by the time it happened.
+For large US companies from 1991 to 2025, a stock split came at the end of a strong run, and the run did not carry on after it. That fits the textbook view: a split changes the price per share, and the market had already priced the company's good news by the time it happened.
 
-The earlier evidence of returns after splits came from earlier decades and from the whole US market, and Byun and Rozeff found that it depends on the method used to measure it. In the S&P 500 it did not hold up, in the years before it was published or after.
+The earlier evidence of extra returns after splits came from earlier decades and the whole US market, and Byun and Rozeff showed that it depends on how it is measured. In the S&P 500 it did not hold up.
 
-For a professional, a split announcement is information about the past year, a board confident enough to cut the price per share after a strong run. On its own it is no reason to expect more. What to watch is the run-up behind it: a company that split after doubling carries the same risk as any stock that doubled, as the splits of 2000 showed.
+A split announcement tells you about the past year: a board confident enough to cut the price per share after a strong run. On its own it is no reason to expect more. What to watch is the run-up behind it, because a company that split after doubling carries the same risk as any stock that doubled, as the splits of 2000 showed.
 
 [^ffjr]: [Fama, E. F., Fisher, L., Jensen, M. C., and Roll, R. (1969). The Adjustment of Stock Prices to New Information. International Economic Review, 10(1), 1-21](https://doi.org/10.2307/2525569){:target="_blank"}
 [^ikenberry]: [Ikenberry, D. L., Rankine, G., and Stice, E. K. (1996). What Do Stock Splits Really Signal? Journal of Financial and Quantitative Analysis, 31(3), 357-375](https://doi.org/10.2307/2331396){:target="_blank"}
