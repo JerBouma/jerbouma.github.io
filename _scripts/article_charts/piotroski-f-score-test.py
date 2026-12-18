@@ -154,6 +154,12 @@ def yearly_gap(frame, low=3, high=8):
     return (per_year["High"] - per_year["Low"]).dropna()
 
 
+def per_year_means(frame):
+    """The average return against the average member per group, averaged over the fiscal years that have both a low and a high score."""
+    per_year = frame.groupby(["Year", "Group"], observed=True)["Excess"].mean().unstack()
+    return per_year.dropna(subset=["Low", "High"]).mean()
+
+
 def t_value(gap):
     return gap.mean() / gap.std() * np.sqrt(len(gap))
 
@@ -174,10 +180,8 @@ def main():
         "All": study.groupby("Group", observed=True)["Better next year"].mean(),
         "Value": value.groupby("Group", observed=True)["Better next year"].mean(),
     })
-    excess = pd.DataFrame({
-        "All": study.groupby("Group", observed=True)["Excess"].mean(),
-        "Value": value.groupby("Group", observed=True)["Excess"].mean(),
-    })
+    excess = pd.DataFrame({"All": per_year_means(study), "Value": per_year_means(value)})
+    pooled = value.groupby("Group", observed=True)["Excess"].mean()
     buckets = pd.cut(value["F"], [-1, 2, 3, 4, 5, 6, 7, 9], labels=["0 to 2", "3", "4", "5", "6", "7", "8 or 9"])
     by_score = value.groupby(buckets, observed=True)["Excess"].agg(["mean", "count"])
     gap = yearly_gap(value)
@@ -191,7 +195,7 @@ def main():
         "years": f"{study['Year'].min()}-{study['Year'].max()}",
         "counts": study["Group"].value_counts().to_dict(), "value counts": value["Group"].value_counts().to_dict(),
         "share by score": shares.round(4).to_dict(), "profit next year": profit.round(3).to_dict(), "better next year": better.round(3).to_dict(),
-        "excess": excess.round(4).to_dict(), "value fifth excess": round(value["Excess"].mean(), 4),
+        "excess": excess.round(4).to_dict(), "value fifth excess": round(value["Excess"].mean(), 4), "pooled value": pooled.round(4).to_dict(),
         "by score": by_score.round(4).to_dict(),
         "gap value": round(gap.mean(), 4), "t value": round(t_value(gap), 2), "gap years": len(gap),
         "gap positive years": int((gap > 0).sum()),
@@ -248,14 +252,11 @@ def main():
              "subtitle": "average return with dividends over the year from 1 May after the fiscal year, minus that of the equally weighted average member, fiscal years 1990 to 2023",
              "source": SOURCE, "type": "bar", "format": "percent", "digits": 1, "x": [LABELS[g] for g in GROUPS],
              "series": [{"name": "All members", "data": [round(excess.loc[g, "All"], 4) for g in GROUPS]}]},
-            {"label": "Value fifth by score", "title": "Return against the average member in the value fifth, by F-Score",
-             "subtitle": "average return with dividends over the year from 1 May after the fiscal year, minus that of the equally weighted average member, fiscal years 1990 to 2023",
-             "source": SOURCE, "type": "bar", "format": "percent", "digits": 1, "x": list(by_score.index.astype(str)),
-             "series": [{"name": "Value fifth", "data": [round(v, 4) for v in by_score["mean"]]}]},
         ],
         "note": [
             f"Piotroski's high group scores 8 or 9 and his low group 0 or 1. In the S&P 500 a score of 0 or 1 is rare ({int((value['F'] <= 1).sum())} company-years in the value fifth), so the low group here is 0 to 3.",
-            f"Averaged per fiscal year, high scores in the value fifth trailed low scores by {-gap.mean() * 100:.1f} percentage points a year over {len(gap)} years (t-value {t_value(gap):.1f}); among all members by {-gap_all.mean() * 100:.1f} points (t-value {t_value(gap_all):.1f}). Both differences could be chance.",
+            f"Each group's return is averaged per fiscal year first and then over the {len(gap)} years that have both a low and a high score in the value fifth, so a year with many companies counts as much as one with few. High minus low: {gap.mean() * 100:.1f} percentage points a year (t-value {t_value(gap):.1f}); among all members {gap_all.mean() * 100:.1f} points (t-value {t_value(gap_all):.1f}). Both differences could be chance.",
+            f"Pooled over all company-years instead, low scores in the value fifth earned {pooled['Low']:+.1%} against the average member and high scores {pooled['High']:+.1%}, because a few years with many low scores and large rebounds, such as the scores of 1990 and 2008, then weigh more.",
             f"A company without prices in the year, for example after a takeover, earns the average member for the missing days. The value fifth holds on average {value.groupby(['Year', 'Group'], observed=True).size().unstack()['High'].mean():.0f} high and {value.groupby(['Year', 'Group'], observed=True).size().unstack()['Low'].mean():.0f} low scores per fiscal year.",
         ],
     }
@@ -264,10 +265,10 @@ def main():
         "subtitle": "average return against the average member of the value fifth companies scoring 8 or 9, minus that of those scoring 0 to 3, by fiscal year of the score, 1990 to 2023",
         "source": SOURCE, "type": "bar", "format": "percent", "digits": 0, "x": [str(y) for y in gap.index],
         "series": [{"name": "High minus low", "data": [round(v, 4) for v in gap]}],
-        "markers": [{"x": "2000", "label": "Paper published"}, {"x": "2008", "label": "Financial crisis"}],
+        "markers": [{"x": "2000", "label": "Paper published"}, {"x": "2008", "label": "2009 rebound"}],
         "note": [
             f"Each bar is the return over the year from 1 May after the fiscal year: the bar of 2008 runs from May 2009 to April 2010, the rebound after the financial crisis, when low scores in the value fifth beat the average member by {value[(value['Year'] == 2008) & (value['Group'] == 'Low')]['Excess'].mean():.0%}.",
-            f"Fiscal years to 1999: {halves['to 1999'].mean() * 100:.1f} percentage points a year (t-value {t_value(halves['to 1999']):.1f}); from 2000: {halves['from 2000'].mean() * 100:.1f} points (t-value {t_value(halves['from 2000']):.1f}). Without 2008: {gap.drop(2008).mean() * 100:.1f} points. Fiscal year 1994 has no low score in the value fifth.",
+            f"Fiscal years to 1999: {halves['to 1999'].mean() * 100:.1f} percentage points a year (t-value {t_value(halves['to 1999']):.1f}); from 2000: {halves['from 2000'].mean() * 100:.1f} points (t-value {t_value(halves['from 2000']):.1f}). Without 2008: {gap.drop(2008).mean() * 100:.1f} points. Other cut-offs: 0 to 2 against 8 or 9 {yearly_gap(value, 2, 8).mean() * 100:.1f} points, 0 to 3 against 7 to 9 {yearly_gap(value, 3, 7).mean() * 100:.1f} points. Fiscal year 1994 has no low score in the value fifth.",
         ],
     }
     charts["pio-spread"] = {
