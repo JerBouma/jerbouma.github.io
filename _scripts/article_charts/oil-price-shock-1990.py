@@ -72,10 +72,12 @@ def charts() -> dict:
     nominal = monthly(economics.get_commodity_prices(commodity=OIL))[OIL]
     real = monthly(economics.get_commodity_prices(commodity=OIL, deflate_with="United States", rounding=2))[OIL]
     both = pd.DataFrame({"real": real, "nominal": nominal}).loc["1970-01":"1991-12"]
+    # where it stands: the same monthly price up to December 2025
+    later = monthly(Economics(start_date="1989-01-01", end_date="2025-12-31").get_commodity_prices(commodity=OIL))[OIL].loc["1989-01":"2025-12"]
     out["o90-price"] = {
         "type": "tabs",
         "title": "Crude oil price around Iraq's invasion of Kuwait",
-        "subtitle": "US dollars per barrel, monthly average, January 1989 to December 1991; and from January 1970 to December 1991 in dollars of the day and in dollars of December 2003",
+        "subtitle": "US dollars per barrel, monthly average, January 1989 to December 1991; from January 1970 to December 1991 in dollars of the day and in dollars of December 2003; and from January 1989 to December 2025",
         "note": [
             "The price is the World Bank's average of Brent, Dubai and West Texas Intermediate crude. Each point is the average of a month, so the highest and lowest days of the episode are not in it.",
             "The real price is each month's price multiplied by the US consumer price index of December 2003 and divided by the index of that month.",
@@ -84,6 +86,7 @@ def charts() -> dict:
         "tabs": [
             tab("Price", chart("line", "Crude oil price", nominal.loc["1989-01":"1991-12"].to_frame("oil"), {"oil": "Crude oil"}, "price", 2)),
             tab("In real terms", chart("line", "Crude oil price in real terms", both, {"real": "In dollars of December 2003", "nominal": "In dollars of the day"}, "price", 2, directLabels=False)),
+            tab("1989 to 2025", chart("line", "Crude oil price", later.to_frame("oil"), {"oil": "Crude oil"}, "price", 2)),
         ],
     }
 
