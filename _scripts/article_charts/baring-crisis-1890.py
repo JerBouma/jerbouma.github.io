@@ -151,27 +151,60 @@ def charts() -> dict:
         "format": "amount",
     }
 
-    # 1995: the FTSE 100 and the Nikkei 225 around the collapse of Barings
+    # 1995: the FTSE 100 and the Nikkei 225 around the collapse of Barings, and up to 2025.
+    # One request per index and per window: a single request over 31 years cuts the first year.
     api_key = os.environ.get("FINANCIAL_MODELING_PREP_KEY") or os.environ.get("FINANCIAL_MODELING_PREP_API_KEY")
-    toolkit = Toolkit(["^FTSE", "^N225"], api_key=api_key, start_date="1995-01-04", end_date="1995-06-30", benchmark_ticker=None)
-    close = toolkit.get_historical_data()["Close"].sort_index().astype(float)
-    close.index = close.index.astype(str)
-    indexed = close / close.loc["1995-02-24"] * 100
+    columns = {}
+    for ticker in ("^FTSE", "^N225"):
+        parts = []
+        for start, end in (("1995-01-04", "2009-12-31"), ("2010-01-01", "2025-12-31")):
+            toolkit = Toolkit([ticker], api_key=api_key, start_date=start, end_date=end, benchmark_ticker=None)
+            part = toolkit.get_historical_data()["Close"].squeeze().astype(float)
+            part.index = part.index.astype(str)
+            parts.append(part.loc[start:end])
+        series = pd.concat(parts)
+        columns[ticker] = series[~series.index.duplicated()]
+    close = pd.DataFrame(columns).sort_index()
+    indexed = close.ffill() / close.loc["1995-02-24"] * 100
+    first_half = indexed.loc["1995-01-04":"1995-06-30"]
+    monthly = indexed.copy()
+    monthly.index = pd.to_datetime(monthly.index)
+    monthly = monthly.resample("ME").last()
+    monthly.index = monthly.index.strftime("%Y-%m")
     out["bar-1995"] = {
-        "type": "line",
+        "type": "tabs",
         "title": "FTSE 100 and Nikkei 225 around the collapse of Barings",
-        "subtitle": "Daily close, 4 January to 30 June 1995, 24 February 1995 = 100",
         "note": [
             "24 February 1995 was the last trading day before Barings was placed in administration on Sunday 26 February. Both indices are price indices in their own currency, without dividends.",
-            "Days on which only one of the two markets was open keep the last close of the other.",
+            "Days on which only one of the two markets was open keep the last close of the other. The second tab shows the last close of each month, to December 2025.",
         ],
-        "source": "Daily index prices via FinancialModelingPrep",
-        "x": list(indexed.index),
-        "series": [
-            {"name": "FTSE 100", "data": values(indexed["^FTSE"].ffill(), 2)},
-            {"name": "Nikkei 225", "data": values(indexed["^N225"].ffill(), 2)},
+        "source": "Daily index prices via FinancialModelingPrep, data to 31 December 2025",
+        "tabs": [
+            {
+                "type": "line",
+                "label": "1995",
+                "title": "FTSE 100 and Nikkei 225 in the first half of 1995",
+                "subtitle": "Daily close, 4 January to 30 June 1995, 24 February 1995 = 100",
+                "x": list(first_half.index),
+                "series": [
+                    {"name": "FTSE 100", "data": values(first_half["^FTSE"], 2)},
+                    {"name": "Nikkei 225", "data": values(first_half["^N225"], 2)},
+                ],
+                "format": "number",
+            },
+            {
+                "type": "line",
+                "label": "1995 to 2025",
+                "title": "FTSE 100 and Nikkei 225 since 1995",
+                "subtitle": "Close at the end of each month, January 1995 to December 2025, 24 February 1995 = 100",
+                "x": list(monthly.index),
+                "series": [
+                    {"name": "FTSE 100", "data": values(monthly["^FTSE"], 2)},
+                    {"name": "Nikkei 225", "data": values(monthly["^N225"], 2)},
+                ],
+                "format": "number",
+            },
         ],
-        "format": "number",
     }
     return out
 
