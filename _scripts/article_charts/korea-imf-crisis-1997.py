@@ -70,6 +70,9 @@ def charts() -> dict:
 
     # 1. the won: four years, the months of the fall, and the neighbours
     four_years = won.loc["1996-01-02":"1999-12-30"]
+    # the same series up to the end of 2025, for where the won stood three decades later
+    long_rates = text_index(Economics(start_date="1996-01-01", end_date="2025-12-31").get_exchange_rates(period="daily"))
+    to_2025 = long_rates[KOREA].dropna().loc["1996-01-02":"2025-12-31"]
     the_fall = won.loc["1997-10-01":"1998-03-31"]
     # the dollar value of each currency with 30 June 1997 at 100
     neighbours = (1 / rates[[KOREA, "Thailand", "Indonesia"]]).loc["1997-01-02":"1998-12-31"].dropna(how="all").ffill()
@@ -77,15 +80,16 @@ def charts() -> dict:
     out["kr-won"] = {
         "type": "tabs",
         "title": "Won per US dollar",
-        "subtitle": "Daily, 2 January 1996 to 30 December 1999 and 1 October 1997 to 31 March 1998; and the dollar value of the won, the Thai baht and the Indonesian rupiah, daily, 2 January 1997 to 31 December 1998, 30 June 1997 = 100",
+        "subtitle": "Daily, 2 January 1996 to 30 December 1999, 2 January 1996 to 31 December 2025 and 1 October 1997 to 31 March 1998; and the dollar value of the won, the Thai baht and the Indonesian rupiah, daily, 2 January 1997 to 31 December 1998, 30 June 1997 = 100",
         "note": [
-            "The first two tabs show the number of won one dollar buys, so a rising line is a weaker won. The third tab shows the opposite: the dollar value of each currency, which falls when the currency weakens.",
-            "The series has one quote per trading day. It was 890.0 on 30 June 1997, 970.0 on 31 October 1997 and 1,960.0 on 23 December 1997, its highest value.",
+            "The first three tabs show the number of won one dollar buys, so a rising line is a weaker won. The last tab shows the opposite: the dollar value of each currency, which falls when the currency weakens.",
+            "The series has one quote per trading day. It was 890.0 on 30 June 1997, 970.0 on 31 October 1997 and 1,960.0 on 23 December 1997, its highest value up to 2025. In December 1997 it moved more than 5% on 13 days, and the largest move came on 29 December, when the won gained 21.9% against the dollar.",
             "Days without a quote in one of the three currencies of the third tab carry the previous quote.",
         ],
         "source": BIS_FX_SOURCE,
         "tabs": [
             tab("1996 to 1999", chart("line", "Won per US dollar, daily", four_years.to_frame("won"), {"won": "Won per dollar"}, "number", 1)),
+            tab("1996 to 2025", chart("line", "Won per US dollar, daily", to_2025.to_frame("won"), {"won": "Won per dollar"}, "number", 1)),
             tab("October 1997 to March 1998", chart("line", "Won per US dollar, daily", the_fall.to_frame("won"), {"won": "Won per dollar"}, "number", 1)),
             tab("Against the baht and the rupiah", chart("line", "Dollar value of three currencies", neighbours, {KOREA: "Korean won", "Thailand": "Thai baht", "Indonesia": "Indonesian rupiah"}, "number", 1)),
         ],
@@ -210,6 +214,8 @@ def charts() -> dict:
         "note": [
             "Day 0 is Friday 31 October 1997, when a dollar cost 970.0 won, and Friday 12 September 2008, the last trading day before Lehman Brothers filed for bankruptcy, when it cost 1,112.5 won. Day 320 is 8 February 1999 and 14 December 2009.",
             "The line is the dollar value of the won, so 50 means that a won buys half the dollars of day 0. The low is 49.5 on 23 December 1997 and 70.3 on 2 March 2009.",
+            "In 1997 the won reached its low after 36 trading days, in 2008 after 118. On day 320 it stood at 82.5 after 1997 and at 96.1 after 2008.",
+            "Korea's reserves were $34.2 billion at the end of 1996, $262.5 billion at the end of 2007 and $201.5 billion at the end of 2008. The Bank of Korea cut its policy rate from 5.25% to 2% between October 2008 and February 2009.",
             "Month 24 of the second tab is October 1999 and September 2010. Quarter 8 of the third tab is the third quarter of 1999 and of 2010.",
         ],
         "source": f"{BIS_FX_SOURCE}; {OECD_UNEMPLOYMENT_SOURCE}; {OECD_GDP_SOURCE}",
@@ -228,6 +234,7 @@ def charts() -> dict:
     w97 = won.loc["1997-07-01":"1998-12-31"]
     w08 = won.loc["2008-01-02":"2009-12-31"]
     facts = {
+        "won 2025": (to_2025.iloc[-1], to_2025.index[-1], to_2025.loc["2025-12-01":].mean(), to_2025.loc["1998-07-01":].idxmax(), to_2025.loc["1998-07-01":].max(), to_2025.loc["2010-01-01":].idxmax(), to_2025.loc["2010-01-01":].max(), 1 - won["1997-06-30"] / to_2025.iloc[-1]),
         "won days": {d: round(won[d], 1) for d in ("1996-01-02", "1996-12-31", "1997-06-30", "1997-09-30", "1997-10-31", "1997-11-28", "1997-12-03", "1997-12-04", "1997-12-05", "1997-12-23", "1997-12-24", "1997-12-29", "1997-12-31", "1998-03-31", "1998-06-30", "1998-12-31", "1999-12-30", "2008-09-12", "2008-10-28", "2008-10-29", "2008-10-30", "2008-11-25", "2009-03-02", "2009-12-31") if d in won.index},
         "1997 high": (w97.idxmax(), w97.max()),
         "dollar value lost 31 Oct to 23 Dec, 30 Jun to 23 Dec": (1 - won["1997-10-31"] / won["1997-12-23"], 1 - won["1997-06-30"] / won["1997-12-23"], won["1997-12-23"] / won["1997-10-31"]),
