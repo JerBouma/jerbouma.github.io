@@ -4,8 +4,8 @@ seo_title: "Accruals Anomaly Tested on S&P 500 Companies Since 1990"
 date: 2028-06-08 15:00:00 +0200
 last_modified_at: 2028-06-08
 permalink: /articles/accruals-anomaly
-excerpt: "On accounts up to 2001, the S&P 500 companies with the lowest accruals beat those with the highest by about 8 percentage points a year. From 2002 the gap was gone."
-description: "Sloan's accruals anomaly tested on S&P 500 companies from 1990 to 2025: low accruals beat high ones by about 8 points a year until 2001, and not after."
+excerpt: "On accounts up to 2001, the S&P 500 companies with the least profit on paper beat those with the most by about 8 percentage points a year. From 2002 the gap was gone."
+description: "Sloan's accruals anomaly tested on S&P 500 companies from 1990 to 2025: companies with little profit on paper beat those with a lot by about 8 points a year until 2001, and not after."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "Richard Sloan showed in 1996 that profit without cash behind it tends to fall back, and that share prices didn't see it coming. I tested whether that held for the largest US companies."
 key_points:
-  - "Among S&P 500 companies with about the same profit, 52% of those with high accruals saw their return on assets fall the next year, against 48% of those with low accruals (1990 to 2024)."
-  - "On accounts up to 2001, the fifth of companies with the lowest accruals beat the fifth with the highest by about 8 percentage points a year. From 2002 the gap was gone."
-  - "Over all 34 years the gap was about 2 points a year, small enough to be chance, and without the dot-com years the early gap shrinks to about 6 points."
+  - "Among S&P 500 companies with about the same profit, those with a lot of profit on paper saw it fall the next year only a little more often than those whose profit was backed by cash."
+  - "On accounts up to 2001, the companies with the least profit on paper beat those with the most by about 8 percentage points a year. From 2002 the gap was gone."
+  - "Over the whole period the gap was about 2 points a year, which could simply be chance, and the early gap owes much of its size to the dot-com years."
 cover:
   image: /assets/images/articles/accruals-anomaly/cover.jpg
   alt: "A painting of the friar Luca Pacioli in a grey habit, holding a pointer, with a young man in a fur-trimmed coat behind him and a glass polyhedron half filled with water hanging on the left."
@@ -28,17 +28,17 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In July 1996, the accounting professor Richard Sloan published a simple test. He sorted US companies every year by how much of their profit was booked without cash coming in yet, and bought the tenth with the least while selling the tenth with the most. From 1962 to 1991 that earned 10.4% a year, and it made money in 28 of the 30 years.[^sloan]
+In July 1996, the accounting professor Richard Sloan published a simple test. He sorted US companies every year by how much of their profit was booked without cash coming in yet, and bought the tenth with the least while selling the tenth with the most. From 1962 to 1991 that earned 10.4% a year, and it made money in almost every one of those years.[^sloan]
 
-That finding became known as the accruals anomaly, and it rests on an idea every analyst learns early, that profit backed by cash is worth more than profit that only exists on paper. The question here is whether it held for the largest US companies, and whether it lasted once everyone could read about it. It did, by about 8 percentage points a year on accounts up to 2001. From the accounts of 2002, the year after Enron's collapse, the gap was gone, and over all 34 years it is small enough to be chance.
+That finding became known as the accruals anomaly, and it rests on an idea every analyst learns early, that profit backed by cash is worth more than profit that only exists on paper. I tested whether it held for the largest US companies, and whether it lasted once everyone could read about it. On accounts up to 2001 it did, by about 8 percentage points a year. From the accounts of 2002, the year after Enron's collapse, the gap was gone.
 
 I used the members of the S&P 500 from 1990 onwards, including the companies that later left the index, and left out banks, insurers and real estate, as Sloan did. The test covers large companies and their share prices, before trading costs.
 
 ## Profit Without Cash Fell Back a Little More Often
 
-Accruals are the part of profit that is not yet cash: sales made on credit that still sit in receivables, inventory that builds up, and costs such as depreciation that are booked without money going out that year. Sloan measured them from the balance sheet and set them against the company's average total assets. A typical S&P 500 company has accruals of about -4% of its assets, as depreciation pulls the figure below zero. A company far above that is reporting a profit that its cash flow has not caught up with.
+Accruals are the part of profit that is not yet cash: sales made on credit that still sit in receivables, inventory that builds up, and costs such as depreciation that are booked without money going out that year. Sloan measured them from the balance sheet, as a share of the company's total assets. A company with high accruals reports a profit that its cash flow has not caught up with.
 
-Profits that are high tend to come down anyway, and companies with high accruals often had a strong year. So the fair comparison is between companies with about the same profit. Within each group, the ones with high accruals saw it slip more often:
+Profits that are high tend to come down anyway, so I compared companies with about the same return on assets, which is the profit against everything a company owns. At every level of profit, the ones with high accruals saw it slip a little more often:
 
 {% capture code_profit %}
 ```python
@@ -150,11 +150,11 @@ fell = profit.groupby(["ROA fifth", "High accruals"])["Fell"].mean().unstack()
 {% endcapture %}
 {% include ft-chart.html id="acr-profit" src="/assets/data/article-charts.json" label="Share of S&P 500 non-financial members whose return on assets fell the next year, by fifth of return on assets and accruals above or below the median, fiscal years 1990 to 2024" code=code_profit mcp="For the S&P 500 members from 1990 to 2024, including companies that left the index later and leaving out financial companies and real estate, take the balance sheet accruals ratio and the return on assets on the yearly accounts. Each year, sort the members into five equal groups by return on assets and split each group at its median accruals ratio. Give per group and half the share of companies whose return on assets was lower in the next fiscal year." %}
 
-**Among companies with about the same profit, 52% of those with high accruals saw their return on assets fall the next year, against 48% of those with low accruals.** The return on assets is the profit against everything a company owns. The gap points the way Sloan found, in every one of the five groups, but it is small. For the largest companies, a profit built on accruals lasted almost as long as one built on cash, which is a far weaker version of what Sloan found in his much broader sample.
+**Among companies with about the same profit, 52% of those with high accruals saw their return on assets fall the next year, against 48% of those with low accruals.** That is the direction Sloan found, but for the largest companies the gap is small: a profit built on accruals lasted almost as long as one built on cash.
 
-## The Gap in Returns Was Small Over 34 Years
+## Over the Whole Period the Gap in Returns Was Small
 
-To test the share prices, I followed each company for a year from 1 May after its fiscal year, when almost every annual report is out, and compared its return with dividends against the average member of the index over the same days. Each year I sorted the companies into five groups of equal size by their accruals. Over the whole period, the companies with low accruals came out ahead, though not in a straight line:
+To test the share prices, I sorted the companies each year into five groups of equal size by their accruals and followed them for a year from 1 May after the fiscal year, when almost every annual report is out. Their return with dividends is set against that of the average member of the index. The groups with low accruals came out ahead, though not by much:
 
 {% capture code_returns %}
 ```python
@@ -264,11 +264,11 @@ lowest_minus_highest = (per_year[1] - per_year[5]).mean()
 {% endcapture %}
 {% include ft-chart.html id="acr-returns" src="/assets/data/article-charts.json" label="Return against the average S&P 500 member in the year after the accounts, by fifth of the accruals ratio, fiscal years 1990 to 2023" code=code_returns mcp="For the S&P 500 members from 1990 to 2023, including companies that left the index later and leaving out financial companies and real estate, take the balance sheet accruals ratio on the yearly accounts. Each year, sort the members into five equal groups by the ratio and give per group the average total return over the year from 1 May of the next year minus that of the equally weighted average member, averaged over the fiscal years." %}
 
-**The fifth with the lowest accruals beat the fifth with the highest by about 2 percentage points a year, a difference that could simply be chance.** The two groups with the lowest accruals both beat the average member, and the three with the highest all trailed it. That is the direction Sloan predicted, but over 34 years it is much too weak to rely on.
+**Over all 34 years, the fifth of companies with the lowest accruals beat the fifth with the highest by about 2 percentage points a year, a difference that could simply be chance.** That is the direction Sloan predicted, but it is much too weak to rely on.
 
 ## The Anomaly Faded in the Early 2000s
 
-Many patterns in share prices weaken once they are published, because investors start trading on them.[^mclean] The accruals anomaly did not fade right away. Its gap was, if anything, larger in the six years after Sloan's paper than in the six before, and then it stopped:
+Many patterns in share prices weaken once they are published, because investors start trading on them.[^mclean] The accruals anomaly kept working for a few years after Sloan's paper, and then it stopped:
 
 {% capture code_years %}
 ```python
@@ -380,15 +380,15 @@ fifths_before, fifths_after = per_year.loc[:2001].mean(), per_year.loc[2002:].me
 {% endcapture %}
 {% include ft-chart.html id="acr-years" src="/assets/data/article-charts.json" label="Return of the S&P 500 members with the lowest accruals ratio minus those with the highest, by fiscal year, 1990 to 2023" code=code_years mcp="For the S&P 500 members from 1990 to 2023, including companies that left the index later and leaving out financial companies and real estate, take the balance sheet accruals ratio on the yearly accounts. Each year, sort the members into five equal groups by the ratio and give per fiscal year the average total return over the year from 1 May of the next year of the lowest group minus that of the highest, and the average of that gap for 1990 to 2001 and 2002 to 2023." %}
 
-**On accounts up to 2001, the fifth with the lowest accruals beat the fifth with the highest by about 8 percentage points a year. From 2002 the gap was gone.** In nine of those first 12 years the companies with low accruals came out ahead. After that it was nine years out of 22, and the average gap was close to zero.
+**On accounts up to 2001, the fifth with the lowest accruals beat the fifth with the highest by about 8 percentage points a year. From 2002 the gap was gone.** In most of the early years the companies with low accruals came out ahead, and after that in fewer than half of them.
 
-Jeremiah Green, John Hand and Mark Soliman found the same in all US stocks: the returns of Sloan's strategy decayed to the point where they were no longer reliably positive.[^ghs] They link it mainly to the money hedge funds put into the trade, and partly to a weaker signal. The [Beneish M-Score](/articles/beneish-m-score-test), which counts accruals among its eight signs of earnings manipulation, lost its edge in the large companies of the S&P 500 at the same time. My reading is that by the early 2000s enough investors were watching accruals to price them in. The data shows the timing, not the reason.
+Jeremiah Green, John Hand and Mark Soliman found the same in all US stocks, and link it mainly to the money hedge funds put into the trade.[^ghs] The [Beneish M-Score](/articles/beneish-m-score-test), which counts accruals among its signs of earnings manipulation, lost its edge in the S&P 500 at the same time. My reading is that by the early 2000s enough investors were watching accruals to price them in. The data shows the timing, not the reason.
 
 ## Where It Misleads: The Dot-Com Years Carry Part of the Gap
 
-The first trap is that the early gap leans on a few years. The accounts of 1998 and 2000, followed through the top of the dot-com bubble and its collapse, each gave a gap of more than 20 points. Without the fiscal years 1998 to 2000, the gap up to 2001 falls from about 8 points to about 6, and it is then small enough to be chance. The early result points the same way without them, but its size owes a lot to two unusual years.
+The first trap is that the early gap leans on a few years. Without the accounts of 1998 to 2000, which were followed through the top of the dot-com bubble and its collapse, the early gap shrinks to about 6 points a year, small enough to be chance. It still points the same way, but its size owes a lot to those unusual years.
 
-The second trap is what high accruals pick up. Accruals grow when a company grows, as receivables and inventory rise with sales, and Patricia Fairfield, Scott Whisenant and Teri Yohn argued that the anomaly is part of a wider pattern where fast-growing companies disappoint.[^fwy] In the test, a third of the companies with the highest accruals were among the fastest growers, against a quarter of those with the lowest, and technology companies were overrepresented. Next to that, the way accruals are measured matters. Paul Hribar and Daniel Collins showed that balance sheet changes misstate accruals after takeovers and sales of businesses, and proposed taking them from the cash flow statement instead.[^hc] None of these changes the picture:
+The second trap is what high accruals pick up. Accruals grow when a company grows, and Patricia Fairfield, Scott Whisenant and Teri Yohn argued that the anomaly is part of a wider pattern in which fast-growing companies disappoint.[^fwy] Paul Hribar and Daniel Collins showed that accruals taken from the balance sheet are misstated after takeovers, and proposed taking them from the cash flow statement instead.[^hc] Neither of these changes the picture, and sorting within each sector doesn't either:
 
 {% capture code_checks %}
 ```python
@@ -511,13 +511,13 @@ checks = {
 {% endcapture %}
 {% include ft-chart.html id="acr-checks" src="/assets/data/article-charts.json" label="Return of the S&P 500 members with the lowest accruals minus those with the highest, sorted within sectors, with cash flow accruals and without the fastest growers, fiscal years 1990 to 2001 and 2002 to 2023" code=code_checks mcp="For the S&P 500 members from 1990 to 2023, including companies that left the index later and leaving out financial companies and real estate, take the balance sheet and the cash flow accruals ratio on the yearly accounts. Give the average yearly return gap between the lowest and the highest fifth of accruals, over the year from 1 May of the next year, for 1990 to 2001 and 2002 to 2023: sorted on the balance sheet ratio, sorted within each sector, sorted on the cash flow ratio, and without the fifth of companies with the fastest sales growth." %}
 
-**Sorted within each sector, without the fastest growers or with accruals from the cash flow statement, the early gap stays at 7 to 8 points a year and the later one close to zero.** Sector and growth don't explain the result. The third trap is in the setup: the test weighs each company equally, leaves out trading costs and covers only large companies, while Sloan's sample held all the companies with data on the New York and American stock exchanges, many of them small.
+**Sorted within each sector, without the fastest growers or with accruals from the cash flow statement, the early gap stays at about 7 to 8 points a year and the later one close to zero.** Sector and growth don't explain the result. The third trap is in the setup: the test weighs each company equally, leaves out trading costs and covers only large companies, while Sloan's sample also held many small ones.
 
 ## What This Means for an Earnings Quality Check
 
-The textbook view that profit backed by cash is worth more than profit on paper holds in this data, but only just for large companies: high accruals made a fall in profit the next year a little more likely. As a source of extra return in the S&P 500, the accruals anomaly worked for about the first dozen years of the data and then disappeared, the way a well-known, published pattern is expected to.
+The textbook view that profit backed by cash is worth more than profit on paper holds in this data, though only just for large companies: high accruals made a fall in profit the next year a little more likely. As a source of extra return in the S&P 500, the accruals anomaly worked for about the first dozen years of the data and then disappeared, the way a well-known, published pattern is expected to.
 
-My reading is that for a portfolio of large companies, accruals belong with the questions an analyst asks of the accounts, next to the [Piotroski F-Score](/articles/piotroski-f-score-test) and the Beneish M-Score, and not in the expected return. A company whose profit runs far ahead of its cash flow is a reason to look at the receivables, the inventory and the one-off items behind it. What would change this conclusion is the gap between low and high accruals coming back for several years in a row, which the yearly series makes easy to watch.
+My reading is that for a portfolio of large companies, accruals belong with the questions an analyst asks of the accounts, next to the [Piotroski F-Score](/articles/piotroski-f-score-test) and the Beneish M-Score, and not in the expected return. A company whose profit runs far ahead of its cash flow is a reason to look at the receivables, the inventory and the one-off items behind it. What would change this conclusion is the gap coming back for several years in a row.
 
 [^sloan]: [Sloan, R. G. (1996). Do Stock Prices Fully Reflect Information in Accruals and Cash Flows about Future Earnings? The Accounting Review, 71(3), 289-315](https://doi.org/10.2308/tar-9608042309){:target="_blank"}
 [^mclean]: [McLean, R. D., and Pontiff, J. (2016). Does Academic Research Destroy Stock Return Predictability? Journal of Finance, 71(1), 5-32](https://doi.org/10.1111/jofi.12365){:target="_blank"}
