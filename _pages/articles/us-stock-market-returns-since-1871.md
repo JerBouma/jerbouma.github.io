@@ -4,7 +4,7 @@ seo_title: "US Stock Market Returns History: 1871 to 2024 After Inflation"
 date: 2029-01-16 15:00:00 +0100
 last_modified_at: 2029-01-16
 permalink: /articles/us-stock-market-returns-since-1871
-excerpt: "One dollar in US shares in January 1871 had the buying power of $35,812 by December 2024, or 7.1% a year after inflation. Without dividends it was $53, and the longest wait for a new high took 153 months."
+excerpt: "What a dollar put into American shares in 1871 became after inflation, where most of that return came from, and how long investors sometimes had to wait for it."
 description: "US stock market returns history from 1871 to 2024: 7.1% a year after inflation with dividends, 2.6% without, 20-year returns from -0.2% to 13.6% and waits of up to 153 months."
 layout: single
 classes: wide-sidebar article-document
@@ -13,11 +13,7 @@ collection: article
 tags: [Risk & Derivatives, History]
 share: true
 series: history
-standfirst: "Over 154 years US shares returned about 7% a year after inflation. Most of that came from dividends, and there were stretches of more than a decade in which an investor got nothing at all."
-key_points:
-  - "One dollar invested in US shares in January 1871 had the buying power of $35,812 in December 2024 with dividends reinvested, which is 7.1% a year after inflation. Without the dividends it was $53, or 2.6% a year."
-  - "The return per year over 20 years ran from -0.2%, in the 20 years to June 1921, to 13.6%, in the 20 years to April 2000, with a median of 6.8%."
-  - "The longest wait for a new high after inflation lasted 153 months, from August 2000 to May 2013, and in 47 of the 153 calendar years the return was negative."
+standfirst: "The century and a half after 1871 brought the American stock market a depression, two world wars, years of high inflation and two bubbles. Through all of it, a patient investor kept a dollar in shares."
 cover:
   image: /assets/images/articles/us-stock-market-returns-since-1871/cover.jpg
   alt: "Black and white photograph of a crowd of men in dark suits and bowler hats trading shares in the open air on Broad Street in New York in 1902, between horse-drawn carriages and tall stone office buildings."
@@ -28,26 +24,31 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-One dollar put into US shares in January 1871, with every dividend reinvested, had the buying power of $35,812 in December 2024. The same dollar without the dividends had the buying power of $53.
+In January 1871 the United States was six years past the end of its Civil War, and most of the shares traded in New York were those of railroads. Over the century and a half that followed, that market in New York grew into the largest stock market in the world.
 
-What did US shares return over the long run, and how long could an investor go without any return at all? With dividends reinvested the answer is 7.1% a year after inflation over 154 years, but that average hides five waits of more than seven years for a new high, the longest of them 153 months. A long-run average is what most return assumptions for shares are built on, so it matters how much of it came from dividends, how far 20-year periods lay apart and what the price paid at the start did to the result. I follow the S&P Composite index in Robert Shiller's monthly US stock market data, from January 1871 to December 2024.
+What did someone get who put a dollar into American shares at the start and never took it out, and what was it like to hold on along the way? Robert Shiller of Yale keeps a monthly record of the US stock market back to 1871, with prices, dividends, profits and consumer prices, and I follow it here to December 2024.
 
-## One Dollar Became $35,812 After Inflation
+## A Dollar Put Away in 1871
 
-The index stood at 4.44 in January 1871 and at 6,010.91 in December 2024. Consumer prices rose 25.3 times over the same period, so the return that counts is the one after inflation, and it has to include the dividends, which the index leaves out. One dollar of January 1871 with dividends reinvested and without, both after consumer prices, and in the second tab the return of every calendar year:
+The price of the index leaves out two things that matter for an investor. Prices in the shops rose a great deal over these years, so what counts is buying power, and companies paid out part of their profits as dividends, which could be put back into shares. What one dollar of January 1871 became after consumer prices, with dividends reinvested and without:
 
 {% capture code_dollar %}
 ```python
 # pip install financetoolkit
 from financetoolkit import Econometrics, Economics
 
-economics = Economics(start_date="1871-01-01", end_date="2024-12-31")
+economics = Economics(start_date="1871-01-01", end_date="2025-12-31")
 
-shiller = economics.get_shiller_stock_market_data()
-shiller = shiller[["Price", "Consumer Price Index", "Real Price", "Real Total Return Price"]].astype(float)
+shiller_to_2025 = economics.get_shiller_stock_market_data()
+shiller_to_2025 = shiller_to_2025[["Price", "Consumer Price Index", "Real Price", "Real Total Return Price"]].astype(float)
 
-# one dollar of January 1871 after consumer prices, with dividends reinvested and without
-dollar = shiller[["Real Total Return Price", "Real Price"]] / shiller[["Real Total Return Price", "Real Price"]].iloc[0]
+# one dollar of January 1871 after consumer prices, with dividends reinvested and without, to December 2025
+dollar_to_2025 = shiller_to_2025[["Real Total Return Price", "Real Price"]] / shiller_to_2025[["Real Total Return Price", "Real Price"]].iloc[0]
+return_per_year_to_2025 = dollar_to_2025.iloc[-1] ** (1 / ((len(dollar_to_2025) - 1) / 12)) - 1
+
+# the same to December 2024, the first tab
+shiller = shiller_to_2025.loc[:"2024-12"]
+dollar = dollar_to_2025.loc[:"2024-12"]
 years = (len(dollar) - 1) / 12
 return_per_year = dollar.iloc[-1] ** (1 / years) - 1
 
@@ -58,15 +59,19 @@ calendar_years = econometrics.get_window_change_by_year(from_month=12, to_month=
 calendar_years = calendar_years["Real total return"].loc["1872":"2024"]
 ```
 {% endcapture %}
-{% include ft-chart.html id="ret-dollar" src="/assets/data/article-charts.json" label="One dollar invested in US shares in January 1871, after consumer prices, with dividends reinvested and without, and the return per calendar year" code=code_dollar mcp="Using Robert Shiller's US stock market data, what were the real price and the real total return price of the S&P Composite index in January 1871 and in December 2024, and how many times did each of them grow?" %}
+{% include ft-chart.html id="ret-dollar" src="/assets/data/article-charts.json" label="One dollar invested in US shares in January 1871, after consumer prices, with dividends reinvested and without, to December 2024 and to December 2025, and the return per calendar year" code=code_dollar mcp="Using Robert Shiller's US stock market data, what were the real price and the real total return price of the S&P Composite index in January 1871, December 2024 and December 2025, and how many times did each of them grow?" %}
 
-**With dividends reinvested the dollar grew 35,812 times after inflation, which is 7.1% a year.** Without the dividends it grew 53 times, or 2.6% a year. The two lines in the chart start at the same point and end a factor of 670 apart, and the whole difference is the dividends and what they earned after being reinvested.
+**With every dividend reinvested, the dollar grew to about $36,000 of the same buying power.**
 
-The 7.1% is an average that few single years came close to. Of the 153 calendar years from 1872 to 2024, 47 ended with a loss after inflation. The worst was 2008, with a loss of 39.3%, and the best was 1933, with a gain of 53.2%.
+That comes down to about 7% a year after inflation. On the price alone the dollar did far less, and the whole gap is the dividends and what they earned once reinvested.
 
-## Dividends Supplied 4.3 of the 7.1 Percentage Points
+Few single years looked like that average. Almost one year in three ended with a loss after inflation. The worst was 2008, in the middle of the financial crisis,[^crisis] and the best was 1933, when shares came back from the bottom of the Great Depression.
 
-The return on a share has three parts: the dividend that is paid out, the growth of the earnings, and the change in what investors pay for a dollar of those earnings, the price-to-earnings ratio. The dividend yield, the earnings and dividends after inflation, and the price-to-earnings ratio on the earnings of the past twelve months:
+Shares had a good year in 2025 as well, gaining about an eighth after inflation. In December 2025 the dollar of 1871 had the buying power of about $40,000, which kept the return over the whole period at about 7% a year.
+
+## Dividends Did Most of the Work
+
+A share makes money for its owner in three ways. The company pays out a dividend, its profits grow, and investors may become willing to pay more for each dollar of those profits, which is what the price-to-earnings ratio measures. The dividend yield, earnings and dividends after inflation, and the price-to-earnings ratio:
 
 {% capture code_parts %}
 ```python
@@ -106,17 +111,15 @@ after_1950 = {column: per_year(column, "1949-12", "2024-12") for column in ["Rea
 {% endcapture %}
 {% include ft-chart.html id="ret-parts" src="/assets/data/article-charts.json" label="Dividend yield, real earnings and dividends, and the price-to-earnings ratio of the S&P Composite index, 1871 to 2024" code=code_parts mcp="Using Robert Shiller's US stock market data, what were the dividend, the price, the real earnings and the price-to-earnings ratio of the S&P Composite index in January 1871, December 1949 and December 2024, and what was the dividend yield in each of those months?" %}
 
-**Of the 7.1% a year, 4.3 percentage points came from dividends and 2.6 from the price.** The two compound, which is why they add up to a little less than the total.
+**Well over half of the return came from the dividends.**
 
-The price part splits further. Earnings per share grew 2.0% a year after inflation, and the price-to-earnings ratio rose to 28.6 from 11.1, which added 0.6% a year. Over 154 years the change in valuation was the smallest of the three parts, although it decided most of what happened within any 20 of them.
+For most of the first eighty years a share paid out about a twentieth of its price every year. Profits per share grew more slowly than many would guess, about 2% a year after inflation. Next to that, what investors paid for those profits rose over the whole period, but slowly enough to be the smallest of the three parts. Over a stretch of twenty years, though, it was often the part that decided the outcome.
 
-The split was not the same throughout. From January 1871 to December 1949 shares returned 6.4% a year after inflation, and the price supplied 0.9 percentage points of that. From December 1949 to December 2024 the return was 7.8% a year and the price supplied 4.5 percentage points.
+From the 1950s the dividend yield fell, and between 1990 and 2024 it was less than half of what it had been before 1950. Companies kept handing cash back to their shareholders. From the 1980s they did more of it by buying back their own shares, which lifts the price instead of paying a dividend. The data shows the shift from dividend to price, and that buybacks explain it is my reading.
 
-The dividend yield averaged 5.3% in the first period and 2.0% between 1990 and 2024. From the 1980s companies returned more of their cash by buying back their own shares, and that shows up in the price instead of in the dividend. The data shows the shift from dividend to price, and that buybacks explain it is my reading.
+## Years Under Water
 
-## The Longest Wait for a New High Was 153 Months
-
-A return of 7.1% a year doubles buying power in about ten years, and yet there were decades without any gain. A drawdown, the distance of a price to its highest earlier level, shows how deep the falls were and how long they lasted, which is [what volatility leaves out of a fall that runs over years](/articles/risk-exposure-major-indices). The index after inflation against its highest earlier level, with dividends reinvested and without:
+At about 7% a year, buying power doubles roughly every ten years, but investors did not get it in a straight line. A drawdown, how far shares stand below their highest earlier level, shows how deep the falls went and how long it took to get back, which is [what volatility leaves out of a fall that runs over years](/articles/risk-exposure-major-indices). Shares after inflation against their highest earlier level, with dividends reinvested and on price alone:
 
 {% capture code_below %}
 ```python
@@ -160,15 +163,17 @@ longest_price_only = waits("Real Price")[:5]
 {% endcapture %}
 {% include ft-chart.html id="ret-below" src="/assets/data/article-charts.json" label="Distance of US shares after consumer prices to their highest earlier level, with dividends reinvested and without, 1871 to 2024" code=code_below mcp="Using Robert Shiller's US stock market data, in which month between 1871 and 2024 was the real total return price of the S&P Composite index furthest below its highest earlier level, how far below was it, and in which month did it pass that earlier level again?" %}
 
-**The longest wait ran from August 2000 to May 2013: 153 months in which an investor who reinvested every dividend had less buying power than at the start.** At the lowest point, in March 2009, the loss was 51.8%. The wait from January 1973 to January 1985 lasted 144 months and went 50.1% deep, and that one was mostly inflation, because consumer prices more than doubled in those twelve years.
+**The longest wait for a new high started at the top of the internet bubble in 2000 and lasted more than twelve years.**
 
-The deepest fall was a shorter one. In June 1932 shares stood 76.8% below their high of September 1929, and by November 1936 the loss was made up, after 86 months. That only holds with dividends reinvested, and it was helped by consumer prices that fell 27% between September 1929 and March 1933. On price alone, after inflation, the level of September 1929 was not passed until November 1958, which is 350 months later.
+Shares fell when the bubble in technology companies burst, recovered part of the way and fell again in the financial crisis. At the low in the spring of 2009 an investor who had bought at the top and reinvested every dividend had lost about half of their buying power, and it took until 2013 to win it back.
 
-Over the whole period shares were below an earlier high in 75.9% of all months, and more than 20% below it in 26.4% of them. An investor was under water three months out of four.
+The deepest fall came earlier. In the 1920s Americans bought shares with borrowed money on a large scale, and prices soared until they broke in October 1929.[^crash] By the summer of 1932, in the depths of the Great Depression, shares stood about three quarters below their high. Prices in the shops fell sharply in those years too, so with the dividends reinvested an investor had their old buying power back by late 1936. On the price alone the high of 1929 was not passed again until 1958.
 
-## Over 20 Years the Return Ran From -0.2% to 13.6% a Year
+The wait that started in 1973 had a different cause. That autumn Arab oil producers stopped selling oil to the United States and the price of oil shot up, in the middle of a long period of high inflation that only ended in the early 1980s.[^inflation] Share prices in dollars fell less than in 1929, but consumer prices rose so fast that it was 1985 before shares made up the lost buying power.
 
-The question for a pension saver is what a period of 20 years gave, and the data holds 1,608 of them, one ending in every month from January 1891. The return per year after inflation over the 20 years to each month, with periods of 10 and 30 years in the other tabs:
+## What Twenty Years of Saving Gave
+
+For someone saving for a pension the question is what a stretch of twenty years delivered, and the data has one ending in every month from 1891. The return per year after inflation over the 20 years to each month, and over 10 and 30 years:
 
 {% capture code_rolling %}
 ```python
@@ -197,17 +202,17 @@ dollar_after_20_years = [(1 + rate) ** 20 for rate in (rolling[20].min(), rollin
 {% endcapture %}
 {% include ft-chart.html id="ret-rolling" src="/assets/data/article-charts.json" label="Return per year after consumer prices of US shares with dividends reinvested over periods of 10, 20 and 30 years, to December 2024" code=code_rolling mcp="Using Robert Shiller's US stock market data, what was the real total return price of the S&P Composite index in June 1901, June 1921, April 1980 and April 2000, and what return per year does that give over each of those two periods of 20 years?" %}
 
-**The return over 20 years ran from -0.2% a year, in the 20 years to June 1921, to 13.6% a year, in the 20 years to April 2000.** In money, the worst 20 years turned a dollar into 96 cents of buying power and the best into $12.84.
+**Twenty years in shares usually came close to the long-run average, and the worst stretches gave almost nothing.**
 
-The median was 6.8% a year, which makes $3.72 out of a dollar. The 20 years to March 1982 gave 0.3% a year, so the low of 1921 was not a one-off from a distant century.
+The worst 20 years ended in 1921. They took in the First World War, during and just after which consumer prices roughly doubled, and a dollar put in at the start was worth a little less at the end. The best 20 years ended in the spring of 2000, at the top of the internet bubble, and turned a dollar into almost thirteen. Something close to the worst happened again in the 20 years to 1982, which ran through the inflation of the 1970s and gave next to nothing.
 
-Only one of the 1,608 periods of 20 years ended with a loss, but that says less than it seems to. Periods that end a month apart share almost all of their months, so the 1,608 are closer to seven or eight separate observations than to a large sample.
+Only one of all these stretches ended with a loss, which sounds more reassuring than it is. Stretches that end a month apart share almost all of their months, so the data holds only seven or eight truly separate ones.
 
-The other tabs show how much the length matters. Over ten years, 193 of the 1,728 periods ended with a loss, which is 11.2%, and the worst lost 5.9% a year to March 2009. Over 30 years none did, and the lowest return was 1.9% a year, in the 30 years to June 1932.
+The length matters a great deal. Over ten years about one stretch in nine lost money after inflation, the worst of them the ten years to the spring of 2009. Over 30 years none did.
 
-## The Cheapest Fifth of Starting Points Returned 9.5%, the Dearest 4.0%
+## The Price Paid at the Start
 
-Where a 20-year period ended up had a lot to do with the price paid at its start. The measure for that is the cyclically adjusted price-to-earnings ratio, or CAPE, which John Campbell and Robert Shiller introduced: the price divided by the average earnings of the past ten years, both after inflation, so that one good or bad year of earnings does not move it. CAPE in every month, and in the second tab the return over the 20 years that followed:
+How a 20-year stretch turned out had a lot to do with how expensive shares were when it started. John Campbell and Robert Shiller measured that with the cyclically adjusted price-to-earnings ratio, or CAPE: the price divided by the average profit of the past ten years, both after inflation, so that one very good or very bad year does not move it. The ratio in every month, and what the 20 years from each month returned:
 
 {% capture code_cape %}
 ```python
@@ -239,17 +244,17 @@ correlation = pairs["CAPE"].corr(pairs["Next 20 years"])
 {% endcapture %}
 {% include ft-chart.html id="ret-cape" src="/assets/data/article-charts.json" label="Cyclically adjusted price-to-earnings ratio of US shares, 1881 to 2024, and the return per year over the 20 years from each month" code=code_cape mcp="Using Robert Shiller's US stock market data, what was the cyclically adjusted price-to-earnings ratio (CAPE) of the S&P Composite index in December of every tenth year from 1890 to 2020, and in which months between 1881 and 2024 was it at its highest and at its lowest?" %}
 
-CAPE averaged 17.5 between January 1881 and December 2024. It was lowest in December 1920, at 4.8, and highest in December 1999, at 44.2.
+**Investors who started when shares were cheap earned more than twice as much a year over the next 20 years as those who started when they were dear.**
 
-The two tabs are close to mirror images. The low of December 1920 was followed by 20 years of 9.6% a year and the lows of the early 1980s by up to 13.6%, while the highs of June 1901, September 1929 and January 1966 were each followed by 20 years of less than 2% a year.
+The two tabs are close to mirror images. Shares were cheapest at the end of 1920, after the slump that followed the war, and the twenty years after that were good ones. They were dearest at the end of 1999. Three years before that, the chairman of the Federal Reserve, Alan Greenspan, had asked in a speech how anyone could know when "irrational exuberance has unduly escalated asset values".[^greenspan] Shares kept rising for three more years.
 
-**In the fifth of starting months with the lowest CAPE, below 10.8, the next 20 years returned 9.5% a year on average. In the fifth with the highest, above 20.2, they returned 4.0%.** The worst result from a cheap start was 4.9% a year, which is more than the average from a dear one.
+CAPE is a poor tool for timing all the same. Even from the dearest starting points most 20-year stretches still made money, and CAPE was above its long-run average almost without a break from 1990 to 2024, without a long loss following each time.
 
-The link is loose enough to be of little use for timing. The 20-year returns after a CAPE above 20.2 ran from -0.2% to 7.9% a year, and CAPE was above its own long-run average in 398 of the 420 months from 1990 to 2024 without a long period of loss following each time. It also rests on one country. The United States came out of the twentieth century as the largest stock market in the world, and markets that were closed or wiped out by war and revolution do not have a series like this one. A long-run return taken from the US is therefore a figure from a market that did well, and it may be too high as an expectation for another market or another century.
+The whole record deserves some care as well. The United States came out of the twentieth century as the largest stock market in the world, and markets that were closed or wiped out by war and revolution have no series like this one.[^dimson] A long-run return taken from the US is a figure from a market that did well, and it may be too high as an expectation for another country or another century.
 
-## Then and Now: The Record Valuation of 1999 Gave 3.8% a Year
+## Then and Now: The Record of 1999 Gave Half the Average
 
-The highest CAPE in the data, the 44.2 of December 1999, has its 20 years behind it. Shares after inflation, with dividends reinvested, in the 240 months after their high of August 2000, next to the same months after the highs of September 1929 and January 1973:
+The dearest start in the data, the end of 1999, has its twenty years behind it. Shares after inflation with dividends reinvested in the 20 years after their highs of 1929, 1973 and 2000:
 
 {% capture code_then_now %}
 ```python
@@ -286,20 +291,21 @@ higher_before = shiller["CAPE"].loc[:"2024-11"][shiller["CAPE"].loc[:"2024-11"] 
 {% endcapture %}
 {% include ft-chart.html id="ret-then-now" src="/assets/data/article-charts.json" label="US shares after consumer prices with dividends reinvested in the 240 months after the highs of September 1929, January 1973 and August 2000" code=code_then_now mcp="Using Robert Shiller's US stock market data, what was the real total return price of the S&P Composite index in December 1999 and December 2019, what return per year does that give, and what was the CAPE in December 1999?" %}
 
-**From December 1999 to December 2019 shares returned 3.8% a year after inflation, against a median of 6.8% for all periods of 20 years.** That is close to the 4.0% that the dearest fifth of starting points gave on average, from a valuation that had no precedent.
+**From the end of 1999 shares returned about 4% a year after inflation, close to what the dearest starting points gave on average.**
 
-The road there was the longest wait in the data. Ten years after the high of August 2000 an investor had 69.7 for every 100 put in, lower than at the same point after 1929 (86.7) or 1973 (84.2).
+It was a rough road. Ten years after the top of 2000 an investor had lost almost a third of their buying power, more than at the same point after 1929 or 1973. In the second ten years investors became willing to pay more for each dollar of profit again, as they had in the 1980s after the high of 1973, and that made up the loss and more. After 1929 it went the other way. Profits grew strongly during and after the Second World War, but investors paid less and less for them, and twenty years after the crash shares were barely higher than at the top.
 
-After 20 years the three look very different. The high of 2000 had grown to 222.6 and that of 1973 to 248.9, while the high of 1929 stood at 108.6, a gain of 0.4% a year. The second ten years made up for the first after 1973 and after 2000, and both times the valuation did most of the work.
+The series to watch are the ones the return splits into: the dividend yield, the growth of profits after inflation, and CAPE for what investors pay for them. At the end of 2024 CAPE stood close to 38, a level reached before only in the bubble of the late 1990s and briefly in 2021. Over 154 years of one country's history, a start that dear has gone together with 20-year returns below the long-run average, with a wide range around that.
 
-CAPE rose to 20.3 from 8.8 between January 1983 and January 1993, and to 31.2 from 19.8 between August 2010 and August 2020. After 1929 it went the other way. Earnings after inflation grew 74% between September 1939 and September 1949, and CAPE fell to 9.9 from 16.5.
-
-The series to watch are the ones this article split the return into: the dividend yield, the growth of earnings after inflation, and CAPE as the measure of what is paid for them. The data ends in December 2024 with a CAPE of 37.7, a level that only 28 earlier months exceeded, all of them between July 1998 and November 2000 or in the second half of 2021. On the record of 154 years, a start at such a level has gone together with 20-year returns below the long-run 7.1%, with a wide range around that, and one history of one country cannot narrow it.
-
+[^crisis]: [Federal Reserve History, The Great Recession and its aftermath](https://www.federalreservehistory.org/essays/great-recession-of-200709){:target="_blank"}
+[^crash]: [Federal Reserve History, Stock Market Crash of 1929](https://www.federalreservehistory.org/essays/stock-market-crash-of-1929){:target="_blank"}
+[^inflation]: [Federal Reserve History, The Great Inflation](https://www.federalreservehistory.org/essays/great-inflation){:target="_blank"}
+[^greenspan]: [Alan Greenspan, The Challenge of Central Banking in a Democratic Society, 5 December 1996](https://www.federalreserve.gov/boarddocs/speeches/1996/19961205.htm){:target="_blank"}
+[^dimson]: [Dimson, Marsh and Staunton, Triumph of the Optimists, Princeton University Press, 2002](https://press.princeton.edu/books/hardcover/9780691091945/triumph-of-the-optimists){:target="_blank"}
 
 ### Data and method
 
-**Source:** Robert Shiller's [US stock market data](http://www.econ.yale.edu/~shiller/data.htm){:target="_blank"}, monthly, January 1871 to December 2024: the price, dividend and earnings of the S&P Composite index, the consumer price index, the real price, the real total return price, the price-to-earnings ratio and the cyclically adjusted price-to-earnings ratio (from January 1881).
+**Source:** Robert Shiller's [US stock market data](http://www.econ.yale.edu/~shiller/data.htm){:target="_blank"}, monthly, January 1871 to December 2024, and to December 2025 for the second tab of the first chart: the price, dividend and earnings of the S&P Composite index, the consumer price index, the real price, the real total return price, the price-to-earnings ratio and the cyclically adjusted price-to-earnings ratio (from January 1881).
 
 **How the series is built:** the index is the S&P 500 from 1957, the S&P 90 from 1926 and before that the index of New York shares built by the Cowles Commission. Prices are the average of the daily closes in each month. The real total return price reinvests one twelfth of the yearly dividend each month and divides by consumer prices. Dividends and earnings are sums over twelve months.
 
