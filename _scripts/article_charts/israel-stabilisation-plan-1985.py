@@ -79,6 +79,14 @@ def monthly_prices() -> pd.DataFrame:
     return cpi
 
 
+def inflation_to_2025() -> pd.Series:
+    """Yearly inflation of Israel, 1970 to 2025, as fractions."""
+    economics = Economics(start_date="1970-01-01", end_date="2025-12-31")
+    series = economics.get_inflation_rate(period="yearly")["Israel"].astype(float)
+    series.index = series.index.astype(str)
+    return series.loc["1970":"2025"]
+
+
 def daily_rates() -> pd.DataFrame:
     """New shekels and Mexican pesos per US dollar per day, 1977 to 1995."""
     economics = Economics(start_date="1977-01-01", end_date="1995-12-31")
@@ -101,19 +109,23 @@ def charts() -> dict:
     out = {}
 
     inflation = pd.DataFrame({"Inflation": year["inflation"]["Israel"]})
+    long_run = pd.DataFrame({"Inflation": inflation_to_2025()})
     month = pd.DataFrame({"Change on the month before": cpi["Israel"].pct_change()}).loc["1984-01":"1987-12"]
     out["isr-inflation"] = {
         "type": "tabs",
         "title": "Consumer price inflation in Israel",
-        "subtitle": "Change in consumer prices per year, 1970 to 1995, and per month, January 1984 to December 1987",
+        "subtitle": "Change in consumer prices per year, 1970 to 1995 and 1970 to 2025, and per month, January 1984 to December 1987",
         "note": [
             "The yearly figure compares the average price level of one year with that of the year before, the monthly figure the index of one month with that of the month before.",
             "A monthly figure is not a yearly rate. A rise of 14.2% a month, repeated for twelve months, is close to 400% a year.",
+            "Prices rose 14.2% a month on average from January 1984 to June 1985 and 1.9% a month from August 1985 to December 1986. July 1985, the month of the plan, has the largest rise, 27.5%, because the plan opened with a devaluation and higher prices for subsidised goods. Over twelve months, inflation was 445.2% in July 1985 and 19.6% in December 1986.",
+            "The yearly figure of 1985, 307.2%, compares the average of 1985 with that of 1984, so it still holds the first half of 1985, before the plan.",
         ],
         "source": f"{GMD} (yearly) and {OECD} (monthly)",
         "tabs": [
             tab("Per year", line("Consumer price inflation in Israel per year", inflation.loc["1970":"1995"], {"Inflation": "Inflation"}, "percent", area=True)),
             tab("Per month", line("Consumer price inflation in Israel per month", month, {"Change on the month before": "Change on the month before"}, "percent", kind="bar")),
+            tab("1970 to 2025", line("Consumer price inflation in Israel per year", long_run, {"Inflation": "Inflation"}, "percent", area=True)),
         ],
     }
 
