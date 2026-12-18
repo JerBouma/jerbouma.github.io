@@ -3,7 +3,7 @@ title: "Intel's Manufacturing Decline: Record Profits Came First"
 date: 2027-09-21 15:00:00 +0200
 last_modified_at: 2027-09-21
 permalink: /articles/intel-manufacturing-decline
-excerpt: "Intel first admitted a delay in its factories in 2015 and earned a record operating income of $23.7 billion in 2020. By 2024 sales were a third lower at the same cost, and the gross margin had fallen from 55% to 33%."
+excerpt: "Intel fell behind in making chips years before its profit showed it, and when the bill came it had to pay for new factories out of a smaller business."
 description: "Intel's decline in manufacturing began with a delay in 2015, yet operating income peaked at $23.7 billion in 2020. By 2024 gross margin had fallen to 33%."
 layout: single
 classes: wide-sidebar article-document
@@ -12,11 +12,7 @@ collection: article
 tags: [Fundamental Analysis, Company History]
 share: true
 series: company
-standfirst: "Intel fell behind in making chips years before its profit showed it. When the bill arrived, the company had to pay for new factories with a business that had become a third smaller."
-key_points:
-  - "Intel reported delays in its new generations of chips in 2015, 2018 and 2020. Its operating income was $14.0 billion in the first of those years and a record $23.7 billion in the last."
-  - "The gross margin went from 55% in 2021 to 33% in 2024. Revenue fell by 33% in those years, while the cost of making the chips stayed at about $35 billion."
-  - "Intel invested $74.5 billion from 2022 to 2024, as much as in the six years before 2021. Lower demand for computers explains part of the fall in revenue, so not all of it comes from the delays."
+standfirst: "For half a century Intel designed the chips inside most computers and made them in its own factories. Then the factories started to run late, and for years almost nobody could see it in the accounts."
 cover:
   image: /assets/images/articles/intel-manufacturing-decline/cover.jpg
   alt: "A large blue crane and several smaller ones above the steel frame of a chip factory under construction, behind a field and a pond."
@@ -27,15 +23,15 @@ cover:
   license: "https://creativecommons.org/licenses/by/2.0/"
 ---
 
-In 2020 Intel earned an operating income of $23.7 billion, more than in any year before it. In July of that same year it told investors that its next generation of chips was running a year behind plan, the third delay it had to report in five years.
+In the summer of 2020 Intel's business was doing better than ever. People who worked from home were buying laptops, companies were renting more and more space in data centres, and most of the processors in both came from Intel, which designed its chips and also made them in its own factories, as it had done for half a century. On 23 July, with its quarterly results, it told investors that its next generation of chips would come about six months later than planned, because too many of them came out of the factory with defects.[^q2] It was the third delay of that kind in five years.
 
-How can a chipmaker fall behind in its factories and have its best year? Because profit follows with a long lag. Customers keep buying what is available, and the old factories are largely paid for. At Intel the large fall only came in 2022, and then it went quickly. The gross margin went from 55% in 2021 to 33% in 2024, and that last year ended with an operating loss of $11.7 billion. For anyone who analyses companies with large factories it is a reason to be careful with a record profit, as it says little about whether the next generation is on schedule. I use Intel's yearly statements from 2010 to 2025, its share price and its own reports.
+How can a chipmaker fall behind in its factories and still have its best year, and what happens when the profit finally catches up? I follow Intel through its yearly statements from 2010 to 2025, its share price and its own reports, and end with a much smaller American chipmaker that went through a quicker version of the same thing.
 
-## Three Delays and Still a Record
+## A Two-Year Rhythm Broke Down
 
-A new generation of chips has smaller transistors, which makes a chip faster, more efficient and cheaper per transistor. The generations are named in nanometers, although that number is more of a brand than a measurement. Intel used to introduce one every two years.
+Each new generation of chips has smaller transistors, which makes a chip faster, more efficient and cheaper per transistor. The generations are named in nanometers, although by now that number is more of a brand than a measurement. For years Intel brought out a new one about every two years, a rhythm it called tick-tock, and the rest of the industry measured itself against that pace.
 
-In July 2015 Intel said that its chips of 10 nanometer, planned for 2016, would arrive in the second half of 2017. In April 2018 it moved production in volume to 2019. Too many chips came out of the factory with defects, and Intel's chief executive said the company "bit off a little too much" by making the step so large. In July 2020 the generation after that, 7 nanometer, was delayed by another six months, again because of defects. What Intel earned in the meantime, with its revenue in the second tab:
+The rhythm broke in the summer of 2015, when Intel said that its chips of 10 nanometer, planned for 2016, would only arrive in the second half of 2017.[^tick] In the spring of 2018 it moved them again, to 2019, because too many chips had defects. Brian Krzanich, its chief executive at the time, said that the company "bit off a little too much" by making the step from the previous generation so large.[^bit] Two years later the generation after that was delayed as well. Through all of it, the money kept coming in:
 
 {% capture code_results %}
 ```python
@@ -52,13 +48,13 @@ results = income[["Operating Income", "Revenue"]]
 {% endcapture %}
 {% include ft-chart.html id="ims-results" src="/assets/data/article-charts.json" label="Intel's operating income and revenue in billions of dollars per fiscal year, 2010 to 2025" code=code_results mcp="What were the revenue and operating income of Intel (INTC) in each year from 2010 to 2025?" %}
 
-**Operating income went from $14.0 billion in 2015 to $23.7 billion in 2020, with all three delays in between.** Intel kept improving its chips of 14 nanometer and sold a lot of them, as data centres were growing quickly and people bought laptops to work from home.
+**Profit rose through all three delays, to a record of almost $24 billion in 2020.** Intel kept improving its older chips of 14 nanometer and sold a lot of them. Data centres were growing quickly, and in 2020 millions of people suddenly needed a computer at home. Customers bought what was available, and the factories that made those chips had largely been paid for years earlier, so every extra chip sold added a lot to the profit.
 
-In the meantime the competition no longer had to wait for Intel. AMD, its main rival in processors, doesn't own factories and has its best chips made by TSMC in Taiwan. In August 2019 it introduced server chips made at TSMC's 7 nanometer, which is roughly comparable to Intel's 10. Intel's server chips were made at 14 nanometer at that time.
+## Rivals Stopped Waiting, and So Did Investors
 
-## Investors Only Reacted to the Third Delay
+In the meantime the competition no longer had to wait for Intel. AMD, its main rival in processors, doesn't own factories and has its best chips made by TSMC in Taiwan, a company that makes chips for others and doesn't design its own. In the summer of 2019 AMD brought out server chips made at TSMC's 7 nanometer, which is roughly comparable to Intel's 10, while Intel's own server chips were still made at 14.
 
-On 16 July 2015, the day after the first delay, Intel's shares rose 0.7%. After the second, in April 2018, they fell 0.6%. The third time was very different, and the second tab starts there:
+Investors were slow to see it. After the first two delays Intel's shares hardly moved, and up to the summer of 2020 they had done better than the market as a whole. The third time was different:
 
 {% capture code_price %}
 ```python
@@ -81,13 +77,13 @@ change_to_2025 = prices.loc["2025-12-31"] / prices.loc["2020-07-23"] - 1
 {% endcapture %}
 {% include ft-chart.html id="ims-price" src="/assets/data/article-charts.json" label="Weekly closing prices of Intel and the S&P 500 with 15 July 2015 set to 100, and of Intel, AMD and TSMC with 23 July 2020 set to 100, to 31 December 2025" code=code_price mcp="What were the closing prices of Intel (INTC), AMD (AMD) and TSMC (TSM) on 23 July 2020, 24 July 2020, 31 December 2024 and 31 December 2025?" %}
 
-On 24 July 2020 Intel fell 16%, while AMD rose 17% and TSMC 10%. Up to that day Intel's shares had doubled since the first delay, which was better than the S&P 500. **My reading is that investors took the first two delays for a temporary problem, and needed a third one, five years later, to change their minds.** The accounts gave them little reason to worry earlier, with operating income higher every time.
+**On the day after the third delay Intel's shares lost about a sixth of their value, while those of AMD and TSMC rose.** My reading is that investors took the first two delays for a temporary problem, and needed a third one to believe that Intel had lost its lead in making chips. The accounts had given them little reason to worry earlier, since the profit was higher every time.
 
-At the end of 2024 the shares were 67% below their price of 23 July 2020. On the last day of 2025 they closed at $36.90, after a year in which the American government took a stake of 9.9% in Intel. That was 84% higher than a year earlier but 39% below the price before the third delay, while the S&P 500 had more than doubled since then.
+At the end of December 2025 Intel's shares were still about two fifths below their price just before it, while AMD's and TSMC's were worth several times as much as then.
 
-## Sales Fell by a Third and the Costs Stayed
+## Sales Shrank and the Factory Bills Stayed
 
-The gross margin is the part of revenue that is left after the cost of making the product. It had been close to 60% or above it for ten years, and TSMC's was around 50%. The two trade places in 2022, and the second tab shows why:
+The gross margin is the part of revenue that is left after the cost of making the product. For a decade Intel had kept about three fifths of every dollar of sales, more than TSMC did. The first sign of trouble came while the profit was still close to its record, when the cost of making the chips grew much faster than the sales. From 2022 the sales themselves started to fall:
 
 {% capture code_margin %}
 ```python
@@ -114,17 +110,13 @@ without_charges = gross_margin.loc["2024", "INTC"] + 3.3 / revenue["2024"]
 {% endcapture %}
 {% include ft-chart.html id="ims-margin" src="/assets/data/article-charts.json" label="Gross margin of Intel and TSMC per year, and Intel's revenue and cost of sales in billions of dollars, 2010 to 2025" code=code_margin mcp="What was the gross margin of Intel (INTC) and TSMC (TSM) in each year from 2010 to 2025?" %}
 
-There was an early sign. From 2018 to 2021 the cost of sales rose by 30% and revenue by 12%, so the margin went from 62% to 55% while the profit was still close to its record.
+**In three years revenue fell by a third, while the cost of making the chips stayed about where it was.** Most of the costs of a chip factory are for the building and the machines, and these don't get lower when fewer chips are sold. Nearly the whole fall of the margin, from about 55% in 2021 to a third in 2024, comes from selling less at the same total cost. Intel itself also points to the higher cost per chip of its newest generations.[^tenk] Two changes in its accounts, a longer write-off period for some machines in 2023 and large charges on its factories in 2024, move the margin of single years up or down, but not its direction.
 
-After that it went much faster. Revenue went from $79.0 billion in 2021 to $53.1 billion in 2024, while the cost of sales stayed at about $35 billion. **Nearly the whole fall of the margin, 22 percentage points of it, comes from selling less at the same total cost.** Most of the costs of a chip factory are for the building and the machines, and these don't get lower when fewer chips are sold. Intel also names the higher cost per chip of its newest generations.
+Not all of the lost revenue has to do with the delays. After the pandemic fewer people needed a new computer, and Intel's own reports mention that first. It also sold its memory business. TSMC dealt with the same weak market, though, and its margin in those years was higher than in any of the ten years before 2020.
 
-Two entries in the accounts make the years hard to compare. From 2023 Intel spread the cost of certain machines over eight years instead of five, which made the gross profit of that year higher. Without it the margin would have been about 35% instead of 40%. In 2024 it booked large charges on factories and machines, mostly for the last version of its 10 nanometer, which it calls Intel 7. Without those the margin would have been 39% instead of 33%. So the reported margins show a steady fall, while most of the damage was already there in 2023.
+## The Plan to Catch Up Came Without the Cash
 
-Not all of the lost revenue has to do with the delays. After the pandemic fewer people needed a new computer, and Intel's own reports mention that first. It also sold its memory business. But TSMC had to deal with the same weak market, and its margin was higher in 2022 to 2024 than in any of the ten years before 2020.
-
-## Six Years of Investment Done in Three
-
-In March 2021 a new chief executive, Pat Gelsinger, announced that Intel would catch up and also start making chips for other companies, beginning with two factories in Arizona for about $20 billion. The investments and the cash that was left, with the payments to shareholders in the second tab:
+In March 2021 Intel's new chief executive, Pat Gelsinger, set out a plan to win back the lead in making chips and to start making chips for other companies as well, beginning with two new factories in Arizona for about $20 billion.[^idm] Plans like that are paid for long before they bring anything in, and Intel had to pay for this one out of a business that was about to shrink:
 
 {% capture code_capex %}
 ```python
@@ -148,17 +140,17 @@ paid_out = (buybacks + dividends).loc["2015":"2020"].sum()
 {% endcapture %}
 {% include ft-chart.html id="ims-capex" src="/assets/data/article-charts.json" label="Intel's capital expenditure and free cash flow, and its share buybacks and dividends, in billions of dollars per fiscal year, 2010 to 2025" code=code_capex mcp="What were the capital expenditure, free cash flow, share buybacks and dividends paid of Intel (INTC) in each year from 2010 to 2025?" %}
 
-From 2022 to 2024 Intel invested $74.5 billion, which is about the same as from 2015 to 2020. **In 2023 that was 47% of revenue, against 19% in 2020.** The free cash flow, which is the cash from operations minus these investments, was negative by $39 billion over those three years.
+**From 2022 to 2024 Intel invested about as much in its factories as in the six years before 2021.** In 2023 alone that came to almost half of its revenue. The free cash flow, which is the cash from the business minus these investments, turned negative and stayed there.
 
-The second tab shows how unfortunate the timing was. From 2015 to 2020, the years of the delays, Intel spent $48 billion on buying back its own shares and $31 billion on dividends. Together that is 92% of its free cash flow of that time. I don't think that more money would have solved the defects, as those were a technical problem, but it would have paid for the new factories. Intel stopped the buybacks in 2021, lowered its dividend in 2023 and suspended it from the last quarter of 2024.
+In the years of the delays, 2015 to 2020, Intel had paid out about nine tenths of its free cash flow to its shareholders, mostly by buying back its own shares. I don't think that more money would have solved the defects, as those were a technical problem, but it would have paid for a good part of the new factories. Intel stopped the buybacks in 2021 and lowered its dividend in 2023.
 
-That suspension came on 1 August 2024, together with the plan to let go of more than 15% of its employees. The shares fell 26% the next day, the largest fall in one day since at least 1980. In 2025 the investments were down to $14.6 billion and the free cash flow was still negative, by $4.9 billion.
+On 1 August 2024 it suspended the dividend altogether and said that it would let go of more than 15% of its employees.[^aug] The shares fell by about a quarter the next day, the largest fall in one day since at least 1980. In August 2025 the American government took a stake of almost a tenth in the company.[^stake] By then Intel had cut its investments well below their peak, and the free cash flow was still negative.
 
-Intel had gone through a shorter version of this before. In the 1990s [its gross margin fell by 11 percentage points around the Pentium bug](/articles/intel-pentium-bug-1994), partly because of the start-up costs of new factories, and that margin recovered within two years because sales kept growing.
+Intel had been through a short version of this before. In the 1990s [its margin fell around the Pentium bug](/articles/intel-pentium-bug-1994), partly because of the start-up costs of new factories, but sales kept growing then and the margin came back within two years.
 
 ## Then and Now: Wolfspeed Built Before the Demand Came
 
-Wolfspeed, an American maker of chips from silicon carbide, opened a large new factory in the state of New York in April 2022. These chips are used in electric cars, among other things, and the company expected a lot of demand. Its revenue and investments per fiscal year, with the gross margin in the second tab:
+Wolfspeed, an American maker of chips from silicon carbide, made a similar bet on a far smaller scale. Its chips are used in electric cars, among other things, and in the spring of 2022 it opened a large new factory in the state of New York, expecting a lot of demand. That demand came much more slowly than planned:
 
 {% capture code_then_now %}
 ```python
@@ -180,11 +172,20 @@ debt = balance["Total Debt"]
 {% endcapture %}
 {% include ft-chart.html id="ims-then-now" src="/assets/data/article-charts.json" label="Wolfspeed's revenue and capital expenditure in billions of dollars, and its gross margin, per fiscal year to the end of June, 2020 to 2025" code=code_then_now mcp="What were the revenue, gross profit, capital expenditure and total debt of Wolfspeed (WOLF) in each fiscal year from 2020 to 2025?" %}
 
-Over six years Wolfspeed invested $5.9 billion, against a total revenue of $3.9 billion. Its sales stayed around $0.8 billion a year from 2023, so a large part of the new factory stood unused. **The gross margin went from 36% in fiscal 2022 to -16% in fiscal 2025, which means that the chips cost more to make than they sold for.**
+**Over six years Wolfspeed invested more than it sold in total, and by 2025 its chips cost more to make than they sold for.** Its sales stopped growing at well under a billion dollars a year, so a large part of the factory stood unused, while the cost of the building and the machines still had to be carried.
 
-Intel also borrowed for its factories, but it had an older business with more than $50 billion of sales to fall back on. Wolfspeed had very little next to the new factory, and its debt went from $1.0 billion to $6.5 billion in three years. It filed for Chapter 11, the American protection from creditors, on 30 June 2025. When it came out on 29 September its debt was about 70% lower, and the old shareholders were left with less than one new share for every hundred they had.
+Intel also borrowed for its factories, but it had an older business with more than $50 billion of sales to fall back on. Wolfspeed had very little next to the new factory, and its debt grew more than sixfold in three years. It filed for Chapter 11, the American protection from creditors, at the end of June 2025 and came out three months later with most of its debt gone.[^wolf] Its old shareholders were left with less than one new share for every hundred they had.
 
-In both cases the costs of a factory were fixed long before the sales were known. For a company like this I would first compare the growth of the cost of sales with that of revenue, because at Intel that gap opened three years before the profit fell. Next to that I would look at the investments as a share of revenue, and at the number of years over which the machines are written off. A change in that last one can lift the margin in exactly the year that you want to judge. This is based on two companies that got into trouble, and TSMC also invests a lot without that happening, so a large investment by itself is no warning.
+In both cases the costs of a factory were fixed long before the sales were known. For a company like this I would first compare how fast the cost of sales grows with how fast revenue grows, because at Intel that gap opened three years before the profit fell. Next to that I would look at investment as a share of revenue, and at the number of years over which the machines are written off, since a change there can lift the margin in exactly the year you want to judge. This is based on two companies that got into trouble, and TSMC also invests a great deal without it going wrong, so a large investment by itself is no warning.
+
+[^q2]: [Intel, results for the second quarter of 2020, 23 July 2020](https://www.intc.com/filings-reports/all-sec-filings/content/0000050863-20-000025/q220earningsrelease.htm){:target="_blank"}
+[^tick]: [SiliconANGLE, Intel's tick-tock strategy goes awry as 10nm Cannonlake is delayed, 16 July 2015](https://siliconangle.com/2015/07/16/intels-tick-tock-strategy-goes-awry-as-10nm-cannonlake-is-delayed/){:target="_blank"}
+[^bit]: [Tom's Hardware on Intel's results and the 10 nanometer delay, April 2018](https://www.tomshardware.com/news/intel-cpu-10nm-earnings-amd,36967.html){:target="_blank"}
+[^tenk]: [Intel, Form 10-K for 2024](https://www.intc.com/filings-reports/all-sec-filings/content/0000050863-25-000009/intc-20241228.htm){:target="_blank"}
+[^idm]: [Intel, Pat Gelsinger announces the IDM 2.0 strategy, 23 March 2021](https://www.intc.com/news-events/press-releases/detail/1451/intel-ceo-pat-gelsinger-announces-idm-2-0-strategy){:target="_blank"}
+[^aug]: [Intel, results for the second quarter of 2024, 1 August 2024](https://www.intc.com/filings-reports/all-sec-filings/content/0000050863-24-000122/q224_earningsrelease.htm){:target="_blank"}
+[^stake]: [Intel, agreement with the US government, August 2025](https://www.intc.com/news-events/press-releases/detail/1748/intel-and-trump-administration-reach-historic-agreement){:target="_blank"}
+[^wolf]: [Wolfspeed, completion of its financial restructuring, September 2025](https://www.nasdaq.com/press-release/wolfspeed-successfully-completes-financial-restructuring-emerges-financially-stronger){:target="_blank"}
 
 ### Data and method
 
