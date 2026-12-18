@@ -29,6 +29,7 @@ YIELD = "Consols / long-term government bond yields"
 BANK_RATE = "Bank Rate"
 DEBT = "UK Public sector debt"
 DEBT_TO_GDP = "UK Public sector debt (as a % of nominal GDP: measure 1)"
+CPI = "Consumer price index"
 
 
 def values(series, digits: int = 4) -> list:
@@ -64,6 +65,28 @@ def millennium() -> pd.DataFrame:
     return data[[SHARES, YIELD, BANK_RATE, DEBT, DEBT_TO_GDP]]
 
 
+def real_shares() -> pd.Series:
+    """Share prices after consumer prices, 1719 = 100, yearly from 1700 to 2025.
+
+    The millennium dataset runs to 2016. After that the share prices go on with the
+    OECD index for the United Kingdom in December of each year (the dataset's own index
+    is taken at the end of each year in this period) and consumer prices with the OECD
+    yearly index, each chained to the level of 2016.
+    """
+    old = Economics(start_date="1700-01-01", end_date="2016-12-31").get_millennium_of_macroeconomic_data(series=[SHARES, CPI]).astype(float)
+    old.index = old.index.astype(str)
+    recent = Economics(start_date="2016-01-01", end_date="2025-12-31")
+    shares = recent.get_share_prices(period="monthly")["United Kingdom"].astype(float)
+    shares.index = shares.index.astype(str)
+    december = pd.Series({month[:4]: value for month, value in shares.items() if month.endswith("-12")})
+    cpi = recent.get_consumer_price_index(period="yearly")["United Kingdom"].astype(float)
+    cpi.index = cpi.index.astype(str)
+    share_level = pd.concat([old[SHARES], old[SHARES].loc["2016"] * december.loc["2017":] / december.loc["2016"]])
+    price_level = pd.concat([old[CPI], old[CPI].loc["2016"] * cpi.loc["2017":"2025"] / cpi.loc["2016"]])
+    real = share_level / price_level
+    return (real / real.loc["1719"] * 100).loc["1700":"2025"]
+
+
 def prices() -> pd.DataFrame:
     """Consumer price index of France, the United Kingdom and the Netherlands per year, 1714 to 1725."""
     economics = Economics(start_date="1714-01-01", end_date="1725-12-31")
@@ -85,19 +108,22 @@ def charts() -> dict:
     out = {}
 
     shares = pd.DataFrame({"Share prices": uk[SHARES] / uk[SHARES].loc["1719"] * 100})
+    real = pd.DataFrame({"Share prices": real_shares()})
     out["ssb-shares"] = {
         "type": "tabs",
         "title": "Share prices in Britain",
-        "subtitle": "Index of share prices, 1719 = 100, yearly, 1715 to 1725 and 1700 to 1850",
+        "subtitle": "Index of share prices, 1719 = 100, yearly, 1715 to 1725 and 1700 to 1850, and after consumer prices from 1700 to 2025",
         "note": [
             "Until 1810 the index is the unweighted average of the shares of six companies (Mirowski), with the South Sea Company, the Bank of England and the East India Company among them, as the average over each year. The peak within 1720 was far above the yearly average: in the monthly index of three companies in the same dataset the level of June 1720 is three times that of January.",
             "It is a price index without dividends. These companies paid most of their profit out, so a flat line between 1722 and 1800 still means that a shareholder was paid every year.",
             "From 1811 the dataset uses broader indices with other companies, so the level of 1840 is not the same six shares back at their price of 1720.",
+            "The tab to 2025 divides share prices by consumer prices, on a logarithmic scale. The dataset ends in 2016; after that the line follows the OECD share price index for the United Kingdom in December of each year and the OECD consumer price index. Before inflation, share prices in December 2025 were about 2,200 times their average of 1720, and consumer prices about 200 times.",
         ],
         "source": BOE,
         "tabs": [
             tab("1715 to 1725", line("Share prices in Britain", shares.loc["1715":"1725"], {"Share prices": "Share prices"}, "number", 1)),
             tab("1700 to 1850", line("Share prices in Britain", shares.loc["1700":"1850"], {"Share prices": "Share prices"}, "number", 1, area=True)),
+            tab("1700 to 2025", line("Share prices in Britain after inflation", real, {"Share prices": "Share prices"}, "number", 1, subtitle="Index of share prices divided by consumer prices, 1719 = 100, logarithmic scale, yearly, 1700 to 2025", log=True)),
         ],
     }
 

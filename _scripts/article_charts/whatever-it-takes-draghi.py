@@ -29,6 +29,8 @@ BIS_RATE = "Bank for International Settlements, central bank policy rates"
 GMD = "Global Macro Database (Müller, Xu, Lehbib and Chen, 2025)"
 FMP = "Daily index closes via FinancialModelingPrep"
 
+SPEECH_MARKERS = [{"x": "2012-07-26", "label": "Speech"}, {"x": "2012-09-06", "label": "OMT announced"}]
+
 INDICES = {"^IBEX": "IBEX 35 (Spain)", "FTSEMIB.MI": "FTSE MIB (Italy)", "^GDAXI": "DAX (Germany)"}
 
 
@@ -63,7 +65,7 @@ def text_index(frame):
 
 
 def charts() -> dict:
-    economics = Economics(start_date="2007-01-01", end_date="2023-12-31")
+    economics = Economics(start_date="2007-01-01", end_date="2025-12-31")
     out = {}
 
     # ten-year yields and the gap with Germany
@@ -82,7 +84,7 @@ def charts() -> dict:
         "source": OECD,
         "tabs": [
             tab("Yields", line("Ten-year government bond yields", crisis, {"Spain": "Spain", "Italy": "Italy", "Germany": "Germany"}, "percent")),
-            tab("Gap with Germany", line("Ten-year yield gap with Germany", gap.loc["2008-01":"2015-12"], {"Spain": "Spain", "Italy": "Italy"}, "percent")),
+            tab("Gap with Germany", line("Ten-year yield gap with Germany", gap.loc["2008-01":"2015-12"], {"Spain": "Spain", "Italy": "Italy"}, "percent", markers=[{"x": "2012-07", "label": "Whatever it takes"}])),
         ],
     }
 
@@ -102,12 +104,13 @@ def charts() -> dict:
         "subtitle": "Daily closes of the IBEX 35, FTSE MIB and DAX with 25 July 2012 = 100, and US dollars per euro, 1 June to 28 September 2012",
         "note": [
             "The indices are price indices in euros, without dividends. Each is set to 100 on 25 July 2012, the last close before the speech of 26 July.",
+            "On 26 July 2012 the IBEX 35 rose 6.1% and the FTSE MIB 5.6%, the largest daily gain of the year for the Spanish index. It had closed at its lowest level of 2012 two days earlier, on the same day as the FTSE MIB and the euro.",
             "The exchange rate is the daily rate the BIS publishes, turned around to dollars per euro.",
         ],
         "source": f"{FMP}; {BIS_FX}",
         "tabs": [
-            tab("Share indices", line("Share indices of Spain, Italy and Germany", rebased, INDICES, "number", 2)),
-            tab("Euro", line("US dollars per euro", dollars, {"Euro": "US dollars per euro"}, "", 4)),
+            tab("Share indices", line("Share indices of Spain, Italy and Germany", rebased, INDICES, "number", 2, markers=SPEECH_MARKERS)),
+            tab("Euro", line("US dollars per euro", dollars, {"Euro": "US dollars per euro"}, "", 4, markers=SPEECH_MARKERS)),
         ],
     }
 
@@ -156,15 +159,18 @@ def charts() -> dict:
     out["wit-then-now"] = {
         "type": "tabs",
         "title": "Yield gaps with Germany and the policy rate of the European Central Bank",
-        "subtitle": "Ten-year yield gap of Italy and Spain with Germany in percentage points, monthly averages, and the main refinancing rate at the end of each month, January 2021 to December 2023",
+        "subtitle": "Ten-year yield gap of Italy and Spain with Germany in percentage points, monthly averages, and the main refinancing rate at the end of each month, January 2021 to December 2023, with the gap from January 2008 to December 2025 in the third tab",
         "note": [
             "The gap is a country's ten-year yield minus the German yield in the same month, as in the first chart.",
             "The policy rate is the rate on the main refinancing operations. The deposit rate, which was below zero until July 2022, rose by the same 4.5 percentage points over these months.",
+            "Italy's gap was largest in October 2022, at 2.35 percentage points, against 5.18 points in November 2011. Its government debt was 138.4% of GDP in 2022, against 125.9% in 2012.",
+            "In December 2025 the gap was 0.74 points for Italy and 0.46 points for Spain, for both the smallest since the autumn of 2008.",
         ],
         "source": f"{OECD}; {BIS_RATE}",
         "tabs": [
             tab("Gap with Germany", line("Ten-year yield gap with Germany", gap.loc["2021-01":"2023-12"], {"Italy": "Italy", "Spain": "Spain"}, "percent")),
             tab("Policy rate", line("Main refinancing rate of the European Central Bank", policy_month, {"Policy rate": "Policy rate"}, "percent", area=True)),
+            tab("Gap, 2008 to 2025", line("Ten-year yield gap with Germany, 2008 to 2025", gap.loc["2008-01":"2025-12"], {"Italy": "Italy", "Spain": "Spain"}, "percent", markers=[{"x": "2012-07", "label": "Whatever it takes"}, {"x": "2022-07", "label": "TPI approved"}])),
         ],
     }
 
