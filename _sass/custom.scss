@@ -7454,7 +7454,7 @@ body.ft-overview .page__content {
 
   .fdx-code-lead { margin: 4px 0 8px; }
   .fdx-mcp-panel .fdx-code-lead + button.mcp-copy { margin-bottom: 12px; }
-  .fdx-mcp-prompt code { white-space: normal; text-align: left; }
+  .page__content button.fdx-mcp-prompt code { white-space: normal; overflow: visible; text-overflow: clip; text-align: left; }
   .fdx-mcp-links { margin: 0 0 4px; font-size: 0.9rem; }
 }
 
