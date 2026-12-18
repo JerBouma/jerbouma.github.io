@@ -716,7 +716,8 @@
    ],
    "note": [
     "The modified durations at the start run from 2.0 to 22.7, and each bond has its own rise in yield, from 4.0 points for the shortest to 2.1 for the longest.",
-    "The estimates hold the maturity still. In reality each bond was a year closer to its repayment by the end, which helped the short ones most. The 20- and 30-year bonds had little of that help, and the 30-year bond lost slightly more than the second estimate."
+    "The estimates hold the maturity still. In reality each bond was a year closer to its repayment by the end, which helped the short ones most. The 20- and 30-year bonds had little of that help, and the 30-year bond lost slightly more than the second estimate.",
+    "Half the money in 2-year notes and half in 30-year bonds had a modified duration of 12.4, the same as a single 14-year bond. With coupons included the two together lost 18.2% in 2022 and the single bond 21.4%."
    ],
    "source": "US Department of the Treasury, FedInvest prices, data of 31 December 2021 and 30 December 2022"
   },
@@ -1528,7 +1529,8 @@
    ],
    "note": [
     "Each bond is bought at par. Its coupons go into more of the same bond, and it is sold after the number of years shown. Prices come from the zero-coupon curve of the Federal Reserve Board at the end of each month.",
-    "The average Macaulay duration at purchase is 7.5 years, between 5.4 and 9.3. The purchases overlap, so the 533 hold only a handful of separate periods."
+    "The average Macaulay duration at purchase is 7.5 years, between 5.4 and 9.3. The purchases overlap, so the 533 hold only a handful of separate periods.",
+    "The bond of December 1971, with its coupons reinvested, earned 6.4% a year over its ten years while consumer prices rose 8.6% a year, a loss of 2.0% a year in purchasing power."
    ],
    "source": "Federal Reserve Board, Gürkaynak-Sack-Wright nominal yield curve, data to 31 December 2025"
   }
