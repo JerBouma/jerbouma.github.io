@@ -76,8 +76,7 @@ def charts() -> dict:
         "note": [
             "The rate is the number of roubles one dollar buys, so a higher line is a weaker rouble. On 1 January 1998 Russia took three zeros off its currency; the years before are shown in the new roubles.",
             "A dollar cost 6.29 roubles on 14 August 1998 and 20.65 on 31 December. A rouble that bought 15.9 US cents in August bought 4.8 cents at the end of the year, 69.5% less.",
-            "In the first weeks of September 1998 few dollars changed hands and the rate went from 20.83 on 8 September to 8.67 on 14 September and back to 16.38 on 18 September.",
-            "The third tab shows the rate on the last trading day of each month. A dollar cost 32.87 roubles at the end of 2013, 120.38 on 11 March 2022, the highest daily rate in the series, and 78.23 on 31 December 2025.",
+            "In the first weeks of September 1998 few dollars changed hands and the rate went from 20.83 on 8 September to 8.67 on 14 September and back to 16.38 on 18 September. The third tab shows the rate on the last trading day of each month: a dollar cost 32.87 roubles at the end of 2013, 120.38 on 11 March 2022, the highest daily rate in the series, and 78.23 on 31 December 2025.",
         ],
         "source": BIS_FX_SOURCE,
         "tabs": [
