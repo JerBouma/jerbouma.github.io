@@ -726,3 +726,624 @@
   title: Does an inverted curve still warn?
   icon: fa-chart-line
   keywords: yield curve inversion inverted inverts 10 year 2 year 3 month spread slope recession recessions downturn warning signal predict forecast predicts stock market drawdown s&p 500 sp500 history us treasury rates term spread
+
+- id: ex-buybacks
+  server: ft
+  asof: 18 December 2026
+  question: Which of Apple, Microsoft, Alphabet, Meta, Oracle, Amgen, Home Depot and Visa cut their share count the most since 2015, and how much of their earnings per share growth came from buybacks rather than higher profit?
+  intro: "Whether buybacks drive per-share growth comes down to two things: how much the share count fell and how much profit grew. I took eight large US companies with data back to 2015 and split each one's earnings per share growth into the two parts."
+  metrics:
+  - /projects/financetoolkit/docs/ratios
+  - /projects/financetoolkit/docs/ratios/price-to-earnings-ratio-pe
+  tools:
+  - tool: market_data
+    detail: Net income and diluted weighted average shares, 2015 to 2025, eight companies
+  - tool: valuation
+    detail: Earnings per share, 2015 to 2025, to check against net income divided by shares
+  charts:
+  - id: mcp-buybacks-shares
+    label: Fall in the diluted share count, 2015 to 2025
+    wide: false
+  - id: mcp-buybacks-split
+    label: Share of earnings per share growth from fewer shares
+    wide: false
+  - id: mcp-buybacks-amgen
+    label: "Amgen: net income, shares and earnings per share, 2015 to 2025"
+    wide: true
+  table: null
+  answer: "Apple cut its share count the most of the eight since 2015, by 35%, ahead of Oracle and Amgen. Its profit about doubled over those ten years, but its earnings per share rose about 3.2 times, so roughly a third of that growth came from fewer shares. Amgen relied on buybacks most: its profit rose 11% and its earnings per share 57%, and about three quarters of that growth came from the smaller share count. Alphabet, Meta and Microsoft cut their counts by about a tenth, but profit explains nearly all of their earnings per share growth, with under 6% from buybacks. A buyback lifts earnings per share by spreading the same profit over fewer shares, but the measure does not show what the company paid. Microsoft's 2015 profit was low, against $22 billion the year before, which makes its growth look bigger than it was."
+  nums:
+  - value: "−35%"
+    label: Apple share count, 2015 to 2025, the largest fall
+  - value: 77%
+    label: Amgen EPS growth from fewer shares
+  - value: under 6%
+    label: Alphabet, Meta and Microsoft, EPS growth from fewer shares
+  title: Who grew earnings per share through buybacks?
+  icon: fa-coins
+  keywords: buyback buybacks share count shares outstanding dilution repurchase repurchases earnings per share eps per share profit net income apple aapl microsoft msft alphabet google googl meta facebook oracle orcl amgen amgn home depot hd visa v large companies since 2015 split growth fewer shares
+
+- id: ex-dividend-trap
+  server: ft
+  asof: 18 December 2026
+  question: "Which high dividend payers can actually afford the dividend? Verizon, AT&T, Altria, Coca-Cola, Procter & Gamble, Johnson & Johnson, ExxonMobil and Chevron."
+  intro: "Whether a dividend is affordable comes down to whether free cash covers it and how much debt sits beside it. I measured the eight on those two, on the dividend yield and on the five-year total return."
+  metrics:
+  - /projects/financetoolkit/docs/ratios#get_dividend_yield
+  - /projects/financetoolkit/docs/ratios#get_free_cash_flow_payout_ratio
+  - /projects/financetoolkit/docs/ratios#get_net_debt_to_ebitda_ratio
+  - /projects/financetoolkit/docs/performance#get_trailing_returns
+  tools:
+  - tool: valuation
+    detail: Dividend yield, 2021 to 2025, and 2026 at the latest price; free cash flow payout ratio, 2021 to 2025
+  - tool: solvency
+    detail: Net debt to EBITDA, 2021 to 2025
+  - tool: market_data
+    detail: Free cash flow and common dividends paid, 2021 to 2025, to check the payout ratio
+  - tool: market_data
+    detail: Adjusted close on 17 December 2021 and 18 December 2026, to check the return against dividends
+  - tool: performance
+    detail: Trailing returns, five years annualized, against SPY
+  charts:
+  - id: mcp-divtrap-cover
+    label: Dividends paid as a share of free cash flow, 2021 to 2025
+    wide: true
+  - id: mcp-divtrap-debt
+    label: Dividend yield against net debt to EBITDA, 2025
+    wide: false
+  - id: mcp-divtrap-return
+    label: Five-year total return a year, with the S&P 500 (SPY)
+    wide: false
+  table: null
+  answer: "Seven of the eight covered their 2025 dividends from free cash flow, most with room to spare. Coca-Cola is the exception: its dividend took 166% of its free cash flow in 2025, and 176% in 2024, when that cash fell to 4.7 billion dollars. Verizon and AT&T carry the most debt, at about 3.4 to 3.5 times net debt to EBITDA, and yield 6.7% and 4.5%. Altria yields the most of the eight, 7.2%, and its free cash covers the dividend 1.3 times. Over five years ExxonMobil returned about 25% a year including dividends, against 11% for the S&P 500 and about 5% for Verizon and Procter & Gamble. This covers one year of cash flow and one reading of debt, so treat the 2025 picture as a snapshot."
+  nums:
+  - value: 166%
+    label: Coca-Cola dividend as a share of free cash flow, 2025
+  - value: 3.4x to 3.5x
+    label: Verizon and AT&T net debt to EBITDA, 2025
+  - value: 24.7%
+    label: ExxonMobil return a year, 2021 to 2026
+  title: Which high dividend payers can afford the dividend?
+  icon: fa-hand-holding-dollar
+  keywords: dividend dividends payout yield afford affordable covered covers cover free cash flow fcf verizon vz at&t t altria mo coca-cola ko procter gamble pg johnson jnj exxon xom chevron cvx net debt ebitda leverage total return high yield income income investors compare eight
+
+- id: ex-airlines
+  server: ft
+  asof: 18 December 2026
+  question: Which of Delta, United, Ryanair, Lufthansa, Air France-KLM and easyJet is financially strongest? Compare their debt, margins and valuation, and how each fared in 2020.
+  intro: "Whether an airline is strong comes down to three things: how much debt it carries against its earnings, how much of its revenue it keeps as operating profit, and what the market pays for those earnings. I put the six on those measures, then on how far each share fell in 2020 and how far it has come back since."
+  metrics:
+  - /projects/financetoolkit/docs/ratios/net-debt-to-ebitda-ratio
+  - /projects/financetoolkit/docs/ratios/operating-margin
+  - /projects/financetoolkit/docs/ratios/ev-to-ebitda-ratio
+  - /projects/financetoolkit/docs/risk/maximum-drawdown-mdd
+  tools:
+  - tool: solvency
+    detail: Net debt to EBITDA, 2021 to 2025, the latest full year for all six
+  - tool: profitability
+    detail: Operating margin, 2021 to 2025
+  - tool: valuation
+    detail: EV to EBITDA at the latest prices, 18 December 2026
+  - tool: performance
+    detail: Calendar returns, 2020 to 2026, checked against the 2020 fall and not used in the text
+  - tool: risk
+    detail: Largest fall from peak within 2020 (maximum drawdown), against the S&P 500 (SPY)
+  - tool: performance
+    detail: Return from 31 December 2019 to 18 December 2026, against the S&P 500 (SPY)
+  - tool: market_data
+    detail: Revenue and operating income of Lufthansa and Air France-KLM, 2024 and 2025, to check their margins
+  charts:
+  - id: mcp-airlines-debt
+    label: Net debt to EBITDA of six airlines, 2025
+    wide: false
+  - id: mcp-airlines-value
+    label: Operating margin against EV to EBITDA, 2025 margin and latest multiple
+    wide: false
+  - id: mcp-airlines-covid
+    label: Largest fall in 2020 and return since the end of 2019
+    wide: true
+  table: null
+  answer: "Ryanair is the strongest of the six: it has net cash, the highest operating margin at 16%, and it trades at about 7 times EBITDA. Delta carries about 2 times debt and earns a 9% margin, but at about 8.5 times EBITDA it is the most expensive of the group. easyJet has the least debt after Ryanair, about one times EBITDA, and Lufthansa the most, about 4.2 times, with the thinnest margin at 2%. In 2020 every airline fell at least 48% from its peak, with United the worst at 78% and Ryanair the least. Since the end of 2019 Ryanair is up about 90%, while Air France-KLM is down about two-thirds. The ranking uses one set of accounts per airline, in dollars, euros and pounds, with different fiscal years, and it leaves out fuel costs and hedging, so read it as a snapshot."
+  nums:
+  - value: −0.3x
+    label: Ryanair net debt to EBITDA, 2025, net cash
+  - value: +90%
+    label: Ryanair share price since end-2019, the best of the six
+  - value: −78%
+    label: United fall in 2020, the worst
+  title: Which airline is financially strongest?
+  icon: fa-plane
+  keywords: airline airlines airline stocks aviation ryanair delta dal united ual lufthansa air france-klm easyjet strongest financially strong debt leverage net debt ebitda margin operating margin valuation ev ebitda expensive cheap 2020 covid pandemic fall recovery compare
+
+- id: ex-oil-majors
+  server: ft
+  asof: 18 December 2026
+  question: 'Which of the big oil companies, ExxonMobil, Chevron, Shell, TotalEnergies and BP, turns the oil price into cash best? I want free cash flow margin, returns on capital, debt and valuation for 2019 to 2025.'
+  intro: "Whether an oil company turns the oil price into cash comes down to how much of its revenue ends up as free cash, what it earns on the capital it uses and how much debt it carries. I put the five on those measures and on the multiple the market pays for their EBITDA."
+  metrics:
+  - /projects/financetoolkit/docs/ratios#get_free_cash_flow_margin
+  - /projects/financetoolkit/docs/ratios/return-on-invested-capital-roic
+  - /projects/financetoolkit/docs/ratios#get_net_debt_to_ebitda_ratio
+  - /projects/financetoolkit/docs/ratios/ev-to-ebitda-ratio
+  tools:
+  - tool: profitability
+    detail: Free cash flow margin and return on invested capital, 2019 to 2025
+  - tool: solvency
+    detail: Net debt to EBITDA, 2019 to 2025
+  - tool: valuation
+    detail: EV/EBITDA, 2019 to 2025 (year-end values; the server has no 2026 values for these companies)
+  charts:
+  - id: mcp-oil-cash
+    label: Free cash flow margin of five oil majors, 2019 to 2025
+    wide: true
+  - id: mcp-oil-swing
+    label: Change in free cash flow margin, 2020 to 2022
+    wide: false
+  - id: mcp-oil-debt
+    label: Return on invested capital against net debt to EBITDA, 2025
+    wide: false
+  table: null
+  answer: "ExxonMobil and Chevron turn the oil price into cash best, with Shell close behind, and BP and TotalEnergies trail. Chevron and Shell kept about 10% of their revenue as free cash on average over 2019 to 2025, and Chevron's 9.0% in 2025 was the highest of the five. ExxonMobil also earned the most on its capital in 2025, 7.9%, and carries the least debt, about 0.55 times EBITDA, while Shell carries 1.5 times. ExxonMobil's cash margin went from minus 1.5% in 2020 to 14.7% in 2022, while Shell, which started higher, moved only 2 points. The market pays about 9 times EBITDA for ExxonMobil and Chevron, against 5 to 6 for Shell and TotalEnergies. The period covers one oil cycle, and the two US companies report under US rules and the other three under IFRS, so read the ranking as a rough guide."
+  nums:
+  - value: 9.0%
+    label: Chevron free cash flow margin 2025, the highest
+  - value: 0.55x vs 1.49x
+    label: Net debt to EBITDA 2025, ExxonMobil vs Shell
+  - value: −1.5% → 14.7%
+    label: ExxonMobil free cash flow margin, 2020 to 2022
+  title: Which oil major turns the oil price into cash?
+  icon: fa-oil-well
+  keywords: oil major majors exxon exxonmobil xom chevron cvx shell shel totalenergies total tte bp british petroleum cash flow free cash margin fcf roic return on invested capital net debt ebitda ev ebitda valuation compare ranking oil price energy 2020 2022 swing
+
+- id: ex-inflation-rates
+  server: ft
+  asof: 18 December 2026
+  question: "How hard did central banks hit back at the 2022 inflation: compare inflation and policy rates in the US, the euro area, the UK, Japan, Switzerland and Brazil."
+  intro: "Hitting back at inflation comes down to two things: how far and how fast a central bank raised its policy rate, and whether that rate ended up above inflation. I compared the six on both, using the policy rate minus yearly headline inflation as the real rate."
+  metrics:
+  - /projects/financetoolkit/docs/economics/central-bank-policy-rate
+  - /projects/financetoolkit/docs/economics/inflation-rate
+  tools:
+  - tool: search_metrics
+    detail: Which tools and indicators give policy rates and inflation
+  - tool: rates
+    detail: Central bank policy rates for the six, monthly, January 2019 to December 2026
+  - tool: macroeconomics
+    detail: Headline inflation (year on year) for the six, monthly, January 2019 to November 2026
+  - tool: macroeconomics
+    detail: Core inflation for the US, the euro area and Switzerland, monthly, January 2021 to November 2026
+  - tool: rates
+    detail: The euro area's main refinancing rate, June to August 2022, to confirm which ECB rate the series is
+  charts:
+  - id: mcp-infl-rates
+    label: Policy rate, headline inflation and the real policy rate, 2019 to 2026
+    wide: true
+  - id: mcp-infl-rise
+    label: Policy rate rise in the first 12 months after the first hike
+    wide: false
+  - id: mcp-infl-negative
+    label: Longest run of months with a negative real policy rate
+    wide: false
+  - id: mcp-infl-core
+    label: Real policy rate on headline and core inflation
+    wide: false
+  table: null
+  answer: "Brazil moved first and furthest: its policy rate rose 9.75 points in the first year after its first hike in March 2021, and reached 13.75% by December 2026, while inflation was still climbing. Among the big developed economies the US and the UK moved fastest, about 4.75 and 3.4 points in their first year, and the euro area was close behind at 4 points. Japan has the longest stretch below inflation: its real policy rate, the policy rate minus yearly inflation, has been negative for 63 months in a row. The starting points differ, though, since Brazil began from 2% and Japan's rate was below zero until March 2024. The real rates here use headline inflation, which includes energy and food. Using core inflation, which the data has for the US, the euro area and Switzerland only, the euro area's real rate in 2022 and 2023 was about half as negative, minus 2.2 points against minus 4.6."
+  nums:
+  - value: 9.75 points
+    label: Brazil, first 12 months of hiking
+  - value: 63 months
+    label: Japan, real policy rate negative in a row
+  - value: −4.6 vs −2.2
+    label: euro area real rate 2022 and 2023, headline vs core
+  title: How hard did central banks hit back?
+  icon: fa-fire
+  keywords: inflation policy rate central bank federal reserve fed ecb european central bank bank of england boe bank of japan boj swiss national bank snb brazil selic real rate real interest rate hike hikes tightening 2022 headline core cpi us euro area uk japan switzerland
+
+- id: ex-gov-debt
+  server: ft
+  asof: 18 December 2026
+  question: Which large economies carry the most government debt, and how has it moved since 2007? Compare Japan, Italy, the United States, France, the United Kingdom, Germany and the Netherlands.
+  intro: "How heavy government debt is depends on two things: how large it is against the size of the economy, and what the government pays to borrow. I used gross debt as a share of GDP for the first, and the 10-year bond yield and the share of revenue spent on interest for the second."
+  metrics:
+  - /projects/financetoolkit/docs/economics#get_government_debt_to_gdp_ratio
+  - /projects/financetoolkit/docs/economics#get_government_interest_expenditure_to_revenue_ratio
+  - /projects/financetoolkit/docs/fixedincome#get_government_bond_yield
+  tools:
+  - tool: government
+    detail: Gross government debt to GDP, yearly, 2007 to 2024, for the seven countries (2024 is the latest year all seven report)
+  - tool: rates
+    detail: 10-year government bond yield, monthly, June to November 2026
+  - tool: rates
+    detail: 10-year yield curve for Italy, the Netherlands and France, monthly, October and November 2026 (the ECB curve)
+  - tool: government
+    detail: Interest expenditure as a share of government revenue, 2025 (Japan not covered)
+  charts:
+  - id: mcp-debt-level
+    label: Gross government debt as a share of GDP, 2024
+    wide: false
+  - id: mcp-debt-move
+    label: Change in gross government debt as a share of GDP, 2007 to 2024
+    wide: false
+  - id: mcp-debt-yield
+    label: Gross debt against the 10-year yield, November 2026
+    wide: true
+  table: null
+  answer: "Japan owes the most: its gross government debt was 214% of GDP in 2024, against 135% in Italy and 122% in the United States. Japan also rose the most since 2007, by 64 points from 150%, while the US and the UK each rose about 57 points. Borrowing costs do not follow debt size, as the 10-year yield in November 2026 was 2.6% in Japan and about 5% in the US and the UK. Interest is a better guide to what the debt costs a budget, and in 2025 the US spent 13% of its revenue on it, against about 2% in Germany and the Netherlands. Gross debt counts what a government owes and ignores its assets, and definitions differ by source, so treat these figures as one view. The data has no interest figure for Japan."
+  nums:
+  - value: 214%
+    label: Japan gross debt, 2024, the highest
+  - value: +64 points
+    label: Japan since 2007, the largest rise
+  - value: 13%
+    label: US interest share of revenue, 2025
+  title: Which big economies owe the most, and what it costs them?
+  icon: fa-landmark
+  keywords: government debt public debt sovereign deficit bond yield 10 year borrowing cost interest burden gdp japan italy united states france united kingdom germany netherlands compare history since 2007 macro
+
+- id: ex-small-large
+  server: ft
+  asof: 18 December 2026
+  question: 'Have small companies beaten large ones since 2000? Compare the Russell 2000 (IWM) with the S&P 500 (SPY) since then: return, risk and the biggest falls.'
+  intro: "Whether small companies beat large ones comes down to two things: how much each one returned over the period and how much it swung on the way. I compared the Russell 2000 (IWM) with the S&P 500 (SPY) on both, from 26 May 2000, the first trading day both have prices, so the dot-com bust is included."
+  metrics:
+  - /projects/financetoolkit/docs/performance#get_calendar_returns
+  - /projects/financetoolkit/docs/performance#get_compound_growth_rate
+  - /projects/financetoolkit/docs/performance/returns
+  - /projects/financetoolkit/docs/risk/maximum-drawdown-mdd
+  tools:
+  - tool: performance
+    detail: Calendar-year returns of IWM and SPY, 2000 to 2026
+  - tool: performance
+    detail: Compound annual growth and growth of $1, 26 May 2000 to 2026
+  - tool: volatility_models
+    detail: Annualised volatility of daily returns, 26 May 2000 to 2026
+  - tool: risk
+    detail: Maximum drawdown and the drawdown table of IWM and SPY, 26 May 2000 to 2026
+  charts:
+  - id: mcp-smallcap-growth
+    label: Growth of $1 in IWM and SPY since 2000
+    wide: true
+  - id: mcp-smallcap-years
+    label: Calendar-year returns of IWM and SPY
+    wide: false
+  - id: mcp-smallcap-falls
+    label: The biggest falls of IWM and SPY since 2000
+    wide: false
+  table: null
+  answer: 'Starting in late May 2000, a dollar in IWM grew to $8.25 by December 2026, against $8.41 in SPY, so the two ended close together. Both made about 8.3% a year, but small companies were the bumpier ride: IWM swung 24% a year against 19% for SPY. The biggest falls came in the 2007 to 2009 crisis, when IWM lost 59% and SPY 55%. In the dot-com bust IWM held up better: from its 2000 peak to the October 2002 low it fell 39%, against 47% for SPY. IWM won 12 of the 25 full calendar years from 2001 to 2025. The start and end dates matter a lot: over the ten years to December 2026 IWM returned 124% against 279% for SPY, and the dot-com years and the 2020s point in opposite directions.'
+  nums:
+  - value: $8.25 vs $8.41
+    label: $1 from May 2000, IWM vs SPY
+  - value: 12 of 25
+    label: full years IWM beat SPY, 2001 to 2025
+  - value: 59% fall
+    label: IWM's biggest fall, 2007 to 2009
+  title: Have small companies beaten large ones?
+  icon: fa-arrow-trend-up
+  keywords: small cap small caps smallcap russell 2000 iwm s&p 500 sp500 spy index large cap size premium return risk volatility drawdown fall beat outperform compare 2000 dot-com growth of a dollar
+
+- id: ex-stocks-bonds-longrun
+  server: ft
+  asof: 18 December 2026
+  question: Over how many years do stocks beat bonds? Use the long history of US stocks and Treasury bonds and show how often shares won over 1, 5, 10 and 20 years.
+  intro: "Whether stocks beat bonds depends on how long you hold them: one year can go either way, while twenty years mostly shows the long run. I used yearly real total returns for US stocks and long-term government bonds from 1872, and counted every window of each length."
+  metrics:
+  - /projects/financetoolkit/docs/economics
+  tools:
+  - tool: search_metrics
+    detail: Which long-history datasets give real total returns for US stocks and bonds (Shiller, Jordà-Schularick-Taylor)
+  - tool: macroeconomics
+    detail: Shiller's US stock data, last three months, to see how far it reaches (prices to December 2026, but no bond return)
+  - tool: macroeconomics
+    detail: 'Long-run asset returns for US stocks and bonds without a date range, to check the last year (error, the data runs from 1871 to 2020)'
+  - tool: macroeconomics
+    detail: Long-run asset returns, US equity, real, yearly, 1871 to 2020 (the database's last year)
+  - tool: macroeconomics
+    detail: Long-run asset returns, US government bonds, real, yearly, 1871 to 2020
+  charts:
+  - id: mcp-longrun-shares
+    label: Share of rolling windows where US stocks beat bonds, by holding period
+    wide: false
+  - id: mcp-longrun-rolling
+    label: Rolling 20-year real return of US stocks and bonds
+    wide: true
+  table: null
+  answer: 'Stocks beat bonds in most periods, and the longer the stretch, the more reliably. Shares came out ahead in about 62% of single years and 89% of ten-year stretches. Over twenty years they won 127 of 130 windows. The weakest 20 years for shares were 1901 to 1920, when they returned about 1% a year after inflation and bonds lost about 2.7% a year, so even that stretch went to stocks. Bonds came out ahead in only three 20-year windows, starting in 1929, 1989 and 2000. These are real returns for one country, ending in 2020, the last year the database covers, and the windows overlap: the 130 twenty-year windows cover about seven separate periods, so the pattern is strong but not a guarantee.'
+  nums:
+  - value: 127 of 130
+    label: 20-year windows stocks beat bonds
+  - value: 62%
+    label: single years stocks beat bonds
+  - value: 1% vs −2.7%
+    label: worst 20 years, stocks vs bonds a year
+  title: Over how many years do stocks beat bonds?
+  icon: fa-scale-balanced
+  keywords: stocks bonds equities treasuries long run holding period time horizon rolling windows history 1872 real return inflation shiller jordà schularick taylor jst macrohistory how often win beat outperform stock market risk
+
+- id: ex-nl-financials
+  server: both
+  asof: 18 December 2026
+  title: Dutch banks and insurers
+  icon: fa-scale-balanced
+  question: Which Dutch banks and insurers are large, and which of them earns the most on its equity and trades the cheapest against book value?
+  intro: "This takes both servers. The Finance Database finds the large Dutch financials with the filters below, and the Finance Toolkit measures what they earn on their equity and what the market pays for their book value:"
+  filters:
+  - "country = Netherlands"
+  - "sector = Financials"
+  - "market_cap = Large Cap, Mega Cap"
+  - "only_primary_listing = true, exchange = Euronext Amsterdam"
+  - "industry = Banks, Insurance (kept after the search)"
+  metrics:
+  - /projects/financetoolkit/docs/ratios/return-on-equity-roe
+  - /projects/financetoolkit/docs/ratios/price-to-book-ratio-pb
+  keywords: dutch netherlands amsterdam euronext bank banks banking insurer insurers insurance financials ing abn amro aegon nn group large companies return on equity roe price to book pb book value cheap cheapest earns most compare both servers combine together
+  tools:
+  - tool: equities
+    detail: 'Finance Database: Netherlands, Financials, Large and Mega Cap, primary listings on Euronext Amsterdam: 8 companies, of which the banks and insurers were kept'
+    server: fd
+  - tool: profitability
+    detail: 'Finance Toolkit: return on equity of the 4 tickers, 2020 to 2025'
+    server: ft
+  - tool: valuation
+    detail: 'Finance Toolkit: price to book of the 4 tickers, 2020 to 2025'
+    server: ft
+  - tool: valuation
+    detail: 'Finance Toolkit: dividend yield of the 4 tickers, 2021 to 2026 (fetched, not used in the text)'
+    server: ft
+  charts:
+  - id: mcp-nlfin-roe
+    label: Return on equity of four large Dutch banks and insurers, 2025
+    wide: false
+  - id: mcp-nlfin-value
+    label: Return on equity against price to book, 2025
+    wide: false
+  - id: mcp-nlfin-trend
+    label: Return on equity of four large Dutch banks and insurers, 2020 to 2025
+    wide: true
+  table: null
+  answer: 'ING earns the most on its equity: 12.7% in 2025, the highest of the four, and above 12% in 2024 as well. ABN AMRO is the cheapest against book value at 0.91 times, but it earns 7.7% on that book, so the low price comes with a lower return. Aegon is close behind ING, with 11.7% on its equity at 1.38 times book. NN Group earns the least, 5.4%, and trades at 0.98 times book, close to ABN AMRO. These are banks and insurers read from one set of accounts each, for one year, so the order is a rough guide; the 2025 price to book rose for all four, and sharply for ABN AMRO and NN Group, so the ranking moves with the share price.'
+  nums:
+  - value: 12.7%
+    label: ING return on equity 2025, the highest
+  - value: 0.91x vs 1.44x
+    label: price to book, ABN AMRO vs ING
+  - value: 5.4%
+    label: NN Group return on equity 2025, the lowest
+
+- id: ex-asia-chips
+  server: both
+  asof: 18 December 2026
+  title: Taiwan and Korea chipmakers
+  icon: fa-microchip
+  question: Which Taiwanese and South Korean chipmakers are large, and which earns the best margins and returns for what the market pays?
+  intro: "This takes both servers. The Finance Database finds the large semiconductor companies in Taiwan and South Korea with four filters, and the Finance Toolkit measures their margins, returns and valuation for seven of them over 2020 to 2025. I kept the large Taiwanese chipmakers, the memory makers and Hanmi Semiconductor, and left out SK Square, which holds SK hynix:"
+  filters:
+  - country = Taiwan, South Korea
+  - industry_group = Semiconductors
+  - market_cap = Large Cap, Mega Cap
+  - only_primary_listing = true
+  metrics:
+  - /projects/financetoolkit/docs/ratios/operating-margin
+  - /projects/financetoolkit/docs/ratios/return-on-invested-capital-roic
+  - /projects/financetoolkit/docs/ratios/ev-to-ebitda-ratio
+  - /projects/financetoolkit/docs/ratios/price-to-earnings-ratio-pe
+  keywords: taiwan taiwanese korea korean south korea seoul semiconductor semiconductors chip chips chipmaker chipmakers memory tsmc taiwan semiconductor manufacturing mediatek umc united microelectronics nanya ase sk hynix hanmi large companies operating margin margins return on invested capital roic ev ebitda price earnings pe valuation cheap cheapest best compare both servers combine together
+  tools:
+  - tool: equities
+    detail: 'Finance Database: Taiwan and South Korea, Semiconductors, Large and Mega Cap, primary listings: 22 companies (19 Taiwan, 3 South Korea)'
+    server: fd
+  - tool: profitability
+    detail: 'Finance Toolkit: operating margin and return on invested capital of the 7 tickers, 2020 to 2025'
+    server: ft
+  - tool: valuation
+    detail: 'Finance Toolkit: EV/EBITDA and P/E of the 7 tickers, 2020 to 2025'
+    server: ft
+  charts:
+  - id: mcp-asiachips-margin
+    label: Operating margins of seven Taiwanese and South Korean chipmakers, 2020 to 2025
+    wide: true
+  - id: mcp-asiachips-price
+    label: Return on invested capital against EV/EBITDA, 2025
+    wide: false
+  - id: mcp-asiachips-pe
+    label: Price to earnings of seven chipmakers, 2025
+    wide: false
+  table: null
+  answer: 'TSMC and SK hynix earn the most in 2025. TSMC had an operating margin of 50.8% and a return on invested capital of 27.4%, and SK hynix had 48.6% and 32.8%. SK hynix is the cheaper of the two, at 10.7 times earnings and 7.3 times EBITDA, against 23.4 and 14.6 times for TSMC. Hanmi Semiconductor earns 31.3% on its capital, but its EBITDA multiple of 45.1 is the highest of the seven. The memory makers swing hardest: SK hynix made an operating loss in 2023, and Nanya lost money on operations in 2023 and 2024. The ranking has three limits: one year of accounts per company, memory prices that turn within a year or two, and two currencies, Taiwan dollars and won, which the ratios sidestep but an investor''s return does not.'
+  nums:
+  - value: 50.8%
+    label: TSMC operating margin 2025, the highest
+  - value: 10.7x vs 23.4x
+    label: P/E, SK hynix vs TSMC
+  - value: −23.6%
+    label: SK hynix operating margin 2023, a loss
+
+- id: ex-eu-utilities
+  server: both
+  asof: 18 December 2026
+  title: Europe's utilities, debt against dividends
+  icon: fa-plug
+  question: Which of Europe's large utilities carries the least debt and still pays a decent dividend?
+  intro: "This takes both servers. The Finance Database finds the large utilities in 17 European countries, and the Finance Toolkit measures their debt, interest cover, dividend yield and payout over 2022 to 2025. I kept eight companies, the multi-utilities and electricity companies of the largest home markets:"
+  filters:
+  - "country = Germany, France, Switzerland, Denmark, Netherlands, United Kingdom, Italy, Spain, Belgium, Sweden, Ireland, Finland, Norway, Austria, Portugal, Greece, Poland"
+  - "sector = Utilities"
+  - "market_cap = Large Cap, Mega Cap"
+  - "primary listing only, on a European exchange"
+  metrics:
+  - /projects/financetoolkit/docs/ratios#get_net_debt_to_ebitda_ratio
+  - /projects/financetoolkit/docs/ratios#get_interest_coverage_ratio
+  - /projects/financetoolkit/docs/ratios#get_dividend_yield
+  - /projects/financetoolkit/docs/ratios#get_dividend_payout_ratio
+  keywords: utility utilities electricity power energy grid multi utility europe european fortum engie enel eon e.on rwe iberdrola orsted debt leverage net debt ebitda interest cover coverage dividend yield payout covered least debt decent dividend income compare both servers combine together
+  tools:
+  - tool: equities
+    detail: 'Finance Database: Utilities, Large and Mega Cap, primary listings, 17 European countries: 24 companies, 22 on a European exchange; eight kept'
+    server: fd
+  - tool: solvency
+    detail: 'Finance Toolkit: net debt to EBITDA of the 8 tickers, 2022 to 2025'
+    server: ft
+  - tool: profitability
+    detail: 'Finance Toolkit: interest coverage ratio of the 8 tickers, 2022 to 2025'
+    server: ft
+  - tool: valuation
+    detail: 'Finance Toolkit: dividend payout ratio of the 8 tickers, 2022 to 2025'
+    server: ft
+  - tool: valuation
+    detail: 'Finance Toolkit: dividend yield of the 8 tickers, 2022 to 2025, one call per ticker'
+    server: ft
+  charts:
+  - id: mcp-utilities-debt
+    label: Net debt to EBITDA against dividend yield, 2025
+    wide: false
+  - id: mcp-utilities-payout
+    label: Dividend payout ratio of six European utilities, 2025
+    wide: false
+  - id: mcp-utilities-cover
+    label: Interest coverage of seven European utilities, 2022 to 2025
+    wide: true
+  table: null
+  answer: 'Fortum ranks first on both tests: net debt of 1.6 times EBITDA in 2025, the lowest of the group, and a dividend yield of 7.7%, the highest. Its payout was 164% of earnings, though, so the dividend was bigger than the year''s profit. Engie is next, with debt of 3.0 times EBITDA, a yield of 6.6% and interest cover of 4.4 times, but a payout of 123%. E.ON is a middle case: debt of 3.9 times EBITDA and a yield of 3.4%, with earnings covering the dividend (a payout of 83%). Enel and RWE follow, then Iberdrola. Ørsted comes last, with debt of 9.3 times EBITDA and no dividend in 2024 or 2025. The ranking uses one year of accounts per company, in each one''s own currency, and it cannot separate regulated grids from earnings on power generation, which carry different risks. SSE is left out because its 2025 debt and cover figures are missing.'
+  nums:
+  - value: 1.6x
+    label: Fortum net debt to EBITDA, 2025, the lowest
+  - value: 7.7%
+    label: Fortum dividend yield, 2025, the highest
+  - value: 164%
+    label: Fortum payout ratio, 2025, dividend above earnings
+
+- id: ex-eu-luxury
+  server: both
+  asof: 18 December 2026
+  title: European luxury margins and returns
+  icon: fa-shirt
+  question: Which European luxury companies earn the best margins and returns, and is the premium they trade at justified?
+  intro: "This takes both servers. The Finance Database finds the luxury and apparel companies with a European primary listing, and the Finance Toolkit measures their margins, returns and the multiple the market pays for their earnings. I kept six of the thirteen companies the filters returned:"
+  filters:
+  - "country = 17 European countries, one search each"
+  - "sector = Consumer Discretionary"
+  - "industry = Apparel & Luxury Goods"
+  - "market_cap = Large Cap, Mega Cap"
+  - "only_primary_listing = true, kept where the primary exchange is European"
+  metrics:
+  - /projects/financetoolkit/docs/ratios/gross-margin
+  - /projects/financetoolkit/docs/ratios/operating-margin
+  - /projects/financetoolkit/docs/ratios/return-on-invested-capital-roic
+  - /projects/financetoolkit/docs/ratios/ev-to-ebitda-ratio
+  keywords: luxury european europe lvmh louis vuitton hermes hermès kering gucci richemont cartier moncler swatch premium margins margin returns roic return on invested capital ev ebitda multiple expensive cheap premium justified apparel accessories watches china tourism compare both servers combine together
+  tools:
+  - tool: equities
+    detail: 'Finance Database: 17 European countries, Consumer Discretionary, Apparel & Luxury Goods, Large and Mega Cap, primary listings: 13 companies, of which 6 with a European primary exchange were kept'
+    server: fd
+  - tool: profitability
+    detail: 'Finance Toolkit: gross margin, operating margin and return on invested capital of the 6 tickers, 2020 to 2025'
+    server: ft
+  - tool: valuation
+    detail: 'Finance Toolkit: EV/EBITDA and P/E of the 6 tickers, 2020 to 2025'
+    server: ft
+  charts:
+  - id: mcp-luxury-quality
+    label: Return on invested capital against EV/EBITDA of six European luxury companies, 2024
+    wide: false
+  - id: mcp-luxury-margin
+    label: Operating margin of five European luxury companies, 2020 to 2025
+    wide: false
+  - id: mcp-luxury-multiple
+    label: EV/EBITDA of six European luxury companies, 2024
+    wide: false
+  table: null
+  answer: 'Hermès has the highest margins and returns: in 2024 it kept 40.5% of sales as operating profit and earned 23.9% on its capital. The market charges for that, at 33.5 times EBITDA against 11.1 times for Moncler. Moncler is the better balance of quality and price: a 29.5% operating margin, a 15.0% return and the second cheapest multiple. LVMH earns about 13% on its capital at 13.0 times EBITDA, and Kering has fallen from a 27.2% operating margin in 2021 to 13.4% in 2024, with its return down to 4.8%, yet it still trades at 10.5 times. Swatch shows why gross margin alone misleads: 83% of sales left after the cost of goods, but an operating margin of 0.1%. Hermès'' premium is backed by its returns, but these are one year of accounts in each company''s own currency, and the sector depends on Chinese and tourist spending, which can change faster than the accounts.'
+  nums:
+  - value: 40.5%
+    label: Hermès operating margin 2024, the highest
+  - value: 33.5x vs 11.1x
+    label: EV/EBITDA, Hermès vs Moncler
+  - value: 4.8%
+    label: Kering return on invested capital 2024, down from 15.4% in 2021
+
+- id: ex-regional-banks
+  server: ft
+  asof: 18 December 2026
+  question: "How did JPMorgan, Bank of America, Citigroup and Wells Fargo fare in the March 2023 banking crisis compared with regional banks such as Regions, KeyCorp, Zions, Truist, First Horizon and Western Alliance, and who recovered?"
+  intro: "Whether a bank recovered comes down to how far its shares fell in the scare and whether its book value and earnings justify the price since. I measured the four largest US banks and six regional banks that still trade, plus the KRE regional bank ETF, on the fall, the recovery and price to book against return on equity."
+  metrics:
+  - /projects/financetoolkit/docs/risk/maximum-drawdown-mdd
+  - /projects/financetoolkit/docs/ratios/price-to-book-ratio-pb
+  - /projects/financetoolkit/docs/ratios/return-on-equity-roe
+  tools:
+  - tool: market_data
+    detail: Adjusted closes, 1 March to 31 May 2023, for the eleven banks and KRE
+  - tool: risk
+    detail: Maximum drawdown from 1 March 2023 to the March low and to the end of May 2023
+  - tool: market_data
+    detail: Month-end closes from March 2023 to December 2026, and the close on 17 December 2026
+  - tool: valuation
+    detail: Price to book, 2020 to 2025
+  - tool: profitability
+    detail: Return on equity, 2020 to 2025
+  charts:
+  - id: mcp-regbanks-fall
+    label: Largest fall from 1 March 2023, to the March low and to the end of May
+    wide: true
+  - id: mcp-regbanks-since
+    label: Change in share price since 1 March 2023
+    wide: false
+  - id: mcp-regbanks-path
+    label: Share price since 1 March 2023 of the big four banks, KRE and Western Alliance
+    wide: false
+  - id: mcp-regbanks-value
+    label: Price to book against return on equity, 2025
+    wide: false
+  table: null
+  answer: "The big four banks fell least and have recovered most. By the end of May 2023, JPMorgan, Bank of America, Citigroup and Wells Fargo were down 13% to 23% from 1 March, against 33% to 76% for the six regional banks. Since 1 March 2023 JPMorgan and Citigroup have more than doubled, and Wells Fargo is up 81%. Among the regionals, Zions (up 26%), Regions (22%) and KeyCorp (17%) are ahead of the KRE ETF (12%), while Western Alliance, the worst hit, is still 9% below its 1 March price. Citigroup's gain came from a low base: its price to book rose from 0.54 at the end of 2023 to 1.13 at the end of 2025, and its return on equity was only 6.2%. Zions and Western Alliance earn about 13% on their equity and trade at about 1.2 times book, while JPMorgan earns 16% and trades at 2.6 times. This is one episode, and the list is survivors only: the regional numbers mix the sector's fall with each bank's own problems, and banks that failed, such as Silicon Valley Bank, are not in the data, so the list understates how bad the episode was."
+  nums:
+  - value: +137%
+    label: Citigroup share price since 1 March 2023, the most of the group
+  - value: −76%
+    label: Western Alliance, the largest fall to the end of May 2023
+  - value: 0.54 to 1.13
+    label: Citigroup price to book, 2023 to 2025
+  title: Who recovered from the March 2023 bank crisis?
+  icon: fa-building-columns
+  keywords: bank banks banking crisis svb silicon valley regional regions keycorp zions truist first horizon western alliance jpmorgan jpm bank of america bofa citigroup citi wells fargo kre etf drawdown fall recovery recovered price to book pb return on equity roe valuation survivors march 2023 2023 stress
+
+- id: ex-euro-investor
+  server: ft
+  asof: 18 December 2026
+  question: What did the S&P 500 return for a euro investor since 2010, once currency is counted, and how much did the dollar move against the euro?
+  intro: "For a euro investor the result is the S&P 500 return plus the move of the dollar against the euro. I split each year's return of SPY into the part from the index and the part from the currency, from the start of 2010."
+  metrics:
+  - /projects/financetoolkit/docs/performance#get_currency_contribution
+  - /projects/financetoolkit/docs/performance#get_calendar_returns
+  tools:
+  - tool: performance
+    detail: Currency contribution of SPY in euros, each year 2010 to 2026
+  - tool: performance
+    detail: Calendar-year returns of SPY in euros, 2010 to 2026
+  - tool: market_data
+    detail: EUR/USD rate at the end of each year, 2010 to 2026
+  - tool: performance
+    detail: Currency contribution of SPY in euros over the whole period, 2010 to 2025
+  charts:
+  - id: mcp-euro-growth
+    label: Growth of 1 euro and 1 dollar in SPY since 2010
+    wide: true
+  - id: mcp-euro-years
+    label: Calendar-year returns of SPY in dollars and in euros
+    wide: false
+  - id: mcp-euro-currency
+    label: Effect of the dollar against the euro on SPY, by year
+    wide: false
+  table: null
+  answer: 'A euro investor who held SPY from the start of 2010 did better than a dollar investor, because the dollar rose against the euro. One euro grew to 9.84 euros by the end of 2025, against 8.02 dollars for a dollar. The dollar gained about 23% against the euro over those years, which added about 1.5 points a year to the return (15.4% against 13.9%). Currency did not help every year: it added to the euro return in 10 of the 16 calendar years and took away in 6, with the largest swings in 2014, when it added about 16 points, and 2025, when it took away about 14. These are unhedged figures for SPY from 2010. A hedged investor would have kept the dollar return without these swings, and another start year would change the totals.'
+  nums:
+  - value: 9.84 vs 8.02
+    label: 1 euro vs 1 dollar in SPY, 2010 to 2025
+  - value: +23%
+    label: the dollar against the euro, 2010 to 2025
+  - value: 10 of 16
+    label: years the dollar added to a euro investor's return
+  title: Did the dollar help euro investors?
+  icon: fa-euro-sign
+  keywords: currency euro euros eur eurusd dollar usd exchange rate fx hedge hedged unhedged spy s&p 500 sp500 us stocks american return growth 2010 decade euro investor european currency contribution calendar returns
