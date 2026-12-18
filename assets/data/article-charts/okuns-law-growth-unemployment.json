@@ -7,7 +7,8 @@
    "source": "Global Macro Database; line from Okun (1962), data to 31 December 2025",
    "note": [
     "The line is the equation Okun printed for a quarter, change in unemployment = 0.30 - 0.30 times growth, added up over four quarters: 1.2 - 0.30 times growth in a year. He fitted it to 1947 to 1960, so no year in the chart was used for it.",
-    "The best straight line through the years themselves is 1.5 - 0.37 times growth from 1961 to 1983 (standard error of the slope 0.04) and 1.4 - 0.55 times growth from 1984 to 2025 (0.10), or 0.43 (0.09) without 2020 and 2021. The errors allow for years that resemble each other (Newey-West, two lags)."
+    "The best straight line through the years themselves is 1.5 - 0.37 times growth from 1961 to 1983 (standard error of the slope 0.04) and 1.4 - 0.55 times growth from 1984 to 2025 (0.10), or 0.43 (0.09) without 2020 and 2021. The errors allow for years that resemble each other (Newey-West, two lags).",
+    "Okun's line misses the change in unemployment by 0.35 points a year on average from 1961 to 1983 and by 0.74 from 1984 to 2025. Turned around, the line of 1961 to 1983 gives 2.7% of growth per point of unemployment (1 divided by 0.37). Asked directly, with growth fitted on the change in unemployment, the same years give 2.1%."
    ],
    "tabs": [
     {
