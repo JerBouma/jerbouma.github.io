@@ -51,8 +51,8 @@ def tab(label, chart) -> dict:
 
 
 def united_states() -> pd.DataFrame:
-    """Exports, imports, GDP and prices of the United States per year, 1900 to 2016."""
-    economics = Economics(start_date="1900-01-01", end_date="2016-12-31")
+    """Exports, imports, GDP and prices of the United States per year, 1900 to 2025."""
+    economics = Economics(start_date="1900-01-01", end_date="2025-12-31")
     data = pd.DataFrame(
         {
             "Exports": economics.get_exports(countries=COUNTRY)[COUNTRY],
@@ -115,15 +115,17 @@ def charts() -> dict:
     out["sh-share"] = {
         "type": "tabs",
         "title": "Trade as a share of GDP in the United States",
-        "subtitle": "Exports and imports of goods and services as a share of GDP, yearly, 1925 to 1940 and 1900 to 1975",
+        "subtitle": "Exports and imports of goods and services as a share of GDP, yearly, 1925 to 1940, 1900 to 1975 and 1900 to 2025",
         "note": [
             "Both the trade values and GDP are at current prices, so a fall in the share means that trade fell more than the income of the country, whatever happened to prices.",
             "The export peaks of 1916 to 1920 and 1946 to 1947 are war supplies and post-war aid to Europe.",
+            "2025 is the latest year in the database. In that year exports were 10.8% of GDP and imports 13.8%.",
         ],
         "source": SOURCE,
         "tabs": [
             tab("1925 to 1940", line("Exports and imports as a share of GDP in the United States", us.loc["1925":"1940"], share, "percent", 4)),
             tab("1900 to 1975", line("Exports and imports as a share of GDP in the United States", us.loc["1900":"1975"], share, "percent", 4)),
+            tab("1900 to 2025", line("Exports and imports as a share of GDP in the United States", us.loc["1900":"2025"], share, "percent", 4)),
         ],
     }
 
