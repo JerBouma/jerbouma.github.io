@@ -16,8 +16,8 @@ series: ideas
 standfirst: "Joseph Piotroski's nine-point score from 2000 is one of the best-known value screens. I tested whether it separated the winners from the losers among the cheapest large US companies."
 key_points:
   - "Among the cheapest fifth of S&P 500 companies from 1990 to 2025, almost 9 in 10 with a high F-Score made a profit the next year, against about half of those with a low score."
-  - "The shares did not follow: the cheap companies with a high score earned slightly less than those with a low score, a difference that could simply be chance."
-  - "Piotroski found his result mainly in small and medium companies, so this test of the largest ones says nothing against it there."
+  - "The shares did not follow: cheap companies with a high score earned about 2% a year less than the average member and those with a low score about the same, a gap that could simply be chance."
+  - "Piotroski found his result mainly in small and medium companies. Among the largest third in his own data, high scores beat low ones by about 15 points a year on average but by only 2 at the median, a difference he called weak."
 cover:
   image: /assets/images/articles/piotroski-f-score-test/cover.jpg
   alt: "A painting of two women sifting grain in a farmhouse, one kneeling with a large sieve in her hands while the other sits beside a pile of sacks and a boy looks into a wooden box."
@@ -30,7 +30,7 @@ cover:
 
 In the spring of 2009, a few weeks after the stock market hit its low in the financial crisis, the cheap S&P 500 companies with the weakest accounts were the ones to own. Over the next year they beat the average member of the index by more than half.
 
-That was an extreme year, but the low scores also came out ahead over the whole period. The Piotroski F-Score is a well-known way to sort cheap shares into strong and weak companies by their annual accounts. Among large US companies it did pick out the stronger accounts, as the cheap companies with a high score were far more likely to make a profit the next year. Their shares did no better. From 1990 to 2025 the cheap companies with a high score earned slightly less than those with a low score, a difference that could simply be chance.
+That was an extreme year, but the low scores also came out ahead over the whole period. The Piotroski F-Score is a well-known way to sort cheap shares into strong and weak companies by their annual accounts. Among large US companies it did pick out the stronger accounts, as the cheap companies with a high score were far more likely to make a profit the next year. Their shares did no better. From 1990 to 2025 the cheap companies with a high score earned about 2% a year less than the average member and those with a low score about the same, a gap that could simply be chance.
 
 Piotroski himself found that buying the high scores and selling the low ones earned 23% a year in US value stocks from 1976 to 1996, mainly in small and medium companies that few analysts follow. That makes the S&P 500 the hardest place to find it, and this test says nothing about small companies. I used the members of the S&P 500 from 1990 onwards, including the companies that later left the index, without banks, insurers and real estate.
 
@@ -328,16 +328,18 @@ study["Group"] = pd.cut(study["F"], [-1, 3, 7, 9], labels=["Low", "Middle", "Hig
 # the value fifth: the highest book-to-market ratio (one over price to book, positive book value) in each fiscal year
 study["BM"] = np.where(study["PB"] > 0, 1 / study["PB"], np.nan)
 value = study[study.groupby("Year")["BM"].transform(lambda bm: bm.rank(pct=True) > 0.8)]
-# the return against the average member over the year from 1 May, by group and, in the value fifth, by score
-excess = pd.DataFrame({"All": study.groupby("Group", observed=True)["Excess"].mean(),
-                       "Value": value.groupby("Group", observed=True)["Excess"].mean()})
-scores = pd.cut(value["F"], [-1, 2, 3, 4, 5, 6, 7, 9], labels=["0 to 2", "3", "4", "5", "6", "7", "8 or 9"])
-by_score = value.groupby(scores, observed=True)["Excess"].mean()
+# the return against the average member over the year from 1 May, by group, in the value fifth and for all members
+# averaged per fiscal year first, over the years that have both a low and a high score
+def per_year_means(frame):
+    per_year = frame.groupby(["Year", "Group"], observed=True)["Excess"].mean().unstack()
+    return per_year.dropna(subset=["Low", "High"]).mean()
+
+excess = pd.DataFrame({"All": per_year_means(study), "Value": per_year_means(value)})
 ```
 {% endcapture %}
-{% include ft-chart.html id="pio-returns" src="/assets/data/article-charts.json" label="Return against the average S&P 500 member in the year after the Piotroski F-Score, by group and by score, fiscal years 1990 to 2023" code=code_returns mcp="For the S&P 500 members from 1990 to 2023, including companies that left the index later and leaving out financial companies and real estate, take the Piotroski score and the price-to-book ratio on the yearly accounts. In the fifth with the lowest price to book each year, give the average total return over the year from 1 May of the next year minus that of the equally weighted average member, for scores of 0 to 3, 4 to 7 and 8 or 9." %}
+{% include ft-chart.html id="pio-returns" src="/assets/data/article-charts.json" label="Return against the average S&P 500 member in the year after the Piotroski F-Score, by group, value fifth and all members, fiscal years 1990 to 2023" code=code_returns mcp="For the S&P 500 members from 1990 to 2023, including companies that left the index later and leaving out financial companies and real estate, take the Piotroski score and the price-to-book ratio on the yearly accounts. In the fifth with the lowest price to book each year, give the total return over the year from 1 May of the next year minus that of the equally weighted average member, averaged per fiscal year and then over the years, for scores of 0 to 3, 4 to 7 and 8 or 9." %}
 
-**Cheap companies with a high score earned about 2% a year less than the average member, and those with a low score about 5% more.** Piotroski found the opposite order. Here the difference is small enough to be chance, and across all members, cheap or not, the score made no difference to the return either.
+**Cheap companies with a high score earned about 2% a year less than the average member, and those with a low score about the same as the average.** Piotroski found the opposite order, with a gap of 23 points a year. Here the difference runs the wrong way and is small enough to be chance. Across all members, cheap or not, the score made no difference to the return either.
 
 My reading is that by the time a large company's annual report is out, what it says is already in the share price. Many analysts follow each of these companies, and a cheap company with weak results is usually cheap because of them. The data shows the returns, not the reason for them.
 
@@ -439,7 +441,7 @@ before, after = gap[gap.index < 2000].mean(), gap[gap.index >= 2000].mean()
 {% endcapture %}
 {% include ft-chart.html id="pio-years" src="/assets/data/article-charts.json" label="Return of S&P 500 value companies with a high Piotroski F-Score minus those with a low score, by fiscal year, 1990 to 2023" code=code_years mcp="For the S&P 500 members from 1990 to 2023, including companies that left the index later and leaving out financial companies and real estate, take the Piotroski score and the price-to-book ratio on the yearly accounts. In the fifth with the lowest price to book each year, give per fiscal year the average total return over the year from 1 May of the next year of the companies scoring 8 or 9 minus that of those scoring 0 to 3." %}
 
-**In no stretch of years, before the paper or after it, did the high scores pull clearly ahead.** In the 1990s the low scores were ahead, but that rests on a handful of companies, and from 2000 the two groups earned about the same. Leaving out the rebound of 2009, or drawing the line between low and high scores elsewhere, does not give the high scores a lead either.
+**High scores pulled clearly ahead in no stretch of years, before the paper or after it.** In the 1990s the low scores were ahead, from only a handful of companies, and from 2000 the two groups earned about the same. Leaving out the 2009 rebound or moving the cut-offs between the groups doesn't change that: in none of these versions do the high scores come out ahead.
 
 ## Where It Misleads: A Low Score Often Marks a Bad Year That Passes
 
@@ -539,7 +541,7 @@ spread = value.groupby("Group", observed=True)["Excess"].quantile([0.1, 0.5, 0.9
 {% endcapture %}
 {% include ft-chart.html id="pio-spread" src="/assets/data/article-charts.json" label="Spread of returns against the average S&P 500 member in the year after the Piotroski F-Score, value fifth, by group, fiscal years 1990 to 2023" code=code_spread mcp="For the S&P 500 members from 1990 to 2023, including companies that left the index later and leaving out financial companies and real estate, take the Piotroski score and the price-to-book ratio on the yearly accounts. In the fifth with the lowest price to book each year, give the 10th percentile, median and 90th percentile of the total return over the year from 1 May of the next year minus that of the equally weighted average member, for scores of 0 to 3, 4 to 7 and 8 or 9." %}
 
-**The typical cheap company earned about the same whatever its score, but the low scores swung far wider.** That fits the textbook link between risk and return: the extra return of the low scores came with extra risk. With four or five companies a year in each group, that is a bet on a few names.
+**The typical cheap company earned about the same whatever its score, but the low scores swung far wider.** That fits the textbook link between risk and return, though their small lead could also be chance, and it came from a few big winners. Most of those swings are the company's own story, which a diversified investor isn't paid for, and four or five names a year make a concentrated bet.
 
 Next to that, there is the data itself. The companies that failed are the ones most likely to be missing, and for the members of the early 1990s the data has prices for only about a third. Those years rest on the companies that survived, which flatters the low scores of that decade.
 
@@ -547,7 +549,7 @@ Next to that, there is the data itself. The companies that failed are the ones m
 
 For large US companies from 1990 to 2025, the F-Score did what an accounting score should do. Among the cheapest fifth, it picked out the companies whose profits held up the next year. It did not pick out shares that went on to earn more, before Piotroski's paper or after it.
 
-That doesn't overturn his result, which he found in small and medium value stocks with few analysts. It also isn't a verdict on quality as a whole: the score measures how a company's accounts change, while [how profitable a company is](/articles/quality-factor-returns) is a different measure with its own record. My reading is that for a portfolio of large companies, the F-Score belongs in the checks on a list of [cheap stocks](/articles/value-premium-drawdown), as a flag for accounts that are getting worse, and not in the expected return. Anyone who wants to use it for return should first test it on the companies they actually buy, with enough names per group to get past a few big winners.
+That doesn't overturn his result. He found it in small and medium value stocks with few analysts, and he called the difference among his own largest companies weak. It also isn't a verdict on quality as a whole: the score measures the change in a company's accounts, while [how profitable a company is](/articles/quality-factor-returns) is a different measure with its own record. My reading is that for a portfolio of large companies, the F-Score belongs in the checks on a list of [cheap stocks](/articles/value-premium-drawdown), as a flag for accounts that are getting worse, and not in the expected return. Anyone who wants to use it for return should first test it on the companies they actually buy, with enough names per group to get past a few big winners.
 
 [^piotroski]: [Piotroski, J. D. (2000). Value Investing: The Use of Historical Financial Statement Information to Separate Winners from Losers. Journal of Accounting Research, 38, 1-41](https://doi.org/10.2307/2672906){:target="_blank"}
 [^mclean]: [McLean, R. D., and Pontiff, J. (2016). Does Academic Research Destroy Stock Return Predictability? Journal of Finance, 71(1), 5-32](https://doi.org/10.1111/jofi.12365){:target="_blank"}
