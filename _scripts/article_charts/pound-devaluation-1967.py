@@ -67,7 +67,7 @@ def tab(label, spec) -> dict:
 
 def charts() -> dict:
     out = {}
-    economics = Economics(start_date="1940-01-01", end_date="1995-12-31")
+    economics = Economics(start_date="1940-01-01", end_date="2025-12-31")
 
     millennium = economics.get_millennium_of_macroeconomic_data()
     millennium.index = millennium.index.astype(str)
@@ -83,20 +83,24 @@ def charts() -> dict:
     yearly_rate = millennium.loc["1945":"1976", [NOMINAL]]
     daily_rate = pound.loc["1953-08-10":"1972-12-29"]
     around = pound.loc["1967-09-01":"1968-03-29"]
+    # where the pound stands: the average of the daily rate in each month up to December 2025
+    monthly_rate = pound.loc["1953-08-10":"2025-12-31"]
+    monthly_rate = monthly_rate.groupby(monthly_rate.index.str[:7]).mean()
     out["p67-pound"] = {
         "type": "tabs",
         "title": "US dollars per pound",
-        "subtitle": "Yearly, 1945 to 1976; daily, 10 August 1953 to 29 December 1972; and daily, 1 September 1967 to 29 March 1968",
+        "subtitle": "Yearly, 1945 to 1976; daily, 10 August 1953 to 29 December 1972; daily, 1 September 1967 to 29 March 1968; and monthly average, August 1953 to December 2025",
         "note": [
             "The rate is the number of dollars one pound buys, so a falling line is a weaker pound. The yearly figure is the rate of the Bank of England's dataset for that year, which shows the cut of September 1949 partly in 1949 and fully in 1950.",
             "The daily series is the inverse of the pounds per dollar that the Bank for International Settlements publishes to four decimals, so it moves in steps of about 0.08 cents around $2.80. Its last quote at the old parity is $2.7816 on Friday 17 November 1967 and its first at the new one $2.4254 on Monday 20 November.",
-            "The pound floated from 23 June 1972.",
+            "The pound floated from 23 June 1972. The last tab is the average of the daily rate in each month, up to December 2025.",
         ],
         "source": f"{BOE_SOURCE}; {BIS_FX_SOURCE}",
         "tabs": [
             tab("1945 to 1976, yearly", chart("line", "US dollars per pound, yearly", yearly_rate, {NOMINAL: "Dollars per pound"}, "ratio", 4)),
             tab("1953 to 1972, daily", chart("line", "US dollars per pound, daily", daily_rate.to_frame("pound"), {"pound": "Dollars per pound"}, "ratio", 4)),
             tab("Around the devaluation", chart("line", "US dollars per pound, daily", around.to_frame("pound"), {"pound": "Dollars per pound"}, "ratio", 4)),
+            tab("1953 to 2025, monthly", chart("line", "US dollars per pound, monthly average", monthly_rate.to_frame("pound"), {"pound": "Dollars per pound"}, "ratio", 4)),
         ],
     }
 
@@ -306,6 +310,10 @@ def charts() -> dict:
         "inflation paths": inflation_paths.loc[[-12, 0, 6, 12, 13, 18, 24, 36]].round(4).T.to_dict(),
         "rate paths": rate_paths.loc[[-60, 0, 1, 2, 5, 30, 90, 320]].round(4).T.to_dict(),
         "policy changes 1992-1993": policy.loc["1992-01-01":"1994-12-31"][policy.loc["1992-01-01":"1994-12-31"].diff() != 0].to_dict(),
+        "monthly rate 2025": monthly_rate.loc["2025-01":"2025-12"].round(4).to_dict(),
+        "monthly rate low": (monthly_rate.idxmin(), round(monthly_rate.min(), 4)),
+        "pound last day": (pound.index[-1], round(pound.iloc[-1], 4)),
+        "pound 2025-12-31": round(pound.loc[:"2025-12-31"].iloc[-1], 4),
         "counts": (len(pound), len(policy), len(monthly)),
     }
     for name, value in facts.items():
