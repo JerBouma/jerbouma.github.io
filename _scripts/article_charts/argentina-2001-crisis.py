@@ -166,18 +166,26 @@ def charts() -> dict:
         ],
     }
 
-    # 6. then and now: 2018 to 2020
+    # 6. then and now: 2018 to 2020, and where the peso stands in December 2025
+    recent = Economics(start_date="2000-01-01", end_date="2025-12-31").get_exchange_rates(period="daily")
+    recent.index = pd.to_datetime(recent.index.astype(str))
+    peso_daily_2025 = recent["Argentina"].dropna().loc["2001-01-01":"2025-12-31"]
+    # the last close of each month
+    peso_to_2025 = peso_daily_2025.resample("ME").last()
+    peso_to_2025.index = peso_to_2025.index.strftime("%Y-%m")
     out["arg-then-now"] = {
         "type": "tabs",
         "title": "Pesos per US dollar and government debt of Argentina",
-        "subtitle": "Pesos per dollar, daily, 2 January 2018 to 30 December 2020; and government debt as a percentage of GDP, 2015 to 2020",
+        "subtitle": "Pesos per dollar, daily, 2 January 2018 to 30 December 2020, and at the end of each month, January 2001 to December 2025, on a logarithmic axis; and government debt as a percentage of GDP, 2015 to 2020",
         "note": [
             "The rate is the number of pesos one dollar buys at the official exchange rate, so a higher line is a weaker peso.",
             "The debt ratio rose from 57.0% of GDP in 2017 to 85.3% in 2018, the year in which a dollar went from 18.93 to 38.15 pesos. The figure for 2020 also carries the fall in output of that year.",
+            "The second tab has a logarithmic axis, on which every step is ten times the one before, because a dollar went from one peso in 2001 to 1,459 pesos on 30 December 2025. In December 2023 the official rate went from 366 to about 800 pesos within a few days.",
         ],
         "source": f"{BIS_FX_SOURCE}; {GMDB_SOURCE}",
         "tabs": [
-            tab("Pesos per dollar", chart("line", "Pesos per US dollar", peso.loc["2018-01-02":"2020-12-30"].to_frame("peso"), {"peso": "Pesos per dollar"}, "ratio", 4)),
+            tab("2018 to 2020", chart("line", "Pesos per US dollar", peso.loc["2018-01-02":"2020-12-30"].to_frame("peso"), {"peso": "Pesos per dollar"}, "ratio", 4)),
+            tab("2001 to 2025", chart("line", "Pesos per US dollar", peso_to_2025.to_frame("peso"), {"peso": "Pesos per dollar"}, "ratio", 4, log=True)),
             tab("Debt", chart("bar", "Government debt of Argentina, percentage of GDP", debt_ratio.loc["2015":"2020"].to_frame("debt"), {"debt": "Government debt"}, "percent", 4)),
         ],
     }
@@ -230,6 +238,11 @@ def charts() -> dict:
         "reserves 2016-2020 bn": (reserves.loc["2016":"2020"] / 1e9).round(1).to_dict(),
         "output 2020 against 2017": output["2020"] / output["2017"] - 1,
         "unemployment 2016-2020": unemployment.loc["2016":"2020"].round(4).to_dict(),
+        "peso to 2025, last": (peso_to_2025.index[-1], peso_to_2025.iloc[-1], 100 / peso_to_2025.iloc[-1]),
+        "peso month ends 2023-2025": peso_to_2025.loc["2023-10":"2025-12"].round(2).to_dict(),
+        "peso largest rises over 5 trading days 2001-2025": (peso_daily_2025 / peso_daily_2025.shift(5) - 1).nlargest(8).round(3).to_dict(),
+        "peso Dec 2023": peso_daily_2025.loc["2023-12-01":"2023-12-20"].round(2).to_dict(),
+        "peso value lost 2017 to 2025": 1 - peso_daily_2025["2017-12-29"] / peso_daily_2025.iloc[-1],
         "current account 2015-2020": current_account.loc["2015":"2020"].round(4).to_dict(),
     }
     for name, value in facts.items():
