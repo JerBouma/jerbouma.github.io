@@ -193,21 +193,31 @@ def charts() -> dict:
         return pd.Series(part.to_numpy(), index=range(-before, after + 1))
 
     paths = pd.DataFrame({"1980": path(inflation, "1980-03"), "2022": path(inflation_later, "2022-06")})
+
+    # where it stands: the policy rate and inflation from 1979 to December 2025
+    longest = Economics(start_date="1965-01-01", end_date="2025-12-31")
+    index_long = text_index(longest.get_consumer_price_index(countries="United States", period="monthly", oecd_source=True))
+    inflation_long = index_long["United States"].pct_change(12)
+    policy_long = text_index(longest.get_central_bank_policy_rate(period="daily"))["United States"].dropna()
+    policy_long_monthly = policy_long.groupby(policy_long.index.str[:7]).mean()
+    since_1979 = pd.DataFrame({"policy": policy_long_monthly, "inflation": inflation_long}).loc["1979-01":"2025-12"]
     real_paths = pd.DataFrame({"1980": path(funds_monthly - inflation, "1980-03"), "2022": path(real_later, "2022-06")})
     out["vk-then-now"] = {
         "type": "tabs",
-        "title": "Inflation, the policy rate and unemployment in the United States, 2021 to 2024",
-        "subtitle": "Consumer price inflation, the Federal Reserve's policy rate and the unemployment rate, monthly, January 2021 to December 2024; and inflation and the real policy rate around the peaks of March 1980 and June 2022, from 12 months before to 30 months after",
+        "title": "Inflation, the policy rate and unemployment in the United States",
+        "subtitle": "Consumer price inflation, the Federal Reserve's policy rate and the unemployment rate, monthly, January 2021 to December 2024; inflation and the real policy rate around the peaks of March 1980 and June 2022, from 12 months before to 30 months after; and inflation and the policy rate, monthly, January 1979 to December 2025",
         "note": [
             "The policy rate of 2021 to 2024 is the middle of the Federal Reserve's target range for the federal funds rate, as a monthly average of the daily series. Its highest value, 5.375%, is the range of 5.25% to 5.5% that held from 27 July 2023 to 18 September 2024.",
             "Month 0 of the last two tabs is the month in which the twelve-month rise in consumer prices was highest: March 1980 (14.8%) and June 2022 (9.1%). The line of 2022 ends in December 2024.",
             "The real policy rate is the policy rate of a month minus the rise in consumer prices over the twelve months before.",
+            "In the last tab the policy rate is the effective federal funds rate up to 1985 and the Federal Reserve's target from 1986, the middle of the target range from December 2008, as the Bank for International Settlements records them, averaged per month. Inflation for October 2025 is missing because no consumer price index was published for that month.",
         ],
         "source": f"{BIS_RATE_SOURCE}; {OECD_CPI_SOURCE}; {OECD_UNEMPLOYMENT_SOURCE}",
         "tabs": [
             tab("2021 to 2024", chart("line", "Inflation, policy rate and unemployment", window, {"inflation": "Inflation", "policy": "Policy rate", "unemployment": "Unemployment rate"}, "percent", 4)),
             tab("Inflation from its peak", chart("line", "Inflation around its peaks of 1980 and 2022", paths, {"1980": "1980", "2022": "2022"}, "percent", 4, xname="Months from the peak of inflation")),
             tab("Real policy rate", chart("line", "Real policy rate around the peaks of 1980 and 2022", real_paths, {"1980": "1980", "2022": "2022"}, "percent", 4, xname="Months from the peak of inflation")),
+            tab("1979 to 2025", chart("line", "Inflation and the policy rate, 1979 to 2025", since_1979, {"inflation": "Inflation", "policy": "Policy rate"}, "percent", 4)),
         ],
     }
 
@@ -265,6 +275,11 @@ def charts() -> dict:
         "path fall after 30 months": (paths.loc[0] - paths.loc[30]).round(4).to_dict(),
         "path months": ("1980-03 + 30 = 1982-09", inflation["1982-09"], "2022-06 + 30 = 2024-12", inflation_later["2024-12"]),
         "counts": (len(funds_window), len(monthly), len(unemployment_window)),
+        "since 1979, December 2025": (since_1979.index[-1], since_1979["policy"].iloc[-1], since_1979["inflation"].iloc[-1]),
+        "since 1979, inflation average 1983-2019 / 2025": (since_1979["inflation"].loc["1983-01":"2019-12"].mean(), since_1979["inflation"].loc["2025-01":"2025-12"].mean()),
+        "since 1979, policy max after 1985 / months above 10% after 1985": (since_1979["policy"].loc["1985-01":].idxmax(), since_1979["policy"].loc["1985-01":].max(), int((since_1979["policy"].loc["1985-01":] > 0.10).sum())),
+        "since 1979, inflation max after 1983": (since_1979["inflation"].loc["1983-01":].idxmax(), since_1979["inflation"].loc["1983-01":].max()),
+        "since 1979 tail": since_1979.tail(14).round(4).to_dict(),
     }
     for name, value in facts.items():
         print(name, value)
