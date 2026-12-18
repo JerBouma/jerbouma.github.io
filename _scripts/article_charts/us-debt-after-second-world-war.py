@@ -116,7 +116,8 @@ def charts() -> dict:
         "title": "Debt, output and prices in the United States",
         "subtitle": "Federal debt and nominal GDP, and nominal GDP split into output at constant prices and the GDP deflator, as an index with 1946 = 100 on a logarithmic scale, yearly, 1946 to 1974; and the federal budget balance as a share of GDP, 1940 to 1974",
         "note": [
-            "1946 is the year in which the debt was largest against GDP, at 110.7%.",
+            "1946 is the year in which the debt was largest against GDP, at 110.7%. With the debt as it actually grew and no rise in prices after 1946, the ratio would still have been 68% in 1974, against the 27.5% it was.",
+            "In logarithms, where the parts add up, output accounts for 73% of the fall in the ratio and prices for 65%, while the growth of the debt took 38% back.",
             "The budget balance is the revenue of the central government minus its spending, interest included, so a positive value is a surplus.",
         ],
         "source": GMD_SOURCE,
@@ -133,7 +134,6 @@ def charts() -> dict:
         "subtitle": "Yield on long-term US government bonds and the change in the consumer price index on a year earlier, monthly, January 1940 to December 1980",
         "note": [
             "The yield is the long interest rate in Robert Shiller's data, a monthly yield on long-term US government bonds. Before 1953 it is interpolated from yearly values, so it moves more smoothly than the market did.",
-            "From 1942 the Federal Reserve bought whatever was needed to keep the yield on the longest Treasury bonds at or below 2.5%. That ended with the agreement between the Treasury and the Federal Reserve of 4 March 1951.",
         ],
         "source": SHILLER_SOURCE,
         "x": list(months.loc["1940-01":"1980-12"].index),
