@@ -71,15 +71,28 @@ def charts() -> dict:
     oil = commodities[OIL]
     gas = commodities[GAS]
 
-    out["o73-price"] = line(
-        "Crude oil price", oil.loc["1970-01":"1975-12"].to_frame("oil"), {"oil": "Crude oil"}, "price", 2,
-        subtitle="US dollars per barrel, monthly average, January 1970 to December 1975",
-        note=[
-            "The price is the World Bank's average of Brent, Dubai and West Texas Intermediate crude. In these years it follows the prices the producers posted, which changed a few times a year, so the line moves in steps.",
+    # the price up to December 2025, from a second instance so the other charts keep their data
+    recent = Economics(start_date="1950-01-01", end_date="2025-12-31")
+    long_prices = recent.get_commodity_prices()
+    long_prices.index = long_prices.index.astype(str)
+    long_oil = long_prices[OIL]
+
+    embargo = [{"x": "1973-10", "label": "Embargo"}, {"x": "1974-03", "label": "Embargo lifted"}]
+    out["o73-price"] = {
+        "type": "tabs",
+        "title": "Crude oil price",
+        "subtitle": "US dollars per barrel, monthly average; January 1970 to December 1975 and January 1970 to December 2025 (log scale)",
+        "note": [
+            "The price is the World Bank's average of Brent, Dubai and West Texas Intermediate crude. In these years it follows the prices the producers posted, which changed a few times a year, so the line moves in steps. It was $2.70 in September 1973, $4.10 after the first increase in October and $13.00 in January 1974, after the second.",
             "The Federal Reserve's history of the episode gives $2.90 a barrel before the embargo and $11.65 in January 1974 for the price the producers posted. The average of the three crudes plotted here differs from that by a few dimes to a dollar.",
-            "Prices are in dollars of the day and not adjusted for inflation.",
+            "Prices are in dollars of the day and not adjusted for inflation. Counted in dollars of December 2025 with the US consumer price index, the price was about $19 in September 1973 and $90 in January 1974, against $60.90 in December 2025.",
         ],
-        source=WB_SOURCE)
+        "source": WB_SOURCE,
+        "tabs": [
+            tab("1970 to 1975", line("Crude oil price", oil.loc["1970-01":"1975-12"].to_frame("oil"), {"oil": "Crude oil"}, "price", 2, markers=embargo)),
+            tab("1970 to 2025", line("Crude oil price", long_oil.loc["1970-01":"2025-12"].to_frame("oil"), {"oil": "Crude oil"}, "price", 2, log=True, markers=embargo[:1])),
+        ],
+    }
 
     inflation = by_year(economics.get_inflation_rate(countries=FIRST + SECOND, period="yearly")).loc[1965:1978]
     out["o73-inflation"] = {
@@ -105,6 +118,7 @@ def charts() -> dict:
         "note": [
             "Each month is the average of the index's daily closes, so the fall between two months is smaller than the fall between the highest and the lowest close. Dividends are not included.",
             "The real index is the index divided by the US consumer price index of the same month. With dividends reinvested, the real value of January 1973 was back in January 1985.",
+            "Earnings per share were 35.8% higher in December 1974 than in January 1973. The price paid for them fell from 18.1 times earnings to 7.5 times, and US consumer prices rose 21.8% over those 23 months.",
         ],
         "source": SHILLER_SOURCE,
         "tabs": [
@@ -122,6 +136,7 @@ def charts() -> dict:
         "note": [
             "Real GDP per head is output after inflation divided by the population, in each country's own currency. Germany is West Germany in these years.",
             "Growth per head averaged 8.2% a year in Japan from 1961 to 1973 and 2.9% from 1974 to 1985. For the United States the two figures are 3.1% and 1.9%.",
+            "US unemployment rose from 4.9% in 1973 to 8.5% in 1975 (OECD), and German unemployment from 1.0% to 4.0%.",
         ],
         "source": GMDB_SOURCE,
         "tabs": [
@@ -142,6 +157,7 @@ def charts() -> dict:
         "note": [
             "The gas price is the World Bank's European series, the price at the Dutch Title Transfer Facility.",
             "September 1973 is the last month before the embargo. May 2021 is the last month before the summer in which Russian pipeline deliveries to Europe began to fall. The gas line ends in December 2023, 31 months later.",
+            "Gas cost $8.91 per million British thermal units in May 2021 and $70.04 in August 2022, and it fell 84% from that peak in the sixteen months after it. Inflation was 8.7% in Germany and 11.6% in the Netherlands in 2022, and 6.0% and 4.1% in 2023.",
         ],
         "source": WB_SOURCE,
         "tabs": [
