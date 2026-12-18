@@ -3,7 +3,7 @@ title: "Intel's Pentium Bug: The Charge Passed, Margins Kept Falling"
 date: 2027-09-07 15:00:00 +0200
 last_modified_at: 2027-09-07
 permalink: /articles/intel-pentium-bug-1994
-excerpt: "The Pentium bug of 1994 cost Intel $475 million, and its shares fell 13% in four weeks. They were back within three weeks and the next quarter was a record, while the gross margin kept falling for another year."
+excerpt: "In 1994 a professor found that Intel's newest chip got some divisions wrong. How Intel handled it hurt more than the flaw itself, and the bill hid a slower change in its accounts."
 description: "The Pentium FDIV bug cost Intel $475 million in 1994 and its shares fell 13%. Profit hit a record one quarter later, but gross margin fell for another year."
 layout: single
 classes: wide-sidebar article-document
@@ -12,11 +12,7 @@ collection: article
 tags: [Fundamental Analysis, Company History]
 share: true
 series: company
-standfirst: "A division error that almost nobody would ever run into led to one of the best-known product recalls in computing. Intel paid the bill in one quarter, and the larger change in its accounts had little to do with it."
-key_points:
-  - "Intel's shares fell 13% between 21 November and 19 December 1994, about $3.4 billion of market value, and were back above their old level on 10 January 1995."
-  - "The $475 million charge took about $300 million off net income. Without it, the fourth quarter of 1994 would have been Intel's best up to then, and the first quarter of 1995 was a record of $889 million."
-  - "The gross margin went from 63% in 1993 to 52% in 1994. The charge explains about 4 of those 11 percentage points, and in the fourth quarter of 1995 the margin was down to 48% without any charge."
+standfirst: "A division error that almost nobody would ever run into turned into one of the best-known product recalls in computing. It also showed how much a company's name depends on the way it talks to its customers."
 cover:
   image: /assets/images/articles/intel-pentium-bug-1994/cover.jpg
   alt: "A microscope photo of the surface of a Pentium chip, with green, yellow, pink and blue blocks of circuits separated by fine lines."
@@ -27,15 +23,15 @@ cover:
   license: "https://creativecommons.org/licenses/by/3.0/"
 ---
 
-On 21 November 1994 Intel's shares closed at $66.13. On 19 December they closed at $57.81, which is 13% lower, while the S&P 500 hardly moved in those four weeks.
+In 1994 Intel made the processors inside most of the world's personal computers. Its newest processor, the Pentium, had come out the year before, and Intel had spent years on its Intel Inside advertisements so that buyers would ask for its chips by name. That autumn Thomas Nicely, a mathematics professor in Virginia who was studying prime numbers, noticed that his computations came out wrong on a Pentium and right on older machines. He called Intel's support line, got nowhere, and sent his findings to a group of people by email. From there the message spread over the online forums of the time, a trade journal picked it up early in November, and on 22 November CNN brought it to a far larger audience.[^shirriff]
 
-The news of those weeks was a mistake in how the Pentium, Intel's newest processor, divided certain numbers. So how much did the bug cost Intel? The bill was $475 million before tax, and it was paid in a single quarter. The shares were back above their old level on 10 January 1995, and the first quarter of 1995 was the most profitable in the company's history up to then. The gross margin, however, kept falling for another year, which had little to do with the bug. This is useful to anyone who has to judge a one-off charge, because such a charge draws all the attention to itself and can hide a slower change underneath. I use Intel's quarterly statements from 1993 to 1996, its share price and its own reports from that time.
+What does a mistake like that cost a company whose name is its main asset? The bill turned out to be easier to pay than the weeks of bad news suggested, and the larger change in Intel's accounts had little to do with the bug. I follow the story through Intel's quarterly statements from 1993 to 1996, its share price and its own reports from that time.
 
-## The Shares Fell 13% and Were Back in Three Weeks
+## Intel Decided Who Needed a New Chip
 
-Thomas Nicely, a mathematics professor in Virginia, found in 1994 that his Pentium gave a wrong answer for some divisions, and wrote about it to a group of people on 30 October. A trade journal published the story on 7 November, and CNN followed on 22 November. Intel had known about the flaw since the summer. It considered it harmless and only offered a new chip to people who could show that they needed one.
+Intel had known about the flaw since the early summer.[^wsj] Its engineers had found that a few entries were missing from a table the chip used to divide, which made it get the ninth or tenth digit of some answers wrong. Intel considered that harmless for nearly everyone, worked on a corrected version and said nothing in public. Once the story was out, it offered a replacement only to customers who could show that their work needed one, which meant that Intel's staff decided whether a buyer's computer was good enough.
 
-That policy ended after IBM announced on 12 December that it would stop shipping computers with a Pentium. Intel and the S&P 500, both set to 100 on the day before the CNN report, with the lowest point a week after IBM's decision:
+The two sides of the argument came with very different estimates. Intel said an ordinary user would run into the error once in many thousands of years, and IBM, which built computers with the Pentium, said someone working on spreadsheets might hit it every few weeks. Most analysts thought IBM's number was far too high, but on 12 December IBM stopped shipping its Pentium computers anyway. Investors had started to sell before that:
 
 {% capture code_price %}
 ```python
@@ -62,13 +58,13 @@ lost_value = (66.13 - 57.81) * 413 / 1000
 {% endcapture %}
 {% include ft-chart.html id="pbug-price" src="/assets/data/article-charts.json" label="Closing prices of Intel and the S&P 500, daily from October 1994 to February 1995 and weekly from 1994 to 1996, with 21 November 1994 set to 100" code=code_price mcp="What were the closing prices of Intel (INTC) and the S&P 500 (^GSPC) on 21 November 1994, 19 December 1994, 10 January 1995 and 29 December 1995?" %}
 
-The two companies disagreed on how often an ordinary user would notice. Intel said once in 27,000 years, and IBM said it could be once every 24 days for someone who works with spreadsheets. Most analysts thought IBM's number was far too high, according to The Wall Street Journal, but by then the numbers no longer mattered much. On 20 December Intel offered a new chip to every owner who wanted one, and apologised for a policy that to some people had seemed "arrogant and uncaring". The shares rose 6% that day.
+**Within four weeks Intel's shares lost about an eighth of their value, while the market as a whole hardly moved.** The value lost on the stock market was many times what the bug would cost Intel in the end. My reading is that investors worried less about the price of some replacement chips than about the name Intel had built with its advertisements. By then the flaw had also become a joke on the American talk shows.
 
-**The fall of 13% was worth about $3.4 billion, roughly eleven times what the bug cost Intel after tax.** My reading is that investors worried about more than the price of some replacement chips, such as the name Intel had built with its Intel Inside advertisements. I measure from 21 November, Intel's highest close of that quarter. From 28 October, before Nicely's message, the fall was only 7%. Three weeks after the low the shares had made up all of it. In 1995 the shares rose 78% and the S&P 500 34%.
+## The Apology Came With a Bill
 
-## One Charge Cost Intel One Quarter
+On 20 December Intel gave in. It offered a new chip to every owner who asked for one, with no questions and for as long as they had the computer. Andrew Grove, its chief executive, said that "an extremely minor technical problem has taken on a life of its own", and the company admitted that its earlier policy had seemed "arrogant and uncaring" to some people. "We apologize," it wrote.[^apology] The shares rose that day, and in the first weeks of January they were back above where they had been before CNN's report.
 
-Intel announced the amount on 17 January 1995, together with its yearly results. Its net income per quarter, with the charge after tax stacked on the fourth quarter of 1994:
+A month later, with its yearly results, Intel put a price on the affair: a charge of $475 million before tax, for the chips it would replace and the ones it would throw away.[^charge] The profit it made each quarter, with the part the charge took away:
 
 {% capture code_profit %}
 ```python
@@ -89,25 +85,21 @@ without_charge = net_income["1994Q4"] + charge_after_tax
 {% endcapture %}
 {% include ft-chart.html id="pbug-profit" src="/assets/data/article-charts.json" label="Intel's net income with the Pentium charge after tax, and its revenue, in billions of dollars per quarter, 1993 to 1996" code=code_profit mcp="What were the quarterly revenue and net income of Intel (INTC) from the first quarter of 1993 to the fourth quarter of 1996?" %}
 
-Net income went to $372 million from $659 million a quarter earlier, the lowest since the third quarter of 1992. **Without the charge it would have been about $674 million, the best quarter Intel had ever had.** Sales didn't suffer either. Revenue rose 13% in the same quarter, and the number of Pentiums shipped roughly doubled, in the middle of all the bad news.
-
-One quarter later Intel earned $889 million. The charge was never repeated, and at the start of 1995 the company held $4.5 billion in cash and investments, so it could easily pay for it.
-
-It would have been a different story two years earlier. The $300 million after tax is more than Intel earned in any of the first three quarters of 1992.
+**Without the charge, the last quarter of 1994 would have been the most profitable in Intel's history up to then.** The bad news didn't stop people from buying, either. Revenue kept rising through those weeks, and Intel shipped about twice as many Pentiums as in the quarter before. One quarter later Intel earned more than ever, and the charge was never repeated. For a company of Intel's size, one quarter could carry a bill like this.
 
 ## Most Owners Kept the Flawed Chip
 
-What did the $475 million pay for? About half of it was for chips that had never been sold. When Intel switched to the corrected version it had an estimated 1.5 million flawed Pentiums in stock, and these were written off.
+What did the $475 million pay for? About half of it went on chips that had never been sold. When Intel switched to the corrected version it had a large stock of flawed Pentiums in its warehouses, and those were written off.
 
-The other half was for replacements, and fewer people asked for one than you might expect. The Wall Street Journal looked into it in April 1995, when there were an estimated 5.5 million computers with the flaw. Of the consumers, who owned more than two thirds of them, at most 3% had asked for a new chip. Large companies returned about a quarter of theirs. **In total less than 10% came back, or around half a million chips.**
+The other half was for replacements, and far fewer people asked for one than had been expected. The Wall Street Journal looked into it in the spring of 1995. Home users owned most of the flawed computers, and hardly any of them had asked for a new chip. Large companies returned about a quarter of theirs. **In total fewer than one in ten flawed chips came back.**[^wsj] Intel never published its own count, and some estimates were higher. The Microprocessor Report expected about three times as many returns, although it also noted that home users were unlikely to take the trouble.[^mpr]
 
-Intel never published its own count, and other estimates were higher. The Microprocessor Report expected 1.5 million returns in January 1995, and also noted that home users were unlikely to take the trouble. If the newspaper's figure is right, most people wanted to know that they could get a new chip and then left the old one where it was. Intel could have had that effect in November, and that would probably have cost it far less goodwill.
+The newspaper's own conclusion was that it had been Intel's attitude, more than the defect, that had bothered people. Once they knew they could get a new chip, most of them left the old one where it was. Intel could probably have had that effect in November, at far less cost to its name.
 
-Johnson & Johnson is a useful comparison, because it [recalled its Tylenol capsules within days in 1982](/articles/tylenol-recall-1982). Seven people had died there, while the Pentium usually got the ninth or tenth digit of an answer wrong. Intel was probably right that it was a small technical problem. But its customers saw a company that decided for them whether their computer was good enough.
+Johnson & Johnson is a useful comparison, because it [recalled its Tylenol capsules within days in 1982](/articles/tylenol-recall-1982), after seven people had died from capsules that someone had poisoned. The Pentium hurt nobody, and Intel was probably right that it was a small technical problem. Its customers still saw a company that wanted to decide for them what they could live with.
 
 ## The Margin Fell Further Without Any Bug
 
-The chart of net income makes it look as if everything was back to normal in 1995. Intel's gross margin, the part of revenue that is left after the cost of making the product, says otherwise. As reported and without the charge, with the longer history in the second tab:
+The profit figures make it look as if everything was back to normal in 1995. Intel's gross margin, the part of revenue that is left after the cost of making the product, tells a different story. In 1993 Intel kept almost two thirds of every dollar of sales, and the margin was already slipping before anyone had heard of Nicely:
 
 {% capture code_margin %}
 ```python
@@ -140,17 +132,13 @@ everything_else = per_year["1993"] - per_year["1994"] - from_charge
 {% endcapture %}
 {% include ft-chart.html id="pbug-margin" src="/assets/data/article-charts.json" label="Intel's gross margin per quarter, as reported and without the Pentium charge, 1993 to 1996, and per year, 1993 to 2025" code=code_margin mcp="What was the gross margin of Intel (INTC) in each year from 1994 to 2025?" %}
 
-The margin went from 63% in 1993 to 52% in 1994, a fall of 11 percentage points. **The charge explains about 4 of them, and the other 7 come from the normal business.** Intel itself names higher volumes, a different mix of products and the start-up costs of new factories. Its sales of motherboards also grew quickly, and those have lower margins than processors.
+**The charge explains only part of the fall in 1994, and the margin kept falling for a year after it was paid.** Intel itself pointed to the start-up costs of new factories, the rapid move to the Pentium and fast growth in motherboards, which earn less than processors.[^annual] That was the price of selling a new chip in large numbers, and it had little to do with the bug. Comparing the yearly figures even made 1995 look stable, because 1994 contains the charge and 1995 doesn't. The margin only turned in 1996, by which time Intel sold about three times as much as at the start of 1993.
 
-This continued after the charge was gone. The margin was 55% in the first quarter of 1995 and 48% in the fourth, when Intel also had to write down purchased components. It only turned in 1996, and reached 63% again in the last quarter of that year. By then Intel sold more than three times as much as at the start of 1993.
-
-Anyone who compared the yearly figures would have seen 52% in both 1994 and 1995 and could have called it stable. But 1994 includes the charge and 1995 doesn't. On the same basis the margin went from 56% to 52%.
-
-The longer series puts the bug in its place. Intel's gross margin was highest in 2010, at 66%. In 2025 it was 34.8%, on revenue of $52.9 billion and a net loss of $0.3 billion. That is lower than the 37.3% of the quarter with the Pentium charge.
+The longer series puts the bug in its place. Intel's gross margin peaked in 2010, when it kept about two thirds of its sales again. In 2025 it kept only about a third, which is lower than in the quarter that carried the whole cost of the Pentium.
 
 ## Then and Now: Samsung's Chips Paid for the Note 7
 
-On 2 September 2016 Samsung Electronics recalled 2.5 million Galaxy Note 7 phones, because the batteries could catch fire. Some of the replacements caught fire as well, and on 11 October it ended production for good. The shares fell 8% that day. The operating profit of its phone and chip divisions per quarter, with the share price in the second tab:
+In September 2016 Samsung Electronics recalled the Galaxy Note 7, its newest large phone, because the batteries could catch fire. Some of the replacement phones caught fire as well, and on 11 October Samsung stopped making the phone for good.[^samsung] Where Intel could repair its product, Samsung had to take its phone off the market. Its phone business went from one of its two main sources of profit to almost nothing in a single quarter:
 
 {% capture code_then_now %}
 ```python
@@ -175,13 +163,17 @@ divisions = pd.DataFrame(
 {% endcapture %}
 {% include ft-chart.html id="pbug-then-now" src="/assets/data/article-charts.json" label="Operating profit of Samsung Electronics' mobile and chip divisions in trillions of won per quarter, 2016 to 2017, and its share price against the KOSPI, with 10 October 2016 set to 100" code=code_then_now mcp="What were the closing prices of Samsung Electronics (005930.KS) on 10 October 2016, 11 October 2016, 30 November 2016 and 28 December 2017?" %}
 
-The profit of the mobile division went from 4.3 trillion won to 0.1 trillion in one quarter. Samsung lowered its estimate for the whole company from 7.8 to 5.2 trillion won within a week, and expected to miss about another 3.5 trillion in the two quarters after it.
-
-The shares were back at their old level on 30 November. **Three quarters after the recall the phones earned 4.1 trillion won again, but by then the chips earned twice as much.** Demand for memory chips was strong, and at the end of 2017 the shares were 52% above their level of 10 October 2016, against 20% for the KOSPI.
-
-There is one clear difference. Intel repaired its product and grew with it, while Samsung had to take the phone off the market and was carried by another division. In both cases demand was strong enough to cover the bill within a quarter or two.
+**Three quarters after the recall the phones earned about as much as before, and by then the chips earned twice as much.** Demand for memory chips was strong in those years, and the shares were back at their old level within about seven weeks. By the end of 2017 they were about half higher than before the phone was ended, against a fifth for the Korean market as a whole. In both cases demand was strong enough to cover the bill within a quarter or two, at Intel from the same product and at Samsung from another division.
 
 After a charge like this I would do two sums. The first is the charge after tax against the fall in market value, because a large gap suggests that investors worry about the company's name as well. The second is the margin with the charge taken out, compared with the quarters before and after it. At Intel the first sum showed a fall that turned out to be far too large, and the second showed a decline that the recall had covered up. These are two companies with strong demand, so I wouldn't assume that a recall passes this quickly when sales are flat.
+
+[^shirriff]: [Ken Shirriff, Intel's $475 million error: the silicon behind the Pentium division bug, December 2024](https://www.righto.com/2024/12/this-die-photo-of-pentium-shows.html){:target="_blank"}
+[^wsj]: [The Wall Street Journal, Despite Furor, Most Keep Their Pentium Chips, 13 April 1995](https://sites.pitt.edu/~mitnick/EBEweb/Pentiumkeep95.html){:target="_blank"}
+[^apology]: [Intel, press release of 20 December 1994](https://www.intc.com/filings-reports/all-sec-filings/content/0000050863-94-000018/EX-99.txt){:target="_blank"}
+[^charge]: [Intel, press release of 17 January 1995](https://www.intc.com/filings-reports/all-sec-filings/content/0000050863-95-000001/EX-99.txt){:target="_blank"}
+[^annual]: [Intel, annual report for 1994](https://www.intc.com/filings-reports/all-sec-filings/content/0000050863-95-000004/EX-13.txt){:target="_blank"}
+[^mpr]: [Microprocessor Report, January 1995](https://www.cecs.uci.edu/~papers/mpr/MPR/MSB/0901msb.pdf){:target="_blank"}
+[^samsung]: [Fortune, timeline of the Galaxy Note 7 recall, 11 October 2016](https://fortune.com/2016/10/11/samsung-galaxy-note-7-timeline/){:target="_blank"}
 
 ### Data and method
 
