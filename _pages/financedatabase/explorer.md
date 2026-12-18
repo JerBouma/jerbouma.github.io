@@ -50,7 +50,7 @@ Search and filter the Finance Database without installing anything. Pick an asse
     <button type="button" class="mcp-copy mcp-copy--wide fdx-mcp-prompt" data-copy="" title="Copy the prompt"><code></code><span class="mcp-copy__label"><i class="far fa-copy" aria-hidden="true"></i> Copy</span></button>
     <p class="fdx-code-lead">The server needs no sign-in or API key. Add it with this URL:</p>
     <button type="button" class="mcp-copy mcp-copy--wide mcp-copy--url" data-copy="https://financedatabase.jeroenbouma.com/mcp" title="Copy the server URL"><span class="mcp-copy__tag"><i class="fas fa-plug" aria-hidden="true"></i> Server URL</span><code>https://financedatabase.jeroenbouma.com/mcp</code><span class="mcp-copy__label"><i class="far fa-copy" aria-hidden="true"></i> Copy</span></button>
-    <p class="fdx-mcp-links">Steps for <a href="/projects/financedatabase/mcp#remote-claude-ai">Claude</a>, <a href="/projects/financedatabase/mcp#remote-chatgpt">ChatGPT</a> and <a href="/projects/financedatabase/mcp#installation">other assistants</a>.</p>
+    <p class="fdx-mcp-links">Steps for <a href="https://claude.ai/directory/finance-database">Claude</a>, <a href="/projects/financedatabase/mcp#remote-chatgpt">ChatGPT</a> and <a href="/projects/financedatabase/mcp#installation">other assistants</a>.</p>
   </div>
   <p class="fdx-status">Loading…</p>
   <div class="fdx-insights" aria-label="Breakdown of the selection"></div>

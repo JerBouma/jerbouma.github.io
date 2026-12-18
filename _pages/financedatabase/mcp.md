@@ -18,7 +18,7 @@ sidebar:
     title: Add it to your assistant
     items:
       - { name: ChatGPT, logo: openai, url: "#remote-chatgpt" }
-      - { name: Claude, logo: claude, url: "#remote-claude-ai" }
+      - { name: Claude, logo: claude, url: "https://claude.ai/directory/finance-database" }
       - { name: Gemini, logo: gemini, url: "#remote-gemini-app" }
       - { name: Grok, logo: grok, url: "#remote-grok" }
       - { name: Copilot, logo: copilot, url: "#remote-copilot" }
@@ -141,13 +141,9 @@ Each assistant below connects to the same server URL:
   </div>
   <div class="mcp-main__card mcp-main__card--claude">
     <div class="mcp-main__head"><span class="mcp-main__icon"><img src="/assets/images/logos/claude.svg" alt="" width="26" height="26"></span><div><strong>Claude</strong><span>Claude.ai and Claude Desktop</span></div></div>
-    <ol class="mcp-main__steps">
-      <li>Open <b>Customize → Connectors</b></li>
-      <li>Click <b>+ Add</b> and choose <b>Add custom connector</b></li>
-      <li>Paste the server URL and choose <b>No sign in</b></li>
-    </ol>
-    <a class="mcp-main__btn" href="https://claude.ai" target="_blank" rel="noopener">Open Claude <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
-    <a class="mcp-main__alt" href="#remote-claude-ai">Full steps</a>
+    <p>The Finance Database is in Claude's connector directory. Open it and click <b>Connect</b>. There is no sign-in and no API key.</p>
+    <a class="mcp-main__btn" href="https://claude.ai/directory/finance-database" target="_blank" rel="noopener">Connect in Claude <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+    <a class="mcp-main__alt" href="#remote-claude-ai">Or add it by hand as a custom connector</a>
   </div>
   <div class="mcp-main__card mcp-main__card--gemini">
     <div class="mcp-main__head"><span class="mcp-main__icon"><img src="/assets/images/logos/gemini.svg" alt="" width="26" height="26"></span><div><strong>Gemini</strong><span>As a custom MCP server in Developer Mode</span></div></div>
@@ -217,6 +213,8 @@ To add it by hand instead, follow the steps below. The database is downloaded on
 
 <details class="ft-details" id="remote-claude-ai" markdown="1">
   <summary><i class="fas fa-globe"></i> <h3>Claude.ai</h3></summary>
+
+  The [connector directory](https://claude.ai/directory/finance-database){:target="_blank"} is the quickest way in. To add the server by hand instead:
 
   1. Open [claude.ai](https://claude.ai){:target="_blank"} and go to **Customize → Connectors**.
   2. Click **+ Add** and select **Add custom connector**.
@@ -823,7 +821,8 @@ To install the bundle or connect a client, see the [installation section](/proje
   "softwareVersion": "2.5.1",
   "license": "https://github.com/JerBouma/FinanceDatabase/blob/main/LICENSE",
   "codeRepository": "https://github.com/JerBouma/FinanceDatabase",
-  "installUrl": "https://financedatabase.jeroenbouma.com/mcp",
+  "installUrl": "https://claude.ai/directory/finance-database",
+  "sameAs": ["https://claude.ai/directory/finance-database"],
   "offers": {
     "@type": "Offer",
     "price": "0",
