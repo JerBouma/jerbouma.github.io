@@ -1,0 +1,1089 @@
+{
+ "charts": {
+  "ins-share": {
+   "type": "line",
+   "title": "Share of S&P 500 companies whose insiders bought shares",
+   "subtitle": "companies with at least one open market purchase by an officer, director or large shareholder in the quarter, % of members with data, 2004 to 2025",
+   "source": "S&P 500 members, insider trade statistics (SEC Form 4) and daily prices via FinancialModelingPrep; data to 31 December 2025",
+   "format": "percent",
+   "area": true,
+   "x": [
+    "2004 Q1",
+    "2004 Q2",
+    "2004 Q3",
+    "2004 Q4",
+    "2005 Q1",
+    "2005 Q2",
+    "2005 Q3",
+    "2005 Q4",
+    "2006 Q1",
+    "2006 Q2",
+    "2006 Q3",
+    "2006 Q4",
+    "2007 Q1",
+    "2007 Q2",
+    "2007 Q3",
+    "2007 Q4",
+    "2008 Q1",
+    "2008 Q2",
+    "2008 Q3",
+    "2008 Q4",
+    "2009 Q1",
+    "2009 Q2",
+    "2009 Q3",
+    "2009 Q4",
+    "2010 Q1",
+    "2010 Q2",
+    "2010 Q3",
+    "2010 Q4",
+    "2011 Q1",
+    "2011 Q2",
+    "2011 Q3",
+    "2011 Q4",
+    "2012 Q1",
+    "2012 Q2",
+    "2012 Q3",
+    "2012 Q4",
+    "2013 Q1",
+    "2013 Q2",
+    "2013 Q3",
+    "2013 Q4",
+    "2014 Q1",
+    "2014 Q2",
+    "2014 Q3",
+    "2014 Q4",
+    "2015 Q1",
+    "2015 Q2",
+    "2015 Q3",
+    "2015 Q4",
+    "2016 Q1",
+    "2016 Q2",
+    "2016 Q3",
+    "2016 Q4",
+    "2017 Q1",
+    "2017 Q2",
+    "2017 Q3",
+    "2017 Q4",
+    "2018 Q1",
+    "2018 Q2",
+    "2018 Q3",
+    "2018 Q4",
+    "2019 Q1",
+    "2019 Q2",
+    "2019 Q3",
+    "2019 Q4",
+    "2020 Q1",
+    "2020 Q2",
+    "2020 Q3",
+    "2020 Q4",
+    "2021 Q1",
+    "2021 Q2",
+    "2021 Q3",
+    "2021 Q4",
+    "2022 Q1",
+    "2022 Q2",
+    "2022 Q3",
+    "2022 Q4",
+    "2023 Q1",
+    "2023 Q2",
+    "2023 Q3",
+    "2023 Q4",
+    "2024 Q1",
+    "2024 Q2",
+    "2024 Q3",
+    "2024 Q4",
+    "2025 Q1",
+    "2025 Q2",
+    "2025 Q3"
+   ],
+   "markers": [
+    {
+     "x": "2008 Q4",
+     "label": "Lehman"
+    },
+    {
+     "x": "2011 Q3",
+     "label": "US downgrade"
+    },
+    {
+     "x": "2020 Q1",
+     "label": "Pandemic"
+    }
+   ],
+   "series": [
+    {
+     "name": "Companies with insider purchases",
+     "data": [
+      0.2556,
+      0.2757,
+      0.2308,
+      0.1832,
+      0.2473,
+      0.2491,
+      0.2036,
+      0.1972,
+      0.231,
+      0.1918,
+      0.1939,
+      0.1919,
+      0.1974,
+      0.1987,
+      0.2613,
+      0.2767,
+      0.275,
+      0.2696,
+      0.2523,
+      0.3384,
+      0.2545,
+      0.142,
+      0.1479,
+      0.1471,
+      0.1834,
+      0.1914,
+      0.1875,
+      0.1756,
+      0.1788,
+      0.1547,
+      0.3388,
+      0.1833,
+      0.1823,
+      0.2245,
+      0.1576,
+      0.2031,
+      0.1722,
+      0.1858,
+      0.1548,
+      0.1717,
+      0.1709,
+      0.1713,
+      0.1294,
+      0.1347,
+      0.1736,
+      0.1836,
+      0.2697,
+      0.2038,
+      0.2453,
+      0.1804,
+      0.1561,
+      0.2117,
+      0.2013,
+      0.1822,
+      0.1802,
+      0.1667,
+      0.179,
+      0.2035,
+      0.1573,
+      0.2313,
+      0.1468,
+      0.1953,
+      0.2152,
+      0.1258,
+      0.3063,
+      0.2195,
+      0.1612,
+      0.1481,
+      0.1984,
+      0.1159,
+      0.1316,
+      0.1457,
+      0.1838,
+      0.2137,
+      0.121,
+      0.1411,
+      0.1388,
+      0.1647,
+      0.13,
+      0.178,
+      0.1178,
+      0.134,
+      0.1098,
+      0.1335,
+      0.1614,
+      0.1614,
+      0.1477
+     ]
+    }
+   ],
+   "note": [
+    "A purchase is an open market purchase by an officer, director or large shareholder, counted by FinancialModelingPrep from the SEC Form 4 filings.",
+    "The share is of the S&P 500 members at the quarter's end that the data holds insider statistics for: 270 to 502 companies a quarter. A quarter without any reported trade counts as no purchase.",
+    "Across the quarters the share moved against the S&P 500's return over the year before (correlation -0.44): insiders bought more after prices fell."
+   ]
+  },
+  "ins-growth": {
+   "type": "line",
+   "title": "Growth of $1 in S&P 500 companies with and without insider purchases",
+   "subtitle": "equal-weighted, rebuilt every quarter from the purchases of the quarter before, dividends included, end of March 2004 to December 2025, log scale",
+   "source": "S&P 500 members, insider trade statistics (SEC Form 4) and daily prices via FinancialModelingPrep; data to 31 December 2025",
+   "format": "price",
+   "log": true,
+   "x": [
+    "2004 Q1",
+    "2004 Q2",
+    "2004 Q3",
+    "2004 Q4",
+    "2005 Q1",
+    "2005 Q2",
+    "2005 Q3",
+    "2005 Q4",
+    "2006 Q1",
+    "2006 Q2",
+    "2006 Q3",
+    "2006 Q4",
+    "2007 Q1",
+    "2007 Q2",
+    "2007 Q3",
+    "2007 Q4",
+    "2008 Q1",
+    "2008 Q2",
+    "2008 Q3",
+    "2008 Q4",
+    "2009 Q1",
+    "2009 Q2",
+    "2009 Q3",
+    "2009 Q4",
+    "2010 Q1",
+    "2010 Q2",
+    "2010 Q3",
+    "2010 Q4",
+    "2011 Q1",
+    "2011 Q2",
+    "2011 Q3",
+    "2011 Q4",
+    "2012 Q1",
+    "2012 Q2",
+    "2012 Q3",
+    "2012 Q4",
+    "2013 Q1",
+    "2013 Q2",
+    "2013 Q3",
+    "2013 Q4",
+    "2014 Q1",
+    "2014 Q2",
+    "2014 Q3",
+    "2014 Q4",
+    "2015 Q1",
+    "2015 Q2",
+    "2015 Q3",
+    "2015 Q4",
+    "2016 Q1",
+    "2016 Q2",
+    "2016 Q3",
+    "2016 Q4",
+    "2017 Q1",
+    "2017 Q2",
+    "2017 Q3",
+    "2017 Q4",
+    "2018 Q1",
+    "2018 Q2",
+    "2018 Q3",
+    "2018 Q4",
+    "2019 Q1",
+    "2019 Q2",
+    "2019 Q3",
+    "2019 Q4",
+    "2020 Q1",
+    "2020 Q2",
+    "2020 Q3",
+    "2020 Q4",
+    "2021 Q1",
+    "2021 Q2",
+    "2021 Q3",
+    "2021 Q4",
+    "2022 Q1",
+    "2022 Q2",
+    "2022 Q3",
+    "2022 Q4",
+    "2023 Q1",
+    "2023 Q2",
+    "2023 Q3",
+    "2023 Q4",
+    "2024 Q1",
+    "2024 Q2",
+    "2024 Q3",
+    "2024 Q4",
+    "2025 Q1",
+    "2025 Q2",
+    "2025 Q3",
+    "2025 Q4"
+   ],
+   "series": [
+    {
+     "name": "Insiders bought",
+     "data": [
+      1.0,
+      1.027,
+      1.019,
+      1.144,
+      1.13,
+      1.162,
+      1.22,
+      1.267,
+      1.309,
+      1.294,
+      1.362,
+      1.431,
+      1.45,
+      1.518,
+      1.485,
+      1.424,
+      1.334,
+      1.243,
+      1.264,
+      0.908,
+      0.789,
+      1.041,
+      1.315,
+      1.401,
+      1.535,
+      1.388,
+      1.54,
+      1.726,
+      1.807,
+      1.833,
+      1.497,
+      1.716,
+      1.935,
+      1.852,
+      1.945,
+      2.014,
+      2.322,
+      2.399,
+      2.53,
+      2.791,
+      2.861,
+      2.985,
+      2.976,
+      3.127,
+      3.205,
+      3.214,
+      2.968,
+      3.031,
+      3.169,
+      3.266,
+      3.44,
+      3.691,
+      3.898,
+      3.961,
+      4.003,
+      4.255,
+      4.098,
+      4.162,
+      4.346,
+      3.746,
+      4.317,
+      4.61,
+      4.585,
+      5.056,
+      3.65,
+      4.481,
+      4.863,
+      5.845,
+      6.474,
+      6.878,
+      6.721,
+      7.28,
+      7.199,
+      6.134,
+      5.868,
+      6.449,
+      6.604,
+      6.672,
+      6.411,
+      7.335,
+      7.777,
+      7.401,
+      8.118,
+      8.243,
+      8.406,
+      8.819,
+      9.17,
+      9.508
+     ]
+    },
+    {
+     "name": "No insider purchase",
+     "data": [
+      1.0,
+      1.026,
+      1.026,
+      1.139,
+      1.129,
+      1.16,
+      1.223,
+      1.258,
+      1.339,
+      1.325,
+      1.374,
+      1.47,
+      1.515,
+      1.59,
+      1.578,
+      1.515,
+      1.413,
+      1.398,
+      1.29,
+      0.974,
+      0.874,
+      1.07,
+      1.302,
+      1.383,
+      1.481,
+      1.342,
+      1.506,
+      1.681,
+      1.807,
+      1.814,
+      1.518,
+      1.713,
+      1.932,
+      1.866,
+      1.975,
+      2.04,
+      2.281,
+      2.359,
+      2.519,
+      2.758,
+      2.847,
+      2.983,
+      2.973,
+      3.168,
+      3.22,
+      3.185,
+      2.96,
+      3.102,
+      3.205,
+      3.277,
+      3.426,
+      3.533,
+      3.715,
+      3.809,
+      3.976,
+      4.24,
+      4.202,
+      4.329,
+      4.578,
+      3.969,
+      4.541,
+      4.681,
+      4.757,
+      5.084,
+      3.778,
+      4.561,
+      4.861,
+      5.743,
+      6.398,
+      6.835,
+      6.809,
+      7.436,
+      7.235,
+      6.227,
+      5.936,
+      6.637,
+      6.882,
+      7.206,
+      6.854,
+      7.638,
+      8.286,
+      8.091,
+      8.859,
+      8.666,
+      8.587,
+      9.082,
+      9.518,
+      9.606
+     ]
+    }
+   ],
+   "note": [
+    "Insiders bought: 10.9% a year, volatility 18.8%. No insider purchase: 11.0% a year, volatility 16.8%. The gap could simply be chance (t-value 0.3 over 87 quarters).",
+    "A company enters the portfolio at the end of the quarter in which its insiders bought and is held for the next quarter. The purchases are public by then: Form 4 is due within two business days of the trade.",
+    "Before costs. A company that leaves the data while held keeps its last price."
+   ]
+  },
+  "ins-checks": {
+   "type": "tabs",
+   "title": "Return of S&P 500 companies with insider purchases above those without",
+   "source": "S&P 500 members, insider trade statistics (SEC Form 4) and daily prices via FinancialModelingPrep; data to 31 December 2025",
+   "note": [
+    "Each bar is the average quarterly return of the group minus that of the members without an insider purchase in the same quarter, times four, held for the quarter after the purchases. Same fall in the year before compares buyers and non-buyers within fifths of the members sorted on their return over the year before, and averages the five gaps.",
+    "t-values of the gaps: Any insider purchase 0.3; First purchase in two years -0.1; Three or more purchases 0.6; Purchases, no sales 1.0; Same fall in the year before -0.2; 2004 to 2014 0.3; 2015 to 2025 0.1; most sales -0.2. None reaches 2, so each gap could simply be chance.",
+    "First purchase in two years: the insiders of the company made no open market purchase in the eight quarters before, the nearest this quarterly data gets to the opportunistic trades of Cohen, Malloy and Pomorski (2012)."
+   ],
+   "tabs": [
+    {
+     "type": "hbar",
+     "label": "Purchases",
+     "title": "Return per year above companies without insider purchases",
+     "subtitle": "equal-weighted, quarter after the purchases, percentage points a year, 2004 to 2025",
+     "format": "percent",
+     "x": [
+      "Any insider purchase",
+      "First purchase in two years",
+      "Three or more purchases",
+      "Purchases, no sales",
+      "Same fall in the year before",
+      "2004 to 2014",
+      "2015 to 2025"
+     ],
+     "series": [
+      {
+       "name": "Gap per year",
+       "data": [
+        0.003,
+        -0.0024,
+        0.0113,
+        0.0183,
+        -0.0017,
+        0.0045,
+        0.0015
+       ]
+      }
+     ]
+    },
+    {
+     "type": "hbar",
+     "label": "Sales",
+     "title": "Return per year of the heaviest sellers above companies without insider sales",
+     "subtitle": "fifth of members with the most open market sales by insiders against members with none, equal-weighted, quarter after, percentage points a year, 2004 to 2025",
+     "format": "percent",
+     "x": [
+      "Most insider sales"
+     ],
+     "series": [
+      {
+       "name": "Gap per year",
+       "data": [
+        -0.0044
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "ins-market": {
+   "type": "scatter",
+   "title": "Insider buying and the S&P 500 in the year after",
+   "subtitle": "share of S&P 500 companies with an insider purchase in the quarter against the return of SPY in the 12 months after the quarter, dividends included, 2004 to 2024",
+   "source": "S&P 500 members, insider trade statistics (SEC Form 4) and SPY daily prices via FinancialModelingPrep; data to 31 December 2025",
+   "xname": "Companies with insider purchases",
+   "yname": "SPY, next 12 months",
+   "xformat": "percent",
+   "yformat": "percent",
+   "highlight": [
+    15,
+    19
+   ],
+   "points": [
+    {
+     "name": "2004 Q1",
+     "x": 0.2556,
+     "y": 0.0634,
+     "label": false
+    },
+    {
+     "name": "2004 Q2",
+     "x": 0.2757,
+     "y": 0.0614,
+     "label": false
+    },
+    {
+     "name": "2004 Q3",
+     "x": 0.2308,
+     "y": 0.123,
+     "label": false
+    },
+    {
+     "name": "2004 Q4",
+     "x": 0.1832,
+     "y": 0.0483,
+     "label": false
+    },
+    {
+     "name": "2005 Q1",
+     "x": 0.2473,
+     "y": 0.1201,
+     "label": false
+    },
+    {
+     "name": "2005 Q2",
+     "x": 0.2491,
+     "y": 0.0873,
+     "label": false
+    },
+    {
+     "name": "2005 Q3",
+     "x": 0.2036,
+     "y": 0.1054,
+     "label": false
+    },
+    {
+     "name": "2005 Q4",
+     "x": 0.1972,
+     "y": 0.1585,
+     "label": false
+    },
+    {
+     "name": "2006 Q1",
+     "x": 0.231,
+     "y": 0.114,
+     "label": false
+    },
+    {
+     "name": "2006 Q2",
+     "x": 0.1918,
+     "y": 0.2036,
+     "label": false
+    },
+    {
+     "name": "2006 Q3",
+     "x": 0.1939,
+     "y": 0.1636,
+     "label": false
+    },
+    {
+     "name": "2006 Q4",
+     "x": 0.1919,
+     "y": 0.0515,
+     "label": false
+    },
+    {
+     "name": "2007 Q1",
+     "x": 0.1974,
+     "y": -0.0526,
+     "label": false
+    },
+    {
+     "name": "2007 Q2",
+     "x": 0.1987,
+     "y": -0.1321,
+     "label": false
+    },
+    {
+     "name": "2007 Q3",
+     "x": 0.2613,
+     "y": -0.2237,
+     "label": false
+    },
+    {
+     "name": "2007 Q4",
+     "x": 0.2767,
+     "y": -0.368,
+     "pos": "left"
+    },
+    {
+     "name": "2008 Q1",
+     "x": 0.275,
+     "y": -0.3816,
+     "label": false
+    },
+    {
+     "name": "2008 Q2",
+     "x": 0.2696,
+     "y": -0.2621,
+     "label": false
+    },
+    {
+     "name": "2008 Q3",
+     "x": 0.2523,
+     "y": -0.0661,
+     "label": false
+    },
+    {
+     "name": "2008 Q4",
+     "x": 0.3384,
+     "y": 0.2635,
+     "pos": "left"
+    },
+    {
+     "name": "2009 Q1",
+     "x": 0.2545,
+     "y": 0.5008,
+     "label": false
+    },
+    {
+     "name": "2009 Q2",
+     "x": 0.142,
+     "y": 0.1441,
+     "label": false
+    },
+    {
+     "name": "2009 Q3",
+     "x": 0.1479,
+     "y": 0.1022,
+     "label": false
+    },
+    {
+     "name": "2009 Q4",
+     "x": 0.1471,
+     "y": 0.1506,
+     "label": false
+    },
+    {
+     "name": "2010 Q1",
+     "x": 0.1834,
+     "y": 0.1558,
+     "label": false
+    },
+    {
+     "name": "2010 Q2",
+     "x": 0.1914,
+     "y": 0.3042,
+     "label": false
+    },
+    {
+     "name": "2010 Q3",
+     "x": 0.1875,
+     "y": 0.0111,
+     "label": false
+    },
+    {
+     "name": "2010 Q4",
+     "x": 0.1756,
+     "y": 0.019,
+     "label": false
+    },
+    {
+     "name": "2011 Q1",
+     "x": 0.1788,
+     "y": 0.0843,
+     "label": false
+    },
+    {
+     "name": "2011 Q2",
+     "x": 0.1547,
+     "y": 0.0532,
+     "label": false
+    },
+    {
+     "name": "2011 Q3",
+     "x": 0.3388,
+     "y": 0.2996,
+     "pos": "left"
+    },
+    {
+     "name": "2011 Q4",
+     "x": 0.1833,
+     "y": 0.1599,
+     "label": false
+    },
+    {
+     "name": "2012 Q1",
+     "x": 0.1823,
+     "y": 0.1374,
+     "label": false
+    },
+    {
+     "name": "2012 Q2",
+     "x": 0.2245,
+     "y": 0.205,
+     "label": false
+    },
+    {
+     "name": "2012 Q3",
+     "x": 0.1576,
+     "y": 0.1925,
+     "label": false
+    },
+    {
+     "name": "2012 Q4",
+     "x": 0.2031,
+     "y": 0.3231,
+     "label": false
+    },
+    {
+     "name": "2013 Q1",
+     "x": 0.1722,
+     "y": 0.2177,
+     "label": false
+    },
+    {
+     "name": "2013 Q2",
+     "x": 0.1858,
+     "y": 0.244,
+     "label": false
+    },
+    {
+     "name": "2013 Q3",
+     "x": 0.1548,
+     "y": 0.1955,
+     "label": false
+    },
+    {
+     "name": "2013 Q4",
+     "x": 0.1717,
+     "y": 0.1346,
+     "label": false
+    },
+    {
+     "name": "2014 Q1",
+     "x": 0.1709,
+     "y": 0.1255,
+     "label": false
+    },
+    {
+     "name": "2014 Q2",
+     "x": 0.1713,
+     "y": 0.0724,
+     "label": false
+    },
+    {
+     "name": "2014 Q3",
+     "x": 0.1294,
+     "y": -0.0077,
+     "label": false
+    },
+    {
+     "name": "2014 Q4",
+     "x": 0.1347,
+     "y": 0.0123,
+     "label": false
+    },
+    {
+     "name": "2015 Q1",
+     "x": 0.1736,
+     "y": 0.0168,
+     "label": false
+    },
+    {
+     "name": "2015 Q2",
+     "x": 0.1836,
+     "y": 0.0397,
+     "label": false
+    },
+    {
+     "name": "2015 Q3",
+     "x": 0.2697,
+     "y": 0.153,
+     "label": false
+    },
+    {
+     "name": "2015 Q4",
+     "x": 0.2038,
+     "y": 0.12,
+     "label": false
+    },
+    {
+     "name": "2016 Q1",
+     "x": 0.2453,
+     "y": 0.1707,
+     "label": false
+    },
+    {
+     "name": "2016 Q2",
+     "x": 0.1804,
+     "y": 0.1777,
+     "label": false
+    },
+    {
+     "name": "2016 Q3",
+     "x": 0.1561,
+     "y": 0.185,
+     "label": false
+    },
+    {
+     "name": "2016 Q4",
+     "x": 0.2117,
+     "y": 0.2171,
+     "label": false
+    },
+    {
+     "name": "2017 Q1",
+     "x": 0.2013,
+     "y": 0.1376,
+     "label": false
+    },
+    {
+     "name": "2017 Q2",
+     "x": 0.1822,
+     "y": 0.1429,
+     "label": false
+    },
+    {
+     "name": "2017 Q3",
+     "x": 0.1802,
+     "y": 0.1783,
+     "label": false
+    },
+    {
+     "name": "2017 Q4",
+     "x": 0.1667,
+     "y": -0.0457,
+     "label": false
+    },
+    {
+     "name": "2018 Q1",
+     "x": 0.179,
+     "y": 0.0943,
+     "label": false
+    },
+    {
+     "name": "2018 Q2",
+     "x": 0.2035,
+     "y": 0.1014,
+     "label": false
+    },
+    {
+     "name": "2018 Q3",
+     "x": 0.1573,
+     "y": 0.0411,
+     "label": false
+    },
+    {
+     "name": "2018 Q4",
+     "x": 0.2313,
+     "y": 0.3122,
+     "label": false
+    },
+    {
+     "name": "2019 Q1",
+     "x": 0.1468,
+     "y": -0.0689,
+     "label": false
+    },
+    {
+     "name": "2019 Q2",
+     "x": 0.1953,
+     "y": 0.0734,
+     "label": false
+    },
+    {
+     "name": "2019 Q3",
+     "x": 0.2152,
+     "y": 0.1503,
+     "label": false
+    },
+    {
+     "name": "2019 Q4",
+     "x": 0.1258,
+     "y": 0.1833,
+     "label": false
+    },
+    {
+     "name": "2020 Q1",
+     "x": 0.3063,
+     "y": 0.5623,
+     "pos": "left"
+    },
+    {
+     "name": "2020 Q2",
+     "x": 0.2195,
+     "y": 0.4089,
+     "label": false
+    },
+    {
+     "name": "2020 Q3",
+     "x": 0.1612,
+     "y": 0.2995,
+     "label": false
+    },
+    {
+     "name": "2020 Q4",
+     "x": 0.1481,
+     "y": 0.2873,
+     "label": false
+    },
+    {
+     "name": "2021 Q1",
+     "x": 0.1984,
+     "y": 0.1546,
+     "label": false
+    },
+    {
+     "name": "2021 Q2",
+     "x": 0.1159,
+     "y": -0.1062,
+     "label": false
+    },
+    {
+     "name": "2021 Q3",
+     "x": 0.1316,
+     "y": -0.1551,
+     "label": false
+    },
+    {
+     "name": "2021 Q4",
+     "x": 0.1457,
+     "y": -0.1818,
+     "label": false
+    },
+    {
+     "name": "2022 Q1",
+     "x": 0.1838,
+     "y": -0.0782,
+     "label": false
+    },
+    {
+     "name": "2022 Q2",
+     "x": 0.2137,
+     "y": 0.1942,
+     "label": false
+    },
+    {
+     "name": "2022 Q3",
+     "x": 0.121,
+     "y": 0.2157,
+     "label": false
+    },
+    {
+     "name": "2022 Q4",
+     "x": 0.1411,
+     "y": 0.2618,
+     "label": false
+    },
+    {
+     "name": "2023 Q1",
+     "x": 0.1388,
+     "y": 0.2962,
+     "label": false
+    },
+    {
+     "name": "2023 Q2",
+     "x": 0.1647,
+     "y": 0.2449,
+     "label": false
+    },
+    {
+     "name": "2023 Q3",
+     "x": 0.13,
+     "y": 0.3603,
+     "label": false
+    },
+    {
+     "name": "2023 Q4",
+     "x": 0.178,
+     "y": 0.2489,
+     "label": false
+    },
+    {
+     "name": "2024 Q1",
+     "x": 0.1178,
+     "y": 0.083,
+     "label": false
+    },
+    {
+     "name": "2024 Q2",
+     "x": 0.134,
+     "y": 0.1494,
+     "label": false
+    },
+    {
+     "name": "2024 Q3",
+     "x": 0.1098,
+     "y": 0.1752,
+     "label": false
+    },
+    {
+     "name": "2024 Q4",
+     "x": 0.1335,
+     "y": 0.1772,
+     "label": false
+    }
+   ],
+   "note": [
+    "Correlation between the share and the return in the year after: -0.00. The 12-month periods of consecutive quarters overlap.",
+    "The last quarter is the end of 2024, the last with a full year of prices after it."
+   ]
+  }
+ }
+}
