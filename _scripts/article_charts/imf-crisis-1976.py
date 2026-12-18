@@ -120,20 +120,28 @@ def charts() -> dict:
     year_1976 = pound.loc["1975-12-31":"1977-12-30"]
     real = millennium.loc["1970":"1982", [NOMINAL, REAL]]
     real_1972 = real / real.loc["1972"] * 100
+    # where the pound stands: the same daily series to the end of 2025, as month-end closes
+    rates_2025 = Economics(start_date="1965-01-01", end_date="2025-12-31").get_exchange_rates(period="daily")
+    rates_2025.index = pd.to_datetime(rates_2025.index.astype(str))
+    pound_2025 = (1 / rates_2025["United Kingdom"].dropna()).loc["1972-01-03":"2025-12-31"]
+    month_end = pound_2025.groupby(pound_2025.index.to_period("M")).last()
+    month_end.index = month_end.index.astype(str)
     out["imf-pound"] = {
         "type": "tabs",
         "title": "US dollars per pound",
-        "subtitle": "Daily, 3 January 1972 to 31 December 1980 and 31 December 1975 to 30 December 1977; and the yearly rate before and after inflation, 1970 to 1982, 1972 = 100",
+        "subtitle": "Daily, 3 January 1972 to 31 December 1980 and 31 December 1975 to 30 December 1977; the yearly rate before and after inflation, 1970 to 1982, 1972 = 100; and the close of each month, January 1972 to December 2025",
         "note": [
             "The rate is the number of dollars one pound buys, so a falling line is a weaker pound. The Bank for International Settlements publishes pounds per dollar to four decimals, and the line is its inverse.",
             "The pound floated from 23 June 1972. Its lowest close of the period is $1.5686 on 28 October 1976.",
             "The real rate of the third tab is the yearly average rate adjusted for the difference between British and American consumer prices. When it falls less than the nominal rate, the rest of the fall made up for higher inflation in Britain.",
+            "The fourth tab shows the last close of each month up to December 2025. The pound closed 2025 at $1.3466, and its lowest daily close of the whole period is $1.0385 on 26 February 1985.",
         ],
         "source": f"{BIS_FX_SOURCE}; {BOE_SOURCE}",
         "tabs": [
             tab("1972 to 1980", chart("line", "US dollars per pound, daily", long_window.to_frame("pound"), {"pound": "Dollars per pound"}, "ratio", 4)),
             tab("1976 and 1977", chart("line", "US dollars per pound, daily", year_1976.to_frame("pound"), {"pound": "Dollars per pound"}, "ratio", 4)),
             tab("Before and after inflation", chart("line", "Dollars per pound, yearly average", real_1972, {NOMINAL: "Nominal rate", REAL: "Real rate"}, "number", 1)),
+            tab("1972 to 2025", chart("line", "US dollars per pound, close of each month", month_end.to_frame("pound"), {"pound": "Dollars per pound"}, "ratio", 4)),
         ],
     }
 
@@ -179,6 +187,7 @@ def charts() -> dict:
         "note": [
             "Total reserves are the foreign currency, gold, special drawing rights and the position in the IMF that the authorities hold at the end of the year. Money borrowed from the IMF or from other central banks is counted in them, so the figure of 1977 includes what Britain had drawn on the loan.",
             "Months of imports divides the reserves by the imports of goods and services of an average month of that year.",
+            "Britain asked the IMF for $3.9 billion in September 1976. The Fund approved 3,360 million special drawing rights, its own unit, on 3 January 1977, and according to the Treasury 1,640 million had been drawn when the government said in October 1977 that it would not take up the next instalment.",
         ],
         "source": WB_SOURCE,
         "tabs": [
@@ -262,6 +271,7 @@ def charts() -> dict:
         "path days": (days[days.index("1976-10-28") - 250], days[days.index("1976-10-28") + 250], days[days.index("1985-02-26") - 250], days[days.index("1985-02-26") + 250]),
         "1976 and 1985 yearly": millennium.loc[["1975", "1976", "1977", "1978", "1984", "1985", "1986"], [BORROWING, CURRENT, SPENDING, "Consumer price inflation", "$ Oil prices"]].round(4).T.to_dict(),
         "gmdb inflation 1983-86": economics.get_inflation_rate(countries="United Kingdom", period="yearly").pipe(lambda f: f.set_axis(f.index.astype(str))).loc["1983":"1986"].round(4).to_dict(),
+        "pound to 2025": (pound_2025.index[-1], round(pound_2025.iloc[-1], 4), pound_2025.idxmin(), round(pound_2025.min(), 4), len(month_end)),
         "counts": (len(pound), len(policy), len(monthly), len(bond_window)),
     }
     for name, value in facts.items():
