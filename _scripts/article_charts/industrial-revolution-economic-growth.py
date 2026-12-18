@@ -22,6 +22,8 @@ SLUG = "industrial-revolution-economic-growth"
 OUTPUT = Path(__file__).resolve().parent.parent.parent / "assets" / "data" / "article-charts" / f"{SLUG}.json"
 
 SOURCE = "Bank of England, A millennium of macroeconomic data (v3.1)"
+SOURCE_GMD = "Global Macro Database (Müller, Xu, Lehbib and Chen, 2025)"
+END = "2025"  # the latest complete year of the longer real GDP per head series
 GDP = "Real UK GDP at market prices, geographically-consistent estimate based on post-1922 borders"
 BASE_TEXT = "average of 1760 to 1769 = 100"
 PERIODS = [(1700, 1760), (1760, 1800), (1800, 1830), (1830, 1860), (1860, 1890)]
@@ -94,6 +96,25 @@ def millennium() -> pd.DataFrame:
     return data
 
 
+def to_2025(data: pd.DataFrame) -> pd.DataFrame:
+    """Population and real GDP per head of the UK from 1700 to 2025: the Bank of England's series up to 2016,
+    carried forward with the yearly change of the Global Macro Database's series for 2017 to 2025."""
+    economics = Economics(start_date="2000-01-01", end_date=f"{END}-12-31")
+    per_head = economics.get_real_gross_domestic_product_per_capita(countries="United Kingdom")["United Kingdom"]
+    population = economics.get_population_statistics(countries="United Kingdom")["United Kingdom"]
+    per_head.index = per_head.index.astype(str)
+    population.index = population.index.astype(str)
+    frame = data[["Population (GB+NI)", "Real GDP per head"]].loc["1700":"2016"].copy()
+    later = pd.DataFrame(
+        {
+            "Population (GB+NI)": frame.loc["2016", "Population (GB+NI)"] * population.loc["2017":END] / population.loc["2016"],
+            "Real GDP per head": frame.loc["2016", "Real GDP per head"] * per_head.loc["2017":END] / per_head.loc["2016"],
+        }
+    )
+    frame = pd.concat([frame, later])
+    return frame / frame.loc["1760":"1769"].mean() * 100
+
+
 def charts() -> dict:
     data = millennium()
     out = {}
@@ -132,12 +153,14 @@ def charts() -> dict:
     out["ir-per-head"] = {
         "type": "tabs",
         "title": "Population and real GDP per head",
-        "subtitle": f"Index, yearly: the United Kingdom from 1700 to 1900 ({BASE_TEXT}) and England from 1500 to 1700 (average of 1500 to 1509 = 100)",
+        "subtitle": f"Index, yearly: the United Kingdom from 1700 to 1900 ({BASE_TEXT}), England from 1500 to 1700 (average of 1500 to 1509 = 100) and, in the third tab, the United Kingdom from 1700 to 2025 on a logarithmic scale",
         "note": [
             "Real GDP per head is real GDP divided by the population, both from the same dataset: Great Britain and Northern Ireland on the first tab, England on the second.",
             "Before the first census of 1801 the population is an estimate from parish registers, and before 1541 it is interpolated between benchmark years.",
+            "The Bank of England's dataset ends in 2016. In the third tab the years from 2017 to 2025 carry its series forward with the yearly change in the Global Macro Database's real GDP per head and population of the United Kingdom, which grew at about the same pace from 2010 to 2016.",
+            "In people, the population of Great Britain and Northern Ireland went from 8.3 million in the 1760s to 25.6 million in the 1860s and about 70 million in 2025, and that of England from 2.2 million in the 1500s to 5.3 million in the 1650s.",
         ],
-        "source": SOURCE,
+        "source": f"{SOURCE}; Global Macro Database for the years after 2016",
         "tabs": [
             tab("United Kingdom, 1700 to 1900", line(
                 "Population and real GDP per head of the United Kingdom", index(["Population (GB+NI)", "Real GDP per head"], 1700, 1900, 1760),
@@ -145,6 +168,9 @@ def charts() -> dict:
             tab("England, 1500 to 1700", line(
                 "Population and real GDP per head of England", england,
                 {"Population (England)": "Population", "Real GDP per head (England)": "Real GDP per head"}, "number", 1)),
+            tab("United Kingdom, 1700 to 2025", line(
+                "Population and real GDP per head of the United Kingdom, 1700 to 2025", to_2025(data),
+                {"Population (GB+NI)": "Population", "Real GDP per head": "Real GDP per head"}, "number", 1, log=True, min=50, max=2000)),
         ],
     }
 
@@ -162,6 +188,7 @@ def charts() -> dict:
         "note": [
             "Hours worked is employment times the average weekly hours worked, and output per hour is real GDP divided by it. Employment and capital services start in 1760 in the dataset.",
             "The weekly hours before the nineteenth century are a reconstruction that moves between a small number of estimates, so output per hour before 1800 says more about the direction than about single years.",
+            "Between the 1760s and the 1800s employment rose 32% and the average working week went from 52.8 to 66.4 hours, so hours worked rose 66% while output per hour fell 1.9%.",
             "Total factor productivity is the growth in output that the growth in labour and capital does not explain. I turned the dataset's yearly growth rate into a level with 1760 at 1 and compared ten-year averages of it.",
         ],
         "source": SOURCE,
