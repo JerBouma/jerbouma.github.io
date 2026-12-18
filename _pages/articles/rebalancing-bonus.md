@@ -4,8 +4,8 @@ seo_title: "Rebalancing Bonus: A 60/40 Portfolio Tested Since 1871"
 date: 2028-03-02 15:00:00 +0100
 last_modified_at: 2028-03-02
 permalink: /articles/rebalancing-bonus
-excerpt: "A US 60/40 portfolio rebalanced every January returned 7.9% a year from 1871 to 2025, 0.4 points more than its two parts. With the same share in stocks it beat a portfolio left alone in 123 of 136 twenty-year spans."
-description: "The rebalancing bonus tested on a 60/40 portfolio, 1871 to 2025: 0.4 points a year above its parts, ahead of buy and hold in 123 of 136 twenty-year spans."
+excerpt: "Rebalancing a 60/40 portfolio every year earned a small bonus of about 0.4 points a year over 155 years. Its main gain was the risk it kept: left alone, the portfolio became almost all shares and fell much further in crashes."
+description: "Does rebalancing add return? A US 60/40 portfolio from 1871 to 2025 and 16 markets since 1900 show a small bonus of about 0.4 points a year, and a much larger effect on risk."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -13,11 +13,11 @@ collection: article
 tags: [Risk & Derivatives, Tested on Data]
 share: true
 series: ideas
-standfirst: "Rebalancing means selling what went up and buying what went down. It keeps the mix you chose, but does it also earn something? A 60/40 portfolio over 155 years and 16 markets over a century give the answer."
+standfirst: "Rebalancing means selling what went up and buying what went down. It keeps the mix you chose, but does it also earn something? I tested it on a 60/40 portfolio over 155 years and in 16 markets over a century."
 key_points:
-  - "A US portfolio of 60% shares and 40% Treasury bonds, rebalanced every January, returned 7.9% a year from 1871 to 2025, 0.4 points more than the average of its parts, as David Booth and Eugene Fama's formula predicts."
-  - "Left alone, the same portfolio returned 9.0% a year, because by 1929 it held 95% in shares. It fell 77% in the crash that followed, against 60% for the rebalanced one."
-  - "With the same average share in stocks, rebalancing returned more than leaving the portfolio alone in 123 of 136 twenty-year spans and in 15 of 16 markets, by about 0.2 to 0.35 points a year."
+  - "Rebalancing is first about risk. Left alone, a US portfolio that started at 60% shares and 40% bonds in 1871 held almost only shares by 1929, and it fell 77% in the crash that followed, against 60% for the one rebalanced every January."
+  - "Rebalancing also earned a small bonus, about 0.4 points a year more than the average of its two parts, as David Booth and Eugene Fama's formula predicts."
+  - "With the same average share in stocks, rebalancing beat leaving the portfolio alone in nine of ten 20-year spans and in 15 of 16 markets, by a few tenths of a point a year."
 cover:
   image: /assets/images/articles/rebalancing-bonus/cover.jpg
   alt: "Painting of a pale London market square with a weigh house among pink and violet houses, horse-drawn carts, a woman walking a dog and a man sweeping in the foreground."
@@ -28,15 +28,15 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-A US portfolio that started in 1871 with 60% in shares and 40% in ten-year Treasury bonds, and was set back to that mix every January, returned 7.9% a year to 2025. The same portfolio left alone returned 9.0%. By the autumn of 1929, just before the Wall Street crash, it had 95% of its money in shares.
+A US portfolio that started in 1871 with 60% in shares and 40% in ten-year Treasury bonds, and was set back to that mix every January, returned 7.9% a year to 2025. The same portfolio left alone returned more, 9.0% a year, but by the autumn of 1929, just before the Wall Street crash, it had 95% of its money in shares.
 
-Does rebalancing add return? The textbook answer is that rebalancing is there to keep the risk you chose, and the record agrees: the untouched portfolio became a stock portfolio and fell much further in every crash. On return there are two answers. Against the average of its two parts, the rebalanced portfolio earned about 0.4 percentage points a year more, almost exactly what David Booth and Eugene Fama's formula predicts. Against a portfolio left alone with the same average share in stocks, it came out ahead in nine of ten 20-year spans, by about a third of a point a year. It lost only when stocks beat bonds by more than about 5 points a year, the line William Bernstein drew in 1996.
+Does rebalancing add return? The textbook answer is that rebalancing is there to keep the risk you chose, and the record agrees: the portfolio left alone turned into a stock portfolio and fell much further in every crash. Its higher return was the pay for that extra risk. Next to that, rebalancing earned something of its own, a small bonus of a few tenths of a point a year that showed up in almost every period and market I tested. It lost out only when shares beat bonds by a wide margin for decades.
 
 I use Robert Shiller's monthly US share returns with dividends and ten-year Treasury yields from 1871 to 2025, and the yearly real returns of shares and government bonds in 16 markets from 1900 to 2020 from the Jordà-Schularick-Taylor database. The test covers fixed mixes of shares and bonds before taxes. It doesn't cover changing the mix on a market view, or other assets such as commodities.
 
 ## Left Alone, a 60/40 Portfolio Became a Stock Portfolio
 
-William Bernstein gave the idea its name in [The Rebalancing Bonus: Theory and Practice](http://www.efficientfrontier.com/ef/996/rebal.htm){:target="_blank"} (Efficient Frontier, 1996). Selling a little of the asset that rose and buying the one that fell earns something extra, he wrote, and most for assets with high volatility and a low correlation with the rest of the portfolio. In the same piece he named the limit, which is that a portfolio that is never rebalanced only does better when the long-term returns of its assets differ by more than 5 percent. Shares and bonds are such a pair, and the untouched portfolio drifted toward the one that earned more:
+William Bernstein gave the idea its name in [The Rebalancing Bonus: Theory and Practice](http://www.efficientfrontier.com/ef/996/rebal.htm){:target="_blank"} (Efficient Frontier, 1996). Selling a little of the asset that rose and buying the one that fell earns something extra, he wrote, and most for assets that swing a lot and don't move in step. He also named the limit: a portfolio that is never rebalanced does better when one asset beats the other by more than about 5 percent a year over the long run. Shares beat bonds by close to that, and the untouched portfolio drifted toward them:
 
 {% capture code_value %}
 ```python
@@ -88,15 +88,15 @@ fall_from_peak = value / value.cummax().clip(lower=100) - 1
 {% endcapture %}
 {% include ft-chart.html id="reb-value" src="/assets/data/article-charts.json" label="Value of 100 dollars in a US 60/40 portfolio of shares and ten-year Treasury bonds rebalanced every January and never rebalanced, and the share of each in stocks, February 1871 to December 2025" code=code_value mcp="What were the Real Total Return Price, the Consumer Price Index and the Long Interest Rate in Robert Shiller's US stock market data at the end of each year from 1871 to 2025?" %}
 
-**Left alone, the portfolio had 95% of its money in shares by the 1929 crash and 99.9% by 2025.** Shares returned 9.4% a year and bonds 4.6%, so every year the shares grew into a larger part of it. That is why it ended with five times the money of the rebalanced portfolio.
+**Left alone, the portfolio had 95% of its money in shares by the 1929 crash and almost all of it by 2025.** Shares returned about twice as much a year as bonds, so every year they grew into a larger part of it. That is why it ended with five times the money of the rebalanced portfolio.
 
-It paid for that in the falls. From the peak in September 1929 to the low in the summer of 1932, the untouched portfolio lost 77% of its value and the rebalanced one 60%. When the dot-com bubble burst in 2000, the untouched portfolio was a stock portfolio in all but name and lost 41%, against 17%. Its volatility over the whole period was 12.4% a year, close to that of shares, against 8.5% for the rebalanced one.
+It paid for that in the crashes. From the peak in the autumn of 1929 to the low in the summer of 1932, the untouched portfolio lost 77% of its value and the rebalanced one 60%. Over the whole period its ups and downs from year to year were about half as large again as those of the rebalanced portfolio, close to those of shares alone.
 
 The 1.1 points a year that the untouched portfolio earned more are therefore the return on the extra shares it held, and they came with the extra risk.
 
-## The Bonus Was 0.4 Points, as the Formula Predicts
+## Rebalancing Earned a Small Bonus, as the Formula Predicts
 
-The measurable part of the idea comes from David Booth and Eugene Fama in [Diversification Returns and Asset Contributions](https://doi.org/10.2469/faj.v48.n3.26){:target="_blank"} (Financial Analysts Journal, 1992). A portfolio kept at fixed weights earns a higher compound return than the weighted average of the compound returns of its parts. The difference, the diversification return, is about half the gap between the weighted average variance of the assets and the variance of the portfolio. Put simply, the more the assets swing and the less they move together, the larger it is. Robert Fernholz and Brian Shay had derived the same mechanism ten years earlier in [Stochastic Portfolio Theory and Stock Market Equilibrium](https://econpapers.repec.org/RePEc:bla:jfinan:v:37:y:1982:i:2:p:615-24){:target="_blank"} (Journal of Finance, 1982). For the US 60/40, the formula and the record agree:
+The measurable part of the idea comes from David Booth and Eugene Fama in [Diversification Returns and Asset Contributions](https://doi.org/10.2469/faj.v48.n3.26){:target="_blank"} (Financial Analysts Journal, 1992). A portfolio kept at fixed weights earns a little more per year than the weighted average of what its parts earned. The reason is that the portfolio swings less than its parts, and a return that swings less compounds to more. The more the two assets swing and the less they move together, the larger the bonus. Robert Fernholz and Brian Shay had derived the same mechanism ten years earlier in [Stochastic Portfolio Theory and Stock Market Equilibrium](https://econpapers.repec.org/RePEc:bla:jfinan:v:37:y:1982:i:2:p:615-24){:target="_blank"} (Journal of Finance, 1982). For the US 60/40, the formula and the record agree:
 
 {% capture code_bonus %}
 ```python
@@ -163,15 +163,15 @@ return_per_year = pd.Series({
 {% endcapture %}
 {% include ft-chart.html id="reb-bonus" src="/assets/data/article-charts.json" label="Return per year of US shares, ten-year Treasury bonds, their 60/40 average, a 60/40 portfolio rebalanced every January and one never rebalanced from 1871 to 2025, and the bonus above the average measured and from the Booth and Fama formula, 1871 to 1992 and 1993 to 2025" code=code_bonus mcp="What was the yearly growth of the Real Total Return Price in Robert Shiller's US stock market data from 1871 to 2025?" %}
 
-**The rebalanced portfolio returned 7.9% a year against 7.5% for the average of its parts, a bonus of 0.4 points that the formula also put at 0.4.** Over 155 years that is the difference between $100 growing to about $12.7 million and to about $6.9 million.
+**The rebalanced portfolio returned 7.9% a year, about 0.4 points more than the average of its parts, and the formula put the bonus at 0.4 as well.** Over 155 years that small difference added up: $100 grew to about $12.7 million instead of about $6.9 million.
 
-The bonus held up after the paper. From 1871 to 1992 it was 0.40 points a year, and from 1993 to 2025, data Booth and Fama could not have seen, it was 0.51. Both times the formula came within a few hundredths of a point. That is to be expected, because the bonus is arithmetic and doesn't depend on investors overlooking something, so publishing it can't make it go away.
+The bonus also held up in the years from 1993 to 2025, after the paper was published. That is to be expected, because the bonus is arithmetic and doesn't depend on investors overlooking something, so publishing it can't make it go away.
 
-What the bonus does not say is that rebalancing beats leaving the portfolio alone. The untouched portfolio also beat the average of its parts, by much more, because it let the better asset grow. That comparison needs portfolios with the same risk.
+The bonus doesn't say that rebalancing beats leaving the portfolio alone. The untouched portfolio beat the average of its parts by far more, because it let the better asset grow. A fair comparison needs portfolios with the same risk.
 
 ## With the Same Risk, Rebalancing Won Nine Times in Ten
 
-A fair test gives both portfolios the same share in stocks. For every 20-year span from 1871 to 2025, I took the average share in stocks of the untouched portfolio over those years and rebalanced every January to that share instead of to 60%. The two then swing about as much. With that, the rebalanced portfolio came out ahead in almost every span:
+A fair test gives both portfolios the same share in stocks. For every 20-year span from 1871 to 2025, I took the average share in stocks the untouched portfolio had over those years and rebalanced a second portfolio every January to that share instead of to 60%. The two then carry about the same risk, and the rebalanced one came out ahead in almost every span:
 
 {% capture code_spans %}
 ```python
@@ -232,15 +232,13 @@ spans = pd.DataFrame(spans).T
 {% endcapture %}
 {% include ft-chart.html id="reb-spans" src="/assets/data/article-charts.json" label="Return per year of a rebalanced US portfolio above one left alone over 20-year spans from 1871-1890 to 2006-2025, with the same average share in stocks, and with both starting at 60/40 against how far stocks beat bonds" code=code_spans mcp="What was the Long Interest Rate in Robert Shiller's US stock market data at the end of each year from 1940 to 1965?" %}
 
-**With the same share in stocks, rebalancing returned more in 123 of 136 twenty-year spans, by a median 0.35 points a year.** Spans of ten and 30 years give the same picture, ahead in about nine of ten. The worst span, from 1937 to 1956, cost 0.55 points a year. That is the bonus Booth and Fama describe, measured against the alternative an investor really has.
+**With the same share in stocks, rebalancing returned more in nine of ten 20-year spans, typically by about a third of a point a year.** That is the bonus Booth and Fama describe, measured against the alternative an investor really has.
 
-Start both portfolios at 60/40 instead and the untouched one, with its growing share in stocks, wins whenever shares run far ahead. Rebalancing still came out ahead in 61% of spans, but in every one of the 37 spans where stocks beat bonds by more than 5 points a year, leaving it alone returned more. Below that line rebalancing won in 84% of spans, which is close to Bernstein's rule.
+Start both portfolios at 60/40 instead, and the untouched one ends up with a growing share in stocks. It then wins whenever shares run far ahead of bonds. In every 20-year span in which shares beat bonds by more than 5 points a year, leaving the portfolio alone returned more, as Bernstein's rule says. The widest gap came in the two decades after the Second World War, when shares boomed and bond yields slowly rose.
 
-The widest gap came in the two decades after the Second World War, when shares boomed and bond yields slowly rose. From 1942 to 1961 stocks beat bonds by 14.5 points a year, and the untouched portfolio returned 2.8 points a year more. It also held far more shares by the end of it.
+## Almost Every Market Shows the Same Bonus
 
-## Fifteen of 16 Markets Show the Same Bonus
-
-The US record is one market with a strong stock market. The Jordà-Schularick-Taylor data give the yearly real returns of shares and government bonds in 16 markets, including some that went through hyperinflation, war and revolution. With the same test, rebalanced every year to the same average share in stocks, the bonus turned up almost everywhere:
+The US record is one market with a strong stock market. The Jordà-Schularick-Taylor data give the yearly returns after inflation of shares and government bonds in 16 markets, including some that went through hyperinflation, war and revolution. With the same test, rebalanced every year to the same average share in stocks, the bonus turned up almost everywhere:
 
 {% capture code_markets %}
 ```python
@@ -295,15 +293,13 @@ average_market = np.mean([per_year(markets[country]) for country in markets])
 {% endcapture %}
 {% include ft-chart.html id="reb-markets" src="/assets/data/article-charts.json" label="Return per year of a rebalanced 60/40 portfolio above one left alone with the same average share in stocks in 16 markets from 1900 to 2020, and the share of each market at the start of 2020 in 15 stock markets held in equal parts from 1900 and never rebalanced" code=code_markets mcp="What were the yearly real total returns of equity in Portugal, France, Italy and the United States from 1970 to 1980, in the Jorda-Schularick-Taylor data?" %}
 
-**With the same average share in stocks, rebalancing a 60/40 portfolio returned more in 15 of 16 markets from 1900 to 2020, by a median 0.2 points a year.** Sweden was the exception, by 0.02 points. The largest bonus, 0.56 points a year, came in Portugal, where shares lost almost all of their real value in the years after the Carnation Revolution of 1974, which ended the dictatorship and was followed by nationalisations, and bonds did not.
+**With the same average share in stocks, rebalancing a 60/40 portfolio returned more in 15 of 16 markets from 1900 to 2020, typically by about a fifth of a point a year.** Sweden was the only exception, by a tiny margin. The largest bonus came in Portugal, where shares lost almost all of their real value after the Carnation Revolution of 1974, which ended the dictatorship and was followed by nationalisations, while bonds did not.
 
-The same mechanism works between stock markets, but there it ran into markets that kept falling. Fifteen markets held in equal parts from 1900 and rebalanced every year returned 5.5% a year in real terms, while the average market returned 4.0%. That is a diversification return of 1.5 points, far more than in a stock-bond mix, because whole markets swing a lot and move apart. The untouched version, though, returned 5.4%, almost as much, and swung a little less, because its money had moved to the steadiest markets, such as Australia and the United States, while the rebalanced one kept a fifteenth in Germany and Italy, the most volatile.
-
-The reason is in where its money went. By 2020 the United States and Australia held more than half of the untouched portfolio, and France, Portugal and Italy, where shares earned little or nothing after inflation over 120 years, close to none. Rebalancing kept topping those markets up every year. Over 20-year spans rebalancing was still ahead in 89% of them, but over the full 120 years the markets that kept falling ate most of the bonus.
+In a mix of stock markets only, the bonus mostly went missing. Fifteen stock markets held in equal parts from 1900 and rebalanced every year returned hardly more than the same portfolio left alone, because rebalancing kept topping up the markets that kept falling. Left alone, more than half of the money had moved to the United States and Australia by 2020, while France, Portugal and Italy, where shares earned little or nothing after inflation over 120 years, had shrunk to almost nothing.
 
 ## How Often to Rebalance Hardly Mattered
 
-The rule itself is the first trap. Rebalancing every January, every third January or only when the share in stocks drifted 5 or 10 points from 60% gave almost the same result:
+How often to rebalance made little difference. Rebalancing every January, every third January, or only when the share in stocks drifted 5 or 10 points from 60% gave almost the same result:
 
 {% capture code_rules %}
 ```python
@@ -362,19 +358,17 @@ rules = pd.DataFrame(rules).T
 {% endcapture %}
 {% include ft-chart.html id="reb-rules" src="/assets/data/article-charts.json" label="Return, volatility and share traded per year of a US 60/40 portfolio rebalanced every January, every third January, when 5 or 10 points off and never, February 1871 to December 2025" code=code_rules mcp="What were the Real Total Return Price and the Long Interest Rate in Robert Shiller's US stock market data at the end of each year from 1995 to 2025?" %}
 
-**Every rule returned between 7.8% and 7.9% a year, against 9.0% for never rebalancing.** A 10-point band traded about half as much as a yearly reset, and costs of 0.2% on every dollar traded changed none of the results by more than a hundredth of a point. The choice of rule is a question of convenience and taxes, which this test leaves out: in a taxable account, selling the winner every year realises gains that holding would defer.
+**Every rule returned about 7.9% a year, against 9.0% for never rebalancing.** A 10-point band traded about half as much as a yearly reset, and trading costs barely changed any of the results. The choice of rule is a question of convenience and taxes, which this test leaves out: in a taxable account, selling the winner every year realises gains that holding would defer.
 
-Next to that, there is a trap in the data. Shiller's prices and yields are monthly averages of daily values, which makes one month's return look partly like the next. A rule that rebalances every month then looks worse than it was, so I left it out. Any test of rebalancing frequency on averaged data has this problem.
-
-The last trap is the yardstick. The comparison at the same share in stocks uses the average share of the untouched portfolio, which is only known afterwards. It measures what rebalancing does at a given level of risk, and nobody could have followed it as a rule. And a test against a portfolio left at 60/40 will show rebalancing losing in any period where shares far outran bonds, which says more about how much stock risk paid than about rebalancing.
+The fair comparison also uses something nobody knew at the time: the average share in stocks of the untouched portfolio, which is only known afterwards. It measures what rebalancing does at a given level of risk and is not a rule anyone could have followed. And a test against a portfolio left at 60/40 will show rebalancing losing in any period where shares far outran bonds, which says more about how much stock risk paid than about rebalancing.
 
 ## What This Means for a Rebalancing Policy
 
-Rebalancing is first a risk decision, and the record supports it. It kept a 60/40 portfolio at 60/40 for 155 years. Left alone, the same portfolio was almost all shares by 1929 and fell 77% in the crash that followed. Comparing a rebalanced portfolio with one that drifted mixes two decisions, the mix and the rebalancing, and the drifted one's higher return is the price of its higher risk.
+Rebalancing is first a risk decision, and the record supports it. It kept a 60/40 portfolio at 60/40 for 155 years, while the same portfolio left alone was almost all shares by 1929 and fell 77% in the crash that followed. Comparing a rebalanced portfolio with one that drifted mixes two decisions, the mix and the rebalancing, and the drifted one's higher return is the price of its higher risk.
 
-The bonus itself is real and small: about 0.4 points a year above the average of a stock-bond mix, and 0.2 to 0.35 points above a portfolio left alone at the same risk. It held after Booth and Fama published, in 15 of 16 markets, and after realistic trading costs. In a return assumption I would count it as a small plus, about the size of a fund's fee.
+The bonus itself is real and small, a few tenths of a point a year. It held after Booth and Fama published, in 15 of 16 markets and after trading costs. In a return assumption I would count it as a small plus, about the size of a fund's fee.
 
-What would change that is a long stretch in which one asset beats the others by more than about 5 points a year, as shares did in the two decades after the Second World War. The series to watch is the gap in return between the assets over ten or 20 years, next to their correlation. When that gap stays wide, the portfolio left alone wins and rebalancing keeps the risk down at a cost.
+What would change that is a long stretch in which one asset beats the other by more than about 5 points a year, as shares did in the two decades after the Second World War. The series to watch is the gap in return between the assets over ten or 20 years, and how closely they move together. When that gap stays wide, the portfolio left alone wins and rebalancing keeps the risk down at a cost.
 
 ### Data and method
 
