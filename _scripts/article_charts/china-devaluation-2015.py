@@ -173,10 +173,15 @@ def charts() -> dict:
         return pd.Series((path / sp500.loc[last_close_before] * 100).to_numpy(), index=range(-before, after + 1))
 
     paths = pd.DataFrame({"2015": around("2015-08-10"), "2019": around("2019-08-02")})
+
+    # where it stands: the same exchange rate up to the end of 2025
+    recent = Economics(start_date="2019-01-01", end_date="2025-12-31").get_exchange_rates(period="daily")
+    recent.index = recent.index.astype(str)
+    yuan_since_2019 = recent["China"].dropna().loc["2019-01-02":"2025-12-31"]
     out["cny-then-now"] = {
         "type": "tabs",
         "title": "The yuan in 2019 and the S&P 500 after two falls of the yuan",
-        "subtitle": "Yuan per US dollar, daily, 2 January to 31 December 2019; and the S&P 500 from 20 trading days before to 60 trading days after 11 August 2015 and 5 August 2019, last close before that day = 100",
+        "subtitle": "Yuan per US dollar, daily, 2 January to 31 December 2019 and 2 January 2019 to 31 December 2025; and the S&P 500 from 20 trading days before to 60 trading days after 11 August 2015 and 5 August 2019, last close before that day = 100",
         "note": [
             "Day 0 is the last close before the yuan fell: 10 August 2015 and 2 August 2019. Day 1 is the day of the fall.",
             "A dollar cost 6.9384 yuan on 2 August 2019 and 7.0385 on 5 August, 1.4% more, the largest one-day fall of the yuan since 11 August 2015.",
@@ -184,6 +189,7 @@ def charts() -> dict:
         "source": f"{BIS_SOURCE}; {SP_SOURCE}",
         "tabs": [
             tab("Yuan in 2019", chart("line", "Yuan per US dollar", yuan.loc["2019-01-02":"2019-12-31"].to_frame("yuan"), {"yuan": "Yuan per dollar"}, "ratio", 4)),
+            tab("2019 to 2025", chart("line", "Yuan per US dollar", yuan_since_2019.to_frame("yuan"), {"yuan": "Yuan per dollar"}, "ratio", 4)),
             tab("S&P 500", chart("line", "S&P 500 around 11 August 2015 and 5 August 2019", paths, {"2015": "Around 11 August 2015", "2019": "Around 5 August 2019"}, "number", 1, xname="Trading days from the last close before the yuan fell")),
         ],
     }
@@ -207,6 +213,7 @@ def charts() -> dict:
         "others 24 Aug, 30 Sep": (others.loc["2015-08-24"].round(1).to_dict(), others.loc["2015-09-30"].round(1).to_dict()),
         "reserves 2014 2015 2016": (reserves["2014"], reserves["2015"], reserves["2016"], reserves["2016"] - reserves["2014"], reserves["2016"] / reserves["2014"] - 1),
         "2019 yuan": (yuan["2019-08-02"], yuan["2019-08-05"], change["2019-08-05"], yuan.loc["2019-01-02":"2019-12-31"].idxmax(), yuan.loc["2019-01-02":"2019-12-31"].max(), yuan["2019-12-31"]),
+        "since 2019": (yuan_since_2019.idxmin(), yuan_since_2019.min(), yuan_since_2019.idxmax(), yuan_since_2019.max(), yuan_since_2019.iloc[-1], yuan_since_2019.index[-1], yuan_since_2019.iloc[-1] / yuan["2015-08-10"] - 1, (yuan_since_2019.loc["2023-01-01":] > 7).mean()),
         "2019 sp500": (sp500["2019-08-02"], sp500["2019-08-05"], sp500.pct_change()["2019-08-05"], vix["2019-08-05"]),
         "paths day 1, 11, 20, 60": paths.loc[[1, 3, 4, 8, 11, 20, 60]].round(1).to_dict(),
         "paths min": (paths.idxmin().to_dict(), paths.min().round(1).to_dict()),
