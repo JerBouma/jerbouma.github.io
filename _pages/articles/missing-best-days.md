@@ -4,8 +4,8 @@ seo_title: "Missing the Best Days in the Stock Market: Tested Since 1926"
 date: 2028-02-03 15:00:00 +0100
 last_modified_at: 2028-02-03
 permalink: /articles/missing-best-days
-excerpt: "Without its ten best days since 1926, the US stock market returned 9.1% a year instead of 10.2%. Half of the best days came within a week of one of the worst, though, and without both it returned 10.4%."
-description: "Missing the best days in the stock market, tested on US shares from 1926 to 2025: what ten days cost, why they came with the worst days, and what sellers missed."
+excerpt: "Without its ten best days since 1926, the US stock market returned 9.1% a year instead of 10.2%. But half of the best days came within a week of one of the worst, and without both kinds the return was slightly higher than holding."
+description: "Missing the best days in the stock market, tested on US shares from 1926 to 2025: what ten days cost, why they came right next to the worst days, and what an investor who sold after a fall really missed."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "Fund companies like to show what an investor loses by missing the market's ten best days. The number is real, but it leaves out where those days came from. A hundred years of daily returns show what a seller actually missed."
 key_points:
-  - "From July 1926 to December 2025 the US stock market returned 10.2% a year with dividends. Without its ten best days it was 9.1%, and $100 grew to $585,000 instead of $1.6 million."
-  - "Half of the 50 best days came within a week of one of the 50 worst, against 1.5% of ordinary days. Without the ten best and the ten worst days the return was 10.4%."
-  - "An investor who stepped out for a month after every fall of 3% in a day missed nine of the ten best days and all ten worst. They earned 9.9% a year, and from 1987 they were 1.3 points a year behind holding."
+  - "From 1926 to 2025 the US stock market returned 10.2% a year with dividends, and 9.1% without its ten best days. Only someone who picks the days afterwards can miss exactly those ten."
+  - "Half of the best days came within a week of one of the worst. Without the ten best and the ten worst days together, the return was slightly higher than holding."
+  - "An investor who stepped out for a month after every big daily fall missed both kinds of days. They ended up a little behind holding, and since 1987 more than a point a year behind."
 cover:
   image: /assets/images/articles/missing-best-days/cover.jpg
   alt: "Painting of four boys and a fisherman in a small sailing boat heeling over in a fresh wind on a choppy green sea, with a schooner on the horizon."
@@ -30,13 +30,13 @@ cover:
 
 On 13 October 2008, a month after Lehman Brothers failed, US shares rose 11.4% in a single day. Only one day since 1926 was better. Two days later they fell 8.8%, one of the ten worst days in the same hundred years.
 
-Fund companies like to show what it costs to miss days like the first one. From July 1926 to December 2025 the US stock market returned 10.2% a year with dividends, and 9.1% without its ten best days. Does missing them really cost that much? Only for an investor who is out on the best days and still in on the worst ones, and the data shows how rarely that could happen. Half of the 50 best days came within a week of one of the 50 worst, and leaving out the ten best and the ten worst days together gives 10.4% a year, slightly more than holding.
+Fund companies like to show what it costs to miss days like the first one. From July 1926 to December 2025 the US stock market returned 10.2% a year with dividends, and 9.1% without its ten best days. Does missing them really cost that much? Only for an investor who is out on the best days and still in on the worst ones, and that hardly ever happens, because half of the best days came within a week of one of the worst. Leave out the ten best and the ten worst days together, and the return was slightly higher than simply holding.
 
 None of this makes market timing a good idea. Staying invested is the sound default, because nobody can pick these days in advance. What the test shows is how little the famous number proves on its own, and what an investor who sold after a bad day really missed. It uses Kenneth French's daily returns of all US shares with dividends, 26,151 trading days from July 1926 to December 2025.
 
-## Ten Days Out of 26,151 Cost a Ninth of the Return
+## Ten Days Out of a Century Cost a Ninth of the Return
 
-Javier Estrada tested the idea on the Dow and 15 other markets in [Black Swans and Market Timing: How Not to Generate Alpha](https://doi.org/10.3905/joi.2008.710917){:target="_blank"} (Journal of Investing, 2008). On the Dow Jones Industrial Average from 1900 to 2006, $100 grew to $25,746. Without the ten best days it was $9,008, and without the ten worst $78,781. His conclusion was that the odds against successful timing are staggering. Here is the same test on the whole US market, with Treasury bills on the days left out:
+Javier Estrada tested the idea on the Dow and 15 other markets in [Black Swans and Market Timing: How Not to Generate Alpha](https://doi.org/10.3905/joi.2008.710917){:target="_blank"} (Journal of Investing, 2008). On the Dow Jones Industrial Average from 1900 to 2006, $100 grew to about $26,000, and to about $9,000 without the ten best days. His conclusion was that the odds against successful timing are staggering. I ran the same test on the whole US market, with the money in Treasury bills, short-term US government loans, on the days left out. The more days left out, the further the two outcomes drift apart:
 
 {% capture code_days %}
 ```python
@@ -78,15 +78,13 @@ for start in ("1926-07-01", "2006-01-01"):
 {% endcapture %}
 {% include ft-chart.html id="mbd-days" src="/assets/data/article-charts.json" label="Return per year of the US stock market without its 5 to 100 best days, worst days or both, July 1926 to December 2025 and January 2006 to December 2025" code=code_days mcp="Using Kenneth French's daily US market return and Treasury bill rate, what was the compound return per year of the US stock market from July 1926 to December 2025, and what would it have been with Treasury bills on its 10 best days, its 10 worst days, or both?" %}
 
-**Without the ten best days the return fell to 9.1% a year from 10.2%.** Over a century that is a lot of money: $100 became $585,000 instead of $1.6 million. Without the ten worst days it became $5.0 million.
+**Without the ten best days the return fell to 9.1% a year from 10.2%.** Over a century that adds up to a lot of money: $100 became about $585,000 instead of $1.6 million.
 
-The second tab shows the kind of window fund companies tend to use, twenty years. From 2006 to 2025 the market returned 11.2% a year, and 6.8% without its ten best days, so the cost is four times as large. Ten days are a far bigger part of twenty years than of a hundred.
-
-It also depends entirely on which days you leave out. When I left out ten days picked at random, 2,000 times over, the return barely moved from 10.2%. The whole cost comes from taking out exactly the best ten, a list you can only make afterwards.
+It depends entirely on which ten days you leave out, though. When I left out ten days picked at random, many times over, the return barely moved. The whole cost comes from taking out exactly the best ten, a list you can only make afterwards.
 
 ## The Best Days Came in the Worst Weeks
 
-Daily returns aren't spread evenly over time. [Volatility comes in clusters](/articles/volatility-clustering-garch): calm years with small moves, and short stretches in which large gains and large losses follow each other. That is where the extreme days of both kinds come from. Here are the 50 best and 50 worst days by year, with the crises marked:
+Volatility is how much prices swing from day to day, and it isn't spread evenly over time. [It comes in clusters](/articles/volatility-clustering-garch): calm years with small moves, and short stretches in which large gains and large losses follow each other. That is where the extreme days of both kinds come from, and they kept turning up in the same few crises:
 
 {% capture code_cluster %}
 ```python
@@ -123,15 +121,15 @@ by_volatility = pd.DataFrame({"50 best days": tenth.reindex(best).value_counts()
 {% endcapture %}
 {% include ft-chart.html id="mbd-cluster" src="/assets/data/article-charts.json" label="Number of the 50 best and 50 worst days of the US stock market in each year and by the volatility of the month before, July 1926 to December 2025" code=code_cluster mcp="What were the ten largest daily gains and the ten largest daily losses of the S&P 500 index ^GSPC between January 2000 and December 2025, and on which dates did they happen?" %}
 
-**Half of the 50 best days came within five trading days of one of the 50 worst.** For an ordinary day that share is 1.5%. Thirty of the best days fell in the 1930s, during the Great Depression, and most of the rest in the crash of 1929, the financial crisis of 2008 and the pandemic of 2020.
+**Of the 50 best days since 1926, half came within a week of one of the 50 worst.** For an ordinary trading day that hardly ever happened. More than half of the best days fell in the 1930s, during the Great Depression, and most of the rest in the crash of 1929, the financial crisis of 2008 and the pandemic of 2020.
 
-The largest gain of all, 15.7%, came on 15 March 1933, the first trading day after [Roosevelt's bank holiday](/articles/bank-holiday-1933) closed every bank in the country. In March 2020, while the pandemic spread, the market fell 9.6%, rose 9.0% the next day and fell 12.0% on the trading day after that. And one of the best days of the whole period came in April 2025, a week after the United States announced broad new import tariffs, when the president paused most of them for 90 days.
+The largest gain of all came on 15 March 1933, the first trading day after [Roosevelt's bank holiday](/articles/bank-holiday-1933) had closed every bank in the country. In March 2020, while the pandemic spread, the market fell almost a tenth in a day, rose nearly as much the next day and fell even further the day after. And one of the best days of the whole period came in April 2025, a week after the United States announced broad new import tariffs, when the president paused most of them for 90 days.
 
-The second tab sorts every day by how volatile the month before it was. Forty-eight of the 50 best days came in the most volatile tenth, and so did 37 of the 50 worst. By another measure, 76% of the best days came when the market stood below its [200-day moving average](/articles/200-day-moving-average), against 28% of all days. In other words, the best days belong to falling markets.
+Sorting every day by how much the market swung in the month before it gives the same picture. Almost all of the best days, and most of the worst, came after the most turbulent months. The best days belong to falling markets.
 
 ## A Seller Who Stepped Out After a Bad Day Missed Both
 
-A real investor doesn't get to choose days from a list. Take one who sells after every day on which the market falls 3% or more and comes back a month later. That happened 280 times since 1926, and they were out of the market 12% of the time. Their account next to holding, and next to a fixed mix with the same 88% in shares:
+A real investor doesn't get to choose days from a list. Take one who sells after every day on which the market falls 3% or more, keeps the money in Treasury bills and comes back a month later. Over a century their money grew almost as much as that of someone who simply held on:
 
 {% capture code_seller %}
 ```python
@@ -177,17 +175,17 @@ missed_worst = out[market.nsmallest(10).index].mean()
 {% endcapture %}
 {% include ft-chart.html id="mbd-seller" src="/assets/data/article-charts.json" label="Value of 100 dollars in the US stock market held every day, out for a month after every fall of 3% in a day and in a fixed mix of shares and Treasury bills, and their return per year before and after 1987, July 1926 to December 2025" code=code_seller mcp="Using Kenneth French's daily US market return and Treasury bill rate, what was the compound return per year from July 1926 to December 2025 of holding the US stock market every day, and of holding Treasury bills for 21 trading days after every day on which the market fell 3 percent or more?" %}
 
-**The seller missed nine of the ten best days and all ten of the worst, and earned 9.9% a year against 10.2%.** The best days came so soon after a large fall that someone who left after one was almost always still out. The same went for the worst days, which is why the gap is small. Their worst fall was 60% instead of 84%.
+**The seller missed nine of the ten best days and all ten of the worst, and ended up only a little behind holding.** They earned 9.9% a year against 10.2%. The best days came so soon after a large fall that someone who left after one was almost always still out, and the same went for the worst days. Their deepest fall from a peak was smaller too, about 60% against 84% for holding.
 
-The split in the second tab matters more. Up to 1986 the seller was slightly ahead of holding, also after a cost of 0.1% per trade. From 1987, the year of the Black Monday crash, they earned 10.0% a year against 11.2%, and less than the fixed mix too. Neither gap is large enough to rule out chance, so the fair reading is that stepping out after a fall added no return. Waiting three months instead of one makes it worse: from 1987 that seller earned 7.3% a year. After a crash, the rebound came sooner than most sellers came back.
+Since 1987, the year of the Black Monday crash, the seller did worse: about 10% a year against 11% for holding. That gap could simply be chance, so the fair reading is that stepping out after a fall added no return. A fixed mix that always held the seller's average share in shares, 88%, and the rest in bills did slightly better since 1987, and it lowered the risk without any signal. Coming back after three months instead of one made it worse still, because after a crash the rebound came sooner than most sellers came back.
 
-This matches what I found for [the 200-day moving average](/articles/200-day-moving-average). Stepping out after falls lowered the risk, but from the late 1980s it added no return, and the fixed mix gets the lower risk without a signal.
+That matches what I found for [the 200-day moving average](/articles/200-day-moving-average): stepping out after falls lowered the risk, but from the late 1980s it added no return.
 
 ## The Shorter the Window, the Bigger the Cost Looks
 
-The first trap is the window. Over a hundred years the ten best days cost 1.1 points a year, and from 2006 to 2025 they cost 4.3 points. The number in a brochure depends mostly on how short a period it was measured over and whether a crisis like 2008 or 2020 sits in it.
+Over a hundred years the ten best days cost about a point a year. Over the twenty years from 2006 to 2025, the kind of window fund companies tend to use, they cost about four points, because ten days are a far bigger part of twenty years than of a hundred. The number in a brochure depends mostly on how short its period is and whether a crisis like 2008 or 2020 sits in it.
 
-The second is the period after Estrada's sample, which ends in 2006. Ten days left out before and after, and in three other markets:
+Estrada's sample ends in 2006. The years after it, and markets outside the United States, tell the same story:
 
 {% capture code_checks %}
 ```python
@@ -233,19 +231,17 @@ by_market = pd.DataFrame(by_market).T
 {% endcapture %}
 {% include ft-chart.html id="mbd-checks" src="/assets/data/article-charts.json" label="Return per year without the ten best days, the ten worst days or both, in the US stock market before and after 2006, and in the United States, Europe, Japan and Asia Pacific ex Japan from July 1990 to December 2025" code=code_checks mcp="Using Kenneth French's daily market returns for Europe and Japan in US dollars, what was the compound return per year of each from July 1990 to December 2025, and what would it have been without its 10 best days, its 10 worst days, or both?" %}
 
-**From 2007 the ten best days cost 4.5 points a year, against 1.3 points before.** Leaving out both kinds of days still gave slightly more than holding in both periods, 10.2% against 10.1% up to 2006 and 11.3% against 10.9% after. The swings got wilder, but the best and worst days kept coming together.
+**Since 2007 the swings got wilder, but the best and worst days still came together.** Before and after 2007, leaving out the ten best and the ten worst days together gave slightly more than holding. Japan shows it most clearly. Its shares returned less than 3% a year in dollars from 1990, almost nothing without their ten best days, and about the same as holding without both.
 
-The other markets show the same pattern. Japanese shares returned 2.8% a year in dollars from 1990, 0.3% without their ten best days and 2.7% without both. In Europe the numbers were 7.7%, 5.4% and 7.9%.
-
-The third trap is what the missed days earn. The test puts the money in Treasury bills on those days, and most brochures assume it earns nothing. Over a hundred years that hardly matters, since ten days of interest are a rounding error. What matters more is that every version assumes the investor is back the next day, and the seller above shows what happens when they come back later.
+Most brochures assume the money earns nothing on the missed days, while this test puts it in Treasury bills. Over a hundred years that hardly matters. What matters more is that every version assumes the investor is back the next day, and the seller above shows what happens when they come back later.
 
 ## What This Means for an Investment Policy
 
-Staying invested remains the sensible default. The missing-the-best-days number is a weak argument for it, though, because it measures something no investor can do: miss a list of days picked afterwards. The fair question for any rule that takes risk off after a fall is what it earns next to a fixed mix with the same share in shares, over a full cycle and after the rebound. On US data that rule lowered the risk and added no return, and from 1987 it was more than a point a year behind.
+Staying invested remains the sensible default. The missing-the-best-days number is a weak argument for it, though, because it measures something no investor can do: miss a list of days picked afterwards. The fair test for a rule that steps out after a fall is to put it next to a fixed mix with the same share in shares, over a full cycle. On US data such a rule lowered the risk, added no return, and since 1987 it was more than a point a year behind holding.
 
-For an investment policy I would draw two things from it. Decide in advance how much risk the portfolio carries and rebalance to it, so a bad week doesn't become a decision. And if the policy allows a de-risking trigger, write down when you go back in, because the cost came from the waiting: a month out cost 1.3 points a year from 1987, three months nearly 4 points.
+For an investment policy I would draw two things from it. Decide in advance how much risk the portfolio carries and rebalance to it, so a bad week doesn't become a decision. And if the policy allows stepping out after a fall, write down when you go back in, because the cost came from the waiting: the longer the seller stayed out, the more it cost.
 
-What would change my mind is a period in which the best days stop following the worst ones. In a hundred years of US data they kept coming together, and in Europe, Japan and the rest of Asia leaving out both kinds of days changed the return by less than half a point a year.
+What would change my mind is a period in which the best days stop following the worst ones. In a hundred years of US data, and in Europe, Japan and the rest of Asia since 1990, they kept coming together.
 
 ### Data and method
 
