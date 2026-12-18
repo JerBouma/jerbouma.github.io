@@ -4,7 +4,7 @@ seo_title: "Inflation After WW2: 19.7% in 1947, Below Zero by 1949"
 date: 2027-10-26 15:00:00 +0200
 last_modified_at: 2027-10-26
 permalink: /articles/inflation-after-ww2
-excerpt: "Consumer prices in the United States were 19.7% higher in March 1947 than a year earlier, nine months after the wartime price controls lapsed. By July 1949 they were 2.9% lower than a year before, and the bond yield had never been above 2.44%."
+excerpt: "When the wartime price ceilings came off in 1946, American prices rose by a third in two years and then stopped, while the bond yield stayed below 2.5%."
 description: "Inflation after WW2: US consumer prices rose 19.7% in the year to March 1947 once price controls ended, and fell in 1949. What money, the budget and shares did."
 layout: single
 classes: wide-sidebar article-document
@@ -13,11 +13,7 @@ collection: article
 tags: [Macroeconomics, History]
 share: true
 series: history
-standfirst: "Four years of price controls ended in the summer of 1946, and the price rises the war had held back arrived within months. They stopped without high interest rates, and shareholders lost money all the same."
-key_points:
-  - "Consumer price inflation in the United States went from 3.3% in June 1946, the last month of the wartime price controls, to 19.7% in March 1947, the highest value since June 1920."
-  - "Between 1939 and 1946 the money supply per unit of output rose 69% and consumer prices 40%. By 1948 the two were level again, at 76% and 73% above 1939."
-  - "Prices were falling by May 1949, after the federal budget had gone from a deficit of 20.9% of GDP in 1945 to a surplus of 4.3% in 1948. Real share prices fell 42.2% between May 1946 and June 1949."
+standfirst: "For four years the United States had set by law the price of most things its people bought, and in 1946 it let those prices go."
 cover:
   image: /assets/images/articles/inflation-after-ww2/cover.jpg
   alt: "A black and white photograph of a woman with a shopping trolley at the meat counter of a grocery store, turning to a young clerk in a white shirt and tie who holds a wrapped package behind the glass display."
@@ -28,20 +24,20 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In March 1947 consumer prices in the United States were 19.7% higher than a year earlier. In June 1946, the last month in which the wartime price controls were in force, that figure had been 3.3%.
+In the summer of 1946 the Second World War had been over for a year. Since 1942 the Office of Price Administration had set ceilings on most consumer prices, and meat, sugar and many other goods had been rationed. American households had spent the war earning good wages with little to buy, so they held a great deal of savings in bank deposits and war bonds.
 
-What happened to inflation after the Second World War? It came in one burst and went away again. Prices rose 31.0% between June 1946 and August 1948, and from May 1949 they were lower than a year before. In all that time the yield on long-term government bonds never rose above 2.44%, so high interest rates had no part in ending it. The episode shows what a price level does when a government creates money and holds prices down by law: the rise waits, and it arrives when the law goes. I follow consumer prices, the bond yield and share prices per month with [Robert Shiller's US market data](https://shillerdata.com/){:target="_blank"}, from 1941 to 1953, and money, output and the federal budget per year with the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"}, from 1939 to 1953.
+What happens to prices when a government that has created a lot of money lets go of them? In America after the war the answer came quickly, and then it stopped, which is the part of the story that is less well known. I follow consumer prices, the bond yield and share prices month by month in Robert Shiller's US market data, from 1941 to 1953, and money, output and the federal budget per year in the Global Macro Database, from 1939 to 1953.
 
-## Inflation Went From 3.3% to 19.7% in Nine Months
+## The Ceilings Came Off in One Summer and Autumn
 
-From the spring of 1942 most consumer prices in the United States had a legal ceiling, set by the Office of Price Administration, and many goods were rationed. The law behind the ceilings expired on 30 June 1946, after President Truman vetoed an extension that he found too weak. A new law followed on 25 July, the end of the controls on meat was announced on 14 October, and on 9 November nearly all of the others were dropped. Inflation as the change in the consumer price index on the same month a year earlier, with the index itself on the second tab:
+Congress sent President Truman a bill at the end of June 1946 that extended price control for another year, but in a form so weak that he vetoed it, writing that it "provides a sure formula for inflation".[^veto] Without a law, the ceilings lapsed on the last day of June. A thinner law came back a few weeks later, and in the months that followed shops ran short, of meat above all. In a radio address in October Truman blamed businesses that held on to their goods "gambling on the possibility of the release of price control", and announced that the controls on meat would go the next day.[^meat] In November he dropped nearly all of the rest, apart from rents and the rationing of sugar and rice.[^nov] Prices showed it within months:
 
 {% capture code_inflation %}
 ```python
 # pip install financetoolkit
 from financetoolkit import Economics
 
-economics = Economics(start_date="1871-01-01", end_date="1949-12-31")
+economics = Economics(start_date="1871-01-01", end_date="2025-12-31")
 
 data = economics.get_shiller_stock_market_data()
 prices = data["Consumer Price Index"].astype(float)
@@ -61,20 +57,26 @@ rise_to_peak = prices.loc[peak_month] / prices.loc["1946-06"] - 1
 
 # the price level with the last month of the controls at 100
 index = (prices / prices.loc["1946-06"] * 100).loc["1945-01":"1949-12"]
+
+# where it stands: the same inflation up to December 2025
+long_run = inflation.loc["1941-01":"2025-12"]
+highest_since = inflation.loc["1950-01":"2025-12"].idxmax(), inflation.loc["1950-01":"2025-12"].max()
+latest = inflation.loc["2025-12"]
+
 inflation = inflation.loc["1941-01":"1949-12"]
 ```
 {% endcapture %}
-{% include ft-chart.html id="pwi-inflation" src="/assets/data/article-charts.json" label="Consumer price inflation in the United States, monthly, 1941 to 1949, and the consumer price index with June 1946 at 100" code=code_inflation mcp="What was the year-over-year change in the consumer price index in Robert Shiller's US stock market data in each month from January 1946 to December 1949, in which month was it highest, and how much did the index rise between June 1946 and August 1948?" %}
+{% include ft-chart.html id="pwi-inflation" src="/assets/data/article-charts.json" label="Consumer price inflation in the United States, monthly, 1941 to 1949, the consumer price index with June 1946 at 100, and inflation from 1941 to 2025" code=code_inflation mcp="What was the year-over-year change in the consumer price index in Robert Shiller's US stock market data in each month from January 1941 to December 2025, in which month between 1946 and 1949 was it highest, and how much did the index rise between June 1946 and August 1948?" %}
 
-**Inflation rose from 3.3% in June 1946 to 19.7% in March 1947, the highest value since June 1920, when it was 23.7%.**
+**By the spring of 1947 prices were almost a fifth higher than a year before, the fastest rise since 1920.**
 
-The index rose 5.9% in July 1946 alone, the first month without ceilings. Inflation was 10% or more in 16 months between August 1946 and January 1948.
+On paper the ceilings had worked during the war, as inflation was low from 1943 onwards. But the price rises had only been put off, and they arrived in about two years. By the summer of 1948 consumer prices were close to a third above their level in the last month of the controls, and there they stopped. It was a single step in the price level, and no spiral of wages and prices followed it.
 
-On paper the ceilings had worked. Inflation was 13.2% in May 1942, and from June 1943 to June 1946 it averaged 2.7%. But the price rises had only been put off. On the second tab the index is 31.0% above its level of June 1946 by August 1948, and that is where it stopped. It was a step in the price level, taken in about two years, and no spiral followed.
+Nothing like it happened again in peacetime. The highest inflation since then came in the spring of 1980, after the Iranian revolution had sent the price of oil up for the second time in a decade, and it was about 15%. In December 2025 consumer prices were 2.7% higher than a year earlier.
 
-## Prices Rose 73% From 1939 to 1948 and Money per Unit of Output 76%
+## The War Had Left Behind Far More Money Than Goods
 
-The war was paid for largely with borrowed and newly created money. Between 1939 and 1945 the money supply, measured as M2 (cash, current accounts and savings deposits), became 2.6 times as large, while output became 1.9 times as large. To see what that means for prices I divide money by real GDP, which gives the amount of money for every unit of goods and services produced. Money per unit of output against consumer prices, with 1939 at 100:
+The war was paid for largely with borrowed and newly created money, and the money supply grew much faster than the amount the economy produced. Dividing the money supply by real output gives the amount of money for every unit of goods and services, and that ratio ran far ahead of prices until the controls went:
 
 {% capture code_money %}
 ```python
@@ -104,13 +106,15 @@ growth = data[["Money", "Consumer prices", "Real GDP"]].pct_change().loc["1940":
 {% endcapture %}
 {% include ft-chart.html id="pwi-money" src="/assets/data/article-charts.json" label="Money supply per unit of output, consumer prices, the money supply and real GDP of the United States, 1939 to 1949" code=code_money mcp="Using the Global Macro Database, how did the M2 money supply, real GDP and the consumer price index of the United States change from 1939 to 1949, each as an index with 1939 at 100, and what was the yearly growth of M2 from 1940 to 1949?" %}
 
-**In 1948 money per unit of output was 76% above 1939 and consumer prices were 73% above it.** In between they were far apart. In 1946 money per unit of output was already 69% above 1939, partly because output fell when military production stopped, and prices were only 40% higher. Households held the difference as bank deposits and war bonds, since rationing and ceilings left little to spend it on.
+**By 1948 prices had caught up with the money, and both were about three-quarters above their level of 1939.**
 
-So the inflation of 1946 to 1948 brought prices to where the amount of money put them, and it took no new money to do that. On the third tab the money supply grows 18.6% in 1945, 5.5% in 1947 and 1.5% in 1948, the year in which prices peaked. That the one explains the other is my reading. The data shows two series that meet again after nine years, and a ratio like this assumes that people want to hold as much money against their spending as they did before the war.
+In 1946 the two were still far apart. Money per unit of output was about 70% above its prewar level, partly because output fell when the factories stopped making tanks and aircraft, while prices were only 40% higher. The difference sat in households' savings, waiting for the shops to have something to sell at a price they were allowed to charge.
 
-## The Budget Reached a Surplus of 4.3% of GDP and the Bond Yield Stayed Below 2.5%
+So the inflation of 1946 to 1948 brought prices to where the amount of money had already put them, and it needed hardly any new money to do so. That the money explains the prices is my reading. The data shows two series that meet again after nine years, and a ratio like this assumes that people wanted to hold as much money against their spending as they did before the war.
 
-Money stopped growing because of the budget, and interest rates did little. From 1942 the Federal Reserve had kept the yield on the longest Treasury bonds at or below 2.5%, by buying whatever the market did not want at that price, and it kept doing so until March 1951. The federal budget balance, with the bond yield against inflation on the second tab:
+## Washington Stopped Borrowing and Kept the Bond Yield Low
+
+Two things could have stopped the money from growing further: higher interest rates or a smaller budget deficit. Only the second was on the table. From 1942 the Federal Reserve kept the yield on long-term Treasury bonds at or below 2.5% by buying whatever the market did not want at that price, so that the government could borrow cheaply for the war, and it kept doing so long after the war was over.[^accord] That left the budget, and there the war had left a large hole:
 
 {% capture code_policy %}
 ```python
@@ -148,17 +152,15 @@ data = data.loc["1945-01":"1949-12"]
 {% endcapture %}
 {% include ft-chart.html id="pwi-policy" src="/assets/data/article-charts.json" label="Federal budget balance of the United States as a share of GDP, 1940 to 1949, and the long-term government bond yield against inflation, monthly, 1945 to 1949" code=code_policy mcp="What was the central government budget balance of the United States as a share of GDP in each year from 1940 to 1949 according to the Global Macro Database, and what were the long interest rate and the year-over-year change in the consumer price index in Robert Shiller's US stock market data in each month from June 1946 to June 1949?" %}
 
-**The federal budget went from a deficit of 20.9% of GDP in 1945 to a surplus of 4.3% in 1948.** The surplus had started in 1947. A government that takes in more than it spends takes money out of the economy, and the Treasury used the surpluses to pay off debt that the banks held. That is how money growth of 18.6% a year became 1.5%.
+**In 1945 the government had borrowed a fifth of everything the country produced, and by 1947 it took in more than it spent.**
 
-The second tab shows what the cap meant for a bondholder. From June 1946 to June 1949 the yield hardly moved, whatever inflation did. The real yield, which is the yield minus the inflation of the past twelve months, was below zero in 31 of those 37 months and reached minus 17.4% in March 1947.
+A government with a surplus takes money out of the economy. The Treasury used its surpluses to pay off debt held by the banks, and with that the growth of the money supply slowed to almost nothing by 1948, the year prices peaked. The economy went into a mild recession in 1949, and by the summer of that year prices were lower than a year earlier.
 
-Somebody who held a long Treasury bond from June 1946 to August 1948 received about 5% in interest while prices rose 31.0%, and lost about a fifth of the purchasing power. Raising the policy rate, which is what central banks did in [the inflation shock that five economies met with five different policy responses](/articles/macroeconomic-indicators-finance-toolkit), was not possible as long as the cap stood.
+For anyone who owned government bonds, the cap on the yield was expensive. The yield hardly moved while prices climbed, so somebody who held a long Treasury bond from the end of the controls until the peak in prices lost about a fifth of its purchasing power. Raising rates, which is what central banks did in [the inflation shock that five economies met with five different policy responses](/articles/macroeconomic-indicators-finance-toolkit), was not an option as long as the cap stood.
 
-The inflation ended in a mild recession. Real GDP fell 0.6% in 1949, the budget surplus shrank to 0.2% of GDP, and in July 1949 prices were 2.9% lower than a year earlier.
+## Profits Boomed and Shares Fell Anyway
 
-## Real Share Prices Fell 42.2% While Real Earnings More Than Doubled
-
-Shares are often described as protection against inflation, because companies can raise their prices and their earnings rise along. The earnings did exactly that here, and it did not help the shareholder. A share price is the earnings per share times what investors pay for one dollar of earnings, the price to earnings ratio. Real share prices and real earnings of the S&P Composite with May 1946 at 100, and the ratio on the second tab:
+Shares are often described as protection against inflation, because companies can raise their prices and their earnings rise along with them. After the war the earnings did exactly that. A share price is the earnings per share times what investors are willing to pay for one dollar of those earnings, the price to earnings ratio. Share prices peaked in the spring of 1946, a few weeks before the ceilings came off:
 
 {% capture code_shares %}
 ```python
@@ -189,15 +191,15 @@ ratio = data["P/E"].loc["1945-01":"1949-12"]
 {% endcapture %}
 {% include ft-chart.html id="pwi-shares" src="/assets/data/article-charts.json" label="Real share prices and real earnings of the S&P Composite with May 1946 at 100, and the price to earnings ratio, monthly, 1945 to 1949" code=code_shares mcp="How did the real price, the real earnings and the price to earnings ratio in Robert Shiller's US stock market data change between May 1946 and June 1949, and what was each of them in every month in between?" %}
 
-**Between May 1946 and June 1949 share prices fell 42.2% after inflation, while earnings per share after inflation rose 116%.** Without the correction for inflation the index fell 25.3%. Much of it came at once: the monthly average of September 1946 was 14.7% below that of August.
+**After inflation, shares lost about two-fifths of their value in three years while the profits behind them more than doubled.**
 
-The whole fall, and more, came from the valuation. The price to earnings ratio went from 21.7 in May 1946 to 5.8 in June 1949, its lowest value since January 1918, against an average of 13.8 from 1871 to 1945. Part of that is arithmetic, because earnings in the spring of 1946 were low after the switch from war production to civilian goods, which made the ratio high.
+The whole fall came from what investors were willing to pay. In the spring of 1946 they paid more than twenty times a year's earnings, and by the summer of 1949 less than six times, a level not seen since the last year of the First World War. Part of that is arithmetic, because earnings were low in early 1946 while factories switched from war production back to civilian goods, which made the ratio look high.
 
-The rest is investors who paid less for every dollar of earnings, perhaps because they expected the profits of the boom to fall back as they had after the First World War. The data can't say what they expected. It does show that the real share price had not returned to its level of May 1946 by December 1953.
+The rest is investors paying less for every dollar of earnings, perhaps because they expected profits to fall back as they had after the First World War, when a short boom ended in the deep slump of 1920 and 1921. The data can't say what they expected. It does show that the real share price had not returned to its level of the spring of 1946 by the end of 1953.
 
-## Then and Now: After June 1950 Inflation Peaked at 9.4% and Shares Rose
+## Then and Now: Korea Brought a Smaller Burst, and Shares Rose
 
-Four years after the first burst came a second one. North Korea invaded the South on 25 June 1950, households and companies that remembered the shortages bought ahead, and inflation went from minus 0.4% in June 1950 to 9.4% in February 1951. The two episodes by months since their start, with the price level on the second tab and real share prices on the third:
+Four years later came a second test. North Korea invaded the South in June 1950, and households and companies that remembered the shortages of the war started to buy ahead. In January 1951 the government froze most prices and wages.[^korea] Two months later the Treasury and the Federal Reserve agreed that the Fed no longer had to hold the bond yield down.[^accord] Over the three years that followed, the two bursts took different paths:
 
 {% capture code_then_now %}
 ```python
@@ -244,20 +246,22 @@ balance = economics.get_government_deficit_to_gdp_ratio(countries="United States
 {% endcapture %}
 {% include ft-chart.html id="pwi-then-now" src="/assets/data/article-charts.json" label="Consumer price inflation, the consumer price index and real share prices in the United States by months since June 1946 and since June 1950" code=code_then_now mcp="Using Robert Shiller's US stock market data, what was the year-over-year change in the consumer price index in each month from June 1950 to June 1953, in which month was it highest, and how much did the consumer price index and the real price rise over those three years compared with June 1946 to June 1949?" %}
 
-**In the three years after June 1950 consumer prices rose 12.6%, against 27.8% in the three years after June 1946.** Inflation was above 9% in four months, and by December 1952 it was 0.8%.
+**Prices rose about an eighth in the three years after the invasion, less than half as much as after the controls ended in 1946.**
 
-The differences fit what the earlier episode showed. There was no stock of unspent money this time. In 1950 money per unit of output was 67% above 1939 and consumer prices 73%, so prices had nothing to catch up with. The budget had a surplus of 1.8% of GDP in 1951.
+The difference fits what the first episode showed. There was no stock of unspent money this time, since prices had already caught up with it, and the budget was in surplus again in 1951. Shares went the other way as well. They entered the episode cheap, at about seven times earnings, and three years later they were worth more after inflation.
 
-The government also froze prices and wages on 26 January 1951, and from March 1951 the Federal Reserve let the bond yield rise, to 2.67% in December 1951 and 3.11% in June 1953.
+For anyone watching a burst of inflation, the two episodes point to a few series. The money supply against output and prices says how far prices could still go, the budget balance says whether the money keeps growing, and the price investors pay for earnings at the start says more about what shares do next than the inflation rate itself. The bond yield said little in 1946, because the Federal Reserve set it, and that holds for any period in which a central bank caps yields.
 
-Shares went the other way as well. They started at a price to earnings ratio of 7.4, where it had been 22.1 in June 1946, and after three years the real share price was 13.5% higher, against 41.2% lower the first time.
 
-For anyone who looks at a burst of inflation, the two episodes point to the same few series. The money supply against output and prices says how far prices could go, the budget balance says whether the money keeps growing, and the valuation at which shares enter the episode says more about what they do next than the inflation rate. The bond yield said little in 1946, because the Federal Reserve set it, and that holds for any period in which a central bank caps yields.
-
+[^veto]: [Harry S. Truman, veto of the price control bill, 29 June 1946, The American Presidency Project](https://www.presidency.ucsb.edu/documents/veto-the-price-control-bill){:target="_blank"}
+[^meat]: [Harry S. Truman, radio report to the nation announcing the lifting of major price controls, 14 October 1946, The American Presidency Project](https://www.presidency.ucsb.edu/documents/radio-report-the-nation-announcing-the-lifting-major-price-controls){:target="_blank"}
+[^nov]: [Harry S. Truman, statement upon terminating price and wage controls, 9 November 1946, The American Presidency Project](https://www.presidency.ucsb.edu/documents/statement-the-president-upon-terminating-price-and-wage-controls){:target="_blank"}
+[^accord]: [Jessie Romero, The Treasury-Fed Accord, Federal Reserve History](https://www.federalreservehistory.org/essays/treasury-fed-accord){:target="_blank"}
+[^korea]: [Harry S. Truman, memorandum on the price and wage stabilization orders of 26 January 1951, The American Presidency Project](https://www.presidency.ucsb.edu/documents/memorandum-urging-agency-cooperation-enforcing-price-and-wage-stabilization-orders){:target="_blank"}
 
 ### Data and method
 
-**Source:** Robert Shiller's "[U.S. Stock Markets 1871-Present and CAPE Ratio](https://shillerdata.com/){:target="_blank"}", monthly, January 1941 to December 1953: the consumer price index, the long interest rate, and the price, earnings and price to earnings ratio of the S&P Composite, with the months back to 1871 for the comparisons with earlier years. The [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} (Müller, Xu, Lehbib and Chen), yearly, 1939 to 1953: the M2 money supply, real GDP, the consumer price index and the central government budget balance of the United States.
+**Source:** Robert Shiller's "[U.S. Stock Markets 1871-Present and CAPE Ratio](https://shillerdata.com/){:target="_blank"}", monthly, January 1941 to December 1953, and up to December 2025 for the third tab of the first chart: the consumer price index, the long interest rate, and the price, earnings and price to earnings ratio of the S&P Composite, with the months back to 1871 for the comparisons with earlier years. The [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} (Müller, Xu, Lehbib and Chen), yearly, 1939 to 1953: the M2 money supply, real GDP, the consumer price index and the central government budget balance of the United States.
 
 **How the series is built:** Shiller's consumer price index is the index of the US Bureau of Labor Statistics. His share price is the monthly average of daily closing prices, earnings are those of the past twelve months interpolated from quarterly values, and the long interest rate is a yield on long-term US government bonds, interpolated from yearly values before 1953. The budget balance is that of the federal government, revenue minus spending with interest included.
 

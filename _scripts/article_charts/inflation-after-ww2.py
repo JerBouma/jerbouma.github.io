@@ -51,9 +51,9 @@ def tab(label, chart) -> dict:
     return {**chart, "label": label}
 
 
-def monthly() -> pd.DataFrame:
+def monthly(end_date: str = "1953-12-31") -> pd.DataFrame:
     """Consumer prices, the bond yield, share prices and earnings per month."""
-    economics = Economics(start_date="1871-01-01", end_date="1953-12-31")
+    economics = Economics(start_date="1871-01-01", end_date=end_date)
     columns = {
         "Consumer Price Index": "Consumer prices",
         "Long Interest Rate": "Yield",
@@ -102,20 +102,24 @@ def charts() -> dict:
     out = {}
 
     spike = months.loc["1941-01":"1949-12"].copy()
+    # where it stands: the same series up to December 2025
+    long_run = monthly("2025-12-31").loc["1941-01":"2025-12"]
     level = months.loc["1945-01":"1949-12"].copy()
     level["Index"] = level["Consumer prices"] / level["Consumer prices"].loc["1946-06"] * 100
     out["pwi-inflation"] = {
         "type": "tabs",
         "title": "Consumer price inflation in the United States",
-        "subtitle": "Change in the consumer price index on the same month a year earlier, monthly, January 1941 to December 1949; and the index itself with June 1946 = 100, January 1945 to December 1949",
+        "subtitle": "Change in the consumer price index on the same month a year earlier, monthly, January 1941 to December 1949; the index itself with June 1946 = 100, January 1945 to December 1949; and the same inflation, January 1941 to December 2025",
         "note": [
             "Shiller's consumer price index is the index of the US Bureau of Labor Statistics, published with one decimal for these years. One step of the index is about 0.5%, so a single month can show no change or a change twice the real one. Over twelve months that matters little.",
             "The wartime index measured the official prices. Goods sold above the ceiling, goods of lower quality at the same price and goods that were not for sale are not in it, so part of the jump of 1946 is the index catching up with prices that had already risen.",
+            "Inflation was 3.3% in June 1946, the last month of the wartime controls, and 19.7% in March 1947, the highest since June 1920. The index rose 31.0% from June 1946 to its peak in August 1948, and from 1950 to 2025 inflation was highest in March 1980, at 14.8%.",
         ],
         "source": SHILLER_SOURCE,
         "tabs": [
             tab("Inflation", line("Consumer price inflation in the United States", spike, {"Inflation": "Inflation"}, "percent", 4, area=True)),
             tab("Price level", line("Consumer price index of the United States", level, {"Index": "Consumer prices"}, "number", 1)),
+            tab("1941 to 2025", line("Consumer price inflation in the United States", long_run, {"Inflation": "Inflation"}, "percent", 4, area=True)),
         ],
     }
 
@@ -164,6 +168,7 @@ def charts() -> dict:
         "note": [
             "The share price is the monthly average of the S&P Composite, the forerunner of the S&P 500, so the highest and lowest daily prices lie outside it. Dividends are not included.",
             "Earnings are those of the past twelve months, interpolated from quarterly values. The price to earnings ratio divides the price by those earnings and is not the ratio on ten years of earnings that Shiller is known for.",
+            "Between May 1946 and June 1949 real share prices fell 42.2% and real earnings rose 116%. The price to earnings ratio went from 21.7 to 5.8, its lowest since January 1918.",
         ],
         "source": SHILLER_SOURCE,
         "tabs": [
