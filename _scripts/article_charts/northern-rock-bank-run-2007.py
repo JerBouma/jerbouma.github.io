@@ -73,18 +73,31 @@ def charts() -> dict:
     bank_rate.index = bank_rate.index.strftime("%Y-%m-%d")
     funding = pd.DataFrame({"interbank": interbank, "bank rate": bank_rate_monthly}).loc["2006-01":"2009-12"]
     funding["gap"] = funding["interbank"] - funding["bank rate"]
+
+    # the same gap up to December 2025, where it stands
+    later = Economics(start_date="2005-01-01", end_date="2025-12-31")
+    interbank_long = later.get_short_term_interest_rate(period="monthly")["United Kingdom"].dropna()
+    interbank_long.index = interbank_long.index.astype(str)
+    bank_rate_long = later.get_central_bank_policy_rate(period="daily")["United Kingdom"].dropna()
+    bank_rate_long.index = pd.to_datetime(bank_rate_long.index.astype(str))
+    bank_rate_long = bank_rate_long.resample("ME").mean()
+    bank_rate_long.index = bank_rate_long.index.strftime("%Y-%m")
+    funding_long = pd.DataFrame({"interbank": interbank_long, "bank rate": bank_rate_long}).loc["2006-01":"2025-12"]
+    funding_long["gap"] = funding_long["interbank"] - funding_long["bank rate"]
     out["nr-funding"] = {
         "type": "tabs",
         "title": "Three-month interbank rate and Bank Rate in the United Kingdom",
-        "subtitle": "Monthly average, January 2006 to December 2009; and the three-month interbank rate minus Bank Rate, in percentage points",
+        "subtitle": "Monthly average, January 2006 to December 2009; the three-month interbank rate minus Bank Rate, in percentage points; and that gap from January 2006 to December 2025",
         "note": [
             "The interbank rate is the monthly average of the rate at which banks in London offered each other sterling for three months, without collateral. Bank Rate is the rate the Bank of England pays on the reserves banks hold with it, averaged over the days of each month.",
             "Part of the gap in an ordinary month is the expected path of Bank Rate over the next three months. Between January 2006 and June 2007 the gap averaged 0.25 percentage points while Bank Rate went up four times.",
+            "In the third tab the gap runs to December 2025. Below zero, the interbank rate was under Bank Rate, which happens when lenders expect Bank Rate to fall within three months. The highest monthly gap after 2009 was 1.14 percentage points, in October 2022.",
         ],
         "source": f"{OECD_RATE_SOURCE}; {BIS_RATE_SOURCE}",
         "tabs": [
             tab("Rates", chart("line", "Three-month interbank rate and Bank Rate", funding, {"interbank": "Three-month interbank rate", "bank rate": "Bank Rate"}, "percent", 4, directLabels=False)),
             tab("Gap", chart("bar", "Three-month interbank rate minus Bank Rate", funding, {"gap": "Interbank rate minus Bank Rate"}, "percent", 4)),
+            tab("2006 to 2025", chart("bar", "Three-month interbank rate minus Bank Rate, 2006 to 2025", funding_long, {"gap": "Interbank rate minus Bank Rate"}, "percent", 4)),
         ],
     }
 
@@ -178,7 +191,9 @@ def charts() -> dict:
     close.index = close.index.astype(str)
     funds = close.loc["2023-02-01":"2023-06-30"]
     funds = funds / funds.loc["2023-03-08"] * 100
-    fed = economics.get_central_bank_balance_sheet(countries="United States")["United States"].dropna() * 1_000_000
+    # the weekly balance sheet only comes back for a short date range
+    recent = Economics(start_date="2022-01-01", end_date="2023-06-30")
+    fed = recent.get_central_bank_balance_sheet(countries="United States")["United States"].dropna() * 1_000_000
     fed.index = [str(week).split("/")[0] for week in fed.index]
     fed.index = (pd.to_datetime(fed.index) + pd.Timedelta(days=4)).strftime("%Y-%m-%d")
     fed = fed.loc["2023-01-04":"2023-06-28"]
@@ -210,6 +225,9 @@ def charts() -> dict:
         "gap avg 2006-01 to 2007-06": funding["gap"].loc["2006-01":"2007-06"].mean(),
         "gap avg 2007-01 to 2007-07": funding["gap"].loc["2007-01":"2007-07"].mean(),
         "gap max": (funding["gap"].idxmax(), funding["gap"].max()),
+        "gap max after 2009": (funding_long["gap"].loc["2010-01":].idxmax(), funding_long["gap"].loc["2010-01":].max()),
+        "gap 2025-12": funding_long.loc["2025-12"].round(4).to_dict(),
+        "gap 2006-2009 matches": bool((funding_long["gap"].loc["2006-01":"2009-12"].round(6) == funding["gap"].round(6)).all()),
         "gap first month below 0.25 after 2007-08": next((m for m, v in funding["gap"].loc["2007-09":].items() if v < 0.0025), None),
         "interbank max 2006-2009": (funding["interbank"].idxmax(), funding["interbank"].max()),
         "secured bn": (secured.loc["1987":"2012"] / 1000).round(1).to_dict(),
