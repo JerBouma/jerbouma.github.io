@@ -4,7 +4,7 @@ seo_title: "Expected Shortfall vs Value at Risk: A Test on the S&P 500"
 date: 2028-03-23 15:00:00 +0100
 last_modified_at: 2028-03-23
 permalink: /articles/expected-shortfall-vs-value-at-risk
-excerpt: "On the days the S&P 500 fell beyond its 97.5% threshold from 1990 to 2025, the loss was only about 6% larger than Expected Shortfall had said. But in a crisis those days still came far too often: 18 in the autumn of 2008, where about two were expected."
+excerpt: "On the worst days of the S&P 500 from 1990 to 2025, Expected Shortfall got the size of the loss about right. In a crisis those days still came far too often: 18 in the autumn of 2008, where about two were expected."
 description: "Expected Shortfall vs Value at Risk on the S&P 500, 1990 to 2025: why Basel replaced the 99% VaR with a 97.5% Expected Shortfall, and how both did in 2008 and 2020."
 layout: single
 classes: wide-sidebar article-document
@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "Under the Basel rules of 2016, banks set their market risk capital with Expected Shortfall, the average loss on the worst days, where they used Value at Risk before. I tested on 36 years of the S&P 500 what the switch changed."
 key_points:
-  - "From 1990 to 2025, on the days the S&P 500 fell beyond its 97.5% threshold, the loss was on average about 6% larger than the Expected Shortfall had said. On the days it fell beyond the 99% Value at Risk, the loss was about 1.4 times that estimate."
-  - "Built from the past year, the 97.5% Expected Shortfall was on average only 3% larger than the 99% Value at Risk it replaced, and in 2008 slightly smaller. The Basel Committee chose that level to give about the same number."
-  - "In a crisis it still failed: in the autumn of 2008 the index fell beyond the threshold on 18 days, where about two were expected. An estimate based on the worst year so far was exceeded on six days in 36 years, but it was almost three times as large."
+  - "On the worst days of the S&P 500 from 1990 to 2025, the loss was close to what Expected Shortfall had said. Against Value at Risk, the loss on such days was about a third larger."
+  - "Built from the past year, as banks do, the new measure came out about the same size as the old one. The Basel Committee chose its level for that."
+  - "In a crisis it still failed: in the autumn of 2008 the index fell beyond the threshold on 18 days, where about two were expected."
 cover:
   image: /assets/images/articles/expected-shortfall-vs-value-at-risk/cover.jpg
   alt: "Painting of the Horseshoe Falls at Niagara seen from just above the edge, with green water curving over the drop, white spray below, a rainbow in the mist and a dark sky with clouds."
@@ -28,17 +28,17 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-Value at Risk tells you where the bad days start. It says nothing about how far the market falls once it gets there. Two portfolios with the same Value at Risk can lose very different amounts on their worst days. That blind spot is why the Basel Committee replaced it. Under its market risk rules of January 2016, banks set their capital with Expected Shortfall: the average loss on the worst 2.5% of days.
+Value at Risk tells you where the bad days start. At 99%, it is the daily loss the market falls beyond on only one day in a hundred, and it says nothing about how far the market falls once it gets there. Two portfolios with the same Value at Risk can lose very different amounts on their worst days. That blind spot is why the Basel Committee replaced it. Under its market risk rules of January 2016, banks set their capital with Expected Shortfall: the average loss on the worst 2.5% of days.
 
-I tested whether the switch measured crisis losses better. On the S&P 500 from 1990 to 2025, Expected Shortfall got the size of a bad day about right: on the days beyond its threshold, the loss was only about 6% larger than it had said. But it was built from the same past year of returns as Value at Risk, so it reacted just as slowly. In the autumn of 2008, when Lehman Brothers failed, the index went beyond the threshold on 18 days, where about two were expected.
+I tested on the S&P 500 from 1990 to 2025 whether the switch measured crisis losses better. On the bad days, Expected Shortfall got the size of the loss about right. But it is built from the same past year of returns as Value at Risk, so it was just as slow to see a crisis coming. In the autumn of 2008, when Lehman Brothers failed, the index fell beyond its threshold on 18 days, where about two were expected.
 
-The textbook claim holds in this data: at the same confidence level, Expected Shortfall is always at least as large as Value at Risk, and it never penalises spreading a portfolio over more markets. What the test adds is how the measure the rules settled on, at 97.5% and from one year of data, behaved through 2008, 2020 and 2022. I use daily S&P 500 returns, with the DAX, FTSE 100 and Nikkei 225 from 2001 as a check. An index is not a bank's trading book, and the rules add a stressed period and longer horizons, which I come back to.
+The textbook claim holds in this data: Expected Shortfall is never smaller than Value at Risk at the same confidence level, and it never penalises spreading money over more markets. I use daily S&P 500 returns, with the DAX, FTSE 100 and Nikkei 225 from 2001 as a check. An index is not a bank's trading book, and the rules add a stressed period and longer horizons, which I come back to.
 
 ## Value at Risk Stopped at the Threshold
 
-In 1999 Philippe Artzner, Freddy Delbaen, Jean-Marc Eber and David Heath set out what a sound risk measure should do, and showed that Value at Risk can fail one of the rules.[^artzner] The risk of two positions together should never be larger than the risk of each added up, or a measure would punish diversification. Value at Risk can break that rule. Expected Shortfall can't, as Carlo Acerbi and Dirk Tasche showed in 2002. In May 2012 the Basel Committee proposed to replace Value at Risk with it, because it captures "tail risk" better.[^frtb2012] In 2013 it settled on 97.5%, which it said would "provide a broadly similar level of risk capture as the existing 99th percentile VaR".[^frtb2013]
+In 1999 Philippe Artzner, Freddy Delbaen, Jean-Marc Eber and David Heath set out what a sound risk measure should do.[^artzner] One of their rules is that the risk of two positions together should never be larger than the risks of each added up, or the measure would punish diversification. Value at Risk can break that rule, and Expected Shortfall can't, as Carlo Acerbi and Dirk Tasche showed in 2002. In May 2012 the Basel Committee proposed the switch, because Expected Shortfall captures "tail risk" better.[^frtb2012] In 2013 it settled on a 97.5% level, which it said would "provide a broadly similar level of risk capture as the existing 99th percentile VaR".[^frtb2013]
 
-That level was chosen with the normal distribution in mind. There, a 99% Value at Risk sits 2.33 standard deviations below the average and a 97.5% Expected Shortfall 2.34, so the capital number hardly moves. Stock returns have fatter tails than that, and over 36 years of the S&P 500 the new measure came out about a tenth larger than the old one:
+That level was chosen with the bell curve of the normal distribution in mind, where the old and the new measure come out almost the same. Stock markets have more extreme days than a bell curve allows, so over 36 years of the S&P 500 the new measure came out larger than the old one:
 
 {% capture code_levels %}
 ```python
@@ -75,13 +75,13 @@ days_var_punished_the_mix, days_es_punished_the_mix = var_larger.sum(), es_large
 {% endcapture %}
 {% include ft-chart.html id="esf-levels" src="/assets/data/article-charts.json" label="One-day 99 percent Value at Risk and 97.5 percent Expected Shortfall of the S&P 500 from 1990 to 2025, from the returns and from a normal distribution" code=code_levels mcp="What were the historical Value at Risk at a 0.01 tail probability and the historical Conditional Value at Risk at a 0.025 tail probability of the daily returns of the S&P 500 ^GSPC from January 1990 to December 2025?" %}
 
-**Over 1990 to 2025, the S&P 500's 97.5% Expected Shortfall was a 3.4% daily loss, about a tenth more than its 99% Value at Risk of 3.1%.** A normal distribution with the same volatility puts both at 2.6%. The gap is what the switch was meant to pick up: losses past the threshold that are larger than a bell curve allows.
+**Over 1990 to 2025, the S&P 500 lost 3.4% on an average day among its worst 2.5%, about a tenth more than its Value at Risk.** A bell curve with the same ups and downs puts both measures at about 2.6%. The gap is what the switch was meant to pick up: losses past the threshold that are larger than a bell curve allows.
 
-The diversification flaw showed up too, if rarely. I mixed the S&P 500, DAX, FTSE 100 and Nikkei 225 in equal parts from 2001. On 106 of about 5,600 days, the mix's Value at Risk was larger than the average of the four markets on their own. Its Expected Shortfall never was. For a share index the flaw is a small one, though. It matters more for positions with rare, large losses, such as credit and options.
+The diversification flaw showed up too, if rarely. In an equal mix of the S&P 500, DAX, FTSE 100 and Nikkei 225 from 2001, the mix's Value at Risk was now and then larger than the average of the four markets on their own, on about one day in fifty. Its Expected Shortfall never was. For share indices that is a small flaw. It matters more for positions with rare, large losses, such as credit and options.
 
 ## Over a Single Year the Switch Changed Little
 
-Banks don't measure risk over 36 years. Their models look back about a year, and a year holds only about six days in the worst 2.5%. With so few days, the extra size of the tail that shows up over decades mostly disappears. In 2008 the new measure was even a little smaller than the old one:
+Banks don't measure risk over 36 years. Their models look back about a year, and a year holds only about six days in the worst 2.5%. With so few days, the extra size of the worst days that shows up over decades mostly disappears:
 
 {% capture code_rolling %}
 ```python
@@ -100,13 +100,13 @@ ratio_by_year = ratio.groupby(ratio.index.year).mean()
 {% endcapture %}
 {% include ft-chart.html id="esf-rolling" src="/assets/data/article-charts.json" label="One-day 99 percent Value at Risk and 97.5 percent Expected Shortfall of the S&P 500 from the past 250 trading days, 1990 to 2025" code=code_rolling mcp="What was the rolling 250-day historical Conditional Value at Risk of the S&P 500 ^GSPC at a 0.025 tail probability at the end of each year from 1990 to 2025?" %}
 
-**On an average day from 1990 to 2025, the one-year Expected Shortfall was only 3% larger than the Value at Risk.** In 2008, when the banking crisis peaked after the fall of Lehman, and in 2022, when the Federal Reserve raised rates to fight inflation, it was about 1% smaller. The two lines move together through every crisis.
+**Built from the past year, Expected Shortfall was on average only about 3% larger than Value at Risk, and in 2008 it was a little smaller.** The two lines move together through every crisis.
 
-So the switch didn't give banks a larger number in a crisis, and it wasn't meant to. At the level the Basel Committee picked, a bank with ordinary positions should hold about the same capital as before. The difference had to come from somewhere else, from what the measure says about the bad days themselves.
+So the switch didn't give banks a larger number in a crisis, and it wasn't meant to. At the level the Basel Committee picked, a bank with ordinary positions holds about the same capital as before. The difference had to come from what the measure says about the bad days themselves.
 
 ## Expected Shortfall Got the Size of a Bad Day Right
 
-A Value at Risk is right when the market falls beyond it on the expected share of days. An Expected Shortfall makes a second promise: on those days, the loss should average out to the estimate. I compared the two promises over the whole period and in three crises:
+Value at Risk only promises how often the market falls beyond it. Expected Shortfall has a threshold of its own, the loss the market should go beyond on only 2.5% of days, and it makes a second promise: on those days, the loss should on average equal the estimate. I checked that promise over the whole period and in three crises:
 
 {% capture code_severity %}
 ```python
@@ -142,13 +142,13 @@ result = pd.DataFrame(result)
 {% endcapture %}
 {% include ft-chart.html id="esf-severity" src="/assets/data/article-charts.json" label="Average loss of the S&P 500 on the days beyond the threshold as a multiple of the 97.5 percent Expected Shortfall and of the 99 percent Value at Risk, 1990 to 2025 and in three crises" code=code_severity mcp="Run the Acerbi-Szekely test of a historical Conditional Value at Risk of the S&P 500 ^GSPC at a 0.025 tail probability with a 250-day window from January 1989 to December 2025." %}
 
-**On the days the S&P 500 fell beyond the threshold, the loss was on average 1.06 times the Expected Shortfall.** On the days it fell beyond the 99% Value at Risk, the loss was 1.37 times that number, which is the blind spot from the [Value at Risk backtest](/articles/value-at-risk-backtest) in a single figure. A risk manager who read Expected Shortfall as "what a bad day costs" was close over the 36 years.
+**On the days the S&P 500 fell beyond the threshold, the loss was on average only about 6% larger than Expected Shortfall had said.** Measured against the 99% Value at Risk, the loss on such days was about a third larger, which is the blind spot from the [Value at Risk backtest](/articles/value-at-risk-backtest) in a single figure. A risk manager who read Expected Shortfall as "what a bad day costs" was close over the 36 years.
 
-The crises were harder. In the crash of early 2020, as the pandemic spread, the loss on those days was 1.37 times the estimate, and in the autumn of 2008 1.16 times. The bad days of the year behind each estimate were milder than the ones the crisis brought. Still, in every period the miss was smaller than that of the Value at Risk.
+Crises were harder. In the crash of early 2020, as the pandemic spread, the loss on those days was also about a third larger than the estimate, because the bad days of the year before were milder than the ones the crisis brought. Still, in every crisis Expected Shortfall missed by less than Value at Risk.
 
 ## Crises Still Brought Too Many Bad Days
 
-Getting the size right is half the promise. The days beyond the threshold also have to come on 2.5% of days, and there Expected Shortfall had nothing new to offer: its threshold is a Value at Risk from the same year of data. Carlo Acerbi and Balazs Szekely proposed a test in 2014 that checks both promises at once. It adds up the losses beyond the threshold and compares them with what the Expected Shortfall promised each day. Those losses ran ahead in every crisis:
+Getting the size right is half of it. The days beyond the threshold should also come on only 2.5% of days, and there Expected Shortfall had nothing new to offer, because its threshold is a Value at Risk from the same year of data. Carlo Acerbi and Balazs Szekely proposed a test in 2014 that checks both. It adds up the losses beyond the threshold and compares them with the losses Expected Shortfall promised. In every crisis the real losses ran ahead of the promise:
 
 {% capture code_cumulative %}
 ```python
@@ -185,13 +185,13 @@ acerbi_szekely = toolkit.risk.get_acerbi_szekely_test(period="daily", method="hi
 {% endcapture %}
 {% include ft-chart.html id="esf-cumulative" src="/assets/data/article-charts.json" label="Losses of the S&P 500 beyond the 97.5 percent threshold added up, against the sum promised by Expected Shortfall, 1990 to 2025, past-year and RiskMetrics EWMA estimates" code=code_cumulative mcp="Run the Acerbi-Szekely test of a historical Conditional Value at Risk of the S&P 500 ^GSPC at a 0.025 tail probability with a 250-day window from January 1989 to December 2025." %}
 
-**From 1990 to 2025 the losses beyond the threshold added up to 40% more than Expected Shortfall promised, and most of that came from the number of days.** There were 296 such days, where 225 were expected. In the autumn of 2008 there were 18, where about two were expected, and in the ten weeks of the 2020 crash 12. A gap of 40% over 36 years is too large to be chance.
+**In the autumn of 2008 the S&P 500 fell beyond the threshold on 18 days, where about two were expected.** Over the whole period the losses beyond the threshold added up to about 40% more than promised, mostly because those days came too often. A gap that large over 36 years is too big to be chance.
 
-A model that weighs recent days more, such as J.P. Morgan's RiskMetrics, cut the days beyond its threshold in the autumn of 2008 from 18 to eight. Over the whole period it did worse, though: its estimate shrinks after quiet weeks, so the first fall after a calm stretch caught it at its narrowest, and its losses beyond the threshold added up to 70% more than promised.
+A model that weighs recent days more, such as J.P. Morgan's RiskMetrics, reacted faster in 2008 and had far fewer such days that autumn. Over the whole period it did worse, though. Its estimate shrinks after quiet weeks, so the first fall after a calm stretch caught it at its smallest.
 
 ## The DAX, FTSE 100 and Nikkei 225 Agree
 
-The S&P 500 could be a special case. From 2001 to 2025 the same one-year Expected Shortfall did much the same in Frankfurt, London and Tokyo:
+The S&P 500 could be a special case, so I ran the same test from 2001 to 2025 in Frankfurt, London and Tokyo:
 
 {% capture code_markets %}
 ```python
@@ -225,11 +225,11 @@ result = pd.DataFrame(result)
 {% endcapture %}
 {% include ft-chart.html id="esf-markets" src="/assets/data/article-charts.json" label="Testing a 97.5 percent Expected Shortfall of the S&P 500, DAX, FTSE 100 and Nikkei 225 from 2001 to 2025: days beyond the threshold and the loss on those days, against what was expected" code=code_markets mcp="What was the rolling 250-day historical Conditional Value at Risk of ^GSPC, ^GDAXI, ^FTSE and ^N225 at a 0.025 tail probability at the end of each year from 2001 to 2025?" %}
 
-**In all four markets the loss on the days beyond the threshold was within about a tenth of the Expected Shortfall, and those days came 1.1 to 1.4 times as often as they should have.** The FTSE 100 had the fewest extra days and the largest miss on size, at 1.12 times the estimate.
+**In all four markets the loss on the bad days was within about a tenth of the Expected Shortfall, but those days came too often, up to about a third more often than they should have.**
 
 ## Six Days Set the Number
 
-The weakness of Expected Shortfall is that it rests on very few days. At 97.5% over a year it is the average of about six returns, and one extreme day can hold it up for a year and then drop out at once. On 16 March 2020, as lockdowns spread through the US and Europe, the S&P 500 fell 12%. That day stayed in the estimate for a year:
+The weakness of Expected Shortfall is that it rests on very few days. Over a year it is the average of about six returns, so one extreme day can hold it up for a year and then drop out at once. On 16 March 2020, as lockdowns spread through the US and Europe, the S&P 500 fell 12%. That day stayed in the estimate for a year:
 
 {% capture code_window %}
 ```python
@@ -256,17 +256,17 @@ times_as_large = test["Worst 250 days so far"].mean() / test["Past 250 days"].me
 {% endcapture %}
 {% include ft-chart.html id="esf-window" src="/assets/data/article-charts.json" label="97.5 percent Expected Shortfall of the S&P 500 from the past 250 trading days, July 2019 to December 2021, and against the worst 250 days so far, 1990 to 2025" code=code_window mcp="What was the rolling 250-day historical Conditional Value at Risk of the S&P 500 ^GSPC at a 0.025 tail probability each week from January 2021 to April 2021?" %}
 
-**In the week that day left the window, in March 2021, the Expected Shortfall fell from 6.6% to 4.3%, while the market itself was calm.** A limit set on the estimate would have loosened by a third within a week, only because of the calendar. A longer window smooths this, but makes the estimate even slower to follow a new crisis.
+**When that day left the window in March 2021, the Expected Shortfall dropped by about a third within a week, while the market itself was calm.** A limit set on the estimate would have loosened just as fast, only because of the calendar. A longer window smooths this, but makes the estimate even slower to follow a new crisis.
 
-The Basel rules deal with the slowness in another way. Banks calibrate Expected Shortfall on the most stressful 12 months for their current positions, looking back to at least 2007.[^mar] For an index I took the worst year in the data before each day, which until 2008 was the year of the crash of October 1987, when the S&P 500 lost a fifth of its value in one day. The S&P 500 fell further than that estimate on only six days from 1990 to 2025. But on an average day it was almost three times as large as the estimate from the past year.
+The Basel rules deal with the slowness in another way. Banks calibrate Expected Shortfall on the most stressful 12 months for their current positions, looking back to at least 2007.[^mar] For an index I took the worst year in the data before each day, which until 2008 was the year of the crash of October 1987, when the S&P 500 lost a fifth of its value in one day. The index fell further than that estimate on only six days in 36 years, but the estimate was on average almost three times as large as the one from the past year.
 
-The rules also kept Value at Risk for testing. Tilmann Gneiting showed in 2011 that Expected Shortfall lacks a property that makes a forecast easy to score on its own, so banks' trading desks are still backtested on their Value at Risk at 97.5% and 99%.[^mar] Expected Shortfall sets the capital, and Value at Risk still checks the model.
+The rules also kept Value at Risk for checking the models. Tilmann Gneiting showed in 2011 that Expected Shortfall is hard to score on its own, so banks' trading desks are still backtested on their Value at Risk.[^mar] Expected Shortfall sets the capital, and Value at Risk checks the model.
 
 ## What This Means for a Risk Limit
 
-Expected Shortfall does what the textbook says. It looks past the threshold and never penalises diversification, and over 36 years it described the loss on a bad day within about 6%. Beyond the Value at Risk, the loss was more than a third larger than the estimate. For a limit that should say what a bad day costs, it is the better number.
+Expected Shortfall does what the textbook says. It looks past the threshold, never penalises diversification, and over 36 years it got the loss on a bad day about right. On the days beyond the Value at Risk, the loss was about a third larger than that estimate. For a limit that should say what a bad day costs, it is the better number.
 
-The test also shows where it doesn't help. Built from one year of data, it was about the same size as the Value at Risk it replaced, and it fell behind in the same crises: 18 days beyond its threshold in the autumn of 2008 against about two. An estimate from the worst year so far was rarely exceeded, but it asked for about three times the capital. For a risk limit I would set Expected Shortfall on a stressed period, watch the number of days beyond the threshold next to the size of the losses, and check when a single extreme day is about to leave the window.
+It doesn't help with timing. Built from one year of data, it was about the same size as the Value at Risk it replaced and fell behind in the same crises, with 18 bad days in the autumn of 2008 where about two were expected. An estimate from the worst year so far was rarely exceeded, but it asked for about three times the capital. For a risk limit I would set Expected Shortfall on a stressed period, watch how often the market goes beyond the threshold next to how much it loses then, and check when a single extreme day is about to leave the window.
 
 [^artzner]: [Philippe Artzner, Freddy Delbaen, Jean-Marc Eber and David Heath, Coherent Measures of Risk, Mathematical Finance, 1999](https://doi.org/10.1111/1467-9965.00068){:target="_blank"}
 [^frtb2012]: [Basel Committee on Banking Supervision, Fundamental review of the trading book, consultative document, May 2012](https://www.bis.org/publ/bcbs219.htm){:target="_blank"}

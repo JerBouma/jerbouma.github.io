@@ -241,6 +241,7 @@ def main() -> None:
             f"The Acerbi-Szekely (2014) Z2 test compares the two. Historical, past 250 days: {t['breaches']} days beyond the threshold against "
             f"{t['expected']:.0f} expected and a loss of {t['severity']:.2f} times the Expected Shortfall on those days, Z2 = {t['z2']:.2f}. "
             f"RiskMetrics EWMA (decay 0.94, normal distribution): {ewma_all['breaches']} days, {ewma_all['severity']:.2f} times, Z2 = {ewma_all['z2']:.2f}. "
+            f"In September to December 2008 it had {ewma_2008['breaches']} days beyond its threshold, against {es_tests['Sep to Dec 2008']['breaches']} for the past-250-day estimate. "
             "A correct model has Z2 close to zero; the Finance Toolkit's bootstrap puts the chance of values this large at well under 1%.",
         ],
         "tabs": [
