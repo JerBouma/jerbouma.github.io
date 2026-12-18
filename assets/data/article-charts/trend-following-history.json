@@ -7,7 +7,7 @@
    "note": [
     "Each month the portfolio holds every asset long when its price rose over the twelve months to the month before last, and short when it fell. Exchange rates are month-end closes and use the twelve months to the last month. Each position is sized so its volatility is 40% a year, with no position larger than five times the capital, and the portfolio is the average over all assets traded that month.",
     "Returns are above one-month Treasury bills, before costs, fees and taxes. The trend portfolio holds 12 assets in 1961, 41 in 1980 and 50 from the 1990s; an asset joins once its price moved in at least 32 of the past 36 months.",
-    "The average return above Treasury bills has a t-value of 6.0 over the whole period."
+    "The average return above Treasury bills has a t-value of 6.0 over the whole period. Trend following had a volatility of 12.5% a year and a Sharpe ratio (return per unit of risk) of 0.74, against 15.4% and 0.47 for the US stock market, and a correlation with it close to zero. Its worst fall, 52% from February 2009, was not made up by December 2025."
    ],
    "tabs": [
     {
