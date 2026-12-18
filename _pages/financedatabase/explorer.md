@@ -2,7 +2,7 @@
 permalink: /projects/financedatabase/explorer
 title: Finance Database Explorer
 seo_title: Explorer | Finance Database
-excerpt: "Search and filter the Finance Database's equities, ETFs, indices, currencies and cryptocurrencies in your browser, and copy the same selection as Python code."
+excerpt: "Search and filter the Finance Database's equities, ETFs, indices, currencies and cryptocurrencies in your browser, and take the same selection with you as Python code or as a question for an AI assistant."
 description: "Search the Finance Database in your browser: filter equities by country, sector, industry and market cap, ETFs by category and family, and indices, currencies and cryptocurrencies, then copy the selection as Python code or download it as CSV."
 classes: wide-sidebar
 author_profile: false
@@ -14,7 +14,7 @@ sidebar:
 image: /assets/images/projects/FinanceDatabase.jpg
 ---
 
-Search and filter the Finance Database without installing anything. Pick an asset class, type a ticker, name or ISIN, and narrow it down by country, sector, industry or category. Each dropdown shows how many matches a value would leave, and the bars break the selection down further: click one to filter on it. The Python code button shows the same selection with the `financedatabase` package, and the CSV button downloads it. <span class="fdx-updated"></span>
+Search and filter the Finance Database without installing anything. Pick an asset class, type a ticker, name or ISIN, and narrow it down by country, sector, industry or category. Each dropdown shows how many matches a value would leave, and the bars break the selection down further: click one to filter on it. The Python code button shows the same selection with the `financedatabase` package, the MCP prompt button turns it into a question for Claude or ChatGPT, and the CSV button downloads it. <span class="fdx-updated"></span>
 
 <div class="fdx-stats" aria-label="The Finance Database in numbers">
   <div class="fdx-stat"><span class="fdx-stat__n" data-stat="countries">110</span><span class="fdx-stat__l">countries</span></div>
@@ -38,11 +38,19 @@ Search and filter the Finance Database without installing anything. Pick an asse
     <label class="fdx-primary"><input type="checkbox" checked> Only primary listings</label>
     <button type="button" class="fdx-reset" hidden>Clear filters</button>
     <button type="button" class="fdx-python" aria-expanded="false" aria-controls="fdx-code-panel"><i class="fab fa-python" aria-hidden="true"></i> Python code</button>
+    <button type="button" class="fdx-mcp" aria-expanded="false" aria-controls="fdx-mcp-panel"><i class="fas fa-comments" aria-hidden="true"></i> MCP prompt</button>
     <button type="button" class="fdx-download" hidden><i class="fas fa-download" aria-hidden="true"></i> CSV</button>
   </div>
   <div class="fdx-code-panel" id="fdx-code-panel" hidden>
     <p class="fdx-code-lead">The same selection in Python:</p>
     <div class="language-python highlighter-rouge fdx-code"><div class="highlight"><pre class="highlight"><code>import financedatabase as fd</code></pre></div></div>
+  </div>
+  <div class="fdx-code-panel fdx-mcp-panel" id="fdx-mcp-panel" hidden>
+    <p class="fdx-code-lead">The same selection as a question for Claude, ChatGPT or any other assistant with the Finance Database MCP server:</p>
+    <button type="button" class="mcp-copy mcp-copy--wide fdx-mcp-prompt" data-copy="" title="Copy the prompt"><code></code><span class="mcp-copy__label"><i class="far fa-copy" aria-hidden="true"></i> Copy</span></button>
+    <p class="fdx-code-lead">The server needs no sign-in or API key. Add it with this URL:</p>
+    <button type="button" class="mcp-copy mcp-copy--wide mcp-copy--url" data-copy="https://financedatabase.jeroenbouma.com/mcp" title="Copy the server URL"><span class="mcp-copy__tag"><i class="fas fa-plug" aria-hidden="true"></i> Server URL</span><code>https://financedatabase.jeroenbouma.com/mcp</code><span class="mcp-copy__label"><i class="far fa-copy" aria-hidden="true"></i> Copy</span></button>
+    <p class="fdx-mcp-links">Steps for <a href="/projects/financedatabase/mcp#remote-claude-ai">Claude</a>, <a href="/projects/financedatabase/mcp#remote-chatgpt">ChatGPT</a> and <a href="/projects/financedatabase/mcp#installation">other assistants</a>.</p>
   </div>
   <p class="fdx-status">Loading…</p>
   <div class="fdx-insights" aria-label="Breakdown of the selection"></div>
