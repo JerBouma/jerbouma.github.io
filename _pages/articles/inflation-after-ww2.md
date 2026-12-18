@@ -4,7 +4,7 @@ seo_title: "Inflation After WW2: 19.7% in 1947, Below Zero by 1949"
 date: 2027-10-26 15:00:00 +0200
 last_modified_at: 2027-10-26
 permalink: /articles/inflation-after-ww2
-excerpt: "When the wartime price ceilings came off in 1946, American prices rose by a third in two years and then stopped, without any rise in interest rates."
+excerpt: "When the wartime price ceilings came off in 1946, American prices rose by a third in two years and then stopped, while the bond yield stayed below 2.5%."
 description: "Inflation after WW2: US consumer prices rose 19.7% in the year to March 1947 once price controls ended, and fell in 1949. What money, the budget and shares did."
 layout: single
 classes: wide-sidebar article-document
@@ -13,7 +13,7 @@ collection: article
 tags: [Macroeconomics, History]
 share: true
 series: history
-standfirst: "In the summer of 1946 Americans had money in the bank, little to buy and four years of price ceilings behind them. Then the ceilings came off."
+standfirst: "For four years the United States had set by law the price of most things its people bought, and in 1946 it let those prices go."
 cover:
   image: /assets/images/articles/inflation-after-ww2/cover.jpg
   alt: "A black and white photograph of a woman with a shopping trolley at the meat counter of a grocery store, turning to a young clerk in a white shirt and tie who holds a wrapped package behind the glass display."
@@ -24,7 +24,7 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In the summer of 1946 the Second World War had been over for a year, and millions of soldiers were coming home to a country where much of what they wanted to buy still had a legal price. Since 1942 the Office of Price Administration had set ceilings on most consumer prices, and meat, sugar and many other goods had been rationed. American households had spent the war earning good wages with little to spend them on, so they held a great deal of savings in bank deposits and war bonds.
+In the summer of 1946 the Second World War had been over for a year. Since 1942 the Office of Price Administration had set ceilings on most consumer prices, and meat, sugar and many other goods had been rationed. American households had spent the war earning good wages with little to buy, so they held a great deal of savings in bank deposits and war bonds.
 
 What happens to prices when a government that has created a lot of money lets go of them? In America after the war the answer came quickly, and then it stopped, which is the part of the story that is less well known. I follow consumer prices, the bond yield and share prices month by month in Robert Shiller's US market data, from 1941 to 1953, and money, output and the federal budget per year in the Global Macro Database, from 1939 to 1953.
 
@@ -114,7 +114,7 @@ So the inflation of 1946 to 1948 brought prices to where the amount of money had
 
 ## Washington Stopped Borrowing and Kept the Bond Yield Low
 
-Two things could have stopped the money from growing further: higher interest rates or a smaller budget deficit. Only the second was on the table. From 1942 the Federal Reserve kept the yield on long-term Treasury bonds at or below 2.5% by buying whatever the market did not want at that price, so that the government could borrow cheaply for the war, and it kept doing so long after the war was over.[^accord] The budget, meanwhile, swung round within a few years:
+Two things could have stopped the money from growing further: higher interest rates or a smaller budget deficit. Only the second was on the table. From 1942 the Federal Reserve kept the yield on long-term Treasury bonds at or below 2.5% by buying whatever the market did not want at that price, so that the government could borrow cheaply for the war, and it kept doing so long after the war was over.[^accord] That left the budget, and there the war had left a large hole:
 
 {% capture code_policy %}
 ```python
@@ -160,7 +160,7 @@ For anyone who owned government bonds, the cap on the yield was expensive. The y
 
 ## Profits Boomed and Shares Fell Anyway
 
-Shares are often described as protection against inflation, because companies can raise their prices and their earnings rise along with them. After the war the earnings did exactly that, and it did not help the shareholder. A share price is the earnings per share times what investors are willing to pay for one dollar of those earnings, the price to earnings ratio. From the high point of 1946, the two went opposite ways:
+Shares are often described as protection against inflation, because companies can raise their prices and their earnings rise along with them. After the war the earnings did exactly that. A share price is the earnings per share times what investors are willing to pay for one dollar of those earnings, the price to earnings ratio. Share prices peaked in the spring of 1946, a few weeks before the ceilings came off:
 
 {% capture code_shares %}
 ```python
