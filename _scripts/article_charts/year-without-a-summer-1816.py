@@ -111,6 +111,7 @@ def charts() -> dict:
         "note": [
             "The real consumption wage is nominal pay divided by the consumer price index. It is the wage of someone in work, so it leaves out the people who lost their job in these years.",
             "1815 is a high base: prices had fallen 23.1% in two years. Against the average of 1805 to 1814 the real wage of 1817 is 3.7% lower.",
+            "The navy went from some 147,000 men in 1813 to about 79,000 by the end of 1815, according to the historian Janet Hartley.",
         ],
         "source": SOURCE,
         "tabs": [
