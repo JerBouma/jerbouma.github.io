@@ -758,7 +758,7 @@
    "source": "Kenneth French Data Library, 6 portfolios formed on size and book-to-market (daily) and Fama/French 3 factors of Europe and Japan; Federal Reserve Board, nominal yield curve (Gürkaynak, Sack and Wright), data to 31 December 2025",
    "note": [
     "A value of -5% means that the return was 5 points lower in a month in which the yield rose by one percentage point, measured with a regression of monthly returns on the change in the month-end yield.",
-    "For growth minus value the t-value is -1.8 over the whole period and -3.4 from 2010 to 2025, when the yield explains 12% of the differences between months.",
+    "For growth minus value the t-value is -1.8 over the whole period and -3.4 from 2010 to 2025, when the yield explains 12% of the differences between months. Applied to the rise in the yield of 2022, the link of 2010 to 2021 gives a gap between growth and value of about 16 points and the link of all the data since 1971 less than 2, against a real gap of 25.",
     "Europe and Japan use the value factor of Fama and French for those markets with the sign turned around, in dollars, against the US yield. Growth is the average of the small and the large portfolio with the 30% of US shares that have the lowest book value for their price, and value that of the 30% with the highest, as Fama and French do for their HML factor. Returns include dividends and are before costs."
    ],
    "tabs": [
