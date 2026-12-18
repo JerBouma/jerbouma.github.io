@@ -146,18 +146,30 @@ def charts() -> dict:
     }
 
     # 4. the way back to the level of September 1929: price, after consumer prices, and with dividends
+    # (to December 1958, and as an index to December 2025 for where it stands)
+    long_shiller = Economics(start_date="1871-01-01", end_date="2025-12-31").get_shiller_stock_market_data()
+    long_shiller.index = long_shiller.index.astype(str)
+    long_shiller = long_shiller[["Price", "Real Price", "Real Total Return Price"]].astype(float)
+    names = {"Price": "In dollars", "Real Price": "After consumer prices", "Real Total Return Price": "After consumer prices, with dividends"}
     since = shiller.loc["1929-09":"1958-12", ["Price", "Real Price", "Real Total Return Price"]]
     since = since / since.loc["1929-09"] - 1
-    out["c29-recovery"] = chart(
-        "line", "US shares against their level of September 1929", since,
-        {"Price": "In dollars", "Real Price": "After consumer prices", "Real Total Return Price": "After consumer prices, with dividends"}, "percent",
-        subtitle="S&P Composite as a percentage above or below its level of September 1929: the price in dollars, the price adjusted for US consumer prices, and the adjusted price with dividends reinvested, monthly, September 1929 to December 1958",
-        note=[
+    to_2025 = long_shiller.loc["1929-09":"2025-12"] / long_shiller.loc["1929-09"] * 100
+    out["c29-recovery"] = {
+        "type": "tabs",
+        "title": "US shares against their level of September 1929",
+        "subtitle": "S&P Composite against its level of September 1929: the price in dollars, the price adjusted for US consumer prices, and the adjusted price with dividends reinvested, monthly, as a percentage above or below that level to December 1958 and as an index with September 1929 at 100 to December 2025",
+        "note": [
             "Monthly values are averages of the daily closes, so the daily record of 16 September 1929 and the daily low of 1 June 1932 (86.2% below it) fall inside a month. On daily closes the index first passed its record on 22 September 1954.",
             "Consumer prices fell 27.2% between September 1929 and March 1933, which makes the fall smaller after prices than in dollars. By September 1954 they were 54.9% above their level of September 1929, which is why the adjusted price was back only in November 1958.",
             "The third line is Shiller's real total return price, which reinvests dividends every month and leaves out taxes and costs.",
+            "The second tab is an index on a log scale, with September 1929 at 100. In December 2025 the price was about 219 times its level of September 1929, the price after consumer prices about 12 times and the price after consumer prices with dividends about 372 times.",
         ],
-        source=SHILLER_SOURCE)
+        "source": SHILLER_SOURCE,
+        "tabs": [
+            tab("1929 to 1958", chart("line", "US shares against their level of September 1929", since, names, "percent")),
+            tab("1929 to 2025", chart("line", "US shares, September 1929 = 100", to_2025, names, "number", 3, log=True)),
+        ],
+    }
 
     # 5. the falls after the records of 1929 and 1987, with earnings and valuation after each
     paths = {}
