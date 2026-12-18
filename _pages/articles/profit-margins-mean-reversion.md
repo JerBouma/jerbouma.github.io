@@ -4,8 +4,8 @@ seo_title: "Profit Margins and Mean Reversion Since 1947"
 date: 2027-11-18 15:00:00 +0100
 last_modified_at: 2027-11-18
 permalink: /articles/profit-margins-mean-reversion
-excerpt: "Profits after tax averaged 6.2% of US gross domestic income from 1947 to 1999 and kept returning to that level. From 2010 to 2025 they averaged 10.2%, and a forecast of a return to the old average missed by more than three points."
-description: "Mean reversion of US profit margins from 1947 to 2025: companies give up part of a high margin in ten years, while the economy's profit share moved to 10.2%."
+excerpt: "Companies with a high profit margin give up part of it within ten years. The profits of the US economy as a whole kept returning to about 6% of its income until 1999, then settled near 10%, and lower taxes are a large part of the reason."
+description: "Do high profit margins revert to the mean? US companies give up part of a high margin in ten years, while the profit share of the whole economy settled at a higher level after 1999. Tested from 1947 to 2025."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "Competition should wear down a high margin. For single companies it partly does, but the margin of the whole American economy found a new level, and taxes are a large part of the reason."
 key_points:
-  - "Among S&P 500 companies, the gap between the highest and the lowest margins closed by about 40% on average in ten years, over five starting years from 1995 to 2015."
-  - "Up to 1999 a high share of profits in gross domestic income fell in the next five years in 12 of 16 cases. From 2000 it fell in 6 of 19."
-  - "Before tax, the 12.2% of 2010 to 2025 is not far above the 10.9% of the 1950s. The tax rate on those profits went from 46% to 16%."
+  - "Among S&P 500 companies, those with the highest margins gave up part of their lead in ten years. On average about two fifths of the gap to the lowest margins closed."
+  - "Until 1999 the profits of the whole US economy kept coming back to their average. Since 2004 they have stayed above the old highest level in every year but one, and a forecast of a return to the old average was wrong for more than twenty years."
+  - "Compared with the 1950s, most of the rise in profits after tax came from a lower tax rate, while profits before tax rose only a little."
 cover:
   image: /assets/images/articles/profit-margins-mean-reversion/cover.jpg
   alt: "Painting of a wide park under storm clouds, with a woman in a yellow dress high on a swing between tall trees and small groups of people watching from the grass."
@@ -28,17 +28,17 @@ cover:
   license: "https://creativecommons.org/publicdomain/zero/1.0/"
 ---
 
-In November 1999 Warren Buffett [argued in Fortune](https://fortune.com/1999/11/22/warren-buffett-on-stock-market/){:target="_blank"} that you have to be 'wildly optimistic' to believe that corporate profits can hold much above 6% of GDP for any sustained period. From 2010 to 2025 the profits of American companies after tax averaged 10.2% of gross domestic income, which is GDP measured by what everyone earns, against 6.2% from 1947 to 1999.
+In November 1999 Warren Buffett [argued in Fortune](https://fortune.com/1999/11/22/warren-buffett-on-stock-market/){:target="_blank"} that you have to be 'wildly optimistic' to believe that corporate profits can hold much above 6% of GDP for any sustained period. From 2010 to 2025 the profits of American companies after tax averaged about 10% of gross domestic income, which is GDP measured by what everyone earns. From 1947 to 1999 they had averaged about 6%.
 
-Do high profit margins come back down? For single companies they partly do, as the theory says. For the economy as a whole they did until 1999, but after that the average moved up and a forecast of a return to the old one was wrong for more than twenty years.
+Do high profit margins come back down? For single companies they partly do, as the theory says. For the economy as a whole they did until 1999, but then profits settled at a higher level, and anyone who forecast a return to the old average was wrong for more than twenty years. Lower taxes are a large part of the reason.
 
-This matters because a valuation nearly always contains a margin. Someone who lets it fall back to its average gets a much lower value than someone who keeps it where it is. I use the national accounts from 1947 to 2025, in which the profit share is the profit margin of the whole economy, and the statements of the companies in the S&P 500 from 1995 to 2025. The test is about the margins themselves and doesn't say what shares will return.
+This matters because nearly every valuation contains a margin, and letting it fall back to its average gives a much lower value than keeping it where it is. I use the US national accounts from 1947 to 2025, in which profits as a share of the economy's income are the profit margin of the whole economy, and the statements of S&P 500 companies from 1995 to 2025. The test says nothing about what shares will return.
 
 ## Companies Give Up Part of a High Margin
 
-A company that earns a lot attracts competitors, who lower their prices until the extra profit is gone. A company that earns too little changes its business, is taken over or disappears. Eugene Fama and Kenneth French tested this in [Forecasting Profitability and Earnings](https://doi.org/10.1086/209638){:target="_blank"} in 2000. They measured profitability as the return on assets and found that a company moves back to the mean at about 38% a year, and faster when it's below the mean.
+A company that earns a lot attracts competitors, who lower their prices until the extra profit is gone. A company that earns too little changes its business, is taken over or disappears. Eugene Fama and Kenneth French found in [Forecasting Profitability and Earnings](https://doi.org/10.1086/209638){:target="_blank"} in 2000 that a company's profitability closed more than a third of its distance to the average every year.
 
-Profit margins can be followed in the same way. I sorted the companies in the S&P 500 by their net profit margin, made five groups and left those groups unchanged for ten years:
+The profit margin, the part of its revenue a company keeps as profit, can be followed in the same way. I put the companies in the S&P 500 into five groups by their margin and kept those groups the same for ten years. The best ones lost much of their lead, but not all of it:
 
 {% capture code_companies %}
 ```python
@@ -85,9 +85,9 @@ average_gap_closed = sum(gap_closed.values()) / len(gap_closed)
 {% endcapture %}
 {% include ft-chart.html id="pmr-companies" src="/assets/data/article-charts.json" label="Net profit margins of S&P 500 companies grouped by their margin in the first year" code=code_companies mcp="What was the net profit margin of Microsoft, Intel, Walmart and Kroger in every year from 2005 to 2015, and which of the four had the highest and the lowest margin at the start and at the end?" %}
 
-The companies with the highest margins in 2005 kept 22.0% of their revenue as profit, and ten years later 12.4%. Those with the lowest margins went from 2.0% to 2.7%. Part of such a move is simply that a very good or very bad year is rarely followed by another one.
+The companies with the highest margins in 2005 kept 22% of their revenue as profit, and ten years later about 12%, still above the middle group. Part of such a fall is simply that a very good year is rarely followed by another one.
 
-**Over the five starting years, the gap between the top and the bottom closed by about 40% on average in ten years.** So there is reversion, but it stops well short of the middle. A company with a high margin still had a high one a decade later, probably because a brand, a patent or a network doesn't disappear that quickly. The differences between the groups of companies are large too. Starting in 2005 about half of the gap closed, and starting in 2010 only 16%.
+**On average, about two fifths of the gap between the highest and the lowest margins closed in ten years.** So margins do come back, but they stop well short of the middle. A company with a high margin usually still had a high one a decade later, probably because a brand, a patent or a network doesn't disappear that quickly. How much of the gap closed depended a lot on the starting year, from about half for the companies of 2005 to a sixth for those of 2010.
 
 ## The Whole Economy Reverted Too, Until 1999
 
@@ -115,15 +115,15 @@ years_above = after_tax.index[after_tax > highest_to_1999]
 {% endcapture %}
 {% include ft-chart.html id="pmr-share" src="/assets/data/article-charts.json" label="US corporate profits after tax as a share of gross domestic income, 1947 to 2025" code=code_share mcp="What were US corporate profits after tax as a share of gross domestic income in every year from 1947 to 2025, what was the average of 1947 to 1999, and which years were above the highest value of that period?" %}
 
-For more than fifty years the share stayed between 5.1% and 8.0%. The 6% Buffett mentioned comes from the figures he used in 1999. The figures I use put the same years higher, so the fair comparison is with their highest value of 8.0%, from 1965.
+For more than fifty years the share moved within a narrow band, between about 5% and 8% of the economy's income. Buffett's 6% came from older figures that put these years lower, so the fair test is the top of the band in mine: 8%, reached in 1965.
 
-**The share went above 8.0% in 2004 and has been there in every year up to 2025 except 2008.** Even the financial crisis only brought it down to 7.5%, which in the old days would have been a very good year. In 2025 it was 11.0%, close to the highest value of 11.1% from 2021.
+**Since 2004 the share has stayed above that old top in every year but 2008.** Even the financial crisis only brought it down to what would have been a very good year before 1999. In 2025 it was 11%, close to its record of 2021.
 
 Jeremy Grantham of the asset manager GMO, a well-known believer in reversion, looked back on it in [his letter of the first quarter of 2017](https://www.gmo.com/americas/research-library/this-time-seems-very-very-different/){:target="_blank"}: 'I used to call profit margins the most dependably mean-reverting series in finance. And they were through 1997.'
 
-## From 2000 the Old Average Missed by Three Points
+## From 2000 the Old Average Was a Poor Forecast
 
-It's easy to see afterwards that an average has moved. A forecaster in 2005 only had the data up to 2005. So I made two forecasts for every year, using only the data up to that year. The first says that the share returns to its average since 1947, and the second that it stays where it is:
+It's easy to see afterwards that an average has moved, but a forecaster in 2005 only had the data up to 2005. So for every year I made two forecasts with only the data known then: that the share goes back to its average since 1947, or that it stays where it is. Before 2000 the average did slightly better, and after that it fell far behind:
 
 {% capture code_forecast %}
 ```python
@@ -162,15 +162,15 @@ fell_after = (high.loc[2000:] < 0).sum(), len(high.loc[2000:])
 {% endcapture %}
 {% include ft-chart.html id="pmr-forecast" src="/assets/data/article-charts.json" label="Average miss of two forecasts of the US profit share, before and after 2000" code=code_forecast mcp="Using US corporate profits after tax as a share of gross domestic income since 1947, what was the average up to 1990, up to 2000, up to 2010 and up to 2020, and what was the share five years after each of those years?" %}
 
-Up to 1999 the average was the better forecast, although not by much. Over five years it missed by 0.8 percentage points and no change by 1.0. When the share was above its average, it was lower five years later in 12 of 16 cases.
+Up to 1999 a forecast of a return to the average missed by less than one percentage point of the economy's income after five years, a little less than a forecast of no change. When the share was above its average, it was lower five years later in about three of every four cases.
 
-**From 2000 the average missed by 3.3 points over five years and no change by 1.1.** A share above the average fell in only 6 of 19 cases. The average known at the time did rise every year, but far too slowly to catch up.
+**From 2000 the average missed by about three points, three times as much as a forecast of no change.** A share above the average fell in only about one case in three. The average known at the time did rise, but far too slowly to catch up.
 
-A note of caution is due, because these forecasts overlap and the years from 2000 hold little more than two separate periods of ten years. This isn't proof that margins have stopped reverting. The share may well be moving around a new average, and 2010 to 2025 looks like that, with values between 9.4% and 11.1%. But nobody could have known that level in 2000. The same thing happened to [the level the CAPE ratio returns to](/articles/cape-ratio-predictive-power).
+A note of caution is due, because these forecasts overlap, and the years from 2000 hold little more than two separate decades. This isn't proof that margins have stopped reverting. The share may well be moving around a new average, between about 9% and 11% since 2010, but nobody could have known that level in 2000. The same thing happened to [the level the CAPE ratio returns to](/articles/cape-ratio-predictive-power).
 
 ## Since the 1950s It Was Tax, Since the 1980s Profits
 
-Where did the larger share come from? Profits after tax can rise because companies earn more, or because they pay less tax on what they earn:
+Where did the larger share come from? Profits after tax can rise because companies earn more, or because they pay less tax on what they earn. Over the long run the tax rate moved far more than profits before tax did:
 
 {% capture code_tax %}
 ```python
@@ -205,15 +205,15 @@ effect = {name: (level / after_tax[2025]) ** (1 / 10) - 1 for name, level in lev
 {% endcapture %}
 {% include ft-chart.html id="pmr-tax" src="/assets/data/article-charts.json" label="US corporate profits before and after tax, and the tax rate on them, 1947 to 2025" code=code_tax mcp="What were US corporate profits and US profits after tax, both as a share of gross domestic income, on average from 1950 to 1959, from 1980 to 1989 and from 2010 to 2025, and what tax rate follows from each pair?" %}
 
-Before tax, companies earned 10.9% of gross domestic income in the 1950s and 12.2% from 2010 to 2025. That's higher, but the difference is small next to the one after tax. The tax rate on those profits fell from 46% to 16%. **Compared with the 1950s, about four fifths of the rise after tax comes from the lower tax rate.**
+Profits before tax were only a little higher from 2010 to 2025 than in the 1950s. The tax rate on them, the part of profits that goes to the government, fell from almost half to about a sixth. **Compared with the 1950s, about four fifths of the rise after tax comes from the lower tax rate.**
 
-Compared with the 1980s the answer turns around. Profits before tax were then only 7.7% of gross domestic income, and their recovery explains about three quarters of the rise. Grantham puts most of it down to lower real interest rates combined with more debt, and he also mentions monopoly power. This data can't choose between them.
+Starting from the 1980s, the answer turns around. Profits before tax were unusually low then, and their recovery explains about three quarters of the rise. Grantham puts most of it down to lower real interest rates combined with more debt, and he also mentions monopoly power. This data can't choose between them.
 
-The tax rate also needs a closer look. [S corporations](https://www.bea.gov/help/faq/317){:target="_blank"} are companies that pay no federal corporate tax, because their owners pay income tax on the profit. They are counted in these profits, and by 2008 they earned about 27% of them. So part of the lower rate is tax that moved from the company to its owners. Next to that, American companies include the profits they earn abroad, which have little to do with prices and wages at home.
+The tax rate needs a closer look, though. [S corporations](https://www.bea.gov/help/faq/317){:target="_blank"} pay no federal corporate tax, because their owners pay income tax on the profit, but they are counted in these profits. So part of the lower rate is tax that moved from the company to its owners. Next to that, these profits include what American companies earn abroad.
 
 ## Before Tax, the Average Never Worked Well
 
-If margins had really been the most dependable series in finance up to the 1990s, the same test should work before tax as well, because competition pushes down prices and has nothing to do with the tax rate:
+If margins had really been the most dependable series in finance up to the 1990s, the same test should work before tax as well, because competition pushes down prices whatever the tax rate is. Even before 2000 it did not:
 
 {% capture code_pretax %}
 ```python
@@ -244,19 +244,19 @@ for years in [5, 10]:
 {% endcapture %}
 {% include ft-chart.html id="pmr-pretax" src="/assets/data/article-charts.json" label="Average miss of two forecasts of the US profit share before tax, before and after 2000" code=code_pretax mcp="Using US corporate profits before tax on corporate income, with inventory and capital consumption adjustments, as a share of gross domestic income since 1947, what was the average up to 1965, up to 1985, up to 1999 and up to 2015, and what was the share ten years after each of those years?" %}
 
-**Up to 1999 the average missed by 1.5 points over five years before tax, and no change by 1.3.** So even in the good years the average was the worse forecast. Between the 1950s and the 1980s profits before tax fell from 10.9% to 7.7% of gross domestic income, but the tax rate fell as well. The two largely cancelled out, and the share after tax looked stable because of it.
+**Even up to 1999, a forecast of no change beat the average before tax.** Profits before tax fell from the 1950s to the 1980s, but the tax rate fell as well. The two largely cancelled out, which is why the share after tax looked so stable.
 
-A second trap is to call any margin above its average too high. That average depends on the first year, on the tax rate in it and on which companies are counted. And a high share can fall without a single company doing worse, for example when a tax rate goes up.
+A second trap is to call any margin above its average too high. That average depends on the first year, the tax rate and which companies are counted, and a high share can fall without a single company doing worse, for example when a tax rate goes up.
 
-The third one is to take profits as a share of GDP for the margin of an index. The S&P 500 holds large listed companies, and its mix has moved over time to software and health care, which have high margins. That changes the margin of the index even when no company changes its own.
+The third one is to take profits as a share of GDP for the margin of an index. The S&P 500 has moved towards software and health care, which have high margins, so its margin can rise even when no company changes its own.
 
 ## What This Means for a Margin Assumption
 
-For a single company, letting a very high margin come down part of the way fits the data, and letting it fall all the way to the average in ten years doesn't. The gap closed by anything from 16% to 52% depending on the starting year, which is a good reason to use a range.
+For a single company, letting a very high margin come down part of the way fits the data, and letting it fall all the way to the average in ten years doesn't. Because the result moved so much with the starting year, a range is safer than one number.
 
-For the whole market, the choice of the average decides the outcome. Starting from the 11.0% of 2025, a return to the 6.2% of 1947 to 1999 in ten years would take 5.6% a year off the growth of profits. But that also assumes the old tax rates. With the old average before tax and the tax rate of 2025 it's 3.1% a year, and with a return to the average of 2010 to 2025 it's 0.7%.
+For the whole market, the choice of the average decides the outcome. A return from the 11% of 2025 to the old average of 1947 to 1999 within ten years would take more than 5% a year off the growth of profits, and it also assumes the old tax rates. A return to the average of 2010 to 2025 would take off less than 1% a year.
 
-I would therefore forecast profits before tax and the tax rate separately, as the first depends on competition and wages and the second on politics. Buffett's argument that a share of the economy can't keep growing holds, and it also limits [how long earnings can outgrow the economy](/articles/earnings-growth-vs-gdp-growth) and [how far the value of companies can rise against GDP](/articles/buffett-indicator-market-cap-to-gdp). But it doesn't say at which level the growth stops. A fall of the share before tax below 10% outside a recession, which didn't happen between 2010 and 2025, would be the first sign that the old average is coming back.
+I would therefore forecast profits before tax and the tax rate separately, as the first depends on competition and wages and the second on politics. Buffett's argument that a share of the economy can't keep growing holds, and it also limits [how long earnings can outgrow the economy](/articles/earnings-growth-vs-gdp-growth) and [how far the value of companies can rise against GDP](/articles/buffett-indicator-market-cap-to-gdp). But it doesn't say at which level the growth stops. If profits before tax fell below 10% of the economy's income outside a recession, which didn't happen between 2010 and 2025, that would be the first sign that the old average is coming back.
 
 ### Data and method
 
