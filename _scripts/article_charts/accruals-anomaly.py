@@ -239,11 +239,11 @@ def main():
         "subtitle": "share of S&P 500 non-financial members whose return on assets fell in the next fiscal year, by fifth of return on assets, with accruals above or below the median of that fifth, fiscal years 1990 to 2024",
         "source": SOURCE, "type": "bar", "format": "percent", "digits": 0, "x": ["Lowest", "2", "3", "4", "Highest"],
         "xname": "Return on assets, fifth",
-        "series": [{"name": "Accruals below the median", "data": [round(fell.loc[k, False], 4) for k in range(1, 6)]},
-                   {"name": "Accruals above the median", "data": [round(fell.loc[k, True], 4) for k in range(1, 6)]}],
+        "series": [{"name": "Low accruals", "data": [round(fell.loc[k, False], 4) for k in range(1, 6)]},
+                   {"name": "High accruals", "data": [round(fell.loc[k, True], 4) for k in range(1, 6)]}],
         "note": [
             "Accruals are Sloan's (1996): the change in current assets other than cash, minus the change in current liabilities other than short-term debt and taxes payable, minus depreciation, over the average total assets of the year. Return on assets is net income over the average total assets.",
-            f"The companies are first sorted into fifths on their return on assets within each fiscal year, and then split at the median accruals of their fifth, so the comparison is between companies with about the same profit. Across the five groups, {fell[True].mean():.0%} of the companies with high accruals saw their return on assets fall the next year, against {fell[False].mean():.0%} of those with low accruals. Companies without accounts for the next year, for example after a takeover, are left out.",
+            f"The companies are first sorted into fifths on their return on assets within each fiscal year, and then split at the median accruals of their fifth into low and high accruals, so the comparison is between companies with about the same profit. Across the five groups, {fell[True].mean():.0%} of the companies with high accruals saw their return on assets fall the next year, against {fell[False].mean():.0%} of those with low accruals. Companies without accounts for the next year, for example after a takeover, are left out.",
             f"In Sloan's regression of next year's return on assets on its two parts, one point of accruals carried over as {persistence[1]:.2f} points and one point of cash flow as {persistence[2]:.2f} (1% tails clipped). Sloan found 0.765 and 0.855 for 1962 to 1991.",
         ],
     }
@@ -277,8 +277,8 @@ def main():
             f"Fiscal years 1990 to 2001: {before.mean() * 100:.1f} percentage points a year (t-value {t_value(before):.1f}, positive in {int((before > 0).sum())} of {len(before)} years); 2002 to 2023: {after.mean() * 100:.1f} points (t-value {t_value(after):.1f}). Without the fiscal years 1998 to 2000 the early gap is {no_dotcom.loc[:2001].mean() * 100:.1f} points. Sloan (1996) found 10.4% a year for the lowest minus the highest tenth of all NYSE and AMEX companies from 1962 to 1991, in size-adjusted returns.",
         ],
     }
-    checks = [("Sloan's accruals", spread), ("Within sectors", sector_spread),
-              ("Cash flow accruals", broad_spread), ("Without the fastest growers", slow_spread)]
+    checks = [("Baseline", spread), ("By sector", sector_spread),
+              ("Cash flow", broad_spread), ("No fast growers", slow_spread)]
     charts["acr-checks"] = {
         "title": "Lowest minus highest accruals fifth, four ways",
         "subtitle": "average return against the average member of the fifth with the lowest accruals minus that of the highest, fiscal years 1990 to 2001 and 2002 to 2023",
@@ -286,7 +286,7 @@ def main():
         "series": [{"name": "1990 to 2001", "data": [split(series)[0] for _, series in checks]},
                    {"name": "2002 to 2023", "data": [split(series)[1] for _, series in checks]}],
         "note": [
-            "Within sectors: the fifths are formed within each sector with at least ten companies in the year. Cash flow accruals: net income minus the operating and the investing cash flow, over the average total assets, the broad measure that avoids the errors Hribar and Collins (2002) found in balance sheet accruals after takeovers and sales of businesses. Without the fastest growers: the fifth of companies with the fastest sales growth in the year is left out before sorting.",
+            "Baseline: Sloan's balance sheet accruals, sorted among all members of the year. By sector: the fifths are formed within each sector with at least ten companies in the year. Cash flow: accruals as net income minus the operating and the investing cash flow, over the average total assets, the broad measure that avoids the errors Hribar and Collins (2002) found in balance sheet accruals after takeovers and sales of businesses. No fast growers: the fifth of companies with the fastest sales growth in the year is left out before sorting.",
             f"The highest accruals fifth held {(growth[study['Fifth'] == 5] == 5).mean():.0%} fast growers, against {(growth[study['Fifth'] == 1] == 5).mean():.0%} in the lowest fifth, and {(study.loc[study['Fifth'] == 5, 'Sector'] == 'Technology').mean():.0%} technology companies, against {(study['Sector'] == 'Technology').mean():.0%} of all company-years.",
         ],
     }

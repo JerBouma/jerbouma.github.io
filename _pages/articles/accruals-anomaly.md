@@ -36,7 +36,7 @@ I used the members of the S&P 500 from 1990 onwards, including the companies tha
 
 ## Profit Without Cash Fell Back a Little More Often
 
-Accruals are the part of profit that is not yet cash: sales made on credit that still sit in receivables, stock that is built up, and costs such as depreciation that are booked without money going out that year. Sloan measured them from the balance sheet and set them against the company's average total assets. A typical S&P 500 company has accruals of about -4% of its assets, as depreciation pulls the figure below zero. A company far above that is reporting a profit that its cash flow has not caught up with.
+Accruals are the part of profit that is not yet cash: sales made on credit that still sit in receivables, inventory that builds up, and costs such as depreciation that are booked without money going out that year. Sloan measured them from the balance sheet and set them against the company's average total assets. A typical S&P 500 company has accruals of about -4% of its assets, as depreciation pulls the figure below zero. A company far above that is reporting a profit that its cash flow has not caught up with.
 
 Profits that are high tend to come down anyway, and companies with high accruals often had a strong year. So the fair comparison is between companies with about the same profit. Within each group, the ones with high accruals saw it slip more often:
 
@@ -264,7 +264,7 @@ lowest_minus_highest = (per_year[1] - per_year[5]).mean()
 {% endcapture %}
 {% include ft-chart.html id="acr-returns" src="/assets/data/article-charts.json" label="Return against the average S&P 500 member in the year after the accounts, by fifth of the accruals ratio, fiscal years 1990 to 2023" code=code_returns mcp="For the S&P 500 members from 1990 to 2023, including companies that left the index later and leaving out financial companies and real estate, take the balance sheet accruals ratio on the yearly accounts. Each year, sort the members into five equal groups by the ratio and give per group the average total return over the year from 1 May of the next year minus that of the equally weighted average member, averaged over the fiscal years." %}
 
-**The fifth with the lowest accruals beat the fifth with the highest by about 2 percentage points a year, a difference that could simply be chance.** The two groups with the lowest accruals both beat the average member, and the three with the highest all trailed it. That is the direction Sloan predicted. Over 34 years, though, it is far from his 10.4%, and much too weak to rely on.
+**The fifth with the lowest accruals beat the fifth with the highest by about 2 percentage points a year, a difference that could simply be chance.** The two groups with the lowest accruals both beat the average member, and the three with the highest all trailed it. That is the direction Sloan predicted, but over 34 years it is much too weak to rely on.
 
 ## The Anomaly Faded in the Early 2000s
 
@@ -386,9 +386,9 @@ Jeremiah Green, John Hand and Mark Soliman found the same in all US stocks: the 
 
 ## Where It Misleads: The Dot-Com Years Carry Part of the Gap
 
-The first trap is that the early gap leans on a few years. The accounts of 1998 and 2000, followed through the top of the dot-com bubble and its collapse, each gave a gap of more than 20 points. Without the fiscal years 1998 to 2000, the gap up to 2001 falls from about 8 points to about 6, and it is then small enough to be chance. The early result is real in direction, but its size owes a lot to two unusual years.
+The first trap is that the early gap leans on a few years. The accounts of 1998 and 2000, followed through the top of the dot-com bubble and its collapse, each gave a gap of more than 20 points. Without the fiscal years 1998 to 2000, the gap up to 2001 falls from about 8 points to about 6, and it is then small enough to be chance. The early result points the same way without them, but its size owes a lot to two unusual years.
 
-The second trap is what high accruals pick up. Accruals grow when a company grows, as receivables and stock rise with sales, and Patricia Fairfield, Scott Whisenant and Teri Yohn argued that the anomaly is part of a wider pattern where fast-growing companies disappoint.[^fwy] In the test, a third of the companies with the highest accruals were among the fastest growers, against a quarter of those with the lowest, and technology companies were overrepresented. Next to that, the way accruals are measured matters. Paul Hribar and Daniel Collins showed that balance sheet changes misstate accruals after takeovers and sales of businesses, and proposed taking them from the cash flow statement instead.[^hc] None of these changes the picture:
+The second trap is what high accruals pick up. Accruals grow when a company grows, as receivables and inventory rise with sales, and Patricia Fairfield, Scott Whisenant and Teri Yohn argued that the anomaly is part of a wider pattern where fast-growing companies disappoint.[^fwy] In the test, a third of the companies with the highest accruals were among the fastest growers, against a quarter of those with the lowest, and technology companies were overrepresented. Next to that, the way accruals are measured matters. Paul Hribar and Daniel Collins showed that balance sheet changes misstate accruals after takeovers and sales of businesses, and proposed taking them from the cash flow statement instead.[^hc] None of these changes the picture:
 
 {% capture code_checks %}
 ```python
@@ -502,22 +502,22 @@ def lowest_minus_highest(frame, column="Accruals", by="Year"):
 
 
 checks = {
-    "Sloan's accruals": lowest_minus_highest(returns),
-    "Within sectors": lowest_minus_highest(returns, by=["Year", "Sector"]),
-    "Cash flow accruals": lowest_minus_highest(returns.dropna(subset=["Broad"]), "Broad"),
-    "Without the fastest growers": lowest_minus_highest(returns[returns["Growth fifth"] < 5]),
+    "Baseline": lowest_minus_highest(returns),
+    "By sector": lowest_minus_highest(returns, by=["Year", "Sector"]),
+    "Cash flow": lowest_minus_highest(returns.dropna(subset=["Broad"]), "Broad"),
+    "No fast growers": lowest_minus_highest(returns[returns["Growth fifth"] < 5]),
 }
 ```
 {% endcapture %}
 {% include ft-chart.html id="acr-checks" src="/assets/data/article-charts.json" label="Return of the S&P 500 members with the lowest accruals minus those with the highest, sorted within sectors, with cash flow accruals and without the fastest growers, fiscal years 1990 to 2001 and 2002 to 2023" code=code_checks mcp="For the S&P 500 members from 1990 to 2023, including companies that left the index later and leaving out financial companies and real estate, take the balance sheet and the cash flow accruals ratio on the yearly accounts. Give the average yearly return gap between the lowest and the highest fifth of accruals, over the year from 1 May of the next year, for 1990 to 2001 and 2002 to 2023: sorted on the balance sheet ratio, sorted within each sector, sorted on the cash flow ratio, and without the fifth of companies with the fastest sales growth." %}
 
-**Sorted within each sector, without the fastest growers or with accruals from the cash flow statement, the early gap stays at 7 to 8 points a year and the later one close to zero.** So the result is not a sector or growth effect in disguise. The third trap is in the setup: the test weighs each company equally, leaves out trading costs and covers only large companies, while Sloan's sample held all the companies with data on the New York and American stock exchanges, many of them small.
+**Sorted within each sector, without the fastest growers or with accruals from the cash flow statement, the early gap stays at 7 to 8 points a year and the later one close to zero.** Sector and growth don't explain the result. The third trap is in the setup: the test weighs each company equally, leaves out trading costs and covers only large companies, while Sloan's sample held all the companies with data on the New York and American stock exchanges, many of them small.
 
 ## What This Means for an Earnings Quality Check
 
-The textbook view that profit backed by cash is worth more than profit on paper holds in this data, but only just for large companies: high accruals made a fall in profit the next year a little more likely. As a source of extra return in the S&P 500, the accruals anomaly worked for the first dozen years of the data and then disappeared, the way a well-known, published pattern is expected to.
+The textbook view that profit backed by cash is worth more than profit on paper holds in this data, but only just for large companies: high accruals made a fall in profit the next year a little more likely. As a source of extra return in the S&P 500, the accruals anomaly worked for about the first dozen years of the data and then disappeared, the way a well-known, published pattern is expected to.
 
-My reading is that for a portfolio of large companies, accruals belong with the questions an analyst asks of the accounts, next to the [Piotroski F-Score](/articles/piotroski-f-score-test) and the Beneish M-Score, and not in the expected return. A company whose profit runs far ahead of its cash flow is a reason to look at the receivables, the stock and the one-off items behind it. What would change this conclusion is the gap between low and high accruals coming back for several years in a row, which the yearly series makes easy to watch.
+My reading is that for a portfolio of large companies, accruals belong with the questions an analyst asks of the accounts, next to the [Piotroski F-Score](/articles/piotroski-f-score-test) and the Beneish M-Score, and not in the expected return. A company whose profit runs far ahead of its cash flow is a reason to look at the receivables, the inventory and the one-off items behind it. What would change this conclusion is the gap between low and high accruals coming back for several years in a row, which the yearly series makes easy to watch.
 
 [^sloan]: [Sloan, R. G. (1996). Do Stock Prices Fully Reflect Information in Accruals and Cash Flows about Future Earnings? The Accounting Review, 71(3), 289-315](https://doi.org/10.2308/tar-9608042309){:target="_blank"}
 [^mclean]: [McLean, R. D., and Pontiff, J. (2016). Does Academic Research Destroy Stock Return Predictability? Journal of Finance, 71(1), 5-32](https://doi.org/10.1111/jofi.12365){:target="_blank"}
