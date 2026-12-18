@@ -1,7 +1,8 @@
 """The charts of /articles/railway-mania-1840s.
 
 Writes assets/data/article-charts/railway-mania-1840s.json and nothing else.
-No key needed: every series comes from the Finance Toolkit's Economics module.
+No key needed: every series comes from the Finance Toolkit's Economics module (the Bank of England's
+millennium of data and, after 2016, the Global Macro Database).
 
     /root/.cache/website-tools/ftenv/bin/python _scripts/article_charts/railway-mania-1840s.py
 """
@@ -69,6 +70,17 @@ def millennium() -> pd.DataFrame:
     return data
 
 
+def investment_to_2025(uk: pd.DataFrame) -> pd.Series:
+    """The investment share from 1830, carried from 2016 to 2025 with the yearly change in the
+    Global Macro Database's fixed investment to GDP ratio of the United Kingdom."""
+    recent = Economics(start_date="2016-01-01", end_date="2025-12-31")
+    ratio = recent.get_fixed_investment_to_gdp_ratio(countries="United Kingdom")["United Kingdom"].astype(float)
+    ratio.index = ratio.index.astype(str)
+    share = uk["Investment share"].loc["1830":"2016"]
+    later = share.loc["2016"] * ratio.loc["2017":"2025"] / ratio.loc["2016"]
+    return pd.concat([share, later])
+
+
 def since(series: pd.Series, start: str, years: int, index: bool = True) -> list:
     """The series from a starting year, as an index with that year at 100 or as it is."""
     position = series.index.get_loc(start)
@@ -98,18 +110,21 @@ def charts() -> dict:
     }
 
     investment = uk.loc["1830":"1870"]
+    longer = pd.DataFrame({"Investment share": investment_to_2025(uk)})
     out["rm-investment"] = {
         "type": "tabs",
         "title": "Investment in Britain",
-        "subtitle": "Fixed investment as a share of GDP, both in prices of 2013, and in millions of pounds of 2013, yearly, 1830 to 1870",
+        "subtitle": "Fixed investment as a share of GDP, both in prices of 2013, and in millions of pounds of 2013, yearly, 1830 to 1870, and the share from 1830 to 2025",
         "note": [
             "The share divides two volume series in prices of 2013. Because the prices of buildings and machines have moved differently from other prices since then, the level is not the share of spending at the prices of the 1840s. The article uses how far it moved.",
             "The series covers all fixed investment, in railways and in everything else. Some years carry the same value as the year before (1832 and 1833, 1839 and 1840), which shows how coarse the estimates behind it are for these decades. Odlyzko puts spending on railways alone at about 7% of GDP in 1847, from the accounts of the companies.",
+            "The dataset ends in 2016. From 2017 to 2025 the third tab carries the share forward with the yearly change in the fixed investment to GDP ratio of the United Kingdom in the Global Macro Database, which is measured at the prices of each year.",
         ],
-        "source": BOE,
+        "source": f"{BOE}; Global Macro Database for 2017 to 2025",
         "tabs": [
             tab("Share of GDP", line("Investment in Britain as a share of GDP", investment, {"Investment share": "Investment to GDP"}, "percent", 4, area=True)),
             tab("In pounds of 2013", line("Real investment in Britain", investment, {INVESTMENT: "Real investment"}, "number", 0, area=True)),
+            tab("1830 to 2025", line("Investment in Britain as a share of GDP, 1830 to 2025", longer, {"Investment share": "Investment to GDP"}, "percent", 4, area=True)),
         ],
     }
 
