@@ -64,7 +64,7 @@ def since(series: pd.Series, start: str, steps: int, index: bool = False) -> lis
 
 def data() -> dict:
     """Monthly prices in dollars, the real wheat price and US inflation by component."""
-    economics = Economics(start_date="1960-01-01", end_date="2023-12-31", fred_api_key=os.environ["FRED_API_KEY"])
+    economics = Economics(start_date="1960-01-01", end_date="2025-12-31", fred_api_key=os.environ["FRED_API_KEY"])
     prices = economics.get_commodity_prices(commodity=[WHEAT, MAIZE, SOYBEANS, OIL]).astype(float)
     prices.index = prices.index.astype(str)
 
@@ -73,6 +73,10 @@ def data() -> dict:
     real = until_1977.get_commodity_prices(commodity=[WHEAT], deflate_with="United States", rounding=2)[WHEAT].astype(float)
     real.index = real.index.astype(str)
 
+    # the same up to December 2025, for the tab on where the price stands
+    real_2025 = economics.get_commodity_prices(commodity=[WHEAT], deflate_with="United States", rounding=2)[WHEAT].astype(float)
+    real_2025.index = real_2025.index.astype(str)
+
     inflation = pd.DataFrame(
         {
             name: economics.get_inflation_rate("United States", measure=measure)["United States"]
@@ -80,12 +84,12 @@ def data() -> dict:
         }
     ).astype(float)
     inflation.index = inflation.index.astype(str)
-    return {"prices": prices, "real": real, "inflation": inflation}
+    return {"prices": prices, "real": real, "real_2025": real_2025, "inflation": inflation}
 
 
 def charts() -> dict:
     source = data()
-    prices, real, inflation = source["prices"], source["real"], source["inflation"]
+    prices, real, real_2025, inflation = source["prices"], source["real"], source["real_2025"], source["inflation"]
     out = {}
 
     dollars = prices.loc["1970-01":"1977-12"]
@@ -97,6 +101,7 @@ def charts() -> dict:
         "note": [
             "Wheat is US hard red winter, the type the Soviet Union bought most of, as an export price at the US Gulf. Maize is US No. 2 yellow at the Gulf and soybeans are US soybeans delivered in Rotterdam.",
             "These are prices of new sales. The Soviet contracts of July and August 1972 had fixed prices and were delivered until August 1973, so that wheat left the country at about the price of July 1972.",
+            "The Soviet Union bought about 440 million bushels of wheat (about 12 million tonnes) for roughly 700 million dollars, at 1.63 to 1.65 dollars a bushel (about 60 dollars a tonne). That was half of the 865 million bushels the United States had in stock on 1 July 1972. The export subsidy, at its highest 47 cents a bushel, cost about 300 million dollars for the year (GAO, 1973).",
         ],
         "source": PINK,
         "tabs": [
@@ -140,18 +145,23 @@ def charts() -> dict:
 
     real_index = real / real.loc["1960-01":"1971-12"].mean() * 100
     frame = pd.DataFrame({"Real": real_index, "Nominal": prices[WHEAT] / prices[WHEAT].loc["1960-01":"1971-12"].mean() * 100}).loc["1960-01":"1977-12"]
+    long_index = real_2025 / real_2025.loc["1960-01":"1971-12"].mean() * 100
+    long_frame = pd.DataFrame({"Real": long_index, "Nominal": prices[WHEAT] / prices[WHEAT].loc["1960-01":"1971-12"].mean() * 100}).loc["1960-01":"2025-12"]
+    names = {"Real": "After inflation", "Nominal": "In dollars"}
     out["ggr-real"] = {
-        "type": "line",
+        "type": "tabs",
         "title": "Price of wheat in dollars and after inflation",
-        "subtitle": "US hard red winter wheat, monthly, January 1960 to December 1977, in US dollars and deflated with US consumer prices, average of 1960 to 1971 = 100",
+        "subtitle": "US hard red winter wheat, monthly, January 1960 to December 1977 and January 1960 to December 2025, in US dollars and deflated with US consumer prices, average of 1960 to 1971 = 100",
         "note": [
             "The real price is the dollar price divided by the US consumer price index of the same month. Both lines are set to 100 at their own average of 1960 to 1971.",
-            "From January 1960 to June 1972 the dollar price stayed between 52 and 71 dollars a tonne. The US government supported the price farmers got and held the surplus in storage.",
+            "From January 1960 to June 1972 the dollar price stayed between 52 and 71 dollars a tonne. The US government supported the price farmers got, paid them to leave about 50 million acres a year unplanted and held the surplus in storage: from 1953 to 1972 the wheat in store at the start of a season was on average 75% of a year's use.",
+            "In December 2025 a tonne cost 242.8 dollars, 4.0 times its price of July 1972 in dollars and about half of it after inflation. October 2025 has no value after inflation because the consumer price index in the data has no reading for that month.",
         ],
         "source": f"{PINK}, and {BLS} via the Bank for International Settlements",
-        "x": [str(label) for label in frame.index],
-        "series": [{"name": "After inflation", "data": values(frame["Real"], 1)}, {"name": "In dollars", "data": values(frame["Nominal"], 1)}],
-        "format": "number",
+        "tabs": [
+            tab("1960 to 1977", {"type": "line", "title": "Price of wheat in dollars and after inflation, 1960 to 1977", "x": [str(label) for label in frame.index], "series": [{"name": "After inflation", "data": values(frame["Real"], 1)}, {"name": "In dollars", "data": values(frame["Nominal"], 1)}], "format": "number"}),
+            tab("1960 to 2025", line("Price of wheat in dollars and after inflation, 1960 to 2025", long_frame, names, "number", 1)),
+        ],
     }
 
     steps = 23
