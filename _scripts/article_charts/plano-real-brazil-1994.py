@@ -68,7 +68,7 @@ def month_end(daily: pd.Series) -> pd.Series:
 def charts() -> dict:
     # rounding=12 keeps the price index and the exchange rate of the years before July 1994,
     # which are tiny numbers in reais
-    economics = Economics(start_date="1950-01-01", end_date="2017-12-31", rounding=12)
+    economics = Economics(start_date="1950-01-01", end_date="2025-12-31", rounding=12)
     inflation = text_index(economics.get_inflation_rate(period="yearly")["Brazil"])
     cpi = text_index(economics.get_consumer_price_index(period="monthly")["Brazil"]).dropna()
     dollar = text_index(economics.get_exchange_rates(period="daily")["Brazil"]).dropna()
@@ -153,19 +153,22 @@ def charts() -> dict:
     }
 
     later = pd.DataFrame({"Dollar": dollar.loc["2000-01-03":"2017-12-29"]})
-    later_rates = pd.DataFrame({"Policy": month_end(policy), "Inflation": twelve_months}).loc["2000-01":"2017-12"]
+    to_2025 = pd.DataFrame({"Policy": month_end(policy), "Inflation": twelve_months}).loc["2000-01":"2025-12"]
+    later_rates = to_2025.loc["2000-01":"2017-12"]
     out["brl-then-now"] = {
         "type": "tabs",
         "title": "The real, inflation and the policy rate after the float",
-        "subtitle": "Price of a US dollar in reais per day, 3 January 2000 to 29 December 2017, and the change in consumer prices over 12 months next to the central bank's policy rate at the end of the month, January 2000 to December 2017",
+        "subtitle": "Price of a US dollar in reais per day, 3 January 2000 to 29 December 2017, and the change in consumer prices over 12 months next to the central bank's policy rate at the end of the month, January 2000 to December 2017, and to December 2025 on the third tab",
         "note": [
             "A higher line on the first tab is a weaker real. The two highs are 3.97 reais on 22 October 2002 and 4.21 reais on 24 September 2015.",
-            "Inflation is the change in the consumer price index on the same month a year before. The inflation target of these years was 4.5% from 2005, with a band of 2 percentage points on each side from 2006 to 2016.",
+            "Inflation is the change in the consumer price index on the same month a year before. The inflation target was 4.5% from 2005 to 2018, with a band of 2 percentage points on each side from 2006 to 2016.",
+            "On the third tab inflation over 12 months peaked at 12.1% in April 2022, after the pandemic.",
         ],
         "source": BIS_ALL,
         "tabs": [
             tab("Reais per dollar", line("Price of a US dollar in reais", later, {"Dollar": "Reais per dollar"}, "ratio")),
-            tab("Inflation and policy rate", line("Consumer price inflation and the policy rate in Brazil", later_rates, {"Inflation": "Inflation over 12 months", "Policy": "Policy rate"}, "percent")),
+            tab("Inflation and policy rate, 2000 to 2017", line("Consumer price inflation and the policy rate in Brazil", later_rates, {"Inflation": "Inflation over 12 months", "Policy": "Policy rate"}, "percent")),
+            tab("Inflation and policy rate, 2000 to 2025", line("Consumer price inflation and the policy rate in Brazil", to_2025, {"Inflation": "Inflation over 12 months", "Policy": "Policy rate"}, "percent")),
         ],
     }
     return out
