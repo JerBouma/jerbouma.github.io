@@ -3,7 +3,7 @@ title: "Overend Gurney 1866 and the Lender of Last Resort"
 date: 2029-09-25 15:00:00 +0200
 last_modified_at: 2029-09-25
 permalink: /articles/overend-gurney-crisis-1866
-excerpt: "On 10 May 1866 London's largest discount house stopped payment. The Bank of England refused to save it, lent more than £4 million to the rest of the City in one day and kept Bank Rate at 10% for three months."
+excerpt: "In May 1866 the largest discount house in London stopped payment. The Bank of England let it fail and then lent to the rest of the City, at a price that set the rule for later panics."
 description: "The Overend Gurney crisis of 1866: the Bank of England let the discount house fail, lent £4 million in a day and held Bank Rate at 10% for three months."
 layout: single
 classes: wide-sidebar article-document
@@ -12,11 +12,7 @@ collection: article
 tags: [Macroeconomics, History]
 share: true
 series: history
-standfirst: "The Bank of England let London's largest discount house fail and then lent to everyone else at a price nobody wanted to pay for long. Walter Bagehot made a rule of it that later panics are judged against."
-key_points:
-  - "Overend, Gurney and Company suspended payment on 10 May 1866 with a balance sheet of about £20 million, which is 1.9% of British GDP in that year, after the Bank of England had refused to help it."
-  - "The Bank lent more than £4 million on 11 May and held Bank Rate at 10% from 12 May to 16 August 1866. Broad money fell 11.4% between 1866 and 1868, and real GDP grew in every year."
-  - "The Global Macro Database marks six banking crisis years in Britain from 1811 to 1866 and three in the 48 years after, but Bagehot's rule is only one of the explanations for that."
+standfirst: "In the spring of 1866 the largest house in the London money market closed its doors, and the City turned to the Bank of England to see what it would do."
 cover:
   image: /assets/images/articles/overend-gurney-crisis-1866/cover.jpg
   alt: "A wood engraving of a crowd of men in top hats, women and policemen pressing towards the closed door of the banking house of Overend, Gurney and Company in London on 11 May 1866."
@@ -27,13 +23,11 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-At half past three on Thursday 10 May 1866 a notice on the door of Overend, Gurney and Company in Lombard Street said that the house had suspended payment. It was the largest discount house in London, with a balance sheet of about £20 million, which is 1.9% of the British GDP of that year. The next day the Bank of England lent more than £4 million to the rest of the City, and on 12 May it raised Bank Rate to 10%, where it stayed for three months.
+At half past three on a Thursday afternoon in May 1866, a notice went up on the door of Overend, Gurney and Company in Lombard Street, the street of banks in the City of London. The house had suspended payment. It was the largest discount house in London, and the next morning the street outside was full of people who wanted to know whether their own bank would still open. The whole City waited for one answer, which was what the Bank of England would do. This is the story of that answer, and of why central banks are still measured against it.
 
-What did the failure do to Britain, and why is it remembered as the start of the lender of last resort? The Bank refused to save Overend Gurney, which was insolvent, and then lent to every sound bank and broker that asked, at a high price. Share prices fell 3.5% in 1866, broad money shrank 11.4% in the two years after, and the economy grew in every year. Walter Bagehot turned what the Bank had done into a rule, and later panics are judged against it, because it says who gets help and who is left to fail. I use the Bank of England's millennium dataset for Britain from 1855 to 1875 and from 2003 to 2016, and the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} for the banking crisis years from 1800 to 2016.
+## A Safe Business Turned to Long Loans
 
-## Investment Had Risen 50% in Five Years
-
-Overend Gurney made its name with bills of exchange, the short-term promises to pay that merchants used among each other. It bought them at a discount with money that banks left with it at call, and by the 1850s it held deposits equal to those of its three main competitors together. That is a safe business for as long as the bills are short and good. From 1859 a new generation of partners used the same deposits for long loans to shipping lines, ironworks, railways and plantations, in years when the whole country was investing. Real investment and share prices, both against their level of 1860:
+Overend Gurney made its name with bills of exchange, the short-term promises to pay that merchants used among each other. It bought those bills at a discount with money that banks left with it and could ask back at any moment, and by the 1850s it held as much of that money as its three main rivals together. That is a safe business for as long as the bills are short and good. From 1859 a new generation of partners lent the same deposits for years to shipping lines, ironworks, railways and plantations, at a time when the whole country was building. Real investment and share prices, both against their level of 1860:
 
 {% capture code_boom %}
 ```python
@@ -63,19 +57,17 @@ balance_sheet_to_gdp = 20 / millennium["Nominal UK GDP at market prices (£mn)"]
 {% endcapture %}
 {% include ft-chart.html id="og-boom" src="/assets/data/article-charts.json" label="Real investment and share prices in the United Kingdom, 1855 to 1875, with 1860 at 100" code=code_boom mcp="What were real investment and share prices in the United Kingdom in each year from 1855 to 1875 according to the Bank of England's millennium of macroeconomic data, both rebased to 100 in 1860?" %}
 
-**Real investment in Britain was 50% higher in 1865 than in 1860, and share prices were 31.6% higher.** Much of it went into railways and ships, and a good part was paid for by new finance companies, which could be set up with limited liability from 1862. Overend Gurney lent in the same boom with less care than most.
+**Britain was building at a pace it had rarely seen, and investment rose by half in five years.**
 
-The Bank of England's own [account of the failure](https://www.bankofengland.co.uk/quarterly-bulletin/2016/q2/the-demise-of-overend-gurney){:target="_blank"} lists £3.5 million of such loans that were valued at £0.7 million in 1865. It also says the house lost about £500,000 a year from late 1860, against a profit of £200,000 on its bills.
+Much of it went into railways and ships, and a good part was paid for by new finance companies, which could be set up with limited liability from 1862. Overend Gurney lent in the same boom with less care than most. By 1866 its balance sheet was about £20 million, close to a fiftieth of everything Britain produced in a year, and many of its long loans were worth only a fraction of what it had lent.[^demise]
 
-In July 1865 the partners sold the business to a new limited company, with shares of £50 on which buyers paid £15. The prospectus did not mention the bad loans, and the firm was insolvent by £4 million to £5 million.
+The partners kept that to themselves. In the summer of 1865 they sold the business to the public as a limited company, with shares on which buyers paid only part of the price and could be asked for the rest later. The prospectus said nothing about the bad loans, although the firm was already insolvent by several million pounds, and for some months the shares traded well above what buyers had paid.
 
-Buyers did not know that, and the shares traded above £25 in October 1865. They stood at £12.25 just before the end.
+## The Bank of England Said No, Then Lent to Everyone Else
 
-## Bank Rate Stood at 10% for Three Months
+Money was already dear in the spring of 1866. Cotton prices had fallen, a war in Central Europe was expected, and the Bank of England had raised its rate twice in the first days of May. Then a court ruled that Overend Gurney could not collect a debt from the Mid-Wales Railway, depositors ran, and the partners asked the Bank for help. A committee under the former governor Kirkman Hodgson looked at the books, and the Bank refused.
 
-Money was already dear in the spring of 1866. Cotton prices had fallen, a war in Central Europe was expected, and Bank Rate went to 7% on 3 May and to 8% on 8 May. On 9 May a court ruled that Overend Gurney could not collect a debt from the Mid-Wales Railway, depositors ran, and the partners asked the Bank of England for help. A committee under the former governor Kirkman Hodgson looked at the books, and the Bank refused.
-
-The panic of Friday 11 May was about everyone else. Banks called in their money from the other discount houses, and those could only find cash by taking their bills to the Bank. That evening the governor wrote to the Chancellor of the Exchequer, William Gladstone, that the Bank had lent more than £4 million during the day, 'an unprecedented sum to lend in one day', and that its reserve had fallen from £5.7 million to about £3 million. Gladstone answered the same night. The Bank could issue notes beyond the limit of the Bank Charter Act of 1844 if it had to, on the condition that it charged no less than 10%. The yearly average of Bank Rate shows how that year compares with the ones around it:
+The panic of the next day, Friday 11 May, was about everyone else. Banks called in their money from the other discount houses, and those could only find cash by taking their bills to the Bank. That evening the governor wrote to the Chancellor of the Exchequer, William Gladstone, that the Bank had lent more than £4 million during the day, 'an unprecedented sum to lend in one day', and that its reserve was running low.[^letter] Gladstone answered the same night. The Bank could issue notes beyond the limit of the Bank Charter Act of 1844, the law that tied the number of banknotes to the Bank's gold, as long as it charged no less than 10%. That was far above what the Bank usually charged:
 
 {% capture code_rate %}
 ```python
@@ -104,13 +96,13 @@ gap = (data["Corporate bonds"] - data["Consols"]) * 100
 {% endcapture %}
 {% include ft-chart.html id="og-rate" src="/assets/data/article-charts.json" label="The yearly average of Bank Rate and the yields on consols and corporate bonds in the United Kingdom, 1855 to 1875" code=code_rate mcp="What were the calendar year average of Bank Rate, the consols yield and the corporate bond yield of the United Kingdom in each year from 1855 to 1875 according to the Bank of England's millennium of macroeconomic data?" %}
 
-**Bank Rate went to 10% on Saturday 12 May 1866 and stayed there until 16 August, which puts its average over the year at 6.94%, against 4.22% for the whole of 1855 to 1875.** It had been at 10% only once before, in November 1857. At that price the Bank lent to anyone with good bills. Between 10 and 12 May its advances tripled and its cash reserve fell by 85%, and it never had to print the extra notes that Gladstone's letter allowed. It was enough that everyone knew the Bank could go on lending.
+**The Bank's rate stayed at 10% until the middle of August.**
 
-Lenders did not doubt the government, and they doubted sound companies only for a while. The second tab has the yield on consols, the government bonds without a maturity date, at 3.43% in 1866. The gap between corporate bonds and consols widened from 0.81 percentage points in 1865 to 1.06 in 1867, and it was back at 0.79 in 1870.
+It had charged that much only once before, in the panic of 1857.[^bankrate] At that price nobody borrowed who did not have to, and those who had to were not turned away. The Bank never printed the extra notes that Gladstone's letter allowed, because it was enough that everyone knew it could. Lenders kept their trust in the government, whose bonds hardly moved, and asked more from companies for a year or two.
 
-## Broad Money Fell 11.4% and the Economy Kept Growing
+## The City Paid for It in the Years After
 
-The panic was over within days, and its cost came in the two years after. A number of banks and companies failed in its wake, and the ones that survived lent less. Broad money, which is the notes and coin held by the public together with the deposits at banks, shows how much credit went with them. That series, with unemployment and growth on the other tabs:
+The panic was over within days, and its cost came over the next two years. Several banks and finance companies failed in its wake, and those that survived lent less. Broad money, which is the notes and coin held by the public together with the deposits at banks, shows how much credit went with them:
 
 {% capture code_after %}
 ```python
@@ -140,19 +132,15 @@ data = data.loc["1860":"1875"]
 {% endcapture %}
 {% include ft-chart.html id="og-after" src="/assets/data/article-charts.json" label="Broad money, the unemployment rate and the growth of real GDP in the United Kingdom, 1860 to 1875" code=code_after mcp="What were broad money, the unemployment rate and the growth rate of real GDP at market prices of the United Kingdom in each year from 1860 to 1875 according to the Bank of England's millennium of macroeconomic data?" %}
 
-**Broad money fell 11.4% between 1866 and 1868, from £532 million to £471 million, and passed the level of 1866 again in 1869.** A fall like that means deposits disappeared, either in banks that failed or because the others called in loans. The first chart has the same years for investment, which was 14.6% lower in 1868 than in 1865 and did not pass that level until 1871.
+**The money in people's pockets and bank accounts shrank by about a tenth in two years, and still the economy kept growing.**
 
-Jobs went with it, and the unemployment rate rose from 3.0% in 1865 to 5.0% in 1868.
+Deposits shrink like that when banks fail or when the others call in their loans. Investment fell back from its peak and unemployment rose, and share prices were back above their level of 1865 by 1869. The Bank of England's own account calls the damage limited, partly because Overend Gurney had lent to few productive firms. Its shareholders did far worse than the country. The liquidators asked them for the unpaid part of every share, and they lost the court case in which they claimed that the prospectus had been a fraud.
 
-Output held up better. Real GDP grew 1.3% in 1866 and 0.7% in 1867, against an average of 2.1% a year between 1855 and 1865, so the economy slowed without shrinking. Share prices were 6.6% lower in 1867 than in 1865 and above that level again in 1869.
+## Bagehot Turned the Bank's Choice Into a Rule
 
-The Bank of England's account calls the effects on the economy limited, and one reason it gives is that Overend Gurney had lent to few productive firms. Its shareholders did worse than the country. The liquidators called up a further £25 on every share, and the shareholders lost the court case in which they claimed that the prospectus was fraudulent.
+In May 1866 the Bank had acted without a stated policy. A few months later the governor, Henry Holland, told its shareholders that 'we would not flinch from the duty which we conceived was imposed upon us of supporting the banking community'. Walter Bagehot, the editor of The Economist, wrote that the Bank had now accepted that duty for the next panic too. Thomson Hankey, a director and former governor, called this 'the most mischievous doctrine ever broached in the monetary or Banking world', because banks that can count on help will take more risk.[^debate]
 
-## Six Crisis Years in 56 Years, Then Three in the Next 48
-
-In May 1866 the Bank had acted without a policy. A few months later the governor, Henry Holland, told its shareholders that 'we would not flinch from the duty which we conceived was imposed upon us of supporting the banking community'. Walter Bagehot, the editor of The Economist, wrote that the Bank had accepted that duty for the next panic too. Thomson Hankey, a director and former governor, called this 'the most mischievous doctrine ever broached in the monetary or Banking world', because banks that can count on help will take more risk.
-
-Bagehot answered in 'Lombard Street' in 1873 with two rules for a panic. Loans 'should only be made at a very high rate of interest', and at that rate they should be made 'on all good banking securities, and as largely as the public ask for them'. The high rate keeps away those who do not need the money. Lending on everything that counts as good security in ordinary times tells sound firms that they will not be turned away, and an insolvent house like Overend Gurney gets nothing. Whether banking became safer afterwards can be checked against the years that the Global Macro Database marks as a banking crisis in the United Kingdom:
+Bagehot answered him in 'Lombard Street' in 1873, with two rules for a panic. Loans 'should only be made at a very high rate of interest', and at that rate they should be made 'on all good banking securities, and as largely as the public ask for them'.[^bagehot] The high rate keeps away those who do not really need the money. Lending on everything that counts as good security in ordinary times tells sound firms that they will not be turned away, and an insolvent house like Overend Gurney gets nothing. Whether banking became safer afterwards can be checked against the years that the Global Macro Database marks as a banking crisis in Britain:
 
 {% capture code_crises %}
 ```python
@@ -170,13 +158,13 @@ running_count = crises["United Kingdom"].cumsum()
 {% endcapture %}
 {% include ft-chart.html id="og-crises" src="/assets/data/article-charts.json" label="The running count of the years marked as a banking crisis in the United Kingdom, 1800 to 2016" code=code_crises mcp="Which years between 1800 and 2016 are marked as a banking crisis in the United Kingdom according to the Global Macro Database?" %}
 
-**The database marks six crisis years in the 56 years from 1811 to 1866, three in the 48 years after, and then none for 58 years.** Up to 1866 they came about once a decade: 1811, 1825, 1837, 1847, 1857 and 1866. After it the database has 1878, when the City of Glasgow Bank failed, 1890, when Baring Brothers was carried by a guarantee fund that the Bank organised, and 1914. In 1878 and in 1890 Bank Rate did not go above 6%, and the Bank Charter Act stayed in force.
+**Before 1866 a banking crisis came about once a decade, and in the half century after it far less often.**
 
-A note of caution is due here. Bagehot's rule is one explanation for the calmer decades, and economic historians give others. British banks merged into a few large ones with many branches, and after 1866 investors were wary of bank shares on which more money could be called up. The data shows the timing and not the cause.
+The database has 1878, when the City of Glasgow Bank failed, 1890, when Baring Brothers was carried by a guarantee fund that the Bank organised, and 1914, when the First World War broke out. Neither of the first two came with a run on the London money market like that of 1866. A note of caution is due here. Economic historians give other reasons for the calmer decades: British banks merged into a few large ones with many branches, and after 1866 investors were wary of bank shares on which more money could be called up. The data shows the timing and not the cause.
 
-## Then and Now: In 2008 the Balance Sheet Doubled and the Rate Fell
+## Then and Now: In 2008 the Bank Printed and Cut
 
-In September 2007 depositors queued outside the branches of Northern Rock, a run that has often been compared with the panic of 1866, and a year later the whole banking system needed help. The Bank of England followed one half of Bagehot's rule and reversed the other. Its balance sheet against GDP in the years around both crises, with Bank Rate on the second tab:
+In September 2007 depositors queued outside the branches of Northern Rock, a mortgage bank that could no longer borrow from other banks, and a year later the whole banking system needed help. This time the Bank of England followed one half of Bagehot's rule and reversed the other, in what it lent and at what price:
 
 {% capture code_then_now %}
 ```python
@@ -205,30 +193,43 @@ bank_rates = pd.DataFrame({"1866": around(bank_rate, "1866"), "2008": around(ban
 
 growth = millennium["Real UK GDP at market prices, geographically-consistent estimate based on post-1922 borders (growth rate)"]
 growth_1866, growth_2009 = growth.loc["1866"], growth.loc["2009"]
+
+# the third tab: Bank Rate from 2003 to 2025, the daily policy rate of the BIS averaged over each calendar year
+recent = Economics(start_date="2003-01-01", end_date="2025-12-31")
+daily = recent.get_central_bank_policy_rate(countries="United Kingdom", period="daily")["United Kingdom"].dropna().astype(float)
+daily.index = pd.to_datetime(daily.index.astype(str))
+calendar = daily.resample("D").ffill().loc["2003-01-01":"2025-12-31"]
+bank_rate_to_2025 = calendar.groupby(calendar.index.year).mean()
+
+highest_since_2009 = calendar.loc["2009-01-01":].max()
+december_2025 = calendar.loc["2025-12-31"]
 ```
 {% endcapture %}
-{% include ft-chart.html id="og-2008" src="/assets/data/article-charts.json" label="The balance sheet of the Bank of England as a share of GDP and the yearly average of Bank Rate, by years from 1866 and from 2008" code=code_then_now mcp="What were the Bank of England's balance sheet as a share of nominal GDP and the calendar year average of Bank Rate in each year from 1861 to 1874 and from 2003 to 2016 according to the Bank of England's millennium of macroeconomic data?" %}
+{% include ft-chart.html id="og-2008" src="/assets/data/article-charts.json" label="The balance sheet of the Bank of England as a share of GDP and the yearly average of Bank Rate, by years from 1866 and from 2008, and Bank Rate from 2003 to 2025" code=code_then_now mcp="What were the Bank of England's balance sheet as a share of nominal GDP and the calendar year average of Bank Rate in each year from 1861 to 1874 and from 2003 to 2016 according to the Bank of England's millennium of macroeconomic data, and what was the daily central bank policy rate of the United Kingdom from 1 January 2003 to 31 December 2025 according to the Bank for International Settlements?" %}
 
-**The Bank's balance sheet went from 5.3% of GDP in 2007 to 10.8% in 2009 and to 24.1% in 2013.** In 2008 the Bank created the money that it lent, and from March 2009 it also bought government bonds with new reserves, so the balance sheet kept growing long after the panic.
+**After 2008 the Bank's balance sheet grew to several times its old size, where in 1866 it hardly changed.**
 
-In 1866 it stayed between 6.1% and 6.7% of GDP from 1865 to 1867. The Bank lent out of the reserve it already had, so the panic changed what it held and hardly changed its size.
+In 2008 the Bank created the money that it lent, and from March 2009 it also bought government bonds with newly created reserves. In 1866 it lent out of the reserve it already had, so the panic changed what it held and not how much. The rate moved the other way: 10% in 1866, and half a percent after the cuts of that winter. My reading is that the gold standard explains the difference. In 1866 a banknote was a claim on gold, so the Bank needed a high rate to draw gold to London and protect its reserve while it lent. In 2008 nothing limited the reserves it could create, and the economy was shrinking, where in 1866 it had kept growing.
 
-The rate moved the other way. Bank Rate averaged 6.94% in 1866 and 0.64% in 2009, after the Bank had cut it from 5% to 0.5% between October 2008 and March 2009.
+Bank Rate stayed at 1% or less for more than a decade after that. When prices rose quickly after the pandemic and the war in Ukraine, the Bank raised it to above 5% by the summer of 2023, and it cut again as inflation came down. In December 2025 Bank Rate stood at 3.75%.
 
-My reading is that the gold standard explains the difference. In 1866 a banknote was a claim on gold, so the Bank needed a high rate to draw gold to London and to protect its reserve while it lent. In 2008 nothing limited the reserves it could create, and the economy was shrinking, with real GDP down 4.3% in 2009 where it grew 1.3% in 1866.
+What stayed from 1866 is the lending on good security and the refusal. A lender of last resort carries those who can repay when given time and leaves the insolvent to fail, and the same reasoning works between countries, as when [loans from the United States and the IMF kept Mexico paying in the Tequila crisis of 1994](/articles/tequila-crisis-1994). So when banks are in trouble I would look at two things: the size of the central bank's balance sheet, which says how much it lends, and its rate, which says at what price. The rule has one weak spot that neither episode tests well. It assumes that sound and insolvent firms can be told apart within days, as the committee at Overend Gurney managed in a single day.
 
-What stayed from 1866 is the lending on good security and the refusal. A lender of last resort carries those who can repay when given time and leaves the insolvent to fail, and the same reasoning works between countries, as it did when [loans from the United States and the IMF kept Mexico paying in the Tequila crisis of 1994](/articles/tequila-crisis-1994). This is why I would look at two series when banks are in trouble: the size of the central bank's balance sheet, which says how much it lends, and its rate, which says at what price. In 1866 the help came at 10% and left the balance sheet where it was, and in 2008 it came at 0.5% and made the balance sheet more than four times as large. The rule has a weak spot that neither episode tests well. It assumes that sound and insolvent firms can be told apart within days, as the committee at Overend Gurney managed to do within a day.
-
+[^demise]: [Bank of England Quarterly Bulletin 2016 Q2, "The demise of Overend Gurney"](https://www.bankofengland.co.uk/quarterly-bulletin/2016/q2/the-demise-of-overend-gurney){:target="_blank"}
+[^letter]: [Bank of England, the letters with Gladstone of 11 May 1866, in "The demise of Overend Gurney"](https://www.bankofengland.co.uk/quarterly-bulletin/2016/q2/the-demise-of-overend-gurney){:target="_blank"}
+[^bankrate]: [Bank of England, changes in Bank Rate since 1694](https://www.bankofengland.co.uk/-/media/boe/files/monetary-policy/baserate.xls){:target="_blank"}
+[^debate]: [Bank of England, on the debate after 1866, in "The demise of Overend Gurney"](https://www.bankofengland.co.uk/quarterly-bulletin/2016/q2/the-demise-of-overend-gurney){:target="_blank"}
+[^bagehot]: [Walter Bagehot, "Lombard Street" (1873), chapter VII](https://www.gutenberg.org/ebooks/4359){:target="_blank"}
 
 ### Data and method
 
-**Source:** the British series are from the Bank of England's "[A millennium of macroeconomic data for the UK](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}" (Thomas and Dimsdale, version 3.1), yearly from 1855 to 1875 and from 2003 to 2016, where the dataset ends. The banking crisis years from 1800 to 2016 are from the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} (Müller, Xu, Lehbib and Chen, 2025).
+**Source:** the British series are from the Bank of England's "[A millennium of macroeconomic data for the UK](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}" (Thomas and Dimsdale, version 3.1), yearly from 1855 to 1875 and from 2003 to 2016, where the dataset ends. For Bank Rate up to 2025 I use the daily [central bank policy rates](https://data.bis.org/topics/CBPOL){:target="_blank"} of the Bank for International Settlements, 1 January 2003 to 31 December 2025. The banking crisis years from 1800 to 2016 are from the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} (Müller, Xu, Lehbib and Chen, 2025).
 
-**How the series is built:** the millennium dataset gives one value per year. Its Bank Rate series used here is the average over the calendar year, and its investment, broad money and unemployment series for the 19th century are reconstructions from several historical sources. The crisis variable of the Global Macro Database takes the dates of Laeven and Valencia from 1970 and those of Reinhart and Rogoff before that.
+**How the series is built:** the millennium dataset gives one value per year. Its Bank Rate series used here is the average over the calendar year, and its investment, broad money and unemployment series for the 19th century are reconstructions from several historical sources. The BIS rate is the rate on each day a change took effect. The crisis variable of the Global Macro Database takes the dates of Laeven and Valencia from 1970 and those of Reinhart and Rogoff before that.
 
-**What I did to it:** I set real investment and share prices to 100 in 1860, added up the crisis years into a running count, and put the balance sheet and Bank Rate of 1861 to 1874 next to those of 2003 to 2016 by their distance in years to 1866 and 2008. The gap between corporate bonds and consols is one yield minus the other. The 1.9% of GDP is £20 million against the nominal GDP of 1866 in the millennium dataset, £1,061 million.
+**What I did to it:** I set real investment and share prices to 100 in 1860, added up the crisis years into a running count, and put the balance sheet and Bank Rate of 1861 to 1874 next to those of 2003 to 2016 by their distance in years to 1866 and 2008. For the third tab of that chart I filled the daily BIS rate forward over every calendar day and averaged it per year, which gives the same averages as the millennium dataset from 2003 to 2016. The gap between corporate bonds and consols is one yield minus the other. Close to a fiftieth of GDP is £20 million against the nominal GDP of 1866 in the millennium dataset, £1,061 million, or 1.9%.
 
-**Limits:** yearly data cannot show the days of May 1866. The balance sheet and losses of Overend Gurney, the lending and the reserve of the Bank in those days, the letters of 11 May and the quotes of Holland and Hankey are from the Bank of England's account of 2016 and are not in the datasets. The dates and levels of Bank Rate are from the Bank's [list of changes in Bank Rate since 1694](https://www.bankofengland.co.uk/-/media/boe/files/monetary-policy/baserate.xls){:target="_blank"}. The crisis years of the database say that banks failed or were rescued in a year and say nothing about how bad it was.
+**Limits:** yearly data cannot show the days of May 1866. The balance sheet and losses of Overend Gurney, the lending and the reserve of the Bank in those days, the letters of 11 May and the quotes of Holland and Hankey are from the Bank of England's account of 2016 and are not in the datasets. The dates and levels of Bank Rate in 1857 and 1866 are from the Bank's list of changes in Bank Rate since 1694. The crisis years of the database say that banks failed or were rescued in a year and say nothing about how bad it was.
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which reads the millennium dataset and the Global Macro Database directly ([Economics docs](/projects/financetoolkit/docs/economics)). The Python button on each chart shows the code and the MCP button a question that returns the same data.
 
