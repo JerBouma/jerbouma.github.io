@@ -1,0 +1,653 @@
+{
+ "charts": {
+  "ccc-groups": {
+   "title": "The cash conversion cycle and its parts",
+   "type": "tabs",
+   "tabs": [
+    {
+     "label": "Retailers and manufacturers",
+     "title": "The cash conversion cycle and its parts",
+     "subtitle": "S&P 500 retailers and industrial manufacturers, median days of each part over all company-years, fiscal years 1998 to 2024",
+     "source": "S&P 500 members and financial statements via FinancialModelingPrep; data to 31 December 2025",
+     "type": "bar",
+     "format": "number",
+     "digits": 0,
+     "x": [
+      "Inventory",
+      "Customers",
+      "Suppliers",
+      "Cycle"
+     ],
+     "series": [
+      {
+       "name": "Retailers",
+       "data": [
+        69.0,
+        4.6,
+        41.3,
+        36.9
+       ]
+      },
+      {
+       "name": "Manufacturers",
+       "data": [
+        69.3,
+        58.1,
+        47.9,
+        78.0
+       ]
+      }
+     ]
+    },
+    {
+     "label": "By sector",
+     "title": "The cash conversion cycle by sector",
+     "subtitle": "S&P 500 non-financial members, median cash conversion cycle in days over all company-years, fiscal years 1998 to 2024",
+     "source": "S&P 500 members and financial statements via FinancialModelingPrep; data to 31 December 2025",
+     "type": "hbar",
+     "format": "number",
+     "digits": 0,
+     "x": [
+      "Healthcare",
+      "Industrials",
+      "Basic Materials",
+      "Technology",
+      "Consumer Cyclical",
+      "Consumer Defensive",
+      "Utilities",
+      "Communication Services",
+      "Energy"
+     ],
+     "series": [
+      {
+       "name": "Median cycle in days",
+       "data": [
+        95.1,
+        60.8,
+        57.5,
+        47.8,
+        41.2,
+        39.1,
+        18.2,
+        10.3,
+        9.9
+       ]
+      }
+     ]
+    }
+   ],
+   "note": [
+    "Inventory is the days of inventory: the average inventory over the cost of goods sold, times 365. Customers is the days of sales outstanding: the average receivables over revenue, times 365. Suppliers is the days of payables: the average payables over the cost of goods sold, times 365. The cycle is the first plus the second minus the third. Medians of the parts don't add up exactly to the median cycle.",
+    "Retailers are the members in the retail industries of the company profiles (discount, department, apparel, grocery, home improvement and specialty stores and car dealers), without the marketplaces eBay and Etsy: 36 companies. Manufacturers are those in machinery, aerospace and defence, electrical equipment, tools and car parts: 54 companies."
+   ]
+  },
+  "ccc-trend": {
+   "title": "The cash conversion cycle over time",
+   "type": "line",
+   "format": "number",
+   "digits": 0,
+   "subtitle": "S&P 500 members, median cash conversion cycle in days by fiscal year, 1998 to 2024",
+   "source": "S&P 500 members and financial statements via FinancialModelingPrep; data to 31 December 2025",
+   "x": [
+    "1998",
+    "1999",
+    "2000",
+    "2001",
+    "2002",
+    "2003",
+    "2004",
+    "2005",
+    "2006",
+    "2007",
+    "2008",
+    "2009",
+    "2010",
+    "2011",
+    "2012",
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024"
+   ],
+   "series": [
+    {
+     "name": "Manufacturers",
+     "data": [
+      87.1,
+      101.7,
+      95.6,
+      89.1,
+      84.5,
+      77.9,
+      77.8,
+      79.7,
+      78.5,
+      76.7,
+      69.3,
+      83.4,
+      76.9,
+      73.8,
+      79.2,
+      76.0,
+      71.6,
+      78.9,
+      81.5,
+      63.5,
+      68.1,
+      67.4,
+      68.6,
+      70.0,
+      79.1,
+      83.7,
+      85.2
+     ]
+    },
+    {
+     "name": "All non-financial members",
+     "data": [
+      49.1,
+      51.8,
+      47.1,
+      46.5,
+      43.1,
+      38.5,
+      35.6,
+      39.5,
+      39.7,
+      41.3,
+      45.4,
+      45.8,
+      41.2,
+      41.8,
+      45.1,
+      42.8,
+      41.5,
+      43.0,
+      43.0,
+      45.1,
+      41.4,
+      42.4,
+      46.9,
+      41.9,
+      44.3,
+      47.7,
+      43.1
+     ]
+    },
+    {
+     "name": "Retailers",
+     "data": [
+      48.7,
+      43.1,
+      50.5,
+      43.8,
+      44.4,
+      39.0,
+      38.6,
+      36.7,
+      42.1,
+      38.6,
+      46.5,
+      43.6,
+      38.6,
+      39.2,
+      35.0,
+      37.2,
+      35.1,
+      37.3,
+      32.2,
+      32.1,
+      33.2,
+      31.0,
+      22.5,
+      9.0,
+      21.7,
+      23.5,
+      23.4
+     ]
+    }
+   ],
+   "markers": [
+    {
+     "x": "2020",
+     "label": "Pandemic"
+    }
+   ],
+   "note": [
+    "Medians of the members of each fiscal year: 17 to 28 retailers and 24 to 40 manufacturers a year, so a few companies joining or leaving the index move the line.",
+    "Many retailers end their fiscal year in late January or early February, after the holiday season, when their inventory is at its lowest."
+   ]
+  },
+  "ccc-profit": {
+   "title": "Return on assets by fifth on the cash conversion cycle",
+   "type": "tabs",
+   "tabs": [
+    {
+     "label": "Same company",
+     "title": "Change in return on assets, by fifth on the change in the cash conversion cycle",
+     "subtitle": "S&P 500 non-financial members, median change in return on assets in percentage points in the same fiscal year and the next, fifths on the change in the cycle over the fiscal year, fiscal years 1998 to 2024",
+     "source": "S&P 500 members and financial statements via FinancialModelingPrep; data to 31 December 2025",
+     "type": "bar",
+     "format": "number",
+     "digits": 2,
+     "x": [
+      "Shortened most",
+      "2",
+      "3",
+      "4",
+      "Lengthened most"
+     ],
+     "xname": "Change in the cycle over the year, fifth",
+     "series": [
+      {
+       "name": "Same year",
+       "data": [
+        0.59,
+        0.33,
+        0.08,
+        -0.15,
+        -0.6
+       ]
+      },
+      {
+       "name": "Next year",
+       "data": [
+        0.22,
+        0.02,
+        -0.01,
+        0.03,
+        -0.01
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Across companies",
+     "title": "Return on assets by fifth on the cash conversion cycle",
+     "subtitle": "S&P 500 non-financial members, median return on assets, fifths on the cycle formed each fiscal year across all members and within each sector, fiscal years 1998 to 2024",
+     "source": "S&P 500 members and financial statements via FinancialModelingPrep; data to 31 December 2025",
+     "type": "bar",
+     "format": "percent",
+     "digits": 1,
+     "x": [
+      "Shortest",
+      "2",
+      "3",
+      "4",
+      "Longest"
+     ],
+     "xname": "Cash conversion cycle, fifth",
+     "series": [
+      {
+       "name": "All members",
+       "data": [
+        0.0571,
+        0.0591,
+        0.0664,
+        0.0718,
+        0.0779
+       ]
+      },
+      {
+       "name": "Within each sector",
+       "data": [
+        0.0604,
+        0.069,
+        0.0686,
+        0.0672,
+        0.0673
+       ]
+      }
+     ]
+    }
+   ],
+   "note": [
+    "Return on assets is net income over average total assets. The fifths are formed each fiscal year and the median per fifth is averaged over the years.",
+    "Same company: the change in the cycle and in return on assets of the same company from one fiscal year to the next. The fifth that shortened its cycle most minus the fifth that lengthened it most is +1.19 percentage points in the same year (t-value 6.4), too large to be chance, and +0.23 in the next year (t-value 1.6), which could be chance.",
+    "Across companies the shortest minus the longest fifth is -2.1 percentage points (t-value -8.0), and within sectors -0.7 (t-value -2.2). Sectors with long cycles, such as drug and device makers, also have high margins."
+   ]
+  },
+  "ccc-returns": {
+   "title": "Return in the year after the accounts, by fifth on the cash conversion cycle",
+   "type": "tabs",
+   "tabs": [
+    {
+     "label": "By fifth",
+     "title": "Return in the year after the accounts, by fifth on the cash conversion cycle",
+     "subtitle": "S&P 500 non-financial members, average return with dividends over the year from 1 May after the fiscal year, minus that of the equally weighted average member, fiscal years 1998 to 2023",
+     "source": "S&P 500 members, financial statements and daily prices via FinancialModelingPrep; data to 31 December 2025",
+     "type": "bar",
+     "format": "percent",
+     "digits": 1,
+     "x": [
+      "Shortest",
+      "2",
+      "3",
+      "4",
+      "Longest"
+     ],
+     "xname": "Cash conversion cycle, fifth",
+     "series": [
+      {
+       "name": "1998 to 2023",
+       "data": [
+        0.0029,
+        -0.0023,
+        -0.0046,
+        0.0059,
+        0.0022
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Each year",
+     "title": "Shortest minus longest fifth, each year",
+     "subtitle": "S&P 500 non-financial members, return of the shortest-cycle fifth minus the longest-cycle fifth over the year from 1 May after the fiscal year, fiscal years 1998 to 2023",
+     "source": "S&P 500 members, financial statements and daily prices via FinancialModelingPrep; data to 31 December 2025",
+     "type": "bar",
+     "format": "percent",
+     "digits": 1,
+     "x": [
+      "1998",
+      "1999",
+      "2000",
+      "2001",
+      "2002",
+      "2003",
+      "2004",
+      "2005",
+      "2006",
+      "2007",
+      "2008",
+      "2009",
+      "2010",
+      "2011",
+      "2012",
+      "2013",
+      "2014",
+      "2015",
+      "2016",
+      "2017",
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023"
+     ],
+     "xname": "Fiscal year of the accounts",
+     "series": [
+      {
+       "name": "Shortest minus longest",
+       "data": [
+        0.2517,
+        0.1351,
+        -0.0932,
+        -0.0508,
+        -0.1007,
+        0.1894,
+        -0.0177,
+        0.0033,
+        0.1296,
+        -0.0135,
+        -0.1075,
+        0.0419,
+        -0.0837,
+        -0.0937,
+        0.0305,
+        0.0213,
+        -0.0535,
+        -0.0244,
+        -0.0678,
+        0.0244,
+        -0.0166,
+        -0.1996,
+        0.0838,
+        -0.0725,
+        -0.0052,
+        0.1077
+       ]
+      }
+     ]
+    }
+   ],
+   "note": [
+    "The shortest minus the longest fifth is +0.1 percentage points a year (t-value 0.0), a gap that could be chance: +2.2 for the accounts of 1998 to 2010 and -2.0 for 2011 to 2023. Sorted into tenths it is +0.7 (t-value 0.3), and with fifths formed within each sector -0.2 (t-value -0.1).",
+    "A day without a price, such as after a takeover, earns the average member. Returns run to April 2025, the end of the year after the fiscal 2023 accounts."
+   ]
+  },
+  "ccc-traps": {
+   "title": "The cash conversion cycle of four companies",
+   "type": "tabs",
+   "tabs": [
+    {
+     "label": "Below zero",
+     "title": "Cash conversion cycle of Apple and Amazon",
+     "subtitle": "Days of inventory plus days of sales outstanding minus days of payables, fiscal years 1998 to 2024",
+     "source": "Company filings via FinancialModelingPrep; data to 31 December 2025",
+     "type": "line",
+     "format": "number",
+     "digits": 0,
+     "x": [
+      "1998",
+      "1999",
+      "2000",
+      "2001",
+      "2002",
+      "2003",
+      "2004",
+      "2005",
+      "2006",
+      "2007",
+      "2008",
+      "2009",
+      "2010",
+      "2011",
+      "2012",
+      "2013",
+      "2014",
+      "2015",
+      "2016",
+      "2017",
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024"
+     ],
+     "series": [
+      {
+       "name": "Apple",
+       "data": [
+        24.8,
+        -10.3,
+        -22.8,
+        -36.3,
+        -40.2,
+        -40.5,
+        -40.2,
+        -32.8,
+        -42.7,
+        -67.2,
+        -59.6,
+        -47.2,
+        -49.5,
+        -52.0,
+        -52.1,
+        -44.5,
+        -48.6,
+        -53.0,
+        -67.3,
+        -69.7,
+        -73.6,
+        -73.8,
+        -60.5,
+        -52.9,
+        -62.4,
+        -70.9,
+        -73.0
+       ]
+      },
+      {
+       "name": "Amazon",
+       "data": [
+        -41.3,
+        -44.1,
+        -47.9,
+        -44.1,
+        -36.1,
+        -34.4,
+        -32.0,
+        -31.2,
+        -27.0,
+        -18.0,
+        -17.3,
+        -34.5,
+        -43.2,
+        -38.1,
+        -34.3,
+        -29.5,
+        -24.9,
+        -27.4,
+        -30.8,
+        -30.8,
+        -28.5,
+        -28.2,
+        -37.6,
+        -41.2,
+        -30.9,
+        -28.0,
+        -31.7
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Far above",
+     "title": "Cash conversion cycle of Caterpillar and Boeing",
+     "subtitle": "Days of inventory plus days of sales outstanding minus days of payables, fiscal years 1998 to 2024",
+     "source": "Company filings via FinancialModelingPrep; data to 31 December 2025",
+     "type": "line",
+     "format": "number",
+     "digits": 0,
+     "x": [
+      "1998",
+      "1999",
+      "2000",
+      "2001",
+      "2002",
+      "2003",
+      "2004",
+      "2005",
+      "2006",
+      "2007",
+      "2008",
+      "2009",
+      "2010",
+      "2011",
+      "2012",
+      "2013",
+      "2014",
+      "2015",
+      "2016",
+      "2017",
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024"
+     ],
+     "series": [
+      {
+       "name": "Caterpillar",
+       "data": [
+        95.6,
+        133.7,
+        152.3,
+        161.3,
+        123.5,
+        73.8,
+        84.0,
+        129.5,
+        156.0,
+        153.1,
+        151.0,
+        236.4,
+        173.0,
+        146.3,
+        158.4,
+        182.6,
+        164.1,
+        181.4,
+        198.3,
+        166.3,
+        151.0,
+        167.7,
+        216.7,
+        178.9,
+        166.9,
+        167.5,
+        184.4
+       ]
+      },
+      {
+       "name": "Boeing",
+       "data": [
+        44.1,
+        38.0,
+        15.7,
+        -14.5,
+        -24.7,
+        -30.6,
+        -44.5,
+        -44.2,
+        -29.1,
+        -21.7,
+        43.5,
+        93.6,
+        124.9,
+        162.1,
+        164.6,
+        179.5,
+        193.7,
+        192.2,
+        192.0,
+        175.4,
+        195.6,
+        319.4,
+        417.8,
+        440.9,
+        412.0,
+        365.6,
+        397.9
+       ]
+      }
+     ],
+     "markers": [
+      {
+       "x": "2019",
+       "label": "737 MAX grounded"
+      }
+     ]
+    }
+   ],
+   "note": [
+    "Caterpillar's receivables include the loans its finance arm makes to customers who buy its machines, so its days of sales outstanding are far longer than the time it waits for a trade invoice.",
+    "Boeing's inventory includes aircraft it built but could not deliver; the advance payments airlines make on orders are not payables and do not count in the cycle."
+   ]
+  }
+ }
+}
