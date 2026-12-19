@@ -188,20 +188,25 @@ def charts() -> dict:
     after = pd.DataFrame({day: daily.iloc[days.index(day) : days.index(day) + DAYS_AFTER + 1].to_numpy() for day in EVENTS})
     after_indexed = after / after.iloc[0] * 100
     last_days = {day: days[days.index(day) + DAYS_AFTER] for day in EVENTS}
-    out["gbp-then-now"] = chart(
-        "line",
-        "Pound after the devaluation of 1967 and the referendum of 2016",
-        after_indexed,
-        EVENTS,
-        "number",
-        1,
-        subtitle=f"US dollars per pound in the {DAYS_AFTER} trading days after 17 November 1967 and after 23 June 2016, last quote before the fall = 100",
-        note=[
+    # where it stands: the daily rate from the referendum to the end of 2025, fetched separately so the other charts keep their 2024 end
+    to_2025 = Economics(start_date="1953-01-01", end_date="2025-12-31").get_exchange_rates(countries="United Kingdom", period="daily")["United Kingdom"].dropna().astype(float)
+    to_2025 = 1 / to_2025
+    to_2025.index = to_2025.index.astype(str)
+    since_vote = to_2025.loc["2016-06-23":"2025-12-31"]
+    out["gbp-then-now"] = {
+        "type": "tabs",
+        "title": "Pound after the devaluation of 1967 and the referendum of 2016",
+        "subtitle": f"US dollars per pound in the {DAYS_AFTER} trading days after 17 November 1967 and after 23 June 2016, last quote before the fall = 100, and the daily rate from 23 June 2016 to 31 December 2025",
+        "note": [
             f"Day 0 is the last quote before the fall: Friday 17 November 1967, the day before the devaluation, and Thursday 23 June 2016, the day of the referendum. The line from 2016 ends on {last_days['2016-06-23']} and the line from 1967 on {last_days['1967-11-17']}.",
+            f"In the second tab the lowest quote is ${since_vote.min():.4f} on {pd.Timestamp(since_vote.idxmin()).day} {pd.Timestamp(since_vote.idxmin()):%B %Y}, days after the mini-budget of 23 September 2022, and the last quote of 2025 is ${since_vote.iloc[-1]:.4f}. No quote after the referendum day was back at its ${since_vote.iloc[0]:.4f}.",
         ],
-        source=DAILY_SOURCE,
-        xname="Trading days after the last quote before the fall",
-    )
+        "source": DAILY_SOURCE,
+        "tabs": [
+            tab("1967 and 2016", chart("line", "Pound after the devaluation of 1967 and the referendum of 2016", after_indexed, EVENTS, "number", 1, xname="Trading days after the last quote before the fall")),
+            tab("2016 to 2025", chart("line", "US dollars per pound since the referendum", since_vote.to_frame("pound"), {"pound": "Dollars per pound"}, "ratio", 4, markers=[{"x": "2016-06-23", "label": "Referendum"}, {"x": since_vote.idxmin(), "label": "Mini-budget"}])),
+        ],
+    }
 
     # the numbers the text uses
     regimes = {"1791-1820": (1791, 1820), "1821-1861": (1821, 1861), "1862-1878": (1862, 1878), "1879-1913": (1879, 1913), "1914-1924": (1914, 1924), "1925-1930": (1925, 1930), "1932-1938": (1932, 1938), "1940-1948": (1940, 1948), "1950-1966": (1950, 1966), "1968-1971": (1968, 1971), "1973-2024": (1973, 2024), "1791-2024": (1791, 2024)}
@@ -253,6 +258,7 @@ def charts() -> dict:
         "2016: days below day-1 level": int((low_2016.iloc[2:] < low_2016.iloc[1]).sum()),
         "real 2015, 2016, 2017 indexed": indexed["real"].loc[2014:2018].round(1).to_dict(),
         "nominal 2015-2017 change": (round(nominal.loc[2017] / nominal.loc[2015] - 1, 4), round(indexed.loc[2017, "real"] / indexed.loc[2015, "real"] - 1, 4)),
+        "since vote: first, min, day, last, 2025 mean, Dec 2025 mean, days above day 0": (round(since_vote.iloc[0], 4), round(since_vote.min(), 4), since_vote.idxmin(), round(since_vote.iloc[-1], 4), round(to_2025[to_2025.index.str[:4] == "2025"].mean(), 4), round(to_2025.loc["2025-12-01":"2025-12-31"].mean(), 4), int((since_vote.iloc[1:] >= since_vote.iloc[0]).sum())),
         "sizes": {name: len(json.dumps(spec)) for name, spec in out.items()},
     }
     for name, value in summary.items():
