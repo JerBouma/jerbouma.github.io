@@ -82,22 +82,29 @@ def charts() -> dict:
     # the price level with 1974 at 1: what cost one peso in 1974 costs in each later year
     power["Level"] = 100 / power["Argentina"]
 
+    # where it stands: the same yearly series after the peg, up to 2025
+    later = text_index(Economics(start_date="1990-01-01", end_date="2025-12-31").get_inflation_rate(period="yearly")[["Argentina"]])
+    after_peg = pd.DataFrame({"Inflation": later["Argentina"]}).loc["1992":"2025"]
+
     out = {}
 
     yearly = pd.DataFrame({"Inflation": inflation["Argentina"]}).loc["1970":"1995"]
     out["arh-inflation"] = {
         "type": "tabs",
         "title": "Consumer prices in Argentina",
-        "subtitle": "Change in consumer prices per year on a log scale, 1970 to 1995, and the consumer price level with 1974 = 1 on a log scale, 1974 to 1995",
+        "subtitle": "Change in consumer prices per year on a log scale, 1970 to 1995, the consumer price level with 1974 = 1 on a log scale, 1974 to 1995, and the change per year from 1992 to 2025",
         "note": [
             "The yearly figure compares the average price level of one year with that of the year before. From December 1988 to December 1989 prices rose 4,923.6%, which is more than the 3,079.5% between the two yearly averages, because most of the rise came in the second half of 1989.",
             "On a log scale every step up is the same multiple. A value of 100% means prices doubled in a year, and 3,079.5% that they became 31.8 times as high.",
             "The price level is 100 divided by the purchasing power of 100 pesos of 1974, so it says what something that cost one peso in 1974 cost in each later year. The currency changed three times in these years, and the series counts through those changes as if the zeros had stayed.",
+            "The tab 1992 to 2025 has a normal scale and starts after the hyperinflation, because the years 1989 to 1991 would flatten everything else. Prices fell slightly from 1999 to 2001, which a log scale can't show. Yearly inflation was 134.0% in 2023, 223.0% in 2024 and 42.8% in 2025. The highest monthly rise after 1991 was 25.1%, in December 2023, half of Cagan's line of 50%.",
+            "From 1975 to 1991 prices more than doubled in every year but 1986, the first full year of the Austral plan, with 90.1%. The figure of 3,079.5% for 1989 is the same as a rise of 33.4% a month, twelve months in a row.",
         ],
         "source": GMD,
         "tabs": [
             tab("Per year", line("Consumer price inflation in Argentina per year", yearly, {"Inflation": "Inflation"}, "percent", log=True)),
             tab("Price level", line("Consumer price level in Argentina", power, {"Level": "Price level, 1974 = 1"}, "number", 1, log=True)),
+            tab("1992 to 2025", line("Consumer price inflation in Argentina per year, 1992 to 2025", after_peg, {"Inflation": "Inflation"}, "percent")),
         ],
     }
 
@@ -108,6 +115,7 @@ def charts() -> dict:
         "subtitle": "Change in the consumer price index on the month before, January 1988 to December 1991",
         "note": [
             "Phillip Cagan's definition of a hyperinflation is a rise in prices of more than 50% in a month. Six months in this chart are above that line: May, June and July 1989 and January, February and March 1990.",
+            "The six months above 50% rose 78.5%, 114.5% and 196.6% (May to July 1989) and 79.2%, 61.6% and 95.5% (January to March 1990). In March 1990 the price level was 204 times that of March 1989, and in the twelve months to March 1991 prices rose another 287.3%.",
             "The index is that of Greater Buenos Aires, the consumer price index Argentina published in these years.",
         ],
         "source": BIS_PRICES,
@@ -131,6 +139,7 @@ def charts() -> dict:
         "note": [
             "Month 0 is June 1985 for the Austral plan, August 1988 for the Primavera plan and April 1991 for the Convertibility plan. The lines end in December 1987, February 1991 and October 1993.",
             "The Primavera line runs through the hyperinflation of 1989 and 1990: month 11 is July 1989, with 196.6%.",
+            "The Austral plan fixed the dollar at 0.80 australes and the Convertibility law at 10,000 australes, which became one peso in 1992. After April 1991 no month in this chart is above 3.1%.",
         ],
         "source": BIS_PRICES,
         "x": [str(m) for m in plans.index],
@@ -156,6 +165,7 @@ def charts() -> dict:
         "note": [
             "Base money is the notes and coins in circulation plus the deposits of banks at the central bank: the money the central bank itself creates.",
             "Real base money is base money divided by the price index of December. It measures how much buying power people and banks were willing to keep in the national currency.",
+            "Base money grew 5,169.2% in 1989, and prices rose 4,923.6% from December 1988 to December 1989. Real base money at the end of 1990 was 60.3% below the end of 1985, and at the end of 1994 it was 84.2% above the end of 1990.",
             "The dollar is the rate the Bank for International Settlements reports per month, which follows the official market. On the street the dollar cost more than that in several of these years, so the rise of 1989 in this series includes the official rate catching up.",
         ],
         "source": f"{GMD} (base money), {BIS_PRICES} and {BIS_RATES}",

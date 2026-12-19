@@ -4,7 +4,7 @@ seo_title: "Argentina's Hyperinflation of 1989 and 1990 in Data"
 date: 2029-02-13 15:00:00 +0100
 last_modified_at: 2029-02-13
 permalink: /articles/argentina-hyperinflation-1989
-excerpt: "Consumer prices in Argentina rose 3,079.5% in 1989, with 196.6% in the month of July alone. Two plans had stopped inflation before and lasted 24 months and six months. The third, of April 1991, tied the peso to the dollar by law."
+excerpt: "In 1989 prices in Argentina almost tripled in a single month, after two plans to stop inflation had failed. The third plan tied the peso to the dollar by law."
 description: "Argentina's hyperinflation of 1989 in data: prices rose 3,079.5% in a year and 196.6% in July 1989, base money grew 5,169%, and the peg of April 1991 ended it."
 layout: single
 classes: wide-sidebar article-document
@@ -13,11 +13,7 @@ collection: article
 tags: [Macroeconomics, History]
 share: true
 series: history
-standfirst: "Argentina stopped its inflation three times in six years, each time with a fixed exchange rate. Twice the central bank kept paying for the budget, and the second failure ended with prices that tripled in a month."
-key_points:
-  - "Consumer prices in Argentina rose 3,079.5% in 1989 and 2,314.0% in 1990, and in six months of those two years they rose more than 50% in a month, with 196.6% in July 1989."
-  - "Base money grew 5,169.2% in 1989. At the end of 1990 the base money people held bought 60.3% less than at the end of 1985."
-  - "The Austral plan of June 1985 kept monthly inflation below 10% for 24 months and the Primavera plan of August 1988 for six. After the Convertibility plan of April 1991 no month was above 3.1%."
+standfirst: "By the late 1980s Argentines had lived with high inflation for more than a decade. Twice their government stopped it, and twice it came back worse."
 cover:
   image: /assets/images/articles/argentina-hyperinflation-1989/cover.jpg
   alt: "The white stone top of an old bank building in Buenos Aires seen from the street, with a large clock under a pediment and a statue on each side."
@@ -28,13 +24,11 @@ cover:
   license: "https://creativecommons.org/licenses/by-sa/4.0/"
 ---
 
-In July 1989 consumer prices in Argentina rose 196.6% in one month, which means the price level almost tripled between June and July. Over the whole of 1989 prices rose 3,079.5%, against 343.0% in 1988.
+In the winter of 1989 prices in Argentina changed from one week to the next. At the end of May shops were looted in several cities, and early in July the president handed power to his successor months before his term was over. That month the price level almost tripled. Argentina had stopped its inflation twice in the four years before, both times with a new plan that seemed to work. This is the story of why both failed, and of the third plan that held. I follow prices and the dollar per month with data from the Bank for International Settlements, and yearly inflation, base money and output per person with the Global Macro Database, from 1970 to 1998.
 
-How does a country that had stopped its inflation twice in the four years before end up there? Both earlier plans fixed the exchange rate and froze prices, and under both the central bank kept creating money for the government. The Austral plan of June 1985 kept monthly inflation below 10% for 24 months and the Primavera plan of August 1988 for six. The plan that ended it, in April 1991, tied the peso to the dollar by law and took away the central bank's freedom to create money. It matters because a fixed exchange rate stops prices in almost any country with very high inflation, and the first months of a plan that will fail look the same as those of a plan that will hold. I follow prices and the dollar per month with data from the Bank for International Settlements, and yearly inflation, base money and output per person with the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"}, from 1970 to 1998.
+## A Country That Had Learned to Live With Inflation
 
-## Prices More Than Doubled in 16 of 17 Years
-
-The hyperinflation of 1989 came at the end of a long run. Inflation in Argentina was 38.3% a year on average from 1970 to 1974, which was high for the time and still something people could plan around. In 1975 it was 182.8%, and it stayed above 100% until 1986. Inflation per year on a log scale, with the price level on the second tab:
+The hyperinflation of 1989 came at the end of a long run. In the early 1970s prices in Argentina rose by more than a third a year, which was high for the time but still something people could plan around. That changed in 1975, when the government of Isabel Perón devalued the peso and raised the prices of fuel, transport and electricity in one go, a shock known as the Rodrigazo after the economy minister, Celestino Rodrigo. How fast prices rose each year, from the early 1970s to well after the hyperinflation:
 
 {% capture code_inflation %}
 ```python
@@ -59,48 +53,26 @@ purchasing_power = economics_from_1974.get_purchasing_power(countries="Argentina
 purchasing_power.index = purchasing_power.index.astype(str)
 
 price_level = 100 / purchasing_power
+
+# the same yearly series after the hyperinflation, up to 2025
+economics_to_2025 = Economics(start_date="1990-01-01", end_date="2025-12-31")
+
+after_the_peg = economics_to_2025.get_inflation_rate(period="yearly")["Argentina"].astype(float)
+after_the_peg.index = after_the_peg.index.astype(str)
+after_the_peg = after_the_peg.loc["1992":"2025"]
 ```
 {% endcapture %}
-{% include ft-chart.html id="arh-inflation" src="/assets/data/article-charts.json" label="Consumer price inflation in Argentina per year on a log scale, 1970 to 1995, and the consumer price level with 1974 at 1, 1974 to 1995" code=code_inflation mcp="What was the yearly inflation rate of Argentina in each year from 1970 to 1995 according to the Global Macro Database, and in how many of the years from 1975 to 1991 was it above 100 percent?" %}
+{% include ft-chart.html id="arh-inflation" src="/assets/data/article-charts.json" label="Consumer price inflation in Argentina per year on a log scale, 1970 to 1995, the consumer price level with 1974 at 1, 1974 to 1995, and inflation per year from 1992 to 2025" code=code_inflation mcp="What was the yearly inflation rate of Argentina in each year from 1970 to 2025 according to the Global Macro Database, and in how many of the years from 1975 to 1991 was it above 100 percent?" %}
 
-**Prices more than doubled in 16 of the 17 years from 1975 to 1991, with 3,079.5% in 1989 and 2,314.0% in 1990.** The one exception is 1986, the first full year of the Austral plan, with 90.1%. The figure for 1989 means that the average price level of that year was 31.8 times that of 1988, which is the same as a rise of 33.4% a month, twelve months in a row.
+**From 1975 to 1991 prices more than doubled in every year but one.**
 
-The second tab adds the years up. Something that cost one peso in 1974 cost about 33.4 billion pesos in 1991, counted as if the currency had stayed the same, which it had not. The peso argentino of June 1983 replaced 10,000 old pesos, the austral of June 1985 replaced 1,000 pesos argentinos, and the peso of 1992 replaced 10,000 australes. Francisco Buera and Juan Pablo Nicolini count thirteen zeros removed from the currency between 1969 and 1991.
+Governments kept replacing the currency with a new one with fewer zeros. The peso argentino of 1983 replaced the old peso, the austral of 1985 replaced the peso argentino, and the peso of 1992 replaced the austral. By 1991 thirteen zeros had been taken off the currency since 1969.[^bn] The second tab shows what that adds up to: something that cost one peso in 1974 cost billions of them by 1991, counted as if the zeros had never been removed.
 
-## Six Months Above 50%, With 196.6% in July 1989
+The last tab follows the same yearly figure after the hyperinflation. Prices hardly moved in the late 1990s. Inflation returned after the peg ended in 2002 and climbed through the 2010s, and in 2023 and 2024 it was above 100% again, for the first time since 1991. Even then no month came close to the rates of 1989. In 2025 prices rose about 43%.
 
-A yearly average hides how the worst of it came, which was in two bursts of three months. Economists use the definition of Phillip Cagan, who called it a hyperinflation when prices rise more than 50% in a month. The change in consumer prices per month:
+## Two Plans Stopped Prices for a While
 
-{% capture code_monthly %}
-```python
-# pip install financetoolkit
-from financetoolkit import Economics
-
-# rounding=12 keeps the index of the 1980s, which is a tiny number in the pesos of 1992
-economics = Economics(start_date="1987-01-01", end_date="1991-12-31", rounding=12)
-
-prices = economics.get_consumer_price_index(period="monthly")["Argentina"].astype(float)
-prices.index = prices.index.astype(str)
-
-monthly = prices.pct_change().loc["1988-01":"1991-12"]
-
-above_50 = monthly[monthly > 0.50]
-times_in_a_year = prices.loc["1990-03"] / prices.loc["1989-03"]
-december_to_december = prices.loc["1989-12"] / prices.loc["1988-12"] - 1
-year_before_the_peg = prices.loc["1991-03"] / prices.loc["1990-03"] - 1
-```
-{% endcapture %}
-{% include ft-chart.html id="arh-monthly" src="/assets/data/article-charts.json" label="Consumer price inflation in Argentina per month, January 1988 to December 1991" code=code_monthly mcp="How much did the monthly consumer price index of Argentina from the Bank for International Settlements rise in each month from January 1989 to March 1990, and in which of those months did it rise more than 50 percent?" %}
-
-**Six months were above Cagan's line: May, June and July 1989 with 78.5%, 114.5% and 196.6%, and January, February and March 1990 with 79.2%, 61.6% and 95.5%.** In March 1990 the price level was 204 times that of March 1989.
-
-The first burst came with a change of government. The Primavera plan broke down in February 1989, when the austral fell sharply against the dollar. Carlos Menem won the presidential election of 14 May, shops were looted at the end of that month and a state of emergency was declared on 29 May. President Raúl Alfonsín handed over on 8 July, five months before the end of his term. The new government devalued, and the dollar was at 652.5 australes from August to November in the data. By October monthly inflation was 5.6%.
-
-That calm lasted four months. Prices rose 40.1% in December 1989, and on 28 December the government announced what became known as the Bonex plan. Time deposits above 1 million australes were turned into government bonds that would be repaid in 1999. Banks had been paying very high interest on deposits of a week or a month, and according to the literature on these years the central bank created much of the money for it. The forced exchange ended that, at the cost of the savers. After 95.5% in March 1990 came 11.4% in April. The hyperinflation was over, but prices rose another 287.3% in the twelve months to March 1991.
-
-## Two Plans Stopped Prices for 24 Months and Six Months
-
-Argentina already knew how to stop prices by then. It had done so in June 1985 and again in August 1988. Monthly inflation from six months before each plan to 30 months after it, with the plan of April 1991 next to the two earlier ones:
+Raúl Alfonsín became president in December 1983, the first elected president after seven years of military rule, and he inherited inflation of several hundred percent a year. In June 1985 his government launched the Austral plan: a new currency, a freeze of wages and prices, and a fixed price for the dollar. Three years later, in August 1988, came the Primavera plan, a weaker version with price controls and a managed exchange rate. Monthly inflation around both plans, with the third plan of 1991 next to them:
 
 {% capture code_plans %}
 ```python
@@ -138,17 +110,42 @@ highest_after_the_peg = plans["Convertibility, April 1991"].loc[1:].max()
 {% endcapture %}
 {% include ft-chart.html id="arh-plans" src="/assets/data/article-charts.json" label="Consumer price inflation in Argentina per month from six months before to 30 months after the Austral plan of June 1985, the Primavera plan of August 1988 and the Convertibility plan of April 1991" code=code_plans mcp="How much did the monthly consumer price index of Argentina from the Bank for International Settlements rise in each month from June 1985 to July 1987, and in which month after June 1985 was the rise above 10 percent for the first time?" %}
 
-The Austral plan brought a new currency, a freeze of wages and prices, and a dollar fixed at 0.80 australes. Prices had risen 30.5% in June 1985 and rose 3.4% a month on average in the twelve months after. The freeze was loosened in 1986 and inflation crept up, and in July 1987, the 25th month, it was above 10% again.
+**Both plans brought inflation down within weeks, and neither could keep it there.**
 
-The Primavera plan of August 1988 was a weaker copy, with a price agreement and a managed exchange rate. Monthly inflation went from 27.6% in August to 5.7% in November, and it was 17.0% in March 1989, seven months after the start.
+The Austral plan worked for about two years. The freeze was loosened in 1986, prices crept up, and by the middle of 1987 monthly inflation was above 10% again. The Primavera plan held for about half a year. What both had left alone was the central bank. It kept creating money for the government's deficit and, according to the literature on these years, for much of the high interest that banks paid on deposits. The frozen prices were sitting on top of money that kept growing.
 
-**After the Convertibility plan of April 1991 no month was above 3.1%.** Monthly inflation averaged 1.9% in the first twelve months and 0.4% in the third year. In its first year the line is hard to tell from that of the Austral plan, so the price index of the first year says little about whether a plan will hold. Anyone who has to judge a stabilisation while it is under way needs something else to go on.
+## The Winter of 1989
 
-The difference was in the rules behind the exchange rate. Domingo Cavallo became minister of economy on 1 February 1991, and from April the law set the dollar at 10,000 australes, which became one peso in 1992. Anyone could change australes into dollars at that rate, and the central bank had to hold a dollar of reserves for every peso of base money. It could no longer create money to lend to the government. The two earlier plans had fixed the exchange rate and left the central bank free to do that. My reading is that this was the difference that counted, and the amount of money in those years supports it.
+Early in February 1989 the austral fell sharply against the dollar and the Primavera plan broke down. The presidential election of May was won by Carlos Menem, the Peronist candidate, and in the weeks after it the price of food rose so fast that crowds looted supermarkets in Rosario and around Buenos Aires. The government declared a state of siege for a month, and in July Alfonsín handed over to Menem months ahead of schedule.[^riots] Consumer prices per month:
 
-## Base Money Grew 5,169% in 1989
+{% capture code_monthly %}
+```python
+# pip install financetoolkit
+from financetoolkit import Economics
 
-Base money is the money a central bank creates itself, the notes and coins plus what banks hold with it. Base money, consumer prices and the price of a dollar, all with 1985 at 100, with base money divided by prices on the second tab:
+# rounding=12 keeps the index of the 1980s, which is a tiny number in the pesos of 1992
+economics = Economics(start_date="1987-01-01", end_date="1991-12-31", rounding=12)
+
+prices = economics.get_consumer_price_index(period="monthly")["Argentina"].astype(float)
+prices.index = prices.index.astype(str)
+
+monthly = prices.pct_change().loc["1988-01":"1991-12"]
+
+above_50 = monthly[monthly > 0.50]
+times_in_a_year = prices.loc["1990-03"] / prices.loc["1989-03"]
+december_to_december = prices.loc["1989-12"] / prices.loc["1988-12"] - 1
+year_before_the_peg = prices.loc["1991-03"] / prices.loc["1990-03"] - 1
+```
+{% endcapture %}
+{% include ft-chart.html id="arh-monthly" src="/assets/data/article-charts.json" label="Consumer price inflation in Argentina per month, January 1988 to December 1991" code=code_monthly mcp="How much did the monthly consumer price index of Argentina from the Bank for International Settlements rise in each month from January 1989 to March 1990, and in which of those months did it rise more than 50 percent?" %}
+
+**In July 1989 the price level almost tripled in a single month.**
+
+Economists call it a hyperinflation when prices rise more than 50% in a month, a line drawn by Phillip Cagan in the 1950s. Argentina crossed it in two bursts of three months. The first ended after Menem's government devalued and then held the dollar steady, and by October monthly inflation was down to a few percent. That calm lasted only a few months. At the end of December, with prices rising fast again, the government announced what became known as the Bonex plan: time deposits above a million australes were swapped for government bonds that would be repaid only ten years later.[^bonex] It ended the high interest the central bank had been paying for, at the expense of the savers. After a second burst in early 1990, the worst of it was over, though prices still rose almost fourfold in the following year.
+
+## Money Nobody Wanted to Keep
+
+Base money is the money a central bank creates itself: the notes and coins, plus what banks hold with it. How base money, prices and the dollar moved from the Austral plan onwards:
 
 {% capture code_money %}
 ```python
@@ -181,15 +178,21 @@ rise_to_1994 = real_base_money.loc["1994"] / real_base_money.loc["1990"] - 1
 {% endcapture %}
 {% include ft-chart.html id="arh-money" src="/assets/data/article-charts.json" label="Base money, consumer prices and the price of a US dollar in Argentina with 1985 at 100 on a log scale, and base money divided by consumer prices, 1985 to 1995" code=code_money mcp="What was the M0 money supply of Argentina at the end of each year from 1985 to 1995 according to the Global Macro Database, and how much did it grow in each of those years?" %}
 
-Base money grew 34.7% in 1986, the first full year of the Austral plan, 94.7% in 1987 and 417.8% in 1988. A price freeze holds against that kind of money growth for a year or two at most. **In 1989 base money grew 5,169.2%, and prices rose 4,923.6% from December to December.** The official price of a dollar in December 1989 was 111 times that of a year before.
+**The faster the central bank printed, the less of its money people were willing to hold.**
 
-The second tab shows what people did with that money. Real base money is base money divided by the price level, so it measures the buying power that households and banks were willing to keep in australes. At the end of 1990 it was 60.3% below the end of 1985. People who expect prices to rise by half within a month spend their pay the day they get it or change it into dollars, and then the same amount of printing pushes prices up faster than before. That is why a government in this position gets less out of the printing press each year and has to run it harder.
+In 1989 base money grew more than fiftyfold, and the second tab shows how people answered. Those who expect prices to rise by half within a month spend their pay the day they get it or change it into dollars. The buying power that households and banks kept in australes, which is what base money divided by prices measures, fell by more than half between 1985 and 1990. With less of its money held, every new batch the central bank printed pushed prices up faster, and the government got less out of the printing press each year and had to run it harder.
 
-After April 1991 the same mechanism ran the other way. Base money grew 116.3% in 1991 and 40.7% in 1992, while prices rose 84.0% and 17.5% from December to December. Under the law every new peso was issued against a dollar that someone brought to the central bank, so this growth was people coming back to the currency. At the end of 1994 real base money was 84.2% above the end of 1990. Fast money growth therefore means the opposite of what it meant before the plan, as long as the reserves grow with it.
+## A Law That Tied the Peso to the Dollar
 
-## Output per Person Was 21.0% Lower in 1990 Than in 1980
+Domingo Cavallo became minister of economy early in 1991, and within two months Congress passed the Convertibility law. From April a dollar cost 10,000 australes, the central bank had to sell dollars at that rate to anyone who asked, and its reserves had to be worth at least the whole of the base money.[^law] In practice the central bank could no longer create money to lend to the government. A year later the austral made way for a new peso, worth one dollar. The third line in the chart of the plans is this one: in its first months it looks much like the Austral plan of 1985, and after that no month went above about 3%.
 
-The years of very high inflation were also years in which the country got poorer. Real GDP per person with 1980 at 100, with the change per year on the second tab:
+**The earlier plans had fixed the price of the dollar, and this one also took away the printing press.**
+
+My reading is that this was the difference that counted, and the money in those years supports it. On the second tab of the money chart, real base money rises again from 1991. Every new peso was issued against a dollar someone brought to the central bank, so fast money growth now meant people coming back to the currency.
+
+## A Lost Decade for Living Standards
+
+The years of very high inflation were also years in which Argentines got poorer. How output per person moved from 1970 to the late 1990s:
 
 {% capture code_output %}
 ```python
@@ -212,13 +215,15 @@ back_above_1980 = level.loc["1981":][level.loc["1981":] > 100].index[0]
 {% endcapture %}
 {% include ft-chart.html id="arh-output" src="/assets/data/article-charts.json" label="Real GDP per person in Argentina with 1980 at 100, 1970 to 1998, and its change per year, 1975 to 1998" code=code_output mcp="What was the real GDP per capita of Argentina in each year from 1980 to 1998 according to the Global Macro Database, and how much did it change in each of those years?" %}
 
-**Real GDP per person in 1990 was 21.0% below 1980, the lowest level of the whole period from 1970 to 1998.** It fell 8.6% in 1989 and 3.9% in 1990, the two years of the hyperinflation. Not all of the decade's loss belongs to inflation. Argentina stopped getting foreign loans in 1982 like the rest of Latin America, and it paid interest on a large foreign debt through the 1980s. The data can't split the two, and they fed each other, because the interest was one of the bills the central bank ended up paying.
+**In 1990 output per person was about a fifth lower than in 1980.**
 
-The recovery was fast. Output per person grew 6.3% a year on average from 1991 to 1994 and passed the level of 1980 in 1994. The next year it fell 4.1%, when [Mexico's devaluation of December 1994 spread to other emerging markets](/articles/tequila-crisis-1994) and money left Argentina. With every peso backed by a dollar, dollars that leave make the money supply smaller, and base money fell 18.8% in 1995. Stable prices had come with a rule that passes a foreign shock straight on to the economy at home.
+Not all of that loss belongs to inflation. Like the rest of Latin America, Argentina lost access to foreign loans in 1982, when Mexico could no longer pay its debts, and it paid interest on a large foreign debt for the rest of the decade. The data can't separate the two, and they fed each other, because that interest was one of the bills the central bank ended up paying.
 
-## Then and Now: Brazil Stopped 47.4% a Month in July 1994
+The recovery after 1991 was fast, and by 1994 output per person was back above its level of 1980. Then [Mexico's devaluation of December 1994 spread to other emerging markets](/articles/tequila-crisis-1994) and money left Argentina. With every peso backed by a dollar, dollars that left made the money supply smaller, and the economy shrank in 1995. Stable prices came with a rule that passed a foreign shock straight on to the economy at home.
 
-Three years later Brazil stood where Argentina had been. Its prices rose 47.4% in June 1994, and on 1 July 1994 the government introduced a new currency, the real, with a dollar rate it managed closely. The two countries by months since the month of the plan, with the price of a dollar on the second tab:
+## Then and Now: Brazil Took the Same Road in 1994
+
+Three years later Brazil was where Argentina had been, with prices rising by close to half in a month. On 1 July 1994 it introduced a new currency, the real, with a dollar rate it managed closely.[^real] How prices in both countries behaved in the months after each plan:
 
 {% capture code_then_now %}
 ```python
@@ -259,16 +264,21 @@ brazil_last_year = prices["Brazil"].loc["1998-12"] / prices["Brazil"].loc["1997-
 {% endcapture %}
 {% include ft-chart.html id="arh-then-now" src="/assets/data/article-charts.json" label="Consumer price inflation per month in Argentina by months since April 1991 and in Brazil by months since July 1994, and the price of a US dollar in pesos and reais with the month of each plan at 100" code=code_then_now mcp="How much did the monthly consumer price index of Brazil from the Bank for International Settlements rise in June 1994, in July 1994 and per month on average from August 1994 to July 1995, and how much did it rise from December 1997 to December 1998?" %}
 
-**Brazil went from 47.4% in June 1994 to 6.8% in July, and to 2.0% a month on average in the twelve months after.** Argentina had averaged 1.9% in its first twelve months, so the two lines are close from the start. In the twelve months to December 1998 prices in Brazil rose 1.7%.
+**Brazil's prices came down as quickly as Argentina's had, to about 2% a month within a year.**
 
-The second tab shows where the two plans differed. Argentina's peso didn't move. Brazil let the real slide a little each month, and in December 1998 a dollar cost 28.9% more reais than in July 1994. Prices at home rose much more than that in both countries, because inflation came down over months and not in a day. In the 53 months after each plan consumer prices rose 52.6% in Argentina, with a dollar that cost 2.3% more, and 59.2% in Brazil. Both countries became expensive compared with the rest of the world, and both pegs ended that way. Brazil let the real float in January 1999, and Argentina gave up one peso for one dollar in January 2002, in the middle of a default.
+The second tab shows where the two plans differed. Argentina's peso didn't move at all, while Brazil let the real slide a little each month. In both countries prices at home kept rising for years after the rate was fixed, because inflation comes down over months and not in a day, so both currencies became expensive compared with the rest of the world. Both pegs ended that way. Brazil devalued the real sharply in January 1999, and Argentina gave up one peso for one dollar in January 2002, in the middle of a default.
 
-For anyone who looks at a country that has just fixed its exchange rate to stop inflation, the monthly price index is the series that says least. All three Argentine plans and the Brazilian one show a fall to a few percent a month within a quarter. The series to watch are the growth of base money next to the central bank's reserves, which shows whether the bank has stopped paying for the budget, and real base money, which rises when people trust the currency again. After that comes the slower one, how much prices at home have risen since the rate was fixed. That gap is what the peg has cost the exporters, and it kept growing in Argentina for as long as the peg stood.
+For anyone who looks at a country that has just fixed its exchange rate to stop inflation, the monthly price index says least, because every plan in this article brought it down within a quarter. The series to watch are the growth of base money next to the central bank's reserves, which shows whether the bank has stopped paying for the budget, and real base money, which rises when people trust the currency again. After that comes the slower one: how much prices at home have risen since the rate was fixed, which is what the peg costs the exporters.
 
+[^bn]: [Francisco Buera and Juan Pablo Nicolini, The Monetary and Fiscal History of Argentina, 1960-2017, Federal Reserve Bank of Minneapolis Staff Report 580](https://www.minneapolisfed.org/research/staff-reports/the-monetary-and-fiscal-history-of-argentina-1960-2017){:target="_blank"}
+[^riots]: [Human Rights Watch, World Report 1989: Argentina](https://www.hrw.org/legacy/reports/1989/WR89/Argentin.htm){:target="_blank"}
+[^bonex]: [Chequeado, ¿Qué fue el Plan Bonex?](https://chequeado.com/el-explicador/que-fue-el-plan-bonex/){:target="_blank"}
+[^law]: [Ley 23.928 de Convertibilidad del Austral, 27 March 1991](http://servicios.infoleg.gob.ar/infolegInternet/anexos/0-4999/328/norma.htm){:target="_blank"}
+[^real]: [Agência Brasil, Plano Real, que segurou inflação, completa 25 anos, 30 June 2019](https://agenciabrasil.ebc.com.br/economia/noticia/2019-06/plano-real-que-segurou-inflacao-completa-25-anos){:target="_blank"}
 
 ### Data and method
 
-**Source:** the monthly consumer price index of Argentina and Brazil and the monthly price of a US dollar in both currencies come from the Bank for International Settlements, 1984 to 1998. Yearly inflation, base money (M0) and real GDP per person of Argentina come from the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} (Müller, Xu, Lehbib and Chen), 1970 to 1998.
+**Source:** the monthly consumer price index of Argentina and Brazil and the monthly price of a US dollar in both currencies come from the Bank for International Settlements, 1984 to 1998. Yearly inflation, base money (M0) and real GDP per person of Argentina come from the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} (Müller, Xu, Lehbib and Chen), 1970 to 1998, and yearly inflation also from 1992 to 2025.
 
 **How the series is built:** yearly inflation is the change in the average consumer price level of a year on the year before. The monthly index for Argentina is that of Greater Buenos Aires. Base money is measured at the end of the year, in the pesos of 1992 for the whole period, also for the years of the austral and the currencies before it. Real GDP per person is GDP at constant prices divided by the population.
 
