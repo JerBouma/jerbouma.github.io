@@ -92,7 +92,7 @@ So the simple version of the fear doesn't show up over the century as a whole, t
 
 ## Markets Were Calmer After a Record
 
-Where a record did make a difference was in how much the market moved. Volatility measures that: it is the standard deviation of the daily returns, scaled to a year, so 16% means the index typically swings about 16% around its average over a year. I measured it over the month after each day. The swings after a record were the smallest of any starting point:
+Where a record did make a difference was in how much the market moved. Volatility measures that: it is the standard deviation of the daily returns, scaled to a year, so 16% means the index typically swings about 16% around its average over a year. I measured it over the month after each day. The swings after a record, and just below one, were the smallest of any starting point:
 
 {% capture code_volatility %}
 ```python
@@ -195,7 +195,7 @@ for ticker in ["^GSPC", "^N225", "^FTSE", "^GDAXI", "^GSPTSE", "^HSI"]:
 
 **From 1990 to 2011 a record was followed by a better year than other days, by about 8 points, and from 2012 to 2024 by a worse one, by about 5 points.** Both gaps are too large to be chance on their own, and they point in opposite directions. The first comes mostly from timing: nearly all records of that period fell in the boom of the 1990s, while the other days include the weak decade after the dot-com top. The second is the direction Li and Yu found, in the years after they published, and it doesn't hinge on a single year. In the two earlier periods records also trailed other days, by about 4 points, but by amounts that could simply be chance.
 
-Across five other markets the answer was just as mixed: Japan and Germany did better after a record, while the United Kingdom, Canada and Hong Kong did worse. A pattern that flips from decade to decade and from market to market is what you would expect if a record says little about the next year. The calm, on the other hand, held up in four of the five other markets.
+Across five other markets the answer was just as mixed: Japan and Germany did better after a record, while the United Kingdom, Canada and Hong Kong did worse. More often than not a record was followed by a somewhat weaker year, mostly by amounts that could be chance, while the 1990s went the other way. That is a lean at most, and too unsteady to plan around. The calm, on the other hand, held up in four of the five other markets.
 
 The last trap is the price index. It leaves out dividends, which were a large part of the return before the 1960s. With dividends reinvested, the US market rose about 12% in the year after a record and about 11% after other days, a difference that could again be chance.
 
