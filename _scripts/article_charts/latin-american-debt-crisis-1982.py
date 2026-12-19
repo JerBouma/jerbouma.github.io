@@ -65,7 +65,7 @@ def text_index(frame):
 
 def charts() -> dict:
     out = {}
-    economics = Economics(start_date="1960-01-01", end_date="2023-12-31")
+    economics = Economics(start_date="1960-01-01", end_date="2025-12-31")
 
     # 1. the defaults and the settlements, and the peso
     crisis = text_index(economics.get_sovereign_debt_crisis(countries=COUNTRIES)).astype(float)
@@ -157,17 +157,21 @@ def charts() -> dict:
     with_data = [c for c in COUNTRIES if c != "Venezuela"]
     indexed = income[with_data] / income.loc["1980", with_data] * 100
     median_income = pd.DataFrame({"median": indexed.median(axis=1)}).loc["1975":"2000"]
+    # where it stands: the same series to the latest complete year
+    long_income = pd.DataFrame({"median": indexed.median(axis=1), "Mexico": indexed["Mexico"]}).loc["1975":"2025"]
     out["lad-income"] = {
         "type": "tabs",
         "title": "Real GDP per person in Latin America",
-        "subtitle": "Real GDP per person, yearly, 1975 to 2000, 1980 = 100, median of 17 Latin American countries, the three largest debtors, and Chile, Peru and Colombia",
+        "subtitle": "Real GDP per person, yearly, 1975 to 2000, 1980 = 100, median of 17 Latin American countries, the three largest debtors, and Chile, Peru and Colombia; and the median and Mexico from 1975 to 2025",
         "note": [
             "Real GDP per person is the output of a country after inflation divided by its population, in its own currency. The database gives Venezuela in the bolívar after its redenominations, which leaves the older years too small to use, so the median is of 17 countries.",
-            "The median is the middle country of each year and not always the same one. Colombia is the one country in the third tab that did not default.",
+            "The median is the middle country of each year and not always the same one. Colombia is the one country in the fourth tab that did not default.",
+            "The second tab runs the same series to 2025, the latest year in the database. The figures of the last years are first estimates and may still be revised.",
         ],
         "source": GMD_SOURCE,
         "tabs": [
-            tab("Median of 17 countries", chart("line", "Real GDP per person, median, 1980 = 100", median_income, {"median": "Median of 17 countries"}, "number", 1)),
+            tab("Median, 1975 to 2000", chart("line", "Real GDP per person, median, 1980 = 100", median_income, {"median": "Median of 17 countries"}, "number", 1)),
+            tab("Median, 1975 to 2025", chart("line", "Real GDP per person, 1980 = 100", long_income, {"median": "Median of 17 countries", "Mexico": "Mexico"}, "number", 1)),
             tab("Mexico, Brazil and Argentina", chart("line", "Real GDP per person, 1980 = 100", indexed.loc["1975":"2000"], {"Mexico": "Mexico", "Brazil": "Brazil", "Argentina": "Argentina"}, "number", 1)),
             tab("Chile, Peru and Colombia", chart("line", "Real GDP per person, 1980 = 100", indexed.loc["1975":"2000"], {"Chile": "Chile", "Peru": "Peru", "Colombia": "Colombia"}, "number", 1)),
         ],
@@ -249,6 +253,8 @@ def charts() -> dict:
         "fx end 2023": recent_fx.iloc[-1].round(1).to_dict(),
         "fx high": {c: (recent_fx[c].idxmax(), round(recent_fx[c].max(), 1)) for c in recent_fx.columns},
         "recent income": recent.round(1).T.to_dict(),
+        "long income": long_income.loc["1990":"2025"].round(1).T.to_dict(),
+        "median first year at 1981 level": [y for y in long_income.index if y > "1981" and long_income.loc[y, "median"] >= long_income.loc["1981", "median"]][:1],
         "recent income 2023 below 2021": sorted([c for c in with_data if recent_income.loc["2023", c] < recent_income.loc["2021", c]]),
         "marked 2021-2023": {y: [c for c in COUNTRIES if crisis.loc[y, c] == 1] for y in ("2020", "2021", "2022", "2023")},
         "points": (len(counts), len(peso), len(rates), len(exports), len(median_debt), len(median_income), len(recent_fx)),
