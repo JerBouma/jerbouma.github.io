@@ -288,7 +288,7 @@ The rise is too large to be chance, and the volatility of the shares shows the s
 
 ## Indebted Shares Didn't Earn a Reliably Higher Return
 
-If debt makes shares riskier, their holders should expect a higher return for it. That is the second claim again, now in returns. Over the year after their accounts, the shares of the most indebted companies did a little better than those of the least indebted, but not in a way that held up:
+If debt makes shares riskier, their holders should expect a higher return for it. That is the second claim again, measured in returns. Over the year after their accounts, the shares of the most indebted companies did a little better than those of the least indebted, but not in a way that held up:
 
 {% capture code_returns %}
 ```python
