@@ -24,13 +24,13 @@ cover:
   license: "https://creativecommons.org/publicdomain/zero/1.0/"
 ---
 
-For most of the years since its bubble burst in the early 1990s, Japan lived with low growth and prices that hardly rose or even fell. In 2013 the Bank of Japan set out to change that by buying government bonds on a large scale, and in early 2016 it went a step further and started to charge banks for part of the money they kept with it. Neither brought inflation to the 2% the Bank was aiming for. In September 2016 it tried something new. It named the yield it wanted on the 10-year government bond.[^framework]
+For most of the years since its bubble burst in the early 1990s, Japan lived with low growth and prices that hardly rose or even fell. In 2013 the Bank of Japan set out to change that by buying government bonds on a large scale, and in early 2016 it went a step further and started to charge banks for part of the money they kept with it. Neither brought inflation to the 2% the Bank was aiming for.[^assessment] In September 2016 it tried something new. It named the yield it wanted on the 10-year government bond.[^framework]
 
 That raises two questions. How does a central bank hold a price in one of the largest bond markets in the world, and what does it cost to do so? This is the story of the six years in which that promise held with surprisingly little effort, and of the year in which the bill arrived.
 
 ## Long Rates Fell Further Than the Bank Wanted
 
-From April 2013 the Bank bought government bonds in fixed amounts every year, and from October 2014 it raised those amounts by more than half. In January 2016 it added the negative interest rate. Investors who wanted a safe return had fewer and fewer places left to find one, and over the first half of that year they bid up the longest bonds until they paid almost nothing:
+In the autumn of 2014 the Bank raised its yearly purchases by more than half. Investors who wanted a safe return had fewer and fewer places left to find one, and over the first half of 2016 they bid up the longest bonds until they paid almost nothing:
 
 {% capture code_curve %}
 ```python
@@ -60,11 +60,11 @@ spread_on_days = spread.loc[["2016-01-28", "2016-06-28", "2016-09-20", "2017-12-
 
 That hurt the people the Bank needed on its side. A bank earns the difference between what it pays on deposits and what it receives on loans, and that difference shrinks when long rates fall towards short ones. Life insurers and pension funds have promised payments decades ahead and need long bonds that pay something. The Bank said so itself, in a review published with its new policy: an excessive decline in long rates "lowers the rates of return on insurance and pension products".[^assessment]
 
-So when the Bank named its level for the 10-year yield, "around zero", it set it slightly above where the market stood. The longest yields came off their lows in the months after. Yields rose in other countries too in late 2016, so I can't put all of that down to the Bank, but the long end no longer fell once it had named a level.
+So when the Bank named its level for the 10-year yield, "around zero", it set it slightly above where the market stood. The longest yields came off their lows in the months after. Yields rose in other countries too in late 2016, so I can't put all of that down to the Bank.
 
 ## A Promise to Buy at One Price
 
-Under the new policy, known as yield curve control, the Bank set two rates. The first was the usual kind, the negative rate on part of the money banks held at the central bank. The second was the 10-year yield. To hold it, the Bank offered to buy 10-year bonds at a yield it named itself, in whatever amount the market wanted to sell. Over the next six years, while borrowing costs elsewhere went down in the pandemic and up again after it, the Japanese yield barely moved:
+Under the new policy, known as yield curve control, the Bank set two rates. The first was the negative rate it had introduced in January. The second was the 10-year yield. To hold it, the Bank offered to buy 10-year bonds at a yield it named itself, in whatever amount the market wanted to sell. Over the next six years, while borrowing costs elsewhere went down in the pandemic and up again after it, the Japanese yield barely moved:
 
 {% capture code_yield %}
 ```python
@@ -208,7 +208,7 @@ For people in Japan the weak yen showed up in the shops. The country buys most o
 
 ## The Bank Let Go One Step at a Time
 
-The Bank did not give up its target in one go. It raised the limit twice, each time to a level above where the market was pushing, and dropped the target once it no longer held anything back. By late 2022 the bond market itself showed what the cap was doing to it, as bonds just shorter than ten years paid more than the 10-year bond the Bank was holding down:
+It raised the limit twice, each time to a level above where the market was pushing, and dropped the target once it no longer held anything back. By late 2022 the bond market around the cap had started to bend:
 
 {% capture code_exit %}
 ```python
@@ -267,11 +267,11 @@ rise_in_january_2023 = assets.loc["2023-01"] - assets.loc["2022-12"]
 
 **Just before Christmas 2022 the Bank raised its limit, and the yield jumped by the most in one day in almost twenty years.**
 
-The reason it gave was that the bond market had stopped working properly, in particular the relationship between yields on bonds of different maturities.[^dec2022] The Bank was setting the price of bonds around ten years and the market was setting the rest, which left a dent in the yield curve. That made the curve of little use as the reference for corporate bonds and loans, which was the point of having a 10-year yield in the first place. Investors tested the new limit straight away, and in January 2023 the Bank's balance sheet grew by more than in any month since its records begin.
+The reason it gave was that the bond market had stopped working properly, in particular the relationship between yields on bonds of different maturities.[^dec2022] The Bank was setting the price of bonds around ten years and the market was setting the rest, so bonds just shorter than ten years paid more than the 10-year bond itself. That made the curve of little use as the reference for corporate bonds and loans, which was the point of having a 10-year yield in the first place. Investors tested the new limit straight away, and in January 2023 the Bank's balance sheet grew by more than in any month since the series begins in 1998.
 
 In the summer of 2023 the Bank moved its limit to 1.0%.[^jul2023] The yield came close to 1.0% that autumn but never reached it. In March 2024 the Bank dropped the target together with the negative rate, and the yield hardly reacted, because there was nothing left for the limit to hold back.[^mar2024]
 
-After that the Bank raised its rate step by step, in the summer of 2024, early in 2025 and again just before Christmas 2025, and the 10-year yield went up with it. In December 2025 it ended the year at 2.07%, its highest level in almost 27 years.
+After that the Bank raised its rate step by step, in the summer of 2024, early in 2025 and again just before Christmas 2025, and the 10-year yield went up with it. In December 2025 it ended the year at just over 2%, its highest level in almost 27 years.
 
 ## Then and Now: Australia's Target Went in a Week
 
