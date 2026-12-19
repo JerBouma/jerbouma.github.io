@@ -78,7 +78,7 @@ def charts() -> dict:
         "subtitle": "Change of real GDP on the previous quarter, not annualised, first quarter of 1950 to fourth quarter of 2007; and the standard deviation of that change over the previous 20 quarters, fourth quarter of 1954 to fourth quarter of 2007",
         "note": [
             "Growth is the change of seasonally adjusted real GDP on the quarter before. It is not annualised: multiply by about four for the rate the Bureau of Economic Analysis headlines.",
-            "The standard deviation is 1.2% over the 136 quarters from 1950 to 1983 and 0.5% over the 96 quarters from 1984 to 2007. The second tab takes it over a moving window of 20 quarters, so each point looks back five years.",
+            "The standard deviation is 1.2% over the 136 quarters from 1950 to 1983 and 0.5% over the 96 quarters from 1984 to 2007. Output rose or fell by more than 1.5% in a quarter 50 times in the first period and 10 times in the second. The second tab takes the standard deviation over a moving window of 20 quarters, so each point looks back five years: it was 1.3% at the end of 1984 and 0.4% at the end of 1988.",
             "These are the figures as revised up to 2024. The numbers published at the time differed somewhat.",
         ],
         "source": OECD_GDP_SOURCE,
@@ -102,6 +102,7 @@ def charts() -> dict:
         "note": [
             "A recession here is one dated by the Business Cycle Dating Committee of the National Bureau of Economic Research, from the month after a peak to the trough. It counts 77 of the 408 months from 1950 to 1983 and 16 of the 288 months from 1984 to 2007.",
             "The periods in the second tab are decades, with the 1980s and the 2000s cut at the start of 1984 and the end of 2007.",
+            "The deepest point before 1984 was the first quarter of 1958, when output stood 2.9% below a year earlier; after 1984 it was the first quarter of 1991, 1.0% below. Leaving out the quarters that hold a recession month, the standard deviation of quarterly growth fell from 1.0% to 0.4%. Output rose by more than 2% in a quarter 24 times from 1950 to 1983 and not once from 1984 to 2007.",
         ],
         "source": f"{OECD_GDP_SOURCE}; {NBER_SOURCE}",
         "tabs": [
@@ -121,9 +122,10 @@ def charts() -> dict:
         "subtitle": "Change of the consumer price index on the same month a year earlier, January 1956 to December 2007; and the standard deviation of that change over the previous 60 months, December 1960 to December 2007",
         "note": [
             "Inflation is the change of the OECD's monthly consumer price index for the United States over twelve months. The index starts in January 1955, so the first value is January 1956.",
-            "Its standard deviation is 3.6 percentage points from January 1956 to December 1983 and 1.1 from January 1984 to December 2007.",
+            "Its standard deviation is 3.6 percentage points from January 1956 to December 1983 and 1.1 from January 1984 to December 2007. The average fell from 4.9% to 3.1%, the highest value from 14.8% in March 1980 to 6.3% in October 1990, and inflation was above 5% in 136 of 336 months before 1984 and in 13 of 288 after.",
+            "The 10-year government bond yield in Robert Shiller's data, which the text mentions, was 11.7% in January 1984 and 4.1% in December 2007.",
         ],
-        "source": OECD_CPI_SOURCE,
+        "source": f"{OECD_CPI_SOURCE}; {SHILLER_SOURCE} for the bond yield",
         "tabs": [
             tab("Inflation", chart("line", "Consumer prices, change on a year earlier", third.loc["1956-01":"2007-12"], {"inflation": "Inflation"}, "percent", 4, area=True)),
             tab("Standard deviation", chart("line", "Standard deviation of inflation over 60 months", third.loc["1960-12":"2007-12"], {"rolling": "Standard deviation over 60 months"}, "percent", 4, area=True)),
@@ -158,7 +160,8 @@ def charts() -> dict:
         "subtitle": "Standard deviation of the monthly change of the S&P Composite index over the previous 60 months, December 1954 to December 2007; and credit to households as a share of GDP, first quarter of 1950 to fourth quarter of 2007",
         "note": [
             "Shiller's index is the monthly average of daily closing prices, which smooths the changes: the fall of 19 October 1987 shows up spread over October and November. The standard deviation of the monthly change is 3.3% from January 1950 to December 1983 and 3.3% from January 1984 to December 2007, without dividends.",
-            "Household debt is the credit to households and the non-profit institutions that serve them from all lenders, at market value, as a share of GDP. It was 48.4% in the fourth quarter of 1983 and 98.4% in the fourth quarter of 2007.",
+            "Household debt is the credit to households and the non-profit institutions that serve them from all lenders, at market value, as a share of GDP. It was 23.6% in the first quarter of 1950, 48.4% in the fourth quarter of 1983 and 98.4% in the fourth quarter of 2007, the highest value of the series to 2024.",
+            "The largest fall of the index from a high was 43.4% from January 1973 to December 1974 and 43.7% from August 2000 to February 2003, on monthly averages. The index stood at 9.9 times its ten-year average of real earnings in January 1984, 26.0 times in December 2007 and 30.3 times in December 2019.",
         ],
         "source": f"{SHILLER_SOURCE}; {BIS_CREDIT_SOURCE}",
         "tabs": [
@@ -167,19 +170,23 @@ def charts() -> dict:
         ],
     }
 
-    # 6. then and now: the expansion of 2010 to 2019 and the fall of 2020
+    # 6. then and now: the expansion of 2010 to 2019, the fall of 2020 and where it stood at the end of 2025
+    recent = Economics(start_date="1940-01-01", end_date="2025-12-31")
+    us_recent = text_index(recent.get_gross_domestic_product_growth(countries=["United States"]))["United States"]
+    sixth = pd.DataFrame({"growth": us_recent, "rolling": us_recent.rolling(20).std()})
     out["gm-then-now"] = {
         "type": "tabs",
         "title": "Growth of US real GDP per quarter after 2007",
-        "subtitle": "Change of real GDP on the previous quarter, not annualised, first quarter of 2008 to fourth quarter of 2024; and the standard deviation of that change over the previous 20 quarters, fourth quarter of 1954 to fourth quarter of 2024",
+        "subtitle": "Change of real GDP on the previous quarter, not annualised, first quarter of 2008 to fourth quarter of 2025; and the standard deviation of that change over the previous 20 quarters, fourth quarter of 1954 to fourth quarter of 2025",
         "note": [
             "Real GDP fell 7.9% in the second quarter of 2020 and rose 7.8% in the third. Neither is annualised.",
-            "The standard deviation over 20 quarters keeps the two quarters of 2020 in its window until the first quarter of 2025, so it is at its highest of the whole series from 2020 to the end of the chart in the fourth quarter of 2024.",
+            "Real GDP fell 2.2% in the fourth quarter of 2008, the largest fall since the first quarter of 1958 at the time. The standard deviation over 20 quarters was 0.4% from 2010 to 2019 and reached its lowest value of the whole series, 0.3%, in the fourth quarter of 2019.",
+            "The two quarters of 2020 keep the standard deviation over 20 quarters at its highest of the whole series until the first quarter of 2025. Once they leave the window it falls back, to 0.5% in the fourth quarter of 2025.",
         ],
         "source": OECD_GDP_SOURCE,
         "tabs": [
-            tab("Growth per quarter", chart("bar", "Real GDP, change on the previous quarter", first.loc["2008Q1":"2024Q4"], {"growth": "Growth per quarter"}, "percent", 4)),
-            tab("Standard deviation", chart("line", "Standard deviation of quarterly growth over 20 quarters", first.loc["1954Q4":"2024Q4"], {"rolling": "Standard deviation over 20 quarters"}, "percent", 4, area=True)),
+            tab("Growth per quarter", chart("bar", "Real GDP, change on the previous quarter", sixth.loc["2008Q1":"2025Q4"], {"growth": "Growth per quarter"}, "percent", 4)),
+            tab("Standard deviation", chart("line", "Standard deviation of quarterly growth over 20 quarters", sixth.loc["1954Q4":"2025Q4"], {"rolling": "Standard deviation over 20 quarters"}, "percent", 4, area=True)),
         ],
     }
 
@@ -228,6 +235,7 @@ def charts() -> dict:
         "household debt high": (household["United States"].idxmax(), household["United States"].max()),
         "counts": (len(first.loc[BEFORE[0] : DURING[1]]), len(first.loc["1954Q4" : DURING[1]]), len(third.loc["1956-01":"2007-12"]), len(share_rolling.loc["1954-12":"2007-12"]), len(first.loc["2008Q1":"2024Q4"])),
     }
+    facts["recent"] = {"last quarters": us_recent.loc["2024Q1":].round(5).to_dict(), "rolling": sixth["rolling"].loc["2019Q4":].round(5).to_dict(), "sd 2021-2025": round(us_recent.loc["2021Q1":"2025Q4"].std(), 5), "falls": us_recent.nsmallest(3).round(4).to_dict(), "rises": us_recent.nlargest(3).round(4).to_dict(), "same as 2024 vintage": float((us_recent.loc[:"2024Q4"] - us).abs().max())}
     for name, value in facts.items():
         print(name, value)
     return out
