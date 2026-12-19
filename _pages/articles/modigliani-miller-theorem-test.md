@@ -4,7 +4,7 @@ seo_title: "Modigliani-Miller Theorem Tested: Debt, Beta and Value"
 date: 2028-07-20 15:00:00 +0200
 last_modified_at: 2028-07-20
 permalink: /articles/modigliani-miller-theorem-test
-excerpt: "Within one company, more debt made its shares riskier, as Modigliani and Miller predicted, but only about a fifth as much as the textbook formula says. Across companies the most indebted shares were no riskier at all, because companies with calm businesses borrow the most."
+excerpt: "When a company carried more debt, its shares got riskier, as Modigliani and Miller predicted, but only about a fifth as much as the textbook formula says. Comparing different companies, the most indebted shares were no riskier at all, because companies with calm businesses borrow the most."
 description: "The Modigliani-Miller theorem tested on S&P 500 companies from 2000 to 2025: how debt changed the beta of the shares, their return and their value, with the traps."
 layout: single
 classes: wide-sidebar article-document
@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "Modigliani and Miller argued that the way a company is financed doesn't change what it is worth, only how its risk is split between lenders and shareholders. I tested what that predicts on the accounts and share prices of the S&P 500 members since 2000."
 key_points:
-  - "Within one company, more debt did make the shares riskier: ten percentage points more debt in the company's value raised the beta of its shares by about 0.03, against about 0.17 in the textbook formula."
-  - "Across companies, the shares of the most indebted were no riskier than those of the least indebted, because companies with calm businesses, such as utilities, borrowed the most."
-  - "The shares of the most indebted companies didn't earn a reliably higher return, and investors paid less for each dollar of their operating profit than for that of the least indebted companies."
+  - "When a company carried more debt than it usually did, its shares swung more with the market, as Modigliani and Miller predicted, but only about a fifth as much as the textbook formula says."
+  - "Comparing different companies, the shares of the most indebted were no riskier than those of the least indebted, because companies with calm businesses, such as utilities, borrow the most."
+  - "The shares of the most indebted companies didn't earn a reliably higher return, and investors paid less for each dollar of their operating profit."
 cover:
   image: /assets/images/articles/modigliani-miller-theorem-test/cover.jpg
   alt: "A Dutch still life painting of a table with a large decorated pie topped with a turkey, a cut lemon, olives, a glass of wine and a pewter jug against a dark background."
@@ -30,13 +30,13 @@ cover:
 
 From 2000 to 2023, the typical utility in the S&P 500 financed about 45% of its value with debt, and the typical technology company about 8%. Yet the shares of the utilities moved about half as much with the market as those of the technology companies.
 
-Does debt make a company's shares riskier? The textbook says it does. Franco Modigliani and Merton Miller showed that debt doesn't change the business, so the shareholders carry the same business risk on a thinner slice of the company, and their shares swing more. Within one company the data agrees, though the effect was about a fifth of what the textbook formula predicts. Across companies it disappears, because the companies that borrow the most have the calmest businesses. I used the yearly accounts and daily share prices of the S&P 500 members from 2000 to 2025, leaving out banks, insurers and real estate.
+Does debt make a company's shares riskier? The textbook says it does. Franco Modigliani and Merton Miller showed that debt doesn't change the business, so the shareholders carry the same business risk on a thinner slice of the company, and their shares swing more. When one company borrowed more than it usually did, its shares did swing more, but only about a fifth as much as the textbook formula predicts. Comparing different companies, the effect disappears, because the companies that borrow the most have the calmest businesses. I used the yearly accounts and daily share prices of the S&P 500 members from 2000 to 2025, leaving out banks, insurers and real estate.
 
 ## Calm Businesses Carried the Most Debt
 
-In 1958 Modigliani and Miller made two claims that, in their simplest form, hold for a company in a world without taxes, without costs of going bankrupt and where investors can borrow on the same terms as companies.[^mm] The first is that its value depends on what its assets earn and how risky that is, and not on how it splits the financing between debt and shares. The second follows from it: the more debt a company has, the higher the return its shareholders expect, because their claim on the same business gets riskier.
+In 1958 Modigliani and Miller made two claims about a company in a simplified world, without taxes and without costs of going bankrupt.[^mm] The first is that a company's value depends on what its business earns and how risky that is, and not on how much of it is paid for with debt. The second follows from it: the more debt a company has, the riskier its shares, so the higher the return its shareholders should expect.
 
-A share's beta measures that risk: how much the share moves when the market moves, so a beta of 1 moves with the market and 0.5 half as much. Robert Hamada turned their second claim into a formula in 1972: take the debt out of a share's beta and what is left, the asset beta, measures the risk of the business alone.[^hamada] Sorted each year into five equal groups by the share of debt in their value, the most indebted companies did not have the riskiest shares:
+The usual measure of that risk is a share's beta: how much it moves when the market moves, so a beta of 1 moves with the market and 0.5 half as much. In 1972 Robert Hamada turned the second claim into a formula that takes the debt out of a share's beta, and what is left, the asset beta, measures the risk of the business alone.[^hamada] I sorted the companies each year into five equal groups, from the least to the most debt in their value, and the most indebted did not have the riskiest shares:
 
 {% capture code_beta %}
 ```python
@@ -153,13 +153,13 @@ by_sector = study.groupby("Sector")[["Leverage", "Beta", "Asset beta"]].median()
 {% endcapture %}
 {% include ft-chart.html id="mm-beta" src="/assets/data/article-charts.json" label="Median beta of the shares and asset beta by fifth on leverage, S&P 500 members outside financials and real estate, fiscal years 2000 to 2023" code=code_beta mcp="For the S&P 500 members from fiscal 2000 to 2023, including companies that left the index later and leaving out financial companies and real estate, take each company's leverage at the fiscal year-end: the total debt without lease liabilities over that debt plus the market capitalization. Give the beta of its daily returns against the S&P 500 over the year from 1 May after the fiscal year, and the asset beta with Hamada's formula at a tax rate of 35 percent to 2017 and 21 percent after. Each year, sort the companies into five equal groups on leverage, and give per group the median beta and asset beta, over all companies and with the groups formed within each sector." %}
 
-**The shares of the fifth with the most debt had a beta of about 0.9, against about 1.05 for the fifth with the least, while the businesses behind them were about half as risky.**
+**The shares of the companies with the most debt moved a little less with the market than those with the least, while the businesses behind them were about half as risky.**
 
-Companies choose their debt, and lenders lend most against steady cash flows. A utility with regulated prices can carry far more debt than a technology company whose profits can halve in a bad year. That is what the trade-off theory of debt adds to Modigliani and Miller: debt saves tax, but a company with an uncertain business risks paying for it in a downturn, so it borrows less. Compared only with companies in their own sector, the most indebted fifth had a slightly higher beta than the least indebted, which is the direction the textbook predicts.
+Companies choose their debt, and lenders lend most against steady cash flows. A utility with regulated prices can carry far more debt than a technology company whose profits can halve in a bad year. Compared only with companies in their own sector, the most indebted did have slightly riskier shares than the least indebted, which is what the textbook predicts.
 
 ## Within a Company, More Debt Made the Shares Riskier
 
-The cleanest comparison is a company with itself: the years in which it carried more debt than it usually did against the years in which it carried less. The business is then mostly the same, and Hamada's formula, the one analysts use to move a beta from similar companies to the one they value, says how much the beta should rise. The shares did swing more with the market in a company's most indebted years, though far less than the formula says:
+The cleanest test compares a company with itself: the years in which it carried more debt than it usually did against the years in which it carried less. The business is then mostly the same. Hamada's formula, which analysts use to carry a beta over from similar companies to the one they value, says how much the beta should rise. In a company's most indebted years its shares did swing more with the market, though far less than the formula says:
 
 {% capture code_within %}
 ```python
@@ -282,13 +282,13 @@ formula = np.polyfit(study["Leverage gap"], study["Formula gap"], 1)[0]
 {% endcapture %}
 {% include ft-chart.html id="mm-within" src="/assets/data/article-charts.json" label="Change in the beta of a company's shares by fifth on its leverage against its own average, measured and from Hamada's formula, S&P 500 members, fiscal years 2000 to 2023" code=code_within mcp="For the S&P 500 members from fiscal 2000 to 2023, including companies that left the index later and leaving out financial companies and real estate, take each company's leverage at the fiscal year-end: the total debt without lease liabilities over that debt plus the market capitalization. Give the beta of its daily returns against the S&P 500 over the year from 1 May after the fiscal year. For each company with at least eight years, set its leverage and beta against its own average, take off the average of all companies in that year, and give the change in beta per unit of leverage, measured and as Hamada's formula predicts when the company's average asset beta is relevered at each year's leverage." %}
 
-**Ten percentage points more debt in a company's value raised the beta of its shares by about 0.03, while the formula predicts about 0.17.**
+**Ten percentage points more debt in a company's value raised the beta of its shares by about 0.03, a fifth of the 0.17 the formula predicts.**
 
-The rise is too large to be chance, and the volatility of the shares shows the same picture, so Modigliani and Miller's second claim holds in its direction, but the effect was far smaller than the formula's. The formula assumes too much stays fixed, in my view. It takes the business to be as risky as before and the lenders to carry none of the risk, while a company often takes on debt when its business has become steadier, and the lenders of a struggling company share in its fate. That is my reading; the data shows the size of the effect, not its cause.
+The rise is too large to be chance, so Modigliani and Miller's second claim holds in its direction, but the effect was far smaller. My reading is that the formula assumes too much stays fixed. It takes the business to be as risky as before and the lenders to carry none of the risk, while a company often borrows more once its business has become steadier, and the lenders of a struggling company share in its fate. The data shows the size of the effect, not its cause.
 
 ## Indebted Shares Didn't Earn a Reliably Higher Return
 
-If debt makes shares riskier, their holders should expect a higher return for it. That is the second claim again, measured in returns. Over the year after their accounts, the shares of the most indebted companies did a little better than those of the least indebted, but not in a way that held up:
+If debt makes shares riskier, their holders should be paid for it with a higher return. Over the year after their accounts came out, the shares of the most indebted companies did a little better than those of the least indebted, but not in a way that held up:
 
 {% capture code_returns %}
 ```python
@@ -394,15 +394,15 @@ most_minus_least = by_fifth[5] - by_fifth[1]
 {% endcapture %}
 {% include ft-chart.html id="mm-returns" src="/assets/data/article-charts.json" label="Return in the year after the accounts by fifth on leverage, against the equally weighted average member, S&P 500 members, fiscal years 2000 to 2023" code=code_returns mcp="For the S&P 500 members from fiscal 2000 to 2023, including companies that left the index later and leaving out financial companies and real estate, take each company's leverage at the fiscal year-end: the total debt without lease liabilities over that debt plus the market capitalization. Each year, sort the companies into five equal groups on leverage and give per group the average total return over the year from 1 May of the next year minus that of the equally weighted average member, and the group with the most debt minus the group with the least for each year." %}
 
-**The fifth with the most debt beat the fifth with the least by about 1.7 percentage points a year, a gap that could simply be chance.** In the first twelve years the most indebted shares came out ahead by about 7 points a year, much of it in a few years such as the rebound from the low of March 2009, when the shares that had fallen most rose most. In the twelve years after that they trailed by about 4 points a year.
+**The most indebted companies beat the least indebted by almost 2 percentage points a year, a gap that could simply be chance.** The gap also changed sign. The most indebted shares came out ahead in the first half of the period, much of it in a few years such as the rebound after March 2009, the low of the financial crisis, when the shares that had fallen most rose most. In the second half they fell behind.
 
-That fits the first section. Measured by beta, the shares of the most indebted companies were not the riskiest, so there was no reason to expect a higher return from them. Debt raises the expected return only for the same business, and the S&P 500 rarely offers two companies with the same business and different amounts of debt.
+That fits what the betas showed. The shares of the most indebted companies were not the riskiest, so there was no reason to expect a higher return from them. Debt raises the expected return only for the same business.
 
 ## Debt Didn't Show Up as Extra Value
 
-Modigliani and Miller corrected their first claim in 1963 for taxes. Interest is deducted from profit before tax, so debt saves tax, and a company with more debt should be worth more, by up to the tax rate times its debt. The textbook adds that this holds up to a point, beyond which the cost of possible financial distress outweighs the tax saved.
+In 1963 Modigliani and Miller corrected their first claim for taxes. Interest is deducted from profit before tax, so debt saves tax, and a company with more debt should be worth more. The textbook adds that this holds up to a point, beyond which the cost of possible financial distress outweighs the tax saved.
 
-One way to test it is to compare what investors paid for a company's operating profit, the profit before interest and tax, measured as that profit over the enterprise value, the market value of the shares plus the debt minus the cash. A lower figure means investors paid more for each dollar of profit, and if debt added value, the most indebted companies in a sector should show a lower figure than the least indebted. They showed a higher one:
+To test it I compared what investors paid for a company's operating profit, the profit before interest and tax. The measure is that profit divided by the enterprise value, the market value of the shares plus the debt minus the cash, and a lower figure means investors paid more for each dollar of profit. If debt added value, the most indebted companies in a sector should show a lower figure than the least indebted. They showed a higher one:
 
 {% capture code_value %}
 ```python
@@ -478,13 +478,15 @@ after = valued[valued["Year"] >= 2018].groupby("Sector fifth")["Yield"].median()
 {% endcapture %}
 {% include ft-chart.html id="mm-value" src="/assets/data/article-charts.json" label="Median operating profit over enterprise value by fifth on leverage within each sector, S&P 500 members, fiscal years 2000 to 2017 and 2018 to 2024" code=code_value mcp="For the S&P 500 members from fiscal 2000 to 2024, including companies that left the index later and leaving out financial companies and real estate, take each company's leverage at the fiscal year-end: the total debt without lease liabilities over that debt plus the market capitalization. Give the operating income over the enterprise value, the market capitalization plus that debt minus cash and short-term investments. Each year, sort the companies into five equal groups on leverage within each sector, and give per group the median for fiscal 2000 to 2017 and for 2018 to 2024." %}
 
-**Before the 2017 tax cut, the most indebted fifth earned an operating profit of about 7.4% of its value, against about 6.5% for the fifth with the least debt.** After the cut, which lowered the federal tax rate on company profits from 35% to 21% and capped the deduction for interest from 2018,[^tcja] the gap widened slightly. That is the direction the tax argument predicts, but rates and the market's taste for growth companies changed over the same years, so I wouldn't read much into it.
+**Investors paid less for each dollar of operating profit at the companies with the most debt than at those with the least, before and after the 2017 tax cut.**
 
-The result doesn't say that debt destroys value. Eugene Fama and Kenneth French found the same in 1998 for US companies: value was lower where debt was higher, which they read as debt carrying information about profitability that hides any tax effect.[^ff] The companies investors value most highly, with strong growth ahead, rarely need to borrow, and a company whose shares have fallen shows more debt in its value without having borrowed a dollar more. That last point is the first trap of this test.
+The cut lowered the federal tax rate on company profits from 35% to 21% and capped the deduction for interest,[^tcja] so debt saved less tax after it, and the gap between the two groups widened slightly. Interest rates and the market's taste for growth companies changed over the same years, though, so I wouldn't read much into it.
+
+The result doesn't say that debt destroys value. Eugene Fama and Kenneth French found the same for US companies in 1998, and read it as debt carrying information about profitability that hides any tax effect.[^ff] The companies investors value most, with strong growth ahead, rarely need to borrow. And a company whose shares have fallen shows more debt in its value without having borrowed a dollar more, which is the first trap of this test.
 
 ## A Falling Share Price Looks Like New Debt
 
-Leverage at market value, the debt over the debt plus the market value of the shares, is the measure the formula uses, and it moves with the share price. In the financial crisis of 2008, when the S&P 500 lost almost two fifths of its value in the year, the typical company's leverage jumped while its debt over assets rose far less:
+The formula measures debt against the market value of the company, its debt plus the market value of its shares, so the measure moves with the share price. In the financial crisis of 2008, when the S&P 500 lost almost two fifths of its value, companies looked far more indebted than they had become:
 
 {% capture code_traps %}
 ```python
@@ -558,17 +560,17 @@ with_leases = study.groupby("Year")["With leases"].median()
 {% endcapture %}
 {% include ft-chart.html id="mm-traps" src="/assets/data/article-charts.json" label="Median leverage at market value, debt over total assets and leverage with leases, S&P 500 members outside financials and real estate, fiscal years 2000 to 2024" code=code_traps mcp="For the S&P 500 members from fiscal 2000 to 2024, including companies that left the index later and leaving out financial companies and real estate, take each company's leverage at the fiscal year-end: the total debt without lease liabilities over that debt plus the market capitalization. Give per fiscal year the median of that leverage, the median of the debt over total assets, and the median leverage when lease liabilities are counted as debt." %}
 
-**The median share of debt in a company's market value rose from about 15% in 2007 to about 20% in 2008, while its debt over total assets rose from about 22% to 23%.** A test that sorts on market leverage therefore puts companies whose shares have just fallen in the most indebted group. The two measures can also move apart for years. From 2006 to 2017, as share prices rose, debt over assets climbed from about 19% to 32%, while the share of debt in market value rose far less. After the 2017 tax cut and its cap on interest, debt over assets edged down.
+**The typical company's debt went from about 15% to about 20% of its market value in 2008, while against its assets it rose far less.** A test that sorts on market value therefore puts companies whose shares have just fallen in the most indebted group.
 
-Leases are the second trap. Since 2019 US companies carry their leases on the balance sheet, and the data counts part of them as debt. Counting them raises the typical company's leverage by one to two percentage points, a jump in the data without a change in borrowing, which is why I left them out.
+Leases are the second trap. Since 2019 US companies carry their leases on the balance sheet, and the data counts part of them as debt. That raises the typical company's debt by one to two percentage points without any new borrowing, which is why I left leases out.
 
-The third is the period. The rise in beta with a company's own debt came from the second half of the sample, from fiscal 2012. In the first twelve years, with two crashes in which share prices drove most of the changes in leverage, a company's beta hardly moved with its debt, while the formula predicted about as much as later. The direction of Modigliani and Miller's second claim holds over the whole sample, but how strong it is depends on the years.
+The third is the period. The rise in beta with a company's own debt came almost entirely from 2012 on. In the years before, which held two crashes in which share prices drove most of the changes in debt at market value, a company's beta hardly moved with its debt. The direction of Modigliani and Miller's second claim holds over the whole period, but how strong it is depends on the years.
 
 ## What This Means for Relevering a Beta
 
-The textbook holds where it can be tested cleanly. Within a company, more debt made the shares riskier, which is Modigliani and Miller's second claim. Their first claim is a benchmark for a world without taxes and without costs of distress, and the data doesn't show debt adding value in the S&P 500 from 2000 to 2024. The companies that borrow the most are the ones with the steadiest businesses, which hides both effects in a plain comparison across companies.
+The textbook holds where it can be tested cleanly: within a company, more debt made the shares riskier, as Modigliani and Miller's second claim says. The data doesn't show debt adding value, and comparing different companies hides both effects, because the ones that borrow the most have the steadiest businesses.
 
-For an analyst who builds a cost of equity from the betas of similar companies, my reading is that taking the debt out first is worth it, because the debt differs so much between sectors: the asset beta of the typical utility was about 0.36 against 0.59 for its shares. Putting the debt back in for a company that changes its leverage is where the formula went furthest from the data. In these companies it predicted about five times the rise in beta that the shares showed, with leverage measured at market value, which itself swings with the share price.
+Analysts often build a company's cost of equity from the betas of similar companies. My reading is that taking the debt out of those betas first is worth it, because debt differs so much between sectors: the business of the typical utility had a beta of about 0.36, against 0.59 for its shares. Putting the debt back in for a company that changes its debt, relevering the beta, is where the formula went furthest from the data. It predicted about five times the rise in beta that the shares showed.
 
 [^mm]: [Modigliani, F., and Miller, M. H. (1958). The Cost of Capital, Corporation Finance and the Theory of Investment. American Economic Review, 48(3), 261-297](https://www.aeaweb.org/aer/top20/48.3.261-297.pdf){:target="_blank"}
 [^hamada]: [Hamada, R. S. (1972). The Effect of the Firm's Capital Structure on the Systematic Risk of Common Stocks. Journal of Finance, 27(2), 435-452](https://ideas.repec.org/a/bla/jfinan/v27y1972i2p435-52.html){:target="_blank"}
