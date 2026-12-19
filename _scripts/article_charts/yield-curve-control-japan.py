@@ -172,20 +172,29 @@ def charts() -> dict:
         limit.loc[start:] = level
     limit.loc[END_OF_CAP:] = np.nan
     exit_frame = pd.DataFrame({"yield": japan, "limit": limit}).loc["2022-01-04":"2024-12-30"]
+    # where it stands: the same series to the last trading day of 2025, in a fetch of its own
+    japan_2025 = text_index(Economics(start_date="2022-01-01", end_date="2025-12-31").get_long_term_interest_rate(countries="Japan", period="daily"))["Japan"].dropna().astype(float)
+    limit_2025 = pd.Series(np.nan, index=japan_2025.index)
+    for start, level in LIMITS:
+        limit_2025.loc[start:] = level
+    limit_2025.loc[END_OF_CAP:] = np.nan
+    exit_2025 = pd.DataFrame({"yield": japan_2025, "limit": limit_2025}).loc["2022-01-04":"2025-12-30"]
     maturities = ["1Y", "2Y", "3Y", "4Y", "5Y", "6Y", "7Y", "8Y", "9Y", "10Y", "15Y", "20Y"]
     dent = pd.DataFrame({"2022-12-19": curve.loc["2022-12-19", maturities], "2024-12-30": curve.loc["2024-12-30", maturities]})
     dent.index = [f"{m[:-1]} years" if m != "1Y" else "1 year" for m in maturities]
     out["ycc-exit"] = {
         "type": "tabs",
         "title": "Japan's 10-year yield and the Bank of Japan's upper limit",
-        "subtitle": "Japan, daily, 4 January 2022 to 30 December 2024, and the yield per maturity on 19 December 2022 and 30 December 2024",
+        "subtitle": "Japan, daily, 4 January 2022 to 30 December 2024 and to 30 December 2025, and the yield per maturity on 19 December 2022 and 30 December 2024",
         "note": [
             "The upper limit is the highest 10-year yield the Bank of Japan said it would allow: 0.25% until 19 December 2022, 0.5% from 20 December 2022 and 1.0% from 28 July 2023, the yield at which it offered to buy every day. It ends on 19 March 2024, when the Bank dropped the target.",
-            "The second tab shows the yield of each maturity on the last day of the 0.25% limit and at the end of 2024. The maturities are not evenly spaced: the steps after 10 years are 5 years each.",
+            "The second tab runs the same 10-year yield to 30 December 2025, when it closed at 2.07%, its highest level since February 1999. The policy rate stood at 0.25% from August 2024, 0.5% from January 2025 and 0.75% from the last days of December 2025.",
+            "The third tab shows the yield of each maturity on the last day of the 0.25% limit and at the end of 2024. The maturities are not evenly spaced: the steps after 10 years are 5 years each.",
         ],
         "source": f"{MOF}; upper limit from the Bank of Japan's statements on monetary policy",
         "tabs": [
-            tab("10-year yield", chart("line", "10-year yield and upper limit", exit_frame, {"yield": "10-year yield", "limit": "Upper limit"}, "percent", 4)),
+            tab("2022 to 2024", chart("line", "10-year yield and upper limit", exit_frame, {"yield": "10-year yield", "limit": "Upper limit"}, "percent", 4)),
+            tab("2022 to 2025", chart("line", "10-year yield and upper limit", exit_2025, {"yield": "10-year yield", "limit": "Upper limit"}, "percent", 4)),
             tab("Yield per maturity", chart("line", "Yield per maturity", dent, {"2022-12-19": "19 December 2022", "2024-12-30": "30 December 2024"}, "percent", 4, xname="Years to maturity")),
         ],
     }
@@ -220,6 +229,7 @@ def charts() -> dict:
     long_japan = text_index(Economics(start_date="1986-01-01", end_date="2024-12-31").get_long_term_interest_rate(countries="Japan", period="daily"))["Japan"].dropna().astype(float)
     long_yen = text_index(Economics(start_date="1980-01-01", end_date="2024-12-31").get_exchange_rates(countries="Japan", period="daily"))["Japan"].dropna().astype(float)
     long_moves = long_japan.diff()
+    long_japan_2025 = text_index(Economics(start_date="1986-01-01", end_date="2025-12-31").get_long_term_interest_rate(countries="Japan", period="daily"))["Japan"].dropna().astype(float)
     first_2022 = daily.loc["2022-01-01":].index[0]
     spread = (curve["30Y"] - curve["2Y"]).dropna()
     summary = {
@@ -270,6 +280,7 @@ def charts() -> dict:
         "last daily rise of 15bp or more before 2022-12-20": long_moves.loc[:"2022-12-19"][long_moves.loc[:"2022-12-19"] >= 0.0015 - 1e-9].index[-3:].tolist(),
         "yield last time at or above: 0.43, 0.96, 1.11": {level: long_japan.loc[:before][long_japan.loc[:before] >= level].index[-1] for level, before in [(0.0043, "2022-12-19"), (0.0096, "2023-10-31"), (0.0112, "2024-12-26")]},
         "yield max 2024": stats(japan, "2024-01-01", "2024-12-30")["max"],
+        "2025: last close, range, last time as high before 2025": (japan_2025.index[-1], japan_2025.iloc[-1], stats(japan_2025, "2025-01-01", "2025-12-31"), long_japan_2025.loc[:"2024-12-31"][long_japan_2025.loc[:"2024-12-31"] >= japan_2025.iloc[-1]].index[-1]),
         "dent 2022-12-19": curve.loc["2022-12-19", ["7Y", "8Y", "9Y", "10Y", "15Y"]].to_dict(),
         "dent: days in 2022 with 9Y above 10Y, first": (int((curve["9Y"] > curve["10Y"]).loc["2022-01-01":"2022-12-19"].sum()), curve.index[(curve["9Y"] > curve["10Y"]) & (curve.index >= "2022-01-01")][0], int((curve["9Y"] > curve["10Y"]).loc["2012-01-01":"2021-12-31"].sum())),
         "dent after: 2022-12-20, 2023-07-28, 2024-12-30 (9Y, 10Y)": curve.loc[["2022-12-20", "2023-01-13", "2023-07-28", "2024-12-30"], ["8Y", "9Y", "10Y", "15Y"]].to_dict("index"),
