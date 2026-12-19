@@ -129,6 +129,7 @@ def charts() -> dict:
         "note": [
             "Real GDP is the Global Macro Database's series in constant prices of each country. For India it covers the territory of British India, and the figures before the 1950s are reconstructions.",
             "Sweden, Switzerland, the Netherlands, Norway, Denmark and Spain did not fight in the First World War, but the blockade and the submarine war cut their trade in 1917 and 1918. India's monsoon failed in 1918.",
+            "Barro, Ursúa and Weng estimate that about 2.1% of the world's population died of the flu between 1918 and 1920, 0.5% in the United States and 5.2% in India, and that the pandemic lowered GDP per person in the typical country by 6%.",
         ],
         "source": GMD_SOURCE,
         "tabs": [
@@ -161,8 +162,8 @@ def charts() -> dict:
         ],
         "source": f"{GMD_SOURCE}; {SHILLER_SOURCE}",
         "tabs": [
-            tab("Real GDP growth", chart("bar", "Change in real GDP", later, {"growth": "Real GDP growth"}, "percent", 4)),
-            tab("2015 to 2025", chart("bar", "Change in real GDP", latest, {"growth": "Real GDP growth"}, "percent", 4)),
+            tab("Real GDP growth", chart("bar", "Change in real GDP, 2015 to 2021", later, {"growth": "Real GDP growth"}, "percent", 4)),
+            tab("2015 to 2025", chart("bar", "Change in real GDP, 2015 to 2025", latest, {"growth": "Real GDP growth"}, "percent", 4)),
             tab("Unemployment", chart("line", "Unemployment rate", later, {"unemployment": "Unemployment rate"}, "percent", 4, area=True)),
             tab("Share prices", chart("line", "S&P Composite", shares, {"price": "S&P Composite"}, "number", 2)),
         ],
