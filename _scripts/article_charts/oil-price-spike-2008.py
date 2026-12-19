@@ -62,14 +62,25 @@ def charts() -> dict:
     economics = Economics(start_date="1998-01-01", end_date="2009-12-31")
     dollars = economics.get_commodity_prices(commodity=["Crude oil WTI"], rounding=2)["Crude oil WTI"].astype(float)
     dollars.index = dollars.index.astype(str)
-    out["o08-decade"] = chart(
-        "line", "WTI crude oil", dollars.to_frame("wti"), {"wti": "WTI"}, "price", 2, log=True,
-        subtitle="Monthly average spot price of West Texas Intermediate, US dollars per barrel, logarithmic scale, January 1998 to December 2009",
-        note=[
+    # where it stands: the same monthly average up to December 2025
+    later = Economics(start_date="1998-01-01", end_date="2025-12-31").get_commodity_prices(commodity=["Crude oil WTI"], rounding=2)["Crude oil WTI"].astype(float)
+    later.index = later.index.astype(str)
+    later = later.loc["1998-01":"2025-12"]
+    out["o08-decade"] = {
+        "type": "tabs",
+        "title": "WTI crude oil",
+        "subtitle": "Monthly average spot price of West Texas Intermediate, US dollars per barrel, logarithmic scale, January 1998 to December 2009 and, in the second tab, to December 2025",
+        "note": [
             "A monthly average is lower than the highest day of the month: July 2008 averaged $133.40, and the nearest futures contract closed at $145.29 on 3 July.",
             "On a logarithmic scale equal distances are equal percentage changes, so the rise of 1999 and the rise of 2007 to 2008 can be compared by their slope.",
+            "Prices are in dollars of the day, not adjusted for inflation.",
         ],
-        source=WORLD_BANK_SOURCE)
+        "source": WORLD_BANK_SOURCE,
+        "tabs": [
+            tab("1998 to 2009", chart("line", "WTI crude oil", dollars.to_frame("wti"), {"wti": "WTI"}, "price", 2, log=True)),
+            tab("1998 to 2025", chart("line", "WTI crude oil", later.to_frame("wti"), {"wti": "WTI"}, "price", 2, log=True)),
+        ],
+    }
 
     # 2. the same barrel in dollars and in euros
     euros = economics.get_commodity_prices(commodity=["Crude oil WTI"], currency="EUR", rounding=2)["Crude oil WTI"].astype(float)
