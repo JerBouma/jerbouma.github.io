@@ -4,7 +4,7 @@ seo_title: "The Savings and Loan Crisis Explained: 1,043 Failures"
 date: 2029-11-06 15:00:00 +0100
 last_modified_at: 2029-11-06
 permalink: /articles/savings-and-loan-crisis
-excerpt: "Between 1986 and 1995, 1,043 US savings and loans with $519 billion in assets failed, at a cost of $152.9 billion. The loss started years earlier: their old mortgages paid 8.6% and in 1981 short money cost 16.4%."
+excerpt: "In 1981 short-term money cost the savings and loans more than their old home loans earned. The real bill came years later, after the government kept them open to try to grow out of it."
 description: "The savings and loan crisis explained with data: old mortgages paid 8.6% while short money cost 16.4% in 1981, and 1,043 thrifts failed at a cost of $153 billion."
 layout: single
 classes: wide-sidebar article-document
@@ -13,11 +13,7 @@ collection: article
 tags: [Macroeconomics, History]
 share: true
 series: history
-standfirst: "The savings and loans lost their capital to interest rates around 1981. They failed years later, on loans they made after rates had come down again."
-key_points:
-  - "Between October 1978 and July 1982 the federal funds rate was above the average mortgage rate of the previous eight years in 43 of 46 months, by 9.1 percentage points in January 1981."
-  - "A 30-year mortgage made in January 1977 at 8.72% was worth $52.67 per $100 of balance in October 1981, when new loans paid 18.45%."
-  - "The margin was positive again from August 1982, but the 1,043 failures came between 1986 and 1995 and cost $152.9 billion, while national house prices never fell by more than 0.3% in a quarter."
+standfirst: "When interest rates soared around 1980, the lenders that financed America's homes were broke on paper. What happened while Washington waited for them to recover turned out far more expensive."
 cover:
   image: /assets/images/articles/savings-and-loan-crisis/cover.jpg
   alt: "President Ronald Reagan sits at a wooden desk in the White House Rose Garden and signs a bill, with men in grey suits standing close behind him."
@@ -28,15 +24,15 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-Between 1986 and 1995, 1,043 savings and loan associations in the United States failed, with $519 billion in assets between them. The Federal Deposit Insurance Corporation (FDIC) puts the cost at $152.9 billion, of which taxpayers paid $123.8 billion. At the start of 1986 there had been 3,234 of these lenders.
+At the end of the 1970s prices in America were rising by more than a tenth a year, and in the autumn of 1979 the Federal Reserve under its new chairman, Paul Volcker, set out to stop it by letting interest rates go wherever they had to. For most of the country that meant expensive loans and a deep recession, and for one kind of lender the start of a slow collapse. The savings and loan associations had lent the savings of ordinary Americans out as home loans for thirty years at a fixed rate, and when the price of money rose they had no way to follow it.
 
-What broke them? A savings and loan took in deposits that could leave at short notice and lent them out as 30-year home loans at a fixed rate. The loans made between 1971 and 1978 paid 8.6% on average, and in 1981 short money cost 16.4%. That gap used up the industry's capital years before the first of those failures, and what the lenders did while they were kept open made the bill larger. Any lender that pays for long fixed-rate loans with short money carries the same position, so the order of events is worth knowing. I follow it in Freddie Mac's mortgage rates from 1971, the federal funds rate in the data of the Bank for International Settlements and the OECD's house prices, all to 1995.
+The collapse took most of a decade. By 1995 more than a thousand of these lenders had failed. How did a problem with interest rates in 1981 become a bill for taxpayers ten years later? The order of events is worth knowing, because any lender that pays for long fixed-rate loans with short-term money carries the same risk. I follow it in Freddie Mac's mortgage rates, the federal funds rate and the OECD's house prices, from the 1970s to 1995.
 
-## Short Money Cost More Than Old Mortgages in 43 of 46 Months
+## Lenders Built for a World of Steady Rates
 
-Savings and loans, also called thrifts, existed to finance houses. In 1980 there were almost 4,000 of them with $600 billion in assets, of which about $480 billion were mortgage loans. According to the Federal Reserve's history of the episode that was half of all home mortgages in the country.
+Savings and loans, also called thrifts, existed to finance houses. Neighbours put their savings in, and the association lent the money to members who wanted to buy a home. By 1980 there were almost 4,000 of them, and they held about half of all home mortgages in the country.[^fed] The business worked as long as rates were steady. Deposits could be taken out at short notice, the loans ran for thirty years, and for decades the federal government also capped what a thrift could pay its savers under a rule known as Regulation Q, which kept its costs low.
 
-What such a lender earns in a given month is the rate of the years in which its loans were made. I use the average rate on new 30-year mortgages over the previous eight years as a stand-in for that, and the federal funds rate, the overnight rate between banks, for the price of short money. The old loans fell behind short money from October 1978:
+What such a lender earns in a given year depends on the years in which its loans were made. I take the average rate on new 30-year mortgages over the previous eight years as a stand-in for that, and the federal funds rate, the rate at which banks lend to each other overnight, as the price of short money. Inflation pushed short-term rates up long before the old loans could catch up:
 
 {% capture code_rates %}
 ```python
@@ -79,17 +75,13 @@ margin_1983_1989 = chart["Margin"].loc["1983-01":"1989-12"].mean()
 {% endcapture %}
 {% include ft-chart.html id="snl-rates" src="/assets/data/article-charts.json" label="Monthly average rate on new 30-year fixed-rate mortgages in the United States, its average over the previous eight years and the federal funds rate, January 1975 to December 1995" code=code_rates mcp="What was the 30-year mortgage rate in the United States in each week from January 1979 to December 1982, in which week was it highest, and what was the federal funds rate in that week?" %}
 
-**Between October 1978 and July 1982 the federal funds rate was above the eight-year average mortgage rate in 43 of 46 months.** The gap was widest in January 1981, at 9.1 percentage points.
+**From late 1978 until the summer of 1982 short money cost more than the old home loans paid in almost every month.** At the worst point, in January 1981, the gap was about nine percentage points.
 
-Over 1981 as a whole the old loans paid 10.4% and short money cost 16.4%. From 1975 to 1977 the margin had been about 2.9 points in the lender's favour.
+The thrifts could not get out of it. New mortgages paid far more by then, but a lender whose money was tied up in loans of the mid-1970s had little left to lend at the new rate. Their savers did not wait either. With the rate on deposits capped, they moved their money to places that paid the market rate. In 1980 Congress started to phase out the ceilings, which kept the deposits in but meant that from then on the thrifts paid what everyone else paid.
 
-The Federal Reserve under Paul Volcker had let the federal funds rate rise that far, to 19.1% in July 1981, to bring inflation down. For the thrifts the problem was that their income could not follow. New mortgages paid 18.45% in October 1981, but a lender whose money is tied up in the loans of 1975 has little left to lend at the new rate.
+## A Loss That Never Showed in the Books
 
-The cost of deposits did not follow at once either. A federal rule known as Regulation Q capped the rate a thrift could pay its savers, which held its costs down and sent the savers elsewhere for a better rate. Congress started to phase the ceilings out in 1980, and from then on the thrifts paid what the market paid.
-
-## A Mortgage of 1977 Was Worth $53 per $100 in October 1981
-
-A margin below zero is a loss for that year. The loss in value is larger, because the low rate is fixed for the rest of the loan's life. What a loan is worth to a buyer is its remaining payments, discounted at the rate a new loan pays. Take a 30-year mortgage made in January 1977 at 8.72%, the average rate of that month, and value it each month at the rate on new mortgages:
+A year in which the old loans earn less than the deposits cost is a loss for that year. The larger damage was to what the loans were worth, because the low rate was fixed for the rest of their life. Someone who buys a loan pays for its remaining payments, valued at the rate a new loan would earn. A loan made in early 1977, when new mortgages paid under 9%, shows what that did as rates rose:
 
 {% capture code_value %}
 ```python
@@ -127,19 +119,21 @@ at_the_end_of_1986 = value.loc["1986-12"]
 {% endcapture %}
 {% include ft-chart.html id="snl-value" src="/assets/data/article-charts.json" label="Value of a 30-year mortgage made in January 1977 per 100 dollars of outstanding balance, with its remaining payments discounted at the rate on new 30-year mortgages, monthly, January 1977 to December 1990" code=code_value mcp="What was the 30-year mortgage rate in the United States in each week of January 1977 and of October 1981, and how far apart were the two months on average?" %}
 
-**In October 1981, with new mortgages at 18.45%, the remaining payments of that loan were worth $52.67 for every $100 the borrower owed.** It was worth less than $80 for 73 months, from October 1979 to October 1985, and $95.88 at the end of 1986.
+**By the autumn of 1981 the remaining payments on that loan were worth only about half of what the borrower still owed.**
 
-None of this showed in the accounts, where a loan is carried at the amount owed on it. But valued at $80 per $100, mortgage loans of $480 billion come out $96 billion short, and according to the Federal Reserve's history the fall in value essentially wiped out the industry's net worth. The $96 billion is an illustration. The thrifts held loans of many different years, and a borrower who sold the house repaid the loan at $100.
+None of this showed in the accounts, where a loan stays on the books at the amount owed on it. Valued at what a buyer would pay, the industry's mortgages were worth far less than its books said, and according to the Federal Reserve's history of the episode the fall in value essentially wiped out the industry's net worth. This kind of loss can heal, though. When rates come down the old loans regain their value, and borrowers who sell their house repay in full. A lender that is insolvent only on paper has to be kept open long enough for that to happen.
 
-A loss of this kind heals when rates fall, which is what the line shows after 1982. A lender that is insolvent on paper only has to be left open long enough.
+## Washington Chose to Wait
 
-## 1,043 Lenders Failed Without a National Fall in House Prices
+Rates did come down. By the late summer of 1982 the old loans paid more than short money again, and in the years after that the thrifts earned a healthy margin on their old book. But their capital was gone, and closing them was not an option the government could pay for. In 1983 paying out the insured savers of the failed thrifts would have cost about four times what their insurance fund, the Federal Savings and Loan Insurance Corporation, had in reserve.[^fed]
 
-Rates did fall. From August 1982 the old loans paid more than short money again, and between 1983 and 1989 the margin averaged 4.7 points. The capital was gone by then. In 1983 it would have cost roughly $25 billion to pay off the insured depositors of the failed institutions, and the thrifts' insurance fund, the FSLIC, had $6 billion. There was no money to close them, so they stayed open.
+So the thrifts stayed open, and they were given room to grow out of the hole. The limit on insured deposits had already been raised well above its old level, which let even an insolvent thrift attract money by paying a little more. Congress allowed federally chartered thrifts to make loans other than home mortgages, and on 15 October 1982 President Reagan signed the Garn-St Germain Act in the Rose Garden, the second of the two laws that widened what they could do. Capital rules were loosened as well, by law and by the regulators.
 
-They were also given room to earn the loss back. The limit on deposit insurance had been raised to $100,000 from $40,000, so an insolvent thrift could go on attracting deposits. Federally chartered thrifts got the right to make loans other than home mortgages, and on 15 October 1982 President Reagan signed the Garn-St Germain Act, the second of the two laws that widened what they could do. Between 1982 and 1985 the industry's assets grew 56%, against 24% at banks.
+**Between 1982 and 1985 the thrifts grew more than twice as fast as the banks, with deposits the government had insured.** The Federal Reserve's history calls the strategy "go for broke".[^fed] A thrift with nothing left to lose had every reason to take large risks, since a win would save it and a loss would land on the insurance fund. These open but insolvent lenders became known as zombies.
 
-The new lending was riskier, in commercial property among other things, and much of it was in Texas, where the oil price fell to about a third of its peak in 1986, [as it did again after June 2014](/articles/oil-price-crash-2014). The national housing market shows almost none of this:
+## The Losses Came From the New Lending
+
+Much of the new money went into commercial property and land, and a large part of it in Texas. When the price of oil collapsed in 1986, [as it did again after June 2014](/articles/oil-price-crash-2014), the Texan economy went with it, and so did the office blocks and housing schemes the thrifts had financed. Across the country, ordinary homes kept their price in dollars:
 
 {% capture code_houses %}
 ```python
@@ -167,19 +161,15 @@ real_fall_1989_1993 = houses.loc["1993Q1", "After inflation"] / houses.loc["1989
 {% endcapture %}
 {% include ft-chart.html id="snl-houses" src="/assets/data/article-charts.json" label="House prices in the United States in dollars and after inflation, quarterly, first quarter of 1975 to fourth quarter of 1995, first quarter of 1979 = 100" code=code_houses mcp="How did nominal and real house prices in the United States move per quarter from 1975 to 1995, and what were the largest falls of the real index between 1979 and 1993?" %}
 
-**In dollars the national house price index never fell by more than 0.3% in a quarter between 1975 and 1995, and at the end of 1989 it stood 87% above its level of early 1979.** After inflation, prices fell 9.1% between the first quarter of 1979 and the third quarter of 1982, and 5.8% between the end of 1989 and early 1993. A lender with ordinary home loans spread over the country did not lose its capital on them.
+**A lender with ordinary home loans spread over the country did not lose its capital on them.** The losses were where the growth had been. Texas was the centre of the collapse: in 1988, the year with the most failures under the insurance fund, more than four in ten of the thrifts that failed were Texan. In 1987 the fund found it cheaper to burn down unfinished condominiums a failed Texas thrift had financed than to sell them.[^fed]
 
-The losses were where the growth had been. In 1988, the year with the most failures under the FSLIC, more than 40% of the failed thrifts were in Texas.
+By then the insurance fund was itself out of money. In August 1989 Congress abolished it and set up the Resolution Trust Corporation, paid for by taxpayers, to close or sell the thrifts that were left. It closed its doors at the end of 1995. Over those ten years the closures cost about $153 billion, and taxpayers paid most of it.[^fdic]
 
-The insurance fund itself was insolvent by the end of 1986. At that point 441 thrifts with $113 billion in assets were insolvent by their own books, and 533 more had capital of no more than 2% of their assets. Together they held 47% of the industry's assets.
-
-The closures came in two rounds. The FSLIC closed or sold 296 thrifts between 1986 and 1989, 185 of them in 1988. In August 1989 Congress abolished it and set up the Resolution Trust Corporation with taxpayers' money. That agency closed another 747 by 1995, 318 of them in 1989 alone.
-
-At the end of 1995 there were 1,645 federally insured thrifts left of the 3,234. These series can't tell how much of the $152.9 billion goes back to the rates of 1981 and how much to the lending after it. They do show the order. The rate loss came first, and the fall in rates after 1982 repaired it for a lender that could wait. The losses on new lending came second, at lenders that had none of their own capital left to lose. That the second followed from the first is my reading; the data shows the timing, not the cause.
+These series can't tell how much of that bill goes back to the rates of 1981 and how much to the lending that came after. They do show the order. The rate loss came first. The losses on new lending came later, at lenders that had none of their own money left to lose. That the second followed from the first is my reading; the data shows the timing, not the cause.
 
 ## Then and Now: Old Mortgages Paid Less Than Short Money Again in 2023
 
-The same gap opened 40 years later, and for that episode it can be measured directly. The Federal Housing Finance Agency publishes the average rate that American homeowners pay on all mortgages outstanding, per quarter from 2013. In 2020 and 2021 many of them took out new loans at rates around 3%. The average rate on the outstanding loans, the rate on new ones and the policy rate of the Federal Reserve, to the end of 2024:
+Forty years later the same squeeze returned, and this time it can be measured directly. The Federal Housing Finance Agency publishes the average rate American homeowners pay on all their mortgages. Many of them had locked in a rate of around 3% in 2020 and 2021, when borrowing was cheap during the pandemic. Then inflation came back and the Federal Reserve raised its rate faster than it had in decades:
 
 {% capture code_then_now %}
 ```python
@@ -188,7 +178,7 @@ import pandas as pd
 
 from financetoolkit import Economics
 
-economics = Economics(start_date="2013-01-01", end_date="2024-12-31")
+economics = Economics(start_date="2013-01-01", end_date="2025-12-31")
 
 # the average rate on all mortgages outstanding and the quarterly average rate on new 30-year loans
 outstanding = economics.get_outstanding_mortgage_rates()
@@ -207,28 +197,34 @@ chart = pd.DataFrame(
     }
 )
 chart["Policy rate"] = policy_rate.reindex(chart.index)
+since_2013 = chart.loc["2013Q1":"2025Q4"]
 chart = chart.loc["2013Q1":"2024Q4"]
 
 margin = chart["Outstanding mortgages"] - chart["Policy rate"]
 widest = margin.agg(["min", "idxmin"])
 quarters_below_zero = margin[margin < 0].index
+end_of_2025 = since_2013.loc["2025Q4"]
 ```
 {% endcapture %}
-{% include ft-chart.html id="snl-then-now" src="/assets/data/article-charts.json" label="Average rate on mortgages outstanding in the United States, quarterly average rate on new 30-year fixed-rate mortgages and quarterly average policy rate of the Federal Reserve, first quarter of 2013 to fourth quarter of 2024" code=code_then_now mcp="What was the average interest rate on outstanding mortgages in the United States in each quarter from 2013 to 2024, next to the rate on new 30-year mortgages, and in which quarter was the outstanding rate lowest?" %}
+{% include ft-chart.html id="snl-then-now" src="/assets/data/article-charts.json" label="Average rate on mortgages outstanding in the United States, quarterly average rate on new 30-year fixed-rate mortgages and quarterly average policy rate of the Federal Reserve, first quarter of 2013 to fourth quarter of 2024 and of 2025" code=code_then_now mcp="What was the average interest rate on outstanding mortgages in the United States in each quarter from 2013 to 2025, next to the rate on new 30-year mortgages, and in which quarter was the outstanding rate lowest?" %}
 
-**In the fourth quarter of 2023 the policy rate averaged 5.38% and the average outstanding mortgage paid 4.1%, a gap of 1.3 percentage points.** The outstanding rate had fallen to 3.8% in the first half of 2022, and the policy rate was above it in all eight quarters of 2023 and 2024.
+**At its widest the gap was a little over one percentage point, about a seventh of the gap of 1981.**
 
-In January 1981 the gap had been 9.1 points, and a gap of about a seventh of that was still enough to close banks. Silicon Valley Bank had put its deposits into mortgage securities at low fixed rates, and it failed in March 2023. That there were only a few such cases has to do with who held the loans. In 1980 half of all home mortgages sat with lenders that owned little else and paid for them with deposits. By 2023 most mortgages had been packaged into securities and were spread over banks, funds, foreign investors and the Federal Reserve itself, so no single industry carried them the way the thrifts had.
+Even that was enough to close banks. Silicon Valley Bank had put much of its deposits into mortgage securities and government bonds at low fixed rates, and when its depositors ran in March 2023 it failed within days.[^svb] That there were only a few such cases has to do with who held the loans. In 1980 half of all home mortgages sat with lenders that owned little else and paid for them with deposits. By 2023 most mortgages had been packaged into securities and spread over banks, funds, foreign investors and the Federal Reserve itself, so no single industry carried them the way the thrifts had. The gap closed again as the Federal Reserve lowered its rate. In the fourth quarter of 2025 the average outstanding mortgage paid 4.4% and the policy rate averaged 3.9%.
 
-For a lender with long fixed-rate assets I would put two series next to each other, as the first chart does: what the existing book pays and what its funding costs, both as averages over the whole book, because the rate on new business says little about either. Next to that I would look at what happens to a lender once that margin is below zero. The rate loss of the thrifts had largely healed by 1986. The bill of $152.9 billion came after years in which insolvent lenders were kept open and grew on insured deposits.
+For a lender with long fixed-rate loans I would watch two things side by side: what its existing book pays and what its funding costs, both as averages over the whole book, because the rate on new business says little about either. Next to that I would look at what happens to a lender once that margin is below zero.
+
+[^fed]: [Kenneth J. Robinson, Savings and Loan Crisis, Federal Reserve History (2013)](https://www.federalreservehistory.org/essays/savings-and-loan-crisis){:target="_blank"}
+[^fdic]: [Timothy Curry and Lynn Shibut, The Cost of the Savings and Loan Crisis, FDIC Banking Review (2000)](https://www.fdic.gov/analysis/archived-research/banking-review/br2000v13n2.pdf){:target="_blank"}
+[^svb]: [Federal Reserve, Review of the Supervision and Regulation of Silicon Valley Bank (April 2023)](https://www.federalreserve.gov/publications/files/svb-review-20230428.pdf){:target="_blank"}
 
 ### Data and method
 
-**Source:** Freddie Mac's weekly [rate on 30-year fixed-rate mortgages](https://www.freddiemac.com/pmms){:target="_blank"}, April 1971 to December 1995. The daily [central bank policy rates](https://data.bis.org/topics/CBPOL){:target="_blank"} of the Bank for International Settlements for the United States, 1971 to 1995 and 2013 to 2024. The OECD's quarterly analytical house price indicators for the United States, nominal and real, 1975 to 1995. The National Mortgage Database of the Federal Housing Finance Agency, first quarter of 2013 to fourth quarter of 2024. The counts of thrifts, their assets, the failures and the cost come from the FDIC study and the Federal Reserve's history essay listed under Further reading.
+**Source:** Freddie Mac's weekly [rate on 30-year fixed-rate mortgages](https://www.freddiemac.com/pmms){:target="_blank"}, April 1971 to December 1995. The daily [central bank policy rates](https://data.bis.org/topics/CBPOL){:target="_blank"} of the Bank for International Settlements for the United States, 1971 to 1995 and 2013 to 2025. The OECD's quarterly analytical house price indicators for the United States, nominal and real, 1975 to 1995. The National Mortgage Database of the Federal Housing Finance Agency, first quarter of 2013 to fourth quarter of 2025. The counts of thrifts, their assets, the failures and the cost come from the FDIC study and the Federal Reserve's history essay listed under Further reading.
 
 **How the series is built:** Freddie Mac surveys lenders each week on the rate they offer on a new 30-year fixed-rate home loan. The policy rate in the BIS series is the federal funds rate itself until 2008 and the middle of its target range after that. The OECD's real house price index is the nominal index divided by the deflator of consumer spending. The outstanding mortgage rate is the average contract rate of all home loans in the database at the end of a quarter.
 
-**What I did to it:** I averaged the weekly mortgage rate and the daily federal funds rate per month, and the daily policy rate of 2013 to 2024 per quarter. The eight-year average is the mean of the monthly mortgage rate over the previous 96 months, or over the months since April 1971 before March 1979. The margin is that average minus the federal funds rate. The loan value discounts the remaining level payments of a 30-year loan at 8.72% at each month's rate on new loans and divides by the outstanding balance. House prices are rebased to the first quarter of 1979.
+**What I did to it:** I averaged the weekly mortgage rate and the daily federal funds rate per month, and the daily policy rate of 2013 to 2025 per quarter. The eight-year average is the mean of the monthly mortgage rate over the previous 96 months, or over the months since April 1971 before March 1979. The margin is that average minus the federal funds rate. The loan value discounts the remaining level payments of a 30-year loan at 8.72% at each month's rate on new loans and divides by the outstanding balance. House prices are rebased to the first quarter of 1979.
 
 **Limits:** the eight-year average is a stand-in for a thrift's mortgage book and not the yield any thrift reported, and the federal funds rate was above what thrifts paid on deposits while Regulation Q held. The loan value assumes no early repayment, which overstates the loss. The national house price index hides the regional falls, in Texas above all. Which part of the final cost goes back to the rate loss is not something these series can settle.
 
