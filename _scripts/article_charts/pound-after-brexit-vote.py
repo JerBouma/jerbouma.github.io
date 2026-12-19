@@ -87,10 +87,14 @@ def charts() -> dict:
     rates.index = rates.index.astype(str)
     dollars = (1 / rates["United Kingdom"]).dropna()
     euros = (rates["Euro Area"] / rates["United Kingdom"]).dropna()
+    # the same rate up to the end of 2025, for where the pound stands
+    recent = Economics(start_date="1953-01-01", end_date="2025-12-31").get_exchange_rates(period="daily")
+    recent.index = recent.index.astype(str)
+    dollars_to_2025 = (1 / recent["United Kingdom"]).dropna()
     out["bx-pound"] = {
         "type": "tabs",
         "title": "US dollars and euros for one pound sterling",
-        "subtitle": "Dollars per pound, daily, 2 January 2015 to 29 December 2017; the same from 1 June to 29 July 2016; and euros per pound, daily, 2 January 2015 to 29 December 2017",
+        "subtitle": "Dollars per pound, daily, 2 January 2015 to 29 December 2017 and to 31 December 2025; the same from 1 June to 29 July 2016; and euros per pound, daily, 2 January 2015 to 29 December 2017",
         "note": [
             "The BIS publishes each currency against the US dollar, one figure per day. Dollars per pound is the inverse of its rate of pounds per dollar, and euros per pound is its rate of euros per dollar divided by its rate of pounds per dollar.",
             "The referendum was held on Thursday 23 June 2016 and the result became known in the night after, so the first quote that holds it is that of 24 June. Moves within a day are not in the series, such as the fall of a few minutes in Asian trading on 7 October 2016.",
@@ -98,6 +102,7 @@ def charts() -> dict:
         "source": BIS_FX_SOURCE,
         "tabs": [
             tab("2015 to 2017", chart("line", "US dollars per pound", dollars.loc["2015-01-02":"2017-12-29"].to_frame("rate"), {"rate": "Dollars per pound"}, "ratio", 4)),
+            tab("2015 to 2025", chart("line", "US dollars per pound", dollars_to_2025.loc["2015-01-02":"2025-12-31"].to_frame("rate"), {"rate": "Dollars per pound"}, "ratio", 4)),
             tab("June and July 2016", chart("line", "US dollars per pound", dollars.loc["2016-06-01":"2016-07-29"].to_frame("rate"), {"rate": "Dollars per pound"}, "ratio", 4)),
             tab("Against the euro", chart("line", "Euros per pound", euros.loc["2015-01-02":"2017-12-29"].to_frame("rate"), {"rate": "Euros per pound"}, "ratio", 4)),
         ],
@@ -114,7 +119,7 @@ def charts() -> dict:
         "subtitle": "Change of the dollar value of a pound on the previous day, 2 January 2008 to 29 December 2017; and the standard deviation of the 252 daily changes before each day",
         "note": [
             "A negative change is a pound that buys fewer dollars than the day before. The volatility of a day is the standard deviation of the 252 daily changes before it, so the day itself is not in it.",
-            "On 24 June 2016 the pound fell 7.8% with a volatility of 0.60% a day, which makes the move 13.1 times the volatility. The four days in the six trading days before the vote on which the pound rose more than 1% are in that volatility.",
+            "On 24 June 2016 the pound fell 7.8% with a volatility of 0.60% a day, which makes the move 13.1 times the volatility. The three days in the six trading days before the vote on which the pound rose more than 1% are in that volatility.",
         ],
         "source": BIS_FX_SOURCE,
         "tabs": [
@@ -275,6 +280,7 @@ def charts() -> dict:
         "gilt after extremes": (gilt_after["2016"].idxmin(), gilt_after["2016"].min(), gilt_after["2022"].idxmax(), gilt_after["2022"].max()),
         "day 67 dates": (dollars.index[dollars.index.get_loc("2016-06-23") + days], dollars.index[dollars.index.get_loc("2022-09-22") + days], gilt.index[gilt.index.get_loc("2016-06-23") + days], gilt.index[gilt.index.get_loc("2022-09-22") + days]),
         "brent": economics.get_commodity_prices().pipe(lambda c: c.set_axis(c.index.astype(str)))["Crude oil Brent"].loc[["2016-06", "2017-11"]].to_dict(),
+        "pound to 2025: last, change on 23 Jun 2016, highest after the vote": (dollars_to_2025.index[-1], dollars_to_2025.iloc[-1], dollars_to_2025.iloc[-1] / dollars_to_2025["2016-06-23"] - 1, dollars_to_2025.loc["2016-06-24":].idxmax(), dollars_to_2025.loc["2016-06-24":].max()),
         "policy 2022": policy[policy.diff() != 0].loc["2022-06-01":"2022-12-31"].to_dict(),
     }
     for name, value in facts.items():
