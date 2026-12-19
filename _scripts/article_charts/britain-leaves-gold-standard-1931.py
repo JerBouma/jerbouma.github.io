@@ -75,18 +75,24 @@ def charts() -> dict:
     francs = rates["France"] / rates["United Kingdom"]
     pound = pd.DataFrame({"dollars": dollars, "francs": francs, "basket": millennium["Nominal ERI"]}).loc["1925":"1938"]
     indexed = pound / pound.loc["1930"] * 100
+    # where it stands: dollars per pound up to the latest complete year, from the same yearly exchange rates
+    recent = Economics(start_date="1900-01-01", end_date="2025-12-31").get_exchange_rates(period="yearly")
+    recent.index = recent.index.astype(str)
+    since_1925 = (1 / recent["United Kingdom"].astype(float)).loc["1925":"2025"].to_frame("dollars")
     out["gs31-pound"] = {
         "type": "tabs",
         "title": "The pound in dollars and in French francs",
-        "subtitle": "US dollars per pound, yearly average, 1925 to 1938; the pound in dollars and in French francs, 1930 = 100; and the pound against a basket of currencies, 1930 = 100",
+        "subtitle": "US dollars per pound, yearly average, 1925 to 1938 and 1925 to 2025; the pound in dollars and in French francs, 1930 = 100; and the pound against a basket of currencies, 1930 = 100",
         "note": [
             "Each point is the average of a year. The pound left gold on 21 September 1931, so 1931 mixes almost nine months at $4.86 with three months of a floating rate, and 1932 is the first full year off gold.",
             "The franc line is francs per dollar divided by pounds per dollar in the Global Macro Database. France kept its gold parity until 1936, so until then the line is close to the price of the pound in gold. The dollar left gold in 1933.",
             "The basket is the Bank of England's index of the pound against the currencies of its trading partners.",
+            "The tab from 1925 to 2025 is one over pounds per dollar in the Global Macro Database, which gives the same yearly averages as the Bank of England for 1925 to 1938.",
         ],
         "source": f"{BOE_SOURCE}; {GMD_SOURCE}, exchange rates",
         "tabs": [
-            tab("Dollars per pound", chart("line", "US dollars per pound", pound, {"dollars": "Dollars per pound"}, "ratio", 3)),
+            tab("1925 to 1938", chart("line", "US dollars per pound", pound, {"dollars": "Dollars per pound"}, "ratio", 3)),
+            tab("1925 to 2025", chart("line", "US dollars per pound", since_1925, {"dollars": "Dollars per pound"}, "ratio", 3)),
             tab("In dollars and francs", chart("line", "The pound in dollars and in French francs", indexed, {"dollars": "In dollars", "francs": "In French francs"}, "number", 1)),
             tab("Basket", chart("line", "The pound against a basket of currencies", indexed, {"basket": "Pound against a basket"}, "number", 1)),
         ],
@@ -112,7 +118,7 @@ def charts() -> dict:
         "subtitle": "Bank Rate (average of the year), Bank Rate minus consumer price inflation and the unemployment rate, yearly, 1925 to 1931; and the current account balance as a share of GDP, yearly, 1925 to 1938",
         "note": [
             "Bank Rate minus inflation is the average of Bank Rate over the year minus the change in consumer prices in that year. Prices fell in every year from 1926 to 1931, so the rate after inflation is higher than Bank Rate itself.",
-            "A current account below zero means the country paid more abroad for goods, services and interest than it received.",
+            "A current account below zero means the country paid more abroad for goods, services and interest than it received. Export volumes fell 30.7% between 1929 and 1931, and the current account went from a surplus of 2.0% of GDP in 1929 to a deficit of 2.5% in 1931.",
         ],
         "source": BOE_SOURCE,
         "tabs": [
@@ -149,6 +155,7 @@ def charts() -> dict:
         "note": [
             "Bank Rate is the average over the year: 6% from 21 September 1931, six cuts between 18 February and 30 June 1932, and 2% from then until 24 August 1939. Consols are government bonds without a redemption date, the long-term rate of the time.",
             "Real investment is fixed investment at constant prices. Broad money is notes, coin and bank deposits.",
+            "Bank Rate minus inflation was 8.3% in 1931 and 2.0% in 1934. Of that fall of 6.3 percentage points, 2.0 came from the lower Bank Rate and 4.3 from prices that stopped falling.",
         ],
         "source": BOE_SOURCE,
         "tabs": [
@@ -224,6 +231,8 @@ def charts() -> dict:
     italy_gdp.index = italy_gdp.index.astype(str)
     facts = {
         "pound": pound.round(3).T.to_dict(),
+        "dollars per pound since 1925": since_1925["dollars"].loc[["1938", "1949", "1950", "1967", "1968", "1985", "2007", "2016", "2024", "2025"]].round(3).to_dict(),
+        "2025 against 1930": since_1925.loc["2025", "dollars"] / dollars["1930"] - 1,
         "indexed": indexed.round(1).T.to_dict(),
         "dollar change 1930-32, 1930-31": (dollars["1932"] / dollars["1930"] - 1, dollars["1931"] / dollars["1930"] - 1),
         "franc change 1930-32, 1930-35, 1930-38": (francs["1932"] / francs["1930"] - 1, francs["1935"] / francs["1930"] - 1, francs["1938"] / francs["1930"] - 1),
