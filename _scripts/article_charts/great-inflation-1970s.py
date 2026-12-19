@@ -28,6 +28,8 @@ BIS_RATE_SOURCE = "Bank for International Settlements, central bank policy rates
 BIS_FX_SOURCE = "Bank for International Settlements, US dollar exchange rates"
 OECD_CPI_SOURCE = "OECD, consumer price indices"
 GMDB_SOURCE = "Global Macro Database (Müller, Xu, Lehbib and Chen, 2025)"
+WAVE_MARKERS = [{"x": "1973-10", "label": "Oil embargo"}]
+REAL_MARKERS = [{"x": "1971-08", "label": "Gold link ends"}, {"x": "1979-10", "label": "Volcker shift"}]
 SHILLER_SOURCE = "Robert Shiller, US stock market data (Irrational Exuberance)"
 
 
@@ -66,18 +68,23 @@ def charts() -> dict:
     index = text_index(economics.get_consumer_price_index(countries=G7, period="monthly", oecd_source=True))
     inflation = index.pct_change(12)
     waves = inflation.loc["1960-01":"1985-12"]
+    # the same US series up to December 2025, for where it stands
+    recent = text_index(Economics(start_date="1950-01-01", end_date="2025-12-31").get_consumer_price_index(countries=["United States"], period="monthly", oecd_source=True))
+    since_1960 = recent.pct_change(12).loc["1960-01":"2025-12"]
     out["gi-waves"] = {
         "type": "tabs",
         "title": "Consumer price inflation",
-        "subtitle": "Change of the consumer price index on the same month a year earlier, January 1960 to December 1985; United States, and the United Kingdom, Japan and Germany",
+        "subtitle": "Change of the consumer price index on the same month a year earlier, January 1960 to December 1985; United States, the United Kingdom, Japan and Germany, and the United States to December 2025",
         "note": [
             "Each line is the change of the OECD's monthly consumer price index over twelve months. The highs of the United States are 6.2% in December 1969, 12.3% in December 1974 and 14.8% in March 1980. The lows in between are 2.7% in June 1972 and 4.9% in December 1976.",
+            "After 1985 US inflation was highest at 9.1% in June 2022, and in December 2025 it was 2.7%. October 2025 has no reading in the OECD series.",
             "Germany is West Germany.",
         ],
         "source": OECD_CPI_SOURCE,
         "tabs": [
-            tab("United States", chart("line", "Consumer prices, change on a year earlier", waves, {"United States": "United States"}, "percent", 4, area=True)),
-            tab("Three other countries", chart("line", "Consumer prices, change on a year earlier", waves, {"United Kingdom": "United Kingdom", "Japan": "Japan", "Germany": "Germany"}, "percent", 4)),
+            tab("United States", chart("line", "Consumer prices, change on a year earlier", waves, {"United States": "United States"}, "percent", 4, area=True, markers=WAVE_MARKERS)),
+            tab("Three other countries", chart("line", "Consumer prices, change on a year earlier", waves, {"United Kingdom": "United Kingdom", "Japan": "Japan", "Germany": "Germany"}, "percent", 4, markers=WAVE_MARKERS)),
+            tab("United States, 1960 to 2025", chart("line", "Consumer prices, change on a year earlier", since_1960, {"United States": "United States"}, "percent", 4, area=True, markers=WAVE_MARKERS)),
         ],
     }
 
@@ -125,7 +132,7 @@ def charts() -> dict:
         ],
         "source": f"{BIS_RATE_SOURCE}; {OECD_CPI_SOURCE}",
         "tabs": [
-            tab("Three countries, monthly", chart("line", "Policy rate minus inflation", real_window, {"United States": "United States", "United Kingdom": "United Kingdom", "Germany": "Germany"}, "percent", 4)),
+            tab("Three countries, monthly", chart("line", "Policy rate minus inflation", real_window, {"United States": "United States", "United Kingdom": "United Kingdom", "Germany": "Germany"}, "percent", 4, markers=REAL_MARKERS)),
             tab("Seven countries, three periods", chart("bar", "Average policy rate minus inflation", real_periods, {name: name for name in spans}, "percent", 4)),
         ],
     }
