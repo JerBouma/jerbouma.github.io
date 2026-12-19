@@ -199,6 +199,14 @@ def charts() -> dict:
 
     # 5. then and now: the rise from the low of July 2020, next to the rise into September 1981
     later = long_rate.loc["2019-01":"2024-12"].to_frame("yield")
+
+    # where it stands: the same long rate up to December 2025, and the 2020 bond position then
+    recent = Economics(start_date="1871-01-01", end_date="2025-12-31").get_shiller_stock_market_data()
+    recent.index = recent.index.astype(str)
+    long_rate_2025 = recent["Long Interest Rate"].dropna().astype(float).loc["1871-01":"2025-12"]
+    to_2025 = long_rate_2025.loc["2019-01":"2025-12"].to_frame("yield")
+    index_2025 = bond_index(long_rate_2025)
+    fall_2025 = index_2025 / index_2025.cummax() - 1
     fall = index / index.cummax() - 1
     first = fall.loc["1979-06":"1982-12"]
     second = fall.loc["2020-07":"2024-12"]
@@ -213,14 +221,15 @@ def charts() -> dict:
     out["r81-then-now"] = {
         "type": "tabs",
         "title": "10-year Treasury yield and the loss on a 10-year Treasury",
-        "subtitle": "United States, monthly, January 2019 to December 2024; and the loss from the earlier high with coupons reinvested, by months from June 1979 and from July 2020",
+        "subtitle": "United States, monthly, January 2019 to December 2024 and to December 2025; and the loss from the earlier high with coupons reinvested, by months from June 1979 and from July 2020",
         "note": [
             "The loss is that of a 10-year Treasury bought at par, sold after a month and replaced by a new one, with coupons reinvested and before inflation, measured from its earlier high. It uses the monthly average yields of the first tab.",
-            "The line of 1979 runs from June 1979 to December 1982 and that of 2020 from July 2020 to December 2024.",
+            "The line of 1979 runs from June 1979 to December 1982 and that of 2020 from July 2020 to December 2024. In December 2025 the position of 2020 was 13.7% below its high.",
         ],
         "source": SHILLER,
         "tabs": [
-            tab("Yield", chart("line", "10-year Treasury yield", later, {"yield": "10-year Treasury yield"}, "percent", 4, area=True)),
+            tab("2019 to 2024", chart("line", "10-year Treasury yield", later, {"yield": "10-year Treasury yield"}, "percent", 4, area=True)),
+            tab("2019 to 2025", chart("line", "10-year Treasury yield", to_2025, {"yield": "10-year Treasury yield"}, "percent", 4, area=True)),
             tab("Loss", chart("line", "Loss on a 10-year Treasury from its earlier high", episodes, {"first": "From June 1979", "second": "From July 2020"}, "percent", 4, xname="Months from the start")),
         ],
     }
@@ -270,6 +279,8 @@ def charts() -> dict:
         "second: loss min, month, 2024-12; months to low": (round(second.min(), 4), second.idxmin(), round(second.iloc[-1], 4), list(second.index).index(second.idxmin())),
         "largest loss of the index 1871-2024 before 2020, month, peak": (round(fall.loc[:"2020-06"].min(), 4), fall.loc[:"2020-06"].idxmin()),
         "real loss second: bonds real from 2020-07 to low": (round((real_bonds / real_bonds.cummax() - 1).loc["2020-07":].min(), 4), (real_bonds / real_bonds.cummax() - 1).loc["2020-07":].idxmin(), round((real_bonds / real_bonds.cummax() - 1).loc["1979-06":"1982-12"].min(), 4)),
+        "to 2025: yield 2025-12, mean 2025, max 2025, min 2025; 2020 position loss at 2025-12, min after 2020-07": (to_2025.loc["2025-12", "yield"], round(to_2025.loc["2025-01":, "yield"].mean(), 4), to_2025.loc["2025-01":, "yield"].max(), to_2025.loc["2025-01":, "yield"].min(), round(fall_2025.loc["2025-12"], 4), round(fall_2025.loc["2020-07":].min(), 4)),
+        "check: index to 2024 equals index_2025 to 2024": bool(np.allclose(index.values, index_2025.loc[:"2024-12"].values)),
         "duration at 15.32% and 0.62% (modified, 10-year par bond)": (round(float(bond_model.get_modified_duration(100, 0.1532, 10, 0.1532, 2)), 2), round(float(bond_model.get_modified_duration(100, 0.0062, 10, 0.0062, 2)), 2)),
         "one-point rise: price change at 15.32 and at 0.62": (round(bond_model.get_bond_price(100, 0.1532, 10, 0.1632, 2) - 100, 2), round(bond_model.get_bond_price(100, 0.0062, 10, 0.0162, 2) - 100, 2)),
     }
