@@ -113,19 +113,25 @@ def charts() -> dict:
     moodys = text_index(fixed_income.get_moodys_corporate_bond_yields(spread=True)).astype(float)
     spread = moodys.loc["1998-07-01":"1998-12-31", ["Baa", "Aaa"]].dropna()
     premium = ((treasury["20 Year"] - treasury["30 Year"]) * 10000).dropna().to_frame("premium")
+    # the Baa spread up to December 2025, as a monthly average of the daily values
+    moodys_long = text_index(FixedIncome(start_date="1997-01-01", end_date="2025-12-31").get_moodys_corporate_bond_yields(spread=True)).astype(float)
+    baa_long = moodys_long["Baa"].dropna()
+    baa_monthly = baa_long.groupby(baa_long.index.str[:7]).mean().to_frame("Baa")
     out["ltcm-spreads"] = {
         "type": "tabs",
         "title": "Treasury yields, corporate bond spreads and old against new Treasury bonds",
-        "subtitle": "US Treasury par yields of 2, 10 and 30 years and the spread of Moody's Baa and Aaa corporate bond yields over the 10-year Treasury yield, daily, 1 July to 31 December 1998; and the 20-year minus the 30-year Treasury yield in basis points, 2 January 1997 to 31 December 1999",
+        "subtitle": "US Treasury par yields of 2, 10 and 30 years and the spread of Moody's Baa and Aaa corporate bond yields over the 10-year Treasury yield, daily, 1 July to 31 December 1998; and the 20-year minus the 30-year Treasury yield in basis points, 2 January 1997 to 31 December 1999; and the Baa spread as a monthly average, January 1997 to December 2025",
         "note": [
             "The Treasury yields are the par yields the Treasury publishes each day. The corporate spreads are Moody's seasoned Aaa and Baa yields minus the 10-year Treasury yield, as FRED publishes them.",
             "In these years the Treasury sold 30-year bonds and no 20-year bonds. Its 30-year yield followed the bond sold last, and its 20-year yield came from composites of older, off-the-run bonds. I use the gap between the two as a measure of what investors paid for the bond that trades most easily. It is a proxy, because the gap also holds the slope of the curve between 20 and 30 years.",
+            "The tab 1997 to 2025 averages the daily Baa spread over each month. Its highest monthly average came in December 2008, during the financial crisis, and in December 2025 it averaged 1.75 percentage points, against 1.68 on 17 July 1998.",
         ],
         "source": f"{TREASURY_SOURCE}; {MOODYS_SOURCE}",
         "tabs": [
             tab("Treasury yields", chart("line", "Treasury yields", yields, {"2 Year": "2-year", "10 Year": "10-year", "30 Year": "30-year"}, "percent", 4)),
             tab("Corporate spread", chart("line", "Corporate bond yields over the 10-year Treasury yield", spread, {"Baa": "Baa", "Aaa": "Aaa"}, "percent", 4)),
             tab("Old and new bonds", chart("line", "20-year minus 30-year Treasury yield, basis points", premium, {"premium": "20-year minus 30-year yield"}, "number", 0, area=True)),
+            tab("Baa spread, 1997 to 2025", chart("line", "Baa corporate bond yield over the 10-year Treasury yield, monthly average", baa_monthly, {"Baa": "Baa"}, "percent", 4)),
         ],
     }
 
@@ -243,6 +249,10 @@ def charts() -> dict:
         "Baa spread max 1997 to Jul 1998": (moodys.loc["1997-01-01":"1998-07-31", "Baa"].max(), moodys.loc["1997-01-01":"1998-07-31", "Baa"].min(), moodys.loc["1997-01-01":"1998-07-31", "Baa"].mean()),
         "Aaa spread max 1998": (moodys.loc["1998-01-01":"1998-12-31", "Aaa"].idxmax(), moodys.loc["1998-01-01":"1998-12-31", "Aaa"].max()),
         "Baa spread end 1999": moodys.loc[:"1999-12-31", "Baa"].iloc[-1],
+        "Baa spread monthly 2025": baa_monthly["Baa"].loc["2025-01":].round(4).to_dict(),
+        "Baa spread peaks": {period: (baa_long.loc[a:b].idxmax(), baa_long.loc[a:b].max()) for period, (a, b) in {"1998": ("1998", "1999"), "2002": ("2002", "2003"), "2008": ("2008", "2009"), "2020": ("2020", "2021")}.items()},
+        "Baa spread monthly max": (baa_monthly["Baa"].idxmax(), baa_monthly["Baa"].max()),
+        "Baa spread 31 Dec 2025": baa_long.loc["2025-12-31"],
         "Baa yield itself": text_index(fixed_income.get_moodys_corporate_bond_yields()).loc[["1998-07-17", "1998-10-05", "1998-10-16"]].to_dict("index"),
         "premium": {d: prem[d] for d in ("1998-07-17", "1998-08-14", "1998-08-31", "1998-09-23", "1998-10-05", "1998-10-16", "1998-12-31", "1999-12-31")},
         "premium mean 1997 to Jul 1998": (prem.loc["1997-01-01":"1998-07-31"].mean(), prem.loc["1997-01-01":"1998-07-31"].min(), prem.loc["1997-01-01":"1998-07-31"].max()),
