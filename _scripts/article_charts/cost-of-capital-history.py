@@ -89,6 +89,7 @@ def build():
         {
             "Treasury": erp["Treasury Bond Rate"],
             "Premium": erp["Implied Equity Risk Premium"],
+            "Premium dividends": erp["Implied Equity Risk Premium (Dividends)"],
             "Baa": baa,
             "Tax": tax,
             "Debt share": debt_share,
@@ -136,8 +137,15 @@ def main():
         print("correlation premium and Treasury", lo, hi, round(part["Premium"].corr(part["Treasury"]), 2))
     for lo, hi in [(1961, 1968), (1969, 1981), (1982, 2007), (2008, 2021), (2022, 2025)]:
         print(lo, hi, (data.loc[lo:hi].mean() * 100).round(1).to_dict())
+    # the same with the premium on dividends alone, without buybacks
+    dividends = data.assign(**{"Cost of equity": data["Treasury"] + data["Premium dividends"]})
+    for lo, hi in [(1962, 1999), (2000, 2025)]:
+        print("dividends only", lo, hi, "cost of equity per point", [round(v, 2) for v in slope(dividends, "Cost of equity", lo, hi)])
+        part = data.loc[lo - 1 if lo == 1962 else lo : hi]
+        print("dividends only correlation", lo, hi, round(part["Premium dividends"].corr(part["Treasury"]), 2))
+    print("dividends only 2008-2021 cost of equity", round(dividends.loc[2008:2021, "Cost of equity"].mean(), 4))
 
-    markers = [{"x": "1981", "label": "Rates peak"}, {"x": "2008", "label": "Financial crisis"}, {"x": "2022", "label": "Rate hikes"}]
+    markers = [{"x": "1981", "label": "Rates peak"}, {"x": "2008", "label": "Financial crisis"}]
     charts = {
         "wacc-history": {
             "title": "Cost of capital of US companies",
@@ -200,6 +208,20 @@ def main():
             "markers": [{"x": "2012", "label": "Zero rates"}],
             "note": [
                 "Both lines use the same Treasury yield, cost of debt and weights; only the equity risk premium differs. The fixed premium is the average implied premium over 1961 to 2025, so it uses knowledge no one had in the early years.",
+            ],
+        },
+        "wacc-buybacks": {
+            "title": "Implied equity risk premium with and without buybacks",
+            "type": "line",
+            "format": "percent",
+            "digits": 1,
+            "subtitle": "Damodaran's implied equity risk premium of the S&P 500, with the cash paid out as dividends and buybacks and with dividends alone, end of each year, 1961 to 2025",
+            "source": DAMODARAN,
+            "x": x,
+            "series": [series(data, "Premium", "Dividends and buybacks"), series(data, "Premium dividends", "Dividends alone")],
+            "markers": [{"x": "1982", "label": "Buyback rule"}],
+            "note": [
+                "Damodaran counts buybacks gross, without the new shares companies sell, so the premium with buybacks is too high for what shareholders receive on balance, and the premium on dividends alone too low. With dividends alone, a one-point change in the Treasury yield moved the cost of equity by 1.20 points from 1962 to 1999 (t-value 20.6) and by 0.70 points from 2000 to 2025 (t-value 3.2).",
             ],
         },
         "wacc-traps": {
