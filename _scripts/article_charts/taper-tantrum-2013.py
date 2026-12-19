@@ -192,18 +192,24 @@ def charts() -> dict:
     assets.index = [str((week.end_time - pd.Timedelta(days=2)).date()) for week in assets.index]
     assets.index = pd.Index(assets.index)
     assets_two = assets[(assets.index >= "2013-01-01") & (assets.index <= "2014-12-31")] * 1_000_000
+    # where it stands: the same yield from 2013 to the end of 2025, a fetch of its own so that the
+    # 1990 to 2022 series of the other charts stays as it was
+    later = FixedIncome(start_date="2013-01-01", end_date="2025-12-31").get_treasury_rates()
+    later.index = later.index.astype(str)
+    to_2025 = later["10 Year"].dropna().loc["2013-01-02":"2025-12-31"]
     out["tt-taper"] = {
         "type": "tabs",
         "title": "The 10-year Treasury yield and the Federal Reserve's balance sheet",
-        "subtitle": "10-year Treasury par yield, daily, 2 January 2013 to 31 December 2014; and the total assets of the Federal Reserve in US dollars, weekly, over the same two years",
+        "subtitle": "10-year Treasury par yield, daily, 2 January 2013 to 31 December 2014; the total assets of the Federal Reserve in US dollars, weekly, over the same two years; and the 10-year yield, daily, 2 January 2013 to 31 December 2025",
         "note": [
             "Total assets are those of all Federal Reserve Banks together on Wednesday of each week, from the H.4.1 release. They grow with every bond the Federal Reserve buys and hold other items too, so a week's change is not exactly that week's purchases.",
             "The purchases were $85 billion a month until December 2013, were reduced in steps from January 2014 and ended in October 2014.",
         ],
         "source": f"{TREASURY_SOURCE}; {H41_SOURCE}",
         "tabs": [
-            tab("10-year yield", chart("line", "10-year Treasury yield", two_years.to_frame("yield"), {"yield": "10-year Treasury yield"}, "percent", 4)),
+            tab("2013 to 2014", chart("line", "10-year Treasury yield", two_years.to_frame("yield"), {"yield": "10-year Treasury yield"}, "percent", 4)),
             tab("Balance sheet", chart("line", "Total assets of the Federal Reserve", assets_two.to_frame("assets"), {"assets": "Total assets"}, "usd", 0, area=True)),
+            tab("2013 to 2025", chart("line", "10-year Treasury yield, 2013 to 2025", to_2025.to_frame("yield"), {"yield": "10-year Treasury yield"}, "percent", 4)),
         ],
     }
 
@@ -299,6 +305,7 @@ def charts() -> dict:
         "2013 change 21 May -> day 87": {"ten": round(ten["2013-09-24"] - ten[BEFORE], 4), "two": round(treasury["2 Year"]["2013-09-24"] - treasury["2 Year"][BEFORE], 4), "premium": round(model["premium"]["2013-09-24"] - model["premium"][BEFORE], 4)},
         "2021 largest moves": (change.loc["2021-08-27":"2021-12-31"].nlargest(2).round(4).to_dict(), full_multiple.loc["2021-08-27":"2021-12-31"].nlargest(2).round(1).to_dict(), full_multiple.loc["2021-08-27":"2021-12-31"].nsmallest(2).round(1).to_dict()),
         "2021 key days": {d: (round(change[d], 4), round(full_multiple[d], 1)) for d in ["2021-08-27", "2021-09-22", "2021-09-23", "2021-11-03", "2021-11-26", "2021-12-15"]},
+        "to 2025": (to_2025.index[-1], to_2025.iloc[-1], to_2025.idxmin(), to_2025.min(), to_2025.loc["2015-01-01":].idxmax(), to_2025.loc["2015-01-01":].max(), to_2025.loc["2016-01-01":"2019-12-31"].idxmax(), to_2025.loc["2016-01-01":"2019-12-31"].max(), to_2025.loc["2025-01-01":].min(), to_2025.loc["2025-01-01":].max()),
         "2021 days at 3 or more": int((full_multiple.loc["2021-08-27":"2022-01-03"] >= 2.95).sum()),
     }
     for name, value in facts.items():
