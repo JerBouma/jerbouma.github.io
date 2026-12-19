@@ -4,7 +4,7 @@ seo_title: "Pound to Dollar Exchange Rate History Since 1791"
 date: 2029-04-10 15:00:00 +0200
 last_modified_at: 2029-04-10
 permalink: /articles/pound-to-dollar-exchange-rate-history
-excerpt: "A pound bought $4.56 in 1791 and $1.28 in 2024, which is 72% less. After consumer prices in both countries the fall is 9.7%, and nearly all of it came after 1931."
+excerpt: "For well over a century a pound bought almost five dollars, until wars, devaluations and British inflation wore most of that away."
 description: "The pound to dollar exchange rate history from 1791 to 2024: from $4.56 to $1.28, a fall of 72%, through the gold standard, three devaluations and the float."
 layout: single
 classes: wide-sidebar article-document
@@ -13,11 +13,7 @@ collection: article
 tags: [Macroeconomics, History]
 share: true
 series: history
-standfirst: "For 140 years the pound hardly moved against the dollar, and then it lost three quarters of its value. Most of that fall follows from what happened to prices in Britain and the United States."
-key_points:
-  - "A pound bought $4.56 on average in 1791 and $1.28 in 2024, a fall of 71.9%, and the last year above $4 was 1948."
-  - "Under the gold standard from 1879 to 1913 the yearly rate was never more than 0.8% from the parity of $4.8665, and three devaluations then took the official rate to $2.40 by 1967."
-  - "After consumer prices the fall from 1791 to 2024 is 9.7%, but that anchor works slowly: the rate after prices moved between 82.7 and 150.3 with the average of 1879 to 1913 at 100."
+standfirst: "For more than a century the pound and the dollar were tied to each other through gold. What happened after that tie broke says a great deal about prices in both countries."
 cover:
   image: /assets/images/articles/pound-to-dollar-exchange-rate-history/cover.jpg
   alt: "Watercolour of the steamship Great Eastern at anchor in a calm bay with four smaller ships around it, flying British and American flags from their masts under a hazy sky."
@@ -28,13 +24,11 @@ cover:
   license: "https://creativecommons.org/publicdomain/zero/1.0/"
 ---
 
-In 1791 a pound sterling bought $4.56 on average. In 2024 it bought $1.28, which is 71.9% less.
+In the 1790s the young United States had only just made the dollar its money, and a pound sterling bought about four and a half of them. In 2024 a pound bought about one and a quarter dollars. Did the pound lose that value bit by bit over two centuries, or did something happen at particular moments? And how much of it was a real loss for someone holding pounds?
 
-Did the pound lose that value bit by bit over 233 years? For the first 140 of them it lost nothing. Until 1931 the rate kept returning to the same level, and from 1879 to 1913 it was never more than 0.8% away from its gold parity. The fall came afterwards, first in three devaluations that took the official rate to $2.40 by 1967, and then in a floating rate from 1972. Most of it follows from prices, because British consumer prices rose 3.2 times as much as American ones, and after consumer prices the pound of 2024 was 9.7% below that of 1791. Anyone who holds assets in another currency for decades depends on that link between prices and the exchange rate, and on how long the rate can stay away from it. I follow the yearly rate from 1791 to 2024 in the Bank of England's millennium of macroeconomic data, extended with the daily rates of the Bank for International Settlements, which start in 1953.
+## In the Gold Years Only Wars Moved the Rate
 
-## A Pound Bought $4.56 in 1791 and $1.28 in 2024
-
-Both currencies exist under the same name over the whole period, which makes this one of the few exchange rates that can be followed for more than two centuries. Dollars for one pound per year:
+For most of the nineteenth century both countries promised to pay out their money in a fixed weight of gold, and so the price of one in the other was set by the gold in them. The rate kept returning to the same level for well over a century before it started on its long way down:
 
 {% capture code_long %}
 ```python
@@ -66,17 +60,13 @@ last_year_above_2 = pound[pound > 2].index.max()
 {% endcapture %}
 {% include ft-chart.html id="gbp-long" src="/assets/data/article-charts.json" label="US dollars for one pound sterling per year, 1791 to 2024" code=code_long mcp="Using the Bank of England's millennium of macroeconomic data, how many US dollars did one pound buy in each year from 1791 to 2016, in which years was the rate highest and lowest, and what was the last year in which a pound bought more than 4 dollars?" %}
 
-**From $4.56 in 1791 to $1.28 in 2024 the pound lost 71.9% against the dollar.** The chart has two halves. To the left of 1931 the line keeps coming back to the same level, and to the right of it the line goes down in steps and does not come back.
+**Twice a war made one of the two countries stop paying its notes in gold.**
 
-The highest point of the series is a fall of the dollar. In 1864 a pound cost $9.97, twice the usual rate, and the reason is that the United States had stopped paying its notes in gold at the end of 1861 to pay for the Civil War. The rate of those years is in paper dollars, the greenbacks, and it came back to the old level when gold payments were resumed on 1 January 1879.
+The first time it was Britain. In 1797, with the country at war with revolutionary France and a French landing in Wales setting off a run on the Bank of England's gold, the government told the Bank to stop paying out, and it took until 1821 to return to gold. That story is told in the article on [the Bank Restriction Act of 1797](/articles/bank-restriction-act-1797). The second time it was the United States. To pay for the Civil War the United States stopped paying gold for its notes at the end of 1861 and printed the 'greenbacks', paper dollars that were worth less than the gold they had stood for.[^gold] In 1864 a pound cost almost ten of those paper dollars, twice its usual price. It was the dollar that had fallen, and when the United States went back to gold in 1879 the rate returned to where it had been.
 
-The early years moved for a similar reason on the British side. The Bank of England did not pay its notes in gold between 1797 and 1821, and in that period the yearly rate went as low as $3.62 in 1812 and as high as $5.22 in 1816.
+## Merchants Kept the Rate in Line
 
-After 1948 no year had a rate above $4, and after 2007 no year had one above $2. The lowest yearly average of the whole series is the $1.24 of 2022.
-
-## Under Gold the Rate Stayed Within 0.8% of $4.87
-
-Why did the rate keep returning to the same level? Both countries defined their currency as a weight of gold. The number of dollars with the same gold content as one pound is called the parity, and from 1837 it was $4.8665. The distance of the yearly rate to that parity, with the years from 1879 to 1913 in the second tab:
+Under gold, the price of a pound in dollars had a natural level. Both currencies were a weight of gold, and the number of dollars with the same gold content as one pound, about $4.87, is called the parity.[^gold] In the decades before the First World War the rate hardly ever left it:
 
 {% capture code_gold %}
 ```python
@@ -106,13 +96,13 @@ average_change = change.loc[1879:1913].mean()
 {% endcapture %}
 {% include ft-chart.html id="gbp-gold" src="/assets/data/article-charts.json" label="Distance of the yearly dollar rate of the pound to its gold parity of 4.8665 dollars, 1821 to 1931" code=code_gold mcp="Using the Bank of England's millennium of macroeconomic data, how many US dollars did one pound buy in each year from 1879 to 1913, and how far was each year from the gold parity of 4.8665 dollars?" %}
 
-**From 1879 to 1913 the yearly rate was never more than 0.8% away from $4.8665, and in 34 of the 35 years it was within 0.5%.** The rate changed by 0.2% in an average year. No government had to defend that level, because anyone could do it for a profit. When a pound became much cheaper in dollars than its gold content, it paid to buy pounds, exchange them for gold at the Bank of England and ship the gold to New York. The cost of shipping, insurance and lost interest was well under 1% of the amount, and that cost set how far the rate could move.
+**From 1879 to the First World War the rate never even moved 1% away from the parity.**
 
-The earlier gold period was less tight. From 1821 to 1861 the rate stayed within 2% of the parity in 37 of the 41 years, which fits a time when the crossing took weeks and the price in London was known in New York only when a ship arrived. In July 1866 the first lasting telegraph cable across the Atlantic was completed, and the rate between the pound and the dollar got its trading name, 'cable', from it.
+No government had to defend that level, because merchants and bankers did it for a profit. When a pound became much cheaper in dollars than the gold in it, it paid to buy pounds, change them into gold at the Bank of England and ship the gold to New York. The cost of shipping, insurance and the interest lost on the way was well under 1%, and that cost set how far the rate could stray. Before the Civil War the band was a little wider, in a time when the crossing took weeks and news from London reached New York only when a ship arrived. In 1866 the steamship Great Eastern laid the first lasting telegraph cable across the Atlantic, and traders call the rate between the pound and the dollar 'cable' after it.
 
-## Three Steps Took the Pound From $4.86 to $2.40
+## Three Devaluations Cut the Pound in Half
 
-The First World War ended that system for a while. The rate was held near $4.76 with borrowed dollars during the war, fell to $3.66 on average in 1920 once the support stopped, and was brought back to the old parity in April 1925. On 21 September 1931 Britain left gold for good. The yearly rate from 1913 to 1972:
+The First World War ended that world. Britain kept the rate close to its old level during the war with borrowed dollars, let it fall once the support stopped, and brought it back to the old parity in 1925. It did not last. In September 1931, in the middle of the Great Depression and after weeks in which foreign money was pulled out of London, the Chancellor Philip Snowden told Parliament that "we had no alternative but to suspend the gold convertibility of the currency".[^1931] Over the next forty years the pound went down in steps:
 
 {% capture code_steps %}
 ```python
@@ -140,15 +130,15 @@ lowest_and_highest_1950_to_1966 = pound.loc[1950:1966].agg(["min", "max"])
 {% endcapture %}
 {% include ft-chart.html id="gbp-steps" src="/assets/data/article-charts.json" label="US dollars for one pound sterling per year, 1913 to 1972" code=code_steps mcp="Using the Bank of England's millennium of macroeconomic data, how many US dollars did one pound buy in each year from 1913 to 1972, and by how much did the rate fall between 1930 and 1932, between 1948 and 1950 and between 1966 and 1968?" %}
 
-Leaving gold did not lower the pound for long. The average of 1932 was $3.50, which is 27.9% below 1930, but in 1933 and 1934 the United States devalued the dollar against gold as well, and in 1934 a pound bought $5.04 again.
+**Each fixed rate held for as long as there were reserves to defend it, and then fell in one step.**
 
-The lasting falls were official decisions. At the outbreak of war in September 1939 the rate was fixed at $4.03, on 18 September 1949 it was lowered to $2.80, and on 18 November 1967 to $2.40. **Together the three steps took the pound from $4.8665 to $2.40, a fall of 50.7%.**
+The fall of 1931 was undone within a few years, because in 1933 and 1934 President Roosevelt cut the gold value of the dollar as well. The steps that stayed were official. At the outbreak of the Second World War the rate was fixed at $4.03. In 1949, with Britain short of dollars to pay for imports, it was lowered to $2.80, and in November 1967, after years of trade deficits and runs on sterling, Harold Wilson's government lowered it once more, to $2.40.[^callaghan] That story has its own article, [the 1967 pound devaluation](/articles/pound-devaluation-1967).
 
-Between the steps the rate hardly moved, and from 1950 to 1966 the yearly average stayed between $2.79 and $2.81. A fixed rate does not adjust in small amounts. It holds while the reserves last and then moves by 14.3% or 30.5% over a weekend, which is the same pattern as [the Mexican peso losing half its value in 80 days after its band broke in December 1994](/articles/tequila-crisis-1994).
+In between the steps the rate hardly moved, and each step came over a weekend, once the government had decided it could no longer hold the old rate. The Mexican peso went the same way when [its band broke in December 1994](/articles/tequila-crisis-1994).
 
-## From 1972 to 2024 the Pound Ranged Between $1.04 and $2.58
+## The Market Took Over in 1972
 
-On 23 June 1972 the British government let the pound float, which means that the market sets the rate and nobody promises a level. The rate on every trading day from then to the end of 2024:
+The system of fixed rates set up after the Second World War, with the dollar tied to gold and the other currencies tied to the dollar, came apart in the early 1970s, after the United States stopped exchanging dollars for gold in August 1971. In June 1972, during another run on sterling, the Chancellor Anthony Barber announced that "as a temporary measure, sterling will be allowed to float".[^float] It has floated ever since, which means the market sets the rate every day and nobody promises a level:
 
 {% capture code_float %}
 ```python
@@ -177,15 +167,13 @@ average_change = per_year.pct_change().abs().loc[1973:2024].mean()
 {% endcapture %}
 {% include ft-chart.html id="gbp-float" src="/assets/data/article-charts.json" label="US dollars for one pound sterling on each trading day, 23 June 1972 to 31 December 2024" code=code_float mcp="Using the daily exchange rates of the Bank for International Settlements, how many US dollars did one pound buy on each trading day from 23 June 1972 to 31 December 2024, and on which days was the rate highest and lowest?" %}
 
-**The highest quote of the floating pound is the $2.5833 of 4 June 1973 and the lowest the $1.0385 of 26 February 1985.** The first quote of the float was $2.50 and the last of 2024 was $1.2530, so over these 52 years the pound halved once more.
+**Without a promise to hold it, the pound moved more in an ordinary year than it had in decades under gold.**
 
-It did so with swings that the fixed rates never had. The pound went from $2.4540 on 24 October 1980 to its low of February 1985, a fall of 57.7%, and from $2.1066 on 8 November 2007 to $1.3631 on 23 January 2009, a fall of 35.3%.
+The swings were large in both directions. In the early 1980s the pound lost more than half of its dollar value in less than five years, as the dollar soared, and in February 1985 a pound bought barely more than a dollar. During the financial crisis of 2008 it lost about a third in little over a year. Over the half century of floating the pound halved once more, with most of the days below $2.
 
-The yearly average changed by 6.5% in an ordinary year, against 0.2% under gold. On 87.4% of the trading days in the chart a pound cost less than $2.
+## Prices Explain Most of the Fall
 
-## After Prices the Pound of 2024 Was 9.7% Below 1791
-
-A pound that buys fewer dollars is not worth less to its holder if those dollars buy more goods than before. The rate after consumer prices, also called the real exchange rate, takes that into account: it is dollars per pound, multiplied by British consumer prices and divided by American ones. Both rates, with the average of the gold standard years 1879 to 1913 at 100:
+A pound that buys fewer dollars isn't worth less to the person who holds it if those dollars buy more than before. The rate after consumer prices, also called the real exchange rate, takes that into account by adjusting the rate for the prices in both countries. The idea behind it is called [purchasing power parity](/articles/purchasing-power-parity): over long periods an exchange rate should move to make up for the difference in inflation between two countries. Once prices are taken into account, most of the pound's long fall disappears:
 
 {% capture code_real %}
 ```python
@@ -233,23 +221,15 @@ half_life_in_years = np.log(0.5) / np.log(persistence)
 {% endcapture %}
 {% include ft-chart.html id="gbp-real" src="/assets/data/article-charts.json" label="Dollar rate of the pound before and after consumer prices in both countries, 1791 to 2024, average of 1879 to 1913 = 100" code=code_real mcp="Using the Bank of England's millennium of macroeconomic data, what were the dollar rate of the pound and the real dollar rate of the pound in each year from 1791 to 2016, and by how much did each change over the whole period?" %}
 
-**Between 1791 and 2024 the pound lost 71.9% against the dollar and 9.7% after consumer prices.** The sum is easiest to follow from 1913, the last year of the gold standard, because consumer prices are measured better from then on.
+**Measured by what it buys, the pound of 2024 was worth only about a tenth less in dollars than the pound of 1791.**
 
-Between 1913 and 2024 British prices rose 107.7 times and American prices 31.7 times, which is 3.4 times as much. The pound fell 73.7% against the dollar over those years, and after prices about a seventh of that fall is left.
+Since 1913 prices in Britain rose more than three times as much as prices in the United States, and nearly all of the pound's fall against the dollar in those years is that difference.
 
-So the long fall of the pound is mostly a record of higher inflation in Britain than in the United States. This idea is known as purchasing power parity: over long periods an exchange rate moves to offset the difference in inflation between two countries. The chart supports it for two centuries, and it also shows how loose the link is within one.
+The link is loose, though. The rate after prices can stay well above or below its average for years, as it did in 1980, when the pound bought far more in America than usual, and five years later, when it bought far less. The devaluations look different in this light as well. After eighteen years at $2.80, British prices had risen enough to make the pound dear again, and the step of 1967 brought the rate after prices back to about where it had been in the gold standard years. The float did the same in the 1980s, only without anyone deciding it.
 
-With 1879 to 1913 at 100, the rate after prices went as low as 82.7 in 1950 and as high as 150.3 in 1980, and in 120 of the 146 years from 1879 it was between 80 and 120.
+## Then and Now: A Referendum Instead of a Devaluation
 
-A distance to the average of the whole period halved in about 3.4 years. That number comes from a simple regression of each year on the year before, and other methods and price indices give longer periods, so I would take it as an order of size.
-
-The devaluations read differently in this chart. Before the step of 1949 the rate after prices stood at 111.6, and before that of 1967 at 115.2. After 18 years at $2.80 British prices had risen enough to make the pound dear again, and the devaluation brought the rate after prices back to 97.9 in 1968.
-
-The float did the same without a decision. From 150.3 in 1980 the rate after prices fell to 89.0 in 1985.
-
-## Then and Now: After the 2016 Referendum the Pound Fell 18.9% Without a Peg
-
-A later fall shows what a step looks like when the market sets the rate. On 23 June 2016 the United Kingdom voted to leave the European Union, and the result became known in the night after. The pound in the 390 trading days after that date, to 29 December 2017, next to the same number of days after the devaluation of 1967:
+On 23 June 2016 the United Kingdom voted to leave the European Union, a result that markets had not expected and that became known during the night. The next day the pound had its largest fall on a single day since it started to float:
 
 {% capture code_then_now %}
 ```python
@@ -258,7 +238,7 @@ import pandas as pd
 
 from financetoolkit import Economics
 
-economics = Economics(start_date="1953-01-01", end_date="2024-12-31")
+economics = Economics(start_date="1953-01-01", end_date="2025-12-31")
 
 daily = economics.get_exchange_rates(countries="United Kingdom", period="daily")
 daily = 1 / daily["United Kingdom"].dropna().astype(float)
@@ -277,22 +257,33 @@ index = after / after.iloc[0] * 100
 first_day = index.iloc[1]
 lowest = index.agg(["min", "idxmin"])
 last_day = index.iloc[-1]
+
+# the second tab: the daily rate from the day of the vote to the end of 2025
+since_vote = daily.loc["2016-06-23":"2025-12-31"]
+lowest_since_vote = since_vote.agg(["idxmin", "min"])
+days_back_at_the_vote_level = (since_vote.iloc[1:] >= since_vote.iloc[0]).sum()
+december_2025 = daily.loc["2025-12-01":"2025-12-31"].mean()
 ```
 {% endcapture %}
-{% include ft-chart.html id="gbp-then-now" src="/assets/data/article-charts.json" label="US dollars per pound in the 390 trading days after 17 November 1967 and after 23 June 2016, last quote before the fall = 100" code=code_then_now mcp="Using the daily exchange rates of the Bank for International Settlements, how many US dollars did one pound buy on each trading day from 23 June 2016 to 29 December 2017, by how much did the rate fall on 24 June 2016, and on which day was it lowest?" %}
+{% include ft-chart.html id="gbp-then-now" src="/assets/data/article-charts.json" label="US dollars per pound in the 390 trading days after 17 November 1967 and after 23 June 2016, last quote before the fall = 100, and from 23 June 2016 to 31 December 2025" code=code_then_now mcp="Using the daily exchange rates of the Bank for International Settlements, how many US dollars did one pound buy on each trading day from 23 June 2016 to 31 December 2025, by how much did the rate fall on 24 June 2016, on which day was it lowest, and what was the average in December 2025?" %}
 
-**A pound cost $1.4870 on 23 June 2016 and $1.2066 on 16 January 2017, which is 18.9% less.** The first day took 7.8%, the largest fall on one day in the floating period to 2024.
+**In 1967 the government picked the new level overnight, while in 2016 the market took more than half a year to find it.**
 
-In 1967 the whole move came at once. The last quote at the old rate was $2.7816 and the first at the new one $2.4254, and 390 trading days later the pound stood at 85.9% of its old level. In 2016 nobody chose the new level, and the market took 146 trading days to find the low. On 29 December 2017 the pound was at $1.3517, or 90.9% of the rate on the day of the vote, and on none of the days in between had it been back above the $1.3704 of the first day after it.
+Once the new rate of 1967 was in place, the pound stayed close to it. After the referendum it kept falling for months, as investors tried to work out what leaving would mean for trade and for the City of London, and it hit its low early in 2017. After prices it was cheap by the measure of two centuries, though not cheaper than it had been in 1985.
 
-The rate after prices fell with it. Its yearly average went from 106.2 in 2015 to 89.5 in 2017, with 1879 to 1913 at 100. That is close to the 89.0 of 1985 and above the 82.7 of 1950, so the pound after the referendum was cheap by the measure of two centuries without being outside what the series had seen before.
+The pound never got back to where it had been on the day of the vote. Its lowest point came in September 2022, after a budget of large unfunded tax cuts made investors sell British government bonds and the Bank of England had to step in, a story told in the article on [the gilt crisis of 2022](/articles/uk-gilt-crisis-2022).[^boe] In December 2025 a pound bought about $1.34 on average, around a tenth less than on the day of the referendum.
 
-The series to watch is therefore the rate after consumer prices against its own long average, and how far and how long it has been away from it. This rests on the two countries staying alike. If one of them became much more productive than the other for a long time, the average itself would move, and the 233 years in the data would say little about the level to expect.
+What I would watch is the rate after consumer prices against its own long average, and how far and how long it has been away from it. That rests on the two countries staying alike. If one of them became much more productive than the other for a long time, the average itself would move, and two centuries of data would say little about the level to expect.
 
+[^gold]: [Lawrence H. Officer, "Gold Standard", EH.net Encyclopedia of Economic and Business History](https://eh.net/encyclopedia/gold-standard/){:target="_blank"}
+[^1931]: [Hansard, House of Commons, "Gold Standard (Amendment) Bill", 21 September 1931](https://api.parliament.uk/historic-hansard/commons/1931/sep/21/gold-standard-amendment-bill){:target="_blank"}
+[^callaghan]: [James Callaghan, statement on the exchange rate, House of Commons, 20 November 1967](https://api.parliament.uk/historic-hansard/commons/1967/nov/20/lbexchange-rate){:target="_blank"}
+[^float]: [Hansard, House of Commons, "£ Sterling", 23 June 1972](https://api.parliament.uk/historic-hansard/commons/1972/jun/23/lb-sterling){:target="_blank"}
+[^boe]: [Bank of England, gilt market operation, 28 September 2022](https://www.bankofengland.co.uk/news/2022/september/bank-of-england-announces-gilt-market-operation){:target="_blank"}
 
 ### Data and method
 
-**Source:** the Bank of England's "[A millennium of macroeconomic data](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}" (version 3.1), yearly dollar rate of the pound, 1791 to 2016; the daily [US dollar exchange rates](https://data.bis.org/topics/XRU){:target="_blank"} of the Bank for International Settlements, 10 August 1953 to 31 December 2024; yearly consumer prices of the United Kingdom and the United States from the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"}, 1791 to 2024.
+**Source:** the Bank of England's "[A millennium of macroeconomic data](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}" (version 3.1), yearly dollar rate of the pound, 1791 to 2016; the daily [US dollar exchange rates](https://data.bis.org/topics/XRU){:target="_blank"} of the Bank for International Settlements, 10 August 1953 to 31 December 2024, and to 31 December 2025 for the second tab of the last chart; yearly consumer prices of the United Kingdom and the United States from the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"}, 1791 to 2024.
 
 **How the series is built:** the yearly rate is an average over the year in US dollars per pound. The daily rate is one quote per trading day, published as pounds per dollar to four decimals. The parity of $4.8665 follows from the gold content of the two currencies from 1837.
 
