@@ -4,7 +4,7 @@ seo_title: "History of Oil Prices Since 1861, Adjusted for Inflation"
 date: 2029-02-27 15:00:00 +0100
 last_modified_at: 2029-02-27
 permalink: /articles/history-of-oil-prices
-excerpt: "A barrel of crude oil cost $8.06 in 1864, which is $161 in dollars of 2024 and more than in any later year. For the 93 years from 1880 to 1972 it averaged $25, and from 1974 to 2024 three times that."
+excerpt: "The price of a barrel of oil from the first wells in Pennsylvania to the war in Ukraine, after inflation, and who set it in each period."
 description: "The history of oil prices from 1861 to 2024, adjusted for inflation: $161 a barrel in 1864, $25 on average from 1880 to 1972 and $77 from 1974 to 2024."
 layout: single
 classes: wide-sidebar article-document
@@ -13,11 +13,7 @@ collection: article
 tags: [Macroeconomics, History]
 share: true
 series: history
-standfirst: "Over 164 years the oil price had no steady trend. It had three periods with their own level, and the calm one in the middle was the exception."
-key_points:
-  - "A barrel of crude oil cost $8.06 in 1864, which is $161.06 in dollars of 2024, more than the average of any later year, including 2008 ($141.70) and 2011 ($155.15)."
-  - "From 1880 to 1972 the barrel averaged $25.47 in dollars of 2024, and from 1974 to 2024 it averaged $77.18, three times as much."
-  - "The calm did not last: the price was unchanged in 15 of the 23 years from 1948 to 1970, and from 1973 to 2024 it moved by more than 25% in 20 of the 52 years."
+standfirst: "The first oil wells were drilled in Pennsylvania just before the American Civil War. Since then the barrel has gone through booms, a long century of control and half a century of OPEC, and each period had a price of its own."
 cover:
   image: /assets/images/articles/history-of-oil-prices/cover.jpg
   alt: "Sepia photograph of an oil field at Pithole in Pennsylvania in the 1860s, with large round wooden storage tanks, wooden derricks between the trees and horse-drawn wagons loaded with barrels."
@@ -28,13 +24,11 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In 1864 a barrel of crude oil cost $8.06 on average in the United States. In dollars of 2024 that is $161, more than the average of any year after it, including 2008 and 2011.
+In the summer of 1859 Edwin Drake struck oil with a well of 69 feet near Titusville, in the hills of western Pennsylvania. Lamp oil had until then come from whales, lard or coal, and it was dear, so the news set off a rush. Drillers sank wells all over the region, and within two years so much oil came up that by the end of 1861 a barrel sold for next to nothing. What followed was more than a century and a half of booms, cartels, wars and crashes. Has oil become more expensive over all those years? I follow the price of a barrel from 1861 to 2024, after inflation, and look at who set it in each period.
 
-Has oil become more expensive over time? Over 164 years it has not followed a steady trend. The price had three periods with their own level: an average of $70 a barrel in dollars of 2024 from 1861 to 1879, $25 over the 93 years from 1880 to 1972, and $77 from 1974 to 2024. A long-run average of the oil price is used in budgets, valuations and inflation scenarios, and an average that runs across these periods describes none of them. I follow the yearly price from 1861 to 2024 in the Bank of England's millennium of macroeconomic data, extended with the World Bank's commodity prices, and the monthly price of Brent from 1962.
+## The Civil War Made Oil Dear
 
-## The Dearest Barrel Was Sold in 1864
-
-The price of a barrel rose from $0.49 in 1861 to $80.71 in 2024, which is 165 times as much. Most of that comes from the dollar losing value, because US consumer prices rose 35.6 times over the same years. The price after consumer prices, in dollars of 2024, with the price in dollars of the time in the second tab:
+The glut did not last. Many of the first drillers gave up after the collapse of 1861, water flooded other wells, and from 1862 production fell. At the same time the Civil War raised the demand for almost everything, cut the North off from the turpentine of the South and brought a heavy tax on alcohol, which until then had competed with oil as a fuel for lamps.[^hamilton] Prices from so long ago only compare after inflation is taken out, so I put every year in dollars of 2024. What a barrel cost in the first years of the industry and in every year after:
 
 {% capture code_long %}
 ```python
@@ -71,15 +65,13 @@ average, median = real_price.mean(), real_price.median()
 {% endcapture %}
 {% include ft-chart.html id="oh-long" src="/assets/data/article-charts.json" label="Price of a barrel of crude oil per year in dollars of 2024 and in dollars of the time, 1861 to 2024" code=code_long mcp="Using the Bank of England's millennium of macroeconomic data, what was the dollar oil price in each year from 1861 to 2016, in dollars of the time and deflated with the consumer prices of the United States, and in which years was the deflated price highest?" %}
 
-**In dollars of 2024 the barrel of 1864 cost $161.06, against $155.15 in 2011, the highest year after it, and $141.70 in 2008.** After consumer prices the price of 2024 was 4.6 times that of 1861, but 1861 was one of the cheapest years in the data and only eight of the 164 years were cheaper.
+**After inflation, the barrel of 1864 cost more than in any year since, the peaks of 2008 and 2011 included.** In dollars of 2024 it came to about $160.
 
-The early price moved between those two extremes within three years. Edwin Drake drilled the first commercial well at Titusville in Pennsylvania in August 1859, and by 1861 so many wells were flowing that oil at times sold for less than the wooden barrel it came in. Then the wells ran dry faster than new ones were found, demand for lamp oil kept growing and the Civil War pushed up all prices. From $0.49 in 1861 the price went to $8.06 in 1864.
+In dollars of the time the price rose many times over between 1861 and 2024, but most of that is the dollar losing value, and 1861 itself was one of the cheapest years in the data. A price above $100 in dollars of 2024 was rare. It came in a few of the first years of the industry, around the turn to the 1980s, in the decade before 2015 and once more in 2022.
 
-Over the whole period the barrel averaged $46.73 in dollars of 2024, and in half of all years it cost less than $31.01. A price above $100 was rare. It happened in 16 of the 164 years: in 1864, 1865 and 1871, from 1979 to 1982, and then in nine of the 17 years from 2006 to 2022.
+## Standard Oil and the Texas Regulators
 
-## For 93 Years the Barrel Averaged $25
-
-The years above $100 lie at the two ends of the chart, and between them is a stretch of almost a century in which little seems to happen. The average price of each decade shows how different the middle was:
+After the war the boom and bust repeated a few times, until large new fields in Pennsylvania, and later in Texas, California and Oklahoma, made oil plentiful. By about 1880 Standard Oil refined most of the oil in the United States. Electric light replaced the oil lamp, and oil found new buyers in factories, railways and later cars. The average price per decade, after inflation:
 
 {% capture code_decades %}
 ```python
@@ -119,17 +111,13 @@ trend = np.polyfit(np.arange(93), np.log(real_price.loc[1880:1972]), 1)[0]
 {% endcapture %}
 {% include ft-chart.html id="oh-decades" src="/assets/data/article-charts.json" label="Average price of a barrel of crude oil per decade in dollars of 2024, 1861 to 2024" code=code_decades mcp="Using the Bank of England's millennium of macroeconomic data, what was the dollar oil price deflated with the consumer prices of the United States in each year from 1880 to 2016, and what was its average from 1880 to 1972 and from 1974 to 2016?" %}
 
-**From 1880 to 1972 the barrel averaged $25.47 in dollars of 2024, and from 1974 to 2024 it averaged $77.18, three times as much.** In the nine decades from the 1880s to the 1960s the average of a decade stayed between $18 and $33. The first 19 years, from 1861 to 1879, had averaged $70.26.
+**For almost a century, from 1880 to the early 1970s, a barrel cost about $25 in dollars of 2024.** Over those years the price drifted slightly lower.
 
-Within the 93 years the price did not rise. A straight line through it falls by 0.6% a year, and the lowest price of the whole series is the $13.41 of 1931, the year after the East Texas field was found and flooded a market that was already shrinking. A resource that cannot be replaced is expected to become dearer as it is used up. For almost a century new fields and better drilling kept ahead of that.
+That is not what you would expect from a resource that cannot be replaced, which should become dearer as it is used up. For all those years new fields and better drilling kept ahead of the growing demand. The lowest price of the whole series came in 1931, in the Great Depression, when the giant East Texas field had just started to produce and flooded a market in which demand was falling. Regulators in Texas and Oklahoma answered by limiting how much each well could pump, and from the 1930s the Texas Railroad Commission decided how much oil came out of the largest producing state.
 
-The periods also match who decided how much oil was pumped. By about 1880 Standard Oil refined most of the oil in the United States, and from the 1930s the Texas Railroad Commission set how much each well in Texas could produce. After 1945 a handful of large oil companies posted the price of Middle Eastern oil. In October 1973 the producing countries of OPEC began to set the price themselves, and the average of 1974 was $73.67, against $23.24 the year before. The data shows that the level changed when control changed hands. That one caused the other is my reading, and it is also the common one.
+## The Oil Companies Posted the Price
 
-The years after 1974 are less of a piece than the 93 before. The barrel averaged $41.91 from 1986 to 2003, $117.58 from 2004 to 2014 and $76.92 from 2015 to 2024.
-
-## In 15 of 23 Years the Price Did Not Move at All
-
-The level is one half of the difference between the periods, and how much the price moved from year to year is the other. I measure that with the size of the yearly change, where a rise of 30% and a fall of 30% both count as 30%. The average size per decade, and in the second tab the change of every year:
+After the Second World War the Texas Railroad Commission forecast the demand for oil each month and set the output of the wells to match it, so discounts and premiums rarely lasted long enough to change the price. The price of Middle Eastern oil was posted by a handful of large oil companies and changed only when they chose to. How much the price moved from one year to the next, with a rise and a fall of the same size counted alike, decade by decade:
 
 {% capture code_moves %}
 ```python
@@ -165,17 +153,13 @@ size_per_period = {period: change.loc[period[0] : period[1]].abs().mean() for pe
 {% endcapture %}
 {% include ft-chart.html id="oh-moves" src="/assets/data/article-charts.json" label="Average size of the yearly change of the crude oil price per decade and the change of each year, 1862 to 2024" code=code_moves mcp="Using the Bank of England's millennium of macroeconomic data, what was the dollar oil price in each year from 1945 to 1986 and by how much did it change against the year before, and in how many years from 1948 to 1970 did it not change at all?" %}
 
-**In 15 of the 23 years from 1948 to 1970 the price was the same as the year before.** The average yearly change was 2.8% in the 1950s and 1.4% in the 1960s, against 77.3% in the 1860s and 46.6% in the 1970s.
+**From the late 1940s to 1970 the price was the same as the year before in two years out of three.**
 
-The calm was the exception, and it came from how the price was set. The posted price of those years was fixed by the oil companies and changed only when they chose to. Before it, from 1880 to 1947, the price moved by 18.6% in an average year. From 1986 to 2024, when oil was priced on the spot and futures markets, it moved by 24.0%. A traded oil price moves by about a fifth in an ordinary year, in the age of Standard Oil as much as in the age of futures.
+That calm was the exception. From the 1880s to the 1940s the price had moved by about a fifth in an ordinary year, and since the late 1980s, when oil came to be priced on the spot and futures markets, it has moved by about a quarter. Part of the stillness also comes from how the price was recorded, since a posted price moves less than a traded one.
 
-Large moves are common as well. From 1973 to 2024 the price changed by more than 25% in 20 of the 52 years, and in the first 18 years of the industry it did so in 11.
+## OPEC Took Over
 
-The four largest rises were those of 1974 (252%), 1863 (200%), 1864 (156%) and 1979 (125%). The four largest falls were all close to a half: 50.8% in 1878, 49.7% in 1873, 47.6% in 1986 and 47.0% in 2015, the year at the centre of [the fall of Brent by 72% between June 2014 and January 2016](/articles/oil-price-crash-2014).
-
-## The High of November 1979 Stood for 28 Years
-
-Yearly averages hide the highs, so for those I turn to the monthly price of Brent, the North Sea crude that serves as the benchmark for most of the world's oil. The drawdown, the distance of a price to its highest earlier level, shows how long a high stood. Brent after consumer prices, and in the second tab its distance to the highest earlier level:
+The calm ended in the autumn of 1973. Egypt and Syria attacked Israel in October, and the Arab members of OPEC stopped oil exports to the United States and other countries that supported Israel and cut their output.[^embargo] From then on the producing countries set the price instead of the oil companies, the price of a barrel jumped and Americans queued at petrol stations. Five years later the revolution in Iran halted much of its oil output, the Shah fled, and the queues came back.[^iran] Brent, the North Sea crude that serves as the benchmark for most of the world's oil, month by month after inflation, through the shocks of the 1970s and everything that came after them:
 
 {% capture code_monthly %}
 ```python
@@ -205,15 +189,15 @@ share_more_than_half_below = (below_the_high.loc["1979-11":] < -0.5).mean()
 {% endcapture %}
 {% include ft-chart.html id="oh-monthly" src="/assets/data/article-charts.json" label="Monthly price of Brent crude oil in dollars of December 2024 and its distance to the highest earlier level, 1962 to 2024" code=code_monthly mcp="Using the World Bank commodity price data, what was the monthly price of Brent crude oil deflated with the consumer prices of the United States from January 1979 to December 2024, in which months was it highest, and in which month did it first pass its level of November 1979 again?" %}
 
-**The price of November 1979, $42.00 a barrel or $174.64 in dollars of December 2024, was not passed until May 2008, which is 342 months later.** At the lowest point, in December 1998, a barrel cost $9.80, and after consumer prices that was 89.2% below the high.
+**The high reached at the end of 1979 was not passed for almost 30 years.**
 
-The high that replaced it came two months later. In July 2008 Brent averaged $133.90, or $192.12 in dollars of December 2024, and that level had not been reached again when the data ends in December 2024, 197 months later. In April 2020 the price stood 85.1% below it.
+High prices taught the world to use less oil. Demand fell in the early 1980s, and Saudi Arabia shut in most of its production to hold the price up, until it gave up in 1986 and pumped more again, and the price collapsed. When the Asian financial crisis of 1997 and 1998 hit demand, the barrel fell to its lowest level in decades. Then strong growth of the world economy, with oil output that no longer kept up, pushed it to a new high in the summer of 2008, just before the financial crisis brought it down again. That high had not been passed by the end of 2024, after [the fall of 2014 to 2016](/articles/oil-price-crash-2014) and the collapse in the pandemic of 2020.
 
-A high in the oil price is therefore a poor guide to what follows. From November 1979 to December 2024 the price after consumer prices was at less than half of its earlier high in 67.9% of all months, so a forecast that took the price of 1979 or of 2008 as the new level was too high for many years.
+After 1973 the barrel cost about three times as much on average as in the century before. The data shows that the level changed when control over supply changed hands. That one caused the other is my reading, and it is also the common one, but the prices alone can't prove it.
 
-## Then and Now: The High of 2022 Stayed a Third Below 2008
+## Then and Now: The War in Ukraine Brought a Smaller High
 
-The same measures can be put on a later rise in the price. Russia invaded Ukraine on 24 February 2022, and in June 2022 Brent averaged $120.10 a barrel. The 30 months after that high, to December 2024, next to the 30 months after the highs of November 1979 and July 2008:
+The latest jump came with Russia's invasion of Ukraine in February 2022. Russia was one of the largest exporters of oil, buyers in Europe turned away from it, and by June Brent was at its highest in years. How the price came down after that high, next to how it came down after the highs of 1979 and 2008:
 
 {% capture code_then_now %}
 ```python
@@ -239,26 +223,40 @@ after = pd.DataFrame(after)
 below_the_high_of_2008 = after["2022-06"].iloc[0] / after["2008-07"].iloc[0] - 1
 change_after_30_months = after.iloc[-1] / after.iloc[0] - 1
 lowest = after.agg(["min", "idxmin"])
+
+# where it stands: from the high of June 2022 to December 2025, in dollars of December 2025
+economics = Economics(start_date="1960-01-01", end_date="2025-12-31")
+
+real_brent = economics.get_commodity_prices(commodity="Crude oil Brent", deflate_with="United States")
+real_brent = real_brent["Crude oil Brent"].astype(float)
+real_brent.index = real_brent.index.astype(str)
+
+since_2022 = real_brent.loc["2022-06":"2025-12"]
+december_2025 = real_brent.loc["2025-12"]
+against_june_2022 = december_2025 / real_brent.loc["2022-06"] - 1
+against_july_2008 = december_2025 / real_brent.loc["2008-07"] - 1
 ```
 {% endcapture %}
-{% include ft-chart.html id="oh-then-now" src="/assets/data/article-charts.json" label="Brent crude oil in dollars of December 2024 in the 30 months after the highs of November 1979, July 2008 and June 2022" code=code_then_now mcp="Using the World Bank commodity price data, what was the monthly price of Brent crude oil deflated with the consumer prices of the United States from June 2022 to December 2024, and how does the price of June 2022 compare with that of July 2008?" %}
+{% include ft-chart.html id="oh-then-now" src="/assets/data/article-charts.json" label="Brent crude oil after inflation in the 30 months after the highs of November 1979, July 2008 and June 2022, and from June 2022 to December 2025" code=code_then_now mcp="Using the World Bank commodity price data, what was the monthly price of Brent crude oil deflated with the consumer prices of the United States from June 2022 to December 2025, and how does the price of December 2025 compare with those of June 2022 and July 2008?" %}
 
-**In dollars of December 2024 the high of June 2022 was $127.92, which is 33.4% below the high of July 2008.** For the year as a whole 2022 came to $107.01 in dollars of 2024, the 15th highest of the 164 years and the only one above $100 after 2014.
+**After inflation the high of 2022 was a third below that of 2008, and it did not last either.**
 
-The high did not last either. Thirty months after June 2022 the price was $73.80, a fall of 42.3%. After November 1979 the fall over the same number of months was 33.6%, and after July 2008 it was 28.2%, though that line had first dropped by 67.5% within five months.
+The second tab follows the price through 2025, when the fall went on. In December 2025 a barrel of Brent cost about $63, about half of its price in June 2022 after inflation and less than a third of the high of July 2008.
 
-The average of 2024, $80.71, is close to the $77.18 that the barrel averaged from 1974 to 2024. Measured against its own period the price at the end of the data was an ordinary one, and measured against the 93 years before 1973 it was three times as high.
+The series I would watch are the price after inflation against the average of its own period and the size of the yearly change, and both say that 2022 was a large move inside a period that had seen larger ones. How long a period lasts is something these prices cannot tell, and each time the level changed, an average from the period before was of little use in the next.
 
-The series to watch are the price after consumer prices against the average of its period and the size of the yearly change, and both say that 2022 was a large move inside a period that had seen larger ones. How long a period lasts is something 164 years of prices cannot tell. The level changed around 1880 and again in 1973, when control over production changed hands, and both times an average taken from the period before was of no use in the next.
 
+[^hamilton]: [James D. Hamilton, "Historical Oil Shocks" (2011), on the first wells in Pennsylvania and the oil shock of the Civil War](https://econweb.ucsd.edu/~jhamilton/oil_history.pdf){:target="_blank"}
+[^embargo]: [Federal Reserve History, "Oil Shock of 1973–74"](https://www.federalreservehistory.org/essays/oil-shock-of-1973-74){:target="_blank"}
+[^iran]: [Federal Reserve History, "Oil Shock of 1978–79"](https://www.federalreservehistory.org/essays/oil-shock-of-1978-79){:target="_blank"}
 
 ### Data and method
 
-**Source:** the Bank of England's "[A millennium of macroeconomic data](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}" (version 3.1), yearly dollar oil price, 1861 to 2016; the World Bank's monthly "[Commodity Price Data](https://www.worldbank.org/en/research/commodity-markets){:target="_blank"}" (the Pink Sheet), Brent, January 1960 to December 2024, of which I use the months from January 1962; US consumer prices per year from the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} and per month from the Bureau of Labor Statistics.
+**Source:** the Bank of England's "[A millennium of macroeconomic data](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}" (version 3.1), yearly dollar oil price, 1861 to 2016; the World Bank's monthly "[Commodity Price Data](https://www.worldbank.org/en/research/commodity-markets){:target="_blank"}" (the Pink Sheet), Brent, January 1960 to December 2025, of which I use the months from January 1962 and those of 2025 only in the second tab of the last chart; US consumer prices per year from the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} and per month from the Bureau of Labor Statistics.
 
 **How the series is built:** the yearly price follows three crudes: the average US price from 1861 to 1944, Arabian Light posted at Ras Tanura from 1945 to 1983 and dated Brent from 1984. The World Bank prices are monthly averages in US dollars per barrel.
 
-**What I did to it:** I extended the yearly series from 2017 to 2024 with the average of the twelve monthly Brent prices of the World Bank. Over the years the two share, 1984 to 2016, they differ by 0.4% on average and by 2.5% at most. I divided the yearly price by the yearly US consumer price index and set it to dollars of 2024, and the monthly price by the monthly index, in dollars of December 2024. The yearly change is taken on the price in dollars of the time, and its size is the absolute value. A straight line through the logarithm of the price gives the trend from 1880 to 1972. A high counts as passed in the first month above it.
+**What I did to it:** I extended the yearly series from 2017 to 2024 with the average of the twelve monthly Brent prices of the World Bank. Over the years the two share, 1984 to 2016, they differ by 0.4% on average and by 2.5% at most. I divided the yearly price by the yearly US consumer price index and set it to dollars of 2024, and the monthly price by the monthly index, in dollars of December 2024, and in dollars of December 2025 for the second tab of the last chart. The yearly change is taken on the price in dollars of the time, and its size is the absolute value. A straight line through the logarithm of the price gives the trend from 1880 to 1972. A high counts as passed in the first month above it.
 
 **Limits:** the three crudes are not the same oil and were not priced in the same way, and a posted price moves less than a traded one, so part of the calm between 1945 and 1970 comes from how the price was recorded. Consumer prices before 1913 are a reconstruction. Yearly and monthly averages hide the extremes of single days. The periods are my own division of the series: moving a boundary by a few years changes the averages a little and leaves the order of the three the same.
 
