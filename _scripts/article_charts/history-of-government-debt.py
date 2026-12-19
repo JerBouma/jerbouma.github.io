@@ -172,8 +172,14 @@ def charts() -> dict:
     }
 
     both = pd.DataFrame({UK: gmd[UK]["Debt to GDP"], US: gmd[US]["Debt to GDP"]}).loc["1990":"2024"]
+    # where it stands: the same series up to 2025, the latest year the data has (the United Kingdom's ends in 2024)
+    latest = macro("2025-12-31")
+    both_latest = pd.DataFrame({UK: latest[UK]["Debt to GDP"], US: latest[US]["Debt to GDP"]}).loc["1990":"2025"]
     # the two lines end close together, so the legend names them
-    then_now_tabs = [tab("Share of GDP", line("Central government debt as a share of GDP", both, {UK: UK, US: US}, "percent", 4, directLabels=False))]
+    then_now_tabs = [
+        tab("1990 to 2024", line("Central government debt as a share of GDP", both, {UK: UK, US: US}, "percent", 4, directLabels=False)),
+        tab("1990 to 2025", line("Central government debt as a share of GDP", both_latest, {UK: UK, US: US}, "percent", 4, directLabels=False)),
+    ]
     for country in (UK, US):
         later = gmd[country][["Debt", "Real GDP", "Deflator"]]
         later = (later / later.loc["2007"] * 100).loc["2007":"2024"]
@@ -181,10 +187,11 @@ def charts() -> dict:
     out["dh-then-now"] = {
         "type": "tabs",
         "title": "Government debt of the United Kingdom and the United States",
-        "subtitle": "Central government debt as a share of nominal GDP, yearly, 1990 to 2024; and the debt, real GDP and the GDP deflator of each country as an index with 2007 = 100, yearly, 2007 to 2024",
+        "subtitle": "Central government debt as a share of nominal GDP, yearly, 1990 to 2024 and 1990 to 2025 (the United Kingdom to 2024); and the debt, real GDP and the GDP deflator of each country as an index with 2007 = 100, yearly, 2007 to 2024",
         "note": [
             "Both lines are the central government debt of the Global Macro Database. For the United Kingdom its level is higher than the public sector debt of the Bank of England's dataset in the other charts, which was 36.7% of GDP in 2007 against 42.2% here.",
             "2007 is the last year before the banking crisis of 2008. The years to 2024 also hold the pandemic of 2020.",
+            "In the 1990 to 2025 tab the line of the United Kingdom ends in 2024, the last year with central government debt in the data.",
         ],
         "source": GMD_SOURCE,
         "tabs": then_now_tabs,
@@ -214,6 +221,8 @@ def stats() -> None:
         frame = gmd[country]
         print(country, split(frame, "2007", "2024"), "highest", frame["Debt to GDP"].loc["2007":"2024"].idxmax(), round(frame["Debt to GDP"].loc["2007":"2024"].max(), 4),
               "rising years", int((frame["Debt to GDP"].diff().loc["2008":"2024"] > 0).sum()), "1990", round(frame["Debt to GDP"]["1990"], 4))
+    latest = macro("2025-12-31")
+    print("2025", {country: round(latest[country]["Debt to GDP"].get("2025", float("nan")), 4) for country in (UK, US)})
     print("US", split(gmd[US], "1946", "1974"))
 
 
