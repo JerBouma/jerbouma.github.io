@@ -186,10 +186,10 @@ def main():
     counts = groups.groupby(["Year", "Group"]).size().unstack()
     charts["ccc-trend"] = {
         "title": "The cash conversion cycle over time", "type": "line", "format": "number", "digits": 0,
-        "subtitle": "S&P 500 members, median cash conversion cycle in days by fiscal year, 1998 to 2024",
+        "subtitle": "S&P 500 non-financial members, median cash conversion cycle in days by fiscal year, 1998 to 2024",
         "source": SOURCE, "x": x, "series": [
             {"name": "Manufacturers", "data": [r(trend.at[y, "Manufacturers"], 1) for y in YEARS]},
-            {"name": "All non-financial members", "data": [r(every.loc[y], 1) for y in YEARS]},
+            {"name": "All members", "data": [r(every.loc[y], 1) for y in YEARS]},
             {"name": "Retailers", "data": [r(trend.at[y, "Retailers"], 1) for y in YEARS]}],
         "markers": [{"x": "2020", "label": "Pandemic"}],
         "note": [

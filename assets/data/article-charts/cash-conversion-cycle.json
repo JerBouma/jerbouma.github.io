@@ -86,7 +86,7 @@
    "type": "line",
    "format": "number",
    "digits": 0,
-   "subtitle": "S&P 500 members, median cash conversion cycle in days by fiscal year, 1998 to 2024",
+   "subtitle": "S&P 500 non-financial members, median cash conversion cycle in days by fiscal year, 1998 to 2024",
    "source": "S&P 500 members and financial statements via FinancialModelingPrep; data to 31 December 2025",
    "x": [
     "1998",
@@ -151,7 +151,7 @@
      ]
     },
     {
-     "name": "All non-financial members",
+     "name": "All members",
      "data": [
       49.1,
       51.8,
