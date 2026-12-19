@@ -73,7 +73,7 @@ def text_index(frame):
 
 def charts() -> dict:
     out = {}
-    economics = Economics(start_date="1900-01-01", end_date="2024-12-31")
+    economics = Economics(start_date="1900-01-01", end_date="2025-12-31")
 
     # 1. share prices in New York around the closure
     shiller = text_index(economics.get_shiller_stock_market_data()).astype(float)
@@ -81,16 +81,23 @@ def charts() -> dict:
     traded = price.copy()
     traded.loc[CLOSED] = np.nan
     first = pd.DataFrame({"price": traded}).loc["1913-01":"1916-12"]
+    longer = pd.DataFrame({"price": traded}).loc["1913-01":"2025-12"]
+    real_multiple = (price["2025-12"] / shiller.loc["2025-12", "Consumer Price Index"]) / (price["1914-07"] / shiller.loc["1914-07", "Consumer Price Index"])
     out["x14-new-york"] = {
-        "type": "line",
+        "type": "tabs",
         "title": "Share prices in New York",
-        "subtitle": "S&P Composite index, monthly average of daily closing prices, January 1913 to December 1916, without the four months in which the exchange was closed",
+        "subtitle": "S&P Composite index, monthly average of daily closing prices, January 1913 to December 1916 and, in the second tab, to December 2025 on a logarithmic axis, without the four months in which the exchange was closed",
         "note": [
             "The New York Stock Exchange did not trade from 31 July to 11 December 1914. Shiller's file repeats the July value of 7.68 for August to November. I left those four months empty.",
             "Each point is the average of the daily closing prices of a month, so July 1914 mixes the calm first weeks with the falls of the last days, and December 1914 holds only the sessions from 12 December. Dividends are not included.",
+            f"The index averaged 7.35 in December 1914, when trading resumed, and 9.48 a year later. In December 2025 it averaged {price['2025-12']:,.0f}, about {price['2025-12'] / price['1914-07']:,.0f} times its July 1914 level, or about {real_multiple:.0f} times after American consumer prices.",
+            "The second tab has a logarithmic axis, on which equal distances are equal percentage changes.",
         ],
         "source": SHILLER_SOURCE,
-        **{k: v for k, v in chart("line", "", first, {"price": "S&P Composite"}, "number", 2).items() if k in ("x", "series", "format")},
+        "tabs": [
+            tab("1913 to 1916", chart("line", "Share prices in New York, 1913 to 1916", first, {"price": "S&P Composite"}, "number", 2)),
+            tab("1913 to 2025", chart("line", "Share prices in New York, 1913 to 2025", longer, {"price": "S&P Composite"}, "number", 2, log=True)),
+        ],
     }
 
     # 2. the money that ended the run in London
@@ -125,7 +132,8 @@ def charts() -> dict:
         "subtitle": "Exports minus imports of goods and services, in millions of dollars, yearly, 1908 to 1919; exports and imports; and the earnings per share of the S&P Composite over the past twelve months, January 1913 to December 1916",
         "note": [
             "The trade figures are those of the Global Macro Database, which joins historical reconstructions to the modern national accounts. Exports were $2,700 million in 1914 and $6,196 million in 1916.",
-            "Earnings are per share of the index over the previous twelve months. Shiller's file has them per year and fills the months in between on a straight line.",
+            "Earnings are per share of the index over the previous twelve months. Shiller's file has them per year and fills the months in between on a straight line. They were 0.52 in December 1914 and 1.53 in December 1916.",
+            "The pound cost $4.93 on average in 1914, when Americans needed sterling to pay London, and $4.76 in 1915 (Bank of England, A millennium of macroeconomic data).",
         ],
         "source": f"{GMD_SOURCE}; {SHILLER_SOURCE}",
         "tabs": [
@@ -147,7 +155,8 @@ def charts() -> dict:
         "subtitle": "Share price indices at the end of the year, 1908 to 1920, end of 1913 = 100; the yield on British Consols, average of the year; and UK public sector debt as a share of GDP",
         "note": [
             "London is the dataset's index of British share prices at the end of each year, and New York is the December average of the S&P Composite. Neither includes dividends. The London value for the end of 1914 dates from the closure, so it rests on the last prices before 31 July.",
-            "Both are in the money of the day. British consumer prices rose 15% between 1913 and 1915 and American prices 3%.",
+            "At the end of 1915 London's index was 24% below its level of the end of 1913 and New York's 18% above it.",
+            "Both are in the money of the day. British consumer prices rose 15% between 1913 and 1915 and American prices 3%, and British prices had more than doubled by 1918.",
         ],
         "source": f"{BOE_SOURCE}; {SHILLER_SOURCE}",
         "tabs": [
@@ -169,7 +178,7 @@ def charts() -> dict:
         "subtitle": "Daily closing level of the S&P 500, 1 August to 31 October 2001, without the four trading days on which the exchanges were closed",
         "note": [
             "The New York Stock Exchange and Nasdaq did not open from Tuesday 11 to Friday 14 September 2001. Those four days are left empty.",
-            "The index closed at 1,092.54 on 10 September, at 965.80 on 21 September and at 1,097.43 on 11 October. Dividends are not included.",
+            "The index closed at 1,092.54 on 10 September, at 965.80 on 21 September and at 1,097.43 on 11 October: 4.9% lower on the first day of trading, 11.6% lower after five sessions and back above the level of 10 September after 19. Dividends are not included.",
         ],
         "source": FMP_SOURCE,
         **{k: v for k, v in chart("line", "", pd.DataFrame({"close": with_gap}), {"close": "S&P 500"}, "number", 2).items() if k in ("x", "series", "format")},
@@ -226,6 +235,7 @@ def charts() -> dict:
         "2001 back above 10 Sep": (back, close[back], len(close.loc["2001-09-17":back])),
         "2001 fall before: 31 Aug and high of the year to 10 Sep": (close["2001-08-31"], close["2001-09-10"] / close["2001-08-31"] - 1),
         "2001 end of year on 10 Sep": close["2001-12-31"] / close["2001-09-10"] - 1,
+        "Dec 2025": (price["2025-12"], price["2025-12"] / price["1914-07"], real_multiple),
         "counts": (len(first), len(money), len(trade), len(earnings), len(indexed), len(with_gap)),
     }
     for name, value in facts.items():
