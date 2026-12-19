@@ -80,7 +80,7 @@ def days_between(first: str, last: str) -> int:
 def charts() -> dict:
     out = {}
 
-    economics = Economics(start_date="1694-01-01", end_date="2024-12-31")
+    economics = Economics(start_date="1694-01-01", end_date="2025-12-31")
     millennium = economics.get_millennium_of_macroeconomic_data().astype(float)[list(SERIES)]
     millennium.columns = list(SERIES.values())
     millennium.index = millennium.index.astype(str).astype(int)
@@ -187,24 +187,27 @@ def charts() -> dict:
         source=MILLENNIUM,
     )
 
-    # 6. then and now: Bank Rate at the end of each month and the 10-year yield, 2009 to 2024
+    # 6. then and now: Bank Rate at the end of each month and the 10-year yield, 2009 to 2024,
+    # and the same series up to December 2025 in a second tab (where it stands)
     month_end = daily.groupby(daily.index.str[:7]).last()
     ten_year = economics.get_long_term_interest_rate(countries="United Kingdom", period="monthly")["United Kingdom"].dropna().astype(float)
     ten_year.index = ten_year.index.astype(str)
-    later = pd.DataFrame({"rate": month_end, "ten": ten_year}).loc["2009-01":"2024-12"]
-    out["lir-then-now"] = chart(
-        "line",
-        "Bank Rate and the 10-year gilt yield",
-        later,
-        {"rate": "Bank Rate", "ten": "10-year gilt yield"},
-        "percent",
-        4,
-        subtitle="Bank Rate at the end of each month and the monthly average of the 10-year government bond yield, January 2009 to December 2024",
-        note=[
+    to_2025 = pd.DataFrame({"rate": month_end, "ten": ten_year}).loc["2009-01":"2025-12"]
+    later = to_2025.loc["2009-01":"2024-12"]
+    names = {"rate": "Bank Rate", "ten": "10-year gilt yield"}
+    out["lir-then-now"] = {
+        "type": "tabs",
+        "title": "Bank Rate and the 10-year gilt yield",
+        "subtitle": "Bank Rate at the end of each month and the monthly average of the 10-year government bond yield, January 2009 to December 2024, and to December 2025",
+        "note": [
             "Bank Rate is the last daily quote of each month, and the yield is an average over the month, so a change of the rate late in a month shows in the rate before it shows fully in the yield.",
         ],
-        source="Bank for International Settlements, central bank policy rates; OECD, long-term interest rates",
-    )
+        "source": "Bank for International Settlements, central bank policy rates; OECD, long-term interest rates",
+        "tabs": [
+            tab("2009 to 2024", chart("line", "Bank Rate and the 10-year gilt yield", later, names, "percent", 4)),
+            tab("2009 to 2025", chart("line", "Bank Rate and the 10-year gilt yield", to_2025, names, "percent", 4)),
+        ],
+    }
 
     # the numbers the text uses
     changes = daily[daily.diff().fillna(0) != 0]
@@ -271,7 +274,10 @@ def charts() -> dict:
         "rises from 2021-12-16 to 2023-08-03: number, pp, days": (int((steps.loc["2021-12-16":"2023-08-03"] > 0).sum()), round(daily.loc["2023-08-03"] - daily.loc["2021-12-15"], 4), days_between("2021-12-16", "2023-08-03")),
         "days at 0.1%": days_between("2020-03-19", "2021-12-16"),
         "first day at or above 2% after 2009": calendar.loc["2009-03-05":][calendar.loc["2009-03-05":] >= 0.02].index[0].date().isoformat(),
-        "last quote of 2024": (daily.index[-1], round(daily.iloc[-1], 4)),
+        "last quote of 2024": (daily.loc[:"2024-12-31"].index[-1], round(daily.loc[:"2024-12-31"].iloc[-1], 4)),
+        "last quote of 2025": (daily.index[-1], round(daily.iloc[-1], 4)),
+        "changes 2025": changes.loc["2025-01-01":"2025-12-31"].round(4).to_dict(),
+        "ten-year 2025-12, 2025 average": (round(to_2025.loc["2025-12", "ten"], 4), round(to_2025.loc["2025-01":"2025-12", "ten"].mean(), 4)),
         "ten-year monthly: lowest, month, 2009-03, 2016-08, 2020-03, 2021-12, 2023-08, highest, month, 2024-12": (round(later["ten"].min(), 4), later["ten"].idxmin(), round(later.loc["2009-03", "ten"], 4), round(later.loc["2016-08", "ten"], 4), round(later.loc["2020-03", "ten"], 4), round(later.loc["2021-12", "ten"], 4), round(later.loc["2023-08", "ten"], 4), round(later["ten"].max(), 4), later["ten"].idxmax(), round(later.loc["2024-12", "ten"], 4)),
         "ten-year minus rate: months below zero, first": (int((later["ten"] < later["rate"]).sum()), list(later.index[later["ten"] < later["rate"]][:3]), list(later.index[later["ten"] < later["rate"]][-2:])),
         "ten-year mean 2009-03 to 2021-12": round(later["ten"].loc["2009-03":"2021-12"].mean(), 4),
