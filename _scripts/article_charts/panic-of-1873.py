@@ -134,21 +134,38 @@ def charts() -> dict:
             "UK wholesale": britain["Wholesale"] / britain["Wholesale"].loc["1873"] * 100,
         }
     ).loc["1871":"1900"]
+    # the second tab: American consumer prices from 1871 to 2025, from a second fetch so the other charts keep their period
+    shiller_to_2025 = years(Economics(start_date="1860-01-01", end_date="2025-12-31").get_shiller_stock_market_data()).astype(float)
+    us_cpi_to_2025 = shiller_to_2025["Consumer Price Index"].groupby(shiller_to_2025.index.str[:4]).mean()
+    prices_to_2025 = pd.DataFrame({"United States": us_cpi_to_2025 / us_cpi_to_2025.loc["1873"] * 100}).loc["1871":"2025"]
     out["p73-prices"] = {
-        "type": "line",
+        "type": "tabs",
         "title": "Consumer prices in the United States and the United Kingdom",
-        "subtitle": "Consumer price indices, yearly, 1871 to 1900, 1873 = 100",
+        "subtitle": "Consumer price indices, yearly, 1873 = 100: the United States and the United Kingdom from 1871 to 1900, and the United States from 1871 to 2025",
         "note": [
-            "The American series is the consumer price index in Robert Shiller's dataset, which for these years is the wholesale-based index of Warren and Pearson, averaged over the twelve months of each year. It moves more than a cost of living index would.",
-            "The British series is the consumer price index of the Bank of England's millennium dataset, a reconstruction from several historical cost of living indices.",
+            "The American series is the consumer price index in Robert Shiller's dataset, which up to 1913 is the wholesale-based index of Warren and Pearson and from 1913 the consumer price index of the Bureau of Labor Statistics, averaged over the twelve months of each year. Before 1913 it moves more than a cost of living index would.",
+            "The British series is the consumer price index of the Bank of England's millennium dataset, a reconstruction from several historical cost of living indices. It ends in 2016, so the longer tab shows the United States only, on a log scale. American prices first averaged more than in 1873 again in 1917.",
         ],
         "source": SHILLER + "; " + BOE,
-        "x": list(prices.index),
-        "series": [
-            {"name": "United States", "data": values(prices["United States"], 1)},
-            {"name": "United Kingdom", "data": values(prices["United Kingdom"], 1)},
+        "tabs": [
+            tab(
+                "1871 to 1900",
+                {
+                    "type": "line",
+                    "title": "Consumer prices, 1871 to 1900",
+                    "x": list(prices.index),
+                    "series": [
+                        {"name": "United States", "data": values(prices["United States"], 1)},
+                        {"name": "United Kingdom", "data": values(prices["United Kingdom"], 1)},
+                    ],
+                    "format": "number",
+                },
+            ),
+            tab(
+                "1871 to 2025",
+                {**line("US consumer prices, 1871 to 2025", prices_to_2025, {"United States": "United States"}, "number", 1), "log": True},
+            ),
         ],
-        "format": "number",
     }
 
     per_head = years(economics.get_real_gross_domestic_product_per_capita()).astype(float)
@@ -260,6 +277,8 @@ def charts() -> dict:
         "1893: earnings min vs jan 1893": (ern.loc["1893":"1898"].idxmin(), ern.loc["1893":"1898"].min() / ern.loc["1893-01"] - 1),
         "1893: dividend min vs jan 1893": (div.loc["1893":"1899"].idxmin(), div.loc["1893":"1899"].min() / div.loc["1893-01"] - 1),
         "1893: cpi low vs jan 1893": (cpi.loc["1893":"1898"].idxmin(), cpi.loc["1893":"1898"].min() / cpi.loc["1893-01"] - 1),
+        "us cpi 2025 (1873=100), first year back above 1873": (prices_to_2025["United States"].loc["2025"], next(y for y in prices_to_2025.loc["1874":].index if prices_to_2025["United States"].loc[y] >= 100)),
+        "us cpi dec 2025 vs 1873 average": shiller_to_2025["Consumer Price Index"].loc["2025-12"] / us_cpi_to_2025.loc["1873"],
         "months 46 and 72": (compare_price.loc[[3, 46, 43, 72]].round(1).to_dict(), compare_real.loc[[3, 46, 43, 72]].round(1).to_dict()),
     }
     for name, value in facts.items():

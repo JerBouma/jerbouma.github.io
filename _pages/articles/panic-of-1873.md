@@ -3,7 +3,7 @@ title: "The Panic of 1873 and the Long Depression"
 date: 2030-05-21 15:00:00 +0200
 last_modified_at: 2030-05-21
 permalink: /articles/panic-of-1873
-excerpt: "The contraction that began with the panic of September 1873 is dated at 65 months, the longest in the American record. Share prices fell 45% and consumer prices by a third, and output per person was 12.4% higher in 1879 than in 1873."
+excerpt: "In September 1873 a famous American bank failed over a railway that was still being built. The years after it are dated as the longest contraction on record, and most of what fell in them was prices."
 description: "The Panic of 1873 and the Long Depression in data: US share prices fell 45% in four years and consumer prices by a third, while output per person grew 12.4%."
 layout: single
 classes: wide-sidebar article-document
@@ -12,11 +12,7 @@ collection: article
 tags: [Macroeconomics, History]
 share: true
 series: history
-standfirst: "A railway boom paid for with bonds ended in a panic on Wall Street and in the longest contraction in the American record. Most of what fell in those years was a price."
-key_points:
-  - "Jay Cooke and Company failed on 18 September 1873. The S&P Composite fell 18.7% between August and November 1873 and stood 45.1% below its level of August 1873 in June 1877."
-  - "American consumer prices fell 32.8% between 1873 and 1879 and British ones 12.8%, and both were at their lowest in 1896."
-  - "Output per person in the United States was 3.4% lower in 1875 than in 1873 and 12.4% higher in 1879, so the 65 months of contraction say little about how much was produced."
+standfirst: "In September 1873 one of the best-known banks in America closed its doors and the New York Stock Exchange shut for the first time. The years that followed are remembered as the Long Depression."
 cover:
   image: /assets/images/articles/panic-of-1873/cover.jpg
   alt: "A wood engraving of a dense crowd of men in hats filling the corner of Wall Street and Broad Street in New York, with people standing on the steps of the Sub-Treasury on the right."
@@ -27,15 +23,17 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-On 18 September 1873 the bank of Jay Cooke and Company failed, and two days later the New York Stock Exchange closed for the first time in its history, for ten days. The National Bureau of Economic Research dates the contraction that followed from October 1873 to March 1879. That is 65 months, the longest in its record, against 43 months for the one of 1929 to 1933.
+In the late summer of 1873 the United States was eight years past the Civil War and in the middle of a railway boom. New lines were being laid across the plains towards the Pacific, and much of the money for them came from bonds sold to investors in Europe. On 18 September the bank of Jay Cooke, the man who had sold the Union's war bonds, closed its doors. Two days later the New York Stock Exchange shut for the first time in its history, and it stayed closed for ten days.[^fed]
 
-Was the Long Depression really that long and that deep? The fall in prices was, and the fall in output was neither. American share prices fell 45.1% in four years and consumer prices 32.8% in six, while output per person was 3.4% lower at its worst, in 1875, and 12.4% higher in 1879 than in 1873. The difference matters because debts are fixed in money. A borrower whose prices fall by a third owes half as much again in goods, even when he sells as much as before. I use Robert Shiller's monthly data on American shares from 1871 to 1900, the Bank of England's millennium dataset for Britain from 1865 to 1900 and the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} for output per person from 1870 to 1900.
+What followed is remembered as the Long Depression. The National Bureau of Economic Research, which dates the American business cycle, gives the contraction five and a half years, from the autumn of 1873 to the spring of 1879. That is the longest in its record, longer even than the one that opened the Great Depression in 1929.[^nber] This is the story of that panic and of what really fell in the years after it, which turns out to be harder to measure than the official dates suggest.
 
-## Share Prices Fell 45% in Four Years
+## A Railway Boom Paid For From Abroad
 
-The boom before the panic was in railways, and it was paid for with bonds. Jay Cooke, who had sold the government's bonds in the Civil War, was the banker of the Northern Pacific, a line to the Pacific coast through country where hardly anyone lived. Much of the money for American railways came from Europe. The Federal Reserve's [history of the panics of these decades](https://www.federalreservehistory.org/essays/banking-panics-of-the-gilded-age){:target="_blank"} says that falls on the stock exchange of Vienna in May and September 1873 made European investors sell their American securities, railway bonds most of all. A boom that is paid for from abroad stops when that money goes home, as it did in [Mexico in the Tequila crisis of 1994](/articles/tequila-crisis-1994). Cooke could not sell his Northern Pacific bonds and had lent the railway his depositors' money.
+Jay Cooke had become famous in the war, when his firm sold government bonds to ordinary savers all over the North. Afterwards he became the banker of the Northern Pacific, a railway that was to run from the Great Lakes to the Pacific coast through country where hardly anyone lived yet. Such a line could only pay once settlers and freight came, and until then it had to be paid for with bonds.
 
-After his failure the banks of New York stopped paying out cash on 24 September, and at least 100 banks failed across the country. The S&P Composite, which for these years is an index of the shares listed in New York, most of them railways, has the fall and what came after it:
+Many of those bonds were sold in Europe. In May 1873 the stock exchange of Vienna crashed, and after a second fall there in September, European investors sold their American securities, railway bonds most of all.[^fed] Cooke could no longer find buyers for the Northern Pacific's bonds, and he had lent the railway his depositors' money. A boom that is paid for from abroad stops when that money goes home, as it did again in [Mexico in the Tequila crisis of 1994](/articles/tequila-crisis-1994).
+
+After Cooke failed, the banks of New York stopped paying out cash and at least a hundred banks failed across the country. Most of the shares traded in New York were railways, so the stock exchange was where the boom came apart first, and it did so slowly:
 
 {% capture code_stocks %}
 ```python
@@ -69,13 +67,15 @@ real_total_return = shiller["Real Total Return Price"] / shiller["Real Total Ret
 {% endcapture %}
 {% include ft-chart.html id="p73-stocks" src="/assets/data/article-charts.json" label="The price, earnings and dividends of the S&P Composite, monthly, January 1871 to December 1880, with August 1873 at 100" code=code_stocks mcp="What were the price, the earnings and the dividend of the S&P Composite in each month from January 1871 to December 1880 according to Robert Shiller's US stock market data?" %}
 
-**Share prices were 18.7% lower in November 1873 than in August, and in June 1877 they stood 45.1% below the level of August 1873.** The panic itself was the smaller part. By February 1874 the index was within 3.4% of where it had been before Cooke failed, and most of the fall came in the three years after that. Prices passed the level of August 1873 again in January 1880.
+**The panic itself was the smaller part of the fall.**
 
-The second tab shows what the shares were falling with. The earnings of the companies in the index were 37.8% lower at the end of 1876 than in August 1873, and their dividends 43.8% lower at the end of 1878. Railways had borrowed for traffic that was not there yet, at rates they then had to cut.
+Within a few months share prices were back close to where they had been before Cooke failed. The long slide came in the three years after that, and by the summer of 1877 shares had lost almost half their value. Only in 1880 did they pass their level from before the panic again.
 
-## Bank Rate Changed 24 Times in One Year
+The companies' own accounts explain why. Railways had borrowed for traffic that was not there yet, and when it didn't come, their earnings fell and they cut what they paid out. By the end of 1878 shareholders received little more than half the dividend of the summer of 1873.
 
-London felt both ends of it. Around the fall in Vienna on 9 May 1873 the Bank of England raised Bank Rate from 4% to 7% between 7 May and 4 June, and it was back at 3% on 21 August. After the panic in New York the Bank raised it six times between 25 September and 7 November, when Bank Rate stood at 9%. On 11 December it was 4.5% again. The yearly average puts 1873 next to the years around it:
+## London Raised Its Rate and Held Firm
+
+Britain was the centre of the world's money at the time, and London felt both the fall in Vienna and the panic in New York. Under the gold standard the Bank of England's main tool was Bank Rate, the rate at which it lent to the City, and a higher rate drew gold back to London when it was wanted elsewhere. The Bank raised the rate when Vienna fell in the spring and cut it in the summer. After the panic in New York it raised it step by step to 9% in November, and cut it again before Christmas.[^boe] Most of those swings were over within weeks:
 
 {% capture code_rate %}
 ```python
@@ -105,13 +105,13 @@ countries_in_crisis = crises.loc["1873":"1874"].sum().loc[lambda marked: marked 
 {% endcapture %}
 {% include ft-chart.html id="p73-bankrate" src="/assets/data/article-charts.json" label="The yearly average of Bank Rate and the yield on consols in the United Kingdom, 1865 to 1880" code=code_rate mcp="What were the calendar year average of Bank Rate and the consols yield of the United Kingdom in each year from 1865 to 1880 according to the Bank of England's millennium of macroeconomic data?" %}
 
-**The Bank changed its rate 24 times in 1873, and the average over the year was 4.8%, against 3.5% for the whole of 1865 to 1880.** Under the gold standard a high rate was how the Bank kept gold in London when it was wanted elsewhere, and 9% for two weeks did that without a panic in the City. The yield on consols, the government bonds without a maturity date, was 3.26% in 1872, in 1873 and in 1874.
+**The Bank changed its rate more than twenty times in 1873, and the City came through without a panic of its own.**
 
-The Global Macro Database marks 1873 or 1874 as a banking crisis year in the United States, Austria, Hungary, Germany, Italy and Canada, and not in the United Kingdom. Britain's bad years came later. Its unemployment rate rose from 2.4% in 1873 to 7.8% in 1879, the only year of the decade in which real GDP fell by more than 1%.
+Investors in British government bonds hardly noticed. The yield on consols, the government bonds without a maturity date, did not move between 1872 and 1874. The Global Macro Database marks 1873 or 1874 as a year of banking crisis in the United States, Austria, Hungary, Germany, Italy and Canada, and not in Britain. Britain's bad years came at the end of the decade, when unemployment rose and output fell in 1879.
 
-## Consumer Prices Fell by a Third in Six Years
+## Prices Kept Falling for Years
 
-The 1870s were years of falling prices on both sides of the Atlantic, and that is what gave the depression its name and its length. Consumer prices in the two countries, against their level in the year of the panic:
+The 1870s were years of falling prices on both sides of the Atlantic, and that is what gave the depression its name and its length. The United States had a reason of its own. Since the Civil War the dollar had been paper money, the greenback, which could not be exchanged for gold. In January 1875 Congress decided that it would be exchangeable again from the start of 1879, at the old rate, and prices had to come down to make that possible. They came down a long way:
 
 {% capture code_prices %}
 ```python
@@ -119,7 +119,7 @@ The 1870s were years of falling prices on both sides of the Atlantic, and that i
 import pandas as pd
 from financetoolkit import Economics
 
-economics = Economics(start_date="1871-01-01", end_date="1900-12-31")
+economics = Economics(start_date="1871-01-01", end_date="2025-12-31")
 
 shiller = economics.get_shiller_stock_market_data()
 shiller.index = shiller.index.astype(str)
@@ -135,24 +135,35 @@ data = pd.DataFrame(
         "United States": united_states / united_states.loc["1873"] * 100,
         "United Kingdom": united_kingdom / united_kingdom.loc["1873"] * 100,
     }
-).loc["1871":"1900"]
+)
 
-change_1873_to_1879 = data.loc["1879"] / 100 - 1
-change_1873_to_1896 = data.loc["1896"] / 100 - 1
-lowest_year = data.idxmin()
+# the first tab: both countries from 1871 to 1900
+first_tab = data.loc["1871":"1900"]
+# the second tab: the United States from 1871 to 2025 (the British series ends in 2016)
+second_tab = data.loc["1871":"2025", ["United States"]]
+
+change_1873_to_1879 = first_tab.loc["1879"] / 100 - 1
+change_1873_to_1896 = first_tab.loc["1896"] / 100 - 1
+lowest_year = first_tab.idxmin()
+
+# the first year American prices were back at their level of 1873, and 2025 against 1873
+back_at_1873 = second_tab.loc["1874":].ge(100).idxmax()
+times_1873_in_2025 = second_tab.loc["2025"] / 100
 ```
 {% endcapture %}
-{% include ft-chart.html id="p73-prices" src="/assets/data/article-charts.json" label="Consumer prices in the United States and the United Kingdom, yearly, 1871 to 1900, with 1873 at 100" code=code_prices mcp="What was the consumer price index of the United States in each month from 1871 to 1900 according to Robert Shiller's US stock market data, and what was the consumer price index of the United Kingdom in each year from 1871 to 1900 according to the Bank of England's millennium of macroeconomic data?" %}
+{% include ft-chart.html id="p73-prices" src="/assets/data/article-charts.json" label="Consumer prices in the United States and the United Kingdom, yearly, 1871 to 1900, and in the United States from 1871 to 2025, with 1873 at 100" code=code_prices mcp="What was the yearly average of the consumer price index of the United States in 1873, 1879, 1896, 1917 and 2025 according to Robert Shiller's US stock market data, and what was the consumer price index of the United Kingdom in each year from 1871 to 1900 according to the Bank of England's millennium of macroeconomic data?" %}
 
-**American consumer prices were 32.8% lower in 1879 than in 1873, and British prices 12.8% lower.** Neither fall ended there. Both series were at their lowest in 1896, when American prices stood 49.0% and British prices 23.5% below the level of 1873.
+**American consumer prices fell by a third in six years, far more than British prices.**
 
-The United States had a reason of its own for the steeper fall. Since the Civil War the dollar had been paper money that could not be exchanged for gold, and in January 1875 Congress decided that it would be exchangeable again from 1 January 1879, at the old rate. Prices had to come down to make that possible.
+Neither fall ended in 1879, and both countries had their lowest prices in 1896, more than twenty years after the panic. For a railway with bonds outstanding this was the worst combination. The debt and its interest stayed the same in dollars, while fares, freight rates and earnings fell with everything else. A borrower whose prices fall by a third owes half as much again in goods, even when he sells as much as before.
 
-For a railway with bonds outstanding that was the worst combination. The debt and its interest stayed the same in dollars while the fares, the freight rates and the earnings fell. A good part of the 45.1% fall in share prices is this fall in the price level, and the shareholder who kept his shares lost far less than the index suggests. With the dividends reinvested and measured against consumer prices, the S&P Composite was 9.1% lower in June 1877 than in August 1873. In August 1873 the dividend had been 6.4% of the price.
+Next to that, a good part of the fall in share prices was a fall in the price level itself. A shareholder who kept his shares and reinvested the dividends was at worst about an eighth poorer in what his money could buy, far less than the index of prices suggests.
 
-## Output Per Person Was 12% Higher by 1879
+American prices did not get back to their level of 1873 until 1917, the year the United States entered the First World War, and they have risen in almost every year since the 1930s. In 2025 they were on average about 25 times as high as in 1873.
 
-The dates of the 19th century cycles were set long afterwards from what had been recorded by month, and much of that was in money: prices, bank clearings, the value of trade. With prices falling until 1879, such series fell until 1879 too. That is my reading of why the contraction is dated so long. The estimates of real output that were made later show something else:
+## The Country Produced More by 1879
+
+How can a depression last five and a half years if the country produced more at the end than at the start? The dates of the 19th century cycles were set long afterwards from what had been recorded month by month, and much of that was in money: prices, bank clearings, the value of trade. With prices falling until 1879, those series fell until 1879 too. That is my reading of why the contraction is dated so long. The estimates of real output that were made later tell a different story:
 
 {% capture code_output %}
 ```python
@@ -178,15 +189,15 @@ change_1892_to_1894 = per_person["United States"].loc["1894"] / per_person["Unit
 {% endcapture %}
 {% include ft-chart.html id="p73-output" src="/assets/data/article-charts.json" label="Real GDP per person in the United States, the United Kingdom and Germany, yearly, 1870 to 1896, with 1873 at 100" code=code_output mcp="What was real GDP per capita in the United States, the United Kingdom and Germany in each year from 1870 to 1896 according to the Global Macro Database, rebased to 100 in 1873?" %}
 
-**Output per person in the United States was 3.4% lower in 1875 than in 1873, passed the level of 1873 in 1877 and was 12.4% above it in 1879.** By this measure the contraction lasted two years and not five and a half. Germany, where the database marks a banking crisis in 1874, has no year below 1873 at all.
+**Output per person dipped for two years and was more than a tenth above its level of 1873 by 1879.**
 
-Britain did worse over a longer period. Its output per person was 2.6% lower in 1879 than in 1873, and between 1873 and 1896 it grew 0.7% a year, against 1.7% in the United States and 1.6% in Germany. The British called these 23 years the Great Depression until the 1930s took the name.
+By this measure the contraction lasted about two years. Germany, where banks also failed in 1874, did not have a year below 1873 at all. Britain did worse over a longer stretch. It grew far more slowly than both until the middle of the 1890s, and the British called those years the Great Depression until the 1930s took the name.
 
 A note of caution is due here. Output of the 1870s is an estimate made a century later from the production of farms, mines and factories, and it can't show who had work. The data says that the country as a whole produced more in 1879 than in 1873. It doesn't say that of the farmer who had borrowed in the dollars of 1873, or of the men who built railways until the building stopped.
 
-## Then and Now: The Panic of 1893 Cost Four Times as Much Output
+## Then and Now: The Shorter Depression of 1893 Went Deeper
 
-Twenty years later the same thing happened again, with some of the same names. The Philadelphia and Reading Railroad failed in February 1893 and a panic on Wall Street followed in May. The Northern Pacific, which Cooke's failure had left unfinished, went bankrupt for the second time that year. Share prices after both panics, counted in months from the last month before the fall, with the return after inflation on the second tab:
+Twenty years later it happened again, with some of the same names. The Philadelphia and Reading Railroad failed early in 1893, a panic on Wall Street followed, and the Northern Pacific, which Cooke's failure had left unfinished, went bankrupt for the second time. The Federal Reserve's history counts it among the most severe financial crises the United States has had, and by later estimates close to a fifth of workers were out of work.[^fed] On the stock exchange the two panics looked much alike:
 
 {% capture code_then_now %}
 ```python
@@ -228,16 +239,15 @@ prices_fall = shiller["Consumer Price Index"].loc["1893-01":"1898-12"].min() / s
 {% endcapture %}
 {% include ft-chart.html id="p73-1893" src="/assets/data/article-charts.json" label="The price and the total return after inflation of the S&P Composite, by months from August 1873 and from January 1893" code=code_then_now mcp="What were the price and the real total return price of the S&P Composite in each month from August 1873 to August 1879 and from January 1893 to January 1899 according to Robert Shiller's US stock market data?" %}
 
-**Output per person in the United States fell 14.3% between 1892 and 1894, about four times the 3.4% of 1873 to 1875.** The National Bureau of Economic Research gives that contraction 17 months, from January 1893 to June 1894, where the one after 1873 has 65. The shorter of the two was by far the deeper one in what the country produced.
+**Output per person fell about four times as far after 1893, in a contraction that is officially dated at about a quarter of the length.**
 
-Share prices show it only in part. The S&P Composite was 32.1% below its level of January 1893 at its lowest, in August 1896, which is less than the 45.1% of June 1877, and it took 71 months to get back where the 1870s took 77. Earnings fell more the second time, by 55.7% in two years.
+Share prices hide the difference, because consumer prices fell by about as much in the years after 1893 as in those after 1873. In both episodes the shareholder who held on was repaid for waiting. Six years after each panic, shares with their dividends reinvested bought far more than before it.
 
-Consumer prices explain why the two look alike in money. They fell 20.5% between January 1893 and June 1896, about as much as the 19.7% between August 1873 and June 1877.
+This is why I would not read the length of a depression from series in money when the price level itself is moving. What the country produced, what the dollar was worth and whether earnings still covered the interest owed are separate questions. In the 1870s the first recovered within a few years while the other two kept getting worse. The finding leans on estimates of output that nobody could make at the time, and a revision of a few percent in the middle of the decade would move the recovery by a year or two. That is still a long way from the five and a half years of the official dates.
 
-In both episodes the holder of shares was repaid for waiting. Six years after the month before the panic the total return after inflation was 88.6% in the first case and 65.8% in the second, although the price itself was 18.1% lower after the first panic.
-
-This is why I would not read the length of a depression from a series in money when the price level itself is moving. Three series separate the two stories: output per person, which says what was produced, consumer prices, which say what the unit of account did, and earnings against the interest that has to be paid from them. In the 1870s the first one recovered in four years and the other two kept falling. The finding leans on estimates of output that nobody could make at the time, and a revision of a few percent in the years 1874 to 1878 would move the recovery by a year or two, which is a long way from the five and a half years of the official dates.
-
+[^fed]: [Federal Reserve History, Banking Panics of the Gilded Age](https://www.federalreservehistory.org/essays/banking-panics-of-the-gilded-age){:target="_blank"}
+[^nber]: [National Bureau of Economic Research, US business cycle expansions and contractions](https://www.nber.org/research/data/us-business-cycle-expansions-and-contractions){:target="_blank"}
+[^boe]: [Bank of England, changes in Bank Rate since 1694](https://www.bankofengland.co.uk/-/media/boe/files/monetary-policy/baserate.xls){:target="_blank"}
 
 ### Data and method
 
@@ -245,7 +255,7 @@ This is why I would not read the length of a depression from a series in money w
 
 **How the series is built:** for the 19th century the S&P Composite is the index that the Cowles Commission built in the 1930s from the shares listed in New York. Each value is the average of a month, and earnings and dividends are yearly figures spread over the months. Shiller's consumer price index for these years is the index of Warren and Pearson, which leans on wholesale prices. The Bank Rate series is the average over the calendar year.
 
-**What I did to it:** I set share prices, earnings and dividends to 100 in August 1873, the last month before the panic, and consumer prices and output per person to 100 in 1873. The American consumer price index of a year is the average of its twelve months. For the comparison with 1893 I counted the months from August 1873 and from January 1893, the peak month of the National Bureau of Economic Research, and set both to 100. The dividend of 6.4% is the dividend of the last twelve months against the price of August 1873.
+**What I did to it:** I set share prices, earnings and dividends to 100 in August 1873, the last month before the panic, and consumer prices and output per person to 100 in 1873. The American consumer price index of a year is the average of its twelve months. For the comparison with 1893 I counted the months from August 1873 and from January 1893, the peak month of the National Bureau of Economic Research, and set both to 100.
 
 **Limits:** monthly averages hide the worst days of September 1873, when the exchange was also closed for ten days. The dates of the failures, the closing of the exchange, the suspension of cash payments and the number of failed banks are from the Federal Reserve's history of these panics and are not in the datasets. The dates and levels of Bank Rate are from the Bank's [list of changes in Bank Rate since 1694](https://www.bankofengland.co.uk/-/media/boe/files/monetary-policy/baserate.xls){:target="_blank"}, and the months of the contractions from the National Bureau of Economic Research's [list of business cycles](https://www.nber.org/research/data/us-business-cycle-expansions-and-contractions){:target="_blank"}. The crisis years of the database say that banks failed or were rescued in a year and say nothing about how bad it was.
 
