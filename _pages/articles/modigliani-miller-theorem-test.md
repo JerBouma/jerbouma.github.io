@@ -17,7 +17,7 @@ standfirst: "Modigliani and Miller argued that the way a company is financed doe
 key_points:
   - "Within one company, more debt did make the shares riskier: ten percentage points more debt in the company's value raised the beta of its shares by about 0.03, against about 0.17 in the textbook formula."
   - "Across companies, the shares of the most indebted were no riskier than those of the least indebted, because companies with calm businesses, such as utilities, borrowed the most."
-  - "The shares of the most indebted companies didn't earn a reliably higher return, and investors paid less, not more, for each dollar of their operating profit."
+  - "The shares of the most indebted companies didn't earn a reliably higher return, and investors paid less for each dollar of their operating profit than for that of the least indebted companies."
 cover:
   image: /assets/images/articles/modigliani-miller-theorem-test/cover.jpg
   alt: "A Dutch still life painting of a table with a large decorated pie topped with a turkey, a cut lemon, olives, a glass of wine and a pewter jug against a dark background."
@@ -402,7 +402,7 @@ That fits the first section. Measured by beta, the shares of the most indebted c
 
 Modigliani and Miller corrected their first claim in 1963 for taxes. Interest is deducted from profit before tax, so debt saves tax, and a company with more debt should be worth more, by up to the tax rate times its debt. The textbook adds that this holds up to a point, beyond which the cost of possible financial distress outweighs the tax saved.
 
-One way to test it is to compare what investors paid for a company's operating profit, the profit before interest and tax, measured as that profit over the enterprise value, the market value of the shares plus the debt minus the cash. A lower figure means investors paid more for each dollar of profit, and if debt added value, the most indebted companies in a sector should show the lowest figure. The most indebted showed the highest figure instead:
+One way to test it is to compare what investors paid for a company's operating profit, the profit before interest and tax, measured as that profit over the enterprise value, the market value of the shares plus the debt minus the cash. A lower figure means investors paid more for each dollar of profit, and if debt added value, the most indebted companies in a sector should show a lower figure than the least indebted. They showed a higher one:
 
 {% capture code_value %}
 ```python
@@ -562,7 +562,7 @@ with_leases = study.groupby("Year")["With leases"].median()
 
 Leases are the second trap. Since 2019 US companies carry their leases on the balance sheet, and the data counts part of them as debt. Counting them raises the typical company's leverage by one to two percentage points, a jump in the data without a change in borrowing, which is why I left them out.
 
-The third is the period. The rise in beta with a company's own debt came from the years after 2012. In the first twelve years, with two crashes in which share prices drove most of the changes in leverage, a company's beta hardly moved with its debt, while the formula predicted about as much as later. The direction of Modigliani and Miller's second claim holds over the whole sample, but how strong it is depends on the years.
+The third is the period. The rise in beta with a company's own debt came from the second half of the sample, from fiscal 2012. In the first twelve years, with two crashes in which share prices drove most of the changes in leverage, a company's beta hardly moved with its debt, while the formula predicted about as much as later. The direction of Modigliani and Miller's second claim holds over the whole sample, but how strong it is depends on the years.
 
 ## What This Means for Relevering a Beta
 
@@ -585,7 +585,7 @@ For an analyst who builds a cost of equity from the betas of similar companies, 
 
 **Limits.** Each company's profile gives one sector for all years. Market leverage moves with the share price, and the beta of a single year is a noisy estimate. The test covers the largest US companies, mostly rated investment grade, so it says little about companies close to default, where lenders share more of the risk. The 2017 tax cut also capped the deduction for interest, so the change in the tax saving differs by company.
 
-**Reproduce it.** Everything runs on the [Finance Toolkit](/projects/financetoolkit), my open-source Python library: the index members, the [market capitalization](/projects/financetoolkit/docs/ratios/market-cap), the statements, the company profiles and the daily prices of the members and the S&P 500. The Toolkit's [unlevered beta](/projects/financetoolkit/docs/models/unlevered-beta) gives Hamada's asset beta directly. Each chart's Python button shows the code behind it, and its MCP button a question that returns the same data from the Finance Toolkit MCP server.
+**Reproduce it.** Everything runs on the [Finance Toolkit](/projects/financetoolkit), my open-source Python library: the index members, the [market capitalization](/projects/financetoolkit/docs/ratios/market-capitalization), the statements, the company profiles and the daily prices of the members and the S&P 500. The Toolkit's [unlevered beta](/projects/financetoolkit/docs/models/unlevered-beta) gives Hamada's asset beta directly. Each chart's Python button shows the code behind it, and its MCP button a question that returns the same data from the Finance Toolkit MCP server.
 
 **Further reading.**
 - Modigliani, F., and Miller, M. H. (1958). [The Cost of Capital, Corporation Finance and the Theory of Investment](https://www.aeaweb.org/aer/top20/48.3.261-297.pdf){:target="_blank"}. American Economic Review.
