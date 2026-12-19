@@ -110,20 +110,34 @@ def charts() -> dict:
 
     bonds = prices[["MBB", "IEF"]].loc["2020-12-31":"2023-03-31"].dropna()
     bonds = bonds / bonds.loc["2020-12-31"] * 100
-    out["svb-bonds"] = chart(
-        "line",
-        "Mortgage-backed securities and Treasury bonds",
-        bonds,
-        {"MBB": "Mortgage-backed securities", "IEF": "Treasury bonds"},
-        "number",
-        2,
-        subtitle="United States, daily, 31 December 2020 to 31 March 2023: value of two bond funds with interest reinvested, 31 December 2020 = 100",
-        note=[
-            "The two lines are funds that hold the kind of bonds Silicon Valley Bank bought: the iShares MBS fund, with mortgage-backed securities guaranteed by US government agencies, and the iShares 7-10 Year Treasury Bond fund. They are not the bank's own portfolio.",
-            "Interest is included, so the fall in the price of the bonds alone was a few points larger than the lines show.",
+
+    # the same two funds up to the end of 2025, for where the bonds stood later
+    later = Toolkit(
+        ["MBB", "IEF"],
+        api_key=os.environ["FINANCIAL_MODELING_PREP_KEY"],
+        start_date="2020-12-31",
+        end_date="2025-12-31",
+        benchmark_ticker=None,
+    ).get_historical_data()["Adj Close"].astype(float)
+    later.index = later.index.astype(str)
+    bonds_2025 = later.sort_index()[["MBB", "IEF"]].loc["2020-12-31":"2025-12-31"].dropna()
+    bonds_2025 = bonds_2025 / bonds_2025.loc["2020-12-31"] * 100
+    bond_names = {"MBB": "Mortgage-backed securities", "IEF": "Treasury bonds"}
+    out["svb-bonds"] = {
+        "type": "tabs",
+        "title": "Mortgage-backed securities and Treasury bonds",
+        "subtitle": "United States, daily, 31 December 2020 to 31 March 2023 and to 31 December 2025: value of two bond funds with interest reinvested, 31 December 2020 = 100",
+        "tabs": [
+            tab("2020 to 2023", chart("line", "Mortgage-backed securities and Treasury bonds", bonds, bond_names, "number", 2)),
+            tab("2020 to 2025", chart("line", "Mortgage-backed securities and Treasury bonds", bonds_2025, bond_names, "number", 2)),
         ],
-        source=PRICES,
-    )
+        "note": [
+            "The two lines are funds that hold the kind of bonds Silicon Valley Bank bought: the iShares MBS fund, with mortgage-backed securities guaranteed by US government agencies, and the iShares 7-10 Year Treasury Bond fund. They are not the bank's own portfolio.",
+            "Interest is included, so the fall in the price of the bonds alone was a few points larger than the lines show. A fund reinvests that interest at the yields of the day, which a bank holding its bonds to maturity does not do in the same way.",
+            "Over the longer period both funds were lowest on 19 October 2023, about 17% and 22% below their value of the end of 2020. On 8 March 2023, the last day before the run, they stood 13% and 18% below it.",
+        ],
+        "source": PRICES,
+    }
 
     # 3. the share price of SVB Financial Group against regional banks
     shares = prices[["SIVB", "KRE"]].loc["2021-01-04":"2023-03-09"].dropna()
@@ -137,7 +151,7 @@ def charts() -> dict:
         2,
         subtitle="United States, daily, 4 January 2021 to 9 March 2023, with dividends, 4 January 2021 = 100",
         note=[
-            "SVB Financial Group was the listed parent of Silicon Valley Bank. Its shares last closed on Nasdaq on 9 March 2023 and trading was halted the next morning, so the line ends there.",
+            "SVB Financial Group was the listed parent of Silicon Valley Bank. Its shares last closed on Nasdaq on 9 March 2023, 60% lower than the day before, and trading was halted the next morning, so the line ends there.",
             "US regional banks are the SPDR S&P Regional Banking fund, which holds the regional banks of the S&P Total Market Index at about equal weights.",
         ],
         source=PRICES,
@@ -158,6 +172,7 @@ def charts() -> dict:
         "note": [
             "US regional banks are the SPDR S&P Regional Banking fund and the S&P 500 is the SPDR S&P 500 fund, both with dividends reinvested.",
             "The Federal Reserve publishes its balance sheet for each Wednesday. Loans to banks, among them the loans of the Bank Term Funding Program and the loans to the bridge banks of the Federal Deposit Insurance Corporation, are part of its total assets.",
+            "The 2-year yield fell from 5.05% on 8 March to 4.03% on 13 March 2023, the largest fall over three trading days in the Treasury's daily data from 1990. The fall of 13 March alone, 0.57 percentage points, is the largest over one day, ahead of 13 September 2001.",
         ],
         "source": f"{PRICES}; {TREASURY}; {FED}",
         "tabs": [
@@ -221,6 +236,7 @@ def charts() -> dict:
         "two 2023: low after, date, end of 2023, max 2023": (two.loc["2023-03-09":"2023-06-30"].min(), two.loc["2023-03-09":"2023-06-30"].idxmin(), two.loc["2023-12-29"], two.loc["2023-01-01":"2023-12-29"].max(), two.loc["2023-01-01":"2023-12-29"].idxmax()),
         "two back above 5.05 first": two.loc["2023-03-09":][two.loc["2023-03-09":] >= two.loc["2023-03-08"]].index[:1].tolist(),
         "bonds index: MBB/IEF min, date; 2021-12-31; 2022-12-30; 2023-03-08; 2023-03-31": {c: (round(bonds[c].min(), 2), bonds[c].idxmin(), round(bonds.loc["2021-12-31", c], 2), round(bonds.loc["2022-12-30", c], 2), round(bonds.loc["2023-03-08", c], 2), round(bonds.loc["2023-03-31", c], 2)) for c in bonds},
+        "bonds to 2025: min, date; 2023-12-29; 2024-12-31; 2025-12-31": {c: (round(bonds_2025[c].min(), 2), bonds_2025[c].idxmin(), round(bonds_2025.loc["2023-12-29", c], 2), round(bonds_2025.loc["2024-12-31", c], 2), round(bonds_2025.loc["2025-12-31", c], 2)) for c in bonds_2025},
         "bonds: max before the fall": {c: (round(bonds[c].loc[:"2022-01-31"].max(), 2), bonds[c].loc[:"2022-01-31"].idxmax()) for c in bonds},
         "bonds 2022 calendar return": {c: round(bonds.loc["2022-12-30", c] / bonds.loc["2021-12-31", c] - 1, 4) for c in bonds},
         "duration check: 6.2 x (seven 2023-03-08 minus seven 2020-21 mean), 2022-12-30": (round(6.2 * (seven.loc["2023-03-08"] - seven.loc["2020-01-01":"2021-12-31"].mean()), 4), round(6.2 * (seven.loc["2022-12-30"] - seven.loc["2020-01-01":"2021-12-31"].mean()), 4)),
