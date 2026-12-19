@@ -99,7 +99,7 @@ Buffett said as much in his letter for 2014, Berkshire's fiftieth year. Its gain
 
 ## Book Value Lost Its Place
 
-In the letter of 23 February 2019 the book value table appeared for the last time. Buffett wrote that it had "lost the relevance it once had".[^2018] Most of Berkshire's value now sat in companies it owned outright, and the accounts carry those far below what they are worth, while its shares in other companies are valued at market prices. Next to that, Berkshire was going to buy back its own shares above book value, which lowers book value per share even though each remaining share is worth more. From then on he pointed to the share price.
+In the letter of 23 February 2019 the book value table appeared for the last time. Buffett wrote that it had "lost the relevance it once had".[^2018] By then most of Berkshire's value sat in companies it owned outright, and the accounts carry those far below what they are worth, while its shares in other companies are valued at market prices. Next to that, Berkshire was going to buy back its own shares above book value, which lowers book value per share even though each remaining share is worth more. From then on he pointed to the share price.
 
 The price-to-book ratio is the share price divided by book value per share: how much investors pay for each dollar of book value. They paid less for it as the company grew:
 
