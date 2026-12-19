@@ -4,7 +4,7 @@ seo_title: "Nixon Shock 1971 Explained: The End of Bretton Woods"
 date: 2030-04-09 15:00:00 +0200
 last_modified_at: 2030-04-09
 permalink: /articles/nixon-shock-1971
-excerpt: "On 15 August 1971 Richard Nixon ended the exchange of dollars for gold at $35 an ounce. By the end of 1979 a dollar bought 52.3% fewer D-marks, and currencies moved 15 times as much on an ordinary day as before."
+excerpt: "In August 1971 Richard Nixon stopped exchanging dollars for gold, and within two years the fixed exchange rates built on that promise were gone."
 description: "The Nixon shock of 1971 explained in data: the end of Bretton Woods, a dollar that lost 52.3% against the D-mark by 1979 and gold from $35 to $675."
 layout: single
 classes: wide-sidebar article-document
@@ -13,11 +13,7 @@ collection: article
 tags: [Macroeconomics, History]
 share: true
 series: history
-standfirst: "After the Second World War the large currencies were fixed to the dollar and the dollar was fixed to gold. One television speech ended the second promise, and within two years the first was gone as well."
-key_points:
-  - "On 15 August 1971 the United States stopped exchanging dollars for gold at $35 an ounce. Its reserves had fallen to $14.8 billion from $19.7 billion in 1960, while those of Germany and Japan together rose to $34.8 billion from $9.0 billion."
-  - "A dollar bought 3.6324 D-marks on 30 April 1971 and 1.7315 at the end of 1979, 52.3% less, and gold went from $35 an ounce to a monthly average of $675 in January 1980."
-  - "Floating had a price: the average daily move of the D-mark against the dollar went from 0.03% in 1960 to 1970 to 0.46% between April 1973 and 1982, and US consumer prices rose 88.0% between August 1971 and December 1979."
+standfirst: "For a generation the large currencies were tied to the dollar and the dollar was tied to gold. One weekend in the summer of 1971 ended that."
 cover:
   image: /assets/images/articles/nixon-shock-1971/cover.jpg
   alt: "A black-and-white photograph of five men in suits talking in the Oval Office: President Richard Nixon in an armchair in front of the fireplace, with Arthur Burns and John Connally on a sofa to the left and Paul McCracken and George Shultz on a sofa to the right."
@@ -28,13 +24,13 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-On Sunday 15 August 1971, at nine in the evening, President Richard Nixon told American television viewers that he had [directed his Treasury Secretary](https://www.presidency.ucsb.edu/documents/address-the-nation-outlining-new-economic-policy-the-challenge-peace){:target="_blank"} "to suspend temporarily the convertibility of the dollar into gold". Until that evening a foreign central bank could hand in $35 and receive an ounce of gold. The suspension was never lifted, and at the end of 1979 a dollar bought 1.7315 D-marks, 52.3% fewer than the 3.6324 of April 1971.
+On Friday 13 August 1971 Richard Nixon took fifteen advisers to Camp David, the presidential retreat in Maryland, for a weekend of talks. Among them were the Treasury Secretary John Connally, the chairman of the Federal Reserve Arthur Burns and a Treasury official called Paul Volcker, who would run the Fed himself later in the decade. On Sunday evening Nixon went on television and said he had directed Connally "to suspend temporarily the convertibility of the dollar into gold".[^speech] Until that evening a foreign central bank could hand in $35 and receive an ounce of gold. The suspension was never lifted.
 
-What happened when the dollar stopped being convertible into gold? The fixed exchange rates that hung on that promise lasted another 19 months, and after March 1973 the large currencies floated. The dollar lost half its value against the D-mark, gold rose to 19 times its old price, and an exchange rate that had moved 0.03% on an ordinary day moved 0.46%. It matters because the arrangement that replaced Bretton Woods was never designed. It was what remained when the promise could no longer be kept, and from then on a foreign position came with currency risk. I follow the episode from 1960 to 1982 with the reserves data of the World Bank, its gold price, the daily exchange rates of the Bank for International Settlements and the consumer prices of the OECD, and set it next to China's exit from its dollar peg in 2005.
+Since the end of the Second World War the money of the Western world had rested on that promise. The large currencies were fixed to the dollar, and the dollar was fixed to gold. What happened to exchange rates, to gold and to prices once the anchor was gone? Nobody designed what came next. It was what remained when the promise could no longer be kept.
 
-## American Reserves Fell by a Quarter and Japan's Tripled in a Year
+## A Promise Backed by Less Gold Every Year
 
-Under the rules agreed at Bretton Woods in 1944 a country kept its currency at a par value against the dollar by buying and selling dollars, and the United States exchanged the dollars of foreign central banks for gold at $35 an ounce. Reserves are what a country holds for that purpose: gold, foreign currency and its claims on the International Monetary Fund. The reserves of the three largest economies in the system:
+The rules were agreed at Bretton Woods, in New Hampshire, in 1944. Each country held its currency at a fixed rate to the dollar by buying and selling dollars, and the United States exchanged the dollars of foreign central banks for gold. Reserves are what a country holds for that purpose: gold, foreign currency and its claims on the International Monetary Fund. The reserves of the three largest economies in the system:
 
 {% capture code_reserves %}
 ```python
@@ -59,15 +55,15 @@ current_account = current_account.loc["1960":"1975"]
 {% endcapture %}
 {% include ft-chart.html id="nx-reserves" src="/assets/data/article-charts.json" label="Total reserves including gold of the United States, Germany and Japan, end of year, 1960 to 1971, billions of US dollars" code=code_reserves mcp="What were the total reserves including gold of the United States, Germany and Japan at the end of each year from 1960 to 1971 according to the World Bank?" %}
 
-**American reserves fell to $14.8 billion at the end of 1971 from $19.7 billion at the end of 1960, a quarter less, while those of Germany and Japan together rose to $34.8 billion from $9.0 billion.** The dollars that left the United States through its spending, lending and investing abroad ended up at the central banks that had to buy them to hold their rates. The Federal Reserve's own history puts the turning point early: [by 1961 the dollar claims outstanding](https://www.federalreservehistory.org/essays/smithsonian-agreement){:target="_blank"} exceeded the government's stock of gold.
+**In 1971 alone Japan's reserves tripled, while America's had shrunk by a quarter since 1960.**
 
-So the promise could only be kept as long as the holders did not use it. What broke it in 1971 was speed. Japan's reserves went from $4.9 billion to $15.5 billion in that one year, three times as much, and Germany's from $13.9 billion to $19.3 billion. Traders sold dollars for D-marks and yen because a revaluation looked likely, and every dollar a central bank bought was one more claim on American gold.
+The dollars that left the United States through its spending, lending and investing abroad ended up at the central banks that had to buy them to hold their rates. Already by 1961 there were more dollars abroad than the American government had gold to pay for them,[^smithsonian] so the promise could only be kept as long as the holders did not all use it. In the summer of 1971 they started to. Traders sold dollars for D-marks and yen because a revaluation looked likely, and central banks turned dollars into American gold at a fast pace. Nixon blamed "international money speculators", but every dollar a central bank bought was one more claim on a shrinking stock of gold.
 
-The American accounts themselves show little of this. The current account went from a surplus of 1.0% of GDP in 1964 to a deficit of 0.1% in 1971, the first deficit of the series from 1960. A country with ordinary reserves loses a fixed rate when they run out, as [Mexico did in December 1994](/articles/tequila-crisis-1994). The country that issues the reserve currency loses it when the others hold more of that currency than they want.
+A country with ordinary reserves loses a fixed rate when they run out, as [Mexico did in December 1994](/articles/tequila-crisis-1994). The country that issues the reserve currency loses it in another way, when the rest of the world holds more of that currency than it wants.
 
-## Gold in the Market Was Already at $43
+## Gold Already Had Two Prices
 
-The market had stopped believing in $35 before the president gave it up. Until March 1968 a group of central banks sold gold in London to keep the price there, and when [that pool collapsed](https://www.federalreservehistory.org/essays/gold-convertibility-ends){:target="_blank"} there were two prices, one between central banks and one for everybody else. Both of them from 1960:
+From 1961 eight central banks sold gold together in London to keep the price there at the official level. After Britain devalued the pound in November 1967 and France left the group, the pool collapsed in March 1968, and from then on gold had two prices: one between central banks and one for everybody else. The two prices of gold, from the years when they were still the same:
 
 {% capture code_gold %}
 ```python
@@ -75,13 +71,14 @@ The market had stopped believing in $35 before the president gave it up. Until M
 import pandas as pd
 from financetoolkit import Economics
 
-economics = Economics(start_date="1950-01-01", end_date="2010-12-31")
+economics = Economics(start_date="1950-01-01", end_date="2025-12-31")
 
 commodities = economics.get_commodity_prices()
 commodities.index = commodities.index.astype(str)
 
 # the monthly average of the London price in dollars per troy ounce
-gold = commodities["Gold"].loc["1960-01":"1982-12"]
+gold_to_2025 = commodities["Gold"].loc["1960-01":"2025-12"]
+gold = gold_to_2025.loc["1960-01":"1982-12"]
 
 # the official price: $35, $38 from December 1971 and $42.22 from February 1973
 official = pd.Series(35.0, index=gold.index)
@@ -90,19 +87,22 @@ official.loc["1973-02":] = 42.22
 
 above_official = gold["1971-08"] / 35 - 1
 times_the_old_price = gold["1980-01"] / 35
+december_2025 = gold_to_2025["2025-12"], gold_to_2025["2025-12"] / 35
 ```
 {% endcapture %}
-{% include ft-chart.html id="nx-gold" src="/assets/data/article-charts.json" label="Gold price in the London market, monthly average, and the official US price, US dollars per troy ounce, 1960 to 1975, and the market price to 1982" code=code_gold mcp="What was the monthly World Bank gold price in US dollars per troy ounce from January 1960 to December 1982, and in which month was it highest?" %}
+{% include ft-chart.html id="nx-gold" src="/assets/data/article-charts.json" label="Gold price in the London market, monthly average, and the official US price, US dollars per troy ounce, 1960 to 1975, and the market price to 1982 and to 2025" code=code_gold mcp="What was the monthly World Bank gold price in US dollars per troy ounce from January 1960 to December 2025, in which month before 1983 was it highest, and what was it in December 2025?" %}
 
-**In August 1971 gold cost $43 an ounce in London on average, 23% above the official $35.** The first month above $35 in the series is January 1968, so the gap had been there for more than three years. A central bank that could get an ounce for $35 in Washington and saw $43 in London had a reason to ask, and the Treasury had a reason to stop answering.
+**Three years before the speech, an ounce in London already cost more than the Treasury asked for it.**
 
-After the suspension the official price was a number in the books. It went to $38 in December 1971 and to [about $42 in February 1973](https://www.federalreservehistory.org/essays/smithsonian-agreement){:target="_blank"}, and nobody could buy at either. The market price was $120 in June 1973 and $184 in December 1974. It peaked at a monthly average of $675 in January 1980, 19 times the old price.
+In the month of the speech gold cost about $43 in London. A central bank that could get an ounce for $35 in Washington had every reason to ask, and the Treasury had every reason to stop answering. After August 1971 the official price was a number in the books. It was raised twice, and nobody could buy at either level.
 
-Why so far? Gold had been the anchor of the dollar, and without the link it became the asset people bought when they doubted the dollar. American consumer prices rose 88.0% between August 1971 and December 1979, which is a lot of doubt, but it is far less than a factor of 19. The rest is my reading: a price that had been held down for decades had catching up to do, and the last year of the rise, when gold nearly tripled, looks more like a rush than a revaluation.
+Without the link, gold became what people bought when they doubted the dollar. At its peak in January 1980 the monthly price was close to twenty times the old $35. The rise was far larger than American inflation over those years. My reading is that a price held down for decades had catching up to do, and that the last year of the rise, when gold nearly tripled, looks more like a rush than a revaluation.
 
-## The Dollar Lost 52% Against the D-Mark by the End of 1979
+The rush did not last. Gold spent most of the 1980s and 1990s falling, and in 1999 it was back below $300. It climbed again from the early 2000s, and in December 2025 an ounce cost $4,309 on average, a little over 120 times the price that Nixon stopped paying.
 
-The exchange rates took the same route in three steps. D-marks and yen per dollar, with 30 April 1971, the last Friday before the D-mark left its fixed range, set to 100:
+## A Deal at the Smithsonian That Lasted a Year
+
+The speech held more than the gold window. Nixon also put "an additional tax of 10 percent" on imports, meant to push the trading partners into raising the value of their currencies.[^irwin] D-marks and yen per dollar, with the spring of 1971 set to 100:
 
 {% capture code_dollar %}
 ```python
@@ -126,17 +126,15 @@ lowest_yen = dollar["Japan"].idxmin(), dollar["Japan"].min()
 {% endcapture %}
 {% include ft-chart.html id="nx-dollar" src="/assets/data/article-charts.json" label="D-marks and yen per US dollar, daily, 4 January 1971 to 31 December 1979, 30 April 1971 = 100, and both rates in their own units" code=code_dollar mcp="What was the BIS daily exchange rate of Germany and Japan against the US dollar on 30 April 1971, 31 December 1971, 19 March 1973 and 31 December 1979, with the German rate multiplied by 1.95583 to get D-marks per dollar?" %}
 
-**A dollar bought 3.6324 D-marks on 30 April 1971 and 1.7315 on 31 December 1979, 52.3% less.** Against the yen it lost 33.0% over the same years, and 50.6% at the low of 176.70 yen on 31 October 1978.
+**By the end of the decade a dollar bought about half as many D-marks as in the spring of 1971.**
 
-The first step came before the speech. The D-mark left its range in the first days of May 1971, and by Friday 13 August the dollar was 6.7% lower against it, while the yen had not moved from 357. The second step was the agreement at the Smithsonian Institution in Washington in December 1971, which tried to fix the rates again at new levels. At the end of that year the dollar stood 10.0% lower against the D-mark and 11.9% lower against the yen than in April.
+Germany had already let the D-mark float in May, after a wave of dollars came in. In December 1971 the finance ministers of the large economies met at the Smithsonian Institution in Washington and fixed the rates again: the dollar was devalued against gold and the others revalued against the dollar, by about a tenth on average. Nixon called it "the most significant monetary agreement in the history of the world".[^state] The surcharge was lifted soon after, once the others had agreed.
 
-The new rates held for 14 months. Between 9 and 14 February 1973, around a second devaluation, the dollar lost 9.4% against the D-mark, and in March [six European countries let their currencies float together](https://history.state.gov/milestones/1969-1976/nixon-shock){:target="_blank"} against it. The third step was the market's. On 9 July 1973 a dollar bought 2.3310 D-marks, 17.6% fewer than on 19 March and 35.8% fewer than in April 1971.
+The new rates held for little over a year. In February 1973, with the currency markets of Europe and Japan closed, the United States devalued a second time, and when the markets reopened the selling of dollars started again. In March six European countries let their currencies float together against the dollar, and within weeks nearly all the large currencies were floating. Nobody at the Smithsonian had asked for the lasting result, which was that exchange rates were no longer agreed at all.
 
-Along with gold, Nixon had announced "an additional tax of 10 percent on goods imported into the United States". It was a means of pressure, and it was [lifted four months later](https://ideas.repec.org/p/nbr/nberwo/17749.html){:target="_blank"}, once the others had agreed to new rates. The lasting result was one nobody at the Smithsonian had asked for, which is that rates were no longer agreed at all.
+## Every Day Became a Day for Currency Risk
 
-## An Ordinary Day Moved the D-Mark 15 Times as Much
-
-A fixed rate moves within its band and a floating rate does not have one. To measure the difference I took the change of each rate from one trading day to the next, without its sign, and averaged that per year:
+Under fixed rates the D-mark moved within a narrow band, and a change came as one large step every few years. To see what floating meant from day to day, I took the change of each rate from one trading day to the next, without its sign, and averaged that per year:
 
 {% capture code_moves %}
 ```python
@@ -164,15 +162,13 @@ days_above_one_percent = (fixed > 0.01).sum(), (floating > 0.01).sum()
 {% endcapture %}
 {% include ft-chart.html id="nx-moves" src="/assets/data/article-charts.json" label="Average absolute daily change of the D-mark, the yen and the pound against the US dollar, by year, 1960 to 1982" code=code_moves mcp="What was the daily exchange rate of the German mark, the Japanese yen and the British pound against the US dollar from 1960 to 1982 according to the BIS, and how large was the average absolute daily change in 1960 to 1970 and in April 1973 to 1982?" %}
 
-**The D-mark moved 0.03% against the dollar on an average day between 1960 and 1970, and 0.46% between April 1973 and 1982, 15 times as much.** The pound went from 0.03% to 0.38%, and the yen averaged 0.39% in the second period.
+**On an ordinary day the D-mark moved about fifteen times as much against the dollar as it had in the 1960s.**
 
-The large days tell it better than the average. From 1960 to 1970 the D-mark moved more than 1% against the dollar on three of 2,807 trading days. From April 1973 to 1982 it did so on 265 of 2,448 days, about one in nine.
+For a company or an investor this was the real change of regime. Before 1971 the exchange rate was the government's problem. After 1973 it was a risk in every invoice, every foreign order and every foreign bond, and somebody had to carry it or pay to hedge it. The movement did not fade as markets got used to floating either. The D-mark's most restless year in the chart is 1981, eight years after the float started.
 
-For a company or an investor this was the real change of regime. Under fixed rates the exchange rate was the government's problem, and it came as one large step every few years. After 1973 it was a risk in every invoice and every foreign bond, on every day, and somebody had to carry or hedge it. The volatility did not fade as markets got used to floating either: the D-mark's most restless year of the period is 1981, at 0.76% a day.
+## Inflation Became Each Country's Own Choice
 
-## After Inflation the Dollar Still Lost 36% Against the D-Mark
-
-Part of a falling exchange rate is only prices. If American prices rise faster than German ones, the dollar has to fall to keep goods equally expensive in both countries, and that part is no loss of competitiveness for anyone. Consumer prices in the three countries from the month of the speech, with American inflation since 1965 in the second tab:
+The other half of the speech was aimed at prices: "a freeze on all prices and wages throughout the United States for a period of 90 days". It was the first time the American government controlled wages and prices outside a war.[^goldwindow] Consumer prices in the three countries from the month of the speech, and American inflation from the middle of the 1960s:
 
 {% capture code_prices %}
 ```python
@@ -201,17 +197,15 @@ real = (1 + nominal) * price_ratio - 1
 {% endcapture %}
 {% include ft-chart.html id="nx-prices" src="/assets/data/article-charts.json" label="Consumer prices in the United States, Germany and Japan, monthly, August 1971 to December 1979, August 1971 = 100, and US consumer price inflation, January 1965 to December 1982" code=code_prices mcp="What was the OECD monthly consumer price index of the United States, Germany and Japan in August 1971 and in December 1979, and what was US consumer price inflation in each month from January 1965 to December 1982?" %}
 
-**Between 13 August 1971 and the end of 1979 the dollar lost 48.9% against the D-mark, and 36.0% after the difference in consumer prices.** American prices rose 88.0% in those years and German prices 50.1%, so part of the fall did nothing more than keep up with inflation. The larger part was a real change in what a dollar bought abroad, which is the revaluation the United States had asked its partners for in 1971 and got from the market.
+**By the end of the 1970s American prices had almost doubled, and German prices had risen by half.**
 
-Japan shows that the two can go opposite ways. Its prices rose 111.9%, more than American ones, and the yen still gained, so that after prices the dollar lost 40.5% against it and 33.0% before.
+The freeze did slow inflation for a while, but by the end of 1974 it was in double digits, and it went higher still in 1980. My reading is that the freeze moved the timing of price rises and left their size alone. The data can't separate the end of the gold link from the oil crises and the monetary policy of those years.
 
-The second tab holds the other half of the speech, "a freeze on all prices and wages throughout the United States for a period of 90 days". Inflation was 4.6% in August 1971 and 2.7% in June 1972. It was 12.3% in December 1974 and 14.8% in March 1980. My reading is that the freeze moved the timing of price rises and left their size alone. These series can't show more than that, because they don't separate the end of the gold link from the oil prices and the monetary policy of those years.
+What the float did change is that inflation became a national choice, and Japan's prices rose faster still than American ones. Under fixed rates differences of that size end in a devaluation crisis every few years. With floating rates they went into the exchange rate a little every day. Prices explain only part of the dollar's fall, though. After the difference in inflation, a dollar still bought more than a third fewer German goods at the end of 1979 than in the week of the speech, which is the revaluation the United States had asked its partners for in 1971 and got from the market instead.
 
-What the float did change is that inflation became a national choice. Prices rose 5.0% a year in Germany over these years, 7.9% in the United States and 9.4% in Japan. Under fixed rates differences of that size end in a devaluation crisis every few years. With floating rates they ended up in the exchange rate a little every day.
+## Then and Now: China Chose Its Own Pace
 
-## Then and Now: China Let the Yuan Rise 17.7% From 2005
-
-The position of Germany and Japan in 1971 came back three decades later. China held its currency at 8.2765 yuan per dollar, its exports grew quickly after [it joined the World Trade Organization](/articles/china-wto-accession), and its central bank bought the dollars that came in. The yuan, China's reserves and its current account:
+The position of Germany and Japan in 1971 came back three decades later. China held its currency fixed to the dollar, its exports grew quickly after [it joined the World Trade Organization](/articles/china-wto-accession), and its central bank bought the dollars that came in. The yuan, China's reserves and its current account:
 
 {% capture code_yuan %}
 ```python
@@ -240,17 +234,24 @@ current_account = current_account.loc["2000":"2008"]
 {% endcapture %}
 {% include ft-chart.html id="nx-yuan" src="/assets/data/article-charts.json" label="Yuan per US dollar, daily, 3 January 2005 to 31 December 2008, total reserves including gold of China and Japan, 2000 to 2008, and the current account balance of China and the United States as a share of GDP" code=code_yuan mcp="How many Chinese yuan did a US dollar cost on 20 July 2005, 21 July 2005, 16 July 2008 and 31 December 2008 according to the BIS, and what were the total reserves including gold of China at the end of each year from 2000 to 2008 according to the World Bank?" %}
 
-**A dollar cost 8.2765 yuan on 20 July 2005 and 6.8113 on 16 July 2008, 17.7% less.** The first step was a revaluation of 2.0% on 21 July 2005, and the rest came in small daily moves that averaged 0.07%, about a sixth of what the D-mark did after 1973.
+**From the summer of 2005, China let the yuan rise against the dollar by about a sixth in three years.**
 
-The pressure behind it looks familiar. China's reserves were $623 billion at the end of 2004 and $1,966 billion at the end of 2008, 3.2 times as much, and its current account surplus went from 3.5% of GDP in 2004 to 9.8% in 2007. The American deficit was 5.9% of GDP in 2006. As in 1971, the country with the deficit wanted the country with the surplus to revalue, and it reached for the same tool. In February 2005 a bill in the American Senate proposed [a duty of 27.5%](https://www.govinfo.gov/content/pkg/BILLS-109s295is/html/BILLS-109s295is.htm){:target="_blank"} on Chinese goods until China did.
+The pressure looked familiar. China ran a large surplus and the United States a large deficit, and as in 1971 the country with the deficit wanted the country with the surplus to revalue. Members of Congress reached for the same tool as Nixon: early in 2005 a bill in the Senate proposed a duty on Chinese goods until China did.[^senate]
 
-The outcome differs in who kept control. In 1973 the surplus countries gave up buying dollars and the market set the rate. China went on buying them and chose the pace itself, and from 17 July to the end of 2008 the yuan stayed between 6.81 and 6.89 per dollar. That is why its reserves tripled while its currency rose. A managed exit costs reserves, which Germany and Japan were no longer willing to pile up.
+The outcome differs in who kept control. In 1973 Germany and Japan gave up buying dollars and the market set the rate. China went on buying them and set the pace itself, a small step at a time, and in the summer of 2008 it held the yuan still again. That is why its reserves tripled while its currency rose. A managed exit costs reserves, and those were exactly what Germany and Japan were no longer willing to pile up.
 
-For someone who has to judge whether a fixed rate will hold, 1971 gives three things to look at, and none of them is the rate itself. The first is the reserves of the country that holds the peg, because a rate that is too low shows up there as dollars bought, long before it shows in the rate. The second is a market price next to the official one, as gold in London was from 1968. The third is the difference in inflation, which sets how far a rate has to move in the end. Two episodes do not make a rule, and the second ends in December 2008 with the yuan fixed again.
+For someone who has to judge whether a fixed rate will hold, 1971 gives three things to look at, and none of them is the rate itself. The first is the reserves of the country that holds the peg, because a rate under pressure shows up there long before it shows in the rate. The second is a market price next to the official one, as gold in London was from 1968. The third is the difference in inflation, which sets how far a rate has to move in the end. Two episodes do not make a rule, and the second ends with the yuan fixed again.
+
+[^speech]: [Richard Nixon, address to the nation on the new economic policy, 15 August 1971](https://www.presidency.ucsb.edu/documents/address-the-nation-outlining-new-economic-policy-the-challenge-peace){:target="_blank"}
+[^goldwindow]: [Federal Reserve History, Nixon ends convertibility of US dollars to gold](https://www.federalreservehistory.org/essays/gold-convertibility-ends){:target="_blank"}
+[^smithsonian]: [Federal Reserve History, the Smithsonian Agreement](https://www.federalreservehistory.org/essays/smithsonian-agreement){:target="_blank"}
+[^state]: [US Department of State, Office of the Historian, Nixon and the end of the Bretton Woods system](https://history.state.gov/milestones/1969-1976/nixon-shock){:target="_blank"}
+[^irwin]: [Douglas Irwin, The Nixon Shock after Forty Years: The Import Surcharge Revisited (NBER, 2012)](https://ideas.repec.org/p/nbr/nberwo/17749.html){:target="_blank"}
+[^senate]: [US Senate, bill S. 295 of the 109th Congress, February 2005](https://www.govinfo.gov/content/pkg/BILLS-109s295is/html/BILLS-109s295is.htm){:target="_blank"}
 
 ### Data and method
 
-**Source:** the World Bank's total reserves including gold, which come from the IMF's International Financial Statistics, yearly, 1960 to 1971 and 2000 to 2008; the gold price of the World Bank's [commodity price data](https://www.worldbank.org/en/research/commodity-markets){:target="_blank"}, monthly, 1960 to 1982; the daily exchange rates of the [Bank for International Settlements](https://data.bis.org/){:target="_blank"}, 1960 to 1982 and 2005 to 2008; the OECD's monthly consumer price indices, 1965 to 1982; and the current account balance from the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"}.
+**Source:** the World Bank's total reserves including gold, which come from the IMF's International Financial Statistics, yearly, 1960 to 1971 and 2000 to 2008; the gold price of the World Bank's [commodity price data](https://www.worldbank.org/en/research/commodity-markets){:target="_blank"}, monthly, 1960 to 2025; the daily exchange rates of the [Bank for International Settlements](https://data.bis.org/){:target="_blank"}, 1960 to 1982 and 2005 to 2008; the OECD's monthly consumer price indices, 1965 to 1982; and the current account balance from the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"}.
 
 **How the series is built:** reserves are the stock at the end of a year in US dollars, with gold valued at the London price. The gold price is the monthly average of the London afternoon fixing, rounded to whole dollars by the source. An exchange rate is one quote per trading day in units of the currency per dollar. Inflation is the change of the consumer price index on the same month a year earlier.
 
