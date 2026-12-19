@@ -137,18 +137,23 @@ def charts() -> dict:
     money = years(money)
     money["Deposits"] = money["M2"] - money["M0"]
     cash = (money[["M0", "Deposits"]] / money[["M0", "Deposits"]].loc["1907"] * 100).loc["1900":"1913"]
+    recent = Economics(start_date="1900-01-01", end_date="2025-12-31")
+    us_long = years(recent.get_real_gross_domestic_product_per_capita())["United States"].loc["1900":"2025"]
+    since_1900 = pd.DataFrame({"United States": us_long / us_long.loc["1907"] * 100})
     out["p07-output"] = {
         "type": "tabs",
         "title": "Output per person, cash and deposits",
-        "subtitle": "Yearly, 1900 to 1913, 1907 = 100: real GDP per person in four countries, and cash and deposits in the United States",
+        "subtitle": "Yearly, 1900 to 1913, 1907 = 100: real GDP per person in four countries, and cash and deposits in the United States; the third tab runs American output per person to 2025",
         "note": [
             "Real GDP per person of these years is an estimate made long afterwards. Other reconstructions of American output put the fall of 1908 lower than the 12.6% shown here, so read it as the size of the shock and not to the decimal.",
             "Cash is M0, notes and coin including what banks hold in reserve. Deposits are M2 less M0.",
+            "In the third tab, 2025 is the latest full year in the database. Between 1909 and 2025 only 1932, the worst year of the Great Depression, fell more than 1908, by 13.5%. In 2025 American output per person was 9.0 times its level of 1907.",
         ],
         "source": GMD,
         "tabs": [
             tab("Output per person", line("Real GDP per person", output, {country: country for country in group}, "number", 1)),
             tab("Cash and deposits", line("Cash and deposits in the United States", cash, {"M0": "Cash", "Deposits": "Deposits"}, "number", 1)),
+            tab("1900 to 2025", line("Real GDP per person in the United States, 1900 to 2025", since_1900, {"United States": "United States"}, "number", 1)),
         ],
     }
 
@@ -213,6 +218,8 @@ def charts() -> dict:
         "money per dollar of cash 1907, 1908": (ratio["1907"], ratio["1908"]),
         "then and now, deposits": deposits.round(1).to_dict(),
         "then and now, output": production.round(1).to_dict(),
+        "US output: largest yearly falls 1909-2025": us_long.pct_change().loc["1909":"2025"].nsmallest(3).round(4).to_dict(),
+        "US output 2025 vs 1907": us_long["2025"] / us_long["1907"],
         "price Jul to Dec 1914": price["1914-12"] / price["1914-07"] - 1,
     }
     for name, value in facts.items():
