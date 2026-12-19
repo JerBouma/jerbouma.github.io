@@ -4,7 +4,7 @@ seo_title: "The Greek Debt Crisis Explained: The 2010 Bailout in Numbers"
 date: 2029-09-11 15:00:00 +0200
 last_modified_at: 2029-09-11
 permalink: /articles/greek-debt-crisis-2010
-excerpt: "On 2 May 2010 the euro area and the IMF agreed to lend Greece €110 billion. Spending was cut 29.4%, output fell 27.0%, and the debt went from 147.9% of GDP in 2010 to 180.4% in 2013."
+excerpt: "In 2010 Europe and the IMF lent Greece €110 billion when investors would no longer lend to it, and the debt the loan was meant to bring down kept growing for years."
 description: "The Greek debt crisis explained: a deficit of 15.4% of GDP, a €110 billion loan on 2 May 2010, output down 27.0% and debt up to 180.4% of GDP by 2013."
 layout: single
 classes: wide-sidebar article-document
@@ -13,11 +13,7 @@ collection: article
 tags: [Macroeconomics, History]
 share: true
 series: history
-standfirst: "A debt ratio has two halves, the debt and the economy that carries it. Greece's lenders asked for cuts that worked on the first half, and it was the second half that moved most."
-key_points:
-  - "On 2 May 2010 the euro area and the IMF agreed to lend Greece €110 billion, after the deficit of 2009 came out at 15.4% of GDP where 3.7% had been forecast and the yield gap to Germany reached 4.77 percentage points."
-  - "Government spending fell 29.4% between 2009 and 2014 and real GDP 27.0% between 2008 and 2013. Unemployment reached 28.3% in July 2013."
-  - "The debt rose from 128.5% of GDP in 2009 to 180.4% in 2013 while the debt in euros grew 6.7%, because GDP in euros fell 24.0%."
+standfirst: "In the autumn of 2009 a new Greek government opened the books and found a far larger hole in the budget than the country had been told about. Within months investors stopped lending to it."
 cover:
   image: /assets/images/articles/greek-debt-crisis-2010/cover.jpg
   alt: "The pale stone front of the Bank of Greece in Athens, five storeys high, with the flags of the European Union and Greece above a marble entrance with columns."
@@ -28,13 +24,13 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-On 2 May 2010 the countries of the euro area and the International Monetary Fund agreed to lend Greece €110 billion over three years, €80 billion from the euro countries and €30 billion from the fund. Greece produced €223.6 billion in that year, so the loan was about half of its GDP.
+In the autumn of 2009 the world was climbing out of the financial crisis that had followed the collapse of Lehman Brothers a year earlier. Greece had just held an election, and in October the new government told Eurostat, the EU's statistics office, that the budget for that year was in far worse shape than anyone had been told. Half a year later investors would no longer lend to it, and the countries of the euro area and the International Monetary Fund agreed to lend Greece €110 billion over three years, about half of what the country produced in a year.
 
-Why did a member of the euro need it, and did it work? The deficit of 2009 turned out to be 15.4% of GDP where 3.7% had been forecast, investors stopped lending, and the loan took their place. It did not bring the debt down. The cuts that came with the loan went together with a fall in output of 27.0%, and the debt rose from 147.9% of GDP in 2010 to 180.4% in 2013. A debt ratio is debt divided by GDP, and a plan that lowers the deficit can raise the ratio when GDP falls faster. I follow Greece from 2000 to 2018 with the yearly government accounts of the Global Macro Database and the monthly yields and unemployment rates of the OECD.
+The loan came with a programme of cuts that was meant to bring the deficit and the debt under control. This is the story of what that programme did to Greece, and of why the debt it was meant to shrink kept growing for years.
 
-## The Deficit of 2009 Was 15.4% of GDP, Where 3.7% Was Forecast
+## The New Government Opened the Books
 
-The budget figure for 2009 was wrong by 11.7% of GDP. The budget balance is what the government collects minus what it spends, as a share of GDP, and the euro's rules set a ceiling of 3% for the deficit. The budget balance of Greece, Portugal and Germany from 2000 to 2010, with what Greece as a whole borrowed abroad in the second tab:
+Under the rules of the euro a government should not run a deficit of more than 3% of GDP, the gap between what it collects and what it spends. How the Greek budget compared with those of Portugal and Germany in the years before the crisis, and how much the country borrowed abroad:
 
 {% capture code_deficit %}
 ```python
@@ -58,13 +54,15 @@ current_account = current_account.loc["2000":"2010"]
 {% endcapture %}
 {% include ft-chart.html id="hel-deficit" src="/assets/data/article-charts.json" label="Budget balance of Greece, Portugal and Germany as a share of GDP, 2000 to 2010, and the current account balance of Greece" code=code_deficit mcp="What was the government deficit to GDP ratio of Greece, Portugal and Germany in each year from 2000 to 2010, and the current account balance to GDP ratio of Greece in the same years, according to the Global Macro Database?" %}
 
-**The deficit of 2009 was 15.4% of GDP, and until October of that year the government's forecast had been 3.7%.** A new government took office that month, and on 21 October it sent Eurostat a figure of 12.5%. The European Commission's [report on Greek government deficit and debt statistics](https://ec.europa.eu/eurostat/documents/4187653/6404656/COM_2010_report_greek/c8523cfa-d3c1-4954-8ea1-64bb11e59b3a){:target="_blank"} of January 2010 describes how the earlier figures had been made. Eurostat's own count on [22 April 2010](https://ec.europa.eu/eurostat/documents/2995521/5046142/2-22042010-BP-EN.PDF){:target="_blank"} came to 13.6%, with a reservation about the quality of the data, and later revisions brought it to 15.4%.
+**The deficit for 2009 turned out to be about four times what Athens had reported in the spring.**
 
-The chart shows that 2009 was the end of a long run. With every revision counted, the deficit was above the 3% ceiling in each year from 2000 to 2008 and averaged 6.5% from 2000 to 2007, which were years of fast growth. The second tab adds what made it dangerous. In 2008 the country as a whole spent 14.8% of GDP more abroad than it earned there, so the money that financed the deficit came from foreign lenders, and they could stop.
+The Commission's report on the revision put it down to the economic crisis, slippages in the budget in an election year and accounting decisions, and called the figures an illustration of the poor quality of Greek statistics.[^ec] Greek deficit figures had been revised upwards before, in 2004, and later counts raised the one for 2009 further still.
 
-## The Yield Gap to Germany Reached 4.77 Points in April 2010
+The chart shows that 2009 was the end of a long run. Greece ran deficits above the ceiling all through the boom years, when a growing economy should have made the budget easy to balance. The second tab shows what made that dangerous. The country as a whole spent far more abroad than it earned there, so the money that paid for the deficits came from foreign lenders, and they could stop.
 
-They stopped in the spring of 2010. The yield on a 10-year government bond is what an investor earns by buying it at the price of the day, and the gap to the German yield is the extra return asked for lending to Greece instead of Germany in the same currency. The two yields from January 2008 to February 2012, with the gap in the second tab:
+## Investors Stopped Lending
+
+The yield on a 10-year government bond is what an investor earns by buying it at the price of the day, and the gap to the German yield is the extra return asked for lending to Greece instead of Germany in the same currency. What investors asked from Greece and from Germany, from 2008 to early 2012:
 
 {% capture code_yields %}
 ```python
@@ -86,15 +84,17 @@ gap = gap.loc["2008-01":"2012-02"]
 {% endcapture %}
 {% include ft-chart.html id="hel-yields" src="/assets/data/article-charts.json" label="10-year government bond yields of Greece and Germany, monthly from January 2008 to February 2012, and the gap between them" code=code_yields mcp="What was the monthly long-term interest rate of Greece and Germany from January 2008 to February 2012, what was the gap between the two in April 2010 and in February 2012, and what was the average gap from 2003 to 2007?" %}
 
-**In April 2010 Greece's 10-year yield averaged 7.83% and Germany's 3.06%, a gap of 4.77 percentage points.** From 2003 to 2007 the gap had averaged 0.25 points.
+**By April 2010 Greece had to pay almost 5 percentage points more than Germany to borrow for ten years, where for years the two had borrowed at almost the same rate.**
 
-For five years investors had treated a loan to Athens as nearly the same thing as a loan to Berlin, and in January 2010 the gap was already 2.76 points. At close to 8%, on a debt larger than GDP, borrowing new money to repay old bonds no longer added up.
+The selling started right after the revision. Fitch cut its rating of Greece, and markets that were already nervous after the debt troubles of Dubai sold off further. At first Athens wanted a European answer. In December 2009 it ruled out asking the IMF for help, and euro area officials let it be known that the fund's money was not "appropriate or welcome".[^imf13] Greece froze public sector pay and promised to cut the deficit year by year, and in March 2010 it still managed to borrow twice, but by the second time far fewer foreign buyers showed up. With large bonds coming due in May, the euro area decided in April that the IMF should take part after all. The fund, the Commission and the European Central Bank, soon known as the Troika, agreed the programme early in May. Measured against Greece's quota, its share in the fund, it was the largest loan the IMF had ever granted.[^imf10]
 
-The [agreement of 2 May 2010](https://www.imf.org/en/News/Articles/2015/09/14/01/49/pr10176){:target="_blank"} replaced the bond market with official loans for three years. It did not bring the market back. The gap was 9.10 points in December 2010 and 27.39 points in February 2012, the month before private holders exchanged their bonds for new ones worth less. The price of Greek bonds after the rescue therefore says that investors expected losses in spite of the loan. The IMF wrote in its [own evaluation](https://www.imf.org/external/pubs/ft/scr/2013/cr13156.pdf){:target="_blank"} of 2013 that "market confidence was not restored".
+Why lend more to a country with too much debt, instead of writing part of it off? The IMF's evaluation says that a restructuring was considered and ruled out by the euro area: some partners feared it would reward bad behaviour, Greek banks held the bonds, and banks across Europe held Greek bonds and those of other weak countries, at a time when there was no rescue fund yet to stop the damage spreading. The loan bought time to build one.
 
-## Spending Was Cut 29.4% and Output Fell 27.0%
+It did not bring the investors back. The gap kept widening, and by early 2012 it was more than 25 points, just before private bondholders swapped their bonds for new ones worth less. The IMF's own verdict a year later was that "market confidence was not restored".
 
-The loan came with a programme. Greece promised spending cuts and tax increases worth 11% of GDP, which were to bring the deficit below 3% by 2014, and the first measures lowered the pay of civil servants and pensions. Government spending and revenue in euros from 2005 to 2018, with both as a share of GDP, the balance before interest and real GDP in the other tabs:
+## The Cuts Met a Shrinking Economy
+
+The programme asked for spending cuts and tax increases large enough to bring the deficit under 3% by 2014, and the first measures lowered the pay of civil servants and pensions. What the government spent and collected, and what happened to output:
 
 {% capture code_budget %}
 ```python
@@ -132,24 +132,22 @@ real_gdp = (real_gdp / real_gdp.loc["2008"] * 100).loc["2005":"2018"]
 {% endcapture %}
 {% include ft-chart.html id="hel-budget" src="/assets/data/article-charts.json" label="Government spending and revenue of Greece in billions of euros and as a share of GDP, the primary balance and real GDP, 2005 to 2018" code=code_budget mcp="What were the government expenditure and revenue to GDP ratios, the gross domestic product in euros, the real gross domestic product and the primary balance from the government debt dynamics of Greece in each year from 2005 to 2018, and by how much did real GDP change between 2008 and 2013?" %}
 
-**The government spent €128.4 billion in 2009 and €90.7 billion in 2014, which is 29.4% less, and real GDP fell 27.0% between 2008 and 2013.**
+**Greece cut its government spending in euros by almost a third, and over much the same years the economy shrank by about a quarter.**
 
-The balance before interest went from a deficit of 10.3% of GDP in 2009 to a surplus of 0.2% in 2014, so the government did what it had signed for.
+The balance before interest, which leaves out the interest on old debt, went from a deep deficit to a small surplus, so the government did what it had signed for. Against the size of the economy the cuts are hard to see, because the economy shrank nearly as fast as the budget.
 
-Measured against GDP the cuts are hard to find. Spending was 54.8% of GDP in 2009 and 51.5% in 2014, because the economy shrank nearly as fast as the budget. Taxes went up, and revenue rose from 39.4% of GDP to 47.7%, while in euros it fell 9.0%.
+The programme had not expected a fall this deep. It had assumed that every euro of cuts would cost only half a euro of output, and the IMF later admitted that this had been too low. A caution is due here. Foreign credit to Greek banks and companies dried up in the same years, and the banks lost almost a third of their deposits, so the cuts are not the only cause of the fall.[^imf13] The data shows the two moving together and cannot split them.
 
-The programme had not expected this. The IMF's evaluation notes that real GDP in 2012 was 17% below 2009, where the programme had projected a fall of 5.5%, and that it had assumed each euro of cuts would cost half a euro of output. A caution is due here. Foreign credit to Greek banks and companies stopped in the same years and depositors withdrew their money, so the cuts are not the only cause of the fall. The data shows the two moving together and cannot split them.
+## A Ratio With Two Halves
 
-## Debt Rose to 180.4% of GDP While the Debt in Euros Grew 6.7%
-
-The purpose of all this was a lower debt ratio. The ratio divides the debt at the end of a year by the GDP of that year, so it can be taken apart into its two halves. Debt as a share of GDP from 2000 to 2018, with debt and GDP in euros in the second tab and the interest rate on the debt next to the growth of GDP in the third:
+The point of all this was a lower debt ratio: the debt at the end of a year divided by the GDP of that year, so it can move through either half. Greek debt against the size of the economy, from the early years of the euro to 2025:
 
 {% capture code_debt %}
 ```python
 # pip install financetoolkit
 from financetoolkit import Economics
 
-economics = Economics(start_date="1995-01-01", end_date="2019-12-31")
+economics = Economics(start_date="1995-01-01", end_date="2025-12-31")
 
 
 def yearly(frame):
@@ -157,7 +155,9 @@ def yearly(frame):
     return frame["Greece"]
 
 
-debt_ratio = yearly(economics.get_government_debt_to_gdp_ratio(countries=["Greece"])).loc["2000":"2018"]
+# the ratio to 2025 for the second tab, and 2000 to 2018 for the first
+debt_ratio_2025 = yearly(economics.get_government_debt_to_gdp_ratio(countries=["Greece"])).loc["2000":"2025"]
+debt_ratio = debt_ratio_2025.loc["2000":"2018"]
 
 # both halves of the ratio in billions of euros
 debt = yearly(economics.get_government_debt(countries=["Greece"])).loc["2000":"2018"] / 1000
@@ -168,6 +168,12 @@ gdp_2009_to_2013 = gdp.loc["2013"] / gdp.loc["2009"] - 1
 
 # the debt of 2013 over the GDP of 2009: the ratio had GDP not fallen
 ratio_with_gdp_of_2009 = debt.loc["2013"] / gdp.loc["2009"]
+
+# where it stands: debt and GDP in 2025 against 2019
+debt_2025 = yearly(economics.get_government_debt(countries=["Greece"])) / 1000
+gdp_2025 = yearly(economics.get_gross_domestic_product(countries=["Greece"])) / 1000
+debt_2019_to_2025 = debt_2025.loc["2025"] / debt_2025.loc["2019"] - 1
+gdp_2019_to_2025 = gdp_2025.loc["2025"] / gdp_2025.loc["2019"] - 1
 
 # the average interest rate on the debt next to the growth of GDP in euros
 dynamics = economics.get_government_debt_dynamics(countries=["Greece"])
@@ -181,19 +187,19 @@ average_2010_to_2013 = rates.loc["2010":"2013"].mean()
 needed_2010_to_2013 = dynamics["Greece"]["Debt-Stabilizing Primary Balance"].loc["2010":"2013"]
 ```
 {% endcapture %}
-{% include ft-chart.html id="hel-debt" src="/assets/data/article-charts.json" label="Government debt of Greece as a share of GDP, debt and GDP in billions of euros, and the average interest rate on the debt next to the growth of GDP, 2000 to 2018" code=code_debt mcp="What were the government debt to GDP ratio, the government debt and the gross domestic product of Greece in each year from 2000 to 2018, and the effective interest rate and nominal GDP growth from its government debt dynamics, with their averages over 2001 to 2007 and over 2010 to 2013?" %}
+{% include ft-chart.html id="hel-debt" src="/assets/data/article-charts.json" label="Government debt of Greece as a share of GDP, 2000 to 2018 and 2000 to 2025, debt and GDP in billions of euros, and the average interest rate on the debt next to the growth of GDP, 2000 to 2018" code=code_debt mcp="What were the government debt to GDP ratio, the government debt and the gross domestic product of Greece in each year from 2000 to 2025, and the effective interest rate and nominal GDP growth from its government debt dynamics, with their averages over 2001 to 2007 and over 2010 to 2013?" %}
 
-**Between 2009 and 2013 the debt in euros grew 6.7%, GDP in euros fell 24.0%, and the ratio went from 128.5% to 180.4%.** This decomposition carries the article. The debt itself was held down by the exchange of March 2012, which took €51 billion off it in that year.
+**Between 2009 and 2013 the debt in euros barely grew, while the economy it is measured against shrank by about a quarter.**
 
-Had GDP stayed at the €234.3 billion of 2009, the debt of 2013 would have been 137.1% of it. Of the 51.9 percentage points by which the ratio rose, 8.6 came from more debt and the rest from a smaller economy.
+So the ratio rose to about 180% of GDP. The debt itself was held down by the bond swap of 2012, the very restructuring the euro area had ruled out two years earlier. By then many private investors had been repaid, and much of the debt had moved to official lenders, which is why the IMF concluded that the delay left taxpayers on the hook.
 
-The third tab shows the arithmetic year by year. A debt ratio is stable without any surplus when the economy grows as fast as the interest rate on the debt. From 2001 to 2007 Greece paid 5.2% on its debt on average and its GDP in euros grew 7.6% a year, which is how a country with deficits of 6.5% kept its ratio near 105%.
+The third tab shows the arithmetic behind it. A debt ratio stays where it is without any surplus as long as the economy grows as fast as the interest rate on the debt. Before the crisis the Greek economy grew faster in euros than the interest it paid, which is how deficits above the ceiling left the ratio roughly flat. In the crisis years it shrank, and no surplus Greece could realistically run would have held the ratio.
 
-From 2010 to 2013 the average rate was 3.6% and GDP shrank 6.6% a year. Holding the ratio with that gap would have taken a primary surplus of more than 10% of GDP in each of those years.
+The same arithmetic later worked the other way. The ratio rose above 200% once more in 2020, the year the pandemic closed much of the economy, and then fell every year. In 2025 it was 146% of GDP: the debt was only a little larger than in 2019, while GDP in euros had grown by about a third.
 
-## Unemployment Reached 28.3% in July 2013
+## A Quarter of the Workforce Without a Job
 
-The fall in output shows up most clearly in jobs. The unemployment rate is the share of people who want work and have none. The monthly rate of Greece and Germany from January 2008 to December 2018, with Greek labour costs and the current account in the other tabs:
+The unemployment rate is the share of people who want work and have none. How it moved in Greece and in Germany:
 
 {% capture code_jobs %}
 ```python
@@ -222,15 +228,13 @@ current_account = current_account.loc["2005":"2018"]
 {% endcapture %}
 {% include ft-chart.html id="hel-jobs" src="/assets/data/article-charts.json" label="Unemployment rate of Greece and Germany, monthly from January 2008 to December 2018, unit labour costs of Greece and its current account balance, 2005 to 2018" code=code_jobs mcp="What was the monthly unemployment rate of Greece and Germany from January 2008 to December 2018 and its highest value, and what were the unit labour costs and the current account balance to GDP ratio of Greece in each year from 2005 to 2018?" %}
 
-**Unemployment was 7.3% in May 2008, 12.3% in the month before the loan and 28.3% in July 2013.** It stayed at 25% or more for 36 months in a row, from June 2012 to May 2015.
+**In the summer of 2013 more than a quarter of Greeks who wanted a job could not find one.**
 
-Germany's rate was 4.9% in July 2013. The two countries shared a currency and a central bank, and their unemployment rates were 23.4 percentage points apart. In December 2018 the Greek rate was 19.0%.
+Germany, with the same currency and the same central bank, had about one in twenty out of work at the time. Inside the euro Greece could not make its goods cheaper by letting a currency fall, as [Mexico's peso did in 1994](/articles/tequila-crisis-1994). The IMF had expected falling wages to close a gap in competitiveness it put at 20% to 30%. The second tab shows that labour costs per unit of output kept rising until 2012 and only then came down. The third shows the part that did adjust: the deficit with the rest of the world almost disappeared. My reading is that this came more from a country that could afford fewer imports than from one that sold more abroad, and the balance alone cannot show which.
 
-Inside the euro Greece could not make its goods cheaper by letting a currency fall, as [Mexico's peso did in 1994](/articles/tequila-crisis-1994). The IMF's evaluation put the gap in competitiveness at 20% to 30% and expected wages to close it. The second tab shows how far that went: labour costs per unit of output rose until 2012 and were 13.3% lower in 2018. The third tab shows the part that did adjust. The current account deficit went from 14.8% of GDP in 2008 to 1.1% in 2014. My reading is that this came more from a country that could afford fewer imports than from one that sold more abroad, and the balance alone cannot show which.
+## Then and Now: Portugal Took the Same Medicine and Recovered
 
-## Then and Now: Portugal's Output Fell 9.4% and Was Back by 2017
-
-A year later the same lenders applied the same design to Portugal, and it went differently. In May 2011 Portugal agreed a programme of €78 billion over three years, of which [the IMF lent €26 billion](https://www.imf.org/en/News/Articles/2015/09/14/01/49/pr11190){:target="_blank"}, with the deficit to be under 3% of GDP by 2013. Real GDP of Portugal and Greece from the first quarter of 2008 to the fourth quarter of 2019, with the debt ratio and Portugal's yield in the other tabs:
+A year later the same lenders applied the same design to Portugal. In May 2011 it agreed a programme of €78 billion over three years, with the deficit to be under 3% of GDP by 2013.[^imf11] How the two economies fared in the years after:
 
 {% capture code_portugal %}
 ```python
@@ -259,18 +263,21 @@ yields = yields.loc["2008-01":"2019-12"]
 {% endcapture %}
 {% include ft-chart.html id="hel-portugal" src="/assets/data/article-charts.json" label="Real GDP of Portugal and Greece, quarterly from 2008 to 2019, their government debt as a share of GDP and the 10-year yield of Portugal and Germany" code=code_portugal mcp="What was the quarterly real GDP growth of Portugal and Greece from the first quarter of 2008 to the fourth quarter of 2019, their government debt to GDP ratio in each year from 2008 to 2019, and the monthly long-term interest rate of Portugal and Germany from January 2008 to December 2019?" %}
 
-**Portugal's real GDP was 9.4% below the first quarter of 2008 at its lowest, in the fourth quarter of 2012, and back above that level in the fourth quarter of 2017.** Greece's lowest quarter was the third of 2015, 28.3% down, and at the end of 2019 it was 23.0% below where it started.
+**Portugal's economy shrank by about a tenth and was back at its old size by the end of 2017, while Greece's was still almost a quarter smaller at the end of 2019.**
 
-The debt ratios followed output. Portugal's rose from 99.9% of GDP in 2010 to 132.5% in 2014, so its programme also raised the ratio at first, and it then fell to 116.1% in 2019 once the economy grew again. Greece's ratio was 183.2% in 2019.
+The debt ratios followed output. Portugal's programme also raised its ratio at first, and it started to fall once the economy grew again. The bond market came back as well, and by 2019 Portugal borrowed for ten years at almost nothing.
 
-The bond market came back for Portugal as well. Its 10-year yield averaged 13.85% in January 2012 and 0.41% in December 2019.
+Why did the same design give two outcomes? Portugal started with a much smaller debt than Greece, and its output fell a third as far, so the bottom half of the ratio held. That is my reading of two cases. The data shows two paths and does not prove what separated them. For a country in a programme of this kind I would watch the interest rate on its debt next to the growth of its economy in the currency of the debt, because the gap between the two decides whether a given surplus lowers the ratio, and unemployment, because it shows what the surplus costs. The finding would not hold for a country that can let its currency fall, where part of the adjustment comes through prices abroad instead of output at home.
 
-Why did the same design give two outcomes? Portugal started with a debt of 99.9% of GDP where Greece had 147.9%, and its output fell a third as far, so the denominator held. That is my reading of two cases. The data shows two paths and does not prove what separated them. For a country in a programme of this kind I would watch the average interest rate on the debt next to the growth of GDP in the currency of the debt, because the gap between the two decides whether a given surplus lowers the ratio, and unemployment, because it shows what the surplus costs. The finding would not hold for a country that can let its currency fall, where part of the adjustment comes through prices abroad instead of output at home.
 
+[^ec]: [European Commission, report on Greek government deficit and debt statistics, January 2010](https://ec.europa.eu/eurostat/documents/4187653/6404656/COM_2010_report_greek/c8523cfa-d3c1-4954-8ea1-64bb11e59b3a){:target="_blank"}
+[^imf13]: [IMF, Greece: Ex Post Evaluation of Exceptional Access under the 2010 Stand-By Arrangement, 2013](https://www.imf.org/external/pubs/ft/scr/2013/cr13156.pdf){:target="_blank"}
+[^imf10]: [IMF, press release on the loan to Greece, 2 May 2010](https://www.imf.org/en/News/Articles/2015/09/14/01/49/pr10176){:target="_blank"}
+[^imf11]: [IMF, press release on the loan to Portugal, May 2011](https://www.imf.org/en/News/Articles/2015/09/14/01/49/pr11190){:target="_blank"}
 
 ### Data and method
 
-**Source:** the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} (Müller, Xu, Lehbib and Chen, 2025) for the yearly budget balance, spending, revenue, debt, GDP and current account of Greece, Portugal and Germany, 2000 to 2019; the IMF's government finance statistics for the interest paid by the Greek government; and the OECD for the monthly 10-year yields and unemployment rates, the quarterly growth of real GDP and unit labour costs, 2003 to 2019. The amounts and conditions of the loans come from the press releases of the IMF and the reports linked in the text.
+**Source:** the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} (Müller, Xu, Lehbib and Chen, 2025) for the yearly budget balance, spending, revenue, debt, GDP and current account of Greece, Portugal and Germany, 2000 to 2019, and the debt and GDP of Greece to 2025; the IMF's government finance statistics for the interest paid by the Greek government; and the OECD for the monthly 10-year yields and unemployment rates, the quarterly growth of real GDP and unit labour costs, 2003 to 2019. The amounts and conditions of the loans come from the press releases of the IMF and the reports listed under Sources.
 
 **How the series is built:** the government figures are for general government (central and local government and social security together), as they stand after all revisions. Yields and unemployment rates are monthly averages. The debt dynamics take the interest paid in a year over the debt at the end of the year before as the average interest rate, and the budget balance plus interest as the primary balance.
 
