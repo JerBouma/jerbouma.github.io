@@ -79,10 +79,15 @@ def charts() -> dict:
     francs_per_dollar = rates["Switzerland"].dropna()
     euros_per_dollar = rates["Euro Area"].dropna()
     francs_per_euro = (francs_per_dollar / euros_per_dollar).dropna()
+
+    # the same rate up to the end of 2025, for where it stands
+    recent = Economics(start_date="2011-01-01", end_date="2025-12-31").get_exchange_rates(period="daily")
+    recent.index = recent.index.astype(str)
+    francs_per_euro_2025 = (recent["Switzerland"] / recent["Euro Area"]).dropna().loc["2011-01-03":"2025-12-31"]
     out["chf-floor"] = {
         "type": "tabs",
         "title": "Swiss francs per euro",
-        "subtitle": "Daily, 3 January 2011 to 30 December 2016; and 2 to 30 January 2015",
+        "subtitle": "Daily, 3 January 2011 to 30 December 2016; 2 to 30 January 2015; and 3 January 2011 to 31 December 2025",
         "note": [
             "The rate is the number of francs one euro buys, so a lower line is a stronger franc. It is the BIS rate of francs per US dollar divided by its rate of euros per US dollar.",
             "There is one figure per day, so moves within a day are not in it. The Swiss National Bank's minimum rate of 1.20 francs per euro applied from 6 September 2011 to 15 January 2015.",
@@ -91,6 +96,7 @@ def charts() -> dict:
         "tabs": [
             tab("2011 to 2016", chart("line", "Swiss francs per euro", francs_per_euro.loc["2011-01-03":"2016-12-30"].to_frame("rate"), {"rate": "Francs per euro"}, "ratio", 4)),
             tab("January 2015", chart("line", "Swiss francs per euro", francs_per_euro.loc["2015-01-02":"2015-01-30"].to_frame("rate"), {"rate": "Francs per euro"}, "ratio", 4)),
+            tab("2011 to 2025", chart("line", "Swiss francs per euro", francs_per_euro_2025.to_frame("rate"), {"rate": "Francs per euro"}, "ratio", 4)),
         ],
     }
 
