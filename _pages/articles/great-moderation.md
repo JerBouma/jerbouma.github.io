@@ -4,7 +4,7 @@ seo_title: "The Great Moderation in Economics: 1984 to 2007 in Data"
 date: 2030-02-12 15:00:00 +0100
 last_modified_at: 2030-02-12
 permalink: /articles/great-moderation
-excerpt: "From 1950 to 1983 US output moved by more than 1.5% in a quarter 50 times, and from 1984 to 2007 only 10 times. The standard deviation of quarterly growth fell from 1.2% to 0.5%, recessions went from 19% of the months to 6%, and household debt doubled to 98% of GDP."
+excerpt: "How the American economy went quiet after 1984, and what households and investors did with the calm."
 description: "The Great Moderation in economics: the standard deviation of US quarterly GDP growth fell from 1.2% to 0.5% after 1984, and recessions from 19% of months to 6%."
 layout: single
 classes: wide-sidebar article-document
@@ -13,11 +13,7 @@ collection: article
 tags: [Macroeconomics, History]
 share: true
 series: history
-standfirst: "For 24 years the American economy grew with smaller swings and fewer recessions than before, and so did inflation. Share prices never joined in, and households used the calm to borrow."
-key_points:
-  - "The standard deviation of US quarterly GDP growth fell from 1.2% over 1950 to 1983 to 0.5% over 1984 to 2007, and the months spent in recession from 19% to 6%."
-  - "Inflation swung less than a third as much: its standard deviation went from 3.6 percentage points to 1.1, and the United Kingdom, Canada, Australia and Japan show smaller swings in output as well."
-  - "Share prices moved 3.3% a month in both periods and household debt rose from 48% to 98% of GDP, and in 2020 output fell 7.9% in one quarter after the calmest ten years of the series."
+standfirst: "In the middle of the 1980s the American economy began to move more calmly, and it took economists years to notice. By the time they gave the calm a name, households and investors had already started to count on it."
 cover:
   image: /assets/images/articles/great-moderation/cover.jpg
   alt: "Alan Greenspan, chin resting on his hand, and Lawrence Summers, fingers at his lips, sit side by side at a table with microphones and listen."
@@ -28,13 +24,13 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-Between 1950 and 1983 the output of the United States rose or fell by more than 1.5% in a single quarter 50 times. In the 24 years from 1984 to 2007 that happened 10 times, and the standard deviation of quarterly growth dropped from 1.2% to 0.5%.
+At the start of the 1980s the American economy was anything but calm. Two oil shocks in the 1970s had pushed inflation into double digits, and in October 1979 Paul Volcker, the new chairman of the Federal Reserve, announced that the central bank would hold back the supply of money until prices stopped racing ahead.[^volcker] Interest rates rose to levels that few borrowers had ever seen, and the economy fell into two recessions in three years.
 
-What was the Great Moderation in economics? It is the name for this drop in the swings of output and inflation, which starts around 1984 in the United States and shows up in the United Kingdom, Canada and Australia in the same years. Recessions went from 19% of the months to 6%, and inflation swung less than a third as much as before. A calmer economy changes what lenders, borrowers and investors consider safe, which is why it matters beyond the statistics: household debt doubled as a share of GDP while it lasted. I follow the period with the OECD's quarterly national accounts from 1947 to 2024, its monthly consumer prices, the recession dates of the National Bureau of Economic Research, Robert Shiller's share prices and the credit statistics of the Bank for International Settlements.
+Then, from about 1984, the economy settled down. In 2000 two economists, Margaret McConnell and Gabriel Perez-Quiros, showed that this was a lasting break.[^mpq] Four years later Ben Bernanke, then a governor of the Federal Reserve, gave a speech about what by then was called the Great Moderation, and asked where it had come from.
 
-## Quarterly Growth Swung Less Than Half as Much After 1984
+## Steadier Quarters After 1984
 
-The economy grew about as fast in these years as before, but far more evenly. The standard deviation of quarterly growth measures how far a typical quarter sits from the average one. Growth per quarter from 1950 to 2007, and that standard deviation over a moving window of 20 quarters in the second tab:
+The clearest way to see the change is to look at how much growth jumped around from one quarter to the next. Economists measure that with the standard deviation, which says how far a typical quarter sits from the average one: the larger it is, the bumpier the ride. American growth per quarter from 1950 to 2007:
 
 {% capture code_growth %}
 ```python
@@ -61,15 +57,13 @@ rolling = growth.rolling(20).std().loc["1954Q4":"2007Q4"]
 {% endcapture %}
 {% include ft-chart.html id="gm-growth" src="/assets/data/article-charts.json" label="Quarterly growth of US real GDP from 1950 to 2007, and its standard deviation over the previous 20 quarters" code=code_growth mcp="What was the quarterly growth of real GDP of the United States on the previous quarter from the first quarter of 1950 to the fourth quarter of 2007, and what is its standard deviation and average over 1950 to 1983 and over 1984 to 2007?" %}
 
-**The standard deviation of quarterly growth was 1.2% from 1950 to 1983 and 0.5% from 1984 to 2007, a drop of 57%.**
+**After 1984 a typical quarter moved less than half as far from the average as before.**
 
-Average growth hardly moved, from 0.9% a quarter to 0.8%. So the moderation is about the spread around the average and says little about prosperity.
+Average growth stayed about the same, and the gain was in how evenly the economy grew. In the decades after the war a strong quarter was often followed by a weak one, and the oil shocks of the 1970s added sharp falls of their own. After 1984 the quarters looked much more alike. It went unnoticed for so long because a quiet spell looks like luck until it has lasted long enough to test.
 
-The second tab shows how sudden it was. The five-year standard deviation was 1.3% at the end of 1984 and 0.4% at the end of 1988, and from then to 2007 it never rose above 0.7%. Margaret McConnell and Gabriel Perez-Quiros, who tested for the date in 2000, put the break in the first quarter of 1984. It went unnoticed for about fifteen years, because a quiet stretch looks like luck until it has lasted long enough to test.
+## Fewer Slumps and Fewer Spurts
 
-## Recessions Took 6% of the Months Instead of 19%
-
-Smaller swings mostly meant fewer and milder recessions. Growth on a year earlier, where a recession shows as a dip below zero, and the share of months in recession per period in the second tab:
+A calmer economy mostly meant fewer and milder recessions. Each recession shows up as a dip in growth on a year earlier:
 
 {% capture code_recessions %}
 ```python
@@ -103,17 +97,13 @@ expansion_deviations = expansion.loc["1950Q1":"1983Q4"].std(), expansion.loc["19
 {% endcapture %}
 {% include ft-chart.html id="gm-recessions" src="/assets/data/article-charts.json" label="Growth of US real GDP on a year earlier from 1950 to 2007, and the share of months in an NBER recession per period" code=code_recessions mcp="In how many months from January 1950 to December 1983 and from January 1984 to December 2007 was the United States in a recession according to the NBER recession indicator, and what was the lowest year-over-year growth of US real GDP in each of those two periods?" %}
 
-**The United States was in recession in 19% of the months from 1950 to 1983 and in 6% of the months from 1984 to 2007.** That is 77 months out of 408 against 16 out of 288.
+**From 1950 to 1983 the United States was in recession for almost a fifth of the time, and from 1984 to 2007 for about one month in eighteen.**
 
-Seven recessions became two, those of 1990 and 2001, and each lasted eight months. The expansion between them ran for exactly ten years, from April 1991 to March 2001.
+Seven recessions before 1984 became two after it. The first came in 1990, the summer Iraq invaded Kuwait and the price of oil jumped. The second came in 2001, after the internet bubble burst. Both were short, and neither pushed output far below where it had been a year earlier. Between them the economy grew for ten years without a break, the longest expansion since the Second World War. Next to that, the fastest quarters disappeared, so the calm worked on both sides of the average.
 
-They were also shallower. Before 1984 output stood up to 2.9% below its level of a year earlier, in the first quarter of 1958. After 1984 the worst was 1.0%, in the first quarter of 1991.
+## Volcker's Squeeze Held
 
-The quarters outside recessions became steadier as well. Without the quarters that hold a recession month, the standard deviation of growth fell from 1.0% to 0.4%. Part of that is fewer quarters of very fast growth: output rose by more than 2% in a quarter 24 times before 1984 and not once after.
-
-## Inflation Calmed at the Same Time
-
-Prices went the same way as output, which is what sets this period apart from the 1970s, when a recession was the price of lower inflation. The twelve-month change of consumer prices, with its standard deviation over 60 months in the second tab:
+Prices went the same way as output. That set the period apart from the years before it, when bringing inflation down had cost a recession. How fast prices rose from the 1950s until the calm ended:
 
 {% capture code_inflation %}
 ```python
@@ -140,17 +130,15 @@ rolling = inflation.rolling(60).std().loc["1960-12":"2007-12"]
 {% endcapture %}
 {% include ft-chart.html id="gm-inflation" src="/assets/data/article-charts.json" label="US consumer price inflation, monthly from 1956 to 2007, and its standard deviation over the previous 60 months" code=code_inflation mcp="What was the change on a year earlier of the OECD monthly consumer price index of the United States from January 1956 to December 2007, and what is its standard deviation, average and highest value over January 1956 to December 1983 and over January 1984 to December 2007?" %}
 
-**The standard deviation of US inflation fell from 3.6 percentage points over 1956 to 1983 to 1.1 over 1984 to 2007.**
+**From 1984 inflation was lower and far more predictable than in the three decades before.**
 
-The average came down too, from 4.9% to 3.1%, and the highest reading of the second period was 6.3% in October 1990, against 14.8% in March 1980.
+In March 1980 prices were rising by almost 15% a year. After Volcker's squeeze inflation came down to a few percent, and it never came near that peak again.
 
-For anyone who lends or borrows over many years the second number matters most. Inflation was above 5% in 136 of the 336 months before 1984 and in 13 of the 288 months after.
+For anyone who lends money for many years, that steadiness mattered more than the level itself. A lender who can count on inflation staying in a narrow band asks less extra interest for the risk of being wrong, and during the Great Moderation the yield on a 10-year government bond fell to about a third of its level of 1984.
 
-A lender who can count on inflation staying in a narrow range asks less compensation for the risk of being wrong, and over these years the 10-year government bond yield in Shiller's data went from 11.7% in January 1984 to 4.1% in December 2007.
+## Other Countries Calmed Too, and Nobody Agreed Why
 
-## Four Other Economies Calmed in the Same Years
-
-Was this an American story? The standard deviation of quarterly growth before 1984 and from 1984 to 2007 in five economies, with the 20-quarter window for three of them in the second tab:
+Was this an American story? How the swings changed in five large economies:
 
 {% capture code_countries %}
 ```python
@@ -180,15 +168,15 @@ rolling = growth.rolling(20).std().loc["1966Q2":"2007Q4", ["United Kingdom", "Au
 {% endcapture %}
 {% include ft-chart.html id="gm-countries" src="/assets/data/article-charts.json" label="Standard deviation of quarterly real GDP growth in the United States, the United Kingdom, Canada, Australia and Japan before 1984 and from 1984 to 2007, and over the previous 20 quarters" code=code_countries mcp="What was the quarterly growth of real GDP on the previous quarter of the United States, the United Kingdom, Canada, Australia and Japan up to the fourth quarter of 2007, and what is its standard deviation per country up to the fourth quarter of 1983 and from the first quarter of 1984 to the fourth quarter of 2007?" %}
 
-**In the United Kingdom the standard deviation of quarterly growth fell from 1.3% to 0.6%.** Australia's halved as well, to 0.7%, and Canada's fell by more than a third, to 0.6%.
+**In Britain, Canada and Australia growth calmed down in the same years.**
 
-Japan fits less well. Its swings narrowed from 1.3% to 1.0%, but output fell in 26 quarters of the second period against 5 in the first, because growth itself had slowed after 1990.
+Britain and Australia saw their swings roughly halve, much like the United States. Japan fits less well. Its economy swung a little less after 1984 too, but around a far lower average, since growth slowed sharply after its bubble in property and shares burst at the start of the 1990s, and output fell much more often than before.
 
-That it happened in several countries at once limits the explanations. Ben Bernanke, then a governor of the Federal Reserve, listed three in [the 2004 speech that made the name known](https://www.federalreserve.gov/boarddocs/speeches/2004/20040220/){:target="_blank"}: changes in the economy itself, better monetary policy and good luck. For the first, McConnell and Perez-Quiros pointed at firms that kept smaller inventories relative to sales. For the second, Richard Clarida, Jordi Galí and Mark Gertler [estimated](https://ideas.repec.org/a/oup/qjecon/v115y2000i1p147-180..html){:target="_blank"} that the Federal Reserve raised its rate by more than the rise in inflation from 1979 and by less before. How five central banks set their rates against a later rise in prices is compared in [one inflation shock and five policy responses](/articles/macroeconomic-indicators-finance-toolkit). James Stock and Mark Watson gave most of the credit to luck, meaning smaller shocks from oil and productivity. The standard deviations here can't divide the credit between the three. That is a question for a model, and the models disagreed.
+That it happened in several countries at once narrows down the explanations. In his speech Bernanke listed three.[^bernanke] The first is that the economy itself had changed, with firms that managed their stocks of goods better, which is what McConnell and Perez-Quiros pointed to, and with more of the economy in services and less in manufacturing. The second is better monetary policy. Richard Clarida, Jordi Galí and Mark Gertler estimated that from 1979 the Federal Reserve raised its interest rate by more than any rise in inflation, where before it had done less and let inflation run.[^cgg] Bernanke leaned towards this one. The third is plain luck. James Stock and Mark Watson found that the shocks hitting the economy, from oil prices and productivity, had simply become smaller, and they gave luck most of the credit.[^sw] How five central banks responded to one later rise in prices is compared in [one inflation shock and five policy responses](/articles/macroeconomic-indicators-finance-toolkit). The data here show when the swings shrank, but they can't divide the credit, and the economists who built models for it never agreed.
 
-## Share Prices Swung as Much as Before, and Households Borrowed
+## Investors and Households Took the Calm at Its Word
 
-A steadier economy did not make for a steadier stock market. The standard deviation of the monthly change of the S&P Composite over 60 months, and household debt as a share of GDP in the second tab:
+A steadier economy did not make for a steadier stock market. The stock market and household borrowing, from the 1950s until the calm ended:
 
 {% capture code_markets %}
 ```python
@@ -222,52 +210,61 @@ household_debt = household_debt.loc["1950Q1":"2007Q4"]
 {% endcapture %}
 {% include ft-chart.html id="gm-markets" src="/assets/data/article-charts.json" label="Standard deviation of the monthly change of the S&P Composite over 60 months from 1954 to 2007, and US household debt as a share of GDP from 1950 to 2007" code=code_markets mcp="What was the BIS credit to households as a share of GDP of the United States in the fourth quarter of 1983 and the fourth quarter of 2007, and in Robert Shiller's US stock market data what is the standard deviation of the monthly change of the S&P Composite price over January 1950 to December 1983 and over January 1984 to December 2007?" %}
 
-**The S&P Composite moved 3.3% in a typical month from 1950 to 1983 and 3.3% from 1984 to 2007.** The largest fall within each period was the same size too, 43.4% from January 1973 to December 1974 and 43.7% from August 2000 to February 2003, on monthly averages and without dividends.
+**Share prices swung as much after 1984 as before, and investors paid ever more for them.**
 
-So the risk an investor in shares carried did not shrink with the risk in the economy. What changed was the price paid for it. The index stood at 9.9 times its ten-year average of real earnings in January 1984 and at 26.0 times in December 2007. A calmer economy and lower bond yields can justify part of that, since steadier profits deserve a higher multiple. My reading is that it also left less room for disappointment, and the series can't prove that.
+The crash of October 1987, the largest one-day fall in the history of the American stock market, fell right in the middle of the calm, and the fall after the internet bubble burst in 2000 was as deep as the bear market of 1973 and 1974. So the risk an investor in shares carried did not shrink with the risk in the economy, while the price investors paid for that risk went up. In 1984 the index stood at about ten times the average profits of the decade before, and by 2007 that multiple had risen more than two and a half times. Steadier profits and lower interest rates can justify part of that. My reading is that it also left less room for disappointment, although the data can't prove it.
 
-Households drew their own conclusion from the calm. Their debt went from 48.4% of GDP at the end of 1983 to 98.4% at the end of 2007. In 1950 it had been 23.6%. Hyman Minsky had argued since the 1970s that stability invites exactly this, because income that looks dependable gets borrowed against. In all its years to 2024 the debt series never went above that level, and the recession that followed started in the month after.
+Households drew their own conclusion from the calm. Their debt went from about half of a year's GDP in 1983 to almost all of it in 2007. Hyman Minsky had argued since the 1970s that stability invites exactly this, because income that looks dependable gets borrowed against. The debt reached its highest point at the end of 2007, and the recession that followed started the next month.
 
-## Then and Now: The Calmest Decade Ended in a 7.9% Fall
+## Then and Now: The Calm Came Back After 2008
 
-The recession of 2008 and 2009 is usually taken as the end of the Great Moderation. In the growth figures it looks more like an interruption. Growth per quarter from 2008 to 2024, with the 20-quarter standard deviation over the whole period from 1954 in the second tab:
+The recession of 2008 and 2009, which grew out of the American housing market and the debt behind it, is usually taken as the end of the Great Moderation. In the growth figures it looks more like an interruption. American growth from the financial crisis to the end of 2025:
 
 {% capture code_then_now %}
 ```python
 # pip install financetoolkit
 from financetoolkit import Economics
 
-economics = Economics(start_date="1940-01-01", end_date="2024-12-31")
+economics = Economics(start_date="1940-01-01", end_date="2025-12-31")
 
 growth = economics.get_gross_domestic_product_growth(countries=["United States"])
 growth.index = growth.index.astype(str)
 growth = growth["United States"]
 
-after_2007 = growth.loc["2008Q1":"2024Q4"]
+after_2007 = growth.loc["2008Q1":"2025Q4"]
 standard_deviation_2010_2019 = growth.loc["2010Q1":"2019Q4"].std()
 largest_falls = growth.nsmallest(3)
 largest_rises = growth.nlargest(3)
 
 # the standard deviation over the previous 20 quarters
-rolling = growth.rolling(20).std().loc["1954Q4":"2024Q4"]
+rolling = growth.rolling(20).std().loc["1954Q4":"2025Q4"]
 lowest = rolling.idxmin(), rolling.min()
+end_of_2025 = rolling.loc["2025Q4"]
 ```
 {% endcapture %}
-{% include ft-chart.html id="gm-then-now" src="/assets/data/article-charts.json" label="Quarterly growth of US real GDP from 2008 to 2024, and its standard deviation over the previous 20 quarters from 1954 to 2024" code=code_then_now mcp="What was the quarterly growth of real GDP of the United States on the previous quarter from the first quarter of 2008 to the fourth quarter of 2024, what is its standard deviation over the first quarter of 2010 to the fourth quarter of 2019, and which three quarters from 1947 to 2024 had the largest fall?" %}
+{% include ft-chart.html id="gm-then-now" src="/assets/data/article-charts.json" label="Quarterly growth of US real GDP from 2008 to 2025, and its standard deviation over the previous 20 quarters from 1954 to 2025" code=code_then_now mcp="What was the quarterly growth of real GDP of the United States on the previous quarter from the first quarter of 2008 to the fourth quarter of 2025, what is its standard deviation over the first quarter of 2010 to the fourth quarter of 2019 and over the first quarter of 2021 to the fourth quarter of 2025, and which three quarters from 1947 to 2025 had the largest fall?" %}
 
-**From 2010 to 2019 the standard deviation of quarterly growth was 0.4%, lower than in the Great Moderation itself, and in 2020 output fell 7.9% in the second quarter and rose 7.8% in the third.** Those are the largest fall and the largest rise of the series from 1947, and the next largest fall is 2.6% in 1958.
+**The calmest five years in the whole series came right before the largest fall.**
 
-The fall of 2.2% in the fourth quarter of 2008 was the deepest since 1958, and it came out of the debt built up in the calm years. But it did not bring the old swings back. The ten years after it had no recession month at all, and the 20-quarter standard deviation reached its lowest value of the whole series, 0.3%, in the fourth quarter of 2019. One quarter later the economy was shut down by a virus, which no measure of past swings could have flagged.
+The fall at the end of 2008, when the collapse of Lehman Brothers set off a run on money market funds, was the deepest in fifty years. The decade after it had no recession at all. Then, in the spring of 2020, the economy was shut down to stop the coronavirus, and output fell by about 8% in a single quarter, the largest fall since the series starts in 1947, before it bounced back almost as much in the next.
 
-Two things follow for anyone who uses volatility as a measure of risk. The first is that a long calm in output is a fact about the past. The quietest five years on record ended in the largest fall, and the quiet of 1984 to 2007 ended in what was then the deepest since 1958. The second is where to look while it lasts. Output and inflation were calm in both episodes, and what moved was on the balance sheets: household debt before 2007, and share prices at 30.3 times ten-year earnings in December 2019. I would watch debt and valuations during a calm more closely than growth itself, because they show what people have come to rely on. A caution belongs with that. These series show that debt and prices rose during the calm, and they can't show that the calm caused it.
+Once those two quarters of 2020 dropped out of the five-year window, the measure fell back as quickly as it had jumped. In the fourth quarter of 2025 it was 0.5%, about as calm as in the Great Moderation itself.
+
+For anyone who uses past swings as a measure of risk, two things follow. A long calm says nothing certain about what comes next, as 2008 and 2020 both showed. And while a calm lasts, the signs are in what people build on it. Before 2007 that was household debt, and at the end of 2019 share prices were again high against profits. I would watch debt and valuations during a calm more closely than growth itself, because they show what people have come to rely on. A note of caution is due here: these series show that debt and prices rose during the calm, and they can't show that the calm caused it.
+
+[^volcker]: [Federal Reserve History, Volcker's announcement of anti-inflation measures, October 1979](https://www.federalreservehistory.org/essays/anti-inflation-measures){:target="_blank"}
+[^mpq]: [Margaret McConnell and Gabriel Perez-Quiros, American Economic Review, 2000](https://ideas.repec.org/a/aea/aecrev/v90y2000i5p1464-1476.html){:target="_blank"}
+[^bernanke]: [Ben Bernanke, "The Great Moderation", remarks of 20 February 2004](https://www.federalreserve.gov/boarddocs/speeches/2004/20040220/){:target="_blank"}
+[^cgg]: [Richard Clarida, Jordi Galí and Mark Gertler, Quarterly Journal of Economics, 2000](https://ideas.repec.org/a/oup/qjecon/v115y2000i1p147-180..html){:target="_blank"}
+[^sw]: [James Stock and Mark Watson, NBER Working Paper 9127, 2002](https://ideas.repec.org/p/nbr/nberwo/9127.html){:target="_blank"}
 
 ### Data and method
 
-**Source:** the OECD's Quarterly National Accounts for real GDP of the United States (from 1947), Japan and Australia (from 1960) and Canada (from 1961), and the Office for National Statistics for the United Kingdom (from 1955), all to the fourth quarter of 2024; the OECD's monthly consumer price indices from 1955; the [business cycle dates](https://www.nber.org/research/data/us-business-cycle-expansions-and-contractions){:target="_blank"} of the National Bureau of Economic Research; [Robert Shiller's monthly data](http://www.econ.yale.edu/~shiller/data.htm){:target="_blank"} on the S&P Composite index, its earnings and the 10-year government bond yield; and the Bank for International Settlements' credit to households as a share of GDP.
+**Source:** the OECD's Quarterly National Accounts for real GDP of the United States (from 1947), Japan and Australia (from 1960) and Canada (from 1961), and the Office for National Statistics for the United Kingdom (from 1955), all to the fourth quarter of 2024 and for the United States to the fourth quarter of 2025 in the last chart; the OECD's monthly consumer price indices from 1955; the [business cycle dates](https://www.nber.org/research/data/us-business-cycle-expansions-and-contractions){:target="_blank"} of the National Bureau of Economic Research; [Robert Shiller's monthly data](http://www.econ.yale.edu/~shiller/data.htm){:target="_blank"} on the S&P Composite index, its earnings and the 10-year government bond yield; and the Bank for International Settlements' credit to households as a share of GDP.
 
 **How the series is built:** growth is the change of seasonally adjusted real GDP on the previous quarter and is not annualised, so it is about a quarter of the rate the Bureau of Economic Analysis headlines. A recession month is one between an NBER peak and trough, counted from the month after the peak. Inflation is the change of the consumer price index on the same month a year earlier. Shiller's index is the monthly average of daily closing prices.
 
-**What I did to it:** I took the standard deviation of quarterly growth over 1950 to 1983, 1984 to 2007 and 2010 to 2019, and over a moving window of 20 quarters. For the other four economies the first period starts where their series start. I counted a quarter as a recession quarter when it holds at least one recession month, to compare the remaining quarters between periods. For inflation and share prices the moving window is 60 months. The break at 1984 is the one McConnell and Perez-Quiros estimated and I did not test for it again.
+**What I did to it:** I took the standard deviation of quarterly growth over 1950 to 1983, 1984 to 2007 and 2010 to 2019, and over a moving window of 20 quarters, which ends in the fourth quarter of 2025 for where it stands. For the other four economies the first period starts where their series start. I counted a quarter as a recession quarter when it holds at least one recession month, to compare the remaining quarters between periods. For inflation and share prices the moving window is 60 months. The break at 1984 is the one McConnell and Perez-Quiros estimated and I did not test for it again.
 
 **Limits:** these are the national accounts as revised up to 2024, and the figures of the time were different. The standard deviation depends on where the periods are cut: starting the first one in 1960 gives 1.1% instead of 1.2%. Monthly averages of share prices understate the swings within a month, in both periods alike. The series show when the swings became smaller, and they don't tell policy, structure and luck apart.
 
