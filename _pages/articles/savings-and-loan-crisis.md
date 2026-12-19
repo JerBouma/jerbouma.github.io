@@ -4,7 +4,7 @@ seo_title: "The Savings and Loan Crisis Explained: 1,043 Failures"
 date: 2029-11-06 15:00:00 +0100
 last_modified_at: 2029-11-06
 permalink: /articles/savings-and-loan-crisis
-excerpt: "In 1981 the savings and loans paid more for their deposits than their old home loans earned. The real bill came years later, after the government kept them open to try to grow out of it."
+excerpt: "In 1981 short-term money cost the savings and loans more than their old home loans earned. The real bill came years later, after the government kept them open to try to grow out of it."
 description: "The savings and loan crisis explained with data: old mortgages paid 8.6% while short money cost 16.4% in 1981, and 1,043 thrifts failed at a cost of $153 billion."
 layout: single
 classes: wide-sidebar article-document
@@ -24,9 +24,9 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-At the end of the 1970s prices in America were rising by more than a tenth a year, and in the autumn of 1979 the Federal Reserve under its new chairman, Paul Volcker, set out to stop it by letting interest rates go wherever they had to. For most of the country that meant expensive loans and a deep recession. For one kind of lender it was the start of a slow collapse. The savings and loan associations had lent the savings of ordinary Americans out as home loans for thirty years at a fixed rate, and when the price of money rose they had no way to follow it.
+At the end of the 1970s prices in America were rising by more than a tenth a year, and in the autumn of 1979 the Federal Reserve under its new chairman, Paul Volcker, set out to stop it by letting interest rates go wherever they had to. For most of the country that meant expensive loans and a deep recession, and for one kind of lender the start of a slow collapse. The savings and loan associations had lent the savings of ordinary Americans out as home loans for thirty years at a fixed rate, and when the price of money rose they had no way to follow it.
 
-The collapse took most of a decade. By 1995 more than a thousand of these lenders had failed and the government had paid for most of the damage. How did a problem with interest rates in 1981 become a bill for taxpayers ten years later? The order of events is worth knowing, because any lender that pays for long fixed-rate loans with short-term money carries the same risk. I follow it in Freddie Mac's mortgage rates, the federal funds rate and the OECD's house prices, from the 1970s to 1995.
+The collapse took most of a decade. By 1995 more than a thousand of these lenders had failed. How did a problem with interest rates in 1981 become a bill for taxpayers ten years later? The order of events is worth knowing, because any lender that pays for long fixed-rate loans with short-term money carries the same risk. I follow it in Freddie Mac's mortgage rates, the federal funds rate and the OECD's house prices, from the 1970s to 1995.
 
 ## Lenders Built for a World of Steady Rates
 
@@ -77,7 +77,7 @@ margin_1983_1989 = chart["Margin"].loc["1983-01":"1989-12"].mean()
 
 **From late 1978 until the summer of 1982 short money cost more than the old home loans paid in almost every month.** At the worst point, in January 1981, the gap was about nine percentage points.
 
-The thrifts could not get out of it. A new mortgage paid well over 15% by then, but a lender whose money was tied up in loans of the mid-1970s had little left to lend at the new rate. Their savers did not wait either. With the rate on deposits capped, they moved their money to places that paid the market rate. In 1980 Congress started to phase out the ceilings, which kept the deposits in but meant that from then on the thrifts paid what everyone else paid.
+The thrifts could not get out of it. New mortgages paid far more by then, but a lender whose money was tied up in loans of the mid-1970s had little left to lend at the new rate. Their savers did not wait either. With the rate on deposits capped, they moved their money to places that paid the market rate. In 1980 Congress started to phase out the ceilings, which kept the deposits in but meant that from then on the thrifts paid what everyone else paid.
 
 ## A Loss That Never Showed in the Books
 
@@ -133,7 +133,7 @@ So the thrifts stayed open, and they were given room to grow out of the hole. Th
 
 ## The Losses Came From the New Lending
 
-Much of the new money went into commercial property and land, and a large part of it in Texas. When the price of oil collapsed in 1986, [as it did again after June 2014](/articles/oil-price-crash-2014), the Texan economy went with it, and so did the office blocks and housing schemes the thrifts had financed. Ordinary homes across the country held their value through all of this:
+Much of the new money went into commercial property and land, and a large part of it in Texas. When the price of oil collapsed in 1986, [as it did again after June 2014](/articles/oil-price-crash-2014), the Texan economy went with it, and so did the office blocks and housing schemes the thrifts had financed. Across the country, ordinary homes kept their price in dollars:
 
 {% capture code_houses %}
 ```python
@@ -161,11 +161,11 @@ real_fall_1989_1993 = houses.loc["1993Q1", "After inflation"] / houses.loc["1989
 {% endcapture %}
 {% include ft-chart.html id="snl-houses" src="/assets/data/article-charts.json" label="House prices in the United States in dollars and after inflation, quarterly, first quarter of 1975 to fourth quarter of 1995, first quarter of 1979 = 100" code=code_houses mcp="How did nominal and real house prices in the United States move per quarter from 1975 to 1995, and what were the largest falls of the real index between 1979 and 1993?" %}
 
-**National house prices barely dipped in dollars, so a lender with ordinary home loans spread over the country did not lose its capital on them.** The losses were where the growth had been. Texas was the centre of the collapse: in 1988, the year with the most failures under the insurance fund, more than four in ten of the thrifts that failed were Texan. In 1987 the fund found it cheaper to burn down unfinished condominiums a failed Texas thrift had financed than to sell them.[^fed]
+**A lender with ordinary home loans spread over the country did not lose its capital on them.** The losses were where the growth had been. Texas was the centre of the collapse: in 1988, the year with the most failures under the insurance fund, more than four in ten of the thrifts that failed were Texan. In 1987 the fund found it cheaper to burn down unfinished condominiums a failed Texas thrift had financed than to sell them.[^fed]
 
 By then the insurance fund was itself out of money. In August 1989 Congress abolished it and set up the Resolution Trust Corporation, paid for by taxpayers, to close or sell the thrifts that were left. It closed its doors at the end of 1995. Over those ten years the closures cost about $153 billion, and taxpayers paid most of it.[^fdic]
 
-These series can't tell how much of that bill goes back to the rates of 1981 and how much to the lending that came after. They do show the order. The rate loss came first, and the fall in rates after 1982 largely repaired it for a lender that could wait. The losses on new lending came later, at lenders that had none of their own money left to lose. That the second followed from the first is my reading; the data shows the timing, not the cause.
+These series can't tell how much of that bill goes back to the rates of 1981 and how much to the lending that came after. They do show the order. The rate loss came first. The losses on new lending came later, at lenders that had none of their own money left to lose. That the second followed from the first is my reading; the data shows the timing, not the cause.
 
 ## Then and Now: Old Mortgages Paid Less Than Short Money Again in 2023
 
@@ -212,7 +212,7 @@ end_of_2025 = since_2013.loc["2025Q4"]
 
 Even that was enough to close banks. Silicon Valley Bank had put much of its deposits into mortgage securities and government bonds at low fixed rates, and when its depositors ran in March 2023 it failed within days.[^svb] That there were only a few such cases has to do with who held the loans. In 1980 half of all home mortgages sat with lenders that owned little else and paid for them with deposits. By 2023 most mortgages had been packaged into securities and spread over banks, funds, foreign investors and the Federal Reserve itself, so no single industry carried them the way the thrifts had. The gap closed again as the Federal Reserve lowered its rate. In the fourth quarter of 2025 the average outstanding mortgage paid 4.4% and the policy rate averaged 3.9%.
 
-For a lender with long fixed-rate loans I would watch two things side by side: what its existing book pays and what its funding costs, both as averages over the whole book, because the rate on new business says little about either. Next to that I would look at what happens to a lender once that margin is below zero, because for the thrifts the costly part came after it, in the years they were kept open.
+For a lender with long fixed-rate loans I would watch two things side by side: what its existing book pays and what its funding costs, both as averages over the whole book, because the rate on new business says little about either. Next to that I would look at what happens to a lender once that margin is below zero.
 
 [^fed]: [Kenneth J. Robinson, Savings and Loan Crisis, Federal Reserve History (2013)](https://www.federalreservehistory.org/essays/savings-and-loan-crisis){:target="_blank"}
 [^fdic]: [Timothy Curry and Lynn Shibut, The Cost of the Savings and Loan Crisis, FDIC Banking Review (2000)](https://www.fdic.gov/analysis/archived-research/banking-review/br2000v13n2.pdf){:target="_blank"}
