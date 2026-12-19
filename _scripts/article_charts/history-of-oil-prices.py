@@ -167,21 +167,27 @@ def charts() -> dict:
     # 5. then and now: the 30 months after three highs
     months = list(monthly.index)
     after = pd.DataFrame({high: monthly["real"].iloc[months.index(high) : months.index(high) + 31].to_numpy() for high in HIGHS})
-    out["oh-then-now"] = chart(
-        "line",
-        "Brent crude oil after three highs",
-        after,
-        HIGHS,
-        "price",
-        2,
-        subtitle="US dollars per barrel in dollars of December 2024 (deflated with US consumer prices), monthly average in the 30 months after the highs of November 1979, July 2008 and June 2022",
-        note=[
-            "Month 0 is the month of the high. The last month of the line from June 2022 is December 2024.",
+    first_tab = chart("line", "Brent crude oil after three highs", after, HIGHS, "price", 2, xname="Months after the high")
+
+    # where it stands: Brent per month from the high of June 2022 to December 2025, in dollars of December 2025
+    economics_2025 = Economics(start_date="1960-01-01", end_date="2025-12-31")
+    real_2025 = economics_2025.get_commodity_prices(commodity="Crude oil Brent", deflate_with="United States")["Crude oil Brent"].astype(float)
+    real_2025.index = real_2025.index.astype(str)
+    since_2022 = real_2025.loc["2022-06":"2025-12"].to_frame("real")
+    second_tab = chart("line", "Brent per barrel in dollars of December 2025", since_2022, {"real": "Dollars of December 2025"}, "price", 2)
+
+    out["oh-then-now"] = {
+        "type": "tabs",
+        "title": "Brent crude oil after three highs",
+        "subtitle": "US dollars per barrel (deflated with US consumer prices), monthly average in the 30 months after the highs of November 1979, July 2008 and June 2022 in dollars of December 2024, and from June 2022 to December 2025 in dollars of December 2025",
+        "note": [
+            "Month 0 is the month of the high. The last month of the line from June 2022 in the first tab is December 2024.",
             "November 1979 and July 2008 are the two highest monthly prices after consumer prices since 1962. June 2022 is the highest month after the fall of 2014 to 2016.",
+            "The US consumer price index has no figure for October 2025, so that month is empty in the second tab.",
         ],
-        source=MONTHLY_SOURCE,
-        xname="Months after the high",
-    )
+        "source": MONTHLY_SOURCE,
+        "tabs": [tab("30 months after", first_tab), tab("2022 to 2025", second_tab)],
+    }
 
     # the numbers the text uses
     eras = {"1861-1879": (1861, 1879), "1880-1972": (1880, 1972), "1948-1972": (1948, 1972), "1974-2024": (1974, 2024), "1986-2003": (1986, 2003), "2004-2014": (2004, 2014), "2015-2024": (2015, 2024), "1861-2024": (1861, 2024)}
@@ -211,6 +217,7 @@ def charts() -> dict:
         "share of months more than half below from 1979-11": round(float((monthly["below"].loc["1979-11":] < -0.5).mean()), 4),
         "after": {high: (round(after[high].iloc[0], 2), round(after[high].min(), 2), int(after[high].idxmin()), round(after[high].iloc[6], 2), round(after[high].iloc[12], 2), round(after[high].iloc[-1], 2), round(after[high].iloc[-1] / after[high].iloc[0] - 1, 4), round(after[high].min() / after[high].iloc[0] - 1, 4)) for high in HIGHS},
         "average of the 31 months": after.mean().round(2).to_dict(),
+        "where it stands (2022-06, 2008-07, 2025-12 in dollars of Dec 2025)": (round(real_2025.loc["2022-06"], 2), round(real_2025.loc["2008-07"], 2), round(real_2025.loc["2025-12"], 2)),
     }
     for name, value in summary.items():
         print(name, ":", value)
