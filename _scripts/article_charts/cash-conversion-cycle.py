@@ -177,6 +177,7 @@ def main():
         "note": [
             "Inventory is the days of inventory: the average inventory over the cost of goods sold, times 365. Customers is the days of sales outstanding: the average receivables over revenue, times 365. Suppliers is the days of payables: the average payables over the cost of goods sold, times 365. The cycle is the first plus the second minus the third. Medians of the parts don't add up exactly to the median cycle.",
             f"Retailers are the members in the retail industries of the company profiles (discount, department, apparel, grocery, home improvement and specialty stores and car dealers), without the marketplaces eBay and Etsy: {groups[groups.Group == 'Retailers'].Ticker.nunique()} companies. Manufacturers are those in machinery, aerospace and defence, electrical equipment, tools and car parts: {groups[groups.Group == 'Manufacturers'].Ticker.nunique()} companies.",
+            "About one in five retail company-years shows no receivables, as many retailers are paid in cash or by card. Counting only the retailers that report receivables, their median cycle is about 33 days instead of 37.",
         ],
     }
 
