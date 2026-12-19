@@ -1,0 +1,480 @@
+{
+ "charts": {
+  "mm-beta": {
+   "type": "tabs",
+   "title": "Beta of the shares and of the business by leverage",
+   "source": "S&P 500 members, financial statements and daily prices via FinancialModelingPrep; data to 31 December 2025",
+   "tabs": [
+    {
+     "label": "All companies",
+     "type": "bar",
+     "x": [
+      "Least debt",
+      "2",
+      "3",
+      "4",
+      "Most debt"
+     ],
+     "format": "ratio",
+     "subtitle": "Median beta of the shares and of the business (asset beta) by fifth on leverage, S&P 500 members outside financials and real estate, fiscal years 2000 to 2023",
+     "series": [
+      {
+       "name": "Shares (equity beta)",
+       "data": [
+        1.053,
+        0.958,
+        0.95,
+        0.952,
+        0.917
+       ]
+      },
+      {
+       "name": "Business (asset beta)",
+       "data": [
+        1.036,
+        0.883,
+        0.823,
+        0.758,
+        0.526
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Within each sector",
+     "type": "bar",
+     "x": [
+      "Least debt",
+      "2",
+      "3",
+      "4",
+      "Most debt"
+     ],
+     "format": "ratio",
+     "subtitle": "Median beta of the shares and of the business (asset beta) by fifth on leverage, S&P 500 members outside financials and real estate, fiscal years 2000 to 2023, fifths formed within each sector",
+     "series": [
+      {
+       "name": "Shares (equity beta)",
+       "data": [
+        0.98,
+        0.949,
+        0.946,
+        0.957,
+        1.037
+       ]
+      },
+      {
+       "name": "Business (asset beta)",
+       "data": [
+        0.956,
+        0.87,
+        0.821,
+        0.786,
+        0.666
+       ]
+      }
+     ]
+    }
+   ],
+   "note": [
+    "Leverage is debt without lease liabilities over debt plus the market value of the shares, at the fiscal year-end. The median leverage runs from 2% in the fifth with the least debt to 46% in the fifth with the most.",
+    "The beta of the shares is measured on daily returns against the S&P 500 over the year from 1 May after the fiscal year. The asset beta removes the debt with Hamada's formula, at a tax rate of 35% to fiscal 2017 and 21% after, and assumes the debt itself carries no market risk."
+   ]
+  },
+  "mm-within": {
+   "type": "bar",
+   "title": "Change in the beta of a company's shares when its leverage changes",
+   "subtitle": "Beta against the company's own average by fifth on the company's leverage against its own average, from its years with the least to the most debt, measured and as Hamada's formula predicts, S&P 500 members outside financials and real estate, fiscal years 2000 to 2023",
+   "source": "S&P 500 members, financial statements and daily prices via FinancialModelingPrep; data to 31 December 2025",
+   "format": "ratio",
+   "x": [
+    "Least debt",
+    "2",
+    "3",
+    "4",
+    "Most debt"
+   ],
+   "series": [
+    {
+     "name": "Measured",
+     "data": [
+      -0.02,
+      -0.02,
+      0.002,
+      0.002,
+      0.036
+     ]
+    },
+    {
+     "name": "Formula",
+     "data": [
+      -0.142,
+      -0.044,
+      -0.012,
+      0.019,
+      0.179
+     ]
+    }
+   ],
+   "note": [
+    "Each company with at least eight years in the sample (380 companies) is compared with itself: its leverage and beta in a year minus its own average, with the average of all companies in that year taken off, so a market-wide swing doesn't count. In its fifth with the least debt a company's leverage was about 10 percentage points below its own average, and in its fifth with the most about 12 points above.",
+    "The formula relevers the company's average asset beta at that year's leverage. Ten percentage points more leverage raised the measured beta by about 0.03 and the formula's by about 0.17. The measured rise is too large to be chance (t-value 4.8, standard errors clustered by company). Volatility shows the same: it rose by 0.014 for ten points, against 0.073 if the business stayed as volatile and the debt carried no risk. In the first twelve fiscal years the beta rose by about 0.003 for ten points (formula 0.18), in the last twelve by about 0.04 (formula 0.16)."
+   ]
+  },
+  "mm-returns": {
+   "type": "tabs",
+   "title": "Return of the shares by leverage",
+   "source": "S&P 500 members, financial statements and daily prices via FinancialModelingPrep; data to 31 December 2025",
+   "tabs": [
+    {
+     "label": "By fifth",
+     "type": "bar",
+     "x": [
+      "Least debt",
+      "2",
+      "3",
+      "4",
+      "Most debt"
+     ],
+     "format": "percent",
+     "subtitle": "Average return over the year from 1 May after the fiscal year, minus that of the equally weighted average member, by fifth on leverage, S&P 500 members outside financials and real estate, fiscal years 2000 to 2023",
+     "series": [
+      {
+       "name": "Return against the average member",
+       "data": [
+        -0.0102,
+        -0.0088,
+        0.0029,
+        0.0083,
+        0.007
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Each year",
+     "type": "bar",
+     "x": [
+      "2001-02",
+      "2002-03",
+      "2003-04",
+      "2004-05",
+      "2005-06",
+      "2006-07",
+      "2007-08",
+      "2008-09",
+      "2009-10",
+      "2010-11",
+      "2011-12",
+      "2012-13",
+      "2013-14",
+      "2014-15",
+      "2015-16",
+      "2016-17",
+      "2017-18",
+      "2018-19",
+      "2019-20",
+      "2020-21",
+      "2021-22",
+      "2022-23",
+      "2023-24",
+      "2024-25"
+     ],
+     "format": "percent",
+     "subtitle": "Return of the fifth with the most debt minus that of the fifth with the least, over the year from 1 May, May 2001 to April 2025",
+     "series": [
+      {
+       "name": "Most minus least debt",
+       "data": [
+        0.3206,
+        -0.007,
+        0.1133,
+        0.1943,
+        -0.1257,
+        0.2124,
+        -0.0523,
+        -0.0976,
+        0.2768,
+        -0.1038,
+        -0.0265,
+        0.1692,
+        0.0227,
+        -0.0856,
+        -0.0395,
+        -0.0728,
+        -0.1326,
+        -0.0818,
+        -0.1699,
+        0.0796,
+        0.1063,
+        -0.0827,
+        -0.0636,
+        0.0595
+       ]
+      }
+     ]
+    }
+   ],
+   "note": [
+    "The fifth with the most debt beat the fifth with the least by 1.7% a year on average (t-value 0.6), which could simply be chance; within each sector the gap was 2.2% (t-value 0.9). It was +7.3% a year in the first twelve years and -3.8% in the last twelve.",
+    "A company that leaves the index during the year keeps its own return while it trades; the days after its last price take the return of the average member."
+   ]
+  },
+  "mm-value": {
+   "type": "bar",
+   "title": "Operating profit over enterprise value by leverage",
+   "subtitle": "Median operating profit over enterprise value by fifth on leverage within each sector, S&P 500 members outside financials and real estate, fiscal years 2000 to 2017 and 2018 to 2024",
+   "source": "S&P 500 members, financial statements and daily prices via FinancialModelingPrep; data to 31 December 2025",
+   "format": "percent",
+   "x": [
+    "Least debt",
+    "2",
+    "3",
+    "4",
+    "Most debt"
+   ],
+   "series": [
+    {
+     "name": "2000 to 2017",
+     "data": [
+      0.0648,
+      0.0717,
+      0.0724,
+      0.0782,
+      0.0741
+     ]
+    },
+    {
+     "name": "2018 to 2024",
+     "data": [
+      0.0384,
+      0.0456,
+      0.0492,
+      0.0546,
+      0.0534
+     ]
+    }
+   ],
+   "note": [
+    "Enterprise value is the market value of the shares plus debt without lease liabilities minus cash and short-term investments, at the fiscal year-end; operating profit is that of the same fiscal year. A lower ratio means investors paid more for each dollar of operating profit.",
+    "The Tax Cuts and Jobs Act, signed in December 2017, cut the federal corporate tax rate from 35% to 21% from 2018 and capped the deduction for interest."
+   ]
+  },
+  "mm-traps": {
+   "type": "tabs",
+   "title": "Leverage at market and book value, with and without leases",
+   "source": "S&P 500 members, financial statements and daily prices via FinancialModelingPrep; data to 31 December 2025",
+   "tabs": [
+    {
+     "label": "Market and book",
+     "type": "line",
+     "x": [
+      "2000",
+      "2001",
+      "2002",
+      "2003",
+      "2004",
+      "2005",
+      "2006",
+      "2007",
+      "2008",
+      "2009",
+      "2010",
+      "2011",
+      "2012",
+      "2013",
+      "2014",
+      "2015",
+      "2016",
+      "2017",
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024"
+     ],
+     "format": "percent",
+     "subtitle": "Median debt without lease liabilities over debt plus the market value of the shares, and over total assets, S&P 500 members outside financials and real estate, fiscal years 2000 to 2024",
+     "series": [
+      {
+       "name": "Market leverage",
+       "data": [
+        0.2029,
+        0.1954,
+        0.2167,
+        0.1773,
+        0.1401,
+        0.1216,
+        0.12,
+        0.1533,
+        0.201,
+        0.1846,
+        0.172,
+        0.1883,
+        0.1827,
+        0.1614,
+        0.1611,
+        0.1826,
+        0.1961,
+        0.1788,
+        0.1902,
+        0.1783,
+        0.1728,
+        0.1504,
+        0.1726,
+        0.1606,
+        0.1565
+       ]
+      },
+      {
+       "name": "Debt over assets",
+       "data": [
+        0.2626,
+        0.2574,
+        0.2528,
+        0.2246,
+        0.199,
+        0.1973,
+        0.1926,
+        0.2159,
+        0.2327,
+        0.2323,
+        0.2215,
+        0.2302,
+        0.244,
+        0.2456,
+        0.2559,
+        0.2946,
+        0.2998,
+        0.3188,
+        0.313,
+        0.3078,
+        0.3014,
+        0.292,
+        0.288,
+        0.2889,
+        0.2906
+       ]
+      }
+     ],
+     "markers": [
+      {
+       "x": "2008",
+       "label": "Financial crisis"
+      },
+      {
+       "x": "2017",
+       "label": "Tax cut"
+      }
+     ]
+    },
+    {
+     "label": "With and without leases",
+     "type": "line",
+     "x": [
+      "2000",
+      "2001",
+      "2002",
+      "2003",
+      "2004",
+      "2005",
+      "2006",
+      "2007",
+      "2008",
+      "2009",
+      "2010",
+      "2011",
+      "2012",
+      "2013",
+      "2014",
+      "2015",
+      "2016",
+      "2017",
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024"
+     ],
+     "format": "percent",
+     "subtitle": "Median market leverage with and without lease liabilities counted as debt, S&P 500 members outside financials and real estate, fiscal years 2000 to 2024",
+     "series": [
+      {
+       "name": "Without leases",
+       "data": [
+        0.2029,
+        0.1954,
+        0.2167,
+        0.1773,
+        0.1401,
+        0.1216,
+        0.12,
+        0.1533,
+        0.201,
+        0.1846,
+        0.172,
+        0.1883,
+        0.1827,
+        0.1614,
+        0.1611,
+        0.1826,
+        0.1961,
+        0.1788,
+        0.1902,
+        0.1783,
+        0.1728,
+        0.1504,
+        0.1726,
+        0.1606,
+        0.1565
+       ]
+      },
+      {
+       "name": "With leases",
+       "data": [
+        0.2029,
+        0.1954,
+        0.2167,
+        0.1773,
+        0.1411,
+        0.1216,
+        0.12,
+        0.1515,
+        0.203,
+        0.1857,
+        0.1731,
+        0.1883,
+        0.1827,
+        0.1614,
+        0.1611,
+        0.1825,
+        0.196,
+        0.179,
+        0.1902,
+        0.1942,
+        0.1943,
+        0.1698,
+        0.1884,
+        0.1746,
+        0.1698
+       ]
+      }
+     ],
+     "markers": [
+      {
+       "x": "2019",
+       "label": "Leases on the balance sheet"
+      }
+     ]
+    }
+   ],
+   "note": [
+    "From fiscal 2019 US companies carry their operating leases on the balance sheet (ASC 842), and the data counts part of them in total debt. Leverage elsewhere in the article leaves lease liabilities out."
+   ]
+  }
+ }
+}
