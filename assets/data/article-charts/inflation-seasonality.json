@@ -1,0 +1,580 @@
+{
+ "charts": {
+  "ise-us": {
+   "type": "tabs",
+   "title": "US consumer prices by calendar month",
+   "subtitle": "Average one-month change in each calendar month, not seasonally adjusted, 1990 to 2025",
+   "source": "U.S. Bureau of Labor Statistics, CPI-U; data to 31 December 2025",
+   "note": [
+    "The CPI for all urban consumers (CPI-U) as published, before seasonal adjustment; core leaves out food and energy. The dashed line is the average of all months. October 2025 was not published because of the lapse in US federal appropriations, so October and November have 35 years instead of 36.",
+    "From one month to the next all items moved by about 0.3% in a typical month. Tested on the one-month changes, the differences between calendar months are far too large to be chance (analysis of variance, p below 0.0001 for all items and for core)."
+   ],
+   "tabs": [
+    {
+     "label": "All items",
+     "type": "bar",
+     "format": "percent",
+     "x": [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec"
+     ],
+     "series": [
+      {
+       "name": "All items",
+       "data": [
+        0.00421,
+        0.00417,
+        0.00491,
+        0.00331,
+        0.00268,
+        0.00284,
+        0.00117,
+        0.00189,
+        0.00249,
+        0.00098,
+        -0.001,
+        -0.00128
+       ]
+      },
+      {
+       "name": "Average month",
+       "reference": true,
+       "data": [
+        0.00221,
+        0.00221,
+        0.00221,
+        0.00221,
+        0.00221,
+        0.00221,
+        0.00221,
+        0.00221,
+        0.00221,
+        0.00221,
+        0.00221,
+        0.00221
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Core",
+     "type": "bar",
+     "format": "percent",
+     "x": [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec"
+     ],
+     "series": [
+      {
+       "name": "Core (less food and energy)",
+       "data": [
+        0.00349,
+        0.00459,
+        0.00398,
+        0.00206,
+        0.00105,
+        0.00131,
+        0.0015,
+        0.00236,
+        0.0025,
+        0.003,
+        0.00059,
+        -0.00064
+       ]
+      },
+      {
+       "name": "Average month",
+       "reference": true,
+       "data": [
+        0.00215,
+        0.00215,
+        0.00215,
+        0.00215,
+        0.00215,
+        0.00215,
+        0.00215,
+        0.00215,
+        0.00215,
+        0.00215,
+        0.00215,
+        0.00215
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "ise-parts": {
+   "type": "tabs",
+   "title": "US consumer prices by calendar month, by part of the basket",
+   "subtitle": "Average one-month change in each calendar month, not seasonally adjusted, 1990 to 2025",
+   "source": "U.S. Bureau of Labor Statistics, CPI-U; data to 31 December 2025",
+   "note": [
+    "Energy is household energy and motor fuel, goods are all commodities including food and energy, and services include shelter, medical care and transport services. The dashed line is the average of all months.",
+    "Energy is a small part of the basket, but its seasonal swings of about 2% a month are large enough to set the shape of the all-items calendar in the spring and the autumn."
+   ],
+   "tabs": [
+    {
+     "label": "Energy",
+     "type": "bar",
+     "format": "percent",
+     "x": [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec"
+     ],
+     "series": [
+      {
+       "name": "Energy",
+       "data": [
+        0.00799,
+        0.00531,
+        0.01959,
+        0.01635,
+        0.01945,
+        0.0212,
+        -0.00327,
+        -0.00228,
+        0.00286,
+        -0.01995,
+        -0.01725,
+        -0.01488
+       ]
+      },
+      {
+       "name": "Average month",
+       "reference": true,
+       "data": [
+        0.00302,
+        0.00302,
+        0.00302,
+        0.00302,
+        0.00302,
+        0.00302,
+        0.00302,
+        0.00302,
+        0.00302,
+        0.00302,
+        0.00302,
+        0.00302
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Goods",
+     "type": "bar",
+     "format": "percent",
+     "x": [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec"
+     ],
+     "series": [
+      {
+       "name": "Goods",
+       "data": [
+        0.00297,
+        0.00477,
+        0.00741,
+        0.00569,
+        0.00297,
+        -0.0003,
+        -0.00208,
+        0.0011,
+        0.00396,
+        0.00066,
+        -0.00389,
+        -0.00499
+       ]
+      },
+      {
+       "name": "Average month",
+       "reference": true,
+       "data": [
+        0.00154,
+        0.00154,
+        0.00154,
+        0.00154,
+        0.00154,
+        0.00154,
+        0.00154,
+        0.00154,
+        0.00154,
+        0.00154,
+        0.00154,
+        0.00154
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Services",
+     "type": "bar",
+     "format": "percent",
+     "x": [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec"
+     ],
+     "series": [
+      {
+       "name": "Services",
+       "data": [
+        0.00512,
+        0.00385,
+        0.00327,
+        0.00161,
+        0.00243,
+        0.00512,
+        0.0035,
+        0.00242,
+        0.00139,
+        0.00114,
+        0.00089,
+        0.00112
+       ]
+      },
+      {
+       "name": "Average month",
+       "reference": true,
+       "data": [
+        0.00266,
+        0.00266,
+        0.00266,
+        0.00266,
+        0.00266,
+        0.00266,
+        0.00266,
+        0.00266,
+        0.00266,
+        0.00266,
+        0.00266,
+        0.00266
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "ise-europe": {
+   "type": "bar",
+   "title": "Consumer prices by calendar month in the US, the euro area and the UK",
+   "subtitle": "Average one-month change in each calendar month, not seasonally adjusted; US and UK 1990 to 2025, euro area 1996 to 2025",
+   "source": "U.S. Bureau of Labor Statistics (CPI-U), Eurostat (HICP) and Office for National Statistics (CPI); data to 31 December 2025",
+   "format": "percent",
+   "x": [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec"
+   ],
+   "series": [
+    {
+     "name": "United States",
+     "data": [
+      0.00421,
+      0.00417,
+      0.00491,
+      0.00331,
+      0.00268,
+      0.00284,
+      0.00117,
+      0.00189,
+      0.00249,
+      0.00098,
+      -0.001,
+      -0.00128
+     ]
+    },
+    {
+     "name": "Euro area",
+     "data": [
+      -0.00516,
+      0.00372,
+      0.00806,
+      0.00396,
+      0.00191,
+      0.0015,
+      -0.00231,
+      0.00143,
+      0.00301,
+      0.00226,
+      -0.00099,
+      0.00262
+     ]
+    },
+    {
+     "name": "United Kingdom",
+     "data": [
+      -0.00461,
+      0.00476,
+      0.00371,
+      0.00696,
+      0.00359,
+      0.00128,
+      -0.002,
+      0.00406,
+      0.00319,
+      0.00187,
+      0.00097,
+      0.00316
+     ]
+    }
+   ],
+   "markers": [
+    {
+     "x": "Jan",
+     "label": "Winter sales"
+    },
+    {
+     "x": "Jul",
+     "label": "Summer sales"
+    }
+   ],
+   "note": [
+    "The euro area is Eurostat's harmonised index of consumer prices (HICP), from January 1996; the UK is the ONS consumer prices index (CPI). Neither is seasonally adjusted.",
+    "The calendar months differ by far more than chance in all three (analysis of variance, p below 0.0001).",
+    "Goods prices in the euro area, where the sales count, fell 0.8% in the average January and 1.2% in the average July, 2000 to 2025."
+   ]
+  },
+  "ise-sa": {
+   "type": "tabs",
+   "title": "US consumer prices by calendar month after seasonal adjustment",
+   "subtitle": "Average one-month change, seasonally adjusted, 1990 to 2025; and split into 1990 to 2007 and 2008 to 2025",
+   "source": "U.S. Bureau of Labor Statistics, CPI-U; data to 31 December 2025",
+   "note": [
+    "The seasonally adjusted CPI-U as revised, with the seasonal factors the BLS re-estimated in February 2026. The BLS re-estimates its factors every year, which can revise five years of adjusted figures, so the numbers that were first published differ from these.",
+    "Core January against the other months, 1990 to 2025: 0.26% against 0.21% (Welch t-test, t = 1.76); 1990 to 2007 t = 1.84, 2008 to 2025 t = 0.77. For all items t = 1.18. Across the twelve months, analysis of variance p = 0.48 for all items and 0.91 for core."
+   ],
+   "tabs": [
+    {
+     "label": "By month",
+     "type": "bar",
+     "format": "percent",
+     "x": [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec"
+     ],
+     "series": [
+      {
+       "name": "All items",
+       "data": [
+        0.0027,
+        0.00246,
+        0.00219,
+        0.00201,
+        0.00201,
+        0.00276,
+        0.00224,
+        0.00243,
+        0.00274,
+        0.00189,
+        0.00138,
+        0.00161
+       ]
+      },
+      {
+       "name": "Core (less food and energy)",
+       "data": [
+        0.00255,
+        0.00214,
+        0.00202,
+        0.00209,
+        0.002,
+        0.00219,
+        0.00218,
+        0.00215,
+        0.00208,
+        0.00227,
+        0.00218,
+        0.00194
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Core, January against the rest",
+     "type": "bar",
+     "format": "percent",
+     "x": [
+      "1990 to 2007",
+      "2008 to 2025"
+     ],
+     "series": [
+      {
+       "name": "January",
+       "data": [
+        0.00277,
+        0.00233
+       ]
+      },
+      {
+       "name": "Other months",
+       "data": [
+        0.00219,
+        0.00204
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "ise-jan": {
+   "type": "bar",
+   "title": "January against the rest of the year, US core prices",
+   "subtitle": "Seasonally adjusted one-month change of core prices in January minus the average of the year's other months, percentage points, 1990 to 2025",
+   "source": "U.S. Bureau of Labor Statistics, CPI-U; data to 31 December 2025",
+   "format": "percent",
+   "x": [
+    "1990",
+    "1991",
+    "1992",
+    "1993",
+    "1994",
+    "1995",
+    "1996",
+    "1997",
+    "1998",
+    "1999",
+    "2000",
+    "2001",
+    "2002",
+    "2003",
+    "2004",
+    "2005",
+    "2006",
+    "2007",
+    "2008",
+    "2009",
+    "2010",
+    "2011",
+    "2012",
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ],
+   "series": [
+    {
+     "name": "January minus other months",
+     "data": [
+      -0.00057,
+      0.00316,
+      -2e-05,
+      0.00083,
+      -0.00091,
+      0.00211,
+      0.00164,
+      0.00057,
+      0.00034,
+      -0.00045,
+      0.00135,
+      0.00107,
+      -3e-05,
+      0.00071,
+      0.00021,
+      0.00029,
+      -0.0002,
+      0.00043,
+      0.0015,
+      0.00047,
+      -0.00182,
+      0.00021,
+      0.00055,
+      0.0008,
+      -0.00053,
+      -0.00083,
+      -0.00016,
+      0.00079,
+      0.00166,
+      0.00089,
+      0.00139,
+      -0.00469,
+      0.00099,
+      0.00102,
+      0.00103,
+      0.00204
+     ]
+    }
+   ],
+   "note": [
+    "January came out above the year's other months in 25 of the 36 years. 2025 has ten other months, as October and November 2025 are missing."
+   ]
+  }
+ }
+}
