@@ -142,30 +142,34 @@ def charts() -> dict:
         source=OECD,
     )
 
-    # 4. then and now: the mortgages outstanding in 2013 to 2024 against the policy rate
-    later = Economics(start_date="2013-01-01", end_date="2024-12-31")
+    # 4. then and now: the mortgages outstanding from 2013 against the policy rate, to 2024 and to 2025
+    later = Economics(start_date="2013-01-01", end_date="2025-12-31")
     outstanding = later.get_outstanding_mortgage_rates()
     outstanding.index = outstanding.index.astype(str)
     policy = text_index(later.get_central_bank_policy_rate(countries="United States", period="daily")["United States"])
     policy_q = policy.groupby(pd.PeriodIndex(pd.to_datetime(policy.index), freq="Q").astype(str)).mean()
-    now = pd.DataFrame({"book": outstanding["Average Rate"].astype(float), "new": outstanding["Market Rate"].astype(float)})
-    now["policy"] = policy_q.reindex(now.index)
-    now = now.loc["2013Q1":"2024Q4"]
-    now["margin"] = now["book"] - now["policy"]
-    out["snl-then-now"] = chart(
-        "line",
-        "Rate on outstanding mortgages, rate on new mortgages and the policy rate",
-        now,
-        {"book": "Outstanding mortgages", "new": "New 30-year mortgages", "policy": "Policy rate"},
-        "percent",
-        4,
-        subtitle="United States, quarterly, first quarter of 2013 to fourth quarter of 2024: average rate on mortgages outstanding, quarterly average rate on new 30-year fixed-rate mortgages and quarterly average policy rate",
-        note=[
+    full = pd.DataFrame({"book": outstanding["Average Rate"].astype(float), "new": outstanding["Market Rate"].astype(float)})
+    full["policy"] = policy_q.reindex(full.index)
+    full = full.loc["2013Q1":"2025Q4"]
+    full["margin"] = full["book"] - full["policy"]
+    now = full.loc["2013Q1":"2024Q4"]
+    then_now_names = {"book": "Outstanding mortgages", "new": "New 30-year mortgages", "policy": "Policy rate"}
+    svb = [{"x": "2023Q1", "label": "Silicon Valley Bank fails"}]
+    then_now_title = "Rate on outstanding mortgages, rate on new mortgages and the policy rate"
+    out["snl-then-now"] = {
+        "type": "tabs",
+        "title": then_now_title,
+        "subtitle": "United States, quarterly, first quarter of 2013 to fourth quarter of 2024 and of 2025: average rate on mortgages outstanding, quarterly average rate on new 30-year fixed-rate mortgages and quarterly average policy rate",
+        "note": [
             "The rate on outstanding mortgages is the average contract rate of all home loans outstanding at the end of each quarter in the National Mortgage Database, which the agency publishes to one decimal.",
             "The policy rate is the middle of the Federal Reserve's target range for the federal funds rate, averaged over the days of each quarter.",
         ],
-        source=f"{FHFA}; {FREDDIE}; {BIS}",
-    )
+        "source": f"{FHFA}; {FREDDIE}; {BIS}",
+        "tabs": [
+            tab("2013 to 2024", chart("line", then_now_title, now, then_now_names, "percent", 4, markers=svb)),
+            tab("2013 to 2025", chart("line", then_now_title, full, then_now_names, "percent", 4, markers=svb)),
+        ],
+    }
 
     # the numbers the text uses
     book71_78 = rates["new"].loc["1971-04":"1978-12"].mean()
@@ -199,6 +203,7 @@ def charts() -> dict:
         "houses nominal: 1975Q1, 1986Q1, 1989Q4, 1995Q4; real same": (houses.loc[["1975Q1", "1982Q3", "1986Q1", "1989Q4", "1995Q4"]].round(2).to_dict()),
         "houses real falls: 1979 peak to trough, 1989 peak to trough": (round(houses["real"].loc["1979Q1":"1985Q4"].min() / houses["real"].loc[:"1982Q4"].max() - 1, 4), round(houses["real"].loc["1989Q1":"1995Q4"].min() / houses["real"].loc["1986Q1":"1992Q4"].max() - 1, 4)),
         "now": now.round(4).to_dict("index"),
+        "2025": full.loc["2025Q1":].round(4).to_dict("index"),
         "now margin: min, date, negative quarters": (round(now["margin"].min(), 4), now["margin"].idxmin(), now.index[pos_now].tolist()),
         "now: book min, date; policy max, date; new max": (now["book"].min(), now.index[now["book"] == now["book"].min()].tolist(), round(now["policy"].max(), 4), now["policy"].idxmax(), now["new"].max(), now["new"].idxmax()),
     }
