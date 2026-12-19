@@ -56,11 +56,11 @@ price = close / close.iloc[0] * 100
 {% endcapture %}
 {% include ft-chart.html id="brk-price" src="/assets/data/article-charts.json" label="Share price of Berkshire Hathaway's A share and the S&P 500 with dividends, 4 January 1988 = 100, 1988 to 2003 and 1988 to 2025" code=code_price mcp="What were the closing prices of Berkshire Hathaway (BRK-A) and the S&P 500 total return index (^SP500TR) on 4 January 1988, 19 June 1998, 10 March 2000 and 31 December 2025, from Yahoo Finance?" %}
 
-**From January 1988 to the day of the General Re deal, Berkshire's share rose about 36% a year, twice as fast as the S&P 500 with its dividends.** Then it lost almost half its value in less than two years. Its low came on 10 March 2000, the day the dot-com boom peaked, when investors wanted technology shares and had no time for an insurer that owned Coca-Cola and See's Candies. The S&P 500 went up by almost a third over the same months.
+**From January 1988 to the day of the General Re deal, Berkshire's share rose about 36% a year, twice as fast as the S&P 500 with its dividends.** Then it lost almost half its value in less than two years. Its low came on 10 March 2000, the day the dot-com boom peaked, when investors wanted technology shares and had no time for an insurer that owned Coca-Cola and See's Candies. The S&P 500 went up by almost 30% over the same months.
 
 In his letter for 1999 Buffett wrote: "We had the worst absolute performance of my tenure and, compared to the S&P, the worst relative performance as well." He gave himself a D for how he had invested the company's money.[^1999] General Re itself ran into problems soon after the deal, enough to make commentators, and briefly Buffett himself, believe he had made a huge mistake.[^fifty] The share passed its 1998 price again only in November 2003.
 
-## Book Value Grew Fortyfold, Then Slower
+## Book Value Grew 46 Times, Then Slower
 
 In 1990 Berkshire's shareholders' equity was about $5 billion. By 2025 it was more than $700 billion, and book value per share rose with it:
 
@@ -129,18 +129,18 @@ year_end = close.groupby(close.index.str[:4]).last()
 price_to_book = (year_end / book).loc["1990":"2025"]
 
 # what Berkshire paid for its own shares, in billions of dollars (treasury stock)
-buybacks = -balance["Treasury Stock"].loc["2010":"2025"] / 1e9
+buybacks = -balance["Treasury Stock"].loc["2013":"2025"] / 1e9
 ```
 {% endcapture %}
-{% include ft-chart.html id="brk-pb" src="/assets/data/article-charts.json" label="Price to book value of Berkshire Hathaway, 1990 to 2025, and the cost of the shares it bought back, 2010 to 2025" code=code_pb mcp="What were the total shareholder equity, weighted average shares and treasury stock of Berkshire Hathaway (BRK-A) in each year from 1990 to 2025, and its last closing price of each year from Yahoo Finance?" %}
+{% include ft-chart.html id="brk-pb" src="/assets/data/article-charts.json" label="Price to book value of Berkshire Hathaway, 1990 to 2025, and the cost of the shares it bought back, 2013 to 2025" code=code_pb mcp="What were the total shareholder equity, weighted average shares and treasury stock of Berkshire Hathaway (BRK-A) in each year from 1990 to 2025, and its last closing price of each year from Yahoo Finance?" %}
 
-In the 1990s investors paid up to about twice book value for a Berkshire share. From 2009 on they never paid much more than one and a half times, so the share price grew about as fast as book value. From 2019 to 2024 Berkshire spent about $76 billion on its own shares, most of it by 2021, and in 2025 it bought none.
+In the 1990s investors at times paid more than twice book value for a Berkshire share. From 2009 on they never paid much more than one and a half times, so the share price grew about as fast as book value. From 2019 to 2024 Berkshire spent about $76 billion on its own shares, most of it by 2021, and in 2025 it bought none.
 
 **At the end of 2025 an A share cost $754,800, about 1.5 times its book value of roughly $499,000.** From the end of 2018, when book value was dropped, to the end of 2025 the share rose about 14% a year, against 17% for the S&P 500 with dividends. Buffett, then 94, had told the annual meeting in May 2025 that he would hand over as chief executive at the end of the year, and the board chose Greg Abel to take over from 1 January 2026.[^abel]
 
 ## Then and Now: AutoZone Below Zero
 
-Buybacks above book value can push book value per share down to nothing. AutoZone, the American car parts retailer, spent more on its own shares than it earned, year after year, and cut its number of shares from about 138 million in 2000 to about 17 million in 2025. Its shareholders' equity fell below zero in the year to August 2009 and stayed there:
+Buybacks above book value can push book value per share down to nothing. AutoZone, the American car parts retailer, spent more on its own shares than it earned in most years from 2000 to 2025, and cut its number of shares from about 138 million in 2000 to about 17 million in 2025. Its shareholders' equity fell below zero in the year to August 2009 and stayed there:
 
 {% capture code_then_now %}
 ```python
@@ -181,7 +181,7 @@ Berkshire kept nearly all its profits, so for decades its book value was a fair 
 
 **How the series is built:** book value per share is shareholders' equity divided by the average number of shares in the year, in A-share equivalents (a B share is 1/1,500 of an A share). Price to book value is the last closing price of the year divided by that year's book value per share. Shares bought back are Berkshire's treasury stock at cost. The S&P 500 line reinvests dividends; Berkshire and AutoZone paid none, so their share prices are what a shareholder earned.
 
-**What I did to it:** the General Re shares were issued on 21 December 1998 and hardly count in that year's average, so for 1998 I used the 1999 share count; without that, book value per share would jump in 1998 and fall in 1999. Prices are set to 100 on 4 January 1988 (Berkshire) and 29 August 2008 (AutoZone). Berkshire's share rose 36.4% a year from 4 January 1988 to 19 June 1998 against 18.3% for the S&P 500 with dividends, 8.4% a year from 19 June 1998 to 31 December 2025 against 8.8%, and 15.5% against 11.4% over the whole period. From 19 June 1998 to 10 March 2000 it fell 48.9% while the index rose 29.7%. Book value per share grew 24.3% a year from 1990 to 2000, 9.0% from 2000 to 2010, 10.4% from 2010 to 2018 and 13.0% from 2018 to 2025; it was $212,106 in 2018 and $498,901 in 2025. Treasury stock rose from $3.1 billion in 2018 to $78.9 billion in 2024 and 2025. AutoZone's average share count fell from 137.9 million in fiscal 2000 to 16.8 million in fiscal 2025, its equity was minus $3.41 billion in fiscal 2025, and its share rose to 2,471 against 745 for the index.
+**What I did to it:** the General Re shares were issued on 21 December 1998 and hardly count in that year's average, so for 1998 I used the 1999 share count; without that, book value per share would jump in 1998 and fall in 1999. Prices are set to 100 on 4 January 1988 (Berkshire) and 29 August 2008 (AutoZone). Berkshire's share rose 36.4% a year from 4 January 1988 to 19 June 1998 against 18.3% for the S&P 500 with dividends, 8.4% a year from 19 June 1998 to 31 December 2025 against 8.8%, and 15.5% against 11.4% over the whole period. From 19 June 1998 to 10 March 2000 it fell 48.9% while the index rose 29.7%. Book value per share grew 24.3% a year from 1990 to 2000, 9.0% from 2000 to 2010, 10.4% from 2010 to 2018 and 13.0% from 2018 to 2025; it was $212,106 in 2018 and $498,901 in 2025. Treasury stock rose from $3.1 billion in 2018 to $78.9 billion in 2024 and 2025. AutoZone's average share count fell from 137.9 million in fiscal 2000 to 16.8 million in fiscal 2025; it bought back $38.3 billion of shares over those 26 years against $30.3 billion of net income, more than its net income in 22 of them; its equity was minus $3.41 billion in fiscal 2025, and its share rose to 2,471 against 745 for the index.
 
 **Limits:** prices from FinancialModelingPrep have gaps and stale values for the A share before 2007, so prices come from Yahoo Finance; the statements start in 1990, so Berkshire's first 25 years are only in Buffett's own figures. An average share count spreads a share issue over the year, so 1995 to 1997, when Berkshire issued shares for Blue Chip Stamps, GEICO and the B shares, differ from Buffett's table by a few points. Book value does not say what a company is worth, which is the point of the last two sections.
 

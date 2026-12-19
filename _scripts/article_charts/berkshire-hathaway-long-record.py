@@ -141,18 +141,18 @@ def charts() -> tuple[dict, dict]:
 
     # 3. price to book and the shares Berkshire bought back
     ratio = pd.DataFrame({"ratio": book_frame["price"] / book_frame["book"]})
-    treasury = pd.DataFrame({"treasury": -balance["Treasury Stock"].loc["2010":"2025"] / 1e9})
+    treasury = pd.DataFrame({"treasury": -balance["Treasury Stock"].loc["2013":"2025"] / 1e9 + 0.0})
     out["brk-pb"] = {
         "type": "tabs",
         "title": "Price to book value and share buybacks of Berkshire Hathaway",
-        "subtitle": "Year-end price of an A share divided by book value per share, 1990 to 2025; shares bought back, cost in billions of dollars at the end of each year, 2010 to 2025",
+        "subtitle": "Year-end price of an A share divided by book value per share, 1990 to 2025; shares bought back, cost in billions of dollars at the end of each year, 2013 to 2025",
         "note": [
             "Shares bought back are the treasury stock on the balance sheet: what Berkshire paid for its own shares since it started buying them, less any it issued again.",
         ],
         "source": "Company filings via FinancialModelingPrep; daily prices via Yahoo Finance",
         "tabs": [
             {**chart("line", "Price to book value, 1990 to 2025", ratio, {"ratio": "Price to book value"}, "multiple", 2, markers=[{"x": "2018", "label": "Last book value table"}]), "label": "Price to book value"},
-            {**chart("bar", "Shares bought back, 2010 to 2025", treasury, {"treasury": "Shares bought back"}, "number", 1), "label": "Shares bought back"},
+            {**chart("bar", "Shares bought back, 2013 to 2025", treasury, {"treasury": "Shares bought back"}, "number", 1), "label": "Shares bought back"},
         ],
     }
     facts["price to book"] = ratio["ratio"].round(2).to_dict()
@@ -170,7 +170,7 @@ def charts() -> tuple[dict, dict]:
         "title": "Shareholders' equity and share price of AutoZone",
         "subtitle": "Shareholders' equity in billions of dollars per fiscal year to August, 2000 to 2025; daily closing price against the S&P 500 total return index, 29 August 2008 = 100, to 31 December 2025",
         "note": [
-            "AutoZone's fiscal year ends on the last Saturday of August. Its equity first fell below zero in the year to August 2009, after years in which it spent more on its own shares than it earned.",
+            "AutoZone's fiscal year ends on the last Saturday of August. Its equity first fell below zero in the year to August 2009. In 22 of the 26 fiscal years from 2000 to 2025 it spent more on its own shares than its net income.",
             "AutoZone pays no dividend, so its share price is all a shareholder earned; the S&P 500 line includes reinvested dividends.",
         ],
         "source": "Company filings via FinancialModelingPrep; daily prices via Yahoo Finance",
