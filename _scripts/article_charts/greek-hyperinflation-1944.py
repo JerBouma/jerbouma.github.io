@@ -142,17 +142,22 @@ def charts() -> dict:
     }
 
     after = pd.DataFrame({"Inflation": inflation, "Debt": war["debt"]["Greece"]})
+    later = Economics(start_date="1947-01-01", end_date="2025-12-31").get_inflation_rate(period="yearly")["Greece"].astype(float)
+    later.index = later.index.astype(str)
+    to_2025 = pd.DataFrame({"Inflation": later.loc["1947":"2025"]})
     out["grd-after"] = {
         "type": "tabs",
         "title": "Greece after the hyperinflation",
-        "subtitle": "Change in consumer prices per year, 1947 to 1960, and government debt as a share of GDP, yearly, 1927 to 1960",
+        "subtitle": "Change in consumer prices per year, 1947 to 1960 and 1947 to 2025, and government debt as a share of GDP, yearly, 1927 to 1960",
         "note": [
             "The inflation of 1946 is left out of the bars. The yearly figure for that year is 1,138.5%, because the average price level of 1945 still held the months before the second and third stabilisation, and it would flatten every bar after it.",
             "The database has no debt figure for Greece from 1940 to 1947. Greece had stopped paying on its foreign bonds in 1932 and reached a settlement with the bondholders in 1964, and the source does not say how that debt is counted in the figures after the war, so the fall is an order of size.",
+            "On the second tab the drachma gave way to the euro on 1 January 2001, and the series runs on through that change. The figure for 2025 is the database's latest yearly figure.",
         ],
         "source": GMD,
         "tabs": [
-            tab("Inflation", line("Consumer price inflation in Greece per year", after.loc["1947":"1960"], {"Inflation": "Inflation"}, "percent", kind="bar")),
+            tab("1947 to 1960", line("Consumer price inflation in Greece per year", after.loc["1947":"1960"], {"Inflation": "Inflation"}, "percent", kind="bar")),
+            tab("1947 to 2025", line("Consumer price inflation in Greece per year, 1947 to 2025", to_2025, {"Inflation": "Inflation"}, "percent", area=True)),
             tab("Government debt", line("Government debt of Greece as a share of GDP", after.loc["1927":"1960"], {"Debt": "Government debt"}, "percent")),
         ],
     }
