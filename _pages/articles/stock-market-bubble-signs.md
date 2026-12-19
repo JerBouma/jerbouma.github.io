@@ -5,7 +5,7 @@ date: 2028-07-27 15:00:00 +0200
 last_modified_at: 2028-07-27
 permalink: /articles/stock-market-bubble-signs
 excerpt: "When a US industry doubled in two years, beating the market by as much, it fell 40% or more within the next two years in 46% of cases, against 14% for any industry in any month. Its average return over those two years still matched the market's."
-description: "Stock market bubble signs tested on US industries from 1926 to 2025: how often a doubling in two years ended in a 40% fall, and whether speed, volatility or CAPE helped."
+description: "Stock market bubble signs tested on US industries from 1926 to 2025: how often a doubling ended in a 40% fall, and whether speed, volatility or CAPE helped."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -13,11 +13,11 @@ collection: article
 tags: [Risk & Derivatives, Tested on Data]
 share: true
 series: ideas
-standfirst: "Eugene Fama says nobody has found a way to identify a bubble before it bursts. Robin Greenwood, Andrei Shleifer and Yang You put that to the test on a century of industry returns, and I ran it again up to 2025."
+standfirst: "Eugene Fama said in 2016 that nobody had found a way to identify a bubble before it bursts. Robin Greenwood, Andrei Shleifer and Yang You put that to the test on a century of industry returns, and I ran it again up to 2025."
 key_points:
   - "After a US industry doubled in two years, also after taking off the market's rise, it fell 40% or more within the next two years in 46% of the 104 cases from 1928 to 2023, against 14% for any industry in any month."
   - "The same industries still returned about as much as the market over those two years, 9% against 8%, because about half of them kept rising."
-  - "How fast the rise was at the end and how expensive the whole market was raised the chance of a crash only a little, and volatility did not raise it at all, so none of them told in advance which run-up would crash."
+  - "A rise that sped up at the end and an expensive market both raised the chance of a crash somewhat, as in the paper, but with about 50 run-ups on each side the gaps could be chance, and volatility measured on industry returns showed nothing."
 cover:
   image: /assets/images/articles/stock-market-bubble-signs/cover.jpg
   alt: "Painting of a young man leaning over a stone ledge and blowing a large soap bubble through a straw, while a small child watches from behind the ledge."
@@ -34,7 +34,7 @@ Can you tell a bubble before it bursts? Not from the rise alone. When a US indus
 
 ## Fama Said Nobody Can Spot a Bubble
 
-Eugene Fama, who shared the Nobel prize in 2013 for his empirical work on asset prices, has long rejected the word. In his Nobel lecture he described a bubble as an irrational rise in price that implies a predictable strong decline, and argued that the data don't show such declines.[^fama] In a 2016 conversation with Richard Thaler he put it plainly: 'statistically, people have not come up with a way of identifying bubbles.'[^booth]
+Eugene Fama, who shared the Nobel prize in 2013 for his empirical work on asset prices, rejected the word. In his Nobel lecture he described a bubble as an irrational rise in price that implies a predictable strong decline, and argued that the data don't show such declines.[^fama] In a 2016 conversation with Richard Thaler he put it plainly: 'statistically, people have not come up with a way of identifying bubbles.'[^booth]
 
 Robin Greenwood, Andrei Shleifer and Yang You took him at his word.[^gsy] They looked for every US industry whose shares rose more than 100% in two years, both by themselves and after taking off the market's return, and asked what came next. In their data about half of those run-ups were followed by a fall of 40% or more within two years. I rebuilt the test on Ken French's 49 industry portfolios, and the two examples from the start show why the question is hard:
 
@@ -163,7 +163,7 @@ chance = months.groupby(pd.cut(months["Net"], [-99, 0, 0.5, 1, 1.5, 99]))["Crash
 {% endcapture %}
 {% include ft-chart.html id="bub-crash" src="/assets/data/article-charts.json" label="Chance of a 40 percent fall within two years by an industry's rise above the market, 1928 to 2023" code=code_crash mcp="Using the monthly value-weighted 49 industry portfolios of Ken French with cumulative returns, what was the largest drawdown of the Chips, Hardw, Softw and Coal industries between January 2000 and December 2002, and between January 2011 and December 2012?" %}
 
-**Of the 104 run-ups, 46% were followed by a fall of 40% or more within two years, against 14% for any industry in any month.** An industry that had beaten the market by more than 100 percentage points was about three times as likely to crash, and the chance kept rising with the size of the rise. That is too large a difference to be chance.
+**When an industry was more than 100 percentage points ahead of the market, about half of the months were followed by a fall of 40% or more within two years, against 14% for any industry in any month.** Counted once per run-up, 48 of the 104 crashed, or 46%, about three times the normal chance, and above a lead of 50 points the chance rose with the size of the rise. That is too large a difference to be chance.
 
 So both sides have a point. A sharp rise did not predict a poor average return, which is what Fama tested. It did predict a much higher chance of a crash, which is what most people mean when they call something a bubble.
 
@@ -302,7 +302,7 @@ The third trap is the condition that the industry must also have risen 50% over 
 
 The textbook view holds on average: buying an industry after it doubled earned about the market's return over the next two years, so a sharp rise is no reason to expect a poor return. What changes is the shape of the outcome. After a run-up, a fall of 40% or more within two years was about three times as likely as normal, while a few industries doubled again.
 
-For a risk model, a run-up therefore says something about how bad the outcome can get, while the expected return stays close to the market's. An industry or theme that has beaten the market by 100 percentage points in two years deserves a crash scenario far worse than its volatility alone suggests, with close to even odds of a 40% fall within two years, and a concentration limit that holds while it keeps rising. The data doesn't give the timing. Even the two signs that raised the odds, a rise that sped up and an expensive market, left most run-ups without a clear answer in advance.
+For a risk model, a run-up therefore says something about how bad the outcome can get, while the expected return stays close to the market's. An industry or theme that has beaten the market by 100 percentage points in two years deserves a crash scenario with close to even odds of a 40% fall within two years, and a concentration limit that holds while it keeps rising. Greenwood, Shleifer and You found that this higher crash risk goes beyond what the industry's past volatility would explain. The data doesn't give the timing. Even the two signs that raised the odds, a rise that sped up and an expensive market, left most run-ups without a clear answer in advance.
 
 [^fama]: [Fama, E. F. (2014). Two Pillars of Asset Pricing. American Economic Review, 104(6), 1467-1485](https://www.aeaweb.org/articles?id=10.1257/aer.104.6.1467){:target="_blank"}
 [^booth]: [Chicago Booth Review, Are markets efficient? Eugene Fama and Richard Thaler in conversation, June 2016](https://www.chicagobooth.edu/review/are-markets-efficient){:target="_blank"}
@@ -316,7 +316,7 @@ For a risk model, a run-up therefore says something about how bad the outcome ca
 
 **What I did to it.** I followed Greenwood, Shleifer and You: a run-up is an industry whose return over the past 24 months is above 100%, both on its own and minus the market's return, and above 50% over 60 months where five years of data exist. A run-up is dated at the first month that holds, and the same industry can start a new one 24 months later at the earliest. A crash is a fall of 40% or more from a peak at any point in the next 24 months. That gives 106 run-ups, of which 104 had two full years after them by December 2025. The average return over those two years was 9.1%, against 8.0% for the market (t-value of the gap 0.3). Speed is the two-year return minus the return of the first year; volatility is the standard deviation of the monthly returns over the two years, ranked against the other industries. Run-ups and months that overlap are counted as they come, so the tests are less independent than the counts suggest.
 
-**Limits.** The paper builds its own industries and includes newly listed firms, which is why it finds 41 run-ups from 1928 to 2012 where Ken French's industries give more; about half crashed in both. Turnover, share issuance and the age of the firms, which the paper also tested, aren't in industry returns, so I left them out. The crash threshold and the two-year window are choices: a longer window would count more crashes, as Robert Shiller's warning about the market in December 1996 shows, which was followed by three more years of rising prices.
+**Limits.** The paper builds its own industries, with newly listed firms included. Its working paper version counts 41 run-ups from 1928 to 2012, of which 22 crashed; Ken French's 49 industries give 94 for the same years, of which 49% crashed. I could not trace the difference in the count. Turnover, share issuance and the age of the firms, which the paper also tested, aren't in industry returns, so I left them out. The crash threshold and the two-year window are choices: a longer window would count more crashes, as Robert Shiller's warning about the market in December 1996 shows, which was followed by three more years of rising prices.
 
 **Reproduce it.** Everything runs on the [Finance Toolkit](/projects/financetoolkit), my open-source Python library: the Fama-French portfolios and factor returns of its [performance module](/projects/financetoolkit/docs/performance) and [Shiller's data](/projects/financetoolkit/docs/economics/shiller-stock-market-data). Each chart's Python button shows the code behind it, and its MCP button a question that returns the same data from the Finance Toolkit MCP server.
 

@@ -159,6 +159,10 @@ def build():
         ],
     }
 
+    yearly = full.groupby(full["Date"].dt.year)["Crash"].mean()
+    year_share = yearly
+    year_t = (yearly.mean() - months["Crash"].mean()) / (yearly.std() / np.sqrt(len(yearly)))
+
     # 3. the chance of a crash by the size of the past rise, every industry in every month
     bins = [-99, 0, 0.5, 1, 1.5, 99]
     labels = ["Below 0", "0 to 50", "50 to 100", "100 to 150", "Over 150"]
@@ -181,6 +185,7 @@ def build():
         "note": [
             f"Each of the 49 industries in each month counts once: {len(months):,} industry-months, of which {groups.size().iloc[-2:].sum():,} came after a rise of more than 100 points above the market. Months that follow each other overlap, so the same run-up is counted in several months.",
             "A fall is measured from the highest level reached after the month, so an industry that first rose further and then lost 40% from that peak counts as a crash.",
+            f"Counted once per run-up, {int(full['Crash'].sum())} of the {len(full)} run-ups from 1928 to 2023 crashed. The run-ups fall in {full['Date'].dt.year.nunique()} different calendar years; averaged per year, the share that crashed is {year_share.mean():.0%}, with a t-value of {year_t:.1f} against the 14% of all industry-months.",
         ],
     }
 
@@ -192,6 +197,12 @@ def build():
     def split(column):
         middle = full[column].median()
         return [round(full.loc[full[column] <= middle, "Crash"].mean(), 4), round(full.loc[full[column] > middle, "Crash"].mean(), 4)], middle
+
+    def split_t(column):
+        high = full[column] > full[column].median()
+        p1, p2 = full.loc[~high, "Crash"].mean(), full.loc[high, "Crash"].mean()
+        pooled = full["Crash"].mean()
+        return (p2 - p1) / np.sqrt(pooled * (1 - pooled) * (1 / (~high).sum() + 1 / high.sum()))
 
     signs = []
     for column, title, x in [
@@ -245,6 +256,7 @@ def build():
         "tabs": tabs,
         "note": [
             "Speed is the two-year return minus the return of the first of the two years, the paper's acceleration. Volatility is the standard deviation of the industry's monthly returns over the two years of the run-up, ranked against the other industries in the same month. The paper measures volatility from the daily returns of the stocks in each industry, which the industry portfolios don't have.",
+            "With {} run-ups on each side, the gap for speed has a t-value of {:.1f} and the gap for market valuation {:.1f} (difference in shares over its standard error), so both could be chance.".format(len(full) // 2, split_t("Acceleration"), split_t("CAPE")),
             "CAPE is the S&P Composite price over the average of ten years of earnings after inflation, in the month the run-up was first seen. For the whole market a fall is measured on Shiller's real total return, dividends included.",
         ],
     }

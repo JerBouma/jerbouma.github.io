@@ -254,7 +254,8 @@
    ],
    "note": [
     "Each of the 49 industries in each month counts once: 53,250 industry-months, of which 968 came after a rise of more than 100 points above the market. Months that follow each other overlap, so the same run-up is counted in several months.",
-    "A fall is measured from the highest level reached after the month, so an industry that first rose further and then lost 40% from that peak counts as a crash."
+    "A fall is measured from the highest level reached after the month, so an industry that first rose further and then lost 40% from that peak counts as a crash.",
+    "Counted once per run-up, 48 of the 104 run-ups from 1928 to 2023 crashed. The run-ups fall in 47 different calendar years; averaged per year, the share that crashed is 38%, with a t-value of 3.7 against the 14% of all industry-months."
    ]
   },
   "bub-signs": {
@@ -393,6 +394,7 @@
    ],
    "note": [
     "Speed is the two-year return minus the return of the first of the two years, the paper's acceleration. Volatility is the standard deviation of the industry's monthly returns over the two years of the run-up, ranked against the other industries in the same month. The paper measures volatility from the daily returns of the stocks in each industry, which the industry portfolios don't have.",
+    "With 52 run-ups on each side, the gap for speed has a t-value of 1.6 and the gap for market valuation 1.2 (difference in shares over its standard error), so both could be chance.",
     "CAPE is the S&P Composite price over the average of ten years of earnings after inflation, in the month the run-up was first seen. For the whole market a fall is measured on Shiller's real total return, dividends included."
    ]
   },
