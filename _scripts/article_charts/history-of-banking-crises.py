@@ -52,8 +52,8 @@ def tab(label, spec) -> dict:
 
 
 def load() -> tuple:
-    """The year each banking, currency and sovereign debt crisis started, per country, 1800 to 2024."""
-    economics = Economics(start_date="1800-01-01", end_date="2024-12-31")
+    """The year each banking, currency and sovereign debt crisis started, per country, 1800 to 2025."""
+    economics = Economics(start_date="1800-01-01", end_date="2025-12-31")
     frames = []
     for name in ("get_banking_crisis", "get_currency_crisis", "get_sovereign_debt_crisis"):
         frame = getattr(economics, name)().astype(float)
@@ -73,7 +73,9 @@ def within_a_year(starts: pd.DataFrame) -> pd.DataFrame:
 
 
 def charts() -> tuple:
-    banking_all, currency_all, debt_all = load()
+    banking_long, currency_all, debt_all = load()
+    # the article's own period ends in 2024; 2025 is only used for where it stands
+    banking_all = banking_long.loc[:"2024"]
 
     # the 68 countries with a banking record from 1800
     panel = [c for c in banking_all.columns if banking_all[c].first_valid_index() == "1800"]
@@ -192,7 +194,7 @@ def charts() -> tuple:
         "note": [
             "A currency crisis is a year with a sharp, disorderly fall of the exchange rate, and a sovereign default a year in which a government stopped paying or restructured its debt. Each is counted in the year it started.",
             "The comparison stops in 2016, the last year with a record of all three kinds for every country, and the decades stop at the 2000s, the last complete one. No banking crisis started between 1940 and 1969, so that period has no bar on the second tab.",
-            "Of all country-years between 1800 and 2016, 8.6% have a currency crisis and 4.6% a sovereign default starting within a year.",
+            "Of all country-years between 1800 and 2016, 8.6% have a currency crisis and 4.6% a sovereign default starting within a year. Of the 275 banking crises up to 2016, 52 (18.9%) had a currency crisis and 30 a default starting within a year, 15 had both and 208 had neither. Before 1914 a currency crisis came with 8.7% of banking crises, between 1970 and 2016 with 23.6%.",
         ],
         "source": SOURCE,
         "tabs": [
@@ -216,6 +218,12 @@ def charts() -> tuple:
     # after 2008: the panel of 68 and every country in the dataset
     recent_panel = banking.loc["1970":"2024"].sum(axis=1)
     recent_all = banking_all.loc["1970":"2024"].sum(axis=1)
+    to_2025 = banking_long.loc["1970":"2025"].sum(axis=1)
+    facts["where it stands"] = {
+        "starts 2024 and 2025": {y: [c for c in banking_long.columns if banking_long.loc[y, c] == 1] for y in ("2024", "2025")},
+        "countries with a record in 2025": int(banking_long.loc["2025"].notna().sum()),
+        "last start": max(y for y in banking_long.index if banking_long.loc[y].sum() > 0),
+    }
     facts["all countries since 1970"] = {
         "crises 1970 to 2008": int(recent_all.loc["1970":"2008"].sum()),
         "crises 2009 to 2024": int(recent_all.loc["2009":"2024"].sum()),
@@ -231,15 +239,17 @@ def charts() -> tuple:
     out["bc-after"] = {
         "type": "tabs",
         "title": "Banking crises before and after 2008",
-        "subtitle": "Number of systemic banking crises that started per year, 1970 to 2024, in the 68 countries with a record from 1800 and in all 162 countries of the dataset",
+        "subtitle": "Number of systemic banking crises that started per year, 1970 to 2024, in the 68 countries with a record from 1800 and in all 162 countries of the dataset, and for the 162 countries up to 2025",
         "note": [
-            "The dataset covers 162 countries from 1970, against 68 from 1800. Seven of them have no record for the last years, so 155 remain in 2024.",
+            "The dataset covers 162 countries from 1970, against 68 from 1800. Seven of them have no record for the last years, so 155 remain in 2024 and 2025.",
+            "In the 68 countries 105 crises started between 1970 and 2008 (4.0 per 100 country-years) and 7 between 2009 and 2024 (0.7): Nigeria, Portugal, Ghana, Angola, Italy, Nicaragua and Sri Lanka. In all 162 countries the numbers are 176, 24 of them in 2008, and 20.",
             "A chronology of crises is written afterwards, and the last years of one are the most likely to change. The bank failures of March 2023 in the United States and Switzerland are not counted as a systemic crisis in this one.",
         ],
         "source": SOURCE,
         "tabs": [
             tab("68 countries", chart("line", "Banking crises started per year in 68 countries", recent_panel.index, {"Banking crises": [{"area": True}, values(recent_panel, 0)]}, "amount")),
             tab("162 countries", chart("line", "Banking crises started per year in 162 countries", recent_all.index, {"Banking crises": [{"area": True}, values(recent_all, 0)]}, "amount")),
+            tab("1970 to 2025", chart("line", "Banking crises started per year in 162 countries, 1970 to 2025", to_2025.index, {"Banking crises": [{"area": True}, values(to_2025, 0)]}, "amount")),
         ],
     }
     return out, facts
