@@ -81,20 +81,28 @@ def charts() -> dict:
     value = 1 / quotes
     value = value / value.loc["1997-07-01"] * 100
     six_months = value.loc["1997-07-01":"1997-12-31"]
+
+    # where the currencies stand: the same dollar value at the end of each month up to December 2025
+    recent = text_index(Economics(start_date="1996-01-01", end_date="2025-12-31").get_exchange_rates(period="daily"))[FIVE]
+    long_value = 1 / recent.loc["1996-01-02":"2025-12-31"].dropna(how="all").ffill()
+    long_value = long_value / long_value.loc["1997-07-01"] * 100
+    monthly = long_value.groupby(long_value.index.str[:7]).last()
     out["afc-currencies"] = {
         "type": "tabs",
         "title": "Dollar value of five Asian currencies",
-        "subtitle": "Daily, 2 January 1996 to 31 December 1998 and 1 July to 31 December 1997, 1 July 1997 = 100",
+        "subtitle": "Daily, 2 January 1996 to 31 December 1998 and 1 July to 31 December 1997, and monthly to December 2025, 1 July 1997 = 100",
         "note": [
             "The line is the number of dollars one unit of the currency buys, with 1 July 1997 at 100. A value of 50 means that the currency buys half the dollars of that day.",
             "On 1 July 1997 a dollar cost 24.52 baht, 2,451 rupiah, 890.0 won, 2.5235 ringgit and 26.376 pesos. On 31 December 1997 the baht stood at 52.4, the rupiah at 52.7 and the won at 52.5.",
-            "Days without a quote in one of the currencies carry the previous quote.",
+            "Days without a quote in one of the currencies carry the previous quote. The tab 1996 to 2025 shows the last trading day of each month.",
+            "On 31 December 2025 a dollar cost 31.67 baht, 16,716 rupiah and 1,444 won, which puts the baht at 77.4, the won at 61.6 and the rupiah at 14.7.",
         ],
         "source": BIS_FX_SOURCE,
         "tabs": [
             tab("Baht, rupiah and won", chart("line", "Dollar value of the baht, the rupiah and the won", value, pick(CURRENCY, THREE), "number", 1)),
             tab("July to December 1997", chart("line", "Dollar value of the baht, the rupiah and the won", six_months, pick(CURRENCY, THREE), "number", 1)),
             tab("Ringgit and peso", chart("line", "Dollar value of the ringgit and the peso", value, pick(CURRENCY, ["Malaysia", "Philippines"]), "number", 1)),
+            tab("1996 to 2025", chart("line", "Dollar value of the baht, the rupiah and the won, monthly, 1996 to 2025", monthly, pick(CURRENCY, THREE), "number", 1)),
         ],
     }
 
@@ -160,6 +168,7 @@ def charts() -> dict:
         "note": [
             "Growth is the change of GDP at constant prices on the year before. In 1998 it was -13.1% in Indonesia, -7.6% in Thailand, -7.4% in Malaysia, -4.9% in South Korea and -0.5% in the Philippines.",
             "The level takes 1996, the last full year before the baht floated, as 100. Thailand's economy had already shrunk 2.8% in 1997.",
+            "Consumer prices in Indonesia were 85.6% higher in September 1998 than a year before. In the other four countries inflation stayed below 11% from 1997 to 1999.",
         ],
         "source": GMD_SOURCE,
         "tabs": [
@@ -240,6 +249,8 @@ def charts() -> dict:
         "range 1996-01 to 1997-06-30": rates.loc["1996-01-01":"1997-06-30"].agg(["min", "max"]).to_dict(),
         "value": value.loc[["1997-07-02", "1997-08-29", "1997-10-31", "1997-11-28", "1997-12-31", "1998-06-30", "1998-12-31"]].round(1).T.to_dict(),
         "value low": {c: (value[c].idxmin(), round(value[c].min(), 1)) for c in FIVE},
+        "value 2025-12-31": long_value.loc["2025-12-31"].round(1).to_dict(),
+        "quotes 2025-12-31": recent.loc["2025-12-31"].round(4).to_dict(),
         "thresholds (day, trading days from 1 July 1997)": thresholds,
         "trading days 1 July to 31 Dec 1997": days.index("1997-12-31") - day_zero,
         "largest daily rises of the dollar": {c: change[c].nlargest(2).round(4).to_dict() for c in FIVE},
