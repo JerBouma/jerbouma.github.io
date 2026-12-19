@@ -83,18 +83,24 @@ def charts() -> dict:
         ],
         source=FUTURES_SOURCE)
 
-    # 2. the monthly averages of three benchmarks
-    economics = Economics(start_date="2010-01-01", end_date="2024-12-31")
+    # 2. the monthly averages of three benchmarks, in 2019 and 2020 and up to December 2025
+    economics = Economics(start_date="2010-01-01", end_date="2025-12-31")
     monthly = economics.get_commodity_prices(commodity=["Crude oil WTI", "Crude oil Brent", "Crude oil Dubai"], rounding=2).astype(float)
     monthly.index = monthly.index.astype(str)
-    out["nop-monthly"] = chart(
-        "line", "Crude oil benchmarks", monthly.loc["2019-01":"2020-12"],
-        {"Crude oil Brent": "Brent", "Crude oil Dubai": "Dubai", "Crude oil WTI": "WTI"}, "price", 2,
-        subtitle="Monthly average spot price of Brent, Dubai and West Texas Intermediate, US dollars per barrel, January 2019 to December 2020",
-        note=[
+    benchmarks = {"Crude oil Brent": "Brent", "Crude oil Dubai": "Dubai", "Crude oil WTI": "WTI"}
+    out["nop-monthly"] = {
+        "type": "tabs",
+        "title": "Crude oil benchmarks",
+        "subtitle": "Monthly average spot price of Brent, Dubai and West Texas Intermediate, US dollars per barrel, January 2019 to December 2020 and January 2019 to December 2025",
+        "note": [
             "A monthly average takes every trading day of the month together, so the negative price of 20 April 2020 is one of about 21 days in the April figure for WTI.",
         ],
-        source=WORLD_BANK_SOURCE)
+        "source": WORLD_BANK_SOURCE,
+        "tabs": [
+            tab("2019 to 2020", chart("line", "Crude oil benchmarks", monthly.loc["2019-01":"2020-12"], benchmarks, "price", 2)),
+            tab("2019 to 2025", chart("line", "Crude oil benchmarks", monthly.loc["2019-01":"2025-12"], benchmarks, "price", 2)),
+        ],
+    }
 
     # 3. WTI next to Brent, daily
     both = pd.DataFrame({"wti": close["CLUSD"], "brent": close["BZUSD"]}).dropna().loc["2020-01-02":"2020-06-30"]
@@ -127,7 +133,7 @@ def charts() -> dict:
         source=f"{FUTURES_SOURCE}; {FUND_SOURCE}")
 
     # 5. the gap between WTI and Brent since 2010
-    gap = (monthly["Crude oil WTI"] - monthly["Crude oil Brent"]).to_frame("gap")
+    gap = (monthly["Crude oil WTI"] - monthly["Crude oil Brent"]).loc["2010-01":"2024-12"].to_frame("gap")
     out["nop-then-now"] = chart(
         "line", "WTI minus Brent", gap, {"gap": "WTI minus Brent"}, "price", 2, area=True,
         subtitle="Difference between the monthly average spot prices of West Texas Intermediate and Brent, US dollars per barrel, January 2010 to December 2024",

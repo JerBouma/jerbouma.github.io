@@ -3,7 +3,7 @@ title: "Why Did Oil Go Negative in 2020? A $55.90 Fall in a Day"
 date: 2029-08-14 15:00:00 +0200
 last_modified_at: 2029-08-14
 permalink: /articles/negative-oil-prices-2020
-excerpt: "On 20 April 2020 the May contract for WTI crude oil settled at -$37.63 a barrel, $55.90 below the previous close. Brent never closed below $19.33, and WTI averaged $16.50 over the month of April."
+excerpt: "In April 2020 the world had so much oil that, for one day, sellers of American crude paid buyers to take it away."
 description: "Why oil went negative in 2020: the May WTI contract settled at -$37.63 on 20 April, a fall of $55.90 in a day, with storage at Cushing filling up. Brent stayed above $19."
 layout: single
 classes: wide-sidebar article-document
@@ -12,11 +12,7 @@ collection: article
 tags: [Risk & Derivatives, History]
 share: true
 series: history
-standfirst: "For one afternoon, sellers of American crude oil paid buyers to take it. The price that went below zero belonged to one contract, one day before it ended, at one town in Oklahoma."
-key_points:
-  - "The May 2020 contract for WTI crude oil settled at -$37.63 a barrel on 20 April 2020, $55.90 below its close of $18.27 on 17 April, after trading as low as -$40.32."
-  - "The negative price was local: Brent's lowest close of 2020 was $19.33, and the gap between the two went from $9.81 to $63.20 and back to $9.32 in two trading days."
-  - "It lasted a day in the futures price and far longer for investors: the front-month price ended 2020 down 20.5%, and a fund that holds WTI futures ended it down 67.8%."
+standfirst: "In the spring of 2020 the world stopped driving and flying, while the oil kept coming out of the ground. In one town in Oklahoma, the place where American oil changes hands, there was soon hardly any room left to put it."
 cover:
   image: /assets/images/articles/negative-oil-prices-2020/cover.jpg
   alt: "The rust-brown steel wall of a large crude oil storage tank in Cushing, Oklahoma, with a staircase running diagonally up its side to a platform on the roof."
@@ -27,13 +23,11 @@ cover:
   license: "https://creativecommons.org/licenses/by/2.0/"
 ---
 
-On 20 April 2020 the May futures contract for West Texas Intermediate (WTI) crude oil settled at -$37.63 a barrel on the New York Mercantile Exchange. On the trading day before it had closed at $18.27, so the price fell $55.90 in one day and ended at a level where the seller pays the buyer.
+In March 2020 much of the world went into lockdown to slow the spread of Covid-19. Offices and schools closed, cars stayed in the driveway and many planes stayed on the ground. Oil, however, kept coming out of the ground, and in April the price of American crude oil did something nobody in the market had seen before. This is the story of that month, and of what it says about the prices that investors and risk managers look at.
 
-Why did oil go negative in 2020? The contract stopped trading the next day, and whoever held it at that point had to take delivery of the barrels in Cushing, Oklahoma, where most of the tanks were full or already rented out. Holders who had nowhere to put the oil paid to get rid of the contract. This matters outside the oil market as well, because a futures price is the price of a good at one place on one date, and it can come loose from the price everywhere else when that place runs out of room. I follow the episode with the daily prices of the nearest WTI and Brent contracts in 2020, the World Bank's monthly oil prices from 2010 to 2024 and the daily closes of a fund that holds WTI futures.
+## One Afternoon, Oil Was Worth Less Than Nothing
 
-## The May Contract Fell $55.90 in One Day
-
-The fall of 20 April came at the end of a slide that had lasted more than three months. The contract nearest to delivery closed at $63.27 on 6 January 2020, its highest close of the year, and at $46.75 on 2 March. On 9 March, the Monday after [the talks between OPEC and Russia on oil output had failed](/articles/oil-price-crash-2014), it lost $10.15 in a day, which was 24.6%. The daily close and the lowest trade of each day from March to May:
+The oil price in the news is usually the price of a futures contract: a promise to buy or sell a number of barrels at a set place on a set date. For West Texas Intermediate (WTI), the American benchmark, that place is Cushing, a small town in Oklahoma where pipelines and storage tanks meet. The contract nearest to delivery over the spring of 2020:
 
 {% capture code_daily %}
 ```python
@@ -62,46 +56,48 @@ low = low.loc["2020-03-02":"2020-05-29"]
 {% endcapture %}
 {% include ft-chart.html id="nop-daily" src="/assets/data/article-charts.json" label="Daily close and low of the front-month WTI crude oil futures contract, March to May 2020" code=code_daily mcp="What were the daily open, high, low and close of WTI crude oil futures (CLUSD) from 15 April 2020 to 24 April 2020, and on which days did the low of the day fall below zero?" %}
 
-**From $18.27 on Friday 17 April to -$37.63 on Monday 20 April the contract fell $55.90, and at its lowest trade of the day it stood at -$40.32.**
+**On Monday 20 April the May contract settled at minus $37.63 a barrel, so sellers paid buyers to take their oil.**
 
-According to the US Energy Information Administration it was [the first negative price since the contract started trading in 1983](https://www.eia.gov/todayinenergy/detail.php?id=43495){:target="_blank"}. The Friday close was already unusual. In the daily data, which starts in August 2000, the lowest close before 2020 was $17.45, on 15 November 2001.
+The contract stopped trading the next day, and anyone still holding it at that point had to collect real barrels in Cushing. On the Friday before, it had closed at about $18, already its lowest close in about eighteen years. According to the US Energy Information Administration it was the first negative price since the contract started trading in 1983.[^eia]
 
-The negative price lasted into a second day and then it was over. On 21 April, its last trading day, the May contract traded as low as -$16.74 and closed at $10.01. From 22 April the nearest contract was the one for June, which closed at $13.78 that day, and on 22 June the price was back above $40.
+The day after, the price was back above zero, and once the June contract took over as the nearest one the market slowly recovered over the following two months. For anyone who measures risk the day has a lesson of its own. A percentage change stops meaning anything once a price goes below zero, and a model that assumes a price can only fall towards zero, as the standard option formula does, has no answer for it. That is why I give the fall in dollars.
 
-For anyone who measures risk the day has a second lesson, next to its size. A percentage change stops meaning anything once a price passes zero, and a model that assumes a price can only fall towards zero, as the standard option formula does, gives no answer for a day like this one, which is why I give the fall in dollars.
+## Lockdowns Left the World With Too Much Oil
 
-## Three Benchmarks Lost More Than 60% in Three Months
-
-The contract fell this far because oil was piling up everywhere. Lockdowns took the cars off the roads and the planes out of the air within weeks, and the International Energy Agency estimated on 15 April that [demand in April was 29 million barrels a day lower than a year earlier](https://www.iea.org/reports/oil-market-report-april-2020){:target="_blank"}. The monthly averages of the three main benchmarks show how wide the fall was:
+The slide had started long before that Monday. In early March the talks between OPEC and Russia on oil output failed, and [a price war followed](/articles/oil-price-crash-2014) in the same weeks that the virus reached Europe and America. Then demand collapsed. The International Energy Agency estimated in the middle of April that the world would use more than a quarter less oil that month than a year earlier.[^iea] The monthly average prices of the three main benchmarks, WTI, Brent from the North Sea and Dubai from the Middle East:
 
 {% capture code_monthly %}
 ```python
 # pip install financetoolkit
 from financetoolkit import Economics
 
-economics = Economics(start_date="2019-01-01", end_date="2020-12-31")
+economics = Economics(start_date="2019-01-01", end_date="2025-12-31")
 
 prices = economics.get_commodity_prices(commodity=["Crude oil WTI", "Crude oil Brent", "Crude oil Dubai"], rounding=2)
 prices.index = prices.index.astype(str)
-prices = prices.loc["2019-01":"2020-12"]
+
+# the first tab: 2019 and 2020
+episode = prices.loc["2019-01":"2020-12"]
 
 # the fall from the average of January 2020 to that of April 2020
-fall_to_april = prices.loc["2020-04"] / prices.loc["2020-01"] - 1
+fall_to_april = episode.loc["2020-04"] / episode.loc["2020-01"] - 1
+
+# the second tab: up to December 2025
+to_2025 = prices.loc["2019-01":"2025-12"]
+december_2025 = to_2025.loc["2025-12"]
 ```
 {% endcapture %}
-{% include ft-chart.html id="nop-monthly" src="/assets/data/article-charts.json" label="Monthly average price of Brent, Dubai and WTI crude oil, January 2019 to December 2020" code=code_monthly mcp="What were the World Bank's monthly average prices of WTI, Brent and Dubai crude oil in US dollars from January 2020 to June 2020, and by how much did each fall between January and April 2020?" %}
+{% include ft-chart.html id="nop-monthly" src="/assets/data/article-charts.json" label="Monthly average price of Brent, Dubai and WTI crude oil, January 2019 to December 2020 and January 2019 to December 2025" code=code_monthly mcp="What were the World Bank's monthly average prices of WTI, Brent and Dubai crude oil in US dollars from January 2020 to June 2020, by how much did each fall between January and April 2020, and what were they from January 2019 to December 2025?" %}
 
-**Between January and April 2020 the monthly average of Brent fell 63.4%, that of Dubai 63.5% and that of WTI 71.3%, to $16.50 a barrel.** So the glut was a worldwide one, and American oil came off slightly worse than the rest.
+**Between January and April all three lost about two thirds of their price, and WTI a little more than the others.**
 
-The producers did respond. OPEC and its partners agreed on 12 April to cut output by 9.7 million barrels a day, but the cut only took effect on 1 May, ten days after the May contract had stopped trading.
+The glut was a worldwide one. OPEC, Russia and their partners agreed in April to cut their output, but the cut only took effect in May, after the May contract had already stopped trading. Until then the oil that nobody burned had to be stored somewhere, and refineries, which turn crude oil into petrol and jet fuel, were running far below their usual pace because there were so few customers for what they made.
 
-Until then the oil that nobody burned had to be stored. In the week to 17 April American refineries processed 12.8 million barrels a day, which the Energy Information Administration put at 24% less than a year earlier. The tanks at Cushing held 60 million barrels that week, against a working capacity of 76 million. That doesn't sound full, but the agency noted that part of the empty space had already been leased or promised to others. A trader without a storage contract couldn't count on it.
+Prices did come back, and after Russia invaded Ukraine in 2022 they rose well above where they had been before the pandemic. In December 2025 WTI averaged about $58 a barrel, a level at which nobody had to worry about where to store one.
 
-The April average of $16.50 also shows how little a monthly figure keeps of the negative day. It is one day of about 21 in the month, and the average gives no hint of a price below zero.
+## The Tanks in Cushing Were Filling Up
 
-## Brent Never Closed Below $19.33
-
-If the whole world had too much oil, why did only the American price go below zero? The two contracts end in different ways. A holder of the WTI contract at expiry [must take delivery of the oil in Cushing](https://www.eia.gov/todayinenergy/detail.php?id=43495){:target="_blank"}, an inland town where oil arrives and leaves by pipeline. Brent is North Sea oil that is loaded onto ships, and a cargo at sea can sail to any port with a free tank. Both nearest contracts over the first half of 2020, with the difference between them in the second tab:
+If the whole world had too much oil, why did only the American price go below zero? The two main contracts end in different ways. Whoever holds the WTI contract at the end must take the oil in Cushing, an inland town where it arrives and leaves by pipeline. Brent is North Sea oil that is loaded onto ships, and a cargo at sea can sail to any port with a free tank. The price of both over the first half of 2020:
 
 {% capture code_brent %}
 ```python
@@ -126,15 +122,15 @@ lowest_brent = close["BZUSD"].agg(["min", "idxmin"])
 {% endcapture %}
 {% include ft-chart.html id="nop-brent" src="/assets/data/article-charts.json" label="Daily close of the front-month WTI and Brent crude oil futures contracts, January to June 2020" code=code_brent mcp="What were the daily closes of Brent crude oil futures (BZUSD) and WTI crude oil futures (CLUSD) from 13 April 2020 to 30 April 2020, and what was the lowest daily close of Brent in 2020?" %}
 
-**The lowest close of Brent in 2020 was $19.33, on 21 April, and on the day WTI settled at -$37.63 Brent closed at $25.57.** Brent fell that month as well, but it stayed a long way from zero.
+**Brent fell as well that month, but it never came close to zero.**
 
-The gap between the two shows how local the event was. In January and February WTI had traded $5.37 below Brent on average. The gap was $9.81 on 17 April, $63.20 on 20 April and $9.32 a day later. Refiners use the two grades for much the same purpose, so a difference of $63 between them says something about the contract and little about the oil.
+The Energy Information Administration reported that the tanks at Cushing were not completely full that week, but that much of the empty space had already been leased or promised to others.[^eia] A trader without a storage contract could not count on finding room. On the day of the negative price, WTI was about $63 a barrel cheaper than Brent, and a day later the gap was back to where it had been. Refiners use the two kinds of oil for much the same purpose, so a gap that size said something about the contract and very little about the oil itself.
 
-Only about 1% of futures end in a physical delivery, by the Energy Information Administration's estimate, and most holders are investors and traders who sell before the last day. On 20 April those holders had to sell, and the natural buyers were the firms with a tank at Cushing, who could name their price. The Commodity Futures Trading Commission, which [studied the trading of that day](https://www.cftc.gov/PressRoom/PressReleases/8315-20){:target="_blank"}, found that the open interest in the May contract, the number of positions that had not been closed, was much higher than usual. That the sellers were forced is my reading of these facts. The prices show where the dislocation was, and they can't show who sold.
+Most people who hold oil futures never plan to take any oil. They are investors and traders who sell before the last day, and only a very small share of contracts ends in a physical delivery. On 20 April the remaining holders had to sell, and the natural buyers were the firms with a tank at Cushing, who could name their price. The Commodity Futures Trading Commission, the American regulator of these markets, studied the trading of that day and found that far more positions in the May contract were still open than usual.[^cftc] That the sellers were forced is my reading of these facts. The prices show where things went wrong, and they can't show who sold.
 
-## The Fund Lost 67.8%, the Front Contract 20.5%
+## Investors Paid for It Long After
 
-The negative price was gone within two days, and for investors the damage lasted much longer. Most of them do not hold oil. They hold futures, often through a fund, and a futures position has to be sold before it ends and replaced with a later contract. The price series of the nearest contract ignores that step. The series and the United States Oil Fund, an exchange-traded fund that holds WTI futures, both with the end of 2019 at 100:
+The negative price was gone within two days, but for many investors the damage lasted much longer. Most of them don't hold oil, and they don't hold one contract either. They hold futures through a fund, which has to sell each contract before it ends and buy a later one. A price chart of the nearest contract skips that step. The nearest WTI contract and the United States Oil Fund, an exchange-traded fund that holds WTI futures, with both at 100 at the end of 2019:
 
 {% capture code_fund %}
 ```python
@@ -164,17 +160,15 @@ roll_day = close.loc["2020-04-22"] / close.loc["2020-04-21"] - 1
 {% endcapture %}
 {% include ft-chart.html id="nop-fund" src="/assets/data/article-charts.json" label="The front-month WTI futures price and the United States Oil Fund in 2020, end of 2019 = 100" code=code_fund mcp="By how much did WTI crude oil futures (CLUSD) and the United States Oil Fund (USO) change between their closes of 31 December 2019 and 31 December 2020, and between 28 April 2020 and 31 December 2020?" %}
 
-**Over 2020 the price of the nearest contract fell 20.5%, to $48.52 from $61.06, and the fund fell 67.8%.**
+**Over 2020 the price of the nearest contract lost about a fifth, and the fund about two thirds.**
 
-At the end of March the two were level, both about 67% below the end of 2019. The gap opened in April and never closed. From the fund's lowest close on 28 April to the end of the year, the nearest contract went up almost four times and the fund gained 93.7%.
+At the end of March the two were level, and the gap opened in April and never closed. That month the later contracts cost far more than the nearest one, because storing oil until June was worth a lot. A market like that is said to be in contango. A fund that moves from the cheap contract to the dear one buys fewer barrels with the same money, so when the price recovered later in the year, it owned less oil to benefit from it.
 
-The change of contract on 22 April shows how that happens. The series goes from the May contract at $10.01 to the June contract at $13.78, a step up of 37.7%, and the fund fell 10.7% that day. A market in which the later contract costs more than the nearest one is in contango, and the contango was steep that month because storing oil until June was worth a lot. An investor who moves from the cheap contract to the dear one buys fewer barrels with the same money, and gets none of the rise that the chained series shows.
+What I would keep from the episode is this split. The return on a futures position is the change in the price plus what the move from one contract to the next costs or earns, and in 2020 that second part was the larger one. I can't split the fund's shortfall exactly, because the fund could also choose which contracts it held and the prices don't show those choices.
 
-What I would keep from the episode is this split. The return on a futures position is the change in the price plus what the move from one contract to the next costs or earns. In 2020 the second part was the larger one. I can't split the fund's shortfall exactly, because the fund could also choose which contracts it held and the prices don't show those choices.
+## Then and Now: Cushing Had Set American Oil Apart Before
 
-## Then and Now: In 2011 the Same Hub Cost WTI $25.30 a Barrel
-
-Cushing had set American oil apart from the rest of the world before, in an episode that took years. The difference between the monthly averages of WTI and Brent from 2010 to 2024:
+This was not the first time one Oklahoma town decided the American oil price. Ten years earlier the same hub held WTI below the world price for years. The difference between the monthly average prices of WTI and Brent from 2010 to 2024:
 
 {% capture code_then_now %}
 ```python
@@ -200,17 +194,22 @@ months = (gap.loc["2011-02":"2014-01"] < -10).sum()
 {% endcapture %}
 {% include ft-chart.html id="nop-then-now" src="/assets/data/article-charts.json" label="Difference between the monthly average prices of WTI and Brent crude oil, 2010 to 2024" code=code_then_now mcp="What were the World Bank's monthly average prices of WTI and Brent crude oil from January 2010 to December 2024, and in which month was WTI furthest below Brent?" %}
 
-**In September 2011 WTI averaged $25.30 a barrel less than Brent, after a year, 2010, in which the two had been $0.20 apart on average.**
+**From 2011 to early 2014 WTI was much cheaper than Brent, in the worst month by about $25 a barrel.**
 
-Over 2011 to 2013 the gap averaged $14.90, and in 29 of the 36 months from February 2011 to January 2014 it was wider than $10. Production in the middle of the continent had grown faster than the pipelines that could carry the oil on to the coast, and the Energy Information Administration put the diverging prices of those years down to [such bottlenecks](https://www.eia.gov/todayinenergy/detail.php?id=6790){:target="_blank"}.
+Oil production in the middle of the United States had grown faster than the pipelines that could carry it on to the coast, and the Energy Information Administration put the diverging prices of those years down to such bottlenecks.[^bottleneck] After that the gap closed again.
 
-Both episodes come from the same constraint, oil that can reach one inland hub more easily than it can leave. In 2011 the oil did find its way out, at a cost, and the market paid for it with a discount that lasted three years. In 2020 there was no way out before the contract ended, and the whole adjustment landed on one settlement price. After that the gap was small again. From 2021 to 2024 it averaged $4.40, and its widest month was July 2022, at $9.00.
+Both episodes come from the same constraint, oil that can reach one inland hub more easily than it can leave. In 2011 the oil did find its way out, at a cost, and the market paid for it with a discount that lasted about three years. In 2020 there was no way out before the contract ended, and the whole adjustment landed on one settlement price.
 
-For a price that is tied to one delivery point, I would watch three things in the days before a contract ends: the stocks at that point against its working capacity, the gap to a benchmark that isn't tied to it, and the difference between the nearest contract and the next. Monthly data won't do for this. In April 2020, the month of a $63 gap, the monthly average gap was $6.80. And two episodes at one hub are no proof of a rule. They show what a full delivery point can do, and they can't say when it will happen again.
+For a price that is tied to one delivery point, I would watch the stocks at that point against the room in its tanks, the gap to a benchmark that isn't tied to it, and the difference between the nearest contract and the next one in the days before a contract ends. Monthly averages won't show it, since a month with one negative day still averages well above zero. And two episodes at one hub are no proof of a rule. They show what a full delivery point can do, and they can't say when it will happen again.
+
+[^eia]: [US Energy Information Administration, "Low liquidity and limited available storage pushed WTI crude oil futures prices below zero", 27 April 2020](https://www.eia.gov/todayinenergy/detail.php?id=43495){:target="_blank"}
+[^iea]: [International Energy Agency, Oil Market Report, April 2020](https://www.iea.org/reports/oil-market-report-april-2020){:target="_blank"}
+[^cftc]: [Commodity Futures Trading Commission, interim staff report on WTI trading around 20 April 2020](https://www.cftc.gov/PressRoom/PressReleases/8315-20){:target="_blank"}
+[^bottleneck]: [US Energy Information Administration, on the gap between WTI and Brent in 2011](https://www.eia.gov/todayinenergy/detail.php?id=6790){:target="_blank"}
 
 ### Data and method
 
-**Source:** the daily open, high, low and close of the nearest NYMEX contract for WTI crude oil and the nearest ICE contract for Brent, and the daily closes of the United States Oil Fund on NYSE Arca, all via FinancialModelingPrep. The WTI prices run from 23 August 2000 to 31 December 2020, and I use the Brent prices and the fund for 2020. The World Bank's "[Commodity Price Data](https://www.worldbank.org/en/research/commodity-markets){:target="_blank"}" (The Pink Sheet), monthly averages from January 2010 to December 2024.
+**Source:** the daily open, high, low and close of the nearest NYMEX contract for WTI crude oil and the nearest ICE contract for Brent, and the daily closes of the United States Oil Fund on NYSE Arca, all via FinancialModelingPrep. The WTI prices run from 23 August 2000 to 31 December 2020, and I use the Brent prices and the fund for 2020. The World Bank's "[Commodity Price Data](https://www.worldbank.org/en/research/commodity-markets){:target="_blank"}" (The Pink Sheet), monthly averages from January 2010 to December 2025.
 
 **How the series is built:** a front-month series chains the contracts nearest to delivery, so it changes contract around each expiry: the May 2020 contract until 21 April 2020 and the June contract from 22 April. The World Bank's prices are monthly averages of spot prices in US dollars per barrel, published with one decimal.
 
