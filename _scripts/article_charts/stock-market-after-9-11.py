@@ -178,7 +178,8 @@ def charts() -> dict:
     }
 
     # 5. the bear market and the recession around it
-    long = closes(["^GSPC"], "2000-01-01", "2002-12-31")["^GSPC"]
+    since_2000 = closes(["^GSPC"], "2000-01-01", "2025-12-31")["^GSPC"].dropna()
+    long = since_2000.loc[:"2002-12-31"]
     unemployment = text_index(economics.get_unemployment_rate(countries=["United States"], period="monthly")).astype(float)
     unemployment = unemployment.loc["2000-01":"2002-12"]
     growth = text_index(economics.get_gross_domestic_product_growth(countries=["United States"])).astype(float)
@@ -186,14 +187,16 @@ def charts() -> dict:
     out["s11-bear"] = {
         "type": "tabs",
         "title": "S&P 500, unemployment and economic growth in the United States",
-        "subtitle": "Daily closing level of the S&P 500, 3 January 2000 to 31 December 2002; the unemployment rate, monthly; and real GDP growth on the quarter before",
+        "subtitle": "Daily closing level of the S&P 500, 3 January 2000 to 31 December 2002 and to 31 December 2025; the unemployment rate, monthly; and real GDP growth on the quarter before",
         "note": [
-            "The S&P 500 closed at a record of 1,527.46 on 24 March 2000 and at 776.76 on 9 October 2002. Dividends are not included.",
+            "The S&P 500 closed at a record of 1,527.46 on 24 March 2000, at 1,092.54 on 10 September 2001 and at 776.76 on 9 October 2002, 49.1% below the record and 28.9% below the close of 10 September. Dividends are not included.",
+            "The index first closed above its record of 2000 on 30 May 2007, and for the last time below it on 4 March 2013. It closed below its level of 10 September 2001 for the last time on 7 September 2010, and at 6,845.49 on 31 December 2025.",
             "GDP growth is the change on the previous quarter, not at an annual rate. The figures are those of the revised national accounts, which differ from what was published in 2001.",
         ],
         "source": f"{FMP_SOURCE}; {OECD_SOURCE}",
         "tabs": [
-            tab("S&P 500", chart("line", "S&P 500", long.to_frame("close"), {"close": "S&P 500"}, "number", 2)),
+            tab("S&P 500, 2000 to 2002", chart("line", "S&P 500", long.to_frame("close"), {"close": "S&P 500"}, "number", 2)),
+            tab("S&P 500, 2000 to 2025", chart("line", "S&P 500", since_2000.to_frame("close"), {"close": "S&P 500"}, "number", 2)),
             tab("Unemployment", chart("line", "Unemployment rate", unemployment, {"United States": "Unemployment rate"}, "percent", 4, area=True)),
             tab("GDP growth", chart("bar", "Real GDP growth on the quarter before", growth, {"United States": "GDP growth"}, "percent", 4)),
         ],
@@ -252,8 +255,9 @@ def charts() -> dict:
         "Dow back": sessions_until_back(dow, BEFORE),
         "S&P gain 21 Sep to 11 Oct": sp["2001-10-11"] / sp["2001-09-21"] - 1,
         "S&P end of 2001 on 10 Sep": sp["2001-12-31"] / sp[BEFORE] - 1,
-        "Kennedy (21 Nov 1963)": (history["1963-11-22"] / history["1963-11-21"] - 1, sessions_until_back(history, "1963-11-21")),
-        "Pearl Harbor (5 Dec 1941)": (history.loc["1941-12-05":"1941-12-09"].to_dict(), history["1941-12-08"] / history["1941-12-05"] - 1, sessions_until_back(history, "1941-12-05")),
+        # FinancialModelingPrep may serve the S&P 500 only from 1969; these two then show as missing
+        "Kennedy (21 Nov 1963)": (history["1963-11-22"] / history["1963-11-21"] - 1, sessions_until_back(history, "1963-11-21")) if "1963-11-22" in history.index else "no data",
+        "Pearl Harbor (5 Dec 1941)": (history.loc["1941-12-05":"1941-12-09"].to_dict(), history["1941-12-08"] / history["1941-12-05"] - 1, sessions_until_back(history, "1941-12-05")) if "1941-12-08" in history.index else "no data",
         "VIX": {d: vix[d] for d in (BEFORE, "2001-09-17", "2001-09-20", "2001-09-21", "2001-10-11", "2001-12-31")},
         "VIX first close below 10 Sep": vix.loc["2001-09-17":][vix.loc["2001-09-17":] < vix[BEFORE]].index[0],
         "VIX high of 2001": (vix.idxmax(), vix.max()),
@@ -288,6 +292,7 @@ def charts() -> dict:
         "2001 to 10 Sep": long[BEFORE] / long["2000-12-29"] - 1,
         "high after": (after_low.idxmax(), after_low.max(), after_low.max() / long["2001-09-21"] - 1, after_low.max() / long[BEFORE] - 1),
         "first close below 21 Sep low": after_low.loc["2001-09-24":][after_low.loc["2001-09-24":] < long["2001-09-21"]].index[0],
+        "2000 to 2025": (since_2000.index[-1], since_2000.iloc[-1], since_2000.iloc[-1] / since_2000[BEFORE], since_2000[since_2000 > record.max()].index[0], since_2000.loc["2007-06-01":][since_2000.loc["2007-06-01":] < record.max()].index[-1], since_2000.loc["2001-09-17":][since_2000.loc["2001-09-17":] < since_2000[BEFORE]].index[-1]),
         "low 2002": (long.idxmin(), long.min(), long.min() / record.max() - 1, long.min() / long[BEFORE] - 1),
         "last close below 10 Sep level, to 2005": history.loc["2001-09-17":][history.loc["2001-09-17":] < history[BEFORE]].index[-1],
         "unemployment": unemployment["United States"].loc[["2000-12", "2001-03", "2001-08", "2001-09", "2001-12", "2002-12"]].to_dict(),
