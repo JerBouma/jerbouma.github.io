@@ -222,7 +222,7 @@ years_lower = (yearly.diff().loc["1982":"2020"] < 0).sum()
 
 **From the peak of 1981 to the low of 2020 government bonds returned almost 6% a year after inflation, against almost 9% for shares.**
 
-Over long periods shares usually earn more than bonds, because their owners carry more risk, and they did so here as well. The bonds did come close, though. Shares were far ahead around 2000, but in early 2009, after the financial crisis had pulled share prices down, the bondholder of 1981 was briefly level with them again, with far smaller swings along the way.
+Over long periods shares usually earn more than bonds, because their owners carry more risk, and they did so here as well. The bonds did come close, though. Shares were far ahead around 2000, but in early 2009, after the financial crisis had pulled share prices down, the bondholder of 1981 had caught up with them and was briefly ahead, with far smaller swings along the way.
 
 That return could only be earned once. It needed a start above 15% and a fall of almost 15 points, and with the yield below 1% in the summer of 2020, during the first months of the pandemic, there was no such fall left.
 
@@ -281,9 +281,9 @@ years_of_coupon = {level: -price_fall[level] / (level * 100) for level in price_
 {% endcapture %}
 {% include ft-chart.html id="r81-then-now" src="/assets/data/article-charts.json" label="10-year US Treasury yield, monthly, January 2019 to December 2024 and to December 2025, and the loss on a 10-year Treasury from its earlier high with coupons reinvested, by months from June 1979 and from July 2020" code=code_then_now mcp="Using Robert Shiller's US stock market data, what was the long interest rate in each month from January 2019 to December 2025, in which months was it lowest and highest, and how does that rise compare with the rise from June 1979 to September 1981?" %}
 
-**The rise after 2020 was smaller than the one into 1981, and it cost the bondholder far more: a quarter of the bond's value, the largest loss in the data since 1871.**
+**The rise after 2020 was smaller than the one into 1981, and it cost the bondholder far more, the largest loss of that bond in the data since 1871.**
 
-The difference comes from where the rise started. A bond with a large coupon pays a big part of its value back early, so a rise in rates hurts its price less, and the coupon soon makes up the damage. At a yield of 15% about four months of coupon covered a rise of one percentage point. At 0.62% it took almost 15 years. The bond position of 1979 was back at its high by the spring of 1982.
+The difference comes from where the rise started. A bond with a large coupon pays a big part of its value back early, so a rise in rates hurts its price less, and the coupon soon makes up the damage. At a yield of 15% about four months of coupon covered a rise of one percentage point. Below 1% it took almost 15 years. The bond position of 1979 was back at its high by the spring of 1982.
 
 The one that started in the summer of 2020 had a much longer road back. In December 2025, more than five years later, it was about 14% below its high, with the yield at 4.1%.
 
