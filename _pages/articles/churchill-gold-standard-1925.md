@@ -4,7 +4,7 @@ seo_title: "Churchill's Return to the Gold Standard in 1925 at $4.86"
 date: 2029-08-28 15:00:00 +0200
 last_modified_at: 2029-08-28
 permalink: /articles/churchill-gold-standard-1925
-excerpt: "On 28 April 1925 Winston Churchill put the pound back on gold at $4.86, the rate of 1913. British prices were 9.7% too high for it, pay did not fall, and unemployment stayed above 6.7% until the rate was given up in 1931."
+excerpt: "In 1925 Winston Churchill put the pound back on gold at its pre-war rate. Prices and pay were meant to fit the new rate, and for six years the jobs of British workers paid for the gap."
 description: "Churchill's return to the gold standard in 1925 at $4.86: British prices stood 9.7% too high, unemployment averaged 7.5% and Bank Rate cost 5.8% after inflation."
 layout: single
 classes: wide-sidebar article-document
@@ -13,11 +13,7 @@ collection: article
 tags: [Macroeconomics, History]
 share: true
 series: history
-standfirst: "A country can choose its exchange rate, and then its prices and wages have to fit it. Britain chose the rate of 1913 with the prices of 1925, and spent six years finding out which of the two would give."
-key_points:
-  - "The pound returned to gold on 28 April 1925 at $4.86, 10.0% above its average of $4.42 in 1924, when British consumer prices had risen 9.7% more than American prices since 1913."
-  - "From 1924 to 1931 consumer prices fell 10.8% and earnings per head 3.6%. Unemployment averaged 7.5% from 1925 to 1929, against 3.1% in the United States."
-  - "Gold payments were suspended on 21 September 1931. The pound averaged $3.50 in 1932, Bank Rate was 2% from 1933 to 1938 and unemployment fell from 15.4% in 1932 to 7.7% in 1937."
+standfirst: "Seven years after the First World War, Britain went back to the gold standard at the rate it had before the war. It looked like a return to normal, and it set the terms for the rest of the decade."
 cover:
   image: /assets/images/articles/churchill-gold-standard-1925/cover.jpg
   alt: "Sepia photograph of Winston Churchill in a top hat carrying the budget box through a crowd in London, arm in arm with his wife, with two of their children beside them."
@@ -28,20 +24,22 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-On 28 April 1925 Winston Churchill, the Chancellor of the Exchequer, told the House of Commons that the pound was convertible into gold again, at the price it had before the First World War. That made a pound worth $4.86. In 1924 it had averaged $4.42, so the currency went up 10.0% while British prices stayed where they were.
+When the First World War ended, many people in Britain wanted the world of 1913 back, and in money that meant the gold standard. Before the war anyone could take a pound note to the Bank of England and get a fixed amount of gold for it. The United States did the same with the dollar, so for decades a pound had been worth $4.86. The war ended that. Britain stopped paying out gold in practice in 1914 and by law in 1919, and the pound was left to find its own price.
 
-Why did the old rate hurt? British consumer prices had risen 9.7% more than American prices since 1913, so at the old rate British goods were too dear abroad, and the only way to close that gap under a fixed rate was for prices and pay to fall. Prices fell 10.8% between 1924 and 1931 and pay 3.6%, and the difference showed up as unemployment, which averaged 7.5% from 1925 to 1929. A fixed exchange rate moves the adjustment from the currency to wages and jobs, and that holds for any peg. I follow the episode from 1913 to 1938 with the Bank of England's millennium dataset and the yearly prices and unemployment rates of the Global Macro Database.
+A committee led by Lord Cunliffe, who had been Governor of the Bank of England through the war, recommended in 1918 that the gold standard be restored once the war was over, and the Bank and the Treasury spent the following years working towards it. What nobody could say in advance was what the old rate would ask of a country whose prices had risen faster than America's during the war, and who would end up paying for it. I follow the episode from 1913 to 1938 with the Bank of England's millennium dataset and the yearly prices and unemployment rates of the Global Macro Database.
 
-## The Pound Went Up 10.0% to the Rate of 1913
+## Churchill Put the Pound Back on Gold
 
-Under the gold standard the Bank of England sold gold at a fixed price in pounds and the United States did the same in dollars, which fixed the rate between the two at $4.86. Britain stopped paying out gold in practice in 1914 and by law in 1919. Dollars per pound from 1913 to 1938, with the pound against a basket of currencies in the second tab:
+In April 1925 Winston Churchill, Chancellor of the Exchequer in Stanley Baldwin's Conservative government, used his first budget to announce the return. He told the House of Commons that "a general licence will be given to the Bank of England for the export of gold bullion from to-day".[^budget] The Bank would sell gold again at the pre-war price, but only in bars of 400 ounces, so no gold coins came back into people's pockets. The gold standard was back for the banks and merchants who dealt in large sums.
+
+Much of the way back had already been covered before he spoke. Just after the war the pound had been far below its old rate, and it climbed in the following years as traders came to expect the return. The pound in dollars, from the last year of the old gold standard to the years after Britain left it again:
 
 {% capture code_pound %}
 ```python
 # pip install financetoolkit
 from financetoolkit import Economics
 
-economics = Economics(start_date="1900-01-01", end_date="1940-12-31")
+economics = Economics(start_date="1900-01-01", end_date="2025-12-31")
 
 # dollars per pound and the pound against a basket of currencies (1913 = 100)
 millennium = economics.get_millennium_of_macroeconomic_data(series=["$/£ exchange rate", "Nominal ERI"])
@@ -54,19 +52,25 @@ low_of_1920 = dollars.loc["1920"] / dollars.loc["1913"] - 1
 
 basket = pound["Nominal ERI"]
 basket_1924_to_1926 = basket.loc["1926"] / basket.loc["1924"] - 1
+
+# the same rate up to 2025: the yearly rate is in pounds per dollar, so dollars per pound is its inverse
+rates = economics.get_exchange_rates(countries="United Kingdom", period="yearly")
+rates.index = rates.index.astype(str)
+dollars_to_2025 = 1 / rates.loc["1913":"2025", "United Kingdom"]
+average_2025 = dollars_to_2025.loc["2025"]
 ```
 {% endcapture %}
-{% include ft-chart.html id="g25-pound" src="/assets/data/article-charts.json" label="US dollars per pound and the pound against a basket of currencies, yearly from 1913 to 1938" code=code_pound mcp="In the Bank of England's millennium of macroeconomic data, what were the dollar exchange rate of the pound and the nominal effective exchange rate index in each year from 1913 to 1938, and by how much did both change between 1924 and 1926?" %}
+{% include ft-chart.html id="g25-pound" src="/assets/data/article-charts.json" label="US dollars per pound, yearly from 1913 to 1938 and from 1913 to 2025, and the pound against a basket of currencies, 1913 to 1938" code=code_pound mcp="In the Bank of England's millennium of macroeconomic data, what were the dollar exchange rate of the pound and the nominal effective exchange rate index in each year from 1913 to 1938, and by how much did both change between 1924 and 1926? And what was the yearly average of US dollars per pound from 1913 to 2025, and in 2025?" %}
 
-**The pound averaged $4.42 in 1924 and $4.86 in 1926, 10.0% more.** It had been as low as $3.66 in 1920, a quarter below the old rate, and much of the way back was covered before Churchill spoke, because traders expected the return.
+**The return made the pound about a tenth dearer than it had been the year before.**
 
-In [his budget speech](https://api.parliament.uk/historic-hansard/commons/1925/apr/28/return-to-gold-standard){:target="_blank"} he said that "a general licence will be given to the Bank of England for the export of gold bullion from to-day". The Bank would sell gold in bars of 400 ounces at the pre-war price, and no gold coins came back into circulation.
+Against other currencies the rise was even larger. France and Belgium had let their currencies fall far below their pre-war rates, so British exporters met competitors who had become cheaper while they themselves became dearer.
 
-Against other currencies the rise was larger than against the dollar. The Bank of England's index of the pound against the currencies of its trading partners stood at 140.4 in 1926, with 1913 at 100, and 13.3% above 1924. France and Belgium had let their currencies fall far below the pre-war rates, so British exporters met competitors who had become cheaper while they became dearer.
+The pound never went back to that rate once it left gold. It was devalued in 1949 and again in 1967, and it has floated since the early 1970s. In 2025 it averaged about $1.32, a little over a quarter of the rate Churchill restored.
 
-## British Prices Stood 9.7% Too High
+## Britain's Prices Had Risen Faster Than America's
 
-Whether $4.86 was the right rate depends on what had happened to prices in both countries since it last applied. If prices had risen by the same amount on both sides, the old rate would fit again. Consumer prices in both countries with 1913 at 100, and the gap between them in the second tab:
+Whether the old rate still fitted depended on what had happened to prices since 1913. If prices had risen by the same amount in both countries, $4.86 would buy the same goods as before the war. They had not. Wartime borrowing and printing pushed prices up on both sides of the Atlantic, but more in Britain than in the United States. Consumer prices in both countries, with 1913 at 100:
 
 {% capture code_prices %}
 ```python
@@ -88,13 +92,13 @@ gap = prices["United Kingdom"] / prices["United States"] - 1
 {% endcapture %}
 {% include ft-chart.html id="g25-prices" src="/assets/data/article-charts.json" label="Consumer prices in the United Kingdom and the United States, 1913 to 1931, and the gap between them" code=code_prices mcp="What was the yearly consumer price index of the United Kingdom and the United States from 1913 to 1931 with 1913 set to 100, and by how much had British prices risen more than American prices in 1925 and in 1928?" %}
 
-**In 1925 British consumer prices stood at 194.7 and American prices at 177.5, so British goods had become 9.7% dearer than American goods at the rate of 1913.** That is close to the 10.0% by which the pound had just gone up. The return to gold asked for a fall in British prices of about a tenth compared with American ones. John Maynard Keynes made that argument in the summer of 1925 in his pamphlet The Economic Consequences of Mr. Churchill.
+**At the old rate British goods had become about a tenth dearer than American ones, close to what the pound had just gained.**
 
-Three years later little of it had happened. The gap was 8.2% in 1928, because American prices had fallen as well, by 2.2% since 1925. Britain needed its prices to fall faster than prices in a country where they were falling too.
+So the return to gold asked British prices to come down by that much against American ones, and that is the argument John Maynard Keynes made in the summer of 1925, in a pamphlet with a pointed title: The Economic Consequences of Mr. Churchill. Three years later the gap had hardly closed. American prices were falling too, so Britain needed its prices to fall faster than prices in a country where they were already going down.
 
-## Prices Fell 10.8% and Pay 3.6%
+## Pay Would Not Follow Prices Down
 
-A lower price level only restores competitiveness when costs come down with it, and the largest cost is pay. Consumer prices, wholesale prices and earnings per head with 1924 at 100, and what those earnings bought in the second tab:
+Lower prices only make exporters competitive again when their costs come down as well, and the largest cost is pay. Under a fixed rate there was no other way for Britain to become cheaper. Prices and pay in Britain, with 1924 at 100:
 
 {% capture code_wages %}
 ```python
@@ -117,13 +121,15 @@ change_1924_to_1931 = prices_and_pay.loc["1931"] / 100 - 1
 {% endcapture %}
 {% include ft-chart.html id="g25-wages" src="/assets/data/article-charts.json" label="Consumer prices, wholesale prices, earnings per head and real consumption wages in the United Kingdom, 1920 to 1931, 1924 = 100" code=code_wages mcp="In the Bank of England's millennium of macroeconomic data, what were the consumer price index, the wholesale price index, earnings per head and real consumption wages in the United Kingdom in each year from 1920 to 1931, and by how much did each change between 1924 and 1931?" %}
 
-**Between 1924 and 1931 consumer prices fell 10.8% and earnings per head 3.6%, so the real wage of someone in work rose 8.0%.** This is the decomposition that explains the rest of the article. The real wage is pay divided by prices. Prices did what the exchange rate asked of them, and pay did so for a third of the way. Wholesale prices, which follow world markets, fell 40.7%.
+**Over the next six years prices in the shops came down, and pay hardly moved.**
 
-Employers who sold abroad therefore got lower prices and paid nearly the same wages. The coal industry tried to cut pay in 1926, the miners refused, and the general strike of 4 to 12 May 1926 was called in their support. In that year real GDP fell 3.1% and export volumes 8.1%. From then until 1930 earnings per head stayed within 2% of their level of 1924.
+For someone with a job that was good news, since the same wage bought a little more each year. For an employer who sold abroad it was the opposite. Wholesale prices, which follow world markets, fell far faster than prices in British shops, so their goods earned less while the wage bill stayed nearly the same.
 
-## Unemployment Averaged 7.5% in the Good Years
+The fight came first in coal. The mine owners, squeezed by falling export prices, wanted lower pay and longer hours, the miners refused, and in May 1926 the Trades Union Congress called a general strike in their support. For nine days much of the country's transport, printing and heavy industry stood still. The strike ended without a deal for the miners, who stayed out alone for most of the rest of the year and went back on worse terms. Even after that defeat, average pay across the country stayed close to its level of 1924 until the end of the decade.
 
-When pay does not fall, the adjustment comes through the number of people in work. The unemployment rate of the United Kingdom and the United States from 1920 to 1938, with British output and exports in the second tab:
+## Jobs Took the Strain
+
+When pay does not fall, the adjustment comes through the number of people in work. Unemployment in Britain and the United States through the 1920s and 1930s:
 
 {% capture code_jobs %}
 ```python
@@ -155,15 +161,15 @@ output_and_exports = output_and_exports / output_and_exports.loc["1913"] * 100
 {% endcapture %}
 {% include ft-chart.html id="g25-jobs" src="/assets/data/article-charts.json" label="Unemployment rate of the United Kingdom and the United States, 1920 to 1938, and real GDP and export volumes of the United Kingdom, 1913 to 1938" code=code_jobs mcp="What was the yearly unemployment rate of the United Kingdom and the United States from 1920 to 1938 and its average from 1925 to 1929, and in the Bank of England's millennium of macroeconomic data what were real GDP and export volumes of the United Kingdom in each year from 1913 to 1938 with 1913 set to 100?" %}
 
-**British unemployment averaged 7.5% from 1925 to 1929 and did not fall below 6.7% in any year the pound was on gold.** In the United States, where the same years were a boom, the average was 3.1%. Britain's own average from 1900 to 1913 had been 5.3%.
+**While America boomed in the late 1920s, British unemployment ran at more than twice the American rate.**
 
-The second tab shows where the jobs were missing. In 1929 real GDP was 10.2% above 1913, and export volumes were 15.3% below it.
+The missing jobs were in the industries that sold abroad. Output at home grew a little, but at the end of the decade Britain still exported less than it had before the war. The old export trades of coal, cotton and shipbuilding were hit hardest, and with them the towns in the north of England, Scotland and South Wales that lived on them.
 
-A caution is due here. Unemployment was 7.1% in 1924, before the return, and 11.0% in 1921. The pound had been rising since 1920 and the old export industries of coal, cotton and shipbuilding had lost markets during the war. The rate of 1925 kept a problem in place that it had not started alone. How much of the 7.5% belongs to the exchange rate cannot be read from these series.
+A note of caution is due here. Unemployment was already high in 1924, before the return, and higher still in 1921, after the short boom that followed the war had collapsed. Those export industries had lost markets during the war, and the pound had been rising since 1920. The rate of 1925 kept in place a problem it had not started alone, and how much of the unemployment belongs to the exchange rate can't be read from these series.
 
-## Borrowing Cost 5.8% After Inflation Until Gold Went
+## Gold Kept Money Dear Until It Broke
 
-A central bank on gold sets its interest rate to keep gold in the country, whatever the economy at home looks like. Bank Rate was the rate at which the Bank of England lent to the London money market. Bank Rate and inflation from 1920 to 1938, with the rate after inflation in the second tab and the public debt in the third:
+A central bank on gold sets its interest rate to keep gold in the country, whatever the economy at home looks like. Bank Rate, the rate at which the Bank of England lent to the London money market, next to inflation:
 
 {% capture code_rate %}
 ```python
@@ -199,17 +205,17 @@ growth_1932_to_1937 = real_gdp.loc["1937"] / real_gdp.loc["1932"] - 1
 {% endcapture %}
 {% include ft-chart.html id="g25-rate" src="/assets/data/article-charts.json" label="Bank Rate, consumer price inflation, Bank Rate minus inflation and public sector debt as a share of GDP in the United Kingdom, 1920 to 1938" code=code_rate mcp="In the Bank of England's millennium of macroeconomic data, what were the calendar year average of Bank Rate, consumer price inflation and public sector debt as a share of GDP in the United Kingdom in each year from 1920 to 1938, and what was the average of Bank Rate minus inflation from 1925 to 1930 and from 1933 to 1938?" %}
 
-**Bank Rate averaged 4.6% from 1925 to 1930 while prices fell more than 1% a year, which made 5.8% after inflation, against 2.7% from 1900 to 1913.**
+**With prices falling year after year, borrowing in the late 1920s cost about twice as much after inflation as it had before the war.**
 
-The government felt it too. Public debt was 173.3% of GDP in 1925 and 180.7% in 1931, in years without a war, because GDP in pounds did not grow: it was £4,272 million in 1924 and £4,224 million in 1931.
+That weighed on every firm that borrowed and on the government, which still carried the debt of the war. Because the economy did not grow in pounds, that debt was a larger share of it in 1931 than in 1925, although no war was being fought.
 
-After the banking failures in Austria and Germany in 1931 foreign holders withdrew their money from London, and on 21 September 1931 the Chancellor, Philip Snowden, [told the House of Commons](https://api.parliament.uk/historic-hansard/commons/1931/sep/21/gold-standard-amendment-bill){:target="_blank"} that "we had no alternative but to suspend the gold convertibility of the currency". The pound averaged $3.50 in 1932, and with no rate to defend Bank Rate averaged 2% in every year from 1933 to 1938.
+The end came from abroad. In the summer of 1931 large banks failed in Austria and Germany, and foreign holders began to pull their money out of London. The Labour government split over the spending cuts that were meant to restore confidence, and a National Government took over in August. A month later the Chancellor, Philip Snowden, told the House of Commons that "we had no alternative but to suspend the gold convertibility of the currency".[^snowden] The pound fell sharply, and with no rate left to defend, Bank Rate was cut to 2% and stayed there until the end of the 1930s.
 
-Unemployment went from 15.4% in 1932 to 7.7% in 1937 and real GDP grew 22.9% in those five years. In the United States, which kept its gold price until 1933, unemployment reached 24.9% in that year. My reading is that the cheaper pound and cheaper money did much of this. The data shows the order of events and cannot separate them from the housing boom and the tariffs of the same years.
+British unemployment came down from its peak in 1932, and output grew quickly in the years after. In the United States, which held on to gold until 1933, unemployment kept rising until that year. My reading is that the cheaper pound and cheaper money did much of this. The data shows the order of events, however, and can't separate them from the housing boom and the tariffs of the same years.
 
-## Then and Now: Latvia Kept Its Peg and Cut Labour Costs 26.2%
+## Then and Now: Latvia Cut Its Costs to Keep Its Peg
 
-In 2008 Latvia was where Britain had been in 1925, and it did what the fixed rate asked. The lats was pegged at 0.702804 per euro, wages had risen fast in the boom before, and in December 2008 the government borrowed from the IMF and the European Union and chose to keep the peg. The [IMF's arrangement of 23 December 2008](https://www.imf.org/en/News/Articles/2015/09/14/01/49/pr08345){:target="_blank"}, of about €1.68 billion, named keeping the peg as its aim. Latvia's labour costs and output from 2005 to 2014, with unemployment in the second tab:
+In 2008 Latvia was where Britain had been in 1925. Its currency, the lats, was tied to the euro at a fixed rate, and wages had risen fast in the boom of the years before. When the financial crisis reached the country that autumn, the government borrowed from the IMF and the European Union and chose to keep the peg, which the IMF's arrangement named as its aim.[^imf] Latvia's labour costs and output through the crisis:
 
 {% capture code_latvia %}
 ```python
@@ -239,22 +245,25 @@ unemployment = unemployment.loc["2005Q1":"2014Q4", "Latvia"]
 {% endcapture %}
 {% include ft-chart.html id="g25-latvia" src="/assets/data/article-charts.json" label="Unit labour costs, real GDP and the unemployment rate of Latvia, quarterly from 2005 to 2014" code=code_latvia mcp="What were the quarterly unit labour costs, real GDP growth and unemployment rate of Latvia from the first quarter of 2005 to the fourth quarter of 2014, by how much did unit labour costs fall between the third quarter of 2008 and the fourth quarter of 2009, and what was the highest quarterly unemployment rate?" %}
 
-**Latvia's unit labour costs fell 26.2% between the third quarter of 2008 and the fourth quarter of 2009, where British earnings fell 3.6% in seven years.** The peg held, and Latvia adopted the euro at the same rate on 1 January 2014.
+**Latvia cut its labour costs by about a quarter within five quarters, where Britain's pay had barely moved in six years.**
 
-The price was paid faster and it was larger. Real GDP fell 23.4% from the third quarter of 2007 to the third quarter of 2010, and unemployment went from 5.4% at the end of 2007 to 20.6% in the first quarter of 2010. At the end of 2014 output was 10.6% below its high and unemployment was 10.4%.
+The peg held, and Latvia adopted the euro at the same rate in 2014. The bill came faster and it was larger. Output fell hard, and at the worst point one worker in five had no job, more than Britain saw at any time in the 1920s.
 
-Both countries show what a fixed rate at the wrong level costs, and they differ in how the bill was spread. Britain kept pay and lost jobs for six years before it lost the rate anyway. Latvia cut pay within five quarters and kept the rate, with an unemployment rate above anything Britain saw in the 1920s. A peg defended with reserves alone ends sooner, as [Mexico's peso did in 1994](/articles/tequila-crisis-1994). For a country that holds a fixed rate I would therefore watch unit labour costs next to those of its trading partners, which show how much adjustment is left, and the unemployment rate, which shows who is paying for it. The finding would not hold for a country where pay falls as easily as prices, and neither of these two was one.
+Both countries show what a fixed rate at the wrong level costs, and they differ in how the bill was spread. Britain kept pay and lost jobs for six years before it lost the rate anyway. Latvia cut its costs quickly and kept the rate, with a much deeper fall in output. A peg defended with reserves alone ends sooner, as [Mexico's peso did in 1994](/articles/tequila-crisis-1994). For a country that holds a fixed rate I would therefore watch its unit labour costs next to those of its trading partners, which show how much adjustment is left, and its unemployment rate, which shows who is paying for it. This would not hold for a country where pay falls as easily as prices, and neither of these two was one.
 
+[^budget]: [Hansard, Winston Churchill on the return to the gold standard, 28 April 1925](https://api.parliament.uk/historic-hansard/commons/1925/apr/28/return-to-gold-standard){:target="_blank"}
+[^snowden]: [Hansard, Philip Snowden on the Gold Standard (Amendment) Bill, 21 September 1931](https://api.parliament.uk/historic-hansard/commons/1931/sep/21/gold-standard-amendment-bill){:target="_blank"}
+[^imf]: [IMF, press release on Latvia's Stand-By Arrangement, 23 December 2008](https://www.imf.org/en/News/Articles/2015/09/14/01/49/pr08345){:target="_blank"}
 
 ### Data and method
 
-**Source:** the Bank of England's "[A millennium of macroeconomic data](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}" (version 3.1) for the dollar rate of the pound, the effective exchange rate, consumer and wholesale prices, earnings per head, real consumption wages, real and nominal GDP, export volumes, Bank Rate and public sector debt, 1900 to 1938; the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} (Müller, Xu, Lehbib and Chen, 2025) for yearly consumer prices and unemployment rates of the United Kingdom and the United States, 1900 to 1938; and the OECD's quarterly unit labour costs, GDP growth and unemployment rate for Latvia, 2005 to 2014.
+**Source:** the Bank of England's "[A millennium of macroeconomic data](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}" (version 3.1) for the dollar rate of the pound, the effective exchange rate, consumer and wholesale prices, earnings per head, real consumption wages, real and nominal GDP, export volumes, Bank Rate and public sector debt, 1900 to 1938; the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} (Müller, Xu, Lehbib and Chen, 2025) for yearly consumer prices and unemployment rates of the United Kingdom and the United States, 1900 to 1938; the yearly exchange rate of the pound against the dollar from 1913 to 2025, from the Global Macro Database and, for recent years, the Bank for International Settlements; and the OECD's quarterly unit labour costs, GDP growth and unemployment rate for Latvia, 2005 to 2014.
 
 **How the series is built:** every British series is one figure per year. The exchange rate and Bank Rate are averages of the year, so 1925 holds four months before the return to gold and 1931 three months after the suspension. The unemployment rates are estimates for the whole labour force made by historians afterwards. Real consumption wages are the dataset's own series of earnings divided by consumer prices.
 
-**What I did to it:** I rebased both consumer price indices to 1913 and divided the British by the American index to get the gap, rebased prices, earnings and real wages to 1924 and GDP and export volumes to 1913, and took Bank Rate minus the inflation of the same year as the rate after inflation. For Latvia I built a real GDP index from the quarterly growth rates and set it to 100 in the third quarter of 2007, and set unit labour costs to 100 in the third quarter of 2008, each the highest quarter before the fall.
+**What I did to it:** I rebased both consumer price indices to 1913 and divided the British by the American index to get the gap, rebased prices, earnings and real wages to 1924 and GDP and export volumes to 1913, and took Bank Rate minus the inflation of the same year as the rate after inflation. For the dollar rate up to 2025 I inverted the yearly rate in pounds per dollar. For Latvia I built a real GDP index from the quarterly growth rates and set it to 100 in the third quarter of 2007, and set unit labour costs to 100 in the third quarter of 2008, each the highest quarter before the fall.
 
-**Limits:** yearly averages hide the days on which things happened, and the dates of the return, the strike and the suspension come from the sources linked in the text. The price gap uses consumer prices and one country, while Britain traded with many, and the Bank of England's own real dollar rate puts 1925 at 5.8% above 1913 where my comparison gives 9.7%. Bank Rate minus the inflation of the same year is a rough real rate, since nobody knew that year's inflation in advance. The series show when things moved. Why they moved is my reading of them.
+**Limits:** yearly averages hide the days on which things happened, and the dates of the return, the strike and the suspension come from the sources in the notes. The price gap uses consumer prices and one country, while Britain traded with many, and the Bank of England's own real dollar rate puts 1925 at 5.8% above 1913 where my comparison gives 9.7%. Bank Rate minus the inflation of the same year is a rough real rate, since nobody knew that year's inflation in advance. The series show when things moved. Why they moved is my reading of them.
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which reads all of these datasets directly ([Economics docs](/projects/financetoolkit/docs/economics)). The Python button on each chart shows the code and the MCP button a question that returns the same data.
 
