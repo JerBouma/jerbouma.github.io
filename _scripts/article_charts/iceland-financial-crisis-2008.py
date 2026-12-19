@@ -77,12 +77,17 @@ def charts() -> dict:
     fx = text_index(economics.get_exchange_rates(countries=["Iceland", "Euro Area"], period="daily")).astype(float)
     krona_long = (fx["Iceland"] / fx["Euro Area"]).dropna()
     krona = krona_long.loc["2007-01-01":"2010-12-31"].to_frame("krona")
+    # the same rate to December 2025, as monthly averages, for where it stands
+    recent = Economics(start_date="2007-01-01", end_date="2025-12-31")
+    fx_recent = text_index(recent.get_exchange_rates(countries=["Iceland", "Euro Area"], period="daily")).astype(float)
+    krona_recent = (fx_recent["Iceland"] / fx_recent["Euro Area"]).dropna()
+    krona_monthly = krona_recent.groupby(krona_recent.index.str[:7]).mean().loc["2007-01":"2025-12"].to_frame("krona")
     shares_long = text_index(economics.get_share_prices(countries=["Iceland"], period="monthly")).astype(float)["Iceland"]
     shares = (shares_long / shares_long.loc["2007-01":"2007-12"].mean() * 100).loc["2003-01":"2010-12"].to_frame("shares")
     out["isl-krona"] = {
         "type": "tabs",
         "title": "Icelandic krona and share prices",
-        "subtitle": "Kronur per euro, daily, 3 January 2007 to 31 December 2010; and the share price index of Iceland, monthly averages, January 2003 to December 2010, average of 2007 = 100",
+        "subtitle": "Kronur per euro, daily, 3 January 2007 to 31 December 2010, and monthly averages, January 2007 to December 2025; and the share price index of Iceland, monthly averages, January 2003 to December 2010, average of 2007 = 100",
         "note": [
             "The krona rate is the BIS daily rate in kronur per dollar divided by its rate in euros per dollar. A higher line is a weaker krona. The two rates are not fixed at the same hour, which adds noise on days with large moves such as 7 to 9 October 2008.",
             "From October 2008 there was hardly any trading in kronur and the series follows the rate of the Central Bank of Iceland. Capital controls applied from 28 November 2008. The few trades outside Iceland were done at weaker rates.",
@@ -90,7 +95,8 @@ def charts() -> dict:
         ],
         "source": f"{BIS_FX}; {OECD_SHARES}",
         "tabs": [
-            tab("Krona per euro", chart("line", "Kronur per euro", krona, {"krona": "Kronur per euro"}, "number", 2)),
+            tab("2007 to 2010", chart("line", "Kronur per euro", krona, {"krona": "Kronur per euro"}, "number", 2)),
+            tab("2007 to 2025", chart("line", "Kronur per euro, monthly averages", krona_monthly, {"krona": "Kronur per euro"}, "number", 2)),
             tab("Share prices", chart("line", "Share price index", shares, {"shares": "Share prices"}, "number", 2, area=True)),
         ],
     }
@@ -274,6 +280,7 @@ def charts() -> dict:
         "Cyprus unemployment Feb/Mar 2013, Dec 2019": um["Cyprus"].loc[["2013-02", "2013-03", "2019-12"]].to_dict(),
         "Cyprus price level 2012 to 2016": float(np.prod(1 + inflation_yearly.loc["2013":"2016", "Cyprus"]) - 1),
         "Iceland price level 2007 to 2010 (yearly)": float(np.prod(1 + inflation_yearly.loc["2008":"2010", "Iceland"]) - 1),
+        "krona monthly to 2025": (krona_monthly["krona"].loc[["2007-07", "2009-11", "2017-05", "2025-12"]].round(1).to_dict(), krona_monthly["krona"].loc["2011-01":].idxmin()),
         "counts": {name: [len(t["x"]) for t in spec["tabs"]] for name, spec in out.items()},
     })
     for name, value in facts.items():
