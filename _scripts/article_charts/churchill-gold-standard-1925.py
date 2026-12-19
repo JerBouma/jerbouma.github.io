@@ -79,17 +79,23 @@ def charts() -> dict:
     # 1. the pound in dollars, and against a basket of currencies
     pound = millennium.loc["1913":"1938", [POUND]]
     basket = millennium.loc["1913":"1938", [ERI]]
+    # the same rate up to 2025: the database gives pounds per dollar, so dollars per pound is its inverse
+    long_run_economics = Economics(start_date="1900-01-01", end_date="2025-12-31")
+    rates = text(long_run_economics.get_exchange_rates(countries="United Kingdom", period="yearly"))
+    long_run = (1 / rates.loc["1913":"2025", ["United Kingdom"]]).rename(columns={"United Kingdom": POUND})
     out["g25-pound"] = {
         "type": "tabs",
         "title": "The pound in dollars and against a basket of currencies",
-        "subtitle": "US dollars per pound, yearly average, 1913 to 1938; and the pound against the currencies of Britain's trading partners, 1913 = 100, 1913 to 1938",
+        "subtitle": "US dollars per pound, yearly average, 1913 to 1938 and 1913 to 2025; and the pound against the currencies of Britain's trading partners, 1913 = 100, 1913 to 1938",
         "note": [
-            "The rate is the number of dollars one pound buys, so a falling line is a weaker pound. Each point is the average of a year. The pound returned to gold on 28 April 1925, which is why the average of 1925 is $4.83 and that of 1926 $4.86.",
-            "The second tab is the Bank of England's nominal effective exchange rate: the pound against the currencies of the main trading partners, weighted by trade. The dataset has no yearly figure for it during the war, and fills 1914 to 1920 with a straight line.",
+            "The rate is the number of dollars one pound buys, so a falling line is a weaker pound. Each point is the average of a year. The pound averaged $4.42 in 1924 and $4.86 in 1926, 10.0% more, after a low of $3.66 in 1920. It returned to gold on 28 April 1925, which is why the average of 1925 is $4.83.",
+            "The second tab runs the same rate to 2025, from the yearly exchange rates in the Finance Toolkit (Global Macro Database and Bank for International Settlements). The pound averaged $1.32 in 2025.",
+            "The third tab is the Bank of England's nominal effective exchange rate: the pound against the currencies of the main trading partners, weighted by trade. It stood at 140.4 in 1926, 13.3% above 1924. The dataset has no yearly figure for it during the war, and fills 1914 to 1920 with a straight line.",
         ],
-        "source": BOE_SOURCE,
+        "source": f"{BOE_SOURCE}; {GMD_SOURCE}; Bank for International Settlements",
         "tabs": [
-            tab("In dollars", chart("line", "US dollars per pound", pound, {POUND: "Dollars per pound"}, "ratio", 4)),
+            tab("1913 to 1938", chart("line", "US dollars per pound", pound, {POUND: "Dollars per pound"}, "ratio", 4)),
+            tab("1913 to 2025", chart("line", "US dollars per pound, 1913 to 2025", long_run, {POUND: "Dollars per pound"}, "ratio", 4)),
             tab("Against a basket", chart("line", "Pound against a basket of currencies", basket, {ERI: "Effective exchange rate"}, "number", 1)),
         ],
     }
@@ -126,8 +132,8 @@ def charts() -> dict:
         "title": "Prices and pay in the United Kingdom",
         "subtitle": "Consumer prices, wholesale prices and earnings per head, yearly, 1920 to 1931, 1924 = 100; and real consumption wages, 1924 = 100",
         "note": [
-            "All series are set to 100 in 1924, the last full year before the return to gold. Earnings per head is the average money pay of a person in work in a year.",
-            "Real consumption wages are earnings divided by consumer prices, so the line of the second tab rises when pay falls less than prices do.",
+            "All series are set to 100 in 1924, the last full year before the return to gold. Earnings per head is the average money pay of a person in work in a year. Between 1924 and 1931 consumer prices fell 10.8%, earnings per head 3.6% and wholesale prices 40.7%.",
+            "Real consumption wages are earnings divided by consumer prices, so the line of the second tab rises when pay falls less than prices do. It was 8.0% higher in 1931 than in 1924.",
         ],
         "source": BOE_SOURCE,
         "tabs": [
@@ -146,8 +152,8 @@ def charts() -> dict:
         "title": "Unemployment, output and exports",
         "subtitle": "Unemployment rate of the United Kingdom and the United States, yearly, 1920 to 1938; and real GDP and export volumes of the United Kingdom, 1913 = 100, 1913 to 1938",
         "note": [
-            "The unemployment rates are estimates for the whole labour force that historians made afterwards. The figures published in the 1920s covered insured workers only and were higher, above 10% in most years.",
-            "Real GDP is the estimate for the borders the United Kingdom has had since 1922, and export volumes are exports of goods and services at constant prices.",
+            "The unemployment rates are estimates for the whole labour force that historians made afterwards. The figures published in the 1920s covered insured workers only and were higher, above 10% in most years. British unemployment averaged 7.5% from 1925 to 1929, against 3.1% in the United States and 5.3% in Britain itself from 1900 to 1913, and it was 7.1% in 1924.",
+            "Real GDP is the estimate for the borders the United Kingdom has had since 1922, and export volumes are exports of goods and services at constant prices. In 1929 real GDP was 10.2% above 1913 and export volumes 15.3% below it. In 1926, the year of the general strike, real GDP fell 3.1% and export volumes 8.1%.",
         ],
         "source": f"{GMD_SOURCE}; {BOE_SOURCE}",
         "tabs": [
@@ -166,8 +172,8 @@ def charts() -> dict:
         "subtitle": "Bank Rate, average of the calendar year, and consumer price inflation, 1920 to 1938; Bank Rate minus inflation; and public sector debt as a share of GDP",
         "note": [
             "Bank Rate was the rate at which the Bank of England lent to the London money market. The line is the average of each calendar year.",
-            "The second tab is Bank Rate minus the change in consumer prices in the same year, a simple measure of what borrowing cost after inflation. When prices fall, it is higher than Bank Rate itself.",
-            "The debt ratio divides public sector debt by the GDP of the year in pounds, so it rises when prices and output in pounds fall, also in a year without new borrowing.",
+            "The second tab is Bank Rate minus the change in consumer prices in the same year, a simple measure of what borrowing cost after inflation. When prices fall, it is higher than Bank Rate itself. Bank Rate averaged 4.6% from 1925 to 1930, or 5.8% after inflation, against 2.7% after inflation from 1900 to 1913.",
+            "The debt ratio divides public sector debt by the GDP of the year in pounds, so it rises when prices and output in pounds fall, also in a year without new borrowing. GDP in pounds was \u00a34,272 million in 1924 and \u00a34,224 million in 1931.",
         ],
         "source": BOE_SOURCE,
         "tabs": [
@@ -197,7 +203,7 @@ def charts() -> dict:
         "subtitle": "Unit labour costs, third quarter of 2008 = 100, and real GDP, third quarter of 2007 = 100, quarterly, first quarter of 2005 to fourth quarter of 2014; and the unemployment rate, quarterly",
         "note": [
             "Unit labour costs are the pay bill per unit of output, the measure of what it costs in wages to produce the same goods. Real GDP is built from the OECD's quarterly growth rates.",
-            "Each line is set to 100 in its highest quarter before the fall: the third quarter of 2008 for unit labour costs and the third quarter of 2007 for real GDP.",
+            "Each line is set to 100 in its highest quarter before the fall: the third quarter of 2008 for unit labour costs and the third quarter of 2007 for real GDP. Unit labour costs fell 26.2% to the fourth quarter of 2009, and real GDP 23.4% to the third quarter of 2010. Unemployment went from 5.4% at the end of 2007 to 20.6% in the first quarter of 2010.",
             "The lats was pegged at 0.702804 per euro throughout, and Latvia adopted the euro at that rate on 1 January 2014.",
         ],
         "source": OECD_SOURCE,
@@ -213,6 +219,8 @@ def charts() -> dict:
     us = unemployment["United States"]
     facts = {
         "pound": pound[POUND].round(4).to_dict(),
+        "pound to 2025": long_run[POUND].loc[["1938", "1949", "1950", "1967", "1968", "2016", "2024", "2025"]].round(4).to_dict(),
+        "pound 2025 vs 1926": long_run.loc["2025", POUND] / m.loc["1926", POUND],
         "pound 1920 vs 1913, 1924 vs 1913, 1932 vs 1930": (m.loc["1920", POUND] / m.loc["1913", POUND] - 1, m.loc["1924", POUND] / m.loc["1913", POUND] - 1, m.loc["1932", POUND] / m.loc["1930", POUND] - 1),
         "pound 1925 vs 1924, 1926 vs 1924": (m.loc["1925", POUND] / m.loc["1924", POUND] - 1, m.loc["1926", POUND] / m.loc["1924", POUND] - 1),
         "eri": basket[ERI].round(1).to_dict(),
