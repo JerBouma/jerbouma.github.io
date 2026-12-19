@@ -4,7 +4,7 @@ seo_title: "What Caused Inflation in the 1970s? The Great Inflation in Data"
 date: 2029-07-31 15:00:00 +0200
 last_modified_at: 2029-07-31
 permalink: /articles/great-inflation-1970s
-excerpt: "US inflation was 1.0% in January 1965 and 14.8% in March 1980, and it got there in three waves that each ended higher than the one before. By December 1982 consumer prices were 3.1 times their level of 1965, and from 1973 to 1979 central banks had kept their rates below inflation on average."
+excerpt: "In 1965 American prices had hardly moved for years. Over the next seventeen years they tripled, in three waves, while central banks kept money cheap."
 description: "What caused inflation in the 1970s: US inflation rose from 1.0% in 1965 to 14.8% in 1980 in three waves, with policy rates below inflation in seven countries."
 layout: single
 classes: wide-sidebar article-document
@@ -13,11 +13,7 @@ collection: article
 tags: [Macroeconomics, History]
 share: true
 series: history
-standfirst: "The oil shocks get the blame for the inflation of the 1970s. The data shows prices rising for eight years before the embargo, in seven countries at once, with money that cost less than inflation."
-key_points:
-  - "US inflation went from 1.0% in January 1965 to 14.8% in March 1980 in three waves, with highs of 6.2%, 12.3% and 14.8% and lows that rose from 2.7% to 4.9%."
-  - "From January 1973 to September 1979 the central bank's policy rate averaged less than inflation in all seven of the largest market economies, by 4.1 points in the United Kingdom and 5.8 in Italy."
-  - "It ended when money became expensive: from 1983 to 1989 the policy rate averaged 2.5 to 6.1 points above inflation in the same seven countries, and it was below inflation in one month out of 588."
+standfirst: "The oil crises of the 1970s are often blamed for the decade's inflation. The story starts years earlier, and it took a deep recession to end it."
 cover:
   image: /assets/images/articles/great-inflation-1970s/cover.jpg
   alt: "Black-and-white photograph of Arthur Burns, pipe in his mouth, talking with a smiling Nelson Rockefeller, who holds a sheaf of papers, in a corridor of the White House."
@@ -28,20 +24,20 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In January 1965 consumer prices in the United States were 1.0% higher than a year earlier, about what they had been doing since 1960. In March 1980 they were 14.8% higher, and by December 1982 the price level stood at 3.1 times that of January 1965.
+In January 1965 Americans had not had to think about prices for years. Prices had been rising about one percent a year since 1960, the economy was growing and Washington was spending more, both on the war in Vietnam and on the Great Society programmes at home. Over the next seventeen years that calm disappeared, first in the United States and soon in every large economy, and in the early 1980s it took a deep recession to bring it back.
 
-What caused the inflation of the 1970s? The oil shocks of 1973 and 1979 made it worse, but they can't have started it, because US inflation had already passed 6% in 1969 and was at 7.4% in the month before the embargo. What the seven largest market economies had in common over these years was money that cost less than inflation: from January 1973 to September 1979 the central bank's rate averaged below the rise in prices in every one of them. A central bank that lets that happen for years ends up with an inflation that takes a deep recession to remove, and savers pay for it in the meantime. I follow the period from 1960 to 1990 with the OECD's monthly consumer prices, the policy rates of the Bank for International Settlements, the Global Macro Database and Robert Shiller's data on US shares and bonds.
+The usual story puts the blame on oil, and the two oil crises of 1973 and 1979 certainly made things worse. This is the longer story of how inflation got going before oil had anything to do with it, why central banks let it run and who ended up paying for it.
 
-## Three Waves, Each Higher Than the Last
+## It Began Before the Oil Crisis
 
-The Great Inflation is usually [dated from 1965 to 1982](https://www.federalreservehistory.org/essays/great-inflation){:target="_blank"}, and in the United States it came in three waves with a pause after each. The twelve-month change of consumer prices, with three other countries in the second tab:
+The Great Inflation is usually dated from 1965 to 1982.[^fedgi] By the late 1960s fewer than 4% of American workers were out of a job, and with the war and the new programmes to pay for, demand kept running ahead of what the economy could produce. Prices showed it within a few years, and the rise came in waves:
 
 {% capture code_waves %}
 ```python
 # pip install financetoolkit
 from financetoolkit import Economics
 
-economics = Economics(start_date="1950-01-01", end_date="1995-12-31")
+economics = Economics(start_date="1950-01-01", end_date="2025-12-31")
 
 countries = ["United States", "United Kingdom", "Japan", "Germany"]
 
@@ -50,21 +46,28 @@ index = economics.get_consumer_price_index(countries=countries, period="monthly"
 index.index = index.index.astype(str)
 inflation = index.pct_change(12).loc["1960-01":"1985-12"]
 
+# the United States up to December 2025
+since_1960 = index["United States"].pct_change(12).loc["1960-01":"2025-12"]
+high_after_1985 = since_1960.loc["1986-01":].idxmax(), since_1960.loc["1986-01":].max()
+december_2025 = since_1960.loc["2025-12"]
+
 # the high of each wave in the United States and the low after it
 united_states = inflation["United States"]
 highs = [united_states.loc[first:last].max() for first, last in (("1968-01", "1972-06"), ("1972-06", "1976-12"), ("1976-12", "1985-12"))]
 lows = [united_states.loc[first:last].min() for first, last in (("1969-12", "1973-06"), ("1974-12", "1978-06"))]
 ```
 {% endcapture %}
-{% include ft-chart.html id="gi-waves" src="/assets/data/article-charts.json" label="Consumer price inflation in the United States, monthly from 1960 to 1985, and in the United Kingdom, Japan and Germany" code=code_waves mcp="What was the change on a year earlier of the OECD monthly consumer price index of the United States, the United Kingdom, Japan and Germany in each month from January 1960 to December 1985, and in which months did the United States reach its highest values?" %}
+{% include ft-chart.html id="gi-waves" src="/assets/data/article-charts.json" label="Consumer price inflation in the United States, monthly from 1960 to 1985, in the United Kingdom, Japan and Germany, and in the United States to December 2025" code=code_waves mcp="What was the change on a year earlier of the OECD monthly consumer price index of the United States, the United Kingdom, Japan and Germany in each month from January 1960 to December 1985, in which months did the United States reach its highest values, and what was US inflation in each month up to December 2025?" %}
 
-**The three waves ended at 6.2% in December 1969, 12.3% in December 1974 and 14.8% in March 1980.** The pauses matter as much as the peaks. After the first wave inflation fell back to 2.7% in June 1972, and after the second to 4.9% in December 1976, so each recovery started from a higher floor than the one before. Somebody who set a wage or a price in 1977 had seen inflation come back twice, and had little reason to assume that 4.9% would hold.
+**Each wave came on top of the one before, and each pause ended higher.**
 
-The first wave owes nothing to oil. It built up from 1965 to 1969, the years of the Vietnam war and the Great Society programmes, with unemployment below 4% from 1966. The second tab shows the same pattern elsewhere with different dates. The United Kingdom peaked at 26.9% in August 1975 and Japan at 25.0% in February 1974, while Germany never got past 7.9%.
+The first wave owed nothing to oil. It built up through the late 1960s and eased once the economy slowed, and in August 1971 President Nixon went further and froze wages and prices, the first time the government did so outside wartime.[^gold] The controls were loosened in steps, and the second wave was already building when the oil embargo of October 1973 made it far worse. That autumn Arab members of OPEC stopped selling oil to the United States and other countries that had supported Israel in its war with Egypt and Syria, and the price of a barrel ended up four times higher.[^embargo] The third followed the Iranian revolution of 1979, which set off a second oil shock.[^iran] Each time inflation fell back, it fell back to a higher level, so a worker or a company that set a wage or a price in 1977 had little reason to believe it would stay low.
 
-## Prices Rose Faster in All Seven Countries
+The same series up to the end of 2025 shows how unusual those years were. Inflation stayed far below those levels for most of the four decades after 1982, until the reopening after the pandemic and the war in Ukraine pushed it to 9.1% in the summer of 2022. In December 2025 it was 2.7%.
 
-That it happened everywhere at once is what makes these years stand out. The consumer price index of three countries with January 1965 at 100, and the average yearly rise in all seven over three periods in the second tab:
+## Every Large Economy Went Through It
+
+What sets these years apart is that it happened everywhere at once. The United Kingdom, Japan, Germany, France, Italy and Canada all had their own governments, unions and central banks, and they still went through the same years:
 
 {% capture code_prices %}
 ```python
@@ -102,13 +105,13 @@ periods = pd.DataFrame(
 {% endcapture %}
 {% include ft-chart.html id="gi-prices" src="/assets/data/article-charts.json" label="Consumer price index of the United Kingdom, the United States and Germany from January 1965 to December 1982, and the average yearly rise in consumer prices in the seven largest market economies over three periods" code=code_prices mcp="What was the OECD monthly consumer price index of the United States, the United Kingdom, Germany, Japan, France, Italy and Canada in January 1965, September 1973 and December 1982, and how many times higher were prices in December 1982 than in January 1965 in each country?" %}
 
-**Between 1965 and 1982 consumer prices rose 6.8% a year in the United States, against 1.6% a year in the ten years before.** The other six show the same jump, from Germany at 4.4% a year to Italy at 10.9%. In all seven the middle period is the fastest of the three, so this was more than one country's mistake.
+**In all seven countries prices rose faster between 1965 and 1982 than in the ten years before or the thirteen years after.**
 
-The price level also puts a number on the part oil can't explain. In September 1973, the month before the embargo, US prices were already 45% above their level of January 1965, and a third of the whole rise to 1982 was behind them when measured in compound terms. Inflation in that month ran between 6.3% in Germany and 14.3% in Japan. Robert Barsky and Lutz Kilian go furthest with this point: in their account the monetary expansion of the early 1970s explains the inflation, and the oil price was partly a result of it. The chart can't settle how much weight oil deserves. It does show that prices were rising fast in all seven countries before oil moved.
+American prices roughly tripled over those years, and in Britain and Italy they went up about six times. Germany, with a central bank that had made stable money its first task, did best and still more than doubled its price level. Much of this was underway before oil moved: by the autumn of 1973 American prices were almost half higher than in 1965. Robert Barsky and Lutz Kilian go furthest with this point, and in their account the oil price went up partly because of the inflation. The data can't settle how much weight oil deserves, but it does show prices rising fast everywhere before the embargo.
 
-## From 1973 to 1979 Money Cost Less Than Inflation
+## Money Was Cheaper Than Inflation
 
-So what did the seven have in common before October 1973? Their fixed exchange rates had tied them to the dollar until President Nixon [ended its convertibility into gold](https://www.federalreservehistory.org/essays/gold-convertibility-ends){:target="_blank"} on 15 August 1971, and their central banks then kept interest rates low while prices rose. The real policy rate is the central bank's rate minus the rise in consumer prices over the twelve months before, which is what short-term money cost after inflation. That rate per month for three countries, and its average in all seven over three periods in the second tab:
+So what did these countries have in common? Until 1971 their currencies were tied to the dollar, and the dollar to gold. When Nixon closed the gold window in the same speech in which he froze wages, foreign governments could no longer swap their dollars for gold, and each central bank had more room to set its own course.[^gold] What money cost after inflation shows what they did with that freedom. It is the central bank's interest rate minus the rise in prices over the year before:
 
 {% capture code_real %}
 ```python
@@ -146,13 +149,15 @@ months_below_zero = (real_rate.loc["1973-01":"1979-09"] < 0).sum()
 {% endcapture %}
 {% include ft-chart.html id="gi-real" src="/assets/data/article-charts.json" label="Central bank policy rate minus consumer price inflation in the United States, the United Kingdom and Germany, monthly from 1960 to 1989, and its average in the seven largest market economies over three periods" code=code_real mcp="What was the monthly average of the daily BIS central bank policy rate minus the change on a year earlier of the OECD monthly consumer price index for the United States, the United Kingdom, Germany, Japan, France, Italy and Canada, on average over January 1965 to December 1972, January 1973 to September 1979 and January 1983 to December 1989?" %}
 
-**From January 1973 to September 1979 the policy rate averaged less than inflation in all seven countries, by 4.1 percentage points in the United Kingdom, 4.4 in Japan and 5.8 in Italy.** In the United States, Canada and Germany the average was just below zero. Borrowing at the central bank's rate cost nothing after inflation for the better part of seven years, and in Italy the rate was below inflation in all 81 months.
+**For most of the 1970s, borrowing at the central bank's rate cost less than the rise in prices.**
 
-The American line shows how this went in practice. The Federal Reserve did raise its rate when inflation rose, to a monthly average of 12.9% in July 1974, but it cut as soon as the economy weakened. By February 1975 the rate was 6.2% with inflation still at 11.2%, a real rate of -5.0%. Arthur Burns chaired the Federal Reserve from February 1970 to January 1978, through the second wave and the start of the third. Athanasios Orphanides has argued that policy in these years aimed at a level of output and employment that the economy could not reach, because the estimates of its capacity that were available at the time were too high. I can't test that with these series. What they do show is the outcome, which is that money was cheapest in the years when inflation was highest.
+Over the years from 1973 to the autumn of 1979 the policy rate was on average below inflation in all seven countries, and in Italy it was below inflation in every single month. The Federal Reserve did raise its rate when prices rose, but it cut again as soon as the economy weakened. Arthur Burns, who chaired it from 1970 to 1978, would later say that full employment was the first priority of the public and the government at the time.[^fedgi] Athanasios Orphanides has argued that policymakers also aimed for a level of output the economy could not reach, because the estimates they had of its capacity were too high. I can't test that with these series, but they do show the outcome: money was cheapest in the years when inflation was highest.
 
-## Unemployment Rose Along With Inflation
+That ended with Paul Volcker. He became chairman of the Federal Reserve in August 1979, with inflation above 11%, and in October the Fed stopped steering the interest rate and started limiting the growth of the money banks could lend instead. Interest rates shot up, the economy fell into recession in 1980 and again from the summer of 1981, and unemployment rose to nearly 11%.[^fedgi] Inflation came down, and for the rest of the 1980s the seven central banks kept their rates well above it.
 
-The reasoning behind cheap money was a trade. Economists of the 1960s read the Phillips curve as a menu on which a country could have lower unemployment if it accepted somewhat higher inflation. Unemployment and inflation in the United States per year, with the misery index, the sum of the two, for three countries in the second tab:
+## The Trade That Stopped Working
+
+The idea behind cheap money was a trade. Economists of the 1960s read the Phillips curve, the link between low unemployment and higher inflation, as a menu: a country could have fewer people out of work if it accepted somewhat faster price rises. Unemployment and inflation in the United States, and the two added up for three countries:
 
 {% capture code_misery %}
 ```python
@@ -185,15 +190,13 @@ misery_index = misery_index.loc["1960":"1990"]
 {% endcapture %}
 {% include ft-chart.html id="gi-misery" src="/assets/data/article-charts.json" label="Unemployment rate and consumer price inflation of the United States per year from 1960 to 1990, and the misery index of the United States, the United Kingdom and Germany" code=code_misery mcp="What were the yearly unemployment rate and inflation rate of the United States from 1960 to 1990 and their averages over 1960 to 1969 and 1970 to 1982, and what was the misery index of the United States, the United Kingdom and Germany in each of those years?" %}
 
-**US unemployment averaged 4.8% from 1960 to 1969 and 6.7% from 1970 to 1982, while inflation averaged 2.3% and then 7.8%.**
+**For a few years the trade seemed to work, and after that both went up together.**
 
-The trade worked for a few years. In 1969 unemployment was 3.5% with inflation at 5.4%. After that both went up together, to 8.5% and 9.1% in 1975, which the menu had no place for. Edmund Phelps and Milton Friedman had warned in the late 1960s that the trade-off would disappear once people came to expect the inflation, and the 1970s went the way they said.
+At the end of the 1960s unemployment was low and inflation only moderately high, about what the menu promised. Then came the mid-1970s, when both stood close to 9% in the same year, a combination the menu had no place for and that became known as stagflation. Milton Friedman and Edmund Phelps had warned in the late 1960s that this would happen: once people come to expect inflation, they build it into wages and prices, and the extra jobs disappear while the inflation stays.[^friedman] The 1970s went the way they said.
 
-The misery index adds the two up. In the United States it averaged 7.1% in the 1960s and reached 20.7% in 1980. The United Kingdom got to 28.7% in 1975 and Germany, with the lowest inflation of the seven, to 12.0% in 1982.
+## Savers and Shareholders Paid for It
 
-## Shares Lost 63% After Inflation and Bonds Paid Less Than Prices Rose
-
-For investors the period was worse than the index in dollars suggests. The S&P Composite in dollars and after consumer prices, with December 1968 at 100, and what a buyer of a 10-year government bond was paid against the inflation that followed in the second tab:
+For investors the damage was larger than the share index in dollars makes it look. The S&P Composite, the broad index of American shares, in dollars and after inflation, and what a buyer of a government bond was paid against the inflation that followed:
 
 {% capture code_investors %}
 ```python
@@ -223,17 +226,15 @@ months_below_zero = (bonds["Difference"] < 0).sum()
 {% endcapture %}
 {% include ft-chart.html id="gi-investors" src="/assets/data/article-charts.json" label="S&P Composite index in dollars and after inflation from 1965 to 1985 with December 1968 at 100, and the 10-year government bond yield at purchase next to inflation over the following ten years, 1955 to 1985" code=code_investors mcp="In Robert Shiller's US stock market data, what were the S&P Composite price, the real price and the real total return price in December 1968 and July 1982 and how much did each change between those months, and what were the long interest rate and the consumer price index in January 1965, November 1971, January 1975 and September 1981?" %}
 
-**In July 1982 the S&P Composite stood 2.7% above its level of December 1968 in dollars and 62.6% below it after inflation.** Consumer prices had risen to 2.7 times their level in between. Dividends made up part of it, and with those reinvested the real loss comes to 34.1%. The real index was not back above its level of December 1968 until January 1992.
+**From the end of 1968 to the summer of 1982 American shares lost almost two-thirds of their value after inflation.**
 
-Company profits kept up with prices fairly well. Real earnings per share were 11.7% lower in July 1982 than in December 1968, a small part of a 62.6% fall. The rest came from the price paid for those earnings, which went from 18.5 times to 7.8 times.
+In dollars the index went sideways for fourteen years, and over the same years prices nearly tripled. Company profits kept up with inflation reasonably well. What fell was the price investors were willing to pay for those profits, since a share has a hard time competing with savings accounts and bonds that pay double-digit rates.
 
-Bonds gave no shelter. A buyer of a 10-year government bond in January 1965 got a yield of 4.19%, and prices rose 5.26% a year over the ten years that followed. That stayed the case for nearly every month of purchase up to June 1974, with the worst in November 1971 at 2.8 points a year below inflation.
+Next to that, bonds were no shelter. Almost everyone who bought a 10-year government bond in the decade up to 1974 was paid less than prices rose over the life of the bond. By the early 1980s lenders had learned that lesson and asked for more than 15% a year, just as inflation was about to come down.
 
-The lenders of September 1981 had learned from that. They asked 15.32%, and inflation over the next ten years came to 3.9% a year.
+## Then and Now: Turkey Cut Rates While Prices Soared
 
-## Then and Now: Turkey Cut Rates While Inflation Rose
-
-The mechanism of the 1970s, a policy rate held under a rising inflation, came back in a pure form in Turkey. The central bank's one-week repo rate next to inflation from 2019 to 2024, with the real rate and the lira in the other tabs:
+The mechanism of the 1970s, an interest rate held far under a rising inflation, came back in a pure form in Turkey. Inflation was already high when the central bank started to cut in September 2021, and it kept cutting for a year and a half:
 
 {% capture code_then_now %}
 ```python
@@ -266,20 +267,21 @@ turkey = turkey.loc["2019-01":"2024-12"]
 {% endcapture %}
 {% include ft-chart.html id="gi-then-now" src="/assets/data/article-charts.json" label="Consumer price inflation and the central bank policy rate of Turkey, monthly from 2019 to 2024, the policy rate minus inflation, and Turkish lira per US dollar" code=code_then_now mcp="What were the change on a year earlier of the OECD monthly consumer price index of Turkey and the monthly average of its daily BIS central bank policy rate in each month from January 2019 to December 2024, in which month was inflation highest, and what was the BIS exchange rate of the Turkish lira per US dollar on 22 September 2021 and 31 December 2024?" %}
 
-**Between September 2021 and February 2023 Turkey's central bank lowered its rate from 19% to 8.5%, and inflation went from 19.3% in August 2021 to 85.5% in October 2022.**
+**Turkey's central bank lowered its rate from 19% to 8.5% while inflation rose to more than 85%.**
 
-The real policy rate fell to -74.2% in November 2022 and was below zero for 37 months in a row. A dollar cost 8.6557 lira on 22 September 2021, the day before the first cut, and 35.3616 lira on 31 December 2024.
+The lira lost most of its value against the dollar over those years. The way out was also the same one. From the middle of 2023 the central bank raised its rate step by step to 50%, and by the end of 2024 its rate was back above inflation. Central banks that answered a later inflation with very different rates are compared in [one inflation shock and five policy responses](/articles/macroeconomic-indicators-finance-toolkit).
 
-The way out was the one the seven countries took after 1979. From June 2023 to March 2024 the central bank raised its rate to 50%. Inflation had a second high of 75.4% in May 2024 and was 44.4% in December 2024, by which time the real rate had been above zero for four months.
+If I had to pick one series to watch in any inflation, it would be the real policy rate more than the rate itself. A central bank that raises its rate by less than prices have risen is making money cheaper, whatever the announcement says, and both the 1970s and Turkey show how long that can go on. One caution belongs with this: the real rate here looks back at past inflation, so a central bank that expects prices to slow can defend a low rate for some months, but hardly for seven years.
 
-The seven had done the same on a smaller scale. From 1983 to 1989 their policy rates averaged between 2.5 and 6.1 points above inflation, and in those 84 months only Japan had a single month with its rate below inflation. Central banks that answered a later inflation with rates far apart are compared in [one inflation shock and five policy responses](/articles/macroeconomic-indicators-finance-toolkit).
-
-The series I would watch in any inflation is therefore the real policy rate, more than the rate itself. A central bank that raises its rate by less than inflation has risen is making money cheaper, whatever the announcement says, and both the 1970s and Turkey show how long that can go on. The second thing to watch is the low between two waves. In the United States that floor went from 2.7% to 4.9%, and a floor that rises from one pause to the next says the inflation isn't over. One caution belongs with this: the real rate here looks back at past inflation, so a central bank that expects prices to slow can defend a low rate for some months, but hardly for seven years.
-
+[^fedgi]: [Federal Reserve History, The Great Inflation](https://www.federalreservehistory.org/essays/great-inflation){:target="_blank"}
+[^gold]: [Federal Reserve History, Nixon ends convertibility of US dollars to gold](https://www.federalreservehistory.org/essays/gold-convertibility-ends){:target="_blank"}
+[^embargo]: [Office of the Historian, US Department of State, Oil Embargo 1973 to 1974](https://history.state.gov/milestones/1969-1976/oil-embargo){:target="_blank"}
+[^iran]: [Federal Reserve History, Oil Shock of 1978 to 79](https://www.federalreservehistory.org/essays/oil-shock-of-1978-79){:target="_blank"}
+[^friedman]: [Milton Friedman, The Role of Monetary Policy, American Economic Review, 1968](https://www.jstor.org/stable/1831652){:target="_blank"}
 
 ### Data and method
 
-**Source:** the OECD's monthly consumer price indices for the United States, the United Kingdom, Germany, Japan, France, Italy and Canada, 1955 to 1995, and for Turkey, 2018 to 2024; the central bank policy rates and US dollar exchange rates of the Bank for International Settlements, daily; yearly unemployment, inflation and the misery index from the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} (Müller, Xu, Lehbib and Chen, 2025), 1960 to 1990; and [Robert Shiller's monthly data](http://www.econ.yale.edu/~shiller/data.htm){:target="_blank"} on the S&P Composite index, its dividends and earnings, US consumer prices and the 10-year government bond yield.
+**Source:** the OECD's monthly consumer price indices for the United States, the United Kingdom, Germany, Japan, France, Italy and Canada, 1955 to 1995, for the United States also up to December 2025, and for Turkey, 2018 to 2024; the central bank policy rates and US dollar exchange rates of the Bank for International Settlements, daily; yearly unemployment, inflation and the misery index from the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} (Müller, Xu, Lehbib and Chen, 2025), 1960 to 1990; and [Robert Shiller's monthly data](http://www.econ.yale.edu/~shiller/data.htm){:target="_blank"} on the S&P Composite index, its dividends and earnings, US consumer prices and the 10-year government bond yield.
 
 **How the series is built:** inflation per month is the change of the index on the same month a year earlier. The policy rate is the one the Bank for International Settlements records for each central bank: the effective federal funds rate for the United States, Bank Rate and later the Minimum Lending Rate for the United Kingdom, official discount or lending rates for the others, and the one-week repo rate for Turkey. Germany is West Germany. Shiller's real index divides the monthly average of the S&P Composite by consumer prices.
 
