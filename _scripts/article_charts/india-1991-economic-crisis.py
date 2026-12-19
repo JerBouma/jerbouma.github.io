@@ -60,7 +60,7 @@ def india(frame) -> pd.Series:
 
 def charts() -> dict:
     out = {}
-    economics = Economics(start_date="1975-01-01", end_date="2014-12-31")
+    economics = Economics(start_date="1975-01-01", end_date="2025-12-31")
 
     # 1. rupees per dollar, one quote per trading day
     rupee = india(economics.get_exchange_rates(period="daily"))
@@ -186,19 +186,23 @@ def charts() -> dict:
     days_2013 = len(rupee.loc["2013-05-22":"2014-12-31"]) - 1
     paths = pd.DataFrame({"1991": path("1991-06-28", days_2013), "2013": path("2013-05-22", days_2013)})
     later = pd.DataFrame({"ca": current_account, "cover": import_cover, "reserves": reserves}).loc["2008":"2014"]
+    # where it stands: the reserves in months of imports up to the end of 2025
+    since_1980 = pd.DataFrame({"cover": import_cover, "reserves": reserves}).loc["1980":"2025"]
     out["ind-then-now"] = {
         "type": "tabs",
         "title": "Dollar value of the rupee after 28 June 1991 and after 22 May 2013",
-        "subtitle": "Daily, from 28 June 1991 and from 22 May 2013 to 31 December 2014, by trading day, day 0 = 100; current account of India, share of GDP, and total reserves in months of imports, yearly, 2008 to 2014",
+        "subtitle": "Daily, from 28 June 1991 and from 22 May 2013 to 31 December 2014, by trading day, day 0 = 100; current account of India, share of GDP, yearly, 2008 to 2014; and total reserves at the end of each year in months of imports, 2008 to 2014 and 1980 to 2025",
         "note": [
             "The line is the number of dollars one rupee buys, with day 0 at 100. Day 0 is 28 June 1991, the last day before the first devaluation, and 22 May 2013. The line of 2013 ends on 31 December 2014 and the line of 1991 is cut at the same number of trading days.",
             "The lowest value of the line of 2013 is 80.6 on 28 August 2013, when a dollar cost 68.98 rupees against 55.57 on 22 May. The line of 1991 stands at 80.4 on 3 July 1991.",
+            "Reserves are the total on the last day of the year, gold included, divided by the monthly imports of goods and services. They paid for 2.0 months of imports at the end of 1990, 5.9 at the end of 2012 and 7.9 at the end of 2025, when they came to $700.1 billion.",
         ],
         "source": f"{BIS_FX_SOURCE}; {GMD_SOURCE}; {WB_RESERVES_SOURCE}",
         "tabs": [
             tab("Rupee", chart("line", "Dollar value of the rupee", paths, {"1991": "From 28 June 1991", "2013": "From 22 May 2013"}, "number", 1, xname="Trading days from day 0")),
             tab("Current account", chart("bar", "Current account", later, {"ca": "India"}, "percent", 4)),
-            tab("Months of imports", chart("line", "Reserves in months of imports", later, {"cover": "India"}, "number", 1)),
+            tab("Months of imports, 2008 to 2014", chart("line", "Reserves in months of imports", later, {"cover": "India"}, "number", 1)),
+            tab("1980 to 2025", chart("line", "Reserves in months of imports", since_1980, {"cover": "India"}, "number", 1)),
         ],
     }
 
@@ -251,6 +255,8 @@ def charts() -> dict:
         "paths end": paths.iloc[-1].round(1).to_dict(),
         "paths at day 3, 68, 100, 200": paths.loc[[1, 2, 3, 68, 100, 200]].round(1).to_dict(),
         "day of 28 Aug 2013": len(rupee.loc["2013-05-22":"2013-08-28"]) - 1,
+        "import cover 2015-2025": import_cover.loc["2015":"2025"].round(2).to_dict(),
+        "reserves $bn 2015-2025": reserves.loc["2015":"2025"].round(1).to_dict(),
         "1991 path end date": rupee.index[list(rupee.index).index("1991-06-28") + days_2013],
     }
     for name, fact in facts.items():
