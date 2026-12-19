@@ -63,9 +63,9 @@ def tab(label, spec) -> dict:
     return {**spec, "label": label}
 
 
-def closes(ticker: str) -> pd.Series:
+def closes(ticker: str, start: str = "1927-12-30", end: str = "2024-12-31") -> pd.Series:
     """The daily closes of one index, loaded on its own so that no other calendar fills its holidays."""
-    toolkit = Toolkit([ticker], api_key=API_KEY, start_date="1927-12-30", end_date="2024-12-31", benchmark_ticker=None, progress_bar=False)
+    toolkit = Toolkit([ticker], api_key=API_KEY, start_date=start, end_date=end, benchmark_ticker=None, progress_bar=False)
     close = toolkit.get_historical_data()["Close"].astype(float)
     if isinstance(close, pd.DataFrame):
         close = close.iloc[:, 0]
@@ -86,6 +86,8 @@ def data() -> dict:
     # five closes that jump 6% to 10% and are back the next day: errors in the series
     sp500 = world["^GSPC"].drop(ERRORS)
     world["^GSPC"] = sp500
+    # the same index up to the end of 2025, for where it stands
+    sp500_2025 = closes("^GSPC", "1986-12-01", "2025-12-31")
 
     economics = Economics(start_date="1871-01-01", end_date="2024-12-31")
     shiller = economics.get_shiller_stock_market_data()
@@ -95,7 +97,7 @@ def data() -> dict:
     econometrics = Econometrics(data=sp500.to_frame("S&P 500"))
     moves = econometrics.get_move_significance(rounding=6)
     moves.index = moves.index.astype(str)
-    return {"world": world, "sp500": sp500, "shiller": shiller, "moves": moves}
+    return {"world": world, "sp500": sp500, "sp500_2025": sp500_2025, "shiller": shiller, "moves": moves}
 
 
 def bear_markets(sp500: pd.Series) -> pd.DataFrame:
@@ -223,15 +225,24 @@ def charts(d: dict) -> dict:
         position = days.index(day)
         paths[label] = pd.Series((sp500.iloc[position - 21 : position + 61] / sp500.iloc[position - 1] * 100).to_numpy(), index=range(-20, 62))
     paths = pd.DataFrame(paths)
-    out["bm-then-now"] = chart(
-        "line", "The S&P 500 around two one-day falls", paths, {"1987": "Around 19 October 1987", "1997": "Around 27 October 1997"}, "number", 1,
-        xname="Trading days from the close before the fall",
-        subtitle="Daily close of the S&P 500 with the close before the fall at 100, from 20 trading days before to 61 trading days after: 16 October 1987 = 100 and 24 October 1997 = 100",
-        note=[
+    # and the index from the year of the crash to the end of 2025, month-end closes
+    since_1987 = d["sp500_2025"].loc["1987-01-01":"2025-12-31"]
+    since_1987 = since_1987.groupby(since_1987.index.str[:7]).last().to_frame("close")
+    out["bm-then-now"] = {
+        "type": "tabs",
+        "title": "The S&P 500 around two one-day falls",
+        "subtitle": "Daily close of the S&P 500 with the close before the fall at 100, from 20 trading days before to 61 trading days after: 16 October 1987 = 100 and 24 October 1997 = 100, and the month-end close from January 1987 to December 2025",
+        "note": [
             "Day 0 is the last close before the fall and day 1 the fall itself: 20.5% on 19 October 1987 and 6.9% on 27 October 1997.",
             "On 27 October 1997 trading on the New York Stock Exchange was halted twice under the circuit breakers adopted after 1987, and the session ended half an hour early. The index closed at a record again on 5 December 1997, day 29.",
+            "The second tab shows the last close of each month. The index closed at 282.70 on 16 October 1987, the Friday before the crash, and at %s on 31 December 2025, a price index without dividends." % f"{d['sp500_2025'].loc['2025-12-31']:,.2f}",
         ],
-        source=INDEX_SOURCE)
+        "source": INDEX_SOURCE,
+        "tabs": [
+            tab("1987 and 1997", chart("line", "The S&P 500 around two one-day falls", paths, {"1987": "Around 19 October 1987", "1997": "Around 27 October 1997"}, "number", 1, xname="Trading days from the close before the fall")),
+            tab("1987 to 2025", chart("line", "S&P 500, month-end close, 1987 to 2025", since_1987, {"close": "S&P 500"}, "number", 2)),
+        ],
+    }
     return out
 
 
