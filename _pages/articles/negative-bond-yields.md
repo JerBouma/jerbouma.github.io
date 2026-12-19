@@ -4,7 +4,7 @@ seo_title: "Why Negative Interest Rates Happened: Bond Yields Below Zero"
 date: 2029-03-13 15:00:00 +0100
 last_modified_at: 2029-03-13
 permalink: /articles/negative-bond-yields
-excerpt: "On 7 August 2019 every German government bond yield from 1 to 30 years was below zero, and it stayed that way on 254 trading days up to December 2021. A 10-year bond bought at the lowest yield had lost 23.2% by the end of 2022."
+excerpt: "For eight years banks in Europe and Japan paid to keep money at the central bank, and investors paid Germany to borrow theirs. Then prices started to rise."
 description: "Why negative interest rates happened: five central banks went below zero, Germany's whole yield curve followed in August 2019, and one bond lost 23.2%."
 layout: single
 classes: wide-sidebar article-document
@@ -13,11 +13,7 @@ collection: article
 tags: [Macroeconomics, History]
 share: true
 series: history
-standfirst: "For eight years banks in the euro area paid to leave money at the central bank, and investors paid governments to borrow from them. The reasons were ordinary, and so was the way it ended."
-key_points:
-  - "On 7 August 2019 all 30 German maturities from 1 to 30 years had a yield below zero, and that was the case on 254 trading days up to 21 December 2021."
-  - "The German 10-year yield was below zero on 802 days and above the European Central Bank's deposit rate on 585 of them, so for a bank the bond lost less than cash at the central bank did."
-  - "Inflation of 10.6% in the euro area in October 2022 ended it. A 10-year bond bought at the lowest yield, -0.85% on 9 March 2020, had lost 23.2% of its value by 30 December 2022."
+standfirst: "For eight years lending money at a loss was normal in large parts of Europe and in Japan. How did that come about, and what happened to the lenders when it ended?"
 cover:
   image: /assets/images/articles/negative-bond-yields/cover.jpg
   alt: "The grey stone main building of the Bank of Japan in Tokyo, with columns and a green copper roof, seen across a paved courtyard with office towers behind it."
@@ -28,13 +24,13 @@ cover:
   license: "https://creativecommons.org/publicdomain/zero/1.0/"
 ---
 
-On 7 August 2019 every German government bond yield from 1 to 30 years was below zero. On 2 January 2014 the same curve had run from 0.12% for one year to 2.86% for 30 years. Whoever lent to Germany for 30 years in August 2019 and held the bond to the end was certain to get back less than was paid for it.
+In August 2019 Germany could borrow money for thirty years and pay back less than it had received. On 7 August every yield on its government bonds, from one year to thirty, was below zero. Whoever lent to the German state on those terms and held the bond to the end knew from the first day that the money coming back would be less than the money paid in.
 
-Why do negative interest rates exist, when a lender can also hold cash and lose nothing? They started at five central banks, which charged banks for the money they kept there, and holding cash is not an option for a bank or a pension fund with billions to store. From there the negative rate moved along the yield curve, because for most of those years a bond with a small negative yield lost less than a deposit at the central bank. It ended in 2022, when inflation in the euro area passed 10%. I follow it from 2011 to 2022 with the policy rates of the European Central Bank and the Bank for International Settlements, the OECD's 10-year yields for 46 countries and the Bundesbank's daily yield curve for German government bonds.
+For most of history that would have sounded absurd, since a lender who expects nothing back can also keep cash and lose nothing. Yet for close to eight years it was normal in large parts of Europe and in Japan, first for banks that left money at the central bank and later for investors in government bonds. This is the story of how a charge on overnight money spread to loans of thirty years, why lenders went along with it, and what happened to them when prices started to rise again. I follow it from 2011 to 2022 with the policy rates of the central banks involved, the 10-year yields of 46 countries and the daily German yield curve.
 
-## Five Central Banks Went Below Zero, as Low as -0.75%
+## Central Banks Started to Charge for Deposits
 
-Denmark was first. From 6 July 2012 its central bank [set](https://www.nationalbanken.dk/media/wm2n0ae3/dnn201216563.pdf){:target="_blank"} the rate on the certificates of deposit it sells to banks at -0.20%. The policy rates of the five central banks that went below zero:
+It started in Denmark in the summer of 2012, while the euro area was in the middle of its debt crisis and investors worried whether Greece, Spain or Italy could pay their debts. Denmark ties its krone to the euro, so when the European Central Bank cut its rates that July, the Danish central bank followed and set its own deposit rate below zero.[^dn] Within four years four more central banks had done the same:
 
 {% capture code_policy %}
 ```python
@@ -77,15 +73,15 @@ inflation = prices.pct_change(12).loc["2014-01":"2015-03"]
 {% endcapture %}
 {% include ft-chart.html id="nby-policy" src="/assets/data/article-charts.json" label="Central bank policy rates of the euro area, Switzerland, Japan, Denmark and Sweden from 2011 to 2024" code=code_policy mcp="What was the central bank policy rate of Switzerland, Japan, Denmark and Sweden on each day from 3 January 2011 to 31 December 2024 according to the BIS, and what was the rate on the deposit facility of the European Central Bank over the same period?" %}
 
-The European Central Bank [followed](https://www.ecb.europa.eu/press/pr/date/2014/html/pr140605.en.html){:target="_blank"} on 11 June 2014, when the rate on its deposit facility, where banks leave money overnight, went to -0.10% from 0%. Switzerland went below zero on 18 December 2014 and Sweden on 18 February 2015. The Bank of Japan [announced](https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2016/k160129a.pdf){:target="_blank"} a rate of -0.1% on part of the banks' balances on 29 January 2016, to apply from 16 February. **The lowest rate any of the five reached was -0.75%, in Denmark and in Switzerland.**
+**For the euro area, Sweden and Japan the reason was prices that hardly rose, and for Denmark and Switzerland a currency that too many people wanted to hold.**
 
-They had two different reasons. In the euro area, Sweden and Japan it was inflation below the target. Consumer prices in the euro area were 0.5% higher than a year before in May 2014 and 0.6% lower in January 2015, against an aim of just under 2%. Denmark and Switzerland had an exchange rate to hold. Denmark keeps its krone tied to the euro and gave the European Central Bank's rate cut of that week as its reason, and Switzerland [had](https://www.snb.ch/en/publications/communication/press-releases/2014/pre_20141218){:target="_blank"} a minimum exchange rate against the euro. Both had to keep money out, the opposite of the problem in [Mexico's peso crisis of 1994](/articles/tequila-crisis-1994), where a central bank ran out of dollars. A central bank that wants to keep buyers away from its currency can make holding it cost money.
+In the euro area consumer prices were lower at the start of 2015 than a year before, far from the European Central Bank's aim of just under 2%. A central bank cuts its rate when prices rise too slowly, and with the rate already at zero the only way left was down. Switzerland had a different problem. It had promised that a euro would never cost fewer than 1.20 francs, and in uncertain years investors kept buying francs as a safe place for their money.[^snb] Charging for francs left at the central bank made holding them less attractive. That was the opposite of the problem Mexico had in its [peso crisis of 1994](/articles/tequila-crisis-1994), where the central bank ran out of dollars to defend its currency.
 
-The rate applied to banks and not to cash, and that is why it could go below zero at all. A bank with billions at the central bank can't move them into banknotes for nothing. In the European Central Bank's [own words](https://www.ecb.europa.eu/ecb-and-you/explainers/tell-me-more/html/why-negative-interest-rate.en.html){:target="_blank"}, "holding cash is not cost-free either − not least since the bank needs a very safe storage facility to warehouse the banknotes". So the bank accepts a small charge. The euro area's deposit rate stayed below zero for 2,968 days, until 27 July 2022.
+Why didn't the banks simply take their money out in banknotes? For a bank with billions to store that has a price too. In the European Central Bank's own words, "holding cash is not cost-free either − not least since the bank needs a very safe storage facility to warehouse the banknotes".[^cash] So the banks paid the charge, and in the euro area they kept paying it for eight years.
 
-## Germany's 10-Year Yield Averaged Below Zero in 38 Months
+## The Charge Spread to Ten-Year Loans
 
-A negative rate for one night says nothing yet about ten years. That came later, and in steps. The 10-year yields of Germany, Switzerland and Japan, the number of countries below zero in the second tab and the months per country in the third:
+A charge on money left overnight says little yet about lending to a government for ten years. That came in steps over the next few years, first in Switzerland and then in Japan and Germany:
 
 {% capture code_yields %}
 ```python
@@ -111,19 +107,20 @@ countries_below_zero = (countries < 0).sum(axis=1)
 
 months_per_country = (countries < 0).sum().sort_values(ascending=False)
 months_per_country = months_per_country[months_per_country > 0]
+
+# the German yield up to the end of 2025
+germany_to_2025 = long_rates[["Germany"]].loc["2010-01":"2025-12"]
 ```
 {% endcapture %}
-{% include ft-chart.html id="nby-yields" src="/assets/data/article-charts.json" label="10-year government bond yields of Germany, Switzerland and Japan from 2010 to 2022, the number of countries with a 10-year yield below zero per month and the number of months per country" code=code_yields mcp="What was the monthly long-term interest rate of Germany, Switzerland and Japan in the OECD data from January 2010 to December 2022, and what were the runs of months in which each was below zero?" %}
+{% include ft-chart.html id="nby-yields" src="/assets/data/article-charts.json" label="10-year government bond yields of Germany, Switzerland and Japan from 2010 to 2022, the number of countries with a 10-year yield below zero per month the number of months per country, and the German yield from 2010 to 2025" code=code_yields mcp="What was the monthly long-term interest rate of Germany, Switzerland and Japan in the OECD data from January 2010 to December 2022, what were the runs of months in which each was below zero, and what was the German long-term interest rate up to December 2025?" %}
 
-Switzerland's 10-year yield averaged below zero for the first time in January 2015, Japan's in February 2016 and Germany's in June 2016. **Between 2010 and 2022 the monthly average was below zero in 71 months for Switzerland, 38 for Germany and 24 for Japan.** All three were at their lowest in August 2019, at -0.98%, -0.65% and -0.28%.
+**Outside Europe only Japan saw its 10-year yield go below zero.**
 
-The longest unbroken run was Switzerland's, 38 months from November 2018 to December 2021. Germany's ran for 34 months, from April 2019 to January 2022, and Japan's for 13.
+Switzerland went furthest and stayed below zero longest, close to six years in all. At the deepest point, in the summer of 2019, fifteen countries could borrow for ten years at a negative yield, from France and Ireland to Slovakia and Latvia. The United States and the United Kingdom never got there, and neither did their central banks, which kept their own rates above zero.
 
-It was mostly a European matter. Of the 46 countries in the OECD's series, 16 had at least one month with a 10-year yield below zero, and Japan was the only one outside Europe. In August 2019 there were 15 at once, among them France, Ireland, Slovakia and Latvia, and the same number was reached in September 2019 and October 2020. The yields of the United States and the United Kingdom never averaged below zero in any month.
+## Germany Was Paid to Borrow
 
-## On 7 August 2019 All 30 German Maturities Were Below Zero
-
-The 10-year yield is one point on a curve, and the curve went under from the short end. The German yield curve on three days, and the number of maturities below zero in the second tab:
+In Germany the negative yields started at the short end, and the first of them came from fear. Late in 2011, with the debt crisis at its height, investors were willing to pay for a one-year German bond because it was the safest place for euros they could find. The longer maturities followed one by one over the next eight years, the 30-year bond last of all:
 
 {% capture code_curve %}
 ```python
@@ -154,17 +151,13 @@ days = whole_curve.sum()
 {% endcapture %}
 {% include ft-chart.html id="nby-curve" src="/assets/data/article-charts.json" label="German government bond yields for maturities of 1 to 30 years on 2 January 2014, 7 August 2019 and 9 March 2020, and the number of maturities with a yield below zero from 2011 to 2022" code=code_curve mcp="What was the government bond yield curve of Germany for maturities of 1 to 30 years on 2 January 2014, 7 August 2019 and 9 March 2020, according to the Bundesbank?" %}
 
-The one-year yield was below zero for the first time on 28 December 2011, in the euro area's debt crisis, when investors paid for the safety of a German bond. The two-year yield followed on 1 June 2012, the five-year yield on 6 January 2015 and the 10-year yield on 13 June 2016. The 30-year yield was the last, on 7 August 2019.
+**The lowest point came in March 2020, when the pandemic reached Europe and lenders to Germany accepted a loss of close to 1% a year for ten years.**
 
-**From that day the whole curve was below zero on 254 of the 603 trading days up to 21 December 2021.** The lowest point came in the first weeks of the pandemic. On 9 March 2020 the 10-year yield was -0.85% and the 30-year yield -0.44%, and the five-year yield, at -0.97%, was lower than both.
+The German government did borrow at these yields. In August 2019 it sold a new 30-year bond that paid no interest at all, and buyers paid about 104 for every 100 they will get back in 2050.[^auction] The whole curve went back and forth around zero after that, and the long end stayed below it on and off until the end of 2021.
 
-The German government also borrowed at these yields. On 13 July 2016 it [sold](https://www.bundesbank.de/resource/blob/701512/062df17298e3e63a855fdf5e0f5d2c3e/mL/2016-07-13-auction-result-373328-download.pdf){:target="_blank"} a 10-year bond with a coupon of 0% at an average yield of -0.05%, and on 21 August 2019 a [30-year bond](https://www.bundesbank.de/resource/blob/804334/013ad78674dd4af354b82054bc8f6b56/472B63F073F071307366337C94F8C870/2019-08-21-tenderergebnis-download.pdf){:target="_blank"} with a coupon of 0% at -0.11%.
+## Why Lenders Accepted a Loss
 
-A bond without a coupon and with a negative yield is simple to read. The buyers of the 30-year bond paid 103.61 on average and get 100 back in August 2050.
-
-## The 10-Year Yield Beat the Deposit Rate on 585 of 802 Days
-
-Nobody buys such a bond for the yield alone, so the question is what the alternative was. For a bank in the euro area it was the deposit facility. The German 10-year yield against that rate, and what a buyer earned over the next year in the second tab:
+Nobody buys a bond for a certain loss without a reason, and for a bank in the euro area that reason was the alternative. Money at the central bank cost 0.4% or 0.5% a year, so a German bond that lost less than that was the cheaper place to keep it:
 
 {% capture code_why %}
 ```python
@@ -208,17 +201,17 @@ one_year_return = one_year_return.loc["2014-01-02":"2021-12-30"]
 {% endcapture %}
 {% include ft-chart.html id="nby-why" src="/assets/data/article-charts.json" label="German 10-year government bond yield and the deposit facility rate of the European Central Bank from 2014 to 2022, and the one-year return of a 10-year bond by day of purchase" code=code_why mcp="What was the 10-year and the 9-year government bond yield of Germany on each day from 2 January 2014 to 30 December 2022 according to the Bundesbank, and what was the rate on the deposit facility of the European Central Bank on those days?" %}
 
-**The German 10-year yield was below zero on 802 days between 13 June 2016 and 7 March 2022, and on 585 of them it was above the deposit rate.** On those days a bank lost less on the bond than on money left at the central bank. The other 217 days, at or below the deposit rate, fell in 2019, 2020 and 2021, with the largest gap, 35 basis points below the deposit rate, on 9 March 2020.
+**On almost three in four of the days the German 10-year yield was below zero, it was still above the central bank's deposit rate.**
 
-A long yield is roughly the short rate that investors expect on average over the life of the bond, plus a premium for tying money up. With the deposit rate at -0.40% or -0.50% and no rise in sight, a 10-year yield of -0.30% fits that sum. The negative yield was the policy rate carried forward for ten years.
+There is a simple way to see why. A long-term yield is roughly the short-term rate that investors expect on average over the life of the bond, plus a little extra for tying the money up. With the deposit rate below zero and no rise in sight, a negative 10-year yield was the policy rate carried forward for ten years.
 
-The second reason was the price. A bond bought on 2 January 2014 at a yield of 2.11% returned 18.4% in a year, and one bought on 7 August 2018 returned 10.2%, because yields kept falling. But that worked on the way down and not at the bottom. Of the 775 days up to the end of 2021 on which the 10-year yield was below zero, a purchase gave a gain a year later on 184.
+As long as yields kept falling there was a second reason, because the price of a bond rises when yields fall. A buyer in early 2014 earned close to a fifth in a single year. Near the bottom that stopped working, and most purchases at a negative yield showed a loss a year later.
 
-Other buyers did not choose on return at all. The European Central Bank [announced](https://www.ecb.europa.eu/press/pr/date/2015/html/pr150122_1.en.html){:target="_blank"} on 22 January 2015 that it would buy bonds for €60 billion a month, whatever they yielded, and insurers, pension funds and banks hold safe bonds against their liabilities and for the rules on liquidity. The series show the yields and not who held the bonds, so how much each group counted is my reading and not something this data settles.
+Other buyers did not choose on return at all. In January 2015 the European Central Bank started to buy government bonds every month, whatever they yielded.[^qe] Insurers, pension funds and banks also hold safe bonds against what they owe and to meet the rules on liquidity. The data shows the yields and not who held the bonds, so how much each group counted is my reading and not something this data settles.
 
-## Inflation of 10.6% Ended It, and the Bond Bought at the Low Lost 23.2%
+## Rising Prices Brought It to an End
 
-Negative yields rested on the expectation that inflation and policy rates would stay low for years. Inflation in the euro area and Switzerland, and the value of a 10-year German bond bought on the day of the lowest yield in the second tab:
+All of this rested on one expectation, that prices and rates would stay low for years. In 2021, as economies opened up again after the pandemic, prices began to rise, and after Russia invaded Ukraine in February 2022 energy became far more expensive:
 
 {% capture code_end %}
 ```python
@@ -254,17 +247,15 @@ price_paid = np.exp(-curve.loc["2020-03-09", "10Y"] * 10) * 100
 {% endcapture %}
 {% include ft-chart.html id="nby-end" src="/assets/data/article-charts.json" label="Change in consumer prices of the euro area and Switzerland on a year before from 2014 to 2023, and the value of a 10-year German government bond bought on 9 March 2020 up to 30 December 2022" code=code_end mcp="How did the OECD consumer price index of the euro area and of Switzerland change on the same month a year before from January 2014 to December 2023, and what was the 7-year and the 8-year government bond yield of Germany on 30 December 2022 according to the Bundesbank?" %}
 
-Between 2014 and 2019 inflation in the euro area averaged 0.9%. In December 2021 it was 5.0%, and **in October 2022 consumer prices in the euro area were 10.6% higher than a year before.** With that the expectation of low rates for years was gone.
+**By October 2022 consumer prices in the euro area were more than a tenth higher than a year before.**
 
-The curve came back above zero in the reverse order, from the long end. The 30-year yield was last below zero on 21 December 2021, the 10-year yield on 7 March 2022 and the one-year yield on 31 May 2022. The central banks came after the market. The European Central Bank [took](https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.mp220721~53e5bdd317.en.html){:target="_blank"} its deposit rate to 0% on 27 July 2022, Denmark and Switzerland were above zero in September, and Sweden had gone back to 0% in January 2020. The Bank of Japan [ended](https://www.boj.or.jp/en/mopo/mpmdeci/state_2024/k240319a.htm){:target="_blank"} its negative rate in March 2024, the last of the five.
+The market moved before the central banks did. The German curve came back above zero from the long end, and by the summer of 2022 even the one-year yield was positive. The European Central Bank raised its deposit rate to zero that July, Denmark and Switzerland followed in September, and the Bank of Japan was the last of the five, in March 2024.
 
-What that did to a holder shows in the bond bought at the low. On 9 March 2020 a buyer paid 108.87 for a bond that repays 100 in March 2030. On 30 December 2022 the yield for its remaining life of just over seven years was 2.48%, and the bond was worth 76.83 for every 100 paid, a loss of 23.2%.
+For the lenders this was expensive. A buyer who lent to Germany for ten years on the day of the lowest yield, in March 2020, had lost almost a quarter of the bond's value by the end of 2022. Held until 2030 the loss is the 8% agreed at the start. The rest was the price of having to sell, or to value the bond at market prices, after rates had risen.
 
-Held to the end, the loss would have been the 8.1% that the buyer agreed to at the start. The 23.2% was the price of having to sell, or to report at market value, after rates had risen.
+## Then and Now: Switzerland Went Back to Zero
 
-## Then and Now: Switzerland Was Back at 0% in June 2025
-
-Less than three years after the last negative policy rate in Europe, the Swiss National Bank was at zero again. Its policy rate from 2022 to 2025, market rates in the second tab and inflation in the third:
+Less than three years after the last negative rate in Europe ended, the Swiss National Bank was at zero again:
 
 {% capture code_then_now %}
 ```python
@@ -298,24 +289,31 @@ inflation = prices.pct_change(12).loc["2022-01":"2025-12"]
 {% endcapture %}
 {% include ft-chart.html id="nby-then-now" src="/assets/data/article-charts.json" label="Policy rate of the Swiss National Bank, the Swiss 10-year government bond yield and three-month rate, and Swiss inflation from 2022 to 2025" code=code_then_now mcp="What was the central bank policy rate of Switzerland on each day from 3 January 2022 to 31 December 2025 according to the BIS, and what were the monthly long-term and short-term interest rates of Switzerland in the OECD data over the same years?" %}
 
-Swiss inflation peaked at 3.3% in August 2022, a third of the euro area's peak, and the policy rate went up to 1.75% in June 2023. Then prices slowed. In May 2025 they were 0.2% lower than a year before, and the bank [lowered](https://www.snb.ch/en/publications/communication/press-releases-restricted/pre_20250619_2){:target="_blank"} its rate in six steps, the last one to 0% on 20 June 2025.
+**In June 2025 the Swiss policy rate was cut back to 0%, and money market rates dipped just below it.**
 
-**The policy rate stopped at 0%, and the market went a little further.** The three-month rate averaged below zero in every month from July to December 2025, at -0.04% to -0.06%. The 10-year yield fell to 0.18% in October 2025 and stayed above zero in every month of that year.
+Swiss prices never rose as fast as those in the euro area, and the bank stopped raising its rate in the summer of 2023. Then inflation faded, and in May 2025 prices were slightly lower than a year before. The bank cut its rate in six steps, the last one to zero.[^snb25] The ingredients were the same as in 2014: prices that hardly rose and a currency that investors buy in uncertain times, which makes imports cheaper and inflation lower still. In December 2025 the rate was 0% and prices were 0.2% higher than a year before. Whether the bank goes below zero again is something two years of data can't tell.
 
-The ingredients were the same as in 2014, inflation near zero and a currency that investors buy in uncertain times, which makes imports cheaper and inflation lower still. What differed is that the bank did not go below zero by the end of 2025, and two years of data can't say whether that was a choice or a matter of time.
+Germany ended up far from that. In December 2025 its 10-year yield averaged about 2.8%, about as high as at any time since 2011.
 
-For anyone who wants to see this coming I would watch the short end of the curve against the policy rate. In Germany the one-year yield was below zero more than two years before the deposit rate was, and in Switzerland the three-month rate went below a policy rate of 0% within a month. After that it is a matter of counting how many maturities have followed, because a rise in yields costs the most in the longest bonds, and those were the last to go below zero.
+For anyone who wants to see the next episode coming, I would watch the short end of the curve against the policy rate. In Germany the one-year yield was below zero more than two years before the deposit rate was, and in Switzerland the three-month rate went below a policy rate of 0% within a month. After that it is a matter of counting how many maturities follow, because a rise in yields costs the most in the longest bonds, and those were the last to go below zero.
+
+[^dn]: [Danmarks Nationalbank, interest rate change of July 2012](https://www.nationalbanken.dk/media/wm2n0ae3/dnn201216563.pdf){:target="_blank"}
+[^snb]: [Swiss National Bank, introduction of negative interest rates, 18 December 2014](https://www.snb.ch/en/publications/communication/press-releases/2014/pre_20141218){:target="_blank"}
+[^cash]: [European Central Bank, why are interest rates negative?](https://www.ecb.europa.eu/ecb-and-you/explainers/tell-me-more/html/why-negative-interest-rate.en.html){:target="_blank"}
+[^auction]: [Deutsche Bundesbank, auction result of the 30-year federal bond, 21 August 2019](https://www.bundesbank.de/resource/blob/804334/013ad78674dd4af354b82054bc8f6b56/472B63F073F071307366337C94F8C870/2019-08-21-tenderergebnis-download.pdf){:target="_blank"}
+[^qe]: [European Central Bank, expanded asset purchase programme, 22 January 2015](https://www.ecb.europa.eu/press/pr/date/2015/html/pr150122_1.en.html){:target="_blank"}
+[^snb25]: [Swiss National Bank, monetary policy assessment of 19 June 2025](https://www.snb.ch/en/publications/communication/press-releases-restricted/pre_20250619_2){:target="_blank"}
 
 
 ### Data and method
 
-**Source:** the key interest rates of the European Central Bank and the daily central bank policy rates of the Bank for International Settlements, 2011 to 2025; the OECD's monthly long-term interest rates for 46 countries, its short-term interest rate for Switzerland and its consumer price indices, 2010 to 2025; and the Deutsche Bundesbank's daily term structure of interest rates on listed federal securities, 2011 to 2022.
+**Source:** the key interest rates of the European Central Bank and the daily central bank policy rates of the Bank for International Settlements, 2011 to 2025; the OECD's monthly long-term interest rates for 46 countries (2010 to 2022, and for Germany to 2025), its short-term interest rate for Switzerland and its consumer price indices, 2010 to 2025; and the Deutsche Bundesbank's daily term structure of interest rates on listed federal securities, 2011 to 2022.
 
 **How the series is built:** the OECD's long-term rate is the monthly average of the yield on government bonds with about ten years to run. The Bundesbank estimates a curve each day from the prices of federal bonds with a Svensson model and publishes zero-coupon yields for 1 to 30 years, continuously compounded. The BIS takes each central bank's own policy rate, for Denmark the rate on certificates of deposit and for Sweden the repo rate. For the euro area I used the deposit facility rate from the European Central Bank instead, because the BIS series follows the rate on the main refinancing operations, which never went below zero.
 
 **What I did to it:** I counted the months in which a monthly yield was below zero, and the runs of such months, per country, with the euro area aggregates left out. On the German curve I counted the maturities below zero per day. The price of a zero-coupon bond is the exponential of minus its yield times its remaining life in years. The one-year return is the price of a nine-year bond a year later over the price of a 10-year bond at purchase. The bond bought on 9 March 2020 is valued each day at the curve's yield for its remaining life, interpolated in a straight line between whole years. Inflation is the consumer price index against the same month a year before.
 
-**Limits:** monthly averages hide single days, so a country counts as below zero later and for a shorter time than its daily yields would show. The fitted German curve differs by a few basis points from the yield of a single bond, and a zero-coupon bond falls more in price than a bond with a coupon and the same life. The Japanese policy rate in the BIS series turns negative on 21 September 2016, seven months after the Bank of Japan started to charge it. The auction results and the reasons the central banks gave come from the documents named in the text.
+**Limits:** monthly averages hide single days, so a country counts as below zero later and for a shorter time than its daily yields would show. The fitted German curve differs by a few basis points from the yield of a single bond, and a zero-coupon bond falls more in price than a bond with a coupon and the same life. The Japanese policy rate in the BIS series turns negative on 21 September 2016, seven months after the Bank of Japan started to charge it. The auction result and the reasons the central banks gave come from the documents in the notes.
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which reads all of these datasets directly ([Economics docs](/projects/financetoolkit/docs/economics), [Fixed Income docs](/projects/financetoolkit/docs/fixedincome), [Econometrics docs](/projects/financetoolkit/docs/econometrics)). The Python button on each chart shows the code and the MCP button a question that returns the same data.
 

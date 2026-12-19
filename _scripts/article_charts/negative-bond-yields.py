@@ -103,6 +103,7 @@ def charts() -> dict:
     long_rates = economics.get_long_term_interest_rate()
     three = long_rates[["Germany", "Switzerland", "Japan"]].loc["2010-01":"2022-12"]
     runs = Econometrics(data=three, rounding=4).get_streaks(level=0, runs=True)
+    germany_to_2025 = long_rates[["Germany"]].loc["2010-01":"2025-12"]
     long_rates = text_index(long_rates)
     countries = long_rates.drop(columns=AGGREGATES).loc["2014-01":"2022-12"]
     below = countries < 0
@@ -112,7 +113,7 @@ def charts() -> dict:
     out["nby-yields"] = {
         "type": "tabs",
         "title": "10-year government bond yields below zero",
-        "subtitle": "Yields of Germany, Switzerland and Japan, monthly average, January 2010 to December 2022; the number of countries with a 10-year yield below zero in each month, January 2014 to December 2022; and the number of months each country spent below zero in those years",
+        "subtitle": "Yields of Germany, Switzerland and Japan, monthly average, January 2010 to December 2022; the number of countries with a 10-year yield below zero in each month, January 2014 to December 2022; the number of months each country spent below zero in those years; and the German yield, January 2010 to December 2025",
         "note": [
             "The yields are monthly averages of the yield on government bonds with about ten years to maturity, so a month counts as below zero when its average is. On single days a yield was negative earlier and later than the monthly figures show.",
             f"The OECD publishes the series for {countries.shape[1]} countries, the euro area aggregates left out. In {int((three['Germany'].round(4) == 0).sum())} month the German average was exactly 0.00% and in {int((three['Japan'].round(4) == 0).sum())} months the Japanese; those are not counted as below zero.",
@@ -122,6 +123,7 @@ def charts() -> dict:
             tab("Yields", chart("line", "10-year government bond yields", text_index(three), {"Germany": "Germany", "Switzerland": "Switzerland", "Japan": "Japan"}, "percent", 4)),
             tab("Countries below zero", chart("bar", "Countries with a 10-year yield below zero", count.to_frame("count"), {"count": "Countries"}, "number", 0)),
             tab("Months below zero", chart("bar", "Months with a 10-year yield below zero, 2014 to 2022", months.to_frame("months"), {"months": "Months"}, "number", 0)),
+            tab("Germany, 2010 to 2025", chart("line", "German 10-year government bond yield, 2010 to 2025", text_index(germany_to_2025), {"Germany": "Germany"}, "percent", 4)),
         ],
     }
 
