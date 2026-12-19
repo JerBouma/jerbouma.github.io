@@ -152,20 +152,29 @@ def charts() -> dict:
         }
     ).dropna().loc["1991-01-02":"1995-12-29"]
     fx_index = per_dmark / per_dmark.iloc[0] * 100
+
+    # the krona up to December 2025: since 1999 a D-mark is a fixed 1/1.95583 of a euro
+    recent = Economics(start_date="1990-01-01", end_date="2025-12-31")
+    rates_long = text_index(recent.get_exchange_rates(period="daily"))[["Sweden", "Germany"]].dropna(how="all")
+    krona_daily = (rates_long["Sweden"] / (rates_long["Germany"] * DMARK_PER_EURO)).dropna().loc["1991-01-02":"2025-12-31"]
+    krona_daily.index = pd.to_datetime(krona_daily.index)
+    krona_long = krona_daily.resample("ME").last()
+    krona_long.index = krona_long.index.strftime("%Y-%m")
     fx_names = {"Sweden": "Swedish krona", "Finland": "Finnish markka", "Norway": "Norwegian krone"}
     out["nbc-fx"] = {
         "type": "tabs",
         "title": "Swedish krona, Finnish markka and Norwegian krone against the D-mark",
-        "subtitle": "Price of one D-mark in each currency, daily, 2 January 1991 to 29 December 1995, 2 January 1991 = 100; and the price of one D-mark in kronor. A higher line is a weaker Nordic currency",
+        "subtitle": "Price of one D-mark in each currency, daily, 2 January 1991 to 29 December 1995, 2 January 1991 = 100; the price of one D-mark in kronor; and the same at each month-end, January 1991 to December 2025. A higher line is a weaker Nordic currency",
         "note": [
             "The BIS publishes each currency against the US dollar. The price of a D-mark is the dollar rate of the Nordic currency divided by the dollar rate of the D-mark on the same day.",
-            f"For the D-mark and the markka the BIS shows the years before 1999 in euros, converted at the fixed rates of {DMARK_PER_EURO} D-mark and {MARKKA_PER_EURO} markka per euro. I multiplied by those rates to get back to the old currencies.",
+            f"For the D-mark and the markka the BIS shows the years before 1999 in euros, converted at the fixed rates of {DMARK_PER_EURO} D-mark and {MARKKA_PER_EURO} markka per euro. I multiplied by those rates to get back to the old currencies, so from 1999 the price of a D-mark is the price of a euro divided by {DMARK_PER_EURO}.",
             "The three currencies were tied to the ecu, a basket of European currencies in which the D-mark weighed most, so the lines move a little before each float even with the peg in place.",
         ],
         "source": BIS_FX_SOURCE,
         "tabs": [
             tab("Indexed", chart("line", "Price of one D-mark, 2 January 1991 = 100", fx_index, fx_names, "number", 1)),
             tab("Kronor per D-mark", chart("line", "Swedish kronor per D-mark", per_dmark[["Sweden"]], {"Sweden": "Kronor per D-mark"}, "ratio", 4)),
+            tab("1991 to 2025", chart("line", "Swedish kronor per D-mark, month-end, 1991 to 2025", krona_long.to_frame("Sweden"), {"Sweden": "Kronor per D-mark"}, "ratio", 4)),
         ],
     }
 
@@ -185,6 +194,7 @@ def charts() -> dict:
         "note": [
             "The unemployment rate is the share of the labour force without work and looking for it, seasonally adjusted. Real GDP is output at constant prices in the national currency.",
             "Norway is left out of the debt tab, because its series drops by 18 percentage points in 1995 in a way that looks like a change of definition.",
+            "Knut Sandal of Norges Bank put the gross outlay on the bank rescues at 9.0% of GDP in Finland, 3.6% in Sweden and 2.0% in Norway, against the GDP of 1997. After sales of shares and assets the net cost was 5.3% in Finland and 0.2% in Sweden. Finnish government debt rose by more than 42 percentage points of GDP between 1990 and 1994, so the rescues account for about 9 of them.",
         ],
         "source": f"{OECD_UNEMPLOYMENT_SOURCE}; {GMDB_SOURCE}, real GDP and government debt to GDP",
         "tabs": [
@@ -206,6 +216,7 @@ def charts() -> dict:
         "subtitle": "Real house prices, quarterly, first quarter of 2000 to fourth quarter of 2016, average of 2000 = 100; total credit to the private non-financial sector as a share of GDP, quarterly; unemployment rate, monthly, January 2000 to December 2016; and government debt as a share of GDP, yearly, 2000 to 2016",
         "note": [
             "The series are the same as for the Nordic countries: the OECD's real house price index, the BIS measure of all credit to households and non-financial companies, and the OECD's monthly unemployment rate.",
+            "In July 2012 the euro area countries approved loans of up to 100 billion euros for Spain's banks, of which Spain used 41.3 billion. Sareb, set up that November, took over about 200,000 loans and properties valued at 50.8 billion euros from the banks that had received state money.",
         ],
         "source": f"{OECD_HOUSE_SOURCE}; {BIS_CREDIT_SOURCE}; {OECD_UNEMPLOYMENT_SOURCE}; {GMDB_SOURCE}, government debt to GDP",
         "tabs": [
@@ -255,6 +266,8 @@ def charts() -> dict:
             "krone 1992-12-09 to 1992-12-31, to max": (per_dmark["Norway"]["1992-12-31"] / per_dmark["Norway"]["1992-12-09"] - 1, per_dmark["Norway"].idxmax(), per_dmark["Norway"].max() / per_dmark["Norway"]["1992-12-09"] - 1),
         },
         "fx index end": fx_index.iloc[-1].round(1).to_dict(),
+        "krona long: 2025-12, strongest and weakest month-end since 1993, 2025 average": (krona_long["2025-12"], krona_daily["2025-12-31"], krona_long.loc["1993-01":].idxmin(), krona_long.loc["1993-01":].min(), krona_long.idxmax(), krona_long.max(), krona_daily.loc["2025"].mean(), krona_daily["2025-12-31"] / krona_daily["1992-11-19"] - 1),
+        "riksbank rate 2025-12-31": text_index(recent.get_central_bank_policy_rate(period="daily"))["Sweden"].dropna().loc[:"2025-12-31"].iloc[-1],
         "fx index max": {c: (fx_index[c].idxmax(), round(fx_index[c].max(), 1)) for c in fx_index},
         "unemployment min/max": {c: (unemployment[c].loc[:"1991-12"].idxmin(), unemployment[c].loc[:"1991-12"].min(), unemployment[c].idxmax(), unemployment[c].max()) for c in NORDICS},
         "unemployment 1990-01, 1992-09, 1999-12": unemployment.loc[["1988-01", "1990-01", "1990-06", "1992-09", "1999-12"]].to_dict(),
