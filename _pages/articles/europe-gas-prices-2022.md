@@ -4,7 +4,7 @@ seo_title: "Why Did Gas Prices Rise in Europe in 2022? The Data"
 date: 2030-04-23 15:00:00 +0200
 last_modified_at: 2030-04-23
 permalink: /articles/europe-gas-prices-2022
-excerpt: "On 26 August 2022 European gas settled at €339.20 per megawatt-hour, 23 times its 2019 average. Nine months later it was 93.2% lower, and the euro area had lost 0.3% of output over two quarters."
+excerpt: "In 2022 Russia stopped sending most of its gas to Europe and the price went higher than ever before, yet the winter that followed was far milder than that price suggested."
 description: "Why gas prices rose in Europe in 2022, in data: TTF at €339.20 on 26 August 2022, 23 times its 2019 average, inflation of 10.6% and a winter that cost 0.3% of output."
 layout: single
 classes: wide-sidebar article-document
@@ -13,11 +13,7 @@ collection: article
 tags: [Macroeconomics, History]
 share: true
 series: history
-standfirst: "Russia supplied 45% of the gas the European Union imported, and in 2022 most of it stopped coming. The price said a winter without heating was possible. The winter itself turned out differently."
-key_points:
-  - "The Dutch TTF gas price settled at €339.20 per megawatt-hour on 26 August 2022, 23 times its 2019 average of €14.60, and it had already reached €180.27 on 21 December 2021, two months before Russia invaded Ukraine."
-  - "Europe paid $70.04 per million British thermal units in August 2022, eight times the American price and 3.2 times its own previous record after inflation, and energy prices took euro area inflation to 10.6% in October 2022."
-  - "The spike ended without a shortage: on 1 June 2023 the price was €23.10, 93.2% below the peak, after euro area output had fallen 0.3% over two quarters and unemployment had gone down to 6.5%."
+standfirst: "For decades much of Europe heated its homes and ran its factories on gas from Russia. In 2022 that gas stopped coming, and nobody knew whether there would be enough to get through the winter."
 cover:
   image: /assets/images/articles/europe-gas-prices-2022/cover.jpg
   alt: "A red-hulled ship covered in pipes, cranes and a white bridge is moored behind a fence and dry grass under a grey sky, with wind turbines behind it: the floating gas terminal in the Dutch port of Eemshaven."
@@ -28,13 +24,13 @@ cover:
   license: "https://creativecommons.org/licenses/by-sa/4.0/"
 ---
 
-On Friday 26 August 2022 the benchmark price of natural gas in Europe, the Dutch TTF contract for delivery in the next month, settled at €339.20 per megawatt-hour. In 2019 the same contract had averaged €14.60, so the price was 23 times as high as three years before.
+At the end of 2021 few Europeans had ever looked at the price of gas on a trading screen. It was simply part of the bill, and a large part of that gas came by pipeline from Russia, which supplied 45% of the gas the European Union imported that year.[^ec] Then Russia invaded Ukraine, and over the following months it turned off most of that supply. Gas that arrives by pipeline can only be replaced by gas that arrives by ship, and Europe had to outbid the rest of the world for every cargo it could get.
 
-Why did gas prices rise in Europe in 2022? Russia had supplied [45% of the gas the European Union imported](https://energy.ec.europa.eu/topics/energy-security/security-gas-supply_en){:target="_blank"} in 2021, and during 2022 those flows were cut step by step. Gas that arrives by pipeline can only be replaced by gas that arrives by ship, and Europe had to outbid the rest of the world for it. It matters because a price like this is what a market does when it believes a physical shortage is possible, and the shortage did not come. I follow the episode from 2019 to 2023 with the daily TTF price, the World Bank's monthly gas prices from 1960 and Eurostat's figures on inflation, output and unemployment, and set it next to the end of Russian gas transit through Ukraine in 2025.
+What does a market do when it believes a whole continent might run short of a fuel it heats its homes with? I follow the price from the calm of 2019 to the summer of 2022 and through the winter that everybody feared, with the daily Dutch gas price, the World Bank's monthly gas prices back to 1960 and Eurostat's figures on inflation, output and jobs. The story ends with the closing of the last pipeline route through Ukraine at the start of 2025.
 
-## The Price Was Already at €180 Two Months Before the Invasion
+## The Squeeze Began Before the War
 
-The rise came in three steps, and the first had nothing to do with a war. TTF, the Title Transfer Facility, is the Dutch trading point where gas for north-west Europe is priced. Its front-month contract by day:
+In 2021 economies were opening up again after the pandemic, and the demand for gas came back faster than the supply. Europe went into the autumn with little gas in its storage sites, which the European Central Bank names as one of the reasons the price climbed that year.[^ecb] The price everyone quotes is TTF, the Title Transfer Facility, the Dutch trading point where gas for north-west Europe changes hands. Within a year it went from calm to panic, in three steps:
 
 {% capture code_ttf %}
 ```python
@@ -58,15 +54,15 @@ days_above_100_in_2022 = (ttf.loc["2022-01-01":"2022-12-31"] > 100).sum()
 {% endcapture %}
 {% include ft-chart.html id="gas-ttf" src="/assets/data/article-charts.json" label="Dutch TTF natural gas front-month future, daily settlement, euros per megawatt-hour, 4 January 2021 to 29 December 2023, and from 2 January 2018" code=code_ttf mcp="What was the daily closing price of the Dutch TTF natural gas future (TTF=F) from 4 January 2021 to 29 December 2023, and on which day was it highest?" %}
 
-**On 21 December 2021, two months before the invasion of Ukraine, TTF settled at €180.27, nine times the €19.84 of 4 January that year.** The European Central Bank's account of that year names [low gas storage levels in Europe](https://www.ecb.europa.eu/pub/economic-bulletin/articles/2022/html/ecb.ebart202204_01~7b32d31b29.en.html){:target="_blank"} next to demand that came back after the pandemic. The price fell again before the year was over, and on 23 February 2022 it was €88.89, which was still six times the 2019 average.
+**By the end of August 2022 gas cost more than twenty times what it had cost in 2019.**
 
-The second step was the invasion itself. On 24 February 2022 the price rose 51.1% in one day to €134.32, the largest daily rise of these three years, and on 7 March it reached €227.20. The cuts to the pipelines came later, so this step priced a risk. By 13 June the price was back at €83.40.
+The first step came in December 2021, two months before the invasion, when the price shot up to many times its level at the start of that year and then fell back over the new year. The second came on the day Russian troops crossed into Ukraine, when the price rose by half. Not a single pipeline had been cut yet, so traders were pricing a risk, and by June most of that rise had gone again.
 
-The third step was the cut that the market had priced in March. Gazprom [reduced the flow through the Nord Stream 1 pipeline by 40% in June 2022 and halted it entirely at the end of August](https://www.brookings.edu/articles/the-power-of-substitution-the-great-german-gas-debate-in-retrospect/){:target="_blank"}. Between 13 June and 26 August the price went up to four times its level, and over the whole of 2022 it settled above €100 on 167 of 251 trading days.
+The third step was the cut itself. Gazprom, the Russian state gas company, reduced the flow through Nord Stream 1, the pipeline under the Baltic Sea to Germany, in June 2022 and halted it entirely at the end of August.[^brookings] On 26 August 2022 the price settled at €339.20 per megawatt-hour, the highest of the whole episode.
 
-## Europe Paid Eight Times the American Price
+## Gas Cannot Simply Be Sent Elsewhere
 
-Oil costs roughly the same everywhere because a tanker can take it anywhere, which is why [the fall in the oil price of 2014](/articles/oil-price-crash-2014) reached every importer at once. Gas needs a pipeline, or a plant that cools it into liquefied natural gas (LNG), a special ship and a terminal that turns it back into gas. The monthly prices in Europe, the United States and Japan show how far the three markets were apart:
+Oil costs roughly the same everywhere because a tanker can take it anywhere, which is why [the fall in the oil price of 2014](/articles/oil-price-crash-2014) reached every importer at once. Gas needs a pipeline, or a plant that cools it into liquefied natural gas (LNG), a special ship and a terminal that turns it back into gas. The United States produces its own gas and could only export as much as its plants could cool, and Europe had too few terminals to land all it now needed. So the world's gas markets drifted apart:
 
 {% capture code_regions %}
 ```python
@@ -90,13 +86,15 @@ months_europe_above_japan = gas["Natural gas Europe"] > gas["Liquefied natural g
 {% endcapture %}
 {% include ft-chart.html id="gas-regions" src="/assets/data/article-charts.json" label="Natural gas prices in Europe, the United States and Japan, monthly average, US dollars per million British thermal units, January 2019 to December 2024, and the European price as a multiple of the American" code=code_regions mcp="What were the monthly World Bank prices of natural gas in Europe and the United States and of liquefied natural gas in Japan from January 2019 to December 2024, and how many times the American price was the European one in August 2022?" %}
 
-**In August 2022 gas cost $70.04 per million British thermal units in Europe and $8.79 in the United States, eight times as much.** Between 2015 and 2019 the European price had averaged 2.2 times the American one, and over 2022 it averaged 6.4 times. The United States produces its own gas and could not export more than its LNG plants could cool, so its price rose to 3.4 times its 2019 average while the European price rose to 14.6 times.
+**In the summer of 2022 gas in Europe cost about eight times as much as in the United States.**
 
-Japan shows where the ships went. Its imports follow long-term contracts tied to the oil price, and before 2021 it had paid more than Europe in most months. From June 2021 to December 2022 Europe paid more than Japan in every month, 19 in a row. That is what replacing a pipeline looks like in prices: the cargoes that could go either way went to the buyer who paid most, and the buyers who could not pay went without. The dataset does not show who those were, but the price that cleared the market was set in Europe and paid everywhere a ship could go.
+Before the crisis European gas had cost about twice the American price. The American price rose as well, but far less, because there was no quick way for more of that gas to cross the Atlantic.
 
-## After Inflation the Peak Was 3.2 Times the Old Record
+Japan shows where the ships went. It buys most of its gas as LNG on long contracts tied to the oil price, and before 2021 it usually paid more than Europe. From the middle of 2021 to the end of 2022 Europe paid more in every single month. The cargoes that could go either way went to the buyer who paid most, and buyers who could not pay that much went without. The data does not show who they were, but the price set in Europe was paid wherever a ship could go.
 
-How unusual was $70? The World Bank's European series starts in January 1960, so the level can be set against 752 months of its own history. I put every month in the dollars of August 2022, and in the second tab I express the gas price per barrel of oil, by the energy it holds:
+## No Month Since 1960 Came Close
+
+Europe had lived through the oil crises of the 1970s and the commodity boom that ended in 2008, and even after allowing for inflation none of them had made gas this expensive:
 
 {% capture code_real %}
 ```python
@@ -130,15 +128,15 @@ per_barrel = pd.DataFrame({"European gas": europe * 5.8, "Brent": commodities["C
 {% endcapture %}
 {% include ft-chart.html id="gas-real" src="/assets/data/article-charts.json" label="European natural gas price, monthly average, US dollars per million British thermal units in prices of August 2022, January 1960 to December 2024, and per barrel of oil equivalent next to Brent crude oil from January 2000" code=code_real mcp="What was the World Bank's monthly European natural gas price from January 1960 to December 2024 deflated with US consumer prices, and how did August 2022 compare with the highest month before 2021?" %}
 
-**August 2022 is the highest of the 752 months, at 3.2 times the previous record: the $15.81 of November 2008, which is $22.04 in the dollars of August 2022.** The price was above that old record in each of the 16 months from September 2021 to December 2022. Over 1960 to 2020 the real price had averaged $7.79.
+**After inflation, the price of August 2022 was about three times the highest month before it.**
 
-Oil gives a second yardstick. A barrel of oil holds about as much energy as 5.8 million British thermal units of gas, so $70.04 is $406 for a barrel's worth of energy. Brent crude oil cost $98.60 in that month. Between 2010 and 2019 the same amount of energy had cost 0.6 times as much in European gas as in Brent, and in August 2022 it cost 4.1 times as much.
+That old record dates from the end of 2008, when European gas was still sold on long contracts tied to the oil price, which had peaked that summer. Oil also gives a second yardstick. In the 2010s a given amount of energy had been cheaper to buy as gas than as oil, and in August 2022 it cost about four times as much.
 
-So the war made one fuel in one region this expensive, and energy in general far less. For a company that could switch to oil or move production to another continent the price was a strong reason to do so, and for a household with a gas boiler it was simply the bill.
+So the war made one fuel in one region extremely expensive, and energy in general far less so. For a company that could switch to oil, or move production to another continent, the price was a strong reason to do so. For a household with a gas boiler it was simply the bill.
 
-## Energy Prices Rose 44.3% and Inflation Reached 10.6%
+## The Bill Reached Every Household
 
-Wholesale gas reaches consumers through their gas and electricity contracts, with a delay that differs per country. Eurostat's harmonised index splits consumer prices into energy and the rest, and core inflation is the index without energy, food, alcohol and tobacco. Energy led and the core followed:
+Few households buy gas on an exchange. The wholesale price reached them through their gas and electricity contracts, at a speed that depended on where they lived, and from there it spread to everything that needs energy to be made or moved:
 
 {% capture code_inflation %}
 ```python
@@ -166,15 +164,15 @@ gap_to_core = euro_area["all"] - euro_area["core"]
 {% endcapture %}
 {% include ft-chart.html id="gas-inflation" src="/assets/data/article-charts.json" label="Euro area consumer price inflation for all items, energy and the core index, change on a year earlier, January 2019 to December 2024, and energy inflation in the Netherlands, Italy, Germany, Spain and France" code=code_inflation mcp="What was euro area inflation for all items, energy and the core index in each month from January 2019 to December 2024 according to Eurostat, and in which months did each peak?" %}
 
-**Energy prices in the euro area were 44.3% higher in March 2022 than a year before, and inflation for all items peaked at 10.6% in October 2022.** Before 2021 the highest rate in a series that starts in 1997 was 4.1%, in July 2008. Core inflation was 5.0% in October 2022, so 5.6 percentage points of the 10.6% came from energy and food.
+**Inflation in the euro area reached 10.6% in October 2022, the highest since the series began in the late 1990s.**
 
-The order of the peaks is the part a rate setter had to deal with. Energy inflation turned negative in March 2023, and that was the month in which core inflation peaked, at 5.7%. All items were back under 3% in October 2023, with core inflation at 4.2%. A shock that began in one commodity took a year to work through the other prices, and it was still doing so when its cause had gone.
+Energy prices led. Core inflation, the rate without energy, food, alcohol and tobacco, followed more slowly and only peaked in the spring of 2023, just as energy prices fell below their level of a year before. That order made the job of the European Central Bank a hard one. A shock that began in one commodity took a year to work through the other prices, and it was still doing so when its cause had gone.
 
-The second tab shows how differently the same wholesale price arrived. Energy inflation peaked at 33.8% in France, 44.2% in Germany, 71.7% in Italy and 113.8% in the Netherlands. The European Central Bank puts such gaps down to [how wholesale prices are passed through](https://www.ecb.europa.eu/pub/economic-bulletin/articles/2022/html/ecb.ebart202204_01~7b32d31b29.en.html){:target="_blank"}: taxes and network costs in the bill, regulated or market prices, and how long contracts run. The Dutch figure is also partly one of measurement, which the chart's note explains.
+Next to that, the same wholesale price arrived very differently from one country to the next. Energy prices for households rose far more in Italy and the Netherlands than in France, and the European Central Bank puts such gaps down to how prices are passed on: taxes and network costs in the bill, regulated or market prices, and how long contracts run.[^ecb]
 
-## The Winter Cost 0.3% of Output and No Jobs
+## Europe Used Less and Got Through the Winter
 
-In August 2022 the question was whether there would be enough gas to get through the winter at all. Output, the terms of trade (export prices divided by import prices) and unemployment show what the winter did to the economy:
+In August 2022 the question was whether there would be enough gas to get through the winter at all. The European Union set itself a voluntary target to use less gas until the end of March and a minimum level to which its storage had to be filled before the cold set in, and it took in a record amount of LNG.[^iea] Germany alone used a fifth less gas in 2022.[^brookings] The price had already turned before the winter began, and by the summer of 2023 it was more than nine-tenths below its peak. The recession that many had expected was barely one at all:
 
 {% capture code_winter %}
 ```python
@@ -203,17 +201,17 @@ unemployment = unemployment.loc["2019-01":"2023-12"]
 {% endcapture %}
 {% include ft-chart.html id="gas-winter" src="/assets/data/article-charts.json" label="Real GDP growth on the previous quarter in the euro area and Germany, first quarter of 2021 to fourth quarter of 2023, the terms of trade of the euro area, Germany and Italy, and the unemployment rate, January 2019 to December 2023" code=code_winter mcp="What was quarterly real GDP growth in the euro area and Germany from the first quarter of 2021 to the fourth quarter of 2023, and what were the terms of trade and the unemployment rate of both in August 2022 and June 2023?" %}
 
-**Euro area output fell 0.1% in the fourth quarter of 2022 and 0.2% in the first quarter of 2023, 0.3% together, and unemployment went from 6.7% in August 2022 to 6.5% in March 2023.** That 6.5% is the lowest rate in a series that starts in 2000. By the rule of thumb of two falling quarters that is a recession, and about the mildest one the rule allows.
+**Euro area output shrank by a few tenths of a percent over two quarters, while unemployment kept falling.**
 
-The gas price had turned before the winter began. It was €76.31 on the last trading day of 2022 and €23.10 on 1 June 2023, which is 93.2% below the peak. The European Union had set itself [a voluntary target to use 15% less gas](https://www.iea.org/reports/gas-market-report-q4-2022/securing-natural-gas-supply-in-times-of-crisis){:target="_blank"} between 1 August 2022 and 31 March 2023 and a minimum filling level of 80% for its storage at the start of the winter, and it took in a record amount of LNG. Germany alone used 20% less gas in 2022, according to the Brookings paper cited above. My reading is that the price did most of this work itself, by making gas too expensive to burn where anything else would do. These series show the outcome and can't split it between the price, the policy and the weather.
+By the rule of thumb of two falling quarters that is a recession, and about the mildest one the rule allows. Unemployment even reached its lowest level since the series began in 2000. My reading is that the price did most of the work itself, by making gas too expensive to burn wherever anything else would do. These figures show the outcome, though, and can't split it between the price, the policy and the weather.
 
-The bill was paid in another way. The terms of trade of the euro area stood at 90.7 in August 2022, with the first half of 2021 as 100, so a given amount of exports bought 9.3% fewer imports. That is income that left for the countries that sold the gas. By June 2023 the index was back at 99.3.
+The bill was paid in another way. The terms of trade, export prices divided by import prices, fell by almost a tenth, so the same exports bought that much less from abroad. That was income that went to the countries selling the gas, and by the summer of 2023 almost all of it had come back.
 
-Germany is the caution against calling the episode harmless. Its output fell in three quarters in a row, and at the end of 2023 it was 1.2% lower than in the third quarter of 2022, while American output was 4.1% higher. How much of that gap is gas I can't say from these figures, because interest rates rose in the same quarters.
+Germany is the caution against calling the episode harmless. Its output fell in three quarters in a row and at the end of 2023 it was still lower than before the winter. How much of that is gas I can't say from these figures, because interest rates rose in the same quarters.
 
-## Then and Now: The Last Pipeline Through Ukraine Closed and the Price Rose 18.7%
+## Then and Now: The Last Route Through Ukraine Closed on Schedule
 
-Three years later one of the remaining routes for Russian gas closed as well, on a date everybody knew in advance. The agreement under which Russian gas crossed Ukraine [expired on 31 December 2024](https://energy.ec.europa.eu/topics/energy-security/security-gas-supply_en){:target="_blank"}. The price around that date, with euro area energy inflation in the second tab:
+Two years later another route for Russian gas closed, this time on a date everybody knew in advance. The agreement under which Russian gas crossed Ukraine by pipeline expired at the end of 2024, and by then Russia had become a much smaller part of Europe's supply.[^ec] The price moved, but only for a few weeks:
 
 {% capture code_transit %}
 ```python
@@ -241,11 +239,16 @@ energy_inflation = energy_inflation.loc["2024-01":"2025-12"]
 {% endcapture %}
 {% include ft-chart.html id="gas-transit" src="/assets/data/article-charts.json" label="Dutch TTF natural gas front-month future, daily settlement, euros per megawatt-hour, 2 January 2024 to 31 December 2025, and euro area energy inflation, January 2024 to December 2025" code=code_transit mcp="What was the daily closing price of the Dutch TTF natural gas future (TTF=F) from 2 January 2024 to 31 December 2025, and what was euro area energy inflation in each month of 2025?" %}
 
-**TTF settled at €48.89 on 31 December 2024 and at €58.04 on 10 February 2025, 18.7% higher, and that was the peak.** It is 17% of the peak of August 2022. On 31 December 2025 the price was €28.16, 42.4% lower than a year before, and euro area energy inflation did not get above 1.9% in any month of 2025.
+**The price rose by about a fifth in the weeks after the transit ended, and that was as high as it went.**
 
-The comparison is not a clean one. Russian gas was a much smaller part of supply by then: the European Commission counts 152 billion cubic metres imported in 2021 and 36 billion in 2025. Next to that, the price had already more than doubled from its low of €22.93 in February 2024 before the agreement ran out. But the mechanism is the same one in reverse. In 2022 nobody knew how much gas would be missing or for how long, and there were not enough terminals to land the replacement. In 2025 the date and the volume were known, and the terminals that the first winter lacked had been built or hired.
+Even at that high it was about a sixth of the peak of 2022. What had changed was what the market knew. In 2022 nobody knew how much gas would be missing or for how long, and there were not enough terminals to land the replacement. This time the date and the volume were known, and the terminals that the first winter lacked had been built or hired. In December 2025 the price closed the year at €28.16 per megawatt-hour, about 40% lower than a year before, and energy for households in the euro area cost a little less than a year earlier.
 
-For someone who has to judge the next supply scare, 2022 leaves two series worth watching, and both are spreads. The first is the European price as a multiple of the American one. It was 2.2 before the episode and 8.0 at the peak, and in December 2025 it was 2.2 again, which says the cargoes were getting through. The second is gas against oil for the same amount of energy, because a fuel that costs four times its substitute will lose every buyer who can switch. The level of the gas price on its own shows neither. What these two can't tell is how long a shock will last, and in 2022 the market's answer to that question, at €339.20, was wrong by a wide margin within a year.
+For someone who has to judge the next supply scare, 2022 leaves two series worth watching, and both compare one price with another. The first is the European gas price against the American one, which shows whether the cargoes are getting through. The second is gas against oil for the same amount of energy, because a fuel that costs several times its substitute loses every buyer who can switch. Neither can tell how long a shock will last, and in 2022 the market's answer to that question was wrong by a wide margin within a year.
+
+[^ec]: [European Commission, security of gas supply](https://energy.ec.europa.eu/topics/energy-security/security-gas-supply_en){:target="_blank"}
+[^ecb]: [Kuik, Adolfsen, Lis and Meyler, ECB Economic Bulletin, Issue 4/2022](https://www.ecb.europa.eu/pub/economic-bulletin/articles/2022/html/ecb.ebart202204_01~7b32d31b29.en.html){:target="_blank"}
+[^brookings]: [Moll, Schularick and Zachmann, Brookings Papers on Economic Activity, Fall 2023](https://www.brookings.edu/articles/the-power-of-substitution-the-great-german-gas-debate-in-retrospect/){:target="_blank"}
+[^iea]: [International Energy Agency, Gas Market Report Q4 2022](https://www.iea.org/reports/gas-market-report-q4-2022/securing-natural-gas-supply-in-times-of-crisis){:target="_blank"}
 
 ### Data and method
 
