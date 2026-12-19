@@ -195,7 +195,7 @@ def build():
 
     signs = []
     for column, title, x in [
-        ("Acceleration", "Chance of a 40% fall after a run-up, by how fast it rose at the end", ["Slower second year", "Faster second year"]),
+        ("Acceleration", "Chance of a 40% fall after a run-up, by how fast it rose at the end", ["Slower at the end", "Faster at the end"]),
         ("Volatility rank", "Chance of a 40% fall after a run-up, by how volatile the industry was", ["Calmer", "More volatile"]),
         ("CAPE", "Chance of a 40% fall after a run-up, by the valuation of the whole market", ["CAPE below {:.1f}", "CAPE above {:.1f}"]),
     ]:
