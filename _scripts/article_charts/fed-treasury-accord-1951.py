@@ -64,7 +64,7 @@ def monthly(series) -> pd.Series:
 def charts() -> dict:
     out = {}
 
-    economics = Economics(start_date="1871-01-01", end_date="2024-12-31")
+    economics = Economics(start_date="1871-01-01", end_date="2025-12-31")
     shiller = economics.get_shiller_stock_market_data().astype(float)
     shiller.index = shiller.index.astype(str)
     cpi = shiller["Consumer Price Index"]
@@ -135,20 +135,23 @@ def charts() -> dict:
     funds = daily.groupby(daily.index.str[:7]).mean()
     oecd = monthly(economics.get_long_term_interest_rate(countries="United States", period="monthly")["United States"])
     later = pd.DataFrame({"funds": funds, "long": long_yield, "inflation": inflation}).loc["1954-07":"1960-12"]
-    out["fta-policy"] = chart(
-        "line",
-        "Federal funds rate, long-term government yield and inflation",
-        later,
-        {"funds": "Federal funds rate", "long": "Long-term government yield", "inflation": "Inflation on a year earlier"},
-        "percent",
-        4,
-        subtitle="United States, monthly, July 1954 to December 1960: average of the daily federal funds rate, the 10-year government bond yield and the change in consumer prices on a year earlier",
-        note=[
+    # the same three series up to the end of 2025, for where it stands
+    since = pd.DataFrame({"funds": funds, "long": long_yield, "inflation": inflation}).loc["1954-07":"2025-12"]
+    names = {"funds": "Federal funds rate", "long": "Long-term government yield", "inflation": "Inflation on a year earlier"}
+    out["fta-policy"] = {
+        "type": "tabs",
+        "title": "Federal funds rate, long-term government yield and inflation",
+        "subtitle": "United States, monthly, July 1954 to December 1960 and July 1954 to December 2025: average of the daily federal funds rate, the 10-year government bond yield and the change in consumer prices on a year earlier",
+        "note": [
             "The federal funds rate is the rate at which banks lend reserves to each other overnight. The daily series starts on 1 July 1954, and the chart shows the average of the daily quotes of each month.",
-            "The Federal Reserve did not announce a target for this rate in these years. It steered the reserves of the banks and set a discount rate, and the federal funds rate shows the result.",
+            "The Federal Reserve did not announce a target for this rate in these years. It steered the reserves of the banks and set a discount rate, and the federal funds rate shows the result. In the later years of the second tab the series is the target the Federal Reserve set for the rate, and in recent years the midpoint of its target range.",
         ],
-        source=f"{BIS} (daily); {SHILLER}",
-    )
+        "source": f"{BIS} (daily); {SHILLER}",
+        "tabs": [
+            tab("1954 to 1960", chart("line", "Federal funds rate, long-term government yield and inflation", later, names, "percent", 4)),
+            tab("1954 to 2025", chart("line", "Federal funds rate, long-term government yield and inflation", since, names, "percent", 4)),
+        ],
+    }
 
     # 5. then and now: Japan's cap on the 10-year yield
     jp_long = monthly(economics.get_long_term_interest_rate(countries="Japan", period="monthly")["Japan"])
@@ -221,6 +224,8 @@ def charts() -> dict:
         "cpi jan 1951 month change": round(cpi.loc["1951-01"] / cpi.loc["1950-12"] - 1, 4),
         "after-accord months": len(free),
         "japan policy": japan["policy"].drop_duplicates().to_dict(),
+        "where it stands 2025-12 (funds, long, inflation, real)": (round(since.loc["2025-12", "funds"], 4), round(since.loc["2025-12", "long"], 4), round(since.loc["2025-12", "inflation"], 4), round(since.loc["2025-12", "long"] - since.loc["2025-12", "inflation"], 4)),
+        "since 1951-03: real mean to 2025-12, long last months": (round(real_yield.loc["1951-03":"2025-12"].mean(), 4), long_yield.loc["2025-06":"2025-12"].round(4).to_dict(), inflation.loc["2025-06":"2025-12"].round(4).to_dict()),
         "japan policy last per value": {str(v): japan.index[japan["policy"] == v][0] for v in japan["policy"].dropna().unique()},
     }
     for name, value in summary.items():
