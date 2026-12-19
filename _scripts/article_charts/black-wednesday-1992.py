@@ -96,18 +96,27 @@ def charts() -> dict:
     around = window.loc["1992-07-01":"1992-10-30"]
     others = pd.DataFrame({"pound": pound, "lira": lira, "peseta": peseta, "franc": franc}).loc["1992-07-01":"1992-12-31"].dropna()
     others = others / others.loc["1992-09-11"] * 100
+    # where it stands: the same rate at the end of each month to December 2025, the euro at its D-mark conversion rate from 1999
+    recent = Economics(start_date="1990-01-01", end_date="2025-12-31").get_exchange_rates(period="daily")
+    recent.index = recent.index.astype(str)
+    pound_to_2025 = (recent["Germany"] * MARKS_PER_EURO / recent["United Kingdom"]).dropna()
+    pound_to_2025 = pound_to_2025.groupby(pound_to_2025.index.str[:7]).last().loc["1990-01":"2025-12"]
+    long_run = pound_to_2025.to_frame("pound")
+    long_run["central"] = CENTRAL_RATE
     out["bw-pound"] = {
         "type": "tabs",
         "title": "The pound in D-marks",
-        "subtitle": "D-marks per pound, daily, 2 January 1990 to 31 December 1993 and 1 July to 30 October 1992; and the pound, the lira, the peseta and the French franc in D-marks, daily, 1 July to 31 December 1992, 11 September 1992 = 100",
+        "subtitle": "D-marks per pound, daily, 2 January 1990 to 31 December 1993, at the end of each month, January 1990 to December 2025, and daily, 1 July to 30 October 1992; and the pound, the lira, the peseta and the French franc in D-marks, daily, 1 July to 31 December 1992, 11 September 1992 = 100",
         "note": [
             "The rate is the number of D-marks one pound buys, so a falling line is a weaker pound. It is the dollar rate of the pound multiplied by D-marks per dollar. The Bank for International Settlements gives the D-mark, the franc, the lira and the peseta before 1999 in euros at their fixed conversion rates.",
             "The pound was in the Exchange Rate Mechanism from 8 October 1990 to 16 September 1992, with a central rate of 2.95 D-marks and a lower limit of 2.7780. The source has one rate a day, 2.7781 on 16 September 1992, and not the lowest rate at which the pound traded on a day.",
-            "In the third tab 11 September 1992 is the last trading day before the lira was devalued by 7%.",
+            "From 1999 the D-mark was replaced by the euro at 1.95583 D-marks, so the longer series is the euro rate of the pound times 1.95583, at the end of each month. In December 2025 that was 2.24 D-marks, or 1.15 euros.",
+            "In the last tab 11 September 1992 is the last trading day before the lira was devalued by 7%.",
         ],
         "source": BIS_FX_SOURCE,
         "tabs": [
             tab("1990 to 1993", chart("line", "D-marks per pound", window, {"pound": "Pound", "central": "Central rate", "limit": "Lower limit"}, "ratio", 4)),
+            tab("1990 to 2025", chart("line", "D-marks per pound", long_run, {"pound": "Pound", "central": "Old central rate"}, "ratio", 4)),
             tab("July to October 1992", chart("line", "D-marks per pound", around, {"pound": "Pound", "central": "Central rate", "limit": "Lower limit"}, "ratio", 4)),
             tab("Other currencies", chart("line", "Four currencies in D-marks", others, {"pound": "Pound", "lira": "Lira", "peseta": "Peseta", "franc": "French franc"}, "number", 1)),
         ],
@@ -228,6 +237,7 @@ def charts() -> dict:
         "post low": (post.idxmin(), post.min(), post.min() / pound[LAST_DAY] - 1, post.min() / CENTRAL_RATE - 1),
         "end 1992 vs last day": pound["1992-12-31"] / pound[LAST_DAY] - 1,
         "end 1993 vs last day, vs central": (pound["1993-12-31"] / pound[LAST_DAY] - 1, pound["1993-12-31"] / CENTRAL_RATE - 1),
+        "where it stands": (pound_to_2025["2025-12"], pound_to_2025["2025-12"] / MARKS_PER_EURO, pound_to_2025["2025-12"] / CENTRAL_RATE - 1, pound_to_2025.loc["1992-10":][pound_to_2025.loc["1992-10":] >= CENTRAL_RATE].index[0], pound_to_2025.idxmax(), pound_to_2025.max(), pound_to_2025.idxmin(), pound_to_2025.min()),
         "dollars": {d: round(dollars[d], 4) for d in ("1992-09-02", "1992-09-08", LAST_DAY, "1992-09-17", "1992-12-31", "1993-02-12", "1993-12-31")},
         "dollars low": (dollars.loc[LAST_DAY:"1993-12-31"].idxmin(), dollars.loc[LAST_DAY:"1993-12-31"].min(), dollars.loc[LAST_DAY:"1993-12-31"].min() / dollars[LAST_DAY] - 1),
         "others 11 Sep = 100": others.loc[["1992-09-14", LAST_DAY, "1992-09-17", "1992-09-30", "1992-10-30", "1992-12-31"]].round(1).T.to_dict(),
