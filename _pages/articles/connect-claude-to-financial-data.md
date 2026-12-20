@@ -43,30 +43,8 @@ This can be solved by giving Claude a tool that fetches and computes the numbers
 <div class="article-cta">
   <p class="article-cta__title">Free, hosted and open source</p>
   <p>One URL gives Claude, ChatGPT, Cursor and other AI assistants access to 1400+ financial methods, financial statements and macro data for 60+ countries.</p>
-  <p class="article-cta__actions"><a href="/projects/financetoolkit/mcp" class="hp-btn hp-btn--primary">Explore the server <i class="fas fa-arrow-right" aria-hidden="true"></i></a><a href="/projects/financetoolkit/mcp#installation" class="hp-btn hp-btn--ghost">Install guide</a></p>
+  <p class="article-cta__actions"><a href="https://claude.ai/directory/financetoolkit" target="_blank" rel="noopener" class="hp-btn hp-btn--primary">Connect to Claude <i class="fas fa-arrow-right" aria-hidden="true"></i></a><a href="/projects/financetoolkit/mcp" class="hp-btn hp-btn--ghost">Learn More</a></p>
 </div>
-
-## What You Need
-
-<div class="ca-cards">
-  <div><i class="ca-icon fas fa-comments" aria-hidden="true"></i><p class="ca-card-title">A Claude account</p><p>The Finance Toolkit is in Claude's connector directory, which you open from claude.ai or Claude Desktop.</p></div>
-  <div><i class="ca-icon fas fa-key" aria-hidden="true"></i><p class="ca-card-title">A Financial Modeling Prep key</p><p>Company data comes from <a href="/fmp" target="_blank">Financial Modeling Prep</a>. The free plan (250 requests a day, five years of US data) is enough for this article. Macro data needs no key.</p></div>
-</div>
-
-You enter the key once, on a standard OAuth page the server opens on first use. It is passed along with each request and never stored. If you would rather not use the hosted server, the [local installation](/projects/financetoolkit/mcp#local-clients) runs the same server on your own machine with one `uvx` command.
-
-## Connecting Claude Desktop or claude.ai
-
-The Finance Toolkit is listed in Claude's connector directory, so there is nothing to paste. The steps are the same for the desktop app and the web app:
-
-1. Open the [Finance Toolkit page in Claude's directory](https://claude.ai/directory/financetoolkit){:target="_blank"}.
-2. Click **Connect**.
-3. Start a new chat and ask a financial question. On the first tool call a browser window asks for your FMP key; enter it once and you are done.
-{: .ca-steps}
-
-[Connect in Claude](https://claude.ai/directory/financetoolkit){:target="_blank"}{: .btn .btn--info .btn--large .align-center}
-
-You don't have to install or update anything, since the hosted server always runs the latest Finance Toolkit release. If you would rather add the server by hand as a custom connector, the steps are on the [Finance Toolkit MCP server](/projects/financetoolkit/mcp#remote-claude-desktop) page.
 
 ## What You Can Ask
 
