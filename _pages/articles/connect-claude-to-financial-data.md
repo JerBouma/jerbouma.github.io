@@ -2,9 +2,9 @@
 title: How to Connect Claude to Live Financial Data for Stock Analysis
 seo_title: "Connect Claude to Live Financial Data"
 date: 2026-09-11
-last_modified_at: 2026-12-12
+last_modified_at: 2026-12-20
 permalink: /articles/connect-claude-to-financial-data
-excerpt: "Claude cannot see today's prices or the latest financial statements on its own. With the free, hosted Finance Toolkit MCP server you connect Claude Desktop, claude.ai or Claude Code to live financial data and 1400+ analysis methods in about a minute, without installing anything."
+excerpt: "Claude cannot see today's prices or the latest financial statements on its own. With the free, hosted Finance Toolkit MCP server you connect Claude to live financial data and 1400+ analysis methods in about a minute, straight from Claude's connector directory and without installing anything."
 description: "Connect Claude to live financial data in a minute with the free Finance Toolkit MCP server: stock analysis, ratios, technical indicators and macro data."
 layout: single
 classes: wide-sidebar article-document
@@ -14,7 +14,7 @@ tags: [MCP Server]
 share: true
 standfirst: "Asked for a return on invested capital from memory, a language model tends to give a plausible-sounding mistake. Connected to a server that does the calculation, Claude can give you the actual number."
 key_points:
-  - "One URL connects Claude Desktop, claude.ai or Claude Code to 1400+ financial methods in a minute, with nothing to install."
+  - "One click in Claude's connector directory connects Claude to 1400+ financial methods in a minute, with nothing to install."
   - "Ten worked questions show what comes back, such as Apple's return on invested capital of 62.0% in 2025 against 25.8% for Microsoft."
   - "FMP's free plan allows 250 requests a day and five years of US data, so a broad screen can use it up quickly."
 image: /assets/images/projects/FinanceToolkitMCP.jpg
@@ -34,7 +34,7 @@ Ask Claude *"what is Apple's operating margin this year?"* and it either explain
 This can be solved by giving Claude a tool that fetches and computes the numbers for it. The [Model Context Protocol](https://modelcontextprotocol.io){:target="_blank"} (MCP) is the open standard Anthropic built for this, and I built the [Finance Toolkit MCP server](/projects/financetoolkit/mcp) on top of it, a free, hosted server that connects Claude to financial statements, 80+ ratios, valuation models, risk and performance metrics, technical indicators and macro data for 60+ countries. Every calculation runs through the open-source [Finance Toolkit](/projects/financetoolkit), so Claude reports the same number you would get by running the code yourself.
 
 <div class="ca-strip">
-  <div><strong>1 minute</strong><span>to connect Claude Desktop, claude.ai or Claude Code</span></div>
+  <div><strong>1 minute</strong><span>to connect Claude from its connector directory</span></div>
   <div><strong>1400+</strong><span>financial methods behind 33 tools, plus 3 for search</span></div>
   <div><strong>10</strong><span>real questions answered below, with charts</span></div>
   <div><strong>Free</strong><span>hosted server, open-source code</span></div>
@@ -49,7 +49,7 @@ This can be solved by giving Claude a tool that fetches and computes the numbers
 ## What You Need
 
 <div class="ca-cards">
-  <div><i class="ca-icon fas fa-comments" aria-hidden="true"></i><p class="ca-card-title">A Claude account</p><p>Custom connectors work in claude.ai and Claude Desktop on every plan; the free plan allows one, so this can be it. Claude Code supports MCP servers on every plan.</p></div>
+  <div><i class="ca-icon fas fa-comments" aria-hidden="true"></i><p class="ca-card-title">A Claude account</p><p>The Finance Toolkit is in Claude's connector directory, which you open from claude.ai or Claude Desktop.</p></div>
   <div><i class="ca-icon fas fa-key" aria-hidden="true"></i><p class="ca-card-title">A Financial Modeling Prep key</p><p>Company data comes from <a href="/fmp" target="_blank">Financial Modeling Prep</a>. The free plan (250 requests a day, five years of US data) is enough for this article. Macro data needs no key.</p></div>
 </div>
 
@@ -57,31 +57,16 @@ You enter the key once, on a standard OAuth page the server opens on first use. 
 
 ## Connecting Claude Desktop or claude.ai
 
-The steps are identical for the desktop app and the web app:
+The Finance Toolkit is listed in Claude's connector directory, so there is nothing to paste. The steps are the same for the desktop app and the web app:
 
-1. Click **Customize** in the left sidebar and open the **Connectors** tab.
-2. Click **+** and select **Add custom connector**.
-3. Enter a name, e.g. *Finance Toolkit*, and paste the server URL:
-
-    ```
-    https://financetoolkit.jeroenbouma.com/mcp
-    ```
-
-4. Click **Add**. The Finance Toolkit now appears in your list of connectors.
-5. Start a new chat and ask a financial question. On the first tool call a browser window asks for your FMP key; enter it once and you are done.
+1. Open the [Finance Toolkit page in Claude's directory](https://claude.ai/directory/financetoolkit){:target="_blank"}.
+2. Click **Connect**.
+3. Start a new chat and ask a financial question. On the first tool call a browser window asks for your FMP key; enter it once and you are done.
 {: .ca-steps}
 
-You don't have to install or update anything, since the hosted server always runs the latest Finance Toolkit release.
+[Connect in Claude](https://claude.ai/directory/financetoolkit){:target="_blank"}{: .btn .btn--info .btn--large .align-center}
 
-## Connecting Claude Code
-
-In the terminal, one command registers the server for every future session:
-
-```bash
-claude mcp add --transport http finance-toolkit https://financetoolkit.jeroenbouma.com/mcp
-```
-
-Restart Claude Code and the tools are available; the first tool call triggers the same one-time key prompt. This works well when you want to build on the numbers, because Claude Code pulls the data through the server and then writes the Python, notebook or report around it.
+You don't have to install or update anything, since the hosted server always runs the latest Finance Toolkit release. If you would rather add the server by hand as a custom connector, the steps are on the [Finance Toolkit MCP server](/projects/financetoolkit/mcp#remote-claude-desktop) page.
 
 ## What You Can Ask
 
@@ -246,7 +231,7 @@ Every answer maps to a documented Finance Toolkit method, so you can look up exa
   <div><i class="ca-icon fas fa-link" aria-hidden="true"></i><p class="ca-card-title">Let it chain</p><p>The best answers come from several tool calls in a row: margins, then returns, then valuation. If it stops early, ask it to continue.</p></div>
   <div><i class="ca-icon fas fa-brain" aria-hidden="true"></i><p class="ca-card-title">Pick a capable model</p><p>Every model gets the same data, but a more capable one gives you a deeper interpretation.</p></div>
   <div><i class="ca-icon fas fa-gauge" aria-hidden="true"></i><p class="ca-card-title">Mind the free plan</p><p>FMP's free plan allows 250 requests a day. A broad screen can use that quickly, so start with a few companies.</p></div>
-  <div><i class="ca-icon fas fa-code" aria-hidden="true"></i><p class="ca-card-title">Build on it</p><p>In Claude Code, ask for the notebook or script around the answer. The numbers still come from the server.</p></div>
+  <div><i class="ca-icon fas fa-code" aria-hidden="true"></i><p class="ca-card-title">Build on it</p><p>Ask for the notebook or script around the answer. The numbers still come from the server.</p></div>
 </div>
 
 ## Not a Claude User?
