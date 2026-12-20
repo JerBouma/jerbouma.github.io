@@ -80,7 +80,14 @@ def data() -> dict:
         }
     ).astype(float)
     inflation.index = inflation.index.astype(str)
-    return {"prices": prices, "real": real, "inflation": inflation}
+
+    # the same soybean price up to December 2025, in the dollars of December 2025
+    recent = Economics(start_date="1960-01-01", end_date="2025-12-31")
+    nominal_2025 = recent.get_commodity_prices(commodity=[SOYBEANS]).astype(float)[SOYBEANS]
+    nominal_2025.index = nominal_2025.index.astype(str)
+    real_2025 = recent.get_commodity_prices(commodity=[SOYBEANS], deflate_with="United States", rounding=2)[SOYBEANS].astype(float)
+    real_2025.index = real_2025.index.astype(str)
+    return {"prices": prices, "real": real, "inflation": inflation, "nominal_2025": nominal_2025, "real_2025": real_2025}
 
 
 def charts() -> dict:
@@ -135,14 +142,21 @@ def charts() -> dict:
     }
 
     long = pd.DataFrame({"Real": real, "Nominal": prices[SOYBEANS]}).loc["1962-01":"2023-12"]
+    longer = pd.DataFrame({"Real": source["real_2025"], "Nominal": source["nominal_2025"]}).loc["1962-01":"2025-12"]
+    first = line("Price of soybeans in dollars and after inflation", long, {"Real": "After inflation", "Nominal": "In dollars"}, "number", 1, directLabels=False)
+    first["subtitle"] = "Monthly average in US dollars per tonne, January 1962 to December 2023, in dollars of the day and in dollars of December 2023"
+    second = line("Price of soybeans in dollars and after inflation", longer, {"Real": "After inflation", "Nominal": "In dollars"}, "number", 1, directLabels=False)
+    second["subtitle"] = "Monthly average in US dollars per tonne, January 1962 to December 2025, in dollars of the day and in dollars of December 2025"
     out["soy-real"] = {
-        **line("Price of soybeans in dollars and after inflation", long, {"Real": "After inflation", "Nominal": "In dollars"}, "number", 1, directLabels=False),
-        "subtitle": "Monthly average in US dollars per tonne, January 1962 to December 2023, in dollars of the day and in dollars of December 2023",
+        "type": "tabs",
+        "title": "Price of soybeans in dollars and after inflation",
+        "subtitle": "Monthly average in US dollars per tonne, in dollars of the day and after US inflation, January 1962 to December 2023 and to December 2025",
         "note": [
-            "The real price is the dollar price divided by the US consumer price index of the same month and multiplied by the index of December 2023, so both lines end at the same value. The chart starts in January 1962 because the monthly consumer price index behind it has gaps in 1960 and 1961.",
+            "The real price is the dollar price divided by the US consumer price index of the same month and multiplied by the index of the last month, December 2023 or December 2025, so both lines end at the same value. The chart starts in January 1962 because the monthly consumer price index behind it has gaps in 1960 and 1961, and the real line has a gap in October 2025, a month the source has no consumer price index for.",
             "The soybeans are US soybeans delivered in Rotterdam. A price in another country's currency, or after another country's inflation, has a different history.",
         ],
         "source": f"{PINK}, and {BLS} via the Bank for International Settlements",
+        "tabs": [tab("1962 to 2023", first), tab("1962 to 2025", second)],
     }
 
     steps = 20
@@ -200,6 +214,7 @@ def charts() -> dict:
         "palm mar22 / jan21": pa["2022-03"] / pa["2021-01"],
         "soyoil & sunflower jul22 / apr22": (prices[OIL]["2022-07"] / prices[OIL]["2022-04"] - 1, prices[SUNFLOWER]["2022-07"] / prices[SUNFLOWER]["2022-04"] - 1),
         "bans": bans.round(1).to_dict(),
+        "2025: dec25 nominal, real jun73, dec25/jun73 real, avg 2025": (source["nominal_2025"]["2025-12"], source["real_2025"]["1973-06"], source["real_2025"]["2025-12"] / source["real_2025"]["1973-06"], source["nominal_2025"]["2025-01":"2025-12"].mean()),
     }
     for name, value in facts.items():
         print(f"{name:44s} {value if not isinstance(value, float) else round(value, 4)}")
