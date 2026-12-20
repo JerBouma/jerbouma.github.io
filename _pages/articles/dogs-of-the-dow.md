@@ -4,8 +4,8 @@ seo_title: "Dogs of the Dow Returns Tested From 2000 to 2025"
 date: 2028-10-19 15:00:00 +0200
 last_modified_at: 2028-10-19
 permalink: /articles/dogs-of-the-dow
-excerpt: "From 2010 to 2025, the ten highest-yielding Dow stocks returned 11.8% a year, against 12.4% for all Dow members. Their lead in the 2000s comes from a decade in which the data misses some of the members that fell hardest."
-description: "The Dogs of the Dow tested on every Dow member from 2000 to 2025: returns against the Dow, the year before each pick, dividend traps, taxes and survivors."
+excerpt: "From 2010 to 2025, the ten highest-yielding Dow stocks returned 11.8% a year, against 12.4% for all Dow members. Their lead in the 2000s rests on data that misses three members of that decade."
+description: "The Dogs of the Dow tested on the members of the Dow from 2000 to 2025: returns against the Dow, the year before each pick, dividend traps, taxes and survivors."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "Buy the ten Dow stocks with the highest dividend yields at the end of the year, hold them for a year, and repeat. It is one of the best-known rules in investing, and simple enough to check member by member."
 key_points:
-  - "From 2010 to 2025, the years in which every Dow member is in the data, the ten highest yields returned 11.8% a year, against 12.4% for all members at equal weights and for the Dow fund."
+  - "From 2010 to 2025, the years for which the data is close to complete, the ten highest yields returned 11.8% a year, against 12.4% for all members at equal weights and for the Dow fund."
   - "In 20 of 26 years the dogs had lagged the rest of the Dow in the year before they were picked: the rule buys large companies that have fallen out of favour."
-  - "The lead of the 2000s, about 3 points a year, is an upper bound: three members of that decade whose shares fell hard, General Motors, Kodak and the old AT&T, have no prices in the data."
+  - "The dogs led by about 3 points a year in the 2000s, but that result can't be relied on: three members of that decade, General Motors, Kodak and the old AT&T, have no prices in the data."
 cover:
   image: /assets/images/articles/dogs-of-the-dow/cover.jpg
   alt: "A painting of seven dogs playing poker around a green table under a red lamp, while a bulldog passes an ace of clubs under the table to the dog next to it."
@@ -30,7 +30,7 @@ cover:
 
 At the end of 1999 Philip Morris had the highest dividend yield in the Dow Jones Industrial Average, about 8%, after a year in which its shares had lost more than half their value. In 2000, with dividends, they roughly doubled. Picks like that made the Dogs of the Dow famous: at the end of each year, buy the ten Dow members with the highest dividend yields, hold them at equal weights for a year, and repeat.
 
-Did the rule beat the Dow? From 2010 to 2025, the years in which every member is in the data, it did not. The ten highest yields returned 11.8% a year, against 12.4% for all members held at equal weights, and the same for the fund that follows the Dow. Over the whole stretch from 2000 the dogs were ahead by almost a point a year, but that lead came from the 2000s, a decade for which the data misses three members whose shares fell hard. The question matters because the rule is the simplest form of buying high-yield, out-of-favour shares, which many income funds do in one way or another. I use the members of the Dow at the end of every year from 1999 and their prices and dividends to 2025. The test covers one rule on thirty large companies over 26 years: it does not question that dividends are a large part of what shares return, or the long-run premium of cheap shares found across thousands of companies.
+Did the rule beat the Dow? From 2010 to 2025, the years for which the data is close to complete, it did not. The ten highest yields returned 11.8% a year, against 12.4% for all members held at equal weights, and the same for the fund that follows the Dow. Over the whole stretch from 2000 the dogs were ahead by almost a point a year, but that lead came from the 2000s, a decade for which the data misses three members. The question matters because the rule is the simplest form of buying high-yield, out-of-favour shares, which many income funds do in one way or another. I use the members of the Dow at the end of every year from 1999 and their prices and dividends to 2025. The test covers one rule on thirty large companies over 26 years: it does not question that dividends are a large part of what shares return, or the long-run premium of cheap shares found across thousands of companies.
 
 ## A Rule From a 1991 Book
 
@@ -107,7 +107,7 @@ for year, names in members.items():
     }
 results = pd.DataFrame(rows).T
 
-# growth of $1 from the end of 2009, the first year with every member in the data
+# growth of $1 from the end of 2009, from when the data is close to complete
 growth = (1 + results.loc[2010:, ["Dogs", "All members", "Dow fund"]]).cumprod()
 per_year = growth.iloc[-1] ** (1 / len(growth)) - 1
 print(growth.iloc[-1].round(2), per_year.round(4))
@@ -194,13 +194,13 @@ t_value = gap.loc[2010:].mean() / (gap.loc[2010:].std() / len(gap.loc[2010:]) **
 print(gap.round(4), (gap.loc[2010:] > 0).sum(), round(t_value, 2))
 ```
 {% endcapture %}
-{% include ft-chart.html id="dot-gap" src="/assets/data/article-charts.json" label="Return of the ten highest-yielding Dow stocks minus all Dow members, each year from 2000 to 2025" code=code_gap mcp="For each year from 1999 to 2024, which ten members of the Dow Jones Industrial Average had the highest dividend yield on the last trading day, and how much more or less did they return at equal weights in the next year than all members?" %}
+{% include ft-chart.html id="dot-gap" src="/assets/data/article-charts.json" label="Return of the ten highest-yielding Dow stocks minus all Dow members, each year from 2000 to 2025" code=code_gap mcp="For each year from 2009 to 2024, which ten members of the Dow Jones Industrial Average had the highest dividend yield on the last trading day, and how much more or less did they return at equal weights in the next year than all members?" %}
 
 **From 2000 to 2009 the dogs returned about 5.7% a year, against 2.7% for all members, and were ahead in seven of the ten years.** In the bust the old-economy companies with high yields, a tobacco company, oil companies, industrials and banks, held up far better than the technology shares the Dow had added in 1999.
 
-That decade is also where the data is weakest. Three members of those years have no prices in it: General Motors, which went bankrupt in 2009, Kodak, whose film business was shrinking, and the old AT&T, which SBC bought in 2005. All three saw their shares fall steeply in the 2000s, and any of them that the rule picked would have pulled its return down. The lead of the 2000s is best read as an upper bound.
+That decade is also where the data is weakest. Three members of those years have no prices in it: General Motors, which went bankrupt in 2009, Kodak, whose film business was shrinking, and the old AT&T, which SBC bought in 2005. They are left out of the dogs and of the average of all members alike, so the result of the 2000s could be off in either direction: too high in a year one of them would have been a dog, too low in a year it would only have pulled down the rest. With three of thirty companies missing, the lead of that decade can't be relied on.
 
-After 2010 it went the other way. The dogs stayed slightly ahead until 2017, and from 2018 to 2025 they fell behind by about two points a year. The rule kept holding telecoms, oil companies and drugmakers, while much of the Dow's gain came from companies that pay small dividends or none, such as Apple, Microsoft and, from 2024, Nvidia and Amazon. In 2020, the year oil prices collapsed in the pandemic, Exxon Mobil and Chevron were among the dogs and lost about a third and a quarter of their value.
+After 2010 it went the other way. The dogs stayed slightly ahead until 2017, and from 2018 to 2025 they fell behind by about two points a year. The rule kept holding telecoms, oil companies and drugmakers, while much of the Dow's gain came from companies that pay small dividends or none, such as Apple, Microsoft and, from 2024, Nvidia and Amazon. That is my reading of the picks, as the data shows the gap but not its cause. In 2020, the year oil prices collapsed in the pandemic, Exxon Mobil and Chevron were among the dogs and lost about a third and a quarter of their value.
 
 ## The Dogs Were Last Year's Laggards
 
@@ -279,7 +279,7 @@ lag.index = lag.index - 1  # the year of the return, before the pick at its end
 print(lag.round(4), (lag < 0).sum(), results[["Dogs, year before", "All members, year before"]].mean().round(4))
 ```
 {% endcapture %}
-{% include ft-chart.html id="dot-before" src="/assets/data/article-charts.json" label="Return of the ten highest-yielding Dow stocks minus all Dow members in the year before they were picked, 1999 to 2024" code=code_before mcp="For each year from 1999 to 2024, which ten members of the Dow Jones Industrial Average had the highest dividend yield on the last trading day, and what was their total return in that same year against that of all members?" %}
+{% include ft-chart.html id="dot-before" src="/assets/data/article-charts.json" label="Return of the ten highest-yielding Dow stocks minus all Dow members in the year before they were picked, 1999 to 2024" code=code_before mcp="For each year from 2009 to 2024, which ten members of the Dow Jones Industrial Average had the highest dividend yield on the last trading day, and what was their total return in that same year against that of all members?" %}
 
 **In 20 of the 26 years the dogs had trailed the other members in the year before they were picked, with an average return of about 4% against 11%.** The rule is mostly a bet that last year's laggards among large companies catch up. Dale Domian, David Louton and Charles Mossman found that this was how it worked before the stock market crash of October 1987, and that after it the high yields had often done well in the year before, so the rule was no longer picking real dogs.[^dlm] From 2000 the picks were laggards again, but the catch-up came in some years and not in others.
 
@@ -366,15 +366,15 @@ print(yields.round(4))
 
 **The picks for 2009 included Citigroup, Bank of America and General Electric, which all cut their dividends early that year.** Their yields were high because their prices had collapsed, and the payments behind those yields were about to shrink. Citigroup lost about half its value again in 2009, and the dogs returned about 9% that year against 24% for all members.
 
-What counts as a dividend also moves the result. Price histories book some one-off payments as dividends: Altria's spin-off of Kraft Foods in 2007 shows up as a payment that puts its yield above 30%, and Microsoft's special dividend of 2004 as one of about 12%. I leave out every payment more than twice the usual one. Counting them, the rule's return from 2010 falls from 11.8% to 11.3% a year. Holding only the five highest yields instead of ten gives 12.8%, a little more than all members. A small change to the rule moves the result by about a point a year, as much as the gap the rule is meant to win.
+What counts as a dividend also moves the result. Price histories book some one-off payments as dividends: Altria's spin-off of Kraft Foods in 2007 shows up as a payment that puts its yield above 30%, and Microsoft's special dividend of 2004 as one of about 12%. I leave out every payment more than twice the usual one. Using the plain yield of the past year instead, which counts such payments and misses cuts made during the year, the rule's return from 2010 falls from 11.8% to 11.3% a year. Holding only the five highest yields instead of ten gives 12.8%, a little more than all members. A small change to the rule moves the result by about a point a year, as much as the gap the rule is meant to win.
 
 Taxes work against the rule. From 2010 the dogs yielded about 1.4 points more than the average member, and at a tax of 15% on dividends that extra income costs about 0.2 points a year, at 30% about 0.4. Next to that, the rule replaced about two of its ten shares each year, with the trading costs and taxed gains that come with it. All returns here are before both.
 
 ## What This Means for a Dividend Screen
 
-In the years with every Dow member in the data, the Dogs of the Dow earned about what the Dow earned, with about the same swings. That is what the textbook predicts for a rule built on the dividend yield alone, and what the earlier tests found once risk, costs and taxes were counted. The rule did shine in the early 2000s, when out-of-favour old-economy shares recovered while technology fell, but data that leaves out the members that later failed overstates that decade.
+In the years for which the data is close to complete, the Dogs of the Dow earned about what the Dow earned, with about the same swings. That is what the textbook predicts for a rule built on the dividend yield alone, and what the earlier tests found once risk, costs and taxes were counted. The rule did shine in the early 2000s, when out-of-favour old-economy shares recovered while technology fell, but that decade rests on data that misses three of the thirty members.
 
-For a professional, a high-yield screen of large companies is best read as a list of shares the market has marked down, each of which needs a check of whether the dividend is covered by earnings and cash flow, not as an expected return. At the end of 2008 the highest yields in the Dow belonged to banks and a conglomerate that cut their dividends early the next year. A backtest of such a rule needs every member that ever was in the index, yields cleaned of special dividends and spin-offs, and returns after the tax on the larger dividends. Without those, it can show a lead of a point or more a year that an investor would not have had.
+For a professional, a high-yield screen of large companies is best read as a list of shares the market has marked down, each of which needs a check of whether the dividend is covered by earnings and cash flow, not as an expected return. At the end of 2008 the highest yields in the Dow belonged to banks and a conglomerate that cut their dividends early the next year. A backtest of such a rule needs every member that ever was in the index, yields cleaned of special dividends and spin-offs, and returns after the tax on the larger dividends. Without those, the result can move by half a point to a point a year, as much as the gap the rule is meant to win.
 
 [^ohiggins]: [Michael O'Higgins with John Downes, Beating the Dow, HarperCollins, 1991](https://openlibrary.org/books/OL2219327M){:target="_blank"}
 [^mst]: [Grant McQueen, Kay Shields and Steven R. Thorley, Does the "Dow-10 Investment Strategy" Beat the Dow Statistically and Economically?, Financial Analysts Journal, 1997](https://doi.org/10.2469/faj.v53.n4.2101){:target="_blank"}
@@ -384,13 +384,13 @@ For a professional, a high-yield screen of large companies is best read as a lis
 
 ### Data and method
 
-**Source:** the members of the Dow Jones Industrial Average at the end of every year from 1999 to 2024, rebuilt by undoing the dated index changes, newest first, via FinancialModelingPrep (the changes are recorded from 1994). Daily closes, adjusted closes and dividends of every member and of DIA (SPDR Dow Jones Industrial Average ETF Trust) via Yahoo Finance, January 1998 to December 2025, and for Walgreens, which is missing from Yahoo Finance, via FinancialModelingPrep.
+**Source:** the members of the Dow Jones Industrial Average at the end of every year from 1999 to 2024, rebuilt by undoing the dated index changes, newest first, via FinancialModelingPrep (the changes are recorded from 1994). Daily closes, adjusted closes and dividends of the members and of DIA (SPDR Dow Jones Industrial Average ETF Trust) via Yahoo Finance, January 1998 to December 2025, and for Walgreens, which is missing from Yahoo Finance, via FinancialModelingPrep.
 
 **How the series is built:** on the last trading day of each year the members are ranked by dividend yield, and the ten highest are held at equal weights through the next calendar year, with dividends reinvested. Adjusted closes include dividends and spin-offs. All members is every member of the year-end at equal weights. DIA follows the price-weighted Dow and is after its costs.
 
 **What I did to it:** the yield is the latest regular dividend of the year times the number of payments in the year, over the closing price, so a cut late in the year counts. Payments more than twice the median of the eight before are left out as one-off payments (special dividends and spin-offs booked as dividends). The old Alcoa trades under AA in the data, DowDuPont under DD. DuPont is left out before its 2017 merger with Dow, because its dividends and prices before the merger are on different share bases in the data and give it a yield of 11% at the end of 2008. A member that leaves the index during the year stays in the portfolio until the year ends. The yearly gap between the dogs and all members averaged -0.6 points from 2010 to 2025 (t-value -0.3) and 0.7 points from 2000 to 2025 (t-value 0.5).
 
-**Limits:** General Motors (a member to 2009), Kodak and the old AT&T Corp (both to 2004) have no prices and are left out of both portfolios, so the gap of the 2000s is likely too high. Returns are before trading costs and taxes. Sixteen years with complete data are too few to tell a small gap from chance, and the Dow's thirty companies are a narrow slice of the market.
+**Limits:** General Motors (a member to 2009), Kodak and the old AT&T Corp (both to 2004) have no prices and are left out of both portfolios, so the gap of the 2000s could be off in either direction. With DuPont's dividends before the merger scaled down by the break in the series at the merger (a factor of 1.55), it is never among the ten from 2010, and all members return 12.5% a year from 2010 to 2025 instead of 12.4%. Returns are before trading costs and taxes. Sixteen years with complete data are too few to tell a small gap from chance, and the Dow's thirty companies are a narrow slice of the market.
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which rebuilds the members of the Dow on past dates and reads their prices and dividends ([Discovery docs](/projects/financetoolkit/docs/discovery)). The Python button on each chart shows the code and the MCP button a question that returns the data behind it.
 

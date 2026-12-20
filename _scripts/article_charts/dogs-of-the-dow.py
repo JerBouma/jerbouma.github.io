@@ -203,9 +203,9 @@ def main():
             "format": "percent",
             "x": [str(y) for y in result.index],
             "series": [{"name": "Dogs minus all members", "data": [r(v) for v in gap]}],
-            "markers": [{"x": "2009", "label": "Banks"}, {"x": "2020", "label": "Oil crash"}],
+            "markers": [{"x": "2020", "label": "Oil crash"}],
             "note": [
-                "From 2000 to 2009 three members have no prices in the data: General Motors, Kodak and the old AT&T Corp. They are left out of both portfolios, so the gap of those years is likely too high. From 2010 every member is in the data except DuPont before its 2017 merger.",
+                "From 2000 to 2009 three members have no prices in the data: General Motors, Kodak and the old AT&T Corp. They are left out of both portfolios, so the gap of those years could be off in either direction. From 2010 every member is in the data except DuPont before its 2017 merger.",
                 f"The average yearly gap was {gap.loc[2010:].mean() * 100:.1f} points from 2010 to 2025 (t-value {t_full:.1f}) and {gap.mean() * 100:.1f} points from 2000 to 2025 (t-value {t_all:.1f}): neither can be told apart from chance.",
             ],
         },

@@ -168,16 +168,12 @@
    ],
    "markers": [
     {
-     "x": "2009",
-     "label": "Banks"
-    },
-    {
      "x": "2020",
      "label": "Oil crash"
     }
    ],
    "note": [
-    "From 2000 to 2009 three members have no prices in the data: General Motors, Kodak and the old AT&T Corp. They are left out of both portfolios, so the gap of those years is likely too high. From 2010 every member is in the data except DuPont before its 2017 merger.",
+    "From 2000 to 2009 three members have no prices in the data: General Motors, Kodak and the old AT&T Corp. They are left out of both portfolios, so the gap of those years could be off in either direction. From 2010 every member is in the data except DuPont before its 2017 merger.",
     "The average yearly gap was -0.6 points from 2010 to 2025 (t-value -0.3) and 0.7 points from 2000 to 2025 (t-value 0.4): neither can be told apart from chance."
    ]
   },
