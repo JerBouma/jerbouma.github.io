@@ -4,8 +4,8 @@ seo_title: "TIPS Breakeven Inflation vs Realised Inflation, 1999 to 2025"
 date: 2028-09-14 15:00:00 +0200
 last_modified_at: 2028-09-14
 permalink: /articles/tips-breakeven-inflation
-excerpt: "From 1999 to 2015 the 10-year US breakeven averaged 2.2%, exactly the inflation of the decades that followed. But a higher breakeven did not come before a hotter decade."
-description: "TIPS breakeven inflation tested against realised US inflation from 1999 to 2025, with UK gilts from 1987: right on average, no timing, and misleading in 2008."
+excerpt: "Over ten years, the inflation priced into US government bonds matched the inflation that followed on average. But a higher price for inflation did not come before a hotter decade."
+description: "TIPS breakeven inflation tested against the US inflation that followed, 1999 to 2025, with UK gilts from 1987: right on average, no help with timing, misleading in 2008."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -13,11 +13,11 @@ collection: article
 tags: [Macroeconomics, Tested on Data]
 share: true
 series: ideas
-standfirst: "The gap between a nominal Treasury and an inflation-protected one is read every day as the inflation the market expects. I checked what that number said against the inflation that came after it, in the US from 1999 and in the UK from 1987."
+standfirst: "The gap between the yield of an ordinary Treasury and an inflation-protected one is read every day as the inflation the market expects. I checked that number against the inflation that actually came after it, in the US from 1999 and in the UK from 1987."
 key_points:
-  - "From 1999 to 2015 the 10-year US breakeven averaged 2.2%, and consumer prices over the following ten years also rose 2.2% a year on average."
-  - "A higher breakeven did not come before a hotter decade: a flat 2% missed the inflation that followed by less, although with fewer than two separate decades of data none of the forecasts can be ranked with confidence."
-  - "The breakeven also holds premia: in November 2008 the 5-year was -1.8%, while prices then rose about 1.9% a year over the next five years."
+  - "Over ten years the market's inflation price was right on average: both it and the inflation that followed came to about 2.2% a year."
+  - "It could not tell a hot decade from a cool one. A plain guess of 2% did at least as well, although there is too little data to say which forecast is better."
+  - "The price holds more than expected inflation. In the panic of 2008 it pointed to falling prices, at a time when inflation-protected bonds were hard to sell, and prices kept rising."
 cover:
   image: /assets/images/articles/tips-breakeven-inflation/cover.jpg
   alt: "Black-and-white photograph of a woman at a desk leafing through a tall stack of printed sheets of $50 government bonds, with more sheets spread on the table in front of her."
@@ -28,15 +28,15 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-Investors who bought a 10-year Treasury in the average month from 1999 to 2015 gave up about 2.2% a year against an inflation-protected bond of the same maturity. Over the ten years that followed each of those months, US consumer prices rose by 2.2% a year on average.
+From 1999 to 2015, an investor who picked an ordinary 10-year Treasury over an inflation-protected one was in effect betting, in the average month, that inflation would stay below about 2.2% a year. Over the ten years that followed, US consumer prices rose by almost exactly that, 2.2% a year on average.
 
-Did the bond market predict inflation? On average it did, and over ten years it came very close. But it could not tell a hot decade from a cool one. In the years in which it priced more inflation, less inflation tended to follow, and a flat 2% would have missed by less. That matters because the breakeven is quoted every day as the market's inflation forecast, and it drives the choice between nominal and inflation-linked bonds in pension funds and liability hedges. I use the Federal Reserve Board's Treasury and TIPS yield curves from 1999 to 2025 against the US consumer price index, and the Bank of England's gilt curves from 1987 as a check.
+Did the bond market predict inflation? On average it did. But it could not tell a hot decade from a cool one: when it priced more inflation, less tended to follow, and a plain guess of 2% did at least as well. That matters because this price, the breakeven, is quoted every day as the market's inflation forecast, and pension funds use it to choose between ordinary and inflation-linked bonds. I use the Federal Reserve Board's Treasury and TIPS yield curves from 1999 to 2025 against the US consumer price index, and the Bank of England's gilt curves from 1987 as a check.
 
 ## The Breakeven Is the Inflation at Which Both Bonds Earn the Same
 
 Irving Fisher set out in 1896 that lenders who see prices rising ask for a higher interest rate to make up for it.[^fisher] Inflation-linked bonds let you read that compensation off the market. The US Treasury first sold Treasury Inflation-Protected Securities (TIPS) in January 1997. They pay a fixed real rate on a principal that rises with the consumer price index, while an ordinary Treasury pays a fixed nominal rate. The gap between the two yields is the breakeven: if inflation comes in above it, the TIPS ends up ahead, and below it, the nominal bond does.
 
-John Campbell and Robert Shiller made the case for such bonds a year before they existed, partly because their prices would show what investors expected inflation to be.[^scorecard] If they are right, the breakeven should be a fair forecast of the inflation that follows. From 1999 to 2025 it mostly stayed in a narrow band near 2%, with two clear breaks and a shorter dip in between:
+John Campbell and Robert Shiller made the case for such bonds a year before they existed, partly because their prices would show what investors expected inflation to be.[^scorecard] If they are right, the breakeven should be a fair forecast of the inflation that follows. For most of the time since 1999 the market priced inflation at around 2%, and it took a financial crisis, a pandemic and an inflation surge to move it far away:
 
 {% capture code_history %}
 ```python
@@ -54,13 +54,11 @@ breakeven = (1 + nominal[["5Y", "10Y"]]) / (1 + real[["5Y", "10Y"]]) - 1
 {% endcapture %}
 {% include ft-chart.html id="tbe-history" src="/assets/data/article-charts.json" label="US 5-year and 10-year breakeven inflation, January 1999 to December 2025" code=code_history mcp="What was the US 5-year and 10-year breakeven inflation rate at the end of each month from January 1999 to December 2025, from the Federal Reserve Board zero-coupon Treasury and TIPS curves?" %}
 
-**The 10-year breakeven averaged about 2.2% and rarely left a band of one point around it.** The first break came at the end of 2008, after Lehman Brothers failed, when the 5-year breakeven fell below zero. A shorter fall followed in March 2020, as the pandemic closed down economies. The second break came in 2021 and 2022, when US inflation climbed to its highest in four decades as the economy reopened after the pandemic, and the 10-year breakeven rose to almost 3%.
-
-Taken at face value, that breakeven said prices would be lower after five years than at the start, which had not happened in the US since the 1930s. The rest of this test checks how far a breakeven can be read as a forecast at all.
+**The 10-year breakeven stayed close to 2% for most of these years.** It broke away twice. At the end of 2008, after Lehman Brothers failed, the 5-year breakeven fell below zero, which taken at face value meant prices would be lower after five years than at the start, something the US had not seen since the 1930s. In 2021 and 2022, when US inflation climbed to its highest in four decades as the economy reopened after the pandemic, the 10-year breakeven rose to almost 3%. A shorter dip came in March 2020, when the pandemic closed down economies.
 
 ## Over Ten Years It Was Right on Average
 
-To test the breakeven as a forecast, I set each month's breakeven against what consumer prices actually did over the following five or ten years. The two lines come close and then pull apart again:
+To test the breakeven as a forecast, I set each month's breakeven against what consumer prices actually did over the following ten years, and over the following five. Some years the market priced too much inflation and some years too little:
 
 {% capture code_us %}
 ```python
@@ -84,13 +82,13 @@ for years in (10, 5):
 {% endcapture %}
 {% include ft-chart.html id="tbe-us" src="/assets/data/article-charts.json" label="US breakeven inflation against the inflation of the following 10 and 5 years" code=code_us mcp="For each month from January 1999 to December 2015, what was the US 10-year breakeven inflation rate, and how much did the US consumer price index rise per year over the ten years that followed?" %}
 
-**Over ten years the breakeven and the inflation that followed both averaged 2.2% a year.** In about half of the months the breakeven came within half a point of what followed. So the market's price was a fair one, as neither the buyer of TIPS nor the buyer of nominal Treasuries was paid more on average. The TIPS ended ahead in about half of the ten-year windows.
+**Over ten years the breakeven and the inflation that followed both averaged 2.2% a year.** That makes the market's price a fair one, as neither the buyer of TIPS nor the buyer of ordinary Treasuries was paid more on average, and each came out ahead about half of the time.
 
-The 5-year breakeven did worse, and almost all of that comes from one episode. In months from 2004 to 2016 it averaged 1.9%, the same as the inflation that followed. In the four years before 2021, five-year windows ran straight into the inflation of 2021 and 2022, and prices rose about 4% a year against the 1.7% the market had priced. In those years the inflation-protected bond paid off as it is meant to, and over all the five-year windows it ended ahead in almost two out of three.
+The five-year breakeven did worse, and almost all of that comes from one episode. Bonds bought in the four years before 2021 ran straight into the inflation of 2021 and 2022, and prices rose more than twice as fast as the market had priced. In those years the inflation-protected bond paid off, which is what it is there for.
 
 ## It Could Not Tell a Hot Decade From a Cool One
 
-A forecast that is right on average can still be useless for timing. A breakeven of 2.6% should come before more inflation than one of 1.7%. In the data it did not:
+A forecast that is right on average can still be useless for timing. If the breakeven carried real information, a year in which it was high should have been followed by a hotter decade than a year in which it was low, and in these years that did not happen:
 
 {% capture code_scatter %}
 ```python
@@ -122,13 +120,13 @@ januaries = forecasts[forecasts.index.month == 1][["Breakeven", "Followed"]]
 {% endcapture %}
 {% include ft-chart.html id="tbe-scatter" src="/assets/data/article-charts.json" label="US 10-year breakeven in each January from 1999 to 2015 against inflation over the following ten years" code=code_scatter mcp="For each January from 1999 to 2015, what was the US 10-year breakeven inflation rate and the yearly rise in US consumer prices over the following ten years?" %}
 
-**In the Januaries from 2004 to 2011, other than 2009, the breakeven stood at about 2.5% or more, and most of the decades that followed averaged less than 2% inflation a year.** The hottest decade, the one from 2015 that took in the surge of 2021, started from one of the lowest breakevens, and the lowest of all, in 1999 when TIPS were new, was followed by more inflation than average. January 2013 is the exception, with the highest breakeven and a decade that ran warm. Taken together, the relationship ran the wrong way, if anything.
+**In the years in which the market priced the most inflation, the decade that followed was mostly cooler than average.** The hottest decade, the one from 2015 that took in the surge of 2021, started from one of the lowest breakevens. If anything, the link ran the wrong way.
 
-The simplest forecasts did at least as well. A flat 2%, the inflation goal the Federal Reserve made explicit in 2012, missed the inflation of the following decade by about 0.4 points on average, against about 0.6 for the breakeven. The inflation of the past ten years and the Cleveland Fed's model of expected inflation did about as well as the breakeven. These windows overlap, though, and 17 years of starting months hold fewer than two decades that don't share any months. With so little, none of these forecasts can be ranked with confidence, and the flat 2% has the advantage of hindsight: no one knew in 1999 that inflation would average close to it.
+The simplest forecast did at least as well. A flat 2%, the inflation goal the Federal Reserve made explicit in 2012, missed by less than the breakeven. There are two caveats to that. The flat 2% has the advantage of hindsight, as no one knew in 1999 that inflation would average close to it. And these years hold fewer than two decades that don't overlap, which is too little to say with confidence which forecast is better.
 
-## In Britain Implied Inflation Ran High Until 1997
+## In Britain the Market Priced Too Much Inflation Until the Bank Became Independent
 
-Gilts give a longer test. Britain has issued index-linked gilts since 1981, and the Bank of England publishes the implied inflation from 1985. These gilts pay the Retail Prices Index, so that is the inflation I compare them with. The decade starts in 1987, and one month stands out:
+British government bonds, gilts, give a longer test. Britain has issued index-linked gilts since 1981, and the Bank of England publishes the inflation they imply, the British version of the breakeven, from 1985. These gilts pay the Retail Prices Index, so that is the inflation I compare them with. One month changed the picture:
 
 {% capture code_uk %}
 ```python
@@ -148,13 +146,13 @@ for years in (10, 5):
 {% endcapture %}
 {% include ft-chart.html id="tbe-uk" src="/assets/data/article-charts.json" label="UK implied inflation against RPI inflation over the following 10 and 5 years, 1987 to 2025" code=code_uk mcp="For each month from January 1987 to December 2015, what was the UK 10-year implied inflation of gilts from the Bank of England, and how much did the UK Retail Prices Index rise per year over the ten years that followed?" %}
 
-**Until the spring of 1997, gilts priced about 5.3% inflation a year for the coming decade, and prices rose by about 3.1%.** Investors had lived through the inflation of the 1970s and 1980s and kept asking to be paid for it. In May 1997 the new Labour government handed the Bank of England control of interest rates, and implied inflation fell that same day, a story told in [the article on Bank of England independence](/articles/bank-of-england-independence-1997). From June 1997 to 2015 the 10-year implied inflation averaged about 2.8%, against 3.2% that followed.
+**Until the spring of 1997, gilts priced about 5% inflation a year for the coming decade, and prices rose by only about 3%.** Investors had lived through the inflation of the 1970s and 1980s and kept asking to be paid for it. In May 1997 the new Labour government handed the Bank of England control of interest rates, and implied inflation fell that same day, a story told in [the article on Bank of England independence](/articles/bank-of-england-independence-1997). After that, the market's price came close to the inflation that followed.
 
-That is the before-and-after check, and it points the same way as the US. Where the central bank was trusted, the market's price was close on average. Where it wasn't yet, the price held a premium for inflation that never came. In both countries the large misses came in clusters, around a change of regime.
+So Britain points the same way as the US. Once the central bank was trusted, the market's price was about right on average. Before that, it held a premium for inflation that never came.
 
-## Where It Misleads: Liquidity Pulled It Down in 2008
+## Where It Misleads: In 2008 It Pointed to Falling Prices
 
-The breakeven is the inflation at which both bonds earn the same, which is not quite the inflation the market expects. On top of expected inflation it holds a premium that investors in nominal bonds ask for the risk of inflation, and it loses the extra yield TIPS pay because they are harder to sell. Stefania D'Amico, Don Kim and Min Wei estimated that this second part pushed TIPS yields up to a point above where they should have been when TIPS were new, and up to three points in the financial crisis of 2007 and 2008.[^tips] Set against the Cleveland Fed's model of expected inflation, which takes both premia out:
+The breakeven is the inflation at which both bonds earn the same, which is not quite the inflation the market expects. Two other things sit in it. Investors in ordinary bonds ask for a little extra for the risk that inflation surprises them, which pushes the breakeven up. And TIPS are harder to sell, so they have to offer a higher yield, which pushes it down. Stefania D'Amico, Don Kim and Min Wei found that this second effect was largest in the financial crisis of 2007 and 2008.[^tips] The Cleveland Fed publishes a model of expected inflation that takes both out, and the breakeven drifted far below it in that crisis:
 
 {% capture code_gap %}
 ```python
@@ -176,17 +174,15 @@ gap = breakeven - model[["5Y", "10Y"]]
 {% endcapture %}
 {% include ft-chart.html id="tbe-gap" src="/assets/data/article-charts.json" label="US breakeven inflation minus the Cleveland Fed's expected inflation, 1999 to 2025" code=code_gap mcp="What was the gap between the US 5-year breakeven inflation rate and the 5-year expected inflation of the Cleveland Fed model at the end of each month from January 1999 to December 2025?" %}
 
-**In November 2008 the 5-year breakeven stood at -1.8%, about 3.6 points below expected inflation.** Prices then rose by about 1.9% a year over the next five years, close to what the model expected. In the weeks after Lehman, investors and banks sold whatever they could, and TIPS were among the hardest bonds to sell. Anyone who read that breakeven as a forecast of deflation, and bought nominal bonds on it, gave up about three and a half points a year against TIPS over the next five years.
+**In November 2008 the 5-year breakeven stood at -1.8%, a forecast of falling prices, and prices then rose by about 1.9% a year.** In the weeks after Lehman, investors and banks sold whatever they could, and TIPS were among the hardest bonds to sell. Anyone who read that breakeven as a forecast of deflation, and bought ordinary bonds on it, did far worse than with TIPS over the next five years. The early years after TIPS were new carry the same trap on a smaller scale.
 
-The early years carry the same trap. From 1999 to 2002 the 5-year breakeven sat about a point below expected inflation, and the 5-year windows that started then missed by about as much. Taking out those years and the windows that ran into 2021, the 5-year breakeven of 2004 to 2016 matched the inflation that followed almost to the decimal.
-
-The premium can also turn the other way. In 2021 the 5-year breakeven ran about a point above expected inflation, as investors paid more for protection when prices started to rise. A rising breakeven in that kind of year says as much about the price of insurance as about the inflation people expect.
+The effect can also turn the other way. In 2021 the breakeven ran above expected inflation, as investors paid more for protection when prices started to rise. A rising breakeven in that kind of year says as much about the price of insurance as about the inflation people expect.
 
 ## What This Means for an Inflation Hedge
 
-The textbook view holds up. An inflation-linked bond protects against inflation, and over these years the price of that protection was fair. TIPS paid the inflation that came whatever the breakeven was, and over ten years the breakeven matched the inflation that followed on average. What the data doesn't support is reading the breakeven as a forecast with timing in it. A high breakeven did not come before a hotter decade, and the largest misses came around regime changes and market stress, when the premia moved most.
+The textbook view holds up. An inflation-linked bond protects against inflation, and over these years the price of that protection was fair: over ten years the breakeven matched the inflation that followed on average. What the data doesn't support is reading the breakeven as a forecast of when inflation will run hot. A high breakeven did not come before a hotter decade, and the largest misses came around a change of regime or a market panic.
 
-For a professional, the breakeven is best used as the hurdle it is: the inflation above which an inflation-linked bond beats a nominal one. A liability hedge in TIPS or index-linked gilts is insurance against a change in the inflation regime, as in 2021. Betting on beating the breakeven paid off about as often as not in these data. Next to that, the breakeven is worth reading against a measure of expected inflation that takes the premia out, such as the Cleveland Fed's model. A sharp fall in the breakeven during a sell-off is first of all a sign of stress in the TIPS market.
+For a professional, the breakeven is best used as the hurdle it is: the inflation above which an inflation-linked bond beats an ordinary one. A hedge in TIPS or index-linked gilts is insurance against a change in the inflation regime, as in 2021, and betting on beating the breakeven paid off about as often as not. Next to that, it is worth reading the breakeven against a measure of expected inflation such as the Cleveland Fed's model. **A sharp fall in the breakeven during a sell-off is first of all a sign of stress in the TIPS market.**
 
 [^fisher]: [Fisher, I. (1896). Appreciation and Interest. Publications of the American Economic Association, 11(4)](https://archive.org/details/appreciationinte00fish){:target="_blank"}
 [^scorecard]: [Campbell, J. Y., and Shiller, R. J. (1996). A Scorecard for Indexed Government Debt. NBER Working Paper 5587](https://www.nber.org/papers/w5587){:target="_blank"}
