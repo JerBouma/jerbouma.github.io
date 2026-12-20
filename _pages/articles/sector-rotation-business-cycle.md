@@ -4,7 +4,7 @@ seo_title: "Sector Rotation and the Business Cycle: 16 Recessions Tested"
 date: 2028-10-26 15:00:00 +0200
 last_modified_at: 2028-10-26
 permalink: /articles/sector-rotation-business-cycle
-excerpt: "Staples, health care and utilities beat the US market in 14 of 16 recessions since 1926. Bought when the NBER announced each recession, from 1980, they trailed it by about 6 points."
+excerpt: "Looking back, staples, health care and utilities beat the US market in 14 of 16 recessions since 1926. Bought on the official recession dates, which come months late, they trailed it."
 description: "Sector rotation through the business cycle tested on US industries from 1926 to 2025: which sectors led in 16 recessions and recoveries, and what happened on the NBER's own dates."
 layout: single
 classes: wide-sidebar article-document
@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "Hold staples and utilities in a recession, switch to carmakers and retailers when it ends. The sector clock is one of the best-known ideas in portfolio strategy, and a century of US recessions shows both why it is taught and why it is hard to use."
 key_points:
-  - "Staples, health care and utilities, held together, beat the whole US market in 14 of the 16 recessions from 1926 to 2020, by about 8 points in the average one."
-  - "In the year after a recession ended, consumer durables such as cars and appliances beat the market in 14 of the 16, and the market had usually bottomed about four months before the end."
-  - "The recession dates are known only months later. Bought when the NBER announced each recession from 1980 and sold when it announced the end, the same three sectors trailed the market by about 6 points."
+  - "Looking back, staples, health care and utilities held together beat the US market in 14 of the 16 recessions since 1926, by about 8 points in the average one."
+  - "Makers of cars and other durable goods led in the year after almost every recession, but share prices usually hit bottom months before the recession ended."
+  - "Recessions are made official months late. Bought and sold on those announcements since 1980, the same defensive shares trailed the market by about 6 points."
 cover:
   image: /assets/images/articles/sector-rotation-business-cycle/cover.jpg
   alt: "A painting of a village at the end of winter under a dark, stormy sky, with bare trees, men cutting branches and a river with wrecked ships below snowy mountains."
@@ -30,13 +30,13 @@ cover:
 
 In the 18 months of the 2008-09 recession, the one around the global financial crisis, the whole US stock market lost about a third of its value. Shares of food and drink companies, drugmakers and utilities lost about a fifth. Results like that are why many investment courses teach a sector clock: own the defensive sectors while the economy shrinks, and switch to the cyclical ones, such as carmakers and retailers, once it starts to grow again.
 
-Does the clock hold up across a century of US recessions? With hindsight it does. Staples, health care and utilities beat the market in 14 of the 16 recessions since 1926, and consumer durables led in the year after 14 of them. But the official dates come months after the turns, and bought in the month the NBER announced each recession from 1980, the defensive sectors trailed the market by about 6 points. The question matters because rotating between sectors is one of the most common ways to act on an economic view. I use Kenneth French's 12 US industry portfolios from 1926 to 2025 and the NBER's recession dates. The test covers when sectors led, not whether defensive shares lower a portfolio's risk, which they do.
+Does the clock hold up across a century of US recessions? Looking back, it does. In the 16 US recessions since 1926, food and drink makers, drugmakers and utilities beat the market in all but two, and makers of cars and other durable goods led in the year after almost every one. However, a recession is only made official months after it starts, and an investor who switched on those announcements since 1980 would have trailed the market with the same defensive shares. I use Kenneth French's 12 US industry portfolios from 1926 to 2025 and the NBER's recession dates. The test covers which sectors led and when, not whether defensive shares lower a portfolio's risk, which they do.
 
 ## The Sector Clock From a 1995 Guide
 
 Sam Stovall of Standard & Poor's made the clock popular in his Guide to Sector Investing, published in 1995.[^stovall] The idea is that companies earn their money at different points of the cycle. People keep buying food, medicine and electricity in a recession, so the profits of those companies hold up. Cars, furniture and machines are purchases that can wait, so their makers' profits fall hardest when the economy shrinks and recover fastest when it grows.
 
-The dates of the cycle come from the National Bureau of Economic Research (NBER), whose committee marks the month of each peak and each trough in US activity.[^nber] A recession here runs from the month after a peak to the trough. Across the 16 of them since 1926, the sectors the clock calls defensive came out on top:
+The dates of the cycle come from the National Bureau of Economic Research (NBER), whose committee marks the month in which US activity peaks and the month in which it hits bottom, the trough.[^nber] A recession here runs from the month after a peak to the trough. Across the 16 recessions since 1926, the sectors the clock calls defensive came out on top:
 
 {% capture code_recession %}
 ```python
@@ -75,7 +75,7 @@ print(gaps.mean().sort_values(ascending=False).round(3), (gaps > 0).sum().sort_v
 {% endcapture %}
 {% include ft-chart.html id="srb-recession" src="/assets/data/article-charts.json" label="Return of 12 US sectors minus the market in the average recession and the number of recessions each sector led, 1926 to 2020" code=code_recession mcp="Using Kenneth French's 12 US industry portfolios and the NBER recession indicator from 1926 to 2025, how much more or less than the whole US market did each industry return in each recession, and in how many recessions did each one beat the market?" %}
 
-**Consumer staples beat the market in 14 of the 16 recessions, health care and retail in 13, and utilities in 12.** Manufacturing, energy and the group of mines, builders and transport companies did so in only three to six. In the average recession, health care and staples came out about 10 points ahead of the market. Sixteen recessions are not many, but a pattern that holds in 14 of them is too regular to be chance.
+**Consumer staples beat the market in 14 of the 16 recessions, and health care and retail in 13.** Manufacturing, energy and the makers of cars and other durable goods did so in fewer than half. Sixteen recessions are not many, but a pattern that holds this often is too regular to be chance.
 
 ## Defensive Shares Lost Less in Recessions
 
@@ -125,15 +125,15 @@ print(each.round(3), (each["Gap"] > 0).sum())
 {% endcapture %}
 {% include ft-chart.html id="srb-each" src="/assets/data/article-charts.json" label="Return of staples, health care and utilities minus the US market in each recession, 1926 to 2020" code=code_each mcp="Using Kenneth French's 12 US industry portfolios and the NBER recession indicator, what was the return of consumer non-durables, health care and utilities at equal weights and of the whole US market in each recession from 1926 to 2020?" %}
 
-**The lead was about 8 points in the average recession, and in six of the 16 it was a lead in losses.** From 1929 to 1933, in the Great Depression, the defensive basket lost about two thirds of its value against almost four fifths for the market. Those shares still fell with the market, only by less.
+**In the average recession the basket came out about 8 points ahead of the market.** In the worst recessions the basket still fell, only by less than the market. In the Great Depression, from 1929 to 1933, the basket lost about two thirds of its value and the market almost four fifths.
 
-The market itself rose in half of the 16 recessions, about 4% in the median one. Stocks look ahead. Eugene Fama and Kenneth French showed that the return investors expect is highest when business conditions are poor, so prices often recover while the economy is still shrinking.[^ff89] That also means the defensive lead is not simply a matter of these shares moving less than the market. With the market about flat over the average recession, moving less predicts almost no gap at all, and the lead is too large to be chance.
+The market itself rose in half of the 16 recessions. Share prices look ahead, and Eugene Fama and Kenneth French showed that the return investors expect is highest when business conditions are poor, so prices often recover while the economy is still shrinking.[^ff89] Because the market was about flat in the average recession, defensive shares moving less than the market can't explain the lead, which is also too large to be chance.
 
-There is a price for holding them all the time. Outside recessions the basket trailed the market by about 1.6 points a year, which took back most of what it gained in the bad years. Over the whole century from 1926 it returned 10.8% a year, against 10.3% for the market.
+Holding the basket all the time has a price, as it trailed the market in the years between recessions. That took back most of what it gained in the bad years, and over the whole century it ended up only about half a point a year ahead of the market.
 
-## Cyclical Shares Took Over Before the Recession Ended
+## Durable Goods Led the Recoveries
 
-The clock's second half says that cyclical shares lead once the economy turns. In the 12 months after each trough, carmakers and other makers of durable goods led most often:
+The clock's second half says that cyclical shares lead once the economy turns. In the year after each recession ended, carmakers and other makers of durable goods led most often:
 
 {% capture code_recovery %}
 ```python
@@ -180,13 +180,13 @@ print(around[[k for k, v in falls.items() if v <= -0.10]].median(axis=1).round(1
 {% endcapture %}
 {% include ft-chart.html id="srb-recovery" src="/assets/data/article-charts.json" label="Return of 12 US sectors minus the market in the year after a recession ended, and the US market around the end of recessions, 1926 to 2021" code=code_recovery mcp="Using Kenneth French's 12 US industry portfolios and the NBER recession indicator, how much more or less than the whole US market did each industry return in the 12 months after each recession ended, from 1927 to 2021?" %}
 
-**Consumer durables beat the market in the year after 14 of the 16 recessions, by about 11 points in the median one.** Two years make the average look far larger: the year from the spring of 1933, when Roosevelt took office and the banks reopened, and the year from the spring of 2020, when lockdowns ended and Tesla was part of the group. Without those two, durables still led in 12 of the 14 other recoveries. Utilities and telecom lagged most, and staples and health care were about level with the market.
+**Consumer durables beat the market in the year after 14 of the 16 recessions, by about 11 points in the typical one.** Utilities and telecom lagged most, and staples and health care were about level with the market, as the clock predicts.
 
-The turn in share prices came first. In the eight recessions in which the market fell by at least a tenth, it hit its low about four months before the recession ended in the median case, and before the end in seven of them. The exception was 2001, when the fall in technology shares that began in 2000 went on for almost a year after the economy turned. An investor who waited for the recovery to show in the economic data had missed the first and largest part of it.
+Share prices turned before the economy did. In the recessions in which the market fell by at least a tenth, it typically hit its low about four months before the recession ended. The exception was 2001, when the fall in technology shares that began in 2000 went on for almost a year after the economy turned. An investor who waited for the recovery to show in the economic data had missed the first and largest part of it.
 
 ## Where It Misleads: The Dates Come Months Late
 
-Every result above uses dates that nobody knew at the time. The NBER's committee announces a peak or a trough once the data leaves no doubt, and its announcements page starts in 1979. For the six recessions since then, the start was announced 4 to 12 months after the peak, and the end 8 to 21 months after the trough. Twice, in 1991, after the short recession around the Gulf War, and in 2020, the recession had already ended by the day its start was announced. Holding the defensive sectors from the announcement of each peak to the announcement of its trough gives a different picture:
+Every result above uses dates that nobody knew at the time. The NBER's committee announces a peak or a trough only once the data leaves no doubt, months and sometimes more than a year later. Twice, in 1991, after the short recession around the Gulf War, and in 2020, the recession had already ended by the day its start was announced. For the six recessions since 1980, holding the defensive sectors from the announcement of each peak to the announcement of its trough gives a different picture:
 
 {% capture code_timing %}
 ```python
@@ -234,15 +234,15 @@ print(timing.round(3), timing.mean().round(3))
 {% endcapture %}
 {% include ft-chart.html id="srb-timing" src="/assets/data/article-charts.json" label="Return of staples, health care and utilities minus the US market during recessions and between the NBER announcements, recessions from 1980" code=code_timing mcp="Using Kenneth French's 12 US industry portfolios, how did consumer non-durables, health care and utilities at equal weights do against the whole US market from June 1980 to July 1981, January 1982 to July 1983, May 1991 to December 1992, December 2001 to July 2003, December 2008 to September 2010 and June 2020 to July 2021?" %}
 
-**With hindsight the defensive sectors led by about 7 points in the average recession since 1980, and between the announcements they trailed by about 6.** They came out ahead in only one of the six announcement periods and level in one, while the market rose by a quarter to a half in five of them. By the time the recession was official, the market had moved on to the recovery. Six periods are too few to tell the gap apart from chance. The timing explains it, as the announcements came after most of the defensive lead had been earned.
+**Bought and sold on the announcement dates, the defensive sectors trailed the market by about 6 points in the average recession since 1980.** They fell behind in four of the six, and the two-month recession of 2020 accounts for much of the average. By the time a recession was official, the market was usually recovering already, and most of the defensive lead had been earned. With hindsight dates, the same basket led by about 7 points in these six recessions. Six periods are too few to tell the gap apart from chance, although the late dates are a plain reason for it.
 
-A perfect rotation, one that knew every date in advance and held the defensive basket in each recession, would have earned 12.0% a year from 1926 to 2025, against 10.3% for the market. Since 1980 that rotation gives 13.2% against 12.2%, and the same rotation on the announcement dates 11.5%. The pattern itself held up across periods: the basket led in 11 of the 12 recessions before 1990 and in three of the four after it, and without the Great Depression its average lead stays close to 8 points. Trading costs are a small part of the story, with about one switch every three years. The difference between the paper result and the real one comes from knowing when the cycle has turned.
+Since 1980, a rotation that knew every date in advance would have beaten the market by about a point a year, and the same rotation on the announcement dates fell behind it. The pattern in the sectors held before and after 1990, and trading costs matter little with about one switch every three years. The gap between the paper result and the real one comes from knowing when the cycle has turned.
 
 ## What This Means for a Sector Allocation
 
 The textbook is right about what the sectors do. Companies that sell food, medicine and power held up better than the market in almost every US recession since 1926, and makers of cars and other durable goods led in almost every recovery. Those are reliable features of the sectors, and they are why defensive shares lower the risk of a portfolio in a downturn.
 
-The data does not support timing the switch on the official cycle. Share prices turned months before the economy, and the NBER dates came months after it, so a rotation on those dates would have bought defensive shares as the market recovered. For a professional, the sector clock is best used to describe how a portfolio is exposed to the cycle, through its weights in staples, utilities and durables, rather than as a timing rule. Any backtest of a rotation should use only the information that was public on each date, because hindsight dates can make a rotation look like it added almost 2 points a year when it did not.
+The data does not support timing the switch on the official cycle. Share prices turned months before the economy, and the NBER dates came months after it, so a rotation on those dates would have bought defensive shares as the market recovered. For a professional, the sector clock is best used to describe how a portfolio is exposed to the cycle, through its weights in staples, utilities and durables, and not as a timing rule. Any backtest of a rotation should use only the information that was public on each date, because hindsight dates can make a rotation look like it beat the market when it did not.
 
 [^stovall]: [Sam Stovall, Standard & Poor's Guide to Sector Investing, McGraw-Hill, 1995](https://openlibrary.org/works/OL9305545W){:target="_blank"}
 [^nber]: [National Bureau of Economic Research, Business Cycle Dating Committee announcements](https://www.nber.org/research/business-cycle-dating/business-cycle-dating-committee-announcements){:target="_blank"}
