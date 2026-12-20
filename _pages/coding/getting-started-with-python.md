@@ -10,23 +10,17 @@ sidebar:
   nav: "modelling"
 ---
 
-More and more financial models in Python are built with an {% include tip.html t="agent" label="AI agent" %}, and that changes what you need to learn. This page explains what agentic development is and why I no longer think writing every line by hand is a realistic way to build a model. It then covers what you need to start, and where the agent should step aside for plain code.
+More and more financial models in Python are built with an {% include tip.html t="agent" label="AI agent" %}, and that changes what you need to learn. This page explains what agentic development is and why I think it is the realistic way to build a model. It then covers what you need to start, and where the agent should step aside for plain code.
 
 ## What Is Agentic Development?
 
 Agentic development means building software with an AI agent that does the hands-on work. You describe a task, and the agent reads your project, writes or changes files, runs commands and tests, looks at the result and tries again until the task is done. The agent is an {% include tip.html t="llm" %} in a loop, with access to your files and a terminal. An autocomplete suggestion only finishes the line you are typing; the agent keeps going until the task is done.
 
-For financial modelling in Python this changes where your time goes. You spend less of it typing and looking up syntax, and more of it deciding what the model should do and checking that it does it.
+For financial modelling in Python this changes where your time goes. You spend less of it typing and looking up syntax, and more of it deciding what the model should do and checking that it does it. I don't think writing every line of a model yourself is a realistic way to work anymore. A financial model rests on a long tail of libraries, data providers and conventions, and it has to be tested, documented and kept up to date. An agent handles that tail well, and anyone doing it by hand will fall behind. Manual work still gives you understanding, which is why the basics below stay part of this guide: you learn them to judge what the agent writes.
 
 How does this differ from {% include tip.html t="vibecoding" label="vibe coding" %}? The agent is the same, the rules are not:
 
 {% include mf-split.html ltitle="Vibe coding" lsub="Prompt until it works" licon="comments" ltone="agent" rtitle="Agentic development" rsub="You own the result" ricon="sitemap" rtone="you" logic="Accept whatever runs|Code you never read|No tests, checked by eye|Fine for a throwaway script" agent="You own the architecture|Every change is a diff you read|Tests and linters check it|Built to be right and to last" %}
-
-## Why Manual Programming Is No Longer Feasible
-
-I don't think writing every line of a model yourself is a realistic way to work anymore. Typing code is no longer the scarce part. What is scarce is knowing what the model should do and whether the result is right, and that is where people who work with an agent spend their time.
-
-There is also a practical side. A financial model rests on a long tail of libraries, data providers and conventions, and it has to be tested, documented and kept up to date. An agent handles that tail well, and anyone doing it by hand will fall behind colleagues and open-source projects that don't. Manual work still gives you understanding, which is why the basics below stay part of this guide. You learn them to judge what the agent writes, since you will not out-type it.
 
 ## What You Need
 

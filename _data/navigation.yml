@@ -4238,8 +4238,6 @@ modelling:
     children:
       - title: "What Is Agentic Development?"
         url: /modelling/getting-started#what-is-agentic-development
-      - title: "Why Manual Programming Is No Longer Feasible"
-        url: /modelling/getting-started#why-manual-programming-is-no-longer-feasible
       - title: "What You Need"
         url: /modelling/getting-started#what-you-need
       - title: "Setting Up"
