@@ -67,7 +67,7 @@ def around(series: pd.Series, year: int, before: int = 4, after: int = 8) -> pd.
 
 
 def charts() -> dict:
-    economics = Economics(start_date="1790-01-01", end_date="1930-12-31")
+    economics = Economics(start_date="1790-01-01", end_date="2025-12-31")
     out = {}
 
     inflation = years(economics.get_inflation_rate(period="yearly")).astype(float)
@@ -75,18 +75,21 @@ def charts() -> dict:
     uk_prices_long = price_level(inflation["United Kingdom"], "1814")
     prices = pd.DataFrame({"United States": us_prices_long, "United Kingdom": uk_prices_long}).loc["1810":"1830"]
     us_inflation = inflation.loc["1810":"1830", ["United States"]]
+    us_to_2025 = pd.DataFrame({"United States": us_prices_long}).loc["1810":"2025"]
     out["p19-prices"] = {
         "type": "tabs",
         "title": "Consumer prices in the United States and the United Kingdom",
-        "subtitle": "Yearly, 1810 to 1830: the consumer price level with 1814 = 100, and the yearly change of American consumer prices",
+        "subtitle": "Yearly, 1810 to 1830: the consumer price level with 1814 = 100 and the yearly change of American consumer prices, and the American price level from 1810 to 2025 on a log scale",
         "note": [
             "The price level is built from the database's yearly inflation rates and set to 100 in 1814, the last year of the War of 1812 and the year American prices were highest.",
             "Consumer prices of these years are a reconstruction from a small number of goods, mostly food and fuel in a few cities. The database repeats the American price index of 1818 in 1819, so the zero of that year is a value carried forward and not a measurement.",
+            "On the longest view the scale is logarithmic, so equal steps are equal percentage changes. American prices fell in 45 of the 85 years from 1815 to 1899 and in 2 of the 76 years from 1950 to 2025.",
         ],
         "source": GMD,
         "tabs": [
             tab("Price level", line("Consumer price level", prices, {"United States": "United States", "United Kingdom": "United Kingdom"}, "number", 1)),
             tab("Yearly change", line("Yearly change of American consumer prices", us_inflation, {"United States": "United States"}, "percent", kind="bar")),
+            tab("1810 to 2025", line("American consumer price level, 1814 = 100", us_to_2025, {"United States": "United States"}, "number", 1, log=True)),
         ],
     }
 
@@ -102,6 +105,7 @@ def charts() -> dict:
         "note": [
             "The values are in the dollars of each year, so they fall when prices fall, also when the same number of bales and barrels is shipped.",
             "The low values of 1813 and 1814 are the British blockade in the War of 1812. The share of GDP divides by an estimate of output made long afterwards, so read it for the size of the swing and not for the level.",
+            "Rothbard's index of the prices of the export staples at Charleston, which is not in the dataset, stood at 169 in August 1818 and at 77 in June 1819.",
         ],
         "source": GMD,
         "tabs": [
@@ -178,6 +182,11 @@ def charts() -> dict:
         "uk prices 1821 vs 1818": uk_prices_long.loc["1821"] / uk_prices_long.loc["1818"] - 1,
         "uk prices 1821 vs 1814": uk_prices_long.loc["1821"] / uk_prices_long.loc["1814"] - 1,
         "uk prices high": uk_prices_long.loc["1800":"1830"].idxmax(),
+        "us prices first year above 1814": next(y for y in p.loc["1815":].index if p.loc[y] > 100),
+        "us prices 2025 (1814=100)": p.loc["2025"],
+        "us inflation 2025": inflation["United States"].loc["2025"],
+        "us inflation gaps 1810-2025": int(inflation["United States"].loc["1810":"2025"].isna().sum()),
+        "falling us years 1815-1899, 1950-2025": (int((inflation["United States"].loc["1815":"1899"] < 0).sum()), int((inflation["United States"].loc["1950":"2025"] < 0).sum())),
         "years of falling us prices 1815-1821": int((inflation["United States"].loc["1815":"1821"] < 0).sum()),
         "exports": exports.loc["1810":"1830"].round(1).to_dict(),
         "imports": imports.loc["1810":"1830"].round(1).to_dict(),
