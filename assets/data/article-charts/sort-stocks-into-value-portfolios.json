@@ -1,0 +1,203 @@
+{
+ "charts": {
+  "vsort-groups": {
+   "type": "tabs",
+   "title": "Return of five groups sorted on a valuation ratio",
+   "subtitle": "Return per year of each fifth of the Dow 30, equally weighted, sorted again every month, February 2016 to December 2025",
+   "source": "Company filings and daily prices via FinancialModelingPrep, monthly returns February 2016 to December 2025, data to 31 December 2025",
+   "note": [
+    "At the end of every month the 30 companies of the Dow Jones Industrial Average as it stood in January 2016 are sorted on the ratio into five groups of six, held for a month with equal weights and sorted again. The return per year is the monthly returns compounded over the 119 months.",
+    "The ratios use the price at the end of each month and the latest annual statements that had been filed by then. A company with a loss has a negative P/E and lands in the cheapest group."
+   ],
+   "tabs": [
+    {
+     "type": "bar",
+     "label": "P/E",
+     "title": "Return of five groups sorted on the price-to-earnings ratio",
+     "x": [
+      "Cheapest fifth",
+      "Second",
+      "Middle",
+      "Fourth",
+      "Most expensive fifth"
+     ],
+     "series": [
+      {
+       "name": "Return per year",
+       "data": [
+        0.1382,
+        0.1602,
+        0.183,
+        0.1229,
+        0.1298
+       ]
+      }
+     ],
+     "format": "percent"
+    },
+    {
+     "type": "bar",
+     "label": "P/B",
+     "title": "Return of five groups sorted on the price-to-book ratio",
+     "x": [
+      "Cheapest fifth",
+      "Second",
+      "Middle",
+      "Fourth",
+      "Most expensive fifth"
+     ],
+     "series": [
+      {
+       "name": "Return per year",
+       "data": [
+        0.1467,
+        0.1001,
+        0.175,
+        0.1386,
+        0.174
+       ]
+      }
+     ],
+     "format": "percent"
+    }
+   ]
+  },
+  "vsort-years": {
+   "type": "bar",
+   "title": "Return of the cheapest and the most expensive fifth by P/E",
+   "subtitle": "Return per calendar year of each group of six Dow 30 companies, equally weighted, sorted again every month, 2016 (from February) to 2025",
+   "source": "Company filings and daily prices via FinancialModelingPrep, monthly returns February 2016 to December 2025, data to 31 December 2025",
+   "x": [
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ],
+   "format": "percent",
+   "series": [
+    {
+     "name": "Cheapest fifth",
+     "data": [
+      0.2713,
+      0.1834,
+      -0.1038,
+      0.2663,
+      0.0652,
+      0.1734,
+      -0.0042,
+      0.116,
+      0.0982,
+      0.3858
+     ]
+    },
+    {
+     "name": "Most expensive fifth",
+     "data": [
+      0.0913,
+      0.1664,
+      0.1014,
+      0.2803,
+      0.2866,
+      0.1987,
+      -0.2102,
+      0.1777,
+      0.074,
+      0.2133
+     ]
+    }
+   ],
+   "markers": [
+    {
+     "x": "2020",
+     "label": "Pandemic"
+    },
+    {
+     "x": "2022",
+     "label": "Rate rises"
+    }
+   ]
+  },
+  "vsort-chance": {
+   "type": "coef",
+   "title": "The most expensive minus the cheapest fifth",
+   "subtitle": "Average return per year of the most expensive fifth of the Dow 30 minus the cheapest, in percentage points, with its 95% interval, February 2016 to December 2025",
+   "source": "Company filings and daily prices via FinancialModelingPrep, monthly returns February 2016 to December 2025, data to 31 December 2025",
+   "x": [
+    "P/E, monthly, equal weights",
+    "P/E, value weights",
+    "P/E, held a year",
+    "P/B, monthly, equal weights"
+   ],
+   "coef": [
+    -1.77,
+    -3.43,
+    1.66,
+    1.17
+   ],
+   "low": [
+    -12.45,
+    -15.43,
+    -10.35,
+    -9.44
+   ],
+   "high": [
+    8.91,
+    8.57,
+    13.68,
+    11.78
+   ],
+   "p": [
+    0.7455,
+    0.5748,
+    0.7861,
+    0.829
+   ],
+   "note": [
+    "The average monthly difference in return times twelve. The interval uses Newey-West standard errors, which allow for returns that are related from one month to the next. A grey bar does not differ from zero at the 5% level: the t-statistic of the first is -0.3.",
+    "Value weights weigh each company by its market value at the end of the month before. Held a year sorts once a year instead of every month. All four use only the annual statements filed by each date."
+   ]
+  },
+  "vsort-ratios": {
+   "type": "hbar",
+   "title": "How well each ratio ranked the next year's returns",
+   "subtitle": "Average rank correlation between a ratio at the end of a month and the return over the next twelve months, Dow 30, January 2016 to December 2025",
+   "source": "Company filings and daily prices via FinancialModelingPrep, monthly returns February 2016 to December 2025, data to 31 December 2025",
+   "x": [
+    "Price to book",
+    "Price to earnings",
+    "Price to free cash flow",
+    "Price to sales",
+    "EV to EBITDA",
+    "Earnings yield",
+    "Dividend yield",
+    "Dividend payout ratio"
+   ],
+   "series": [
+    {
+     "name": "Information coefficient",
+     "data": [
+      0.045,
+      0.025,
+      0.015,
+      0.002,
+      -0.013,
+      -0.025,
+      -0.11,
+      -0.123
+     ]
+    }
+   ],
+   "format": "ratio",
+   "note": [
+    "The information coefficient is the rank correlation, across the 30 companies, between a ratio and the return that follows. Above zero means the companies with a high value went on to return more, below zero that those with a low value did. 1 would be a perfect ranking.",
+    "Each value is the average over the months from January 2016, with returns that run to December 2025. The twelve-month windows overlap, so neighbouring months share most of their returns."
+   ]
+  }
+ }
+}
