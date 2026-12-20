@@ -157,7 +157,7 @@ conditional_value_at_risk = assets.risk.get_conditional_value_at_risk(period="ye
 
 The gap between the two lines is the part the Value at Risk leaves out. In 2020 the S&P 500's worst days lost 5.5% on average, against a Value at Risk of 3.2%, so the tail was about 1.7 times as deep as the threshold suggested. For Johnson & Johnson the gap was widest in 2018 and 2020, years in which a few very large falls sat in an otherwise quiet share.
 
-A wide gap means fat tails: most bad days are modest, and a handful are far worse. That is why the Conditional Value at Risk is the better figure when you care about the size of the losses and not only how often they happen. It rests on about 13 days a year, so a single crash moves it a lot.
+A wide gap means the tails are fat, so most bad days are modest and a handful are far worse. That is why the Conditional Value at Risk is the better figure when you care about the size of the losses and not only how often they happen. It rests on about 13 days a year, so a single crash moves it a lot.
 
 <div class="ca-take"><p>Look at the Conditional Value at Risk next to the Value at Risk. A wide gap between them means a few days do most of the damage.</p></div>
 
@@ -228,7 +228,7 @@ share_of_value_at_risk = component_value_at_risk.drop("Portfolio") / component_v
 
 Over the whole period the portfolio's Value at Risk was about 1.8%, well below the 2.5% you get from averaging the three assets' own figures. The risk is spread very unevenly, though: **Nvidia, a third of the money, carried about four fifths of the portfolio's Value at Risk.** The Treasury fund carried the least, as its bad days rarely fell on the same days as Nvidia's.
 
-This is the figure to look at before you rebalance. Equal weights in money are far from equal weights in risk, and the component Value at Risk shows by how much.
+Look at this figure before you rebalance, since equal weights in money are far from equal weights in risk. The component Value at Risk shows by how much.
 
 <div class="ca-take"><p>Split the portfolio's Value at Risk by holding. The one that carries most of it is where a change in weight matters most.</p></div>
 
@@ -256,9 +256,9 @@ maximum_drawdown_whole_period = assets.risk.get_maximum_drawdown(period="all")
 {% endcapture %}
 {% include ft-chart.html id="varhow-2022" src="/assets/data/article-charts.json" label="A bad day and a bad year in 2022" code=code_2022 mcp="For TLT and the S&P 500, give the 95 percent historical Value at Risk of the daily returns of 2022 and the maximum drawdown within 2022, and the same two figures over the whole period from 2015 to 2025." %}
 
-The reason is how the fund lost its money. Bond prices fall when yields rise, and in 2022 yields rose in most months, so the fund lost a little on many days instead of a lot on a few. The Value at Risk only sees the size of single days and missed the fact that they kept coming in the same direction. **The Treasury fund's fall within 2022 was about half as deep again as the S&P 500's, while its bad days were smaller.**
+The reason is how the fund lost its money. Bond prices fall when yields rise, and in 2022 yields rose in most months, so the fund lost a little on many days instead of a lot on a few. The Value at Risk only looks at the size of single days, so it missed that they kept coming in the same direction. **The Treasury fund's fall within 2022 was about half as deep again as the S&P 500's, while its bad days were smaller.**
 
-The same holds over the whole period from 2015 to 2025: the fund's daily Value at Risk was 1.5%, a little below the S&P 500's 1.7%, while its deepest fall was 48% against 34%. A Value at Risk scaled up from one day to a year, with the square root of time, makes the same mistake: it assumes the days are independent, while a slow trend like rising rates links them.
+The same holds over the whole period from 2015 to 2025: the fund's daily Value at Risk was 1.5%, a little below the S&P 500's 1.7%, while its deepest fall was 48% against 34%. A Value at Risk scaled up from one day to a year, with the square root of time, makes the same mistake, because it assumes the days are independent while a slow trend like rising rates links them.
 
 There are two more traps. The first is the window. A Value at Risk from a calm year is small, and the next year can be very different: the S&P 500's figure for 2017, one of its quietest years, was about a sixth of the one for 2020. The second is the confidence level. At 95% the Value at Risk ignores the worst 5% of days by design, which is why it belongs next to the Conditional Value at Risk and never on its own.
 
