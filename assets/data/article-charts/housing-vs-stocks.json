@@ -6,7 +6,7 @@
    "subtitle": "Compounded real total return per year, after inflation, over the years each country has both, 1871 to 2020",
    "source": "Jordà, Schularick and Taylor, Macrohistory Database (R6), returns after inflation, data to 2020",
    "note": [
-    "Housing returns are house price changes plus rents after maintenance, other running costs and depreciation; share returns include reinvested dividends. Both are before taxes and the costs of buying and selling. Averaged over every country and year, housing returned 6.9% and shares 6.7%.",
+    "Housing returns are house price changes plus rents after maintenance, other running costs and depreciation; share returns include reinvested dividends. Both are before taxes and the costs of buying and selling.",
     "Each country counts the years in which both returns exist: from 73 years in Portugal (from 1948) to 150 in France. Countries are sorted by how far housing was ahead. The Macrohistory Database is used under its non-commercial licence (CC BY-NC-SA 4.0). It ends in 2020."
    ],
    "x": [
@@ -79,8 +79,8 @@
    "subtitle": "Yearly real total returns, after inflation, over the years each country has both, 1871 to 2020",
    "source": "Jordà, Schularick and Taylor, Macrohistory Database (R6), returns after inflation, data to 2020",
    "note": [
-    "Volatility is the standard deviation of the yearly returns. In the typical country it was 9% a year for housing and 20% for shares, and housing swung less in all 16.",
-    "The correlation of housing and share returns, a measure from -1 to 1 of how far they move together, was 0.14 in the typical country: 0.32 before 1950 (13 countries with at least 20 years) and 0.03 from 1950."
+    "Volatility is the standard deviation of the yearly returns. A year with a loss is a year in which the return after inflation was below zero.",
+    "The correlations before 1950 count the 13 countries with at least 20 years of both returns before 1950; Japan, Italy and Portugal have fewer."
    ],
    "tabs": [
     {
@@ -226,7 +226,7 @@
    "source": "Jordà, Schularick and Taylor, Macrohistory Database (R6), returns after inflation, data to 2020",
    "note": [
     "Each decade counts the countries with at least 8 of its 10 years of both returns: 11 to 16 countries. The decade of the 2020s, with one year of data, is left out.",
-    "From 1980 to 2020 shares returned more than housing in 13 of 16 countries; from 1870 to 1949 housing returned more in 12 of the 13 countries with at least 20 years."
+    "The typical country is the median of the countries counted in each decade, so it can be a different country for housing and for shares."
    ],
    "x": [
     "1900s",
@@ -286,8 +286,8 @@
    "subtitle": "Yearly real total returns, after inflation, over the years each country has both, 1871 to 2020",
    "source": "Jordà, Schularick and Taylor, Macrohistory Database (R6), returns after inflation, data to 2020",
    "note": [
-    "A house price index is an average of sales or valuations over the year, so one year's return partly repeats the last: the correlation of each year with the year before was 0.34 for housing in the typical country and 0.06 for shares. Unsmoothed with David Geltner's method (each year's return minus that correlation times last year's, divided by one minus it), housing volatility in the typical country rises to 12%. Australia, Italy and the US, where the correlation is below zero, are left as measured.",
-    "The cost tab takes 2 percentage points a year off every housing return, about what the database's authors estimate for the costs of buying and selling a house (under 1 point a year) and property taxes (under 1 point). The rents are already after maintenance, running costs and depreciation."
+    "A house price index is an average of sales or valuations over the year, so one year's return partly repeats the last: the correlation of each year with the year before was 0.34 for housing in the typical country and 0.06 for shares. The unsmoothed returns take that repeated part out (David Geltner's method, in Data and method). Australia, Italy and the US, where the correlation is below zero, are left as measured.",
+    "The costs are taken off every year's housing return and nothing off shares. The database's authors put the yearly cost of buying and selling at under 1 point for housing and about the same for shares, and property taxes at under 1 point a year more for housing. One point is their net extra cost for housing; two points loads all of housing's trading costs on top, with none for shares."
    ],
    "tabs": [
     {
@@ -419,6 +419,27 @@
         0.0007,
         -0.0066,
         -0.0085
+       ]
+      },
+      {
+       "name": "After 1 point",
+       "data": [
+        0.06,
+        0.0374,
+        0.0263,
+        0.0244,
+        0.014,
+        0.0136,
+        0.009,
+        0.0085,
+        0.0052,
+        0.0051,
+        -0.0003,
+        -0.003,
+        -0.0043,
+        -0.0094,
+        -0.0167,
+        -0.0185
        ]
       },
       {

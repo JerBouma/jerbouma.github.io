@@ -85,7 +85,7 @@ def main():
         "subtitle": "Compounded real total return per year, after inflation, over the years each country has both, 1871 to 2020",
         "source": JST,
         "note": [
-            f"Housing returns are house price changes plus rents after maintenance, other running costs and depreciation; share returns include reinvested dividends. Both are before taxes and the costs of buying and selling. Averaged over every country and year, housing returned {pooled_h.mean():.1%} and shares {pooled_s.mean():.1%}.",
+            "Housing returns are house price changes plus rents after maintenance, other running costs and depreciation; share returns include reinvested dividends. Both are before taxes and the costs of buying and selling.",
             f"Each country counts the years in which both returns exist: from 73 years in Portugal (from 1948) to 150 in France. Countries are sorted by how far housing was ahead. {LICENCE}",
         ],
         "x": [names.get(c, c) for c in order],
@@ -116,8 +116,8 @@ def main():
         "subtitle": "Yearly real total returns, after inflation, over the years each country has both, 1871 to 2020",
         "source": JST,
         "note": [
-            f"Volatility is the standard deviation of the yearly returns. In the typical country it was {h_vol.median():.0%} a year for housing and {s_vol.median():.0%} for shares, and housing swung less in all 16.",
-            f"The correlation of housing and share returns, a measure from -1 to 1 of how far they move together, was {corr.median():.2f} in the typical country: {corr_before.median():.2f} before 1950 ({len(corr_before)} countries with at least 20 years) and {corr_after.median():.2f} from 1950.",
+            f"Volatility is the standard deviation of the yearly returns. A year with a loss is a year in which the return after inflation was below zero.",
+            f"The correlations before 1950 count the {len(corr_before)} countries with at least 20 years of both returns before 1950; Japan, Italy and Portugal have fewer.",
         ],
         "tabs": [
             {"label": "Volatility", "type": "bar", "x": [names.get(c, c) for c in order2],
@@ -153,7 +153,7 @@ def main():
         "source": JST,
         "note": [
             f"Each decade counts the countries with at least 8 of its 10 years of both returns: {min(counts)} to {max(counts)} countries. The decade of the 2020s, with one year of data, is left out.",
-            f"From 1980 to 2020 shares returned more than housing in {periods['1980 to 2020']['countries'] - periods['1980 to 2020']['housing_ahead']} of {periods['1980 to 2020']['countries']} countries; from 1870 to 1949 housing returned more in {periods['1870 to 1949']['housing_ahead']} of the {periods['1870 to 1949']['countries']} countries with at least 20 years.",
+            "The typical country is the median of the countries counted in each decade, so it can be a different country for housing and for shares.",
         ],
         "x": decades,
         "series": [{"name": "Housing", "data": r(dh)}, {"name": "Shares", "data": r(ds)}],
@@ -168,6 +168,7 @@ def main():
     for cost in [0.0, 0.01, 0.02]:
         rate = (housing - cost).apply(compounded)
         costs[cost] = {"ahead": int((rate > s_rate).sum()), "median_gap": (rate - s_rate).median()}
+    gap_1 = (housing - 0.01).apply(compounded) - s_rate
     gap_2 = (housing - 0.02).apply(compounded) - s_rate
     facts.update(unsmoothed_median=h_uns.median(), unsmoothed_below_shares=int((h_uns < s_vol).sum()),
                  unsmoothed_ratio=(h_uns / s_vol).median(), autocorr_median=autocorr.median().to_dict(),
@@ -180,8 +181,8 @@ def main():
         "subtitle": "Yearly real total returns, after inflation, over the years each country has both, 1871 to 2020",
         "source": JST,
         "note": [
-            f"A house price index is an average of sales or valuations over the year, so one year's return partly repeats the last: the correlation of each year with the year before was {autocorr['housing'].median():.2f} for housing in the typical country and {autocorr['shares'].median():.2f} for shares. Unsmoothed with David Geltner's method (each year's return minus that correlation times last year's, divided by one minus it), housing volatility in the typical country rises to {h_uns.median():.0%}. Australia, Italy and the US, where the correlation is below zero, are left as measured.",
-            "The cost tab takes 2 percentage points a year off every housing return, about what the database's authors estimate for the costs of buying and selling a house (under 1 point a year) and property taxes (under 1 point). The rents are already after maintenance, running costs and depreciation.",
+            f"A house price index is an average of sales or valuations over the year, so one year's return partly repeats the last: the correlation of each year with the year before was {autocorr['housing'].median():.2f} for housing in the typical country and {autocorr['shares'].median():.2f} for shares. The unsmoothed returns take that repeated part out (David Geltner's method, in Data and method). Australia, Italy and the US, where the correlation is below zero, are left as measured.",
+            "The costs are taken off every year's housing return and nothing off shares. The database's authors put the yearly cost of buying and selling at under 1 point for housing and about the same for shares, and property taxes at under 1 point a year more for housing. One point is their net extra cost for housing; two points loads all of housing's trading costs on top, with none for shares.",
         ],
         "tabs": [
             {"label": "Smoothing", "type": "bar", "x": [names.get(c, c) for c in order2],
@@ -191,6 +192,7 @@ def main():
              "format": "percent"},
             {"label": "Gap after costs", "type": "bar", "x": [names.get(c, c) for c in order3],
              "series": [{"name": "Before costs", "data": r(gap[order3].values)},
+                        {"name": "After 1 point", "data": r(gap_1[order3].values)},
                         {"name": "After 2 points", "data": r(gap_2[order3].values)}],
              "format": "percent"},
         ],
