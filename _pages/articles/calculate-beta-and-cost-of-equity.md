@@ -4,7 +4,7 @@ seo_title: "Beta and Cost of Equity in Python: CAPM Step by Step"
 date: 2027-08-17 15:00:00 +0200
 last_modified_at: 2027-08-17
 permalink: /articles/calculate-beta-and-cost-of-equity
-excerpt: "Coca-Cola's beta fell to 0.05 in 2024, which put its cost of equity at 4.5%, barely above the 10-year Treasury. Four worked examples in Python with beta, the window it is measured over and the cost of equity it leads to."
+excerpt: "Coca-Cola's beta was 0.05 in 2025, which put its cost of equity at 4.5%, barely above the 10-year Treasury yield. Four worked examples in Python with beta, the window it is measured over and the cost of equity it leads to."
 description: "Calculate a stock's beta and its CAPM cost of equity in Python, pick the window and estimator, and see why a one-year beta can give a cost of equity that is far too low."
 layout: single
 classes: wide-sidebar article-document
@@ -17,7 +17,7 @@ standfirst: "Beta says how much a share moves with the market, and the capital a
 key_points:
   - "Tesla's beta was above 2 in every year from 2023 to 2025, Amazon's about 1.5 and Coca-Cola's fell to 0.05, which gave a cost of equity of about 14% for Tesla and 4.5% for Coca-Cola in 2025."
   - "Coca-Cola's beta was close to zero because the market explained almost none of its daily moves in 2024 and 2025, not because the share stopped moving."
-  - "A beta from five years of monthly returns, pulled towards 1, puts Coca-Cola's cost of equity at 6.8% for 2025 instead of 4.5%."
+  - "A beta from five years of monthly returns, pulled towards 1, puts Coca-Cola's cost of equity at 6.9% for 2025 instead of 4.5%."
 image: /assets/images/articles/calculate-beta-and-cost-of-equity/cover.jpg
 cover:
   image: /assets/images/articles/calculate-beta-and-cost-of-equity/cover.jpg
@@ -28,7 +28,7 @@ cover:
   creator: "Winslow Homer"
   license: "https://creativecommons.org/publicdomain/zero/1.0/"
 ---
-In 2025 the shares of Tesla tended to move more than twice as much as the S&P 500, and those of Coca-Cola hardly moved with it at all. Put into the textbook formula for what shareholders should require, that gave Tesla a cost of equity of about 14% and Coca-Cola one of 4.5%, barely more than a 10-year Treasury paid at the end of that year.
+In 2025 the shares of Tesla tended to move more than twice as much as the S&P 500, and those of Coca-Cola hardly moved with it at all. Put into the textbook formula for what shareholders should require, that gave Tesla a cost of equity of about 14% and Coca-Cola one of 4.5%, barely more than the 4.3% a 10-year Treasury paid on average that year.
 
 How do you calculate a stock's beta and its cost of equity? Beta is the slope of a stock's returns on those of the market, and the capital asset pricing model (CAPM) of William Sharpe turns it into a required return: the risk-free rate plus beta times the extra return investors want for holding shares. With the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, both are one method call for as many companies as you like. Below are four worked examples with share prices up to 31 December 2025, retrieved on 20 December 2026, and a section on the trap that gave Coca-Cola its 4.5%.
 
@@ -200,7 +200,7 @@ That is the reason behind Coca-Cola's beta of 0.05. The share still carried plen
 
 <div class="ca-q"><span class="ca-q__avatar"><i class="fas fa-user" aria-hidden="true"></i></span><p>Give the cost of equity of Coca-Cola, Amazon and Tesla for each fiscal year from 2015 to 2025, as calculated in their weighted average cost of capital.<span class="ca-q__tool">Finance Toolkit · cost_of_capital · get_weighted_average_cost_of_capital</span></p></div>
 
-The CAPM cost of equity is the risk-free rate plus beta times the equity risk premium, the extra return investors require for holding shares over government bonds. The Toolkit calculates it as part of the weighted average cost of capital (WACC), with the 10-year Treasury yield at each year end as the risk-free rate, that year's beta and the equity risk premium that Aswath Damodaran estimates for the United States, 4.46% in his update of January 2026. To get it:
+The CAPM cost of equity is the risk-free rate plus beta times the equity risk premium, the extra return investors require for holding shares over government bonds. The Toolkit calculates it as part of the weighted average cost of capital (WACC), with the average 10-year Treasury yield of each year as the risk-free rate, that year's beta and the equity risk premium that Aswath Damodaran estimates for the United States, 4.46% in his update of January 2026. To get it:
 
 ```python
 wacc = stocks.models.get_weighted_average_cost_of_capital()
@@ -222,7 +222,7 @@ cost_of_equity = wacc.xs("Cost of Equity", level=1)
 {% endcapture %}
 {% include ft-chart.html id="betahow-cost-of-equity" src="/assets/data/article-charts.json" label="Cost of equity of Coca-Cola, Amazon and Tesla" code=code_cost_of_equity mcp="Give the cost of equity of Coca-Cola (KO), Amazon (AMZN) and Tesla (TSLA) for each fiscal year from 2015 to 2025, from their weighted average cost of capital." %}
 
-All three rose from 2022, the year the Federal Reserve raised rates faster than at any time since the early 1980s to fight inflation, because a higher risk-free rate lifts every cost of equity by the same amount. Beta decides the gaps between them. In 2025 Tesla's cost of equity was about 14%, Amazon's about 10% and Coca-Cola's 4.5%, with the 10-year Treasury at 4.2% at the end of that year.
+All three rose from 2022, the year the Federal Reserve raised rates faster than at any time since the early 1980s to fight inflation, because a higher risk-free rate lifts every cost of equity by the same amount. Beta decides the gaps between them. In 2025 Tesla's cost of equity was about 14%, Amazon's about 10% and Coca-Cola's 4.5%, with the 10-year Treasury at 4.3% on average that year.
 
 The output also holds the cost of debt, the tax rate, the market values of equity and debt and the WACC itself. The premium is Damodaran's latest estimate, used for every year because the source keeps no history of it, so the earlier years show what today's premium would have given. To use your own premium, pass `market_risk_premium=0.05`, for example.
 
@@ -240,21 +240,21 @@ from financetoolkit import Toolkit
 stocks = Toolkit(["KO", "AMZN", "TSLA"], api_key="FINANCIAL_MODELING_PREP_KEY", start_date="2010-01-01", end_date="2025-12-31")
 
 blume_beta = stocks.performance.get_beta(period="monthly", rolling=60, method="blume")
-treasury = stocks.get_treasury_data(risk_free_rate="10y", period="yearly")
+treasury = stocks.get_treasury_data(risk_free_rate="10y")
 premium = stocks.get_market_risk_premium().loc["United States", "Total Equity Risk Premium"]
 
-# The beta at each year end, next to the 10-year Treasury yield at that year end
+# The beta at each year end, next to the average 10-year Treasury yield of that year
 year_end_beta = blume_beta[blume_beta.index.month == 12]
 year_end_beta.index = year_end_beta.index.year
 risk_free_rate = treasury["Adj Close", "10 Year"]
-risk_free_rate.index = risk_free_rate.index.year
+risk_free_rate = risk_free_rate.groupby(risk_free_rate.index.year).mean()
 
 cost_of_equity = year_end_beta.mul(premium).add(risk_free_rate, axis=0)
 ```
 {% endcapture %}
-{% include ft-chart.html id="betahow-steadier" src="/assets/data/article-charts.json" label="Cost of equity with a one-year and a five-year beta" code=code_steadier mcp="For Coca-Cola (KO), Amazon (AMZN) and Tesla (TSLA), give the Blume-adjusted beta from the 60 monthly returns up to December of each year from 2015 to 2025, the 10-year Treasury yield at the end of each of those years and the total equity risk premium of the United States, and calculate the cost of equity as the yield plus beta times the premium." %}
+{% include ft-chart.html id="betahow-steadier" src="/assets/data/article-charts.json" label="Cost of equity with a one-year and a five-year beta" code=code_steadier mcp="For Coca-Cola (KO), Amazon (AMZN) and Tesla (TSLA), give the Blume-adjusted beta from the 60 monthly returns up to December of each year from 2015 to 2025, the average 10-year Treasury yield of each of those years and the total equity risk premium of the United States, and calculate the cost of equity as the yield plus beta times the premium." %}
 
-With the five-year Blume beta, Coca-Cola's cost of equity for 2025 is 6.8% instead of 4.5%, and in every year it stays more than two and a half percentage points above the Treasury yield. Tesla's comes down from about 14% to 11%, because its beta is pulled towards 1 as well. **The choice of window alone moved Coca-Cola's cost of equity by more than two percentage points.** In a valuation that discounts cash flows for decades, a gap of that size changes the value a lot.
+With the five-year Blume beta, Coca-Cola's cost of equity for 2025 is 6.9% instead of 4.5%, and in every year it stays more than two and a half percentage points above the Treasury yield. Tesla's comes down from about 14% to 11%, because its beta is pulled towards 1 as well. With the plain five-year beta of 0.39 it would be about 6%. **The window and the Blume adjustment together moved Coca-Cola's cost of equity by more than two percentage points.** In a valuation that discounts cash flows for decades, a gap of that size changes the value a lot.
 
 There are two more traps. The first is the method called `get_capital_asset_pricing_model`, which sounds like the cost of equity. It uses the return the market actually made in each year, so it gives the return a stock should have earned given what happened, the yardstick for Jensen's alpha. For 2022, a year in which the S&P 500 fell, it gives Coca-Cola a required return below zero. For a forward-looking cost of equity, use the WACC calculation or build it as above.
 
@@ -288,9 +288,9 @@ To check whether a company can carry its debts before you value it, see [how to 
 
 **Source:** daily share prices of Coca-Cola, Amazon and Tesla and of the SPY ETF for the S&P 500, the companies' financial statements, the 10-year Treasury yield and Aswath Damodaran's equity risk premium by country (his update of January 2026), via Financial Modeling Prep, for 2010 to 2025, retrieved on 20 December 2026.
 
-**How the series is built:** the yearly beta is the covariance of a stock's daily returns with those of SPY within each calendar year, divided by the variance of SPY's returns. The five-year beta uses the 60 monthly returns up to December of each year, and the Blume beta is two thirds of that beta plus one third. The R-squared is the squared correlation of the daily returns within each year. The cost of equity is the 10-year Treasury yield at the end of each year plus beta times Damodaran's total equity risk premium for the United States, 4.46%.
+**How the series is built:** the yearly beta is the covariance of a stock's daily returns with those of SPY within each calendar year, divided by the variance of SPY's returns. The five-year beta uses the 60 monthly returns up to December of each year, and the Blume beta is two thirds of that beta plus one third. The R-squared is the squared correlation of the daily returns within each year. The cost of equity is the average 10-year Treasury yield of each year plus beta times Damodaran's total equity risk premium for the United States, 4.46%.
 
-**What I did to it:** nothing beyond the Toolkit's own calculations, other than adding the year-end yield to the five-year Blume beta times the premium for the last chart. All three companies have fiscal years that end in December.
+**What I did to it:** nothing beyond the Toolkit's own calculations, other than adding each year's average yield to the five-year Blume beta times the premium for the last chart. All three companies have fiscal years that end in December.
 
 **Limits:** the premium is Damodaran's latest estimate, applied to every year, as the source keeps no history of it. Betas move with the window, the benchmark and the estimator, and none of them is the true beta. The cost of equity rests on the CAPM, which history supports only in part.
 

@@ -23,7 +23,7 @@ SLUG = "calculate-beta-and-cost-of-equity"
 OUTPUT = Path(__file__).resolve().parent.parent.parent / "assets" / "data" / "article-charts" / f"{SLUG}.json"
 
 PRICES = "Daily share prices and the S&P 500 (SPY) via FinancialModelingPrep, data to 31 December 2025"
-FILINGS = ("Company filings and daily share prices via FinancialModelingPrep, 10-year Treasury yield, "
+FILINGS = ("Company filings and daily share prices via FinancialModelingPrep, 10-year Treasury yields, "
            "equity risk premium of Aswath Damodaran, data to 31 December 2025")
 YEARS = [str(year) for year in range(2015, 2026)]
 TICKERS = ("KO", "AMZN", "TSLA")
@@ -112,7 +112,7 @@ async def cost_of_equity() -> tuple[dict, dict]:
         "format": "percent",
         "series": [{"name": NAMES[t], "data": values[t]} for t in TICKERS],
         "note": [
-            "The risk-free rate is the 10-year US Treasury yield at the end of each year, the beta is that "
+            "The risk-free rate is the average 10-year US Treasury yield of each year, the beta is that "
             "year's beta from daily returns, and the equity risk premium is Aswath Damodaran's latest total "
             "equity risk premium for the United States, 4.46%, used for every year.",
         ],
@@ -122,9 +122,14 @@ async def cost_of_equity() -> tuple[dict, dict]:
 
 async def steadier(default: dict, blume: dict) -> tuple[dict, dict, dict]:
     """The default cost of equity against one built by hand with the five-year Blume beta."""
-    treasury = await ask("market_data", indicator="get_treasury_data", tickers="KO", risk_free_rate="10y",
-                         period="yearly", start_date="2015-01-01", end_date="2025-12-31", show_columns="Adj Close")
-    risk_free = {row[0]: row[1] for row in treasury["rows"]}
+    # The yearly average of the daily 10-year yield, the risk-free rate the WACC calculation uses,
+    # one year per call so that no answer is cut
+    daily = {}
+    for year in YEARS:
+        treasury = await ask("market_data", indicator="get_treasury_data", tickers="KO", risk_free_rate="10y",
+                             start_date=f"{year}-01-01", end_date=f"{year}-12-31", show_columns="Adj Close", limit=0)
+        daily[year] = [row[1] for row in treasury["rows"] if row[0][:4] == year]
+    risk_free = {year: round(sum(values) / len(values), 4) for year, values in daily.items()}
     premium_table = await ask("market_data", indicator="get_market_risk_premium", tickers="KO", limit=0)
     columns = premium_table["columns"]
     premium = next(row[columns.index("Total Equity Risk Premium")] for row in premium_table["rows"]
@@ -141,12 +146,12 @@ async def steadier(default: dict, blume: dict) -> tuple[dict, dict, dict]:
             {"label": NAMES[t], "type": "line", "title": "", "x": YEARS, "format": "percent",
              "series": [{"name": "One-year beta", "data": default[t]},
                         {"name": "Five-year Blume beta", "data": built[t]},
-                        {"name": "10-year Treasury", "data": rf}]}
+                        {"name": "10-year Treasury, yearly average", "data": rf}]}
             for t in TICKERS
         ],
         "note": [
             "One-year beta: the cost of equity of the WACC calculation, with the beta of each fiscal year's "
-            "daily returns. Five-year Blume beta: the 10-year Treasury yield at the end of each year plus the "
+            "daily returns. Five-year Blume beta: the average 10-year Treasury yield of each year plus the "
             "Blume-adjusted beta of the 60 monthly returns up to December, times the same premium.",
             "The Blume adjustment takes two thirds of the measured beta plus one third, which pulls it towards 1.",
         ],
