@@ -1,7 +1,7 @@
 ---
 title: "Boeing's 737 MAX Grounding: Five Years Without a Profit"
 seo_title: "Boeing 737 MAX Grounding: What It Did to Boeing's Finances"
-date: 2027-04-20 15:00:00 +0200
+date: 2027-09-07 15:00:00 +0200
 last_modified_at: 2027-04-20
 permalink: /articles/boeing-737-max-grounding
 excerpt: "Two new Boeing planes crashed within five months, and the company's best-selling model was kept on the ground for twenty months. When it was allowed to fly again, Boeing was deep in debt and still losing money."

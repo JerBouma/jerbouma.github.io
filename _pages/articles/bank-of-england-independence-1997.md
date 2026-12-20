@@ -1,7 +1,7 @@
 ---
 title: "Bank of England Independence: What 1997 Did to Gilt Yields"
 seo_title: "Bank of England Independence 1997: Inflation and Gilt Yields"
-date: 2027-09-14 15:00:00 +0200
+date: 2028-06-27 15:00:00 +0200
 last_modified_at: 2027-09-14
 permalink: /articles/bank-of-england-independence-1997
 excerpt: "In May 1997 a new Chancellor handed interest rates to the Bank of England. Inflation was already low, and what changed was how far lenders trusted it to stay low."

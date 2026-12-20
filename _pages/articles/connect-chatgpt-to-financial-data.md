@@ -10,7 +10,8 @@ layout: single
 classes: wide-sidebar article-document
 author_profile: false
 collection: article
-tags: [MCP Server]
+series: howto
+tags: [MCP Server, Finance How-to]
 share: true
 standfirst: "ChatGPT can reason about a cost of capital, but it has no filings or price history to calculate one from. Connected to a server that has both, it can give you the actual number."
 key_points:

@@ -1,7 +1,7 @@
 ---
 title: "How Britain Paid for the First World War"
 seo_title: "How Britain Paid for WW1: Taxes Covered 27% of the Cost"
-date: 2027-07-06 15:00:00 +0200
+date: 2028-02-08 15:00:00 +0100
 last_modified_at: 2027-07-06
 permalink: /articles/how-britain-paid-for-first-world-war
 excerpt: "Britain paid for the First World War mostly with borrowed money and rising prices, and the bill came due in the slump that followed."

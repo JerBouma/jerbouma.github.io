@@ -10,7 +10,8 @@ layout: single
 classes: wide-sidebar article-document
 author_profile: false
 collection: article
-tags: [MCP Server]
+series: howto
+tags: [MCP Server, Finance How-to]
 share: true
 standfirst: "Asked for a return on invested capital from memory, a language model tends to give a plausible-sounding mistake. Connected to a server that does the calculation, Claude can give you the actual number."
 key_points:

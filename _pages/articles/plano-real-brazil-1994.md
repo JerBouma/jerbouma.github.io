@@ -1,7 +1,7 @@
 ---
 title: "Brazil's Plano Real: From 47% a Month to 2% in 1994"
 seo_title: "Plano Real: How Brazil Ended Its Inflation in 1994"
-date: 2029-12-18 15:00:00 +0100
+date: 2033-01-04 15:00:00 +0100
 last_modified_at: 2029-12-18
 permalink: /articles/plano-real-brazil-1994
 excerpt: "For years Brazil lived with prices that rose every month, and five plans failed to stop them. In 1994 the sixth one started with a currency nobody could pay with."

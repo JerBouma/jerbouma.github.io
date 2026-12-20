@@ -16,13 +16,13 @@ on:
 
   # Rebuilds every morning so new YouTube shorts (_plugins/youtube_shorts.rb)
   # and the project stats (stars, forks, downloads; _plugins/live_stats.rb)
-  # appear without a commit. The Tuesday, Wednesday and Thursday runs at 13:00 and 14:00 UTC
-  # publish that day's scheduled article at 15:00 Amsterdam time, in summer and in winter
+  # appear without a commit. The Tuesday runs at 13:00 and 14:00 UTC
+  # publish that day's scheduled article (one article a week, every Tuesday) at 15:00 Amsterdam time, in summer and in winter
   # (_plugins/scheduled_articles.rb). The minutes are off the hour on purpose: GitHub
   # skips scheduled runs at the top of the hour when it is busy, and an article stayed hidden.
   schedule:
     - cron: "17 6 * * *"
-    - cron: "7,37 13,14 * * 2,3,4"
+    - cron: "7,37 13,14 * * 2"
 
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:

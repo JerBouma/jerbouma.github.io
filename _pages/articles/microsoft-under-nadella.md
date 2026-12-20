@@ -1,7 +1,7 @@
 ---
 title: "Microsoft Under Nadella: How the Cloud Re-Rated the Shares"
 seo_title: "Microsoft Under Nadella: Cloud Growth and the Share Price"
-date: 2027-06-01 15:00:00 +0200
+date: 2027-11-30 15:00:00 +0100
 last_modified_at: 2027-06-01
 permalink: /articles/microsoft-under-nadella
 excerpt: "Satya Nadella took over a Microsoft whose shares had gone nowhere since 1999. Ten years later the cloud was the largest part of its business, and investors paid far more for each dollar it earned."

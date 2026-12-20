@@ -1,7 +1,7 @@
 ---
 title: "Taper Tantrum 2013: 10-Year Yield Up 1.32 Points"
 seo_title: "Taper Tantrum 2013 Explained: Yields, Term Premium, Currencies"
-date: 2029-10-09 15:00:00 +0200
+date: 2032-08-17 15:00:00 +0200
 last_modified_at: 2029-10-09
 permalink: /articles/taper-tantrum-2013
 excerpt: "In 2013 the Federal Reserve only said that it might buy fewer bonds one day, and bond yields and currencies around the world moved as if it already had."

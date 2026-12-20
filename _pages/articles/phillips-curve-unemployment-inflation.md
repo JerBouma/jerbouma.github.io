@@ -1,7 +1,7 @@
 ---
 title: "The Phillips Curve Tested: Unemployment and Inflation"
 seo_title: "Phillips Curve Data: Inflation and Unemployment Since 1861"
-date: 2027-09-30 15:00:00 +0200
+date: 2030-02-12 15:00:00 +0100
 last_modified_at: 2027-09-30
 permalink: /articles/phillips-curve-unemployment-inflation
 excerpt: "US unemployment was the same in 1963 and 1974, yet prices rose about nine times as fast the second time. Low unemployment pushed inflation up for a while, but how far it went depended on what people expected."

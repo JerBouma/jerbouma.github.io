@@ -1,7 +1,7 @@
 ---
 title: "The US Never Paid Off Its Second World War Debt"
 seo_title: "How Did the US Pay Off Its WW2 Debt? 110.7% to 27.5% of GDP"
-date: 2027-08-17 15:00:00 +0200
+date: 2028-05-02 15:00:00 +0200
 last_modified_at: 2027-08-17
 permalink: /articles/us-debt-after-second-world-war
 excerpt: "The Second World War left the US owing more than a year's output. Thirty years later that burden had shrunk to a quarter, and the debt had not been paid back."

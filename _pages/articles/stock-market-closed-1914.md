@@ -1,7 +1,7 @@
 ---
 title: "When the Stock Market Closed in 1914: 134 Days Without Trading"
 seo_title: "Stock Market Closed in 1914: Why New York and London Shut"
-date: 2030-02-26 15:00:00 +0100
+date: 2033-05-24 15:00:00 +0200
 last_modified_at: 2030-02-26
 permalink: /articles/stock-market-closed-1914
 excerpt: "As Europe went to war in the summer of 1914, the stock exchanges of London and New York closed for more than four months. Their investors came out of it in very different places."

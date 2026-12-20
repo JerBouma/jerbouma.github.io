@@ -1,7 +1,7 @@
 ---
 title: "The Gordon Growth Model Tested on 155 Years of Prices"
 seo_title: "Gordon Growth Model Test: US Stocks Since 1871"
-date: 2027-11-25 15:00:00 +0100
+date: 2030-09-24 15:00:00 +0200
 last_modified_at: 2027-11-25
 permalink: /articles/gordon-growth-model-test
 excerpt: "Dividends and their growth explain most of what US shares returned since 1871. For a single moment the model is far less certain: the price of December 2025 only makes sense with faster dividend growth than ever seen, or with a lower return than in the past."

@@ -10,7 +10,8 @@ layout: single
 classes: wide-sidebar article-document
 author_profile: false
 collection: article
-tags: [Risk & Derivatives]
+series: howto
+tags: [Risk & Derivatives, Finance How-to]
 share: true
 standfirst: "A binomial tree can value an option that may be exercised early, which the Black-Scholes formula can't. How much does early exercise add, and how close do the model prices come to the market?"
 key_points:

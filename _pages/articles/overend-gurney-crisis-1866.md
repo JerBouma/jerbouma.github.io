@@ -1,6 +1,6 @@
 ---
 title: "Overend Gurney 1866 and the Lender of Last Resort"
-date: 2029-09-25 15:00:00 +0200
+date: 2032-07-20 15:00:00 +0200
 last_modified_at: 2029-09-25
 permalink: /articles/overend-gurney-crisis-1866
 excerpt: "In May 1866 the largest discount house in London stopped payment. The Bank of England let it fail and then lent to the rest of the City, at a price that set the rule for later panics."

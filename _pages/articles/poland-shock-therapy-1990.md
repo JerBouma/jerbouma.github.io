@@ -1,7 +1,7 @@
 ---
 title: "Poland's Shock Therapy: Prices Rose 79% in One Month"
 seo_title: "Poland's Shock Therapy of 1990: The Balcerowicz Plan in Data"
-date: 2031-04-08 15:00:00 +0200
+date: 2035-08-14 15:00:00 +0200
 last_modified_at: 2031-04-08
 permalink: /articles/poland-shock-therapy-1990
 excerpt: "On the first day of 1990 Poland freed its prices, cut its budget and fixed its currency, and then lived for years with what followed."

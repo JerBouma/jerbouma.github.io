@@ -1,7 +1,7 @@
 ---
 title: "Exxon and Mobil's 1999 Merger: Bought When Oil Was $10"
 seo_title: "Exxon and Mobil Merger of 1999: Oil at $10 and What Followed"
-date: 2028-03-21 15:00:00 +0100
+date: 2029-07-10 15:00:00 +0200
 last_modified_at: 2028-03-21
 permalink: /articles/exxon-mobil-merger-1999
 excerpt: "Exxon agreed to buy Mobil in December 1998, the month oil fell below $10 a barrel. Two years later ExxonMobil earned $17.7 billion, more than the two had earned together before, and in 2008 it made a record profit for an American company."

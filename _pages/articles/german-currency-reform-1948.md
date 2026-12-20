@@ -1,7 +1,7 @@
 ---
 title: "Germany's 1948 Currency Reform Cut the Money Stock by 89%"
 seo_title: "German Currency Reform of 1948: The Deutsche Mark Explained"
-date: 2031-01-14 15:00:00 +0100
+date: 2035-02-27 15:00:00 +0100
 last_modified_at: 2031-01-14
 permalink: /articles/german-currency-reform-1948
 excerpt: "In June 1948 West Germany swapped its worn-out money for a new one and freed most prices within days. The shops filled up, and savers paid for it."

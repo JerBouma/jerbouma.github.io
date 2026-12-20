@@ -1,6 +1,6 @@
 ---
 title: "Covid Stock Market Crash 2020: 34% Lost in 23 Trading Days"
-date: 2027-04-13 15:00:00 +0200
+date: 2027-08-24 15:00:00 +0200
 last_modified_at: 2027-04-13
 permalink: /articles/covid-stock-market-crash-2020
 excerpt: "In early 2020 a new virus closed much of the world and share prices lost a third in five weeks. By the end of that summer they were at a record again, with millions still out of work."

@@ -1,7 +1,7 @@
 ---
 title: "BP and Deepwater Horizon: Half the Market Value in Ten Weeks"
 seo_title: "BP Deepwater Horizon: What the 2010 Spill Did to BP's Stock"
-date: 2027-04-06 15:00:00 +0200
+date: 2027-08-10 15:00:00 +0200
 last_modified_at: 2027-04-06
 permalink: /articles/bp-deepwater-horizon-2010
 excerpt: "In the spring of 2010 an oil well in the Gulf of Mexico ran out of control, and for a whole summer nobody could say what it would cost BP. This is how the company, its owners and the people on the coast got through it."

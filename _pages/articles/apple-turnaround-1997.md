@@ -1,7 +1,7 @@
 ---
 title: "Apple's 1997 Turnaround: Profit Came Back Before Sales Did"
 seo_title: "Apple's 1997 Turnaround in Numbers: Losses, Cash and Shares"
-date: 2026-12-29 15:00:00 +0100
+date: 2027-01-26 15:00:00 +0100
 last_modified_at: 2026-12-29
 permalink: /articles/apple-turnaround-1997
 excerpt: "In 1997 Apple was losing money fast, and a competitor said he would shut it down. Steve Jobs made it profitable within a year, but the growth took far longer to come back."

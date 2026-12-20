@@ -1,7 +1,7 @@
 ---
 title: "AT&T Breakup 1984: Two Baby Bells Tripled in Six Years"
 seo_title: "AT&T Breakup 1984: What the Baby Bells Did for Shareholders"
-date: 2027-03-09 15:00:00 +0100
+date: 2027-06-15 15:00:00 +0200
 last_modified_at: 2027-03-09
 permalink: /articles/att-breakup-1984
 excerpt: "When the American telephone monopoly was broken up on New Year's Day 1984, Wall Street thought the local companies were the leftovers. Two of them more than tripled in price within six years."

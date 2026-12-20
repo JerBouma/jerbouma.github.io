@@ -1,7 +1,7 @@
 ---
 title: "The 1976 IMF Crisis: Why Britain Asked for a Loan"
 seo_title: "1976 IMF Crisis: Why the UK Borrowed $3.9 Billion"
-date: 2028-07-04 15:00:00 +0200
+date: 2030-02-05 15:00:00 +0100
 last_modified_at: 2028-07-04
 permalink: /articles/imf-crisis-1976
 excerpt: "In the autumn of 1976 Britain ran out of ways to defend the pound and asked the International Monetary Fund for a loan."

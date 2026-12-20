@@ -1,7 +1,7 @@
 ---
 title: "Volatility Drag: Why a 2x Fund Isn't Twice the Index"
 seo_title: "Volatility Drag in Leveraged ETFs: Tested Since 1928"
-date: 2027-04-29 15:00:00 +0200
+date: 2028-06-06 15:00:00 +0200
 last_modified_at: 2027-04-29
 permalink: /articles/volatility-drag-leveraged-etf
 excerpt: "A fund that earned twice the daily change of the S&P 500 grew about 9% a year from 1928 to 2025, far from twice the index's 6%. A fund at three times grew even less than the one at two."

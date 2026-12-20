@@ -12,7 +12,8 @@ layout: single
 classes: wide-sidebar article-document
 author_profile: false
 collection: article
-tags: [MCP Server]
+series: howto
+tags: [MCP Server, Finance How-to]
 share: true
 image: /assets/images/projects/FinanceDatabaseMCP.jpg
 standfirst: "Claude can get a peer group wrong from memory, for example by including companies of the wrong size. Here it searches a database before it answers, for six questions on stocks, ETFs and indices."

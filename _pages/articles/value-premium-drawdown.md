@@ -1,7 +1,7 @@
 ---
 title: "The Value Premium and Its Long Drought"
 seo_title: "Value Premium Drawdown: Cheap Stocks vs Expensive Since 1926"
-date: 2027-01-14 15:00:00 +0100
+date: 2027-04-13 15:00:00 +0200
 last_modified_at: 2027-01-14
 permalink: /articles/value-premium-drawdown
 excerpt: "Cheap US shares beat expensive ones by about 4% a year over a century. Then the value premium lost almost three fifths of its value between 2006 and 2020, and at the end of 2025 it was still well below its high."

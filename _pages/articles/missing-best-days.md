@@ -1,7 +1,7 @@
 ---
 title: "Missing the Best Days in the Stock Market: What It Costs"
 seo_title: "Missing the Best Days in the Stock Market: Tested Since 1926"
-date: 2028-02-03 15:00:00 +0100
+date: 2031-07-01 15:00:00 +0200
 last_modified_at: 2028-02-03
 permalink: /articles/missing-best-days
 excerpt: "Without its ten best days since 1926, the US stock market returned 9.1% a year instead of 10.2%. But half of the best days came within a week of one of the worst, and without both kinds the return was slightly higher than holding."

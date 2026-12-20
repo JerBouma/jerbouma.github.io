@@ -1,6 +1,6 @@
 ---
 title: "The Panic of 1819: A Depression Made of Falling Prices"
-date: 2030-11-19 15:00:00 +0100
+date: 2034-11-07 15:00:00 +0100
 last_modified_at: 2030-11-19
 permalink: /articles/panic-of-1819
 excerpt: "America's first panic in peacetime ruined land buyers, merchants and banks, while the farms kept producing about as much as before."

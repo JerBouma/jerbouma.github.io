@@ -1,7 +1,7 @@
 ---
 title: "UK House Prices: 115 Years Flat, Then Seven Times Higher"
 seo_title: "History of UK House Prices, 1845 to 2016"
-date: 2028-11-21 15:00:00 +0100
+date: 2030-11-12 15:00:00 +0100
 last_modified_at: 2028-11-21
 permalink: /articles/uk-house-prices-history
 excerpt: "For more than a century a British house gained nothing on the price of everything else. Then, after the Second World War, that changed for good."

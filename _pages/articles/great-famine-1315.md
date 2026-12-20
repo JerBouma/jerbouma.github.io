@@ -1,7 +1,7 @@
 ---
 title: "The Great Famine of 1315 to 1317: What It Cost England"
 seo_title: "Great Famine of 1315: Causes and Economic Effects"
-date: 2027-01-19 15:00:00 +0100
+date: 2027-03-09 15:00:00 +0100
 last_modified_at: 2027-01-19
 permalink: /articles/great-famine-1315
 excerpt: "In the spring of 1315 it began to rain over England, and two harvests in a row were lost. Not even the king could count on finding bread."

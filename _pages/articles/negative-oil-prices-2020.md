@@ -1,6 +1,6 @@
 ---
 title: "Why Did Oil Go Negative in 2020? A $55.90 Fall in a Day"
-date: 2029-08-14 15:00:00 +0200
+date: 2032-04-27 15:00:00 +0200
 last_modified_at: 2029-08-14
 permalink: /articles/negative-oil-prices-2020
 excerpt: "In April 2020 the world had so much oil that, for one day, sellers of American crude paid buyers to take it away."

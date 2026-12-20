@@ -1,7 +1,7 @@
 ---
 title: "Exxon Valdez: The Shares Fell 6% and Were Back in a Month"
 seo_title: "Exxon Valdez 1989: What the Oil Spill Did to Exxon's Stock"
-date: 2027-03-23 15:00:00 +0100
+date: 2027-07-13 15:00:00 +0200
 last_modified_at: 2027-03-23
 permalink: /articles/exxon-valdez-1989
 excerpt: "In 1989 a tanker tore open on a reef in Alaska and covered a wild coast in oil. Exxon's shareholders were over it within weeks, and the fishermen of the sound waited almost twenty years for the courts."

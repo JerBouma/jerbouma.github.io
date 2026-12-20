@@ -1,7 +1,7 @@
 ---
 title: "Coca-Cola's 1998 Peak: 16 Years to Get the Price Back"
 seo_title: "Coca-Cola's 1998 Stock Peak: Valuation and the Lost Decade"
-date: 2028-08-08 15:00:00 +0200
+date: 2030-04-16 15:00:00 +0200
 last_modified_at: 2028-08-08
 permalink: /articles/coca-cola-1998-peak
 excerpt: "In July 1998 investors paid about 53 times earnings for a Coca-Cola share. Its earnings per share more than doubled by 2012, and the share price still needed until October 2014 to pass that record."

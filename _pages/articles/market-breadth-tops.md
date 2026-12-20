@@ -1,7 +1,7 @@
 ---
 title: "Does Market Breadth Narrow Before Stock Market Tops?"
 seo_title: "Market Breadth Before Stock Market Tops, Tested Since 1926"
-date: 2028-08-03 15:00:00 +0200
+date: 2033-06-28 15:00:00 +0200
 last_modified_at: 2028-08-03
 permalink: /articles/market-breadth-tops
 excerpt: "Most US stock market tops since 1929 came while most industries were still rising. But when the market set a record carried by fewer industries, a fall of 20% or more within a year followed about twice as often as after a broad record."

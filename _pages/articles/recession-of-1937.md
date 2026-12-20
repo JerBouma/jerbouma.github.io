@@ -1,6 +1,6 @@
 ---
 title: "What Caused the Recession of 1937?"
-date: 2030-09-10 15:00:00 +0200
+date: 2034-06-20 15:00:00 +0200
 last_modified_at: 2030-09-10
 permalink: /articles/recession-of-1937
 excerpt: "Four years into the recovery from the Great Depression, Washington tightened money and the budget in the same year. What followed was one of the sharpest downturns the United States has known."

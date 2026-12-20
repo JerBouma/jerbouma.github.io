@@ -1,6 +1,6 @@
 ---
 title: "Tesla's First Profitable Year: Credits Were Twice the Profit"
-date: 2027-11-16 15:00:00 +0100
+date: 2028-10-31 15:00:00 +0100
 last_modified_at: 2027-11-16
 permalink: /articles/tesla-first-profitable-year
 excerpt: "Tesla lost money for 17 years and nearly ran out of cash building the Model 3. Its first profitable year came in 2020, with a lot of help from its rivals."

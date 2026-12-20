@@ -1,7 +1,7 @@
 ---
 title: "Credit Spreads and Defaults: What Corporate Bonds Paid"
 seo_title: "Credit Spread and Default History: What Corporate Bonds Paid"
-date: 2027-09-16 15:00:00 +0200
+date: 2029-12-18 15:00:00 +0100
 last_modified_at: 2027-09-16
 permalink: /articles/credit-spread-default-history
 excerpt: "From 2000 to 2025 Baa corporate bonds paid about 2.5 percentage points a year more than US Treasuries, and defaults took less than a tenth of that. Much of the rest was pay for bad years, when corporate bonds fell together with shares."

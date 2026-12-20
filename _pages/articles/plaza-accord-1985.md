@@ -1,7 +1,7 @@
 ---
 title: "The Plaza Accord: How the Dollar Lost Half Its Value"
 seo_title: "What Was the Plaza Accord? The Dollar's 50% Fall Explained"
-date: 2028-06-20 15:00:00 +0200
+date: 2030-01-08 15:00:00 +0100
 last_modified_at: 2028-06-20
 permalink: /articles/plaza-accord-1985
 excerpt: "In 1985 five countries agreed to bring the dollar down. It fell much further than they wanted, and Japan's answer to its strong yen helped feed a boom in Tokyo that ended in a crash."

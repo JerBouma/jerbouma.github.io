@@ -1,7 +1,7 @@
 ---
 title: "Siemens' 2006 Bribery Scandal: $1.6 Billion in Fines"
 seo_title: "Siemens Bribery Scandal of 2006: What It Cost the Company"
-date: 2028-04-18 15:00:00 +0200
+date: 2029-09-04 15:00:00 +0200
 last_modified_at: 2028-04-18
 permalink: /articles/siemens-bribery-scandal-2006
 excerpt: "Police searched Siemens in November 2006 and its shares rose that day. Two years later it paid $1.6 billion in the largest bribery settlement of its time, and almost everyone at the top had gone."

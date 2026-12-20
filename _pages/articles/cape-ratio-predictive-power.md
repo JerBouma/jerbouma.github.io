@@ -1,7 +1,7 @@
 ---
 title: "How Well the CAPE Ratio Predicted Ten-Year Returns"
 seo_title: "CAPE Ratio Predictive Power: Ten-Year Returns Since 1881"
-date: 2027-01-07 15:00:00 +0100
+date: 2027-03-16 15:00:00 +0100
 last_modified_at: 2027-01-07
 permalink: /articles/cape-ratio-predictive-power
 excerpt: "Since 1881, US shares bought when the CAPE ratio was low returned about three times as much over the next ten years as shares bought when it was high. Turning the ratio into an exact forecast worked far less well."

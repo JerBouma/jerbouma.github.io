@@ -1,7 +1,7 @@
 ---
 title: How to Find and Analyze Stocks and ETFs with Gemini
 seo_title: "Find and Analyze Stocks and ETFs with Gemini"
-date: 2027-01-27 15:00:00 +0100
+date: 2027-03-02 15:00:00 +0100
 last_modified_at: 2027-01-27
 permalink: /articles/find-stocks-and-etfs-with-gemini
 excerpt: "Novo Nordisk's revenue grew 87% from 2022 to 2025 and its shares fell by a third. Connect the free Finance Database MCP server to Gemini to find every stock, ETF or index that fits a question, then the Finance Toolkit MCP server to analyze them, in one conversation."
@@ -10,7 +10,8 @@ layout: single
 classes: wide-sidebar article-document
 author_profile: false
 collection: article
-tags: [MCP Server]
+series: howto
+tags: [MCP Server, Finance How-to]
 share: true
 image: /assets/images/projects/FinanceDatabaseMCP.jpg
 standfirst: "Six questions in which Gemini first searches a database of 300,000+ instruments and then calculates on what it finds, from Japan's trading houses to the company behind a CUSIP on a broker statement."

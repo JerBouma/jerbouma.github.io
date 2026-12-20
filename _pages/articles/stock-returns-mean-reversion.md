@@ -1,7 +1,7 @@
 ---
 title: "Do Stock Returns Revert to the Mean? 1871 to 2025"
 seo_title: "Mean Reversion in Stock Returns: 150 Years of Data"
-date: 2027-06-10 15:00:00 +0200
+date: 2028-11-21 15:00:00 +0100
 last_modified_at: 2027-06-10
 permalink: /articles/stock-returns-mean-reversion
 excerpt: "Over ten years, US shares swung less than a string of independent years would, which looks like mean reversion. But all of it came before 1946, and about one in eight random histories of the same length looks just as mean-reverting."

@@ -1,7 +1,7 @@
 ---
 title: "How Britain Outgrew Its Debt After the Napoleonic Wars"
 seo_title: "UK Debt After the Napoleonic Wars: 194% of GDP in 1822"
-date: 2027-03-30 15:00:00 +0200
+date: 2027-07-27 15:00:00 +0200
 last_modified_at: 2027-03-30
 permalink: /articles/uk-debt-after-napoleonic-wars
 excerpt: "When the wars with Napoleon ended, Britain owed close to twice what it produced in a year. It kept paying for a century, and grew until the debt looked small."

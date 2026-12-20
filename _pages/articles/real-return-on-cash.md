@@ -1,7 +1,7 @@
 ---
 title: "The Real Return on Cash Since 1871: 2% a Year"
 seo_title: "Real Return on Cash: Treasury Bills After Inflation Since 1871"
-date: 2028-09-28 15:00:00 +0200
+date: 2034-02-07 15:00:00 +0100
 last_modified_at: 2028-09-28
 permalink: /articles/real-return-on-cash
 excerpt: "From 1871 to 2025 US Treasury bills returned about 2% a year after inflation, enough to turn $1 into about $20 of buying power. But from 1940 to 1952 cash lost 40% of its buying power, and it took until 1984 to win it back."

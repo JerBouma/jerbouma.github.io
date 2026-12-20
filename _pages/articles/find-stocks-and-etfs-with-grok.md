@@ -1,7 +1,7 @@
 ---
 title: How to Find and Analyze Stocks and ETFs with Grok
 seo_title: "Find and Analyze Stocks and ETFs with Grok"
-date: 2027-02-24 15:00:00 +0100
+date: 2027-04-27 15:00:00 +0200
 last_modified_at: 2027-02-24
 permalink: /articles/find-stocks-and-etfs-with-grok
 excerpt: "UniCredit's shares returned 691% from the end of 2021 while its return on equity went from 3.4% to 16.9%. Connect the free Finance Database MCP server to Grok to find every stock, ETF, index or crypto that fits a question, then the Finance Toolkit MCP server to analyze them, in one conversation."
@@ -10,7 +10,8 @@ layout: single
 classes: wide-sidebar article-document
 author_profile: false
 collection: article
-tags: [MCP Server]
+series: howto
+tags: [MCP Server, Finance How-to]
 share: true
 image: /assets/images/projects/FinanceDatabaseMCP.jpg
 standfirst: "With a database connected, Grok can look up which stocks belong in a peer group, which listing a FIGI points to and which version of an index you are looking at. Six questions show what comes back when it searches first and then calculates."

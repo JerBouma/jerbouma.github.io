@@ -1,7 +1,7 @@
 ---
 title: "How Many Times Has Greece Defaulted? Six Since 1826"
 seo_title: "How Many Times Has Greece Defaulted? Six Times Since 1826"
-date: 2027-07-20 15:00:00 +0200
+date: 2028-03-07 15:00:00 +0100
 last_modified_at: 2027-07-20
 permalink: /articles/greece-sovereign-defaults
 excerpt: "Greece borrowed abroad before it was a state, stopped paying within two years and spent much of the next century and a half shut out of foreign lending."

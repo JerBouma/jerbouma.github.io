@@ -1,7 +1,7 @@
 ---
 title: "How Shares React to a Dividend Cut: 30 Years of the S&P 500"
 seo_title: "Dividend Cuts and Share Prices Tested on the S&P 500 Since 1996"
-date: 2028-05-11 15:00:00 +0200
+date: 2032-07-27 15:00:00 +0200
 last_modified_at: 2028-05-11
 permalink: /articles/dividend-cut-returns
 excerpt: "Among S&P 500 companies that cut their dividend, the typical one had fallen about a third behind the average member in the year before. The news cost about 3% more, and after that the shares did about as well as other stocks that had fallen as far."

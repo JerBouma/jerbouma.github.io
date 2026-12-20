@@ -1,7 +1,7 @@
 ---
 title: "The Pre-FOMC Announcement Drift"
 seo_title: "Pre-FOMC Announcement Drift: S&P 500 Tested From 1980 to 2025"
-date: 2027-03-18 15:00:00 +0100
+date: 2027-12-21 15:00:00 +0100
 last_modified_at: 2027-03-18
 permalink: /articles/pre-fomc-announcement-drift
 excerpt: "From 1994 to 2011 the eight days a year on which the Fed announced its decisions carried about half of the S&P 500's price gain. From 2012 to 2025 so little of that was left in American data that it could simply be chance."

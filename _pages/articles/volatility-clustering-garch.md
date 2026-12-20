@@ -1,7 +1,7 @@
 ---
 title: "Volatility Clustering and GARCH, Tested Since 1928"
 seo_title: "Volatility Clustering and GARCH: Tested on the S&P 500"
-date: 2027-05-06 15:00:00 +0200
+date: 2028-07-04 15:00:00 +0200
 last_modified_at: 2027-05-06
 permalink: /articles/volatility-clustering-garch
 excerpt: "Big moves in the S&P 500 come in runs. Since 1928 a day among its largest tenth of moves was followed by another such day 28% of the time, against 10% for any day. Last month's volatility forecast the next month almost as well as a GARCH model."

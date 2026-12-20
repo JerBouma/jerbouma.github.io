@@ -1,6 +1,6 @@
 ---
 title: "Nokia's Smartphone Decline: Prices Fell Before Volume"
-date: 2027-08-10 15:00:00 +0200
+date: 2028-04-18 15:00:00 +0200
 last_modified_at: 2027-08-10
 permalink: /articles/nokia-decline-smartphones
 excerpt: "For years Nokia made more phones than anyone, and it still did when its phone business began to fail. The trouble showed up first in what each phone earned."

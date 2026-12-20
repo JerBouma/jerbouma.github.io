@@ -1,7 +1,7 @@
 ---
 title: "Cisco's Dot-Com Peak: A $2.2 Billion Pile of Unsold Gear"
 seo_title: "Cisco and the Dot-Com Bubble: Stock Peak and Inventory Write-Down"
-date: 2028-08-22 15:00:00 +0200
+date: 2030-05-14 15:00:00 +0200
 last_modified_at: 2028-08-22
 permalink: /articles/cisco-dot-com-bubble
 excerpt: "In March 2000 Cisco was the most valuable company in the world. A year later it wrote off about $2.2 billion of parts it could not use, and its share price needed until December 2025 to get back to the record."

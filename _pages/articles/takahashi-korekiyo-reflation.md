@@ -1,7 +1,7 @@
 ---
 title: "Takahashi Korekiyo's Reflation: How Japan Left the Depression"
 seo_title: "Takahashi Korekiyo's Reflation of 1932: Japan's Recovery in Data"
-date: 2031-04-22 15:00:00 +0200
+date: 2035-09-11 15:00:00 +0200
 last_modified_at: 2031-04-22
 permalink: /articles/takahashi-korekiyo-reflation
 excerpt: "In 1931 a finance minister of 77 took Japan off gold and out of the Depression before any other large economy, with a central bank that lent to the government for as long as he was there to limit it."

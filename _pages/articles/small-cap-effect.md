@@ -1,7 +1,7 @@
 ---
 title: "The Size Effect After Its Discovery"
 seo_title: "Small Cap Effect: Did It Disappear After Banz (1981)?"
-date: 2027-01-28 15:00:00 +0100
+date: 2027-06-08 15:00:00 +0200
 last_modified_at: 2027-01-28
 permalink: /articles/small-cap-effect
 excerpt: "Small US companies beat large ones by about 3.5% a year before the size effect was published in 1981, and by almost nothing in the 45 years after it. Much of the early lead came in January."

@@ -1,7 +1,7 @@
 ---
 title: "Weimar Germany's Hyperinflation: Prices Up a Billion Times"
 seo_title: "Weimar Germany's Hyperinflation of 1923 Explained"
-date: 2030-10-08 15:00:00 +0200
+date: 2034-08-15 15:00:00 +0200
 last_modified_at: 2030-10-08
 permalink: /articles/weimar-hyperinflation-1923
 excerpt: "In 1923 German money lost its value so fast that people spent their wages on the day they got them. A new note with a hard limit on lending to the government ended it within weeks."

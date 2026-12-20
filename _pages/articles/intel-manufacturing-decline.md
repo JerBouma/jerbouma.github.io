@@ -1,6 +1,6 @@
 ---
 title: "Intel's Manufacturing Decline: Record Profits Came First"
-date: 2027-09-21 15:00:00 +0200
+date: 2028-07-11 15:00:00 +0200
 last_modified_at: 2027-09-21
 permalink: /articles/intel-manufacturing-decline
 excerpt: "Intel fell behind in making chips years before its profit showed it, and when the bill came it had to pay for new factories out of a smaller business."

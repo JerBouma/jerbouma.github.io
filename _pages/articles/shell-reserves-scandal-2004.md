@@ -1,7 +1,7 @@
 ---
 title: "Shell's 2004 Reserves Scandal: 20% of Its Oil Wasn't Proved"
 seo_title: "Shell Reserves Scandal of 2004: What It Did to the Shares"
-date: 2028-04-04 15:00:00 +0200
+date: 2029-08-07 15:00:00 +0200
 last_modified_at: 2028-04-04
 permalink: /articles/shell-reserves-scandal-2004
 excerpt: "On 9 January 2004 Shell said a fifth of its proved oil and gas reserves did not meet the rules. Its shares fell 7.5% that day, its chairman was gone within two months, and the scandal ended the two-company structure Shell had kept since 1907."
