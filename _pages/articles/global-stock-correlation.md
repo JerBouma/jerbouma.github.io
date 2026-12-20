@@ -4,7 +4,7 @@ seo_title: "Global Stock Market Correlation: 14 Markets Since 1970 Tested"
 date: 2028-08-31 15:00:00 +0200
 last_modified_at: 2028-08-31
 permalink: /articles/global-stock-correlation
-excerpt: "The monthly returns of fourteen developed stock markets were about 0.3 correlated in the 1970s and 1980s and about 0.75 after 2000. A spread over all of them still made the swings smaller, but it took off about 13% of them instead of 40%."
+excerpt: "Fourteen developed stock markets have moved more than twice as closely together since 2000 as in the 1970s and 1980s. A spread over all of them still made a portfolio calmer, but by about a third as much."
 description: "Global stock market correlation tested on fourteen developed markets from 1970 to 2025 and sixteen countries since 1870: correlations more than doubled, and spreading took off less risk."
 layout: single
 classes: wide-sidebar article-document
@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "In 1974 Bruno Solnik asked why investors didn't spread their money over countries, when national stock markets moved so differently. I checked how much of that difference was left after fifty years of open borders."
 key_points:
-  - "The monthly returns of fourteen developed stock markets were about 0.3 correlated in the 1970s and 1980s and about 0.75 after 2000, the highest level in 150 years of data."
-  - "Spreading money over the fourteen still made the swings smaller in every decade, but it took off about 13% of them after 2000, against about 40% in the 1970s and 1980s."
-  - "In the calmest half of the months the correlation tripled too, so the rise came from ordinary months as well as crashes. The test says nothing about returns over decades, which still differed a lot from country to country."
+  - "Fourteen developed stock markets moved more than twice as closely together after 2000 as in the 1970s and 1980s, closer than at any time in 150 years of data."
+  - "Spreading money over all fourteen still made the swings smaller in every decade, but by about 13% after 2000 against about 40% in the 1970s and 1980s."
+  - "The rise shows up in calm months too, so it isn't only crashes. The test says nothing about returns over decades, which still differed a lot from country to country."
 cover:
   image: /assets/images/articles/global-stock-correlation/cover.jpg
   alt: "Photograph of the half-lit Earth rising above the grey, cratered horizon of the Moon against a black sky."
@@ -27,16 +27,15 @@ cover:
   creator: "NASA / Bill Anders"
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
-In the 1970s the stock markets of Finland and the United States hardly moved together: the correlation of their monthly returns was 0.15, close to the zero of two markets that ignore each other. In the ten years to 2025 it was 0.8.
+In the 1970s the stock markets of Finland and the United States hardly moved together: a good month on Wall Street said almost nothing about a month in Helsinki. In the ten years to 2025 the two moved almost in step.
 
-Have the world's stock markets moved closer together? In developed markets they have, by a lot. Across fourteen of them the average correlation rose from about 0.3 in the 1970s and 1980s to about 0.75 after 2000, higher than at any time in the 150 years of yearly data I could find. Spreading money over countries still lowered risk in every decade, as theory says it should, but it lowered it by much less. That matters for anyone who sets a strategic allocation or a risk budget with correlations from an older sample. The test covers how markets move from month to month and year to year, not what they return over decades, and only developed markets. I use the OECD's monthly share price indices of fourteen developed countries from 1970 to 2025 and the yearly stock returns of sixteen countries in the Jordà-Schularick-Taylor Macrohistory Database from 1870 to 2020.
+Have the world's stock markets moved closer together? In developed markets they have, by a lot, and they are closer now than at any time in the 150 years of data I could find. Spreading money over countries still made a portfolio calmer in every decade, as theory says it should, but since 2000 it has taken off only about a third as much as in the 1970s and 1980s. That matters for anyone who sets an allocation or a risk budget with figures from an older sample. The test is about how markets move from month to month, not about what they return over decades, which still differs a lot between countries. I use the OECD's monthly share price indices of fourteen developed countries from 1970 to 2025 and the yearly stock returns of sixteen countries in the Jordà-Schularick-Taylor Macrohistory Database from 1870 to 2020.
 
-## Markets Moved Apart When the Idea Was Written
+## Most Markets Now Move in Step With Wall Street
 
-Harry Markowitz showed in 1952 that holdings which don't move in step make a portfolio less risky than its parts.[^markowitz] Bruno Solnik carried the idea across borders in 1974, in a paper with the title "Why Not Diversify Internationally Rather Than Domestically?"[^solnik] National economies had their own business cycles, interest rates and politics, so their stock markets went their own way, and a portfolio of several countries should swing much less than one. The idea predicts its own weakening: the more economies trade and the more freely money crosses borders, the more their markets should move together.
+Harry Markowitz showed in 1952 that holdings which don't move in step make a portfolio less risky than its parts.[^markowitz] Bruno Solnik carried the idea across borders in 1974, in a paper with the title "Why Not Diversify Internationally Rather Than Domestically?"[^solnik] Countries had their own business cycles, interest rates and politics, so their stock markets went their own way, and a portfolio of several countries should swing much less than one. The same argument says the benefit should shrink as economies trade more and money crosses borders more freely.
 
-A correlation measures how closely two series move together: 1 means they move in step, 0 that they move independently. For each market against the United States:
-
+How closely two markets move together is measured by their correlation. A correlation of 1 means they move in step every month, and 0 that they move independently of each other. Measured that way, almost every market has moved towards Wall Street since Solnik wrote:
 {% capture code_us %}
 ```python
 # pip install financetoolkit
@@ -67,12 +66,11 @@ average_sixties = sum(pairs) / len(pairs)
 {% endcapture %}
 {% include ft-chart.html id="gsc-us" src="/assets/data/article-charts.json" label="Correlation of the monthly returns of thirteen stock markets with the US market, 1970 to 1979 and 2016 to 2025" code=code_us mcp="Using the OECD monthly share price indices from 1970 to 2025 for Australia, Austria, Canada, Finland, France, Germany, Ireland, Italy, Japan, the Netherlands, Sweden, Switzerland, the United Kingdom and the United States, what was the correlation of each market's monthly returns with the United States from 1970 to 1979, and from 2016 to 2025?" %}
 
-**In the 1970s the average market had a correlation of about 0.37 with the United States, and in the ten years to 2025 about 0.82.** Canada, Britain and Australia already moved with Wall Street in the 1970s. Finland, Austria and Ireland hardly did. Fifty years later even Japan, the most independent of the thirteen, was at 0.7. In the 1960s, the decade before Solnik wrote, the average pair of markets was only about 0.2 correlated, so his starting point was even more favourable than the 1970s.
+**In the 1970s the average market had a correlation of about 0.4 with the United States, and in the ten years to 2025 about 0.8.** Canada, Britain and Australia already followed Wall Street in the 1970s, while Finland, Austria and Ireland hardly did. Today even Japan, the most independent of the thirteen, moves closely with it.
 
 ## The Big Step Came in the 1990s
 
-Correlations measured over one decade can hide when the change came. The same average, this time over all 91 pairs of the fourteen markets and over the five years to each month:
-
+A comparison of two decades doesn't show when the change came, so I followed the average over all fourteen markets through time, each time measured over the five years before:
 {% capture code_rolling %}
 ```python
 # pip install financetoolkit
@@ -108,14 +106,13 @@ decades = {f"{start}s": average_correlation(returns.loc[str(start) : str(start +
 {% endcapture %}
 {% include ft-chart.html id="gsc-rolling" src="/assets/data/article-charts.json" label="Average correlation of the monthly returns of fourteen developed stock markets over the 60 months to each month, 1974 to 2025" code=code_rolling mcp="Using the OECD monthly share price indices from 1970 to 2025 for Australia, Austria, Canada, Finland, France, Germany, Ireland, Italy, Japan, the Netherlands, Sweden, Switzerland, the United Kingdom and the United States, what was the average correlation of the monthly returns over all pairs of markets in the 1970s, 1980s, 1990s, 2000s and 2010s?" %}
 
-**The average correlation stayed around 0.3 until about 1990, rose to about 0.6 by the end of the 1990s and reached almost 0.9 in 2009.** The 1990s are when most of the change happened. The last capital controls in Western Europe went in the early 1990s, and the euro was introduced in January 1999. Companies sold more abroad and investors bought more abroad. The data shows the timing of the rise, not which of these caused it.
+**The average correlation stayed around 0.3 until about 1990 and doubled during the 1990s.** The last capital controls in Western Europe went in the early 1990s, and the euro came in January 1999. The data shows when the rise came, not which of these caused it.
 
-The peak in 2009 and the high level until early 2025 also carry two crashes: the months after Lehman Brothers failed in September 2008, and the fall of March 2020, when the pandemic closed economies. In those months every market fell at once, and a five-year window keeps them in the average for five years. When March 2020 dropped out of the window in 2025, the average fell from about 0.8 to about 0.65. I looked at those crash months in [what diversification did in a crash](/articles/diversification-in-a-crash); here the question is the ordinary months, which come later.
+Crashes push the number up for a while. After Lehman Brothers failed in 2008, and in March 2020, when the pandemic closed economies, every market fell at once, and a five-year measure keeps such a month in the average for five years. When March 2020 dropped out in 2025 the average fell back sharply, but it stayed about twice as high as in the 1980s. The crash months themselves are in [what diversification did in a crash](/articles/diversification-in-a-crash), and here the question is the ordinary months.
 
 ## Spreading Still Lowered Risk, but by Less
 
-A higher correlation makes spreading weaker, and volatility shows by how much. Volatility is the usual size of the ups and downs over a year. A mix with equal amounts in all fourteen markets, against the average market on its own:
-
+Volatility is the usual size of a market's ups and downs over a year. The more closely markets move together, the less a mix of them takes off that volatility, and that is what happened as the correlation rose:
 {% capture code_benefit %}
 ```python
 # pip install financetoolkit
@@ -148,14 +145,13 @@ benefit = pd.DataFrame(rows).T
 {% endcapture %}
 {% include ft-chart.html id="gsc-benefit" src="/assets/data/article-charts.json" label="Share of the volatility of the average market taken off by an equal mix of fourteen developed stock markets, and the volatility of both, per decade from 1970 to 2025" code=code_benefit mcp="Using the OECD monthly share price indices from 1970 to 2025 for Australia, Austria, Canada, Finland, France, Germany, Ireland, Italy, Japan, the Netherlands, Sweden, Switzerland, the United Kingdom and the United States, what was the annualised volatility of the monthly returns of each market and of an equally weighted mix of all fourteen in the 1970s and in the 2010s?" %}
 
-**In the 1970s and 1980s the mix of fourteen swung about 40% less than the average market, and after 2000 about 13% less.** Spreading lowered risk in every decade, as the textbook says it should, only by less over time. In the 1970s a single market swung about 16% a year and the mix about 10%. In the 2000s a single market swung about as much, while the mix swung about 15%.
+**In the 1970s and 1980s a mix of all fourteen markets swung about 40% less than the average market, and after 2000 only about 13% less.** Spreading lowered risk in every decade, as the textbook says it should, just by less. The single markets swung about as much as before. After 2000 it was the mix that became almost as jumpy as they were.
 
-For an investor in one of these countries, that smaller gain still counts. In [what keeping your shares at home cost](/articles/home-bias-equity-returns) I found that 30% abroad made the swings smaller for investors in each of fifteen countries. The gain is real, but a risk model that assumes the benefit of the 1970s counts on more than the data has shown since 2000.
+For an investor in one of these countries that smaller gain still counts. In [what keeping your shares at home cost](/articles/home-bias-equity-returns) I found that putting 30% abroad made the swings smaller for investors in each of fifteen countries. A risk model that assumes the benefit of the 1970s, however, counts on more than the data has shown since 2000.
 
 ## Never This Close in 150 Years
 
-Fifty years of monthly data could show a long upswing that has happened before. William Goetzmann, Lingfeng Li and Geert Rouwenhorst traced correlations back 150 years and found them highest in periods of economic and financial integration and low in the two decades after the Second World War.[^glr] With yearly returns after inflation of sixteen countries since 1870:
-
+Fifty years of monthly data could catch a long upswing that has happened before. William Goetzmann, Lingfeng Li and Geert Rouwenhorst traced correlations back 150 years and found them highest when economies and financial markets were open to each other, and low in the two decades after the Second World War.[^glr] The yearly returns of sixteen countries since 1870 let me check that:
 {% capture code_long %}
 ```python
 # pip install financetoolkit
@@ -187,12 +183,11 @@ eras = {
 {% endcapture %}
 {% include ft-chart.html id="gsc-long" src="/assets/data/article-charts.json" label="Average correlation of the yearly returns after inflation of sixteen stock markets over the 20 years to each year, 1889 to 2020" code=code_long mcp="Using the long-run asset returns of the Jorda-Schularick-Taylor Macrohistory Database (accept the non-commercial licence), what were the yearly real equity returns of all sixteen countries from 1870 to 2020, and what was the average correlation between the countries from 1870 to 1913, 1946 to 1972 and 1990 to 2020?" %}
 
-**For more than a century the average correlation moved between about 0.2 and 0.4, and by 2020 it was about 0.8.** It was lowest in the 1950s and 1960s, when exchange controls kept money at home, which fits their account. The years before the First World War, often called the first age of globalisation, show no high level in these yearly returns, unlike their monthly price data. What both agree on is the end of the line: from the 1990s the correlation rose to a level the earlier history doesn't have.
+**For more than a century the average correlation moved between about 0.2 and 0.4, and by 2020 it was about 0.8.** It was lowest in the 1950s and 1960s, when exchange controls kept money at home, which fits their account. The level reached after the 1990s has no match in the earlier history.
 
 ## Crashes Raise the Number, but Calm Months Rose Too
 
-A correlation is easy to inflate. Kristin Forbes and Roberto Rigobon showed in 2002 that correlations measured in wild periods come out higher just because the swings are larger, even when the link between markets is unchanged.[^forbes] The later period holds two crashes, and the earlier one only the crash of October 1987, when the Dow Jones Industrial Average lost almost a quarter in a day. So I compared the 1970s and 1980s with the years from 2000 to 2025 in several ways:
-
+A correlation is easy to inflate. Kristin Forbes and Roberto Rigobon showed in 2002 that correlations come out higher in wild periods just because the swings are larger, even when the link between markets hasn't changed.[^forbes] The years after 2000 hold two crashes, and the 1970s and 1980s only one, in October 1987. So I compared the two periods again, with the crash months left out and in the calmest months only:
 {% capture code_checks %}
 ```python
 # pip install financetoolkit
@@ -253,19 +248,19 @@ checks = pd.DataFrame(checks)
 {% endcapture %}
 {% include ft-chart.html id="gsc-checks" src="/assets/data/article-charts.json" label="Average correlation of developed stock markets from 1970 to 1989 and from 2000 to 2025, by measure" code=code_checks mcp="Using the OECD monthly share price indices for Australia, Canada, Japan, Sweden, Switzerland, the United Kingdom and the United States and the OECD exchange rates of their currencies per US dollar, what was the average correlation of their monthly returns in US dollars from 1970 to 1989 and from 2000 to 2025?" %}
 
-**Without the crash months the correlation still rose from about 0.26 to 0.71, and in the calmest half of the months it more than tripled, from about 0.11 to 0.35.** Calm months were less correlated in both periods, which is the effect Forbes and Rigobon described, and the rise shows up in them as well. So the higher level after 2000 comes from ordinary months too.
+**Even in the calmest half of the months the correlation more than tripled, so the rise came from ordinary months as well as from crashes.** With the crash months left out it still more than doubled.
 
-Returns in dollars, which an investor who doesn't hedge the currency gets, and yearly returns gave the same doubling. The shared currency explains only part of it. Pairs of euro members rose to about 0.78, and pairs of the seven markets outside the euro rose almost as far, to about 0.75.
+The rise also holds for returns in dollars, which an investor who doesn't hedge the currency gets, and for yearly returns. The euro explains only part of it, because markets outside the euro moved almost as closely together as the euro members did.
 
-A correlation measures how markets move from month to month, and says little about where they end up after twenty years. Japan's market stayed below its level at the end of 1989, the top of its bubble economy, until 2025, while the US index rose about tenfold. Even so, the correlation between the two was about 0.7 from 2000 to 2012. Countries can still return very different amounts over the long run, which is where much of the benefit of a spread over countries sits.
+A correlation is about how markets move from month to month, and says little about where they end up after twenty years. Japan's market stayed below its level at the end of 1989, the top of its bubble economy, until 2025, while the US index rose about tenfold. From month to month the two still moved closely together. Countries can return very different amounts over the long run, and that is where much of the benefit of a spread over countries sits.
 
 ## What This Means for an International Allocation
 
-Spreading over countries still did what Markowitz and Solnik said it would. In every decade from 1970 to 2025 a mix of fourteen developed markets swung less than the average market on its own. The amount it took off fell, from about 40% of the swings in the 1970s and 1980s to about 13% after 2000, because the average correlation rose from about 0.3 to about 0.75, in calm months as well as in crashes.
+Spreading over countries still did what Markowitz and Solnik said it would. In every decade from 1970 to 2025 a mix of fourteen developed markets swung less than the average market on its own. It took off much less after 2000, though, about 13% of the swings against about 40% in the 1970s and 1980s, because the markets moved more closely together, in calm months as well as in crashes.
 
-For a risk model, this comes down to the sample. Correlations from the 1970s and 1980s, or long averages that include them, overstate what a spread over developed markets does to month-to-month risk. The level after 2000 is the higher one, and the 150 years of yearly data don't show an earlier period that was as close. A fall back would show up first in the calm months, and in pairs outside the euro, where no shared currency holds the markets together.
+For a risk model this comes down to the sample. Correlations from the 1970s and 1980s, or long averages that include them, overstate what a spread over developed markets does to month-to-month risk. If they drift apart again, it should show first in the calm months and in pairs outside the euro, where no shared currency holds them together.
 
-The test covers developed markets in their own currencies and the dollar. Goetzmann, Li and Rouwenhorst found that in recent decades the benefit came more from adding new markets than from low correlations between the old ones, and the long-run differences in what countries return are untouched by this test. Next to the lower swings, those are the reasons for going abroad that a high correlation doesn't touch.
+The test covers developed markets only. Goetzmann, Li and Rouwenhorst found that in recent decades the benefit came more from adding new markets than from low correlations between the old ones, and the long-run differences in what countries return are untouched by this test. Those are reasons for going abroad that a high correlation doesn't take away.
 
 [^markowitz]: [Harry Markowitz, Portfolio Selection, Journal of Finance (1952)](https://doi.org/10.1111/j.1540-6261.1952.tb01525.x){:target="_blank"}
 [^solnik]: [Bruno Solnik, Why Not Diversify Internationally Rather Than Domestically?, Financial Analysts Journal (1974)](https://doi.org/10.2469/faj.v30.n4.48){:target="_blank"}
