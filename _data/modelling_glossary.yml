@@ -187,3 +187,36 @@ pep484:
   text: The standard for type hints in Python, which let tools check that a function receives and returns the right kinds of values.
   url: https://peps.python.org/pep-0484/
   link: PEP 484
+evai:
+  name: Expected value of AI
+  text: What a model is worth at its actual accuracy, before running costs. It is the cost of all decisions without the model minus the cost with it.
+evpi:
+  name: Expected value of perfect information
+  text: What a model would be worth if it were never wrong. It is the ceiling for any model of the same decision.
+crispdm:
+  name: CRISP-DM
+  text: A standard process for data projects, from business understanding, data understanding and data preparation through modelling and evaluation to deployment, with feedback to the business question along the way.
+confusion:
+  name: Confusion matrix
+  text: A count of right and wrong calls of a yes or no model, split into true positives, true negatives, false positives and false negatives. Each cell can be given its own cost.
+overfitting:
+  name: Overfitting
+  text: A model that has learned the noise of its training data instead of the pattern. Its error on the data it was built on keeps falling, while its error on new data rises again.
+leakage:
+  name: Data leakage
+  text: Information in the training data that would not be known when the model is used, such as a figure published after the date being predicted. It makes a model look better than it is.
+drift:
+  name: Concept drift
+  text: The relationship between inputs and outcome changes while the inputs look the same, for example after a change in the interest rate regime.
+embedding:
+  name: Embedding
+  text: A text turned into a list of numbers so that similar meanings end up close together. The distance between two lists, such as the cosine similarity, measures how alike two texts are.
+rag:
+  name: Retrieval-augmented generation
+  text: The model is given the relevant passages of your own documents with the question, instead of answering from memory. The answer is only as good as the passages that were found.
+hallucination:
+  name: Hallucination
+  text: A fluent answer that is not backed by facts. A language model writes the most plausible next words, and plausible is not the same as verified.
+modelcard:
+  name: Model card
+  text: A short document with a model's purpose, data, limits, validation results and owner.

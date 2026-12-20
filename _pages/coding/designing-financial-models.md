@@ -156,5 +156,15 @@ Pick an asset class and then an example. Each one follows the same pattern: the 
 
 </div>
 
-[Agentic Financial Models](/modelling/agentic-financial-models){: .btn .btn--info .btn--large .align-center}
+## Evaluating Honestly
+
+A model that is checked on the data it was built on will always look good. Four habits keep the evaluation honest:
+
+{% include mf-cards.html tone="you" cols="2" items="1~Hold out data~Build on one part and test on a part the model has never seen, ideally the most recent period|2~Beat the zero-information benchmark~A model that says no failure every time is 98% accurate on trades where 2% fail, so accuracy alone says nothing|3~Watch for leakage~Any figure that was published after the date being predicted makes the test too easy|4~Expect drift~The link between inputs and outcome changes with the regime, so tag regimes, test outside them and re-validate when a macro indicator moves" %}
+
+Put a price on each kind of error, as in [The Business Case](/modelling/business-case), and the threshold of the model follows from it. Those three artefacts, the decision and its metric, the data lineage and the user journey, are best written before the first line of code.
+
+A model that passes these tests still needs an owner, a log and a way to be switched off. The next chapter turns that into a checklist.
+
+[Governance](/modelling/governance){: .btn .btn--info .btn--large .align-center}
 {% include tips-script.html %}

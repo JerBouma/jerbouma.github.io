@@ -18,6 +18,14 @@ The steps follow the same split as before. You set the question and judge the re
 
 {% include mf-legend.html %}
 
+## How a Language Model Works
+
+An agent is only as dependable as you understand its parts. A language model turns text into numbers, looks at how the words relate to each other and then writes the most likely next word, over and over:
+
+{% include mf-cards.html tone="agent" items="1~Embeddings~Text becomes a list of numbers, and similar meanings end up close together|2~Attention~Every word is weighed against all the others in the context window, which has a size limit and a cost|3~Next word~The answer is built one word at a time, so it is probabilistic and depends on the path it took" %}
+
+Because it writes the most plausible text and not a verified one, an agent can sound certain and be wrong, which is why the numbers come from code. For reading text there is a ladder of four layers: search on word frequency, topic modelling, {% include tip.html t="embedding" label="embeddings" %} and generation. Start at the bottom and stop as early as the question allows, because each layer costs more and is harder to check. The same model can read charts and tables as well as text, since they are mapped into the same space.
+
 ## A Factor Model: Where Does a Return Come From?
 
 A factor model splits the return of a share or fund into exposure to known drivers, such as the market, size and value, and a remainder that none of them explains. That remainder is the alpha. Here the question is whether the long record of Berkshire Hathaway is skill or just exposure to factors.
@@ -66,12 +74,8 @@ This is the model where an institution gains the most from a platform. The asset
 
 {% include mf-platform.html stages="database~Inputs~Positions and liabilities from the actuarial and portfolio systems~Delta tables in Unity Catalog, one version per reporting date~Files in the repository for a small fund|bolt~Scenarios~Container Apps or Functions that run the revaluation~Lakeflow jobs that run every scenario in parallel~A script that loops over the scenarios|robot~Review and reporting~Foundry agent that drafts the explanation for the committee~MLflow and dashboards keep each reporting date~An agent that writes the note, which you then read" %}
 
-## Making Each Model Reliable
+## What Comes Next
 
-The three examples share the same checks. They turn an agent that is usually right into a model you can use:
-
-{% include mf-cards.html tone="logic" items="list-check~Evaluation set~A few cases with figures you checked by hand, rerun after every change|shuffle~Repeat the run~The same input several times, then look at the spread|shield-halved~Fail closed~Output that fails a check is flagged, not passed on|user~Person in the loop~Anything that reaches a decision has a log of what the agent saw|key~Limit the tools~Read-only tools cannot change data by mistake|scale-balanced~Theory as the check~Identities such as assets minus liabilities or a DV01 that adds up" %}
-
-An accuracy figure is only worth quoting when it comes from your own evaluation set, because it depends on the model, the documents and the question. For return forecasts the usual traps of financial data apply as well: look-ahead bias, overfitting to a short history and results that disappear out of sample. Model risk guidance such as the Federal Reserve's SR 11-7 asks for the same in a regulated setting: a clear purpose, validation and ongoing monitoring.
+Each of the three models used the checks of the [Governance](/modelling/governance) chapter: a test set with known answers, a code check on every figure and a person who signs off. Start from the question and the value of the answer, build the logic first and let the agent read, choose and explain on top of it.
 
 {% include tips-script.html %}

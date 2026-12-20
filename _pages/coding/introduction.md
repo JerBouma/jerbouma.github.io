@@ -22,9 +22,17 @@ When an agent writes the code, three things stay with you:
 
 {% include mf-cards.html tone="you" items="sitemap~Architecture~Where every calculation lives and how a change gets checked|robot~AI decisions~Which tasks an agent gets, with which data, and what it never touches|graduation-cap~Financial theory~Whether the number in front of you answers the question" %}
 
+## Four Ways to Automate a Decision
+
+Decision automation has gone through four stages, and they differ in who writes the rules:
+
+{% include mf-cards.html tone="logic" cols="2" items="1~Rules on paper~A person writes the rules and applies them by hand|2~Expert systems~The same rules in software, as a hand-coded decision tree|3~Machine learning~The rules are learned from data by minimising an error|4~Deep learning~Neural networks with many layers, the basis of language models" %}
+
+The shift that matters is from the second stage to the third: parameters are inferred from data instead of written down. A learned model comes with an error rate, and with the risk of {% include tip.html t="overfitting" label="overfitting" %}: its error on the data it was built on keeps falling, while its error on new data turns up again. Only data it has not seen tells you how good it is. Agents make it cheap to try a specification, which raises the need to judge the results statistically instead of lowering it.
+
 ## AI and Logic
 
-The pieces fit together like this:
+In a model built today the pieces fit together like this:
 
 {% include mf-flow.html nodes="you~graduation-cap~Financial theory~You decide what a number means|logic~code~Logic base~Tested code: data, calculations and checks|agent~robot~Agent~Reads, judges, chooses, explains|you~user~Review~You check what reaches a decision" legend="you~You|logic~Code|agent~AI agent" %}
 
@@ -36,7 +44,7 @@ An {% include tip.html t="agent" label="AI agent" %} works with probabilities, b
 Each chapter builds on the previous one. Start at the beginning, or jump to the question you have right now.
 
 <div class="mi-path">
-  {%- assign steps = "getting-started|Getting Started|Where do I begin?|What agentic development is, what you need to start and where AI ends and logic begins.|fa-graduation-cap;structure-your-model|Structure your Model|How should a model be designed?|A short model-view-controller structure, how the layers link, the conventions and tests you give an agent and how to review its code.|fa-sitemap;setting-up-your-project|Setting up your Project|How do I set up the agent?|Your editor and agent, instruction files, rules, skills, hooks and MCP servers, and how best practices become rules, hooks and skills.|fa-folder-open;designing-financial-models|Designing Financial Models|How do I program the theory?|Questions an analyst or PM would ask, answered by tested logic with an agent on top: every asset class, SAA, TAA, ALM and treasury, on platforms like Azure and Databricks.|fa-chart-line;agentic-financial-models|Agentic Financial Models|What does the agent do on top?|The principles behind those flows: where the line between agent and logic goes, workflow or agent, and how to measure reliability and accuracy.|fa-robot" | split: ";" %}
+  {%- assign steps = "getting-started|Getting Started|Where do I begin?|Where an agent helps, which feasibility gates a model has to pass, what you need to start and where AI ends and logic begins.|fa-graduation-cap;business-case|The Business Case|Is the model worth building?|Value at the model's accuracy, what a perfect model would be worth and the accuracy it needs to pay.|fa-coins;structure-your-model|Structure your Model|How should a model be designed?|A short model-view-controller structure, how the layers link, the tests you give an agent and how to review its code.|fa-sitemap;setting-up-your-project|Setting up your Project|How do I set up the agent?|Instruction files, rules, skills, hooks and MCP servers, and how best practices become rules, hooks and skills.|fa-folder-open;designing-financial-models|Designing Financial Models|How do I program the theory?|Questions an analyst or PM would ask, answered by tested logic with an agent on top, honest evaluation, and platforms like Azure and Databricks.|fa-chart-line;governance|Governance|What gets it into production?|A nine-item checklist, nine risks with an owner, guardrails and how to treat a language model like a fallible employee.|fa-scale-balanced;agentic-financial-models|Agentic Financial Models|How does it work end to end?|How a language model works, then a factor model, an interest rate hedge and an ALM scenario analysis, built step by step.|fa-robot" | split: ";" %}
   {%- for s in steps %}{% assign f = s | split: "|" %}
   <a class="mi-step" href="/modelling/{{ f[0] }}">
     <span class="mi-step__top"><i class="fas {{ f[4] }}" aria-hidden="true"></i><span class="mi-step__num">{{ forloop.index }}</span></span>

@@ -22,6 +22,18 @@ How does this differ from {% include tip.html t="vibecoding" label="vibe coding"
 
 {% include mf-split.html ltitle="Vibe coding" lsub="Prompt until it works" licon="comments" ltone="agent" rtitle="Agentic development" rsub="You own the result" ricon="sitemap" rtone="you" logic="Accept whatever runs|Code you never read|No tests, checked by eye|Fine for a throwaway script" agent="You own the architecture|Every change is a diff you read|Tests and linters check it|Built to be right and to last" %}
 
+## Where an Agent Helps
+
+A model builder does three things: perceive what is going on in the data, predict what comes next and prototype a solution. An agent can do all three faster than you, so your job moves to asking the right statistical question and judging the answer:
+
+{% include mf-cards.html tone="agent" items="magnifying-glass~Perceive~Which drivers matter, with a model you can interpret|chart-line~Predict~Which cases come next, with a more flexible model|wrench~Prototype~A first version of the calculation or the report, in minutes" %}
+
+Not every idea that works in a demo should be built. Five gates decide whether a model can go live, and each has a different owner:
+
+{% include mf-cards.html tone="you" items="database~Data~Is the data there, clean and allowed to be used?~Data owner|wrench~Technical~Can it be built and run reliably?~Engineering|route~Operational~Does it fit how the team works?~Operations|scale-balanced~Regulatory~Is it allowed, and can it be explained?~Compliance|sitemap~Strategic~Does it serve what the firm wants to be good at?~Management" %}
+
+A useful way to work with an agent is as a colleague, not an oracle. You and the agent each judge the whole problem independently and then compare, so the agent does not just confirm your own view. It also pays to keep doing the hard parts yourself now and then, because the skill to review an agent's work comes from doing that work.
+
 ## Quick Start
 
 Every setup needs the same three components:

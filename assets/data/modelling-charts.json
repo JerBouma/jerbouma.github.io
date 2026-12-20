@@ -535,6 +535,79 @@
     "Liabilities are cash flows of 5 a year for 40 years discounted at 3% and scaled to 100, with a duration of 16 years. Assets are 130: 75 in 10 year bonds at a 3% coupon, 40 in equities and 15 in other assets held at a constant value.",
     "Both scenarios apply instantly. Inflation indexation, longevity and changes in contributions are not modelled."
    ]
+  },
+  "model-business": {
+   "type": "tabs",
+   "title": "Value of a settlement failure model",
+   "subtitle": "Yearly cost and gain in EUR thousand, 100,000 trades, 2% of them fail",
+   "source": "Illustrative example, calculated in Python",
+   "note": [
+    "A failure that is caught costs EUR 200 to fix, one that is missed costs EUR 800, and a false alarm costs EUR 25 of review time. Without a model every failure is missed.",
+    "The model catches 80% of failures and flags 5% of the trades that do not fail. The second view keeps the false alarm rate at 5% and varies the share of failures caught."
+   ],
+   "tabs": [
+    {
+     "type": "bar",
+     "label": "Cost by case",
+     "title": "Yearly cost of settlement failures",
+     "x": [
+      "No model",
+      "The model",
+      "Perfect foresight"
+     ],
+     "format": "number",
+     "series": [
+      {
+       "name": "Cost",
+       "data": [
+        1600,
+        762.5,
+        400
+       ],
+       "color": "#f97316"
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "label": "Gain by detection rate",
+     "title": "Yearly gain of the model",
+     "xname": "Share of failures caught",
+     "x": [
+      "0%",
+      "10%",
+      "20%",
+      "30%",
+      "40%",
+      "50%",
+      "60%",
+      "70%",
+      "80%",
+      "90%",
+      "100%"
+     ],
+     "format": "number",
+     "series": [
+      {
+       "name": "Gain before running costs",
+       "data": [
+        -122.5,
+        -2.5,
+        117.5,
+        237.5,
+        357.5,
+        477.5,
+        597.5,
+        717.5,
+        837.5,
+        957.5,
+        1077.5
+       ],
+       "color": "#0ea5e9"
+      }
+     ]
+    }
+   ]
   }
  }
 }

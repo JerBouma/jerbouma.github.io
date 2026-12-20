@@ -22,12 +22,16 @@ main:
     sublinks:
       - title: Getting Started
         url: /modelling/getting-started
+      - title: The Business Case
+        url: /modelling/business-case
       - title: Structure your Model
         url: /modelling/structure-your-model
       - title: Setting up your Project
         url: /modelling/setting-up-your-project
       - title: Designing Financial Models
         url: /modelling/designing-financial-models
+      - title: Governance
+        url: /modelling/governance
       - title: Agentic Financial Models
         url: /modelling/agentic-financial-models
   - title: "Insights"
@@ -4238,6 +4242,8 @@ modelling:
     children:
       - title: "What Is Agentic Development?"
         url: /modelling/getting-started#what-is-agentic-development
+      - title: "Where an Agent Helps"
+        url: /modelling/getting-started#where-an-agent-helps
       - title: "Quick Start"
         url: /modelling/getting-started#quick-start
       - title: "AI or Logic"
@@ -4246,9 +4252,22 @@ modelling:
         url: /modelling/getting-started#noise-from-free-thinking
       - title: "Logic and Agents Apart"
         url: /modelling/getting-started#logic-and-agents-apart
+  - title: "The Business Case"
+    url: /modelling/business-case
+    children:
+      - title: "Value Comes from the Decision"
+        url: /modelling/business-case#value-comes-from-the-decision
+      - title: "Six Questions in Order"
+        url: /modelling/business-case#six-questions-in-order
+      - title: "A Worked Example"
+        url: /modelling/business-case#a-worked-example-settlement-failures
+      - title: "Where the Agent Fits"
+        url: /modelling/business-case#where-the-agent-fits
   - title: "Structure your Model"
     url: /modelling/structure-your-model
     children:
+      - title: "The Build Lifecycle"
+        url: /modelling/structure-your-model#the-build-lifecycle
       - title: "Deciding on the Architecture"
         url: /modelling/structure-your-model#deciding-on-the-architecture
       - title: "The Layers"
@@ -4283,17 +4302,36 @@ modelling:
         url: /modelling/designing-financial-models#azure-and-databricks-as-building-blocks
       - title: "Worked Questions by Asset Class"
         url: /modelling/designing-financial-models#worked-questions-by-asset-class
+      - title: "Evaluating Honestly"
+        url: /modelling/designing-financial-models#evaluating-honestly
+  - title: "Governance"
+    url: /modelling/governance
+    children:
+      - title: "The Nine-Item Checklist"
+        url: /modelling/governance#the-nine-item-checklist
+      - title: "Nine Risks"
+        url: /modelling/governance#nine-risks-each-with-an-owner
+      - title: "A Fallible Employee"
+        url: /modelling/governance#a-language-model-as-a-fallible-employee
+      - title: "Guardrails by Design"
+        url: /modelling/governance#guardrails-by-design
+      - title: "Testing an Agent"
+        url: /modelling/governance#testing-an-agent
+      - title: "Rules from Regulators"
+        url: /modelling/governance#rules-from-regulators
   - title: "Agentic Financial Models"
     url: /modelling/agentic-financial-models
     children:
+      - title: "How a Language Model Works"
+        url: /modelling/agentic-financial-models#how-a-language-model-works
       - title: "A Factor Model"
         url: /modelling/agentic-financial-models#a-factor-model-where-does-a-return-come-from
       - title: "Interest Rate Hedging"
         url: /modelling/agentic-financial-models#interest-rate-hedging-how-much-should-we-hedge
       - title: "ALM Scenario Analysis"
         url: /modelling/agentic-financial-models#alm-scenario-analysis-can-we-meet-the-liabilities
-      - title: "Making Each Model Reliable"
-        url: /modelling/agentic-financial-models#making-each-model-reliable
+      - title: "What Comes Next"
+        url: /modelling/agentic-financial-models#what-comes-next
 articles:
   - title: "Options"
     children:

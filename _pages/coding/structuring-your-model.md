@@ -13,6 +13,12 @@ sidebar:
     nav: "modelling"
 ---
 
+## The Build Lifecycle
+
+A model is built in the order of the standard {% include tip.html t="crispdm" label="data project process" %}. The chapters from here follow it, and the arrows back to the first step are real: a result often shows that the question was wrong:
+
+{% include mf-flow.html nodes="you~briefcase~Business~The question and its value, in the previous chapter|data~database~Data~Finance Database and Finance Toolkit, in Designing|logic~sitemap~Model~Structure and project setup, in this and the next chapter|you~scale-balanced~Evaluation~Honest tests and the nine-item checklist|logic~rocket~Deployment~Platform, monitoring and drift" legend="you~You|data~Data|logic~Code" %}
+
 ## Deciding on the Architecture
 
 An agent writes whatever the project lets it write, so the first decision is the frame its code has to fit in, made before any code exists. I use {% include tip.html t="mvc" label="Model, View, Controller" %}. This is what happens when a user asks for a gross margin (hover over a component to see what it does):
