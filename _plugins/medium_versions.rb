@@ -14,7 +14,9 @@ require "kramdown"
 # - each chart becomes a static image, /assets/images/medium/<chart id>.png,
 #   rendered in the deploy by _scripts/build-medium-images.js from the list
 #   this plugin writes to /assets/images/medium/manifest.json. A chart with tabs
-#   becomes one image per tab (<chart id>-1.png, -2.png, ...), a dashboard of
+#   becomes one image without tab buttons (<chart id>.png) with its tabs as panels:
+#   two side by side, three as two side by side and one full width below, four as
+#   a grid of 2x2 (the layout is made in _scripts/build-medium-images.js); a dashboard of
 #   charts (.mcp-show__grid) one image named after its first chart (-grid.png);
 # - tables become aligned plain-text code blocks;
 # - ## headings become Medium's large heading (h3), ### its small one (h4);
@@ -239,11 +241,10 @@ module MediumVersions
       id, label = Regexp.last_match(1), Regexp.last_match(2)
       spec = chart_specs(site)[id] || {}
       if spec["type"] == "tabs" && spec["tabs"].is_a?(Array) && spec["tabs"].length > 1
-        # every tab becomes its own image, in order: the text above a chart refers to
-        # its tabs ("in the second tab ...") and Medium has no tabs to click
+        # Medium has no tabs to click: all tabs sit in one image, as panels next to each other
         tabs = spec["tabs"]
         charts << { "id" => id, "tabs" => tabs.length }
-        tabs.each_with_index.map { |tab, i| figure("#{url}#{IMAGES}/#{id}-#{i + 1}.png", "#{label}: #{tab['label']}") }.join("\n\n")
+        figure("#{url}#{IMAGES}/#{id}.png", "#{label}: #{tabs.map { |tab| tab['label'] }.join(', ')}")
       else
         charts << { "id" => id, "tabs" => 0 }
         figure("#{url}#{IMAGES}/#{id}.png", label)
