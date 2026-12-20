@@ -137,7 +137,7 @@ On these assumptions all three companies are worth far less than their share pri
 
 The second tab shows where the value comes from. **For all three, about 78% of the enterprise value comes from the terminal value, the years after the fifth.** The share is the same for each, as it only depends on the three rates, and it is the reason the growth after year five and the discount rate matter so much more than the five years you projected.
 
-<div class="ca-take"><p>The intrinsic value is the value of your assumptions. Read it next to the share of the terminal value, which tells you how much rests on the years you did not project.</p></div>
+<div class="ca-take"><p>The intrinsic value follows from the assumptions you put in. Read it next to the share of the terminal value, which shows how much of it rests on the years you did not project.</p></div>
 
 ### Which assumption moves the value most? {#sensitivity}
 
@@ -223,7 +223,7 @@ That puts a number on the gap in the first example. **At an 8% discount rate, ea
 
 ## Coca-Cola's Value Rests on One Year's Cash Flow
 
-A DCF projects one cash flow, by default that of the latest year. When that year is unusual, the whole valuation follows it. Coca-Cola is an example: its operating profit after tax was between $7 billion and $11 billion in most years, while its Free Cash Flow to the Firm fell below $1 billion in 2024 and to $3 billion in 2025:
+A DCF projects one cash flow, by default that of the latest year, so when that year is unusual the whole valuation follows it. Coca-Cola is an example, as its operating profit after tax was between $7 billion and $11 billion in most years, while its Free Cash Flow to the Firm fell below $1 billion in 2024 and to $3 billion in 2025:
 
 {% capture code_coca_cola %}
 ```python
@@ -282,7 +282,7 @@ To get the statements a DCF is built on as tables, see [how to get a company's f
 
 **What I did to it:** nothing beyond the Toolkit's own calculations, other than computing the compound yearly growth of the Free Cash Flow to the Firm from 2016 to 2025 for the achieved growth.
 
-**Limits:** the rates in the examples are mine and chosen to show how the model behaves, not as a view on what these companies are worth. The fundamentals are the statements as they stand now, not as they were first reported. A DCF on one base year inherits whatever happened in that year, as Coca-Cola shows, and none of this is investment advice.
+**Limits:** the rates in the examples are mine and chosen to show how the model behaves. They are no view on what these companies are worth. The fundamentals are the statements as they stand now, not as they were first reported. A DCF on one base year inherits whatever happened in that year, as Coca-Cola shows, and none of this is investment advice.
 
 **Reproduce it:** every chart is made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library ([intrinsic valuation docs](/projects/financetoolkit/docs/models/intrinsic-valuation), [reverse DCF docs](/projects/financetoolkit/docs/models/reverse-discounted-cash-flow)). The Python button on each chart shows the code, and the MCP button has a question that returns the same data.
 
