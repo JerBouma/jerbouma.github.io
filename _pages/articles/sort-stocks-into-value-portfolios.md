@@ -136,7 +136,7 @@ pb_per_year = (1 + pb_returns).prod() ** (12 / len(pb_returns)) - 1
 {% endcapture %}
 {% include ft-chart.html id="vsort-groups" src="/assets/data/article-charts.json" label="Return of five groups sorted on a valuation ratio" code=code_groups mcp="Sort the 30 stocks of the Dow Jones Industrial Average of January 2016 (AAPL, AXP, BA, CAT, CSCO, CVX, DD, DIS, GE, GS, HD, IBM, INTC, JNJ, JPM, KO, MCD, MMM, MRK, MSFT, NKE, PFE, PG, TRV, UNH, RTX, V, VZ, WMT, XOM) into five groups on their P/E every month from January 2016 to December 2025, equally weighted and point in time. What did each group return per year, compounded, and what do the same groups give on the price-to-book ratio?" %}
 
-The cheapest fifth by P/E returned 13.8% a year and the most expensive 13.0%. With P/B, the ratio Fama and French used, it was 14.7% against 17.4%, this time in favour of the expensive group. In neither case do the returns climb or fall from one group to the next: the second group on P/B did worst of all, the middle group on P/E best.
+The cheapest fifth by P/E returned 13.8% a year and the most expensive 13.0%. With P/B, the ratio Fama and French used, it was 14.7% against 17.4%, this time in favour of the expensive group. In neither case do the returns climb or fall from one group to the next. The second group on P/B did worst of all and the middle group on P/E best.
 
 With six companies per group, one company with a great or a terrible year moves its group's return by several points, which is why a short list rarely gives a neat staircase.
 
@@ -176,9 +176,9 @@ cheapest_and_most_expensive = per_calendar_year[["Quantile 1", "Quantile 5"]]
 
 The two years that stand out are 2020 and 2022. In 2020, the year of the pandemic, when technology shares rose and oil companies fell, the expensive group gained 29% and the cheap one 7%. In 2022, when the Federal Reserve raised interest rates at the fastest pace in decades to bring inflation down, it was the other way around: the expensive group lost 21% and the cheap one about nothing. Higher rates hit the shares whose value lies furthest in the future hardest.
 
-In both years the gap came from what happened in the economy more than from anything the ratio knew about the companies. A value sort on a handful of stocks is for a large part a bet on what kind of year it will be.
+In both years the gap came more from what happened in the economy than from anything the ratio knew about the companies, so a value sort on a handful of stocks is largely a bet on what kind of year it will be.
 
-<div class="ca-take"><p>Look at the gap year by year: a ten-year average can rest on one or two years with a story of their own.</p></div>
+<div class="ca-take"><p>Look at the gap year by year, because a ten-year average can rest on one or two years with a story of their own.</p></div>
 
 ### Could the gap be chance? {#chance}
 
@@ -226,7 +226,7 @@ On P/E with equal weights the cheapest group was ahead by 1.8 points a year on a
 
 Holding the sort for a year about halves the turnover, the share of each group that has to be bought and sold, and the gap stays within the same wide band. **Ten years of 30 stocks can't tell a value premium of a few points a year from no premium at all.** Fama and French's result rests on thousands of companies over decades, so this test can't overturn it, and they found the premium itself smaller from 1991 on.
 
-<div class="ca-take"><p>Always test the gap: an average of a few points a year on a small list is usually within what chance gives.</p></div>
+<div class="ca-take"><p>Always test the gap, since an average of a few points a year on a small list is usually within what chance gives.</p></div>
 
 ### Which ratio says the most? {#ratios}
 
@@ -257,11 +257,11 @@ factor_analysis = toolkit.ratios.get_factor_analysis(metrics="valuation")
 {% endcapture %}
 {% include ft-chart.html id="vsort-ratios" src="/assets/data/article-charts.json" label="How well each ratio ranked the next year's returns" code=code_ratios mcp="Run a factor analysis of the valuation ratios for the 30 Dow stocks of January 2016 (AAPL, AXP, BA, CAT, CSCO, CVX, DD, DIS, GE, GS, HD, IBM, INTC, JNJ, JPM, KO, MCD, MMM, MRK, MSFT, NKE, PFE, PG, TRV, UNH, RTX, V, VZ, WMT, XOM), monthly and point in time from January 2016 to December 2025. Which ratios had the highest and the lowest mean information coefficient twelve months ahead?" %}
 
-P/E, P/B, price to sales and the rest sit within 0.05 of zero. Their rank told you little about which companies would do well the next year. The dividend yield and the payout ratio stand out at about -0.11 and -0.12: the companies that paid out the most went on to do worse, in about seven of every ten months for the yield.
+P/E, P/B, price to sales and the rest sit within 0.05 of zero. Their rank told you little about which companies would do well the next year. The dividend yield and the payout ratio stand out at about -0.11 and -0.12, which means the companies that paid out the most went on to do worse, in about seven of every ten months for the yield.
 
-That is the one result in this article that is too consistent to be chance on its face. Still, the twelve-month windows overlap, so neighbouring months share most of their returns and the result looks surer than ten years can make it. My reading is that over this decade a high payout often went with a company that had few places to invest its cash, while the market rewarded the ones that did. The data shows the ranking, not the reason.
+That is the one result in this article that is too consistent to be chance on its face. Still, the twelve-month windows overlap, so neighbouring months share most of their returns and the result looks surer than ten years can make it. My reading is that over this decade a high payout often went with a company that had few places to invest its cash, while the market rewarded the ones that did. The data shows the ranking but can't tell me the reason.
 
-<div class="ca-take"><p>Compare ratios before you sort on one: the factor analysis shows in one table which ratios ranked returns at all.</p></div>
+<div class="ca-take"><p>Compare ratios before you sort on one, since the factor analysis shows in one table which ratios ranked returns at all.</p></div>
 
 ## Where a Sort Can Mislead
 
