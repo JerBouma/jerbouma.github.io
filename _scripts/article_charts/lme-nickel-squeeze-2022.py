@@ -73,18 +73,22 @@ def charts() -> dict:
     prices = months(economics.get_commodity_prices(commodity=metals))
     real = months(economics.get_commodity_prices(commodity=["Nickel"], deflate_with="United States"))
     nickel = prices["Nickel"]
+    # a separate instance, so that the real prices stay in dollars of December 2023
+    recent = months(Economics(start_date="2015-01-01", end_date="2025-12-31").get_commodity_prices(commodity=["Nickel"]))
 
     out["nk-price"] = {
         "type": "tabs",
         "title": "Nickel price",
-        "subtitle": "Average price of each month in US dollars per tonne: January 2015 to December 2023, and January 1980 to December 2023 in dollars of December 2023",
+        "subtitle": "Average price of each month in US dollars per tonne: January 2015 to December 2023, January 2015 to December 2025, and January 1980 to December 2023 in dollars of December 2023",
         "note": [
             "Each point is the average of the London Metal Exchange's daily settlement prices of a month. The trades of 8 March 2022 were cancelled and there was no trading until 16 March, so the $101,365 of that morning is in none of the averages.",
-            "The second tab is the same series corrected for the rise in US consumer prices, in dollars of December 2023. In those dollars the average of March 2022 is $36,194 and that of May 2007 is $76,969.",
+            "The second tab runs the same series to December 2025, when nickel averaged $14,884 a tonne. That is 56% below March 2022 and about a fifth below the average of 2021.",
+            "The third tab is the same series corrected for the rise in US consumer prices, in dollars of December 2023. In those dollars the average of March 2022 is $36,194 and that of May 2007 is $76,969.",
         ],
         "source": PINK_SHEET,
         "tabs": [
             tab("2015 to 2023", line("Nickel price", prices.loc["2015-01":"2023-12"], {"Nickel": "Nickel"}, "number", 0, area=True)),
+            tab("2015 to 2025", line("Nickel price", recent.loc["2015-01":"2025-12"], {"Nickel": "Nickel"}, "number", 0, area=True)),
             tab("Since 1980, real", line("Nickel price in dollars of December 2023", real.loc["1980-01":"2023-12"], {"Nickel": "Nickel"}, "number", 0, area=True)),
         ],
     }
@@ -171,6 +175,8 @@ def charts() -> dict:
         "real record month": (r.idxmax(), r.max()),
         "real mar 2022, dec 2023": (r.loc["2022-03"], r.loc["2023-12"]),
         "real 1988-89 high": (r.loc["1987-01":"1990-12"].idxmax(), r.loc["1987-01":"1990-12"].max()),
+        "nickel 2024-01..2025-12": recent["Nickel"].loc["2024-01":"2025-12"].round(0).to_dict(),
+        "nickel dec 2025 / mar 2022, / 2021 avg": (recent["Nickel"].loc["2025-12"] / nickel.loc["2022-03"] - 1, recent["Nickel"].loc["2025-12"] / nickel.loc["2021-01":"2021-12"].mean() - 1),
         "nickel dec 2023 / mar 2022": nickel.loc["2023-12"] / nickel.loc["2022-03"] - 1,
         "nickel dec 2023 vs 2021 avg": nickel.loc["2023-12"] / nickel.loc["2021-01":"2021-12"].mean() - 1,
         "first month below feb 2022 after": [m for m in nickel.loc["2022-03":].index if nickel.loc[m] < nickel.loc["2022-02"]][:3],
