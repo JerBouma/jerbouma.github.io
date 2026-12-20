@@ -4,8 +4,8 @@ seo_title: "Rule of 72 and Compounding: How Fast Stocks Doubled Since 1871"
 date: 2028-09-07 15:00:00 +0200
 last_modified_at: 2028-09-07
 permalink: /articles/rule-of-72-compounding
-excerpt: "US shares doubled 15 times after inflation between 1871 and 2025, on average every 10.2 years, just what the rule of 72 gives. A single doubling took anywhere from under a year to 24 years, and the slow ones started when shares were expensive."
-description: "The rule of 72 tested on US stock returns from 1871 to 2025 and 16 countries: shares doubled every 10 years after inflation on average, single waits ran from 1 to 24 years."
+excerpt: "Over 155 years US shares doubled after inflation about every ten years, just what the rule of 72 gives. A single doubling, though, took anywhere from under a year to 24 years, and the slow ones started when shares were expensive."
+description: "The rule of 72 tested on US stock returns from 1871 to 2025 and 16 countries: shares doubled about every 10 years after inflation, but a single wait ran from 1 to 24 years."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "Divide 72 by the interest rate and you have the years it takes money to double. The shortcut is five centuries old, and I checked how well it describes what shares actually did."
 key_points:
-  - "US shares returned 7.1% a year after inflation from 1871 to 2025. The rule of 72 gives a doubling every 10.2 years at that rate, and shares doubled 15 times, on average every 10.2 years."
-  - "From a given month the wait was far less predictable: half of the start months doubled within about 8 years, a quarter needed more than 14, and the slowest took 24. Starts at high valuations waited longest."
-  - "The rule only works with the right rate. The average year, costs, leaving out dividends or another country's history all made a doubling take longer than a US projection suggests."
+  - "Over the long run the rule of 72 was right: US shares doubled after inflation about every ten years, just what it gives for their return."
+  - "A single investment was far less predictable. Its money doubled in anything from under a year to 24 years, and it took longest when shares were expensive at the start."
+  - "The rule only works with the right rate. Leaving out dividends, ignoring costs or borrowing the US rate for another country all make it too hopeful."
 cover:
   image: /assets/images/articles/rule-of-72-compounding/cover.jpg
   alt: "A nautilus shell cut in half against a black background, its chambers growing in a spiral from a small centre to a wide mother-of-pearl opening."
@@ -30,13 +30,13 @@ cover:
 
 In 1494 a Franciscan friar, Luca Pacioli, printed a rule in his book of arithmetic in Venice: to know in how many years money doubles at a given interest rate, divide 72 by the rate. At 6% a year that gives 12 years, and the exact answer is 11.9.
 
-Did money in shares really double at the pace the rule gives? Over the long run it did, almost to the month. US shares returned 7.1% a year after inflation between 1871 and 2025, at which the rule says a doubling every 10.2 years, and they doubled 15 times, on average every 10.2 years. The wait for one single doubling, though, ran from under a year to 24 years, which matters for anyone who uses the rule for a pension or savings projection. The test covers what compounding did in practice, not the arithmetic itself, which is sound. I use Robert Shiller's monthly US stock market data from 1871 to 2025 and the Jordà-Schularick-Taylor Macrohistory Database for 16 countries, which runs to 2020.
+Did money in shares really double at the pace the rule gives? Over the long run it did, almost to the month: US shares doubled after inflation about every ten years, which is what the rule gives for their return. For one single investment the wait was far less certain, which matters for anyone who uses the rule for a pension or savings projection. I use Robert Shiller's monthly US stock market data from 1871 to 2025 and the Jordà-Schularick-Taylor Macrohistory Database for 16 countries, which runs to 2020.
 
-## Fifteen Doublings in 155 Years, One Every Ten
+## US Shares Doubled at Just the Pace the Rule Gives
 
-Pacioli gave the rule in his Summa de arithmetica without any explanation.[^pacioli] In Giovanni Vacca's translation: "you hold the rule 72 in mind, which always you will divide by the interest".[^vacca] The reason was worked out much later. Money doubles when the interest rate, compounded over the years, adds up to the natural logarithm of 2, which is 0.69. So 69 would be the exact number for interest added continuously, and 72 is a little higher to make up for interest that is added once a year. It is also easy to divide by 2, 3, 4, 6, 8, 9 and 12, which is probably why it stuck. At 7.1% the rule gives 10.2 years and the exact answer is 10.1.
+Pacioli gave the rule in his Summa de arithmetica without any explanation.[^pacioli] In Giovanni Vacca's translation: "you hold the rule 72 in mind, which always you will divide by the interest".[^vacca] Why it works was shown much later: the exact number is 69, and 72 is a little higher because interest is added once a year. It is also easy to divide by many numbers, which is probably why it stuck.
 
-The rate that matters for shares is the return after inflation with dividends put back in, because that is what turns into buying power. With that rate, US shares kept close to the pace of the rule over the whole history:
+The rate that matters for shares is the return after inflation with dividends put back in, because that is what turns into buying power. For US shares it was 7.1% a year since 1871, and they kept close to the pace the rule gives for it:
 
 {% capture code_growth %}
 ```python
@@ -70,13 +70,13 @@ average_years_between = years_between_doublings.mean()
 {% endcapture %}
 {% include ft-chart.html id="r72-growth" src="/assets/data/article-charts.json" label="Value of one dollar of January 1871 in US shares after inflation, with dividends reinvested, against a steady 7.1% a year, to December 2025" code=code_growth mcp="Using Robert Shiller's US stock market data, what was the real total return price of the S&P Composite index in January 1871 and in December 2025, what return per year does that give, and how many times did it double?" %}
 
-**Over 155 years US shares doubled 15 times after inflation, on average every 10.2 years, which is just what the rule gives.** A dollar of 1871 became a little over 2 to the power 15, the buying power of about $40,000.
+**Over 155 years US shares doubled 15 times after inflation, about once every ten years, which is just what the rule gives.** A dollar of 1871 grew to the buying power of about $40,000.
 
-The doublings didn't come at an even pace. Two took less than three years: one in the boom of the late 1920s and one in the late 1990s. Four took between 17 and 21 years, the longest from 1965 to 1987, through the inflation of the 1970s. Over the whole history the fast and the slow ones evened out to the rule.
+The doublings didn't come at an even pace. Two took less than three years, in the boom of the late 1920s and in the late 1990s, while the longest took 21 years, from 1965 to 1987, through the inflation of the 1970s. Over the whole history the fast and the slow ones evened out to the rule.
 
-## A Single Doubling Took Anywhere From One Year to 24
+## A Single Doubling Could Take a Year or 24
 
-An investor doesn't start in January 1871, and the doublings above are counted from that one month. So I measured the wait from every month between 1871 and 2000, the last start with 25 years of data after it, until the money was worth twice as much after inflation:
+Nobody invests only in January 1871, so I measured the wait from every month between 1871 and 2000 until the money was worth twice as much after inflation. The wait swung with the moment of buying:
 
 {% capture code_wait %}
 ```python
@@ -116,13 +116,13 @@ median_wait_by_valuation = wait[known].groupby(fifths).median()
 {% endcapture %}
 {% include ft-chart.html id="r72-wait" src="/assets/data/article-charts.json" label="Years for US shares to double after inflation from each start month between 1871 and 2000, and the median wait by valuation at the start" code=code_wait mcp="Using Robert Shiller's US stock market data, what were the real total return price and the CAPE of the S&P Composite index in September 1929, December 1999 and July 1932, and in which later month was the real total return price first twice as high for each of them?" %}
 
-**Half of the start months doubled within about 8 years, but a quarter needed more than 14, and the slowest wait was 24 years.** The average wait was 10 years, as the rule says. The middle is lower because shares often doubled quickly in a recovery, while a few very long waits pulled the average up.
+**For half of the start months the money doubled within about 8 years, but the slowest wait was 24 years.** On average the wait was 10 years, as the rule says. The typical wait was shorter because shares often doubled quickly in a recovery, while a few very long waits pulled the average up.
 
-The long waits began at the top of a market: just before the 1929 crash, in the early 1960s, before a decade and a half of inflation and weak returns, and at the end of 1999, the peak of the dot-com boom. The fastest began in the summer of 1932, at the bottom of the Great Depression, when shares doubled within a year. Valuation at the start told a lot about the wait. In the most expensive fifth of start months, measured by Shiller's cyclically adjusted price-to-earnings ratio, the typical wait was about 19 years, and in the cheapest fifth about four and a half.
+The long waits began at the top of a market: just before the 1929 crash, in the early 1960s before a decade and a half of inflation and weak returns, and at the end of 1999, the peak of the dot-com boom. The fastest began in the summer of 1932, at the bottom of the Great Depression, when shares doubled within a year. A common way to tell whether shares are expensive is Shiller's cyclically adjusted price-to-earnings ratio, the price against ten years of earnings. In the most expensive fifth of start months by that measure the typical wait was about 19 years, four times as long as in the cheapest fifth.
 
 ## Without Dividends a Doubling Took Far Longer
 
-The rule needs the right rate, and many charts of the stock market show the price alone, and after inflation the price of US shares grew 2.7% a year, at which the rule gives 27 years for a doubling. Next to the return with dividends the difference was large:
+Many charts of the stock market show the price alone. After inflation the price of US shares grew 2.7% a year, at which the rule gives a doubling only every 27 years. The dividends that were put back in made the difference:
 
 {% capture code_dividends %}
 ```python
@@ -163,13 +163,13 @@ median_waits = waits.median()
 {% endcapture %}
 {% include ft-chart.html id="r72-dividends" src="/assets/data/article-charts.json" label="Value of one dollar of January 1871 in US shares after inflation with and without dividends, and the years to double from each start month to 1960" code=code_dividends mcp="Using Robert Shiller's US stock market data, what were the real price and the real total return price of the S&P Composite index in January 1871 and in December 2025, and what return per year does each give?" %}
 
-**Without dividends the typical wait for a doubling was about 21 years, against 8 with them.** On price alone, money put in just before the 1929 crash needed 66 years to buy twice as much. Over the whole history the price doubled fewer than six times after inflation, against 15 times with dividends.
+**Without dividends the typical wait for a doubling was about 21 years, against 8 with them.** Over the whole history the price alone doubled fewer than six times after inflation, while shares with dividends doubled 15 times.
 
-So most of the compounding in US shares came from dividends that were put back in. A projection that starts from the growth of an index level, which is what most price charts and many index quotes show, leaves out the larger part of it.
+So most of the compounding in US shares came from reinvested dividends. A projection that starts from the growth of an index level, which is what most price charts show, leaves out the larger part of it.
 
-## Prices Doubled Every 19 Years After 1940
+## Since 1940 Prices Doubled About Every 19 Years
 
-The rule works just as well the other way around: at a given rate of inflation it says how long it takes for a dollar to buy half as much. For the first 70 years of the data that wasn't a question. Prices rose in the First World War, fell back in the 1920s and 1930s, and were not much higher in 1940 than in 1871. From then on they rose almost every year:
+The rule works the other way around too: at a given rate of inflation it says how long it takes for a dollar to buy half as much. Prices were not much higher in 1940 than in 1871, after rising in the First World War and falling back in the 1920s and 1930s. From then on they rose almost every year:
 
 {% capture code_prices %}
 ```python
@@ -213,19 +213,19 @@ doublings = {"After inflation": np.log2(shiller["Real Total Return Price"].iloc[
 {% endcapture %}
 {% include ft-chart.html id="r72-prices" src="/assets/data/article-charts.json" label="Years for US consumer prices to double from each start month between 1871 and 2000, and the consumer price index from 1871 to 2025" code=code_prices mcp="Using Robert Shiller's US stock market data, what was the consumer price index in January 1871, December 1940, December 1972, December 1982 and December 2025, and what inflation per year does that give between each of these months?" %}
 
-**From 1940 to 2025 US consumer prices rose 3.8% a year, so they doubled about every 19 years.** In the 1970s, when two oil shocks and loose monetary policy pushed inflation into double digits, prices that a household paid at the start of 1973 had doubled before the end of 1980. After 1982, when the Federal Reserve had brought inflation down, the pace slowed to about 25 years per doubling.
+**From 1940 to 2025 US consumer prices rose 3.8% a year, so they doubled about every 19 years.** The 1970s were far faster. With two oil shocks and loose monetary policy, prices that a household paid at the start of 1973 had doubled before the end of 1980.
 
-That is the difference between a return before and after inflation. Before inflation US shares doubled 20 times since 1871, and about five of those doublings only kept up with prices. A projection in nominal terms can be fine, as long as it is clear that each of its doublings buys less.
+Inflation also changes what a doubling is worth. Before inflation US shares doubled 20 times since 1871, but about five of those doublings only kept up with prices. A projection in nominal terms can be fine, as long as it is clear that each of its doublings buys less.
 
 ## The Wrong Rate Makes the Rule Too Hopeful
 
 The rule is only as good as the rate that goes into it, and three easy choices make that rate too high.
 
-The first is the average year. US shares returned 8.6% after inflation in the average calendar year, and at that rate the rule gives a doubling every 8.3 years, two years sooner than shares actually managed. A year of minus 50% followed by one of plus 50% averages zero but leaves you with 25% less, which is why the [average year overstates growth](/articles/volatility-drag-leveraged-etf) whenever returns swing. Only the compounded rate belongs in the rule.
+The first is the average year. At the return of the average calendar year the rule gives a doubling two years sooner than shares actually managed. A year of minus 50% followed by one of plus 50% averages zero but leaves you with 25% less, which is why the [average year overstates growth](/articles/volatility-drag-leveraged-etf) whenever returns swing.
 
-The second is costs. A cost of 1% a year, taken off every month, made each doubling take almost 12 years instead of 10, and after 155 years left about a fifth of the money. At 2% a doubling took about 14 years.
+The second is costs. A cost of 1% a year made each doubling take almost 12 years instead of 10.
 
-The third is the country. The US history is the one most projections are built on, and it was one of the best. Across 16 countries since 1870, the same test gave quite different answers:
+The third is the country. The US history is the one most projections are built on, and it was one of the best. Across 16 countries since 1870 the same test gave quite different answers:
 
 {% capture code_checks %}
 ```python
@@ -267,15 +267,15 @@ average_year, compounded = calendar_years.mean(), (1 + calendar_years).prod() **
 {% endcapture %}
 {% include ft-chart.html id="r72-checks" src="/assets/data/article-charts.json" label="Years for shares to double after inflation in 16 countries from 1870 to 2020, and for US shares after costs from 1871 to 2025" code=code_checks mcp="Using the long-run asset returns of the Jorda-Schularick-Taylor Macrohistory Database (accept the non-commercial licence), what were the yearly real equity returns of all sixteen countries from 1870 to 2020, and what compounded return per year does that give for each country?" %}
 
-**In the typical country shares needed about 15 years to double after inflation, against about 10 in the United States.** Only Australia was faster. In Italy a doubling took almost 30 years, and in France and Portugal, where wars, inflation and nationalisations hit shareholders hard, more than 60. The Macrohistory Database also leaves out some of the worst years, such as the German hyperinflation of 1922 and 1923, so the slower countries look a little better than they were.
+**In the typical country shares needed about 15 years to double after inflation, against about 10 in the United States.** Only Australia was faster. In France and Portugal, where wars, inflation and nationalisations hit shareholders hard, a doubling took more than 60 years. The database also leaves out some of the worst years, such as the German hyperinflation of 1922 and 1923, so the slower countries look a little better than they were.
 
 ## What This Means for a Long-Term Projection
 
-Pacioli's arithmetic holds up. With the right rate, the rule of 72 described the long-run growth of US shares almost exactly: 15 doublings in 155 years, one about every ten. The right rate is the compounded one, after inflation, with dividends put back in and after costs. Getting any of those wrong moved the answer by about two years or more per doubling, far more than the gap between 72 and the exact formula.
+Pacioli's arithmetic holds up. With the right rate, the rule of 72 described the long-run growth of US shares almost exactly. That rate is the compounded one, after inflation and costs, with dividends put back in, and getting it wrong mattered far more than the small gap between 72 and the exact formula.
 
-For a single investment the rule gives the average wait, not the likely one. From the same history, half of the start months doubled within 8 years and a quarter needed more than 14. In a projection I would show that range next to the average, and I would look at the valuation at the start, because the starts in the most expensive fifth of months waited about four times as long as the cheapest ones.
+For a single investment the rule gives the average wait, not the likely one. In a projection I would show the range next to the average, and I would look at the valuation at the start, because the most expensive starts waited about four times as long as the cheapest ones.
 
-The history is also one country's, and a fortunate one. The typical market among 16 needed about half as long again for each doubling, so a projection outside the United States, or one that allows for the US doing less well, should not borrow the US rate. None of this says shares failed to grow: in every one of the 16 countries they ended the period worth more after inflation than they started.
+The history is also one country's, and a fortunate one, so a projection outside the United States, or one that allows for the US doing less well, should not borrow the US rate. None of this says shares failed to grow: in every one of the 16 countries they ended the period worth more after inflation than they started.
 
 [^pacioli]: [Luca Pacioli, Summa de arithmetica, geometria, proportioni et proportionalita, Venice (1494), folio 181, number 44, scan of the Smithsonian Libraries copy](https://archive.org/details/summadearithmeti00paci){:target="_blank"}
 [^vacca]: [Giovanni Vacca, A Napierian logarithm before Napier, in Napier Tercentenary Memorial Volume, Royal Society of Edinburgh (1915), with the translation of Pacioli's rule](https://mathshistory.st-andrews.ac.uk/Extras/Pacioli_logarithm/){:target="_blank"}
