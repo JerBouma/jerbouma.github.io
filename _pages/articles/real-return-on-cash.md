@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "Irving Fisher argued that interest rates rise with inflation, so that money lent for a few months keeps its value. I checked how well Treasury bills kept that promise over 155 years."
 key_points:
-  - "From 1871 to 2025 US Treasury bills returned about 2% a year after inflation, and since 1926 about 1% a year."
-  - "The bill rate followed inflation about one for one only from the 1950s on; before that cash lost 40% of its buying power from 1940 to 1952 and won it back only in 1984."
-  - "The US was one of the lucky countries: in the typical one of 16 countries cash earned about 1% a year after inflation, and after half a point of yearly costs the US return falls to 1.5%."
+  - "From 1871 to 2025 US Treasury bills returned about 2% a year after inflation, much of it before the First World War."
+  - "Cash lost buying power whenever inflation ran ahead of the interest rate. From 1940 to 1952 it lost 40%, and it took until 1984 to win that back."
+  - "The US was one of the lucky countries. In the typical one of 16 rich countries cash earned about 1% a year after inflation, and fees and tax take more off."
 cover:
   image: /assets/images/articles/real-return-on-cash/cover.jpg
   alt: "A black and white photograph of an older man with round glasses, a grey moustache and a pointed white beard, in a light tweed suit, standing in front of a tall window."
@@ -30,7 +30,7 @@ cover:
 
 A dollar kept in US Treasury bills from the start of 1871, rolled over every time a bill came due, bought about 20 times as much at the end of 2025 as it did at the start. That is a return of about 2% a year after inflation, for the asset most textbooks call risk-free. The road there was far from smooth: from 1940 to 1952 the same money lost 40% of its buying power, and it took until 1984 to win it back.
 
-Does cash keep up with inflation? Over the long run it did, by about 2 points a year in the United States and about 1 point in the typical rich country. Irving Fisher's theory of interest says it should, because lenders ask a higher rate when they expect prices to rise. That held well in the decades after 1950, when Eugene Fama tested it, and badly in the wars before. The test covers the return on short government bills after inflation. It does not question that bills are the safest asset in money terms over a few months, and over the whole period they swung far less than shares. I use the Jordà-Schularick-Taylor Macrohistory Database for 16 countries from 1871 to 2020, with the US extended to 2025.
+Does cash keep up with inflation? Over the long run it did in the United States, and by less in most other rich countries. Irving Fisher's theory of interest says it should, because lenders ask a higher rate when they expect prices to rise. In the US that held well from the 1950s on and badly in the wars before. The test is about what short government bills earned after inflation. It does not question that bills are the safest asset in money terms over a few months, and over the whole period they swung far less than shares. I use the Jordà-Schularick-Taylor Macrohistory Database for 16 countries from 1871 to 2020, with the US extended to 2025.
 
 ## Cash Earned About 2% a Year Above Inflation
 
@@ -79,13 +79,13 @@ buying_power_after_costs = {cost: (1 + bills - cost).prod() for cost in [0.0025,
 {% endcapture %}
 {% include ft-chart.html id="rrc-growth" src="/assets/data/article-charts.json" label="Buying power of a dollar kept in US Treasury bills, after inflation, 1871 to 2025" code=code_growth mcp="Using the long-run asset returns of the Jorda-Schularick-Taylor Macrohistory Database (accept the non-commercial licence), what was the yearly real return on bills in the United States from 1871 to 2020, how much buying power does 1 dollar rolled over in bills give at the end, and in what share of years was the real return below zero?" %}
 
-**Over 155 years US Treasury bills returned about 2% a year after inflation.** The textbook part holds up: cash swung far less than anything else a saver could own. The typical year landed about 5 points from the average for bills, against about 9 points for long government bonds and 18 for shares. Cash also earned far less, and in about one year in four it lost buying power.
+**Over 155 years US Treasury bills returned about 2% a year after inflation.** The textbook part holds up: from one year to the next, cash swung far less than long government bonds or shares. It also earned far less, and in about one year in four it lost buying power.
 
-The average hides a split. Before 1914 the return was about 5% a year, because the dollar was tied to gold and prices drifted down while bills paid about 4%. A saver got the interest and then some. From 1926, where many return histories start, to 2025 the real return was about 1% a year, half of the long-run figure.
+Much of the gain came early. Before 1914 the dollar was tied to gold and prices drifted down, so a saver got the interest and then some, about 5% a year after inflation. From 1926, where many return histories start, the real return was closer to 1% a year.
 
-## The Real Return Swung From Plus 5% to Minus 4% a Decade
+## Cash Lost When Inflation Ran Ahead of the Interest Rate
 
-Split into decades, the real return on cash depended on one thing more than any other: whether inflation took the interest rate by surprise. The interest rate and inflation of each decade, and what was left after one took the other away:
+What a saver kept in each decade was the interest rate minus inflation, and that gap depended mostly on whether inflation took the rate by surprise:
 
 {% capture code_decades %}
 ```python
@@ -138,13 +138,13 @@ decades = pd.DataFrame({
 {% endcapture %}
 {% include ft-chart.html id="rrc-decades" src="/assets/data/article-charts.json" label="Return per year on US Treasury bills after inflation, and the interest rate and inflation, by decade, 1871 to 2025" code=code_decades mcp="Using the long-run asset returns of the Jorda-Schularick-Taylor Macrohistory Database (accept the non-commercial licence), what were the yearly nominal and real returns on bills in the United States from 1871 to 2020, and what compounded return per year does each give per decade?" %}
 
-**The 1940s were the worst decade for cash, at about minus 4% a year after inflation.** The rate itself was about 1%, while prices rose by about 5% a year during and just after the Second World War. The 1910s, with the First World War, and the 2010s were the other decades in which cash lost buying power. In the 2010s it lost in nine of the ten years, with rates near zero after the 2008 financial crisis and inflation around 2%.
+**The 1940s were the worst decade for cash, when it lost about 4% of its buying power a year.** Bills paid about 1% while prices rose fast during and just after the Second World War. The 1910s, with the First World War, and the 2010s were the other decades in which cash lost. In the 2010s rates sat near zero after the 2008 financial crisis while prices kept rising.
 
-The best decades were not the ones with the highest rates. In the 1970s bills paid about 7% a year and inflation took almost all of it. In the 1880s and 1890s they paid about 4% while prices fell, and in the 1980s, when the Federal Reserve under Paul Volcker held rates well above inflation, about 10% against 5% inflation. What a saver kept was the gap between the two.
+A high rate was no promise of a good decade. In the 1970s bills paid about 7% a year and inflation took almost all of it. The good decades were the ones in which the rate stayed well above inflation, such as the 1880s and 1890s, when prices fell, and the 1980s, when the Federal Reserve under Paul Volcker held rates high to bring inflation down.
 
-## Cash Took 44 Years to Win Back Its Buying Power
+## Cash Took Four Decades to Win Back Its Wartime Loss
 
-The decade averages understate how long the bad stretches lasted. A saver who kept money in bills from 1940 lost about 40% of its buying power by 1952 and only had it back in 1984:
+The decade averages understate how long the bad stretches lasted. The clearest way to see it is the fall in buying power from its highest earlier level, and how long it took to get back there. A saver who kept money in bills from 1940 lost about 40% of its buying power by 1952 and only had it back in 1984:
 
 {% capture code_drawdown %}
 ```python
@@ -182,13 +182,13 @@ loss_from_high = buying_power / buying_power.cummax() - 1
 {% endcapture %}
 {% include ft-chart.html id="rrc-drawdown" src="/assets/data/article-charts.json" label="Loss of buying power of US Treasury bills from its previous high, 1870 to 2025" code=code_drawdown mcp="Using the long-run asset returns of the Jorda-Schularick-Taylor Macrohistory Database (accept the non-commercial licence), what was the yearly real return on bills in the United States from 1871 to 2020, and what was the largest fall in the buying power of 1 dollar rolled over in bills from an earlier high, with the years of the high, the low and the recovery?" %}
 
-**From 1940 to 1952 cash lost about 40% of its buying power, and the loss was made back only in 1984.** The low rates were a policy choice. In 1942 the Federal Reserve agreed with the Treasury to hold the bill rate at 3/8 of a percent so that the war could be paid for cheaply, and it kept rates low until the Fed-Treasury Accord of 1951, which the article on [the end of the yield cap](/articles/fed-treasury-accord-1951) tells. Inflation did the rest. Economists call this financial repression: Carmen Reinhart and Belen Sbrancia found that real interest rates in the advanced economies were negative half of the time from 1945 to 1980, which is how governments brought their war debts down.[^rs]
+**The low rates behind that loss were a policy choice.** In 1942 the Federal Reserve agreed with the Treasury to hold the bill rate at 3/8 of a percent so that the war could be paid for cheaply, and it kept rates low until the Fed-Treasury Accord of 1951, which the article on [the end of the yield cap](/articles/fed-treasury-accord-1951) tells. Inflation did the rest. Economists call this financial repression: Carmen Reinhart and Belen Sbrancia found that real interest rates in the advanced economies were below zero half of the time from 1945 to 1980, which is how governments brought their war debts down.[^rs]
 
-It happened again after 2008, on a smaller scale. From 2009 to 2022 bills lost about a fifth of their buying power, first with rates at zero and then when inflation rose in 2021 and 2022, as the economy reopened after the pandemic. At the end of 2025 they were still about 16% short of their earlier high, despite three years of positive real returns.
+It happened again after 2008, on a smaller scale. From 2009 to 2022 bills lost about a fifth of their buying power, first with rates at zero and then when inflation jumped as the economy reopened after the pandemic. At the end of 2025 most of that loss was still not made back.
 
 ## The Rate Followed Inflation Only After the 1950s
 
-Fisher set out the idea in 1896 and again in his Theory of Interest in 1930: when lenders expect prices to rise, they ask a higher rate, so the interest rate moves with expected inflation and the real rate stays about the same.[^fisher] In 1975 Fama tested it on US Treasury bills from 1953 to 1971. He found that the bill rate moved with the inflation that followed, close to one for one, and that the expected real return on bills was about constant over those years.[^fama]
+Fisher set out the idea in 1896 and again in his Theory of Interest in 1930: when lenders expect prices to rise, they ask a higher rate, so the interest rate moves with expected inflation and what is left after inflation stays about the same.[^fisher] In 1975 Eugene Fama tested it on US Treasury bills from 1953 to 1971 and found that the bill rate did move with inflation, close to one for one.[^fama]
 
 Whether the theory worked depended on the era:
 
@@ -240,13 +240,13 @@ fisher = pd.DataFrame({
 {% endcapture %}
 {% include ft-chart.html id="rrc-fisher" src="/assets/data/article-charts.json" label="Yearly return on US Treasury bills before inflation and the yearly rate of inflation, 1871 to 2025" code=code_fisher mcp="Using the long-run asset returns of the Jorda-Schularick-Taylor Macrohistory Database (accept the non-commercial licence), what were the yearly nominal and real returns on bills in the United States from 1871 to 2020, and the inflation rate they imply, and how closely did the nominal return move with inflation from 1871 to 1913, 1914 to 1952 and 1953 to 1971?" %}
 
-**In Fama's years the bill rate moved about one for one with inflation, and before 1914 it did not move with inflation at all.** Under the gold standard prices rose and fell from year to year, but nobody expected those swings to last, and the bill rate stayed at about 4%. Through the two world wars and the Depression, from 1914 to 1952, the rate ignored inflation too, and cash lost buying power in more than four years in ten. From 1953 to 1971 the real return hardly moved, which is what Fisher predicted and Fama found.
+**In Fama's years the bill rate moved about one for one with inflation, and before then it hardly moved with inflation at all.** Under the gold standard prices rose and fell from year to year, but nobody expected those swings to last, so the bill rate stayed at about 4%. Through the two world wars and the Depression the rate ignored inflation too, and cash lost buying power in more than four years in ten.
 
-After the publication the link held, but less neatly. From 1976 to 2025 the bill rate still rose and fell with inflation, about one for one, but the real return swung more than twice as much as in Fama's years and was below zero in about a third of them. Rates lagged behind inflation in the late 1970s, ran ahead of it in the 1980s and stayed below it for most of the 2010s. Fisher's rule says where the bill rate tends to go over time. It doesn't protect a saver in any given year.
+Since the 1970s the link has held, but less neatly. The bill rate still followed inflation, yet cash lost buying power in about a third of the years from 1976 to 2025, as rates lagged behind inflation in the late 1970s and stayed below it for most of the 2010s. Fisher's rule says where the bill rate tends to go over time. It doesn't protect a saver in any given year.
 
 ## The US Was One of the Lucky Countries
 
-The first trap is to take the US as the rule. Across the 16 countries of the database, cash in the typical one returned about 1% a year after inflation from 1871 to 2020. The US was second best, behind Denmark:
+The US is only one country. Across the 16 countries of the database, cash in the typical one returned about 1% a year after inflation from 1871 to 2020, and only Denmark did better than the US:
 
 {% capture code_countries %}
 ```python
@@ -278,17 +278,17 @@ typical_country = return_per_year.median()
 {% endcapture %}
 {% include ft-chart.html id="rrc-countries" src="/assets/data/article-charts.json" label="Return per year on short-term government bills after inflation, and the worst loss of buying power, in 16 countries, 1871 to 2020" code=code_countries mcp="Using the long-run asset returns of the Jorda-Schularick-Taylor Macrohistory Database (accept the non-commercial licence), what compounded real return per year did bills earn in each of the sixteen countries from 1871 to 2020, and what was the largest fall in the buying power of money rolled over in bills in each country?" %}
 
-**In six of the 16 countries cash lost buying power over 150 years, and in the typical country its worst fall from an earlier high was about three quarters.** Germany and Japan lost almost everything at some point, through war and hyperinflation, and France, Finland, Italy and Portugal came out below zero too. The database even leaves out the worst years, such as Germany's hyperinflation of 1923, so those losses were larger still. The US had the smallest worst fall of all 16, the 40% after 1940.
+**In six of the 16 countries cash lost buying power over 150 years.** Germany and Japan lost almost everything at some point, through war and hyperinflation, and France, Finland, Italy and Portugal also ended below zero. The database leaves out the worst years, such as Germany's hyperinflation of 1923, so those losses were larger still. Of all 16, the US had the smallest worst fall.
 
-The second trap is costs. The bill return is what the government paid. A saver holding cash through a bank account or a money market fund paid fees on top. With half a point a year of fees taken off, the US return drops from about 2% to 1.5% a year, and the twentyfold rise in buying power becomes ninefold. With a full point it is about 1% a year. Bank deposits have often paid less than bills, so for many savers the real return on cash was lower than these figures.
+Fees lower the figure further. The bill return is what the government paid, and a saver holding cash through a bank account or a money market fund paid fees on top. Half a point a year of fees brings the US return down from about 2% to 1.5% a year, and bank deposits have often paid less than bills.
 
-The third is tax, which falls on the interest before inflation. In a year with a 5% bill rate and 4% inflation, a saver who pays a third of the interest in tax ends up with a loss after inflation. The database is before tax, so the figures here are the most cash could have earned.
+Tax takes more, because it falls on the interest before inflation. In a year with a 5% bill rate and 4% inflation, a saver who pays a third of the interest in tax ends up with a loss after inflation. The database is before tax, so the figures here are the most cash could have earned.
 
 ## What This Means for a Cash Allocation
 
-The textbook view that bills are the safe asset holds in money terms, and over the long run in real terms too: they swung far less than bonds or shares, and in the US they beat inflation by about 2 points a year over 155 years. What the data adds is that the real return on cash is not fixed. It was about 1% a year since the 1920s and in the typical rich country, it was negative for whole decades when governments held rates below inflation, and Fisher's rule that rates follow inflation worked well only once inflation was expected.
+The textbook view that bills are the safe asset holds: they swung far less than bonds or shares, and in the US they beat inflation by about 2 points a year over 155 years. What the data adds is that this return is not fixed. It was closer to 1% a year since the 1920s and in the typical rich country, and it was below zero for whole decades when governments held rates below inflation.
 
-For a long-run assumption I would put the real return on cash at about 0% to 1% a year after costs, not the 2% of the full US history, which owes much to falling prices before 1914. For a liability or a spending plan held in cash, the risk to watch is a stretch of years in which the bill rate sits below inflation, as in the 1940s and the 2010s: the gap between the policy rate and inflation shows it early. Over horizons of a decade or more, cash is a store of value only as long as rates are allowed to keep up with prices. The [bond term premium since 1960](/articles/bond-term-premium-history) and the [equity risk premium since 1871](/articles/equity-risk-premium-history) show what lending longer or owning shares paid on top of it.
+For a long-run assumption I would put the real return on cash at about 0% to 1% a year after costs, not the 2% of the full US history, which owes much to falling prices before 1914. That is my reading of the data. For a spending plan held in cash, the risk to watch is a stretch of years in which the bill rate sits below inflation, as in the 1940s and the 2010s. Over a decade or more, cash keeps its value only as long as rates are allowed to keep up with prices. The [bond term premium since 1960](/articles/bond-term-premium-history) and the [equity risk premium since 1871](/articles/equity-risk-premium-history) show what lending longer or owning shares paid on top of it.
 
 [^fisher]: [Irving Fisher, Appreciation and Interest, Publications of the American Economic Association, 1896](https://archive.org/details/appreciationinte00fish){:target="_blank"}; [Irving Fisher, The Theory of Interest, Macmillan, 1930](https://archive.org/details/bwb_T5-AFM-139){:target="_blank"}
 [^fama]: [Eugene F. Fama, Short-Term Interest Rates as Predictors of Inflation, American Economic Review 65(3), 1975, pages 269 to 282](https://ideas.repec.org/a/aea/aecrev/v65y1975i3p269-82.html){:target="_blank"}
