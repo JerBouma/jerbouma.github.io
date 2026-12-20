@@ -4,7 +4,7 @@ seo_title: "Poland's Shock Therapy of 1990: The Balcerowicz Plan in Data"
 date: 2031-04-08 15:00:00 +0200
 last_modified_at: 2031-04-08
 permalink: /articles/poland-shock-therapy-1990
-excerpt: "On 1 January 1990 Poland freed its prices and fixed the zloty at 9,500 per dollar. Consumer prices rose 79.4% that month and 4.0% in March, and output per person was back above its level of 1989 by 1994."
+excerpt: "On the first day of 1990 Poland freed its prices, cut its budget and fixed its currency, and then lived for years with what followed."
 description: "Poland's shock therapy of 1990 in data: prices rose 79.4% in January, the zloty held at 9,500 per dollar for 16 months and output per person recovered by 1994."
 layout: single
 classes: wide-sidebar article-document
@@ -13,11 +13,7 @@ collection: article
 tags: [Macroeconomics, History]
 share: true
 series: history
-standfirst: "Poland ended 1989 with a hyperinflation, empty shops and a currency nobody wanted to hold. Its new government changed the prices, the budget and the exchange rate on one day."
-key_points:
-  - "Consumer prices in Poland rose 79.4% in January 1990 and 4.0% in March, and the zloty stayed at 9,500 per dollar for 16 months."
-  - "Real GDP per person fell 8.9% between 1989 and 1991 and passed its level of 1989 again in 1994. Hungary got there in 2000, and Russia was 34.4% below it in that year."
-  - "Unemployment went to 16.4% in 1993 from 6.3% in 1990, and prices were 18.6% higher in December 1996 than a year before, so the last part of the inflation took years."
+standfirst: "Poland's first government after communism took over an economy in which money had almost stopped working, and it had to decide how fast to fix it."
 cover:
   image: /assets/images/articles/poland-shock-therapy-1990/cover.jpg
   alt: "Colour photograph from 1990 of the Palace of Culture and Science in Warsaw, a tall stone tower with smaller corner towers, seen from the square in front of it under a hazy blue sky."
@@ -28,22 +24,22 @@ cover:
   license: "https://creativecommons.org/licenses/by/2.0/"
 ---
 
-On 1 January 1990 the Polish government freed most prices, cut the subsidies that had kept them low and fixed the zloty at 9,500 to the dollar. Consumer prices rose 79.4% in that one month.
+In the autumn of 1989 the communist governments of Eastern Europe were falling one after another, and Poland was the first country where a government led by the opposition took office. Solidarity, the trade union that had been banned under martial law in 1981, now had a prime minister, Tadeusz Mazowiecki, and an economist of 42, Leszek Balcerowicz, as finance minister. People queued for the most ordinary goods, prices rose faster every month, and anyone who could saved in dollars.
 
-Can a country stop a hyperinflation and move to market prices on the same day? Poland did, and it paid for it. Prices rose 4.0% in March 1990, the exchange rate held for 16 months, and output per person fell 8.9% in two years and was back above its level of 1989 by 1994, sooner than in Hungary, Russia or Ukraine. The reason to do everything at once is that the parts need each other. Free prices only work with money that keeps its value, and money only keeps its value when the central bank stops paying for the budget. Unemployment, which officially had not existed, went to 16.4% in 1993. I follow prices, the zloty, output, jobs and debt from 1985 to 2000 with the monthly consumer prices of the OECD, the exchange rates of the Bank for International Settlements and the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"}.
+The question Balcerowicz faced was whether to fix such an economy step by step or all at once. He chose all at once, and the plan that carries his name started on the first day of 1990. This is the story of that day and of the years after it: what the plan did to prices, the currency, factories and jobs, and why the country that took the hardest route ended up among the first to recover.
 
-## Prices Rose 79.4% in January 1990 and 4.0% in March
+## Poland Had Run Out of Time
 
-Poland went into 1990 with prices already running away. The last communist government had freed food prices in August 1989 while wages followed prices automatically and the central bank paid for the budget deficit. Consumer prices were on average 3.4 times as high in 1989 as in 1988, and the dollar went from 506 zloty in January 1989 to 5,235 in December at the official rate. In September 1989 a government led by Solidarity took office under Tadeusz Mazowiecki, with Leszek Balcerowicz as finance minister.
+Poland had borrowed heavily in the West in the 1970s to build new factories, and by the 1980s it could no longer pay the interest. In the summer of 1989 the last communist government freed the prices of food, while wages rose automatically with prices and the central bank simply printed the money the budget was short of. Each price rise caused a wage rise, which caused the next price rise. Over 1989 a dollar came to cost about ten times as many zloty at the official rate.
 
-His programme had five parts, as his advisers David Lipton and Jeffrey Sachs described it a few months later. The budget would be balanced by cutting subsidies and investment. Credit would be kept tight with high interest rates. The zloty would be devalued, made convertible and then held. State firms would pay a heavy tax on wage rises above a norm. And prices would be free, apart from a few regulated ones such as public utilities. Consumer prices per month, with the change over twelve months on the second tab and the price level on the third:
+The new government's advisers, David Lipton and Jeffrey Sachs, described the plan a few months later.[^lipton] The budget would be balanced by cutting subsidies. Credit would be made dear. The zloty would be devalued, made convertible and then held fixed. A heavy tax would stop state firms from raising wages above a set norm, and almost every price would be freed on the same day. The reasoning was that the parts needed each other: free prices only work with money that keeps its value, and money only keeps its value once the central bank stops paying for the budget. On New Year's Day all of it happened at once:
 
 {% capture code_prices %}
 ```python
 # pip install financetoolkit
 from financetoolkit import Economics
 
-economics = Economics(start_date="1985-01-01", end_date="1996-12-31")
+economics = Economics(start_date="1985-01-01", end_date="2025-12-31")
 
 # monthly consumer price index of the OECD
 monthly = economics.get_consumer_price_index(period="monthly", oecd_source=True)["Poland"].astype(float)
@@ -51,6 +47,7 @@ monthly.index = monthly.index.astype(str)
 
 per_month = monthly.pct_change().loc["1990-01":"1991-06"]
 over_twelve_months = monthly.pct_change(12).loc["1990-12":"1996-12"]
+since_1990 = monthly.pct_change(12).loc["1990-12":"2025-12"]
 
 # yearly price level of the Global Macro Database, 1988 = 100
 yearly = economics.get_consumer_price_index(period="yearly")["Poland"].astype(float)
@@ -58,17 +55,17 @@ yearly.index = yearly.index.astype(str)
 level = (yearly / yearly.loc["1988"] * 100).loc["1985":"1996"]
 ```
 {% endcapture %}
-{% include ft-chart.html id="pst-prices" src="/assets/data/article-charts.json" label="Change in consumer prices in Poland on the month before, January 1990 to June 1991, the change over twelve months, December 1990 to December 1996, and the price level per year with 1988 at 100, 1985 to 1996" code=code_prices mcp="What was the monthly consumer price index of Poland from the OECD from December 1989 to June 1991, and by how much did it rise in each month?" %}
+{% include ft-chart.html id="pst-prices" src="/assets/data/article-charts.json" label="Change in consumer prices in Poland on the month before, January 1990 to June 1991, the change over twelve months, December 1990 to December 1996 and to December 2025, and the price level per year with 1988 at 100, 1985 to 1996" code=code_prices mcp="What was the monthly consumer price index of Poland from the OECD from December 1989 to December 2025, by how much did it rise in each month from January 1990 to June 1991, and by how much was it higher than a year earlier in each December from 1990 to 2025?" %}
 
-**Consumer prices rose 79.4% in January 1990, 23.0% in February and 4.0% in March.** The jump was meant to happen. Lipton and Sachs called it "a one-time corrective inflation": people held more zloty than there were goods to buy at the old prices, and one large price rise made that money worth less. West Germany had solved the same problem in 1948 by [replacing the Reichsmark and cancelling most of the savings](/articles/german-currency-reform-1948), and Poland let prices do that work.
+**In January 1990 prices rose by close to 80%, and by March the rise had slowed to about 4% a month.**
 
-Wages could not follow because of the tax, so the wage bought far less on paper. Lipton and Sachs warned against reading that as an equal fall in living standards. In an economy of shortages a wage is partly a claim on goods that are not in the shop, and a lower real wage can simply mean that the queues are gone.
+The jump was meant to happen. Lipton and Sachs called it "a one-time corrective inflation".[^lipton] People held far more zloty than there were goods to buy at the old prices, and one large price rise made that money worth less. West Germany had solved the same problem in 1948 by [replacing the Reichsmark and cancelling most of the savings](/articles/german-currency-reform-1948), and Poland let prices do that work instead. Within weeks the shops filled up. Wages could not follow because of the tax, so on paper people lost a large part of their pay. Lipton and Sachs warned against reading that as an equal fall in living standards. In an economy of shortages a wage is partly a claim on goods that are not in the shop, and a lower real wage can partly mean that the queues are gone.
 
-The second tab shows what the first three months did not solve. Prices were 247.1% higher in December 1990 than a year before, 61.0% in December 1991 and 18.6% in December 1996. The hyperinflation was over by the spring of 1990, and getting from there to an ordinary inflation rate took the rest of the decade.
+Stopping a hyperinflation and getting back to ordinary price rises turned out to be two different jobs. The first took three months, and the second took the rest of the decade: prices were still more than a tenth higher at the end of 1997 than a year before. After that, inflation in Poland mostly stayed low, until the energy prices that followed Russia's invasion of Ukraine pushed it to almost a fifth early in 2023. In December 2025 it was 2.4%.
 
-## The Zloty Held at 9,500 per Dollar for 16 Months
+## A Fixed Zloty Gave Everyone Something to Hold On To
 
-The fixed exchange rate was the anchor of the plan. On 1 January 1990 the official rate went to 9,500 zloty per dollar from 6,500, and from that day a firm could buy dollars for its imports at that one rate without asking permission. Western governments put up a stabilisation fund of $1 billion to defend it, next to a loan of $700 million from the IMF. The zloty per dollar, with the real exchange rate on the second tab and trade on the third:
+The plan needed a fixed point that people could see every day, and that was the exchange rate. From the first of January a firm could buy dollars for its imports at one official rate, without asking permission, and Western governments put up a stabilisation fund of $1 billion to defend it.[^lipton] For a currency that had lost almost all its value against the dollar in the year before, it was a bold promise. The rate held:
 
 {% capture code_zloty %}
 ```python
@@ -96,15 +93,13 @@ real_rise_1991 = yearly.loc["1991", "Real exchange rate"] / yearly.loc["1990", "
 {% endcapture %}
 {% include ft-chart.html id="pst-zloty" src="/assets/data/article-charts.json" label="Zloty per US dollar by month, January 1988 to December 1994, the real effective exchange rate of the zloty per year, 1985 to 1996, and exports and the current account balance of Poland as a share of GDP, 1985 to 1996" code=code_zloty mcp="What was the monthly exchange rate of Poland against the US dollar from January 1989 to December 1991, and what were its real effective exchange rate, exports to GDP ratio and current account balance to GDP ratio in each year from 1988 to 1993?" %}
 
-**The official rate stayed at 9,500 zloty per dollar from January 1990 until 16 May 1991.** A currency that had lost nine tenths of its value against the dollar during 1989 did not move for 16 months.
+**The zloty stayed at 9,500 to the dollar for almost a year and a half.**
 
-Prices kept rising while the rate stood still. Between December 1989 and April 1991 consumer prices rose to 4.5 times their level, so Polish goods became much dearer abroad. The real effective exchange rate, which corrects the rate for the difference in inflation with the trading partners, was 55.7% higher in 1991 than in 1990. On 17 May 1991 the dollar was set at 11,100 zloty, and after that the rate was moved up in small steps.
+The peg worked because it had started at a very cheap rate. Polish goods suddenly sold well abroad, and firms that had lost their customers at home found new ones in the West. That advantage wore off as Polish prices kept rising while the rate stood still, and by 1991 Polish goods had become more than half as dear again for foreigners. In the spring of 1991 the government devalued the zloty, and after that it moved the rate in small steps. A fixed rate can stop a hyperinflation quickly, [as it did in Bolivia in 1985](/articles/bolivia-hyperinflation-1985), and it has to be given up in time when prices keep rising faster than abroad.
 
-The third tab shows why the peg could start so low. Exports were 26.3% of GDP in 1990, against 18.7% in 1989, and the current account had a surplus of 4.6% of GDP. The zloty had been fixed at a cheap rate, and firms that could not sell at home sold abroad. By 1993 the current account showed a deficit of 6.0% of GDP. A fixed rate stops a hyperinflation quickly, [as it did in Bolivia in 1985](/articles/bolivia-hyperinflation-1985), and it has to be given up in time when prices keep rising faster than abroad.
+## The Factories Paid for the Full Shops
 
-## Output per Person Fell 8.9% and Was Back by 1994
-
-The shops filled within weeks, and the factories took much longer. State firms lost their subsidies and their cheap credit at once, households had less to spend, and trade with the Soviet Union was falling apart. Output per person with 1989 at 100, next to Hungary, Russia and Ukraine, with the growth per year on the second tab:
+The state firms lost their subsidies and their cheap credit at the same moment, households had less to spend, and the trade with the Soviet Union and its allies was falling apart. Output fell, and the question at the time was whether a country that went more slowly would do better:
 
 {% capture code_output %}
 ```python
@@ -127,17 +122,15 @@ first_year_above_1989 = level.loc["1990":].gt(100).idxmax()
 {% endcapture %}
 {% include ft-chart.html id="pst-output" src="/assets/data/article-charts.json" label="Real GDP per person with 1989 at 100 in Poland, Hungary, Russia and Ukraine, 1989 to 2000, and the change in real GDP per person in Poland per year, 1986 to 2000" code=code_output mcp="What was the real GDP per capita of Poland, Hungary, Russia and Ukraine in each year from 1989 to 2000 according to the Global Macro Database, with 1989 set to 100?" %}
 
-**Polish real GDP per person fell 8.9% between 1989 and 1991 and passed its level of 1989 again in 1994.** It grew 6.9% in 1995, and in 2000 it was 41.5% above 1989.
+**Output per person fell by almost a tenth in two years and was back above its level of 1989 by 1994.**
 
-Hungary is the comparison people made at the time. It reformed step by step, and its inflation was never higher than 34.8% a year. Its output per person was at its lowest in 1993, 17.1% below 1989, and passed that level only in 2000. Russia was 34.4% below its level of 1989 in 2000 and Ukraine 57.6%.
+Hungary was the comparison people made at the time. It reformed step by step, and its output per person only returned to the level of 1989 in 2000. Russia and Ukraine, which went through the break-up of the Soviet Union as well, were still far below it in that year.
 
-That comparison is no proof that speed did it. Poland had kept its private farms under communism, it got part of its debt cancelled, and it did not go through the break-up of a state as the Soviet republics did. My reading is that doing the painful part in one year gave new private firms stable money and free prices to work with early, and they carried the growth after 1992. The data shows that the fast reformer had the shortest fall. It can't show the cause.
+That comparison is no proof that speed did it. Poland had kept its private farms under communism, it had part of its debt cancelled, and it did not have to build a new state. My reading is that doing the painful part in one year gave new private firms stable money and free prices to work with early, and they carried the growth after 1992. The data shows that the fast reformer had the shortest fall, and it can't show the cause. How deep the fall was is also uncertain. Andrew Berg and Jeffrey Sachs argued in 1992 that the official figures of the time overstated it, since they counted the state factories and missed most of the new shops and traders.[^berg]
 
-How deep the fall was is also uncertain. The official figures of the time showed a much larger drop in 1990 and 1991. Andrew Berg and Jeffrey Sachs argued in 1992 that those figures overstated it, since they counted the state factories and missed most of the new shops and traders.
+## Work Disappeared, and So Did the Reformers
 
-## Unemployment Went to 16.4% From 6.3%
-
-The cost shows most clearly in jobs. Before 1990 state firms had kept more people on the payroll than they had work for, and unemployment did not exist in the statistics. Unemployment as a share of the labour force, with Hungary on the second tab:
+Under communism there had been no unemployment in the statistics. State firms kept more people on the payroll than they had work for, and when they had to pay their own way, they let them go:
 
 {% capture code_jobs %}
 ```python
@@ -153,13 +146,13 @@ unemployment = unemployment.loc["1990":"2000"]
 {% endcapture %}
 {% include ft-chart.html id="pst-jobs" src="/assets/data/article-charts.json" label="Unemployment in Poland as a share of the labour force, 1990 to 2000, and unemployment in Poland and Hungary, 1990 to 2000" code=code_jobs mcp="What was the unemployment rate of Poland and Hungary in each year from 1990 to 2000 according to the Global Macro Database?" %}
 
-**Unemployment in Poland was 6.3% in 1990 and 16.4% in 1993.** Hungary came to 11.3% in that year. Polish unemployment was 16.1% in 2000, after eight years of growth. So output grew for years without the jobs coming back.
+**By 1993 about one in six Poles who wanted a job had none.**
 
-The reformers lost office over it. Balcerowicz left the government at the end of 1991, and the election of 19 September 1993 was won by the Democratic Left Alliance, the successor of the communist party, together with the Polish People's Party. The new government did not bring the price controls back.
+Next to that, the growth that came later brought few of those jobs back, and at the end of the decade unemployment was almost as high as it had been at its worst. Balcerowicz left the government at the end of 1991. In the election of September 1993 voters handed power to the Democratic Left Alliance, the successor of the communist party, together with the Polish People's Party. The new government did not bring the price controls back, which says something about how far the change had gone in four years.
 
-## Debt Fell to 36.2% of GDP From 87.7%
+## Creditors Cut the Bill in Half
 
-Poland also started with a debt it could not pay. It had borrowed heavily in the West in the 1970s, and most of what the government owed was in foreign currency. Government debt as a share of GDP:
+Poland also started out owing more than it could pay, most of it in foreign currency to Western governments and banks. Government debt measured against the size of the economy:
 
 {% capture code_debt %}
 ```python
@@ -175,13 +168,13 @@ debt_to_gdp = debt_to_gdp.loc["1986":"2000"]
 {% endcapture %}
 {% include ft-chart.html id="pst-debt" src="/assets/data/article-charts.json" label="Government debt of Poland as a share of GDP, 1986 to 2000" code=code_debt mcp="What was the government debt to GDP ratio of Poland in each year from 1986 to 2000 according to the Global Macro Database?" %}
 
-**Government debt was 87.7% of GDP in 1990 and 36.2% in 2000.** In 1991 the governments Poland owed money to, which work together in the Paris Club, agreed to cancel about half of their claims in stages, an exception they made for Poland and Egypt in that year. An agreement with the commercial banks followed in 1994. The chart shows it in the step from 81.8% of GDP in 1993 to 47.3% in 1995.
+**Government debt went from close to nine tenths of GDP in 1990 to about a third in 2000.**
 
-Anyone who holds Poland up as the model should count this in. A government that has to pay interest on 87.7% of GDP in foreign currency has far less room to keep its budget tight than one that owes half of that.
+In April 1991 the creditor governments, which deal with such debts together in the Paris Club, agreed to cancel half of their claims in stages.[^paris] It was an exception they made in that year for Poland and Egypt, and an agreement with the commercial banks followed in 1994. Anyone who holds Poland up as the model should count this in. A government that has to pay interest in dollars on most of its national income has far less room to keep its budget tight than one that owes half of that.
 
-## Then and Now: Czechoslovakia Did the Same a Year Later With Less Inflation
+## Then and Now: Czechoslovakia Started From Calm
 
-On 1 January 1991 Czechoslovakia freed most of its prices in one step, with Václav Klaus as finance minister and a devalued, fixed koruna, as Poland had done a year before. The starting point was different. Czechoslovak prices had been stable, with inflation of 1.4% in 1989, where Poland came out of a hyperinflation. Inflation in the Czech lands per year, with output per person next to Poland on the second tab and unemployment on the third:
+A year after Poland, on the first day of 1991, Czechoslovakia freed most of its prices in one step, with Václav Klaus as finance minister and a devalued, fixed koruna. The starting point was very different. Czechoslovak prices had been stable under communism, and there was no hyperinflation to stop. Freed prices made one big step there too, and then stayed close to it:
 
 {% capture code_then_now %}
 ```python
@@ -206,16 +199,22 @@ unemployment = unemployment.loc["1990":"1996"]
 {% endcapture %}
 {% include ft-chart.html id="pst-then-now" src="/assets/data/article-charts.json" label="Consumer price inflation in the Czech lands per year, 1989 to 1996, real GDP per person with 1989 at 100 in the Czech lands and Poland, 1989 to 1996, and unemployment in the Czech lands and Poland, 1990 to 1996" code=code_then_now mcp="What were the yearly inflation rate of the Czech Republic from 1989 to 1996, and the real GDP per capita and unemployment rate of the Czech Republic and Poland in each year from 1989 to 1996, according to the Global Macro Database?" %}
 
-**Czech consumer prices rose 57.7% in 1991 and 11.1% in 1992.** The freed prices made one step and inflation stayed near that lower level, apart from 1993, when a new value added tax pushed it to 20.8%. In Poland prices were still 44.7% higher in December 1992 than a year before. My reading is that a country with no hyperinflation behind it has no habit of expecting the next price rise, so one step could stay one step.
+**Czech prices rose by more than half in 1991 and by about a tenth in 1992.**
 
-The other two tabs show a different trade-off. Czech output per person fell 12.4% between 1989 and 1992 and was back at its level of 1989 in 1996, two years after Poland. Unemployment did not go above 4.2% in any year to 1996. The Czech lands lost fewer jobs and took longer to recover. I read those two facts together: firms that would have closed in Poland were kept going, which saved jobs and held growth back. The data shows them side by side and does not prove the link.
+In Poland prices were still rising by more than 40% a year at the end of 1992. My reading is that a country with no hyperinflation behind it has no habit of expecting the next price rise, so one step could stay one step. The rise of 1993 came from a new value added tax.
 
-For a country that frees its prices and stabilises its money in one go, three series say most. The first is the monthly price change in the third month, since that is when the one-time jump should be over. In Poland it was 4.0%. The second is how far prices rise against a fixed exchange rate, since that decides how long the rate can last. Poland's 16 months ended with prices at 4.5 times their level. The third is unemployment after two or three years, when voters have their say. Poland voted its reformers out in 1993 with unemployment at 16.4%, and the free prices and the convertible zloty stayed.
+The Czech lands made a different trade-off on jobs. Their output took two years longer than Poland's to get back to the level of 1989, and unemployment did not go much above 4% in those years. Firms that would have closed in Poland were kept going, which saved jobs and held growth back. That is how I read the two facts together, and the data shows them side by side without proving the link.
 
+Balcerowicz later explained why he had chosen speed: a new government has a short period in which people will accept hardship, and he wanted to use it before it closed.[^balcerowicz] Poland's voters did turn against the reformers within four years, and what they had built stayed in place after them.
+
+[^lipton]: [David Lipton and Jeffrey Sachs, "Creating a Market Economy in Eastern Europe: The Case of Poland", Brookings Papers on Economic Activity, 1990](https://www.brookings.edu/articles/creating-a-market-economy-in-eastern-europe-the-case-of-poland/){:target="_blank"}
+[^berg]: [Andrew Berg and Jeffrey Sachs, "Structural Adjustment and International Trade in Eastern Europe: The Case of Poland", Economic Policy, 1992](https://doi.org/10.2307/1344514){:target="_blank"}
+[^paris]: [Paris Club, agreement with Poland of 21 April 1991](https://clubdeparis.org/en/sites/clubdeparis/accueil/pays-accords-signes/recherche-accords-signes/fiches/p/pologne-21-avril-1991.html){:target="_blank"}
+[^balcerowicz]: [Leszek Balcerowicz, "Understanding Postcommunist Transitions", Journal of Democracy, 1994](https://doi.org/10.1353/jod.1994.0053){:target="_blank"}
 
 ### Data and method
 
-**Source:** the monthly consumer price index of Poland comes from the OECD, January 1989 to December 1996, and the zloty per US dollar from the Bank for International Settlements, monthly averages and daily rates, 1988 to 1994. The yearly consumer price index, the real effective exchange rate, exports and the current account as a share of GDP, real GDP per person, unemployment, government debt as a share of GDP and yearly inflation of Poland, Hungary, the Czech Republic, Russia and Ukraine come from the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} (Müller, Xu, Lehbib and Chen), 1985 to 2000.
+**Source:** the monthly consumer price index of Poland comes from the OECD, January 1989 to December 2025, and the zloty per US dollar from the Bank for International Settlements, monthly averages and daily rates, 1988 to 1994. The yearly consumer price index, the real effective exchange rate, exports and the current account as a share of GDP, real GDP per person, unemployment, government debt as a share of GDP and yearly inflation of Poland, Hungary, the Czech Republic, Russia and Ukraine come from the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} (Müller, Xu, Lehbib and Chen), 1985 to 2000.
 
 **How the series is built:** the monthly price index is not seasonally adjusted and, for these years, is published in whole steps of a small number. The exchange rate is the official rate. Real GDP per person is GDP at constant prices divided by the population. The Czech series covers the Czech part of Czechoslovakia to 1992 and the Czech Republic after it.
 
