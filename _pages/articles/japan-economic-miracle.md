@@ -3,7 +3,7 @@ title: "Japan's Economic Miracle: 9% Growth a Year for 18 Years"
 date: 2030-12-03 15:00:00 +0100
 last_modified_at: 2030-12-03
 permalink: /articles/japan-economic-miracle
-excerpt: "Japan's real GDP grew 9.0% a year from 1955 to 1973. A plan of 1960 to double national income in ten years was beaten with room to spare: output ended 2.6 times as large. After 1973 growth fell to 4.1% a year."
+excerpt: "For almost two decades after the war Japan grew faster than any other large economy, mostly by building at home, until the fast years ended in 1973."
 description: "Japan's economic miracle in data: real GDP grew 9.0% a year from 1955 to 1973 on investment of 37.7% of GDP, and slowed to 4.1% a year after the oil shock of 1973."
 layout: single
 classes: wide-sidebar article-document
@@ -12,11 +12,7 @@ collection: article
 tags: [Macroeconomics, History]
 share: true
 series: history
-standfirst: "No large economy had grown this fast for this long. Most of the money went into machines and buildings at home, far more than exports brought in, and the growth halved from one year to the next."
-key_points:
-  - "Japan's real GDP grew 9.0% a year between 1955 and 1973 and was 4.7 times as large at the end, against 5.0% a year in West Germany and 3.9% in the United States."
-  - "Investment averaged 37.7% of Japan's GDP over those years, against 23.0% in the United States, while exports stayed between 8.5% and 11.0% of GDP."
-  - "From 1973 to 1990 growth was 4.1% a year: output fell 1.2% in 1974, consumer prices rose 23.2%, and each point of growth took twice as much investment as before."
+standfirst: "In 1960 Japan's government set out to double the nation's income in ten years. This is how the country got there, what paid for it and why it stopped."
 cover:
   image: /assets/images/articles/japan-economic-miracle/cover.jpg
   alt: "The white and blue rounded nose of an early Shinkansen bullet train with one headlight on, standing at a platform of Nagoya Station in April 1970, with a few passengers waiting on the right."
@@ -27,13 +23,13 @@ cover:
   license: "https://creativecommons.org/licenses/by/2.0/"
 ---
 
-On 27 December 1960 the cabinet of Hayato Ikeda adopted the [National Income Doubling Plan](https://www.archives.go.jp/exhibition/permanent_exhibition/pdf/doc191.pdf){:target="_blank"}, which set out to double Japan's national product within ten years. Doubling in ten years takes growth of 7.2% a year. In the ten years to 1970 the economy grew 10.1% a year, and real GDP ended 2.6 times as large as in 1960.
+In the summer of 1960 Tokyo had just seen the largest street protests since the war, against the renewed security treaty with the United States, and the prime minister who had pushed the treaty through resigned. His successor, Hayato Ikeda, put a very different goal in front of the country. At the end of that year his cabinet adopted the National Income Doubling Plan, which set out to double Japan's national product within ten years.[^ikeda]
 
-How did Japan grow that fast for that long, and why did it stop? Between 1955 and 1973 real GDP grew 9.0% a year, faster than any other of the 20 largest economies of those years, and the growth was bought with investment. On average 37.7% of output went into machines, buildings and roads, against 23.0% in the United States, while exports stayed around a tenth of GDP. After 1973 growth was 4.1% a year. The episode matters because most fast-growing economies since have used the same recipe, and each of them had to find out how long a country can put that share of its income into new capital before the next factory earns less than the last one. I use the yearly series of the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} from 1950 to 1990, the Nikkei 225 from 1965 to 1980, and China to 2019 for the comparison at the end.
+Doubling in a decade takes growth of about 7% a year, and Japan was still far poorer than the United States, with a large part of its people working on farms. This is the story of how Japan beat that goal, where the money for it came from, and why the fast years ended in 1973 and did not come back. The figures are the yearly series of the Global Macro Database, with the Nikkei 225 for the stock market and China for a comparison at the end.
 
-## Output Grew 9.0% a Year for 18 Years
+## The Postwar Years Were Over
 
-The rebuilding after the war was over by the middle of the 1950s. The government's [Economic White Paper of 1956](https://www5.cao.go.jp/keizai3/keizaiwp/wp-je56/wp-je56-010501.html){:target="_blank"} said so in a sentence that became famous, "it is no longer the postwar period", and meant it as a warning that the easy growth of repairing what was destroyed had been used up. What followed was faster. Real GDP, which is output with the rise in prices taken out, next to the two other large economies of those years:
+By the middle of the 1950s the rebuilding after the war was done. The government's Economic White Paper of 1956 said so in a sentence that became famous, "it is no longer the postwar period", and meant it as a warning. The easy growth of repairing what had been destroyed was used up, and growth from then on would have to come from something new.[^whitepaper] Real GDP is output with the rise in prices taken out, and what followed was faster than the repair years:
 
 {% capture code_growth %}
 ```python
@@ -41,7 +37,7 @@ The rebuilding after the war was over by the middle of the 1950s. The government
 import pandas as pd
 from financetoolkit import Economics
 
-economics = Economics(start_date="1940-01-01", end_date="1990-12-31")
+economics = Economics(start_date="1940-01-01", end_date="2025-12-31")
 
 gdp = economics.get_gross_domestic_product()
 deflator = economics.get_gross_domestic_product_deflator()
@@ -52,6 +48,8 @@ real.index = real.index.astype(str)
 
 data = (real / real.loc["1955"] * 100).loc["1950":"1990"]
 yearly_growth = real.pct_change().loc["1950":"1990", "Japan"]
+yearly_growth_to_2025 = real.pct_change().loc["1950":"2025", "Japan"]
+growth_1990_to_2025 = (real.loc["2025"] / real.loc["1990"]) ** (1 / 35) - 1
 
 growth_1955_to_1973 = (real.loc["1973"] / real.loc["1955"]) ** (1 / 18) - 1
 growth_1960_to_1970 = (real.loc["1970"] / real.loc["1960"]) ** (1 / 10) - 1
@@ -63,17 +61,15 @@ dollars.index = dollars.index.astype(str)
 japan_to_united_states = dollars["Japan"] / dollars["United States"]
 ```
 {% endcapture %}
-{% include ft-chart.html id="jem-growth" src="/assets/data/article-charts.json" label="Real GDP of Japan, West Germany and the United States, yearly, 1950 to 1990, with 1955 at 100, and the yearly growth of Japan's real GDP" code=code_growth mcp="What were the gross domestic product and the GDP deflator of Japan, Germany and the United States in each year from 1950 to 1990 according to the Global Macro Database, and how fast did real GDP grow in each year?" %}
+{% include ft-chart.html id="jem-growth" src="/assets/data/article-charts.json" label="Real GDP of Japan, West Germany and the United States, yearly, 1950 to 1990, with 1955 at 100, and the yearly growth of Japan's real GDP, 1950 to 1990 and 1950 to 2025" code=code_growth mcp="What were the gross domestic product and the GDP deflator of Japan, Germany and the United States in each year from 1950 to 1990 according to the Global Macro Database, how fast did real GDP grow in each year, and how fast did Japan's real GDP grow in each year up to 2025?" %}
 
-**Japan's real GDP grew 9.0% a year between 1955 and 1973 and was 4.7 times as large at the end.** West Germany, which had a miracle of its own, grew 5.0% a year and ended 2.4 times as large, and the United States grew 3.9% a year and doubled. The second tab shows how steady it was. Growth was 10% or more in eight of the 18 years after 1955, and the slowest year, 1971, came to 4.4%, which is more than the American average. Japan's output did not fall in a single year between 1947 and 1973.
+**For 18 years Japan's economy grew by about 9% a year, faster than any other large economy, and by 1973 it was almost five times as large as in 1955.**
 
-The population grew 1.1% a year, so most of this reached the people living there. Output per person grew 7.9% a year and was 3.9 times as large in 1973 as in 1955. Measured in dollars at the exchange rate of each year, Japan's economy was 5.9% of the American one in 1955 and 31.4% in 1973, and in 1968 it passed West Germany's, $158.9 billion against $157.3 billion.
+West Germany had a miracle of its own in the same years and the United States was booming, but both grew far more slowly. Ikeda's goal was reached with room to spare, as output doubled within eight years instead of ten. The growth was also very steady. Output did not fall in a single year between the late 1940s and 1973, and since the population grew only slowly, most of it reached the people living there. The bullet train between Tokyo and Osaka opened in 1964, the year Tokyo held the Olympic Games, and in 1968 Japan's economy passed West Germany's in size, measured in dollars.
 
-Four smaller economies in the database grew faster over the same 18 years. Taiwan and Singapore both grew 9.3% a year, and Iran and Saudi Arabia did it on oil. Among the 20 largest economies of 1973 for which the database has figures, the next after Japan were Mexico with 6.5% a year and Spain with 6.3%.
+## Built With Savings at Home
 
-## Investment Took 38% of Output and Exports a Tenth
-
-Japan is remembered for what it sold abroad, the transistor radios, the ships and later the cars. The national accounts tell it differently. Investment is the part of output that is not consumed and goes into machines, buildings, roads and houses, and no large economy had ever put as much of its income into it:
+Japan is remembered for what it sold abroad, the transistor radios, the ships and later the cars. The national accounts tell it differently. Investment is the part of output that is not consumed and goes into machines, buildings, roads and houses, and Japan put more of its income into it than any large economy had done before:
 
 {% capture code_investment %}
 ```python
@@ -111,15 +107,15 @@ investment_per_point_of_growth = pd.DataFrame(
 {% endcapture %}
 {% include ft-chart.html id="jem-investment" src="/assets/data/article-charts.json" label="Investment and exports as a share of GDP in Japan, West Germany and the United States, yearly, 1950 to 1990" code=code_investment mcp="What were investment and exports as a share of GDP in Japan, Germany and the United States in each year from 1950 to 1990?" %}
 
-**Investment averaged 37.7% of Japan's GDP between 1955 and 1973, against 31.4% in West Germany and 23.0% in the United States.** It was 26.1% in 1955, passed 40% in 1961 and reached its high of 43.2% in 1970. A country can only invest what it does not consume or borrow abroad, and Japan borrowed little. Much of the money came from households, which saved 11.9% of their income in 1955 and 20.4% in 1973 according to [Horioka's figures from the national accounts](https://www.iser.osaka-u.ac.jp/static/resources/docs/dp/2024/DP1264.pdf){:target="_blank"}, and it reached the factories through the banks.
+**In those years close to two fifths of everything Japan produced went into investment, far more than in West Germany or the United States.**
 
-Exports are on the second tab, and they are small. They stayed between 8.5% and 11.0% of GDP in every year from 1955 to 1973, below West Germany's average of 13.4%. That does not make them unimportant. A country without oil, iron ore or much farmland has to pay for what it imports, and the yen was fixed at 360 per dollar, so exports had to grow as fast as the economy did. They did that and no more, which means the customers for most of what the new factories made were Japanese.
+A country can only invest what it does not consume or borrow abroad, and Japan borrowed little. Much of the money came from households, which saved a growing part of their income and kept it in the banks, and the banks lent it on to the factories.[^horioka] Exports stayed small next to that, smaller as a share of the economy than West Germany's. They mattered all the same. A country without oil, iron ore or much farmland has to pay for what it imports, and with the yen fixed against the dollar, exports had to keep pace with the economy. They did that and little more, so most of what the new factories made was bought in Japan itself.
 
-The investment was also unusually productive. Dividing the share of GDP that is invested by the growth rate gives a rough price of growth. In Japan each point of growth took 4.2 points of GDP in investment between 1956 and 1973, against 5.9 in the United States and 6.3 in West Germany. My reading is that this was the advantage of being behind. The machines and methods already existed elsewhere and could be bought or licensed, and every worker who left a rice field for a factory produced several times as much as before. In the [population census](https://www.stat.go.jp/english/data/kokusei/2005/poj/pdf/2005ch05.pdf){:target="_blank"} farming, forestry and fishing employed 41.1% of working people in 1955 and 13.8% in 1975. The data shows how much was invested and how fast output grew, and the reasons are taken from the literature at the end of this article.
+The money was also used well. Each point of growth took less investment in Japan than in West Germany or the United States, and my reading is that this was the advantage of being behind. The machines and methods already existed elsewhere and could be bought or licensed, and every worker who left a rice field for a factory produced several times as much as before. In the twenty years to 1975 the share of working people in farming, forestry and fishing fell by two thirds.[^census] The data shows how much was invested and how fast output grew, and the reasons come from the literature at the end of this article.
 
-## After 1973 Growth Fell to 4.1% a Year
+## Within Two Years the Old Conditions Were Gone
 
-Three things ended within two years. The first was the fixed yen. It had stood at 360 per dollar since 25 April 1949, was revalued to 308 on 18 December 1971 after the United States [closed the gold window](https://www.federalreservehistory.org/essays/gold-convertibility-ends){:target="_blank"}, and [floated from 14 February 1973](https://www.mof.go.jp/english/pri/publication/policy_1972-1990/Chapter1-3.pdf){:target="_blank"}. The second was stable prices. Consumer prices were already rising 11.6% in 1973, a year of easy money and a boom in land. The third was cheap oil. Japan [imported 99.7% of its oil](https://www.mlit.go.jp/english/white-paper/unyu-whitepaper/1974/1974020501.html){:target="_blank"}, and the price quadrupled in [the oil crisis that began in October 1973](https://www.federalreservehistory.org/essays/oil-shock-of-1973-74){:target="_blank"}. The Bank of Japan raised its [discount rate](https://www.boj.or.jp/en/statistics/boj/other/discount/discount.htm){:target="_blank"} five times that year, to 9% on 22 December. Prices, the yen and the stock market around the break:
+The miracle had rested on a fixed yen, stable prices and cheap oil. In the summer of 1971 the United States stopped exchanging dollars for gold, the yen was revalued from its rate of 360 to the dollar at the end of that year, and early in 1973 it was left to float.[^yen] In 1973 money was easy and land prices boomed, and consumer prices were already rising fast. Then came the oil. Japan imported nearly all of its oil,[^imports] and in October 1973, during the war between Israel and its Arab neighbours, the Arab producers cut their supplies and the price of oil quadrupled.[^oil] The Bank of Japan raised its discount rate five times that year.[^boj] Within a year the shocks reached the shops:
 
 {% capture code_after %}
 ```python
@@ -164,17 +160,21 @@ fall = low / high - 1
 {% endcapture %}
 {% include ft-chart.html id="jem-after" src="/assets/data/article-charts.json" label="Consumer price inflation of Japan and the United States and the yen per dollar, yearly, 1955 to 1990, and the Nikkei 225 at the end of each month from January 1965 to December 1980" code=code_after mcp="What were the yearly inflation rate of Japan and the United States and the yearly exchange rate of the yen per dollar from 1955 to 1990, and the monthly close of the Nikkei 225 (^N225) from January 1965 to December 1980?" %}
 
-**From 1973 to 1990 Japan's real GDP grew 4.1% a year, less than half the 9.0% of the 18 years before.** Consumer prices rose 23.2% in 1974, twice the American rate, and output fell 1.2%, the only year between 1947 and 1990 in which it fell. The best year after that was 1988, with 7.1%.
+**In 1974 consumer prices rose by almost a quarter, and Japan's output fell for the first time since the war.**
 
-Every rich economy slowed after 1973, which is the argument for blaming oil. West Germany went from 5.0% a year to 2.4% and the United States from 3.9% to 3.0%. Japan lost 4.9 percentage points, far more than either, and remained the fastest of the three. Investment hardly changed. It averaged 34.9% of GDP between 1974 and 1990, almost as much as before, and each point of growth took 8.5 points of GDP in investment, twice the 4.2 of the years to 1973. The country kept building, and each new factory, road or office added half as much output as it used to.
+Share prices had seen the end of something before the oil crisis began. The Nikkei 225 reached its high at the start of 1973 after a year of steep gains, weeks before the yen floated and months before the war in the Middle East. By the autumn of 1974 it had lost more than a third of its value, and it took until 1978 to get back to where it had been.
 
-Share prices had seen the end of something before the oil stopped. On the third tab the Nikkei 225 goes from 1,257.72 on 5 January 1965 to a high of 5,359.74 on 24 January 1973, 4.3 times as much in eight years, after rising 91.9% in 1972 alone. That high came three weeks before the yen floated and nine months before the oil crisis. The index then fell 37.4% to 3,355.13 on 9 October 1974 and closed above its high again on 28 March 1978.
+## Japan Kept Building After 1973
 
-I read the oil crisis as the event that set the date, and I think the slowdown would have come without it. In dollars at the exchange rate of each year, output per person in Japan was 10.9% of the American figure in 1955 and 61.1% in 1973. There was far less left to copy, and far fewer farmers left to move. A note of caution is due here, because the revaluation of the yen lifts that last figure and the data shows the timing of the break and not its cause.
+Every rich economy slowed after 1973, which is the argument for blaming oil. Japan slowed the most of the three, even though it stayed the fastest of them. **Investment hardly fell, yet each new factory, road or office now added about half as much output as it used to.**
+
+I read the oil crisis as the event that set the date, and I think the slowdown would have come without it. Measured in dollars, output per person in Japan went from about a tenth of the American level in 1955 to about three fifths in 1973. There was far less left to copy, and far fewer farmers left to move into factories. A note of caution is due here, because the stronger yen flatters that last comparison, and the data shows the timing of the break and not its cause.
+
+The fast years did not return. Growth picked up again in the late 1980s, during the [bubble in land and shares](/articles/japan-bubble-economy-1989), and after it burst Japan's real GDP grew by less than 1% a year from 1990 to 2025. In 2025 it grew 1.1%.
 
 ## Then and Now: China Slowed After 2011 Without an Oil Shock
 
-China repeated the recipe a generation later on a larger scale, and its slowdown had no oil crisis to explain it. Investment reached its largest share of Chinese GDP, 46.3%, in 2011, which was also the last year with growth above 9%. Both countries, counted in years from their last year of fast growth:
+China followed much the same recipe a generation later, on a larger scale, with investment taking an even larger share of its output than it had in Japan. Its slowdown had no oil crisis to explain it. Investment reached its largest share of China's GDP in 2011, which was also its last year of growth above 9%. Counted from their last fast year, the two paths split at once:
 
 {% capture code_china %}
 ```python
@@ -215,22 +215,30 @@ china_investment_per_point_of_growth = (
 {% endcapture %}
 {% include ft-chart.html id="jem-china" src="/assets/data/article-charts.json" label="Growth of real GDP and investment as a share of GDP, by years from 1973 for Japan (1955 to 1981) and from 2011 for China (1993 to 2019)" code=code_china mcp="What were the gross domestic product, the GDP deflator and investment as a share of GDP of Japan in each year from 1955 to 1981 and of China in each year from 1993 to 2019 according to the Global Macro Database?" %}
 
-**China's real GDP grew 10.1% a year between 1993 and 2011 and 7.1% a year between 2011 and 2019, with investment at 43.8% of GDP on average in those last eight years.** The price of growth rose as it had in Japan. Each point of Chinese growth took 3.9 points of GDP in investment from 1994 to 2011 and 6.2 from 2012 to 2019.
+**China's growth eased from about 10% a year to about 7% while investment stayed high, so its growth became more expensive in the same way as Japan's.**
 
-The two slowdowns do not look alike. Japan's growth broke in one year, from 8.0% in 1973 to a fall of 1.2% in 1974, and then settled at 3.5% a year to 1981. China's growth declined in seven of the eight years after 2011 and was 6.1% in 2019, without a recession. Exports are the other difference. In the years of its fastest growth Japan never exported more than 11.0% of its GDP, while China's exports were 36.0% of GDP in 2006, five years after [it entered the World Trade Organization](/articles/china-wto-accession), and 18.5% in 2019.
+The two slowdowns do not look alike, though. Japan's growth broke in a single year, from a boom in 1973 to a fall in 1974. China's declined a little almost every year after 2011, without a recession. Exports are the other difference. Japan sold only a small part of its output abroad in its fast years, while China sold a far larger part, above all in the years after it [entered the World Trade Organization](/articles/china-wto-accession).
 
-China's slowdown makes it hard to keep oil as the whole explanation for Japan's. Eichengreen, Park and Shin studied fast-growing economies that slowed down and found that growth typically drops by at least 2 percentage points when income per person reaches about $17,000 in international prices of 2005. In Japan the oil crisis came on top of that. For a professional the series to watch is the investment share next to the growth rate, and the ratio between them. When that ratio keeps rising, the same growth is being bought at a higher price, and in both countries the growth rate gave way while the investment share stayed high. The ratio is a rough one, since it counts houses and roads the same as machines, and for China it rests on growth figures that are smoother than those of any other large economy.
+China's slowdown makes it hard to keep oil as the whole explanation for Japan's. Barry Eichengreen, Donghyun Park and Kwanho Shin studied fast-growing economies that slowed down and found that the slowdown typically comes once income per person reaches a certain level. In Japan the oil crisis came on top of that. For a professional, the series to watch is the investment share next to the growth rate. When the same growth takes more and more investment, it is being bought at a higher price, and in both countries the growth rate gave way while the investment share stayed high. It is a rough measure, since it counts houses and roads the same as machines, and for China it rests on growth figures that are smoother than those of any other large economy.
 
+[^ikeda]: [National Archives of Japan, the National Income Doubling Plan of 1960](https://www.archives.go.jp/exhibition/permanent_exhibition/pdf/doc191.pdf){:target="_blank"}
+[^whitepaper]: [Economic Planning Agency, Economic White Paper of 1956](https://www5.cao.go.jp/keizai3/keizaiwp/wp-je56/wp-je56-010501.html){:target="_blank"}
+[^horioka]: [Charles Yuji Horioka, household saving in Japan (ISER, 2024)](https://www.iser.osaka-u.ac.jp/static/resources/docs/dp/2024/DP1264.pdf){:target="_blank"}
+[^census]: [Statistics Bureau of Japan, population census: employment by industry](https://www.stat.go.jp/english/data/kokusei/2005/poj/pdf/2005ch05.pdf){:target="_blank"}
+[^yen]: [Ministry of Finance, the move to a floating yen](https://www.mof.go.jp/english/pri/publication/policy_1972-1990/Chapter1-3.pdf){:target="_blank"}
+[^imports]: [Ministry of Transport, white paper of 1974 on oil imports](https://www.mlit.go.jp/english/white-paper/unyu-whitepaper/1974/1974020501.html){:target="_blank"}
+[^oil]: [Federal Reserve History, the oil shock of 1973 to 1974](https://www.federalreservehistory.org/essays/oil-shock-of-1973-74){:target="_blank"}
+[^boj]: [Bank of Japan, history of the discount rate](https://www.boj.or.jp/en/statistics/boj/other/discount/discount.htm){:target="_blank"}
 
 ### Data and method
 
-**Source:** GDP, the GDP deflator, real GDP per person, population, investment and exports as a share of GDP, consumer price inflation and the yearly yen per dollar are from the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} (Müller, Xu, Lehbib and Chen, 2025), yearly from 1946 to 1990 and for China to 2019. The Nikkei 225 is the daily and monthly close of the price index from 5 January 1965 to 30 December 1980, via FinancialModelingPrep.
+**Source:** GDP, the GDP deflator, real GDP per person, population, investment and exports as a share of GDP, consumer price inflation and the yearly yen per dollar are from the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} (Müller, Xu, Lehbib and Chen, 2025), yearly from 1946 to 1990, for China to 2019 and for Japan's growth to 2025 (the third tab of the first chart). The Nikkei 225 is the daily and monthly close of the price index from 5 January 1965 to 30 December 1980, via FinancialModelingPrep.
 
 **How the series is built:** the database joins the official national accounts to historical reconstructions. Germany is West Germany until 1990. Investment is gross capital formation, which includes the change in stocks, and comes out a few points above the gross fixed capital formation that Japanese sources usually quote.
 
 **What I did to it:** real GDP is GDP in the money of each year divided by the deflator, set to 100 in 1955. Growth over a period is the compound rate between its first and last year. The investment per point of growth is the average investment share of a period divided by its average yearly growth. Dollar figures use the exchange rate of each year. For the comparison I counted the years from 1973 and from 2011.
 
-**Limits:** yearly figures cannot show the months of 1973 and 1974. The dollar comparison with the United States moves with the exchange rate, so part of the rise to 1973 is the revaluation of the yen. Chinese growth figures have been questioned for years. The Ikeda plan, the White Paper of 1956, the dates of the yen's exchange rate, the discount rate, the share of imported oil, the household saving rate and the employment shares are not in the dataset. Their sources are linked in the text. The date of the 360 yen rate is from the Ministry of Finance's [history of postwar policy](https://www.mof.go.jp/english/pri/publication/policy_1945-1971/Part1-Chapter2.pdf){:target="_blank"}.
+**Limits:** yearly figures cannot show the months of 1973 and 1974. The dollar comparison with the United States moves with the exchange rate, so part of the rise to 1973 is the revaluation of the yen. Chinese growth figures have been questioned for years. The Ikeda plan, the White Paper of 1956, the dates of the yen's exchange rate, the discount rate, the share of imported oil, the household saving rate and the employment shares are not in the dataset. Their sources are in the notes. The date of the 360 yen rate is from the Ministry of Finance's [history of postwar policy](https://www.mof.go.jp/english/pri/publication/policy_1945-1971/Part1-Chapter2.pdf){:target="_blank"}.
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which reads the Global Macro Database directly ([Economics docs](/projects/financetoolkit/docs/economics)). The Python button on each chart shows the code and the MCP button a question that returns the same data.
 
