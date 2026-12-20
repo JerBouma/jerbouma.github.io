@@ -86,6 +86,7 @@ def charts() -> dict:
         "note": [
             "Each point is the average of a month, so the highs of single trading days are not in it. The price is the International Cocoa Organization's daily price, an average of the nearest futures contracts in London and New York.",
             "The second tab is the same series corrected for the rise in US consumer prices, in dollars of December 2025. No US consumer price index was published for October 2025, so that month is corrected with the middle of the index of September and November.",
+            "The International Cocoa Organization counts 4.365 million tonnes of production in the season from October 2023 to September 2024 and 4.810 million tonnes ground, a deficit of 489,000 tonnes. Stocks at the end of that season stood at 26.5% of a year's grindings, down from about 35% a year earlier.",
         ],
         "source": PINK_SHEET,
         "tabs": [
