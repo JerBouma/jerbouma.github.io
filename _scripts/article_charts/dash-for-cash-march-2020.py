@@ -115,11 +115,16 @@ def charts() -> dict:
 
     spring = slice("2020-02-03", "2020-04-30")
 
+    # the 10-year yield from 2020 to the end of 2025, for where it stands
+    longer = FixedIncome(start_date="2020-01-01", end_date="2025-12-31").get_treasury_rates()
+    longer.index = longer.index.astype(str)
+    later = longer["10 Year"].dropna().loc["2020-01-02":"2025-12-31"]
+
     # 1. the 10-year and 30-year yields in the spring of 2020, and the S&P 500 over the same days
     out["dfc-yields"] = {
         "type": "tabs",
         "title": "US Treasury yields and the S&P 500",
-        "subtitle": "10-year and 30-year Treasury par yields, daily, 3 February to 30 April 2020; and the daily close of the S&P 500 over the same days",
+        "subtitle": "10-year and 30-year Treasury par yields, daily, 3 February to 30 April 2020; the daily close of the S&P 500 over the same days; and the 10-year par yield, daily, 2 January 2020 to 31 December 2025",
         "note": [
             "A par yield is the coupon at which a new Treasury security of that maturity would trade at its face value. The Treasury derives it each day from the closing prices of the most recently auctioned securities.",
             "The 10-year yield of 0.54% on 9 March 2020 was the lowest in the Treasury's daily series from 1990 up to that day. The series went lower once more that year, to 0.52% on 4 August 2020.",
@@ -128,6 +133,7 @@ def charts() -> dict:
         "tabs": [
             tab("Treasury yields", chart("line", "10-year and 30-year Treasury yields", treasury[["10 Year", "30 Year"]].loc[spring].dropna(), {"30 Year": "30-year", "10 Year": "10-year"}, "percent", 4)),
             tab("S&P 500", chart("line", "S&P 500", close.loc[spring].to_frame("close"), {"close": "S&P 500"}, "number", 2)),
+            tab("2020 to 2025", chart("line", "10-year Treasury yield", later.to_frame("ten"), {"ten": "10-year"}, "percent", 4)),
         ],
     }
 
@@ -327,6 +333,8 @@ def charts() -> dict:
         "2025 assets": {d: assets[d] for d in ["2025-04-02", "2025-04-09", "2025-04-16", "2025-04-30"]},
         "2025 policy": policy.loc["2025-03-31":"2025-06-30"].agg(["min", "max"]).to_dict(),
         "10y 30 April, 30 June 2025": (ten["2025-04-30"], ten["2025-06-30"]),
+        "10y to 2025: last, December 2025 mean, high and low": (later.index[-1], later.iloc[-1], round(later[later.index.str.startswith("2025-12")].mean(), 4), later.idxmax(), later.max(), later.idxmin(), later.min()),
+        "10y yearly averages": later.groupby(later.index.str[:4]).mean().round(2).to_dict(),
     }
     for name, value in facts.items():
         print(name, value)
