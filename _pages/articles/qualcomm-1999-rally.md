@@ -1,7 +1,7 @@
 ---
 title: "Qualcomm's 1999 Rally: A 27-Fold Year and a 20-Year Wait"
 seo_title: "Qualcomm's 1999 Stock Rally: 2,600% in One Year and After"
-date: 2028-09-05 15:00:00 +0200
+date: 2030-06-11 15:00:00 +0200
 last_modified_at: 2028-09-05
 permalink: /articles/qualcomm-1999-rally
 excerpt: "Qualcomm's share price rose about 27 times in 1999, the largest gain in the S&P 500. Its sales grew about fourteenfold over the next 25 years, and the price still needed until November 2019 to pass its record of January 2000."

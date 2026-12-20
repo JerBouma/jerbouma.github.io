@@ -10,7 +10,8 @@ layout: single
 classes: wide-sidebar article-document
 author_profile: false
 collection: article
-tags: [Fundamental Analysis]
+series: howto
+tags: [Fundamental Analysis, Finance How-to]
 share: true
 standfirst: "A stock with a low multiple is often cheap for a reason. I ask two multiples to agree and then look at the return on capital, to see which of the cheap companies still earn well."
 key_points:

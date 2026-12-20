@@ -1,7 +1,7 @@
 ---
 title: "Netflix's Qwikster Crisis: The Price Rise Did the Damage"
 seo_title: "Netflix and Qwikster in 2011: The Price Rise Did the Damage"
-date: 2027-07-13 15:00:00 +0200
+date: 2028-02-22 15:00:00 +0100
 last_modified_at: 2027-07-13
 permalink: /articles/netflix-qwikster-2011
 excerpt: "In one autumn of 2011 Netflix raised its prices, renamed its DVD service and took the name back, and its shares needed two years to recover."

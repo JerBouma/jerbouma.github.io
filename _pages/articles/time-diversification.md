@@ -1,7 +1,7 @@
 ---
 title: "Do Stocks Get Safer Over Longer Horizons? 1871 to 2025"
 seo_title: "Time Diversification: Are Stocks Safer Long Term?"
-date: 2027-06-17 15:00:00 +0200
+date: 2028-12-19 15:00:00 +0100
 last_modified_at: 2027-06-17
 permalink: /articles/time-diversification
 excerpt: "US shares held for twenty years almost never lost money after inflation between 1871 and 2025. Across 16 markets, about one in eight twenty-year periods did, and those losses were large."

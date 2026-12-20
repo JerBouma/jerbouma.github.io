@@ -1,7 +1,7 @@
 ---
 title: "Smoot-Hawley: US Exports Fell 67% in Three Years"
 seo_title: "Smoot-Hawley Tariff Act Effects: US Trade Fell by Two Thirds"
-date: 2027-12-07 15:00:00 +0100
+date: 2028-12-12 15:00:00 +0100
 last_modified_at: 2027-12-07
 permalink: /articles/smoot-hawley-tariff-act
 excerpt: "In June 1930 the United States raised its duties on imports, half a year into a depression. Within three years two thirds of its exports were gone, and the tariff was only part of the reason."

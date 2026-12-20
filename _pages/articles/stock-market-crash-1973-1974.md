@@ -1,6 +1,6 @@
 ---
 title: "1973-1974 Stock Market Crash: Profits Rose, Shares Fell 48%"
-date: 2030-09-24 15:00:00 +0200
+date: 2034-07-18 15:00:00 +0200
 last_modified_at: 2030-09-24
 permalink: /articles/stock-market-crash-1973-1974
 excerpt: "In 1973 and 1974 American shares lost almost half their value while the companies behind them kept earning more. After inflation, the loss took fourteen years to make good."

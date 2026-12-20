@@ -1,6 +1,6 @@
 ---
 title: "Intel's Pentium Bug: The Charge Passed, Margins Kept Falling"
-date: 2027-09-07 15:00:00 +0200
+date: 2028-06-13 15:00:00 +0200
 last_modified_at: 2027-09-07
 permalink: /articles/intel-pentium-bug-1994
 excerpt: "In 1994 a professor found that Intel's newest chip got some divisions wrong. How Intel handled it hurt more than the flaw itself, and the bill hid a slower change in its accounts."

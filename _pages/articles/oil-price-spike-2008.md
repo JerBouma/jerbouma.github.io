@@ -1,6 +1,6 @@
 ---
 title: "Why Did Oil Prices Spike in 2008? $147, Then $34"
-date: 2030-01-29 15:00:00 +0100
+date: 2033-03-29 15:00:00 +0200
 last_modified_at: 2030-01-29
 permalink: /articles/oil-price-spike-2008
 excerpt: "Oil took almost ten years to reach its record in the summer of 2008 and five months to lose three quarters of it, and inflation followed it both ways."

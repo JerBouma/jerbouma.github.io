@@ -1,7 +1,7 @@
 ---
 title: "Do Dividend Yields Predict Stock Returns? 1871 to 2025"
 seo_title: "Dividend Yield and Future Stock Returns Since 1871"
-date: 2027-04-15 15:00:00 +0200
+date: 2028-04-11 15:00:00 +0200
 last_modified_at: 2027-04-15
 permalink: /articles/dividend-yield-predict-returns
 excerpt: "Since 1871, US shares bought when the dividend yield was high returned about twice as much over the next ten years as shares bought when it was low. But since the late 1980s, a forecast built on the yield did worse than simply assuming the average return."

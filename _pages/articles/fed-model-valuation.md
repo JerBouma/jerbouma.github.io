@@ -1,7 +1,7 @@
 ---
 title: "The Fed Model Tested: Earnings Yield Against Bond Yield"
 seo_title: "Fed Model Valuation: Earnings Yield vs Bond Yield Since 1871"
-date: 2027-04-08 15:00:00 +0200
+date: 2028-03-14 15:00:00 +0100
 last_modified_at: 2027-04-08
 permalink: /articles/fed-model-valuation
 excerpt: "Comparing the earnings yield of US shares with the bond yield, as the Fed model does, said almost nothing about what shares would return over the next ten years. The earnings yield on its own said far more."

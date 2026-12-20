@@ -1,7 +1,7 @@
 ---
 title: "Amazon After the Dot-Com Crash: Shares Fell 94%, Sales Doubled"
 seo_title: "Amazon After the Dot-Com Crash: Shares Down 94%, Sales Up"
-date: 2027-06-15 15:00:00 +0200
+date: 2027-12-28 15:00:00 +0100
 last_modified_at: 2027-06-15
 permalink: /articles/amazon-dot-com-crash
 excerpt: "When the internet bubble burst, Amazon's shares lost almost all of their value while its sales kept growing. They turned once the business started to pay for itself."

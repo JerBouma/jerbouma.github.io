@@ -1,7 +1,7 @@
 ---
 title: "The Great Inflation: US Prices Tripled From 1965 to 1982"
 seo_title: "What Caused Inflation in the 1970s? The Great Inflation in Data"
-date: 2029-07-31 15:00:00 +0200
+date: 2032-03-30 15:00:00 +0200
 last_modified_at: 2029-07-31
 permalink: /articles/great-inflation-1970s
 excerpt: "In 1965 American prices had hardly moved for years. Over the next seventeen years they tripled, in three waves, while central banks kept money cheap."

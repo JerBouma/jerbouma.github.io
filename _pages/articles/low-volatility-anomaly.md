@@ -1,7 +1,7 @@
 ---
 title: "The Low-Volatility Anomaly, Tested Since 1963"
 seo_title: "Low-Volatility Anomaly: Calm US Shares Against Volatile Ones"
-date: 2027-05-20 15:00:00 +0200
+date: 2028-08-29 15:00:00 +0200
 last_modified_at: 2027-05-20
 permalink: /articles/low-volatility-anomaly
 excerpt: "Since 1963 the calmest fifth of US shares kept up with the market with less risk, and the most volatile fifth earned about half as much. Most of the gap comes from the kind of company a calm share belongs to."

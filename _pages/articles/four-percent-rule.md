@@ -1,7 +1,7 @@
 ---
 title: "The 4% Rule Tested on US Data From 1871 to 2025"
 seo_title: "4% Rule History: Withdrawal Rates, 1871 to 2025"
-date: 2027-07-01 15:00:00 +0200
+date: 2029-02-13 15:00:00 +0100
 last_modified_at: 2027-07-01
 permalink: /articles/four-percent-rule
 excerpt: "Taking 4% a year, raised with inflation, lasted 30 years in almost every period of US history. Every plan that ran out of money started in the late 1960s, when inflation took off."

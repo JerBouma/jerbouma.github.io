@@ -1,7 +1,7 @@
 ---
 title: "1816, the Year Without a Summer: The Economic Effects"
 seo_title: "Year Without a Summer 1816: Economic Effects"
-date: 2027-10-12 15:00:00 +0200
+date: 2028-08-22 15:00:00 +0200
 last_modified_at: 2027-10-12
 permalink: /articles/year-without-a-summer-1816
 excerpt: "In 1816 a volcano on the other side of the world took away Europe's summer, the first summer after the wars with Napoleon."

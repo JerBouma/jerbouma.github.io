@@ -1,7 +1,7 @@
 ---
 title: "Volkswagen's Dieselgate: Shares Lost a Third in Two Days"
 seo_title: "Volkswagen Dieselgate: What It Did to the Stock and Profits"
-date: 2027-05-04 15:00:00 +0200
+date: 2027-10-05 15:00:00 +0200
 last_modified_at: 2027-05-04
 permalink: /articles/volkswagen-dieselgate-2015
 excerpt: "Volkswagen sold millions of diesel cars that were only clean when somebody was testing them. It took a small university study to bring that out."

@@ -1,7 +1,7 @@
 ---
 title: "Bolivia's Hyperinflation of 1985: 11,700% and How It Ended"
 seo_title: "Bolivia's Hyperinflation of 1985 and Decree 21060 in Data"
-date: 2028-04-25 15:00:00 +0200
+date: 2029-09-18 15:00:00 +0200
 last_modified_at: 2028-04-25
 permalink: /articles/bolivia-hyperinflation-1985
 excerpt: "In 1985 prices in Bolivia rose so fast that people spent their pay the day they got it. One decree stopped it within weeks, and the country paid for that with years of lost income."

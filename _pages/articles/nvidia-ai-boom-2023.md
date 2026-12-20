@@ -1,6 +1,6 @@
 ---
 title: "Nvidia's AI Boom: Profit Grew Faster Than the Share Price"
-date: 2027-10-05 15:00:00 +0200
+date: 2028-08-08 15:00:00 +0200
 last_modified_at: 2027-10-05
 permalink: /articles/nvidia-ai-boom-2023
 excerpt: "In May 2023 the AI rush reached Nvidia's accounts, and over the years after it the profits grew even faster than the share price."

@@ -1,7 +1,7 @@
 ---
 title: "Does the 200-Day Moving Average Beat Holding Stocks?"
 seo_title: "200-Day Moving Average Strategy: Tested Since 1928"
-date: 2028-01-20 15:00:00 +0100
+date: 2031-05-06 15:00:00 +0200
 last_modified_at: 2028-01-20
 permalink: /articles/200-day-moving-average
 excerpt: "Selling US shares whenever they fell below their 200-day moving average roughly halved the worst fall since 1928. Over the whole period it added little return, and since 1987 it earned less than simply holding."

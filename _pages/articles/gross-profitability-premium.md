@@ -1,7 +1,7 @@
 ---
 title: "Does Gross Profitability Predict Returns in the S&P 500?"
 seo_title: "Gross Profitability Premium Tested on the S&P 500 Since 1990"
-date: 2028-06-15 15:00:00 +0200
+date: 2032-12-14 15:00:00 +0100
 last_modified_at: 2028-06-15
 permalink: /articles/gross-profitability-premium
 excerpt: "From 1990 to 2023 the S&P 500 companies with the most gross profit on their assets beat those with the least by about 2 percentage points a year, a gap that could be chance. Within each sector it was zero."

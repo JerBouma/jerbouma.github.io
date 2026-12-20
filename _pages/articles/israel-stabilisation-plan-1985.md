@@ -1,7 +1,7 @@
 ---
 title: "Israel's 1985 Stabilisation Plan: Inflation From 373% to 19%"
 seo_title: "Israel's Economic Stabilization Plan of 1985 in Data"
-date: 2028-01-04 15:00:00 +0100
+date: 2029-02-06 15:00:00 +0100
 last_modified_at: 2028-01-04
 permalink: /articles/israel-stabilisation-plan-1985
 excerpt: "In the middle of the 1980s prices in Israel were running away. In the summer of 1985 a new government stopped them with a budget cut, a fixed dollar and a deal on wages, and the economy kept growing."

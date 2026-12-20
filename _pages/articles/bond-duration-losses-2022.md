@@ -1,7 +1,7 @@
 ---
 title: "Bond Duration: Why 2022 Cost 15% and 1980 Only 2%"
 seo_title: "Bond Duration and 2022: The Worst Year for Bonds Since 1872"
-date: 2027-09-09 15:00:00 +0200
+date: 2029-11-20 15:00:00 +0100
 last_modified_at: 2027-09-09
 permalink: /articles/bond-duration-losses-2022
 excerpt: "A 10-year US government bond lost almost 15% in 2022, its worst year since 1872. Yields rose even more in 1980, and the bond lost only about 2%. The yield it paid at the start of the year explains the difference."

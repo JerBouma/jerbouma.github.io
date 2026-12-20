@@ -1,7 +1,7 @@
 ---
 title: "The Pre-Holiday Effect"
 seo_title: "Pre-Holiday Effect in Stocks: Tested From 1926 to 2025"
-date: 2027-02-25 15:00:00 +0100
+date: 2027-09-28 15:00:00 +0200
 last_modified_at: 2027-02-25
 permalink: /articles/pre-holiday-effect
 excerpt: "From 1950 to 1989 the S&P 500 gained about eleven times as much on the day before a market holiday as on an ordinary day. After the pattern was published the gap shrank, and from 1990 to 2025 it could simply be chance."

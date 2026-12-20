@@ -1,7 +1,7 @@
 ---
 title: "The Euro's Introduction in 1999: Eleven Currencies, One Rate"
 seo_title: "Euro Introduction 1999: Economic Effects on Yields and Prices"
-date: 2027-01-05 15:00:00 +0100
+date: 2027-02-09 15:00:00 +0100
 last_modified_at: 2027-01-05
 permalink: /articles/euro-introduction-1999
 excerpt: "On 1 January 1999 eleven European countries gave up their own money for the euro. For years it seemed to suit all of them, until lenders began to tell the countries apart again."

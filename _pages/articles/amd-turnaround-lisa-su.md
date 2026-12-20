@@ -1,6 +1,6 @@
 ---
 title: "AMD's Turnaround: How the Shares Rose 100-Fold in Six Years"
-date: 2027-11-02 15:00:00 +0100
+date: 2028-10-03 15:00:00 +0200
 last_modified_at: 2027-11-02
 permalink: /articles/amd-turnaround-lisa-su
 excerpt: "In 2015 AMD was losing money and owed more than it owned. This is how it got through those years, and why its shares rose so much faster than its business."

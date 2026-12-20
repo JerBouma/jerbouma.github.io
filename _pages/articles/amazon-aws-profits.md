@@ -1,7 +1,7 @@
 ---
 title: "AWS: 14% of Amazon's Sales, 72% of Its Operating Income"
 seo_title: "AWS Profit Share: 72% of Amazon's Operating Income"
-date: 2027-06-29 15:00:00 +0200
+date: 2028-01-25 15:00:00 +0100
 last_modified_at: 2027-06-29
 permalink: /articles/amazon-aws-profits
 excerpt: "Amazon was known as a shop that hardly made a profit, until a report in 2015 showed how much its business of renting out computers earned."

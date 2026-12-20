@@ -1,7 +1,7 @@
 ---
 title: "The January Effect"
 seo_title: "January Effect in Stocks: Tested From 1927 to 2025"
-date: 2027-02-04 15:00:00 +0100
+date: 2027-07-06 15:00:00 +0200
 last_modified_at: 2027-02-04
 permalink: /articles/january-effect
 excerpt: "In the S&P 500 January was not clearly better than the other months. The smallest US companies did earn far more in January, though that lead shrank to about a third after the effect was published in 1976."

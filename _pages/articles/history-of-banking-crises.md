@@ -1,7 +1,7 @@
 ---
 title: "The History of Banking Crises Has a 31-Year Gap"
 seo_title: "History of Banking Crises: 277 Crises in 68 Countries Since 1800"
-date: 2029-07-17 15:00:00 +0200
+date: 2032-03-02 15:00:00 +0100
 last_modified_at: 2029-07-17
 permalink: /articles/history-of-banking-crises
 excerpt: "For two centuries banks failed in waves, often in many countries at once, and for one generation after the Great Depression they did not fail at all."

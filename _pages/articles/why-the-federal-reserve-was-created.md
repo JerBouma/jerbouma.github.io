@@ -1,7 +1,7 @@
 ---
 title: "Why Was the Federal Reserve Created? Ten Crises in 94 Years"
 seo_title: "Why Was the Federal Reserve Created? The Panics Before 1913"
-date: 2026-12-22 15:00:00 +0100
+date: 2027-01-12 15:00:00 +0100
 last_modified_at: 2026-12-22
 permalink: /articles/why-the-federal-reserve-was-created
 excerpt: "For more than 75 years the United States did without a central bank. Then came the panic of 1907, and a secret meeting on an island off the coast of Georgia."

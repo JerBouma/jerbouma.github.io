@@ -1,7 +1,7 @@
 ---
 title: "Churchill and the Gold Standard: The Pound at $4.86 in 1925"
 seo_title: "Churchill's Return to the Gold Standard in 1925 at $4.86"
-date: 2029-08-28 15:00:00 +0200
+date: 2032-05-25 15:00:00 +0200
 last_modified_at: 2029-08-28
 permalink: /articles/churchill-gold-standard-1925
 excerpt: "In 1925 Winston Churchill put the pound back on gold at its pre-war rate. Prices and pay were meant to fit the new rate, and for six years the jobs of British workers paid for the gap."

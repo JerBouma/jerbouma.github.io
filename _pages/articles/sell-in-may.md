@@ -1,7 +1,7 @@
 ---
 title: "Sell in May and Go Away"
 seo_title: "Sell in May and Go Away: The Halloween Effect Tested"
-date: 2027-02-11 15:00:00 +0100
+date: 2027-08-03 15:00:00 +0200
 last_modified_at: 2027-02-11
 permalink: /articles/sell-in-may
 excerpt: "Since 1950 the S&P 500 rose more than three times as much from November to April as from May to October. Selling in May still earned less than staying invested, because the summer months beat cash."

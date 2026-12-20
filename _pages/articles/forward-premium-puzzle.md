@@ -1,7 +1,7 @@
 ---
 title: "The Forward Premium Puzzle Is Mostly a 1980s Story"
 seo_title: "Forward Premium Puzzle: Interest Parity Tested Since 1980"
-date: 2027-08-26 15:00:00 +0200
+date: 2029-09-25 15:00:00 +0200
 last_modified_at: 2027-08-26
 permalink: /articles/forward-premium-puzzle
 excerpt: "A currency with a high interest rate should fall by as much as it pays extra. From 1980 to 2025 nine major currencies tended to rise instead, but almost all of that comes from the 1980s."

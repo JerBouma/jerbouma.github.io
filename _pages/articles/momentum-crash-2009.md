@@ -1,7 +1,7 @@
 ---
 title: "Momentum and Its Crashes"
 seo_title: "Momentum Crash of 2009: Winners Minus Losers Since 1927"
-date: 2027-01-21 15:00:00 +0100
+date: 2027-05-11 15:00:00 +0200
 last_modified_at: 2027-01-21
 permalink: /articles/momentum-crash-2009
 excerpt: "Buying the US shares that rose most over the past year and selling those that fell most paid about 5.6% a year from 1927 to 2025. In three months of 2009 that portfolio lost half its value while the market rose by about a quarter."

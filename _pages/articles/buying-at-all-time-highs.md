@@ -1,7 +1,7 @@
 ---
 title: "Is It a Bad Time to Buy Stocks at an All-Time High?"
 seo_title: "Buying at All-Time Highs: S&P 500 Records Since 1928 Tested"
-date: 2028-08-24 15:00:00 +0200
+date: 2033-09-20 15:00:00 +0200
 last_modified_at: 2028-08-24
 permalink: /articles/buying-at-all-time-highs
 excerpt: "From 1928 to 2024 the S&P 500 rose about 8% in the year after a record close, the same as after any other day. What a record did come with was calm: in the month after one, the index swung about a quarter less."

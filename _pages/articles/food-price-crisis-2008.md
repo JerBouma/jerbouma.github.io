@@ -1,7 +1,7 @@
 ---
 title: "The 2008 Food Price Crisis: Why Rice Nearly Tripled"
 seo_title: "2008 Food Price Crisis: Causes and Why Rice Nearly Tripled"
-date: 2027-08-03 15:00:00 +0200
+date: 2028-04-04 15:00:00 +0200
 last_modified_at: 2027-08-03
 permalink: /articles/food-price-crisis-2008
 excerpt: "In 2008 the world grew more rice than ever, and still its price nearly tripled within half a year."

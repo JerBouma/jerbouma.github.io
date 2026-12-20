@@ -1,7 +1,7 @@
 ---
 title: "Do High-Beta Stocks Earn More? The CAPM Tested"
 seo_title: "CAPM Beta Test: Do High-Beta Stocks Earn Higher Returns?"
-date: 2026-12-24 15:00:00 +0100
+date: 2027-01-19 15:00:00 +0100
 last_modified_at: 2026-12-24
 permalink: /articles/capm-beta-test
 excerpt: "The CAPM says that shares which move more with the market should earn far more. Over 94 years of US industries the ones that moved most earned only about a point a year more than the ones that moved least, while they lost about twice as much when the market fell."

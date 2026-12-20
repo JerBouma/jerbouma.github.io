@@ -1,7 +1,7 @@
 ---
 title: "Ever Given: What Six Days in the Suez Canal Cost Trade"
 seo_title: "Ever Given and the Suez Canal: The Economic Impact"
-date: 2027-06-22 15:00:00 +0200
+date: 2028-01-11 15:00:00 +0100
 last_modified_at: 2027-06-22
 permalink: /articles/ever-given-suez-canal-blockage
 excerpt: "In March 2021 a container ship ran aground across the Suez Canal and stopped the short route between Asia and Europe for six days. The cargo arrived late, and the queue took less than two weeks to clear."

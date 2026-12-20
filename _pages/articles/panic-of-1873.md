@@ -1,6 +1,6 @@
 ---
 title: "The Panic of 1873 and the Long Depression"
-date: 2030-05-21 15:00:00 +0200
+date: 2033-11-08 15:00:00 +0100
 last_modified_at: 2030-05-21
 permalink: /articles/panic-of-1873
 excerpt: "In September 1873 a famous American bank failed over a railway that was still being built. The years after it are dated as the longest contraction on record, and most of what fell in them was prices."

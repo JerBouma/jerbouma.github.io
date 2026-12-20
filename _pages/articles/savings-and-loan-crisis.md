@@ -1,7 +1,7 @@
 ---
 title: "The Savings and Loan Crisis Explained: 1,043 Failures"
 seo_title: "The Savings and Loan Crisis Explained: 1,043 Failures"
-date: 2029-11-06 15:00:00 +0100
+date: 2032-10-12 15:00:00 +0200
 last_modified_at: 2029-11-06
 permalink: /articles/savings-and-loan-crisis
 excerpt: "In 1981 short-term money cost the savings and loans more than their old home loans earned. The real bill came years later, after the government kept them open to try to grow out of it."

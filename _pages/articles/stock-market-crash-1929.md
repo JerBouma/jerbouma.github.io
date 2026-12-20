@@ -1,6 +1,6 @@
 ---
 title: "What Caused the 1929 Stock Market Crash and Its 86% Fall"
-date: 2028-08-15 15:00:00 +0200
+date: 2030-04-30 15:00:00 +0200
 last_modified_at: 2028-08-15
 permalink: /articles/stock-market-crash-1929
 excerpt: "In the autumn of 1929 American shares crashed after years of buying with borrowed money, and the long fall that followed took 25 years to make good."

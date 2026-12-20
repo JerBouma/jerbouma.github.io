@@ -1,7 +1,7 @@
 ---
 title: "Lehman Brothers: How a Funding Run Froze Global Credit"
 seo_title: "What Caused the 2008 Financial Crisis? Lehman and the Run"
-date: 2028-06-06 15:00:00 +0200
+date: 2029-12-11 15:00:00 +0100
 last_modified_at: 2028-06-06
 permalink: /articles/lehman-brothers-2008-financial-crisis
 excerpt: "In September 2008 an investment bank ran out of lenders over a weekend, and within weeks banks across the world could not borrow from each other."

@@ -1,7 +1,7 @@
 ---
 title: "Real Wages in England: 600 Years Flat, Then 13 Times Higher"
 seo_title: "History of Real Wages in England, 1209 to 2016"
-date: 2027-08-31 15:00:00 +0200
+date: 2028-05-30 15:00:00 +0200
 last_modified_at: 2027-08-31
 permalink: /articles/english-real-wages-800-years
 excerpt: "For six hundred years a day of work in England bought about the same food, fuel and clothing. Then, around 1800, pay slowly began to pull away from prices."

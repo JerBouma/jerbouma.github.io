@@ -1,7 +1,7 @@
 ---
 title: "Do Low Real Interest Rates Raise Stock Valuations?"
 seo_title: "Real Interest Rates and Stock Valuations Since 1881"
-date: 2027-10-14 15:00:00 +0200
+date: 2030-04-09 15:00:00 +0200
 last_modified_at: 2027-10-14
 permalink: /articles/real-interest-rates-stock-valuations
 excerpt: "Within a year a lower real interest rate does lift share prices, in the United States and in fifteen of sixteen countries. Over ten years the link disappears, because the real rate rarely moves on its own."

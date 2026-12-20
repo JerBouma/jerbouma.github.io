@@ -1,7 +1,7 @@
 ---
 title: "The Kelly Criterion on US Stocks, 1928 to 2025"
 seo_title: "Kelly Criterion for Stocks: Tested Since 1928"
-date: 2027-04-22 15:00:00 +0200
+date: 2028-05-09 15:00:00 +0200
 last_modified_at: 2027-04-22
 permalink: /articles/kelly-criterion-stocks
 excerpt: "Held at about two and a half times its capital, the US stock market grew faster from 1928 to 2025 than at any other fixed leverage. On the way that bet lost almost everything by 1932."

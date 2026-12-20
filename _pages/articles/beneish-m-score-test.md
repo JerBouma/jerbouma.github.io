@@ -1,7 +1,7 @@
 ---
 title: "The Beneish M-Score Tested: 34 Years of the S&P 500"
 seo_title: "Beneish M-Score Tested on S&P 500 Companies Since 1990"
-date: 2028-06-01 15:00:00 +0200
+date: 2032-10-19 15:00:00 +0200
 last_modified_at: 2028-06-01
 permalink: /articles/beneish-m-score-test
 excerpt: "Until the Enron years, S&P 500 companies with a high Beneish M-Score earned far less on the stock market than those with a low one. From 2002 the gap was gone."

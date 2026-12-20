@@ -1,7 +1,7 @@
 ---
 title: "Fat Tails in Stock Returns, Tested Since 1928"
 seo_title: "Fat Tails in Stock Returns: Five-Sigma Days on the S&P 500"
-date: 2027-05-13 15:00:00 +0200
+date: 2028-08-01 15:00:00 +0200
 last_modified_at: 2027-05-13
 permalink: /articles/fat-tails-stock-returns
 excerpt: "From 1928 to 2025 the S&P 500 moved more than five standard deviations on about a hundred days. The bell curve under most risk models expects one such day in about 7,000 years of trading."

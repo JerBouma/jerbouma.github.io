@@ -1,6 +1,6 @@
 ---
 title: "Nvidia's 2018 Crypto Crash: The Shares Halved in 12 Weeks"
-date: 2027-10-19 15:00:00 +0200
+date: 2028-09-05 15:00:00 +0200
 last_modified_at: 2027-10-19
 permalink: /articles/nvidia-crypto-crash-2018
 excerpt: "In 2018 cryptocurrency miners stopped buying graphics cards, and Nvidia's shares lost more than half their value while its profit was still at a record."

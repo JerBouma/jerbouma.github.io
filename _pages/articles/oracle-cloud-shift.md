@@ -1,7 +1,7 @@
 ---
 title: "Oracle's Cloud Shift: Buybacks First, Then Data Centres"
 seo_title: "Oracle Cloud Transition: Revenue, Capital Spending and Debt"
-date: 2028-09-19 15:00:00 +0200
+date: 2030-07-09 15:00:00 +0200
 last_modified_at: 2028-09-19
 permalink: /articles/oracle-cloud-shift
 excerpt: "Oracle spent about $130 billion on its own shares while its sales stood still, then turned to building data centres. In fiscal 2025 capital spending took 37% of its revenue, against about 4% ten years earlier."

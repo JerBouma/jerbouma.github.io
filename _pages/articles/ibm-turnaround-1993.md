@@ -1,7 +1,7 @@
 ---
 title: "IBM's $8 Billion Loss in 1993 and Gerstner's Turnaround"
 seo_title: "IBM's 1993 Loss and Gerstner's Turnaround in Numbers"
-date: 2027-01-12 15:00:00 +0100
+date: 2027-02-23 15:00:00 +0100
 last_modified_at: 2027-01-12
 permalink: /articles/ibm-turnaround-1993
 excerpt: "IBM had never laid off staff and had ruled computing for decades. Then its mainframes became too expensive, and a man from a biscuit and cigarette company was asked to save it."
