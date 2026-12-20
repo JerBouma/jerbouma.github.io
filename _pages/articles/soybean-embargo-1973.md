@@ -3,7 +3,7 @@ title: "The 1973 Soybean Embargo: An Export Ban at the Price Peak"
 date: 2031-03-25 15:00:00 +0100
 last_modified_at: 2031-03-25
 permalink: /articles/soybean-embargo-1973
-excerpt: "Soybeans averaged $470 a tonne in June 1973, 3.4 times their price of a year earlier. On 27 June the United States stopped exporting them. The soybean embargo of 1973 lasted five days, and the price was 29.8% lower a month later."
+excerpt: "In the summer of 1973 the United States stopped selling soybeans abroad to keep meat and eggs affordable at home. The ban lasted only days, and its biggest customer spent the next twenty years making sure it would not happen again."
 description: "The soybean embargo of 1973 in data: soybeans cost 3.4 times as much as a year earlier, the US banned exports on 27 June 1973, and food inflation reached 20.3%."
 layout: single
 classes: wide-sidebar article-document
@@ -12,11 +12,7 @@ collection: article
 tags: [Macroeconomics, History]
 share: true
 series: history
-standfirst: "With food prices rising four times as fast as other prices, the largest soybean grower in the world stopped its exports for five days. Its customers spent the next twenty years finding another supplier."
-key_points:
-  - "Soybeans averaged $470 a tonne in June 1973 against $138 in June 1972, which is 3.4 times as much, and $330 in July 1973, the month after the United States banned their export."
-  - "US food prices were 13.6% higher than a year earlier in June 1973, against 3.2% for prices without food and energy, and the ban did not stop that: food inflation was 20.3% in December 1973."
-  - "After inflation the price of June 1973 is the highest of the 62 years from 1962 to 2023, and Japan, which bought 90% of its soybeans from American farmers, set up the agency in 1974 that paid for new soybean land in Brazil."
+standfirst: "American shoppers were angry about the price of meat, and the government turned on the crop that fed the animals. Its customers abroad drew their own conclusions."
 cover:
   image: /assets/images/articles/soybean-embargo-1973/cover.jpg
   alt: "A faded colour photograph of a cargo ship being loaded at a tall concrete grain elevator on the waterfront of Duluth in June 1973, with dust in the air and sunlight on the water."
@@ -27,13 +23,13 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-On 27 June 1973 the United States stopped all exports of soybeans and cottonseed. Soybeans delivered in Rotterdam averaged $470 a tonne that month. A year earlier, in June 1972, they had cost $138.
+In the summer of 1973 Americans were angry about what they paid at the butcher. Prices had been under government control in one form or another since August 1971, when President Nixon froze wages and prices and cut the last link between the dollar and gold, and food was the part of the shopping bill that the rules did not manage to hold. Farmers who kept chickens, pigs and cattle blamed the cost of feed, and the most valuable part of that feed came from soybeans. On 27 June 1973 the United States, which grew most of the world's soybeans, stopped selling them abroad.
 
-Why did the country that grew most of the world's soybeans refuse to sell them abroad, and did it help? The soybean embargo of 1973 was meant to keep animal feed, and with it meat and eggs, affordable for American consumers at a moment when prices in the shops were frozen and prices on the farm were not. It lasted five days in its full form and three months as a system of licences. The price of soybeans fell after it, but food inflation in the United States went on rising for half a year, and the buyers abroad started looking for another supplier. It matters beyond soybeans because an export ban tends to arrive when a price is at its highest, which is also when it costs the exporter the most trust. I use the monthly prices of the World Bank's Pink Sheet from January 1960 to December 2023, the consumer price index of the US Bureau of Labor Statistics for 1972 to 1975, and the papers of the Nixon administration published by the US State Department.
+Why would the largest exporter of a crop turn its own customers away, and did it work? This is the story of a ban that lasted only days in its strictest form, and of a customer on the other side of the Pacific that decided never to depend on one supplier again.
 
-## Soybeans Rose to 3.4 Times Their Price in a Year
+## A Quiet Crop Became the Scarcest Thing on the Farm
 
-For more than a decade soybeans had been a quiet market. The price averaged $110 a tonne over the 1960s and stayed between $107 and $140 from January 1970 to June 1972. Then three things came together. The Soviet Union [bought](https://farmdocdaily.illinois.edu/2019/05/a-brief-review-of-the-consequential-seventies.html){:target="_blank"} about 434 million bushels of American wheat and 37 million bushels of soybeans in July and August 1972, which I describe in [how the Soviet grain deal of 1972 tripled the price of wheat](/articles/soviet-grain-deal-1972). An El Niño off the coast of Peru hurt the anchovy catch in the winter of 1972 to 1973, and fish meal is the other large source of protein in animal feed. And the dollar was devalued, which made American crops cheaper for anyone paying in yen or marks. The price per month, with wheat and maize on the second tab:
+For more than a decade soybeans had been a dull market, with a price that hardly moved from one year to the next. Then three things came together around 1972. The Soviet Union bought American wheat, feed grains and soybeans on a scale nobody had expected, which I describe in [how the Soviet grain deal of 1972 tripled the price of wheat](/articles/soviet-grain-deal-1972). An El Niño off the coast of Peru ruined the anchovy catch that winter, and fish meal was the other large source of protein in animal feed. Next to that, the dollar had been devalued, which made American crops cheaper for anyone paying in yen or marks.[^seventies] The price of soybeans month by month, and next to wheat and maize:
 
 {% capture code_prices %}
 ```python
@@ -58,13 +54,13 @@ first_month_above = soybeans["1973-07":][soybeans["1973-07":] > soybeans["1973-0
 {% endcapture %}
 {% include ft-chart.html id="soy-prices" src="/assets/data/article-charts.json" label="Price of soybeans in US dollars per tonne, and prices of soybeans, wheat and maize with June 1972 at 100, monthly, January 1970 to December 1976" code=code_prices mcp="What were the monthly prices of soybeans, US hard red winter wheat and maize in the World Bank commodity price data from January 1970 to December 1976, and how many times its price of June 1972 did each cost in June 1973?" %}
 
-**Soybeans averaged $470 a tonne in June 1973 against $138 in June 1972, which is 3.4 times as much.** Most of it came at the end. May 1973 was 37.7% above April and June another 31.3% above May, so the price almost doubled in the two months before the ban.
+**In a single year soybeans more than tripled in price, and most of the rise came in the last two months before the ban.**
 
-Soybeans were also far ahead of the grains. With June 1972 at 100, soybeans stood at 341 in June 1973, wheat at 181 and maize at 191. Wheat and maize had their own peaks later, in 1974. In the summer of 1973 the shortage was one of protein for animals, and that is what a soybean is mostly used for.
+Wheat and maize also became far more expensive, but they had their own peaks later, in 1974. In 1973 the shortage was above all one of protein for animals, and that is what a soybean is mostly used for. A tonne of beans that a European buyer could have had for well under $150 a year earlier now cost $470.
 
-## Food Inflation Was 13.6% When the Ban Came
+## Shoppers Felt It at the Meat Counter
 
-The price of feed reached the American shopper through meat, eggs and milk. President Nixon had a re-election behind him and wage and price controls in place since 1971, and food was the part of the price index that the controls did not hold. On 13 June 1973 he [announced](https://www.presidency.ucsb.edu/documents/address-the-nation-announcing-price-control-measures){:target="_blank"} a freeze of all prices for at most 60 days, at the level of the first eight days of June. Rents were left out, and so were unprocessed farm products at the farm. In the same speech he said that he would ask Congress for the authority to limit food exports, and that foreign sales would not be allowed to 'price meat and eggs off the American market'. Food next to the other prices:
+The price of feed reached the American shopper through meat, eggs and milk. Nixon had won a second term the autumn before, and by the spring the Senate's Watergate hearings were on television. In the middle of June he went on television himself and froze almost all prices for up to 60 days. Raw farm products at the farm were left out, and so were rents. In the same speech he said he wanted the power to limit exports of food, because "we will not let foreign sales price meat and eggs off the American table".[^nixon] Food next to the other prices:
 
 {% capture code_food %}
 ```python
@@ -91,15 +87,15 @@ months_above_june_1973 = data.index[data["Food"] > data.loc["1973-06", "Food"]]
 {% endcapture %}
 {% include ft-chart.html id="soy-food" src="/assets/data/article-charts.json" label="Consumer price inflation in the United States for food, all items, and all items less food and energy, change on the same month a year earlier, January 1972 to December 1975" code=code_food mcp="What was the monthly year-on-year consumer price inflation in the United States for food, for all items and for all items less food and energy from January 1972 to December 1975, and in which month was food inflation highest?" %}
 
-**Food prices were 13.6% higher than a year earlier in June 1973, while prices without food and energy were 3.2% higher.** A year before, in June 1972, both had been close to 3%. Inflation for all items had gone from 2.7% to 6.0% in that year, and almost all of the rise came from the grocery bill.
+**When the ban came, food prices were rising about four times as fast as the prices of everything else other than energy.**
 
-The freeze made the feed problem worse before the ban tried to solve it. A farmer who raised chickens or pigs bought soybean meal at a free price and sold into a chain where prices were fixed. The ban of 27 June was the attempt to bring the free price down. According to the [State Department's record](https://history.state.gov/historicaldocuments/frus1969-76v31/d175){:target="_blank"}, the embargo was lifted on 2 July and replaced with controls on exports, and on 5 July the controls were extended to another 41 agricultural goods.
+A year earlier the two had risen at about the same pace, so almost all of the extra inflation came from the grocery bill. The freeze made the problem worse for the farmer in the middle. He bought soybean meal at a free price and sold his pigs and chickens into a chain where prices were fixed. The ban on soybean exports was the attempt to bring that free price down.
 
-It did not hold food prices. The freeze ended, and food inflation went from 13.5% in July to 19.8% in August and 20.3% in December 1973, the highest month of these four years. In every month from August 1973 to July 1974 food prices rose faster than they had in the month of the ban.
+It was also put together in a hurry. Within a week the full embargo was lifted and replaced by a system of export licences, and a few days after that the licences were extended to dozens of other farm goods.[^frus] None of it held food prices. When the freeze ended later that summer, the rises that had been held back came through at once, and by the end of 1973 food cost about a fifth more than a year earlier.
 
-## Meal Reached $582 After the Ban and Lost 63% by September
+## The Feed Shortage Peaked After the Ban
 
-A soybean is rarely eaten as a bean. It is crushed, and about four fifths of what comes out is meal for animal feed and just under one fifth is oil. The ban covered the beans and their products, so the three prices are worth reading next to each other:
+A soybean is rarely eaten as a bean. It is crushed, and about four fifths of what comes out is meal for animal feed and just under one fifth is oil. The ban covered the beans and what was made from them, so the three prices are worth reading next to each other:
 
 {% capture code_products %}
 ```python
@@ -123,15 +119,15 @@ meal_fall = meal["1973-09"] / meal["1973-07"] - 1
 {% endcapture %}
 {% include ft-chart.html id="soy-products" src="/assets/data/article-charts.json" label="Prices of soybeans, soybean meal and soybean oil in US dollars per tonne, and a tonne of soybeans next to the meal and oil it yields, monthly, January 1973 to December 1974" code=code_products mcp="What were the monthly prices of soybeans, soybean meal and soybean oil in US dollars per tonne in the World Bank commodity price data from January 1973 to December 1974, and in which month was soybean meal most expensive?" %}
 
-**Soybean meal averaged $582 a tonne in July 1973, the month after the ban, and $218 in September, a fall of 62.5% in two months.** The beans had already turned. They averaged $330 in July, 29.8% less than in June, and $239 in November, about half the price of the peak.
+**Soybean meal, the part that goes to the animals, became more expensive still in the month after the ban, and then lost almost two thirds of its price by September.**
 
-In an ordinary month the meal and oil from a tonne of beans sell for about what the tonne costs, with a little over for the crusher. In June 1973 that was $480 against $470. July was different, with $565 against $330, a gap of $235. These are prices in Rotterdam, so they show the buyer's side. I read the gap as a shortage of feed that was ready to use, more than of beans, in the weeks after the ban. That is my reading of two lines. The data shows the gap and says nothing about who paid it.
+The beans themselves had already turned, and in July they cost almost a third less than in June. In an ordinary month the meal and oil from a tonne of beans sell for about what the tonne costs, with a little over for the crusher, but that July the products were worth far more than the beans. These are prices in Rotterdam, so they show what European buyers paid. I read the gap as a shortage of feed that was ready to use, more than of beans, in the weeks after the ban. That is my reading of two lines, and the data says nothing about who paid the difference.
 
-By September the gap was gone, and the reason was in the fields. The crop of 1973 turned out [larger than expected](https://farmdocdaily.illinois.edu/2025/05/trade-conflicts-and-long-term-consequences-are-soybeans-doomed-to-repeat-history.html){:target="_blank"}, and the administration ended the controls and reinstated the contracts by 1 October 1973. The ban and the fall in price happened in the same weeks, and these prices cannot say more than that. With a harvest of that size the price would probably have come down without a ban.
+By September the gap was gone, and the reason was in the fields. The harvest of 1973 turned out larger than expected, and by the autumn the administration had ended the controls and reinstated the contracts.[^farmdoc] The ban and the fall in price happened in the same weeks, and these prices cannot say more than that. With a harvest of that size the price would probably have come down without a ban.
 
-## After Inflation the June 1973 Price Was Never Reached Again
+## Japan Went Looking for Another Supplier
 
-In dollars of the day, soybeans next cost more than $470 a tonne in November 2007, more than 34 years later. That comparison flatters the later years, because a dollar bought far less by then. The same price corrected for US consumer prices:
+In dollars of the day, soybeans did not cost more than in June 1973 again until 2007. That comparison flatters the later years, because a dollar bought far less by then. The same price after US inflation:
 
 {% capture code_real %}
 ```python
@@ -139,34 +135,41 @@ In dollars of the day, soybeans next cost more than $470 a tonne in November 200
 import pandas as pd
 from financetoolkit import Economics
 
-economics = Economics(start_date="1960-01-01", end_date="2023-12-31")
+economics = Economics(start_date="1960-01-01", end_date="2025-12-31")
 
 # the average price of each month in US dollars per tonne
 nominal = economics.get_commodity_prices(commodity=["Soybeans"])["Soybeans"].astype(float)
 
-# the same price in the dollars of December 2023
+# the same price in the dollars of December 2025
 real = economics.get_commodity_prices(commodity=["Soybeans"], deflate_with="United States")["Soybeans"].astype(float)
 
 data = pd.DataFrame({"After inflation": real, "In dollars": nominal})
 data.index = data.index.astype(str)
-data = data.loc["1962-01":"2023-12"]
+data = data.loc["1962-01":"2025-12"]
+
+# the first tab: up to December 2023, in the dollars of December 2023
+to_2023 = data.loc[:"2023-12"].copy()
+to_2023["After inflation"] *= to_2023.loc["2023-12", "In dollars"] / to_2023.loc["2023-12", "After inflation"]
 
 record = data["After inflation"].idxmax(), data["After inflation"].max()
-average_1962_to_1969 = data.loc["1962-01":"1969-12", "After inflation"].mean()
-august_2012 = data.loc["2012-08"]
+average_1962_to_1969 = to_2023.loc["1962-01":"1969-12", "After inflation"].mean()
+december_2025 = data.loc["2025-12"]
+share_of_june_1973 = data.loc["2025-12", "After inflation"] / data.loc["1973-06", "After inflation"]
 ```
 {% endcapture %}
-{% include ft-chart.html id="soy-real" src="/assets/data/article-charts.json" label="Price of soybeans in US dollars per tonne, in dollars of the day and in dollars of December 2023, monthly, January 1962 to December 2023" code=code_real mcp="What was the monthly price of soybeans in the World Bank commodity price data from January 1962 to December 2023 in real terms, deflated with United States consumer prices, and in which month was the real price highest?" %}
+{% include ft-chart.html id="soy-real" src="/assets/data/article-charts.json" label="Price of soybeans in US dollars per tonne, in dollars of the day and after US inflation, monthly, January 1962 to December 2023 and to December 2025" code=code_real mcp="What was the monthly price of soybeans in the World Bank commodity price data from January 1962 to December 2025, in dollars of the day and in real terms deflated with United States consumer prices, in which month was the real price highest, and what was the price in December 2025?" %}
 
-**In dollars of December 2023, soybeans cost $3,262 a tonne in June 1973, the highest month of the 62 years from 1962 to 2023.** The average of 1962 to 1969 in the same dollars was $1,058. The best month of the commodity boom that followed, August 2012 with $684 in dollars of the day, comes to $911, which is 72% below the month of the embargo.
+**After inflation, no month since has come anywhere near the price of June 1973.**
 
-One reason the price never came back is that the buyers made sure of other sellers. Japan was the largest customer. It [imported 97%](https://farmdocdaily.illinois.edu/2025/05/trade-conflicts-and-long-term-consequences-are-soybeans-doomed-to-repeat-history.html){:target="_blank"} of the soybeans it used, for tofu, miso and soy sauce as much as for feed, and 90% came from American farmers. The embassy in Tokyo reported the government's 'deep concern' the day after the ban, and 'increased talk in Japan of need to diversify sources of supply'. A member of the National Security Council staff, Charles Cooper, wrote to Henry Kissinger on 9 July 1973 that Japan and Europe would 'almost certainly take new measures to increase their self sufficiency and to develop new sources'.
+In December 2025 soybeans cost $440 a tonne. That is less than in June 1973 even in dollars of the day, and after inflation it is about an eighth of the price at the time of the ban.
 
-Japan did both. In 1974 it set up its agency for development cooperation, which went on to invest in soybean growing in the Cerrado, the savannah of central Brazil, in a programme that ran for about twenty years. Brazil planted 19 million acres of soybeans in 1977, and in 2013 it shipped more soybeans than the United States for the first time. The embargo is one cause of that among several. Brazil had the land, and a price of $470 had shown what the crop could earn. But the five days gave Japan a reason to help.
+Bigger harvests are one reason the price never came back. The other is that the buyers made sure of other sellers. Japan was the largest customer. It imported almost all the soybeans it used, for tofu, miso and soy sauce as much as for feed, and nine in ten came from American farmers.[^farmdoc] The day after the ban the embassy in Tokyo reported the Japanese government's "deep concern" and "increased talk in Japan of need to diversify sources of supply". Inside the White House, a member of the National Security Council staff warned Henry Kissinger in early July that Japan and Europe would "almost certainly take new measures to increase their self sufficiency and to develop new sources".[^frus]
 
-## Then and Now: Palm Oil Fell 37% in Three Months After Indonesia's 2022 Ban
+Japan did. In 1974 it set up its international cooperation agency, which went on to invest in soybean farming in the Cerrado, the savannah of central Brazil, in a programme that ran for about twenty years. In 2013 Brazil shipped more soybeans than the United States for the first time.[^farmdoc] The embargo is one cause of that among several. Brazil had the land, and the summer of 1973 had shown what the crop could earn. But a few days without American soybeans gave Japan a very good reason to help.
 
-The same decision was taken in Jakarta 49 years later. Indonesia is the largest producer and exporter of palm oil. In the weeks after Russia invaded Ukraine in February 2022, the prices of all cooking oils went up, and palm oil reached a record monthly average of $1,777 a tonne in March 2022, and cooking oil became expensive in Indonesian shops. On 22 April President Joko Widodo [announced](https://setkab.go.id/en/govt-bans-cooking-oil-export/){:target="_blank"} a ban on exports of cooking oil and its raw materials from 28 April. On 19 May he [announced](https://setkab.go.id/en/govt-to-reopen-cooking-oil-export-starting-may-23/){:target="_blank"} that exports would reopen on 23 May, and named the 17 million people who work in the palm oil industry as one of the reasons. Both prices, counted in months from the month of the ban:
+## Then and Now: Indonesia Banned Its Palm Oil at the Top
+
+Almost fifty years later the same decision was taken in Jakarta. Indonesia is the largest producer and exporter of palm oil. After Russia invaded Ukraine in February 2022, the prices of all cooking oils went up, palm oil reached a record that spring, and cooking oil became expensive in Indonesian shops. In late April President Joko Widodo banned exports of cooking oil and its raw materials.[^ban] Less than four weeks later he announced that exports would open again, and named the 17 million people who work in the palm oil industry as one of the reasons.[^reopen] Both prices, counted in months from the month of the ban:
 
 {% capture code_bans %}
 ```python
@@ -197,20 +200,27 @@ fall_to_july_2022 = palm["2022-07"] / palm["2022-04"] - 1
 {% endcapture %}
 {% include ft-chart.html id="soy-then-now" src="/assets/data/article-charts.json" label="Price of soybeans by months since June 1973 and of palm oil by months since April 2022, with the month of the export ban at 100, and prices of palm oil, soybean oil and sunflower oil in US dollars per tonne, January 2021 to December 2023" code=code_bans mcp="What were the monthly prices of palm oil, soybean oil and sunflower oil in US dollars per tonne in the World Bank commodity price data from January 2021 to December 2023, and how far did palm oil fall between April 2022 and July 2022?" %}
 
-**Palm oil averaged $1,683 a tonne in April 2022 and $1,057 in July 2022, a fall of 37.2% in three months.** Soybeans had lost 43.4% three months after their ban. The two lines end close together as well. With the month of the ban at 100, soybeans stood at 49.1 twenty months later and palm oil at 48.4.
+**Palm oil lost more than a third of its price in the three months after the ban, much like soybeans in 1973.**
 
-The two bans have their timing in common. Each came within a month of the highest price and each was withdrawn within weeks. Each was also followed by a fall that the ban cannot take the credit for. Soybeans fell with a large harvest. Palm oil fell together with soybean oil and sunflower oil, which lost 21.3% and 31.6% over the same three months. A government that bans exports at the top gets the blame abroad for the shortage and little of the relief at home, because the relief was coming anyway.
+The two bans have their timing in common. Each came within weeks of the highest price, each was withdrawn soon after, and each was followed by a fall that it cannot take the credit for. Soybeans fell with a large harvest. Palm oil fell together with soybean oil and sunflower oil, which nobody had banned. A government that stops exports at the top gets the blame abroad for the shortage and little of the relief at home, because the relief was coming anyway.
 
-For a professional there are two things to watch when a food price runs up like this. The first is food inflation in the exporting country against the rest of its price index. With a gap like the 10 percentage points between food and other prices in the United States in June 1973, a government starts to weigh its own consumers against its customers abroad. The second is where the importers put their money afterwards, which shows up years later and in other statistics than prices. The price of $470 lasted one month, and the soybean land that Japan helped to pay for in Brazil was planted over the twenty years after it.
+For a professional there are two things to watch when a food price runs up like this. The first is food inflation in the exporting country against the rest of its prices: once that gap gets wide, a government starts to weigh its own voters against its customers abroad. The second is where the importers put their money afterwards, which shows up years later and in other statistics than prices. The peak price of 1973 lasted one month, and the soybean fields that Japan helped to pay for in Brazil were planted over the twenty years after it.
 
+
+[^seventies]: [Jonathan Coppess, A Brief Review of the Consequential Seventies, farmdoc daily, 30 May 2019](https://farmdocdaily.illinois.edu/2019/05/a-brief-review-of-the-consequential-seventies.html){:target="_blank"}
+[^nixon]: [Richard Nixon, Address to the Nation Announcing Price Control Measures, 13 June 1973](https://www.presidency.ucsb.edu/documents/address-the-nation-announcing-price-control-measures){:target="_blank"}
+[^frus]: [Charles Cooper to Henry Kissinger, 9 July 1973, Foreign Relations of the United States, 1969 to 1976, volume XXXI, document 175](https://history.state.gov/historicaldocuments/frus1969-76v31/d175){:target="_blank"}
+[^farmdoc]: [Colussi, Coppess, Paulson and Schnitkey, Trade Conflicts and Long-Term Consequences, farmdoc daily, 15 May 2025](https://farmdocdaily.illinois.edu/2025/05/trade-conflicts-and-long-term-consequences-are-soybeans-doomed-to-repeat-history.html){:target="_blank"}
+[^ban]: [Cabinet Secretariat of Indonesia, Gov't Bans Cooking Oil Export, 22 April 2022](https://setkab.go.id/en/govt-bans-cooking-oil-export/){:target="_blank"}
+[^reopen]: [Cabinet Secretariat of Indonesia, Gov't to Reopen Cooking Oil Export Starting May 23, 19 May 2022](https://setkab.go.id/en/govt-to-reopen-cooking-oil-export-starting-may-23/){:target="_blank"}
 
 ### Data and method
 
-**Source:** monthly prices of soybeans, soybean meal, soybean oil, wheat, maize, palm oil and sunflower oil are from the World Bank's [Commodity Price Data](https://www.worldbank.org/en/research/commodity-markets){:target="_blank"} (the Pink Sheet), January 1960 to December 2023. US inflation of food, all items and all items less food and energy comes from the consumer price index for all urban consumers of the Bureau of Labor Statistics, 1972 to 1975. The dates of the price freeze and the export controls are from President Nixon's address of 13 June 1973 and from volume XXXI of the State Department's Foreign Relations of the United States, 1969 to 1976. The figures on Soviet buying, Japan's imports, the end of the controls and Brazil are from two articles of the University of Illinois, listed below. The dates of the Indonesian ban are from the statements of the Indonesian cabinet secretariat.
+**Source:** monthly prices of soybeans, soybean meal, soybean oil, wheat, maize, palm oil and sunflower oil are from the World Bank's [Commodity Price Data](https://www.worldbank.org/en/research/commodity-markets){:target="_blank"} (the Pink Sheet), January 1960 to December 2023, and to December 2025 for the second tab of the chart of the real price. US inflation of food, all items and all items less food and energy comes from the consumer price index for all urban consumers of the Bureau of Labor Statistics, 1972 to 1975. The dates of the price freeze and the export controls are from President Nixon's address of 13 June 1973 and from volume XXXI of the State Department's Foreign Relations of the United States, 1969 to 1976. The figures on Soviet buying, Japan's imports, the end of the controls and Brazil are from two articles of the University of Illinois, listed below. The dates of the Indonesian ban are from the statements of the Indonesian cabinet secretariat.
 
 **How the series is built:** the Pink Sheet gives the average price of each month in US dollars per tonne. The soybeans are US soybeans and the meal is soybean meal, both delivered in Rotterdam, and the soybean oil is priced at the mill in the Netherlands. Wheat is US hard red winter and maize US No. 2 yellow, both at the US Gulf. Palm oil is Malaysian palm oil delivered in north-west Europe.
 
-**What I did to it:** for the comparison of crops I set each to 100 at its own price of June 1972. The value of the products of a tonne of soybeans is 0.80 times the price of meal plus 0.18 times the price of oil, without the cost of crushing. The real price is the monthly price corrected with US consumer prices and stated in dollars of December 2023. It starts in January 1962, because the monthly consumer price index I use has gaps in 1960 and 1961. For the two bans I counted the months from June 1973 and April 2022 and set those months to 100. Inflation is the change in each index on the same month a year earlier.
+**What I did to it:** for the comparison of crops I set each to 100 at its own price of June 1972. The value of the products of a tonne of soybeans is 0.80 times the price of meal plus 0.18 times the price of oil, without the cost of crushing. The real price is the monthly price corrected with US consumer prices and stated in dollars of December 2023, or of December 2025 on the second tab. It starts in January 1962, because the monthly consumer price index I use has gaps in 1960 and 1961, and it has no value for October 2025, a month without a consumer price index in the source. For the two bans I counted the months from June 1973 and April 2022 and set those months to 100. Inflation is the change in each index on the same month a year earlier.
 
 **Limits:** monthly averages hide the days of the ban itself, which fell at the very end of June 1973. The prices are those paid in Europe and not those on an American farm or in Japan. The shares of meal and oil in a bean are round figures and differ by crop and by mill. The prices show what happened around each ban and cannot separate the ban from the harvest or from the other oils. The licence rules of July to September 1973 are not in these sources in detail, so I only give their start and their end.
 
