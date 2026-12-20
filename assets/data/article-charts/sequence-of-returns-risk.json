@@ -311,7 +311,8 @@
    "note": [
     "The plan holds half US shares and half ten-year government bonds, brought back to that mix once a year. It takes its first withdrawal on the first day and one every twelve months after that, 30 in total, each the same amount after inflation. It runs out when the balance can't pay a withdrawal in full. No costs or taxes.",
     "The same return every year is the 30-year compounded return of that starting month's own path, earned evenly. Without withdrawals it ends at exactly the same value as the real path.",
-    "At 6.5% the even path ran out more often than history: there the order of the real years helped more plans than it hurt."
+    "At 6.5% the even path ran out more often than history: there the order of the real years helped more plans than it hurt.",
+    "With 1% a year taken off for funds and advice, at a 4% withdrawal about one plan in seven ran out in the real order, against about one in 50 with the same return every year. With all of the money in shares, some plans ran out in the real order and none with the same return every year."
    ],
    "source": "Robert Shiller, US stock market data (monthly), data to 31 December 2025"
   },
@@ -377,7 +378,8 @@
    "note": [
     "The plan holds half US shares and half ten-year government bonds, brought back to that mix once a year. It takes its first withdrawal on the first day and one every twelve months after that, 30 in total, each the same amount after inflation. It runs out when the balance can't pay a withdrawal in full. No costs or taxes.",
     "Each shuffle keeps the 30 yearly returns of a plan and puts them in a random order, so the plan's compounded return stays the same. It treats the years as independent of each other, which real markets were not.",
-    "The 1990s bar covers starting months from 1990 to 1995."
+    "The 1990s bar covers starting months from 1990 to 1995. Plans that started in the 1950s earned the lowest return of any decade, about 3% a year after inflation.",
+    "Every plan that ran out started when Shiller's CAPE was in its most expensive fifth of starting months. The typical plan from the cheapest fifth ended about half its starting value above its even path, the typical plan from the most expensive fifth about half below it."
    ],
    "source": "Robert Shiller, US stock market data (monthly), data to 31 December 2025"
   },
@@ -593,7 +595,8 @@
    "min": 0,
    "note": [
     "The plan takes its first withdrawal at the start of the first year, 30 in total, and is brought back to half shares and half bonds every year. Returns are after each country's consumer prices.",
-    "Only starting years with returns in all 30 years count. Periods in which a market was closed or a series has a gap drop out, among them years around both world wars, so the worst outcomes are probably missing."
+    "Only starting years with returns in all 30 years count. Periods in which a market was closed or a series has a gap drop out, among them years around both world wars, so the worst outcomes are probably missing.",
+    "Across the 16 markets, the real order made about one plan in eight run out that the same return every year would have carried, and saved about one in twenty. The largest gaps, in the Netherlands, Norway and Belgium, came mostly in plans that started just before or during the First World War, or in the 1960s."
    ],
    "source": "Jordà-Schularick-Taylor Macrohistory Database (release 6), CC BY-NC-SA 4.0, data to 2020"
   }
