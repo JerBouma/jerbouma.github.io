@@ -4,7 +4,7 @@ seo_title: "TIPS Breakeven Inflation vs Realised Inflation, 1999 to 2025"
 date: 2028-09-14 15:00:00 +0200
 last_modified_at: 2028-09-14
 permalink: /articles/tips-breakeven-inflation
-excerpt: "From 1999 to 2015 the 10-year US breakeven averaged 2.2%, exactly the inflation of the decades that followed. But a higher breakeven did not come before a hotter decade, and a flat 2% would have missed by less."
+excerpt: "From 1999 to 2015 the 10-year US breakeven averaged 2.2%, exactly the inflation of the decades that followed. But a higher breakeven did not come before a hotter decade."
 description: "TIPS breakeven inflation tested against realised US inflation from 1999 to 2025, with UK gilts from 1987: right on average, no timing, and misleading in 2008."
 layout: single
 classes: wide-sidebar article-document
@@ -30,13 +30,13 @@ cover:
 
 Investors who bought a 10-year Treasury in the average month from 1999 to 2015 gave up about 2.2% a year against an inflation-protected bond of the same maturity. Over the ten years that followed each of those months, US consumer prices rose by 2.2% a year on average.
 
-Did the bond market predict inflation? On average it did, and over ten years it came very close. But it could not tell a hot decade from a cool one. The years in which it priced the most inflation were followed by some of the least, and a flat 2% would have missed by less. That matters because the breakeven is quoted every day as the market's inflation forecast, and it drives the choice between nominal and inflation-linked bonds in pension funds and liability hedges. I use the Federal Reserve Board's Treasury and TIPS yield curves from 1999 to 2025 against the US consumer price index, and the Bank of England's gilt curves from 1987 as a check.
+Did the bond market predict inflation? On average it did, and over ten years it came very close. But it could not tell a hot decade from a cool one. In the years in which it priced more inflation, less inflation tended to follow, and a flat 2% would have missed by less. That matters because the breakeven is quoted every day as the market's inflation forecast, and it drives the choice between nominal and inflation-linked bonds in pension funds and liability hedges. I use the Federal Reserve Board's Treasury and TIPS yield curves from 1999 to 2025 against the US consumer price index, and the Bank of England's gilt curves from 1987 as a check.
 
 ## The Breakeven Is the Inflation at Which Both Bonds Earn the Same
 
 Irving Fisher set out in 1896 that lenders who see prices rising ask for a higher interest rate to make up for it.[^fisher] Inflation-linked bonds let you read that compensation off the market. The US Treasury first sold Treasury Inflation-Protected Securities (TIPS) in January 1997. They pay a fixed real rate on a principal that rises with the consumer price index, while an ordinary Treasury pays a fixed nominal rate. The gap between the two yields is the breakeven: if inflation comes in above it, the TIPS ends up ahead, and below it, the nominal bond does.
 
-John Campbell and Robert Shiller made the case for such bonds a year before they existed, partly because their prices would show what investors expected inflation to be.[^scorecard] If they are right, the breakeven should be a fair forecast of the inflation that follows. For thirty years it mostly stayed in a narrow band near 2%, with two clear breaks:
+John Campbell and Robert Shiller made the case for such bonds a year before they existed, partly because their prices would show what investors expected inflation to be.[^scorecard] If they are right, the breakeven should be a fair forecast of the inflation that follows. From 1999 to 2025 it mostly stayed in a narrow band near 2%, with two clear breaks and a shorter dip in between:
 
 {% capture code_history %}
 ```python
@@ -56,7 +56,7 @@ breakeven = (1 + nominal[["5Y", "10Y"]]) / (1 + real[["5Y", "10Y"]]) - 1
 
 **The 10-year breakeven averaged about 2.2% and rarely left a band of one point around it.** The first break came at the end of 2008, after Lehman Brothers failed, when the 5-year breakeven fell below zero. A shorter fall followed in March 2020, as the pandemic closed down economies. The second break came in 2021 and 2022, when US inflation climbed to its highest in four decades as the economy reopened after the pandemic, and the 10-year breakeven rose to almost 3%.
 
-Taken at face value, that breakeven said prices would be lower after five years than at the start, which had not happened in the US since the 1930s. The rest of this test checks how far such readings can be taken at face value.
+Taken at face value, that breakeven said prices would be lower after five years than at the start, which had not happened in the US since the 1930s. The rest of this test checks how far a breakeven can be read as a forecast at all.
 
 ## Over Ten Years It Was Right on Average
 
@@ -122,7 +122,7 @@ januaries = forecasts[forecasts.index.month == 1][["Breakeven", "Followed"]]
 {% endcapture %}
 {% include ft-chart.html id="tbe-scatter" src="/assets/data/article-charts.json" label="US 10-year breakeven in each January from 1999 to 2015 against inflation over the following ten years" code=code_scatter mcp="For each January from 1999 to 2015, what was the US 10-year breakeven inflation rate and the yearly rise in US consumer prices over the following ten years?" %}
 
-**In the Januaries from 2004 to 2011, other than 2009, the breakeven stood at about 2.5% or more, and most of the decades that followed averaged less than 2% inflation a year.** The decades that ran hottest started from some of the lowest breakevens: 1999, when TIPS were new, and 2015, the decade that took in the surge of 2021. If anything, the relationship ran the wrong way, which is the opposite of what a forecast should do.
+**In the Januaries from 2004 to 2011, other than 2009, the breakeven stood at about 2.5% or more, and most of the decades that followed averaged less than 2% inflation a year.** The hottest decade, the one from 2015 that took in the surge of 2021, started from one of the lowest breakevens, and the lowest of all, in 1999 when TIPS were new, was followed by more inflation than average. January 2013 is the exception, with the highest breakeven and a decade that ran warm. Taken together, the relationship ran the wrong way, if anything.
 
 The simplest forecasts did at least as well. A flat 2%, the inflation goal the Federal Reserve made explicit in 2012, missed the inflation of the following decade by about 0.4 points on average, against about 0.6 for the breakeven. The inflation of the past ten years and the Cleveland Fed's model of expected inflation did about as well as the breakeven. These windows overlap, though, and 17 years of starting months hold fewer than two decades that don't share any months. With so little, none of these forecasts can be ranked with confidence, and the flat 2% has the advantage of hindsight: no one knew in 1999 that inflation would average close to it.
 
@@ -196,7 +196,7 @@ For a professional, the breakeven is best used as the hurdle it is: the inflatio
 
 **Source.** The zero-coupon yield curves of the Federal Reserve Board for nominal Treasuries (Gürkaynak, Sack and Wright, 2007) and TIPS (Gürkaynak, Sack and Wright, 2010), month-end, January 1999 to December 2025. The US consumer price index for all urban consumers (CPI-U) of the Bureau of Labor Statistics, not seasonally adjusted. The expected inflation of the Federal Reserve Bank of Cleveland's model. For the UK, the Bank of England's implied inflation spot curve and the Retail Prices Index (RPI) of the Office for National Statistics, from January 1987. Data to 31 December 2025.
 
-**How the series is built.** The Fed's curves are fitted every day to off-the-run Treasuries and TIPS. The TIPS curve starts in January 1999, two years after the first TIPS were sold, as there were too few bonds to fit a curve before. The Bank of England's implied inflation is the gap between its nominal and real gilt spot curves. TIPS and index-linked gilts are indexed with a lag of about three months, which this test leaves out: allowing for it moves the inflation over a window by about a tenth of a point on average over five years and less over ten. The US index for October 2025 was not published because of the lapse in federal funding that autumn, so the window that ends in that month is missing.
+**How the series is built.** The Fed's curves are fitted every day to off-the-run Treasuries and TIPS. The TIPS curve starts in January 1999, two years after the first TIPS were sold, as there were too few bonds to fit a curve before. The Bank of England's implied inflation is the gap between its nominal and real gilt spot curves. TIPS are indexed with a lag of about three months, and index-linked gilts with eight months for those issued before 2005 and three months after. This test leaves the lag out. For the US, allowing for it moves the inflation over a window by about a tenth of a point on average over five years and less over ten. The longer lag of the older gilts can move the UK windows by more. The US index for October 2025 was not published because of the lapse in federal funding that autumn, so the window that ends in that month is missing.
 
 **What I did to it.** The breakeven is (1 + nominal yield) / (1 + real yield) - 1 at 5 and 10 years. For each month I set it against the yearly rise in the price index over the following 5 or 10 years, so the last 10-year window starts in December 2015 and the last 5-year window in December 2020. The windows overlap, so I used Newey-West standard errors with as many lags as a window has months. The average 10-year gap is zero (t = 0.0), the average 5-year gap 0.6 points (t = 1.8), and the slope of the inflation that followed on the 10-year breakeven -0.32 (t = -2.2), a figure that the small number of separate decades makes unreliable. Before and after Bank of England independence, I left out May 1997 itself.
 
