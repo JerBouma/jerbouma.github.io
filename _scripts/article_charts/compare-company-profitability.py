@@ -98,8 +98,7 @@ async def returns() -> tuple[dict, dict]:
         "note": [
             "Return on invested capital is operating income after tax at the effective tax rate, divided by the average of the "
             "opening and closing equity plus debt; cash is not deducted. Return on equity is net income over the average "
-            "shareholders' equity, return on assets net income over average total assets. Coca-Cola's share of the profit "
-            "of the bottling companies it holds stakes in is part of its net income but not of its operating income.",
+            "shareholders' equity, return on assets net income over average total assets.",
             "Coca-Cola's 2017 and PepsiCo's 2018 carry one-off tax effects, which move both returns because both are after tax.",
         ],
     }

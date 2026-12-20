@@ -193,9 +193,9 @@ dupont_analysis = companies.models.get_dupont_analysis()
 {% endcapture %}
 {% include ft-chart.html id="cprof-dupont" src="/assets/data/article-charts.json" label="Net margin, asset turnover, equity multiplier and return on equity of Coca-Cola and PepsiCo" code=code_dupont mcp="Run the DuPont analysis for Coca-Cola (KO) and PepsiCo (PEP) for each fiscal year from 2016 to 2025: net profit margin, asset turnover, equity multiplier and return on equity." %}
 
-The two companies get to a similar return in different ways. Each dollar of PepsiCo's assets brought in about 91 cents of sales in 2025, against 47 cents at Coca-Cola, so PepsiCo makes up for its thin margin by selling almost twice as much from the same assets. Next to that, PepsiCo carries more debt for each dollar of equity, with an equity multiplier of 5.4 against 3.6, which lifts its return on equity further.
+The two companies get to their return in different ways. Each dollar of PepsiCo's assets brought in about 91 cents of sales in 2025, against 47 cents at Coca-Cola, so PepsiCo makes up for its thin margin by selling almost twice as much from the same assets. Next to that, PepsiCo carries more debt for each dollar of equity, with an equity multiplier of 5.4 against 3.6, which lifts its return on equity further.
 
-Part of the reason, as I read it, is the stakes in bottling companies again. Their profit counts towards Coca-Cola's net income, but their sales don't count towards its revenue, so the stakes lower the turnover while they raise the net margin. Put together, the two effects leave both companies with a similar return on invested capital.
+Part of the reason, as I read it, is the stakes in bottling companies again. Their profit counts towards Coca-Cola's net income, but their sales don't count towards its revenue, so the stakes lower the turnover while they raise the net margin. Together with the higher turnover, that is how PepsiCo ends up with the higher return on invested capital despite its thinner margin.
 
 <div class="ca-take"><p>Coca-Cola earns its return with a high margin, PepsiCo with more sales per dollar of assets and more debt.</p></div>
 
