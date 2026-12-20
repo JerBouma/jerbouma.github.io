@@ -111,7 +111,7 @@ relative_strength_index = assets.technicals.get_relative_strength_index()
 relative_strength_index.loc["2025"]
 ```
 
-The tariff sell-off of early April pushed the S&P 500 and Nvidia deep into the oversold zone within a few days:
+The S&P 500 dipped below 30 in March and again in early April, when the tariffs were announced, and Nvidia touched it for a single day:
 
 {% capture code_rsi %}
 ```python
@@ -129,9 +129,9 @@ days_below_30 = (rsi_2025 < 30).sum()
 {% endcapture %}
 {% include ft-chart.html id="rsihow-rsi" src="/assets/data/article-charts.json" label="Relative Strength Index" code=code_rsi mcp="Give the 14-day Relative Strength Index of Nvidia (NVDA), Coca-Cola (KO) and SPY on every trading day of 2025, and count the days above 70 and below 30." %}
 
-The S&P 500 was below 30 on five days in 2025, all of them in March and April, and above 70 on 18 days, mostly in the summer and early autumn as it climbed to new records. Nvidia was above 70 on 28 days, more often than the index, because a share that rises fast fills the 14-day window with gains. Coca-Cola never fell below 30 in 2025.
+In 2025 the S&P 500 spent 18 days above 70, mostly in the summer and early autumn while it climbed to new records. Nvidia spent 28, because a share that rises fast fills the 14-day window with gains. Coca-Cola never fell below 30 at all.
 
-That last point is how to read the RSI. It measures how one-sided the recent moves were, not how large they were, so a slow share and a fast share can both reach 70. Whether 70 is unusual for that share is a separate question.
+The RSI measures how one-sided the recent moves were. A slow share that rose a little on most days can reach 70 just as easily as a fast one, so whether 70 is unusual depends on the share.
 
 <div class="ca-take"><p>The RSI says how one-sided the last 14 days were. A reading above 70 or below 30 is a reason to look closer.</p></div>
 
@@ -163,9 +163,9 @@ rank_at_end_of_2025 = summary["Percentile"]
 {% endcapture %}
 {% include ft-chart.html id="rsihow-zones" src="/assets/data/article-charts.json" label="Time spent overbought and oversold" code=code_history mcp="For Nvidia (NVDA), Coca-Cola (KO) and SPY from 2015 to 2025, summarise the 14-day RSI with 70 and 30 as the lines: the number of days above 70 and below 30 and the percentile of its value at the end of 2025 in its own history." %}
 
-Nvidia's RSI was above 70 on about one trading day in six, against one in eleven for the S&P 500 and one in sixteen for Coca-Cola. All three were below 30 on only one or two days in a hundred, because shares rise on more days than they fall. So a reading of 70 is ordinary for Nvidia and rare for Coca-Cola.
+Nvidia's RSI was above 70 on about one trading day in six, against one in sixteen for Coca-Cola, so a reading of 70 is ordinary for Nvidia and rare for Coca-Cola. Readings below 30 were rare for all three, because shares rise on more days than they fall.
 
-The second view ranks the last reading of 2025 against all the earlier ones. Coca-Cola's RSI of 47 was lower than on about 70% of the days since 2015, which sounds weak until you see that 47 sits close to the middle of the scale. The rank is most useful at the extremes, where it tells you whether a low reading is low for this share.
+The second view ranks the last reading of 2025 against all the earlier ones. Coca-Cola's RSI of 47 was lower than on about 70% of the days since 2015, yet 47 sits close to the middle of the scale. The rank is most useful at the extremes, where it tells you whether a low reading is low for this share.
 
 <div class="ca-take"><p>Judge a reading against the stock's own history. A share in a long rise spends much of its time above 70.</p></div>
 
@@ -200,7 +200,7 @@ crossings = assets.technicals.get_indicator_summary("get_relative_strength_index
 
 In the month after its RSI crossed above 70, Nvidia rose 5.4% on average, about the same as the 5.6% of any month. In the month after it fell below 30 it was about flat, so buying Nvidia when it looked oversold did worse than buying it on a random day. Coca-Cola is the one that behaved as Wilder described: its month after an overbought reading was a small loss, against a small gain normally.
 
-Always compare the return after a crossing with the stock's own ordinary month, not with zero. Nvidia's flat month after an oversold reading looks harmless on its own and is a poor result next to its usual gain. The averages rest on 16 to 93 crossings per stock, and crossings close together share most of their month, so a gap of a percentage point or two for one stock could simply be chance.
+That is why the comparison is with the stock's own ordinary month. Nvidia's flat month after an oversold reading looks harmless on its own and is a poor result next to its usual gain. The averages rest on 16 to 93 crossings per stock, and crossings close together share most of their month, so a gap of a percentage point or two for one stock could simply be chance.
 
 <div class="ca-take"><p>Test the signal on the stock itself. Look at the return after a crossing next to the return of an ordinary month.</p></div>
 
@@ -211,7 +211,8 @@ Always compare the return after a crossing with the stock's own ordinary month, 
 Next to the RSI, traders watch a handful of other lines: the MACD crossing its signal line, the 50-day average crossing the 200-day one (the golden and death cross), the price breaking out of its Bollinger Bands and new 52-week highs or lows. The signals method marks each of them as 1 or -1 on the day a line is crossed. To get them for 2025:
 
 ```python
-assets.technicals.get_signals(signals_only=True)
+signals = assets.technicals.get_signals(signals_only=True)
+signals.loc["2025"]
 ```
 
 The RSI fired far less often than the other signals in 2025:
@@ -232,11 +233,11 @@ fired.loc["Lower Bollinger Band"] = (signals["Lower Bollinger Band"] == -1).sum(
 fired.loc["New High/Low"] = (signals["New High/Low"] != 0).sum()
 ```
 {% endcapture %}
-{% include ft-chart.html id="rsihow-signals" src="/assets/data/article-charts.json" label="Signals in 2025" code=code_signals mcp="Which trading signals fired for Nvidia (NVDA), Coca-Cola (KO) and SPY in 2025? Count the days the RSI entered the zone above 70 or below 30, the MACD and the 50 and 200 day moving averages crossed upwards, the price broke out of the Bollinger Bands and made a new 52-week high or low." %}
+{% include ft-chart.html id="rsihow-signals" src="/assets/data/article-charts.json" label="Signals in 2025" code=code_signals mcp="Which trading signals fired for Nvidia (NVDA), Coca-Cola (KO) and SPY in 2025? Count the days the RSI entered the zone above 70 or below 30, the MACD and the 50 and 200 day moving averages crossed upwards, the price broke out of the Bollinger Bands and the days of a new 52-week high or low." %}
 
-The RSI entered the overbought zone seven times for Nvidia and for the S&P 500 and twice for Coca-Cola, and the oversold zone only in March and April, when tariff worries shook markets. The MACD crossed upwards about once a month, and the S&P 500 closed at a new 52-week high on 43 days. The 50-day and 200-day averages crossed only once or twice, which is why a golden cross gets headlines.
+The RSI entered the overbought zone seven times for Nvidia and for the S&P 500, and the oversold zone only in March and April, when tariff worries shook markets. The MACD crossed upwards about once a month, while the 50-day average rose above the 200-day one only once or twice. The S&P 500 closed at a new 52-week high on 43 days.
 
-Next to each other, the signals show what the RSI alone misses. In the summer of 2025 the RSI kept flagging Nvidia and the S&P 500 as overbought while both were making one new high after another, which is what a strong trend looks like.
+In the summer of 2025 the RSI kept flagging Nvidia and the S&P 500 as overbought while both were making one new high after another, which is what a strong trend looks like.
 
 <div class="ca-take"><p>Count how often a signal fires before you act on it. One that fires every few days is noise, one that fires once a year is rarely tested.</p></div>
 
@@ -267,7 +268,7 @@ The overbought reading did carry a little information. In nine of the eleven the
 
 The oversold reading held up less well. The month after the RSI fell below 30 was better than an ordinary month for seven of the eleven, and much worse for Nvidia and Exxon Mobil. Averaged over all eleven, the month after an oversold reading was only 0.1 percentage point better than usual. Leave Nvidia out and the gap rises to 0.7 points, so the result for the whole group rests on a single stock.
 
-Two more things to keep in mind. The crossings come in clusters: Nvidia crossed above 70 six times between May and July 2025, and those months overlap, so they are closer to one episode than to six. And the eleven are large companies that were listed for the whole period, chosen with knowledge of today, which leaves out every share that fell from favour and never came back. An RSI test on a list of today's winners flatters the oversold signal.
+Next to that, the crossings come in clusters: Nvidia crossed above 70 six times between May and July 2025, and those months overlap, so they are closer to one episode than to six. The eleven are also large companies that were listed for the whole period, chosen with knowledge of today, which leaves out every share that fell from favour and never came back. A test on a list of today's winners flatters any signal that buys after a fall.
 
 ## Tips for Using the RSI
 
