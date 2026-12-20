@@ -55,7 +55,7 @@ services = segments["Services Business"].fillna(segments["Services"])
 {% endcapture %}
 {% include ft-chart.html id="ocs-mix" src="/assets/data/article-charts.json" label="Revenue of Oracle by business, fiscal 2013 to 2025" code=code_mix mcp="What was the revenue of Oracle (ORCL) by product segment in each fiscal year from the year to May 2013 to the year to May 2025?" %}
 
-**From fiscal 2014 to fiscal 2021 Oracle's revenue stayed between $37 billion and $41 billion a year.** Cloud was growing inside those figures, but mostly by replacing licence sales that would otherwise have been made. From fiscal 2022 Oracle reports cloud on its own, and over the next three years it went from about a quarter of revenue to more than two fifths, while licences and support stayed where they were. The growth from fiscal 2023 also includes Cerner, the maker of hospital record systems that Oracle bought in June 2022.
+**From fiscal 2014 to fiscal 2021 Oracle's revenue stayed between $37 billion and $41 billion a year.** Cloud was growing inside those figures, but Oracle did not yet report it on its own. From fiscal 2022 Oracle reports cloud on its own, and over the next three years it went from about a quarter of revenue to more than two fifths, while licences and support stayed where they were. The growth from fiscal 2023 also includes Cerner, the maker of hospital record systems that Oracle bought in June 2022.
 
 ## Buybacks Took the Cash, and Then Some
 
@@ -91,7 +91,7 @@ shares = income["Weighted Average Shares Diluted"] / 1e9
 {% endcapture %}
 {% include ft-chart.html id="ocs-balance" src="/assets/data/article-charts.json" label="Buybacks, debt and shareholders' equity of Oracle, fiscal 2013 to 2025" code=code_balance mcp="What were the share buybacks, dividends paid, total debt and total shareholder equity of Oracle (ORCL) in each fiscal year from the year to May 2013 to the year to May 2025?" %}
 
-**Oracle bought back about two fifths of its shares in eight years, and by May 2022 the equity on its balance sheet was below zero.** That does not mean the company was bust. Equity is what shareholders put in plus the profits kept, and Oracle had paid out more than that. Its profit hardly grew in those years, but because it was split over far fewer shares, the profit per share did.
+**Oracle bought back about two fifths of its shares in eight years, and by May 2022 the equity on its balance sheet was below zero.** That does not mean the company was bust. Equity is what shareholders put in plus the profits kept, and Oracle had paid out more than that. Its operating profit hardly grew in those years, but because it was split over far fewer shares, the profit per share did.
 
 The buybacks stopped when Oracle needed the money for something else. Cerner cost $28 billion in cash, and by May 2023, a year after the deal, Oracle's debt had passed $90 billion. That was the debt it carried into its largest building programme.
 
@@ -180,11 +180,11 @@ best_day = close["ORCL"].pct_change().idxmax()
 
 On the day after the contracts were announced Oracle was worth more than $900 billion. The doubts came over the autumn: about how much of the backlog depended on one customer that was itself losing money, and about the debt that building for it required. In December Oracle said it expected to spend about $50 billion on capital in the year to May 2026, $15 billion more than it had said in September, and the shares fell 11% the next day.[^dec]
 
-**On 31 December 2025 Oracle's share price was $195, about two fifths below the record of September.** That was still more than four and a half times its level of June 2014, against about three and a half times for the S&P 500, and almost all of the gap had opened in the last three years. In the year to May 2025 Oracle's revenue was about $57 billion, and its debt at that point stood at about $104 billion.
+**On 31 December 2025 Oracle's share price was $195, about two fifths below the record of September.** That was still more than four and a half times its level of June 2014, against about three and a half times for the S&P 500, and all of Oracle's lead over the index had come after May 2022. In the year to May 2025 Oracle's revenue was about $57 billion, and its debt at that point stood at about $104 billion.
 
 ## Then and Now: CoreWeave Built on Borrowed Money
 
-CoreWeave, which rents out Nvidia chips in its own data centres, went through the same mechanism in a shorter time. It sold its shares on Nasdaq in March 2025 at $40, below the price it had hoped for.[^coreweave] Its customers are a few large developers of artificial intelligence, who sign multi-year contracts, and CoreWeave borrows to buy the chips that serve them. Its shares went up more than four times in less than three months, and then lost most of it:
+CoreWeave, which rents out Nvidia chips in its own data centres, went through the same mechanism in a shorter time. It sold its shares on Nasdaq in March 2025 at $40, below the price it had hoped for.[^coreweave] Its customers are a few large developers of artificial intelligence, who sign multi-year contracts, and CoreWeave borrows to buy the chips that serve them. Its shares went up more than four times in less than three months, and then lost most of the gain:
 
 {% capture code_then_now %}
 ```python
