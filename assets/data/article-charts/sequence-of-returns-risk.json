@@ -382,7 +382,8 @@
    "source": "Robert Shiller, US stock market data (monthly), data to 31 December 2025"
   },
   "sor-zone": {
-   "type": "bar",
+   "type": "line",
+   "area": true,
    "title": "Cut in retirement income from one bad year, by when the year comes",
    "subtitle": "Calculation: 30 years of equal yearly savings, then 30 years of equal income, every year earning the 1871 to 2025 average of a US half shares and half bonds mix except one year with the loss of 1917",
    "x": [

@@ -84,11 +84,11 @@ for start in ("1923-08", "1969-01"):
     print(start, round(return_per_year, 4), round(taking_4[-1], 1), round(taking_nothing[-1], 1))
 ```
 {% endcapture %}
-{% include ft-chart.html id="sor-pair" src="/assets/data/article-charts.json" label="Balance of two US retirement plans that started in August 1923 and January 1969, with and without a 4% withdrawal" code=code_pair mcp="Using Robert Shiller's US stock market data, what were the real total return price of the S&P Composite, the long interest rate and the consumer price index in August of every year from 1923 to 1953, and in January of every year from 1969 to 1999?" %}
+{% include ft-chart.html id="sor-pair" src="/assets/data/article-charts.json" label="Balance of two US retirement plans that started in August 1923 and January 1969, with and without a yearly withdrawal of 4 percent" code=code_pair mcp="Using Robert Shiller's US stock market data, what were the real total return price of the S&P Composite, the long interest rate and the consumer price index in August of every year from 1923 to 1953, and in January of every year from 1969 to 1999?" %}
 
 **Without withdrawals both plans ended at about five times their starting value. With $4 a year taken out, one ended with $271 and the other ran out.** The 1923 retiree had a cheap market and a strong start: the money doubled in the first six years, so even the crash of 1929 and the Depression after it took a slice off a large balance. The 1969 retiree started in an expensive market and met the oil shock of 1973 and a decade of inflation, which hurt shares and bonds at once. After ten years less than half of the money was left. The good years of the 1980s and 1990s came, but they worked on too small a balance to make up for it.
 
-## Every 4% Plan That Failed Failed on Its Order
+## Only the Order of Returns Broke 4% Plans
 
 The test can be run on every starting month from 1871 to 1995, 1,500 plans that each ran their full 30 years by 2025. For each one I compare two versions: the real path, and a smooth path that earns the plan's own 30-year return evenly every year. Without withdrawals the two end at exactly the same value, so any gap between them is the order of the years and nothing else.
 
@@ -213,11 +213,11 @@ by_decade = pd.DataFrame({"Real order": ran_out(paths), "Same years, shuffled": 
 by_decade = by_decade.groupby(starts.str[:3] + "0s").mean()
 ```
 {% endcapture %}
-{% include ft-chart.html id="sor-decades" src="/assets/data/article-charts.json" label="Share of 4% US withdrawal plans that ran out of money, real order against shuffled order of the same years, by decade of the start" code=code_decades mcp="Using Robert Shiller's US stock market data, what were the real total return price of the S&P Composite, the long interest rate and the consumer price index every January from 1950 to 2000?" %}
+{% include ft-chart.html id="sor-decades" src="/assets/data/article-charts.json" label="Share of US withdrawal plans at 4 percent a year that ran out of money, real order against shuffled order of the same years, by decade of the start" code=code_decades mcp="Using Robert Shiller's US stock market data, what were the real total return price of the S&P Composite, the long interest rate and the consumer price index every January from 1950 to 2000?" %}
 
 **Almost half of the 4% plans that started in the 1960s ran out of money. With the same years in a random order, about one in twenty would have.** The 1950s show the reverse. Those retirements earned the lowest returns of any decade, about 3% a year after inflation, yet none ran out, because the strong markets of the 1950s and early 1960s came first and built a cushion before the bad years arrived. Shuffled, about one in eight of them would have failed.
 
-Over the whole record the real order was no worse than chance: about 4% of plans ran out either way. So the US history was not unusually unkind to retirees as a whole. The damage was concentrated in a few starting years, and which ones only became clear afterwards.
+Over the whole record the real order was no worse than chance: about 4% of plans ran out either way. So US history was not unusually unkind to retirees as a whole. The damage was concentrated in a few starting years, and which ones only became clear afterwards.
 
 ## The Years Around Retirement Weigh Most
 
@@ -269,7 +269,7 @@ for year in range(60):
 {% endcapture %}
 {% include ft-chart.html id="sor-zone" src="/assets/data/article-charts.json" label="Cut in yearly retirement income from one bad year, by the year of saving or retirement in which it comes" code=code_zone mcp="Using Robert Shiller's US stock market data from 1871 to 2025, what were the real total return price of the S&P Composite and the long interest rate every January, and in which calendar years did US shares lose the most after inflation?" %}
 
-**The same bad year cut the income of a whole retirement by about a quarter when it came in the last year before retiring, and by about 2% when it came in the first year of saving.** Early in a career there is little money to lose, and late in retirement most of the money has been spent. The risk is largest in the decade or so on either side of the last pay cheque. Wade Pfau and Michael Kitces made the same point in their study of glide paths: the scenarios that break a retirement are the ones with poor returns in its first half.[^pk]
+**The same bad year cut the income of a whole retirement by about a quarter when it came in the last year before retiring, and by about 2% when it came in the first year of saving.** Early in a career there is little money to lose, and late in retirement most of the money has been spent. The risk is largest in the decade or so on either side of the last pay cheque. Wade Pfau and Michael Kitces found much the same in their study of glide paths: the retirements that fail are the ones with a long stretch of poor returns in the first half.[^pk]
 
 This part is a calculation, not history, and real bad years rarely come alone. But it shows why the same market fall means something very different to a 30-year-old and to someone who has just retired.
 
@@ -313,7 +313,7 @@ for country in equity.columns:
 markets = pd.DataFrame(rows).T.sort_values("Real order", ascending=False)
 ```
 {% endcapture %}
-{% include ft-chart.html id="sor-markets" src="/assets/data/article-charts.json" label="Share of 4% withdrawal plans that ran out of money in 16 markets, real order of returns against the same return every year" code=code_markets mcp="Using the long-run asset returns of the Jorda-Schularick-Taylor Macrohistory Database (accept the non-commercial licence), what were the yearly real returns on equity and on government bonds in each of the sixteen countries from 1871 to 2020?" %}
+{% include ft-chart.html id="sor-markets" src="/assets/data/article-charts.json" label="Share of withdrawal plans at 4 percent a year that ran out of money in 16 markets, real order of returns against the same return every year" code=code_markets mcp="Using the long-run asset returns of the Jorda-Schularick-Taylor Macrohistory Database (accept the non-commercial licence), what were the yearly real returns on equity and on government bonds in each of the sixteen countries from 1871 to 2020?" %}
 
 **Across the 16 markets the order of the years made about one plan in eight run out that its average return would have carried, and saved about one in twenty.** In 13 of the 16 the real order did worse than the smooth path. The Netherlands, Norway and Belgium show the largest gaps, mostly in plans that started just before or during the First World War, or in the 1960s, ahead of the inflation of the 1970s.
 

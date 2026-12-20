@@ -203,7 +203,8 @@ def charts() -> tuple[dict, dict]:
     facts["one bad year"] = {"first year of saving": round(cut[0], 3), "last year before retiring": round(cut[29], 3), "first year retired": round(cut[30], 3),
                              "tenth year retired": round(cut[39], 3), "last year of saving minus ten": round(cut[19], 3)}
     out["sor-zone"] = {
-        "type": "bar",
+        "type": "line",
+        "area": True,
         "title": "Cut in retirement income from one bad year, by when the year comes",
         "subtitle": "Calculation: 30 years of equal yearly savings, then 30 years of equal income, every year earning the 1871 to 2025 average of a US half shares and half bonds mix except one year with the loss of 1917",
         "x": labels,
