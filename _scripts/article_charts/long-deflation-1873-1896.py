@@ -91,7 +91,7 @@ def around(series: pd.Series, year: int, before: int, after: int, last: int, bas
 
 
 def charts() -> dict:
-    economics = Economics(start_date="1840-01-01", end_date="2012-12-31")
+    economics = Economics(start_date="1840-01-01", end_date="2025-12-31")
     out = {}
 
     millennium = years(economics.get_millennium_of_macroeconomic_data()).astype(float)
@@ -112,18 +112,21 @@ def charts() -> dict:
     us_level = (1 + inflation["United States"]).cumprod()
     us_prices = pd.DataFrame({"Consumer prices": us_level, "Shiller": shiller_prices})
     us_prices = rebase(us_prices, "1873").loc["1860":"1900"]
+    uk_change = inflation.loc["1860":"2025", ["United Kingdom"]]
     out["ld-prices"] = {
         "type": "tabs",
         "title": "Prices in the United Kingdom and the United States",
-        "subtitle": "Yearly, 1860 to 1900, 1873 = 100: consumer and wholesale prices in the United Kingdom, and two price indices for the United States",
+        "subtitle": "Yearly, 1860 to 1900, 1873 = 100: consumer and wholesale prices in the United Kingdom, and two price indices for the United States; and the yearly change in British consumer prices, 1860 to 2025",
         "note": [
             "The American consumer price level is built from the yearly inflation rates of the Global Macro Database. Robert Shiller's index is the yearly average of his monthly series, which starts in 1871 and before 1913 follows the wholesale prices of Warren and Pearson.",
             "The American rise of 1861 to 1865 is the paper money of the Civil War. The dollar could not be exchanged for gold from 1862 until January 1879.",
+            "The tab 1860 to 2025 is the yearly change in British consumer prices from the Global Macro Database, which puts the fall from 1873 to 1896 at 23.4%, against 23.5% in the Bank of England's index. The last year with a fall was 1933, 1934 was flat, and in 2025 prices rose 3.4%.",
         ],
         "source": f"{BOE}; {GMD}; {SHILLER}",
         "tabs": [
             tab("United Kingdom", line("Consumer and wholesale prices in the United Kingdom", uk_prices, {"Consumer prices": "Consumer prices", "Wholesale prices": "Wholesale prices"}, "number", 1)),
             tab("United States", line("Consumer prices in the United States, two indices", us_prices, {"Consumer prices": "Consumer prices", "Shiller": "Shiller's index"}, "number", 1)),
+            tab("1860 to 2025", line("Yearly change in British consumer prices, 1860 to 2025", uk_change, {"United Kingdom": "Consumer prices"}, "percent", kind="bar")),
         ],
     }
 
@@ -221,6 +224,8 @@ def charts() -> dict:
 
     uk_head = uk["Real GDP"] / uk["Population"]
     facts = {
+        "UK yearly change (GMD) 1860-2025: falling years after 1896, last fall, 2025": ([y for y in uk_change.index if uk_change.loc[y, "United Kingdom"] < 0 and y > "1896"], round(uk_change.loc["2025", "United Kingdom"], 4)),
+        "UK yearly change (GMD) vs BoE 1861-1913 max abs gap": round((uk_change.loc["1861":"1913", "United Kingdom"] - uk["Consumer prices"].pct_change().loc["1861":"1913"]).abs().max(), 4),
         "UK 1873 -> 1896 total change": {name: round(change(uk[name], "1873", "1896"), 4) for name in ["Consumer prices", "Wholesale prices", "GDP deflator", "Earnings per head", "Real wage", "Broad money", "Nominal GDP", "Real GDP", "Population", "Share prices"]},
         "UK growth a year by period": {name: {label: round(growth_a_year(uk[name], *span_), 4) for label, span_ in PERIODS.items()} for name in ["Consumer prices", "Wholesale prices", "GDP deflator", "Earnings per head", "Real wage", "Broad money", "Nominal GDP", "Real GDP", "Population"]},
         "UK real GDP per head (BoE) growth a year": {label: round(growth_a_year(uk_head, *span_), 4) for label, span_ in PERIODS.items()},
