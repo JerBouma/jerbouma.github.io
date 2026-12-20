@@ -256,7 +256,7 @@ def charts() -> tuple[dict, dict]:
                               "median gap to even path": round(float(gap[fifth[fifth == k].index].median()), 3)} for k in range(5)}
     for label, p in (("1% yearly cost", paths * 0.99), ("all shares", growth(shares, bonds, 1.0)), ("60% shares", growth(shares, bonds, 0.6))):
         facts[label] = {"history": round(float(run(p, 0.04)[1].mean()), 3), "same return every year": round(float(run(smooth(p), 0.04)[1].mean()), 3)}
-    facts["independent 30-year periods"] = round(len(paths) / 360, 1)
+    facts["independent 30-year periods"] = (len(shares) - 1) // 360
     return out, facts
 
 

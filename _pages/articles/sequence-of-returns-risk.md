@@ -4,7 +4,7 @@ seo_title: "Sequence of Returns Risk Tested on US Data Since 1871"
 date: 2028-10-05 15:00:00 +0200
 last_modified_at: 2028-10-05
 permalink: /articles/sequence-of-returns-risk
-excerpt: "Two US retirements that began in 1923 and 1969 earned the same 5.5% a year after inflation. Taking 4% a year, one ended with almost three times its starting value and the other ran out of money. Since 1871, every 4% plan that failed failed on the order of its returns."
+excerpt: "Two US retirements that began in 1923 and 1969 earned the same 5.5% a year after inflation. Taking 4% a year, one ended with almost three times its starting value and the other ran out of money. Since 1871, every 4% plan that ran out did so because of the order of its returns."
 description: "Sequence of returns risk tested on US data from 1871 to 2025 and 16 markets: with the same average return, the order of the years decided whether a 4% withdrawal plan lasted."
 layout: single
 classes: wide-sidebar article-document
@@ -92,7 +92,7 @@ for start in ("1923-08", "1969-01"):
 
 The test can be run on every starting month from 1871 to 1995, 1,500 plans that each ran their full 30 years by 2025. For each one I compare two versions: the real path, and a smooth path that earns the plan's own 30-year return evenly every year. Without withdrawals the two end at exactly the same value, so any gap between them is the order of the years and nothing else.
 
-The higher the withdrawal, the wider the gap between the real order and the smooth path:
+Up to about 5% a year, the higher the withdrawal, the wider the gap between the real order and the smooth path:
 
 {% capture code_rates %}
 ```python
@@ -154,7 +154,7 @@ after_costs = ran_out(paths * 0.99, 0.04).mean(), ran_out(smooth(paths * 0.99), 
 all_shares = ran_out(growth(1.0), 0.04).mean()
 ```
 {% endcapture %}
-{% include ft-chart.html id="sor-rates" src="/assets/data/article-charts.json" label="Share of 30-year US withdrawal plans that ran out of money, real order of returns against the same return every year, by withdrawal rate" code=code_rates mcp="Using Robert Shiller's US stock market data from 1871 to 2025, what were the real total return price of the S&P Composite and the long interest rate every January, and what compounded return per year after inflation did US shares earn over each 30-year period starting in a January from 1871 to 1995?" %}
+{% include ft-chart.html id="sor-rates" src="/assets/data/article-charts.json" label="Share of 30-year US withdrawal plans that ran out of money, real order of returns against the same return every year, by withdrawal rate" code=code_rates mcp="Using Robert Shiller's US stock market data from 1871 to 2025, what were the real total return price of the S&P Composite and the long interest rate every December, and what compounded return per year after inflation did US shares earn over each 30-year period from one December to the December 30 years later?" %}
 
 **At 4% a year the smooth path never ran out of money, and 56 plans in the real order did.** All of them started between 1964 and 1969, the retirements that met the inflation of the 1970s early on. So in US history the [4% rule](/articles/four-percent-rule) never failed because the average return was too low, only because the bad years came first. At 5% the gap is wider still: about three plans in ten ran out in the real order, against about one in ten on the smooth path.
 
@@ -267,7 +267,7 @@ for year in range(60):
     cut.append(income(growth) / base - 1)
 ```
 {% endcapture %}
-{% include ft-chart.html id="sor-zone" src="/assets/data/article-charts.json" label="Cut in yearly retirement income from one bad year, by the year of saving or retirement in which it comes" code=code_zone mcp="Using Robert Shiller's US stock market data from 1871 to 2025, what were the real total return price of the S&P Composite and the long interest rate every January, and in which calendar years did US shares lose the most after inflation?" %}
+{% include ft-chart.html id="sor-zone" src="/assets/data/article-charts.json" label="Cut in yearly retirement income from one bad year, by the year of saving or retirement in which it comes" code=code_zone mcp="Using Robert Shiller's US stock market data from 1871 to 2025, what were the real total return price of the S&P Composite and the long interest rate every December, and in which calendar years did US shares lose the most after inflation?" %}
 
 **The same bad year cut the income of a whole retirement by about a quarter when it came in the last year before retiring, and by about 2% when it came in the first year of saving.** Early in a career there is little money to lose, and late in retirement most of the money has been spent. The risk is largest in the decade or so on either side of the last pay cheque. Wade Pfau and Michael Kitces found much the same in their study of glide paths: the retirements that fail are the ones with a long stretch of poor returns in the first half.[^pk]
 
@@ -323,7 +323,7 @@ Where the average return itself was too low, the order hardly mattered. In Franc
 
 The shuffle treats every year as independent of the others, and real markets were not like that. Bad decades tended to follow expensive starts. Shiller's cyclically adjusted price-to-earnings ratio (CAPE) compares share prices with ten years of average earnings, and every US plan that ran out started when it was in its most expensive fifth. The typical plan from the cheapest fifth of months ended about half its starting value above its smooth path, and the typical plan from the most expensive fifth about half below it. The 1923 plan began at a CAPE of about 7, the 1969 plan at about 21. **Part of what looks like bad luck in the order was a high price at the start**, in line with [what CAPE says about the next ten years](/articles/cape-ratio-predictive-power).
 
-The evidence is also thinner than 1,500 plans suggest. They overlap almost completely, so the US record holds only about four separate 30-year retirements, and the 56 failures are one episode seen from 56 starting months.
+The evidence is also thinner than 1,500 plans suggest. They overlap almost completely, so the US record holds only five separate 30-year retirements, and the 56 failures are one episode seen from 56 starting months.
 
 Costs make the order matter more. With 1% a year taken off for funds and advice, about one plan in seven ran out in the real order, against about one in 50 on the smooth path. Holding only shares instead of half bonds gives the same picture as the main test: some plans ran out in the real order, and none on the smooth path.
 
@@ -344,7 +344,7 @@ That puts the weight of a retirement plan on a short stretch: the ten years on e
 
 **What I did to it:** the bond return is that of a ten-year bond bought at par at the yield of the month and sold a month later at the new yield. All returns are after consumer prices. Each plan holds half shares and half bonds, goes back to that mix once a year and takes 30 equal withdrawals after inflation at the start of each year. It runs out when one withdrawal can't be paid in full. The smooth path earns the plan's own compounded 30-year return every year. The shuffled order puts a plan's 30 yearly returns in a random order, 1,000 times per starting month, with a fixed random seed. The calculation of one bad year uses the compounded calendar-year return of the mix from 1871 to 2025, about 5.1%, and its worst calendar year, 1917, a loss of about 24%. For the 16 markets the starts are calendar years, and only periods without a missing year count. The CAPE groups are five groups of starting months of the same size.
 
-**Limits:** no taxes, and no trading costs except where stated. Monthly averages smooth the share prices a little. The bond is a calculation from yields, and its yield before 1953 comes from other sources than after. The overlapping US plans hold only about four separate 30-year periods. The shuffle treats years as independent, which real returns were not. Years with closed markets are missing from the 16 countries, so their worst cases are probably too mild.
+**Limits:** no taxes, and no trading costs except where stated. Monthly averages smooth the share prices a little. The bond is a calculation from yields, and its yield before 1953 comes from other sources than after. The overlapping US plans hold only five separate 30-year periods. The shuffle treats years as independent, which real returns were not. Years with closed markets are missing from the 16 countries, so their worst cases are probably too mild.
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which reads both datasets directly ([Economics docs](/projects/financetoolkit/docs/economics)). The Python button on each chart shows the code and the MCP button a question that returns the data behind it.
 
