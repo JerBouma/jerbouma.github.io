@@ -5,8 +5,10 @@
 // is one image without the tab buttons: its tabs become panels, two side by side,
 // three as two side by side with the third full width below, four as a grid of
 // 2x2 (more: two columns, an odd last one full width). A dashboard of charts is one
-// image (<first chart id>-grid.png). Runs in the deploy workflow after the
-// Jekyll build, like build-share-images.js; a failure only leaves images out.
+// image (<first chart id>-grid.png). Runs on the website machine
+// (.claude/automation/medium-images.sh), which keeps the images on the
+// medium-images branch; the deploy copies them in and runs this script with
+// --finalize-only. A failure only leaves images out.
 const fs = require("fs");
 const path = require("path");
 const http = require("http");
@@ -15,7 +17,9 @@ const { Cache, hash, fileText } = require("./deploy-cache");
 
 const site = path.resolve(__dirname, "..", "_site");
 const out = path.join(site, "assets/images/medium");
-const items = JSON.parse(fs.readFileSync(path.join(out, "manifest.json"), "utf8"));
+// --finalize-only (the deploy): draw nothing, only turn the charts without an image into a link to the original
+const finalizeOnly = process.argv.includes("--finalize-only");
+const items = finalizeOnly ? [] : JSON.parse(fs.readFileSync(path.join(out, "manifest.json"), "utf8"));
 const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json",
   ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".woff2": "font/woff2", ".woff": "font/woff" };
 
@@ -199,7 +203,7 @@ async function composeTabs(p, el, id, tabs, context) {
         }
       }
     }
-    cache.prune();
+    if (!finalizeOnly) cache.prune();
   } catch (e) {
     console.error("Medium images: rendering failed:", e.message);
   } finally {
