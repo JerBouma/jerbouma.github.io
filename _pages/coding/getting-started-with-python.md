@@ -1,8 +1,8 @@
 ---
 title: Getting Started with Python
 seo_title: "Getting Started with Python and Agentic Development | Modelling"
-excerpt: "What agentic development is, its advantages and risks, why writing every line by hand no longer works for financial models, and what you need to start with Python and an AI agent."
-description: "Getting started with Python and agentic development for finance: what AI agents (LLMs) change, the advantages and risks, AI versus logic, and what you need to begin."
+excerpt: "What agentic development is, why writing every line by hand no longer works for financial models, and what you need to start with Python and an AI agent."
+description: "Getting started with Python and agentic development for finance: what AI agents (LLMs) change, AI versus logic, and what you need to begin."
 permalink: /modelling/getting-started
 classes: wide-sidebar
 author_profile: false
@@ -10,7 +10,7 @@ sidebar:
   nav: "modelling"
 ---
 
-More and more financial models in Python are built with an {% include tip.html t="agent" label="AI agent" %}, and that changes what you need to learn. This page explains what agentic development is, what it brings and what it risks, and why I no longer think writing every line by hand is a realistic way to build a model. It then covers what you need to start, and where the agent should step aside for plain code.
+More and more financial models in Python are built with an {% include tip.html t="agent" label="AI agent" %}, and that changes what you need to learn. This page explains what agentic development is and why I no longer think writing every line by hand is a realistic way to build a model. It then covers what you need to start, and where the agent should step aside for plain code.
 
 ## What Is Agentic Development?
 
@@ -21,14 +21,6 @@ For financial modelling in Python this changes where your time goes. You spend l
 How does this differ from {% include tip.html t="vibecoding" label="vibe coding" %}? The agent is the same, the rules are not:
 
 {% include mf-split.html ltitle="Vibe coding" lsub="Prompt until it works" licon="comments" ltone="agent" rtitle="Agentic development" rsub="You own the result" ricon="sitemap" rtone="you" logic="Accept whatever runs|Code you never read|No tests, checked by eye|Fine for a throwaway script" agent="You own the architecture|Every change is a diff you read|Tests and linters check it|Built to be right and to last" %}
-
-## Advantages
-
-{% include mf-cards.html tone="you" cols=2 items="bolt~Speed~A first version, its tests and its docstring in minutes|graduation-cap~A lower barrier~A working analysis before you are fluent in Pandas|layer-group~Consistency~The same naming, typing and tests in every file|scale-balanced~Room to compare~A second approach or data source costs a prompt, not a day" %}
-
-## Risks
-
-{% include mf-cards.html tone="agent" items="triangle-exclamation~Plausible but wrong~Tidy code that runs and still uses net sales for revenue|magnifying-glass~Hidden assumptions~Small choices the agent never mentions|brain~A model you cannot explain~Accepting everything makes you responsible for it|wave-square~Noise in numbers~A calculation done by the agent differs from run to run|key~Access~Keep keys out of the project and read every permission it asks for" %}
 
 ## Why Manual Programming Is No Longer Feasible
 
