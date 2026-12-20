@@ -181,7 +181,7 @@ def charts() -> dict:
     }
 
     # 6. the Bank of Japan's easing of April 2013
-    modern = Economics(start_date="2008-01-01", end_date="2019-12-31")
+    modern = Economics(start_date="2008-01-01", end_date="2025-12-31")
     yen = text_index(modern.get_exchange_rates(period="yearly")["Japan"])
     modern_inflation = text_index(modern.get_inflation_rate(period="yearly")["Japan"])
     modern_gdp = text_index(modern.get_gross_domestic_product()["Japan"])
@@ -192,7 +192,7 @@ def charts() -> dict:
     out["tkr-then-now"] = {
         "type": "tabs",
         "title": "Japan after the monetary easing of 2013",
-        "subtitle": "Yen per US dollar, average of the year, 2010 to 2019, change in consumer prices on the year before, 2010 to 2019, and GDP in yen and the monetary base by years after 1931 and after 2012, start year = 100",
+        "subtitle": "Yen per US dollar, average of the year, 2010 to 2019, change in consumer prices on the year before, 2010 to 2019 and 2010 to 2025, and GDP in yen and the monetary base by years after 1931 and after 2012, start year = 100",
         "note": [
             "The consumption tax went to 8% from 5% on 1 April 2014 and to 10% on 1 October 2019. The inflation of 2014 holds the first of those rises.",
             "In the last two tabs year 0 is 1931 or 2012, the last full year before each policy, and year 5 is 1936 or 2017. GDP in yen is at the prices of each year.",
@@ -201,6 +201,7 @@ def charts() -> dict:
         "tabs": [
             tab("Yen per dollar", line("Yen per US dollar", pd.DataFrame({"Rate": yen}).loc["2010":"2019"], {"Rate": "Yen per dollar"}, "number", 1)),
             tab("Inflation", line("Change in consumer prices in Japan per year", pd.DataFrame({"Change": modern_inflation}).loc["2010":"2019"], {"Change": "Change on the year before"}, "percent", kind="bar")),
+            tab("Inflation to 2025", line("Change in consumer prices in Japan per year", pd.DataFrame({"Change": modern_inflation}).loc["2010":"2025"], {"Change": "Change on the year before"}, "percent", kind="bar")),
             tab("GDP in yen", line("GDP of Japan in yen by years after 1931 and after 2012", gdp_years, {"1931": "From 1931", "2012": "From 2012"}, "number", 1)),
             tab("Monetary base", line("Monetary base of Japan by years after 1931 and after 2012", base_years, {"1931": "From 1931", "2012": "From 2012"}, "number", 1)),
         ],
