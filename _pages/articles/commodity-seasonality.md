@@ -56,7 +56,7 @@ gap = (log_prices - trend).dropna()
 seasonal = np.exp(gap.groupby(gap.index.month).mean()) - 1
 ```
 {% endcapture %}
-{% include ft-chart.html id="cms-grains" src="/assets/data/article-charts.json" label="Seasonal pattern of US maize, wheat and soybean prices, 1960 to 2025" code=code_grains mcp="Using the World Bank's monthly commodity prices, what were the prices of maize, US hard red winter wheat and soybeans in each month of 2024 and 2025?" %}
+{% include ft-chart.html id="cms-grains" src="/assets/data/article-charts.json" label="Average price of US maize, wheat and soybeans in each calendar month, 1960 to 2025" code=code_grains mcp="Using the World Bank's monthly commodity prices, what were the prices of maize, US hard red winter wheat and soybeans in each month of 2024 and 2025?" %}
 
 **Each crop was cheapest right after its harvest and about 5% to 6% dearer in its peak month.** Maize and soybeans, harvested in the autumn, were cheapest in September and October. Wheat, cut in early summer, was cheapest in July.
 
@@ -89,7 +89,7 @@ europe_hub = np.exp(hub.groupby(hub.index.month).mean()) - 1
 united_states = np.exp(gap["Natural gas US"].groupby(gap.index.month).mean()) - 1
 ```
 {% endcapture %}
-{% include ft-chart.html id="cms-gas" src="/assets/data/article-charts.json" label="Seasonal pattern of natural gas prices in Europe and the United States" code=code_gas mcp="Using the World Bank's monthly commodity prices, what were the prices of natural gas in Europe and in the United States in each month of 2024 and 2025?" %}
+{% include ft-chart.html id="cms-gas" src="/assets/data/article-charts.json" label="Average natural gas price in each calendar month, in Europe and the United States" code=code_gas mcp="Using the World Bank's monthly commodity prices, what were the prices of natural gas in Europe and in the United States in each month of 2024 and 2025?" %}
 
 **Once it traded on the hub, European gas was about a third dearer in October than in May.** Under the oil-linked contracts there was hardly a season, which makes sense: a price tied to oil had no reason to follow the weather. The energy crisis of 2021 and 2022, when Russia cut its supply, doesn't explain the hub season either, as it stays close to a third without those two years.
 
@@ -120,7 +120,7 @@ for name, start in starts.items():
     seasonal[name] = np.exp(gap.groupby(gap.index.month).mean()) - 1
 ```
 {% endcapture %}
-{% include ft-chart.html id="cms-controls" src="/assets/data/article-charts.json" label="Seasonal pattern of Brent oil, gold and copper prices" code=code_controls mcp="Using the World Bank's monthly commodity prices, what were the prices of Brent crude oil, gold and copper in each month of 2024 and 2025?" %}
+{% include ft-chart.html id="cms-controls" src="/assets/data/article-charts.json" label="Average oil, gold and copper prices in each calendar month" code=code_controls mcp="Using the World Bank's monthly commodity prices, what were the prices of Brent crude oil, gold and copper in each month of 2024 and 2025?" %}
 
 **For oil and gold, the differences between the months could simply be chance.** Copper had a spring rise, in the building season, but it faded after the early 1990s.
 
@@ -149,11 +149,15 @@ first = gap.loc["1960":"1992"]
 second = gap.loc["1993":"2025"]
 seasonal_first = np.exp(first.groupby(first.index.month).mean()) - 1
 seasonal_second = np.exp(second.groupby(second.index.month).mean()) - 1
+
+# dearest month against cheapest month in each period
+swing_first = (1 + seasonal_first).max() / (1 + seasonal_first).min() - 1
+swing_second = (1 + seasonal_second).max() / (1 + seasonal_second).min() - 1
 ```
 {% endcapture %}
-{% include ft-chart.html id="cms-halves" src="/assets/data/article-charts.json" label="Seasonal pattern of US grain prices, 1960 to 1992 and 1993 to 2025" code=code_halves mcp="Using the World Bank's monthly commodity prices, what were the prices of maize, US hard red winter wheat and soybeans in each month of 1991 and 1992?" %}
+{% include ft-chart.html id="cms-halves" src="/assets/data/article-charts.json" label="Gap between the dearest and cheapest calendar month of US grain prices, 1960 to 1992 and 1993 to 2025" code=code_halves mcp="Using the World Bank's monthly commodity prices, what were the prices of maize, US hard red winter wheat and soybeans in each month of 1991 and 1992?" %}
 
-**Maize kept its season in both halves, at about 6% to 7%.** For wheat and soybeans the season got smaller, and in the recent half it could be chance. My reading is that the second harvest in the south evens out the year for soybeans, while maize still depends mostly on the US crop, but the data can't prove that.
+**Maize's gap between its dearest and cheapest month was about 6% in the first half and 8% in the second.** For wheat and soybeans the gap fell from about 6% and 7% to about 4%, and in the recent half it could be chance. My reading is that the second harvest in the south evens out the year for soybeans, while maize still depends mostly on the US crop, but the data can't prove that.
 
 ## A Fund Holding Futures Did Not Earn the Season
 
@@ -196,9 +200,15 @@ for year in range(2008, 2025):
         "Spot": spot.loc[winter, "Natural gas US"].mean() / spot.loc[spring, "Natural gas US"].mean() - 1,
         "Fund": funds_monthly.loc[winter, "UNG"].mean() / funds_monthly.loc[spring, "UNG"].mean() - 1,
     }
+
+# averages over the years, for the Average tab
+average = {
+    "Maize": {key: sum(year[key] for year in maize.values()) / len(maize) for key in ("Spot", "Fund")},
+    "Natural gas": {key: sum(year[key] for year in gas.values()) / len(gas) for key in ("Spot", "Fund")},
+}
 ```
 {% endcapture %}
-{% include ft-chart.html id="cms-fund" src="/assets/data/article-charts.json" label="Seasonal price change of maize and natural gas, spot price against a fund holding futures" code=code_fund mcp="What were the daily prices of the Teucrium Corn Fund (CORN) and the United States Natural Gas Fund (UNG) from September 2023 to June 2024?" %}
+{% include ft-chart.html id="cms-fund" src="/assets/data/article-charts.json" label="Price change over the season of maize and natural gas, commodity price against a fund holding futures" code=code_fund mcp="What were the daily prices of the Teucrium Corn Fund (CORN) and the United States Natural Gas Fund (UNG) from September 2023 to June 2024?" %}
 
 **From the harvest to the next summer, the corn price rose by about 10% on average, the corn fund by about 3%.** For gas it was worse: from spring to winter the US gas price rose by about a fifth, while the gas fund lost money. Every month the fund swapped an expiring contract for a later one that cost more, and that higher price for later gas is where the season went.
 

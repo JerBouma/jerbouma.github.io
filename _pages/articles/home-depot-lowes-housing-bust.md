@@ -51,7 +51,7 @@ revenue.index = revenue.index.astype(str)
 revenue = revenue.loc["1985":"2025"]
 ```
 {% endcapture %}
-{% include ft-chart.html id="hdl-revenue" src="/assets/data/article-charts.json" label="Revenue of Home Depot and Lowe's in billions of dollars per fiscal year, 1985 to 2010 and 1985 to 2025" code=code_revenue mcp="What was the revenue of Home Depot (HD) and Lowe's (LOW) in each fiscal year from 1985 to 2025?" %}
+{% include ft-chart.html id="hdl-revenue" src="/assets/data/article-charts.json" label="Revenue of Home Depot and Lowe's in billions of dollars per fiscal year, 1985 to 2025" code=code_revenue mcp="What was the revenue of Home Depot (HD) and Lowe's (LOW) in each fiscal year from 1985 to 2025?" %}
 
 In the year to January 1990 Home Depot sold more than Lowe's for the first time, and in the 1990s it grew its sales about tenfold. Lowe's answered by closing its small stores and opening large ones of its own in the early 1990s, but by the end of the decade it was still less than half the size of its rival.
 
@@ -76,7 +76,7 @@ margin.index = margin.index.astype(str)
 margin = margin.loc["1990":"2010"]
 ```
 {% endcapture %}
-{% include ft-chart.html id="hdl-margin" src="/assets/data/article-charts.json" label="Operating margin of Home Depot and Lowe's per fiscal year, 1990 to 2010" code=code_margin mcp="What was the operating margin of Home Depot (HD) and Lowe's (LOW) in each fiscal year from 1990 to 2010?" %}
+{% include ft-chart.html id="hdl-margin" src="/assets/data/article-charts.json" label="Operating profit as a share of sales of Home Depot and Lowe's per fiscal year, 1990 to 2010" code=code_margin mcp="What was the operating margin of Home Depot (HD) and Lowe's (LOW) in each fiscal year from 1990 to 2010?" %}
 
 Customers noticed the emptier aisles. In 2005 Home Depot scored 67 out of 100 in the American Customer Satisfaction Index, a yearly survey of shoppers, against 78 for Lowe's.[^acsi] Lowe's had spent those years opening large, bright stores aimed as much at homeowners as at contractors, and its sales more than doubled between 2000 and 2005.
 
@@ -106,7 +106,7 @@ close = close.loc[:"2025-12-31"]
 price = close / close.loc["1990-01-02"] * 100
 ```
 {% endcapture %}
-{% include ft-chart.html id="hdl-price" src="/assets/data/article-charts.json" label="Daily closing price of Home Depot, Lowe's and the S&P 500 with 2 January 1990 set to 100, 1990 to 2010 and 1990 to 2025" code=code_price mcp="What were the closing prices of Home Depot (HD), Lowe's (LOW) and the S&P 500 (^GSPC) on 2 January 1990, 4 December 2000, 3 January 2007, 9 March 2009 and 31 December 2025?" %}
+{% include ft-chart.html id="hdl-price" src="/assets/data/article-charts.json" label="Daily share price of Home Depot, Lowe's and the S&P 500 with 2 January 1990 set to 100, 1990 to 2010 and 1990 to 2025" code=code_price mcp="What were the closing prices of Home Depot (HD), Lowe's (LOW) and the S&P 500 (^GSPC) on 2 January 1990, 4 December 2000, 3 January 2007, 9 March 2009 and 31 December 2025?" %}
 
 **From the day before Nardelli was named to the day he left, Home Depot's share price rose 1% and that of Lowe's more than tripled.** The S&P 500 rose about 7% over the same years, so Home Depot did not even keep up with the market. It took until March 2013 before its shares closed above their peak of 1999.
 
@@ -138,7 +138,7 @@ roic.index = roic.index.astype(str)
 roic = roic.loc["2000":"2025"]
 ```
 {% endcapture %}
-{% include ft-chart.html id="hdl-capex" src="/assets/data/article-charts.json" label="Capital spending of Home Depot and Lowe's in billions of dollars, 2000 to 2012, and return on invested capital, 2000 to 2025" code=code_capex mcp="What were the capital expenditure and the return on invested capital of Home Depot (HD) and Lowe's (LOW) in each fiscal year from 2000 to 2025?" %}
+{% include ft-chart.html id="hdl-capex" src="/assets/data/article-charts.json" label="Spending on stores and equipment of Home Depot and Lowe's in billions of dollars, 2000 to 2012, and return on capital, 2000 to 2025" code=code_capex mcp="What were the capital expenditure and the return on invested capital of Home Depot (HD) and Lowe's (LOW) in each fiscal year from 2000 to 2025?" %}
 
 The return on invested capital is the operating profit after tax as a share of all the money that shareholders and lenders have put into the business. In 2008 both companies earned about a tenth on their capital. From there they parted: by 2015 Home Depot earned 28% on its capital, about twice as much as Lowe's, whose stores from the boom years had to earn their keep in a far smaller housing market.
 
@@ -169,7 +169,7 @@ close = close.loc["2019-12-31":"2025-12-31"]
 price = close / close.iloc[0] * 100
 ```
 {% endcapture %}
-{% include ft-chart.html id="hdl-then-now" src="/assets/data/article-charts.json" label="Operating margin of RH and Williams-Sonoma per fiscal year, 2017 to 2025, and their share prices against the S&P 500 from 31 December 2019 to 31 December 2025" code=code_then_now mcp="What were the operating margins of RH and Williams-Sonoma (WSM) in each fiscal year from 2017 to 2025, and their closing prices on 31 December 2019 and 31 December 2025?" %}
+{% include ft-chart.html id="hdl-then-now" src="/assets/data/article-charts.json" label="Operating profit as a share of sales of RH and Williams-Sonoma per fiscal year, 2017 to 2025, and their share prices against the S&P 500 from 31 December 2019 to 31 December 2025" code=code_then_now mcp="What were the operating margins of RH and Williams-Sonoma (WSM) in each fiscal year from 2017 to 2025, and their closing prices on 31 December 2019 and 31 December 2025?" %}
 
 RH spent about $2.3 billion on its own shares in fiscal 2022 and 2023, partly with borrowed money.[^rh] Its operating margin fell from about a quarter of sales to about a ninth. Williams-Sonoma, which also bought back shares but kept its debt low, held its margin above 16% through the whole slump.
 

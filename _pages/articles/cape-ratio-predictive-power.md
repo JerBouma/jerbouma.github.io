@@ -80,7 +80,7 @@ per_doubling_of_cape = line["slope"] * np.log(2)
 explained = {years: fit(log_cape, ahead(total_return, years).reindex(cape.index))["r_squared"] for years in [1, 3, 5, 10, 15, 20]}
 ```
 {% endcapture %}
-{% include ft-chart.html id="cape-fit" src="/assets/data/article-charts.json" label="CAPE of the S&P Composite index from 1881 to 2025, the return per year after inflation of the ten years after each month against a fitted line, and the share of the variation in the return that CAPE explained over 1 to 20 years" code=code_fit mcp="Using Robert Shiller's US stock market data, what were the CAPE and the real total return price of the S&P Composite index in December 1920, December 1930, December 1999 and December 2009, and what return per year after inflation does that give for the ten years after December 1920 and after December 1999?" %}
+{% include ft-chart.html id="cape-fit" src="/assets/data/article-charts.json" label="CAPE from 1881 to 2025, the yearly return of the next ten years against a straight line through it, and how much of that return CAPE explains over 1 to 20 years" code=code_fit mcp="Using Robert Shiller's US stock market data, what were the CAPE and the real total return price of the S&P Composite index in December 1920, December 1930, December 1999 and December 2009, and what return per year after inflation does that give for the ten years after December 1920 and after December 1999?" %}
 
 I set CAPE in each month against the return of the ten years that followed, with dividends reinvested and after inflation. **A CAPE twice as high went with a return about 5 percentage points a year lower over the next ten years.** On that line a CAPE of 10 pointed to almost 10% a year and a CAPE of 30 to about 2%.
 
@@ -125,7 +125,7 @@ fifths = pd.DataFrame({
 })
 ```
 {% endcapture %}
-{% include ft-chart.html id="cape-fifths" src="/assets/data/article-charts.json" label="Average, lowest and highest return per year after inflation of the S&P Composite index over the next ten years for five groups of months sorted by CAPE, 1881 to 2015" code=code_fifths mcp="Using Robert Shiller's US stock market data, what was the CAPE of the S&P Composite index in December of every year from 1881 to 2015, and in which of those years was it below 11.1 or above 21.3?" %}
+{% include ft-chart.html id="cape-fifths" src="/assets/data/article-charts.json" label="Average, worst and best yearly return over the next ten years for five groups of months sorted by CAPE, 1881 to 2015" code=code_fifths mcp="Using Robert Shiller's US stock market data, what was the CAPE of the S&P Composite index in December of every year from 1881 to 2015, and in which of those years was it below 11.1 or above 21.3?" %}
 
 **Shares bought in the cheapest fifth of months returned about 11% a year after inflation over the next ten years, and those bought in the dearest fifth about 3.5%.** Each step from cheap to dear came with a lower return, so the order holds from one end to the other.
 
@@ -184,7 +184,7 @@ for label, (start, end) in periods.items():
 per_doubling, explained = pd.DataFrame(per_doubling), pd.DataFrame(explained)
 ```
 {% endcapture %}
-{% include ft-chart.html id="cape-parts" src="/assets/data/article-charts.json" label="Difference in the return per year of the next ten years that went with a doubling of CAPE, split into dividends, the growth of ten-year earnings and the change in CAPE, 1881 to 2015" code=code_parts mcp="Using Robert Shiller's US stock market data, what were the CAPE, the real price and the real total return price of the S&P Composite index in December 1949, December 1959, December 1999 and December 2009, and how much of the change in the real price over each of those ten years came from the change in CAPE?" %}
+{% include ft-chart.html id="cape-parts" src="/assets/data/article-charts.json" label="Change in yearly return per doubling of CAPE, split into dividends, earnings growth and the change in CAPE, 1881 to 2015" code=code_parts mcp="Using Robert Shiller's US stock market data, what were the CAPE, the real price and the real total return price of the S&P Composite index in December 1949, December 1959, December 1999 and December 2009, and how much of the change in the real price over each of those ten years came from the change in CAPE?" %}
 
 **Most of the lower return after a high CAPE came from the ratio itself falling back.** A high price also meant a low dividend yield, which took a smaller part. Earnings did grow faster after a high CAPE, in both halves of the history and more than Campbell and Shiller found, but that made up for less than half of the fall in the ratio.
 
@@ -230,7 +230,7 @@ forecasts = pd.DataFrame(rows).set_index("Month")
 
 # the average miss of both forecasts before and after 1988
 check = {}
-for label, period in {"1911 to 1987": forecasts.loc[:"1987-12"], "1988 to 2015": forecasts.loc["1988-01":], "1911 to 2015": forecasts}.items():
+for label, period in {"1911 to 1987": forecasts.loc[:"1987-12"], "1988 to 2015": forecasts.loc["1988-01":]}.items():
     miss_cape = period["Next ten years"] - period["Forecast from CAPE"]
     miss_average = period["Next ten years"] - period["Forecast from the average"]
     check[label] = {
@@ -256,7 +256,7 @@ price_change = shiller["Real Price"]["2007-01"] / shiller["Real Price"]["1997-01
 return_with_dividends = total_return["2007-01"] / total_return["1997-01"] - 1
 ```
 {% endcapture %}
-{% include ft-chart.html id="cape-check" src="/assets/data/article-charts.json" label="Return per year after inflation of the next ten years against a forecast from CAPE and a forecast from the average return, both made with only the decades that had ended, 1911 to 2015, with the average miss before and after 1988 and CAPE against its own average since 1881" code=code_check mcp="Using Robert Shiller's US stock market data, what were the CAPE, the real price and the real total return price of the S&P Composite index in January 1997 and in January 2007, and by how much did the real price and the real total return price change between those two months?" %}
+{% include ft-chart.html id="cape-check" src="/assets/data/article-charts.json" label="Average miss per year of two forecasts of the next ten years' return, before and after 1988, the yearly return against both forecasts from 1911 to 2015, and CAPE against its average since 1881" code=code_check mcp="Using Robert Shiller's US stock market data, what were the CAPE, the real price and the real total return price of the S&P Composite index in January 1997 and in January 2007, and by how much did the real price and the real total return price change between those two months?" %}
 
 **Since 1988 the forecast from CAPE missed the return of the next ten years by more than the plain average did, about 5 percentage points a year against about 4.** Before 1988 it was the other way around. The later misses were nearly all in one direction, because returns kept coming out well above what CAPE pointed to.
 
