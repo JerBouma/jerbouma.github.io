@@ -15,7 +15,7 @@ tags: [Risk & Derivatives, Finance How-to]
 share: true
 standfirst: "Value at Risk says how bad a bad day gets, and drawdown how far an investment fell from its high. Both are one method call in Python, and they can tell two very different stories about the same asset."
 key_points:
-  - "Over 2015 to 2025, Nvidia lost more than 4.5% on one trading day in twenty, the S&P 500 1.7% and a fund of long-dated Treasuries 1.5%."
+  - "Over 2015 to 2025, Nvidia lost about 4.5% or more on one trading day in twenty, close to three times as much as the S&P 500 or a fund of long-dated Treasuries."
   - "In a portfolio with a third in Nvidia, a third in Johnson & Johnson and a third in long Treasuries, Nvidia carried about four fifths of the Value at Risk."
   - "Long Treasuries had smaller bad days than the S&P 500 in 2022 but fell 37% within the year against 25%, and at the end of 2025 they were still about 40% below their high of early 2020."
 image: /assets/images/articles/measure-value-at-risk-and-drawdown/cover.jpg
@@ -28,7 +28,7 @@ cover:
   creator: "Pierre Puvis de Chavannes"
   license: "https://creativecommons.org/publicdomain/zero/1.0/"
 ---
-In 2022 a fund of long-dated US Treasuries had smaller bad days than the S&P 500. On one trading day in twenty it lost more than 2.2%, against 2.6% for the index. Over the year as a whole it did far worse: from its highest point of the year it fell 37%, against 25% for the S&P 500, and at the end of 2025 it was still about 40% below the high it reached in early 2020.
+In 2022, the year the Federal Reserve raised rates faster than at any time since the early 1980s, a fund of long-dated US Treasuries had smaller bad days than the S&P 500. Over the year as a whole it did far worse: from its highest point of the year it fell 37%, against 25% for the index.
 
 How do you measure how much a stock or a portfolio can lose? Value at Risk answers it for a single bad day, the average of the worst days says how bad the tail gets, and drawdown measures the fall from a high over weeks or years. With the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, each of them is one method call for as many tickers as you like. Below are four worked examples with prices up to 31 December 2025, retrieved on 20 December 2026, and a section on why the Treasury fund's small bad days said so little about its bad year.
 
@@ -87,7 +87,7 @@ Which returns, for the last five years:
 | 2024 | -0.0470 | -0.0154 | -0.0157 | -0.0132 |
 | 2025 | -0.0446 | -0.0158 | -0.0110 | -0.0165 |
 
-Each number is a daily return: -0.0446 means that in 2025 Nvidia lost more than 4.46% on about one trading day in twenty. That is the 95% Value at Risk, and with `alpha=0.01` you get the 99% one, the loss of one day in a hundred. The `within_period=True` matters: without it, `period="yearly"` gives the Value at Risk of the yearly returns themselves, a figure that rests on only 11 numbers.
+Each number is a daily return: -0.0446 means that in 2025 Nvidia lost 4.46% or more on about one trading day in twenty. That is the 95% Value at Risk, and with `alpha=0.01` you get the 99% one, the loss of one day in a hundred. The `within_period=True` matters: without it, `period="yearly"` gives the Value at Risk of the yearly returns themselves, a figure that rests on only 11 numbers.
 
 ## What You Can Check
 
@@ -124,7 +124,7 @@ value_at_risk = assets.risk.get_value_at_risk(period="yearly", within_period=Tru
 {% endcapture %}
 {% include ft-chart.html id="varhow-var" src="/assets/data/article-charts.json" label="Value at Risk of a day" code=code_var mcp="Give the 95 percent historical Value at Risk of the daily returns of Nvidia (NVDA), Johnson & Johnson (JNJ) and TLT within each calendar year from 2015 to 2025, next to the S&P 500." %}
 
-In most years Nvidia's bad day was two to three times as bad as the S&P 500's, and it was worst in 2022, when it lost more than 6.6% on one day in twenty. Johnson & Johnson and the Treasury fund sat close to the index. The two years that stand out are 2020, when the pandemic sent markets down in a few weeks of spring, and 2022, when the Federal Reserve raised rates faster than at any time since the early 1980s.
+In most years Nvidia's bad day was two to three times as bad as the S&P 500's, and it was worst in 2022, when it lost about 6.6% or more on one day in twenty. Johnson & Johnson and the Treasury fund sat close to the index. The two years that stand out are 2020, when the pandemic sent markets down in a few weeks of spring, and 2022, the year of the rate rises.
 
 Read it as a threshold. A Value at Risk of 2% says that a loss beyond 2% happens on about one day in twenty, which is roughly once a month. It says nothing about how far beyond 2% those days go.
 
@@ -165,11 +165,12 @@ A wide gap means fat tails: most bad days are modest, and a handful are far wors
 
 <div class="ca-q"><span class="ca-q__avatar"><i class="fas fa-user" aria-hidden="true"></i></span><p>Give the decline of Nvidia, Johnson & Johnson, TLT and the S&P 500 from their previous high at the end of each week from 2015 to 2025, and the maximum drawdown within each calendar year.<span class="ca-q__tool">Finance Toolkit · risk · get_maximum_drawdown</span></p></div>
 
-A drawdown is how far an investment stands below its highest value so far, and the maximum drawdown is the deepest of those falls: the loss of someone who bought at the top and sold at the bottom. Where the Value at Risk looks at one day, a drawdown adds up all the days of a bad stretch. To get the maximum drawdown within each year, and the decline from the high over the whole period:
+A drawdown is how far an investment stands below its highest value so far, and the maximum drawdown is the deepest of those falls: the loss of someone who bought at the top and sold at the bottom. Where the Value at Risk looks at one day, a drawdown adds up all the days of a bad stretch. To get the maximum drawdown within each year, the decline from the high over the whole period and the time it took to recover:
 
 ```python
 assets.risk.get_maximum_drawdown(period="yearly", within_period=True)
 assets.get_historical_data(transform="drawdown")
+assets.risk.get_maximum_drawdown_recovery_time(period="all")
 ```
 
 When plotted:
@@ -195,7 +196,7 @@ recovery_time = assets.risk.get_maximum_drawdown_recovery_time(period="all")
 
 Over the whole period Nvidia fell furthest, two thirds from its high at the end of 2021 to its low in the autumn of 2022, as technology shares were sold off while rates rose. It was back at its high about seven months later. The S&P 500's deepest fall was a third, in the five weeks of early 2020 while the pandemic spread, and it took about five months to recover. The Treasury fund fell almost half from its high of early 2020 to the autumn of 2023 and had not come back by the end of 2025.
 
-The recovery time in the code counts trading days from the bottom back to the old high: 153 for Nvidia and 97 for the S&P 500. For the Treasury fund it comes back empty, because the recovery never happened within the data.
+The recovery time counts trading days from the bottom back to the old high: 153 for Nvidia and 97 for the S&P 500. For the Treasury fund it comes back empty, because it had not recovered by the end of 2025 and was still about 40% below its high.
 
 <div class="ca-take"><p>The maximum drawdown shows how deep the worst stretch went. Read it with the recovery time, because a fall that lasts years hurts more than a sharp one.</p></div>
 
@@ -225,7 +226,7 @@ share_of_value_at_risk = component_value_at_risk.drop("Portfolio") / component_v
 {% endcapture %}
 {% include ft-chart.html id="varhow-portfolio" src="/assets/data/article-charts.json" label="Share of the money and share of the risk" code=code_portfolio mcp="For a portfolio with a third in Nvidia (NVDA), a third in Johnson & Johnson (JNJ) and a third in TLT, give the 95 percent historical Value at Risk of its daily returns from 2015 to 2025 and the component Value at Risk of each holding." %}
 
-Over the whole period the portfolio lost more than about 1.8% on one day in twenty, well below the 2.5% you get from averaging the three assets' own figures. The risk is spread very unevenly, though: **Nvidia, a third of the money, carried about four fifths of the portfolio's Value at Risk.** The Treasury fund carried less than a twentieth, as its bad days rarely fell on the same days as Nvidia's.
+Over the whole period the portfolio's Value at Risk was about 1.8%, well below the 2.5% you get from averaging the three assets' own figures. The risk is spread very unevenly, though: **Nvidia, a third of the money, carried about four fifths of the portfolio's Value at Risk.** The Treasury fund carried the least, as its bad days rarely fell on the same days as Nvidia's.
 
 This is the figure to look at before you rebalance. Equal weights in money are far from equal weights in risk, and the component Value at Risk shows by how much.
 
@@ -233,7 +234,7 @@ This is the figure to look at before you rebalance. Equal weights in money are f
 
 ## The Treasuries' Bad Days Were Small, Their Bad Year Was Not
 
-Back to 2022. By its Value at Risk, the Treasury fund was a little safer than the S&P 500 that year, and by its drawdown it was far riskier:
+US Treasuries carry almost no risk of default, but the price of a bond that matures in 20 or 30 years moves a lot when rates change. By its Value at Risk, the Treasury fund was a little safer than the S&P 500 in 2022, and by its drawdown it was far riskier:
 
 {% capture code_2022 %}
 ```python
