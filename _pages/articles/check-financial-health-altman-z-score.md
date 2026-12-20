@@ -16,7 +16,7 @@ share: true
 standfirst: "Edward Altman's score turns five lines of a company's accounts into one number that says whether it looks like the companies that went bankrupt or the ones that survived. In Python it is one method call, and the harder part is knowing which version to use and when not to trust it."
 key_points:
   - "Spirit Airlines slid from the safe zone in 2018 into the distress zone in 2022, two years before it filed for bankruptcy in November 2024."
-  - "Delta and United sat in the distress zone in every year from 2014 to 2024, while Delta regained an investment-grade rating: compare a company with its own industry, not with the cut-offs alone."
+  - "Delta and United sat in the distress zone in every year from 2014 to 2024, while Delta regained an investment-grade rating, so compare a company with its own industry as well as with the cut-offs."
   - "About 8 of the 10.3 points of Apple's score in 2025 come from its share price. With the book value of its equity instead, Apple lands in the grey zone."
 image: /assets/images/articles/check-financial-health-altman-z-score/cover.jpg
 cover:
@@ -129,7 +129,7 @@ zone = altman_z_score.xs("Zone", level=1)
 {% endcapture %}
 {% include ft-chart.html id="azhow-zones" src="/assets/data/article-charts.json" label="Altman Z-Score of Coca-Cola, Intel and Boeing" code=code_zones mcp="Give the Altman Z-Score and its zone for Coca-Cola (KO), Intel (INTC) and Boeing (BA) for each fiscal year from 2015 to 2025." %}
 
-Coca-Cola stayed in the safe zone in all eleven years. Boeing was in the safe zone in 2017 and has been in the distress zone since 2020, after its 737 MAX was grounded worldwide in March 2019 following two crashes and the pandemic emptied the skies a year later. Intel took longer: it was safe until 2021, grey for two years and in the distress zone in 2024, the year it made a loss while it spent heavily on new factories. **Boeing has not left the distress zone since 2020, while Intel needed three years to fall from safe to distress.**
+Coca-Cola stayed in the safe zone in all eleven years. Boeing was in the safe zone in 2017 and has been in the distress zone since 2020, after its 737 MAX was grounded worldwide in March 2019 following two crashes and the pandemic emptied the skies a year later. Intel took longer. It was safe until 2021, grey for two years and in the distress zone in 2024, the year it made a loss while it spent heavily on new factories. **Boeing has not left the distress zone since 2020, while Intel needed three years to fall from safe to distress.**
 
 <div class="ca-take"><p>Read the score as a trend over several years, and look again when a company crosses into a lower zone.</p></div>
 
@@ -241,7 +241,7 @@ zmijewski_probability = zmijewski_score.xs("Zmijewski Bankruptcy Probability", l
 
 Both models put Spirit last among the three by 2023, a year before the Z''-Score did. Ohlson's model gave Spirit a probability of bankruptcy of about 10% in 2023, against about 2% for Delta and United, which is a far clearer split than the zones gave. Zmijewski's model is much harsher on the whole industry: it put Delta and United at about 50% to 60% in 2024 and Spirit close to certain.
 
-The two models agree on which airline is weakest and disagree a lot on how likely a bankruptcy is. The probabilities come from the samples each model was estimated on, decades ago, so read them as a ranking and a trend, not as the chance that a company fails next year.
+The two models agree on which airline is weakest and disagree a lot on how likely a bankruptcy is. The probabilities come from the samples each model was estimated on, decades ago, so read them as a ranking and a trend. They don't give the chance that a company fails next year.
 
 <div class="ca-take"><p>When several distress scores rank a company last in its industry, the warning is worth more than any single score.</p></div>
 
@@ -264,7 +264,7 @@ book_value = apple.models.get_altman_z_score(method="private", zone=True)
 {% endcapture %}
 {% include ft-chart.html id="azhow-apple" src="/assets/data/article-charts.json" label="Apple's Altman Z-Score with market and book value" code=code_apple mcp="Give Apple's (AAPL) Altman Z-Score for each fiscal year from 2015 to 2025, once with the original method and once with the private method, each with its zone." %}
 
-With book equity, Apple's score in 2025 is 2.3, in the grey zone, and it has been grey in every year since 2015. **The same company is far in the safe zone or in the grey zone, depending on one input.** Neither says Apple is in trouble, as it earns a large profit on its assets every year. What it does show is that the safe zone of the original score says as much about how the market values a company as about its accounts. Coca-Cola shows the same thing: safe in every year with its share price, grey in every year with its book equity.
+With book equity, Apple's score in 2025 is 2.3, in the grey zone, and it has been grey in every year since 2015. **The same company lands far in the safe zone or in the grey zone, depending on one input.** Neither says Apple is in trouble, as it earns a large profit on its assets every year. It does show that the safe zone of the original score says as much about how the market values a company as about its accounts. Coca-Cola shows the same thing: safe in every year with its share price, grey in every year with its book equity.
 
 Next to that, none of the versions works for banks and insurers. Their debts are what they sell, and working capital and sales mean something else on their balance sheets, so the Toolkit warns when one of the tickers is a bank, insurer or lender.
 
