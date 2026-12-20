@@ -1,0 +1,18 @@
+{%- comment -%}
+A grid of short cards. items: "icon~Title~One line~Chip|..." (chip optional). A numeric icon gives a numbered badge.
+tone: logic (blue), agent (orange), you (green), data (teal). cols: 2 or 3 (default 3).
+{%- endcomment -%}
+{%- assign tone = include.tone | default: "logic" -%}
+{%- assign cols = include.cols | default: 3 -%}
+<div class="mf-cards mf-cards--{{ cols }} mf-t-{{ tone }}">
+  {%- assign cards = include.items | split: "|" -%}
+  {%- for card in cards %}{% assign f = card | split: "~" -%}
+  {%- assign num = f[0] | plus: 0 %}
+  <div class="mf-cards__card">
+    {%- if num > 0 %}<span class="mf-cards__badge mf-cards__badge--num">{{ f[0] }}</span>{% else %}<span class="mf-cards__badge"><i class="fas fa-{{ f[0] }}" aria-hidden="true"></i></span>{% endif %}
+    <strong>{{ f[1] }}</strong>
+    {%- if f[2] and f[2] != "" %}<span class="mf-cards__text">{{ f[2] }}</span>{% endif %}
+    {%- if f[3] and f[3] != "" %}<em class="mf-cards__chip">{{ f[3] }}</em>{% endif %}
+  </div>
+  {%- endfor %}
+</div>

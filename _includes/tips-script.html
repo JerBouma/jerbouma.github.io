@@ -1,0 +1,46 @@
+<script>
+(function () {
+  function place(tip) {
+    var box = tip.querySelector('.mf-tip__box');
+    if (!box) return;
+    box.style.setProperty('--tip-shift', '0px');
+    var r = box.getBoundingClientRect();
+    var pad = 10;
+    var shift = Math.max(pad - r.left, 0) - Math.max(r.right - (window.innerWidth - pad), 0);
+    box.style.setProperty('--tip-shift', shift + 'px');
+    box.style.setProperty('--tip-arrow', (0 - shift) + 'px');
+    var room = Math.ceil(Math.max(0, Math.min(1, (r.height + 70 - tip.getBoundingClientRect().top) / 1000)));
+    tip.classList.toggle('mf-tip--below', room === 1);
+  }
+  document.querySelectorAll('.mf-tip').forEach(function (tip) {
+    ['mouseenter', 'focusin'].forEach(function (name) { tip.addEventListener(name, function () { place(tip); }); });
+  });
+  document.querySelectorAll('.mf-tabset').forEach(function (set) {
+    var items = Array.prototype.filter.call(set.children, function (c) { return c.classList.contains('mf-ask') || c.classList.contains('mf-tabgroup'); });
+    if (items.length === 0) return;
+    set.classList.add('mf-tabset--js');
+    if (items.length === 1) { items[0].classList.add('is-active'); return; }
+    var bar = document.createElement('div');
+    bar.className = 'mf-tabset__tabs';
+    bar.setAttribute('role', 'tablist');
+    function show(i) {
+      items.forEach(function (c, k) { c.classList.toggle('is-active', k === i); });
+      Array.prototype.forEach.call(bar.children, function (b, k) { b.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
+    }
+    items.forEach(function (c, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'mf-tabset__tab';
+      b.setAttribute('role', 'tab');
+      b.textContent = c.getAttribute('data-tab') || ('Example ' + (i + 1));
+      b.addEventListener('click', function () { show(i); });
+      bar.appendChild(b);
+    });
+    set.insertBefore(bar, items[0]);
+    show(0);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { if (document.activeElement) document.activeElement.blur(); }
+  });
+})();
+</script>

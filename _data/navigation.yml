@@ -22,16 +22,14 @@ main:
     sublinks:
       - title: Getting Started
         url: /modelling/getting-started
-      - title: Setting up your Project
-        url: /modelling/setting-up-your-project
       - title: Structure your Model
         url: /modelling/structure-your-model
-      - title: Build your Model
-        url: /modelling/build-your-model
-      - title: Test your model
-        url: /modelling/test-your-model
-      - title: Working with AI
-        url: /modelling/working-with-ai
+      - title: Setting up your Project
+        url: /modelling/setting-up-your-project
+      - title: Designing Financial Models
+        url: /modelling/designing-financial-models
+      - title: Agentic Financial Models
+        url: /modelling/agentic-financial-models
   - title: "Insights"
     url: /insights
     sublinks:
@@ -4238,85 +4236,76 @@ modelling:
   - title: "Getting Started"
     url: /modelling/getting-started
     children:
-      - title: "Learning the Basics"
-        url: /modelling/getting-started#learning-the-basics
-      - title: "Installing and Working with Python"
-        url: /modelling/getting-started#installing-and-working-with-python
-      - title: "Jupyter Notebooks as your Playground"
-        url: /modelling/getting-started#jupyter-notebooks-as-your-playground
-      - title: "From the Basics to an AI Assistant"
-        url: /modelling/getting-started#from-the-basics-to-an-ai-assistant
-      - title: "The Next Steps"
-        url: /modelling/getting-started#the-next-steps
-  - title: 'Setting up your Project'
-    url: /modelling/setting-up-your-project
-    children:
-      - title: Managing your Project
-        url: /modelling/setting-up-your-project#managing-your-project
-      - title: Directory Structure
-        url: /modelling/setting-up-your-project#directory-structure
-      - title: Dependency Management
-        url: /modelling/setting-up-your-project#dependency-management
-      - title: Setting up Linters
-        url: /modelling/setting-up-your-project#setting-up-linters
-      - title: Creating a Git Workflow
-        url: /modelling/setting-up-your-project#creating-a-git-workflow
-      - title: Adding Git Exceptions
-        url: /modelling/setting-up-your-project#adding-git-exceptions
-      - title: Instructions for AI Assistants
-        url: /modelling/setting-up-your-project#instructions-for-ai-assistants
+      - title: "What Is Agentic Development?"
+        url: /modelling/getting-started#what-is-agentic-development
+      - title: "Advantages"
+        url: /modelling/getting-started#advantages
+      - title: "Risks"
+        url: /modelling/getting-started#risks
+      - title: "Why Manual Programming Is No Longer Feasible"
+        url: /modelling/getting-started#why-manual-programming-is-no-longer-feasible
+      - title: "What You Need"
+        url: /modelling/getting-started#what-you-need
+      - title: "Setting Up"
+        url: /modelling/getting-started#setting-up
+      - title: "AI or Logic"
+        url: /modelling/getting-started#ai-or-logic
+      - title: "Noise from Free Thinking"
+        url: /modelling/getting-started#noise-from-free-thinking
+      - title: "Logic and Agents Apart"
+        url: /modelling/getting-started#logic-and-agents-apart
   - title: "Structure your Model"
     url: /modelling/structure-your-model
     children:
-      - title: "The Data Layer"
-        url: /modelling/structure-your-model#the-data-layer
-      - title: "The Visualization Layer"
-        url: /modelling/structure-your-model#the-visualization-layer
-      - title: "The Controlling Layer"
-        url: /modelling/structure-your-model#the-controlling-layer
-      - title: "The Supportive Layer"
-        url: /modelling/structure-your-model#the-supportive-layer
-      - title: "Structure and AI Assistants"
-        url: /modelling/structure-your-model#structure-and-ai-assistants
-      - title: "Combining Everything"
-        url: /modelling/structure-your-model#combining-everything
-  - title: "Build your Model"
-    url: /modelling/build-your-model
-    children:
-      - title: "Default Styling (PEP8)"
-        url: /modelling/build-your-model#default-styling
-      - title: "Naming Conventions"
-        url: /modelling/build-your-model#naming-conventions
-      - title: "Applying Typing"
-        url: /modelling/build-your-model#applying-typing
-      - title: "Writing Docstrings"
-        url: /modelling/build-your-model#writing-docstrings
-      - title: "Creating Documentation"
-        url: /modelling/build-your-model#creating-documentation
+      - title: "Deciding on the Architecture"
+        url: /modelling/structure-your-model#deciding-on-the-architecture
+      - title: "Linking the Layers"
+        url: /modelling/structure-your-model#linking-the-layers
+      - title: "Conventions for your Agent"
+        url: /modelling/structure-your-model#conventions-for-your-agent
       - title: "Reviewing AI-Written Code"
-        url: /modelling/build-your-model#reviewing-ai-written-code
-  - title: "Test your Model"
-    url: /modelling/test-your-model
+        url: /modelling/structure-your-model#reviewing-ai-written-code
+      - title: "Tests and AI Agents"
+        url: /modelling/structure-your-model#tests-and-ai-agents
+  - title: "Setting up your Project"
+    url: /modelling/setting-up-your-project
     children:
-      - title: "Tests and AI Assistants"
-        url: /modelling/test-your-model#tests-and-ai-assistants
-  - title: "Working with AI"
-    url: /modelling/working-with-ai
-    children:
-      - title: "The Building Blocks"
-        url: /modelling/working-with-ai#the-building-blocks
+      - title: "Choosing your Editor and Agent"
+        url: /modelling/setting-up-your-project#choosing-your-editor-and-agent
       - title: "Instruction Files"
-        url: /modelling/working-with-ai#instruction-files
+        url: /modelling/setting-up-your-project#instruction-files
       - title: "Rules"
-        url: /modelling/working-with-ai#rules
+        url: /modelling/setting-up-your-project#rules
       - title: "Skills"
-        url: /modelling/working-with-ai#skills
+        url: /modelling/setting-up-your-project#skills
       - title: "Hooks"
-        url: /modelling/working-with-ai#hooks
+        url: /modelling/setting-up-your-project#hooks
       - title: "MCP Servers"
-        url: /modelling/working-with-ai#mcp-servers
+        url: /modelling/setting-up-your-project#mcp-servers
       - title: "A Workflow that Keeps You in Control"
-        url: /modelling/working-with-ai#a-workflow-that-keeps-you-in-control
+        url: /modelling/setting-up-your-project#a-workflow-that-keeps-you-in-control
+      - title: "Best Practices as Rules, Hooks and Skills"
+        url: /modelling/setting-up-your-project#best-practices-as-rules-hooks-and-skills
+  - title: "Designing Financial Models"
+    url: /modelling/designing-financial-models
+    children:
+      - title: "The Finance Database and the Finance Toolkit"
+        url: /modelling/designing-financial-models#the-finance-database-and-the-finance-toolkit
+      - title: "Azure and Databricks as Building Blocks"
+        url: /modelling/designing-financial-models#azure-and-databricks-as-building-blocks
+      - title: "Worked Questions by Asset Class"
+        url: /modelling/designing-financial-models#worked-questions-by-asset-class
+  - title: "Agentic Financial Models"
+    url: /modelling/agentic-financial-models
+    children:
+      - title: "What the AI Should and Should Not Do"
+        url: /modelling/agentic-financial-models#what-the-ai-should-and-should-not-do
+      - title: "Designing the Flow"
+        url: /modelling/agentic-financial-models#designing-the-flow
+      - title: "Measuring Reliability and Accuracy"
+        url: /modelling/agentic-financial-models#measuring-reliability-and-accuracy
+      - title: "Where Financial Theory Comes In"
+        url: /modelling/agentic-financial-models#where-financial-theory-comes-in
 articles:
   - title: "Options"
     children:

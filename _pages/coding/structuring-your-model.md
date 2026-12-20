@@ -1,381 +1,68 @@
 ---
 title: Structure your Model
-seo_title: Structure a Financial Model in Python
-excerpt: "How to structure a financial model in Python with the model-view-controller pattern, so data, calculations and output stay apart."
-description: "How to structure a financial model in Python with the model-view-controller pattern, so data, calculations and output stay apart."
+seo_title: "Structure a Financial Model in Python with AI Agents | Modelling"
+excerpt: "How to structure a financial model in Python so an AI agent can work in it: the model-view-controller pattern, how the layers link, which code and test conventions to give your agent and how to review what it writes."
+description: "Structure a Python financial model for AI agents: a short model-view-controller pattern, how the layers link, coding and testing conventions for agents and a review checklist for AI-written code."
 permalink: /modelling/structure-your-model
+redirect_from:
+  - /modelling/build-your-model
+  - /modelling/test-your-model
 classes: wide-sidebar
 author_profile: false
 sidebar:
     nav: "modelling"
 ---
 
-{% include mermaid.html %}
-
-The structure of a model is the part you should design yourself, even when an assistant writes all the code. It decides where every calculation lives, how data flows and how easy it is to check a change. Once you have chosen a structure, write it down in your [instruction file](/modelling/working-with-ai#instruction-files) so the assistant follows it in every task. Treat the guidelines below as a reference rather than as strict rules: what matters most is a structure that is understandable and maintainable.
-
-My preferred approach for structuring a model is the **Model, View, Controller (MVC)** pattern. This software design pattern is commonly used to separate user interfaces, data, and controlling logic. It emphasizes separating the software's business logic from its presentation. This "separation of concerns" makes it easier to divide the work and to maintain the code. Models and Views should ideally function independently, while Controllers depend on Models or a combination of Models and Views. Note that while many variations of this pattern exist (see [Wikipedia](https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller#See_also){: target="_blank"}), they all adhere to the same core principles.
-
-The following diagrams illustrate different data flows within the MVC pattern, depending on the model's structure and purpose.
-
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1em; margin-bottom: 10px;">
-
-{% raw %}
-<div class="mermaid">
-flowchart TB;
-Step0["User"] -- Uses --> Step1["Controller"]
-Step1["Controller"] -- Manipulates --> Step2["Model"]
-Step2["Model"] -- Updates --> Step3["View"]
-Step3["View"] -- Sees --> Step0["User"]
-</div>
-
-<div class="mermaid">
-flowchart TB;
-Step0["User"] -- Uses -->  Step1["Controller"]
-Step1["Controller"] -- Manipulates --> Step2["Model"]
-Step2["Model"] -- Returns --> Step1["Controller"]
-Step1["Controller"] -- Sees --> Step0["User"]
-</div>
-
-<div class="mermaid">
-flowchart TB;
-Step0["User"] -- Uses -->  Step1["Controller"]
-Step1["Controller 1"] -- Activates --> Step2["Controller 2"]
-Step2["Controller 2"] -- Manipulates --> Step3["Model"]
-Step3["Model"] -- Returns --> Step2["Controller 2"]
-Step2["Controller 2"] -- Sees --> Step0["User"]
-</div>
-{% endraw %}
-
-</div>
-
-The main advantage of the MVC pattern is its clear structure, which makes it obvious which module does what. For instance, if you need to find the Gross Margin ratio calculation or understand the data used for it, you know to look in the Model and Controller, respectively.
-
-{: .notice--info }
-**The Importance of Separation of Concerns for Financial Modelling**<br>The Model, View, Controller (MVC) structure works well for financial models because they often combine different datasets and complex calculations, which requires overarching logic to manage the data flow correctly.<br><br>For example, during scenario analysis or time-based simulations, a dedicated module is needed to track the current period, scenario, dataset, etc. This is where the Controller comes in. The actual calculations should be independent of this tracking logic, which is why they are separated into the Model. Similarly, visualization is distinct from both calculation and control logic and is thus separated into the View.<br><br>This modular structure simplifies debugging, as each component has a specific purpose, making it easier to pinpoint formula or data issues. When calculation and data components are combined, it becomes harder to find where an issue comes from.
-
-### The Data Layer
-
-The Model layer is where data manipulation occurs. This can range from complex calculations to simple data transformations. Ideally, Models should operate on various data inputs and have minimal dependencies.
-
-<div class="mermaid">
-sequenceDiagram
-autonumber
-participant U as User
-participant M as Profitability Model
-participant F as get_gross_margin
-U->>M: Provides data
-M->>F: Calculates gross margin
-F-->>M: Gross margin
-M-->>U: Returns gross margin
-</div>
-
-For example, a Gross Margin calculation function shouldn't require input data with specific column names. Instead, it should accept generic inputs like two Series, Arrays, Floats, or Integers. This leads to "dumb" calculation functions that contain no application-specific logic.
-
-You can see how simple [such a model](https://github.com/JerBouma/FinanceToolkit/blob/main/financetoolkit/ratios/profitability_model.py){:target="_blank"} and below:
-
-```python
-def get_gross_margin(revenue: pd.Series, cost_of_goods_sold: pd.Series) -> pd.Series:
-    """
-    Calculate the gross margin, a profitability ratio that measures the percentage of
-    revenue that exceeds the cost of goods sold.
-
-    Args:
-        revenue (float or pd.Series): Total revenue of the company.
-        cost_of_goods_sold (float or pd.Series): Total cost of goods sold of the company.
-
-    Returns:
-        float | pd.Series: The gross margin percentage value.
-    """
-    return (revenue - cost_of_goods_sold) / revenue
-```
-
-Each function is categorized in a specific module. For example, the Gross Margin calculation belongs in the `profitability_model.py` module, alongside other profitability ratio functions. Similarly, other ratio categories like liquidity, solvency, efficiency, and valuation reside in their respective model files (`liquidity_model.py`, `solvency_model.py`, `efficiency_model.py`, and `valuation_model.py`, respectively).
-
-Because these functions are so small, they are also the easiest to verify. You can put the formula from a textbook next to the code and check it line by line. This is the layer to review most carefully when an assistant adds something: the controller and view only move data around, but a wrong formula here ends up in every result.
-
-### The Visualization Layer
-
-The View layer is responsible for presenting data. This can be a table, a graph, a dashboard, etc. In some cases, the data structure (like a DataFrame) produced by the Model might suffice as a "View," making a dedicated View component optional.
-
-<div class="mermaid">
-sequenceDiagram
-autonumber
-participant U as User
-participant M as Profitability Model
-participant F as get_gross_margin
-participant V as Profitability View
-participant P as plot_gross_margin
-U->>M: Provides data
-M->>F: Calculates gross margin
-F-->>M: Gross margin
-M-->>U: Returns gross margin
-U->>V: Provides gross margin
-V->>P: Plots gross margin
-V-->>U: Shows plot
-</div>
-
-Below is an example of what such a view could look like:
-
-```python
-def plot_gross_margin(gross_margin: pd.Series) -> pd.Series:
-    """
-    Plot the gross margin, a profitability ratio that measures the percentage of
-    revenue that exceeds the cost of goods sold.
-
-    Args:
-        gross_margin (pd.Series): Gross Margin of the company.
-
-    Returns:
-        A plot of the gross margin.
-    """
-    gross_margin.plot(
-        kind="bar",
-        title="Gross Margin",
-        ylabel="Gross Margin (%)",
-        xlabel="Date",
-        color="green"
-    )
-```
-
-Similar to the Model layer, the View layer is typically organized into modules. For example, the Gross Margin plotting function belongs in the `profitability_view.py` module, along with other profitability visualization functions. Likewise, visualizations for other ratio categories reside in corresponding view files (`liquidity_view.py`, `solvency_view.py`, `efficiency_view.py`, and `valuation_view.py`, respectively).
-
-### The Controlling Layer
-
-The Controller layer contains the logic that connects the Model and View. It handles application-specific logic and data preparation. For example, when calculating the Gross Margin, the Controller extracts the 'Revenue' and 'Cost of Goods Sold' data from the specific dataset and passes it to the Model function.
-
-<div class="mermaid">
-sequenceDiagram
-autonumber
-participant U as User
-participant C as Ratios Controller
-participant M as Profitability Model
-U->>C: Requests data
-C->>M: Calculates gross margin
-M-->>C: Gross margin
-C-->>U: Shows gross margin
-</div>
-
-The Controller should perform <u>no</u> core calculations. Assistants regularly break this rule by computing something "just here" inside a controller method, so it is worth stating explicitly in your instructions. Its only job is to direct the data flow between the Model and View. Controller logic is often encapsulated within classes. For instance, the Gross Margin calculation might be accessed via a method within a `Ratios` class (see [the actual code](https://github.com/JerBouma/FinanceToolkit/blob/main/financetoolkit/ratios/ratios_controller.py#L2310-L2374){: target="_blank"}):
-
-```python
-class Ratios:
-    """
-    The Ratios Module
-    """
-    def __init__(
-        self,
-        tickers: str | list[str],
-        historical: pd.DataFrame,
-        balance: pd.DataFrame,
-        income: pd.DataFrame,
-        cash: pd.DataFrame,
-        quarterly: bool = False,
-        rounding: int | None = 4,
-    ):
-        """
-        Initializes the Ratios Controller Class. Remaining docstring omitted.
-        """
-        # The necessary data initialization is done here.
-
-    def get_gross_margin(
-        self,
-        rounding: int | None = None,
-        growth: bool = False,
-        lag: int | list[int] = 1,
-    ) -> pd.DataFrame:
-        """
-        Calculate the gross margin, a profitability ratio that measures the percentage of
-        revenue that exceeds the cost of goods sold. Remaining docstring omitted.
-        """
-        gross_margin = profitability_model.get_gross_margin(
-                self._income_statement.loc[:, "Revenue", :],
-                self._income_statement.loc[:, "Cost of Goods Sold", :],
-            )
-
-        if growth:
-            return calculate_growth(
-                gross_margin, lag=lag, rounding=rounding if rounding else self._rounding
-            )
-
-        return gross_margin.round(rounding if rounding else self._rounding)
-```
-
-Unlike the Model and View layers, a single Controller module might handle multiple related functionalities. This is because the Controller acts as the central coordinator or "glue." So in this case, this function would fit in the `ratios_controller.py` module.
-
-It's also possible, and sometimes useful, to have multiple Controllers. For example, the Finance Toolkit uses a main `toolkit_controller.py` for initialization.
-
-<div class="mermaid">
-sequenceDiagram
-autonumber
-participant U as User
-participant T as Toolkit Controller
-participant F as Fundamentals Model
-participant H as Historical Model
-participant R as Ratios Controller
-U->>T: Initializes
-T->>F: Fundamental data
-F-->>T: Statements
-T->>H: Historical data
-H-->>T: Prices
-T->>R: Initializes ratios
-</div>
-
-This main controller then initializes a dedicated `ratios_controller.py` responsible for ratio calculations. This separation prevents the main Toolkit Controller from becoming overloaded and allows the Ratios Controller to be potentially used independently. For example, in `toolkit_controller.py`, the Ratios Controller is initialized like this (see [the actual code](https://github.com/JerBouma/FinanceToolkit/blob/main/financetoolkit/toolkit_controller.py#L400-L523){: target="_blank"}):
-
-```python
-class Toolkit:
-    """
-    The Finance Toolkit
-    """
-    def __init__(
-        self,
-        tickers: list | str,
-        api_key: str = "",
-        start_date: str | None = None,
-        end_date: str | None = None,
-        quarterly: bool = False,
-        rounding: int | None = 4,
-    ):
-        """
-        Initializes an Toolkit object. Remaining docstring omitted.
-        """
-        # The necessary data initialization is done.
-
-    def ratios(self) -> Ratios:
-        """
-        The Ratios Module. Remaining docstring omitted.
-        """
-        # The necessary data collection is done here as depicted in the graph above.
-
-        return Ratios(
-            tickers=tickers,
-            historical=self._quarterly_historical_data
-            if self._quarterly
-            else self._yearly_historical_data,
-            balance=self._balance_sheet_statement,
-            income=self._income_statement,
-            cash=self._cash_flow_statement,
-            custom_ratios_dict=self._custom_ratios,
-            quarterly=self._quarterly,
-            rounding=self._rounding,
-        )
-```
-
-### The Supportive Layer
-
-In addition to the Model, View, and Controller modules, a `helpers` module is useful. This module houses utility functions used across different parts of the application.
-
-<div class="mermaid">
-sequenceDiagram
-autonumber
-participant U as User
-participant C as Ratios Controller
-participant M as Profitability Model
-participant H as Helpers
-U->>C: Requests data
-C->>M: Calculates gross margin
-M-->>C: Gross margin
-C->>H: Calculates growth
-H-->>C: Growth
-C-->>U: Shows result
-</div>
-
-For example, consider a function that calculates the growth of a pd.Series or pd.DataFrame. Since growth calculation might be needed for ratios, technical indicators, performance metrics, etc., placing it in a central `helpers` module avoids code duplication. See [the actual code](https://github.com/JerBouma/FinanceToolkit/blob/main/financetoolkit/helpers.py#L129-L207){: target="_blank"} and an example below:
-
-```python
-def calculate_growth(
-    dataset: pd.Series | pd.DataFrame,
-    lag: int | list[int] = 1,
-    rounding: int | None = 4,
-    axis: str = "columns",
-) -> pd.Series | pd.DataFrame:
-    """
-    Calculates growth for a given dataset. Defaults to a lag of 1
-    (i.e. 1 year or 1 quarter).
-
-    Args:
-        dataset (pd.Series | pd.DataFrame): the dataset to calculate the growth values for.
-        lag (int | str): the lag to use for the calculation. Defaults to 1.
-        rounding (int | None): the number of decimals to round the results to.
-        Defaults to 4.
-        axis (str): the axis to use for the calculation. Defaults to "columns".
-
-    Returns:
-        pd.Series | pd.DataFrame: _description_
-    """
-    return dataset.pct_change(periods=lag, axis=axis).round(rounding)
-```
-
-Other examples of helper functions include reading data from files (e.g., XLSX, CSV) or handling common errors. Usually, a single `helpers` module suffices.
-
-### Structure and AI Assistants
-
-A clear structure is what makes AI-assisted development manageable. Assistants produce the best results when a task is small and well-defined, such as "add the operating margin to `profitability_model.py` with a matching controller method and test". They tend to produce tangled code when the task is vague and the codebase has no clear place for things.
-
-The separation of concerns also determines how easy it is to review what an assistant changed. A change that only touches one model function and its test can be checked in a minute. A change that mixes data handling, calculations and plotting in one function cannot. When you review generated code, ask yourself:
-
-- **Is each piece in the right layer?** Calculations belong in the Model, data selection in the Controller, presentation in the View. A calculation inside a Controller method is a sign to move it.
-- **Does the Model function stay generic?** It should take series or numbers, not a specific DataFrame with specific column names.
-- **Did it reuse what exists?** Assistants sometimes write a new growth calculation instead of calling the one in `helpers`. Duplicated logic drifts apart over time.
-
-### Combining Everything
-
-As discussed in the [Setting up your Project](/modelling/setting-up-your-project) page, the Model, View, and Controller components for Gross Margin calculations would typically reside in `profitability_model.py`, `profitability_view.py`, and `profitability_controller.py`, respectively. The `helpers.py` module is usually placed at the package's root level.
-
-The Finance Toolkit applies this approach and uses the structure shown in the final diagram:
-
-<div class="mermaid">
-sequenceDiagram
-autonumber
-participant U as User
-participant T as Toolkit Controller
-participant F as Fundamentals Model
-participant H as Historical Model
-participant R as Ratios Controller
-participant M as Profitability Model
-participant X as Helpers
-U->>T: Initializes
-T->>F: Fundamental data
-T->>H: Historical data
-T->>R: Initializes ratios
-R->>M: Calculates gross margin
-R->>X: Calculates growth
-R-->>U: Shows result
-</div>
-
-Following this structure, here's how you might execute the code:
-
-```python
-from financetoolkit import Toolkit
-
-companies = Toolkit(['AMZN', 'ASML', 'META'], api_key="FINANCIAL_MODELING_PREP_KEY")
-
-companies.ratios.get_gross_margin()
-```
-
-Which returns the following dataset based on the actual financial statements:
-
-|      |   2013 |   2014 |   2015 |   2016 |   2017 |   2018 |   2019 |   2020 |   2021 |   2022 |
-|:-----|-------:|-------:|-------:|-------:|-------:|-------:|-------:|-------:|-------:|-------:|
-| AMZN | 0.2723 | 0.2948 | 0.3304 | 0.3509 | 0.3707 | 0.4025 | 0.4099 | 0.3957 | 0.4203 | 0.4381 |
-| ASML | 0.3977 | 0.4264 | 0.4606 | 0.4481 | 0.4503 | 0.4311 | 0.4146 | 0.4863 | 0.5271 | 0.4965 |
-| META | 0.7618 | 0.8273 | 0.8401 | 0.8629 | 0.8658 | 0.8325 | 0.8194 | 0.8058 | 0.8079 | 0.7835 |
-
-Alternatively, the growth of the Gross Margin can be calculated as follows:
-
-```python
-companies.ratios.get_gross_margin(growth=True)
-```
-
-Which returns the growth of the Gross Margin based on the same financial statements:
-
-|      |   2013 |   2014 |   2015 |    2016 |   2017 |    2018 |    2019 |    2020 |   2021 |    2022 |
-|:-----|-------:|-------:|-------:|--------:|-------:|--------:|--------:|--------:|-------:|--------:|
-| AMZN |        | 0.0828 | 0.1207 |  0.0621 | 0.0563 |  0.0858 |  0.0185 | -0.0347 | 0.0623 |  0.0422 |
-| ASML |        | 0.0723 | 0.08   | -0.0271 | 0.005  | -0.0426 | -0.0384 |  0.173  | 0.0839 | -0.058  |
-| META |        | 0.0859 | 0.0155 |  0.0272 | 0.0034 | -0.0386 | -0.0157 | -0.0165 | 0.0026 | -0.0303 |
-
-With this structure in place, you are ready to start building your model. Visit [Build your Model](/modelling/build-your-model) to continue!
-
-[Build your Model](/modelling/build-your-model){: .btn .btn--info .btn--large .align-center}
+## Deciding on the Architecture
+
+The architecture is the part you design yourself, even when an agent writes all the code. It is three decisions:
+
+{% include mf-cards.html tone="logic" items="sitemap~Structure~Where every calculation lives|vial~Testing~How a change gets checked|ruler~Coding standards~How the code is written and documented" %}
+
+Write them into your [instruction file](/modelling/setting-up-your-project#instruction-files) so the agent follows them in every task. Structure comes first, then the standards and the tests that keep it in place.
+
+I use {% include tip.html t="mvc" label="Model, View, Controller" %}. This is what happens when a user asks for a gross margin:
+
+<div class="mf-arch"><svg viewBox="0 0 700 220" role="img" aria-label="The controller manipulates the model, the model updates the view, the user sees it" xmlns="http://www.w3.org/2000/svg"><defs><marker id="mfah-1-model" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="#0ea5e9"/></marker><marker id="mfah-1-user" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="#22c55e"/></marker><marker id="mfah-1-view" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="#a78bfa"/></marker><marker id="mfah-1-controller" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="#f59e0b"/></marker><linearGradient id="mfsh-1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".13"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="mfg-1-0" gradientUnits="userSpaceOnUse" x1="200.0" y1="50.0" x2="500.0" y2="50.0"><stop offset="0" stop-color="#22c55e"/><stop offset="1" stop-color="#f59e0b"/></linearGradient><linearGradient id="mfg-1-1" gradientUnits="userSpaceOnUse" x1="570.0" y1="90.0" x2="570.0" y2="130.0"><stop offset="0" stop-color="#f59e0b"/><stop offset="1" stop-color="#0ea5e9"/></linearGradient><linearGradient id="mfg-1-2" gradientUnits="userSpaceOnUse" x1="500.0" y1="170.0" x2="200.0" y2="170.0"><stop offset="0" stop-color="#0ea5e9"/><stop offset="1" stop-color="#a78bfa"/></linearGradient><linearGradient id="mfg-1-3" gradientUnits="userSpaceOnUse" x1="130.0" y1="130.0" x2="130.0" y2="90.0"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#22c55e"/></linearGradient></defs><path class="mf-arch__base" d="M200.0 50.0 L500.0 50.0" stroke="url(#mfg-1-0)"/><path class="mf-arch__flow" d="M200.0 50.0 L500.0 50.0" stroke="url(#mfg-1-0)" marker-end="url(#mfah-1-controller)"/><path class="mf-arch__base" d="M570.0 90.0 L570.0 130.0" stroke="url(#mfg-1-1)"/><path class="mf-arch__flow" d="M570.0 90.0 L570.0 130.0" stroke="url(#mfg-1-1)" marker-end="url(#mfah-1-model)"/><path class="mf-arch__base" d="M500.0 170.0 L200.0 170.0" stroke="url(#mfg-1-2)"/><path class="mf-arch__flow" d="M500.0 170.0 L200.0 170.0" stroke="url(#mfg-1-2)" marker-end="url(#mfah-1-view)"/><path class="mf-arch__base" d="M130.0 130.0 L130.0 90.0" stroke="url(#mfg-1-3)"/><path class="mf-arch__flow" d="M130.0 130.0 L130.0 90.0" stroke="url(#mfg-1-3)" marker-end="url(#mfah-1-user)"/><g class="mf-arch__node mf-t-user"><rect class="mf-arch__card" x="64.0" y="14.0" width="132" height="72" rx="14"/><rect x="64.0" y="14.0" width="132" height="72" rx="14" fill="url(#mfsh-1)"/><circle class="mf-arch__badge" cx="130.0" cy="35.0" r="13.5"/><text class="mf-arch__icon" x="130.0" y="40.0" text-anchor="middle"></text><text class="mf-arch__name" x="130.0" y="70.0" text-anchor="middle">User</text></g><g class="mf-arch__node mf-t-controller"><rect class="mf-arch__card" x="504.0" y="14.0" width="132" height="72" rx="14"/><rect x="504.0" y="14.0" width="132" height="72" rx="14" fill="url(#mfsh-1)"/><circle class="mf-arch__badge" cx="570.0" cy="35.0" r="13.5"/><text class="mf-arch__icon" x="570.0" y="40.0" text-anchor="middle"></text><text class="mf-arch__name" x="570.0" y="70.0" text-anchor="middle">Controller</text></g><g class="mf-arch__node mf-t-model"><rect class="mf-arch__card" x="504.0" y="134.0" width="132" height="72" rx="14"/><rect x="504.0" y="134.0" width="132" height="72" rx="14" fill="url(#mfsh-1)"/><circle class="mf-arch__badge" cx="570.0" cy="155.0" r="13.5"/><text class="mf-arch__icon" x="570.0" y="160.0" text-anchor="middle"></text><text class="mf-arch__name" x="570.0" y="190.0" text-anchor="middle">Model</text></g><g class="mf-arch__node mf-t-view"><rect class="mf-arch__card" x="64.0" y="134.0" width="132" height="72" rx="14"/><rect x="64.0" y="134.0" width="132" height="72" rx="14" fill="url(#mfsh-1)"/><circle class="mf-arch__badge" cx="130.0" cy="155.0" r="13.5"/><text class="mf-arch__icon" x="130.0" y="160.0" text-anchor="middle"></text><text class="mf-arch__name" x="130.0" y="190.0" text-anchor="middle">View</text></g><g class="mf-arch__lab"><rect x="320.4" y="38.0" width="59.2" height="24" rx="12"/><circle cx="333.4" cy="50.0" r="8.5"/><text class="mf-arch__num" x="333.4" y="53.6" text-anchor="middle">1</text><text x="348.4" y="54.0">Uses</text></g><g class="mf-arch__lab"><rect x="520.1" y="98.0" width="99.8" height="24" rx="12"/><circle cx="533.1" cy="110.0" r="8.5"/><text class="mf-arch__num" x="533.1" y="113.6" text-anchor="middle">2</text><text x="548.1" y="114.0">Manipulates</text></g><g class="mf-arch__lab"><rect x="311.7" y="158.0" width="76.6" height="24" rx="12"/><circle cx="324.7" cy="170.0" r="8.5"/><text class="mf-arch__num" x="324.7" y="173.6" text-anchor="middle">3</text><text x="339.7" y="174.0">Updates</text></g><g class="mf-arch__lab"><rect x="100.4" y="98.0" width="59.2" height="24" rx="12"/><circle cx="113.4" cy="110.0" r="8.5"/><text class="mf-arch__num" x="113.4" y="113.6" text-anchor="middle">4</text><text x="128.4" y="114.0">Sees</text></g></svg></div>
+
+The Controller picks the data and calls the Model, the Model returns the number and the View presents it. Because the calculation knows nothing about data or charts, you can test it alone, reuse it and change a plot without touching a formula. A wrong gross margin is a Model problem, wrong data a Controller problem.
+
+## The Layers
+
+| Layer | What it does | Example |
+|:--|:--|:--|
+| **Model** | Pure calculations: numbers in, numbers out, no data fetching and no plotting | `profitability_model.py` |
+| **Controller** | Orchestration: selects the data, tracks period and scenario, calls the models and hands the result on | `profitability_controller.py` |
+| **View** | Charts and tables built from a result | `profitability_view.py` |
+| **Data** | Collection and cleaning of data from files or providers, kept apart from the calculations | `fundamentals_model.py` |
+| **Helpers** | Small shared functions, such as growth rates or reading files | `helpers.py` |
+
+### Linking the Layers
+
+The Finance Toolkit applies this structure. The main controller loads the data into the models and initializes the ratios controller, which calls the profitability model and the helpers:
+
+<div class="mf-arch"><svg viewBox="0 0 800 500" role="img" aria-label="The whole Toolkit: the main controller initializes the models and the ratios controller, which uses the profitability model and the helpers" xmlns="http://www.w3.org/2000/svg"><defs><marker id="mfah-9-model" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="#0ea5e9"/></marker><marker id="mfah-9-user" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="#22c55e"/></marker><marker id="mfah-9-helper" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="#94a3b8"/></marker><marker id="mfah-9-controller" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="#f59e0b"/></marker><linearGradient id="mfsh-9" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".13"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="mfg-9-0" gradientUnits="userSpaceOnUse" x1="380.0" y1="90.0" x2="380.0" y2="125.0"><stop offset="0" stop-color="#22c55e"/><stop offset="1" stop-color="#f59e0b"/></linearGradient><linearGradient id="mfg-9-1" gradientUnits="userSpaceOnUse" x1="310.0" y1="200.0" x2="180.0" y2="265.0"><stop offset="0" stop-color="#f59e0b"/><stop offset="1" stop-color="#0ea5e9"/></linearGradient><linearGradient id="mfg-9-2" gradientUnits="userSpaceOnUse" x1="365.2" y1="205.0" x2="344.8" y2="260.0"><stop offset="0" stop-color="#f59e0b"/><stop offset="1" stop-color="#0ea5e9"/></linearGradient><linearGradient id="mfg-9-3" gradientUnits="userSpaceOnUse" x1="448.1" y1="205.0" x2="541.9" y2="260.0"><stop offset="0" stop-color="#f59e0b"/><stop offset="1" stop-color="#f59e0b"/></linearGradient><linearGradient id="mfg-9-4" gradientUnits="userSpaceOnUse" x1="578.6" y1="340.0" x2="531.4" y2="400.0"><stop offset="0" stop-color="#f59e0b"/><stop offset="1" stop-color="#0ea5e9"/></linearGradient><linearGradient id="mfg-9-5" gradientUnits="userSpaceOnUse" x1="641.4" y1="340.0" x2="688.6" y2="400.0"><stop offset="0" stop-color="#f59e0b"/><stop offset="1" stop-color="#94a3b8"/></linearGradient></defs><path class="mf-arch__base" d="M380.0 90.0 L380.0 125.0" stroke="url(#mfg-9-0)"/><path class="mf-arch__flow" d="M380.0 90.0 L380.0 125.0" stroke="url(#mfg-9-0)" marker-end="url(#mfah-9-controller)"/><path class="mf-arch__base" d="M310.0 200.0 Q231.5 205.5 180.0 265.0" stroke="url(#mfg-9-1)"/><path class="mf-arch__flow" d="M310.0 200.0 Q231.5 205.5 180.0 265.0" stroke="url(#mfg-9-1)" marker-end="url(#mfah-9-model)"/><path class="mf-arch__base" d="M365.2 205.0 Q341.5 227.5 344.8 260.0" stroke="url(#mfg-9-2)"/><path class="mf-arch__flow" d="M365.2 205.0 Q341.5 227.5 344.8 260.0" stroke="url(#mfg-9-2)" marker-end="url(#mfah-9-model)"/><path class="mf-arch__base" d="M448.1 205.0 Q481.5 255.5 541.9 260.0" stroke="url(#mfg-9-3)"/><path class="mf-arch__flow" d="M448.1 205.0 Q481.5 255.5 541.9 260.0" stroke="url(#mfg-9-3)" marker-end="url(#mfah-9-controller)"/><path class="mf-arch__base" d="M578.6 340.0 Q541.0 359.0 531.4 400.0" stroke="url(#mfg-9-4)"/><path class="mf-arch__flow" d="M578.6 340.0 Q541.0 359.0 531.4 400.0" stroke="url(#mfg-9-4)" marker-end="url(#mfah-9-model)"/><path class="mf-arch__base" d="M641.4 340.0 Q651.0 381.0 688.6 400.0" stroke="url(#mfg-9-5)"/><path class="mf-arch__flow" d="M641.4 340.0 Q651.0 381.0 688.6 400.0" stroke="url(#mfg-9-5)" marker-end="url(#mfah-9-helper)"/><g class="mf-arch__node mf-t-user"><rect class="mf-arch__card" x="314.0" y="14.0" width="132" height="72" rx="14"/><rect x="314.0" y="14.0" width="132" height="72" rx="14" fill="url(#mfsh-9)"/><circle class="mf-arch__badge" cx="380.0" cy="35.0" r="13.5"/><text class="mf-arch__icon" x="380.0" y="40.0" text-anchor="middle"></text><text class="mf-arch__name" x="380.0" y="70.0" text-anchor="middle">User</text></g><g class="mf-arch__node mf-t-controller"><rect class="mf-arch__card" x="314.0" y="129.0" width="132" height="72" rx="14"/><rect x="314.0" y="129.0" width="132" height="72" rx="14" fill="url(#mfsh-9)"/><circle class="mf-arch__badge" cx="380.0" cy="150.0" r="13.5"/><text class="mf-arch__icon" x="380.0" y="155.0" text-anchor="middle"></text><text class="mf-arch__name" x="380.0" y="179.0" text-anchor="middle">Toolkit</text><text class="mf-arch__name" x="380.0" y="193.0" text-anchor="middle">Controller</text></g><g class="mf-arch__node mf-t-model"><rect class="mf-arch__card" x="44.0" y="264.0" width="132" height="72" rx="14"/><rect x="44.0" y="264.0" width="132" height="72" rx="14" fill="url(#mfsh-9)"/><circle class="mf-arch__badge" cx="110.0" cy="285.0" r="13.5"/><text class="mf-arch__icon" x="110.0" y="290.0" text-anchor="middle"></text><text class="mf-arch__name" x="110.0" y="314.0" text-anchor="middle">Fundamentals</text><text class="mf-arch__name" x="110.0" y="328.0" text-anchor="middle">Model</text></g><g class="mf-arch__node mf-t-model"><rect class="mf-arch__card" x="264.0" y="264.0" width="132" height="72" rx="14"/><rect x="264.0" y="264.0" width="132" height="72" rx="14" fill="url(#mfsh-9)"/><circle class="mf-arch__badge" cx="330.0" cy="285.0" r="13.5"/><text class="mf-arch__icon" x="330.0" y="290.0" text-anchor="middle"></text><text class="mf-arch__name" x="330.0" y="314.0" text-anchor="middle">Historical</text><text class="mf-arch__name" x="330.0" y="328.0" text-anchor="middle">Model</text></g><g class="mf-arch__node mf-t-controller"><rect class="mf-arch__card" x="544.0" y="264.0" width="132" height="72" rx="14"/><rect x="544.0" y="264.0" width="132" height="72" rx="14" fill="url(#mfsh-9)"/><circle class="mf-arch__badge" cx="610.0" cy="285.0" r="13.5"/><text class="mf-arch__icon" x="610.0" y="290.0" text-anchor="middle"></text><text class="mf-arch__name" x="610.0" y="314.0" text-anchor="middle">Ratios</text><text class="mf-arch__name" x="610.0" y="328.0" text-anchor="middle">Controller</text></g><g class="mf-arch__node mf-t-model"><rect class="mf-arch__card" x="434.0" y="404.0" width="132" height="72" rx="14"/><rect x="434.0" y="404.0" width="132" height="72" rx="14" fill="url(#mfsh-9)"/><circle class="mf-arch__badge" cx="500.0" cy="425.0" r="13.5"/><text class="mf-arch__icon" x="500.0" y="430.0" text-anchor="middle"></text><text class="mf-arch__name" x="500.0" y="454.0" text-anchor="middle">Profitability</text><text class="mf-arch__name" x="500.0" y="468.0" text-anchor="middle">Model</text></g><g class="mf-arch__node mf-t-helper"><rect class="mf-arch__card" x="654.0" y="404.0" width="132" height="72" rx="14"/><rect x="654.0" y="404.0" width="132" height="72" rx="14" fill="url(#mfsh-9)"/><circle class="mf-arch__badge" cx="720.0" cy="425.0" r="13.5"/><text class="mf-arch__icon" x="720.0" y="430.0" text-anchor="middle"></text><text class="mf-arch__name" x="720.0" y="460.0" text-anchor="middle">Helpers</text></g><g class="mf-arch__lab"><rect x="330.1" y="95.5" width="99.8" height="24" rx="12"/><circle cx="343.1" cy="107.5" r="8.5"/><text class="mf-arch__num" x="343.1" y="111.1" text-anchor="middle">1</text><text x="358.1" y="111.5">Initializes</text></g><g class="mf-arch__lab"><rect x="178.5" y="214.0" width="94.0" height="24" rx="12"/><circle cx="191.5" cy="226.0" r="8.5"/><text class="mf-arch__num" x="191.5" y="229.6" text-anchor="middle">2</text><text x="206.5" y="230.0">Statements</text></g><g class="mf-arch__lab"><rect x="311.1" y="223.6" width="70.8" height="24" rx="12"/><circle cx="324.1" cy="235.6" r="8.5"/><text class="mf-arch__num" x="324.1" y="239.2" text-anchor="middle">3</text><text x="339.1" y="239.6">Prices</text></g><g class="mf-arch__lab"><rect x="427.7" y="237.0" width="140.4" height="24" rx="12"/><circle cx="440.7" cy="249.0" r="8.5"/><text class="mf-arch__num" x="440.7" y="252.6" text-anchor="middle">4</text><text x="455.7" y="253.0">Initializes ratios</text></g><g class="mf-arch__lab"><rect x="492.9" y="355.6" width="105.6" height="24" rx="12"/><circle cx="505.9" cy="367.6" r="8.5"/><text class="mf-arch__num" x="505.9" y="371.2" text-anchor="middle">5</text><text x="520.9" y="371.6">Gross margin</text></g><g class="mf-arch__lab"><rect x="625.0" y="366.4" width="70.8" height="24" rx="12"/><circle cx="638.0" cy="378.4" r="8.5"/><text class="mf-arch__num" x="638.0" y="382.0" text-anchor="middle">6</text><text x="653.0" y="382.4">Growth</text></g></svg></div>
+
+## Conventions for your Agent
+
+Python already has the guidelines, so you only have to point your agent at them and let a linter and type checker enforce them. [Setting up your Project](/modelling/setting-up-your-project#best-practices-as-rules-hooks-and-skills) shows where that rule lives:
+
+{% capture peps %}ruler~{% include tip.html t="pep8" %}~Style and naming, with descriptive names that carry the finance|file-lines~{% include tip.html t="pep257" %}~Docstrings with a description, the formula and the units|code~{% include tip.html t="pep484" %}~Type hints on every function{% endcapture %}
+{% include mf-cards.html tone="logic" items=peps %}
+
+## Reviewing AI-Written Code
+
+Agents write code that is usually correct. What deserves your attention are the choices behind it, which rarely sit in the syntax. Six questions to ask before you accept a change:
+
+{% include mf-cards.html tone="agent" items="square-root-variable~The formula~P/E on which earnings, trailing or forward?|percent~Units~0.05 or 5? Simple or logarithmic returns?|clock~Periods~252 or 365 days? Annual mixed with quarterly?|triangle-exclamation~Missing data~What happens with a missing quarter or a zero divisor?|sliders~Hidden numbers~Is the risk-free rate hardcoded in a formula?|layer-group~Fit~Right layer, and an existing helper reused?" %}
+
+Most of the time you will simply agree with the choices made, but only if you understand each of these topics.
+
+## Tests and AI Agents
+
+Let your agent write the tests with every function it adds, and put that in your instruction file. Two things stay with you. The expected values must come from somewhere independent, such as a hand calculation, an annual report or a textbook example, because a test that records whatever the function returns only proves it is consistent. And never let an agent rewrite recorded results to make a test pass: the failure is the information you need.
+
+When an agent runs the analysis itself, you cannot test it like a function. That calls for an evaluation, covered in [Measuring Reliability and Accuracy](/modelling/agentic-financial-models#measuring-reliability-and-accuracy).
+
+[Setting up your Project](/modelling/setting-up-your-project){: .btn .btn--info .btn--large .align-center}
+{% include tips-script.html %}

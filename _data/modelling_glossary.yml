@@ -1,0 +1,189 @@
+# Terms that show a short explanation on hover or tap in the Modelling guide:
+# {% include tip.html t="uv" %} or {% include tip.html t="uv" label="the uv package manager" %}
+uv:
+  name: uv
+  text: A fast Python package and project manager. It installs Python versions, creates environments and locks the packages a project uses.
+  url: https://docs.astral.sh/uv/
+  link: uv documentation
+python:
+  name: Python
+  text: The programming language most financial models are written in, with a large ecosystem of data and finance packages.
+  url: https://www.python.org/downloads/
+  link: Download Python
+pandas:
+  name: Pandas
+  text: The standard Python package for tables of data, such as prices or financial statements, with one row per date or period.
+  url: https://pandas.pydata.org/
+  link: Pandas documentation
+jupyter:
+  name: Jupyter Notebook
+  text: A document that runs code in small cells and shows each result straight away. A good place to try an analysis before it becomes a project.
+  url: https://jupyter.org/
+  link: Project Jupyter
+vscode:
+  name: Visual Studio Code
+  text: A free code editor from Microsoft with extensions for Python, notebooks and AI agents.
+  url: https://code.visualstudio.com/
+  link: Visual Studio Code
+copilot:
+  name: GitHub Copilot
+  text: An AI assistant built into editors such as VS Code. It answers questions about your code and, in agent mode, edits files and runs commands.
+  url: https://code.visualstudio.com/docs/copilot/setup
+  link: Copilot setup
+claudecode:
+  name: Claude Code
+  text: Anthropic's coding agent. It reads your project, edits files and runs commands, in the terminal or inside an editor.
+  url: https://docs.anthropic.com/en/docs/claude-code/ide-integrations
+  link: Editor integrations
+cursor:
+  name: Cursor
+  text: A code editor built around an AI agent, based on VS Code.
+  url: https://cursor.com
+  link: cursor.com
+git:
+  name: Git
+  text: A version control system. It records every change as a commit, so you can compare versions and return to an earlier one.
+  url: https://git-scm.com/
+  link: git-scm.com
+github:
+  name: GitHub
+  text: A platform that hosts Git repositories and lets people collaborate on code through branches and pull requests.
+  url: https://github.com/
+  link: github.com
+llm:
+  name: LLM
+  text: A large language model, trained on text to predict the next word. AI agents are built on top of one.
+agent:
+  name: AI agent
+  text: A language model that can read files, run commands and call tools, and decides itself which step comes next.
+mcp:
+  name: MCP
+  text: The Model Context Protocol, an open standard for connecting AI agents to tools and data. A server offers functions that the agent can call.
+  url: https://modelcontextprotocol.io
+  link: modelcontextprotocol.io
+hook:
+  name: Hook
+  text: A command that runs automatically at a fixed moment, for example after every file edit, to format or check the file.
+skill:
+  name: Skill
+  text: A reusable set of instructions that an agent loads only when a task calls for it.
+linter:
+  name: Linter
+  text: A tool that checks code for mistakes and style problems without running it.
+ruff:
+  name: Ruff
+  text: A very fast Python linter and formatter.
+  url: https://docs.astral.sh/ruff/
+  link: Ruff documentation
+pytest:
+  name: Pytest
+  text: The standard Python testing framework. It runs every function whose name starts with test_ and reports which ones fail.
+  url: https://docs.pytest.org/
+  link: Pytest documentation
+pep8:
+  name: PEP 8
+  text: The style guide for Python code, covering naming, indentation, line length and imports.
+  url: https://peps.python.org/pep-0008/
+  link: PEP 8
+sphinx:
+  name: Sphinx
+  text: A tool that turns docstrings and text files into a documentation website.
+  url: https://www.sphinx-doc.org/
+  link: Sphinx
+mkdocs:
+  name: MkDocs
+  text: A tool that turns Markdown files into a documentation website.
+  url: https://www.mkdocs.org/
+  link: MkDocs
+mvc:
+  name: MVC
+  text: Model, View, Controller. Models hold the calculations, views present the results and controllers connect the two.
+quantlib:
+  name: QuantLib
+  text: A library for pricing bonds and derivatives, with yield curves, day counts and option models.
+  url: https://www.quantlib.org/
+  link: QuantLib
+statsmodels:
+  name: statsmodels
+  text: A Python package for regressions, time series and statistical tests.
+  url: https://www.statsmodels.org/
+  link: statsmodels
+scipy:
+  name: SciPy
+  text: A Python package for optimization, statistics and numerical methods.
+  url: https://scipy.org/
+  link: SciPy
+pyportfolioopt:
+  name: PyPortfolioOpt
+  text: A Python package for portfolio optimization, such as minimum variance and mean-variance weights.
+  url: https://pyportfolioopt.readthedocs.io/
+  link: PyPortfolioOpt
+dupont:
+  name: DuPont analysis
+  text: Splits return on equity into net margin, asset turnover and the equity multiplier, which shows whether a return comes from operations or from leverage.
+duration:
+  name: Duration
+  text: How sensitive a bond's price is to interest rates. A duration of 8 means the price falls roughly 8% when yields rise one percentage point.
+convexity:
+  name: Convexity
+  text: The curvature of the price-yield relationship. It corrects the duration estimate for large rate moves.
+putcall:
+  name: Put-call parity
+  text: For European options, the call price minus the put price equals the share price minus the discounted strike. A check for any option pricer.
+saa:
+  name: SAA
+  text: Strategic asset allocation. The long-term mix of asset classes that fits the goals and risk limits of the investor.
+taa:
+  name: TAA
+  text: Tactical asset allocation. Short-term deviations from the strategic mix, based on market signals or views.
+alm:
+  name: ALM
+  text: Asset-liability management. Managing assets with the size and timing of future liabilities in mind, usually through duration and the funding ratio.
+fundingratio:
+  name: Funding ratio
+  text: The value of the assets divided by the value of the liabilities.
+black:
+  name: Black
+  text: A Python code formatter with one fixed style, so every file looks the same.
+  url: https://github.com/psf/black
+  link: Black
+ty:
+  name: ty
+  text: A fast type checker from Astral. It reads the type hints in your code and flags calls that do not match them.
+  url: https://docs.astral.sh/ty/
+  link: ty documentation
+bandit:
+  name: Bandit
+  text: A tool that scans Python code for common security problems.
+  url: https://github.com/PyCQA/bandit
+  link: Bandit
+codespell:
+  name: codespell
+  text: A tool that finds common misspellings in code and text files.
+  url: https://github.com/codespell-project/codespell
+  link: codespell
+azure:
+  name: Microsoft Azure
+  text: Microsoft's cloud platform. For a model it provides the compute, the access to language models through Microsoft Foundry, secret storage, identity and the pipelines that deploy your code.
+  url: https://azure.microsoft.com
+  link: azure.microsoft.com
+databricks:
+  name: Databricks
+  text: A data and AI platform on top of cloud storage. It holds governed tables in Unity Catalog, runs scheduled jobs and notebooks, and tracks experiments and evaluations.
+  url: https://www.databricks.com
+  link: databricks.com
+vibecoding:
+  name: Vibe coding
+  text: A term from early 2025 for building software by prompting an AI and accepting the result without reading the code.
+  url: https://en.wikipedia.org/wiki/Vibe_coding
+  link: Vibe coding on Wikipedia
+pep257:
+  name: PEP 257
+  text: "The conventions for docstrings in Python: what a docstring contains and how it is laid out."
+  url: https://peps.python.org/pep-0257/
+  link: PEP 257
+pep484:
+  name: PEP 484
+  text: The standard for type hints in Python, which let tools check that a function receives and returns the right kinds of values.
+  url: https://peps.python.org/pep-0484/
+  link: PEP 484

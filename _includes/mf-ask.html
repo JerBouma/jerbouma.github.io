@@ -1,0 +1,15 @@
+{%- comment -%}
+A question an analyst or PM would ask, answered by the model: the flow of agent, code and your own steps,
+the result and the three checks.
+question, nodes (see mf-flow.html), result, correct, consistent, reliable
+{%- endcomment -%}
+<div class="mf-ask"{% if include.tab %} data-tab="{{ include.tab }}"{% endif %}>
+  <div class="mf-ask__q"><b>Ask</b><span>{{ include.question }}</span></div>
+  {% include mf-flow.html nodes=include.nodes %}
+  <div class="mf-ask__r"><b>Result</b><span>{{ include.result }}</span></div>
+  <div class="mf-ask__checks">
+    <div class="mf-ask__check mf-ask__check--correct"><i class="fas fa-check" aria-hidden="true"></i><strong>Correct</strong><span>{{ include.correct }}</span></div>
+    <div class="mf-ask__check mf-ask__check--consistent"><i class="fas fa-fingerprint" aria-hidden="true"></i><strong>Consistent</strong><span>{{ include.consistent }}</span></div>
+    <div class="mf-ask__check mf-ask__check--reliable"><i class="fas fa-shield-halved" aria-hidden="true"></i><strong>Reliable</strong><span>{{ include.reliable }}</span></div>
+  </div>
+</div>

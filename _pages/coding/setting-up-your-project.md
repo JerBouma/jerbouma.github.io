@@ -1,351 +1,173 @@
 ---
 title: Setting up your Project
-seo_title: Set Up a Python Financial Modelling Project
-excerpt: "How to set up a financial model in Python: project management, directory structure, dependency management, a Git workflow and exceptions."
-description: "How to set up a financial model in Python: project management, directory structure, dependency management, a Git workflow and exceptions."
+seo_title: "Set Up Python for AI Agents: CLAUDE.md, Skills, Hooks | Modelling"
+excerpt: "How to set up agentic development for a financial model in Python: choosing an editor and agent, instruction files, rules, skills, hooks and MCP servers, and how best practices for a project translate into them."
+description: "Set up Python financial modelling for AI agents: choose an editor, write CLAUDE.md or AGENTS.md, add rules, skills, hooks and MCP servers, and turn best practices for dependencies, linting and Git into agent rules."
 permalink: /modelling/setting-up-your-project
 classes: wide-sidebar
 author_profile: false
 sidebar:
   nav: "modelling"
+redirect_from:
+  - /modelling/working-with-ai
 ---
 
-{% include mermaid.html %}
+With the architecture decided, the next step is setting up the project so an agent can work in it. Five building blocks do that: an instruction file, rules, {% include tip.html t="skill" label="skills" %}, {% include tip.html t="hook" label="hooks" %} and {% include tip.html t="mcp" label="MCP" %} servers. This page shows what each one looks like and where it goes, and ends with the best practices for a project translated into them.
 
-Once you can read Python comfortably and have a code editor with an assistant, it's time to start your own project and set up the tools that keep a model's quality high.
+## Choosing your Editor and Agent
 
-By applying the structure described here right from the start, you make sure that anything you build stays maintainable and can scale. This matters most when you share your model with others or plan to use it for a long time.
+{% capture editors %}laptop-code~{% include tip.html t="vscode" %}~Free, works with notebooks, and {% include tip.html t="copilot" %} has a free tier~Start here|code~{% include tip.html t="cursor" %}~An editor with the agent at its center~Agent first|terminal~{% include tip.html t="claudecode" label="Claude Code" %}~Runs in the terminal next to any editor~Larger changes{% endcapture %}
+{% include mf-cards.html tone="data" items=editors %}
 
-Your assistant will create most of this setup for you, often in a single request. You don't need to write these files yourself, but you do need to know what each one is for and what its settings do, because together they decide how your model is installed, checked and versioned, and how well the assistant can work in it. This page explains the purpose of each part and what to check.
+The choice matters less than it seems, because the tools share the same building blocks. What matters is that the editor shows every change as a diff, asks before it runs commands and works with Git, since reviewing is your part of the job.
 
-## Managing your Project
+## The Building Blocks
 
-Starting a new project begins with an empty folder named after the project (e.g., "FinanceToolkit"), opened in your editor, with Git initialized (`git init`) and connected to a remote repository (`git remote add origin URL`). You can ask your assistant to do all of this.
+Each building block is used at a different moment:
 
-Every project of mine contains the files below. A good request is to point the assistant to an existing project you trust, such as the [Finance Toolkit](https://github.com/JerBouma/FinanceToolkit){: target="_blank"} repository, and ask it to set up the same files for your new project. Then check each one against the descriptions here. This applies to both personal and professional projects.
+{% include mf-flow.html nodes="you~book~Instruction file~Read at the start of every session|you~folder-open~Rules~Loaded for matching files|agent~robot~Skills~Loaded when the task fits|data~plug~MCP servers~Used when data or tools are needed|logic~bolt~Hooks~Run automatically, without the agent" legend="you~Guidance the agent reads|agent~Loaded on demand|data~Connections|logic~Always, in code" %}
 
-This consists of the following files:
+In a project they are a few files. This is the layout used in the examples below:
 
-- **README.md**: Includes a (short) description of the repository with useful links, similar to the file you are currently reading.
-- **.gitignore**: Includes Python-specific and project-specific exclusions (e.g., `.idea`, `.vscode`, `.venv`, `.pytest_cache`, `.DS_Store`). See [the Finance Toolkit's `.gitignore`](https://github.com/JerBouma/FinanceToolkit/blob/main/.gitignore){: target="_blank"} for an example.
-- **pyproject.toml**: Includes build setups, linter configurations, and dependencies ([example](https://github.com/JerBouma/FinanceToolkit/blob/main/pyproject.toml){: target="_blank"}). This file is central to the project, containing all necessary information to run it. It succeeds the older `setup.py` and `setup.cfg` files. Read more about it in [PEP 518](https://peps.python.org/pep-0518/){: target="_blank"}.
-- **.pre-commit-config.yaml**: A configuration file for `pre-commit`. It specifies which linters should run before code is committed, which helps keep the code quality high ([example](https://github.com/JerBouma/FinanceToolkit/blob/main/.pre-commit-config.yaml){: target="_blank"}). Activate it by running `pre-commit install` in the terminal.
-
-These files are there to make the model last. For example, if you are still using `append` in Pandas, you haven't kept up with package dependencies, as this functionality was deprecated in v1.4.0 ([January 2022](https://pandas.pydata.org/docs/whatsnew/v1.4.0.html#deprecated-dataframe-append-and-series-append){: target="_blank"}). Failing to keep up with these developments means that without code changes, you'll be stuck on older versions like Pandas v1.4.0 and consequently, older Python versions like 3.8 and 3.9.
-
-## Directory Structure
-
-The folder structure could look like the following, with emphasis on the `financetoolkit` folder containing the actual financial models:
-
-![Folder structure of the financetoolkit package showing its module layout](/assets/images/modelling/setting-up-your-project/financetoolkit.png)
-
-The `tests` folder mirrors this structure but contains unit tests for `pytest`:
-
-![Folder structure of the tests directory mirroring the financetoolkit package](/assets/images/modelling/setting-up-your-project/tests.png)
-
-You can modify this structure, as long as the model is organized in a way that you and others can understand and maintain.
-
-For instance, my [FinanceToolkit](https://github.com/JerBouma/FinanceToolkit){: target="_blank"} package follows this exact structure. You'll find a similar structure in other projects such as [OpenBB](https://github.com/openbq-org/OpenBB){: target="_blank"}, a major open-source finance project. This structure can also be expanded, for example, by adding `_view` modules.
-
-In any case, using the structure described above clarifies the location and purpose of each file, as discussed further in [Structure your Model](/modelling/structure-your-model). A predictable structure also helps AI assistants: when tests mirror the model and every module has a clear name, an assistant (and a colleague) knows where new code and its test belong.
-
-## Dependency Management
-
-Your model is much more likely to keep working over the next few years if you keep its dependencies up to date. This involves defining the <u>minimum</u> required versions of Python, Pandas, NumPy, SciPy, and other libraries for the model to function correctly. It would look something like this in the `pyproject.toml` file:
-
-```toml
-[project]
-requires-python = ">=3.10, <3.13"
-dependencies = [
-    "pandas[computation,performance,plot]>=2.1.0",
-    "requests>=2.31.0",
-    "scikit-learn>=1.3.1",
-]
-
-[dependency-groups]
-dev = [
-    "pytest>=7.4.1",
-    "codespell>=2.2.5",
-    "black>=23.7.0",
-    "pytest-mock>=3.11.1",
-    "pytest-recording>=0.13.0",
-    "pytest-cov>=4.1.0",
-    "ruff>=0.0.287",
-    "pytest-timeout>=2.1.0",
-    "pytest-recorder>=0.2.3",
-    "ipykernel>=6.25.2",
-]
+```text
+my-model/
+├── CLAUDE.md                     instruction file (AGENTS.md for other tools)
+├── .mcp.json                     MCP servers shared by the project
+├── .github/
+│   └── copilot-instructions.md   the same guidance for GitHub Copilot
+└── .claude/
+    ├── settings.json             hooks and permissions
+    ├── hooks/
+    │   └── block-pip.sh
+    ├── rules/
+    │   └── model-layer.md
+    └── skills/
+        └── add-metric/
+            └── SKILL.md
 ```
 
-This example uses the dependency manager **uv**, a fast tool written in Rust that handles dependency resolution, virtual environment creation, and package installation. It is much faster than alternatives like pip or Poetry and supports the standard `pyproject.toml` format. The uv documentation is well written and worth reading, see [docs.astral.sh/uv](https://docs.astral.sh/uv/){: target="_blank"}.
+## Instruction Files
 
-In practice your assistant runs these commands when it needs a new package, so review what it adds: every dependency is code you rely on and have to keep up to date. Once set up, you can add dependencies using `uv add` (e.g., `uv add pandas`). This command adds the package (like pandas) to the `[project]` dependencies section. With dependencies listed, running `uv sync` installs them all within a virtual environment that uv manages automatically. This command also creates a `uv.lock` file, which records the exact versions of all installed packages and their sub-dependencies. Because the versions are locked, builds are reproducible.
+The instruction file is the README for your agent. Claude Code reads `CLAUDE.md`, while Codex, Copilot and many others read `AGENTS.md`, an open convention. Put it at the root of the repository, and in Claude Code run `/init` to draft a first version. A short one for a financial model, in `CLAUDE.md`:
 
-___
+```markdown
+# Equity analysis model
 
-**Pro-tip:** Keeping track of new versions for every package can be tedious, so consider using `extras` as defined with Pandas. These optional dependency groups bundle related packages (like those needed for data wrangling), simplifying maintenance. See [pandas' recommended dependencies](https://pandas.pydata.org/docs/getting_started/install.html#install-recommended-dependencies).
+Python 3.12, managed with uv. Layers: models/ (pure calculations),
+controllers/ (orchestration), views/ (charts), tests/ (mirrors models/).
 
-___
+## Commands
+- Install: `uv sync`
+- Test: `uv run pytest`
+- Lint and format: `uv run ruff check --fix && uv run ruff format`
 
-Additionally, the `[dependency-groups]` section lists dependencies relevant only for development. As a user running the model, you only need the core dependencies listed under `[project]` dependencies. As a developer, you need these additional tools for tasks like running tests, linting, etc.
-
-
-{: .notice--info}
-<b>Why uv over requirements.txt or pip?</b><br>uv is a proper dependency manager that understands the relationships between packages. A `requirements.txt` only lists packages and doesn't prevent incompatible installations, whereas uv resolves the dependencies, and does so quickly thanks to its Rust-based implementation. Pip is a package installer, <u>not</u> a dependency manager, making it less suitable for maintaining consistent environments. While alternatives like Poetry and `pipenv` exist, I prefer uv because of its speed, its adherence to Python standards, and its [rapidly growing adoption](https://docs.astral.sh/uv/){: target="_blank"}.
-
-This is what the installation process looks like:
-
-```shell
-FinanceToolkit % uv sync
-Resolved 72 packages in 0.8s
-Installed 72 packages in 1.2s
- + six==1.16.0
- + asttokens==2.4.1
- + executing==2.0.0
- + idna==3.4
- + multidict==6.0.4
- + parso==0.8.3
- + platformdirs==3.11.0
- + ...
-```
-And this is what adding a new dependency (including extras) looks like:
-
-```shell
-FinanceToolkit % uv add "pandas[computation,performance,plot]"
-Resolved 87 packages in 0.6s
-Installed 15 packages in 0.9s
- + pytz==2023.3.post1
- + tzdata==2023.3
- + contourpy==1.2.0
- + cycler==0.12.1
- + fonttools==4.44.0
- + kiwisolver==1.4.5
- + llvmlite==0.41.1
- + pandas==2.1.2
- + pillow==10.1.0
- + pyparsing==3.1.1
- + bottleneck==1.3.7
- + matplotlib==3.8.1
- + numba==0.58.1
- + numexpr==2.8.7
- + xarray==2023.10.1
+## Conventions
+- Percentages are stored as fractions (0.05, not 5).
+- Models never fetch data or plot. Controllers fetch, views plot.
+- Every new function gets a test with expected values from a hand calculation.
+- Never rewrite recorded test results to make a test pass.
 ```
 
-This addition will then be reflected in the `pyproject.toml` file:
+Keep it to a page, write rules instead of essays and include the commands. Whenever the agent gets something wrong twice, add the missing line.
 
-```toml
-[project]
-requires-python = ">=3.10, <3.13"
-dependencies = [
-    "pandas[computation,performance,plot]>=2.1.2",  # <-- Added
-    "requests>=2.31.0",
-    "scikit-learn>=1.3.1",
-]
+## Rules
+
+A rule applies to part of the project, so the instruction file stays short. In Claude Code, rules live in `.claude/rules/` and a `paths` list limits them to matching files. GitHub Copilot uses `.github/instructions/` with an `applyTo` pattern for the same idea. A rule for the model layer, in `.claude/rules/model-layer.md`:
+
+```markdown
+---
+paths:
+  - "models/**/*.py"
+---
+# Model layer
+- Functions take numbers or a DataFrame and return numbers.
+- Annualise daily returns with 252 trading days unless the function takes `periods`.
+- Name the definition in the docstring, for example "trailing twelve months earnings".
 ```
 
-### Setting up Linters
+Rules are where your domain knowledge goes: which definition of a ratio you use, how quarterly and annual data combine, which data sources are allowed.
 
-Linters are tools that analyze code to detect errors, enforce style guidelines, and suggest improvements. They range from code formatters and spell checkers to tools identifying potential bugs or security vulnerabilities. I recommend the following linters to check code quality and consistency before committing changes via Git:
+## Skills
 
-- [**Black**](https://github.com/psf/black): A PEP 8 compliant opinionated formatter, maintained by the Python Software Foundation.
-- [**Ruff**](https://github.com/astral-sh/ruff): A fast linter that combines the functionality of tools like Flake8 (and its plugins), isort, pydocstyle, yesqa, eradicate, pyupgrade, and autoflake.
-- [**ty**](https://docs.astral.sh/ty/): A fast type checker by Astral (the creators of Ruff and uv) that verifies type hints to help ensure correct usage of variables and functions.
-- [**bandit**](https://github.com/PyCQA/bandit): Designed to find common security vulnerabilities in Python code.
-- [**codespell**](https://github.com/codespell-project/codespell): Identifies common misspellings in code and text files.
+A skill is a recurring task written down once. The agent sees only its short description and loads the steps when a task matches, so you can keep many detailed skills without cluttering every session. In Claude Code a project skill is a folder in `.claude/skills/`. The skill for adding a metric, in `.claude/skills/add-metric/SKILL.md`:
 
-These linters can be configured within the `pyproject.toml` file, as shown below:
-
-```toml
-[tool.ruff]
-line-length = 122
-select = ["E", "W", "F", "Q", "W", "S", "UP", "I", "PD", "SIM", "PLC", "PLE", "PLR", "PLW"]
-ignore = ["S105", "S106", "S107", "PLR0913", "S310", "S301"]
-exclude = ["conftest.py"]
-
-[tool.ruff.isort]
-combine-as-imports = true
-force-wrap-aliases = true
-
-[tool.isort]
-profile = "black"
-line_length = 122
-skip_gitignore = true
-combine_as_imports = true
-
-[tool.codespell]
-ignore-words-list = 'te,hsi'
-skip = '*.json,./.git,pyproject.toml,uv.lock,examples'
-
-[tool.ty]
-# See https://docs.astral.sh/ty/ for configuration options
+```markdown
+---
+name: add-metric
+description: Adds a financial metric with its calculation, controller method and test. Use when the user asks for a new ratio or indicator.
+---
+1. Write the pure function in `models/` with a docstring that states the formula.
+2. Add a controller method that fetches the inputs and calls it.
+3. Add a test in `tests/` with expected values from a hand calculation.
+4. Run `uv run pytest` and report a failure instead of editing the test.
 ```
 
-The `.pre-commit-config.yaml` file configures which linters should be run automatically before code is committed. Running `pre-commit install` sets up Git hooks based on this file.
+Good candidates are tasks you explain more than once: adding a metric or a data source, updating a model after a dependency changes, preparing a release.
 
-{: .notice--info}
-I recommend downloading [this .pre-commit-config.yaml file](https://github.com/JerBouma/FinanceToolkit/blob/main/.pre-commit-config.yaml){: target="_blank"} as a starting template for your projects. Feel free to modify it, but it provides a solid foundation using common linters.
+## Hooks
 
-With the hooks installed, these checks will run automatically on each `git commit`. For example, the output during a commit might look like this:
+Instructions, rules and skills are guidance, and the agent follows them most of the time. A hook is a command the tool itself runs at a fixed moment, so it happens whether the agent remembers or not. In Claude Code hooks are set in `.claude/settings.json`. This one runs a script before every shell command:
 
-```shell
-(base) FinanceToolkit % git commit -m "v1.5.0 Release featuring Threading"
-check for merge conflicts................................................Passed
-detect private key.......................................................Passed
-black....................................................................Failed
-- hook id: black
-- files were modified by this hook
-
-reformatted financetoolkit/fundamentals_model.py
-
-All done! ✨ 🍰 ✨
-1 file reformatted, 1 file left unchanged.
-
-ruff.....................................................................Failed
-- hook id: ruff
-- exit code: 1
-
-financetoolkit/helpers.py:75:33: PLR2004 Magic value used in comparison.
-Found 1 error.
-
-codespell................................................................Passed
-ty.......................................................................Passed
+```json
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          { "type": "command", "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/block-pip.sh" }
+        ]
+      }
+    ]
+  }
+}
 ```
 
-This output shows which linters passed and failed based on the files staged for the commit. In this example, Black failed because it needed to reformat a file, and Ruff failed because it detected a 'magic value' (a hardcoded number without clear meaning). There are several ways to address these failures:
+The script reads the command from standard input. Exit code 2 blocks it and sends the message back to the agent, which then tries `uv add` instead. It is `.claude/hooks/block-pip.sh`, and it needs `jq`:
 
-1.  **Refactor:** Introduce a named constant for the magic value. This is generally the preferred approach as it improves code readability.
-2.  **Suppress:** Add a `# noqa` comment to the specific line causing the issue. This is suitable if the code is already self-explanatory despite the linter warning (e.g., `if len(df.columns) == 1: # noqa`).
-3.  **Configure:** Add an exception rule in the `pyproject.toml` or `.pre-commit-config.yaml` file to ignore this specific error type project-wide. This is generally discouraged as it hides potential issues, but might be acceptable in specific circumstances.
-
-After resolving the issues (e.g., by letting Black reformat and refactoring the magic value, then staging the changes again), the commit can proceed. The benefit of pre-commit hooks is that code quality checks run automatically *before* the commit is finalized. They apply to every line regardless of who wrote it, which makes them a useful first check on code generated by an AI assistant as well.
-
-```shell
-(base) FinanceToolkit % git commit -m "v1.5.0 Release featuring Threading"
-check for merge conflicts................................................Passed
-detect private key.......................................................Passed
-black....................................................................Passed
-ruff.....................................................................Passed
-codespell................................................................Passed
-ty.......................................................................Passed
-[main eb9140d] v1.5.0 Release featuring Threading
- 5 files changed, 683 insertions(+), 729 deletions(-)
+```bash
+#!/bin/bash
+COMMAND=$(jq -er '.tool_input.command // ""') || exit 2
+if echo "$COMMAND" | grep -qE '(^|[;&|[:space:]])pip3? install'; then
+  echo "Blocked: use 'uv add <package>' instead of pip install." >&2
+  exit 2
+fi
+exit 0
 ```
 
-### Creating a Git Workflow
+A `PostToolUse` hook works the same way and can format and lint every Python file right after an edit, so your review stays on whether the finance is right.
 
-When working with code, you should follow a Git workflow that separates development from production environments. This matters even more with an assistant: let it work on a separate branch, review its changes as a pull request, and only then merge them into the code you rely on. The complexity of the workflow can depend on whether you are working alone or in a team; avoid unnecessary complexity. For example, requiring self-approval of Pull Requests (PRs) from a feature branch is unnecessary if you are the sole developer.
+## MCP Servers
 
-{: .notice--info}
-I recommend using Git even for private projects. Platforms like GitHub offer private repositories for this purpose. The main benefit of Git is version control: you can easily track changes, revert to previous states if mistakes are made, and manage different versions or features concurrently.
+{% include tip.html t="mcp" label="MCP servers" %} are how an agent reaches a database or financial data, and the ones a project shares are listed in `.mcp.json` at the repository root. The [Finance Toolkit MCP server](/projects/financetoolkit/mcp) gives an agent the same 1400+ calculations as the Python package, so it can check a ratio against the reported figure or run an analysis. Only connect servers you trust, and be careful with servers that can change data and not only read it.
 
-A common approach, especially for solo developers, involves at least these branches:
+## A Workflow that Keeps You in Control
 
--   **main**: This branch represents the stable, production-ready code. Direct pushes to `main` should be avoided; changes should be merged from a development branch.
--   **develop**: This branch contains the latest development changes, potentially unstable but integrating new features. If working alone, you might push directly here. In a team, changes are typically merged from feature branches.
+With these files in place, a small change goes straight to the agent and a larger one gets a plan first:
 
-This leads to a workflow visualized as follows:
+<div class="mf-arch"><svg viewBox="0 0 770 330" role="img" aria-label="The change loop: small tasks go straight to the change, larger ones get a plan and an approval first" xmlns="http://www.w3.org/2000/svg"><defs><marker id="mfah-11-agent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="#f97316"/></marker><marker id="mfah-11-test" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="#fb7185"/></marker><marker id="mfah-11-logic" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="#0ea5e9"/></marker><marker id="mfah-11-you" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="#22c55e"/></marker><linearGradient id="mfsh-11" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".13"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="mfg-11-0" gradientUnits="userSpaceOnUse" x1="169.0" y1="50.0" x2="601.0" y2="50.0"><stop offset="0" stop-color="#22c55e"/><stop offset="1" stop-color="#f97316"/></linearGradient><linearGradient id="mfg-11-1" gradientUnits="userSpaceOnUse" x1="169.0" y1="86.3" x2="221.0" y2="113.7"><stop offset="0" stop-color="#22c55e"/><stop offset="1" stop-color="#f97316"/></linearGradient><linearGradient id="mfg-11-2" gradientUnits="userSpaceOnUse" x1="359.0" y1="150.0" x2="411.0" y2="150.0"><stop offset="0" stop-color="#f97316"/><stop offset="1" stop-color="#22c55e"/></linearGradient><linearGradient id="mfg-11-3" gradientUnits="userSpaceOnUse" x1="549.0" y1="113.7" x2="601.0" y2="86.3"><stop offset="0" stop-color="#22c55e"/><stop offset="1" stop-color="#f97316"/></linearGradient><linearGradient id="mfg-11-4" gradientUnits="userSpaceOnUse" x1="670.0" y1="102.0" x2="670.0" y2="218.0"><stop offset="0" stop-color="#f97316"/><stop offset="1" stop-color="#0ea5e9"/></linearGradient><linearGradient id="mfg-11-5" gradientUnits="userSpaceOnUse" x1="601.0" y1="270.0" x2="549.0" y2="270.0"><stop offset="0" stop-color="#0ea5e9"/><stop offset="1" stop-color="#fb7185"/></linearGradient><linearGradient id="mfg-11-6" gradientUnits="userSpaceOnUse" x1="411.0" y1="270.0" x2="359.0" y2="270.0"><stop offset="0" stop-color="#fb7185"/><stop offset="1" stop-color="#22c55e"/></linearGradient></defs><path class="mf-arch__base" d="M169.0 50.0 L601.0 50.0" stroke="url(#mfg-11-0)"/><path class="mf-arch__flow" d="M169.0 50.0 L601.0 50.0" stroke="url(#mfg-11-0)" marker-end="url(#mfah-11-agent)"/><path class="mf-arch__base" d="M169.0 86.3 Q185.0 119.0 221.0 113.7" stroke="url(#mfg-11-1)"/><path class="mf-arch__flow" d="M169.0 86.3 Q185.0 119.0 221.0 113.7" stroke="url(#mfg-11-1)" marker-end="url(#mfah-11-agent)"/><path class="mf-arch__base" d="M359.0 150.0 L411.0 150.0" stroke="url(#mfg-11-2)"/><path class="mf-arch__flow" d="M359.0 150.0 L411.0 150.0" stroke="url(#mfg-11-2)" marker-end="url(#mfah-11-you)"/><path class="mf-arch__base" d="M549.0 113.7 Q585.0 119.0 601.0 86.3" stroke="url(#mfg-11-3)"/><path class="mf-arch__flow" d="M549.0 113.7 Q585.0 119.0 601.0 86.3" stroke="url(#mfg-11-3)" marker-end="url(#mfah-11-agent)"/><path class="mf-arch__base" d="M670.0 102.0 L670.0 218.0" stroke="url(#mfg-11-4)"/><path class="mf-arch__flow" d="M670.0 102.0 L670.0 218.0" stroke="url(#mfg-11-4)" marker-end="url(#mfah-11-logic)"/><path class="mf-arch__base" d="M601.0 270.0 L549.0 270.0" stroke="url(#mfg-11-5)"/><path class="mf-arch__flow" d="M601.0 270.0 L549.0 270.0" stroke="url(#mfg-11-5)" marker-end="url(#mfah-11-test)"/><path class="mf-arch__base" d="M411.0 270.0 L359.0 270.0" stroke="url(#mfg-11-6)"/><path class="mf-arch__flow" d="M411.0 270.0 L359.0 270.0" stroke="url(#mfg-11-6)" marker-end="url(#mfah-11-you)"/><g class="mf-arch__node mf-t-you"><rect class="mf-arch__card" x="35.0" y="2.0" width="130" height="96" rx="14"/><rect x="35.0" y="2.0" width="130" height="96" rx="14" fill="url(#mfsh-11)"/><circle class="mf-arch__badge" cx="100.0" cy="23.0" r="13.5"/><text class="mf-arch__icon" x="100.0" y="28.0" text-anchor="middle"></text><text class="mf-arch__name" x="100.0" y="58.0" text-anchor="middle">Task</text><text class="mf-arch__sub" x="100.0" y="72.0" text-anchor="middle">You describe</text><text class="mf-arch__sub" x="100.0" y="84.0" text-anchor="middle">one change</text></g><g class="mf-arch__node mf-t-agent"><rect class="mf-arch__card" x="605.0" y="2.0" width="130" height="96" rx="14"/><rect x="605.0" y="2.0" width="130" height="96" rx="14" fill="url(#mfsh-11)"/><circle class="mf-arch__badge" cx="670.0" cy="23.0" r="13.5"/><text class="mf-arch__icon" x="670.0" y="28.0" text-anchor="middle"></text><text class="mf-arch__name" x="670.0" y="58.0" text-anchor="middle">Change</text><text class="mf-arch__sub" x="670.0" y="72.0" text-anchor="middle">The agent</text><text class="mf-arch__sub" x="670.0" y="84.0" text-anchor="middle">edits files</text></g><g class="mf-arch__node mf-t-agent mf-arch__node--opt"><rect class="mf-arch__card" x="225.0" y="102.0" width="130" height="96" rx="14"/><rect x="225.0" y="102.0" width="130" height="96" rx="14" fill="url(#mfsh-11)"/><circle class="mf-arch__badge" cx="290.0" cy="123.0" r="13.5"/><text class="mf-arch__icon" x="290.0" y="128.0" text-anchor="middle"></text><text class="mf-arch__name" x="290.0" y="158.0" text-anchor="middle">Plan</text><text class="mf-arch__sub" x="290.0" y="172.0" text-anchor="middle">The agent</text><text class="mf-arch__sub" x="290.0" y="184.0" text-anchor="middle">proposes steps</text></g><g class="mf-arch__node mf-t-you mf-arch__node--opt"><rect class="mf-arch__card" x="415.0" y="102.0" width="130" height="96" rx="14"/><rect x="415.0" y="102.0" width="130" height="96" rx="14" fill="url(#mfsh-11)"/><circle class="mf-arch__badge" cx="480.0" cy="123.0" r="13.5"/><text class="mf-arch__icon" x="480.0" y="128.0" text-anchor="middle"></text><text class="mf-arch__name" x="480.0" y="158.0" text-anchor="middle">Approve</text><text class="mf-arch__sub" x="480.0" y="172.0" text-anchor="middle">You read</text><text class="mf-arch__sub" x="480.0" y="184.0" text-anchor="middle">the plan</text></g><g class="mf-arch__node mf-t-logic"><rect class="mf-arch__card" x="605.0" y="222.0" width="130" height="96" rx="14"/><rect x="605.0" y="222.0" width="130" height="96" rx="14" fill="url(#mfsh-11)"/><circle class="mf-arch__badge" cx="670.0" cy="243.0" r="13.5"/><text class="mf-arch__icon" x="670.0" y="248.0" text-anchor="middle"></text><text class="mf-arch__name" x="670.0" y="278.0" text-anchor="middle">Hooks</text><text class="mf-arch__sub" x="670.0" y="292.0" text-anchor="middle">Format and lint</text><text class="mf-arch__sub" x="670.0" y="304.0" text-anchor="middle">every file</text></g><g class="mf-arch__node mf-t-test"><rect class="mf-arch__card" x="415.0" y="222.0" width="130" height="96" rx="14"/><rect x="415.0" y="222.0" width="130" height="96" rx="14" fill="url(#mfsh-11)"/><circle class="mf-arch__badge" cx="480.0" cy="243.0" r="13.5"/><text class="mf-arch__icon" x="480.0" y="248.0" text-anchor="middle"></text><text class="mf-arch__name" x="480.0" y="278.0" text-anchor="middle">Tests</text><text class="mf-arch__sub" x="480.0" y="292.0" text-anchor="middle">Recorded results</text><text class="mf-arch__sub" x="480.0" y="304.0" text-anchor="middle">flag changes</text></g><g class="mf-arch__node mf-t-you"><rect class="mf-arch__card" x="225.0" y="222.0" width="130" height="96" rx="14"/><rect x="225.0" y="222.0" width="130" height="96" rx="14" fill="url(#mfsh-11)"/><circle class="mf-arch__badge" cx="290.0" cy="243.0" r="13.5"/><text class="mf-arch__icon" x="290.0" y="248.0" text-anchor="middle"></text><text class="mf-arch__name" x="290.0" y="278.0" text-anchor="middle">Review</text><text class="mf-arch__sub" x="290.0" y="292.0" text-anchor="middle">You read</text><text class="mf-arch__sub" x="290.0" y="304.0" text-anchor="middle">the diff</text></g><g class="mf-arch__lab"><rect x="314.0" y="38.0" width="142.0" height="24" rx="12"/><text x="332.0" y="54.0">Small, isolated task</text></g><g class="mf-arch__lab"><rect x="139.3" y="97.5" width="101.4" height="24" rx="12"/><text x="157.3" y="113.5">Larger change</text></g></svg></div>
 
-<div class="mermaid">
-gitGraph LR:
-    commit tag:"v1.0.0"
-    branch develop
-    commit
-    commit
-    commit
-    checkout main
-    merge develop tag:"v1.1.0"
-    checkout develop
-    commit
-    commit
-    checkout main
-    merge develop tag:"v1.1.1"
-    checkout develop
-    commit
-    commit
-    commit
-    commit
-    checkout main
-    merge develop tag:"v1.2.0"
-</div>
+Four habits make the biggest difference:
 
-When working in a team, you need a more structured workflow with code reviews and testing before merging into the `develop` branch. This prevents issues in one feature branch from affecting others. Additional branches often used in team workflows include:
+{% include mf-cards.html tone="you" cols=2 items="list-check~Keep tasks small~Add the operating margin, not the profitability module|diagram-project~Plan the larger changes~Several files or a new definition: check a plan before any code|vial~Read the test result~A passing test only means something if the expected values are right|file-lines~Turn corrections into files~Corrected twice means a line in the instruction file, a rule or a skill" %}
 
--   **feature/***: These branches are created for specific new features or tasks. Work is done here, and changes are merged into `develop` (usually via Pull Requests). Feature branches are typically deleted after merging. The graph below simplifies this by showing a single 'feature' branch, but many exist in practice.
--   **hotfix/***: These branches are used to address critical bugs found in the production (`main`) branch that require immediate fixes. They branch off `main` and are merged back into both `main` and `develop`.
+After each change, review the diff with the [checklist](/modelling/structure-your-model#reviewing-ai-written-code).
 
-This team workflow can be visualized as:
+## Best Practices as Rules, Hooks and Skills
 
-<div class="mermaid">
-gitGraph LR:
-    commit tag:"v1.0.0"
-    branch feature
-    commit
-    commit
-    branch develop
-    commit
-    checkout feature
-    commit
-    commit
-    checkout develop
-    merge feature
-    checkout main
-    merge develop tag:"v1.1.0"
-    branch hotfix
-    commit
-    checkout main
-    merge hotfix tag:"v1.1.1"
-    checkout feature
-    commit
-    checkout develop
-    merge feature
-    checkout main
-    merge develop tag:"v1.2.0"
-</div>
+A project that lasts rests on a few well-known practices. Your agent knows most of them in general. What it does not know is how you want them applied here, and what it must never do. This table maps each practice to the building block that holds it:
 
-This is one common way to structure Git workflows; many variations exist (e.g., Gitflow, GitHub Flow). What matters is that the workflow suits your project and team and clearly separates production code from ongoing development.
+| Practice | Pointer | Where it goes |
+|:--|:--|:--|
+| **Folder structure** | Mirror the architecture: one folder per layer, a `tests` folder that follows the same layout | **Instruction file** (the layout) and a **rule** for model files |
+| **Dependencies** | One manager, such as {% include tip.html t="uv" %}, with minimum versions in `pyproject.toml`; review every package it adds | **Rule** ("add packages with `uv add`") and a **hook** that blocks `pip install` |
+| **Style and quality** | A formatter and linters such as {% include tip.html t="ruff" %} and {% include tip.html t="black" %}, also checked before every commit | **Hook** after every edit, plus pre-commit for what slips through |
+| **Git workflow** | Short branches, small commits, a pull request for every change, never a direct push to the main branch | **Rule** for the workflow, a **hook** that blocks pushes to main and a **skill** that opens the pull request |
+| **Secrets and ignored files** | Keys in environment variables, a `.gitignore` for `.env`, caches and virtual environments | **Hook** that blocks edits to `.env` and a rule that says where keys live |
+| **Tests** | A test for every function, recorded results, run on every change | **Hook** that runs the tests of the touched module and a **skill** for adding a metric with its test |
+| **Documentation** | Docstrings in one format, documentation built from them | **Rule** for the docstring format and a **skill** to update the docs |
 
-### Adding Git Exceptions
+A rule tells the agent what you want, a hook makes sure it happens, and a skill packages a task you repeat. If a practice must never be skipped, make it a hook. If it needs judgment, write a rule and review the result.
 
-The `.gitignore` file specifies intentionally untracked files that Git should ignore. This is useful for excluding generated files (like compiled code), local configuration (IDE settings), sensitive data, or temporary files (like Jupyter Notebook checkpoints). This file is essential when using version control. If you aren't using Git yet, consider adopting it for its change tracking and versioning.
-
-An example `.gitignore` file might look like this:
-
-```shell
-# FinanceToolkit Specific
-*.ipynb
-!examples/*.ipynb
-
-# Byte-compiled / optimized / DLL files
-__pycache__/
-*.py[cod]
-*$py.class
-.DS_Store
-.ipynb_checkpoints/
-.DS_Store
-
-# C extensions
-*.so
-
-# Distribution / packaging
-.Python
-build/
-develop-eggs/
-dist/
-```
-
-### Instructions for AI Assistants
-
-If you work with an AI assistant that edits your project directly, such as Claude Code, GitHub Copilot or Cursor, it helps to write down how the project works in a file at the root of the repository. Common names are `AGENTS.md`, `CLAUDE.md` or `.github/copilot-instructions.md`, depending on the tool. The assistant reads this file before it starts, the same way a new colleague would read the README.
-
-Keep it short and specific. For a financial model it could cover:
-
-- **The structure:** where models, views, controllers and helpers live, and that every function gets a matching test.
-- **The conventions:** PEP 8, type hints, Google-style docstrings, and the linters that must pass before a commit.
-- **The workflow:** which commands install the project (`uv sync`) and run the tests (`pytest tests`), and that recorded test output is never rewritten without a review.
-- **The domain rules:** for example, that ratios are calculated from the reported statements, that percentages are stored as fractions, or which data sources may be used.
-
-Writing this file is also a good test of your own understanding: if you can't describe your project's structure in a few lines, it is probably not clear enough yet. [Working with AI](/modelling/working-with-ai) covers these files in depth, together with rules, Skills, hooks and MCP servers.
-
-Once these setup steps are complete, it's time to focus on structuring your model's code. Visit [Structure your Model](/modelling/structure-your-model) to continue!
-
-[Structure your Model](/modelling/structure-your-model){: .btn .btn--info .btn--large .align-center}
+[Designing Financial Models](/modelling/designing-financial-models){: .btn .btn--info .btn--large .align-center}
+{% include tips-script.html %}

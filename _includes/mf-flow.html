@@ -1,0 +1,21 @@
+{%- comment -%}
+A row of components joined by arrows, drawn in HTML and CSS (no script).
+nodes: "type~icon~Title~Subtitle|..."  (types: you, logic, agent, data, model, view, controller, test, helper)
+{%- endcomment -%}
+{%- assign nodes = include.nodes | split: "|" -%}
+<div class="mf-flow{% if include.stack %} mf-flow--stack{% endif %}">
+  {%- for nd in nodes %}{% assign f = nd | split: "~" %}
+  <div class="mf-flow__node mf-t-{{ f[0] }}">
+    <i class="fas fa-{{ f[1] }}" aria-hidden="true"></i>
+    <strong>{{ f[2] }}</strong>
+    {%- if f[3] %}<span>{{ f[3] }}</span>{% endif %}
+  </div>
+  {%- unless forloop.last %}<div class="mf-flow__arrow" aria-hidden="true"><i class="fas fa-arrow-right"></i></div>{% endunless %}
+  {%- endfor %}
+</div>
+{%- if include.legend %}
+<div class="mf-legend">
+  {%- assign leg = include.legend | split: "|" -%}
+  {%- for l in leg %}{% assign f = l | split: "~" %}<span class="mf-t-{{ f[0] }}"><i></i>{{ f[1] }}</span>{% endfor %}
+</div>
+{%- endif %}
