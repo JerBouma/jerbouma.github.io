@@ -184,6 +184,10 @@ def charts() -> tuple[dict, dict]:
     facts["mr years bn"] = mr_years.round(3).to_dict()
     mr_eps = mr_income["Net Income"] / mr_income["Weighted Average Shares Diluted"]
     facts["mr pe at peak on 2021 eps"] = round(mr.loc[mr_peak, "close"] / mr_eps["2021"], 1)
+    mr_q = income_statement("MRNA", key, "2020-01-01", "2021-12-31", quarterly=True)
+    mr_q_eps = (mr_q["Net Income"] / mr_q["Weighted Average Shares Diluted"]).loc["2020Q3":"2021Q2"]
+    facts["mr trailing pe at peak (four quarters to June 2021)"] = round(mr.loc[mr_peak, "close"] / mr_q_eps.sum(), 1)
+    facts["5 Jun 2000 vs record %"] = round((daily.loc["2000-06-05", "close"] / daily.loc[peak, "close"] - 1) * 100, 1)
     return out, facts
 
 
