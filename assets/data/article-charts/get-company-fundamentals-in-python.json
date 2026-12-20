@@ -1,0 +1,399 @@
+{
+ "charts": {
+  "pyfund-netflix": {
+   "type": "tabs",
+   "title": "Netflix's income statement",
+   "subtitle": "Revenue, operating income and net income per fiscal year, 2021 to 2025",
+   "source": "Company filings via FinancialModelingPrep, fiscal years to 2025, retrieved 20 December 2026",
+   "tabs": [
+    {
+     "label": "Amounts",
+     "type": "bar",
+     "title": "",
+     "x": [
+      "2021",
+      "2022",
+      "2023",
+      "2024",
+      "2025"
+     ],
+     "format": "usd",
+     "series": [
+      {
+       "name": "Revenue",
+       "data": [
+        29697844000.0,
+        31615550000.0,
+        33723297000.0,
+        39000966000.0,
+        45183036000.0
+       ]
+      },
+      {
+       "name": "Operating Income",
+       "data": [
+        6194509000.0,
+        5632831000.0,
+        6954003000.0,
+        10417614000.0,
+        13326603000.0
+       ]
+      },
+      {
+       "name": "Net Income",
+       "data": [
+        5116228000.0,
+        4491924000.0,
+        5407990000.0,
+        8711631000.0,
+        10981201000.0
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Growth",
+     "type": "bar",
+     "title": "",
+     "x": [
+      "2022",
+      "2023",
+      "2024",
+      "2025"
+     ],
+     "format": "percent",
+     "series": [
+      {
+       "name": "Revenue",
+       "data": [
+        0.0646,
+        0.0667,
+        0.1565,
+        0.1585
+       ]
+      },
+      {
+       "name": "Operating Income",
+       "data": [
+        -0.0907,
+        0.2345,
+        0.4981,
+        0.2792
+       ]
+      },
+      {
+       "name": "Net Income",
+       "data": [
+        -0.122,
+        0.2039,
+        0.6109,
+        0.2605
+       ]
+      }
+     ]
+    }
+   ],
+   "note": [
+    "The growth tab is the change on the year before, which the Toolkit returns with growth=True. The first year has no growth because the call starts in 2021."
+   ]
+  },
+  "pyfund-common-size": {
+   "type": "compare",
+   "title": "Costco and Visa as a share of revenue",
+   "subtitle": "Gross profit, operating income and net income as a share of revenue, fiscal years 2021 to 2025",
+   "source": "Company filings via FinancialModelingPrep, fiscal years to 2025, retrieved 20 December 2026",
+   "x": [
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ],
+   "format": "percent",
+   "names": {
+    "COST": "Costco",
+    "V": "Visa"
+   },
+   "metrics": [
+    {
+     "name": "Gross margin",
+     "series": [
+      {
+       "name": "COST",
+       "data": [
+        0.1288,
+        0.1215,
+        0.1226,
+        0.1261,
+        0.1284
+       ]
+      },
+      {
+       "name": "V",
+       "data": [
+        0.7938,
+        0.8044,
+        0.7989,
+        0.804,
+        0.8036
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Operating margin",
+     "series": [
+      {
+       "name": "COST",
+       "data": [
+        0.0342,
+        0.0343,
+        0.0335,
+        0.0365,
+        0.0377
+       ]
+      },
+      {
+       "name": "V",
+       "data": [
+        0.6556,
+        0.6419,
+        0.6431,
+        0.6568,
+        0.5998
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Net margin",
+     "series": [
+      {
+       "name": "COST",
+       "data": [
+        0.0256,
+        0.0257,
+        0.026,
+        0.029,
+        0.0294
+       ]
+      },
+      {
+       "name": "V",
+       "data": [
+        0.5107,
+        0.5103,
+        0.529,
+        0.5495,
+        0.4963
+       ]
+      }
+     ]
+    }
+   ],
+   "note": [
+    "Costco's fiscal year ends around 1 September and Visa's on 30 September; both are shown as the calendar year they mostly fall in."
+   ]
+  },
+  "pyfund-boeing": {
+   "type": "bar",
+   "title": "Boeing's debt, cash and equity",
+   "subtitle": "Balance sheet at each fiscal year end (31 December), 2021 to 2025",
+   "source": "Company filings via FinancialModelingPrep, fiscal years to 2025, retrieved 20 December 2026",
+   "x": [
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ],
+   "format": "usd",
+   "series": [
+    {
+     "name": "Total debt",
+     "data": [
+      58370000000.0,
+      57277000000.0,
+      52603000000.0,
+      54188000000.0,
+      54433000000.0
+     ]
+    },
+    {
+     "name": "Cash",
+     "data": [
+      8052000000.0,
+      14614000000.0,
+      12691000000.0,
+      13801000000.0,
+      10921000000.0
+     ]
+    },
+    {
+     "name": "Total equity",
+     "data": [
+      -14846000000.0,
+      -15848000000.0,
+      -17228000000.0,
+      -3914000000.0,
+      5457000000.0
+     ]
+    }
+   ],
+   "note": [
+    "Total equity includes the small minority interest. Below zero, liabilities were larger than assets, so ratios with equity in them, such as return on equity or debt to equity, lose their meaning."
+   ]
+  },
+  "pyfund-amazon": {
+   "type": "tabs",
+   "title": "Amazon's cash flow statement",
+   "subtitle": "Per fiscal year (calendar year), 2021 to 2025",
+   "source": "Company filings via FinancialModelingPrep, fiscal years to 2025, retrieved 20 December 2026",
+   "tabs": [
+    {
+     "label": "Cash flow",
+     "type": "bar",
+     "title": "",
+     "x": [
+      "2021",
+      "2022",
+      "2023",
+      "2024",
+      "2025"
+     ],
+     "format": "usd",
+     "series": [
+      {
+       "name": "Operating cash flow",
+       "data": [
+        46327000000.0,
+        46752000000.0,
+        84946000000.0,
+        115877000000.0,
+        139514000000.0
+       ]
+      },
+      {
+       "name": "Capital expenditure",
+       "data": [
+        -61053000000.0,
+        -63645000000.0,
+        -52729000000.0,
+        -82999000000.0,
+        -131819000000.0
+       ]
+      },
+      {
+       "name": "Free cash flow",
+       "data": [
+        -14726000000.0,
+        -16893000000.0,
+        32217000000.0,
+        32878000000.0,
+        7695000000.0
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Free cash flow and net income",
+     "type": "line",
+     "title": "",
+     "x": [
+      "2021",
+      "2022",
+      "2023",
+      "2024",
+      "2025"
+     ],
+     "format": "usd",
+     "series": [
+      {
+       "name": "Net income",
+       "data": [
+        33364000000.0,
+        -2722000000.0,
+        30425000000.0,
+        59248000000.0,
+        77670000000.0
+       ]
+      },
+      {
+       "name": "Free cash flow",
+       "data": [
+        -14726000000.0,
+        -16893000000.0,
+        32217000000.0,
+        32878000000.0,
+        7695000000.0
+       ]
+      }
+     ]
+    }
+   ],
+   "note": [
+    "Capital expenditure is money going out, so the statement shows it as a negative number. Free cash flow is operating cash flow plus that negative number: the cash left after paying for buildings, servers and other equipment."
+   ]
+  },
+  "pyfund-quarterly": {
+   "type": "line",
+   "title": "Netflix's revenue per quarter and over the last four quarters",
+   "subtitle": "Revenue per quarter and the sum of the last four quarters, 2023 to 2025",
+   "source": "Company filings via FinancialModelingPrep, quarters to the fourth quarter of 2025, retrieved 20 December 2026",
+   "x": [
+    "2023Q1",
+    "2023Q2",
+    "2023Q3",
+    "2023Q4",
+    "2024Q1",
+    "2024Q2",
+    "2024Q3",
+    "2024Q4",
+    "2025Q1",
+    "2025Q2",
+    "2025Q3",
+    "2025Q4"
+   ],
+   "format": "usd",
+   "series": [
+    {
+     "name": "Trailing twelve months",
+     "data": [
+      31909286000,
+      32126446000,
+      32742525000,
+      33723297000,
+      34932234000,
+      36304243000,
+      37587278000,
+      39000966000,
+      40173327000,
+      41693183000,
+      43378787000,
+      45183036000
+     ]
+    },
+    {
+     "name": "Per quarter",
+     "data": [
+      8161503000,
+      8187301000,
+      8541668000,
+      8832825000,
+      9370440000,
+      9559310000,
+      9824703000,
+      10246513000,
+      10542801000,
+      11079166000,
+      11510307000,
+      12050762000
+     ]
+    }
+   ],
+   "note": [
+    "The trailing twelve months sum the quarter and the three before it, which the Toolkit returns with trailing=4."
+   ]
+  }
+ }
+}
