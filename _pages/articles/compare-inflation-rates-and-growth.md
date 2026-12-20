@@ -89,7 +89,7 @@ Each number is the rise in consumer prices over the twelve months before, as a f
 
 ## What You Can Compare
 
-Each example below starts with the question you want answered and the call that answers it. **The code is what you run, the chart is what comes back.** Swap in your own countries and it works the same way.
+Each example below starts with the question you want answered and the call that answers it. **Every call returns one table with a column per country, so you can swap in your own countries without changing anything else.**
 
 <div class="ca-nav">
   <a href="#inflation"><i class="fas fa-cart-shopping" aria-hidden="true"></i>Inflation</a>
@@ -130,9 +130,9 @@ peak_month = inflation.idxmax()
 
 US inflation peaked at 9.1% in June 2022. The euro area and the UK, which depended more on the gas whose price soared after Russia invaded Ukraine in February 2022, peaked four months later, at 10.6% and 11.1%. Japan's inflation came last and stayed lowest, at 4.3% in early 2023.
 
-By the end of 2025 all four were back close to the 2% that their central banks aim for, with the UK still the highest at 3.4%. A comparison of the peaks alone would miss that the same shock reached each economy at a different time, and that the central banks responded at different times too.
+By the end of 2025 all four were back close to the 2% that their central banks aim for, with the UK still the highest at 3.4%. Looking at the peaks alone would hide that the same shock reached each economy at a different time, and that the central banks responded at different times as well.
 
-<div class="ca-take"><p>Compare the timing as well as the peak. The same shock reached each economy at a different moment.</p></div>
+<div class="ca-take"><p>Compare the timing as well as the peak.</p></div>
 
 ### Who raised rates first? {#rates}
 
@@ -248,13 +248,13 @@ gdp_growth_on_a_year_earlier = economics.get_gross_domestic_product_growth(count
 
 At the end of 2025 the US economy was about 15% larger than six years earlier, against 5 to 7% for the euro area, the UK and Japan. The UK fell furthest in the lockdowns, to 22% below its 2019 size, and was the last of the four back above it.
 
-Measured against a year earlier, US growth stayed above 2% in every quarter from 2023, while the other three were mostly between 0 and 2%. Real GDP also grows with the number of people, so part of any gap can come from a population that grows faster, which output per person takes out.
+Measured against a year earlier, US growth stayed above 2% in every quarter from 2023, while the other three were mostly between 0 and 2%. Real GDP also grows with the number of people, so part of any gap can come from a faster growing population, which output per person leaves out.
 
 <div class="ca-take"><p>Chain the quarters into an index to see how much each economy has grown since a starting point.</p></div>
 
 ## The Same Name Can Hide a Different Measure
 
-A table with a column per country invites you to compare the columns directly. Three of the series in this article are built differently from one country to the next, or from one year to the next, and each of them changes a number.
+A table with a column per country makes it tempting to compare the columns directly. Three of the series in this article are built differently from one country to the next, or from one year to the next, and each of them changes a number.
 
 US growth in the news is four times as large. The Toolkit gives the growth of a quarter on the quarter before, as Eurostat and the Office for National Statistics report it, while the Bureau of Economic Analysis headlines the US figure annualized, compounded over four quarters. The US economy grew 1.0% in the third quarter of 2025 by the first measure, which is about 3.9% annualized. Put a US headline next to a euro area one without converting it, and the US looks four times as fast as it was.
 
