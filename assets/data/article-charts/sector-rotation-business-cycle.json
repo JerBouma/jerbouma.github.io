@@ -218,7 +218,8 @@
    ],
    "note": [
     "Defensive sectors are consumer staples, health care and utilities at equal weights, rebalanced every month. The 2020 recession lasted two months.",
-    "The basket moved about 0.78 times as much as the market. Its market beta alone predicts a gap of 0.5 points in the average recession, against the 8.1 points it gained (t-value of the recession effect 3.2, monthly regression on the market, 1926 to 2025)."
+    "The basket moved about 0.78 times as much as the market. Its market beta alone predicts a gap of 0.5 points in the average recession, against the 8.1 points it gained (t-value of the recession effect 3.2, monthly regression on the market, 1926 to 2025).",
+    "Outside recessions the basket trailed the market by about 1.6 points a year. From 1926 to 2025 it returned 10.8% a year, against 10.3% for the market. It led in 11 of the 12 recessions before 1990 and in three of the four after it, and without the Great Depression its average lead stays close to 8 points."
    ]
   },
   "srb-recovery": {
@@ -386,7 +387,8 @@
    ],
    "note": [
     "The NBER's Business Cycle Dating Committee announces peaks and troughs months after they happen. Announcement dates means from the month the peak was announced to the month the trough was announced; the committee's announcements page starts in 1979.",
-    "The peak was announced 4 to 12 months after it happened, the trough 8 to 21 months after. In two of the six recessions, 1990-91 and 2020, the start was announced after the recession had already ended."
+    "The peak was announced 4 to 12 months after it happened, the trough 8 to 21 months after. In two of the six recessions, 1990-91 and 2020, the start was announced after the recession had already ended.",
+    "A perfect rotation, holding the basket in each recession and the market otherwise, returned 12.0% a year from 1926 to 2025, against 10.3% for the market. From 1980 it returned 13.2% against 12.2%, and the same rotation on the announcement dates 11.5%."
    ]
   }
  }
