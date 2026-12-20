@@ -108,18 +108,49 @@ def charts() -> dict:
     )
 
     rates = britain.loc["1700":"1800"]
-    out["c72-rates"] = line(
+    rates_note = [
+        "Bank Rate is the rate at which the Bank of England discounted bills. The usury laws capped interest at 5%, and the yearly average stands at exactly 5% from 1720 to 1821. The Bank's own list of changes has the rate at 5% from April 1719 to June 1822.",
+        "Consols are British government bonds without a maturity date, first issued in the 1750s. For the years before that the dataset uses the yield on older long-term government debt.",
+    ]
+    first_tab = line(
         "Bank Rate and the yield on consols",
         rates,
         {"Bank Rate": "Bank Rate", "Consols": "Consols"},
         "percent",
         subtitle="Great Britain, yearly, 1700 to 1800: the average of Bank Rate over the year and the yield on long-term government bonds",
-        note=[
-            "Bank Rate is the rate at which the Bank of England discounted bills. The usury laws capped interest at 5%, and the yearly average stands at exactly 5% from 1720 to 1821. The Bank's own list of changes has the rate at 5% from April 1719 to June 1822.",
-            "Consols are British government bonds without a maturity date, first issued in the 1750s. For the years before that the dataset uses the yield on older long-term government debt.",
-        ],
+        note=rates_note,
         source=BOE,
     )
+
+    # the millennium data ends in 2016, so continue Bank Rate with the monthly BIS policy rate, averaged per year
+    to_2016 = Economics(start_date="1700-01-01", end_date="2016-12-31").get_millennium_of_macroeconomic_data()
+    to_2016.index = to_2016.index.astype(str)
+    bank_rate = to_2016["Bank Rate (%, calendar year average)"].astype(float)
+    recent = Economics(start_date="2016-01-01", end_date="2025-12-31")
+    policy = recent.get_central_bank_policy_rate(period="monthly")["United Kingdom"].astype(float)
+    policy.index = policy.index.astype(str)
+    policy = policy.groupby(policy.index.str[:4]).mean()
+    bank_rate_to_2025 = pd.concat([bank_rate.loc["1700":"2016"], policy.loc["2017":"2025"]])
+    second_tab = line(
+        "Bank Rate, 1700 to 2025",
+        bank_rate_to_2025.to_frame("Bank Rate"),
+        {"Bank Rate": "Bank Rate"},
+        "percent",
+        subtitle="United Kingdom, yearly, 1700 to 2025: the average of Bank Rate over the year",
+        note=[
+            "Up to 2016 the yearly average of Bank Rate is from the Bank of England's millennium dataset. From 2017 it is the average of the monthly policy rate of the Bank of England as published by the Bank for International Settlements, which gives the same 0.4% for 2016.",
+            "The point for 2025 is the average over that year, 4.2%. At the end of December 2025 Bank Rate was 3.75%.",
+        ],
+        source=BOE + "; Bank for International Settlements, central bank policy rates",
+    )
+    out["c72-rates"] = {
+        "type": "tabs",
+        "title": "Bank Rate and the yield on consols",
+        "subtitle": first_tab["subtitle"],
+        "note": rates_note,
+        "source": BOE,
+        "tabs": [tab("1700 to 1800", first_tab), tab("1700 to 2025", second_tab)],
+    }
 
     economy = britain.loc["1765":"1780"]
     out["c72-economy"] = {
@@ -211,6 +242,12 @@ def charts() -> dict:
         "unemployment 1772": b["Unemployment"].loc["1772"],
         "unemployment 1774": b["Unemployment"].loc["1774"],
         "unemployment 1777": b["Unemployment"].loc["1777"],
+        "bank rate 2016 millennium": bank_rate.loc["2016"],
+        "bank rate 2016 bis": policy.loc["2016"],
+        "bank rate 2024": policy.loc["2024"],
+        "bank rate 2025": policy.loc["2025"],
+        "first year above 5% after 1822": bank_rate_to_2025.loc["1823":][bank_rate_to_2025.loc["1823":] > 0.05].index[0],
+        "highest year": bank_rate_to_2025.idxmax(),
         "gdp 1772 (mn)": gdp.loc["1772"],
         "gdp 1793 (mn)": gdp.loc["1793"],
         "663,397 of gdp 1772": 0.663397 / gdp.loc["1772"],
