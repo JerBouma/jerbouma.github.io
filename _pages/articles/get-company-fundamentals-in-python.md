@@ -162,7 +162,7 @@ common_size = companies.get_income_statement(common_size=True, show_columns=["Gr
 {% endcapture %}
 {% include ft-chart.html id="pyfund-common-size" src="/assets/data/article-charts.json" label="Gross, operating and net margin of Costco and Visa" code=code_common_size mcp="Give the common-size income statements of Costco and Visa from 2021 to 2025: gross profit, operating income and net income as a share of revenue per fiscal year." %}
 
-Costco kept 2.9 cents of every dollar of sales as profit in 2025 and Visa 49.6 cents, which says more about the two business models than about how well either is run. Costco sells goods at close to what it paid for them and earns its money on volume and membership fees, while Visa's costs barely grow with the number of payments it handles. Next to that, the common-size view makes a change easy to spot: Visa's net margin dropped from 55% to 50% in 2025, a fall you would hardly see in the amounts.
+Costco kept 2.9 cents of every dollar of sales as profit in 2025 and Visa 49.6 cents, which mostly comes from the two business models. Costco sells goods at close to what it paid for them and earns its money on volume and membership fees, while Visa's costs barely grow with the number of payments it handles. Next to that, the common-size view makes a change easy to spot: Visa's net margin dropped from 55% to 50% in 2025, a fall you would hardly see in the amounts.
 
 <div class="ca-take"><p>Common-size statements put a retailer and a payments network on the same scale, and show how differently they make money.</p></div>
 
@@ -192,7 +192,7 @@ balance_sheet = boeing.get_balance_sheet_statement(show_columns=["Total Debt", "
 {% endcapture %}
 {% include ft-chart.html id="pyfund-boeing" src="/assets/data/article-charts.json" label="Total debt, cash and total equity of Boeing" code=code_boeing mcp="Give Boeing's total debt, cash and cash equivalents and total equity at each fiscal year end from 2021 to 2025." %}
 
-Boeing's equity was below zero for four of these five years, at its lowest −$17.2 billion at the end of 2023. Years of share buybacks, then the losses after the 737 MAX was grounded in 2019, when two crashes kept the plane out of the sky for almost two years, and the pandemic that followed had pushed it below zero. After a large share sale in late 2024, equity was back above zero by the end of 2025, at $5.5 billion, while debt stayed at about $54 billion throughout.
+Boeing's equity was below zero for four of these five years, at its lowest −$17.2 billion at the end of 2023. Years of share buybacks had already eaten into it, and the losses after the 737 MAX was grounded in 2019, when two crashes kept the plane out of the sky for almost two years, and the pandemic that followed pushed it below zero. After a large share sale in late 2024, equity was back above zero by the end of 2025, at $5.5 billion, while debt stayed at about $54 billion throughout.
 
 <div class="ca-take"><p>Debt hardly moved, so Boeing's balance sheet recovered on the equity side, with new money from shareholders.</p></div>
 
