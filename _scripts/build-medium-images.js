@@ -56,8 +56,25 @@ async function composeTabs(p, el, id, tabs, context) {
       label: (e.querySelectorAll(".ft-chart__tab")[i] || {}).textContent || "",
       subtitle: (e.querySelector(".ft-chart__subtitle") || {}).textContent || "",
     }), i);
-    const canvas = await el.$(".ft-chart__canvas");
-    const buf = await canvas.screenshot();
+    // a tab without a canvas (cards, a table) is shot as the chart without its head, subtitle and source
+    let target = await el.$(".ft-chart__canvas");
+    if (target && !(await target.isVisible())) target = null; // cards take the canvas' place
+    let hidden = [];
+    if (!target) {
+      // cards need more room than half a column, so they are drawn wider and shrunk into the panel
+      await el.evaluate((e) => { e.style.width = "760px"; });
+      hidden = await el.$$(".ft-chart__head, .ft-chart__subtitle, .ft-chart__source, .ft-chart__title");
+      for (const h of hidden) await h.evaluate((n) => { n.dataset.was = n.style.display; n.style.display = "none"; });
+      await settle(p);
+      target = el;
+    }
+    // a clip of the page, not the element's own screenshot, which waits for the element to be stable and timed out
+    const at = await target.boundingBox();
+    const scroll = await p.evaluate(() => ({ x: window.scrollX, y: window.scrollY }));
+    const box = at && { x: at.x + scroll.x, y: at.y + scroll.y, width: at.width, height: at.height };
+    if (!box || box.width < 10 || box.height < 10) throw new Error("tab " + i + " has no visible area");
+    const buf = await p.screenshot({ clip: box, fullPage: true, timeout: 120000 });
+    for (const h of hidden) await h.evaluate((n) => { n.style.display = n.dataset.was || ""; });
     shots.push({ ...info, wide, src: "data:image/png;base64," + buf.toString("base64") });
   }
   const meta = await el.evaluate((e) => ({
@@ -84,7 +101,7 @@ async function composeTabs(p, el, id, tabs, context) {
       .src{margin:12px 0 0;font-size:12px;color:#64748b}
     </style><div id="card"><h1>${esc(meta.title)}</h1>${same && shots[0].subtitle ? `<p class="s top">${esc(shots[0].subtitle)}</p>` : ""}<div class="g">${panels}</div>${meta.source ? `<p class="src">${esc(meta.source)}</p>` : ""}</div>`);
     await q.waitForTimeout(400);
-    await (await q.$("#card")).screenshot({ path: path.join(out, `${id}.png`) });
+    await (await q.$("#card")).screenshot({ path: path.join(out, `${id}.png`), timeout: 120000 });
   } finally {
     await q.close().catch(() => {});
   }
