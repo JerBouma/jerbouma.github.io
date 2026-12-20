@@ -74,7 +74,7 @@ companies = Toolkit(
 
 To be able to get started, you need to obtain an API Key from FinancialModelingPrep. This gives access to 30+ years of financial statements, both annual and quarterly. Note that the Free plan is limited to 250 requests each day, 5 years of data and only features companies listed on US exchanges.
 
-<div class="hp-actions"><a href="/fmp" target="_blank" rel="noopener" class="hp-btn hp-btn--ghost"><i class="fas fa-key" aria-hidden="true"></i> Obtain an API Key from FinancialModelingPrep</a></div>
+<div class="hp-actions" style="justify-content:center"><a href="/fmp" target="_blank" rel="noopener" class="hp-btn hp-btn--primary"><i class="fas fa-key" aria-hidden="true"></i> Obtain an API Key from FinancialModelingPrep</a></div>
 
 Through the link you are able to subscribe for the free plan and also premium plans at a **15% discount**. This is an affiliate link and thus supports the project at the same time. I chose FinancialModelingPrep as a source because I find it the most transparent and reliable option at an affordable price. I have yet to find a platform offering such low prices for the amount of data offered. If you notice that the data is inaccurate or have any other issue with the data, note that I only provide the means to access it and am not responsible for its accuracy. For that, use [their contact form](https://site.financialmodelingprep.com/contact){:target="_blank"} or provide the data yourself.
 
@@ -82,9 +82,7 @@ Through the link you are able to subscribe for the free plan and also premium pl
 
 ## Functionality
 {: .heading-as-h1}
-This section is an introduction to the Finance Toolkit. The documentation contains many more examples: every module page opens with a Getting Started section, from the basics to creating custom ratios and working with your own datasets.
-
-<div class="hp-actions"><a href="/projects/financetoolkit/docs" class="hp-btn hp-btn--ghost"><i class="fas fa-book" aria-hidden="true"></i> Find the Documentation</a></div>
+This section is an introduction to the Finance Toolkit. The [documentation](/projects/financetoolkit/docs) contains many more examples: every module page opens with a Getting Started section, from the basics to creating custom ratios and working with your own datasets.
 
 The sections below follow one analysis of the semiconductor sector from start to finish, where each step answers the question the previous one raises: which companies make up the sector, how their shares did, what drives their profits, how much risk came with the returns, what the option market expects next, how the economy shaped all of it, whether a fund is the better way in and how the sector fits into a diversified portfolio. Every module of the Finance Toolkit appears once, but each holds far more than shown here: 1400+ methods in total, all described with examples in the [documentation](/projects/financetoolkit/docs). The full analysis, with the reasoning behind each step, is in the article [Semiconductor Sector Analysis: How NVIDIA Overtook Intel](/articles/semiconductor-sector-analysis-finance-toolkit).
 
