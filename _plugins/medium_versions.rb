@@ -279,9 +279,15 @@ module MediumVersions
   # their images before the article is live. Under /m7r4, so robots.txt keeps it out too.
   def chart_page(site, slug, article)
     page = Jekyll::PageWithoutAFile.new(site, site.source, "m7r4/charts", "#{slug}.html")
-    includes = article.content.scan(/\{%\s*include ft-chart\.html\s+id="([^"]+)"[^%]*?label="([^"]*)"[^%]*%\}/)
-                      .map { |id, label| %({% include ft-chart.html id="#{id}" src="/assets/data/article-charts.json" label="#{label}" %}) }
-    page.content = (includes + ["{% include ft-charts-script.html %}"]).join("\n\n")
+    # a dashboard keeps its grid, so its image can be drawn as it is on the article
+    blocks = article.content.scan(%r{<div class="mcp-show__grid">\n.*?\n</div>\n|\{%-?\s*include ft-chart\.html[^%]*%\}}m).map do |block|
+      next block if block.start_with?("<div")
+
+      id = block[/id="([^"]+)"/, 1]
+      label = block[/label="([^"]*)"/, 1]
+      %({% include ft-chart.html id="#{id}" src="/assets/data/article-charts.json" label="#{label}" %})
+    end
+    page.content = (blocks + ["{% include ft-charts-script.html %}"]).join("\n\n")
     page.data.merge!("permalink" => "/m7r4/charts/#{slug}", "title" => "Charts", "layout" => "single", "classes" => "wide-sidebar article-document",
                      "author_profile" => false, "sitemap" => false, "noindex" => true, "search" => false, "share" => false)
     page
