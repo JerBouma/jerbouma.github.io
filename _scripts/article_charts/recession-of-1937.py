@@ -77,7 +77,8 @@ def data() -> dict:
     sp500 = sp500.drop(ERRORS)
 
     economics = Economics(start_date="1900-01-01", end_date="2024-12-31")
-    production = labelled(economics.get_industrial_production_index())["United States"]
+    # industrial production up to December 2025, for where it stands
+    production = labelled(Economics(start_date="1900-01-01", end_date="2025-12-31").get_industrial_production_index())["United States"]
     production.index = production.index.str[:7]
     shiller = economics.get_shiller_stock_market_data()
     shiller.index = shiller.index.astype(str)
@@ -112,22 +113,26 @@ def charts(d: dict) -> dict:
     out = {}
 
     # 1. output: monthly industrial production and yearly real GDP
-    production = (d["production"].loc["1933-01":"1941-12"] / d["production"].loc["1937-05"] * 100).to_frame("production")
+    indexed = d["production"] / d["production"].loc["1937-05"] * 100
+    production = indexed.loc["1933-01":"1941-12"].to_frame("production")
+    long_run = indexed.loc["1933-01":"2025-12"].to_frame("production")
     gdp = pd.DataFrame({"total": d["real_gdp"], "per person": d["per_person"]}).loc["1929":"1941"]
     gdp = gdp / gdp.loc["1929"] * 100
     out["r37-output"] = {
         "type": "tabs",
         "title": "Output of the United States",
-        "subtitle": "Industrial production, monthly, January 1933 to December 1941, with May 1937 at 100, and real GDP and real GDP per person, yearly, 1929 to 1941, with 1929 at 100",
+        "subtitle": "Industrial production, monthly, January 1933 to December 1941 and January 1933 to December 2025, with May 1937 at 100, and real GDP and real GDP per person, yearly, 1929 to 1941, with 1929 at 100",
         "note": [
             "Industrial production is the Federal Reserve's index of the output of manufacturing, mining and utilities, seasonally adjusted. It leaves out farming, construction and services, which is why it swings far more than GDP.",
             "The National Bureau of Economic Research dates the recession from a peak in May 1937 to a low in June 1938. The index was lowest in May 1938.",
             "Real GDP is a yearly estimate made afterwards, since national accounts did not exist in 1937. A yearly figure spreads a fall that ran from the middle of one year to the middle of the next over both years.",
+            "The tab 1933 to 2025 has a logarithmic scale, so equal distances are equal percentage changes.",
         ],
         "source": f"{G17_SOURCE}; {GMDB_SOURCE}",
         "tabs": [
             tab("Industrial production", chart("line", "Industrial production, May 1937 = 100", production, {"production": "Industrial production"}, "number", 1)),
             tab("Real GDP", chart("line", "Real GDP and real GDP per person, 1929 = 100", gdp, {"total": "Real GDP", "per person": "Real GDP per person"}, "number", 1)),
+            tab("1933 to 2025", chart("line", "Industrial production, May 1937 = 100, logarithmic scale", long_run, {"production": "Industrial production"}, "number", 1, log=True)),
         ],
     }
 
