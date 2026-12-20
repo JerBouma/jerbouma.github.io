@@ -16,7 +16,7 @@ share: true
 standfirst: "Beta says how much a share moves with the market, and the capital asset pricing model turns it into the return shareholders should require. Both are one method call in Python, and the choices around them, which window and which premium, decide most of the answer."
 key_points:
   - "Tesla's beta was above 2 in every year from 2023 to 2025, Amazon's about 1.5 and Coca-Cola's fell to 0.05, which gave a cost of equity of about 14% for Tesla and 4.5% for Coca-Cola in 2025."
-  - "Coca-Cola's beta was close to zero because the market explained almost none of its daily moves in 2024 and 2025, not because the share stopped moving."
+  - "Coca-Cola's beta was close to zero because the market explained almost none of its daily moves in 2024 and 2025, while the share itself kept moving."
   - "A beta from five years of monthly returns, pulled towards 1, puts Coca-Cola's cost of equity at 6.8% for 2025 instead of 4.5%."
 image: /assets/images/articles/calculate-beta-and-cost-of-equity/cover.jpg
 cover:
@@ -162,7 +162,7 @@ five_years = five_years[five_years.index.month == 12]
 
 The five-year beta moves far less. For Coca-Cola it stayed between about 0.4 and 0.7 over the whole decade, while the yearly one fell from 0.84 in 2020, the year the pandemic sent every share down at once, to almost zero four years later. Tesla's five-year beta jumped in 2020 and stayed near 2 from then on. In Amazon's tab the two windows mostly tell the same story.
 
-Next to the window, there is the estimator. Marshall Blume found in 1971 that betas measured in one period drift towards 1 in the next, so many practitioners pull the measured beta a third of the way to 1. With `method="blume"` the Toolkit does that, and Coca-Cola's five-year beta of 0.39 at the end of 2025 becomes 0.59. Other estimators are available in the same argument, such as the Dimson beta for shares that react to the market a day late and the downside beta of the days the market fell.
+On top of the window, there is the estimator. Marshall Blume found in 1971 that betas measured in one period drift towards 1 in the next, so many practitioners pull the measured beta a third of the way to 1. With `method="blume"` the Toolkit does that, and Coca-Cola's five-year beta of 0.39 at the end of 2025 becomes 0.59. Other estimators are available in the same argument, such as the Dimson beta for shares that react to the market a day late and the downside beta of the days the market fell.
 
 <div class="ca-take"><p>For a cost of equity, use a beta of several years and say which window and estimator you used.</p></div>
 
@@ -190,9 +190,9 @@ r_squared = stocks.performance.get_r_squared()
 {% endcapture %}
 {% include ft-chart.html id="betahow-r-squared" src="/assets/data/article-charts.json" label="Share of daily moves the market explains" code=code_r_squared mcp="Give the R-squared of Coca-Cola (KO), Amazon (AMZN) and Tesla (TSLA) against the S&P 500 for each calendar year from 2015 to 2025." %}
 
-In 2024 and 2025 the market explained less than 1% of Coca-Cola's daily moves. The share still went up and down, it just did so on its own news and with other consumer staples such as PepsiCo, while the S&P 500 was driven by a handful of large technology companies. Amazon's R-squared was between about a third and two thirds in every year from 2018, so its beta rests on a far firmer link.
+In 2024 and 2025 the market explained less than 1% of Coca-Cola's daily moves. The share still went up and down, but on its own news and together with other consumer staples such as PepsiCo, while the S&P 500 was driven by a handful of large technology companies. Amazon's R-squared was between about a third and two thirds in every year from 2018, so its beta rests on a far firmer link.
 
-That is the reason behind Coca-Cola's beta of 0.05. The share still carried plenty of risk in those two years, but very little of it came from the market. In 2020, when everything fell together, the market explained about two thirds of its moves.
+That is why Coca-Cola's beta was 0.05: in those two years very little of the share's risk came from the market. In 2020, when everything fell together, the market explained about two thirds of its moves.
 
 <div class="ca-take"><p>Check the R-squared next to the beta. With a low one, the beta says little about the stock.</p></div>
 
@@ -265,7 +265,7 @@ The second is the premium. Without a key, the Toolkit falls back to the S&P 500'
 <div class="ca-cards ca-cards--3">
   <div><i class="ca-icon fas fa-ruler-horizontal" aria-hidden="true"></i><p class="ca-card-title">Pick the window</p><p>Five years of monthly returns, <code>period="monthly", rolling=60</code>, is a common choice for a cost of equity. A one-year beta is better for seeing how a stock behaves now.</p></div>
   <div><i class="ca-icon fas fa-arrows-to-dot" aria-hidden="true"></i><p class="ca-card-title">Pull it towards 1</p><p><code>method="blume"</code> applies Blume's adjustment, which many data providers use for betas that go into a valuation.</p></div>
-  <div><i class="ca-icon fas fa-link" aria-hidden="true"></i><p class="ca-card-title">Check the R-squared</p><p>A beta close to zero with an R-squared close to zero means the market explains little of the stock, not that the stock is safe.</p></div>
+  <div><i class="ca-icon fas fa-link" aria-hidden="true"></i><p class="ca-card-title">Check the R-squared</p><p>A beta close to zero with an R-squared close to zero means the market explains little of the stock, so the stock can still be risky.</p></div>
   <div><i class="ca-icon fas fa-percent" aria-hidden="true"></i><p class="ca-card-title">Set the premium</p><p>Pass <code>market_risk_premium</code> to use the same premium for every company, and say which one you used.</p></div>
   <div><i class="ca-icon fas fa-chart-line" aria-hidden="true"></i><p class="ca-card-title">Pick the benchmark</p><p>The default is the S&P 500. For a European company, set <code>benchmark_ticker</code> to a European index and the risk-free rate to a euro yield.</p></div>
   <div><i class="ca-icon fas fa-calendar-days" aria-hidden="true"></i><p class="ca-card-title">Mind the fiscal year</p><p>The cost of equity follows each company's fiscal years. A fiscal year that ends after your end date comes back empty.</p></div>
