@@ -437,6 +437,104 @@
      ]
     }
    ]
+  },
+  "model-factor": {
+   "type": "bar",
+   "title": "Factor loadings of Berkshire Hathaway",
+   "subtitle": "Regression of daily excess returns on the five Fama and French factors, 2005 to 2025",
+   "source": "Finance Toolkit with the Kenneth French data library, Berkshire Hathaway B shares",
+   "x": [
+    "Market",
+    "Size",
+    "Value",
+    "Profitability",
+    "Investment"
+   ],
+   "format": "ratio",
+   "series": [
+    {
+     "name": "Loading",
+     "data": [
+      0.698,
+      -0.178,
+      0.441,
+      -0.218,
+      0.039
+     ],
+     "color": "#0ea5e9"
+    }
+   ],
+   "note": [
+    "Alpha is 4.2% a year (daily intercept of 0.017% times 252). A test that allows for autocorrelation cannot separate it from chance. The factors explain 53% of the variation in daily returns.",
+    "Excess returns are daily returns on adjusted close prices minus the risk-free rate of the data library. Berkshire returned 10.8% a year above the risk-free rate over the period."
+   ]
+  },
+  "model-hedge": {
+   "type": "bar",
+   "title": "Result of the hedge by scenario",
+   "subtitle": "Change in value of a EUR 100 million bond portfolio, with and without a pay-fixed swap, EUR million",
+   "source": "Illustrative portfolio, full repricing in Python",
+   "x": [
+    "Rates up 1 point",
+    "Rates down 1 point",
+    "Steeper curve"
+   ],
+   "format": "ratio",
+   "series": [
+    {
+     "name": "Unhedged",
+     "data": [
+      -5.43,
+      5.91,
+      -4.07
+     ],
+     "color": "#f97316"
+    },
+    {
+     "name": "Hedged",
+     "data": [
+      -0.04,
+      -0.05,
+      0.61
+     ],
+     "color": "#22c55e"
+    }
+   ],
+   "note": [
+    "The portfolio holds EUR 40 million of a 3 year 2.5% bond at a yield of 3.0%, EUR 35 million of a 7 year 3.5% bond at 3.5% and EUR 25 million of a 12 year 4.0% bond at 3.8%, all with annual coupons. Its DV01 is EUR 56,600.",
+    "The hedge is a pay-fixed 10 year swap at 3.6% with a notional of EUR 68.4 million, sized so its DV01 equals that of the portfolio. In the steeper curve short rates rise 0.25 points and the 12 year rate 1 point."
+   ]
+  },
+  "model-alm": {
+   "type": "bar",
+   "title": "Funding ratio by scenario",
+   "subtitle": "Assets divided by the present value of liabilities, percent",
+   "source": "Illustrative pension fund, full revaluation in Python",
+   "x": [
+    "Today",
+    "Rates down 1 point",
+    "Rates up 1 point",
+    "Equities down 25%",
+    "Both"
+   ],
+   "format": "percent",
+   "series": [
+    {
+     "name": "Funding ratio",
+     "data": [
+      1.3,
+      1.155,
+      1.447,
+      1.2,
+      1.071
+     ],
+     "color": "#0ea5e9"
+    }
+   ],
+   "note": [
+    "Liabilities are cash flows of 5 a year for 40 years discounted at 3% and scaled to 100, with a duration of 16 years. Assets are 130: 75 in 10 year bonds at a 3% coupon, 40 in equities and 15 in other assets held at a constant value.",
+    "Both scenarios apply instantly. Inflation indexation, longevity and changes in contributions are not modelled."
+   ]
   }
  }
 }

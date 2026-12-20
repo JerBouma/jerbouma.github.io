@@ -15,14 +15,9 @@ pandas:
   text: The standard Python package for tables of data, such as prices or financial statements, with one row per date or period.
   url: https://pandas.pydata.org/
   link: Pandas documentation
-jupyter:
-  name: Jupyter Notebook
-  text: A document that runs code in small cells and shows each result straight away. A good place to try an analysis before it becomes a project.
-  url: https://jupyter.org/
-  link: Project Jupyter
 vscode:
   name: Visual Studio Code
-  text: A free code editor from Microsoft with extensions for Python, notebooks and AI agents.
+  text: A free code editor from Microsoft with extensions for Python and AI agents.
   url: https://code.visualstudio.com/
   link: Visual Studio Code
 copilot:
@@ -30,6 +25,11 @@ copilot:
   text: An AI assistant built into editors such as VS Code. It answers questions about your code and, in agent mode, edits files and runs commands.
   url: https://code.visualstudio.com/docs/copilot/setup
   link: Copilot setup
+codex:
+  name: Codex
+  text: OpenAI's coding agent. It reads your project, edits files and runs commands, in the terminal, in an editor or connected to a GitHub repository.
+  url: https://github.com/openai/codex
+  link: openai/codex
 claudecode:
   name: Claude Code
   text: Anthropic's coding agent. It reads your project, edits files and runs commands, in the terminal or inside an editor.

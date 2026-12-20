@@ -14,7 +14,9 @@ sidebar:
 
 Every section starts with a question an analyst or portfolio manager would ask, followed by the flow of the model that answers it: tested code (blue), the points where an AI agent reads, chooses or explains (orange) and the points that stay yours (green). Equities, fixed income, derivatives and alternatives have three examples each, taken from standard textbook theory.
 
-{% include mf-legend.html legend="logic~Code|agent~AI agent|you~You|data~Data" %}
+Here is that flow for a question about a company:
+
+{% include mf-flow.html nodes="you~user~You ask~An analyst or portfolio manager poses the question|agent~brain~Agent understands~Picks the method and the inputs|data~database~Data~Selected by code, not recalled|logic~calculator~Code calculates~Tested functions return the numbers and checks|agent~comments~Agent explains~In terms of the question|you~graduation-cap~You decide~Theory, assumptions and the final call" legend="logic~Code|agent~AI agent|you~You|data~Data" %}
 
 Each answer is judged on three properties. **Correct** means the number matches theory or a reported figure. **Consistent** means the same question gives the same numbers, because they come from code. **Reliable** means the system flags what does not fit and asks instead of guessing.
 
@@ -22,24 +24,13 @@ Each answer is judged on three properties. **Correct** means the number matches 
 
 Two of my open-source projects form most of the logic in this chapter. The [Finance Database](/projects/financedatabase) answers "which instruments?". It holds 300,000+ stocks, ETFs and indices, plus currencies and cryptocurrencies, and lets you filter them by country, sector, industry, exchange, market cap and, for ETFs, category and family. The [Finance Toolkit](/projects/financetoolkit) answers "what are the numbers?". It calculates 1400+ metrics from financial statements, prices and macroeconomic data: ratios, models such as {% include tip.html t="dupont" label="DuPont" %}, WACC and the Altman Z-Score, performance and risk measures, technical indicators, options, bonds and economic data per country. Both work as a Python package and as an {% include tip.html t="mcp" %} server ([database](/projects/financedatabase/mcp), [toolkit](/projects/financetoolkit/mcp)), which is how an agent calls them. Other well-known libraries fill the gaps: {% include tip.html t="quantlib" %} for fixed income and derivatives, {% include tip.html t="statsmodels" %} for econometrics, {% include tip.html t="pyportfolioopt" %} for portfolio optimization and {% include tip.html t="scipy" %} for optimization and statistics.
 
-The layers of an agentic model build on each other like this:
-
-{% include mf-flow.html nodes="data~database~Instrument data~Finds the instruments|logic~calculator~Calculations~Computes the numbers|logic~code~Your model functions~One per formula, with a test|agent~robot~AI agent~Reads the question and explains the result|you~user~You~Own the theory and the review" legend="data~Selection|logic~Code|agent~AI agent|you~You" %}
-
 ## Azure and Databricks as Building Blocks
 
 In an institution a model does not run on a laptop. The data lives in a governed platform, the code runs in a controlled environment and the language model sits behind the company's access rules. For many asset managers, insurers and banks those platforms are {% include tip.html t="azure" label="Microsoft Azure" %} and {% include tip.html t="databricks" %}, so an agentic model is designed with them from the start.
 
-Each platform covers a part of what makes the model correct, consistent and reliable:
+Not everyone works inside an institution. On your own, GitHub covers much of the same ground, so each stage below shows the Azure and Databricks building blocks next to what you would use without them:
 
-| Concern | Where it lives | Why it matters |
-|:--|:--|:--|
-| **Data and lineage** | Databricks: Delta Lake tables governed in Unity Catalog | Everyone calculates on the same numbers, with a version history, so a result can be reproduced later |
-| **Running the logic** | Databricks jobs (Lakeflow Jobs), or Azure Functions and Container Apps | The tested code runs on a schedule in the same environment every time |
-| **Language models and agents** | Microsoft Foundry on Azure, or Agent Bricks on Databricks | The agent uses models behind your own tenant, with your own access and data rules |
-| **Secrets and access** | Azure Key Vault and Microsoft Entra ID | Keys stay out of the code, and the agent only reaches what its role allows |
-| **Evaluation and monitoring** | MLflow on Databricks, Azure Monitor | The evaluation set runs on every change and every agent call is logged |
-| **Release** | Azure DevOps or GitHub Actions | Tests and linters run on every change before anything reaches production |
+{% include mf-platform.html stages="code~Code and release~Azure DevOps pipelines run the tests and linters on every change~-~GitHub, with GitHub Actions running the tests and linters on every pull request|database~Data~-~Delta Lake tables governed in Unity Catalog, with a version history~Files in the repository or a local database, kept apart from the calculations|bolt~Running the logic~Azure Functions or Container Apps~Lakeflow Jobs on a schedule~A scheduled GitHub Actions workflow, or a script on your own machine|robot~Language models and agents~Microsoft Foundry, behind your own tenant~Agent Bricks, with your own data rules~Claude Code, Codex or GitHub Copilot, with their own subscription or API|key~Secrets and access~Azure Key Vault and Microsoft Entra ID~Access to data set in Unity Catalog~GitHub secrets and environment variables, never in the code|gauge~Evaluation and monitoring~Azure Monitor logs every agent call~MLflow tracks the evaluation set on every change~The evaluation set in the repository, run by GitHub Actions, with MLflow if you want to track runs" loop="Every change goes around again: the tests, the data, the run, the agent, the access and the evaluation are checked before the next release." %}
 
 The platform decides where the model runs, and the code decides what the number is.
 

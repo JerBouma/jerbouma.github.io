@@ -1,0 +1,19 @@
+{%- comment -%}
+A worked approach in numbered steps, each with an owner, what happens, the prompt for the agent and what you check.
+items: "owner~Title~What happens~Prompt~Check|..." with owner you, logic or agent. Prompt and check are optional.
+{%- endcomment -%}
+<ol class="mf-steps">
+  {%- assign steps = include.items | split: "|" -%}
+  {%- for step in steps %}{% assign f = step | split: "~" %}
+  {%- case f[0] %}{% when "you" %}{% assign who = "You" %}{% when "logic" %}{% assign who = "Code" %}{% else %}{% assign who = "AI agent" %}{% endcase %}
+  <li class="mf-steps__step mf-t-{{ f[0] }}">
+    <span class="mf-steps__num">{{ forloop.index }}</span>
+    <div class="mf-steps__body">
+      <div class="mf-steps__title"><strong>{{ f[1] }}</strong><em>{{ who }}</em></div>
+      <p>{{ f[2] }}</p>
+      {%- if f[3] and f[3] != "" %}<blockquote class="mf-steps__prompt"><i class="fas fa-comments" aria-hidden="true"></i><span>{{ f[3] }}</span></blockquote>{% endif %}
+      {%- if f[4] and f[4] != "" %}<p class="mf-steps__check"><i class="fas fa-list-check" aria-hidden="true"></i><span>{{ f[4] }}</span></p>{% endif %}
+    </div>
+  </li>
+  {%- endfor %}
+</ol>

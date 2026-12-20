@@ -1,0 +1,16 @@
+{%- comment -%}
+The cycle of a change on the platforms of an institution and for someone working alone.
+stages: "icon~Title~Azure~Databricks~On your own|..." ; a value of "-" leaves that lane out.
+{%- endcomment -%}
+<div class="mf-platform">
+  {%- assign stages = include.stages | split: "|" -%}
+  {%- for stage in stages %}{% assign f = stage | split: "~" %}
+  <div class="mf-platform__stage">
+    <div class="mf-platform__head"><span class="mf-platform__num">{{ forloop.index }}</span><i class="fas fa-{{ f[0] }}" aria-hidden="true"></i><strong>{{ f[1] }}</strong></div>
+    {%- if f[2] != "-" %}<p class="mf-platform__lane mf-platform__lane--azure"><em>Azure</em><span>{{ f[2] }}</span></p>{% endif %}
+    {%- if f[3] != "-" %}<p class="mf-platform__lane mf-platform__lane--databricks"><em>Databricks</em><span>{{ f[3] }}</span></p>{% endif %}
+    {%- if f[4] != "-" %}<p class="mf-platform__lane mf-platform__lane--own"><em>On your own</em><span>{{ f[4] }}</span></p>{% endif %}
+  </div>
+  {%- endfor %}
+</div>
+{%- if include.loop %}<p class="mf-platform__loop"><i class="fas fa-route" aria-hidden="true"></i> {{ include.loop }}</p>{% endif %}

@@ -1,8 +1,8 @@
 ---
 title: Setting up your Project
-seo_title: "Set Up Python for AI Agents: CLAUDE.md, Skills, Hooks | Modelling"
-excerpt: "How to set up agentic development for a financial model in Python: choosing an editor and agent, instruction files, rules, skills, hooks and MCP servers, and how best practices for a project translate into them."
-description: "Set up Python financial modelling for AI agents: choose an editor, write CLAUDE.md or AGENTS.md, add rules, skills, hooks and MCP servers, and turn best practices for dependencies, linting and Git into agent rules."
+seo_title: "Set Up Python for AI Agents: Rules, Skills, Hooks | Modelling"
+excerpt: "How to set up agentic development for a financial model in Python: instruction files, rules, skills, hooks and MCP servers, and how the practices of a lasting project become part of them."
+description: "Set up Python financial modelling for AI agents: write an AGENTS.md instruction file, add rules, skills, hooks and MCP servers, and turn practices for dependencies, linting, tests and Git into agent rules."
 permalink: /modelling/setting-up-your-project
 classes: wide-sidebar
 author_profile: false
@@ -12,14 +12,7 @@ redirect_from:
   - /modelling/working-with-ai
 ---
 
-With the architecture decided, the next step is setting up the project so an agent can work in it. Five building blocks do that: an instruction file, rules, {% include tip.html t="skill" label="skills" %}, {% include tip.html t="hook" label="hooks" %} and {% include tip.html t="mcp" label="MCP" %} servers. This page shows what each one looks like and where it goes, and ends with the best practices for a project translated into them.
-
-## Choosing your Editor and Agent
-
-{% capture editors %}laptop-code~{% include tip.html t="vscode" %}~Free, works with notebooks, and {% include tip.html t="copilot" %} has a free tier~Start here|code~{% include tip.html t="cursor" %}~An editor with the agent at its center~Agent first|terminal~{% include tip.html t="claudecode" label="Claude Code" %}~Runs in the terminal next to any editor~Larger changes{% endcapture %}
-{% include mf-cards.html tone="data" items=editors %}
-
-The choice matters less than it seems, because the tools share the same building blocks. What matters is that the editor shows every change as a diff, asks before it runs commands and works with Git, since reviewing is your part of the job.
+With the architecture decided, the next step is setting up the project so an agent can work in it. Five building blocks do that: an instruction file, rules, {% include tip.html t="skill" label="skills" %}, {% include tip.html t="hook" label="hooks" %} and {% include tip.html t="mcp" label="MCP" %} servers. This page shows what each one looks like and where it goes, with the practices of a lasting project woven into them.
 
 ## The Building Blocks
 
@@ -27,14 +20,12 @@ Each building block is used at a different moment:
 
 {% include mf-flow.html nodes="you~book~Instruction file~Read at the start of every session|you~folder-open~Rules~Loaded for matching files|agent~robot~Skills~Loaded when the task fits|data~plug~MCP servers~Used when data or tools are needed|logic~bolt~Hooks~Run automatically, without the agent" legend="you~Guidance the agent reads|agent~Loaded on demand|data~Connections|logic~Always, in code" %}
 
-In a project they are a few files. This is the layout used in the examples below:
+These building blocks are not tied to one tool. Most agents, such as Claude Code, Codex and GitHub Copilot, offer the same ideas under their own names, and you are free to use whichever you prefer. The examples use Claude Code's file formats for rules, skills and hooks, so check your tool's documentation for its equivalent. In a project they are a few files, in this layout:
 
 ```text
 my-model/
-├── CLAUDE.md                     instruction file (AGENTS.md for other tools)
+├── AGENTS.md                     instruction file, read by most agents
 ├── .mcp.json                     MCP servers shared by the project
-├── .github/
-│   └── copilot-instructions.md   the same guidance for GitHub Copilot
 └── .claude/
     ├── settings.json             hooks and permissions
     ├── hooks/
@@ -48,7 +39,7 @@ my-model/
 
 ## Instruction Files
 
-The instruction file is the README for your agent. Claude Code reads `CLAUDE.md`, while Codex, Copilot and many others read `AGENTS.md`, an open convention. Put it at the root of the repository, and in Claude Code run `/init` to draft a first version. A short one for a financial model, in `CLAUDE.md`:
+The instruction file is the README for your agent. Most agents, including Claude Code, Codex and GitHub Copilot, read `AGENTS.md`, an open convention, from the root of the repository, and many can draft a first version for you. It is the one file the agent reads at the start of every session, so every line in it costs attention in every task. That makes it the place for what is always true: the layout of the project, the commands to install, test and lint, and the conventions each change must follow. Long background on finance, or steps for one kind of task, belong in rules and skills. A short one for a financial model, in `AGENTS.md`:
 
 ```markdown
 # Equity analysis model
@@ -66,13 +57,16 @@ controllers/ (orchestration), views/ (charts), tests/ (mirrors models/).
 - Models never fetch data or plot. Controllers fetch, views plot.
 - Every new function gets a test with expected values from a hand calculation.
 - Never rewrite recorded test results to make a test pass.
+- Add packages with `uv add`, never `pip install`, and say why a new package is needed.
+- Work on a branch and open a pull request. Never push to main.
+- Keys live in environment variables, never in files.
 ```
 
-Keep it to a page, write rules instead of essays and include the commands. Whenever the agent gets something wrong twice, add the missing line.
+The practices a lasting project rests on start here as plain lines: one dependency manager with minimum versions in `pyproject.toml`, a pull request for every change, keys in the environment and a `tests` folder that mirrors the layout. The agent knows these in general, but not how you want them applied here. Keep it to a page, write short statements instead of essays and include the commands, because the agent can run them to check its own work. Treat it as a living file. Whenever the agent gets something wrong twice, add the missing line, and when a line no longer matches how you work, remove it: a stale instruction does more harm than a missing one. If the file keeps growing, move the specifics to rules.
 
 ## Rules
 
-A rule applies to part of the project, so the instruction file stays short. In Claude Code, rules live in `.claude/rules/` and a `paths` list limits them to matching files. GitHub Copilot uses `.github/instructions/` with an `applyTo` pattern for the same idea. A rule for the model layer, in `.claude/rules/model-layer.md`:
+A rule applies to part of the project, so the instruction file stays short. In Claude Code, rules live in `.claude/rules/` and a `paths` list limits them to matching files. GitHub Copilot uses `.github/instructions/` with an `applyTo` pattern for the same idea. The difference with the instruction file is when it is read: a rule loads only when the agent works on a matching file, so a rule for the model layer costs nothing while the agent edits a chart. That lets you be much more specific. Folder layout for one layer, the docstring format and the Git workflow are all good rules. Write one as you would brief a colleague who is about to touch those files. A rule for the model layer, in `.claude/rules/model-layer.md`:
 
 ```markdown
 ---
@@ -85,11 +79,11 @@ paths:
 - Name the definition in the docstring, for example "trailing twelve months earnings".
 ```
 
-Rules are where your domain knowledge goes: which definition of a ratio you use, how quarterly and annual data combine, which data sources are allowed.
+Rules are where your domain knowledge goes: which definition of a ratio you use, how quarterly and annual data combine, which data sources are allowed. A useful test is where the mistake happens. If it only happens in one part of the project, write a rule for those files. If it happens everywhere, it is a line in the instruction file.
 
 ## Skills
 
-A skill is a recurring task written down once. The agent sees only its short description and loads the steps when a task matches, so you can keep many detailed skills without cluttering every session. In Claude Code a project skill is a folder in `.claude/skills/`. The skill for adding a metric, in `.claude/skills/add-metric/SKILL.md`:
+A skill is a recurring task written down once. The agent sees only its short description and loads the steps when a task matches, so you can keep many detailed skills without cluttering every session. Where a rule says what is true, a skill says how to do a job, step by step. Because the agent reads only the description until a task matches, the description does most of the work: it should say what the skill does and when to use it, in the words you would use when asking. In Claude Code a project skill is a folder in `.claude/skills/`, which can also hold a template or a script next to the instructions. The skill for adding a metric, in `.claude/skills/add-metric/SKILL.md`:
 
 ```markdown
 ---
@@ -102,11 +96,11 @@ description: Adds a financial metric with its calculation, controller method and
 4. Run `uv run pytest` and report a failure instead of editing the test.
 ```
 
-Good candidates are tasks you explain more than once: adding a metric or a data source, updating a model after a dependency changes, preparing a release.
+Good candidates are tasks you explain more than once: adding a metric or a data source, updating a model after a dependency changes, preparing a release, opening a pull request, updating the documentation after a change. The easiest way to write one is to do the task with the agent once, correct it until the result is right and then ask the agent to write down what it did.
 
 ## Hooks
 
-Instructions, rules and skills are guidance, and the agent follows them most of the time. A hook is a command the tool itself runs at a fixed moment, so it happens whether the agent remembers or not. In Claude Code hooks are set in `.claude/settings.json`. This one runs a script before every shell command:
+Instructions, rules and skills are guidance, and the agent follows them most of the time. A hook is a command the tool itself runs at a fixed moment, so it happens whether the agent remembers or not. That makes hooks the place for what must never go wrong: blocking a command, protecting a file, running the formatter. In practice that means blocking `pip install` so packages go through uv, blocking pushes to the main branch and edits to `.env`, running {% include tip.html t="ruff" %} and {% include tip.html t="black" %} after every edit and the tests of the touched module. If a practice must never be skipped, make it a hook. If it needs judgement, write a rule and review the result. It also makes them the most powerful block, because a hook is a script that runs with your permissions, so read every hook before you add it and keep each one small. In Claude Code hooks are set in `.claude/settings.json`. This one runs a script before every shell command:
 
 ```json
 {
@@ -135,11 +129,26 @@ fi
 exit 0
 ```
 
-A `PostToolUse` hook works the same way and can format and lint every Python file right after an edit, so your review stays on whether the finance is right.
+A `PostToolUse` hook works the same way and can format and lint every Python file right after an edit, so your review stays on whether the finance is right. Use hooks sparingly. A hook that blocks too much pushes the agent into workarounds, and a slow one runs on every action, so start with one practice you have actually seen broken.
 
 ## MCP Servers
 
-{% include tip.html t="mcp" label="MCP servers" %} are how an agent reaches a database or financial data, and the ones a project shares are listed in `.mcp.json` at the repository root. The [Finance Toolkit MCP server](/projects/financetoolkit/mcp) gives an agent the same 1400+ calculations as the Python package, so it can check a ratio against the reported figure or run an analysis. Only connect servers you trust, and be careful with servers that can change data and not only read it.
+An agent knows what its model was trained on, which is neither your data nor today's. {% include tip.html t="mcp" label="MCP servers" %} give it a tool for that: instead of recalling a price or doing the arithmetic, the agent calls a function and gets the number back. This is the logic side of the split from the first chapter, in a form the agent can use. The [Finance Toolkit MCP server](/projects/financetoolkit/mcp) gives an agent the same 1400+ calculations as the Python package, so it can check a ratio against the reported figure or run an analysis.
+
+The servers a project shares are listed in a file at the root of the repository, so everyone who clones it gets the same connections. In `.mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "finance-toolkit": {
+      "type": "http",
+      "url": "https://financetoolkit.jeroenbouma.com/mcp"
+    }
+  }
+}
+```
+
+Keys never go in this file, because it is committed with the project. Where a server needs one, the tool asks you to sign in or reads it from an environment variable. Only connect servers you trust, and be careful with servers that can change data and not only read it.
 
 ## A Workflow that Keeps You in Control
 
@@ -152,22 +161,6 @@ Four habits make the biggest difference:
 {% include mf-cards.html tone="you" cols=2 items="list-check~Keep tasks small~Add the operating margin, not the profitability module|diagram-project~Plan the larger changes~Several files or a new definition: check a plan before any code|vial~Read the test result~A passing test only means something if the expected values are right|file-lines~Turn corrections into files~Corrected twice means a line in the instruction file, a rule or a skill" %}
 
 After each change, review the diff with the [checklist](/modelling/structure-your-model#reviewing-ai-written-code).
-
-## Best Practices as Rules, Hooks and Skills
-
-A project that lasts rests on a few well-known practices. Your agent knows most of them in general. What it does not know is how you want them applied here, and what it must never do. This table maps each practice to the building block that holds it:
-
-| Practice | Pointer | Where it goes |
-|:--|:--|:--|
-| **Folder structure** | Mirror the architecture: one folder per layer, a `tests` folder that follows the same layout | **Instruction file** (the layout) and a **rule** for model files |
-| **Dependencies** | One manager, such as {% include tip.html t="uv" %}, with minimum versions in `pyproject.toml`; review every package it adds | **Rule** ("add packages with `uv add`") and a **hook** that blocks `pip install` |
-| **Style and quality** | A formatter and linters such as {% include tip.html t="ruff" %} and {% include tip.html t="black" %}, also checked before every commit | **Hook** after every edit, plus pre-commit for what slips through |
-| **Git workflow** | Short branches, small commits, a pull request for every change, never a direct push to the main branch | **Rule** for the workflow, a **hook** that blocks pushes to main and a **skill** that opens the pull request |
-| **Secrets and ignored files** | Keys in environment variables, a `.gitignore` for `.env`, caches and virtual environments | **Hook** that blocks edits to `.env` and a rule that says where keys live |
-| **Tests** | A test for every function, recorded results, run on every change | **Hook** that runs the tests of the touched module and a **skill** for adding a metric with its test |
-| **Documentation** | Docstrings in one format, documentation built from them | **Rule** for the docstring format and a **skill** to update the docs |
-
-A rule tells the agent what you want, a hook makes sure it happens, and a skill packages a task you repeat. If a practice must never be skipped, make it a hook. If it needs judgment, write a rule and review the result.
 
 [Designing Financial Models](/modelling/designing-financial-models){: .btn .btn--info .btn--large .align-center}
 {% include tips-script.html %}

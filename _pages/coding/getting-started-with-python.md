@@ -22,20 +22,28 @@ How does this differ from {% include tip.html t="vibecoding" label="vibe coding"
 
 {% include mf-split.html ltitle="Vibe coding" lsub="Prompt until it works" licon="comments" ltone="agent" rtitle="Agentic development" rsub="You own the result" ricon="sitemap" rtone="you" logic="Accept whatever runs|Code you never read|No tests, checked by eye|Fine for a throwaway script" agent="You own the architecture|Every change is a diff you read|Tests and linters check it|Built to be right and to last" %}
 
-## What You Need
+## Quick Start
 
-Three skills matter more than any tool:
+Every setup needs the same three components:
 
-{% include mf-cards.html tone="data" items="1~Reading code~Enough Python to follow what the agent wrote|2~Finance knowledge~Knowing what a return, a ratio or a covariance should look like|3~Judgement~Spotting an implausible result and deciding what the agent should and should not do" %}
+{% capture parts %}code~{% include tip.html t="python" %} and {% include tip.html t="uv" %}~Python runs the model, and uv manages its version and packages|folder-open~A {% include tip.html t="github" label="GitHub" %} repository~Keeps every change the agent makes, so you can review and undo it|robot~An agent~{% include tip.html t="claudecode" label="Claude Code" %}, {% include tip.html t="codex" label="Codex" %} or {% include tip.html t="copilot" label="GitHub Copilot" %}, which writes the code{% endcapture %}
+{% include mf-cards.html tone="data" items=parts %}
+
+The lightest setup is an agent connected to a repository on GitHub, without an editor:
+
+{% include mf-cards.html tone="logic" items="1~Create the repository~An empty GitHub repository for the model|2~Connect the agent~Claude Code or Codex, linked to that repository|3~Describe the task~The agent proposes the change and you review it on GitHub before it lands" %}
+
+The other setup is an editor with the agent as an extension:
+
+{% capture editor %}1~Install {% include tip.html t="vscode" %}~Open your repository in it|2~Add an agent extension~GitHub Copilot, Claude Code or Codex|3~Ask in the chat panel~Describe the task and read the changes the agent made{% endcapture %}
+{% include mf-cards.html tone="logic" items=editor %}
+
+These are two good starting points, not the only ones. There are more solutions, such as {% include tip.html t="cursor" %}, and you are entirely free to use whatever works for you. Whatever you pick, the agent should show every change as a diff, ask before it runs commands and work with Git, since reviewing is your part of the job. [Setting up your Project](/modelling/setting-up-your-project) shows how to configure your agent.
+
+Beyond the tools, you need enough Python to follow what the agent writes, the finance knowledge to tell whether a result is plausible, and the judgement to decide what the agent should and should not do.
 
 {: .notice--info}
 **New to Python?** A few hours on the free Kaggle courses [Intro to Programming](https://www.kaggle.com/learn/intro-to-programming){: target="_blank"}, [Python](https://www.kaggle.com/learn/python){: target="_blank"} and [Pandas](https://www.kaggle.com/learn/pandas){: target="_blank"} is enough to follow what an agent writes. Skip certifications and books on syntax: you learn to build models by building them.
-
-## Setting Up
-
-You need {% include tip.html t="python" %}, an editor and an agent. The usual choice is {% include tip.html t="vscode" %} with {% include tip.html t="copilot" %} or {% include tip.html t="claudecode" %}, with {% include tip.html t="uv" %} to manage Python and its packages. [Setting up your Project](/modelling/setting-up-your-project) compares the options and shows how to configure your agent.
-
-A {% include tip.html t="jupyter" %} is a good place to try an analysis. Describe the analysis, not the code ("calculate the 30-day rolling volatility of Apple and Microsoft and plot both"), then read what the agent built and ask why it chose that approach.
 
 ## AI or Logic
 
