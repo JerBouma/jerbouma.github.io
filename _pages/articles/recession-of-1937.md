@@ -12,7 +12,7 @@ collection: article
 tags: [Macroeconomics, History]
 share: true
 series: history
-standfirst: "In the spring of 1937 the United States seemed to be leaving the Great Depression behind, and Washington started to worry about the next boom instead."
+standfirst: "In October 1937 the Board of the Federal Reserve met to discuss the slump on the stock market. Only months before, Washington had been trying to head off a boom."
 cover:
   image: /assets/images/articles/recession-of-1937/cover.jpg
   alt: "Black-and-white photograph of five men in suits at a large polished table with notepads, below framed line charts of banking and industrial production on the wall."
@@ -25,7 +25,7 @@ cover:
 
 In the spring of 1937 the United States had been climbing out of the Great Depression for four years. Factories were producing more than they had before the crash of 1929, share prices had almost doubled in two years and prices in the shops were rising again. In Washington the worry had moved on to the next boom, and how to stop it before it got out of hand. Within a year the country was back in a deep recession. This is the story of what happened in between, and of why economists still argue about it.
 
-## Four Years of Recovery Came to a Halt
+## The Recovery Came to a Sudden Halt
 
 When Franklin Roosevelt took office in March 1933, a quarter of the workforce had no job. From there the recovery was fast, and output more than doubled in four years. Industrial production, the Federal Reserve's index of what factories, mines and utilities produce, shows how far the recovery had come and how quickly it was lost:
 
@@ -76,7 +76,7 @@ The fall was as short as it was steep. The index turned in the summer of 1938 an
 
 ## Wall Street Turned First
 
-Early in 1937 the S&P 500, the index of large American companies, stood at its highest level since 1930, and it started to fall a few months before the factories did. Share prices from 1935 to 1940, next to what the companies behind them earned:
+Early in 1937 the S&P 500, the index of large American companies, stood at its highest level since 1930, and it began to slide a few months before output did. Share prices from 1935 to 1940, next to what the companies behind them earned:
 
 {% capture code_shares %}
 ```python
@@ -142,9 +142,9 @@ As factories cut their output they laid off workers, and many of those who had o
 
 ## Washington Pulled Three Brakes
 
-Why did this happen in the middle of a recovery? By 1936 policymakers had started to fear the opposite of a depression. Wholesale prices were rising, and some at the Federal Reserve still blamed the Depression on the speculation of the 1920s, which they felt the central bank had done too little to stop.[^velde] Next to that, the banks were sitting on large reserves they did not lend out. As long as that was the case, the Fed thought it had no grip on credit, or in the famous phrase of its chairman Marriner Eccles, it would be "pushing on a string".[^velde]
+Why did this happen in the middle of a recovery? In 1936 wholesale prices were rising, and some at the Federal Reserve still blamed the Depression on the speculation of the 1920s, which they felt the central bank had done too little to stop.[^velde] Next to that, the banks were sitting on large reserves they did not lend out. As long as that was the case, the Fed thought it had no grip on credit, or in the famous phrase of its chairman Marriner Eccles, it would be "pushing on a string".[^velde]
 
-A banking law of 1935 had given the Fed's Board the power to change how much banks had to hold in reserve, "in order to prevent injurious credit expansion or contraction".[^velde] In three steps from the summer of 1936 to the spring of 1937 it doubled those requirements.[^fedhist] At the end of 1936 the Treasury began to pay for the gold that flowed into the country with borrowed money, so that the gold no longer added to the money in the banks.[^velde] The budget turned as well. The government had borrowed heavily in the first years of the New Deal and now set out to balance the budget again, after a deficit in 1936 that had been swollen by a bonus paid early to veterans of the First World War.[^velde] In 1937 the first Social Security payroll taxes were collected, on top of the higher income taxes of 1935.[^fedhist] How much money people held, how fast prices rose and what the federal government spent and collected:
+A banking law of 1935 had given the Fed's Board the power to change how much banks had to hold in reserve, "in order to prevent injurious credit expansion or contraction".[^velde] In three steps from the summer of 1936 to the spring of 1937 it doubled those requirements.[^velde] At the end of 1936 the Treasury began to pay for the gold that flowed into the country with borrowed money, so that the gold no longer added to the money in the banks.[^velde] The budget turned as well. The government had borrowed heavily in the first years of the New Deal and now set out to balance the budget again, after a deficit in 1936 that had been swollen by a bonus paid early to veterans of the First World War.[^velde] In 1937 the first Social Security payroll taxes were collected, on top of the higher income taxes of 1935.[^fedhist] How much money people held, how fast prices rose and what the federal government spent and collected:
 
 {% capture code_policy %}
 ```python
@@ -196,7 +196,7 @@ By early 1938 the depth of the fall forced a turn. The New York Fed had already 
 
 **The economy turned within weeks of the reversal, which fits the explanation without settling it.**
 
-Economists still divide the blame differently. Milton Friedman and Anna Schwartz saw tight money as what made the decline so severe. Others point at the rise in wages after the labour laws of 1935, when strikes and new unions pushed up pay in industry. François Velde, who weighs these explanations against each other, finds that money and the budget explain well how deep the fall was and most of the recovery, while wages explain little of it.[^velde] That rests on timing and a model, so it can't prove the case, and the data in this article shows the order of events without saying which decision did the most damage.
+Economists still divide the blame differently. Milton Friedman and Anna Schwartz saw tight money as what made the decline so severe. Others point at the rise in wages after the labour laws of 1935, when strikes and new unions pushed up pay in industry. François Velde, who weighs these explanations against each other, finds that money and the budget explain well how deep the fall was and most of the recovery, while wages explain little of it.[^velde]
 
 ## Then and Now: The Euro Area Raised Rates in 2011
 
@@ -254,7 +254,7 @@ My reading is that unemployment is the better guide of the two at such a moment.
 
 **What I did to it:** I set industrial production at 100 in May 1937, with a logarithmic scale in the tab up to 2025, and real GDP at 100 in 1929. Five daily closes that jump 6% to 10% and are back the next day are left out as errors in the series. Money growth is the change of M2 on the year before, and inflation the change of the consumer price index on twelve months earlier. Real GDP of the euro area is built from its quarterly growth rates and set at 100 in the third quarter of 2011. Changes in rates and in shares of GDP are in percentage points. Nothing else is adjusted.
 
-**Limits:** the dates of the reserve requirements, the gold policy, the taxes and the reversal of 1938 come from the sources below and can't be read from these series. The data shows the order of events, not which decision caused how much of the fall. Yearly averages blur a recession that ran from mid-1937 to mid-1938, and the unemployment series counts people on government work programmes as unemployed. Quarterly growth of the euro area comes rounded to one decimal, so the fall of 1.8% is approximate.
+**Limits:** the dates of the reserve requirements, the gold policy, the taxes and the reversal of 1938 come from the sources below and can't be read from these series. The data shows the order of events, not which decision caused how much of the fall. Yearly averages blur a recession that ran from mid-1937 to mid-1938, and the unemployment series counts people on government work programmes as unemployed. Quarterly growth of the euro area comes rounded to one decimal, so the fall in real GDP is approximate.
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which reads these datasets directly ([Economics docs](/projects/financetoolkit/docs/economics)). The Python button on each chart shows the code and the MCP button a question that returns the same data.
 
