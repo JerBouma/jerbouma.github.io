@@ -85,6 +85,10 @@ def charts() -> dict:
     debt = text_index(economics.get_government_debt_to_gdp_ratio()["Poland"])
     inflation = text_index(economics.get_inflation_rate(period="yearly")[["Czech Republic"]])
 
+    # the same monthly index up to December 2025, fetched on its own so the charts of 1985 to 2000 stay as they are
+    long_economics = Economics(start_date="1985-01-01", end_date="2025-12-31")
+    long_prices = text_index(long_economics.get_consumer_price_index(period="monthly", oecd_source=True)["Poland"])
+
     # 1. prices per month, over twelve months and the price level per year
     per_month = monthly_prices.pct_change()
     over_twelve = monthly_prices.pct_change(12)
@@ -92,15 +96,17 @@ def charts() -> dict:
     out["pst-prices"] = {
         "type": "tabs",
         "title": "Consumer prices in Poland",
-        "subtitle": "Change in consumer prices on the month before, January 1990 to June 1991, change over twelve months, December 1990 to December 1996, and the price level per year, 1988 = 100, log scale, 1985 to 1996",
+        "subtitle": "Change in consumer prices on the month before, January 1990 to June 1991, change over twelve months, December 1990 to December 1996 and December 1990 to December 2025, and the price level per year, 1988 = 100, log scale, 1985 to 1996",
         "note": [
             "The monthly index of these years is published in whole steps of a small number, so a month of 1990 can be about one percentage point off and the first months of 1990 a few points. Official figures of the time put January 1990 at close to 80% as well.",
             "The change over twelve months starts in December 1990, since the index of 1989 is too coarse to divide by. The price level per year is the average of the year, so 1990 holds the jump of January and the months after it.",
+            "From 1990 to 2025 the change over twelve months was 18.6% in December 1996 and 8.4% in December 1998, rose to 19.2% in February 2023 after the energy prices of the war in Ukraine, and was 2.4% in December 2025.",
         ],
         "source": f"{OECD}; {GMD}",
         "tabs": [
             tab("Per month", line("Change in consumer prices in Poland on the month before", month_names(pd.DataFrame({"Change": per_month}).loc["1990-01":"1991-06"]), {"Change": "Change on the month before"}, "percent", kind="bar")),
             tab("Over twelve months", line("Change in consumer prices in Poland over twelve months", pd.DataFrame({"Change": over_twelve}).loc["1990-12":"1996-12"], {"Change": "Change over twelve months"}, "percent", area=True)),
+            tab("1990 to 2025", line("Change in consumer prices in Poland over twelve months", pd.DataFrame({"Change": long_prices.pct_change(12)}).loc["1990-12":"2025-12"], {"Change": "Change over twelve months"}, "percent", area=True)),
             tab("Price level", line("Consumer price level in Poland", pd.DataFrame({"Level": level}).loc["1985":"1996"], {"Level": "Consumer prices, 1988 = 100"}, "number", 1, log=True)),
         ],
     }
