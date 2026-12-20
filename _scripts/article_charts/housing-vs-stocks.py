@@ -85,7 +85,7 @@ def main():
         "subtitle": "Compounded real total return per year, after inflation, over the years each country has both, 1871 to 2020",
         "source": JST,
         "note": [
-            "Housing returns are house price changes plus rents after maintenance, other running costs and depreciation; share returns include reinvested dividends. Both are before taxes and the costs of buying and selling.",
+            f"Housing returns are house price changes plus rents after maintenance, other running costs and depreciation; share returns include reinvested dividends. Both are before taxes and the costs of buying and selling. Averaged over every country and year, rather than compounded, housing returned {pooled_h.mean():.1%} a year and shares {pooled_s.mean():.1%}.",
             f"Each country counts the years in which both returns exist: from 73 years in Portugal (from 1948) to 150 in France. Countries are sorted by how far housing was ahead. {LICENCE}",
         ],
         "x": [names.get(c, c) for c in order],
@@ -117,7 +117,8 @@ def main():
         "source": JST,
         "note": [
             f"Volatility is the standard deviation of the yearly returns. A year with a loss is a year in which the return after inflation was below zero.",
-            f"The correlations before 1950 count the {len(corr_before)} countries with at least 20 years of both returns before 1950; Japan, Italy and Portugal have fewer.",
+            f"In all {len(pooled_h):,} country-years shares lost more than a fifth {int((shares < -0.2).sum().sum())} times, housing {int((housing < -0.2).sum().sum())} times.",
+            f"The correlation between the housing and share returns, from minus 1 to 1, was {corr_before.median():.1f} in the typical country before 1950 and close to zero after it. Before 1950 it counts the {len(corr_before)} countries with at least 20 years of both returns; Japan, Italy and Portugal have fewer.",
         ],
         "tabs": [
             {"label": "Volatility", "type": "bar", "x": [names.get(c, c) for c in order2],
@@ -154,6 +155,7 @@ def main():
         "note": [
             f"Each decade counts the countries with at least 8 of its 10 years of both returns: {min(counts)} to {max(counts)} countries. The decade of the 2020s, with one year of data, is left out.",
             "The typical country is the median of the countries counted in each decade, so it can be a different country for housing and for shares.",
+            f"Over longer periods, housing was ahead in {periods['1870 to 1949']['housing_ahead']} of the {periods['1870 to 1949']['countries']} countries with at least 20 years of both returns before 1950, and shares in {periods['1980 to 2020']['countries'] - periods['1980 to 2020']['housing_ahead']} of the {periods['1980 to 2020']['countries']} from 1980 to 2020.",
         ],
         "x": decades,
         "series": [{"name": "Housing", "data": r(dh)}, {"name": "Shares", "data": r(ds)}],
