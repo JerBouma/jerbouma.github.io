@@ -86,7 +86,7 @@ Which returns, among other rows:
 | Holdings Count | 504 | 506 | 506 |
 | NAV Date | 2026-12-18 | 2026-12-18 | 2026-12-18 |
 
-The expense ratio is what a fund charges every year as a fraction of what you hold in it, so 0.0003 is 0.03%, or $3 a year on $10,000. SPY's is 0.0945%, which the table rounds to four decimals. The profile also gives the issuer, the inception date, the net asset value and the premium or discount of the price to it.
+The expense ratio is what a fund charges every year as a fraction of what you hold in it, so 0.0003 is 0.03%, or $3 a year on $10,000. SPY's is about 0.09%. The profile also gives the issuer, the inception date, the net asset value and the premium or discount of the price to it.
 
 ## What You Can Compare
 
@@ -211,7 +211,7 @@ difference_from_voo = sector_weights.sub(sector_weights["VOO"], axis=0)
 {% endcapture %}
 {% include ft-chart.html id="etfhow-sectors" src="/assets/data/article-charts.json" label="Sector weights of three US stock ETFs" code=code_sectors mcp="How are VOO, QQQ and SCHD split across sectors, as a share of each fund, and which sectors does each hold far more or far less of than the others?" %}
 
-QQQ has 54% in technology against 36% for VOO, and almost nothing in financials or energy. SCHD has only 16% in technology. Its largest sectors are consumer defensive companies such as food and household goods at 21%, healthcare at 18% and energy at 14%, the kind of companies that pay steady dividends.
+QQQ has 54% in technology against 36% for VOO, and almost nothing in financials or energy. SCHD has only 16% in technology. Consumer defensive companies such as food and household goods lead it at 21%, followed by healthcare at 18%, and energy is 14% of the fund against 4% of VOO. Those are the kind of companies that pay steady dividends.
 
 So a dividend fund is also a bet on sectors. Next to an S&P 500 fund it adds energy and consumer defensive companies and takes away technology, whether or not you meant to make that choice.
 

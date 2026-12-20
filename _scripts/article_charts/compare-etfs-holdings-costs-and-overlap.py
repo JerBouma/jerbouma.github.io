@@ -83,7 +83,7 @@ async def costs() -> tuple[dict, dict]:
             "The benchmark is the S&P 500 Total Return index (^SP500TR), which reinvests dividends and has no costs. "
             "Each fund's return includes its distributions.",
             "Over the ten years together, measured on monthly returns, SPY trailed the index by 0.10% a year and "
-            "IVV and VOO by 0.03%. Their expense ratios are 0.0945%, 0.03% and 0.03%.",
+            "IVV and VOO by 0.03%. Their expense ratios are about 0.09%, 0.03% and 0.03%.",
             "Single years move with the timing of dividends and of the last trade of the day, so a fund can be ahead "
             "of the index in one year and behind it in the next.",
         ],
