@@ -74,6 +74,7 @@ def charts() -> dict:
         "note": [
             "The debt is counted at face value. The yearly borrowing is the dataset's public sector net borrowing with the sign turned around, so a bar above zero is a year in which the government spent more than it received.",
             "The two series do not add up exactly: the debt of 1712, for example, rises by more than that year's borrowing.",
+            "The Bank's loan of £1.2 million was about 70% of what the government borrowed in 1694 and 7.5% of the £16.0 million it borrowed over the war, from 1689 to 1697. In 1696 alone it borrowed £3.5 million, about 5.2% of the nominal GDP of England.",
         ],
         "source": MILLENNIUM,
         "tabs": [
@@ -89,6 +90,7 @@ def charts() -> dict:
         "note": [
             "The yield is that on new long-term loans of the government from 1703 to 1726, on the 3% perpetual annuities from 1727 to 1753 and on consols from 1756. For 1703 to 1709 the dataset gives a flat 6%.",
             "Bank Rate is the rate at which the Bank of England discounted bills and lent, as it stood at the end of the year.",
+            "The debt of 1713 was £49.3 million. At the 8.7% of 1711 its interest comes to £4.3 million a year, or 5.8% of GDP, and at 3% to £1.5 million, or 2.0%. That sum is mine and simplifies, because old loans kept their rate until they were converted.",
         ],
         "source": MILLENNIUM,
     }
@@ -106,6 +108,10 @@ def charts() -> dict:
 
     ratio = data.loc[1700:1800, [DEBT_GDP]]
     long_yield = data.loc[1703:1800, [YIELD]]
+    recent = Economics(start_date="1960-01-01", end_date="2025-12-31")
+    ten_year = recent.get_long_term_interest_rate(countries=["United Kingdom"], period="yearly")
+    ten_year.index = ten_year.index.astype(str).astype(int)
+    to_2025 = pd.DataFrame({YIELD: data[YIELD].loc[1703:2016], "Ten-year": ten_year["United Kingdom"].astype(float).loc[1960:2025]}).loc[1703:2025]
     out["f94-century"] = {
         "type": "tabs",
         "title": "Public debt and the long-term yield",
@@ -113,11 +119,13 @@ def charts() -> dict:
         "note": [
             "The debt ratio is the dataset's first measure, on the nominal GDP of the United Kingdom within its borders of the time. On the second measure, with a smaller GDP, the same debt is 22.4% in 1700 and 161.4% in 1785.",
             "The debt is counted at face value. Much of it was sold below 100 during wars, so the money raised was less than the face value added.",
+            "The long series of the millennium dataset ends in 2016. The ten-year gilt yield from 1960 to 2025 is the yearly average of the OECD's long-term interest rate for the United Kingdom, a shorter loan that usually yields a little less: 1.2% in 2016, against 2.0% for the long series.",
         ],
         "source": MILLENNIUM,
         "tabs": [
             tab("Debt to GDP", line("Public debt to GDP", ratio, {DEBT_GDP: "Public debt"}, "percent", 4, area=True)),
             tab("Long-term yield", line("Long-term government yield", long_yield, {YIELD: "Long-term government yield"}, "percent", 4)),
+            tab("Yield, 1703 to 2025", line("Long-term government yield", to_2025, {YIELD: "Long-term government yield", "Ten-year": "Ten-year gilt yield"}, "percent", 4)),
         ],
     }
 
@@ -128,6 +136,7 @@ def charts() -> dict:
         "note": [
             "One value per year hides the changes within a year, and after 1822 there were often several. The count of years with a change is therefore a count of years in which the rate ended at another level than twelve months before.",
             "The name and the way of lending changed over three centuries. The dataset joins the Bank's discount rate, Minimum Lending Rate and the later official rates into one series.",
+            "The rate was 5% at the end of every year from 1719 to 1821, and between 1695 and 1821 it ended a year at a new level only four times. From 1822 to 1913 it ended at another level in 64 of the 92 years, between 2% and 8%.",
         ],
         "source": MILLENNIUM,
     }
