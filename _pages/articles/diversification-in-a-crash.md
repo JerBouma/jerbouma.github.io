@@ -71,9 +71,11 @@ levels = (1 + returns).cumprod()
 level_together = (1 + together).cumprod()
 deepest_fall = (levels / levels.cummax() - 1).min()
 deepest_fall_together = (level_together / level_together.cummax() - 1).min()
+# the average of the six single markets, shown next to the portfolio
+average_volatility, average_fall = volatility.mean(), deepest_fall.mean()
 ```
 {% endcapture %}
-{% include ft-chart.html id="dv-risk" src="/assets/data/article-charts.json" label="Volatility and deepest fall of six stock markets and of a portfolio with one sixth in each, 1991 to 2025" code=code_risk mcp="With Yahoo Finance as the source and monthly periods, what were the closes of the S&P 500, FTSE 100, DAX, CAC 40, Nikkei 225 and Hang Seng indices (^GSPC, ^FTSE, ^GDAXI, ^FCHI, ^N225, ^HSI) from December 1990 to December 2025, and what was the volatility per year of the monthly returns of each?" %}
+{% include ft-chart.html id="dv-risk" src="/assets/data/article-charts.json" label="Volatility and deepest fall of six stock markets, their average and a portfolio with one sixth in each, 1991 to 2025" code=code_risk mcp="With Yahoo Finance as the source and monthly periods, what were the closes of the S&P 500, FTSE 100, DAX, CAC 40, Nikkei 225 and Hang Seng indices (^GSPC, ^FTSE, ^GDAXI, ^FCHI, ^N225, ^HSI) from December 1990 to December 2025, and what was the volatility per year of the monthly returns of each?" %}
 
 **Spreading the money over all six took about a fifth off the ordinary ups and downs.** Only Britain and the United States were calmer on their own. The worst fall from an earlier high was only a tenth smaller, so the benefit shrank where it mattered most.
 
@@ -111,10 +113,7 @@ rolling = {}
 for position in range(59, len(returns)):
     matrix = returns.iloc[position - 59 : position + 1].corr()
     rolling[returns.index[position]] = {
-        "All pairs": np.mean([matrix.loc[a, b] for a, b in pairs]),
-        "Europe": matrix.loc["United States", ["United Kingdom", "Germany", "France"]].mean(),
-        "Japan": matrix.loc["United States", "Japan"],
-        "Hong Kong": matrix.loc["United States", "Hong Kong"],
+        "Average of the fifteen pairs": np.mean([matrix.loc[a, b] for a, b in pairs]),
     }
 rolling = pd.DataFrame(rolling).T
 
@@ -126,11 +125,11 @@ matrix = returns.loc["2020-01":].corr()
 since_2020 = np.mean([matrix.loc[a, b] for a, b in pairs])
 ```
 {% endcapture %}
-{% include ft-chart.html id="dv-correlation" src="/assets/data/article-charts.json" label="Average correlation of the monthly returns of six stock markets over the 60 months to each month, 1995 to 2025" code=code_correlation mcp="With Yahoo Finance as the source and monthly periods, what were the closes of the S&P 500, FTSE 100, DAX, CAC 40, Nikkei 225 and Hang Seng indices (^GSPC, ^FTSE, ^GDAXI, ^FCHI, ^N225, ^HSI) from December 1990 to December 2025, and what was the average correlation between their monthly returns from January 1991 to December 1995, from June 2004 to May 2009 and from January 2021 to December 2025?" %}
+{% include ft-chart.html id="dv-correlation" src="/assets/data/article-charts.json" label="Average correlation of the monthly returns of the fifteen pairs of six stock markets over the 60 months to each month, 1995 to 2025" code=code_correlation mcp="With Yahoo Finance as the source and monthly periods, what were the closes of the S&P 500, FTSE 100, DAX, CAC 40, Nikkei 225 and Hang Seng indices (^GSPC, ^FTSE, ^GDAXI, ^FCHI, ^N225, ^HSI) from December 1990 to December 2025, and what was the average correlation between their monthly returns from January 1991 to December 1995, from June 2004 to May 2009 and from January 2021 to December 2025?" %}
 
 **The six markets moved much closer together around 2009 and have drifted apart since.** Measured over the five years before each date, the average correlation was about 0.4 in 1995, 0.8 in 2009 and 0.5 at the end of 2025. At 0.8 nearly all of the benefit of spreading was gone, and at 0.5 most of it was back.
 
-Part of the recent fall has a simple cause: the five years before December 2025 no longer include March 2020, when all six markets fell sharply together. The United States and the three European markets moved closest together, and Japan, which went its own way in the 1990s, joined them. Hong Kong moved away from the rest.
+Part of the recent fall has a simple cause: the five years before December 2025 no longer include March 2020, when all six markets fell sharply together.
 
 ## In the Worst Months the Other Markets Fell Almost as Far
 
@@ -252,7 +251,7 @@ economics = Economics(start_date="1870-01-01", end_date="2020-12-31")
 
 # yearly returns after inflation of four asset classes in sixteen countries (CC BY-NC-SA 4.0, non-commercial use)
 returns = {}
-for asset in ["equity", "bonds", "bills", "housing"]:
+for asset in ["equity", "bonds", "housing"]:
     frame = economics.get_long_run_asset_returns(asset_class=asset, real=True, accept_licence=True).astype(float)
     frame.index = frame.index.astype(str)
     returns[asset] = frame
@@ -276,8 +275,8 @@ for start, end in eras:
     pairs = equity.loc[start:end].corr(min_periods=15).values[np.triu_indices(equity.shape[1], 1)]
     corr_row["Another stock market"] = np.nanmean(pairs)
 
-    # bonds, bills and housing of the country whose shares fell
-    for name, asset in [("Bonds", "bonds"), ("Bills", "bills"), ("Housing", "housing")]:
+    # bonds and housing of the country whose shares fell
+    for name, asset in [("Bonds", "bonds"), ("Housing", "housing")]:
         other = returns[asset].loc[start:end]
         seen = block & other.notna()
         row[name] = ((other > 0) & seen).sum().sum() / seen.sum().sum()
@@ -289,7 +288,7 @@ gain = pd.DataFrame(gain).T
 correlation = pd.DataFrame(correlation).T
 ```
 {% endcapture %}
-{% include ft-chart.html id="dv-classes" src="/assets/data/article-charts.json" label="Share of the years in which a country's shares lost more than 10% in which another stock market, bonds, bills and housing had a gain, and their correlation with shares, in sixteen countries, per period from 1870 to 2020" code=code_classes mcp="Using the long-run asset returns of the Jorda-Schularick-Taylor Macrohistory Database (accept the non-commercial licence), what was the real total return on equity, bonds, bills and housing of the United States, the United Kingdom and Germany in 1974 and 2008, and which of them had a gain in each year?" %}
+{% include ft-chart.html id="dv-classes" src="/assets/data/article-charts.json" label="Share of the years in which a country's shares lost more than 10% in which another stock market, bonds or housing had a gain, and their correlation with shares, in sixteen countries, per period from 1870 to 2020" code=code_classes mcp="Using the long-run asset returns of the Jorda-Schularick-Taylor Macrohistory Database (accept the non-commercial licence), what was the real total return on equity, bonds and housing of the United States, the United Kingdom and Germany in 1974 and 2008, and which of them had a gain in each year?" %}
 
 **Over the whole period a bond was hardly a better partner for shares than a second stock market, and a house was a much better one.** In the years in which a country's shares fell hard, bonds made money in about four of ten cases, another stock market in about the same share, and housing in about two of three.
 
@@ -306,7 +305,6 @@ The second trap is the period. The six indices start in 1991, so as a check I as
 {% capture code_long %}
 ```python
 # pip install financetoolkit
-import numpy as np
 import pandas as pd
 
 from financetoolkit import Economics
@@ -333,22 +331,17 @@ for start, end in [("1870", "1913"), ("1914", "1949"), ("1950", "1989"), ("1990"
     }
 eras = pd.DataFrame(eras).T
 
-# the worst five calendar years in a row of each market and of the sixteen together
-together = equity.mean(axis=1)
-five_years = np.exp(np.log1p(equity).rolling(5, min_periods=5).sum()) - 1
-worst_five_years = five_years.min().sort_values()
-worst_five_years_together = (np.exp(np.log1p(together).rolling(5).sum()) - 1).min()
 ```
 {% endcapture %}
-{% include ft-chart.html id="dv-long" src="/assets/data/article-charts.json" label="Share of fifteen stock markets with a loss in the years of a US fall, per period, and the worst five years of sixteen markets and of the sixteen together, 1870 to 2020" code=code_long mcp="Using the long-run asset returns of the Jorda-Schularick-Taylor Macrohistory Database (accept the non-commercial licence), what was the real total return on equity of each of the sixteen countries in 2001, 2002 and 2008, and how many countries had a loss in each of those years?" %}
+{% include ft-chart.html id="dv-long" src="/assets/data/article-charts.json" label="Share of fifteen other stock markets with a loss in years when US shares fell more than 10% and in other years, per period, 1870 to 2020" code=code_long mcp="Using the long-run asset returns of the Jorda-Schularick-Taylor Macrohistory Database (accept the non-commercial licence), what was the real total return on equity of each of the sixteen countries in 2001, 2002 and 2008, and how many countries had a loss in each of those years?" %}
 
 **Before 1914 the other markets lost money in a bad year for US shares about as often as in any other year, and since 1990 they almost always did.** Between 1870 and 1913, 23% of the other markets had a loss in a year in which US shares lost more than 10%, against 21% in any other year. Between 1990 and 2020 it was 98% against 27%. That last figure rests on only three years, 2001, 2002 and 2008, so markets falling together is mostly something of the recent decades, and the evidence is thin.
 
-The third trap is the horizon. A month or a year measures a panic, and a pension fund or an endowment lives with the result after five years or more. Clifford Asness, Roni Israelov and John Liew made this point in 2011, and the sixteen countries bear it out.[^asness] In their worst five years in a row the average country lost almost three quarters of its value after inflation and the United States about half. The sixteen together lost about 40%, less than any single one of them.
+The third trap is the horizon. A month or a year measures a panic, and a pension fund or an endowment lives with the result after five years or more. Clifford Asness, Roni Israelov and John Liew made this point in 2011.[^asness]
 
 ## What This Means for a Risk Model
 
-Markowitz's result holds in this data, and it holds better the longer the horizon. Six markets together were calmer than one, and over five years a spread over sixteen countries had a better worst case than any of them alone. Across asset classes the benefit was real but not constant: bonds protected in the years since 1990 and not in the century before it, and housing protected in most periods.
+Markowitz's result holds in this data. Six markets together were calmer than one. Across asset classes the benefit was real but not constant: bonds protected in the years since 1990 and not in the century before it, and housing protected in most periods.
 
 Using one correlation per pair of assets is harder to defend. Between stock markets the correlation doubled between the early 1990s and 2009 and then fell back, and in falling months the other markets followed the S&P 500 almost one for one. A value at risk or a stress test built on a full-sample correlation counts on a benefit that was largely absent in the worst months, and [the worst days were already worse than volatility implied](/articles/risk-exposure-major-indices) for each index alone. The series to watch is the correlation in falling months next to the one in rising months. For bonds it is the rate of inflation in the years in which shares fall, because that separated the years in which the bond helped from the five in which it lost heavily as well.
 
@@ -365,9 +358,9 @@ The monthly test covers 35 years and six large markets in their own currencies, 
 
 **How the series is built:** the indices are price indices in their own currency, except for the DAX, which reinvests dividends. Shiller's prices are the average of the daily closes in each month, and his long-term interest rate is the yield on ten-year US government bonds, a yearly series before 1953. The Macrohistory returns include dividends (shares), coupons (bonds) and rents (housing) and are deflated with each country's consumer prices.
 
-**What I did to it:** I took the last close of each month and calculated monthly returns from January 1991, 420 in total. The portfolio of six holds one sixth in each market and is rebalanced every month. Correlations are plain correlations of monthly returns, averaged over the fifteen pairs. The fifths and tenths are groups of equal size by the return of the S&P 500. The bond return is calculated from Shiller's interest rate as a ten-year bond bought at par, held for a month and sold at the new rate, and a calendar year runs from December to December. For the sixteen countries the return of all together is the average of the countries with data in that year, and five years in a row are compounded. A fall in shares is a country-year with a return after inflation below -10%, and the asset classes are compared in the same country and year.
+**What I did to it:** I took the last close of each month and calculated monthly returns from January 1991, 420 in total. The portfolio of six holds one sixth in each market and is rebalanced every month. Correlations are plain correlations of monthly returns, averaged over the fifteen pairs. The fifths and tenths are groups of equal size by the return of the S&P 500. The bond return is calculated from Shiller's interest rate as a ten-year bond bought at par, held for a month and sold at the new rate, and a calendar year runs from December to December. A fall in shares is a country-year with a return after inflation below -10%, and the asset classes are compared in the same country and year.
 
-**Limits:** returns in a market's own currency are what a fully hedged investor would get, apart from the cost of hedging. An unhedged investor also carries the exchange rate. Dividends are missing from five of the six indices, which matters little for correlations and more for the deepest fall. The bond return is an approximation of a bond index. The average over sixteen countries assumes that exchange rates followed inflation, and six countries have no equity returns for part of the years before 1900. Housing returns are built from price indices and rents and move more slowly than traded assets, and the bond series of Shiller and of the database give a different count for the United States. No costs or taxes are taken off.
+**Limits:** returns in a market's own currency are what a fully hedged investor would get, apart from the cost of hedging. An unhedged investor also carries the exchange rate. Dividends are missing from five of the six indices, which matters little for correlations and more for the deepest fall. The bond return is an approximation of a bond index. Six countries have no equity returns for part of the years before 1900. Housing returns are built from price indices and rents and move more slowly than traded assets, and the bond series of Shiller and of the database give a different count for the United States. No costs or taxes are taken off.
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which reads these datasets directly ([Economics docs](/projects/financetoolkit/docs/economics)). The Python button on each chart shows the code and the MCP button a question that returns the same data.
 

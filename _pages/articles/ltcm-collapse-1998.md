@@ -55,7 +55,7 @@ economics = Economics(start_date="1998-07-01", end_date="1998-12-31")
 rouble = economics.get_exchange_rates(countries=["Russia"], period="daily")
 ```
 {% endcapture %}
-{% include ft-chart.html id="ltcm-sp500" src="/assets/data/article-charts.json" label="S&P 500 and VIX, daily closing levels, and roubles per dollar, 1 July to 31 December 1998" code=code_sp500 mcp="What were the daily closes of the S&P 500 (^GSPC) and the VIX (^VIX) from 1 July to 31 December 1998, on which days were the highest and lowest close of the S&P 500, and on which day did it first close above its high of 17 July again?" %}
+{% include ft-chart.html id="ltcm-sp500" src="/assets/data/article-charts.json" label="Daily closing level of the S&P 500, expected swings (VIX) and roubles per dollar, 1 July to 31 December 1998" code=code_sp500 mcp="What were the daily closes of the S&P 500 (^GSPC) and the VIX (^VIX) from 1 July to 31 December 1998, what was the rouble rate per dollar on each of those days according to the BIS, on which days were the highest and lowest close of the S&P 500, and on which day did it first close above its high of 17 July again?" %}
 
 **Within six weeks of its record in July the S&P 500 had lost almost a fifth of its value.**
 
@@ -65,7 +65,7 @@ The VIX, read from what investors pay for options that protect them, measures ho
 
 ## The Fund Bet That Small Gaps Would Close
 
-LTCM did not bet on whether share prices or interest rates would rise or fall. Most of its positions came in pairs. It bought a bond that looked cheap, usually one that was harder to trade or carried some risk of default, and sold a similar bond that looked expensive, usually a government bond that everyone wanted. It made money when the gap between the two narrowed. Treasury yields, the extra yield on corporate bonds and the gap between old and new Treasury bonds in 1998:
+LTCM did not bet on whether share prices or interest rates would rise or fall. Most of its positions came in pairs. It bought a bond that looked cheap, usually one that was harder to trade or carried some risk of default, and sold a similar bond that looked expensive, usually a government bond that everyone wanted. It made money when the gap between the two narrowed. The extra yield on corporate bonds and the gap between old and new Treasury bonds in 1998:
 
 {% capture code_spreads %}
 ```python
@@ -77,12 +77,11 @@ fixed_income = FixedIncome(start_date="1997-01-01", end_date="1999-12-31")
 # the par yields the Treasury publishes each day
 treasury = fixed_income.get_treasury_rates()
 treasury.index = treasury.index.astype(str)
-yields = treasury.loc["1998-07-01":"1998-12-31", ["2 Year", "10 Year", "30 Year"]]
 
-# Moody's Aaa and Baa yields minus the 10-year Treasury yield
+# Moody's Baa yield minus the 10-year Treasury yield
 spread = fixed_income.get_moodys_corporate_bond_yields(spread=True)
 spread.index = spread.index.astype(str)
-spread = spread.loc["1998-07-01":"1998-12-31", ["Baa", "Aaa"]]
+spread = spread.loc["1998-07-01":"1998-12-31", ["Baa"]]
 widening = spread.loc["1998-10-16"] - spread.loc["1998-07-17"]
 
 # the 20-year yield (older bonds) minus the 30-year yield (the newest bond), in basis points
@@ -97,7 +96,7 @@ baa_monthly = baa.groupby(baa.index.str[:7]).mean()
 december_2025 = baa_monthly.loc["2025-12"]
 ```
 {% endcapture %}
-{% include ft-chart.html id="ltcm-spreads" src="/assets/data/article-charts.json" label="US Treasury yields of 2, 10 and 30 years, the spread of Moody's Baa and Aaa corporate bond yields over the 10-year Treasury yield, daily, 1 July to 31 December 1998, the 20-year minus the 30-year Treasury yield, 1997 to 1999, and the Baa spread as a monthly average, 1997 to 2025" code=code_spreads mcp="What were the US Treasury par yields of 2, 10, 20 and 30 years on each day from 1 July to 31 December 1998, on which day was the 10-year yield lowest, how did the gap between the 20-year and the 30-year yield change between 17 July and 16 October 1998, and what was the spread of Moody's Baa corporate bond yield over the 10-year Treasury yield from January 1997 to December 2025?" %}
+{% include ft-chart.html id="ltcm-spreads" src="/assets/data/article-charts.json" label="Extra yield of Moody's Baa corporate bonds over the 10-year Treasury yield, daily in 1998 and monthly from 1997 to 2025, and the gap between the 20-year and 30-year Treasury yields, 1997 to 1999" code=code_spreads mcp="What was the extra yield of Moody's Baa corporate bond yield over the 10-year Treasury yield on each day from 1 July to 31 December 1998, how did the gap between the 20-year and the 30-year Treasury yield change between 17 July and 16 October 1998, and what was the monthly average of that extra yield from January 1997 to December 2025?" %}
 
 **When investors fled to the safest government bonds, the gaps the fund had bet on grew wider instead of smaller.**
 
@@ -105,7 +104,7 @@ The extra yield on Baa corporate bonds, the lowest grade that still counts as in
 
 Inside the Treasury market the newest 30-year bond was the one everyone traded, and older bonds usually paid a little more. Buying the older bond and selling the newest one was among the fund's best-known trades. By the middle of October the older bonds paid about four times their usual extra yield.
 
-The Baa spread widened again in later crises, most of all late in 2008 during the financial crisis and again for a few weeks in March 2020. In December 2025 it averaged about 1.75 percentage points, close to the 1.7 it stood at in July 1998,.
+The Baa spread widened again in later crises, most of all late in 2008 during the financial crisis and again for a few weeks in March 2020. In December 2025 it averaged about 1.75 percentage points, close to the 1.7 it stood at in July 1998.
 
 ## Borrowed Money Left No Room for Error
 
@@ -143,7 +142,7 @@ yen_moves.index = yen_moves.index.astype(str)
 yen_sigma = yen_moves["Volatility Multiple"].loc["1998-07-01":"1998-10-30"]
 ```
 {% endcapture %}
-{% include ft-chart.html id="ltcm-sigma" src="/assets/data/article-charts.json" label="Daily change of the S&P 500 and of the yen per dollar divided by the volatility of the 252 daily changes before it, 1 July to 30 October 1998" code=code_sigma mcp="How unusual were the daily moves of the S&P 500 (^GSPC) between 3 August and 15 October 1998, measured in units of its trailing volatility of the year before with data from 1990, and which was the largest one-day fall since when?" %}
+{% include ft-chart.html id="ltcm-sigma" src="/assets/data/article-charts.json" label="Each day's change in the S&P 500 and the yen per dollar, in units of a typical day's move, 1 July to 30 October 1998" code=code_sigma mcp="How large were the daily moves of the S&P 500 (^GSPC) and of the yen per dollar between 1 July and 30 October 1998, each divided by the standard deviation of the 252 daily changes before it, with data from 1990, and which was the largest one-day fall of the S&P 500 since 1990?" %}
 
 **The worst day, the last day of August, was almost six times as large as an ordinary move of the year before.**
 
@@ -168,7 +167,7 @@ target = rates["United States"].ffill()
 changes = target[target.diff() != 0]
 
 # Citigroup (Travelers until 8 October 1998), Chase Manhattan and Morgan Stanley Dean Witter
-toolkit = Toolkit(["C", "JPM", "MS", "^GSPC"], api_key="FINANCIAL_MODELING_PREP_KEY", start_date="1998-07-01", end_date="1998-12-31", benchmark_ticker=None)
+toolkit = Toolkit(["C", "JPM", "MS"], api_key="FINANCIAL_MODELING_PREP_KEY", start_date="1998-07-01", end_date="1998-12-31", benchmark_ticker=None)
 
 close = toolkit.get_historical_data()["Close"]
 close.index = close.index.astype(str)
@@ -178,7 +177,7 @@ lows = indexed.loc["1998-07-17":].min() / 100 - 1
 year_end = indexed.loc["1998-12-31"] / 100 - 1
 ```
 {% endcapture %}
-{% include ft-chart.html id="ltcm-rescue" src="/assets/data/article-charts.json" label="Federal funds target rate, daily, 1 July to 31 December 1998, and share prices of Citigroup, Chase Manhattan and Morgan Stanley Dean Witter next to the S&P 500, 17 July 1998 = 100" code=code_rescue mcp="What was the central bank policy rate of the United States on each day from 1 July to 31 December 1998 according to the BIS, and on which days did it change?" %}
+{% include ft-chart.html id="ltcm-rescue" src="/assets/data/article-charts.json" label="Federal funds target rate, daily, 1 July to 31 December 1998, and daily share prices of Citigroup, Chase Manhattan and Morgan Stanley Dean Witter, 17 July 1998 = 100" code=code_rescue mcp="What was the central bank policy rate of the United States on each day from 1 July to 31 December 1998 according to the BIS, and on which days did it change? Also, what were the daily closing prices of Citigroup (C), JPMorgan Chase (JPM) and Morgan Stanley (MS) over the same period, indexed to 100 on 17 July 1998?" %}
 
 **The Federal Reserve cut its interest rate three times in two months, once between its scheduled meetings.**
 
@@ -190,15 +189,15 @@ No public money went into the fund.[^mcd] The 14 firms paid with their own money
 
 ## Then and Now: Archegos Failed and Nobody Stepped In
 
-In March 2021 another lightly supervised investor on borrowed money failed. Archegos Capital Management was the family office of Bill Hwang, which invested his own fortune. It held exposure to a handful of companies several times larger than its capital, through contracts with several banks.[^sec] When those shares fell it could not meet the margin calls, and the banks sold. Three of its holdings, two of its lenders and the S&P 500 that spring:
+In March 2021 another lightly supervised investor on borrowed money failed. Archegos Capital Management was the family office of Bill Hwang, which invested his own fortune. It held exposure to a handful of companies several times larger than its capital, through contracts with several banks.[^sec] When those shares fell it could not meet the margin calls, and the banks sold. Two of its holdings, two of its lenders and the S&P 500 that spring:
 
 {% capture code_archegos %}
 ```python
 # pip install financetoolkit
 from financetoolkit import Toolkit
 
-# ViacomCBS, Discovery, GSX Techedu (later Gaotu Techedu), Credit Suisse, Nomura
-toolkit = Toolkit(["VIAC", "DISCA", "GOTU", "CS", "NMR", "^GSPC"], api_key="FINANCIAL_MODELING_PREP_KEY", start_date="2020-01-01", end_date="2021-04-30", benchmark_ticker=None)
+# ViacomCBS, Discovery, Credit Suisse, Nomura
+toolkit = Toolkit(["VIAC", "DISCA", "CS", "NMR", "^GSPC"], api_key="FINANCIAL_MODELING_PREP_KEY", start_date="2020-01-01", end_date="2021-04-30", benchmark_ticker=None)
 
 close = toolkit.get_historical_data()["Close"]
 close.index = close.index.astype(str)
@@ -213,9 +212,9 @@ moves.index = moves.index.astype(str)
 sigma = moves["Volatility Multiple"].loc["2021-03-22":"2021-04-30"]
 ```
 {% endcapture %}
-{% include ft-chart.html id="ltcm-archegos" src="/assets/data/article-charts.json" label="Share prices of ViacomCBS, Discovery, GSX Techedu, Credit Suisse and Nomura and the S&P 500, daily, 1 February to 30 April 2021, 22 March 2021 = 100" code=code_archegos mcp="What were the daily closing prices of ViacomCBS (VIAC), Discovery (DISCA), Credit Suisse (CS), Nomura (NMR) and the S&P 500 (^GSPC) from 22 March to 30 April 2021, and how much did each change between 22 and 26 March and between 22 March and 30 April?" %}
+{% include ft-chart.html id="ltcm-archegos" src="/assets/data/article-charts.json" label="Daily share prices of ViacomCBS, Discovery, Credit Suisse and Nomura, and the S&P 500, 1 February to 30 April 2021, 22 March 2021 = 100" code=code_archegos mcp="What were the daily closing prices of ViacomCBS (VIAC), Discovery (DISCA), Credit Suisse (CS), Nomura (NMR) and the S&P 500 (^GSPC) from 22 March to 30 April 2021, and how much did each change between 22 and 26 March and between 22 March and 30 April?" %}
 
-**Within a week the shares Archegos held lost roughly half their value, while the S&P 500 closed at a record.**
+**Within a week the two shares Archegos held lost roughly half their value, while the S&P 500 closed at a record.**
 
 Credit Suisse, one of its lenders, lost about $5.5 billion on it.[^cs] The wider market barely noticed, and there was no meeting at the New York Fed and no rate cut.
 
@@ -231,7 +230,7 @@ For a repeat of 1998 I would watch the gaps between assets that should trade ali
 
 ### Data and method
 
-**Source:** daily closing levels of the S&P 500 and the VIX and daily closing prices of the shares, through FinancialModelingPrep; the [daily par yield curve rates](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve){:target="_blank"} of the U.S. Department of the Treasury; [Moody's seasoned Aaa and Baa corporate bond yields](https://fred.stlouisfed.org/series/BAA10Y){:target="_blank"} relative to the 10-year Treasury yield, from FRED, for 1998 and up to December 2025 for the last tab of the second chart; and the [exchange rates](https://data.bis.org/topics/XRU){:target="_blank"} and [policy rates](https://data.bis.org/topics/CBPOL){:target="_blank"} of the Bank for International Settlements. LTCM's capital, assets, losses and the terms of its recapitalisation are from the report of the President's Working Group listed below. The balance sheet of more than $125 billion is that of 31 August 1998, and the leverage of more than 25 to 1 sets it against the capital of 1 January, as the report does.
+**Source:** daily closing levels of the S&P 500 and the VIX and daily closing prices of the shares, through FinancialModelingPrep; the [daily par yield curve rates](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve){:target="_blank"} of the U.S. Department of the Treasury; [Moody's seasoned Baa corporate bond yield](https://fred.stlouisfed.org/series/BAA10Y){:target="_blank"} relative to the 10-year Treasury yield, from FRED, for 1998 and up to December 2025 for the last tab of the second chart; and the [exchange rates](https://data.bis.org/topics/XRU){:target="_blank"} and [policy rates](https://data.bis.org/topics/CBPOL){:target="_blank"} of the Bank for International Settlements. LTCM's capital, assets, losses and the terms of its recapitalisation are from the report of the President's Working Group listed below. The balance sheet of more than $125 billion is that of 31 August 1998, and the leverage of more than 25 to 1 sets it against the capital of 1 January, as the report does.
 
 **How the series is built:** the indices are price indices without dividends, and share prices are adjusted for splits. The Treasury's yields are par yields read from a curve fitted through quotes at about 3.30 in the afternoon. Moody's yields are averages over seasoned bonds with long maturities. The BIS records a policy rate on the day a change took effect.
 
