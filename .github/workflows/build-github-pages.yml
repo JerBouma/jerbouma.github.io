@@ -185,7 +185,11 @@ jobs:
         # _scripts/build-medium-images.js draws them from the built site, only
         # the charts that changed since the last deploy).
         # Reuses the Playwright install from the CV step and never blocks a deploy.
+        # Capped at 12 minutes: every image is saved to the cache as it is drawn, so
+        # a cold cache (or a change to the images' design) is finished over the next
+        # deploys, and the charts that have no image yet point to the original.
         continue-on-error: true
+        timeout-minutes: 12
         run: |
           CHROME="$(command -v google-chrome || command -v google-chrome-stable || true)"
           CHROME="$CHROME" NODE_PATH=_scripts/node_modules node _scripts/build-medium-images.js
