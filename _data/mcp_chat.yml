@@ -477,9 +477,9 @@
   intro: "Whether a company earns its valuation comes down to two things: how much it makes on the capital it uses and how much of its revenue turns into free cash, set against the price the market pays for its earnings. I put the seven on those measures and on how far each fell in 2022."
   metrics:
   - /projects/financetoolkit/docs/ratios/return-on-invested-capital-roic
-  - /projects/financetoolkit/docs/ratios#get_free_cash_flow_margin
+  - /projects/financetoolkit/docs/ratios/free-cash-flow-margin
   - /projects/financetoolkit/docs/ratios/price-to-earnings-ratio-pe
-  - /projects/financetoolkit/docs/performance#get_calendar_returns
+  - /projects/financetoolkit/docs/performance/calendar-returns
   tools:
   - tool: profitability
     detail: Return on invested capital and free cash flow margin, 2025, the latest full year for all seven
@@ -769,10 +769,10 @@
   question: "Which high dividend payers can actually afford the dividend? Verizon, AT&T, Altria, Coca-Cola, Procter & Gamble, Johnson & Johnson, ExxonMobil and Chevron."
   intro: "Whether a dividend is affordable comes down to whether free cash covers it and how much debt sits beside it. I measured the eight on those two, on the dividend yield and on the five-year total return."
   metrics:
-  - /projects/financetoolkit/docs/ratios#get_dividend_yield
-  - /projects/financetoolkit/docs/ratios#get_free_cash_flow_payout_ratio
-  - /projects/financetoolkit/docs/ratios#get_net_debt_to_ebitda_ratio
-  - /projects/financetoolkit/docs/performance#get_trailing_returns
+  - /projects/financetoolkit/docs/ratios/dividend-yield
+  - /projects/financetoolkit/docs/ratios/free-cash-flow-payout-ratio
+  - /projects/financetoolkit/docs/ratios/net-debt-to-ebitda-ratio
+  - /projects/financetoolkit/docs/performance/trailing-returns
   tools:
   - tool: valuation
     detail: Dividend yield, 2021 to 2025, and 2026 at the latest price; free cash flow payout ratio, 2021 to 2025
@@ -861,9 +861,9 @@
   question: 'Which of the big oil companies, ExxonMobil, Chevron, Shell, TotalEnergies and BP, turns the oil price into cash best? I want free cash flow margin, returns on capital, debt and valuation for 2019 to 2025.'
   intro: "Whether an oil company turns the oil price into cash comes down to how much of its revenue ends up as free cash, what it earns on the capital it uses and how much debt it carries. I put the five on those measures and on the multiple the market pays for their EBITDA."
   metrics:
-  - /projects/financetoolkit/docs/ratios#get_free_cash_flow_margin
+  - /projects/financetoolkit/docs/ratios/free-cash-flow-margin
   - /projects/financetoolkit/docs/ratios/return-on-invested-capital-roic
-  - /projects/financetoolkit/docs/ratios#get_net_debt_to_ebitda_ratio
+  - /projects/financetoolkit/docs/ratios/net-debt-to-ebitda-ratio
   - /projects/financetoolkit/docs/ratios/ev-to-ebitda-ratio
   tools:
   - tool: profitability
@@ -946,9 +946,9 @@
   question: Which large economies carry the most government debt, and how has it moved since 2007? Compare Japan, Italy, the United States, France, the United Kingdom, Germany and the Netherlands.
   intro: "How heavy government debt is depends on two things: how large it is against the size of the economy, and what the government pays to borrow. I used gross debt as a share of GDP for the first, and the 10-year bond yield and the share of revenue spent on interest for the second."
   metrics:
-  - /projects/financetoolkit/docs/economics#get_government_debt_to_gdp_ratio
-  - /projects/financetoolkit/docs/economics#get_government_interest_expenditure_to_revenue_ratio
-  - /projects/financetoolkit/docs/fixedincome#get_government_bond_yield
+  - /projects/financetoolkit/docs/economics/debt-to-gdp
+  - /projects/financetoolkit/docs/economics/interest-expenditure-to-revenue
+  - /projects/financetoolkit/docs/fixedincome/10-year-government-bond-yield
   tools:
   - tool: government
     detail: Gross government debt to GDP, yearly, 2007 to 2024, for the seven countries (2024 is the latest year all seven report)
@@ -987,8 +987,8 @@
   question: 'Have small companies beaten large ones since 2000? Compare the Russell 2000 (IWM) with the S&P 500 (SPY) since then: return, risk and the biggest falls.'
   intro: "Whether small companies beat large ones comes down to two things: how much each one returned over the period and how much it swung on the way. I compared the Russell 2000 (IWM) with the S&P 500 (SPY) on both, from 26 May 2000, the first trading day both have prices, so the dot-com bust is included."
   metrics:
-  - /projects/financetoolkit/docs/performance#get_calendar_returns
-  - /projects/financetoolkit/docs/performance#get_compound_growth_rate
+  - /projects/financetoolkit/docs/performance/calendar-returns
+  - /projects/financetoolkit/docs/performance/compound-growth-rate
   - /projects/financetoolkit/docs/performance/returns
   - /projects/financetoolkit/docs/risk/maximum-drawdown-mdd
   tools:
@@ -1172,10 +1172,10 @@
   - "market_cap = Large Cap, Mega Cap"
   - "primary listing only, on a European exchange"
   metrics:
-  - /projects/financetoolkit/docs/ratios#get_net_debt_to_ebitda_ratio
-  - /projects/financetoolkit/docs/ratios#get_interest_coverage_ratio
-  - /projects/financetoolkit/docs/ratios#get_dividend_yield
-  - /projects/financetoolkit/docs/ratios#get_dividend_payout_ratio
+  - /projects/financetoolkit/docs/ratios/net-debt-to-ebitda-ratio
+  - /projects/financetoolkit/docs/ratios/interest-coverage-ratio
+  - /projects/financetoolkit/docs/ratios/dividend-yield
+  - /projects/financetoolkit/docs/ratios/dividend-payout-ratio
   keywords: utility utilities electricity power energy grid multi utility europe european fortum engie enel eon e.on rwe iberdrola orsted debt leverage net debt ebitda interest cover coverage dividend yield payout covered least debt decent dividend income compare both servers combine together
   tools:
   - tool: equities
@@ -1314,8 +1314,8 @@
   question: What did the S&P 500 return for a euro investor since 2010, once currency is counted, and how much did the dollar move against the euro?
   intro: "For a euro investor the result is the S&P 500 return plus the move of the dollar against the euro. I split each year's return of SPY into the part from the index and the part from the currency, from the start of 2010."
   metrics:
-  - /projects/financetoolkit/docs/performance#get_currency_contribution
-  - /projects/financetoolkit/docs/performance#get_calendar_returns
+  - /projects/financetoolkit/docs/performance/currency-contribution
+  - /projects/financetoolkit/docs/performance/calendar-returns
   tools:
   - tool: performance
     detail: Currency contribution of SPY in euros, each year 2010 to 2026
