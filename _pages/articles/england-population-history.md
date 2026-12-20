@@ -4,7 +4,7 @@ seo_title: "England's Population History, 1086 to 2016"
 date: 2030-10-22 15:00:00 +0200
 last_modified_at: 2030-10-22
 permalink: /articles/england-population-history
-excerpt: "England had 4.81 million people in 1348 and did not have that many again until 1622, 274 years later. Between 1086 and 2016 the population grew 32 times, and most of that came after 1800."
+excerpt: "England lost almost half its people to the Black Death and each survivor produced more, until that old link between people and output broke."
 description: "England's population history in data: from 1.71 million in 1086 to 55.2 million in 2016, the 274 years it took to recover from 1348, and output per person."
 layout: single
 classes: wide-sidebar article-document
@@ -13,11 +13,7 @@ collection: article
 tags: [Macroeconomics, History]
 share: true
 series: history
-standfirst: "For seven centuries the number of people in England barely moved by the standards of what came later, and once it fell by more than half. The Bank of England's millennium of data shows what each of those turns did to the output of a person."
-key_points:
-  - "The population of England grew from 1.71 million in 1086 to 55.2 million in 2016, which is 32 times. The nineteenth century added 21.6 million people, against 6.9 million in the 714 years before it."
-  - "England had 4.81 million people in 1348 and 1.90 million in 1450. It passed the level of 1348 again in 1622, 274 years later."
-  - "In the 1620s England had 3.2% more people than before the plague and each of them produced 41.3% more. The figures before the first census of 1801 are reconstructions, so the levels of single years are estimates."
+standfirst: "For most of a thousand years the number of people in England rose and fell with harvests and epidemics. Then, within a single century, it took off."
 cover:
   image: /assets/images/articles/england-population-history/cover.jpg
   alt: "Painting of a dense crowd on a racecourse under a wide sky: gentlemen in top hats, women in wide dresses, acrobats, beggars and carriages in the foreground, with a grandstand and thousands more people in the distance."
@@ -28,13 +24,11 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In 1348 England had 4.81 million people. It did not have that many again until 1622, which is 274 years later.
+In the summer of 1348 the Black Death reached England, and within three years the population had fallen by close to half. The plague is one chapter in a long story of how many people England had and what each of them could produce. Population is the slowest series in economics and the one under every figure per person, so it is worth asking what all those people, and the ones who were missing, meant for the output of each of them. I follow England from the Domesday survey of 1086 to 2016 with the Bank of England's millennium of macroeconomic data,[^boe] and then look at Japan, where the number of people started to fall again in our own century.
 
-How did a country that lost more than half of its people get to 55.2 million, and what did the number of people do to what each of them produced? Between 1086 and 2016 the population of England grew 32 times, but the nineteenth century alone added more than three times as many people as the seven centuries before it. Until the seventeenth century more people went together with a lower output per person, and after that the two rose together. Population is the slowest series in economics and the one under every figure per person, so a mistake about it lasts for decades. I follow England from the Domesday survey of 1086 to 2016 with the Bank of England's "[A millennium of macroeconomic data](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}", and Japan from 1990 to 2024.
+## From Domesday to the Factory Towns
 
-## The Nineteenth Century Added 21.6 Million People
-
-The Domesday survey of 1086 is the first count from which the population of England can be estimated, at 1.71 million. In 2016 it was 55.2 million. Over 930 years that is a growth of 0.37% a year, a rate at which a population doubles every 186 years. The population on a log scale, with the growth a year per period on the second tab:
+Twenty years after his conquest, William I sent commissioners around England to ask, manor by manor, who held the land, how many ploughs, mills and people it had and what it was worth.[^domesday] From the tenants and slaves the Domesday Book lists, historians have estimated ever since how many people lived in England: not quite two million. How the number of people in England grew from there, and from 1900 that of the whole United Kingdom:
 
 {% capture code_long %}
 ```python
@@ -62,17 +56,30 @@ growth_1800_to_1900 = (population[1900] / population[1800]) ** (1 / 100) - 1
 
 # the first year with at least 10, 20, 30, 40 and 50 million people
 milestones = {millions: population[population >= millions].index[0] for millions in (10, 20, 30, 40, 50)}
+
+# the England series stops in 2016; the whole United Kingdom up to 2025 for the third tab
+uk = Economics(start_date="1900-01-01", end_date="2025-12-31")
+uk_population = uk.get_population_statistics()["United Kingdom"].astype(float)
+uk_population.index = uk_population.index.astype(str).astype(int)
+
+added_2016_to_2025 = uk_population[2025] - uk_population[2016]
+uk_growth_1950_to_2016 = (uk_population[2016] / uk_population[1950]) ** (1 / 66) - 1
+uk_growth_2016_to_2025 = (uk_population[2025] / uk_population[2016]) ** (1 / 9) - 1
 ```
 {% endcapture %}
-{% include ft-chart.html id="pop-long" src="/assets/data/article-charts.json" label="Population of England in millions on a log scale, 1086 to 2016, and the growth of the population a year per period" code=code_long mcp="What was the population of England in 1086, 1348, 1450, 1800, 1900 and 2016 according to the Bank of England's millennium of macroeconomic data, and how many times larger was it in 2016 than in 1086?" %}
+{% include ft-chart.html id="pop-long" src="/assets/data/article-charts.json" label="Population of England in millions on a log scale, 1086 to 2016, the growth of the population a year per period, and the population of the United Kingdom, 1900 to 2025" code=code_long mcp="What was the population of England in 1086, 1348, 1450, 1800, 1900 and 2016 according to the Bank of England's millennium of macroeconomic data, and how many times larger was it in 2016 than in 1086? And what was the population of the United Kingdom in 2016 and in 2025?" %}
 
-The average says little about any single century. From 1086 to 1800 the population grew 0.23% a year, and from 1800 to 1900 it grew 1.26% a year. **The nineteenth century added 21.6 million people to England, against 6.9 million in the 714 years before it.** The line passed 10 million in 1813, 20 million in 1866 and 30 million in 1900.
+**The nineteenth century added three times as many people to England as the seven centuries before it.**
 
-After 1900 the pace went back to what it had been in the Middle Ages. Between 1950 and 2016 the population grew 0.44% a year, close to the 0.40% of 1086 to 1348. The difference is in the size of the country it applies to: at 0.40% a year medieval England added 3.1 million people in 262 years, and at 0.44% the England of 1950 added 13.8 million in 66 years.
+Medieval England was a country of villages, and how many people it could hold depended on the harvest and on disease. Between the Conquest and 1800 the population grew by about a quarter of a percent a year on average, too slowly for anyone to notice in a lifetime. The first census, in 1801, was taken in a country that was starting to change, with cotton mills, canals and later railways, and with towns that grew fast around them.[^census]
 
-## It Took 274 Years to Get Back to the Population of 1348
+After 1900 the growth slowed, and after 1950 it was back at about the pace of the Middle Ages. Because the country was so much larger by then, that slow rate added far more people each year than it had in the thirteenth century.
 
-The medieval growth ended in two steps. In the famine years from 1315 to 1325 the population fell 12.2%, and it had made that up when the [Black Death](/articles/black-death-economic-effects) arrived. Between 1348 and 1351 England went from 4.81 million people to 2.60 million. The population from 1300 to 1650, with the level of 1348:
+The Bank of England's count for England stops in 2016. For the whole United Kingdom, on the third tab, the line runs on: in 2025 it had about 70 million people, some four million more than in 2016. That is a faster pace than the United Kingdom had in the decades after 1950, with one pause in 2020, the year of the pandemic, when the growth almost stopped.
+
+## The Plague That Kept Coming Back
+
+The medieval growth ended in two blows. First came the Great Famine, when years of rain ruined the harvests and a cattle plague followed, and England lost more than a tenth of its people. It had about made that up when the [Black Death](/articles/black-death-economic-effects) arrived. The population from 1300 to 1650, with the level of 1348:
 
 {% capture code_recovery %}
 ```python
@@ -107,15 +114,15 @@ passed_again = population.loc[high_year + 1:][population.loc[high_year + 1:] > p
 {% endcapture %}
 {% include ft-chart.html id="pop-recovery" src="/assets/data/article-charts.json" label="Population of England in millions, 1300 to 1650, with the level of 1348" code=code_recovery mcp="In which year did the population of England first exceed its level of 1348 again, and in which year between 1349 and 1700 was it lowest, according to the Bank of England's millennium of macroeconomic data?" %}
 
-The fall did not stop in 1351. The plague came back every ten to twenty years, and the population kept shrinking for a century, to 1.90 million in 1450. That is 60.4% below the level of 1348 and not far above the 1.71 million of Domesday, almost four centuries earlier.
+**By the middle of the fifteenth century England had not many more people than at Domesday, almost four centuries earlier.**
 
-**From that low the population grew 0.51% a year, and it passed the level of 1348 in 1622, 274 years after the plague.** That growth rate is faster than the 0.40% of the centuries before 1348. The recovery took so long because a hundred years of decline came first and because half a percent a year needs 135 years to double a population.
+New outbreaks came every decade or two, each before the country had made up for the last, and the population kept shrinking for a hundred years.
 
-It did not last either. The population reached 5.40 million in 1655, fell back to 4.94 million in 1684 and passed the level of 1655 again in 1715. The England of 1700 had 5.20 million people, a tenth more than the England of 1300.
+The recovery started in the second half of the fifteenth century and gathered pace under the Tudors, faster than the growth before the plague. It still took until the 1620s to pass the level of 1348. A hundred years of decline came first, and even half a percent a year needs more than a century to double a population. Then it stalled once more: in the second half of the seventeenth century the population fell back for some decades, and it only passed its old high again early in the eighteenth.
 
-## The Same Number of People Produced 41.3% More Each
+## Fewer People, Richer People
 
-What did all this do to output? The usual reading of these centuries is that of Thomas Malthus: land is fixed, so more people means less for each, and fewer people means more. Real GDP per person, the output of a year at constant prices divided by the population, tests that. Population and output per person with the years before the plague at 100, and from 1700 on the second tab:
+What did all this mean for the people who lived through it? The usual reading of these centuries goes back to Thomas Malthus, who argued in 1798 that population tends to grow faster than the food to feed it.[^malthus] With the land fixed, more people means less for each and fewer people means more. Real GDP per person, the output of a year at constant prices divided by the population, puts that to the test. Population and output per person, with the years before the plague at 100:
 
 {% capture code_output %}
 ```python
@@ -149,15 +156,21 @@ from_1800s_to_1900s = both.loc[1900:1909].mean() / both.loc[1800:1809].mean()
 {% endcapture %}
 {% include ft-chart.html id="pop-output" src="/assets/data/article-charts.json" label="Population and real GDP per person in England with the average of 1340 to 1347 at 100, 1270 to 1700, and with the average of 1700 to 1709 at 100 on a log scale, 1700 to 2016" code=code_output mcp="Using the Bank of England's millennium of macroeconomic data, how did the population of England and the real GDP of England divided by that population change from 1270 to 1700, each as an index with the average of 1340 to 1347 at 100?" %}
 
-The first half of the chart is Malthus as he wrote it. In the 1400s the population was 55.6% lower than before the plague and output per person 39.7% higher. The survivors had the best land, the same number of mills and animals, and fewer mouths per acre. Total output was 38.0% lower, so England was a smaller economy with richer people in it.
+**For the survivors of the plague, Malthus was right.**
 
-The years after 1500 do not fit that reading. **In the 1620s England had 3.2% more people than before the plague, and each of them produced 41.3% more.** The gain of the empty century was kept when the land filled up again. The day wage did fall back in those years, so the output was held up by more days of work per person and by trades outside farming: cloth, coal, shipping and a London that grew many times over. That is my reading of the literature; the data shows the levels and can't say which of those carried it.
+In the 1400s England had less than half of the people it had before the plague, and each of them produced about two fifths more. The survivors had the best land, the same mills and animals, and fewer mouths per acre. The economy as a whole was smaller.
 
-After 1650 the old link is gone. Between the 1650s and the 1690s the population fell 4.3% and output per person rose 40.6%, which fewer people on the same land can't explain. In the nineteenth century, on the second tab, the population became 3.5 times as large between the 1800s and the 1900s and output per person 2.1 times.
+## When the Old Rule Stopped Working
 
-## Output per Person Rose 36 Times and Prices 829 Times
+By Malthus's reasoning that gain should have disappeared once the land filled up again. **In the 1620s England had as many people as before the plague, and each of them still produced about two fifths more.**
 
-Income over centuries has to be cleared of prices first. In 1086 the output of England was about £0.43 million for 1.71 million people, which is five shillings each. Nominal GDP per person, the output of a year at the prices of that year, was £1.01 in 1270 and £30,186 in 2016. Nominal and real GDP per person with 1270 at 100, and the real figure in pounds on the second tab:
+The day wage of a farm labourer did fall again in those years,[^clark] so I read the higher output as coming from more days of work per person and from trades outside farming: cloth, coal, shipping and a London that grew many times over. That is my reading of the literature;[^broadberry] the data shows the levels and can't say which of those carried it.
+
+After 1650 the old link was gone altogether. In the second half of the seventeenth century the population shrank a little and output per person still rose strongly, which fewer people on the same land can't explain. In the nineteenth century, on the second tab, population and output per person both rose fast at the same time.
+
+## Seven Centuries of Prices
+
+Income over such a long stretch has to be cleared of prices first. At Domesday the output of England came to about five shillings a person. GDP per person at the prices of each year and at constant prices, from 1270:
 
 {% capture code_per_person %}
 ```python
@@ -191,13 +204,15 @@ real_growth_1700_to_2016 = (real_per_person[2016] / real_per_person[1700]) ** (1
 {% endcapture %}
 {% include ft-chart.html id="pop-per-person" src="/assets/data/article-charts.json" label="Nominal and real GDP per person in England with 1270 at 100 on a log scale, 1270 to 2016, and real GDP per person in pounds of 2013 on a log scale" code=code_per_person mcp="Using the Bank of England's millennium of macroeconomic data, what were the nominal GDP of England at market prices, the real GDP of England at market prices and the population of England in 1270, 1700 and 2016, and what was GDP per person in each of those years?" %}
 
-**Nominal GDP per person rose 29,800 times between 1270 and 2016, of which output per person was 36 times and prices 829 times.** A nominal series over such a period is a chart of the price level and little else, which is the reason every long comparison in this article is in real terms or in people.
+**Almost all of the rise in income counted in pounds is a rise in prices.**
 
-The real line has the same break as the population. From 1270 to 1700 real GDP per person grew 0.17% a year and roughly doubled in 430 years, from £806 to £1,668 in pounds of 2013. From 1700 to 2016 it grew 0.91% a year and became 17 times as large. Less than one percent a year is a small number, and kept up for 316 years it is what separates the two periods.
+Between 1270 and 2016 output per person grew some 36 times, and prices more than 800 times. A nominal series over such a period is a chart of the price level and little else, which is why every long comparison in this article is in real terms or in people.
 
-## Then and Now: Japan Lost 4.2 Million People and Produced More
+The real line has the same break as the population. Before 1700 output per person roughly doubled in four centuries. After 1700 it grew by just under one percent a year, and kept up for three centuries, that small rate is what separates the two periods.
 
-A falling population returned as a question for rich countries in the twenty-first century, without a plague. Japan had 128.0 million people in 2008, its highest figure, and 123.8 million in 2024. The population of Japan from 1990 to 2024, with output on the second tab:
+## Then and Now: Japan Shrinks Without a Plague
+
+A falling population came back as a question for rich countries in this century. Japan's population peaked in 2008, the year of the financial crisis, and fell after it. Deaths there have outnumbered births for well over a decade.[^japan] The population of Japan since 1990, and what its output did in the same years:
 
 {% capture code_then_now %}
 ```python
@@ -224,22 +239,30 @@ change_2008_to_2024 = japan.loc[2024] / japan.loc[2008] - 1
 {% endcapture %}
 {% include ft-chart.html id="pop-then-now" src="/assets/data/article-charts.json" label="Population of Japan in millions, 1990 to 2024, and real GDP, real GDP per person and population of Japan with 2008 at 100, 2000 to 2024" code=code_then_now mcp="What were the population and the real GDP per capita of Japan in each year from 2008 to 2024 according to the Global Macro Database, and by how much did each change between 2008 and 2024?" %}
 
-That is 4.2 million people fewer, or 3.3%, in sixteen years. **Real GDP per person in Japan was 11.9% higher in 2024 than in 2008, and total real GDP 8.2% higher.** The gap between those two figures is the population, and it is the same gap as in the England of the 1400s, where output per person rose while the economy shrank. Japan's fall was small enough for the total to keep growing.
+**Japan had about three percent fewer people in 2024 than in 2008, and each of them produced about an eighth more.**
 
-The mechanism is a different one. England after 1348 had the same land for fewer people. Japan's output does not depend on land, and its fall in population comes from few births, so the people who are missing are the young and the share of pensioners rises. The data here shows the totals and says nothing about ages.
+England's economy shrank as a whole after the plague, while Japan's fall in people was small enough for its total output to keep growing. The mechanism is a different one too. England after 1348 had the same land for fewer people. Japan's output doesn't depend on land, and its fall comes from few births, so the people who are missing are the young: close to three in ten people in Japan were 65 or older in 2024.[^japan]
 
-For anyone who reads the growth figure of a country, the English numbers give three things to keep apart. The first is output per person against total output: a living standard follows the first, and tax revenue, the sales of a company and the ability to carry a debt follow the second. The second is the population itself, because it moves slowly and far. England's 1.26% a year in the nineteenth century was more than half of the growth of its economy in those years. The third is how long a turn lasts. The fall that started in 1348 went on for a century and took 274 years to undo, so a trend in births or deaths that is ten years old has barely started.
+For anyone who reads the growth figure of a country, England's story is a reminder to keep two things apart. A living standard follows output per person, while tax revenue, the sales of a company and the ability to carry a debt follow total output, so a shrinking population can make people richer and a country's debts heavier at the same time. Next to that, population moves slowly and far. The fall that started in 1348 went on for a century and took almost three to undo, so a trend in births or deaths that is ten years old has barely started.
+
+[^boe]: [Bank of England, A millennium of macroeconomic data for the UK](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}
+[^domesday]: [The National Archives, Domesday Book research guide](https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/domesday-book/){:target="_blank"}
+[^census]: [Office for National Statistics, 200 years of the census](https://www.ons.gov.uk/census/2011census/howourcensusworks/aboutcensuses/censushistory/200yearsofthecensus){:target="_blank"}
+[^malthus]: [Thomas Malthus, An Essay on the Principle of Population (1798), Project Gutenberg](https://www.gutenberg.org/ebooks/4239){:target="_blank"}
+[^clark]: [Gregory Clark, The long march of history: Farm wages, population, and economic growth, England 1209–1869 (Economic History Review, 2007)](https://ideas.repec.org/a/bla/ehsrev/v60y2007i1p97-135.html){:target="_blank"}
+[^broadberry]: [Stephen Broadberry and others, British Economic Growth, 1270–1870 (Cambridge University Press, 2015)](https://doi.org/10.1017/CBO9781107707603){:target="_blank"}
+[^japan]: [Statistics Bureau of Japan, Population Estimates as of 1 October 2024](https://www.stat.go.jp/english/data/jinsui/2024np/index.html){:target="_blank"}
 
 
 ### Data and method
 
-**Source:** the population of England, 1086 to 2016, and the nominal and real GDP of England at market prices, 1270 to 2016 (nominal GDP also for 1086), come from the Bank of England's "[A millennium of macroeconomic data for the UK](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}" (version 3.1). The population and real GDP per person of Japan, 1990 to 2024, come from the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} (Müller, Xu, Lehbib and Chen).
+**Source:** the population of England, 1086 to 2016, and the nominal and real GDP of England at market prices, 1270 to 2016 (nominal GDP also for 1086), come from the Bank of England's "[A millennium of macroeconomic data for the UK](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}" (version 3.1). The population of the United Kingdom, 1900 to 2025, and the population and real GDP per person of Japan, 1990 to 2024, come from the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} (Müller, Xu, Lehbib and Chen).
 
 **How the series is built:** the first census of England was held in 1801. Before that the population is reconstructed from benchmarks, such as the Domesday survey of 1086, the poll tax returns of 1377 and the parish registers from 1541, with the years in between filled in at a steady rate. Real GDP before 1870 is built up from the output of farming, industry and services, and is at the prices of 2013.
 
-**What I did to it:** the dataset counts people in thousands and GDP in millions of pounds, so I converted the population to millions and divided GDP by it to get pounds per person. Growth rates a year are compound rates between the first and the last year of a period. Output per person before 1700 is compared as the average of ten years (eight for 1340 to 1347), because a single harvest moves a single year. The rise in prices between 1270 and 2016 is the rise in nominal GDP per person divided by that in real GDP per person. Japan's real GDP is real GDP per person multiplied by the population.
+**What I did to it:** the dataset counts people in thousands and GDP in millions of pounds, so I converted the population to millions and divided GDP by it to get pounds per person. Growth rates a year are compound rates between the first and the last year of a period. Output per person before 1700 is compared as the average of ten years (eight for 1340 to 1347), because a single harvest moves a single year. The rise in prices between 1270 and 2016 is the rise in nominal GDP per person divided by that in real GDP per person. Japan's real GDP is real GDP per person multiplied by the population. The Bank of England's series for England ends in 2016, so the years up to 2025 are those of the whole United Kingdom; I keep the two apart and don't join them into one line.
 
-**Limits:** the level of a single year before 1541 is an estimate between benchmarks, so the low of 1450 and the year 1622 could each be off by years, and historians differ on the size of the medieval population by a million or more. The dataset has no births, deaths, ages or migration, so the causes named in the text (the returning plague, work outside farming, few births in Japan) come from the literature. Pounds of 2013 for the Middle Ages measure the amount produced and say little about how such an income compares with a later one.
+**Limits:** the level of a single year before 1541 is an estimate between benchmarks, so the low of 1450 and the year 1622 could each be off by years, and historians differ on the size of the medieval population by a million or more. The dataset has no births, deaths, ages or migration, so the causes named in the text (the returning plague, work outside farming, few births in Japan) come from the sources in the notes. Pounds of 2013 for the Middle Ages measure the amount produced and say little about how such an income compares with a later one.
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which reads these sources directly ([Economics docs](/projects/financetoolkit/docs/economics)). The Python button on each chart shows the code and the MCP button a question that returns the same data.
 
