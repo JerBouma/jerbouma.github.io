@@ -82,9 +82,7 @@ Through the link you are able to subscribe for the free plan and also premium pl
 
 ## Functionality
 {: .heading-as-h1}
-This section is an introduction to the Finance Toolkit. The documentation contains many more examples: every module page opens with a Getting Started section, from the basics to creating custom ratios and working with your own datasets.
-
-<div class="hp-actions"><a href="/projects/financetoolkit/docs" class="hp-btn hp-btn--ghost"><i class="fas fa-book" aria-hidden="true"></i> Find the Documentation</a></div>
+This section is an introduction to the Finance Toolkit. The [documentation](/projects/financetoolkit/docs) contains many more examples: every module page opens with a Getting Started section, from the basics to creating custom ratios and working with your own datasets.
 
 The sections below follow one analysis of the semiconductor sector from start to finish, where each step answers the question the previous one raises: which companies make up the sector, how their shares did, what drives their profits, how much risk came with the returns, what the option market expects next, how the economy shaped all of it, whether a fund is the better way in and how the sector fits into a diversified portfolio. Every module of the Finance Toolkit appears once, but each holds far more than shown here: 1400+ methods in total, all described with examples in the [documentation](/projects/financetoolkit/docs). The full analysis, with the reasoning behind each step, is in the article [Semiconductor Sector Analysis: How NVIDIA Overtook Intel](/articles/semiconductor-sector-analysis-finance-toolkit).
 
