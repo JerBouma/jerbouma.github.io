@@ -46,6 +46,7 @@ END = "2025-12"
 US_SOURCE = "Federal Reserve Board, Treasury and TIPS zero-coupon yield curves (Gürkaynak, Sack and Wright); U.S. Bureau of Labor Statistics, CPI-U; data to 31 December 2025"
 UK_SOURCE = "Bank of England, implied inflation spot curve; Office for National Statistics, Retail Prices Index; data to 31 December 2025"
 GAP_SOURCE = "Federal Reserve Board, Treasury and TIPS zero-coupon yield curves; Federal Reserve Bank of Cleveland, inflation expectations; data to 31 December 2025"
+POSITIONS = {2010: "top", 2011: "left", 2007: "left"}
 RPI_URL = "https://www.ons.gov.uk/generator?format=csv&uri=/economy/inflationandpriceindices/timeseries/chaw/mm23"
 
 
@@ -191,7 +192,10 @@ def main():
         "yname": "Inflation over the next 10 years",
         "xformat": "percent",
         "yformat": "percent",
-        "points": [{"name": str(k.year), "x": round(v.be, 5), "y": round(v.real, 5)} for k, v in january.iterrows()],
+        "points": [
+            {"name": str(k.year), "x": round(v.be, 5), "y": round(v.real, 5), **({"pos": POSITIONS[k.year]} if k.year in POSITIONS else {})}
+            for k, v in january.iterrows()
+        ],
         "note": [
             f"Over all monthly windows from January 1999 to December 2015 the correlation between the breakeven and the inflation that followed was {log['score10']['corr']:.2f}. The average miss, ignoring its sign, was {log['score10']['mae_be'] * 100:.1f} percentage points for the breakeven, {log['score10']['mae_model'] * 100:.1f} for the Cleveland Fed's model of expected inflation, {log['score10']['mae_past'] * 100:.1f} for the inflation of the ten years before and {log['score10']['mae_flat2'] * 100:.1f} for a flat 2%.",
             f"Regressing the inflation that followed on the breakeven gives a slope of {slope:.2f} (t = {slope_t:.1f} with Newey-West standard errors over 120 lags). With fewer than two decades that don't overlap, none of these forecasts can be ranked with confidence.",

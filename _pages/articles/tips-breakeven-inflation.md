@@ -54,7 +54,7 @@ breakeven = (1 + nominal[["5Y", "10Y"]]) / (1 + real[["5Y", "10Y"]]) - 1
 {% endcapture %}
 {% include ft-chart.html id="tbe-history" src="/assets/data/article-charts.json" label="US 5-year and 10-year breakeven inflation, January 1999 to December 2025" code=code_history mcp="What was the US 5-year and 10-year breakeven inflation rate at the end of each month from January 1999 to December 2025, from the Federal Reserve Board zero-coupon Treasury and TIPS curves?" %}
 
-**The 10-year breakeven averaged about 2.2% and rarely left a band of one point around it.** The first break came at the end of 2008, after Lehman Brothers failed, when the 5-year breakeven fell below zero. The second came in 2021 and 2022, when US inflation climbed to its highest in four decades as the economy reopened after the pandemic, and the 10-year breakeven rose to almost 3%.
+**The 10-year breakeven averaged about 2.2% and rarely left a band of one point around it.** The first break came at the end of 2008, after Lehman Brothers failed, when the 5-year breakeven fell below zero. A shorter fall followed in March 2020, as the pandemic closed down economies. The second break came in 2021 and 2022, when US inflation climbed to its highest in four decades as the economy reopened after the pandemic, and the 10-year breakeven rose to almost 3%.
 
 Taken at face value, that breakeven said prices would be lower after five years than at the start, which had not happened in the US since the 1930s. The rest of this test checks how far such readings can be taken at face value.
 
@@ -97,6 +97,7 @@ A forecast that is right on average can still be useless for timing. A breakeven
 # pip install financetoolkit
 from financetoolkit import Economics, FixedIncome
 
+# the Cleveland Fed's model needs a FRED API key (FRED_API_KEY)
 fixed_income = FixedIncome(start_date="1999-01-01", end_date="2025-12-31")
 economics = Economics(start_date="1989-01-01", end_date="2025-12-31")
 
@@ -121,7 +122,7 @@ januaries = forecasts[forecasts.index.month == 1][["Breakeven", "Followed"]]
 {% endcapture %}
 {% include ft-chart.html id="tbe-scatter" src="/assets/data/article-charts.json" label="US 10-year breakeven in each January from 1999 to 2015 against inflation over the following ten years" code=code_scatter mcp="For each January from 1999 to 2015, what was the US 10-year breakeven inflation rate and the yearly rise in US consumer prices over the following ten years?" %}
 
-**The Januaries with the highest breakevens, about 2.5% or more from 2004 to 2011, were mostly followed by decades of less than 2% inflation a year.** The decades that ran hottest started from some of the lowest breakevens: 1999, when TIPS were new, and 2015, the decade that took in the surge of 2021. If anything, the relationship ran the wrong way, which is the opposite of what a forecast should do.
+**In the Januaries from 2004 to 2011, other than 2009, the breakeven stood at about 2.5% or more, and most of the decades that followed averaged less than 2% inflation a year.** The decades that ran hottest started from some of the lowest breakevens: 1999, when TIPS were new, and 2015, the decade that took in the surge of 2021. If anything, the relationship ran the wrong way, which is the opposite of what a forecast should do.
 
 The simplest forecasts did at least as well. A flat 2%, the inflation goal the Federal Reserve made explicit in 2012, missed the inflation of the following decade by about 0.4 points on average, against about 0.6 for the breakeven. The inflation of the past ten years and the Cleveland Fed's model of expected inflation did about as well as the breakeven. These windows overlap, though, and 17 years of starting months hold fewer than two decades that don't share any months. With so little, none of these forecasts can be ranked with confidence, and the flat 2% has the advantage of hindsight: no one knew in 1999 that inflation would average close to it.
 
@@ -160,6 +161,7 @@ The breakeven is the inflation at which both bonds earn the same, which is not q
 # pip install financetoolkit
 from financetoolkit import Economics, FixedIncome
 
+# the Cleveland Fed's model needs a FRED API key (FRED_API_KEY)
 fixed_income = FixedIncome(start_date="1999-01-01", end_date="2025-12-31")
 economics = Economics(start_date="1999-01-01", end_date="2025-12-31")
 
