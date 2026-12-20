@@ -133,7 +133,7 @@ def charts() -> tuple[dict, dict]:
         "subtitle": "Billions of dollars per quarter, 2011 to 2014",
         "note": [
             "The operating loss in the second quarter of 2012 comes from the listing: Facebook booked the cost of the restricted shares it had promised its staff, which vested with the listing, in that quarter. Without that charge the quarter was profitable.",
-            "Facebook stopped giving the mobile share of its advertising revenue in its results from 2015; the shares named in the text are from its results releases.",
+            "Facebook gave the mobile share of its advertising revenue only as a percentage in its results releases; the shares named in the text come from there.",
         ],
         "source": SOURCE,
         **chart("bar", "Revenue and operating income of Facebook", quarters, {"revenue": "Revenue", "operating": "Operating income"}, "number", 3, markers=[{"x": "2012Q2", "label": "Listing"}, {"x": "2013Q2", "label": "Mobile results"}]),

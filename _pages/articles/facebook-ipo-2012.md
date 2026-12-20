@@ -1,6 +1,6 @@
 ---
 title: "Facebook's 2012 IPO: Half Gone by September, Saved by Phones"
-seo_title: "Facebook IPO 2012: Why the Shares Halved and How Mobile Ads Saved Them"
+seo_title: "Facebook IPO 2012: Why the Shares Halved, and How They Recovered"
 date: 2028-10-31 15:00:00 +0100
 last_modified_at: 2028-10-31
 permalink: /articles/facebook-ipo-2012
@@ -13,14 +13,14 @@ collection: article
 tags: [Fundamental Analysis, Company History]
 share: true
 series: company
-standfirst: "The largest technology listing there had been came to market just as its users were leaving the screen it knew how to sell ads on."
+standfirst: "The largest American technology listing there had been came to market just as its users were leaving the screen it knew how to sell ads on."
 cover:
   image: /assets/images/articles/facebook-ipo-2012/cover.jpg
-  alt: "Five smartphones from the early 2010s lying in an arc on a dark red carpet, their screens switched off."
-  credit: "5 different Smartphones, Kskhh, CC BY-SA 4.0 (Wikimedia Commons)"
-  link: "https://commons.wikimedia.org/wiki/File:5_different_Smartphones.jpg"
+  alt: "A hand holding a black smartphone with a blank, brightly lit white screen in front of a grey wall."
+  credit: "Hand holding smartphone with blank white screen, Santeri Viinamäki, CC BY-SA 4.0 (Wikimedia Commons)"
+  link: "https://commons.wikimedia.org/wiki/File:Hand_holding_smartphone_with_blank_white_screen.jpg"
   position: "50% 55%"
-  creator: "Kskhh"
+  creator: "Santeri Viinamäki"
   license: "https://creativecommons.org/licenses/by-sa/4.0/"
 ---
 
@@ -98,7 +98,7 @@ quarters = income[["Revenue", "Operating Income"]].loc["2011Q1":"2014Q4"] / 1e9
 
 **In the spring of 2013 about two of every five advertising dollars at Facebook came from phones, and by the end of that year more than half.**[^q2-2013][^q4-2013] A year earlier it had been less than a quarter. Revenue growth went back above 50% a year, and since the new ads ran on the same apps and servers, operating income grew with it. When Facebook reported its figures for the spring quarter in July 2013, the shares rose by 30% in a day.
 
-At the start of August 2013 the shares closed above $38 for the first time since their first day. It had taken 15 months, and by then Facebook earned close to half of its advertising money on phones, something it had barely known how to do a year earlier.
+At the start of August 2013 the shares closed above $38 for the first time since their first day. It had taken 15 months, and by then Facebook earned about two fifths of its advertising money on phones, something it had barely known how to do a year earlier.
 
 ## From $38 to Seventeen Times as Much
 
