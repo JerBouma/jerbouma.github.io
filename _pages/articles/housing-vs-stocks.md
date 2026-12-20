@@ -4,7 +4,7 @@ seo_title: "Housing vs Stocks: 150 Years of Returns in 16 Countries"
 date: 2028-09-21 15:00:00 +0200
 last_modified_at: 2028-09-21
 permalink: /articles/housing-vs-stocks
-excerpt: "Across 16 countries from 1870 to 2020 housing returned about 7% a year after inflation, as much as shares, with less than half the swings. After costs the two were about level, and since 1980 shares came out ahead in 13 of the 16."
+excerpt: "Across 16 countries from 1870 to 2020 housing returned about 7% a year after inflation, as much as shares, with less than half the swings. After costs the two were about level, and from 1980 to 2020 shares came out ahead in 13 of the 16."
 description: "Housing vs stocks tested on 16 countries from 1870 to 2020: both returned about 7% a year after inflation, housing with half the swings, but shares led after 1980."
 layout: single
 classes: wide-sidebar article-document
@@ -112,7 +112,7 @@ typical = pd.concat([volatility.median(), years_with_a_loss.median()], keys=["Vo
 
 The two also moved largely apart. Their correlation, a measure from minus 1 to 1 of how far two returns move together, was about 0.3 in the typical country before 1950 and close to zero after it. That fits the textbook idea of diversification: two assets that don't fall in the same years make a mix that swings less than either one alone would suggest. For a country as a whole, the paper calls this a diversification gain that economists had not been able to measure before.
 
-## Since 1980 Shares Have Been Ahead
+## After 1980 Shares Pulled Ahead
 
 The 150-year average hides two different eras. Shares had a bad first half of the twentieth century, with two world wars and the Great Depression, while rents kept coming in. After 1980, when inflation peaked and interest rates began four decades of decline, the order turned:
 
@@ -232,7 +232,7 @@ For a long-run assumption I would put housing, after costs, at about the same re
 
 **What I did to it:** I kept only the years in which a country has both a housing and a share return, so that the two are always compared over the same years: from 73 years in Portugal (from 1948) to 150 in France, 2,400 country-years in all. Returns per year are compounded over those years, and the typical country is the median of the 16. A decade counts the countries with at least 8 of its 10 years (11 to 16 countries, from the 1900s), and a longer period those with at least 20 years. Housing is unsmoothed with David Geltner's method: each year's return minus its correlation with the year before times last year's return, divided by one minus that correlation. For Australia, Italy and the United States that correlation is below zero and the returns are left as measured. The costs are taken off every year's housing return.
 
-**Limits:** these are national averages before taxes and before the costs of buying and selling, which no investor could have earned. Rental yields before the Second World War are estimates built back from later benchmarks. The data ends in 2020 and doesn't cover the rise in interest rates after it.
+**Limits:** these are national averages before taxes and before the costs of buying and selling, which no investor could have earned. Rental yields are estimates: a yield measured in a benchmark year, carried back and forward with house price and rent indices, checked against historical sources. The data ends in 2020 and doesn't cover the rise in interest rates after it.
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which reads the Macrohistory Database directly ([Economics docs](/projects/financetoolkit/docs/economics)). The Python button on each chart shows the code and the MCP button a question that returns the same data.
 

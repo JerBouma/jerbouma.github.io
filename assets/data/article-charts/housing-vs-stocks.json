@@ -313,7 +313,7 @@
      ],
      "series": [
       {
-       "name": "Housing as measured",
+       "name": "Measured",
        "data": [
         0.0852,
         0.1524,
@@ -334,7 +334,7 @@
        ]
       },
       {
-       "name": "Housing unsmoothed",
+       "name": "Unsmoothed",
        "data": [
         0.1151,
         0.2548,
@@ -379,7 +379,7 @@
      "format": "percent"
     },
     {
-     "label": "After costs",
+     "label": "Gap after costs",
      "type": "bar",
      "x": [
       "Portugal",
@@ -401,7 +401,7 @@
      ],
      "series": [
       {
-       "name": "Housing minus shares",
+       "name": "Before costs",
        "data": [
         0.0701,
         0.0475,
@@ -422,7 +422,7 @@
        ]
       },
       {
-       "name": "After 2 points of costs",
+       "name": "After 2 points",
        "data": [
         0.05,
         0.0274,

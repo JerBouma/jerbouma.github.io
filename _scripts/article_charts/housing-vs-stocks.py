@@ -185,13 +185,13 @@ def main():
         ],
         "tabs": [
             {"label": "Smoothing", "type": "bar", "x": [names.get(c, c) for c in order2],
-             "series": [{"name": "Housing as measured", "data": r(h_vol[order2].values)},
-                        {"name": "Housing unsmoothed", "data": r(h_uns[order2].values)},
+             "series": [{"name": "Measured", "data": r(h_vol[order2].values)},
+                        {"name": "Unsmoothed", "data": r(h_uns[order2].values)},
                         {"name": "Shares", "data": r(s_vol[order2].values)}],
              "format": "percent"},
-            {"label": "After costs", "type": "bar", "x": [names.get(c, c) for c in order3],
-             "series": [{"name": "Housing minus shares", "data": r(gap[order3].values)},
-                        {"name": "After 2 points of costs", "data": r(gap_2[order3].values)}],
+            {"label": "Gap after costs", "type": "bar", "x": [names.get(c, c) for c in order3],
+             "series": [{"name": "Before costs", "data": r(gap[order3].values)},
+                        {"name": "After 2 points", "data": r(gap_2[order3].values)}],
              "format": "percent"},
         ],
     }
