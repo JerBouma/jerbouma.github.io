@@ -1,0 +1,451 @@
+{
+ "charts": {
+  "hvs-returns": {
+   "type": "bar",
+   "title": "Return per year on housing and shares by country",
+   "subtitle": "Compounded real total return per year, after inflation, over the years each country has both, 1871 to 2020",
+   "source": "Jordà, Schularick and Taylor, Macrohistory Database (R6), returns after inflation, data to 2020",
+   "note": [
+    "Housing returns are house price changes plus rents after maintenance, other running costs and depreciation; share returns include reinvested dividends. Both are before taxes and the costs of buying and selling. Averaged over every country and year, housing returned 6.9% and shares 6.7%.",
+    "Each country counts the years in which both returns exist: from 73 years in Portugal (from 1948) to 150 in France. Countries are sorted by how far housing was ahead. The Macrohistory Database is used under its non-commercial licence (CC BY-NC-SA 4.0). It ends in 2020."
+   ],
+   "x": [
+    "Portugal",
+    "France",
+    "Norway",
+    "Belgium",
+    "Finland",
+    "Germany",
+    "Netherlands",
+    "Japan",
+    "Denmark",
+    "Sweden",
+    "Spain",
+    "Italy",
+    "Switzerland",
+    "UK",
+    "Australia",
+    "US"
+   ],
+   "series": [
+    {
+     "name": "Housing",
+     "data": [
+      0.063,
+      0.0588,
+      0.0758,
+      0.0672,
+      0.0841,
+      0.0744,
+      0.07,
+      0.0627,
+      0.0794,
+      0.0777,
+      0.0464,
+      0.0434,
+      0.0547,
+      0.0501,
+      0.0577,
+      0.0594
+     ]
+    },
+    {
+     "name": "Shares",
+     "data": [
+      -0.0071,
+      0.0113,
+      0.0395,
+      0.0326,
+      0.0601,
+      0.0507,
+      0.051,
+      0.0441,
+      0.0641,
+      0.0626,
+      0.0366,
+      0.0364,
+      0.0489,
+      0.0495,
+      0.0643,
+      0.0678
+     ]
+    }
+   ],
+   "format": "percent"
+  },
+  "hvs-swings": {
+   "type": "tabs",
+   "title": "Swings of housing and share returns by country",
+   "subtitle": "Yearly real total returns, after inflation, over the years each country has both, 1871 to 2020",
+   "source": "Jordà, Schularick and Taylor, Macrohistory Database (R6), returns after inflation, data to 2020",
+   "note": [
+    "Volatility is the standard deviation of the yearly returns. In the typical country it was 9% a year for housing and 20% for shares, and housing swung less in all 16.",
+    "The correlation of housing and share returns, a measure from -1 to 1 of how far they move together, was 0.14 in the typical country: 0.32 before 1950 (13 countries with at least 20 years) and 0.03 from 1950."
+   ],
+   "tabs": [
+    {
+     "label": "Volatility",
+     "type": "bar",
+     "x": [
+      "Portugal",
+      "Finland",
+      "Italy",
+      "Belgium",
+      "France",
+      "Germany",
+      "Netherlands",
+      "Spain",
+      "Sweden",
+      "Norway",
+      "UK",
+      "Switzerland",
+      "Japan",
+      "US",
+      "Australia",
+      "Denmark"
+     ],
+     "series": [
+      {
+       "name": "Housing",
+       "data": [
+        0.0852,
+        0.1524,
+        0.0934,
+        0.1519,
+        0.0987,
+        0.0994,
+        0.092,
+        0.1176,
+        0.0878,
+        0.0859,
+        0.0897,
+        0.0653,
+        0.0813,
+        0.079,
+        0.1173,
+        0.0748
+       ]
+      },
+      {
+       "name": "Shares",
+       "data": [
+        0.3181,
+        0.3116,
+        0.2782,
+        0.2338,
+        0.2191,
+        0.2143,
+        0.2118,
+        0.2083,
+        0.1981,
+        0.1951,
+        0.1948,
+        0.1907,
+        0.1881,
+        0.1875,
+        0.1668,
+        0.165
+       ]
+      }
+     ],
+     "format": "percent"
+    },
+    {
+     "label": "Years with a loss",
+     "type": "bar",
+     "x": [
+      "Portugal",
+      "Finland",
+      "Italy",
+      "Belgium",
+      "France",
+      "Germany",
+      "Netherlands",
+      "Spain",
+      "Sweden",
+      "Norway",
+      "UK",
+      "Switzerland",
+      "Japan",
+      "US",
+      "Australia",
+      "Denmark"
+     ],
+     "series": [
+      {
+       "name": "Housing",
+       "data": [
+        0.137,
+        0.1919,
+        0.2326,
+        0.225,
+        0.16,
+        0.1034,
+        0.1983,
+        0.3167,
+        0.1377,
+        0.15,
+        0.2627,
+        0.1765,
+        0.16,
+        0.1615,
+        0.1333,
+        0.131
+       ]
+      },
+      {
+       "name": "Shares",
+       "data": [
+        0.4521,
+        0.404,
+        0.3837,
+        0.4167,
+        0.3667,
+        0.2845,
+        0.3306,
+        0.4083,
+        0.3116,
+        0.3429,
+        0.339,
+        0.3361,
+        0.3467,
+        0.2846,
+        0.25,
+        0.2897
+       ]
+      }
+     ],
+     "format": "percent"
+    }
+   ]
+  },
+  "hvs-decades": {
+   "type": "bar",
+   "title": "Return per year on housing and shares by decade",
+   "subtitle": "Compounded real total return per year within each decade, after inflation, typical (median) country, 1900s to 2010s",
+   "source": "Jordà, Schularick and Taylor, Macrohistory Database (R6), returns after inflation, data to 2020",
+   "note": [
+    "Each decade counts the countries with at least 8 of its 10 years of both returns: 11 to 16 countries. The decade of the 2020s, with one year of data, is left out.",
+    "From 1980 to 2020 shares returned more than housing in 13 of 16 countries; from 1870 to 1949 housing returned more in 12 of the 13 countries with at least 20 years."
+   ],
+   "x": [
+    "1900s",
+    "1910s",
+    "1920s",
+    "1930s",
+    "1940s",
+    "1950s",
+    "1960s",
+    "1970s",
+    "1980s",
+    "1990s",
+    "2000s",
+    "2010s"
+   ],
+   "series": [
+    {
+     "name": "Housing",
+     "data": [
+      0.0493,
+      0.0151,
+      0.0743,
+      0.0611,
+      0.0439,
+      0.0742,
+      0.0887,
+      0.0669,
+      0.067,
+      0.0521,
+      0.081,
+      0.0421
+     ]
+    },
+    {
+     "name": "Shares",
+     "data": [
+      0.0474,
+      -0.0382,
+      0.0676,
+      0.0292,
+      0.0152,
+      0.1031,
+      0.0449,
+      -0.0248,
+      0.139,
+      0.1141,
+      -0.0115,
+      0.0761
+     ]
+    }
+   ],
+   "format": "percent"
+  },
+  "hvs-checks": {
+   "type": "tabs",
+   "title": "Housing returns corrected for smoothing and costs",
+   "subtitle": "Yearly real total returns, after inflation, over the years each country has both, 1871 to 2020",
+   "source": "Jordà, Schularick and Taylor, Macrohistory Database (R6), returns after inflation, data to 2020",
+   "note": [
+    "A house price index is an average of sales or valuations over the year, so one year's return partly repeats the last: the correlation of each year with the year before was 0.34 for housing in the typical country and 0.06 for shares. Unsmoothed with David Geltner's method (each year's return minus that correlation times last year's, divided by one minus it), housing volatility in the typical country rises to 12%. Australia, Italy and the US, where the correlation is below zero, are left as measured.",
+    "The cost tab takes 2 percentage points a year off every housing return, about what the database's authors estimate for the costs of buying and selling a house (under 1 point a year) and property taxes (under 1 point). The rents are already after maintenance, running costs and depreciation."
+   ],
+   "tabs": [
+    {
+     "label": "Smoothing",
+     "type": "bar",
+     "x": [
+      "Portugal",
+      "Finland",
+      "Italy",
+      "Belgium",
+      "France",
+      "Germany",
+      "Netherlands",
+      "Spain",
+      "Sweden",
+      "Norway",
+      "UK",
+      "Switzerland",
+      "Japan",
+      "US",
+      "Australia",
+      "Denmark"
+     ],
+     "series": [
+      {
+       "name": "Housing as measured",
+       "data": [
+        0.0852,
+        0.1524,
+        0.0934,
+        0.1519,
+        0.0987,
+        0.0994,
+        0.092,
+        0.1176,
+        0.0878,
+        0.0859,
+        0.0897,
+        0.0653,
+        0.0813,
+        0.079,
+        0.1173,
+        0.0748
+       ]
+      },
+      {
+       "name": "Housing unsmoothed",
+       "data": [
+        0.1151,
+        0.2548,
+        0.0939,
+        0.2157,
+        0.2006,
+        0.0998,
+        0.1556,
+        0.1219,
+        0.1253,
+        0.098,
+        0.1269,
+        0.1079,
+        0.1336,
+        0.079,
+        0.1177,
+        0.1171
+       ]
+      },
+      {
+       "name": "Shares",
+       "data": [
+        0.3181,
+        0.3116,
+        0.2782,
+        0.2338,
+        0.2191,
+        0.2143,
+        0.2118,
+        0.2083,
+        0.1981,
+        0.1951,
+        0.1948,
+        0.1907,
+        0.1881,
+        0.1875,
+        0.1668,
+        0.165
+       ]
+      }
+     ],
+     "format": "percent"
+    },
+    {
+     "label": "After costs",
+     "type": "bar",
+     "x": [
+      "Portugal",
+      "France",
+      "Norway",
+      "Belgium",
+      "Finland",
+      "Germany",
+      "Netherlands",
+      "Japan",
+      "Denmark",
+      "Sweden",
+      "Spain",
+      "Italy",
+      "Switzerland",
+      "UK",
+      "Australia",
+      "US"
+     ],
+     "series": [
+      {
+       "name": "Housing minus shares",
+       "data": [
+        0.0701,
+        0.0475,
+        0.0363,
+        0.0345,
+        0.0241,
+        0.0237,
+        0.019,
+        0.0186,
+        0.0153,
+        0.0151,
+        0.0097,
+        0.0071,
+        0.0057,
+        0.0007,
+        -0.0066,
+        -0.0085
+       ]
+      },
+      {
+       "name": "After 2 points of costs",
+       "data": [
+        0.05,
+        0.0274,
+        0.0162,
+        0.0143,
+        0.0039,
+        0.0036,
+        -0.001,
+        -0.0015,
+        -0.0048,
+        -0.005,
+        -0.0104,
+        -0.013,
+        -0.0143,
+        -0.0194,
+        -0.0267,
+        -0.0285
+       ]
+      }
+     ],
+     "format": "percent"
+    }
+   ]
+  }
+ }
+}
