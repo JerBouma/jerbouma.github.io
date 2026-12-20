@@ -1,0 +1,364 @@
+{
+ "charts": {
+  "dot-growth": {
+   "type": "line",
+   "title": "Growth of $1 in the Dogs of the Dow, all Dow members and the Dow fund",
+   "subtitle": "Total return with dividends reinvested, end of 2009 = $1, end of each year, 2009 to 2025",
+   "source": "Dow members via FinancialModelingPrep; daily prices and dividends via Yahoo Finance; data to 31 December 2025",
+   "format": "usd",
+   "directLabels": false,
+   "x": [
+    "2009",
+    "2010",
+    "2011",
+    "2012",
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ],
+   "series": [
+    {
+     "name": "Ten highest yields",
+     "data": [
+      1.0,
+      1.1579,
+      1.3615,
+      1.5014,
+      2.0203,
+      2.2173,
+      2.28,
+      2.7464,
+      3.1709,
+      3.1714,
+      3.7951,
+      3.491,
+      4.1522,
+      4.2418,
+      4.8576,
+      5.0226,
+      5.9711
+     ]
+    },
+    {
+     "name": "All members, equal weights",
+     "data": [
+      1.0,
+      1.1118,
+      1.162,
+      1.3308,
+      1.772,
+      1.982,
+      2.0462,
+      2.3511,
+      2.9524,
+      2.9041,
+      3.608,
+      3.847,
+      4.5858,
+      4.3075,
+      5.0475,
+      5.6349,
+      6.5028
+     ]
+    },
+    {
+     "name": "Dow fund (DIA)",
+     "data": [
+      1.0,
+      1.1377,
+      1.2294,
+      1.3515,
+      1.7521,
+      1.9225,
+      1.9242,
+      2.2393,
+      2.8681,
+      2.7608,
+      3.4517,
+      3.7827,
+      4.5705,
+      4.2499,
+      4.9307,
+      5.6617,
+      6.4943
+     ]
+    }
+   ],
+   "note": [
+    "Each year the ten Dow members with the highest dividend yield on the last trading day are held at equal weights for the next calendar year. The yield is the regular dividend over the price, without special dividends and spin-offs.",
+    "All members is every Dow member of the year-end, at equal weights. DIA follows the price-weighted Dow and is after its costs; the two portfolios are before costs and taxes. DuPont is left out before its 2017 merger, as its dividends and prices are on different share bases in the data."
+   ]
+  },
+  "dot-gap": {
+   "type": "bar",
+   "title": "Return of the Dogs of the Dow minus that of all Dow members",
+   "subtitle": "Total return of the ten highest yields minus all members at equal weights, percentage points, each year, 2000 to 2025",
+   "source": "Dow members via FinancialModelingPrep; daily prices and dividends via Yahoo Finance; data to 31 December 2025",
+   "format": "percent",
+   "x": [
+    "2000",
+    "2001",
+    "2002",
+    "2003",
+    "2004",
+    "2005",
+    "2006",
+    "2007",
+    "2008",
+    "2009",
+    "2010",
+    "2011",
+    "2012",
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ],
+   "series": [
+    {
+     "name": "Dogs minus all members",
+     "data": [
+      0.236,
+      0.0228,
+      0.0774,
+      0.0129,
+      0.0141,
+      -0.0237,
+      0.0696,
+      -0.0083,
+      0.0321,
+      -0.155,
+      0.0461,
+      0.1307,
+      -0.0425,
+      0.014,
+      -0.021,
+      -0.0041,
+      0.0555,
+      -0.1012,
+      0.0165,
+      -0.0457,
+      -0.1464,
+      -0.0026,
+      0.0823,
+      -0.0266,
+      -0.0824,
+      0.0348
+     ]
+    }
+   ],
+   "markers": [
+    {
+     "x": "2009",
+     "label": "Banks"
+    },
+    {
+     "x": "2020",
+     "label": "Oil crash"
+    }
+   ],
+   "note": [
+    "From 2000 to 2009 three members have no prices in the data: General Motors, Kodak and the old AT&T Corp. They are left out of both portfolios, so the gap of those years is likely too high. From 2010 every member is in the data except DuPont before its 2017 merger.",
+    "The average yearly gap was -0.6 points from 2010 to 2025 (t-value -0.3) and 0.7 points from 2000 to 2025 (t-value 0.4): neither can be told apart from chance."
+   ]
+  },
+  "dot-before": {
+   "type": "bar",
+   "title": "Return of the Dogs of the Dow in the year before they were picked",
+   "subtitle": "Total return of the ten highest yields minus all members at equal weights, in the year before they were picked, percentage points, 1999 to 2024",
+   "source": "Dow members via FinancialModelingPrep; daily prices and dividends via Yahoo Finance; data to 31 December 2025",
+   "format": "percent",
+   "x": [
+    "1999",
+    "2000",
+    "2001",
+    "2002",
+    "2003",
+    "2004",
+    "2005",
+    "2006",
+    "2007",
+    "2008",
+    "2009",
+    "2010",
+    "2011",
+    "2012",
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024"
+   ],
+   "series": [
+    {
+     "name": "Dogs minus all members, year before",
+     "data": [
+      -0.2218,
+      0.0488,
+      -0.021,
+      -0.0128,
+      -0.1048,
+      -0.0506,
+      -0.0237,
+      0.0495,
+      -0.0576,
+      -0.1076,
+      -0.136,
+      0.0281,
+      0.0783,
+      -0.1063,
+      -0.0731,
+      -0.1055,
+      -0.1203,
+      0.0392,
+      -0.2199,
+      0.048,
+      -0.1754,
+      -0.1636,
+      -0.0692,
+      -0.0129,
+      -0.1648,
+      -0.1563
+     ]
+    }
+   ],
+   "note": [
+    "Each bar is the year before the pick: how the ten that were picked at its end did in that year against all members. A negative bar means the dogs were that year's laggards, which is how their yields rose."
+   ]
+  },
+  "dot-yield": {
+   "type": "line",
+   "title": "Dividend yield of the Dogs of the Dow and of all Dow members",
+   "subtitle": "Average regular dividend yield on the last trading day of each year, 1999 to 2024",
+   "source": "Dow members via FinancialModelingPrep; daily prices and dividends via Yahoo Finance; data to 31 December 2025",
+   "format": "percent",
+   "x": [
+    "1999",
+    "2000",
+    "2001",
+    "2002",
+    "2003",
+    "2004",
+    "2005",
+    "2006",
+    "2007",
+    "2008",
+    "2009",
+    "2010",
+    "2011",
+    "2012",
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024"
+   ],
+   "series": [
+    {
+     "name": "Ten highest yields",
+     "data": [
+      0.0262,
+      0.0243,
+      0.0286,
+      0.0369,
+      0.0338,
+      0.036,
+      0.0396,
+      0.0347,
+      0.0402,
+      0.0666,
+      0.0417,
+      0.0409,
+      0.0407,
+      0.0424,
+      0.0368,
+      0.0385,
+      0.0383,
+      0.0349,
+      0.0345,
+      0.0375,
+      0.0375,
+      0.0409,
+      0.0386,
+      0.0448,
+      0.0453,
+      0.0351
+     ]
+    },
+    {
+     "name": "All members",
+     "data": [
+      0.0142,
+      0.0138,
+      0.0171,
+      0.0227,
+      0.0206,
+      0.021,
+      0.0236,
+      0.0225,
+      0.0249,
+      0.0425,
+      0.0262,
+      0.0258,
+      0.0272,
+      0.0286,
+      0.0244,
+      0.0264,
+      0.0276,
+      0.0263,
+      0.0236,
+      0.0269,
+      0.0255,
+      0.0241,
+      0.0222,
+      0.0256,
+      0.0252,
+      0.0196
+     ]
+    }
+   ],
+   "markers": [
+    {
+     "x": "2008",
+     "label": "Financial crisis"
+    }
+   ],
+   "note": [
+    "The yield is the latest regular dividend times the number of payments in the year, over the closing price. Payments more than twice the usual one are left out: special dividends and spin-offs, such as Kraft Foods from Altria in 2007, which the price history books as dividends."
+   ]
+  }
+ }
+}
