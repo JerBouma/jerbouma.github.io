@@ -95,7 +95,8 @@ def charts() -> dict:
         "subtitle": "Great Britain, yearly, 1750 to 1770: in millions of pounds and as a share of GDP",
         "note": [
             "Revenue is what the government received in taxes and other income in the year, without the money it borrowed. Spending includes the interest on the debt.",
-            "The gap between the two lines over 1756 to 1763 adds up to £56.4 million, close to the £56.6 million of borrowing that the Bank of England's dataset gives for the same years.",
+            "The gap between the two lines over 1756 to 1763 adds up to £56.4 million, close to the £56.6 million of borrowing that the Bank of England's dataset gives for the same years. Revenue paid for 57% of the spending of those years.",
+            "Against the average spending of 1750 to 1754, the war cost an extra £78.1 million over 1756 to 1763, and the rise in revenue covered 18% of that.",
         ],
         "source": GMD,
         "tabs": [
@@ -122,14 +123,33 @@ def charts() -> dict:
     }
 
     burden = (data[DEBT] / budget["Revenue"]).loc[1750:1775].to_frame("Years")
+    # up to 2025: the millennium data ends in 2016, after that both ratios to GDP from the Global Macro Database
+    longer = Economics(start_date="1700-01-01", end_date="2016-12-31")
+    revenue = longer.get_government_revenue(countries=["United Kingdom"])["United Kingdom"].astype(float)
+    revenue.index = revenue.index.astype(str).astype(int)
+    # the revenue of 1847 is less than half that of the years around it, so that year is left out
+    revenue[1847] = np.nan
+    recent = Economics(start_date="2016-01-01", end_date="2025-12-31")
+    debt_ratio = recent.get_government_debt_to_gdp_ratio(countries="United Kingdom")["United Kingdom"]
+    revenue_ratio = recent.get_government_revenue_to_gdp_ratio(countries=["United Kingdom"])["United Kingdom"]
+    debt_ratio.index = debt_ratio.index.astype(str).astype(int)
+    revenue_ratio.index = revenue_ratio.index.astype(str).astype(int)
+    to_2025 = pd.concat(
+        [(data[DEBT] / revenue).loc[1750:2016], (debt_ratio / revenue_ratio).astype(float).loc[2017:2025]]
+    ).to_frame("Years")
     out["syw-burden"] = {
-        **line("Public debt in years of government revenue", burden, {"Years": "Debt divided by yearly revenue"}, "number", 1, area=True),
-        "subtitle": "Great Britain, 1750 to 1775: public debt at the end of the year divided by the government's revenue of that year",
+        "type": "tabs",
+        "title": "Public debt in years of government revenue",
+        "subtitle": "Great Britain, then the United Kingdom: public debt at the end of the year divided by the government's revenue of that year, 1750 to 1775 and 1750 to 2025",
         "note": [
-            "The debt is from the Bank of England's dataset and the revenue from the Global Macro Database. Both are in millions of pounds of the year itself.",
-            "A value of 10 means the debt was as large as ten years of everything the government received.",
+            "The debt is from the Bank of England's dataset and the revenue from the Global Macro Database. Both are in millions of pounds of the year itself. The Bank of England's dataset ends in 2016, so from 2017 the value is the Global Macro Database's debt to GDP divided by its revenue to GDP.",
+            "A value of 10 means the debt was as large as ten years of everything the government received. The revenue of 1847 is less than half that of the years around it in the Global Macro Database, so that year is left out.",
         ],
         "source": f"{MILLENNIUM}; {GMD}",
+        "tabs": [
+            tab("1750 to 1775", line("Public debt in years of government revenue", burden, {"Years": "Debt divided by yearly revenue"}, "number", 1, area=True)),
+            tab("1750 to 2025", line("Public debt in years of government revenue", to_2025, {"Years": "Debt divided by yearly revenue"}, "number", 1, area=True)),
+        ],
     }
 
     years = list(range(9))
