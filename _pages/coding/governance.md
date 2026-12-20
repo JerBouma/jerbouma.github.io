@@ -16,25 +16,25 @@ Governance is what decides whether a model that works in a notebook reaches prod
 
 A model is ready for production when each of these has an answer you can point to:
 
-{% include mf-cards.html tone="you" items="1~Purpose~The decision it supports and who uses it|2~Data lineage~Where every input comes from and how it is changed|3~Model card~Purpose, data, limits and owner on one page|4~Risk class~How much damage a wrong answer can do|5~Validation~Evidence that it beats a simple benchmark on unseen data|6~Human in the loop~Who signs off and on which cases|7~Monitoring~What is measured while it runs and who sees it|8~Incident response~What happens when it is wrong|9~Retirement~When it is switched off and what replaces it" %}
+{% include mf-rows.html tone="you" check="true" items="Purpose~The decision it supports and who uses it|Data lineage~Where every input comes from and how it is changed|Model card~Purpose, data, limits and owner on one page|Risk class~How much damage a wrong answer can do|Validation~Evidence that it beats a simple benchmark on unseen data|Human in the loop~Who signs off and on which cases|Monitoring~What is measured while it runs and who sees it|Incident response~What happens when it is wrong|Retirement~When it is switched off and what replaces it" %}
 
 The model card is the item that is easiest to keep next to the code. A short file in the repository is enough, and the agent can draft it from the code and the tests:
 
 ```markdown
-# Model card: settlement failure model
+# Model card: quality tilt model
 
-- **Purpose:** flags trades likely to fail, for review by the operations team
-- **Data:** trade and counterparty tables from the governed data platform
-- **Validation:** catches 80% of failures at 5% false alarms on the last 12 months, against 0% with no model
-- **Limits:** not validated for new instrument types, and drifts when settlement rules change
-- **Owner:** operations analytics, reviewed every quarter
+- **Purpose:** scores shares on profitability and balance sheet strength, to tilt the equity fund
+- **Data:** financial statements and prices from the governed data platform
+- **Validation:** adds 0.5% a year over the benchmark on the last 5 years out of sample, against 1.0% in the full backtest
+- **Limits:** not validated for small caps or after a change in the index, and the edge fades when many funds use the same signal
+- **Owner:** portfolio analytics, reviewed every quarter
 ```
 
 ## Nine Risks, Each with an Owner
 
 Every risk gets one person who owns it, one metric that shows it and a level at which it goes to someone higher:
 
-{% include mf-cards.html tone="agent" items="scale-balanced~Model~Error against a simple benchmark~Model validation|wrench~Operational~Failed or late runs~Operations|database~Concentration~Reliance on one vendor or one model~Architecture|shield-halved~Cyber and adversarial~Instructions hidden in the data an agent reads~Security|key~Privacy~Personal data sent to a language model~Privacy officer|users~Fairness~Outcomes that differ between groups~Model owner|hand~Reputational~Wrong statements in front of a client~Communications|magnifying-glass~Hallucination~Share of statements not backed by the data~Model owner|chart-line~Concept drift~Error on recent data against the past~Model owner" %}
+{% include mf-rows.html tone="agent" items="Model~Error against a simple benchmark~Model validation|Operational~Failed or late runs~Operations|Concentration~Reliance on one vendor or one model~Architecture|Cyber and adversarial~Instructions hidden in the data an agent reads~Security|Privacy~Personal data sent to a language model~Privacy officer|Fairness~Outcomes that differ between groups~Model owner|Reputational~Wrong statements in front of a client~Communications|Hallucination~Share of statements not backed by the data~Model owner|Concept drift~Error on recent data against the past~Model owner" %}
 
 Fairness is the one with a real trade-off. When two groups have different base rates, a model cannot be equally accurate for both and also make the same share of false alarms for both. Someone has to choose the criterion and write down why.
 
@@ -42,7 +42,7 @@ Fairness is the one with a real trade-off. When two groups have different base r
 
 A language model writes the most plausible next words, so a {% include tip.html t="hallucination" label="made-up answer" %} is part of how it works and no bug that goes away in the next version. Managing it looks like managing a capable new colleague who sometimes sounds sure when they are wrong:
 
-{% include mf-cards.html tone="agent" cols="2" items="graduation-cap~Onboarding~Fine-tuning on your own material|file-lines~Job description~The system prompt and the tools it may use|book~Reference material~Your documents, retrieved at question time|user~Four-eyes principle~A person signs off before it reaches a client|chart-line~Performance review~Continuous evaluation on questions with known answers|shield-halved~Discipline~Guardrails on what goes in and what comes out|scale-balanced~Compliance training~Alignment with your rules and values|list-check~Audit trail~A log with the model version of every answer" %}
+{% include mf-rows.html tone="agent" cols="2" items="Onboarding~Fine-tuning on your own material|Job description~The system prompt and the tools it may use|Reference material~Your documents, retrieved at question time|Four-eyes principle~A person signs off before it reaches a client|Performance review~Continuous evaluation on questions with known answers|Discipline~Guardrails on what goes in and what comes out|Compliance training~Alignment with your rules and values|Audit trail~A log with the model version of every answer" %}
 
 The reference material is the weakest link. {% include tip.html t="rag" label="Retrieval of your own documents" %} can only be as good as the passages it finds, so the way documents are split, the embeddings that match them to the question and how often the index is rebuilt matter more than the model. Test it with questions you already know the answers to.
 
@@ -58,7 +58,7 @@ Start with tight limits, such as read-only tools and a fixed list of actions, an
 
 An agent needs the kind of test a function gets, adapted to the fact that its answers vary:
 
-{% include mf-cards.html tone="logic" items="list-check~Evaluation set~A few cases with figures you checked by hand, rerun after every change|shuffle~Repeat the run~The same input several times, then look at the spread|shield-halved~Fail closed~Output that fails a check is flagged, not passed on|user~Person in the loop~Anything that reaches a decision has a log of what the agent saw|key~Limit the tools~Read-only tools cannot change data by mistake|scale-balanced~Theory as the check~Identities such as assets minus liabilities or a DV01 that adds up" %}
+{% include mf-rows.html tone="logic" items="Evaluation set~A few cases with figures you checked by hand, rerun after every change|Repeat the run~The same input several times, then look at the spread|Fail closed~Output that fails a check is flagged, not passed on|Person in the loop~Anything that reaches a decision has a log of what the agent saw|Limit the tools~Read-only tools cannot change data by mistake|Theory as the check~Identities such as assets minus liabilities or a DV01 that adds up" %}
 
 An accuracy figure is only worth quoting when it comes from your own evaluation set, because it depends on the model, the documents and the question.
 

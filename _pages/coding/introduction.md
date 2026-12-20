@@ -20,13 +20,13 @@ I have spent thousands of hours building financial models in Python, at financia
 
 When an agent writes the code, three things stay with you:
 
-{% include mf-cards.html tone="you" items="sitemap~Architecture~Where every calculation lives and how a change gets checked|robot~AI decisions~Which tasks an agent gets, with which data, and what it never touches|graduation-cap~Financial theory~Whether the number in front of you answers the question" %}
+{% include mf-rows.html tone="you" items="Architecture~Where every calculation lives and how a change gets checked|AI decisions~Which tasks an agent gets, with which data, and what it never touches|Financial theory~Whether the number in front of you answers the question" %}
 
 ## Four Ways to Automate a Decision
 
 Decision automation has gone through four stages, and they differ in who writes the rules:
 
-{% include mf-cards.html tone="logic" cols="2" items="1~Rules on paper~A person writes the rules and applies them by hand|2~Expert systems~The same rules in software, as a hand-coded decision tree|3~Machine learning~The rules are learned from data by minimising an error|4~Deep learning~Neural networks with many layers, the basis of language models" %}
+{% include mf-ladder.html tone="logic" items="Rules on paper~A person writes the rules and applies them by hand|Expert systems~The same rules in software, as a hand-coded decision tree|Machine learning~The rules are learned from data by minimising an error|Deep learning~Neural networks with many layers, the basis of language models" %}
 
 The shift that matters is from the second stage to the third: parameters are inferred from data instead of written down. A learned model comes with an error rate, and with the risk of {% include tip.html t="overfitting" label="overfitting" %}: its error on the data it was built on keeps falling, while its error on new data turns up again. Only data it has not seen tells you how good it is. Agents make it cheap to try a specification, which raises the need to judge the results statistically instead of lowering it.
 

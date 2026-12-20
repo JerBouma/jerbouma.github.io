@@ -49,7 +49,7 @@ When an agent runs the analysis itself, you cannot test it like a function. That
 
 Tests catch what you thought of in advance. A review catches the rest, and what deserves your attention are the choices behind the code, which rarely sit in the syntax. Six questions to ask before you accept a change:
 
-{% include mf-cards.html tone="agent" items="square-root-variable~The formula~P/E on which earnings, trailing or forward?|percent~Units~0.05 or 5? Simple or logarithmic returns?|clock~Periods~252 or 365 days? Annual mixed with quarterly?|triangle-exclamation~Missing data~What happens with a missing quarter or a zero divisor?|sliders~Hidden numbers~Is the risk-free rate hardcoded in a formula?|layer-group~Fit~Right layer, and an existing helper reused?" %}
+{% include mf-rows.html tone="agent" items="The formula~P/E on which earnings, trailing or forward?|Units~0.05 or 5? Simple or logarithmic returns?|Periods~252 or 365 days? Annual mixed with quarterly?|Missing data~What happens with a missing quarter or a zero divisor?|Hidden numbers~Is the risk-free rate hardcoded in a formula?|Fit~Right layer, and an existing helper reused?" %}
 
 Most of the time you will simply agree with the choices made, but only if you understand each of these topics.
 

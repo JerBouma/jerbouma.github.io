@@ -24,47 +24,43 @@ A model produces a number, a person or process takes a decision and the decision
 
 Answering them in this order keeps the discussion about money and not about technology:
 
-{% include mf-cards.html tone="you" items="1~Which decision changes?~Name the decision, not the model|2~Who decides now?~On what information, and how well it works|3~What does each error cost?~A miss and a false alarm rarely cost the same|4~What would perfect be worth?~The ceiling for any model of this decision|5~How accurate must it be?~Below that level the model loses money|6~What is left after costs?~Running, review and governance usually cost more than the build" %}
+{% include mf-rows.html tone="you" numbered="true" items="Which decision changes?~Name the decision, not the model|Who decides now?~On what information, and how well it works|What does each outcome cost or earn?~A good signal, trading it and a bad signal rarely weigh the same|What would perfect be worth?~The ceiling for any model of this decision|How well must it work?~Below that level the model loses money|What is left after costs?~Running, review and governance usually cost more than the build" %}
 
-The answers come from a {% include tip.html t="confusion" label="confusion matrix" %} with a price on every cell: a right alarm, a false alarm, a missed event and a quiet day. The first gives the {% include tip.html t="evai" label="expected value of the model" %} at its accuracy, the second the {% include tip.html t="evpi" label="value of perfect information" %}, and where the first reaches zero lies the minimum viable accuracy.
+The answers come from putting a price on every outcome of the decision. The first gives the {% include tip.html t="evai" label="expected value of the model" %} at the performance you can expect, the second the {% include tip.html t="evpi" label="value of perfect information" %}, and where the first reaches zero lies the minimum viable performance.
 
-## A Worked Example: Settlement Failures
+## A Worked Example: A Quality Tilt for an Equity Fund
 
-Take an operations team that settles 100,000 trades a year, of which 2% fail. A model scores each trade and the team reviews the ones it flags. The prices of the four outcomes are assumptions that you replace with your own:
+Take an equity fund of EUR 2 billion. A model scores every share on profitability and balance sheet strength, and the portfolio tilts towards the best ones. A backtest says the tilt adds 1.0% a year over the benchmark before costs. The other prices are assumptions that you replace with your own:
 
-{% include mf-cards.html tone="data" cols="2" items="check~Failure caught~Costs EUR 200 to fix in time|xmark~Failure missed~Costs EUR 800 in penalties and rework|triangle-exclamation~False alarm~Costs EUR 25 of review time|sun~Quiet day~Costs nothing" %}
+{% include mf-rows.html tone="data" items="Backtest result~Excess return before costs, 1.0% a year|Haircut~Part of the backtest that does not repeat, 50%|Trading costs~Extra turnover, 0.15% a year of the fund|Running costs~Data, team and governance, EUR 1.5 million a year" %}
 
-Without a model every failure is missed, which costs EUR 1.6 million a year. A model that catches 80% of failures and flags 5% of the other trades brings that to EUR 762,500. Perfect foresight would leave EUR 400,000, the cost of fixing 2,000 failures in time. This is the calculation, which an agent can write and you should check:
+A backtest flatters the model, because it was fitted on the same history it is tested on, so the haircut is the assumption to look at first. At a haircut of 50% the tilt adds 0.5% a year, 0.35% after trading costs, which is EUR 7.0 million on EUR 2 billion and EUR 5.5 million after running costs. If the backtest held in full the net gain would be EUR 15.5 million, and if the signal stopped working the fund would lose EUR 4.5 million in costs. This is the calculation, which an agent can write and you should check:
 
 ```python
-trades, failure_rate = 100_000, 0.02
-failures = trades * failure_rate
-cost = {"caught": 200, "missed": 800, "false_alarm": 25}
+aum = 2_000_000_000
+backtest, trading, running = 0.010, 0.0015, 1_500_000
 
-def yearly_cost(catch_rate, false_alarm_rate):
-    caught = catch_rate * failures
-    missed = failures - caught
-    false_alarms = false_alarm_rate * (trades - failures)
-    return (caught * cost["caught"] + missed * cost["missed"]
-            + false_alarms * cost["false_alarm"])
+def net_gain(share_that_holds):
+    excess = backtest * share_that_holds
+    return aum * (excess - trading) - running
 
-no_model = yearly_cost(0, 0)
-model = yearly_cost(0.8, 0.05)
-perfect = yearly_cost(1, 0)
-print(no_model - model, no_model - perfect)  # 837,500 and 1,200,000
+expected = net_gain(0.5)
+ceiling = net_gain(1.0)
+floor = net_gain(0.0)
+print(expected, ceiling, floor)  # 5.5m, 15.5m and -4.5m
 ```
 
-The chart shows the cost in each case and how the gain grows with the share of failures caught:
+The chart shows the net gain in each case and how it grows with the share of the backtest that holds:
 
-{% include ft-chart.html id="model-business" src="/assets/data/modelling-charts.json" label="Value of a settlement failure model" %}
+{% include ft-chart.html id="model-business" src="/assets/data/modelling-charts.json" label="Value of a quality tilt for an equity fund" %}
 
-The model is worth EUR 837,500 a year at this accuracy, against a ceiling of EUR 1.2 million. Below a detection rate of about 10% the false alarms cost more than the failures it catches, so that is the minimum viable accuracy. If running the model, the reviews and the governance cost EUR 300,000 a year, the net value is EUR 537,500.
+At a haircut of 50% the model is worth EUR 5.5 million a year, against a ceiling of EUR 15.5 million. Below about 22% of the backtest holding, the costs are larger than the extra return, so that is the minimum viable performance, and the backtest can lose up to 77% of its result before the tilt stops paying. A model with a small edge, a low turnover and a modest cost base can be worth more than an exciting forecasting model that trades heavily.
 
-**A high volume, routine process with a clear price per error often has more to gain than an exciting forecasting model.**
+**What decides the business case is the part of the backtest that survives out of sample, not the backtest itself.**
 
 ## Where the Agent Fits
 
-The agent helps with the parts that need reading and drafting: finding the cost of an error in your own process documents, writing the cost table and the code above, and explaining the result. The prices and the decision stay with you, because they are your business, and the calculation stays in code. The same table also tells you what to measure once the model runs, which is where [Designing Financial Models](/modelling/designing-financial-models) continues.
+The agent helps with the parts that need reading and drafting: finding the fees and trading costs in your own documents, writing the cost table and the code above, and explaining the result. The prices and the decision stay with you, because they are your business, and the calculation stays in code. The same table also tells you what to measure once the model runs, which is where [Designing Financial Models](/modelling/designing-financial-models) continues.
 
 The next chapters follow the build of a model in the order of a standard {% include tip.html t="crispdm" label="data project" %}, starting with the structure that keeps its calculations apart.
 

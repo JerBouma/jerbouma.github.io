@@ -26,31 +26,19 @@ How does this differ from {% include tip.html t="vibecoding" label="vibe coding"
 
 A model builder does three things: perceive what is going on in the data, predict what comes next and prototype a solution. An agent can do all three faster than you, so your job moves to asking the right statistical question and judging the answer:
 
-{% include mf-cards.html tone="agent" items="magnifying-glass~Perceive~Which drivers matter, with a model you can interpret|chart-line~Predict~Which cases come next, with a more flexible model|wrench~Prototype~A first version of the calculation or the report, in minutes" %}
+{% include mf-rows.html tone="agent" items="Perceive~Which drivers matter, with a model you can interpret|Predict~Which cases come next, with a more flexible model|Prototype~A first version of the calculation or the report, in minutes" %}
 
 Not every idea that works in a demo should be built. Five gates decide whether a model can go live, and each has a different owner:
 
-{% include mf-cards.html tone="you" items="database~Data~Is the data there, clean and allowed to be used?~Data owner|wrench~Technical~Can it be built and run reliably?~Engineering|route~Operational~Does it fit how the team works?~Operations|scale-balanced~Regulatory~Is it allowed, and can it be explained?~Compliance|sitemap~Strategic~Does it serve what the firm wants to be good at?~Management" %}
+{% include mf-hub.html tone="you" centre="lightbulb~Your idea~Firm or individual" items="database~Data~Is the data there, clean and allowed to be used?~Data owner|wrench~Technical~Can it be built and run reliably?~Engineering|route~Operational~Does it fit how the team works?~Operations|scale-balanced~Regulatory~Is it allowed, and can it be explained?~Compliance|sitemap~Strategic~Does it serve what the firm wants to be good at?~Management" %}
 
 A useful way to work with an agent is as a colleague, not an oracle. You and the agent each judge the whole problem independently and then compare, so the agent does not just confirm your own view. It also pays to keep doing the hard parts yourself now and then, because the skill to review an agent's work comes from doing that work.
 
 ## Quick Start
 
-Every setup needs the same three components:
+Every setup needs the same three things: {% include tip.html t="python" %} with {% include tip.html t="uv" %} to run the model, a {% include tip.html t="github" label="Git repository" %} that records every change, and an agent such as {% include tip.html t="claudecode" label="Claude Code" %}, {% include tip.html t="codex" label="Codex" %} or {% include tip.html t="copilot" label="GitHub Copilot" %} that writes the code. It can run in a terminal, in an editor such as {% include tip.html t="vscode" %} or {% include tip.html t="cursor" %}, or next to your repository on GitHub, and whatever works for you is fine.
 
-{% capture parts %}code~{% include tip.html t="python" %} and {% include tip.html t="uv" %}~Python runs the model, and uv manages its version and packages|folder-open~A {% include tip.html t="github" label="GitHub" %} repository~Keeps every change the agent makes, so you can review and undo it|robot~An agent~{% include tip.html t="claudecode" label="Claude Code" %}, {% include tip.html t="codex" label="Codex" %} or {% include tip.html t="copilot" label="GitHub Copilot" %}, which writes the code{% endcapture %}
-{% include mf-cards.html tone="data" items=parts %}
-
-The lightest setup is an agent connected to a repository on GitHub, without an editor:
-
-{% include mf-cards.html tone="logic" items="1~Create the repository~An empty GitHub repository for the model|2~Connect the agent~Claude Code or Codex, linked to that repository|3~Describe the task~The agent proposes the change and you review it on GitHub before it lands" %}
-
-The other setup is an editor with the agent as an extension:
-
-{% capture editor %}1~Install {% include tip.html t="vscode" %}~Open your repository in it|2~Add an agent extension~GitHub Copilot, Claude Code or Codex|3~Ask in the chat panel~Describe the task and read the changes the agent made{% endcapture %}
-{% include mf-cards.html tone="logic" items=editor %}
-
-These are two good starting points, not the only ones. There are more solutions, such as {% include tip.html t="cursor" %}, and you are entirely free to use whatever works for you. Whatever you pick, the agent should show every change as a diff, ask before it runs commands and work with Git, since reviewing is your part of the job. [Setting up your Project](/modelling/setting-up-your-project) shows how to configure your agent.
+What matters is the working rhythm: you describe the task, the agent proposes a change, and you review it before it lands. So choose an agent that shows every change as a diff, asks before it runs commands and works with Git, since reviewing is your part of the job. [Setting up your Project](/modelling/setting-up-your-project) shows how to configure it.
 
 Beyond the tools, you need enough Python to follow what the agent writes, the finance knowledge to tell whether a result is plausible, and the judgement to decide what the agent should and should not do.
 

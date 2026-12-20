@@ -1,0 +1,12 @@
+{%- comment -%}
+A centre with items around it. centre: "icon~Label~Sub" . items: "icon~Title~Question~Chip|..." (3 to 6 items, chip optional). tone as in mf-cards.
+{%- endcomment -%}
+{%- assign tone = include.tone | default: "you" -%}
+{%- assign c = include.centre | split: "~" -%}
+{%- assign items = include.items | split: "|" -%}
+<div class="mf-hub mf-t-{{ tone }}" style="--n: {{ items.size }}">
+  <div class="mf-hub__centre"><i class="fas fa-{{ c[0] }}" aria-hidden="true"></i><strong>{{ c[1] }}</strong>{% if c[2] %}<span>{{ c[2] }}</span>{% endif %}</div>
+  {%- for it in items %}{% assign f = it | split: "~" %}
+  <div class="mf-hub__item mf-hub__item--{{ forloop.index }}"><i class="fas fa-{{ f[0] }}" aria-hidden="true"></i><div><strong>{{ f[1] }}</strong><span>{{ f[2] }}</span>{% if f[3] and f[3] != "" %}<em>{{ f[3] }}</em>{% endif %}</div></div>
+  {%- endfor %}
+</div>

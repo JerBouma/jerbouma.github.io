@@ -538,41 +538,41 @@
   },
   "model-business": {
    "type": "tabs",
-   "title": "Value of a settlement failure model",
-   "subtitle": "Yearly cost and gain in EUR thousand, 100,000 trades, 2% of them fail",
+   "title": "Value of a quality tilt for an equity fund",
+   "subtitle": "Yearly net gain in EUR million, fund of EUR 2 billion",
    "source": "Illustrative example, calculated in Python",
    "note": [
-    "A failure that is caught costs EUR 200 to fix, one that is missed costs EUR 800, and a false alarm costs EUR 25 of review time. Without a model every failure is missed.",
-    "The model catches 80% of failures and flags 5% of the trades that do not fail. The second view keeps the false alarm rate at 5% and varies the share of failures caught."
+    "The backtest shows 1.0% a year over the benchmark before costs. Trading costs are 0.15% a year of the fund and running costs EUR 1.5 million a year.",
+    "The first view shows three cases: the backtest holds in full, half of it holds, and none of it holds. The second view varies the share that holds, and the net gain turns positive at about 22%."
    ],
    "tabs": [
     {
      "type": "bar",
-     "label": "Cost by case",
-     "title": "Yearly cost of settlement failures",
+     "label": "Three cases",
+     "title": "Yearly net gain of the tilt",
      "x": [
-      "No model",
-      "The model",
-      "Perfect foresight"
+      "Backtest holds",
+      "Half holds",
+      "None holds"
      ],
      "format": "number",
      "series": [
       {
-       "name": "Cost",
+       "name": "Net gain",
        "data": [
-        1600,
-        762.5,
-        400
+        15.5,
+        5.5,
+        -4.5
        ],
-       "color": "#f97316"
+       "color": "#0ea5e9"
       }
      ]
     },
     {
      "type": "line",
-     "label": "Gain by detection rate",
-     "title": "Yearly gain of the model",
-     "xname": "Share of failures caught",
+     "label": "By share that holds",
+     "title": "Yearly net gain by share of the backtest that holds",
+     "xname": "Share of the backtest that holds",
      "x": [
       "0%",
       "10%",
@@ -589,19 +589,19 @@
      "format": "number",
      "series": [
       {
-       "name": "Gain before running costs",
+       "name": "Net gain",
        "data": [
-        -122.5,
+        -4.5,
         -2.5,
-        117.5,
-        237.5,
-        357.5,
-        477.5,
-        597.5,
-        717.5,
-        837.5,
-        957.5,
-        1077.5
+        -0.5,
+        1.5,
+        3.5,
+        5.5,
+        7.5,
+        9.5,
+        11.5,
+        13.5,
+        15.5
        ],
        "color": "#0ea5e9"
       }

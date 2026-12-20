@@ -22,7 +22,7 @@ The steps follow the same split as before. You set the question and judge the re
 
 An agent is only as dependable as you understand its parts. A language model turns text into numbers, looks at how the words relate to each other and then writes the most likely next word, over and over:
 
-{% include mf-cards.html tone="agent" items="1~Embeddings~Text becomes a list of numbers, and similar meanings end up close together|2~Attention~Every word is weighed against all the others in the context window, which has a size limit and a cost|3~Next word~The answer is built one word at a time, so it is probabilistic and depends on the path it took" %}
+{% include mf-ladder.html tone="agent" items="Embeddings~Text becomes a list of numbers, and similar meanings end up close together|Attention~Every word is weighed against all the others in the context window, which has a size limit and a cost|Next word~The answer is built one word at a time, so it is probabilistic and depends on the path it took" %}
 
 Because it writes the most plausible text and not a verified one, an agent can sound certain and be wrong, which is why the numbers come from code. For reading text there is a ladder of four layers: search on word frequency, topic modelling, {% include tip.html t="embedding" label="embeddings" %} and generation. Start at the bottom and stop as early as the question allows, because each layer costs more and is harder to check. The same model can read charts and tables as well as text, since they are mapped into the same space.
 

@@ -1,0 +1,10 @@
+{%- comment -%}
+Rising steps for a progression. items: "Title~Text|..." (2 to 5). The last step is highlighted.
+{%- endcomment -%}
+{%- assign tone = include.tone | default: "logic" -%}
+{%- assign items = include.items | split: "|" -%}
+<div class="mf-ladder mf-t-{{ tone }}" style="--n: {{ items.size }}">
+  {%- for it in items %}{% assign f = it | split: "~" %}
+  <div class="mf-ladder__step" style="--i: {{ forloop.index }}"><strong>{{ f[0] }}</strong><span>{{ f[1] }}</span></div>
+  {%- endfor %}
+</div>

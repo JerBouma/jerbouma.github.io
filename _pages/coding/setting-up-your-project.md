@@ -158,7 +158,7 @@ With these files in place, a small change goes straight to the agent and a large
 
 Four habits make the biggest difference:
 
-{% include mf-cards.html tone="you" cols=2 items="list-check~Keep tasks small~Add the operating margin, not the profitability module|diagram-project~Plan the larger changes~Several files or a new definition: check a plan before any code|vial~Read the test result~A passing test only means something if the expected values are right|file-lines~Turn corrections into files~Corrected twice means a line in the instruction file, a rule or a skill" %}
+{% include mf-rows.html tone="you" cols="2" items="Keep tasks small~Add the operating margin, not the profitability module|Plan the larger changes~Several files or a new definition: check a plan before any code|Read the test result~A passing test only means something if the expected values are right|Turn corrections into files~Corrected twice means a line in the instruction file, a rule or a skill" %}
 
 After each change, review the diff with the [checklist](/modelling/structure-your-model#reviewing-ai-written-code).
 
