@@ -109,23 +109,22 @@ def charts() -> dict:
     ratio = data.loc[1700:1800, [DEBT_GDP]]
     long_yield = data.loc[1703:1800, [YIELD]]
     recent = Economics(start_date="1960-01-01", end_date="2025-12-31")
-    ten_year = recent.get_long_term_interest_rate(countries=["United Kingdom"], period="yearly")
+    ten_year = recent.get_long_term_interest_rate(countries=["United Kingdom"], period="yearly", gmdb_source=True)
     ten_year.index = ten_year.index.astype(str).astype(int)
     to_2025 = pd.DataFrame({YIELD: data[YIELD].loc[1703:2016], "Ten-year": ten_year["United Kingdom"].astype(float).loc[1960:2025]}).loc[1703:2025]
     out["f94-century"] = {
         "type": "tabs",
         "title": "Public debt and the long-term yield",
-        "subtitle": "Great Britain, 1700 to 1800: public debt as a share of nominal GDP, and the yield on long-term government loans and consols as the average of each year from 1703",
         "note": [
             "The debt ratio is the dataset's first measure, on the nominal GDP of the United Kingdom within its borders of the time. On the second measure, with a smaller GDP, the same debt is 22.4% in 1700 and 161.4% in 1785.",
             "The debt is counted at face value. Much of it was sold below 100 during wars, so the money raised was less than the face value added.",
-            "The long series of the millennium dataset ends in 2016. The ten-year gilt yield from 1960 to 2025 is the yearly average of the OECD's long-term interest rate for the United Kingdom, a shorter loan that usually yields a little less: 1.2% in 2016, against 2.0% for the long series.",
+            "The long series of the millennium dataset ends in 2016. From 1960 to 2025 the third tab adds the long-term interest rate of the United Kingdom in the Global Macro Database, a gilt of a shorter maturity. The two differ by up to about two percentage points in a year (1.2% against 2.0% in 2016), so they are shown side by side and not joined. That rate peaked at 14.7% in 1974 and fell to 0.3% in 2020.",
         ],
-        "source": MILLENNIUM,
+        "source": f"{MILLENNIUM}; {GMD} (long-term rate from 1960)",
         "tabs": [
-            tab("Debt to GDP", line("Public debt to GDP", ratio, {DEBT_GDP: "Public debt"}, "percent", 4, area=True)),
-            tab("Long-term yield", line("Long-term government yield", long_yield, {YIELD: "Long-term government yield"}, "percent", 4)),
-            tab("Yield, 1703 to 2025", line("Long-term government yield", to_2025, {YIELD: "Long-term government yield", "Ten-year": "Ten-year gilt yield"}, "percent", 4)),
+            tab("Debt to GDP", line("Public debt to GDP", ratio, {DEBT_GDP: "Public debt"}, "percent", 4, area=True, subtitle="Great Britain, 1700 to 1800: public debt as a share of nominal GDP")),
+            tab("Long-term yield", line("Long-term government yield", long_yield, {YIELD: "Long-term government yield"}, "percent", 4, subtitle="Great Britain, 1703 to 1800: yield on long-term government loans and consols as the average of each year")),
+            tab("Yield, 1703 to 2025", line("Long-term government yield", to_2025, {YIELD: "Long-term government yield", "Ten-year": "Long-term interest rate"}, "percent", 4, subtitle="Great Britain and the United Kingdom, yearly: yield on long-term government loans and consols, 1703 to 2016, and the long-term interest rate, 1960 to 2025")),
         ],
     }
 
