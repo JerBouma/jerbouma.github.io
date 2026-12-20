@@ -141,6 +141,8 @@ async function composeTabs(p, el, id, tabs, context) {
     // this script changed: one chart is keyed on its own spec, a dashboard on
     // the chart data of its whole page
     const version = hash(fileText(path.join(site, "assets/js/ft-charts.js")), fs.readFileSync(__filename));
+    // a dashboard is also redrawn when its layout changes (bump GRID_LAYOUT), without redrawing every single chart
+    const GRID_LAYOUT = 2;
     const specs = JSON.parse(fileText(path.join(site, "assets/data/article-charts.json")) || "{}").charts || {};
     const pageData = (page) => {
       const html = fileText(path.join(site, page));
@@ -151,7 +153,7 @@ async function composeTabs(p, el, id, tabs, context) {
       if (job.grid) {
         job.names = [`${job.grid}-grid.png`];
         const data = pageData(job.page);
-        job.key = data && hash(version, "grid", job.grid, data);
+        job.key = data && hash(fileText(path.join(site, "assets/js/ft-charts.js")), "grid", GRID_LAYOUT, job.grid, data);
       } else {
         const { id, tabs } = job.chart;
         job.names = [`${id}.png`];
@@ -170,6 +172,11 @@ async function composeTabs(p, el, id, tabs, context) {
             await p.addStyleTag({ content: HIDE + " .mcp-show__grid .mcp-show__cell--wide { grid-column: auto !important; }" });
             const grid = await p.$(`.mcp-show__grid:has(.ft-chart[data-chart="${job.grid}"])`);
             if (!grid) throw new Error(`no dashboard with ${job.grid}`);
+            // two columns; with an odd number of charts the last one runs the full width
+            await grid.evaluate((g) => {
+              const cells = [...g.querySelectorAll(":scope > .mcp-show__cell")].filter((c) => getComputedStyle(c).display !== "none");
+              if (cells.length % 2) cells[cells.length - 1].style.gridColumn = "1 / -1";
+            });
             await grid.scrollIntoViewIfNeeded();
             await p.waitForTimeout(2500);
             await p.mouse.move(0, 0);
