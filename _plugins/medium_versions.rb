@@ -237,7 +237,7 @@ module MediumVersions
       grids << found[0][0]
       figure("#{url}#{IMAGES}/#{found[0][0]}-grid.png", found.map(&:last).join("; "))
     end
-    text.gsub!(/\{%\s*include ft-chart\.html\s+id="([^"]+)"[^%]*?label="([^"]*)"[^%]*%\}/) do
+    text.gsub!(/\{%\s*include ft-chart\.html\s+id="([^"]+)"[^%]*?label="([^"]*)"(?:(?!%\}).)*%\}/m) do
       id, label = Regexp.last_match(1), Regexp.last_match(2)
       spec = chart_specs(site)[id] || {}
       if spec["type"] == "tabs" && spec["tabs"].is_a?(Array) && spec["tabs"].length > 1
@@ -280,7 +280,7 @@ module MediumVersions
   def chart_page(site, slug, article)
     page = Jekyll::PageWithoutAFile.new(site, site.source, "m7r4/charts", "#{slug}.html")
     # a dashboard keeps its grid, so its image can be drawn as it is on the article
-    blocks = article.content.scan(%r{<div class="mcp-show__grid">\n.*?\n</div>\n|\{%-?\s*include ft-chart\.html[^%]*%\}}m).map do |block|
+    blocks = article.content.scan(%r{<div class="mcp-show__grid">\n.*?\n</div>\n|\{%-?\s*include ft-chart\.html(?:(?!%\}).)*%\}}m).map do |block|
       next block if block.start_with?("<div")
 
       id = block[/id="([^"]+)"/, 1]
