@@ -88,7 +88,7 @@ The ratios come back as fractions, so 0.2871 is 28.7%, with a row per company an
 
 ## What You Can Compare
 
-Each example below starts with the question you want answered and the call that answers it. **The code is what you run, the chart is what comes back.** Swap in your own tickers and it works the same way.
+Each example below starts with the question you want answered and the call that answers it. **Each call is the code you run, and the chart shows what comes back.** Swap in your own tickers and it works the same way.
 
 <div class="ca-nav">
   <a href="#margins"><i class="fas fa-percent" aria-hidden="true"></i>Margins</a>
@@ -125,7 +125,7 @@ net_margin = companies.ratios.get_net_profit_margin()
 {% endcapture %}
 {% include ft-chart.html id="cprof-margins" src="/assets/data/article-charts.json" label="Gross, operating and net margin of Coca-Cola and PepsiCo" code=code_margins mcp="Give the gross margin, operating margin and net profit margin of Coca-Cola (KO) and PepsiCo (PEP) for each fiscal year from 2016 to 2025." %}
 
-Coca-Cola had the higher gross and operating margin in every one of the ten years, and the higher net margin in all but the two years with large tax items, which the last section comes back to. The gap is smallest at the top, a gross margin of 62% against 54% in 2025, and widest one line below, where Coca-Cola kept more than twice as much as operating profit. Most of Coca-Cola's drinks are bottled and delivered by separate bottling companies that buy its concentrate, while PepsiCo makes and delivers much of its snacks and drinks itself, which takes far more people, trucks and factories per dollar of sales. That is my reading of the gap; the margins show its size, not its cause.
+Coca-Cola had the higher gross and operating margin in every one of the ten years, and the higher net margin in all but the two years with large tax items, which the last section comes back to. The gap is smallest at the top, a gross margin of 62% against 54% in 2025, and widest one line below, where Coca-Cola kept more than twice as much as operating profit. Most of Coca-Cola's drinks are bottled and delivered by separate bottling companies that buy its concentrate, while PepsiCo makes and delivers much of its snacks and drinks itself, which takes far more staff, trucks and factories per dollar of sales. That is my reading of the gap. The margins show how big it is, and they can't say why.
 
 <div class="ca-take"><p>Measured by margin, Coca-Cola is the more profitable company by a wide distance.</p></div>
 
@@ -242,7 +242,7 @@ Coca-Cola's net margin fell to 3.4% in 2017, from 15.6% the year before. That wa
 
 The return on invested capital is after tax as well, so the same two years move it. Coca-Cola's fell to 2.1% in 2017. Leave 2017 and 2018 out of the ten-year averages and Coca-Cola's return on invested capital rises from 11.2% to 12.4%, while PepsiCo's stays at 15.8%. **Without the two tax years the gap narrows by about a quarter, and PepsiCo still leads.** The operating margin is before tax, so it doesn't move at all, which makes it the safest ratio to compare across years with one-offs in them.
 
-Next to that, the definition makes a difference. The Toolkit's invested capital is equity plus debt, while others, such as Aswath Damodaran, subtract the company's cash from it first. For a company with a lot of cash the two can be far apart, so compare a return on invested capital from one source only with a figure from the same source.
+The definition makes a difference too. The Toolkit's invested capital is equity plus debt, while others, such as Aswath Damodaran, subtract the company's cash from it first. For a company with a lot of cash the two can be far apart, so compare a return on invested capital from one source only with a figure from the same source.
 
 ## Tips for Comparing Companies
 
