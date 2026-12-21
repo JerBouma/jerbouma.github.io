@@ -88,7 +88,7 @@ def charts() -> tuple[dict, dict]:
         "title": "Revenue of Southwest and of American, United and Delta",
         "subtitle": "Calendar years, 2000 to 2006, 2000 = 100",
         "note": [
-            "Revenue of Southwest Airlines and the summed revenue of the parent companies of American (AMR), United (UAL Corporation) and Delta, as FinancialModelingPrep reports them, each set to 100 in 2000. In 2000 the three larger airlines together took in about $56 billion and Southwest about $5.6 billion.",
+            "Revenue of Southwest Airlines and the summed revenue of the parent companies of American (AMR), United (UAL Corporation) and Delta, as FinancialModelingPrep reports them, each set to 100 in 2000. In 2000 the three larger airlines together took in about $56 billion and Southwest about $5.6 billion. American's figures include TWA, whose assets it bought in April 2001, so the fall of the three is somewhat larger than the chart shows.",
         ],
         "source": SOURCE,
         "x": years,
@@ -112,7 +112,7 @@ def charts() -> tuple[dict, dict]:
         "title": "Operating margin of Southwest and of American, United and Delta",
         "subtitle": "Operating income as a share of revenue, calendar years, 2000 to 2025",
         "note": [
-            "Operating income divided by revenue, as FinancialModelingPrep reports them. For American, United and Delta it is their summed operating income over their summed revenue. Operating income leaves out interest and the reorganisation gains and losses of the bankruptcies. Southwest booked its federal grants, $235 million in 2001 and $271 million in 2003, below operating income, so its margin here is without them.",
+            "Operating income divided by revenue, as FinancialModelingPrep reports them. For American, United and Delta it is their summed operating income over their summed revenue. Operating income leaves out interest and the reorganisation gains and losses of the bankruptcies. Southwest booked its federal grants, $235 million in 2001 and $271 million in 2003, below operating income, so its margin here is without them. For 2002 and 2003 FinancialModelingPrep's operating income for Southwest ($340 million and $380 million) is lower than in its own annual report for 2003 ($417 million and $483 million, margins of about 7.6% and 8.1%).",
             "From 2008 the three are larger groups: Delta took over Northwest in 2008, United merged with Continental in 2010 and American with US Airways in 2013.",
         ],
         "source": SOURCE,
@@ -124,7 +124,7 @@ def charts() -> tuple[dict, dict]:
             {"type": "line", "label": "2000 to 2025", "x": all_years, "series": [
                 {"name": "Southwest", "data": values(margin["Southwest"].loc[all_years])},
                 {"name": "American, United and Delta", "data": values(margin["American, United and Delta"].loc[all_years])},
-            ], "format": "percent", "markers": [{"x": "2001", "label": "11 September"}, {"x": "2020", "label": "Pandemic"}]},
+            ], "format": "percent", "markers": [{"x": "2001", "label": "11 September"}] },
         ],
     }
     facts["operating margin %"] = (margin * 100).round(1).to_dict()
@@ -164,8 +164,7 @@ def charts() -> tuple[dict, dict]:
         {"x": snap(short.index, "2005-09-14"), "label": "Delta bankrupt"},
     ]
     events_long = [
-        {"x": snap(w.index, "2005-09-14"), "label": "Delta bankrupt"},
-        {"x": snap(w.index, "2020-03-06"), "label": "Pandemic"},
+        {"x": snap(w.index, "2005-09-14"), "label": "Delta bankrupt"}
     ]
     out["a911-price"] = {
         "type": "tabs",
