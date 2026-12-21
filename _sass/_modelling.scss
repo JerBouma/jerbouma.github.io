@@ -1174,3 +1174,134 @@
     &--next { text-align: right; align-items: flex-end; }
   }
 }
+
+// Small interactive figures (mf-haircut, mf-tries, mf-chain): a slider, a readout and a picture.
+.mf-lab {
+  margin: 1.4em 0 1.8em;
+  padding: 18px 20px 14px;
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--accent-color) 5%, transparent);
+
+  &__ask { display: block; margin: 0 0 4px; color: var(--text-secondary); font-size: 0.86rem; output { color: var(--text-primary); font-weight: 700; } }
+  &__range { width: 100%; height: 32px; margin: 0 0 6px; accent-color: var(--accent-color); background: transparent; }
+  &__result { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; margin-bottom: 8px;
+    span { color: var(--text-muted); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+    b { color: var(--text-primary); font-size: 1.5rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+  }
+  &__note { margin: 8px 0 0 !important; color: var(--text-muted); font-size: 0.8rem !important; line-height: 1.45; }
+
+  &__axis { position: relative; height: 14px; border-radius: 7px; background: color-mix(in srgb, var(--text-muted) 16%, transparent); }
+  &__bar { position: absolute; top: 0; bottom: 0; border-radius: 7px; background: #35b779; }
+  &__zero { position: absolute; top: -5px; bottom: -5px; width: 2px; margin-left: -1px; background: var(--text-primary); }
+  &.is-loss &__bar { background: #e5605c; }
+  &.is-loss[data-lab="haircut"] &__result b { color: #e5605c; }
+
+  &__scale { position: relative; height: 1.4em; margin-top: 5px; color: var(--text-muted); font-size: 0.72rem;
+    span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+    span:first-child { transform: none; }
+    span:last-child { transform: translateX(-100%); }
+  }
+
+  &__strip { position: relative; height: 86px; margin-top: 4px; border-bottom: 2px solid var(--card-border); }
+  &__dots i { position: absolute; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: var(--text-muted); opacity: 0.55; }
+  &__mark { position: absolute; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: var(--accent-color); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-color) 30%, transparent); transition: left 0.25s; }
+  &__ref { position: absolute; top: 0; bottom: 0; width: 0; border-left: 2px dashed #f0a43a;
+    em { position: absolute; top: -2px; left: 6px; color: #f0a43a; font-size: 0.7rem; font-style: normal; white-space: nowrap; }
+  }
+  &[data-lab="tries"].is-loss &__result b { color: #f0a43a; }
+
+  &__chain { display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px; margin: 0 !important; padding: 0 !important; list-style: none;
+    li { display: grid; place-items: center; aspect-ratio: 1; margin: 0 !important; border-radius: 8px; border: 1px solid var(--card-border); color: var(--text-primary); font-size: 0.72rem !important;
+      background: color-mix(in srgb, var(--accent-color) calc(var(--left) * 85%), transparent); }
+  }
+}
+
+// Repeated answers as dots around the exact figure (mf-runs)
+.mf-runs {
+  display: block;
+  margin: 1.4em 0 1.8em;
+  padding: 16px 20px 12px;
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+
+  &__legend { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0 0 12px; color: var(--text-muted); font-size: 0.76rem; font-style: normal; }
+  &__key::before { content: ""; display: inline-block; margin-right: 6px; vertical-align: middle; }
+  &__key--alone::before { width: 8px; height: 8px; border-radius: 50%; background: #f0a43a; }
+  &__key--exact::before { width: 2px; height: 14px; background: var(--accent-color); }
+  &__row { margin-bottom: 12px; }
+  &__name { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; margin: 0 0 2px !important; font-size: 0.84rem !important; line-height: 1.4;
+    b { color: var(--text-primary); }
+    span { color: var(--text-muted); font-size: 0.76rem; }
+  }
+  &__plot { position: relative; min-height: 22px; border-bottom: 1px solid var(--card-border);
+    &::before { content: ""; position: absolute; left: 50%; top: 0; bottom: -1px; width: 2px; margin-left: -1px; background: var(--accent-color); }
+    i { position: absolute; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%; background: #f0a43a; }
+  }
+  &__scale { position: relative; height: 1.4em; color: var(--text-muted); font-size: 0.72rem;
+    span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+    span:first-child { transform: none; }
+    span:last-child { transform: translateX(-100%); }
+  }
+}
+
+// Gates (mf-gates): a vertical route, one stop per gate with its owner
+.mf-gates {
+  list-style: none;
+  margin: 1.2em 0 1.6em !important;
+  padding: 0 !important;
+  counter-reset: gate;
+
+  li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 7.5em minmax(0, 1fr) auto;
+    gap: 2px 14px;
+    align-items: baseline;
+    margin: 0 !important;
+    padding: 10px 0 10px 44px;
+    font-size: 0.86rem !important;
+    counter-increment: gate;
+
+    &::before { content: counter(gate); position: absolute; left: 0; top: 8px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; border: 2px solid var(--accent-color); color: var(--accent-color); font-size: 0.74rem; font-weight: 700; }
+    &:not(:last-child)::after { content: ""; position: absolute; left: 13px; top: 38px; bottom: -6px; width: 2px; background: var(--card-border); }
+    b { color: var(--text-primary); }
+    span { color: var(--text-secondary); }
+    em { color: var(--text-muted); font-size: 0.76rem; font-style: normal; white-space: nowrap; }
+  }
+}
+@media (max-width: 767px) {
+  .mf-gates li { grid-template-columns: minmax(0, 1fr) auto; span { grid-column: 1 / -1; grid-row: 2; } }
+}
+
+// A question with a yes and a no branch (mf-tree)
+.mf-tree {
+  margin: 1.4em 0 1.8em;
+
+  &__q { display: table; max-width: 100%; margin: 0 auto !important; padding: 12px 20px; border: 2px solid var(--accent-color); border-radius: 999px; color: var(--text-primary); font-weight: 700; text-align: center; }
+  &__branches { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding-top: 30px;
+    &::before { content: ""; position: absolute; top: 14px; left: 25%; right: 25%; height: 16px; border: 2px solid var(--card-border); border-bottom: 0; border-radius: 8px 8px 0 0; }
+    &::after { content: ""; position: absolute; top: 0; left: 50%; height: 14px; border-left: 2px solid var(--card-border); }
+  }
+  &__branch { padding: 12px 16px; border-radius: 14px; border: 1px solid var(--card-border); border-top: 3px solid var(--c, var(--accent-color));
+    ul { list-style: none; margin: 0 !important; padding: 0 !important; }
+    li { margin: 0 !important; padding: 7px 0; border-top: 1px solid var(--card-border); font-size: 0.84rem !important; line-height: 1.4; }
+  }
+  &__a { margin: 0 0 8px !important; font-size: 0.86rem !important; color: var(--text-primary); b { margin-right: 6px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--c, var(--accent-color)); } }
+}
+@media (max-width: 600px) {
+  .mf-tree__branches { grid-template-columns: 1fr; &::before { display: none; } }
+}
+
+// One section at a time, chosen from a row of buttons (mf-pick)
+.mf-pick {
+  margin: 1.2em 0 1.8em;
+
+  &__bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 4px;
+    button { margin: 0; padding: 7px 14px; border: 1px solid var(--card-border); border-radius: 999px; background: transparent; color: var(--text-secondary); font: inherit; font-size: 0.82rem; cursor: pointer;
+      &:hover { border-color: var(--accent-color); color: var(--text-primary); }
+      &[aria-selected="true"] { background: var(--accent-color); border-color: var(--accent-color); color: #fff; font-weight: 700; }
+    }
+  }
+  &__pane > h3 { margin-top: 0.9em; }
+}

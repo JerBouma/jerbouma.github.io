@@ -4304,6 +4304,19 @@ modelling:
         url: /modelling/designing-financial-models#worked-questions-by-asset-class
       - title: "Evaluating Honestly"
         url: /modelling/designing-financial-models#evaluating-honestly
+  - title: "Agentic Financial Models"
+    url: /modelling/agentic-financial-models
+    children:
+      - title: "How a Language Model Works"
+        url: /modelling/agentic-financial-models#how-a-language-model-works
+      - title: "A Factor Model"
+        url: /modelling/agentic-financial-models#a-factor-model-where-does-a-return-come-from
+      - title: "Interest Rate Hedging"
+        url: /modelling/agentic-financial-models#interest-rate-hedging-how-much-should-we-hedge
+      - title: "ALM Scenario Analysis"
+        url: /modelling/agentic-financial-models#alm-scenario-analysis-can-we-meet-the-liabilities
+      - title: "What Comes Next"
+        url: /modelling/agentic-financial-models#what-comes-next
   - title: "Governance"
     url: /modelling/governance
     children:
@@ -4319,19 +4332,7 @@ modelling:
         url: /modelling/governance#testing-an-agent
       - title: "Rules from Regulators"
         url: /modelling/governance#rules-from-regulators
-  - title: "Agentic Financial Models"
-    url: /modelling/agentic-financial-models
-    children:
-      - title: "How a Language Model Works"
-        url: /modelling/agentic-financial-models#how-a-language-model-works
-      - title: "A Factor Model"
-        url: /modelling/agentic-financial-models#a-factor-model-where-does-a-return-come-from
-      - title: "Interest Rate Hedging"
-        url: /modelling/agentic-financial-models#interest-rate-hedging-how-much-should-we-hedge
-      - title: "ALM Scenario Analysis"
-        url: /modelling/agentic-financial-models#alm-scenario-analysis-can-we-meet-the-liabilities
-      - title: "What Comes Next"
-        url: /modelling/agentic-financial-models#what-comes-next
+
 articles:
   - title: "Options"
     children:

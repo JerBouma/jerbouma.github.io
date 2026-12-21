@@ -1,0 +1,10 @@
+{%- comment -%} A task of several steps, each right with probability p: the chance of no mistake at all. {%- endcomment -%}
+<div class="mf-lab" data-lab="chain">
+  <label class="mf-lab__ask" for="lab-p">Each step is right <output data-out="p">90%</output> of the time</label>
+  <input class="mf-lab__range" id="lab-p" type="range" min="70" max="99" step="1" value="90">
+  <label class="mf-lab__ask" for="lab-steps">Steps in the task: <output data-out="steps">5</output></label>
+  <input class="mf-lab__range" id="lab-steps" type="range" min="1" max="20" step="1" value="5">
+  <div class="mf-lab__result"><span>Chance the whole task is right</span><b data-out="all">59%</b></div>
+  <ol class="mf-lab__chain" data-out="chain" aria-hidden="true"><li style="--left: 0.9">1</li><li style="--left: 0.81">2</li><li style="--left: 0.729">3</li><li style="--left: 0.656">4</li><li style="--left: 0.59">5</li></ol>
+  <p class="mf-lab__note">A check in code after a step catches its mistake before the next step builds on it.</p>
+</div>

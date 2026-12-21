@@ -1,0 +1,54 @@
+<script>
+(function () {
+  function q(el, k) { return el.querySelector('[data-out="' + k + '"]'); }
+  function pct(v, d) { return v.toFixed(d || 0) + "%"; }
+  // inverse of the standard normal (Acklam), for the dots of the strategies
+  function inv(p) {
+    var a = [-39.69683028665376, 220.9460984245205, -275.9285104469687, 138.357751867269, -30.66479806614716, 2.506628277459239],
+        b = [-54.47609879822406, 161.5858368580409, -155.6989798598866, 66.80131188771972, -13.28068155288572],
+        c = [-0.007784894002430293, -0.3223964580411365, -2.400758277161838, -2.549732539343734, 4.374664141464968, 2.938163982698783],
+        d = [0.007784695709041462, 0.3224671290700398, 2.445134137142996, 3.754408661907416], x, r;
+    if (p < 0.02425 || p > 0.97575) {
+      x = Math.sqrt(-2 * Math.log(p < 0.5 ? p : 1 - p));
+      r = (((((c[0] * x + c[1]) * x + c[2]) * x + c[3]) * x + c[4]) * x + c[5]) / ((((d[0] * x + d[1]) * x + d[2]) * x + d[3]) * x + 1);
+      return p < 0.5 ? r : -r;
+    }
+    x = p - 0.5; r = x * x;
+    return (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * x / (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1);
+  }
+  var TRIES = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000], MAXZ = [0, 0.564, 1.163, 1.539, 1.867, 2.249, 2.508, 2.746, 3.037, 3.241];
+  var kinds = {
+    haircut: function (el) {
+      var share = +el.querySelector("input").value, net = 2000 * (0.01 * share / 100 - 0.0015) - 1.5;
+      var x = function (v) { return (v + 4.5) / 20 * 100; };
+      q(el, "share").textContent = pct(share, share % 1 ? 1 : 0);
+      q(el, "net").textContent = (net < -0.001 ? "-" : "") + "EUR " + Math.abs(net).toFixed(1) + " million";
+      var bar = q(el, "bar");
+      bar.style.left = Math.min(x(net), x(0)) + "%"; bar.style.width = Math.abs(x(net) - x(0)) + "%";
+      el.classList.toggle("is-loss", net < -0.001);
+      q(el, "note").textContent = Math.abs(net) < 0.001 ? "Break-even: the extra return just pays the costs."
+        : net > 0 ? "Above the break-even of 22.5%: the model pays for itself." : "Below the break-even of 22.5%: the costs are bigger than the extra return.";
+    },
+    tries: function (el) {
+      var i = +el.querySelector("input").value, n = TRIES[i], se = 4 / Math.sqrt(10), best = MAXZ[i] * se;
+      var x = function (v) { return Math.max(0, Math.min(100, (v + 4) / 8 * 100)); };
+      q(el, "n").textContent = n; q(el, "best").textContent = pct(best, 1) + " a year";
+      var dots = "", shown = Math.min(n, 200);
+      for (var k = 1; k < shown; k++) dots += '<i style="left:' + x(inv((k - 0.375) / (shown + 0.25)) * se).toFixed(2) + "%;top:" + (18 + (k * 37) % 64) + '%"></i>';
+      q(el, "dots").innerHTML = dots; q(el, "mark").style.left = x(best) + "%";
+      el.classList.toggle("is-loss", best > 1);
+    },
+    chain: function (el) {
+      var r = el.querySelectorAll("input"), p = +r[0].value / 100, s = +r[1].value, out = "";
+      q(el, "p").textContent = pct(p * 100); q(el, "steps").textContent = s; q(el, "all").textContent = pct(Math.pow(p, s) * 100);
+      for (var k = 1; k <= s; k++) out += '<li style="--left:' + Math.pow(p, k).toFixed(3) + '">' + k + "</li>";
+      q(el, "chain").innerHTML = out;
+    }
+  };
+  [].forEach.call(document.querySelectorAll(".mf-lab[data-lab]"), function (el) {
+    var f = kinds[el.getAttribute("data-lab")];
+    el.addEventListener("input", function () { f(el); });
+    f(el); el.classList.add("is-live");
+  });
+})();
+</script>

@@ -90,7 +90,6 @@ Regulation sorts uses of AI by risk. The [EU AI Act](https://eur-lex.europa.eu/e
 
 {% include mf-cards.html cols="2" tone="you" items="landmark~EU AI Act~Four tiers: banned practices, high-risk systems with strict requirements, systems that must be transparent, and everything else, applied in phases. Creditworthiness scoring of people is high-risk, so for a credit model the checklist is a legal requirement and for a tilt it is good practice. Whether the Act reaches a factor model depends on whether it counts as an AI system, which is a question for your compliance team.|building-columns~SR 11-7~Model risk guidance from the Federal Reserve and the OCC, issued in 2011 for banks and borrowed by many asset managers. A model is developed with a clear use, validated by people who did not build it, and governed with ongoing monitoring. Its phrase for validation is effective challenge: the validator should ask the questions the builder did not want to ask." %}
 
-The last chapter works three models through, step by step, with these checks inside them.
 
 
 {% include tips-script.html %}

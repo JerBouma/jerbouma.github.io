@@ -3,6 +3,6 @@
 {%- for c in chapters %}{% if c.url == page.url %}{% assign i = forloop.index0 %}{% endif %}{% endfor -%}
 {%- assign p = i | minus: 1 %}{% assign n = i | plus: 1 -%}
 <nav class="mn-next" aria-label="Previous and next chapter">
-  {%- if i > 0 %}<a class="mn-next__card mn-next__card--prev" href="{{ chapters[p].url | relative_url }}" rel="prev"><small><i class="fas fa-arrow-left" aria-hidden="true"></i> Chapter {{ i }}</small><b>{{ chapters[p].title }}</b></a>{% else %}<span></span>{% endif %}
-  {%- if n < chapters.size %}<a class="mn-next__card mn-next__card--next" href="{{ chapters[n].url | relative_url }}" rel="next"><small>Chapter {{ n | plus: 1 }} <i class="fas fa-arrow-right" aria-hidden="true"></i></small><b>{{ chapters[n].title }}</b></a>{% endif %}
+  {%- if i > 0 %}<a class="mn-next__card mn-next__card--prev" href="{{ chapters[p].url | relative_url }}" rel="prev"><small><i class="fas fa-arrow-left" aria-hidden="true"></i> {% if p == 0 %}Start{% else %}Chapter {{ p }}{% endif %}</small><b>{{ chapters[p].title }}</b></a>{% else %}<span></span>{% endif %}
+  {%- if n < chapters.size %}<a class="mn-next__card mn-next__card--next" href="{{ chapters[n].url | relative_url }}" rel="next"><small>Chapter {{ n }} <i class="fas fa-arrow-right" aria-hidden="true"></i></small><b>{{ chapters[n].title }}</b></a>{% endif %}
 </nav>

@@ -66,6 +66,6 @@ The last step is yours: add duration, hedge or accept the risk. A useful follow-
 
 ## What Comes Next
 
-Each model used the checks from the [Governance](/modelling/governance) chapter: a test set with known answers, a code check on every figure and a person who signs off. Build the logic first and let the agent read, choose and explain on top of it. The Governance chapter says what to write down before a model of your own goes near a decision.
+Each model has a test set with known answers, a code check on every figure and a person who signs off. Build the logic first and let the agent read, choose and explain on top of it. [Governance](/modelling/governance) says what to write down before a model of your own goes near a decision.
 
 {% include tips-script.html %}

@@ -61,11 +61,11 @@ floor = net_gain(0.0)
 print(expected, ceiling, floor)  # 5.5m, 15.5m and -4.5m
 ```
 
-The chart shows the net gain in each case, and how it grows with the share of the past result that repeats:
+Move the slider to see where the model stops paying for itself:
 
-{% include ft-chart.html id="model-business" src="/assets/data/modelling-charts.json" label="Value of a quality tilt for an equity fund" %}
+{% include mf-haircut.html %}
 
-If less than about 22% of the past result repeats, the costs are bigger than the extra return, so that is the minimum the model has to deliver: up to 77% of it can fail to repeat before the model stops paying. The gap between EUR 5.5 million and EUR 15.5 million is what a better signal could still win. A model with a small edge, low turnover and a modest cost base can be worth more than a flashier one that trades heavily.
+The break-even sits at 22.5%, so up to 77.5% of the past result can fail to repeat before the costs win. The gap between EUR 5.5 million and EUR 15.5 million is what a better signal could still win. A model with a small edge, low turnover and a modest cost base can be worth more than a flashier one that trades heavily.
 
 **How much of the past result repeats decides the business case.**
 
@@ -78,5 +78,5 @@ The same table says what to measure once the model runs. The share that does not
 The next chapters follow the build of a model in the order of a standard {% include tip.html t="crispdm" label="data project" %}, starting with the structure that keeps its calculations apart.
 
 
-{% include ft-charts-script.html %}
+{% include mf-lab-script.html %}
 {% include tips-script.html %}

@@ -36,7 +36,9 @@ The platform decides where the model runs and the code decides what the number i
 
 ## Worked Questions by Asset Class
 
-Each section takes one asset class and the questions an analyst would ask, with the result and the check it passes. Inputs that are assumptions are labelled as such, because the agent should never be the one choosing a risk-free rate or a volatility.
+Pick an asset class. Each one has the questions an analyst would ask, with the result and the check it passes. Inputs that are assumptions are labelled as such, because the agent should never be the one choosing a risk-free rate or a volatility.
+
+<div class="mf-pick" markdown="1">
 
 ### Equities
 
@@ -90,14 +92,22 @@ Treasury questions are mostly arithmetic on exposures, with the hedge ratio and 
 
 {% include mf-cards.html cols="2" tone="logic" items="coins~How much of USD 40 million do we hedge?~At a policy ratio of 80% the hedge is a forward sale of USD 32 million. With spot at 1.10, a euro rate of 2.5% and a dollar rate of 4.0% the six-month forward is 1.1081, which locks in EUR 28.88 million. USD 8 million stays open.~USD 32 million|percent~What does a rate rise cost on floating debt?~One point on EUR 200 million is EUR 2.0 million a year. Swapping 75% to fixed leaves EUR 50 million floating, so the cost falls to EUR 0.5 million. Swap costs and any change in the fixed rate are left out, and the report says so.~EUR 0.5 million" %}
 
+</div>
+
 ## Evaluating Honestly
 
-A model checked only on the data it was built on always looks good. The 1.0% a year before costs was found on the same history the score was tuned on, and it is the number everyone will quote. Four habits keep the evaluation honest:
+A model checked only on the data it was built on always looks good. The 1.0% a year before costs was found on the same history the score was tuned on, and it is the number everyone will quote. The second trap is the number of attempts. The more variants of a score you try, the better the best one looks, even when none of them has any skill:
+
+{% include mf-tries.html %}
+
+With five variants the best one already beats the 1.0% on luck alone. So write down how many you tried, and judge the winner against that number, which is what the [deflated Sharpe ratio](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2460551){: target="_blank"} does formally. Four habits keep the evaluation honest:
 
 {% include mf-cards.html cols="2" tone="you" items="1~Hold data back~Build the score on one part of the history and test it on a part the model has never seen, ideally the most recent. If the 1.0% disappears there, the tilt was fitted to noise.|2~Compare with a benchmark that knows nothing~A model that always says no failure is 98% accurate when 2% of trades fail. For the tilt the benchmark is the market index.|3~Watch for leakage~A statement published in March cannot inform a January decision, so the backtest uses the date a figure became public and not the period it covers.|4~Expect drift~The link between inputs and outcomes changes with the regime. Tag the regimes, test outside them and re-validate when a macro indicator moves." %}
 
-Put a price on each kind of error, as in [The Business Case](/modelling/business-case), and the threshold of the model follows. For the fund the tilt pays for its costs if about 22% of the backtest survives, and the evaluation tells you whether it does.
+Put a price on each kind of error, as in [The Business Case](/modelling/business-case), and the threshold of the model follows. For the fund the tilt pays for its costs if 22.5% of the backtest survives, and the evaluation tells you whether it does.
 
-A model that passes these tests still needs an owner, a log and a way to be switched off. The next chapter turns that into a checklist.
+A model that passes these tests is ready to be built end to end, which [Agentic Financial Models](/modelling/agentic-financial-models) does for three questions an investor asks.
 
+{% include mf-lab-script.html %}
+{% include mf-pick-script.html %}
 {% include tips-script.html %}

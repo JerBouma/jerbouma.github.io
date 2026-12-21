@@ -1,0 +1,16 @@
+{%- comment -%}
+How much of the past result has to repeat for the share-picking model to pay. A slider over the
+worked example of the business case: EUR 2bn x (1.0% x share - 0.15% costs) - EUR 1.5m.
+The markup already shows the 50% case, so it reads the same without JavaScript.
+{%- endcomment -%}
+<div class="mf-lab" data-lab="haircut">
+  <label class="mf-lab__ask" for="lab-repeat">Share of the past 1.0% that repeats: <output data-out="share">50%</output></label>
+  <input class="mf-lab__range" id="lab-repeat" type="range" min="0" max="100" step="2.5" value="50">
+  <div class="mf-lab__result"><span>Net value a year</span><b data-out="net">EUR 5.5 million</b></div>
+  <div class="mf-lab__axis" aria-hidden="true">
+    <i class="mf-lab__bar" data-out="bar" style="left: 25%; width: 27.5%"></i>
+    <i class="mf-lab__zero" style="left: 22.5%"></i>
+  </div>
+  <div class="mf-lab__scale" aria-hidden="true"><span style="left: 0">-4.5m</span><span style="left: 22.5%">0</span><span style="left: 100%">+15.5m</span></div>
+  <p class="mf-lab__note" data-out="note">Above the break-even of 22.5%: the model pays for itself.</p>
+</div>

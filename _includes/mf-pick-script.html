@@ -1,0 +1,34 @@
+<script>
+// Turns <div class="mf-pick"> into a picker: one button per h3, one section shown at a time.
+// Without JavaScript every section stays visible in order.
+(function () {
+  [].forEach.call(document.querySelectorAll(".mf-pick"), function (box) {
+    var heads = [].slice.call(box.querySelectorAll(":scope > h3"));
+    if (heads.length < 2) return;
+    var bar = document.createElement("div"), panes = [];
+    bar.className = "mf-pick__bar"; bar.setAttribute("role", "tablist");
+    heads.forEach(function (h) {
+      var pane = document.createElement("section"), b = document.createElement("button");
+      pane.className = "mf-pick__pane"; pane.setAttribute("role", "tabpanel");
+      box.insertBefore(pane, h);
+      for (var n = h; n; ) { var next = n.nextElementSibling; pane.appendChild(n); if (next && next.tagName === "H3") break; n = next; }
+      b.type = "button"; b.setAttribute("role", "tab"); b.textContent = h.textContent.trim();
+      b.addEventListener("click", function () { show(panes.indexOf(pane)); });
+      bar.appendChild(b); panes.push(pane);
+    });
+    box.insertBefore(bar, box.firstChild);
+    function show(i) {
+      panes.forEach(function (p, k) { p.hidden = k !== i; });
+      [].forEach.call(bar.children, function (b, k) { b.setAttribute("aria-selected", k === i ? "true" : "false"); });
+    }
+    function fromHash() {
+      var t = location.hash && document.getElementById(location.hash.slice(1));
+      var i = panes.findIndex(function (p) { return t && p.contains(t); });
+      if (i >= 0) { show(i); t.scrollIntoView(); }
+      return i;
+    }
+    if (fromHash() < 0) show(0);
+    window.addEventListener("hashchange", fromHash);
+  });
+})();
+</script>

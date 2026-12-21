@@ -1,0 +1,8 @@
+{%- comment -%} Five gates a model passes before it goes live, each with its owner and question.
+items: "Gate~Owner~Question|..." {%- endcomment -%}
+<ol class="mf-gates">
+  {%- assign items = include.items | split: "|" -%}
+  {%- for it in items %}{% assign f = it | split: "~" %}
+  <li><b>{{ f[0] }}</b><span>{{ f[2] }}</span><em><i class="fas fa-user" aria-hidden="true"></i> {{ f[1] }}</em></li>
+  {%- endfor %}
+</ol>
