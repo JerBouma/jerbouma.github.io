@@ -112,20 +112,24 @@ def charts() -> tuple[dict, dict]:
     capex = -cf.loc["Capital Expenditure", c_years] / 1e9
     acquisitions = -cf.loc["Acquisitions", c_years] / 1e9
     net_debt = bs.loc["Net Debt", c_years] / 1e9
+    buybacks = -cf.loc["Common Stock Purchased", c_years] / 1e9
+    dividends = -cf.loc["Dividends Paid", c_years] / 1e9
+    building = capex + acquisitions.clip(lower=0)
+    payouts = dividends + buybacks
     out["nvo-cash"] = {
         "type": "tabs",
         "title": "Cash flow, investment and net debt of Novo Nordisk",
         "subtitle": "Billions of Danish kroner, 2015 to 2025",
         "note": [
-            "Capital spending is the money spent on factories and equipment. Acquisitions are the cash paid for companies and sites bought, of which the largest is the three Catalent factories in December 2024.",
+            "Factories and acquisitions is capital spending (the money spent on factories and equipment) plus the cash paid for companies and sites bought, of which the largest is the three Catalent factories in December 2024. Dividends and buybacks is the cash paid to shareholders, including the shares Novo Nordisk bought back.",
             "Net debt is borrowings minus cash and cash equivalents; below zero, the company held more cash than debt.",
         ],
         "source": SOURCE,
         "tabs": [
-            {"type": "bar", "label": "Cash flow and investment", "x": c_years, "series": [
+            {"type": "bar", "label": "Cash in and out", "x": c_years, "series": [
                 {"name": "Operating cash flow", "data": values(ocf, 1)},
-                {"name": "Capital spending", "data": values(capex, 1)},
-                {"name": "Acquisitions", "data": values(acquisitions.clip(lower=0), 1)},
+                {"name": "Factories and acquisitions", "data": values(building, 1)},
+                {"name": "Dividends and buybacks", "data": values(payouts, 1)},
             ], "format": "number"},
             {"type": "bar", "label": "Net debt", "x": c_years, "series": [
                 {"name": "Net debt", "data": values(net_debt, 1)},
@@ -135,6 +139,11 @@ def charts() -> tuple[dict, dict]:
     facts["operating cash flow bn"] = ocf.round(1).to_dict()
     facts["capex bn"] = capex.round(1).to_dict()
     facts["acquisitions bn"] = acquisitions.round(1).to_dict()
+    facts["buybacks bn"] = buybacks.round(1).to_dict()
+    facts["factories and acquisitions bn"] = building.round(1).to_dict()
+    facts["dividends and buybacks bn"] = payouts.round(1).to_dict()
+    facts["net debt issued bn"] = (cf.loc["Net Debt Issued", c_years] / 1e9).round(1).to_dict()
+    facts["gap ocf minus uses bn"] = (ocf - building - payouts).round(1).to_dict()
     facts["net debt bn"] = net_debt.round(1).to_dict()
     facts["total debt bn"] = (bs.loc["Total Debt", c_years] / 1e9).round(1).to_dict()
     facts["dividends paid bn"] = (-cf.loc["Dividends Paid", c_years] / 1e9).round(1).to_dict()
