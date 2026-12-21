@@ -54,9 +54,20 @@ Before any tooling comes one question: what should the agent do at all?
 
 ### Noise from Free Thinking
 
-I asked a current language model five questions about funds and shares, 20 times each, on its own and with the [Finance Toolkit](/projects/financetoolkit) connected. With the tools, every answer was the exact figure. On its own the answers moved from run to run:
+In December 2026 I asked Claude Sonnet 5.5 five questions about funds and shares, 20 times each, on its own and with the [Finance Toolkit](/projects/financetoolkit) connected. With the tools, every answer was the exact figure. On its own the answers moved from run to run:
 
 {% include mf-runs.html %}
+
+<details class="mf-code" markdown="1">
+<summary>How this was measured</summary>
+
+Each question was asked 20 times with and without tools, one run at a time. Without tools the model had no files or web access. With tools it called the Finance Toolkit MCP server. Every figure has a stated period and method.
+
+XLE: annualised return, 3 March 2017 to 28 June 2024 (exact 9.02%). The other four cover 2 January 2020 to 31 December 2025, adjusted close prices. NVDA: annualised volatility, daily returns times the square root of 252 (exact 53.2%). TSLA: beta against SPY, least squares on daily returns (exact 1.70). QQQ: 5th percentile of daily returns, historical Value at Risk (exact -2.5%, one decimal). GLD: Sharpe ratio, mean daily return over its standard deviation times the square root of 252, risk-free rate zero (exact 1.12).
+
+The answers were asked for to one decimal (beta to two), so the Value at Risk answers can differ by 0.1 point from rounding alone. This is one model and five questions, so read it as a demonstration and not as a benchmark.
+
+</details>
 
 **The model on its own was never exact for the energy fund, Nvidia or Tesla, and exact in only 5 of 20 runs for the Nasdaq-100 fund and 1 of 20 for gold.** A language model recalls where it should calculate, so the error shows up where its memory is blurry and nothing in the answer says so. A share's profitability quoted from memory would look plausible, and a backtest built on such figures would look fine until someone checked.
 

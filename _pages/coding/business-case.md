@@ -19,8 +19,6 @@ A model produces a number, a person or a rule acts on it, and only the result of
 
 {% include mf-cards.html cols="3" tone="logic" items="1~The model gives a score or a forecast~|2~Someone acts on it, or does not~|3~The outcome is a gain or a loss~" %}
 
-**A model that does not change a decision has no value, however accurate it is.**
-
 ## Six Questions in Order
 
 Six questions, asked in a fixed order, keep the conversation about money and not about technology:
@@ -62,11 +60,11 @@ floor = net_gain(0.0)
 print(expected, ceiling, floor)  # 5.5m, 15.5m and -4.5m
 ```
 
-Move the slider to see where the model stops paying for itself:
+Change the two sliders to see where the model stops paying for itself:
 
 {% include mf-haircut.html %}
 
-The break-even sits at 22.5%, so up to 77.5% of the past result can fail to repeat before the costs win. The gap between EUR 5.5 million and EUR 15.5 million is what the doubt about the past result is worth. A model with a small edge, low turnover and a modest cost base can be worth more than a flashier one that trades heavily.
+For the EUR 2 billion fund the break-even sits at 22.5%, so up to 77.5% of the past result can fail to repeat before the costs win. At EUR 500 million it is 45%, because the running costs do not shrink with the fund. The gap between EUR 5.5 million and EUR 15.5 million is what the doubt about the past result is worth. A model with a small edge, low turnover and a modest cost base can be worth more than a flashier one that trades heavily.
 
 **How much of the past result repeats decides the business case.**
 

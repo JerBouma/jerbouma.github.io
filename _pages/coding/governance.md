@@ -69,7 +69,7 @@ A drift metric is only useful next to a yardstick. For the tilt it is the break-
 
 ## A Language Model as a Fallible Employee
 
-A language model writes the most plausible next words, so a {% include tip.html t="hallucination" label="made-up answer" %} is part of how it works and no bug that goes away in the next version. Treat the agent like a capable new colleague who sometimes sounds sure when they are wrong, and give it what you would give that colleague:
+A language model writes the most plausible next words, so a {% include tip.html t="hallucination" label="made-up answer" %} is part of how it works and no bug that goes away in the next version. Treat the agent like a new colleague who sometimes sounds sure when they are wrong, and give it what you would give that colleague:
 
 {% include mf-rows.html tone="agent" items="Onboarding~A short job description, a short list of tools and your own documents as reference. Fine-tuning is rarely the first step.|Four eyes~A person signs off before a statement reaches a client.|Performance review~Questions whose answers you already know, asked again and again.|Discipline~Guardrails on what goes in and what comes out.|House rules~Written into its instructions, because training on them does not make it follow them.|Audit trail~A log of the model version behind every answer." %}
 

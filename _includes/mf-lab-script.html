@@ -16,18 +16,20 @@
     x = p - 0.5; r = x * x;
     return (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * x / (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1);
   }
+  var SIZES = [100, 250, 500, 2000, 5000, 10000, 20000];
   var TRIES = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000], MAXZ = [0, 0.564, 1.163, 1.539, 1.867, 2.249, 2.508, 2.746, 3.037, 3.241];
   var kinds = {
     haircut: function (el) {
-      var share = +el.querySelector("input").value, net = 2000 * (0.01 * share / 100 - 0.0015) - 1.5;
-      var x = function (v) { return (v + 4.5) / 20 * 100; };
+      var r = el.querySelectorAll("input"), share = +r[0].value, size = SIZES[+r[1].value];
+      var net = size * (0.01 * share / 100 - 0.0015) - 1.5, even = (0.0015 + 1.5 / size) / 0.01 * 100;
       q(el, "share").textContent = pct(share, share % 1 ? 1 : 0);
+      q(el, "size").textContent = size < 1000 ? "EUR " + size + " million" : "EUR " + size / 1000 + " billion";
       q(el, "net").textContent = (net < -0.001 ? "-" : "") + "EUR " + Math.abs(net).toFixed(1) + " million";
-      var bar = q(el, "bar");
-      bar.style.left = Math.min(x(net), x(0)) + "%"; bar.style.width = Math.abs(x(net) - x(0)) + "%";
+      q(el, "loss").style.width = Math.min(100, even) + "%";
+      q(el, "mark").style.left = share + "%";
       el.classList.toggle("is-loss", net < -0.001);
-      q(el, "note").textContent = Math.abs(net) < 0.001 ? "Break-even: the extra return just pays the costs."
-        : net > 0 ? "Above the break-even of 22.5%: the model pays for itself." : "Below the break-even of 22.5%: the costs are bigger than the extra return.";
+      q(el, "note").textContent = even > 100 ? "A fund of this size does not earn back the costs, even if the whole backtest repeats."
+        : "Break-even for this fund: " + pct(even, even % 1 ? 1 : 0) + " of the backtest has to repeat.";
     },
     tries: function (el) {
       var i = +el.querySelector("input").value, n = TRIES[i], se = 4 / Math.sqrt(10), best = MAXZ[i] * se;

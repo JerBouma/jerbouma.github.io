@@ -1427,3 +1427,12 @@
 :root[data-theme="light"] {
   .modelling-intro .page__content .mi-step__num { opacity: 1; color: #475569; }
 }
+
+// business case: the share of the backtest that has to repeat
+.mf-even {
+  position: relative; height: 18px; margin-top: 12px; border-radius: 9px;
+  background: color-mix(in srgb, #22c55e 45%, transparent);
+  &__loss { display: block; height: 100%; border-radius: 9px 0 0 9px; background: #ef4444; opacity: 0.65; transition: width 0.15s; }
+  &__mark { position: absolute; top: -5px; bottom: -5px; width: 4px; margin-left: -2px; border-radius: 2px; background: var(--text-primary); transition: left 0.15s; }
+}
+.mf-even__scale { display: flex; justify-content: space-between; margin-top: 8px; font-size: 0.74rem; color: var(--text-muted); }

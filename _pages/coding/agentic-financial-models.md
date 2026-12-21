@@ -13,7 +13,7 @@ sidebar:
   nav: "modelling"
 ---
 
-Three models cover most of what an agent has to handle: a factor model that explains where a return comes from, a hedging model that removes a risk, and an ALM scenario analysis that shows what happens to a balance sheet. The split from the earlier chapters holds in each: you set the question and judge the result, the agent finds the data and explains, and code does every calculation. Each model ends with the building blocks you would use on {% include tip.html t="azure" label="Azure" %} and {% include tip.html t="databricks" label="Databricks" %}, or on GitHub if you work on your own.
+Three models cover most of what an agent has to handle: a factor model that explains where a return comes from, a hedging model that removes a risk, and an ALM scenario analysis that shows what happens to a balance sheet. Each model ends with the building blocks you would use on {% include tip.html t="azure" label="Azure" %} and {% include tip.html t="databricks" label="Databricks" %}, or on GitHub if you work on your own.
 
 ## How a Language Model Reads Text {#how-a-language-model-works}
 
@@ -160,13 +160,11 @@ for name, (dr, eq) in scenarios.items():
 
 **The pension fund is exposed to falling rates because its liabilities are longer than its assets.** Falling rates cost 14.5 points of funding ratio, and together with the equity fall the ratio ends close to 107%.
 
-The last step is yours: add duration, hedge or accept the risk. A useful follow-up is the same table after a hedge of 20 in long swaps. A platform helps most here, because the data comes from several systems, every team needs the same scenarios and others check the report:
-
-{% include mf-platform.html stages="database~Inputs~Positions and liabilities from the actuarial and portfolio systems~Delta tables in Unity Catalog, one version per reporting date~Files in the repository for a small fund|bolt~Scenarios~Container Apps or Functions that run the revaluation~Lakeflow jobs that run every scenario in parallel~A script that loops over the scenarios|robot~Review and reporting~Foundry agent that drafts the explanation for the committee~MLflow and dashboards keep each reporting date~An agent that writes the note, which you then read" %}
+The last step is yours: add duration, hedge or accept the risk. A useful follow-up is the same table after a hedge of 20 in long swaps. A platform helps most here, because the data comes from several systems, every team needs the same scenarios and others check the report. The [Azure and Databricks building blocks](/modelling/designing-financial-models#azure-and-databricks-as-building-blocks) from the previous chapter cover each stage.
 
 ## What Comes Next
 
-Each model has a test set with known answers, a code check on every figure and a person who signs off. Build the logic first and let the agent read, choose and explain on top of it. [Governance](/modelling/governance) says what to write down before a model of your own goes near a decision.
+Each model has a test set with known answers, a code check on every figure and a person who signs off. [Governance](/modelling/governance) says what to write down before a model of your own goes near a decision.
 
 {% include ft-charts-script.html %}
 {% include mf-pick-script.html %}

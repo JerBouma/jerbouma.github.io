@@ -439,9 +439,9 @@
    ]
   },
   "model-factor": {
-   "type": "bar",
+   "type": "coef",
    "title": "Factor loadings of Berkshire Hathaway",
-   "subtitle": "Regression of daily excess returns on the five Fama and French factors, 2005 to 2025",
+   "subtitle": "Regression of daily excess returns on the five Fama and French factors, 2005 to 2025, with 95% ranges",
    "source": "Finance Toolkit with the Kenneth French data library, Berkshire Hathaway B shares",
    "x": [
     "Market",
@@ -451,28 +451,43 @@
     "Investment"
    ],
    "format": "ratio",
-   "series": [
-    {
-     "name": "Loading",
-     "data": [
-      0.698,
-      -0.178,
-      0.441,
-      -0.218,
-      0.039
-     ],
-     "color": "#0ea5e9"
-    }
+   "coef": [
+    0.698,
+    -0.178,
+    0.441,
+    -0.218,
+    0.039
+   ],
+   "low": [
+    0.633,
+    -0.279,
+    0.35,
+    -0.316,
+    -0.095
+   ],
+   "high": [
+    0.762,
+    -0.077,
+    0.532,
+    -0.121,
+    0.173
+   ],
+   "p": [
+    0.0,
+    0.0006,
+    0.0,
+    0.0,
+    0.57
    ],
    "note": [
-    "Alpha is 4.2% a year (daily intercept of 0.0165% times 252). A test that allows for autocorrelation cannot separate it from chance. The factors explain 53% of the variation in daily returns.",
+    "Alpha is 4.2% a year (daily intercept of 0.0165% times 252), with a 95% range from -1.7% to 10.0% a year. The range includes zero, so it could simply be chance. The factors explain 53% of the variation in daily returns.",
     "Excess returns are daily returns on adjusted close prices minus the risk-free rate of the data library. Berkshire compounded at 10.8% a year over the period, about 9.0% a year above the risk-free rate."
    ]
   },
   "model-hedge": {
    "type": "bar",
    "title": "Result of the hedge by scenario",
-   "subtitle": "Change in value of a EUR 100 million bond portfolio, with and without a pay-fixed swap, EUR million",
+   "subtitle": "Gain or loss on a EUR 100 million bond portfolio, with and without a pay-fixed swap, EUR million",
    "source": "Illustrative portfolio, full repricing in Python",
    "x": [
     "Rates up 1 point",
@@ -503,7 +518,8 @@
    "note": [
     "The portfolio holds EUR 40 million of a 3 year 2.5% bond at a yield of 3.0%, EUR 35 million of a 7 year 3.5% bond at 3.5% and EUR 25 million of a 12 year 4.0% bond at 3.8%, all with annual coupons. Its DV01 is EUR 56,600.",
     "The hedge is a pay-fixed 10 year swap at 3.6% with a notional of EUR 68.4 million, sized so its DV01 equals that of the portfolio. In the steeper curve the yield rises 0.25 points at one year or less and in a straight line to 1 point at 12 years, so the 10 year swap rate moves 0.83 points."
-   ]
+   ],
+   "cards": false
   },
   "model-alm": {
    "type": "bar",
@@ -533,7 +549,16 @@
    ],
    "note": [
     "Liabilities are cash flows of 5 a year for 40 years discounted at 3% and scaled to 100, with a modified duration of 16 years. Assets are 130: 75 in 10 year bonds at a 3% coupon, 40 in equities and 15 in other assets held at a constant value.",
-    "Both scenarios apply instantly. Inflation indexation, longevity and changes in contributions are not modelled."
+    "Both scenarios apply instantly. Inflation indexation, longevity and changes in contributions are not modelled.",
+    "No scenario fails. It would take rates down one point together with an equity fall of 46% to push the ratio below 100%, or a rate fall of about 2.1 points on its own."
+   ],
+   "cards": false,
+   "zones": [
+    {
+     "to": 1,
+     "tone": "bad",
+     "label": "Below 100%: failure"
+    }
    ]
   },
   "model-business": {
