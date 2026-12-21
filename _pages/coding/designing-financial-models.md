@@ -100,5 +100,4 @@ Put a price on each kind of error, as in [The Business Case](/modelling/business
 
 A model that passes these tests still needs an owner, a log and a way to be switched off. The next chapter turns that into a checklist.
 
-[Governance](/modelling/governance){: .btn .btn--info .btn--large .align-center}
 {% include tips-script.html %}

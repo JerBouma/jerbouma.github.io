@@ -160,5 +160,4 @@ Four habits make the biggest difference. Keep tasks small: asking for the operat
 
 After each change, review the diff with the [checklist](/modelling/structure-your-model#reviewing-ai-written-code). The next page takes the same project into the models themselves, with the questions each asset class asks and how tested code answers them.
 
-[Designing Financial Models](/modelling/designing-financial-models){: .btn .btn--info .btn--large .align-center}
 {% include tips-script.html %}

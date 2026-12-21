@@ -1,0 +1,26 @@
+<script>
+(function () {
+  var nav = document.querySelector(".mn"), fold = nav && nav.querySelector(".mn__fold");
+  if (!nav) return;
+  var list = nav.querySelector("[data-mn-heads]"), heads = [].slice.call(document.querySelectorAll(".page__content h2[id]"));
+  var small = window.matchMedia("(max-width: 767px)");
+  // closed on small screens (the bar shows where you are), open beside the text on wide ones
+  function sync() { fold.open = !small.matches; }
+  sync(); small.addEventListener("change", sync);
+  if (list) heads.forEach(function (h) {
+    var li = document.createElement("li"), a = document.createElement("a");
+    a.href = "#" + h.id; a.textContent = h.textContent.trim();
+    a.addEventListener("click", function () { if (small.matches) fold.open = false; });
+    li.appendChild(a); list.appendChild(li);
+  });
+  var links = list ? [].slice.call(list.querySelectorAll("a")) : [], bar = nav.querySelector(".mn__progress i");
+  function mark() {
+    var on = -1;
+    heads.forEach(function (h, i) { if (h.getBoundingClientRect().top < 160) on = i; });
+    links.forEach(function (a, i) { a.classList.toggle("is-on", i === on); });
+    var root = document.documentElement, room = root.scrollHeight - window.innerHeight;
+    bar.style.width = (room > 0 ? Math.min(100, window.scrollY / room * 100) : 0) + "%";
+  }
+  mark(); window.addEventListener("scroll", mark, { passive: true });
+})();
+</script>

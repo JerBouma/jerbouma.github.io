@@ -4260,7 +4260,7 @@ modelling:
       - title: "Six Questions in Order"
         url: /modelling/business-case#six-questions-in-order
       - title: "A Worked Example"
-        url: /modelling/business-case#a-worked-example-settlement-failures
+        url: /modelling/business-case#a-worked-example-is-it-worth-building-a-share-picking-model
       - title: "Where the Agent Fits"
         url: /modelling/business-case#where-the-agent-fits
   - title: "Structure your Model"

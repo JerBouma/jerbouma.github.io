@@ -92,6 +92,5 @@ Regulation sorts uses of AI by risk. The [EU AI Act](https://eur-lex.europa.eu/e
 
 The last chapter works three models through, step by step, with these checks inside them.
 
-[Agentic Financial Models](/modelling/agentic-financial-models){: .btn .btn--info .btn--large .align-center}
 
 {% include tips-script.html %}

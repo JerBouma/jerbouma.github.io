@@ -77,7 +77,6 @@ The same table says what to measure once the model runs. The share that does not
 
 The next chapters follow the build of a model in the order of a standard {% include tip.html t="crispdm" label="data project" %}, starting with the structure that keeps its calculations apart.
 
-[Structure your Model](/modelling/structure-your-model){: .btn .btn--info .btn--large .align-center}
 
 {% include ft-charts-script.html %}
 {% include tips-script.html %}

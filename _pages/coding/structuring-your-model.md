@@ -81,5 +81,4 @@ The last layer is the one Python already gives you. Point your agent at the styl
 
 The next page shows where to write these conventions down, so the agent follows them in every task.
 
-[Setting up your Project](/modelling/setting-up-your-project){: .btn .btn--info .btn--large .align-center}
 {% include tips-script.html %}

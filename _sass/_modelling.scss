@@ -1079,3 +1079,98 @@
     font-size: 0.78rem;
   }
 }
+
+// Navigation of the modelling guide (mn-nav, mn-next): numbered chapters beside the text,
+// a "Chapter n of m" bar with progress on small screens, previous and next cards at the end.
+.mn {
+  &__fold { margin: 0; }
+  &__bar { list-style: none; cursor: default; display: none; &::-webkit-details-marker { display: none; } }
+  &__label { margin: 0 0 10px; color: var(--text-muted); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+  &__list, &__heads { list-style: none; margin: 0; padding: 0; }
+
+  &__item {
+    position: relative;
+    margin: 0;
+
+    // the thread that joins the chapters
+    &:not(:last-child)::before { content: ""; position: absolute; left: 13px; top: 30px; bottom: -2px; width: 2px; background: var(--card-border); }
+    &.is-done::before { background: color-mix(in srgb, var(--accent-color) 45%, transparent); }
+
+    > a { display: flex; align-items: center; gap: 11px; padding: 6px 0; color: var(--text-secondary) !important; text-decoration: none; font-size: 0.86rem; line-height: 1.3; }
+    > a:hover { color: var(--text-primary) !important; }
+  }
+
+  &__num {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid var(--card-border);
+    font-size: 0.74rem;
+    font-weight: 700;
+  }
+
+  .is-done &__num { border-color: color-mix(in srgb, var(--accent-color) 55%, transparent); color: var(--accent-color); }
+  .is-current > a { color: var(--text-primary) !important; font-weight: 700; }
+  .is-current &__num { border-color: var(--accent-color); background: var(--accent-color); color: #fff; box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-color) 22%, transparent); }
+
+  &__heads {
+    margin: 2px 0 8px 40px;
+
+    li { margin: 0; }
+    a { display: block; padding: 4px 0 4px 10px; border-left: 2px solid var(--card-border); color: var(--text-muted) !important; font-size: 0.8rem; line-height: 1.3; text-decoration: none; }
+    a:hover, a.is-on { color: var(--text-primary) !important; border-left-color: var(--accent-color); }
+  }
+}
+
+@media (max-width: 767px) {
+  // the chapter bar stays under the masthead while reading; the list scrolls inside it
+  // (overflow: clip hides side overflow without stopping position: sticky)
+  body.wide-sidebar #main:has(.mn) { overflow: clip visible !important; }
+  body.wide-sidebar .sidebar:has(.mn) { position: sticky !important; top: 56px !important; z-index: 20; background: var(--card-bg) !important; padding: 0 16px !important; }
+  body.wide-sidebar .page__content h2 { scroll-margin-top: 130px; }
+  .mn__fold[open] .mn__list { max-height: calc(100vh - 190px); overflow-y: auto; }
+
+  .mn {
+    &__bar {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0 12px;
+      cursor: pointer;
+    }
+    &__where { display: flex; flex-direction: column; line-height: 1.25; small { color: var(--text-muted); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; } b { color: var(--text-primary); font-size: 0.98rem; } }
+    &__toggle { width: 8px; height: 8px; border-right: 2px solid var(--text-muted); border-bottom: 2px solid var(--text-muted); transform: rotate(45deg); }
+    &__fold[open] &__toggle { transform: rotate(-135deg); }
+    &__progress { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; border-radius: 3px; background: var(--card-border); i { display: block; height: 100%; width: 0; border-radius: 3px; background: var(--accent-color); } }
+    &__label { display: none; }
+    &__list { padding: 10px 0 6px; }
+  }
+}
+
+.mn-next {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 2.4em 0 0.4em;
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    border: 1px solid var(--card-border);
+    text-decoration: none !important;
+    transition: border-color 0.2s, transform 0.2s;
+
+    small { color: var(--text-muted); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    b { color: var(--text-primary); font-size: 0.98rem; line-height: 1.3; }
+    &:hover { border-color: var(--accent-color); transform: translateY(-2px); }
+    &--next { text-align: right; align-items: flex-end; }
+  }
+}

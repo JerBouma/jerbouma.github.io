@@ -65,7 +65,6 @@ When the agent writes code, tests and your review protect you. When it runs the 
 
 Logic needs somewhere to live before an agent can use it. The next page shows how to give a model a short, predictable structure.
 
-[Structure your Model](/modelling/structure-your-model){: .btn .btn--info .btn--large .align-center}
 
 {% include ft-charts-script.html %}
 {% include tips-script.html %}
