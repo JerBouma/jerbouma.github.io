@@ -26,7 +26,7 @@ Work also flows back. An evaluation often shows that the question was wrong, or 
 
 An agent writes whatever the project allows, so the first decision is the frame its code has to fit in. I use the {% include tip.html t="mvc" label="Model, View, Controller" %}, or MVC, pattern. A request for the gross margin of a company shows the three parts at work:
 
-{% include mf-flow.html nodes="you~user~Request~Gross margin of a company|controller~sliders~Controller~Picks revenue and cost of revenue|model~calculator~Model~Divides one by the other|view~chart-column~View~Draws it, if a table is not enough" %}
+{% include mf-flow.html nodes="you~user~Request~Gross margin of a company|controller~sliders~Controller~Picks revenue and cost of revenue|model~calculator~Model~Divides one by the other|view~chart-line~View~Draws it, if a table is not enough" %}
 
 The model returns a number without knowing where its inputs came from, so you can test it alone, reuse it and change a plot without touching a formula. The split also tells you where to look when a result is wrong: a wrong margin points to the model, and wrong revenue points to the controller or the data behind it.
 

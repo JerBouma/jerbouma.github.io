@@ -7,6 +7,9 @@
   // closed on small screens (the bar shows where you are), open beside the text on wide ones
   function sync() { fold.open = !small.matches; }
   sync(); small.addEventListener("change", sync);
+  // the bar sticks right under the masthead, whatever its height is
+  var head = document.querySelector(".masthead");
+  if (head) document.documentElement.style.setProperty("--mn-top", head.offsetHeight + "px");
   if (list) heads.forEach(function (h) {
     var li = document.createElement("li"), a = document.createElement("a");
     a.href = "#" + h.id; a.textContent = h.textContent.trim();

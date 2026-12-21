@@ -1133,7 +1133,7 @@
   // the chapter bar stays under the masthead while reading; the list scrolls inside it
   // (overflow: clip hides side overflow without stopping position: sticky)
   body.wide-sidebar #main:has(.mn) { overflow: clip visible !important; }
-  body.wide-sidebar .sidebar:has(.mn) { position: sticky !important; top: 56px !important; z-index: 20; background: var(--card-bg) !important; padding: 0 16px !important; }
+  body.wide-sidebar .sidebar:has(.mn) { position: sticky !important; top: var(--mn-top, 56px) !important; z-index: 20; background: var(--masthead-bg) !important; padding: 0 16px !important; }
   body.wide-sidebar .page__content h2 { scroll-margin-top: 130px; }
   .mn__fold[open] .mn__list { max-height: calc(100vh - 190px); overflow-y: auto; }
 
@@ -1399,3 +1399,5 @@
 .mf-platform[data-lane="own"] .mf-platform__lane:not(.mf-platform__lane--own),
 .mf-platform[data-lane="azure"] .mf-platform__lane:not(.mf-platform__lane--azure),
 .mf-platform[data-lane="databricks"] .mf-platform__lane:not(.mf-platform__lane--databricks) { display: none; }
+
+.mn-next__back { transform: scaleX(-1); }
