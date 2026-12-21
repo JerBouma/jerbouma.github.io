@@ -20,13 +20,17 @@ The guide follows one example from start to finish. A fund manager runs an equit
 
 ## What You Own
 
-When an agent writes the code, three things stay with you. The first is the architecture: where each calculation lives, and how a change gets checked before it reaches the fund. The second is the set of decisions about the agent itself, which tasks it gets, with which data, and which parts of the model it never touches. The third is the financial theory, the question of whether the number in front of you answers what the fund needs to know. An agent can write a scoring function in an afternoon, but it cannot tell you whether profitability and balance sheet strength are the right things to score a quality tilt on, or whether a 1.0% backtest is a fair guide to what the fund would earn.
+When an agent writes the code, three things stay with you:
+
+{% include mf-cards.html cols="3" tone="you" items="sitemap~The architecture~Where each calculation lives, and how a change is checked before it reaches the fund.|robot~The agent's brief~Which tasks it gets, with which data, and which parts of the model it never touches.|graduation-cap~The financial theory~Whether the number answers what the fund needs to know. An agent can write a scoring function in an afternoon, but not tell you whether profitability and balance sheet strength are the right things to score, or whether a 1.0% backtest is a fair guide." %}
 
 ## Four Ways to Automate a Decision
 
-Decision automation has gone through four stages, and what separates them is who writes the rules. In the first stage the rules sit on paper. A person reads a policy and applies it by hand, the way a clerk once worked through a credit manual. The second stage puts the same rules into software as a hand-coded decision tree, so the checklist runs without the clerk. In the third stage, machine learning, the rules are no longer written by anyone. The model learns its parameters from data by minimising an error, so the data decides how much each signal counts. Deep learning is the fourth stage, with neural networks that have many layers, which is the technique behind the language models you will meet in this guide.
+What separates the four stages of decision automation is who writes the rules:
 
-The move that matters most is from the second stage to the third, where parameters are inferred from data rather than written down. For the quality tilt, a learned scoring model might find weights that fit the years it was built on very well. A learned model comes with an error rate and a risk of {% include tip.html t="overfitting" label="overfitting" %}. Its error on the data it was built on keeps falling as it gets more flexible, but its error on new data starts to rise again. Only data it has not seen tells you how good it is, so the test data has to stay out of the build. Agents make it cheap to try many specifications, which is exactly why the results need a statistical check. Try enough variants and one of them will look good by chance.
+{% include mf-cards.html cols="2" tone="logic" items="1~Rules on paper~A person reads a policy and applies it by hand, the way a clerk once worked through a credit manual.|2~Hand-coded rules~The same rules in software as a decision tree, so the checklist runs without the clerk.|3~Machine learning~Nobody writes the rules. The model learns its parameters from data by minimising an error, so the data decides how much each signal counts.|4~Deep learning~Neural networks with many layers, the technique behind the language models you will meet in this guide." %}
+
+The move that matters most is from the second stage to the third. For the quality tilt, a learned scoring model might find weights that fit the years it was built on very well, and that is the risk of {% include tip.html t="overfitting" label="overfitting" %}: its error on the build data keeps falling as it gets more flexible, while its error on new data starts to rise. Only data it has not seen tells you how good it is. Agents make it cheap to try many specifications, so try enough variants and one will look good by chance.
 
 ## AI and Logic
 
@@ -34,7 +38,7 @@ The line between the agent and the code is the last thing to settle before the c
 
 ## The Journey of a Model
 
-Each chapter builds on the one before it, and together they follow the quality tilt from idea to production. Getting Started asks where an agent helps and what you need before you write a line. The Business Case decides whether the fund should build the model at all, using the 1.0% backtest and the question of how much of it has to hold for the project to pay off. Here the business case shows EUR 5.5 million net a year at a 50% haircut on the backtest, and it breaks even when about 22% of the backtest holds. Structure your Model sets out the layers the code lives in and the tests an agent has to pass. Setting up your Project covers the instruction files, rules and hooks that keep the agent inside those layers. Designing Financial Models programs the theory itself, the scoring and the evaluation of it. Governance covers who signs off, the model card, the monitoring and what happens when the signal fades. Agentic Financial Models ends the guide with three complete models, a factor model, an interest rate hedge and an ALM scenario analysis, built step by step.
+The chapters follow the quality tilt from idea to production. The Business Case shows EUR 5.5 million net a year at a 50% haircut on the backtest, with a break-even when about 22% of it holds, and the later chapters build, set up, check and govern the model that earns it.
 
 Start at the beginning, or jump to the question you have right now.
 
