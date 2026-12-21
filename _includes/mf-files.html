@@ -1,0 +1,11 @@
+{%- comment -%}
+A project tree with notes. lines: "depth~name~note~mark|..." ; a mark (number) highlights the file
+and shows the step it belongs to. {%- endcomment -%}
+<ul class="mf-files">
+  {%- assign lines = include.lines | split: "|" %}{% for l in lines %}{% assign f = l | split: "~" %}
+  <li class="mf-files__d{{ f[0] }}{% if f[3] and f[3] != "" %} is-marked{% endif %}">
+    <span class="mf-files__name"><i class="fas fa-{% assign end = f[1] | slice: -1 %}{% if end == "/" %}folder-open{% else %}file-lines{% endif %}" aria-hidden="true"></i>{{ f[1] }}{% if f[3] and f[3] != "" %}<b>{{ f[3] }}</b>{% endif %}</span>
+    {%- if f[2] and f[2] != "" %}<span class="mf-files__note">{{ f[2] }}</span>{% endif %}
+  </li>
+  {%- endfor %}
+</ul>

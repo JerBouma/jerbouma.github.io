@@ -1,0 +1,6 @@
+{%- comment -%} When each building block is read during a session. items: "When~Block~What belongs there|..." {%- endcomment -%}
+<ol class="mf-when">
+  {%- assign items = include.items | split: "|" %}{% for it in items %}{% assign f = it | split: "~" %}
+  <li><em>{{ f[0] }}</em><b>{{ f[1] }}</b><span>{{ f[2] }}</span></li>
+  {%- endfor %}
+</ol>

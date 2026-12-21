@@ -1,0 +1,11 @@
+{%- comment -%} Which layer of the project may import which: the controllers know all three, the rest know nothing of each other. {%- endcomment -%}
+<div class="mf-layers" role="img" aria-label="Controllers import data, models and views. Models import nothing else from the project.">
+  <div class="mf-layers__top mf-t-agent"><b>controllers/</b><span>Picks the data, calls the model, hands on the result</span></div>
+  <div class="mf-layers__arrows" aria-hidden="true"><i>imports</i><i>imports</i><i>imports</i></div>
+  <div class="mf-layers__row">
+    <div class="mf-t-data"><b>data/</b><span>Collects and cleans</span></div>
+    <div class="mf-t-logic"><b>models/</b><span>Calculates, imports nothing from the project</span></div>
+    <div class="mf-t-view"><b>views/</b><span>Plots, only when a table is not enough</span></div>
+  </div>
+  <div class="mf-layers__tests"><b>tests/</b> mirrors models/, so every calculation can be checked alone</div>
+</div>
