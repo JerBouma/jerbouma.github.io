@@ -13,7 +13,7 @@ collection: article
 tags: [Fundamental Analysis, Company History]
 share: true
 series: company
-standfirst: "In the spring of 2020 the large American airlines kept paying for planes, staff and debt while almost nobody bought a ticket. All three came through without going bankrupt, and the bill was split between the government, the lenders and the shareholders."
+standfirst: "In the spring of 2020 the large American airlines kept paying for planes, staff and debt while almost nobody bought a ticket. Someone had to pay for the months in between."
 cover:
   image: /assets/images/articles/airlines-pandemic-2020/cover.jpg
   alt: "Seen from above through broken cloud, rows of white airliners stand parked wingtip to wingtip on a desert airfield."
@@ -44,17 +44,26 @@ revenue = toolkit.get_income_statement().xs("Revenue", level=1).astype(float) / 
 # billions of dollars per quarter, and the three added together
 total = revenue.sum()
 second_quarter = total["2020Q2"] / total["2019Q2"]
+
+yearly = Toolkit(["AAL", "DAL", "UAL"], api_key="FINANCIAL_MODELING_PREP_KEY", start_date="2019-01-01", end_date="2025-12-31", enforce_source="FinancialModelingPrep")
+
+income = yearly.get_income_statement()
+
+# yearly revenue in billions of dollars, and the operating margin of the three together
+yearly_revenue = income.xs("Revenue", level=1).astype(float) / 1e9
+operating_income = income.xs("Operating Income", level=1).astype(float) / 1e9
+operating_margin = operating_income.sum() / yearly_revenue.sum()
 ```
 {% endcapture %}
-{% include ft-chart.html id="apd-revenue" src="/assets/data/article-charts.json" label="Revenue of American, Delta and United in billions of US dollars, by quarter 2019 to 2021 and by year 2019 to 2025" code=code_revenue mcp="What was the quarterly revenue of American Airlines (AAL), Delta Air Lines (DAL) and United Airlines (UAL) from the first quarter of 2019 to the fourth quarter of 2021, and their yearly revenue from 2019 to 2025, from FinancialModelingPrep?" %}
+{% include ft-chart.html id="apd-revenue" src="/assets/data/article-charts.json" label="Revenue of American, Delta and United in billions of US dollars, by quarter 2019 to 2021 and by year 2019 to 2025" code=code_revenue mcp="What was the quarterly revenue of American Airlines (AAL), Delta Air Lines (DAL) and United Airlines (UAL) from the first quarter of 2019 to the fourth quarter of 2021, and their yearly revenue and operating income from 2019 to 2025, from FinancialModelingPrep?" %}
 
 **In the second quarter of 2020 the three airlines together took in about an eighth of what they had a year earlier.** Most of their costs did not shrink with it. The planes still had to be paid for or leased, the debt still carried interest, and the staff stayed on the payroll, partly because the government made that a condition of its help. The recovery was slow as well. Holiday travel within the United States came back in 2021, but business trips and long flights abroad, which pay the highest fares, came back last, and at the end of 2021 quarterly revenue was still about a fifth below the level of 2019.
 
 ## Washington Paid the Wages, Lenders Paid the Rest
 
-Congress stepped in first. The CARES Act of 27 March 2020 set up a Payroll Support Program, and Treasury paid about $25 billion to passenger airlines that year to keep paying their staff, followed by two more rounds in December 2020 and March 2021.[^psp] In return the airlines could not lay off staff or cut pay until the autumn, could not buy back shares or pay dividends, and had to give Treasury warrants on their shares. American, Delta and United booked about $25 billion of these grants over 2020 and 2021 as a reduction of their costs, and even with that money their operating income for the two years was a loss of about $29 billion.[^grants]
+Congress stepped in first. The CARES Act of 27 March 2020 set up a Payroll Support Program, and Treasury gave passenger airlines grants to keep paying their staff, in three rounds from the spring of 2020 to the spring of 2021.[^psp] In return the airlines could not lay off staff or cut pay until the autumn, could not buy back shares or pay dividends, and had to give Treasury warrants on their shares. American, Delta and United booked about $25 billion of these grants over 2020 and 2021 as a reduction of their costs, and even with that money their operating income for the two years was a loss of about $29 billion.[^grants]
 
-Next to the grants, they borrowed. They sold bonds, took loans against planes and, for the first time, pledged their frequent flyer programmes, which lenders valued more than the planes. United went first in the summer of 2020 (its loan is part of [the article on Ford's loan of 2006](/articles/ford-2006-loan)), Delta raised $9 billion against SkyMiles in September 2020, and American $10 billion against AAdvantage in March 2021.[^skymiles] [^aadvantage] They held on to most of the money as cash, in case the planes stayed empty for longer:
+Next to the grants, they borrowed. They sold bonds, took loans against planes and, for the first time, pledged their frequent flyer programmes, which lenders valued more than the planes. United went first in the summer of 2020, [pledging MileagePlus](/articles/ford-2006-loan), Delta followed with SkyMiles in September 2020, and American with AAdvantage in March 2021, each for several billion dollars.[^skymiles] [^aadvantage] They held on to most of the money as cash, in case the planes stayed empty for longer:
 
 {% capture code_cash_debt %}
 ```python
@@ -76,7 +85,7 @@ debt = balance.xs("Total Debt", level=1).astype(float).sum() / 1e9
 
 ## Shareholders Paid With New Shares
 
-There was a third way to raise money, which was to sell new shares, and here the three airlines went different ways. American sold new shares in 2020 and 2021, including about $1 billion worth in June at $13.50 each, less than half their price at the start of the year.[^aalshares] United did the same. Delta, which entered the crisis with the least debt of the three, hardly sold any:
+There was a third way to raise money, which was to sell new shares, and here the three airlines went different ways. American sold new shares in 2020, including about $1 billion worth in June 2020 at $13.50 each, less than half their price at the start of the year.[^aalshares] United's share count rose almost as fast. Delta, which entered the crisis with the least debt of the three, hardly sold any:
 
 {% capture code_shares %}
 ```python
@@ -121,7 +130,7 @@ to_2021 = rebased.loc[:"2021-12-31"]
 
 ## Then and Now: Boeing Sold Shares to Keep Going
 
-Boeing had a different problem in 2024 that ended the same way. In January a door panel blew out of a 737 MAX of Alaska Airlines during a flight, and the aviation regulator capped how many of the planes it could build. In September about 33,000 machinists went on strike, and Boeing stopped building most of its commercial planes until they voted for a new contract on 4 November.[^strike] Boeing was already carrying more than $50 billion of debt and was at risk of losing its investment-grade credit rating, which would have made every new loan more expensive. On 28 October it sold new shares and preferred shares that convert into shares, for about $24 billion in total.[^boeing] The shares had lost about two fifths of their value by then, and they kept falling for a while after the sale:
+Boeing had a different problem in 2024 that ended the same way. In January a door panel blew out of a 737 MAX of Alaska Airlines during a flight, and the Federal Aviation Administration said it would not let Boeing build more than 38 of them a month until its quality was in order. In September its machinists in the Seattle area went on strike, and Boeing stopped building most of its commercial planes until they voted for a new contract on 4 November.[^strike] Boeing was already carrying more than $50 billion of debt and was at risk of losing its investment-grade credit rating, which would have made every new loan more expensive. On 28 October it sold new shares and preferred shares that convert into shares, for about $24 billion in total.[^boeing] The shares had lost about two fifths of their value by then, and they kept falling for a while after the sale:
 
 {% capture code_then_now %}
 ```python
