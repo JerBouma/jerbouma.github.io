@@ -119,7 +119,6 @@
 </script>
 {% endif %}
 
-{% if page.date %}
 {%- comment -%} Chapters of the modelling guide: part of one series, numbered as in the sidebar. {%- endcomment -%}
 {% if page.sidebar.nav == "modelling" %}
 {%- assign guide_position = 0 -%}{% for c in site.data.navigation.modelling %}{% if c.url == page.url %}{% assign guide_position = forloop.index %}{% endif %}{% endfor %}
@@ -142,6 +141,7 @@
 </script>
 {% endif %}
 
+{% if page.date %}
 <!-- Article structured data for blog posts -->
 <script type="application/ld+json">
 {
