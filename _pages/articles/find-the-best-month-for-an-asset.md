@@ -16,7 +16,7 @@ share: true
 standfirst: "Some assets seem to do better in certain months, on certain days or before a holiday. In Python, the average return per month and a test of whether it is more than chance are each one method call. The harder part is knowing when to believe the result."
 key_points:
   - "From 2005 to 2025 gold rose 3.3% in the average January against 1.0% in an ordinary month, and its January led in both halves of the period. It still fell in 7 of the 21 Januaries."
-  - "The S&P 500 did best in July and November, yet its best month of 2005 to 2015, April, had only an average month from 2016 to 2025, and November was weak in the first half."
+  - "The S&P 500 did best in July and November, yet April, its best month from 2005 to 2015, was an ordinary month from 2016 to 2025, and November was weak in the first half."
   - "Of the 36 months of the three assets, five looked strong by the usual test, where luck alone would give about two. The test can't tell you which ones are real."
 image: /assets/images/articles/find-the-best-month-for-an-asset/cover.jpg
 cover:
@@ -30,7 +30,7 @@ cover:
 ---
 From 2005 to 2025 gold rose 3.3% in the average January, more than three times the 1.0% of an ordinary month. Unlike most patterns of this kind, it held up when I split the period in two: January was gold's best month from 2005 to 2015 and again from 2016 to 2025. Even so, gold fell in 7 of the 21 Januaries.
 
-Does an asset really do better in some months, and how do you check? Averaging the returns per calendar month is simple, yet twelve months always contain a best one, so the real work is telling a pattern from luck. With the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, the average return per month or weekday, how often each one was a gain and a test of the turn of the month and the days before a holiday are each one method call. Below are four worked examples on the S&P 500, gold and long-dated US Treasury bonds, with prices up to 31 December 2025, retrieved on 20 December 2026, and a section on why a best month found in one decade often isn't the best in the next.
+Does an asset really do better in some months, and how do you check? Averaging the returns per calendar month is simple, but twelve months always contain a best one, so most of the work is telling a pattern from luck. With the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, the average return per month or weekday, how often each one was a gain and a test of the turn of the month and the days before a holiday are each one method call. Below are four worked examples on the S&P 500, gold and long-dated US Treasury bonds, with prices up to 31 December 2025, retrieved on 20 December 2026, and a section on why a best month found in one decade often isn't the best in the next.
 
 <div class="ca-strip">
   <div><strong>3 assets</strong><span>the S&P 500, gold and long Treasuries</span></div>
@@ -211,7 +211,7 @@ equal_means = day_of_week.loc["Equal Means", "p-Value"]
 {% endcapture %}
 {% include ft-chart.html id="bestm-weekdays" src="/assets/data/article-charts.json" label="Average return per day of the week" code=code_weekdays mcp="What was the average daily return of SPY, GLD and TLT on each day of the week from 2005 to 2025, and what is the p-value of the test that all five weekdays have the same average return?" %}
 
-Gold gained 0.11% on the average Friday and between 0.01% and 0.06% on the other days. Taken alone, Friday looks too strong to be chance. The joint test says otherwise: for all three assets the differences between the five days could simply be chance, gold included. When you pick the best of five days after seeing the data, one of them is bound to look special.
+Gold gained 0.11% on the average Friday and between 0.01% and 0.06% on the other days. Taken alone, Friday looks too strong to be chance. However, the joint test finds that for all three assets the differences between the five days could simply be chance, gold included, because when you pick the best of five days after seeing the data, one of them is bound to look special.
 
 For the S&P 500, Monday was an ordinary day. A weak Monday was one of the best-known patterns in US shares until the 1980s, and [since 1990 it has gone](/articles/monday-effect).
 
@@ -252,7 +252,7 @@ pre_holiday_p_value = pre_holiday.loc["Difference", "p-Value"]
 
 For the S&P 500 the four days around the turn of the month earned the same as any other day, which fits how [that effect faded](/articles/turn-of-the-month-effect) after it was published in the late 1980s. The day before a holiday earned 0.13% against 0.04% on other days, a gap that could simply be chance over 193 holidays. Gold's gap before a holiday was larger, 0.18% against 0.04%, and passes the usual test. Long Treasuries did slightly worse on both.
 
-The amounts are small: gold's lead before a holiday adds up to a little over one percentage point a year, over the nine or so holidays in a year, before any trading costs.
+The amounts are small, since gold's lead before a holiday adds up to a little over one percentage point a year, over the nine or so holidays in a year, before any trading costs.
 
 <div class="ca-take"><p>Compare the marked days with all other days, and go by the test of their difference.</p></div>
 
@@ -277,13 +277,13 @@ best_month_second_half = second_half_return.idxmax()
 {% endcapture %}
 {% include ft-chart.html id="bestm-halves" src="/assets/data/article-charts.json" label="The same months in two periods" code=code_halves mcp="What was the average return of SPY, GLD and TLT in each calendar month from 2005 to 2015, and from 2016 to 2025?" %}
 
-Gold's January passed, with 3.7% in the first half and 2.8% in the second, the best month in both. **For the S&P 500 and long Treasuries, the best month of the first half was close to an ordinary month in the second.** The S&P 500's best month from 2005 to 2015 was April, at 2.4%, and from 2016 to 2025 April earned 1.2%, about an ordinary month. Its November went the other way, from 0.7% to 4.3%. Long Treasuries did best in August in the first half, with 3.0%, and earned 0.4% in that month in the second.
+Gold's January passed, with 3.7% in the first half and 2.8% in the second, the best month in both. **For the S&P 500 and long Treasuries, the best month of the first half was close to an ordinary month in the second.** The S&P 500's best month from 2005 to 2015 was April, at 2.4%, and from 2016 to 2025 April earned 1.2%, about an ordinary month. Its November went the other way, from 0.7% to 4.3%.
 
-Long Treasuries' October was a loss in both halves, -0.8% and then -2.5%. The losses of 2022 to 2024, Octobers in which US bond yields rose sharply as inflation stayed high, account for much of the second half. Leave those three years out and the average October is still a loss of 0.9%, so the pattern doesn't rest on them alone, yet nothing in the data says why October should be bad for bonds.
+Long Treasuries' October was a loss in both halves. The losses of 2022 to 2024, Octobers in which US bond yields rose sharply as inflation stayed high, account for much of the second half. Leave those three years out and the average October is still a loss of 0.9%, so the pattern doesn't rest on them alone, yet nothing in the data says why October should be bad for bonds.
 
 Next to that, three assets with twelve months each are 36 averages, and five of them pass the usual test of being more than chance: gold's January, the S&P 500's July and November, and long Treasuries' October and November. With 36 tries about two would pass by luck alone, so some of the five may be real, and the test can't say which. Twenty-one returns per month are also few: a single October like that of 2008, when the S&P 500 lost 16.5% in the financial crisis, moves the month's average by almost a percentage point.
 
-Seasons do exist where there is a reason for them. Grain and gas prices [follow the harvest and the heating season](/articles/commodity-seasonality), and the winter half of the year has led US shares [since 1950](/articles/sell-in-may). Those patterns come with a reason and decades of data. A best month found in two decades of one ETF is a lead to check, and splitting the period is the cheapest way to check it.
+Seasons do exist where there is a reason for them and decades of data behind them. Grain and gas prices [follow the harvest and the heating season](/articles/commodity-seasonality), and the winter half of the year has led US shares [since 1950](/articles/sell-in-may). A best month found in two decades of one ETF is a lead to check, and splitting the period is the cheapest way to check it.
 
 ## Tips for Using Seasonality
 
