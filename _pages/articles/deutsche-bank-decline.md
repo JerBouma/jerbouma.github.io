@@ -5,7 +5,7 @@ date: 2031-10-21 15:00:00 +0200
 last_modified_at: 2031-10-21
 permalink: /articles/deutsche-bank-decline
 excerpt: "In May 2007 Deutsche Bank's shares stood at a record. Twelve years of thin capital, legal bills, losses and new shares later, they had lost about nine tenths of their value, while the DAX had risen by three quarters."
-description: "How Deutsche Bank went from its 2007 record to the 2019 restructuring: thin capital, fines, a loss of about 7 billion euros in 2015, four times as many shares and a share price down 90%."
+description: "Deutsche Bank from its 2007 record to the 2019 restructuring: thin capital, fines, a 7 billion euro loss, almost four times as many shares and shares down 90%."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -81,7 +81,7 @@ to_2019 = net_income.loc["2006":"2019"]
 
 ## Shareholders Paid for the Repairs
 
-A bank that loses money while it has to hold more capital can only turn to its shareholders. Deutsche Bank asked them for large amounts of new money three times in seven years: about 10 billion euros in 2010 to pay for the takeover of Postbank, and about 8 billion in both 2014 and 2017, the last at 11.65 euros a share.[^capital] Shareholders who did not buy the new shares saw their part of the bank shrink, and the steps add up:
+A bank that loses money while it has to hold more capital can only turn to its shareholders. Deutsche Bank asked them for large amounts of new money three times in seven years: about 10 billion euros in 2010 to pay for the takeover of Postbank, about 8.5 billion in 2014 and about 8 billion in 2017, the last at 11.65 euros a share.[^capital] Shareholders who did not buy the new shares saw their part of the bank shrink, and the steps add up:
 
 {% capture code_shares %}
 ```python
@@ -151,7 +151,7 @@ rebased = close.loc["2020-12-30":] / close.loc["2020-12-30"] * 100
 {% endcapture %}
 {% include ft-chart.html id="dbk-then-now" src="/assets/data/article-charts.json" label="Share price of Credit Suisse against the SMI with 30 December 2020 set to 100, to 12 June 2023" code=code_then_now mcp="What were the closing prices of Credit Suisse (CSGN.SW) and the SMI (^SSMI) on 30 December 2020, 29 March 2021, 30 December 2022, 17 March 2023, 20 March 2023 and 12 June 2023, from FinancialModelingPrep?" %}
 
-**By its last day of trading in June 2023 Credit Suisse's shares had lost about 93% of their value since the end of 2020, while the Swiss market was up about 6%.** After [the collapse of Silicon Valley Bank](/articles/silicon-valley-bank-collapse-2023) in March 2023, clients took their money out of Credit Suisse even faster. On Sunday 19 March the Swiss government, its central bank and its regulator arranged a takeover by UBS for about 3 billion francs, in UBS shares. The holders of about 16 billion francs of its riskiest bonds got nothing.[^ubs] The shares fell by more than half the next day. Deutsche Bank had years to repair itself, paid for by its shareholders, and its clients never ran. Credit Suisse lost its clients' trust before the repairs were done.
+**By its last day of trading in June 2023 Credit Suisse's shares had lost about 93% of their value since the end of 2020, while the Swiss market was up about 6%.** After [the collapse of Silicon Valley Bank](/articles/silicon-valley-bank-collapse-2023) in March 2023, clients took their money out of Credit Suisse even faster. On Sunday 19 March the Swiss government, its central bank and its regulator arranged a takeover by UBS for about 3 billion francs, in UBS shares. The holders of about 16 billion francs of its riskiest bonds got nothing.[^ubs] The shares fell by more than half the next day. Deutsche Bank had years to repair itself, paid for by its shareholders, and its depositors never ran. Credit Suisse lost its clients' trust before the repairs were done.
 
 For a bank in a long decline, the figures I would watch are the legal costs against the profit before them, the equity against the total assets, and the number of shares, which shows how often the shareholders were asked to pay. Of these, the equity against the assets says the most about how much time a bank has left to repair itself.
 
