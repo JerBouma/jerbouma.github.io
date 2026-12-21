@@ -84,7 +84,7 @@ def charts() -> tuple[dict, dict]:
         "subtitle": "Operating income as a share of revenue, 1985 to 2025",
         "note": [
             "Operating margin is operating income, the profit before interest and taxes, as a share of revenue. " + BREAK,
-            "The losses of 2001 and 2002 include large charges for job cuts and closed factories. The loss of 2014 comes from a charge of about $1.9 billion for moving part of the pension plan to an insurer, not from the business itself.",
+            "The losses of 2001 and 2002 include large charges for job cuts and closed factories. The loss of 2014 comes from a one-off pension settlement loss of $1.9 billion, for moving part of the pension plan to an insurer and paying lump sums to former employees.",
         ],
         "source": SOURCE,
         "x": list(frame.index),
@@ -160,7 +160,7 @@ def charts() -> tuple[dict, dict]:
         "subtitle": "Daily close, 3 June 2019 = 100, to 31 December 2024",
         "note": [
             "The lines start at the close of 3 June 2019, the first day Corteva traded on its own after Dow (1 April 2019). DuPont is the company that stayed after both spin-offs. None of the lines includes dividends.",
-            "The chart stops at the end of 2024 because DuPont split again on 1 November 2025, when it spun off its electronics business as Qnity, and its price series is not comparable across that date.",
+            "The chart stops at the end of 2024 because DuPont spun off its electronics business as Qnity on 1 November 2025, which breaks the comparison of its share price across that date.",
         ],
         "source": "Daily prices via Yahoo Finance",
         "tabs": [
