@@ -72,7 +72,7 @@ companies = Toolkit(
 )
 ```
 
-To be able to get started, you need to obtain an API Key from FinancialModelingPrep. This gives access to 30+ years of financial statements, both annual and quarterly. Note that the Free plan is limited to 250 requests each day, 5 years of data and only features companies listed on US exchanges.
+To be able to get started, you need to obtain an API Key from FinancialModelingPrep. This gives access to 30+ years of financial statements, both annual and quarterly. Note that the Free plan is limited to 250 requests each day, 5 years of data and 87 tickers (such as AAPL, MSFT, GOOGL, AMZN, TSLA, NVDA and META); any other company needs a paid plan. A ticker the plan does not cover is retrieved from Yahoo Finance where possible.
 
 <div class="hp-actions" style="justify-content:center"><a href="/fmp" target="_blank" rel="noopener" class="hp-btn hp-btn--primary"><i class="fas fa-key" aria-hidden="true"></i> Obtain an API Key from FinancialModelingPrep</a></div>
 
