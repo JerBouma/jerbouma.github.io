@@ -4,7 +4,7 @@ seo_title: "How to Read the Yield Curve: Shape, Slope and Recession Odds"
 date: 2028-05-23 15:00:00 +0200
 last_modified_at: 2028-05-23
 permalink: /articles/read-the-yield-curve
-excerpt: "In June 2023 a three-month US Treasury bill paid 5.4% and a ten-year Treasury 3.8%, and the New York Fed's model put the odds of a recession at about 70%. None came. Four worked examples in Python for the shape of the curve, its slope, other countries and the recession odds."
+excerpt: "In June 2023 a three-month US Treasury bill paid 5.4% and a ten-year Treasury 3.8%, and the New York Fed's model put the odds of a recession at about 70%, but no recession followed. Four worked examples in Python for the shape of the curve, its slope, other countries and the recession odds."
 description: "How to read the yield curve in Python: the US Treasury curve, the 10-year minus 2-year and 3-month spreads, other countries and the recession probability."
 layout: single
 classes: wide-sidebar article-document
@@ -29,7 +29,7 @@ cover:
 ---
 At the end of June 2023 the US government paid 5.4% a year to borrow for three months and 3.8% to borrow for ten years. Lending for longer normally earns more, so a curve like that is called inverted, and in the United States it has come before every recession since the 1960s. This time the economy kept growing, and by the end of 2025 the curve had turned the right way up again.
 
-How do you read the yield curve, and how far can you trust what it says? It comes down to four questions: what shape the curve has, which two rates you compare, how other countries compare and what odds of a recession the slope implies. With the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, each is one method call, and none of them needs a key. Below are four worked examples with data up to December 2025, retrieved on 21 December 2026, and a section on how the choice of short rate can double the size of an inversion.
+To read the yield curve and judge how far to trust it, you need four answers: what shape the curve has, which two rates you compare, how other countries compare and what odds of a recession the slope implies. With the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, each is one method call, and none of them needs a key. Below are four worked examples with data up to December 2025, retrieved on 21 December 2026, and a section on how the choice of short rate can double the size of an inversion.
 
 <div class="ca-strip">
   <div><strong>1 curve</strong><span>US Treasuries from one month to 30 years</span></div>
@@ -165,7 +165,7 @@ inverted = {name: spread[spread < 0].index for name, spread in spreads.items()}
 
 The ten-year minus two-year spread went below zero in the summer of 2022, a few months after the Fed began raising rates, and stayed there for two years. It turned positive again around the Fed's first rate cut, in September 2024. The three-month spread inverted later, in the autumn of 2022, went deeper, to about 1.9 points, and kept slipping back below zero until the summer of 2025.
 
-In 2019 only the three-month spread inverted, for a few months before the pandemic. For long stretches, then, the same curve was inverted on one measure and not on the other.
+In 2019 only the three-month spread inverted, for a few months before the pandemic.
 
 <div class="ca-take"><p>Name the spread you use: the 10-year minus 2-year and the 10-year minus 3-month did not invert at the same time.</p></div>
 
@@ -241,7 +241,7 @@ peak_month = probability.idxmax()
 
 The probability rose above 40% before the recession of 2001, after the dot-com bust, and before the one that began at the end of 2007 and turned into the financial crisis. It came close to 40% again in the summer of 2019, half a year before the pandemic, which no yield curve could have seen coming. In May 2023 it reached 71%, the highest since the early 1980s, and it stayed above 30% for two years. No recession followed by December 2025, when the model gave 20%.
 
-The probability is the slope written in different units, so it carries the same limits. It says how worried the curve is, and it does not say when a recession will start or whether one will. For the test of this signal since 1962, with every warning and false alarm, see [the yield curve as a recession signal](/articles/yield-curve-inversion-recession).
+The probability is the slope written in different units, so it carries the same limits. It says how worried the curve is, but not when a recession will start or whether one will. For the test of this signal since 1962, with every warning and false alarm, see [the yield curve as a recession signal](/articles/yield-curve-inversion-recession).
 
 <div class="ca-take"><p>Read the recession probability as a translation of the slope, with the same false alarms.</p></div>
 
