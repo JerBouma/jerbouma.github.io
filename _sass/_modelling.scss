@@ -959,3 +959,123 @@
   .mf-ladder { grid-template-columns: 1fr; border-bottom: 0; }
   .mf-ladder__step { min-height: 0; border-radius: 14px; }
 }
+
+// Steps in a circle around you (mf-circle): numbered nodes on a ring, the questions underneath.
+.mf-circle {
+  margin: 1.4em 0 1.8em;
+
+  &__ring {
+    position: relative;
+    width: min(100%, 440px);
+    aspect-ratio: 1;
+    margin: 0 auto;
+  }
+
+  &__orbit {
+    position: absolute;
+    inset: 15%;
+    border-radius: 50%;
+    border: 2px dashed color-mix(in srgb, var(--c) 45%, transparent);
+  }
+
+  &__center {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 26%;
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    border-radius: 50%;
+    border: 1px solid color-mix(in srgb, var(--c) 70%, transparent);
+    background: radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--c) 35%, var(--card-bg)), color-mix(in srgb, var(--c) 10%, var(--card-bg)));
+    box-shadow: 0 8px 22px color-mix(in srgb, var(--c) 25%, transparent);
+    color: var(--text-primary);
+
+    i { color: var(--c); font-size: clamp(1.1rem, 5vw, 1.6rem); }
+    b { font-size: clamp(0.8rem, 3.2vw, 1rem); }
+  }
+
+  &__node {
+    position: absolute;
+    left: calc(50% + var(--x) * 1%);
+    top: calc(50% + var(--y) * 1%);
+    width: 29%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    text-align: center;
+
+    b {
+      display: grid;
+      place-items: center;
+      width: clamp(30px, 9vw, 40px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: color-mix(in srgb, var(--c) 26%, var(--card-bg));
+      border: 1px solid color-mix(in srgb, var(--c) 65%, transparent);
+      color: var(--c);
+      font-size: clamp(0.8rem, 3vw, 1rem);
+    }
+
+    em {
+      font-style: normal;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--text-primary);
+      font-size: clamp(0.7rem, 2.9vw, 0.88rem);
+    }
+  }
+
+  // six nodes, clockwise from the top; the ring has a radius of 35% of the width
+  &__node--1 { --x: 0;   --y: -35; }
+  &__node--2 { --x: 30;  --y: -17.5; }
+  &__node--3 { --x: 30;  --y: 17.5; }
+  &__node--4 { --x: 0;   --y: 35; }
+  &__node--5 { --x: -30; --y: 17.5; }
+  &__node--6 { --x: -30; --y: -17.5; }
+
+  &__list {
+    list-style: none;
+    margin: 1.2em 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+
+    li {
+      min-width: 0;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid color-mix(in srgb, var(--c) 30%, transparent);
+      background: color-mix(in srgb, var(--c) 6%, var(--card-bg));
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      line-height: 1.4;
+    }
+
+    strong { color: var(--text-primary); }
+  }
+
+  &__n {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--c) 26%, var(--card-bg));
+    border: 1px solid color-mix(in srgb, var(--c) 60%, transparent);
+    color: var(--c);
+    font-size: 0.78rem;
+  }
+}

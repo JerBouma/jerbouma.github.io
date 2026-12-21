@@ -24,26 +24,26 @@ A model produces a number, a person or a rule acts on it, and only the result of
 
 Six questions, asked in a fixed order, keep the conversation about money and not about technology:
 
-{% include mf-cards.html cols="3" tone="you" items="1~Which decision changes?~Name the decision, such as which shares go into the fund next month, and not the model.|2~Who decides now?~On what information and how well it works today. This is the baseline: a manager who already picks quality shares sets a higher bar than a random buyer.|3~What does each outcome earn or cost?~A wrong call on a large position can cost far more than a right call on a small one earns. Price both sides first.|4~What would perfect be worth?~The most any model could add if it always knew the outcome. It is a ceiling.|5~How well must it work to pay?~Below that level the costs eat the gain.|6~What is left after costs?~Running, review and governance often cost more than the build, and they recur every month." %}
+{% include mf-circle.html center="You" tone="you" items="Decision~Which decision changes?~Name the decision, such as which shares go into the fund next month, and not the model.|Baseline~Who decides now?~On what information and how well it works today. A manager who already picks quality shares sets a higher bar than a random buyer.|Outcomes~What does each outcome earn or cost?~A wrong call on a large position can cost far more than a right call on a small one earns. Price both sides first.|Perfect~What would perfect be worth?~The most any model could add if it always knew the outcome. It is a ceiling.|Break-even~How well must it work to pay?~Below that level the costs eat the gain.|After costs~What is left after costs?~Running, review and governance often cost more than the build, and they recur every month." %}
 
 With every outcome priced, the expected value follows from the performance you can expect. The ceiling and the point where the expected value reaches zero, the minimum viable performance, are the three numbers of the business case, and you check the model against them once it runs.
 
-## A Worked Example: A Quality Tilt for an Equity Fund
+## A Worked Example: Is It Worth Building a Share-Picking Model?
 
-Take an equity fund of EUR 2 billion. A model scores every share on profitability and balance sheet strength, and the portfolio tilts towards the highest scores. A backtest shows the tilt adding 1.0% a year over the benchmark before costs. That number is a starting point and not yet a result, and the rest of this example shows how much of it is worth counting on.
+Here is a question anyone who has owned a fund can follow. A fund of EUR 2 billion wants to know whether a model can pick better shares than the market, and whether it is worth building. The model gives each company a score for how profitable it is and how safe its finances are, and the fund buys more of the shares that score highest. On past years this would have earned 1.0% a year more than the market. That is a starting point and not yet a result: the model was tuned on those same years, and the future rarely repeats them in full.
 
-The other prices in the table are assumptions, which you should replace with your own before you trust the outcome:
+The prices in the table are assumptions, so replace them with your own before you trust the outcome:
 
-| Input | Assumption |
+| What we know | Assumption |
 |---|---|
-| Backtest result | Excess return before costs, 1.0% a year |
-| Haircut | Part of the backtest that does not repeat, 50% |
-| Trading costs | Extra turnover, 0.15% a year of the fund |
-| Running costs | Data, team and governance, EUR 1.5 million a year |
+| Extra return on past data | 1.0% a year |
+| Share of it that does not repeat | 50% |
+| Extra trading costs | 0.15% a year of the fund |
+| Running costs, for data, team and review | EUR 1.5 million a year |
 
-A backtest flatters the model, because the score was chosen on the same history it is tested on, so the haircut is the assumption to look at first. The three cases on EUR 2 billion:
+Past results flatter a model, so the share that does not repeat is the assumption to look at first. The three cases on EUR 2 billion:
 
-{% include mf-cards.html cols="3" tone="data" items="chart-line~Expected: haircut 50%~The tilt adds 0.5% a year, 0.35% after trading costs: EUR 7.0 million, and EUR 5.5 million after running costs.~EUR 5.5 million|star~Ceiling: the backtest holds in full~The best case for this tilt.~EUR 15.5 million|clock~Floor: the signal stops working~Trading and running costs alone take this out of the fund each year.~-EUR 4.5 million" %}
+{% include mf-cards.html cols="3" tone="data" items="chart-line~Expected: half of it repeats~The model adds 0.5% a year, 0.35% after trading costs: EUR 7.0 million, and EUR 5.5 million after running costs.~EUR 5.5 million|star~Best case: all of it repeats~The most this model could earn.~EUR 15.5 million|clock~Worst case: none of it repeats~Trading and running costs alone take this out of the fund each year.~-EUR 4.5 million" %}
 
 This is the calculation, which an agent can write and you should check:
 
@@ -61,19 +61,19 @@ floor = net_gain(0.0)
 print(expected, ceiling, floor)  # 5.5m, 15.5m and -4.5m
 ```
 
-The chart shows the net gain in each case, and how it grows with the share of the backtest that holds:
+The chart shows the net gain in each case, and how it grows with the share of the past result that repeats:
 
 {% include ft-chart.html id="model-business" src="/assets/data/modelling-charts.json" label="Value of a quality tilt for an equity fund" %}
 
-Below about 22% of the backtest holding, the costs are bigger than the extra return, so that is the minimum viable performance: the backtest can lose up to 77% of its result before the tilt stops paying. The gap between EUR 5.5 million and EUR 15.5 million is what a better signal could still win. A model with a small edge, low turnover and a modest cost base can be worth more than a flashier one that trades heavily.
+If less than about 22% of the past result repeats, the costs are bigger than the extra return, so that is the minimum the model has to deliver: up to 77% of it can fail to repeat before the model stops paying. The gap between EUR 5.5 million and EUR 15.5 million is what a better signal could still win. A model with a small edge, low turnover and a modest cost base can be worth more than a flashier one that trades heavily.
 
-**The part of the backtest that survives out of sample decides the business case.**
+**How much of the past result repeats decides the business case.**
 
 ## Where the Agent Fits
 
 The agent reads and drafts: it finds the fees and trading costs in your own documents, writes the cost table and the code above and explains the result. The prices and the decision stay with you, and the calculation stays in code so you can rerun it the day a price changes.
 
-The same table says what to measure once the model runs. The haircut matters most, because a live model is where you find out whether the backtest was too kind. Building and checking the model is covered in [Designing Financial Models](/modelling/designing-financial-models).
+The same table says what to measure once the model runs. The share that does not repeat matters most, because a live model is where you find out whether the past result was too kind. Building and checking the model is covered in [Designing Financial Models](/modelling/designing-financial-models).
 
 The next chapters follow the build of a model in the order of a standard {% include tip.html t="crispdm" label="data project" %}, starting with the structure that keeps its calculations apart.
 

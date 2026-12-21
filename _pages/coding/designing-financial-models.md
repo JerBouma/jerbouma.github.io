@@ -20,11 +20,11 @@ Every section follows one flow. Tested code calculates the numbers, an AI agent 
 
 ## The Finance Database and the Finance Toolkit
 
-Two of my open-source projects form most of the logic in this chapter, and both work as a Python package and as an {% include tip.html t="mcp" %} server, which is how an agent calls them:
+Two of my open-source projects, the [Finance Database](/projects/financedatabase) and the [Finance Toolkit](/projects/financetoolkit), form most of the logic in this chapter. Both work as a Python package and as an {% include tip.html t="mcp" %} server ([database](/projects/financedatabase/mcp), [toolkit](/projects/financetoolkit/mcp)), which is how an agent calls them:
 
 {% include mf-cards.html cols="2" tone="data" items="database~Finance Database~Which instruments are in play: 300,000+ stocks, ETFs and indices, plus currencies and cryptocurrencies, filtered by country, sector, industry, exchange, market cap and ETF category. For the quality fund this filter is the investable universe, so write the rule down: a universe that changes between runs changes the backtest.|calculator~Finance Toolkit~What the numbers are: 1400+ metrics from statements, prices and macroeconomic data, such as ratios, WACC, the Altman Z-Score, performance and risk measures, technical indicators, options, bonds and economic data per country." %}
 
-The projects are the [Finance Database](/projects/financedatabase) ([MCP](/projects/financedatabase/mcp)) and the [Finance Toolkit](/projects/financetoolkit) ([MCP](/projects/financetoolkit/mcp)). Other libraries fill the gaps: {% include tip.html t="quantlib" %} for fixed income and derivatives, {% include tip.html t="statsmodels" %} for econometrics, {% include tip.html t="pyportfolioopt" %} for portfolio optimization and {% include tip.html t="scipy" %} for optimization and statistics. The agent should reach them through code you can read, because a number from a library you have never opened is still a number you have to defend.
+Other libraries fill the gaps: {% include tip.html t="quantlib" %} for fixed income and derivatives, {% include tip.html t="statsmodels" %} for econometrics, {% include tip.html t="pyportfolioopt" %} for portfolio optimization and {% include tip.html t="scipy" %} for optimization and statistics. The agent should reach them through code you can read, because a number from a library you have never opened is still a number you have to defend.
 
 ## Azure and Databricks as Building Blocks
 

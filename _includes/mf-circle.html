@@ -1,0 +1,22 @@
+{%- comment -%}
+Steps in a circle around you. items: "Short label~Question~One or two lines|..." (clockwise from the top),
+center: the label in the middle (default You), tone as in mf-cards. The short labels sit on the ring,
+the questions and their text follow underneath.
+{%- endcomment -%}
+{%- assign tone = include.tone | default: "you" -%}
+{%- assign center = include.center | default: "You" -%}
+{%- assign items = include.items | split: "|" -%}
+<div class="mf-circle mf-t-{{ tone }}">
+  <div class="mf-circle__ring" role="img" aria-label="{{ center }} in the middle of {{ items.size }} steps">
+    <span class="mf-circle__orbit" aria-hidden="true"></span>
+    <span class="mf-circle__center"><i class="fas fa-user" aria-hidden="true"></i><b>{{ center }}</b></span>
+    {%- for it in items %}{% assign f = it | split: "~" %}
+    <span class="mf-circle__node mf-circle__node--{{ forloop.index }}"><b>{{ forloop.index }}</b><em>{{ f[0] }}</em></span>
+    {%- endfor %}
+  </div>
+  <ol class="mf-circle__list">
+    {%- for it in items %}{% assign f = it | split: "~" %}
+    <li><b class="mf-circle__n">{{ forloop.index }}</b><span><strong>{{ f[1] }}</strong>{% if f[2] and f[2] != "" %} {{ f[2] }}{% endif %}</span></li>
+    {%- endfor %}
+  </ol>
+</div>
