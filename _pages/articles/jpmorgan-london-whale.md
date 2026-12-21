@@ -1,7 +1,7 @@
 ---
 title: "JPMorgan's London Whale: A $6 Billion Loss in a Record Year"
 seo_title: "JPMorgan London Whale Loss of 2012: Profit and Share Price"
-date: 2031-11-25 15:00:00 +0100
+date: 2031-09-09 15:00:00 +0200
 last_modified_at: 2031-11-25
 permalink: /articles/jpmorgan-london-whale
 excerpt: "In 2012 a few London traders lost JPMorgan about $6.2 billion on credit derivatives. The bank still earned more that year than ever before, but its shares lost almost a third in two months."
