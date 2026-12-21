@@ -557,9 +557,9 @@
     gap: 6px;
     padding: 14px 15px 13px;
     border-radius: 14px;
-    border: 1px solid color-mix(in srgb, var(--c) 45%, transparent);
-    background: linear-gradient(165deg, color-mix(in srgb, var(--c) 16%, var(--card-bg)), color-mix(in srgb, var(--c) 4%, var(--card-bg)));
-    box-shadow: 0 6px 16px color-mix(in srgb, var(--c) 12%, transparent);
+    border: 1px solid var(--card-border);
+    border-top: 3px solid var(--c);
+    background: color-mix(in srgb, var(--c) 5%, transparent);
 
     strong { color: var(--text-primary); font-size: 0.98rem; line-height: 1.25; }
   }
@@ -879,9 +879,7 @@
   list-style: none;
   margin: 1.2em 0 1.6em !important;
   padding: 0 !important;
-  border: 1px solid var(--card-border);
-  border-radius: 12px;
-  overflow: hidden;
+  border-top: 2px solid var(--c);
 
   li {
     display: grid;
@@ -891,11 +889,9 @@
     gap: 4px 14px;
     align-items: baseline;
     margin: 0;
-    padding: 7px 14px;
-    border-top: 1px solid var(--card-border);
+    padding: 9px 2px;
+    border-bottom: 1px solid var(--card-border);
     font-size: 0.88rem;
-    &:first-child { border-top: 0; }
-    &:nth-child(even) { background: color-mix(in srgb, var(--c) 4%, transparent); }
   }
   &__name { font-weight: 700; color: var(--text-primary); }
   &__text { color: var(--text-secondary); }
@@ -1417,4 +1413,17 @@
 
   summary { cursor: pointer; color: var(--accent-color); font-size: 0.84rem; font-weight: 700; padding: 6px 0; }
   summary::marker { color: var(--accent-color); }
+}
+
+// The worked questions lead with their answer
+.mf-cards--figure {
+  .mf-cards__figure { color: var(--text-primary); font-size: 1.55rem; line-height: 1.15; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+  strong { font-size: 0.92rem !important; }
+}
+
+// the check is the line to read first in a step
+.mf-steps__check { margin-top: 8px !important; padding: 7px 10px; border-radius: 8px; border: 1px dashed color-mix(in srgb, var(--c) 55%, transparent); color: var(--text-primary) !important; }
+
+:root[data-theme="light"] {
+  .modelling-intro .page__content .mi-step__num { opacity: 1; color: #475569; }
 }

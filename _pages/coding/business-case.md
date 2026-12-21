@@ -44,7 +44,7 @@ The figures in the table are assumptions, so replace them with your own before y
 
 Past results flatter a model, so the share that repeats is the assumption to look at first. The three cases on EUR 2 billion:
 
-{% include mf-cards.html cols="3" tone="data" items="chart-line~Expected: half of it repeats~The model adds 0.5% a year, 0.35% after trading costs: EUR 7.0 million, and EUR 5.5 million after running costs.~EUR 5.5 million|star~Best case: all of it repeats~The most this model could earn.~EUR 15.5 million|clock~Worst case: none of it repeats~Trading and running costs alone take this out of the fund each year.~-EUR 4.5 million" %}
+{% include mf-cards.html style="figure" cols="3" tone="data" items="chart-line~Expected: half of it repeats~The model adds 0.5% a year, 0.35% after trading costs: EUR 7.0 million, and EUR 5.5 million after running costs.~EUR 5.5 million|star~Best case: all of it repeats~The most this model could earn.~EUR 15.5 million|clock~Worst case: none of it repeats~Trading and running costs alone take this out of the fund each year.~-EUR 4.5 million" %}
 
 This is the calculation, which an agent can write and you should check:
 
