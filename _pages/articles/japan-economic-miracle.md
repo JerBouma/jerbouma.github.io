@@ -1,6 +1,6 @@
 ---
 title: "Japan's Economic Miracle: 9% Growth a Year for 18 Years"
-date: 2034-12-05 15:00:00 +0100
+date: 2033-12-13 15:00:00 +0100
 last_modified_at: 2030-12-03
 permalink: /articles/japan-economic-miracle
 excerpt: "For almost two decades after the war Japan grew faster than any other large economy, mostly by building at home, until the fast years ended in 1973."

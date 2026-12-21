@@ -1,7 +1,7 @@
 ---
 title: "Do January Inflation Prints Really Run High?"
 seo_title: "Inflation Seasonality: Do January CPI Prints Run High?"
-date: 2033-08-23 15:00:00 +0200
+date: 2032-12-28 15:00:00 +0100
 last_modified_at: 2028-08-17
 permalink: /articles/inflation-seasonality
 excerpt: "Before seasonal adjustment, US consumer prices rose about twice as much in January as in an average month, while in the euro area and the UK January was the month prices fell most. After adjustment a small US January lead was left, and it showed up in about seven years in ten."

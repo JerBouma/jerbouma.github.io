@@ -1,7 +1,7 @@
 ---
 title: "The Cash Conversion Cycle: Does a Shorter One Pay?"
 seo_title: "Cash Conversion Cycle Tested on the S&P 500 Since 1998"
-date: 2033-02-08 15:00:00 +0100
+date: 2032-08-03 15:00:00 +0200
 last_modified_at: 2028-06-29
 permalink: /articles/cash-conversion-cycle
 excerpt: "From 1998 to 2024 a typical S&P 500 retailer had its cash tied up for about 37 days, half as long as a manufacturer. A company that shortened its cycle usually earned more that year, but shares with short cycles earned nothing extra."

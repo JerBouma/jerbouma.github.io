@@ -1,7 +1,7 @@
 ---
 title: "India's 1991 Economic Crisis: A Fortnight of Reserves"
 seo_title: "1991 Indian Economic Crisis: Causes, Devaluation and Reforms"
-date: 2033-03-01 15:00:00 +0100
+date: 2032-08-17 15:00:00 +0200
 last_modified_at: 2030-01-15
 permalink: /articles/india-1991-economic-crisis
 excerpt: "In the summer of 1991 India could pay for only two more weeks of imports, and a government barely a month old had to find a way out."

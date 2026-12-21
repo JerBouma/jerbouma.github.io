@@ -1,7 +1,7 @@
 ---
 title: "Are Analysts Too Optimistic? 26 Years of S&P 500 Earnings"
 seo_title: "Analyst Forecast Bias Tested on S&P 500 Earnings Since 2000"
-date: 2032-04-06 15:00:00 +0200
+date: 2031-12-16 15:00:00 +0100
 last_modified_at: 2028-04-13
 permalink: /articles/analyst-forecast-optimism
 excerpt: "About seven in ten S&P 500 earnings reports beat what analysts expected just before the report. A year ahead, the same analysts were too optimistic: their price targets promised about twice the return the shares delivered."

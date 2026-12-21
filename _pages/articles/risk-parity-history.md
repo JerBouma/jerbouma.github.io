@@ -1,7 +1,7 @@
 ---
 title: "Risk Parity: Does Equal Risk Beat a 60/40 Portfolio?"
 seo_title: "Risk Parity History: Tested Against 60/40 Since 1963"
-date: 2031-09-23 15:00:00 +0200
+date: 2031-07-22 15:00:00 +0200
 last_modified_at: 2028-02-24
 permalink: /articles/risk-parity-history
 excerpt: "A 60/40 portfolio takes almost all of its risk from shares. Spreading the risk evenly and borrowing to make up the return earned a little more from 1963 to 2025, a gap that could be chance, and it fell behind after 2012."

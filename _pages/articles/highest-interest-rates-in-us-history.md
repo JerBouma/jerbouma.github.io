@@ -1,7 +1,7 @@
 ---
 title: "The Highest US Interest Rates in History: 15.3% in 1981"
 seo_title: "The Highest US Interest Rates in History: 15.3% in 1981"
-date: 2032-11-09 15:00:00 +0100
+date: 2032-05-25 15:00:00 +0200
 last_modified_at: 2029-11-20
 permalink: /articles/highest-interest-rates-in-us-history
 excerpt: "In 1981 the US government paid more to borrow than at any time on record. How it came to that, and what it meant for the people who lent to it."

@@ -1,7 +1,7 @@
 ---
 title: "Macy's and the May Merger: Bigger, but Never Growing Again"
 seo_title: "Macy's and the 2005 May Merger: Revenue, Margins and Shares"
-date: 2031-06-10 15:00:00 +0200
+date: 2031-05-06 15:00:00 +0200
 last_modified_at: 2031-06-10
 permalink: /articles/macys-may-merger-2005
 excerpt: "In 2005 Federated bought May Department Stores and put the Macy's name on more than 400 of its stores. Twenty years later Macy's had less revenue than in its first full year with May, and its shares were about a third below where they stood when the deal closed."

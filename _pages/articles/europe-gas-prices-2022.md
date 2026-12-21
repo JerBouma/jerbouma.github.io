@@ -1,7 +1,7 @@
 ---
 title: "Europe's 2022 Gas Price Spike: 23 Times the 2019 Level"
 seo_title: "Why Did Gas Prices Rise in Europe in 2022? The Data"
-date: 2033-09-13 15:00:00 +0200
+date: 2033-01-11 15:00:00 +0100
 last_modified_at: 2030-04-23
 permalink: /articles/europe-gas-prices-2022
 excerpt: "In 2022 Russia stopped sending most of its gas to Europe and the price went higher than ever before, yet the winter that followed was far milder than that price suggested."

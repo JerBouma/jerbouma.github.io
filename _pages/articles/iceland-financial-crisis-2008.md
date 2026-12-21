@@ -1,7 +1,7 @@
 ---
 title: "Iceland Financial Crisis 2008: Three Banks Failed in a Week"
 seo_title: "Iceland Financial Crisis 2008: Banks, Krona and Recovery"
-date: 2034-02-28 15:00:00 +0100
+date: 2033-05-17 15:00:00 +0200
 last_modified_at: 2030-07-16
 permalink: /articles/iceland-financial-crisis-2008
 excerpt: "In one week of October 2008 Iceland's three large banks failed, and the country had to work out who would pay for it."

@@ -1,7 +1,7 @@
 ---
 title: "Does Short Interest Predict Returns? 8 Years of the S&P 500"
 seo_title: "Short Interest and Stock Returns Tested on the S&P 500 Since 2018"
-date: 2032-06-01 15:00:00 +0200
+date: 2032-01-27 15:00:00 +0100
 last_modified_at: 2028-04-27
 permalink: /articles/short-interest-returns
 excerpt: "In the S&P 500, the stocks short sellers bet against most earned a little less, but not clearly. Counted in the days it would take the short sellers to buy their shares back, the gap was clear: about 14% a year against 7%."

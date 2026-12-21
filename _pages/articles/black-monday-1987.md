@@ -1,6 +1,6 @@
 ---
 title: "Black Monday 1987: What Happened When Stocks Fell 20.5%"
-date: 2034-04-25 15:00:00 +0200
+date: 2033-06-28 15:00:00 +0200
 last_modified_at: 2030-08-13
 permalink: /articles/black-monday-1987
 excerpt: "On one Monday in October 1987 American shares lost a fifth of their value. Less than two years later they were at a record again."

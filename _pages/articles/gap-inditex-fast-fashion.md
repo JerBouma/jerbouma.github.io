@@ -1,7 +1,7 @@
 ---
 title: "Gap and Fast Fashion: Overtaken by Zara, Then Standing Still"
 seo_title: "Gap vs Inditex (Zara): Revenue, Margins and Shares, 2001-2025"
-date: 2031-07-08 15:00:00 +0200
+date: 2031-05-27 15:00:00 +0200
 last_modified_at: 2031-07-08
 permalink: /articles/gap-inditex-fast-fashion
 excerpt: "Gap took in about $15 billion in 2002 and about the same in 2025. Inditex, the owner of Zara, passed it in 2008 by getting new clothes into its shops within weeks, and by 2025 it was about three times Gap's size."

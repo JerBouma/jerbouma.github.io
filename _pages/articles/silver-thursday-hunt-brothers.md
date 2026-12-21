@@ -1,7 +1,7 @@
 ---
 title: "Silver Thursday: The Hunt Brothers and Silver's 67% Fall"
 seo_title: "Silver Thursday 1980: The Hunt Brothers and the Silver Market"
-date: 2032-01-06 15:00:00 +0100
+date: 2031-10-07 15:00:00 +0200
 last_modified_at: 2029-06-19
 permalink: /articles/silver-thursday-hunt-brothers
 excerpt: "Two brothers from Texas bought so much silver with borrowed money that the exchanges changed their rules. When the price turned, their debts became Wall Street's problem for a few days."

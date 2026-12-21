@@ -1,7 +1,7 @@
 ---
 title: "Starbucks' 2008 Reset: Fewer New Stores, Five Times the Cash"
 seo_title: "Starbucks' 2008 Turnaround: Store Closures, Profits and Shares"
-date: 2031-09-02 15:00:00 +0200
+date: 2031-07-08 15:00:00 +0200
 last_modified_at: 2031-09-02
 permalink: /articles/starbucks-reset-2008
 excerpt: "Howard Schultz came back to Starbucks in January 2008, closed hundreds of stores and halved the spending on new ones. It made its first quarterly loss as a listed company, and two years later its free cash flow was five times as large."

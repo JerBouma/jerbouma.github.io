@@ -1,7 +1,7 @@
 ---
 title: "The Latin American Debt Crisis of 1982: 15 of 18 Defaulted"
 seo_title: "Latin American Debt Crisis of 1982: Causes and the Lost Decade"
-date: 2033-07-19 15:00:00 +0200
+date: 2032-11-30 15:00:00 +0100
 last_modified_at: 2030-03-26
 permalink: /articles/latin-american-debt-crisis-1982
 excerpt: "In August 1982 Mexico told its bankers it could not pay, and within a year most of Latin America had stopped paying too."

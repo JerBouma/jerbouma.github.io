@@ -1,7 +1,7 @@
 ---
 title: "The Rebalancing Bonus: Does Rebalancing Add Return?"
 seo_title: "Rebalancing Bonus: A 60/40 Portfolio Tested Since 1871"
-date: 2031-10-21 15:00:00 +0200
+date: 2031-08-12 15:00:00 +0200
 last_modified_at: 2028-03-02
 permalink: /articles/rebalancing-bonus
 excerpt: "Rebalancing a 60/40 portfolio every year earned a small bonus of about 0.4 points a year over 155 years. Its main gain was the risk it kept: left alone, the portfolio became almost all shares and fell much further in crashes."

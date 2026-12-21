@@ -1,6 +1,6 @@
 ---
 title: "The Seven Years' War and British Debt: £67 Million at 4%"
-date: 2035-11-06 15:00:00 +0100
+date: 2034-08-22 15:00:00 +0200
 last_modified_at: 2031-05-20
 permalink: /articles/seven-years-war-british-debt
 excerpt: "Britain fought France on three continents with borrowed money and won. Paying the interest afterwards started a quarrel with its American colonies."

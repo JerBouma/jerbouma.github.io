@@ -1,7 +1,7 @@
 ---
 title: "Why Britain Left the Gold Standard in 1931"
 seo_title: "Why Did Britain Leave the Gold Standard in 1931?"
-date: 2034-01-03 15:00:00 +0100
+date: 2033-04-05 15:00:00 +0200
 last_modified_at: 2030-06-18
 permalink: /articles/britain-leaves-gold-standard-1931
 excerpt: "In September 1931, after a summer in which money poured out of London, Britain stopped selling gold for pounds, and it came out of the Depression years before the countries that held on."
