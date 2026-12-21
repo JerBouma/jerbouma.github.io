@@ -1,7 +1,7 @@
 ---
 title: "Can You Spot a Stock Market Bubble Before It Bursts?"
 seo_title: "Stock Market Bubble Signs Tested on 100 Years of Data"
-date: 2033-05-31 15:00:00 +0200
+date: 2032-10-26 15:00:00 +0200
 last_modified_at: 2028-07-27
 permalink: /articles/stock-market-bubble-signs
 excerpt: "When a US industry doubled in two years, beating the market by as much, a fall of 40% or more followed within two years in close to half of the cases, about three times the normal chance. On average it still earned about what the market earned."

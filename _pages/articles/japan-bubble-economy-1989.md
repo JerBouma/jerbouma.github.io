@@ -1,6 +1,6 @@
 ---
 title: "Japan's Bubble of 1989: 34 Years to Regain the Nikkei Peak"
-date: 2031-02-04 15:00:00 +0100
+date: 2031-01-28 15:00:00 +0100
 last_modified_at: 2029-01-02
 permalink: /articles/japan-bubble-economy-1989
 excerpt: "Japanese shares closed 1989 at a record they did not beat again for 34 years, and house prices fell for almost two decades after it."

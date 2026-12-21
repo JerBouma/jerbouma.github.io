@@ -1,7 +1,7 @@
 ---
 title: "Pound to Dollar Exchange Rate History: $4.56 to $1.28"
 seo_title: "Pound to Dollar Exchange Rate History Since 1791"
-date: 2031-08-19 15:00:00 +0200
+date: 2031-06-24 15:00:00 +0200
 last_modified_at: 2029-04-10
 permalink: /articles/pound-to-dollar-exchange-rate-history
 excerpt: "For well over a century a pound bought almost five dollars, until wars, devaluations and British inflation wore most of that away."

@@ -1,7 +1,7 @@
 ---
 title: "The 1918 Flu and the Economy: 675,000 Dead, Output Up 9%"
 seo_title: "Economic Impact of the 1918 Flu Pandemic on Markets and Output"
-date: 2033-06-21 15:00:00 +0200
+date: 2032-11-09 15:00:00 +0100
 last_modified_at: 2030-03-12
 permalink: /articles/1918-flu-pandemic-economy
 excerpt: "The influenza of 1918 killed about 675,000 Americans, and the American economy hardly showed it. In India, where far more people died, output did fall."

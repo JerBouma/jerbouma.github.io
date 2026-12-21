@@ -1,7 +1,7 @@
 ---
 title: "Xerox's Copier Monopoly: Opened in 1975, Never Won Back"
 seo_title: "Xerox and the 1975 Copier Patent Order: Shares and Margins"
-date: 2031-05-13 15:00:00 +0200
+date: 2031-04-15 15:00:00 +0200
 last_modified_at: 2031-05-13
 permalink: /articles/xerox-copier-monopoly
 excerpt: "In 1975 Xerox had to license its copier patents to its rivals. From the end of 1972 to the end of 1982 its shares lost three quarters of their value, while the S&P 500 rose by about a fifth."

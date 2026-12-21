@@ -1,7 +1,7 @@
 ---
 title: "Did TIPS Breakevens Predict US Inflation?"
 seo_title: "TIPS Breakeven Inflation vs Realised Inflation, 1999 to 2025"
-date: 2033-12-13 15:00:00 +0100
+date: 2033-03-22 15:00:00 +0100
 last_modified_at: 2028-09-14
 permalink: /articles/tips-breakeven-inflation
 excerpt: "Over ten years, the inflation priced into US government bonds matched the inflation that followed on average. But a higher price for inflation did not come before a hotter decade."

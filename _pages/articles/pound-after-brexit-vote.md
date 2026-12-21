@@ -1,7 +1,7 @@
 ---
 title: "The Pound After the Brexit Vote: 7.8% in One Day"
 seo_title: "Pound After the Brexit Vote: Sterling's 2016 Fall Explained"
-date: 2032-12-07 15:00:00 +0100
+date: 2032-06-15 15:00:00 +0200
 last_modified_at: 2029-12-04
 permalink: /articles/pound-after-brexit-vote
 excerpt: "The night the United Kingdom voted to leave the European Union, the pound had its worst day in decades. What came after says a lot about how a floating currency takes a shock."

@@ -1,7 +1,7 @@
 ---
 title: "The Modigliani-Miller Theorem Tested on the S&P 500"
 seo_title: "Modigliani-Miller Theorem Tested: Debt, Beta and Value"
-date: 2033-05-03 15:00:00 +0200
+date: 2032-10-05 15:00:00 +0200
 last_modified_at: 2028-07-20
 permalink: /articles/modigliani-miller-theorem-test
 excerpt: "When a company carried more debt, its shares got riskier, as Modigliani and Miller predicted, but only about a fifth as much as the textbook formula says. Comparing different companies, the most indebted shares were no riskier at all, because companies with calm businesses borrow the most."

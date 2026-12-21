@@ -1,7 +1,7 @@
 ---
 title: "HP's Compaq Merger: Twice the Sales, a Thinner Margin"
 seo_title: "HP and Compaq Merger 2002: Revenue, Margins and Shares"
-date: 2031-02-18 15:00:00 +0100
+date: 2031-02-11 15:00:00 +0100
 last_modified_at: 2031-02-18
 permalink: /articles/hp-compaq-merger-2002
 excerpt: "In 2002 Hewlett-Packard bought Compaq after a proxy fight with a founder's son that it won by a few percent of the votes. HP's revenue almost doubled, its gross margin fell from 26% to 23%, and the shares took almost four years to beat the market."

@@ -1,7 +1,7 @@
 ---
 title: "Equal Weight vs Cap Weight: When the Average Stock Won"
 seo_title: "Equal Weight vs Market Cap Weight Tested Since 1926"
-date: 2034-04-04 15:00:00 +0200
+date: 2033-06-14 15:00:00 +0200
 last_modified_at: 2028-10-12
 permalink: /articles/equal-weight-vs-cap-weight
 excerpt: "Over a century, large US stocks held at equal weights earned about 3.5 percentage points a year more than the market. Since 1963 most of that came from holding more of the smaller and cheaper companies, and the equal-weight S&P 500 fund ended a little behind the ordinary one from 2003."

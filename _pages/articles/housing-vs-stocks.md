@@ -1,7 +1,7 @@
 ---
 title: "Did Housing Earn as Much as Stocks Over 150 Years?"
 seo_title: "Housing vs Stocks: 150 Years of Returns in 16 Countries"
-date: 2034-01-10 15:00:00 +0100
+date: 2033-04-12 15:00:00 +0200
 last_modified_at: 2028-09-21
 permalink: /articles/housing-vs-stocks
 excerpt: "Across 16 rich countries from 1870 to 2020 housing earned about as much as shares after inflation, close to 7% in the average year, and swung less than half as much. From 1980 to 2020 shares were ahead in most of them."

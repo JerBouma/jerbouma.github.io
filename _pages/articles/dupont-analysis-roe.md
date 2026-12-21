@@ -1,7 +1,7 @@
 ---
 title: "DuPont Analysis: Where Return on Equity Comes From"
 seo_title: "DuPont Analysis Tested on the S&P 500 Since 1990"
-date: 2033-01-11 15:00:00 +0100
+date: 2032-07-13 15:00:00 +0200
 last_modified_at: 2028-06-22
 permalink: /articles/dupont-analysis-roe
 excerpt: "From 1990 to 2024 the typical S&P 500 company more than doubled its profit margin, yet its return on equity hardly moved, because each dollar of its assets brought in half as much in sales."

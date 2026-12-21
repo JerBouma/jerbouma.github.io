@@ -1,6 +1,6 @@
 ---
 title: "The 1973 Soybean Embargo: An Export Ban at the Price Peak"
-date: 2035-07-17 15:00:00 +0200
+date: 2034-05-30 15:00:00 +0200
 last_modified_at: 2031-03-25
 permalink: /articles/soybean-embargo-1973
 excerpt: "In the summer of 1973 the United States stopped selling soybeans abroad to keep meat and eggs affordable at home. The ban lasted only days, and its biggest customer spent the next twenty years making sure it would not happen again."

@@ -1,7 +1,7 @@
 ---
 title: "Home Bias: What Keeping Your Shares at Home Cost"
 seo_title: "Home Bias in Investing: 15 Stock Markets Tested Since 1975"
-date: 2031-02-11 15:00:00 +0100
+date: 2031-02-04 15:00:00 +0100
 last_modified_at: 2027-12-30
 permalink: /articles/home-bias-equity-returns
 excerpt: "Most stock markets returned less than an equal mix of fifteen between 1975 and 2025, but nobody knew beforehand which ones would beat it. The surer gain was lower risk: with 30% of the money abroad, the swings were smaller in every one of the fifteen countries."

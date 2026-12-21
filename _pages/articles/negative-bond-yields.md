@@ -1,7 +1,7 @@
 ---
 title: "Negative Interest Rates: Why Lenders Paid Germany to Borrow"
 seo_title: "Why Negative Interest Rates Happened: Bond Yields Below Zero"
-date: 2031-06-24 15:00:00 +0200
+date: 2031-05-13 15:00:00 +0200
 last_modified_at: 2029-03-13
 permalink: /articles/negative-bond-yields
 excerpt: "For eight years banks in Europe and Japan paid to keep money at the central bank, and investors paid Germany to borrow theirs. Then prices started to rise."

@@ -1,6 +1,6 @@
 ---
 title: "Great Depression Statistics: Output, Prices and Jobs"
-date: 2032-09-14 15:00:00 +0200
+date: 2032-04-13 15:00:00 +0200
 last_modified_at: 2029-10-23
 permalink: /articles/great-depression-statistics
 excerpt: "In the early 1930s the American economy shrank for four years, prices fell with it and one worker in four lost their job. This is how it happened, and why some countries got out years before others."

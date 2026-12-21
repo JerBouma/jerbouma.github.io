@@ -1,6 +1,6 @@
 ---
 title: "The 1985 Tin Crisis: A Supported Price Falls 57%"
-date: 2035-03-27 15:00:00 +0200
+date: 2034-03-07 15:00:00 +0100
 last_modified_at: 2031-01-28
 permalink: /articles/tin-crisis-1985
 excerpt: "In 1985 a council of 22 governments ran out of money defending the price of tin, and the London tin market stayed shut for more than three years."

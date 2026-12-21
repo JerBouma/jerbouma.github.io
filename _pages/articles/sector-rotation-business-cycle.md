@@ -1,7 +1,7 @@
 ---
 title: "Does Sector Rotation Work Through the Business Cycle?"
 seo_title: "Sector Rotation and the Business Cycle: 16 Recessions Tested"
-date: 2034-05-30 15:00:00 +0200
+date: 2033-07-26 15:00:00 +0200
 last_modified_at: 2028-10-26
 permalink: /articles/sector-rotation-business-cycle
 excerpt: "Looking back, staples, health care and utilities beat the US market in 14 of 16 recessions since 1926. Bought on the official recession dates, which come months late, they trailed it."

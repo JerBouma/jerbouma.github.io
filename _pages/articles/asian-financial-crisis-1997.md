@@ -1,7 +1,7 @@
 ---
 title: "The Asian Financial Crisis of 1997: How the Baht's Fall Spread"
 seo_title: "Asian Financial Crisis 1997: Causes and How It Spread"
-date: 2033-02-01 15:00:00 +0100
+date: 2032-07-27 15:00:00 +0200
 last_modified_at: 2030-01-01
 permalink: /articles/asian-financial-crisis-1997
 excerpt: "A currency crisis in Thailand reached Indonesia and South Korea within six months, and two of the three needed years to recover."

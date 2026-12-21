@@ -1,7 +1,7 @@
 ---
 title: "LTCM Collapse 1998: How 25 to 1 Leverage Forced a Rescue"
 seo_title: "Long-Term Capital Management Collapse: What Happened in 1998"
-date: 2034-01-31 15:00:00 +0100
+date: 2033-04-26 15:00:00 +0200
 last_modified_at: 2030-07-02
 permalink: /articles/ltcm-collapse-1998
 excerpt: "In 1998 one of the most admired hedge funds in the world had borrowed so much that a few bad weeks nearly brought it down, and its lenders were called to the New York Fed to decide what to do."
