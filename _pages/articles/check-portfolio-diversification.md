@@ -30,7 +30,7 @@ cover:
 ---
 From 2016 to 2025 a portfolio of 60% US shares and 40% US bonds took close to 90% of its risk from the shares. The money was split 60/40, but the shares swung about three times as much as the bonds, so the risk ended up close to 90/10.
 
-How diversified is a portfolio, and how do you check it? Counting the holdings says little. The question is how much they move together, which decides how much calmer the portfolio is than the holdings on their own. With the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, the correlation of every pair of holdings, the risk the mix removes and each holding's share of the risk are each one method call. Below are four worked examples on US stocks, bonds and gold, with prices up to 31 December 2025, retrieved on 21 December 2026, and a section on why a portfolio that looks well spread in calm years can be far less so in a crash.
+How diversified is a portfolio, and how do you check it? Counting the holdings says little about it, since what matters is how much they move together, which decides how much calmer the portfolio is than the holdings on their own. With the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, the correlation of every pair of holdings, the risk the mix removes and each holding's share of the risk are each one method call. Below are four worked examples on US stocks, bonds and gold, with prices up to 31 December 2025, retrieved on 21 December 2026, and a section on why a portfolio that looks well spread in calm years can be far less so in a crash.
 
 <div class="ca-strip">
   <div><strong>12 tickers</strong><span>nine US stocks and three ETFs</span></div>
@@ -90,7 +90,7 @@ The first two only look at the weights: six equal weights count as six holdings.
 
 ## What You Can Check
 
-Each example below starts with the question you want answered and the call that answers it. **The code is what you run, the chart is what comes back.** Swap in your own tickers and it works the same way.
+Each example below starts with the question you want answered and the call that answers it. **Run the code and you get the chart.** Swap in your own tickers and it works the same way.
 
 <div class="ca-nav">
   <a href="#together"><i class="fas fa-table-cells" aria-hidden="true"></i>Moving together</a>
@@ -273,13 +273,13 @@ From 2017 to 2019 the average pair of the six stocks had a correlation of 0.36. 
 
 The link between shares and bonds moves too. In most years from 2016 to 2025 the weekly returns of shares and bonds had a small negative correlation, so bonds tended to rise when shares fell. In 2020 that turned positive, as investors in the March sell-off sold even bonds to raise cash, and it was positive again from 2022 to 2024, as inflation pushed interest rates up and shares and bonds moved together. A 60/40 portfolio counted on bonds in exactly the years in which they moved with shares.
 
-Over the ten years as a whole, diversification still did its work: the six sectors were a third calmer than their holdings, and the 60/40 portfolio swung far less than shares alone. A correlation measured over calm years is the best case, though. To see the worst case, rerun the same calls over the worst stretch your data holds.
+Over the ten years as a whole, diversification still did its work. The six sectors were a third calmer than their holdings, and the 60/40 portfolio swung far less than shares alone. A correlation measured over calm years is the best case, though. To see the worst case, rerun the same calls over the worst stretch your data holds.
 
 ## Tips for Checking Diversification
 
 <div class="ca-cards ca-cards--3">
   <div><i class="ca-icon fas fa-calendar-week" aria-hidden="true"></i><p class="ca-card-title">Pick the frequency</p><p><code>period="weekly"</code> or <code>"monthly"</code> gives more stable correlations than daily returns, and <code>"yearly"</code> too few returns to trust.</p></div>
-  <div><i class="ca-icon fas fa-weight-hanging" aria-hidden="true"></i><p class="ca-card-title">Use your own weights</p><p><code>weights={"AAPL": 0.3, "MSFT": 0.7}</code> sets the weights; without it every holding gets the same weight.</p></div>
+  <div><i class="ca-icon fas fa-weight-hanging" aria-hidden="true"></i><p class="ca-card-title">Use your own weights</p><p><code>weights={"AAPL": 0.3, "MSFT": 0.7}</code> sets the weights, and without it every holding gets the same weight.</p></div>
   <div><i class="ca-icon fas fa-dice" aria-hidden="true"></i><p class="ca-card-title">Count the bets</p><p>The Effective Number of Bets says how many independent sources the risk comes from. Six stocks that all follow the market give about one.</p></div>
   <div><i class="ca-icon fas fa-arrow-trend-down" aria-hidden="true"></i><p class="ca-card-title">Only the falls</p><p><code>method="lower_tail"</code> in <code>get_codependence_matrix</code> measures how often two holdings have their worst days together.</p></div>
   <div><i class="ca-icon fas fa-compress" aria-hidden="true"></i><p class="ca-card-title">Steadier estimates</p><p><code>covariance="ledoit_wolf"</code> shrinks the estimate, which helps when you have many holdings and few years.</p></div>
