@@ -28,7 +28,7 @@ logging.disable(logging.CRITICAL)
 SLUG = "blackberry-collapse"
 OUTPUT = Path(__file__).resolve().parent.parent.parent / "assets" / "data" / "article-charts" / f"{SLUG}.json"
 SOURCE = "Company filings via FinancialModelingPrep"
-FISCAL = "BlackBerry's fiscal year runs from March to the end of February and is named after the year it ends in, as the company does: 2011 is the year to 26 February 2011, 2014 the year to 1 March 2014 and 2026 the year to 28 February 2026."
+FISCAL = "BlackBerry's fiscal year runs from March to the end of February and is named after the year it ends in, as the company does: 2011 is the year to 26 February 2011, 2014 the year to 1 March 2014 and 2026 the year to 28 February 2026. The Toolkit and its MCP server label each year by the calendar year it mostly falls in (2010 for the year to February 2011), so the chart adds one."
 
 
 def values(series, digits: int = 4) -> list:
