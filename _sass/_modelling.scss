@@ -1401,3 +1401,11 @@
 .mf-platform[data-lane="databricks"] .mf-platform__lane:not(.mf-platform__lane--databricks) { display: none; }
 
 .mn-next__back { transform: scaleX(-1); }
+
+// Code that reproduces a figure, folded away under it (details.mf-code)
+.mf-code {
+  margin: -0.6em 0 1.6em;
+
+  summary { cursor: pointer; color: var(--accent-color); font-size: 0.84rem; font-weight: 700; padding: 6px 0; }
+  summary::marker { color: var(--accent-color); }
+}

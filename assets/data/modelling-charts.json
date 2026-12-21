@@ -465,8 +465,8 @@
     }
    ],
    "note": [
-    "Alpha is 4.2% a year (daily intercept of 0.017% times 252). A test that allows for autocorrelation cannot separate it from chance. The factors explain 53% of the variation in daily returns.",
-    "Excess returns are daily returns on adjusted close prices minus the risk-free rate of the data library. Berkshire returned 10.8% a year above the risk-free rate over the period."
+    "Alpha is 4.2% a year (daily intercept of 0.0165% times 252). A test that allows for autocorrelation cannot separate it from chance. The factors explain 53% of the variation in daily returns.",
+    "Excess returns are daily returns on adjusted close prices minus the risk-free rate of the data library. Berkshire compounded at 10.8% a year over the period, about 9.0% a year above the risk-free rate."
    ]
   },
   "model-hedge": {
@@ -502,7 +502,7 @@
    ],
    "note": [
     "The portfolio holds EUR 40 million of a 3 year 2.5% bond at a yield of 3.0%, EUR 35 million of a 7 year 3.5% bond at 3.5% and EUR 25 million of a 12 year 4.0% bond at 3.8%, all with annual coupons. Its DV01 is EUR 56,600.",
-    "The hedge is a pay-fixed 10 year swap at 3.6% with a notional of EUR 68.4 million, sized so its DV01 equals that of the portfolio. In the steeper curve short rates rise 0.25 points and the 12 year rate 1 point."
+    "The hedge is a pay-fixed 10 year swap at 3.6% with a notional of EUR 68.4 million, sized so its DV01 equals that of the portfolio. In the steeper curve the yield rises 0.25 points at one year or less and in a straight line to 1 point at 12 years, so the 10 year swap rate moves 0.83 points."
    ]
   },
   "model-alm": {
@@ -532,7 +532,7 @@
     }
    ],
    "note": [
-    "Liabilities are cash flows of 5 a year for 40 years discounted at 3% and scaled to 100, with a duration of 16 years. Assets are 130: 75 in 10 year bonds at a 3% coupon, 40 in equities and 15 in other assets held at a constant value.",
+    "Liabilities are cash flows of 5 a year for 40 years discounted at 3% and scaled to 100, with a modified duration of 16 years. Assets are 130: 75 in 10 year bonds at a 3% coupon, 40 in equities and 15 in other assets held at a constant value.",
     "Both scenarios apply instantly. Inflation indexation, longevity and changes in contributions are not modelled."
    ]
   },
