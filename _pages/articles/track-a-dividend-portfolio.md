@@ -30,7 +30,7 @@ cover:
 ---
 At the end of 2022 Intel's shares yielded 5.5%, more than Coca-Cola, PepsiCo or Johnson & Johnson and second only to Verizon among the companies in this article. Two months later Intel cut its dividend by about two thirds, and from the end of 2024 it stopped paying one at all. A shareholder who had bought it for the income ended up with almost none.
 
-Which dividends can a company keep paying? The yield alone doesn't tell you, and in Intel's case it pointed the wrong way: it was high because the share price had fallen. How much of its profit and its free cash flow a company pays out says far more, and so does whether the dividend has been growing. Intel's free cash flow had already turned negative in 2022. With the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, each of these is one method call for every company you hold. Below are four worked examples on six well-known US dividend payers, with their fiscal years from 2015 to 2025, and a section on the numbers that can mislead.
+The yield alone doesn't tell you which dividends a company can keep paying, and in Intel's case it pointed the wrong way, since it was high because the share price had fallen. How much of its profit and its free cash flow a company pays out says far more, and so does whether the dividend has been growing. Intel's free cash flow had already turned negative in 2022. With the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, each of these is one method call for every company you hold. Below are four worked examples on six well-known US dividend payers, with their fiscal years from 2015 to 2025, and a section on the numbers that can mislead.
 
 <div class="ca-strip">
   <div><strong>6 companies</strong><span>Coca-Cola, PepsiCo, Johnson &amp; Johnson, Verizon, 3M and Intel</span></div>
@@ -52,7 +52,7 @@ Which dividends can a company keep paying? The yield alone doesn't tell you, and
   <div><i class="ca-icon fas fa-key" aria-hidden="true"></i><p class="ca-card-title">A Financial Modeling Prep key</p><p>The prices, dividends and statements come from <a href="/fmp" target="_blank">Financial Modeling Prep</a>. Its pricing page lists which plans include ten years of statements.</p></div>
 </div>
 
-Every example uses the placeholder `FINANCIAL_MODELING_PREP_KEY`, which you replace with your own key. The six companies are an example of a dividend portfolio, picked because they show the cases you will meet: steady payers, a high yield and two cuts. They are not a recommendation.
+Every example uses the placeholder `FINANCIAL_MODELING_PREP_KEY`, which you replace with your own key. The six companies are an example of a dividend portfolio, picked because they cover the cases you will meet, from steady payers to a high yield and two cuts. This is not a recommendation.
 
 ## Getting the Data
 
