@@ -65,7 +65,11 @@ Beyond the checklist the model can fail in nine ways. Each needs one owner and o
 
 Fairness is the one with a real trade-off. When two groups have different base rates, a model cannot be equally accurate for both and also give both the same share of false alarms. A tilt on shares matters less here than a credit score does, but someone has to pick the criterion and write down why.
 
-A drift metric is only useful next to a yardstick. For the tilt it is the break-even from the business case: the edge stops paying when 22.5% of the 1.0% backtest holds, which is 0.225% a year. Each quarter the owner compares the realised excess return with that line and writes the result into the card. When the signal fades towards it, the choice is to review the score, cut the allocation or retire the model.
+A drift metric is only useful next to a yardstick. For the tilt the obvious one is the break-even from the business case: the edge stops paying when 22.5% of the 1.0% backtest holds, which is 0.225% a year. The trouble is how slowly the realised return can tell you which side of that line the model is on:
+
+{% include mf-watch.html %}
+
+**The return alone cannot tell a working tilt from a useless one for many years.** So the card also lists what arrives sooner: whether shares with higher scores did better than shares with lower scores each month, whether turnover and trading costs stay near the 0.15% a year of the business case, and whether the inputs still arrive complete and on time. The owner reads these each quarter next to the excess return, and writes down beforehand which result leads to a review of the score, a smaller allocation or retirement.
 
 ## A Language Model as a Fallible Employee
 
@@ -107,4 +111,5 @@ Leaving the agent out does not make it free of rules. The guidance says a bank's
 
 The second frame is the [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng){: target="_blank"}, which sorts uses of AI by risk: banned practices, high-risk systems with strict requirements, systems that must be transparent and everything else. Credit scoring of people is high-risk, so for a credit model much of the checklist is a legal requirement, while for a tilt it is good practice. Whether the Act reaches a factor model depends on whether it counts as an AI system, which is a question for your compliance team.
 
+{% include mf-lab-script.html %}
 {% include tips-script.html %}

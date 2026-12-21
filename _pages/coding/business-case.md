@@ -72,7 +72,7 @@ For the EUR 2 billion fund the break-even sits at 22.5%, so up to 77.5% of the p
 
 The agent reads and drafts: it finds the fees and trading costs in your own documents, writes the cost table and the code above and explains the result. The prices and the decision stay with you, and the calculation stays in code so you can rerun it the day a price changes.
 
-The same table says what to measure once the model runs. The share that repeats matters most, because a live model is where you find out whether the past result was too kind. Building and checking the model is covered in [Designing Financial Models](/modelling/designing-financial-models).
+The same table says what to measure once the model runs. The share that repeats matters most, because a live model is where you find out whether the past result was too kind, although the return alone takes years to say so, as [Governance](/modelling/governance) shows. Building and checking the model is covered in [Designing Financial Models](/modelling/designing-financial-models).
 
 The next chapters follow the build of a model in the order of a standard {% include tip.html t="crispdm" label="data project" %}, starting with the structure that keeps its calculations apart.
 

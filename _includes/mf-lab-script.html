@@ -17,6 +17,12 @@
     return (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * x / (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1);
   }
   var SIZES = [100, 250, 500, 2000, 5000, 10000, 20000];
+  // standard normal distribution function (Abramowitz and Stegun 26.2.17)
+  function cdf(x) {
+    var t = 1 / (1 + 0.2316419 * Math.abs(x));
+    var p = 0.3989423 * Math.exp(-x * x / 2) * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
+    return x > 0 ? 1 - p : p;
+  }
   var TRIES = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000], MAXZ = [0, 0.564, 1.163, 1.539, 1.867, 2.249, 2.508, 2.746, 3.037, 3.241];
   var kinds = {
     haircut: function (el) {
@@ -30,6 +36,17 @@
       el.classList.toggle("is-loss", net < -0.001);
       q(el, "note").textContent = even > 100 ? "A fund of this size does not earn back the costs, even if the whole backtest repeats."
         : "Break-even for this fund: " + pct(even, even % 1 ? 1 : 0) + " of the backtest has to repeat.";
+    },
+    watch: function (el) {
+      var y = [1, 2, 3, 5, 10, 25][+el.querySelector("input").value], se = 4 / Math.sqrt(y);
+      var alarm = Math.round(100 * cdf((0.225 - 1) / se)), miss = Math.round(100 * (1 - cdf(0.225 / se)));
+      q(el, "years").textContent = y + (y > 1 ? " years" : " year");
+      [["alarm", alarm], ["miss", miss]].forEach(function (a) {
+        q(el, a[0]).textContent = a[1] + " in 100";
+        var out = "";
+        for (var k = 0; k < 100; k++) out += k < a[1] ? '<i class="is-on"></i>' : "<i></i>";
+        q(el, a[0] + "grid").innerHTML = out;
+      });
     },
     tries: function (el) {
       var i = +el.querySelector("input").value, n = TRIES[i], se = 4 / Math.sqrt(10), best = MAXZ[i] * se;
