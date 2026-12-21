@@ -33,13 +33,9 @@ What separates the four stages of decision automation is who writes the rules:
 
 The move that matters most is from the second stage to the third. For the quality tilt, a learned scoring model might find weights that fit the years it was built on very well, and that is the risk of {% include tip.html t="overfitting" label="overfitting" %}: its error on the build data keeps falling as it gets more flexible, while its error on new data starts to rise. Only data it has not seen tells you how good it is. Agents make it cheap to try many specifications, so try enough variants and one will look good by chance.
 
-## AI and Logic
-
-The line between the agent and the code is the last thing to settle before the chapters begin. An {% include tip.html t="agent" label="AI agent" %} works with probabilities, because it is built on a {% include tip.html t="llm" label="large language model" %}. Python code returns the same number every time. So the logic should do whatever has one right answer, such as a ratio, a return or the check that the weights add up to one, and the agent handles the rest: reading the filings, choosing the method and explaining what the result means. [Getting Started](/modelling/getting-started#ai-or-logic) puts that line to a test, and the chapters after it keep returning to it.
-
 ## The Journey of a Model
 
-The chapters follow the quality tilt from idea to production. The Business Case shows EUR 5.5 million net a year at a 50% haircut on the backtest, with a break-even when 22.5% of it holds, and the later chapters build, set up, check and govern the model that earns it.
+The chapters follow the quality tilt from idea to production: whether it is worth building, how the code is structured and set up, what the models look like and who signs off. One rule runs through all of them: what has one right answer goes into Python code, which returns the same number every time, and the agent gets the rest, such as reading filings, choosing a method and explaining a result.
 
 Start at the beginning, or jump to the question you have right now.
 
@@ -56,5 +52,4 @@ Start at the beginning, or jump to the question you have right now.
   {%- endfor %}
 </div>
 
-The first chapter, Getting Started, is the place to go next, because it sets the ground rules for everything the agent will write.
 {% include tips-script.html %}
