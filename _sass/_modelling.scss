@@ -1436,3 +1436,6 @@
   &__mark { position: absolute; top: -5px; bottom: -5px; width: 4px; margin-left: -2px; border-radius: 2px; background: var(--text-primary); transition: left 0.15s; }
 }
 .mf-even__scale { display: flex; justify-content: space-between; margin-top: 8px; font-size: 0.74rem; color: var(--text-muted); }
+
+// the theme displays every section, which would undo the picker
+.mf-pick__pane[hidden] { display: none; }

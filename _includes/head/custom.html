@@ -121,7 +121,7 @@
 
 {%- comment -%} Chapters of the modelling guide: part of one series, numbered as in the sidebar. {%- endcomment -%}
 {% if page.sidebar.nav == "modelling" %}
-{%- assign guide_position = 0 -%}{% for c in site.data.navigation.modelling %}{% if c.url == page.url %}{% assign guide_position = forloop.index %}{% endif %}{% endfor %}
+{%- assign guide_position = 0 -%}{% for c in site.data.navigation.modelling %}{% if c.url == page.url %}{% assign guide_position = forloop.index0 %}{% endif %}{% endfor %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -132,7 +132,7 @@
   "mainEntityOfPage": {{ page.url | absolute_url | jsonify }},
   "inLanguage": "en",
   "isPartOf": { "@type": "CreativeWorkSeries", "name": "Financial Modelling with Python", "url": {{ "/modelling/introduction" | absolute_url | jsonify }} },
-  "position": {{ guide_position }},
+{% if guide_position > 0 %}  "position": {{ guide_position }},{% endif %}
   "datePublished": "{{ page.guide_published | date: "%Y-%m-%d" }}",
   {% if page.last_modified_at %}"dateModified": "{{ page.last_modified_at | date_to_xmlschema }}",{% endif %}
   "author": { "@type": "Person", "@id": {{ "/#person" | absolute_url | jsonify }}, "name": {{ site.name | jsonify }}, "url": {{ "/resume" | absolute_url | jsonify }} },

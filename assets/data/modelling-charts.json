@@ -524,7 +524,7 @@
   "model-alm": {
    "type": "bar",
    "title": "Funding ratio by scenario",
-   "subtitle": "Assets divided by the present value of liabilities, percent",
+   "subtitle": "Assets divided by the present value of liabilities. The fund fails in the shaded area, below 100%.",
    "source": "Illustrative pension fund, full revaluation in Python",
    "x": [
     "Today",
@@ -556,8 +556,7 @@
    "zones": [
     {
      "to": 1,
-     "tone": "bad",
-     "label": "Below 100%: failure"
+     "tone": "bad"
     }
    ]
   },
