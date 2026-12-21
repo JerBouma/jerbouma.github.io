@@ -82,7 +82,7 @@ def charts() -> tuple[dict, dict]:
     facts["net income field bn"] = (inc["Net Income"] / 1e9).round(2).to_dict()
     facts["eps x diluted shares bn"] = (inc["EPS Diluted"] * inc["Weighted Average Shares Diluted"] / 1e9).round(2).to_dict()
 
-    # 2. share price against the AEX, record close of 2007 = 100
+    # 2. share price against the AEX, highest close of 2007 = 100
     p = toolkit(["INGA.AS"], key, "2007-01-01", "2025-12-31", benchmark_ticker="^AEX", enforce_source="YahooFinance")
     close = p.get_historical_data()["Close"][["INGA.AS", "Benchmark"]].astype(float).dropna()
     close.index = close.index.astype(str)
@@ -106,9 +106,9 @@ def charts() -> tuple[dict, dict]:
     out["ing-price"] = {
         "type": "tabs",
         "title": "Share price of ING against the AEX",
-        "subtitle": "Record close of 9 February 2007 = 100",
+        "subtitle": "Highest close of 2007 (9 February) = 100",
         "note": [
-            "Both lines are set to 100 on 9 February 2007, ING's highest close of that year, and show the last close of each week, plus the close of 6 March 2009, the low. Both are prices without dividends. Yahoo Finance adjusts ING's prices before December 2009 for the rights issue of that month, so the line shows what happened to a shareholder who took up the new shares, and the levels are lower than the prices traded at the time.",
+            "Both lines are set to 100 on 9 February 2007, ING's highest close of that year (its highest of all was in January 2001), and show the last close of each week, plus the close of 6 March 2009, the low. Both are prices without dividends. Yahoo Finance adjusts ING's prices before December 2009 for the rights issue of that month, so the line shows what happened to a shareholder who took up the new shares, and the levels are lower than the prices traded at the time.",
             "The longer tab uses a logarithmic scale, so the same distance up or down is the same percentage change.",
         ],
         "source": PRICES,
