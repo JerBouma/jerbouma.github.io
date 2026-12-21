@@ -4,7 +4,7 @@ seo_title: "Royal Dutch Shell Unification of 2005 and the Twin-Share Price Gap"
 date: 2033-01-04 15:00:00 +0100
 last_modified_at: 2033-01-04
 permalink: /articles/shell-unification-2005
-excerpt: "For 98 years Shell had two parent companies, Royal Dutch with 60% and Shell Transport with 40%, and their shares often disagreed on what the group was worth. In the late 1990s Royal Dutch cost about a tenth more than its slice justified. That premium was gone by the end of 2002, three years before the two became one company in July 2005."
+excerpt: "For 98 years Shell had two parent companies, Royal Dutch with 60% and Shell Transport with 40%, and their shares often disagreed on what the group was worth. In the late 1990s Royal Dutch cost about a tenth more than its slice justified. The last of that premium went in a single day in July 2002, when Royal Dutch was taken out of the S&P 500, years before the two became one company."
 description: "Royal Dutch Shell's 2005 unification: the price gap between Royal Dutch and Shell Transport, its fall when Royal Dutch left the S&P 500, and BHP's 2022 unification."
 layout: single
 classes: wide-sidebar article-document
@@ -26,11 +26,11 @@ cover:
 
 On 20 July 2005 the shares of Royal Dutch Shell plc started trading in London, Amsterdam and New York. Until that day the oil group had two owners. Royal Dutch Petroleum, based in The Hague, held 60% of it, and Shell Transport and Trading, based in London, held 40%, a split that went back to 1907. Each parent had its own board, its own shareholders and its own share price.
 
-If two shares each own a fixed slice of the same business, can their prices disagree? In theory they cannot. For most of the 1990s they did: Royal Dutch cost about a tenth more than its slice of the group was worth at Shell Transport's price. That premium did not end with the merger. It fell away in 2002, when Royal Dutch was taken out of the S&P 500, more than two years before the merger was proposed. It shows how much of a share's price can depend on who holds it and where. The figures here are the prices of both parents in New York from 1995, Shell's share price in London to 2025 and, for comparison, the two lines of BHP until 2022.
+If two shares each own a fixed slice of the same business, can their prices disagree? In theory they cannot. For most of the 1990s they did: Royal Dutch cost about a tenth more than its slice of the group was worth at Shell Transport's price. The last of that premium went in one day in July 2002, when Royal Dutch was taken out of the S&P 500, three years before the merger. The merger then left a new gap of its own that lasted until 2022. Both show how much of a share's price can depend on who holds it and where. The figures here are the prices of both parents in New York from 1995, Shell's share price in London to 2025 and, for comparison, the two lines of BHP until 2022.
 
 ## Two Shares for One Business
 
-The 1907 deal joined Royal Dutch, which pumped oil in the Dutch East Indies, with Shell Transport, a British company that shipped and sold oil, to stand up to Standard Oil. The two parents never merged. They owned the operating companies together, 60 to 40, and shared their profits in that ratio, so a Royal Dutch share and a Shell Transport share were claims on the same oil fields, refineries and petrol stations, in fixed proportions.
+The 1907 deal joined Royal Dutch, which pumped oil in the Dutch East Indies, with Shell Transport, a British company that shipped and sold oil, to stand up to Standard Oil. The two parents did not merge in 1907. They owned the operating companies together, 60 to 40, and shared their profits in that ratio, so a Royal Dutch share and a Shell Transport share were claims on the same oil fields, refineries and petrol stations, in fixed proportions.
 
 That makes the price of one share a check on the other. Converted to the terms on which they were swapped in 2005, the two should have cost exactly the same, and any gap between them is the premium or discount investors put on one parent over the other. Through the 1990s that gap was large:
 
@@ -56,21 +56,21 @@ premium = (close["SHEL"] / close["RDS-B"] - 1).loc["1995-01-01":"2005-07-19"]
 {% endcapture %}
 {% include ft-chart.html id="shu-gap" src="/assets/data/article-charts.json" label="Premium of Royal Dutch over Shell Transport at the 2005 exchange terms, weekly, 1995 to July 2005" code=code_gap mcp="What were the daily closing prices of SHEL and RDS-B from 1 January 1995 to 19 July 2005?" %}
 
-**From 1995 until the summer of 2002 Royal Dutch cost on average about 8% more than its slice of the group was worth at Shell Transport's price.** In the autumn of 1998, when markets were in turmoil after Russia's default, the premium reached almost a fifth.
+**In the second half of the 1990s Royal Dutch cost about a tenth more than its slice of the group was worth at Shell Transport's price.** In the autumn of 1998, when markets were in turmoil after Russia's default, the premium reached almost a fifth. In 2000 and 2001 it shrank to about nothing, and in the first months of 2002 it came back to about 6%.
 
-On paper that is free money: sell the expensive twin, buy the cheap one and wait for the prices to meet. The trouble is that nothing forced them to meet on any given date, so a trader could be right about the value and still lose money for years while the gap grew. Kenneth Froot and Emil Dabora, who studied Royal Dutch and Shell and other pairs like them, found that the price of each twin moved with the stock market where it was traded most.[^froot] Royal Dutch was traded most in New York and Amsterdam, Shell Transport in London. My reading is that the premium was what that American and Dutch demand was worth, and what happened in 2002 fits that reading.
+On paper that is free money: sell the expensive twin, buy the cheap one and wait for the prices to meet. The trouble is that nothing forced them to meet on any given date, so a trader could be right about the value and still lose money for years while the gap grew. Kenneth Froot and Emil Dabora, who studied Royal Dutch and Shell and other pairs like them, found that the price of each twin moved with the stock market where it was traded most.[^froot] Royal Dutch was traded most in New York and Amsterdam, Shell Transport in London. My reading is that the premium was what that American and Dutch demand was worth, and what happened in July 2002 fits that reading.
 
-## The Gap Closed in One Day, Three Years Before the Merger
+## Leaving the S&P 500 Took the Premium Away in a Day
 
 Royal Dutch was one of the few foreign companies in the S&P 500, the index that a large share of American pension and index money follows. On 9 July 2002, after the close, Standard & Poor's said it would replace all seven non-American companies in the index, Royal Dutch among them, with American ones from 19 July.[^sp] Every fund that tracked the index would have to sell its Royal Dutch shares, and Shell Transport, which was not in the index, was not affected.
 
-**Royal Dutch's premium fell from about 6% to 1% the next day.** By the day it left the index it was even a little cheaper than Shell Transport. The business had not changed at all that week, only who had to own one of its two shares. In the two years that followed, the twins traded close to parity, and when the merger was proposed the gap was about zero.
+**Royal Dutch's premium fell from about 6% to 1% the next day.** By the day it left the index it was even a little cheaper than Shell Transport. Nothing about the business changed that week. Index funds simply had to sell one of its two shares. In the two years that followed, Royal Dutch traded at a small discount or close to parity, and when the merger was proposed the gap was about zero.
 
 ## The Reserves Scandal Made It One Company
 
 What did end the two-company structure was the [reserves scandal of 2004](/articles/shell-reserves-scandal-2004), when Shell admitted that a fifth of its proved reserves did not meet the rules. The group was run by a committee of managing directors drawn from both parents, with no single chief executive who answered for the figures. Shell's own case for the merger was a single chairman, a single chief executive and clear lines of authority.
 
-On 28 October 2004 both boards proposed to put the two parents under one new company, Royal Dutch Shell plc, incorporated in Britain with its headquarters and tax residence in the Netherlands. Royal Dutch shareholders would receive 60% of it in A shares, and Shell Transport shareholders 40% in B shares.[^unify] The new company had one board, with Aad Jacobs as its chairman and Jeroen van der Veer as its chief executive.[^prospectus] In London the shares did a little better than the market until the merger was completed, and after that they moved with the oil price:
+On 28 October 2004 both boards proposed to put the two parents under one new company, Royal Dutch Shell plc, incorporated in Britain with its headquarters and tax residence in the Netherlands. Royal Dutch shareholders would receive 60% of it in A shares, and Shell Transport shareholders 40% in B shares.[^unify] The new company had one board, with Aad Jacobs as its chairman and Jeroen van der Veer as its chief executive.[^prospectus] Between the proposal and the first day of the new company, the shares in London rose about twice as much as the market:
 
 {% capture code_price %}
 ```python
@@ -94,13 +94,13 @@ price = price / price.iloc[0] * 100
 {% endcapture %}
 {% include ft-chart.html id="shu-price" src="/assets/data/article-charts.json" label="Share price of Shell against the FTSE 100 in London, 27 October 2004 = 100, 2004 to 2007 and 2004 to 2025" code=code_price mcp="What were the closing prices of SHEL.L and the FTSE 100 (^FTSE) on 27 October 2004, 19 July 2005, 31 December 2007 and 31 December 2025?" %}
 
-**By the end of 2007 Shell's shares were about 42% above their level of the day before the proposal, almost the same as the FTSE 100.** A new legal structure does not change how much oil a company pumps or what it sells it for, and the rising oil price lifted Shell and the other oil companies in the index alike. What the merger changed was who was in charge, and that does not show in a share price within a few months.
+**By the end of 2007 that lead was gone: Shell's shares were about 42% above their level of the day before the proposal, almost the same as the FTSE 100.** A new legal structure does not change how much oil a company pumps or what it sells it for, so I would not credit the merger with the early gain. What it changed was who was in charge, and that does not show in a share price within a few months.
 
 In 2025 Shell earned about $18 billion on revenue of about $267 billion. At the end of December 2025 its share price in London was a little under twice its level of October 2004, while the FTSE 100 was a little over twice as high, both without dividends.
 
 ## One Company, Still Two Prices
 
-The merger left one thing of the old structure in place. To keep the tax on dividends the same for every shareholder, the A shares received their dividends from the Netherlands and the B shares from Britain. Both got the same dividend before tax, but the Netherlands took dividend tax from the A dividends at source, while the B dividends, paid out of Britain, were free of it.[^prospectus] For most years the A share was the cheaper of the two:
+The merger did not end the gap between the two halves either. In the months after the proposal Royal Dutch slipped to a discount of about 4% to 5%, and the A shares that replaced it kept that discount. The merger had left one thing of the old structure in place: to keep the tax on dividends the same for every shareholder, the A shares received their dividends from the Netherlands and the B shares from Britain. Both got the same dividend before tax, but the Netherlands took dividend tax from the A dividends at source, while the B dividends, paid out of Britain, were free of it.[^prospectus] My reading is that this tax is why the A share was the cheaper of the two in most years:
 
 {% capture code_classes %}
 ```python
@@ -123,9 +123,9 @@ premium = (close["SHEL"] / close["RDS-B"] - 1).loc["2005-07-20":"2022-01-28"]
 {% endcapture %}
 {% include ft-chart.html id="shu-classes" src="/assets/data/article-charts.json" label="Premium of the A share over the B share of Royal Dutch Shell, weekly, July 2005 to January 2022" code=code_classes mcp="What were the daily closing prices of SHEL and RDS-B from 20 July 2005 to 28 January 2022?" %}
 
-**Even as one company, Shell traded at two prices, on average about 3% apart, for another sixteen years.** The gap reached about 9% in 2014, and in a few years it turned the other way, with the A share the dearer one, which the tax alone does not explain. At the end of 2021 Shell moved its tax residence to Britain, and in January 2022 it dropped "Royal Dutch" from its name and turned the A and B shares into a single line.[^simplify] From that day there was one Shell share and one price.
+**Even as one company, Shell traded at two prices, on average about 3% apart, for another sixteen years.** The gap reached about 9% in 2014, and in a few years it turned the other way, with the A share the dearer one, which the tax alone does not explain. In December 2021 Shell moved its tax residence to Britain, where the company was incorporated, and in January 2022 it changed its name to Shell plc and turned the A and B shares into a single line.[^simplify] From that day there was one Shell share and one price.
 
-## Then and Now: BHP's Discount Closed With the Announcement
+## Then and Now: BHP's Discount Halved in a Day
 
 BHP, the mining group, had the same structure from 2001, when BHP of Australia merged with Billiton of London. BHP Group Limited in Australia and BHP Group Plc in Britain owned the business together, and one share of each had the same claim on it. Plc shares were mostly held in Britain and Limited shares in Australia, where investors also get a tax credit for the company tax already paid on a dividend, and for years the Plc shares were the cheaper of the two:
 
@@ -156,11 +156,11 @@ factor = (before + dividends.loc[ex_date]) / before
 premium = (close["BBL"] / (close["BHP"] * factor) - 1).loc["2016-01-01":"2022-01-28"]
 ```
 {% endcapture %}
-{% include ft-chart.html id="shu-then-now" src="/assets/data/article-charts.json" label="Premium or discount of BHP Group Plc to BHP Group Limited in New York, weekly, 2016 to January 2022" code=code_then_now mcp="What were the daily closing prices of BBL and BHP from 1 January 2016 to 28 January 2022?" %}
+{% include ft-chart.html id="shu-then-now" src="/assets/data/article-charts.json" label="Premium or discount of BHP Group Plc to BHP Group Limited in New York, weekly, 2016 to January 2022" code=code_then_now mcp="What were the daily closing prices of BBL and BHP from 1 January 2016 to 28 January 2022, and the dividends and closing prices of BHP.AX in May 2022?" %}
 
-On 17 August 2021 BHP said it intended to unify its two companies into one, with its main listing in Australia.[^bhp] **The Plc discount went from about 16% to 7% in one day, and on 28 January 2022, when each Plc share was swapped for a Limited share, it was gone.** For years before that, the Plc shares had cost about an eighth less than Limited's. My reading is that the tax credit made Limited's dividends worth more to the Australians who held them.
+On 17 August 2021 BHP said it intended to unify its two companies into one, with its main listing in Australia. **The Plc discount went from about 16% to 7% in one day, and at the end of January 2022, when each Plc share was swapped for a Limited share, it was gone.** On the day of the announcement the swap still needed approvals, and BHP expected it in the first half of 2022.[^bhp] For years before that, the Plc shares had cost about an eighth less than Limited's. My reading is that the tax credit made Limited's dividends worth more to the Australians who held them.
 
-The two cases ran in a different order. At BHP the gap was still there when the merger was announced, and the announcement closed it, because from then on there was a date on which one Plc share would become one Limited share, whoever held it. At Shell the index change of 2002 had already done that work, and the merger of 2005 found two prices that agreed. For any company with two listed lines on one business, what I would watch is the gap to parity, who holds each line, and whether anything sets a date on which the two must meet.
+The two cases ran in a different order. At BHP the gap was wide when the unification was announced, and the announcement more than halved it, because from then on one Plc share was expected to become one Limited share within months, whoever held it. At Shell the index change of 2002 had already taken the premium away, and the merger of 2005 was followed by a new gap, between two classes of shares that were taxed differently. For any company with two listed lines on one business, what I would watch is the gap to parity, who holds each line, and whether anything sets a date on which the two must meet.
 
 [^froot]: [Kenneth A. Froot and Emil M. Dabora, "How are stock prices affected by the location of trade?", Journal of Financial Economics 53(2), 1999](https://ideas.repec.org/a/eee/jfinec/v53y1999i2p189-216.html){:target="_blank"}
 [^sp]: [Standard & Poor's, "Standard & Poor's announces changes to the S&P indices: seven non-U.S. companies to be replaced", 9 July 2002 (as published by Mondo Visione)](https://mondovisione.com/news/standard-and-poors-announces-changes-to-the-sandp-indices-seven-nonus-companies--2011124){:target="_blank"}
