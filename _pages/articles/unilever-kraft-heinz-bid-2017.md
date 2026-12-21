@@ -1,11 +1,11 @@
 ---
 title: "Kraft Heinz's $143 Billion Bid: Unilever Borrowed to Say No"
-seo_title: "Unilever and the 2017 Kraft Heinz Bid: Margins, Buybacks and Shares"
+seo_title: "Unilever and the 2017 Kraft Heinz Bid: Buybacks and Debt"
 date: 2032-10-12 15:00:00 +0200
 last_modified_at: 2032-10-12
 permalink: /articles/unilever-kraft-heinz-bid-2017
 excerpt: "Kraft Heinz offered about $143 billion for Unilever in February 2017 and walked away two days later. To keep investors on its side, Unilever paid out about €19.5 billion in two years and its debt rose by half."
-description: "Unilever and the Kraft Heinz bid of February 2017: the rejected offer, the margin target, the buybacks and the debt that followed, and the share prices of both companies to 2025."
+description: "Unilever and the Kraft Heinz bid of 2017: the rejected $143 billion offer, the margin target, buybacks paid with debt, and both share prices to 2025."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -130,11 +130,11 @@ rebased = rebased / rebased.iloc[0] * 100
 
 **By the end of 2019 Unilever's shares were about 30% above their level before the offer, while those of Kraft Heinz had lost almost two thirds.** Had Unilever accepted, its shareholders would have been paid partly in Kraft Heinz shares. The data can't say how Unilever would have done under Kraft Heinz's owners, only that the bidder's own business did far worse than the company it had wanted to buy.
 
-The years after were less kind to Unilever. Polman stepped down at the end of 2018, Unilever moved to a single parent company in London in 2020, a large offer it made itself for a health products business of GSK was turned down in 2022, and in December 2025 it demerged its ice cream business. On 31 December 2025 Unilever's shares were about 36% above their level before the offer, almost exactly what the FTSE 100 had gained over the same years. Kraft Heinz's shares were about 72% lower. These are prices without dividends, which both companies paid every year.
+The years after were less kind to Unilever. Polman stepped down at the end of 2018, Unilever moved to a single parent company in London in 2020, a large offer it made itself for a health products business of GSK was turned down in 2022, and in December 2025 it demerged its ice cream business. On 31 December 2025 Unilever's shares were about 36% above their level before the offer, almost exactly what the FTSE 100 had gained over the same years, or a few percent more counting the ice cream shares its shareholders received. Kraft Heinz's shares were about 72% lower. These are prices without dividends, which both companies paid every year.
 
 ## Then and Now: Anglo American Kept Part of BHP's Premium
 
-Anglo American, the London-listed mining company, went through the same thing in 2024. On 25 April it confirmed that BHP, the largest mining company in the world, had made a takeover proposal. Anglo turned it down, and two higher proposals after it. On 14 May, under that pressure, it set out a plan to sell or demerge De Beers, its diamond business, to demerge its platinum business and to sell its coal mines for steelmaking, while weighing its options for nickel.[^anglo] On 29 May BHP said that it would not make a firm offer.[^bhp] The shares followed much the same path as Unilever's:
+Anglo American, the London-listed mining company, went through the same thing in 2024. On 25 April it confirmed that BHP, the largest mining company in the world, had made a takeover proposal. Anglo turned it down, and the higher proposals that followed. On 14 May, under that pressure, it set out a plan to sell or demerge De Beers, its diamond business, to demerge its platinum business and to sell its coal mines for steelmaking, while weighing its options for nickel.[^anglo] On 29 May BHP said that it would not make a firm offer.[^bhp] The shares followed much the same path as Unilever's:
 
 {% capture code_then_now %}
 ```python
@@ -170,7 +170,7 @@ For a company that has turned down a bid, I would watch its share price against 
 
 **Source:** Unilever's (ULVR.L) yearly accounts for 2010 to 2025 and its daily closing prices from 3 January 2017 to 31 December 2025, with Kraft Heinz (KHC) and the FTSE 100 (^FTSE), are from FinancialModelingPrep, as are Anglo American's (AAL.L) daily closing prices from 2 April to 31 December 2024. The offer, the review, the spreads sale, the head office plan and the Anglo American events follow the sources above.
 
-**How the series is built:** Unilever reports in euros and its financial year is the calendar year. The figures for 2025 are for Unilever without its ice cream business, which it demerged in December 2025, so revenue fell from €60.8 billion in 2024 to €50.5 billion. Operating margin is reported operating income divided by revenue. Buybacks and dividends are the cash paid in each year, from the cash flow statement; free cash flow is cash from operations minus capital spending. Prices are without dividends, in each company's own currency and as adjusted by FinancialModelingPrep for changes in the number of shares and for the ice cream demerger. Kraft Heinz's write-down was announced on 21 February 2019 after the close in New York, so its shares reacted on 22 February.
+**How the series is built:** Unilever reports in euros and its financial year is the calendar year. The figures for 2025 are for Unilever without its ice cream business, which it demerged in December 2025, so revenue fell from €60.8 billion in 2024 to €50.5 billion. Operating margin is reported operating income divided by revenue. Buybacks and dividends are the cash paid in each year, from the cash flow statement; free cash flow is cash from operations minus capital spending. Prices are without dividends, in each company's own currency and as adjusted by FinancialModelingPrep for changes in the number of shares, including Unilever's consolidation of eight new shares for every nine in December 2025; they leave out the shares of the ice cream business that Unilever's shareholders received at the same time. Kraft Heinz's write-down was announced on 21 February 2019 after the close in New York, so its shares reacted on 22 February.
 
 **What I did to it:** every price series is set to 100 at the last close before the bid or approach became public (16 February 2017 and 24 April 2024). Unilever rose 13.4% on 17 February 2017 (FTSE 100 +0.3%), fell 6.6% on 20 February and rose 5.7% on 22 February; on 30 June 2017 it stood at 124.1 and the FTSE 100 at 100.5. The operating margin was 14.8% in 2016, 16.7% in 2017, 24.8% in 2018, 16.8% in 2019, 16.4% in 2020 and 17.9% in 2025. Dividends and buybacks were €9.14 billion in 2017 and €10.35 billion in 2018, against free cash flow of €6.37 billion and €5.99 billion. Total debt was €16.34 billion at the end of 2016, €23.83 billion at the end of 2017 and €24.88 billion at the end of 2018. On 31 December 2019 Unilever stood at 130.0 and Kraft Heinz at 36.8; on 31 December 2025 Unilever at 136.0, Kraft Heinz at 27.8 and the FTSE 100 at 136.5. Kraft Heinz fell 27.5% on 22 February 2019. Anglo American rose 16.1% on 25 April 2024 and stood at 107.2 on 31 December 2024, with the FTSE 100 at 101.6. The long price chart shows the last close of each week.
 

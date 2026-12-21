@@ -99,7 +99,7 @@ def charts() -> tuple[dict, dict]:
         "title": "Operating margin of Unilever",
         "subtitle": "Operating income as a share of revenue, 2010 to 2025",
         "note": [
-            "This is the reported operating margin, after restructuring costs and one-off gains. Unilever's target of 20% by 2020 was for its own underlying margin, which leaves those out; that margin was 19.1% in 2019 and 18.5% in 2020.",
+            "This is the reported operating margin, after restructuring costs and one-off gains. Unilever's target of 20% by 2020 was for its own underlying margin, which leaves those out; that margin was 18.5% in 2020.",
             "2018 is lifted by the gain on selling the spreads business to KKR. The figures for 2025 are for Unilever without its ice cream business, which it demerged in December 2025.",
         ],
         "source": SOURCE,
@@ -125,7 +125,6 @@ def charts() -> tuple[dict, dict]:
         "subtitle": "Billions of euros, 2012 to 2025",
         "note": [
             "Buybacks are the cash spent on buying back Unilever's own shares in the year, and dividends the cash paid out. Debt is all borrowings at the end of each year, short and long term.",
-            "The buybacks of 2018 include the €6 billion programme Unilever started after it had sold the spreads business.",
         ],
         "source": SOURCE,
         "tabs": [
@@ -174,7 +173,7 @@ def charts() -> tuple[dict, dict]:
         "subtitle": "Weekly close, 16 February 2017 = 100",
         "note": [
             "Prices are without dividends, each in its own currency: Unilever in pence in London, Kraft Heinz in dollars in New York. The FTSE 100 is the index of the largest companies listed in London.",
-            "Prices are as adjusted by the data provider, including for the ice cream business Unilever demerged in December 2025, so they can differ from those quoted at the time.",
+            "Prices are as adjusted by the data provider for changes in the number of shares, including the consolidation of eight new Unilever shares for every nine in December 2025. They do not include the shares of the ice cream business that Unilever's shareholders received at the same time, so from then on Unilever's line understates what a shareholder held by a few percent.",
         ],
         "source": PRICES,
         "tabs": [
