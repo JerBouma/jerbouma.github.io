@@ -190,8 +190,17 @@
 // seven chapters: the last card takes the whole row instead of standing alone
 .modelling-intro .page__content .mi-path > .mi-step:last-child { grid-column: 1 / -1; }
 
+// On phones the chapter path is a compact list: number, question and title.
+@media (max-width: 760px) {
+  .modelling-intro .page__content .mi-path { gap: 8px; }
+  .modelling-intro .page__content .mi-path .mi-step { padding: 12px 14px; gap: 2px; }
+  .modelling-intro .page__content .mi-path .mi-step__top { margin-bottom: 2px; i { display: none; } }
+  .modelling-intro .page__content .mi-path .mi-step__top { position: absolute; right: 14px; top: 10px; }
+  .modelling-intro .page__content .mi-path :is(.mi-step__text, .mi-step__more) { display: none; }
+}
+
 // Drawn components for the modelling guide: rows of components joined by arrows (mf-flow),
-// worked examples (mf-case) and architecture diagrams (mf-arch).
+// and architecture diagrams (mf-arch).
 // One colour per kind of component, the same on every page.
 .mf-t-user, .mf-t-you { --c: #22c55e; }
 .mf-t-controller { --c: #f59e0b; }
