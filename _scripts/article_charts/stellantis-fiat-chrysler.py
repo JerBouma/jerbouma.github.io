@@ -68,7 +68,7 @@ def charts() -> tuple[dict, dict]:
         "title": "Revenue of Fiat, FCA and Stellantis",
         "subtitle": "Billions of euros, by calendar year, 2010 to 2025",
         "note": [
-            "Revenue of the listed company: Fiat until 2014, Fiat Chrysler Automobiles (FCA) until 2020 and Stellantis from 2021, as FinancialModelingPrep reports it. Fiat consolidated Chrysler from 1 June 2011, when its stake passed half, so 2011 holds seven months of Chrysler. 2010 is restated without the trucks and tractors of Fiat Industrial, which Fiat demerged on 1 January 2011.",
+            "Revenue of the listed company: Fiat until 2014, Fiat Chrysler Automobiles (FCA) until 2020 and Stellantis from 2021, as FinancialModelingPrep reports it. Fiat consolidated Chrysler from 1 June 2011, when it took control with 46% of the shares (it passed half that July), so 2011 holds seven months of Chrysler. 2010 is restated without the trucks and tractors of Fiat Industrial, which Fiat demerged on 1 January 2011.",
             "Ferrari is included until its spin-off at the start of 2016 and Peugeot, Citroën and Opel from the merger with PSA on 16 January 2021.",
         ],
         "source": SOURCE,
@@ -90,7 +90,7 @@ def charts() -> tuple[dict, dict]:
         "title": "Operating margin of Fiat, FCA and Stellantis",
         "subtitle": "Operating income as a share of revenue, by calendar year, 2010 to 2025",
         "note": [
-            "Operating income divided by revenue, both as FinancialModelingPrep reports them. Operating income here is after restructuring charges and write-downs, so it is lower in 2025 than the adjusted operating income Stellantis puts first in its results, which leaves those charges out.",
+            "Operating income divided by revenue, both as FinancialModelingPrep reports them. Operating income here is after restructuring charges and write-downs. In 2025 Stellantis took about €25 billion of such charges on revenue of €154 billion, so its margin here is -14.5%, against -0.5% on the adjusted operating income it puts first in its results, which leaves those charges out.",
         ],
         "source": SOURCE,
         "tabs": [

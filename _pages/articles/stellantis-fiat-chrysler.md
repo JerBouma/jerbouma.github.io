@@ -19,7 +19,7 @@ cover:
   alt: "A long, low grey factory hall behind a wire fence and a field of tall grass and wild flowers, with mounds of gravel in front of it and a blue summer sky above."
   credit: "The west end of the Belvidere Assembly Plant in Illinois during its closure, photo by Morlack7, July 2026, CC0 (Wikimedia Commons)"
   link: "https://commons.wikimedia.org/wiki/File:Belvidere_Assembly_Plant_South_Summer_2026_West_End.jpg"
-  position: "65% 60%"
+  position: "50% 62%"
   creator: "Morlack7"
   license: "https://creativecommons.org/publicdomain/zero/1.0/"
 ---
@@ -32,7 +32,7 @@ Did taking over Chrysler make Fiat a better business, or only a bigger one? It m
 
 Chrysler went bankrupt the same spring as General Motors, in the worst year for American car sales in decades. Its owner, the private equity firm Cerberus, had bought it from Daimler only in 2007, and the US Treasury had kept it going since the end of 2008 with emergency loans. The Obama administration's car task force would only lend more if Chrysler found a partner, and Fiat was the one that wanted it.
 
-The bankruptcy took six weeks. On 10 June 2009 a new Chrysler bought the old one's factories and brands, owned for the most part by the healthcare trust of the United Auto Workers union, with smaller stakes for the US and Canadian governments and Fiat's 20%.[^close] Fiat could earn more shares by building a fuel-efficient Fiat engine in America and selling Chrysler cars abroad. In the spring of 2011 Chrysler repaid its government loans, and Fiat bought its way past half. From June 2011 it counted Chrysler's sales as its own:
+The bankruptcy took six weeks. On 10 June 2009 a new Chrysler bought the old one's factories and brands, owned for the most part by the healthcare trust of the United Auto Workers union, with smaller stakes for the US and Canadian governments and Fiat's 20%.[^close] Fiat could earn more shares by building a fuel-efficient Fiat engine in America and selling Chrysler cars abroad. In the spring of 2011 Chrysler repaid its government loans, which gave Fiat control of the company, and that summer Fiat bought out the US Treasury to own more than half. From June 2011 it counted Chrysler's sales as its own:
 
 {% capture code_revenue %}
 ```python
@@ -50,7 +50,7 @@ revenue = (income["Revenue"] / 1e9).loc["2010":"2025"]
 {% endcapture %}
 {% include ft-chart.html id="stl-revenue" src="/assets/data/article-charts.json" label="Revenue of Fiat, FCA and Stellantis in billions of euros, 2010 to 2020 and 2010 to 2025" code=code_revenue mcp="What was the revenue of Stellantis (STLAM.MI), formerly Fiat and Fiat Chrysler Automobiles, for each year from 2010 to 2025, in euros, from FinancialModelingPrep?" %}
 
-**Fiat's revenue went from about €36 billion in 2010 to €84 billion in 2012.** Almost all of that was Chrysler. Fiat had been a European carmaker with a strong hand in Brazil, selling small cars at low prices in a European market that was shrinking after the euro crisis. Chrysler brought Jeep and the Ram pickups, the most profitable vehicles in the group, and the American market, where they sold. On 1 January 2014 Fiat agreed to buy the rest of Chrysler from the union trust for $3.65 billion, about half of it paid out of Chrysler's own cash.[^veba] That October the combined company, Fiat Chrysler Automobiles, listed in New York.
+**Fiat's revenue went from about €36 billion in 2010 to €84 billion in 2012.** Almost all of that was Chrysler. Fiat had been a European carmaker with a strong hand in Brazil, selling small cars at low prices in a European market that was shrinking after the euro crisis. Chrysler brought Jeep and the Ram pickups, the most profitable vehicles in the group, and the American market, where they sold. On 1 January 2014 Fiat agreed to buy the rest of Chrysler from the union trust for $3.65 billion.[^veba] That October the combined company, Fiat Chrysler Automobiles, listed in New York.
 
 ## Bigger, but Earning the Same on Each Car
 
@@ -71,15 +71,15 @@ operating_margin = toolkit.ratios.get_operating_margin()
 {% endcapture %}
 {% include ft-chart.html id="stl-margin" src="/assets/data/article-charts.json" label="Operating margin of Fiat, FCA and Stellantis, 2010 to 2020 and 2010 to 2025" code=code_margin mcp="What was the operating margin of Stellantis (STLAM.MI), formerly Fiat and Fiat Chrysler Automobiles, for each year from 2010 to 2025, from FinancialModelingPrep?" %}
 
-**From 2010 to 2020 the margin averaged about 4.5%, and in no year did it reach 7%.** Its costs had grown just as fast as its sales. Chrysler's profits in America were eaten up by losses in Europe, where Fiat had too many factories for the cars it sold, and by the cost of developing models for two sets of brands. Marchionne said as much himself. In the spring of 2015 he gave analysts a presentation called "Confessions of a Capital Junkie", which argued that carmakers spent billions developing the same parts side by side and earned less than their capital cost. He proposed a merger to General Motors, which turned him down.[^junkie]
+**From 2010 to 2020 the margin averaged about 4.5%, and in no year did it reach 7%.** Its costs had grown just as fast as its sales. Chrysler's profits in America were eaten up by losses in Europe, where Fiat had too many factories for the cars it sold, and by the cost of developing models for two sets of brands. Marchionne said as much himself. In the spring of 2015 he gave analysts a presentation called "Confessions of a Capital Junkie", which argued that carmakers spent billions developing the same parts side by side and earned less than their capital cost. He made no secret that he hoped for a merger with General Motors, and GM's chief executive Mary Barra turned the idea down.[^junkie]
 
 The merger came after his death. In 2019 FCA tried Renault, then agreed terms with PSA, the owner of Peugeot, Citroën and Opel, and on 16 January 2021 the two became Stellantis, with PSA's chief executive Carlos Tavares in charge.[^merger] For three years the margin was above 10%. The data shows the timing, not the cause: those were also the years of the chip shortage, when carmakers could build fewer cars than buyers wanted and every carmaker charged more for each one.
 
-By 2024 that was over. Stellantis had too many unsold cars in America at prices buyers would not pay, and Tavares resigned that December. In 2025 Stellantis lost about €22 billion on revenue of €154 billion, its first loss as Stellantis, after writing off about €25 billion of electric car plans, factories and other costs.[^fy2025] Without those charges it would have been close to breaking even.
+By 2024 that was over. Stellantis had too many unsold cars in America at prices buyers would not pay, and Tavares resigned that December. In 2025 Stellantis lost about €22 billion, its first loss as Stellantis, after writing off a large part of its plans for electric cars along with factories and other costs.[^fy2025] Without those charges it would have been close to breaking even.
 
 ## Paying Down the Debt Before the Next Deal
 
-Chrysler came with debts of its own, and Marchionne set himself a target: by the end of his plan in 2018 the group would hold more cash than it owed. Net debt, the debt left after counting the cash a company holds, shows how close he came:
+Chrysler came with debts of its own, and Marchionne set himself a target: by the end of his plan in 2018 the group would hold more cash than it owed. Net debt is what a company owes after subtracting the cash it holds, and he got it down year after year:
 
 {% capture code_debt %}
 ```python
@@ -101,7 +101,7 @@ net_debt = ((balance["Total Debt"] - balance["Cash and Cash Equivalents"]) / 1e9
 
 ## Shares That Paid for the Deals
 
-Much of what shareholders gained came from the deals themselves. Fiat's shareholders kept the shares of Fiat Industrial and Ferrari they received, so the line below counts those as if they had been sold and the money put back into Fiat:
+Much of what shareholders gained came from the deals themselves, including the trucks and Ferrari that Fiat handed to them as separate companies. For years the market barely noticed Chrysler, and then it did:
 
 {% capture code_price %}
 ```python
@@ -154,11 +154,11 @@ A merger can save a carmaker that is too small to pay for its own new models, as
 
 [^treasury]: [US Treasury, "Chrysler restructuring fact sheet", 30 April 2009](https://home.treasury.gov/system/files/136/Chrysler-restructuring-factsheet_043009.pdf){:target="_blank"}
 [^close]: [The Christian Science Monitor, "Fiat closes Chrysler deal, with no money down", 10 June 2009](https://www.csmonitor.com/Business/new-economy/2009/0610/fiat-closes-chrysler-deal-with-no-money-down){:target="_blank"}
-[^veba]: [CNN Money, "Fiat to buy rest of Chrysler", 1 January 2014](https://money.cnn.com/2014/01/01/news/companies/fiat-chrysler/){:target="_blank"}
-[^junkie]: [Bloomberg, "Fiat CEO's Auto-Merger Confession Called 'Spot On' by Investors", 26 May 2015](https://www.bloomberg.com/news/articles/2015-05-26/fiat-ceo-s-auto-merger-confession-called-spot-on-by-investors){:target="_blank"}
+[^veba]: [CBS News (Associated Press), "Fiat to pay $3.65B for remaining Chrysler shares", 1 January 2014](https://www.cbsnews.com/news/fiat-to-pay-365b-for-remaining-chrysler-shares/){:target="_blank"}
+[^junkie]: [Fortune, "Why Fiat Chrysler's CEO may be making the case for a merger", 7 May 2015](https://fortune.com/2015/05/07/fiat-chrysler-automobiles-sergio-marchionne/){:target="_blank"}
 [^merger]: [Stellantis, "The merger of FCA and Groupe PSA has been completed", 16 January 2021](https://www.stellantis.com/en/news/press-releases/2021/january/the-merger-of-fca-and-groupe-psa-has-been-completed){:target="_blank"}
 [^fy2025]: [Stellantis, "Full Year 2025 Results", 26 February 2026](https://www.stellantis.com/en/news/press-releases/2026/february/full-year-2025-results){:target="_blank"}
-[^july2018]: [Bloomberg, "Fiat's Manley Off to Rough Start With Lower Profit Outlook", 25 July 2018](https://www.bloomberg.com/news/articles/2018-07-25/fiat-chrysler-cuts-financial-targets-as-china-results-disappoint){:target="_blank"}
+[^july2018]: [Reuters via Business Standard, "Fiat Chrysler cuts 2018 outlook, shares tumble", 25 July 2018](https://www.business-standard.com/article/reuters/fiat-chrysler-cuts-2018-outlook-shares-tumble-118072501134_1.html){:target="_blank"}
 [^honda]: [Al Jazeera, "Honda, Nissan end merger talks, scuttling $60bn deal", 13 February 2025](https://www.aljazeera.com/news/2025/2/13/honda-nissan-end-merger-talks-scuttling-60bn-deal){:target="_blank"}
 
 ### Data and method
@@ -173,6 +173,6 @@ A merger can save a carmaker that is too small to pay for its own new models, as
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library ([financial statements docs](/projects/financetoolkit/docs/toolkit)). The Python button on each chart shows the code, and the MCP button has a question that returns the same data.
 
-**Further reading:** Austan Goolsbee and Alan Krueger (2015), "[A Retrospective Look at Rescuing and Restructuring General Motors and Chrysler](https://www.nber.org/papers/w21000){:target="_blank"}", Journal of Economic Perspectives 29(2), by two economists who took part in the decisions; and Sergio Marchionne (2015), "[Confessions of a Capital Junkie](https://ca.rbcwealthmanagement.com/documents/169408/2982518/Confessions+of+a+Capital+Junkie.pdf/cf0a127e-05dc-44c1-8d25-391819573099){:target="_blank"}", the presentation to analysts in which he made the case for car mergers.
+**Further reading:** Austan Goolsbee and Alan Krueger (2015), "[A Retrospective Look at Rescuing and Restructuring General Motors and Chrysler](https://www.nber.org/papers/w21000){:target="_blank"}", Journal of Economic Perspectives 29(2), by two economists who took part in the decisions; and Thomas Klier and James Rubenstein (2012), "[Detroit Back from the Brink? Auto Industry Crisis and Restructuring, 2008–11](https://www.chicagofed.org/publications/economic-perspectives/2012/2q-klier-rubenstein){:target="_blank"}", Federal Reserve Bank of Chicago Economic Perspectives 36(2), on how Chrysler and GM were restructured and what changed in their factories and costs.
 
 {% include ft-charts-script.html %}
