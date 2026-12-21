@@ -33,7 +33,7 @@ The instruction file is the README for your agent. Codex, GitHub Copilot and man
 # Equity analysis model
 
 Python 3.12, managed with uv. Layers: models/ (pure calculations),
-controllers/ (orchestration), views/ (charts), tests/ (mirrors models/).
+data/ (collects and cleans), controllers/ (choose data and call models), views/ (charts), tests/ (mirrors models/).
 
 ## Commands
 - Install: `uv sync`
@@ -42,7 +42,7 @@ controllers/ (orchestration), views/ (charts), tests/ (mirrors models/).
 
 ## Conventions
 - Percentages are stored as fractions (0.05, not 5).
-- Models never fetch data or plot. Controllers fetch, views plot.
+- Models never fetch data or plot. data/ fetches, views/ plot.
 - Every new function gets a test with expected values from a hand calculation.
 - Never rewrite recorded test results to make a test pass.
 - Add packages with `uv add`, never `pip install`, and say why a new package is needed.
@@ -94,7 +94,7 @@ The other blocks are advice. A hook is enforced:
 
 {% include mf-split.html ltitle="Hook" lsub="The tool runs it, every time" licon="shield-halved" logic="Blocks pip install, so packages go through uv|Blocks edits to .env|Blocks pushes to the main branch|Formats and lints after every edit" rtitle="Instruction, rule or skill" rsub="The agent follows it most of the time" ricon="book" agent="Which definition of profitability to use|How quarterly and annual figures combine|How to add a factor to the score|When a new package is justified" %}
 
-A hook is a command the tool runs by itself at a fixed moment, so it happens whether or not the agent remembers. If a practice must never be skipped, make it a hook. If it needs judgement, write a rule and review the result. For formatting and linting, {% include tip.html t="ruff" %} and {% include tip.html t="black" %} are the usual choices. Hooks are also the most powerful building block, because a hook is a script that runs with your permissions. Read every hook before you add it and keep each one small. In Claude Code, hooks are set in `.claude/settings.json`. This one runs a script before every shell command:
+A hook is a command the tool runs by itself at a fixed moment, so it happens whether or not the agent remembers. If a practice must never be skipped, make it a hook. If it needs judgement, write a rule and review the result. For formatting and linting, {% include tip.html t="ruff" %} does both. Hooks are also the most powerful building block, because a hook is a script that runs with your permissions. Read every hook before you add it and keep each one small. In Claude Code, hooks are set in `.claude/settings.json`. This one runs a script before every shell command:
 
 ```json
 {

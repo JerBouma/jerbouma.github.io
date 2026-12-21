@@ -187,6 +187,9 @@
   }
 }
 
+// seven chapters: the last card takes the whole row instead of standing alone
+.modelling-intro .page__content .mi-path > .mi-step:last-child { grid-column: 1 / -1; }
+
 // Drawn components for the modelling guide: rows of components joined by arrows (mf-flow),
 // worked examples (mf-case) and architecture diagrams (mf-arch).
 // One colour per kind of component, the same on every page.
@@ -708,6 +711,8 @@
 @media (max-width: 900px) { .mf-platform { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 600px) { .mf-platform { grid-template-columns: 1fr; } }
 
+:where(.mf-steps__step) { --c: var(--accent-color); }
+
 .mf-steps {
   list-style: none;
   margin: 1.2em 0 1.8em;
@@ -715,7 +720,6 @@
   counter-reset: none;
 
   &__step {
-    --c: var(--accent-color);
     position: relative;
     display: flex;
     gap: 14px;
@@ -1391,3 +1395,7 @@
 @media (max-width: 600px) {
   .mf-when li { grid-template-columns: minmax(0, 1fr); gap: 1px; }
 }
+
+.mf-platform[data-lane="own"] .mf-platform__lane:not(.mf-platform__lane--own),
+.mf-platform[data-lane="azure"] .mf-platform__lane:not(.mf-platform__lane--azure),
+.mf-platform[data-lane="databricks"] .mf-platform__lane:not(.mf-platform__lane--databricks) { display: none; }

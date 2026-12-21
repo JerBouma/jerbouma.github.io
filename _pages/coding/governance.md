@@ -50,7 +50,7 @@ The model card is the item that is easiest to keep next to the code. The agent c
 
 - **Purpose:** scores shares on profitability and balance sheet strength, to tilt the equity fund
 - **Data:** financial statements and prices from the governed data platform
-- **Validation:** adds 0.5% a year over the benchmark on the last 5 years out of sample, against 1.0% in the full backtest
+- **Validation:** excess return over the benchmark on years not used to build the score, next to the full backtest
 - **Limits:** not validated for small caps or after a change in the index, and the edge fades when many funds use the same signal
 - **Owner:** portfolio analytics, reviewed every quarter
 ```
@@ -59,7 +59,7 @@ Write the monitoring thresholds into the card before launch. A threshold agreed 
 
 ## Nine Risks, Each with an Owner
 
-Beyond the checklist the model can fail in nine ways. Each has one owner, one metric that shows it and a level at which the problem goes to someone higher:
+Beyond the checklist the model can fail in nine ways. Each needs one owner and one thing to watch:
 
 {% include mf-rows.html tone="agent" items="Model~Error against a simple benchmark, such as equal weights across the same shares~Model validation|Operations~Failed or late runs, such as a trade list that is not ready before the dealing cut-off~Operations|Concentration~Reliance on one data vendor or one model provider, so the design should let either be swapped~Architecture|Security~Instructions hidden in what the agent reads, such as a PDF that tells it to ignore its limits~Security|Privacy~Whether personal data may be sent to a language model at all~Privacy officer|Reputation~The wrong statement in front of a client~Communications|Fairness~Whether the model treats groups alike, which needs a chosen criterion~Model owner|Hallucination~The share of statements the data does not back~Model owner|Concept drift~The error on recent data compared with the past~Model owner" %}
 

@@ -15,7 +15,7 @@ sidebar:
 
 A model for an asset manager starts with a question that someone in the room has to answer. The equity fund from the introduction shows how this works: a EUR 2 billion fund tilts toward quality, and the backtest of that tilt returns 1.0% a year before costs. The business case in the earlier chapter arrives at EUR 5.5 million net a year once a 50% haircut is applied. That raises the questions of this chapter: which instruments are in the universe, which numbers feed the score, and how far can the 1.0% be trusted?
 
-Every section follows one flow. Tested code calculates the numbers, an AI agent reads the question and explains the result, and you keep the theory, the assumptions and the final call. Each answer is judged on three properties:
+The split is the same throughout. Tested code calculates the numbers, an AI agent reads the question and explains the result, and you keep the theory, the assumptions and the final call. Each answer is judged on three properties:
 
 {% include mf-cards.html cols="3" tone="agent" items="check~Correct~The number matches theory or a reported figure.|fingerprint~Consistent~The same question gives the same numbers, because they come from code and not from a fresh guess.|shield-halved~Reliable~The system flags what does not fit and asks, instead of filling the gap with a plausible value." %}
 
@@ -45,7 +45,7 @@ Pick an asset class. Each one has the questions an analyst would ask, with the r
 
 Equity questions ask what a company is worth and what drives its return. The model turns each into a formula with named inputs, such as the {% include tip.html t="dupont" label="DuPont split" %} of return on equity:
 
-{% include mf-cards.html cols="2" tone="logic" items="chart-pie~Why is Apple's return on equity so far above Microsoft's?~Microsoft earns more per sale (net margin 36.2% against 26.9%). Apple wins on turnover (1.15 against 0.50) and leverage (5.5 against 1.8). The parts multiply back to the return, and the year-ends differ, September against June.~Apple 171%|percent~What return should a stock earn?~3% risk-free plus a beta of 1.2 times a 5% premium is 9.0%, and a beta of 1 must give the market's 8%. The rate and the premium are assumptions, so you set them.~9.0%|star~Is the quality tilt worth it?~The score combines profitability and balance sheet strength, and its parts are checked against the DuPont split first. The backtest returns 1.0% a year before costs, and it must hold outside the period it was built on.~1.0% a year|clock~What is a share worth if its dividend grows for ever?~A dividend of 2.00 growing 4%, discounted at 9%, is worth 41.60. At 10% it is 34.67, a fall of 17%. Growth at or above the return is refused.~41.60" %}
+{% include mf-cards.html cols="2" tone="logic" items="chart-pie~Why is Apple's return on equity so far above Microsoft's?~Microsoft earns more per sale (net margin 36.2% against 26.9%). Apple wins on turnover (1.15 against 0.50) and leverage (5.5 against 1.8). The parts multiply back to the return, and the year-ends differ, September against June.~Apple 170%|percent~What return should a stock earn?~3% risk-free plus a beta of 1.2 times a 5% premium is 9.0%, and a beta of 1 must give the market's 8%. The rate and the premium are assumptions, so you set them.~9.0%|star~Is the quality tilt worth it?~The score combines profitability and balance sheet strength, and its parts are checked against the DuPont split first. The backtest returns 1.0% a year before costs, and it must hold outside the period it was built on.~1.0% a year|clock~What is a share worth if its dividend grows for ever?~A current dividend of 2.00 growing 4%, discounted at 9%, is worth 41.60. At 10% it is 34.67, a fall of 17%. Growth at or above the return is refused.~41.60" %}
 
 A valuation rests on a small gap between two rates, which is the lesson to give a portfolio manager. Costs and the haircut that decide the tilt are in [The Business Case](/modelling/business-case), and the test outside its period is in the evaluation section below.
 
@@ -57,7 +57,7 @@ Bonds are where the model gives exact answers, using {% include tip.html t="dura
 
 ### Derivatives
 
-{% include mf-cards.html cols="3" tone="logic" items="scale-balanced~What is the call worth, and how does it move?~Black-Scholes at a price and strike of 100, a 3% rate and 20% volatility gives a call of 9.41 and a put of 6.46. Delta is 0.60, gamma 0.019 and vega 0.39 per volatility point. Put-call parity checks that call minus put is 2.96.~Call 9.41|magnifying-glass~Is the put quote fair?~A one-year at-the-money put quoted at 7.00 sits 0.54 above the parity value of 6.46. The agent compares the quote but cannot move it, and the tolerance lives in code.~0.54 above parity|clock~What is a fair forward?~With a 3% rate and a 1% dividend yield a price of 100 gives a forward of 102.02, so a quote of 103 is 0.98 above it. A zero rate and yield give back the spot.~102.02" %}
+{% include mf-cards.html cols="3" tone="logic" items="scale-balanced~What is the call worth, and how does it move?~Black-Scholes for one year at a price and strike of 100, a 3% rate and 20% volatility gives a call of 9.41 and a put of 6.46. Delta is 0.60, gamma 0.019 and vega 0.39 per volatility point. Put-call parity checks that call minus put is 2.96.~Call 9.41|magnifying-glass~Is the put quote fair?~A one-year at-the-money put quoted at 7.00 sits 0.54 above the parity value of 6.46. The agent compares the quote but cannot move it, and the tolerance lives in code.~0.54 above parity|clock~What is a fair forward?~With a 3% rate and a 1% dividend yield a price of 100 gives a forward of 102.02, so a quote of 103 is 0.98 above it. A zero rate and yield give back the spot.~102.02" %}
 
 ### Alternatives
 
@@ -82,6 +82,8 @@ Should we tilt towards equities? Strategic asset allocation sets the policy weig
 The checks are that the weights sum to 100% and that the portfolio volatility comes out at 8%.
 
 ### ALM
+
+ALM is asset-liability management.
 
 What happens to our funding ratio if interest rates fall by one point? Both sides must be shocked with the same rule, which is the point of asset-liability work:
 

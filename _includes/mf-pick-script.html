@@ -32,3 +32,25 @@
   });
 })();
 </script>
+<script>
+// The platform grid: one lane at a time, all three without JavaScript.
+(function () {
+  [].forEach.call(document.querySelectorAll(".mf-platform"), function (grid) {
+    var bar = document.createElement("div"), names = [["own", "On your own"], ["azure", "Azure"], ["databricks", "Databricks"]];
+    bar.className = "mf-pick__bar";
+    function show(key) {
+      grid.setAttribute("data-lane", key);
+      [].forEach.call(bar.children, function (b) { b.setAttribute("aria-selected", b.value === key ? "true" : "false"); });
+    }
+    names.forEach(function (n) {
+      var b = document.createElement("button");
+      b.type = "button"; b.value = n[0]; b.textContent = n[1];
+      b.addEventListener("click", function () { show(n[0]); });
+      bar.appendChild(b);
+    });
+    var wrap = document.createElement("div"); wrap.className = "mf-pick";
+    grid.parentNode.insertBefore(wrap, grid); wrap.appendChild(bar); wrap.appendChild(grid);
+    show("own");
+  });
+})();
+</script>

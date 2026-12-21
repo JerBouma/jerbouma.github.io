@@ -33,16 +33,16 @@ With every outcome priced, the expected value follows from the performance you c
 
 Here is a question anyone who has owned a fund can follow. A fund of EUR 2 billion wants to know whether a model can pick better shares than the market, and whether it is worth building. The model gives each company a score for how profitable it is and how safe its finances are, and the fund buys more of the shares that score highest. On past years this would have earned 1.0% a year more than the market. That is a starting point and not yet a result: the model was tuned on those same years, and the future rarely repeats them in full.
 
-The prices in the table are assumptions, so replace them with your own before you trust the outcome:
+The figures in the table are assumptions, so replace them with your own before you trust the outcome:
 
-| What we know | Assumption |
+| Assumption | Value |
 |---|---|
 | Extra return on past data | 1.0% a year |
-| Share of it that does not repeat | 50% |
+| Share of it that repeats | 50% |
 | Extra trading costs | 0.15% a year of the fund |
 | Running costs, for data, team and review | EUR 1.5 million a year |
 
-Past results flatter a model, so the share that does not repeat is the assumption to look at first. The three cases on EUR 2 billion:
+Past results flatter a model, so the share that repeats is the assumption to look at first. The three cases on EUR 2 billion:
 
 {% include mf-cards.html cols="3" tone="data" items="chart-line~Expected: half of it repeats~The model adds 0.5% a year, 0.35% after trading costs: EUR 7.0 million, and EUR 5.5 million after running costs.~EUR 5.5 million|star~Best case: all of it repeats~The most this model could earn.~EUR 15.5 million|clock~Worst case: none of it repeats~Trading and running costs alone take this out of the fund each year.~-EUR 4.5 million" %}
 
@@ -66,7 +66,7 @@ Move the slider to see where the model stops paying for itself:
 
 {% include mf-haircut.html %}
 
-The break-even sits at 22.5%, so up to 77.5% of the past result can fail to repeat before the costs win. The gap between EUR 5.5 million and EUR 15.5 million is what a better signal could still win. A model with a small edge, low turnover and a modest cost base can be worth more than a flashier one that trades heavily.
+The break-even sits at 22.5%, so up to 77.5% of the past result can fail to repeat before the costs win. The gap between EUR 5.5 million and EUR 15.5 million is what the doubt about the past result is worth. A model with a small edge, low turnover and a modest cost base can be worth more than a flashier one that trades heavily.
 
 **How much of the past result repeats decides the business case.**
 
@@ -74,7 +74,7 @@ The break-even sits at 22.5%, so up to 77.5% of the past result can fail to repe
 
 The agent reads and drafts: it finds the fees and trading costs in your own documents, writes the cost table and the code above and explains the result. The prices and the decision stay with you, and the calculation stays in code so you can rerun it the day a price changes.
 
-The same table says what to measure once the model runs. The share that does not repeat matters most, because a live model is where you find out whether the past result was too kind. Building and checking the model is covered in [Designing Financial Models](/modelling/designing-financial-models).
+The same table says what to measure once the model runs. The share that repeats matters most, because a live model is where you find out whether the past result was too kind. Building and checking the model is covered in [Designing Financial Models](/modelling/designing-financial-models).
 
 The next chapters follow the build of a model in the order of a standard {% include tip.html t="crispdm" label="data project" %}, starting with the structure that keeps its calculations apart.
 

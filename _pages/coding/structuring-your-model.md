@@ -20,7 +20,7 @@ A model is built in the order of the standard {% include tip.html t="crispdm" la
 
 {% include mf-flow.html nodes="you~coins~Question~Business case|data~database~Data~What there is|logic~sitemap~Model~This chapter|test~list-check~Evaluation~Does it work?|agent~gauge-high~Deployment~In use" %}
 
-The arrows also point back. An evaluation often shows that the question was wrong, or that the data does not hold what the decision needs, and then you return to the step where the problem started. This chapter and the next cover the model step, where the agent writes most of its code.
+Work also flows back. An evaluation often shows that the question was wrong, or that the data does not hold what the decision needs, and then you return to the step where the problem started. This chapter and the next cover the model step, where the agent writes most of its code.
 
 ## Deciding on the Architecture
 

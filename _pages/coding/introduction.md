@@ -13,11 +13,11 @@ sidebar:
   nav: "modelling"
 ---
 
-<p class="mi-lead">AI coding agents now write most of the code in a financial model, but they can't decide what a good model looks like. This guide covers that part. It explains what each piece of a model does and why it is there, and how you steer an agent to build it the way you would. The result is agentic development applied to financial modelling in Python.</p>
+<p class="mi-lead">AI coding agents can write much of the code in a financial model, but they can't decide what a good model looks like. This guide covers that part. It explains what each piece of a model does and why it is there, and how you steer an agent to build it the way you would. The result is agentic development applied to financial modelling in Python.</p>
 
 I have spent thousands of hours building financial models in Python, at financial institutions and in open-source projects like the [Finance Toolkit](/projects/financetoolkit). The structure, the conventions and the testing approach in this guide come from that work, including the mistakes I learned the most from. Each chapter goes deep on one component and shows how to work on it with an agent.
 
-The guide follows one example from start to finish. A fund manager runs an equity fund of EUR 2 billion and wants to try a quality tilt. A model scores each share on profitability and balance sheet strength, and the portfolio leans toward the shares with the best scores. A backtest of that idea returns 1.0% a year before costs. Whether the fund should build the model at all depends on what survives the costs, the doubts about the backtest and the real world, and the guide returns to these numbers at every step.
+The guide follows one example from start to finish. A fund manager runs an equity fund of EUR 2 billion and wants to try a quality tilt. A model scores each share on profitability and balance sheet strength, and the portfolio leans toward the shares with the best scores. A backtest of that idea returns 1.0% a year before costs. The fund and its figures are an illustration. Whether the fund should build the model at all depends on what survives the costs, the doubts about the backtest and the real world, and the guide returns to these numbers at every step.
 
 ## What You Own
 
