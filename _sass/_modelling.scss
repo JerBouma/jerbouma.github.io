@@ -1305,3 +1305,23 @@
   }
   &__pane > h3 { margin-top: 0.9em; }
 }
+
+// Two by two (mf-grid2): the darker the cell, the more oversight
+.mf-grid2 {
+  display: grid;
+  grid-template-columns: 1.6em minmax(0, 1fr);
+  gap: 6px;
+  margin: 1.4em 0 1.8em;
+
+  &__y { writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; color: var(--text-muted); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+  &__x { grid-column: 2; text-align: center; color: var(--text-muted); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+  &__cells { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  &__cell { display: flex; flex-direction: column; gap: 4px; padding: 14px; border-radius: 12px; border: 1px solid var(--card-border);
+    em { color: var(--text-muted); font-size: 0.68rem; font-style: normal; text-transform: uppercase; letter-spacing: 0.06em; }
+    b { color: var(--text-primary); font-size: 0.9rem; line-height: 1.3; }
+    span { font-size: 0.8rem; line-height: 1.45; color: var(--text-secondary); }
+    &--1 { background: color-mix(in srgb, var(--accent-color) 6%, transparent); }
+    &--2, &--3 { background: color-mix(in srgb, var(--accent-color) 14%, transparent); }
+    &--4 { background: color-mix(in srgb, var(--accent-color) 28%, transparent); border-color: var(--accent-color); }
+  }
+}

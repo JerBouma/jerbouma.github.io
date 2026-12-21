@@ -1,12 +1,13 @@
 ---
 title: Structure your Model
-seo_title: "Structure a Financial Model in Python with AI Agents | Modelling"
+seo_title: "Structure a Python Financial Model with MVC"
 excerpt: "How to structure a financial model in Python so an AI agent can work in it: the model-view-controller pattern, how the layers link, which code and test conventions to give your agent and how to review what it writes."
-description: "Structure a Python financial model for AI agents: a short model-view-controller pattern, how the layers link, coding and testing conventions for agents and a review checklist for AI-written code."
+description: "Structure a financial model in Python for AI agents with model, view and controller layers, tests on top and a review checklist for AI-written code."
 permalink: /modelling/structure-your-model
 redirect_from:
   - /modelling/build-your-model
   - /modelling/test-your-model
+guide_published: 2023-11-30
 classes: wide-sidebar
 author_profile: false
 sidebar:

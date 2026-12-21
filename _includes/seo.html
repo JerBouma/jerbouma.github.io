@@ -217,7 +217,7 @@
       {%- assign crumb_path = crumb_path | append: '/' | append: crumb -%}
       {%- assign crumb_page = site.pages | where: "url", crumb_path | first -%}
       "name": {% if forloop.last and page.title %}{{ page.title | jsonify }}{% elsif site.data.breadcrumbs[crumb] %}{{ site.data.breadcrumbs[crumb] | jsonify }}{% elsif crumb_page.title %}{{ crumb_page.title | jsonify }}{% else %}{{ crumb | replace: '-', ' ' | capitalize | jsonify }}{% endif %},
-      "item": {% if crumb_path == "/articles" %}{{ "/insights" | absolute_url | jsonify }}{% elsif crumb_page.redirect.to %}{{ crumb_page.redirect.to | jsonify }}{% else %}{{ crumb_path | absolute_url | jsonify }}{% endif %}
+      "item": {% if crumb_path == "/articles" %}{{ "/insights" | absolute_url | jsonify }}{% elsif crumb_path == "/modelling" %}{{ "/modelling/introduction" | absolute_url | jsonify }}{% elsif crumb_page.redirect.to %}{{ crumb_page.redirect.to | jsonify }}{% else %}{{ crumb_path | absolute_url | jsonify }}{% endif %}
     }{% endfor %}
   ]
 }

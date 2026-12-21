@@ -1,9 +1,10 @@
 ---
 title: Getting Started with Python
-seo_title: "Getting Started with Python and Agentic Development | Modelling"
+seo_title: "Python for Financial Modeling: Get Started"
 excerpt: "What agentic development is, why writing every line by hand no longer works for financial models, and what you need to start with Python and an AI agent."
-description: "Getting started with Python and agentic development for finance: what AI agents (LLMs) change, AI versus logic, and what you need to begin."
+description: "Python for financial modeling with AI agents: what agentic development is, where an agent helps, when plain code should decide and what you need to start."
 permalink: /modelling/getting-started
+guide_published: 2023-11-30
 classes: wide-sidebar
 author_profile: false
 sidebar:

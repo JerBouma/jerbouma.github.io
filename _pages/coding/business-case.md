@@ -1,9 +1,10 @@
 ---
 title: The Business Case for a Model
-seo_title: "Business Case for a Financial Model: Value of AI | Modelling"
+seo_title: "Business Case for a Financial Model"
 excerpt: "A model is only worth what it changes in decisions. How to value a model at its accuracy, what a perfect model would be worth, and how accurate it has to be before it pays."
-description: "How to build the business case for a financial model or AI agent: expected value at the model's accuracy, the value of perfect information, minimum viable accuracy and running costs, with a worked Python example."
+description: "Is a financial model worth building? Price the decision, the perfect answer and the break-even, with a worked share-picking example and a slider to try."
 permalink: /modelling/business-case
+guide_published: 2026-12-20
 classes: wide-sidebar
 author_profile: false
 sidebar:

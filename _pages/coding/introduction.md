@@ -1,9 +1,10 @@
 ---
 title: Financial Modelling with Python
-seo_title: Financial Modelling with Python and AI Agents | Modelling
+seo_title: "Financial Modeling with Python and AI Agents"
 excerpt: "How financial models are built today with agentic development: what you own, when plain code should decide instead of the AI agent, how to structure and set up a Python model, and the financial models of asset management."
-description: "A guide to financial modelling in Python with AI agents (agentic development): what an LLM should and should not do, how to structure, set up and test a model, and the models of asset management, ALM and treasury."
+description: "A guide to financial modeling in Python with AI agents: what the agent should build, how to structure, set up and test the model, and where plain code decides."
 permalink: /modelling/introduction
+guide_published: 2023-11-30
 classes: wide-sidebar modelling-intro
 redirect_from:
   - /modelling

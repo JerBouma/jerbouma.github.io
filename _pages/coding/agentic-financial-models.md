@@ -1,11 +1,12 @@
 ---
 title: Agentic Financial Models
-seo_title: "Agentic Financial Models: Three Worked Examples | Modelling"
+seo_title: "Building Financial Models with AI Agents"
 excerpt: "Three worked agentic models, a factor model, an interest rate hedge and an ALM scenario analysis: how to approach each one, what the agent does, what stays in code and how it runs on Azure and Databricks."
-description: "Agentic financial models in Python: a factor model, an interest rate hedging model and an ALM scenario analysis, built step by step with an AI agent on top of tested logic."
+description: "Building financial models with AI agents: a factor model, an interest rate hedge and an ALM scenario analysis, built in Python on top of tested logic."
 permalink: /modelling/agentic-financial-models
 redirect_from:
   - /modelling/designing-ai-models
+guide_published: 2026-12-20
 classes: wide-sidebar
 author_profile: false
 sidebar:

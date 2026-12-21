@@ -120,6 +120,28 @@
 {% endif %}
 
 {% if page.date %}
+{%- comment -%} Chapters of the modelling guide: part of one series, numbered as in the sidebar. {%- endcomment -%}
+{% if page.sidebar.nav == "modelling" %}
+{%- assign guide_position = 0 -%}{% for c in site.data.navigation.modelling %}{% if c.url == page.url %}{% assign guide_position = forloop.index %}{% endif %}{% endfor %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": {{ page.title | jsonify }},
+  "description": {{ page.description | jsonify }},
+  "url": {{ page.url | absolute_url | jsonify }},
+  "mainEntityOfPage": {{ page.url | absolute_url | jsonify }},
+  "inLanguage": "en",
+  "isPartOf": { "@type": "CreativeWorkSeries", "name": "Financial Modelling with Python", "url": {{ "/modelling/introduction" | absolute_url | jsonify }} },
+  "position": {{ guide_position }},
+  "datePublished": "{{ page.guide_published | date: "%Y-%m-%d" }}",
+  {% if page.last_modified_at %}"dateModified": "{{ page.last_modified_at | date_to_xmlschema }}",{% endif %}
+  "author": { "@type": "Person", "@id": {{ "/#person" | absolute_url | jsonify }}, "name": {{ site.name | jsonify }}, "url": {{ "/resume" | absolute_url | jsonify }} },
+  "publisher": { "@type": "Person", "@id": {{ "/#person" | absolute_url | jsonify }}, "name": {{ site.name | jsonify }}, "url": {{ "/" | absolute_url | jsonify }} }
+}
+</script>
+{% endif %}
+
 <!-- Article structured data for blog posts -->
 <script type="application/ld+json">
 {

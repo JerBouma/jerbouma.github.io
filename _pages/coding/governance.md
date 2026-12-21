@@ -1,9 +1,10 @@
 ---
 title: Governance for AI Models
-seo_title: "Governance for AI Financial Models: Checklist and Risks | Modelling"
+seo_title: "Model Governance for AI Financial Models"
 excerpt: "What decides whether a model reaches production: a checklist of nine items, nine risks with an owner, guardrails by design and how to treat a language model like a fallible employee."
-description: "Governance for financial models and AI agents: a nine-item checklist with a model card, nine risk categories, guardrails, human sign-off, the EU AI Act tiers and how to test an agent."
+description: "Model governance for AI financial models: a nine-item checklist, how much review a model needs, risks with owners, guardrails, SR 26-2 and the EU AI Act."
 permalink: /modelling/governance
+guide_published: 2026-12-20
 classes: wide-sidebar
 author_profile: false
 sidebar:
@@ -19,6 +20,14 @@ A model is ready for production when each of nine questions has an answer you ca
 {% include mf-cards.html cols="3" tone="logic" items="1~Purpose~The decision the model supports. For the tilt that is the portfolio manager who sets the weights each month, and nothing else.|2~Data lineage~Where every input comes from, so a validator can rebuild the score from the raw statements without asking anyone.|3~Model card~A short file with the purpose, the data, the limits and the owner on one page.|4~Risk class~How much evidence the other items need. A tilt on a EUR 2 billion fund can do real damage, so it needs more than a model portfolio nobody trades.|5~Validation~Evidence that the model beats a simple benchmark on data it has not seen.|6~Human in the loop~Who signs off, and on which cases.|7~Monitoring~What is measured while the model runs, and who sees the numbers.|8~Incident response~What happens when the model is wrong.|9~Retirement~When the model is switched off, and what replaces it." %}
 
 A model that cannot answer one of these is not ready, however good its backtest looks.
+
+### How Much Review a Model Gets
+
+The nine answers do not need the same weight for every model. US guidance on model risk calls this materiality, which follows from how much money the output touches and what it is used for:
+
+{% include mf-grid2.html xlabel="Exposure" ylabel="Purpose" x1="small" x2="large" y1="analysis" y2="decisions or regulation" cells="List it and watch it~Record that the model exists and note what would make it matter.|Review the drivers~A second person checks the data and the assumptions.|Validate before use~Someone independent tests it against a benchmark.|Full challenge~Independent validation, limits, monitoring and a named owner." %}
+
+The two ends follow the guidance, and the wording of the four cells is mine. A tilt that sets the weights of a EUR 2 billion fund sits bottom right.
 
 ### What the Validator Checks
 
@@ -56,15 +65,15 @@ Beyond the checklist the model can fail in nine ways. Each has one owner, one me
 
 Fairness is the one with a real trade-off. When two groups have different base rates, a model cannot be equally accurate for both and also give both the same share of false alarms. A tilt on shares matters less here than a credit score does, but someone has to pick the criterion and write down why.
 
-A drift metric is only useful next to a yardstick. For the tilt it is the break-even from the business case: the edge stops paying when about 22% of the 1.0% backtest holds, which is roughly 0.22% a year. Each quarter the owner compares the realised excess return with that line and writes the result into the card. When the signal fades towards it, the choice is to review the score, cut the allocation or retire the model.
+A drift metric is only useful next to a yardstick. For the tilt it is the break-even from the business case: the edge stops paying when 22.5% of the 1.0% backtest holds, which is 0.225% a year. Each quarter the owner compares the realised excess return with that line and writes the result into the card. When the signal fades towards it, the choice is to review the score, cut the allocation or retire the model.
 
 ## A Language Model as a Fallible Employee
 
-A language model writes the most plausible next words, so a {% include tip.html t="hallucination" label="made-up answer" %} is part of how it works and no bug that goes away in the next version. Treat the agent like a capable new colleague who sometimes sounds sure when they are wrong. You would not give that colleague full access to the client file on day one, and you would read what they send before it leaves the building:
+A language model writes the most plausible next words, so a {% include tip.html t="hallucination" label="made-up answer" %} is part of how it works and no bug that goes away in the next version. Treat the agent like a capable new colleague who sometimes sounds sure when they are wrong, and give it what you would give that colleague:
 
-{% include mf-cards.html cols="3" tone="agent" items="file-lines~Onboarding~The job description is the system prompt and a short list of tools. The reference material is your own documents, and fine-tuning on them is rarely the first step.|user~Four eyes~A person signs off before a statement reaches a client.|chart-line~Performance review~Continuous evaluation on questions whose answers you already know.|shield-halved~Discipline~Guardrails on what goes in and what comes out.|book~Compliance training~Your house rules go into its instructions, because training the model on them does not make it follow them.|list-check~Audit trail~A log of the model version behind every answer, so a wrong answer can be traced." %}
+{% include mf-rows.html tone="agent" items="Onboarding~A short job description, a short list of tools and your own documents as reference. Fine-tuning is rarely the first step.|Four eyes~A person signs off before a statement reaches a client.|Performance review~Questions whose answers you already know, asked again and again.|Discipline~Guardrails on what goes in and what comes out.|House rules~Written into its instructions, because training on them does not make it follow them.|Audit trail~A log of the model version behind every answer." %}
 
-The reference material is the weakest link. {% include tip.html t="rag" label="Retrieval of your own documents" %} can only be as good as the passages it finds, so the way documents are split, the embeddings and how often the index is rebuilt matter more than the model. Test it with questions you know the answers to, and look at which passages came back as well as the answer.
+The reference material is the weakest link. {% include tip.html t="rag" label="Retrieval of your own documents" %} can only be as good as the passages it finds. In the [FinanceBench study](https://arxiv.org/abs/2311.11944){: target="_blank"}, one model answered 19% of questions about company filings correctly when all filings sat in one shared search index, 50% with one index per filing and 85% when it was handed the right passage. So test retrieval with questions you know the answers to, and look at which passages came back.
 
 ## Guardrails by Design
 
@@ -78,18 +87,24 @@ Start with tight limits, such as read-only tools and a fixed list of actions, an
 
 ## Testing an Agent
 
-An agent needs the tests a function gets, adapted to answers that vary from run to run:
+An agent needs the tests a function gets, adapted to answers that vary from run to run. Start the evaluation set small: [Anthropic suggests](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents){: target="_blank"} 20 to 50 tasks taken from real failures.
 
-{% include mf-cards.html cols="3" tone="logic" items="vial~Evaluation set~A few cases with figures you checked by hand, rerun after every change to the instructions, the tools or the model version. For the tilt, three shares whose scores the analyst has worked out on paper.|clock~Repeat the run~The same question asked several times should give the same figures. When the wording varies, the spread shows how far to trust a single answer.|filter~Fail closed~An output that fails a check is flagged and not passed on.|user~Person in the loop~Anything that reaches a decision, with a log of what the agent saw.|key~Limited tools~Read-only tools cannot change data by mistake.|scale-balanced~Theory as the check~Weights add up to 100%, and assets minus liabilities equal the surplus the balance sheet reports. A figure that breaks an identity has failed, however fluent the explanation." %}
+{% include mf-rows.html tone="logic" items="Evaluation set~Cases with figures you checked by hand, rerun after every change to the instructions, tools or model version. For the tilt, shares whose scores the analyst worked out on paper.|Repeat the run~The same question several times should give the same figures. The spread shows how far to trust a single answer.|Fail closed~An output that fails a check is flagged and not passed on.|Limited tools~Read-only tools cannot change data by mistake.|Theory as the check~Weights add up to 100% and assets minus liabilities equal the surplus. A figure that breaks an identity has failed, however fluent the explanation." %}
 
 An accuracy figure is only worth quoting when it comes from your own evaluation set. It depends on the model, the documents and the question, so a vendor's benchmark tells you little about your statements and your reporting dates.
 
 ## Rules from Regulators
 
-Regulation sorts uses of AI by risk. The [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng){: target="_blank"} and SR 11-7 are the two frames to know:
+Two frames matter for most asset managers and banks. The first is the US guidance on model risk, [SR 26-2](https://www.federalreserve.gov/supervisionreg/srletters/SR2602.htm){: target="_blank"}, which replaced SR 11-7 in April 2026. It is written for large banks, sets no enforceable standards and is a useful checklist for anyone else. Its central idea is effective challenge: independent experts who can question a model and have the standing to get it changed. What it covers matters for an agentic model:
 
-{% include mf-cards.html cols="2" tone="you" items="landmark~EU AI Act~Four tiers: banned practices, high-risk systems with strict requirements, systems that must be transparent, and everything else, applied in phases. Creditworthiness scoring of people is high-risk, so for a credit model the checklist is a legal requirement and for a tilt it is good practice. Whether the Act reaches a factor model depends on whether it counts as an AI system, which is a question for your compliance team.|building-columns~SR 11-7~Model risk guidance from the Federal Reserve and the OCC, issued in 2011 for banks and borrowed by many asset managers. A model is developed with a clear use, validated by people who did not build it, and governed with ongoing monitoring. Its phrase for validation is effective challenge: the validator should ask the questions the builder did not want to ask." %}
+| Part of the model | Covered by SR 26-2? |
+|---|---|
+| The statistical score behind the tilt | Yes |
+| Plain code with fixed rules and simple arithmetic | No, it does not count as a model |
+| The language model and the agent | No, the guidance leaves generative and agentic AI out |
 
+Leaving the agent out does not make it free of rules. The guidance says a bank's own risk management should decide the controls for anything it does not cover, which is what the checks on this page are for.
 
+The second frame is the [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng){: target="_blank"}, which sorts uses of AI by risk: banned practices, high-risk systems with strict requirements, systems that must be transparent and everything else. Credit scoring of people is high-risk, so for a credit model much of the checklist is a legal requirement, while for a tilt it is good practice. Whether the Act reaches a factor model depends on whether it counts as an AI system, which is a question for your compliance team.
 
 {% include tips-script.html %}

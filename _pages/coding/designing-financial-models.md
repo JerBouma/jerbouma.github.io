@@ -1,11 +1,12 @@
 ---
 title: Designing Financial Models
-seo_title: "Financial Models with AI Agents in Python | Modelling"
+seo_title: "Financial Models with AI Agents in Python"
 excerpt: "How quantitative finance and AI techniques combine in one model: questions an analyst or portfolio manager would ask, answered by tested logic with an AI agent on top, for every asset class, SAA, TAA, ALM and treasury."
-description: "Financial models that combine quantitative finance with AI agents in Python: equities, fixed income, options, portfolios, SAA, TAA, ALM and treasury, each answering a real analyst question with checks for correctness, consistency and reliability."
+description: "Financial models with AI agents in Python: worked questions for equities, fixed income, derivatives, portfolios, ALM and treasury, checked honestly."
 permalink: /modelling/designing-financial-models
 redirect_from:
   - /modelling/financial-models
+guide_published: 2026-12-20
 classes: wide-sidebar
 author_profile: false
 sidebar:

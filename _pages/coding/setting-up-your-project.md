@@ -1,9 +1,10 @@
 ---
 title: Setting up your Project
-seo_title: "Set Up Python for AI Agents: Rules, Skills, Hooks | Modelling"
+seo_title: "Set Up Python for AI Agents: Rules, Hooks"
 excerpt: "How to set up agentic development for a financial model in Python: instruction files, rules, skills, hooks and MCP servers, and how the practices of a lasting project become part of them."
-description: "Set up Python financial modelling for AI agents: write an AGENTS.md instruction file, add rules, skills, hooks and MCP servers, and turn practices for dependencies, linting, tests and Git into agent rules."
+description: "Set up a financial modeling project for AI agents with instruction files, rules, skills, hooks and MCP servers, and turn best practices into agent rules."
 permalink: /modelling/setting-up-your-project
+guide_published: 2023-11-30
 classes: wide-sidebar
 author_profile: false
 sidebar:
