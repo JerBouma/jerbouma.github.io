@@ -43,9 +43,9 @@ Pick an asset class. Each one has the questions an analyst would ask, with the r
 
 Equity questions ask what a company is worth and what drives its return. The model turns each into a formula with named inputs, such as the {% include tip.html t="dupont" label="DuPont split" %} of return on equity:
 
-{% include mf-cards.html style="figure" cols="2" tone="logic" items="chart-pie~Why is Apple's return on equity so far above Microsoft's?~Microsoft earns more per sale (net margin 36.2% against 26.9%), and Apple wins on turnover (1.15 against 0.50) and leverage (5.54 against 1.85). The three parts multiply to the return. Both are fiscal 2025, which ends in September for Apple and June for Microsoft.~Apple 171%|percent~What return should a stock earn?~3% risk-free plus a beta of 1.2 times a 5% premium is 9.0%, and a beta of 1 must give the market's 8%. The rate and the premium are assumptions, so you set them.~9.0%|star~Is the quality tilt worth it?~The score combines profitability and balance sheet strength, and its parts are checked against the DuPont split first. The backtest returns 1.0% a year before costs, and it must hold outside the period it was built on.~1.0% a year|clock~What is a share worth if its dividend grows for ever?~A current dividend of 2.00 growing 4%, discounted at 9%, is worth 41.60. At 10% it is 34.67, a fall of 17%. Growth at or above the return is refused.~41.60" %}
+{% include mf-cards.html style="figure" cols="3" tone="logic" items="chart-pie~Why is Apple's return on equity so far above Microsoft's?~Microsoft earns more per sale (net margin 36.2% against 26.9%), and Apple wins on turnover (1.15 against 0.50) and leverage (5.54 against 1.85). The three parts multiply to the return. Both are fiscal 2025, which ends in September for Apple and June for Microsoft.~Apple 171%|percent~What return should a stock earn?~3% risk-free plus a beta of 1.2 times a 5% premium is 9.0%, and a beta of 1 must give the market's 8%. The rate and the premium are assumptions, so you set them.~9.0%|clock~What is a share worth if its dividend grows for ever?~A current dividend of 2.00 growing 4%, discounted at 9%, is worth 41.60. At 10% it is 34.67, a fall of 17%. Growth at or above the return is refused.~41.60" %}
 
-A valuation rests on a small gap between two rates, which is the lesson to give a portfolio manager. Costs and the haircut that decide the tilt are in [The Business Case](/modelling/business-case), and the test outside its period is in the evaluation section below.
+A valuation rests on a small gap between two rates, which is the lesson to give a portfolio manager.
 
 ### Fixed income
 
@@ -81,8 +81,6 @@ The checks are that the weights sum to 100% and that the portfolio volatility co
 
 ### ALM
 
-ALM is asset-liability management.
-
 What happens to our funding ratio if interest rates fall by one point? Both sides must be shocked with the same rule, which is the point of asset-liability work:
 
 {% include mf-cards.html style="figure" cols="2" tone="logic" items="scale-balanced~The funding ratio falls~Assets of 105 against liabilities of 100 give 105%. With durations of 8 and 15 years, assets rise to 113.4 and liabilities to 115, so the ratio falls to 98.6% even though both sides gained.~98.6%|gauge-high~The exposure is yours to decide~The duration gap of 7 years is the exposure, and hedging it or accepting it is your decision. The durations are labelled inputs, and the report says a full model would revalue every cash flow on the shocked curve.~7 years" %}
@@ -101,7 +99,7 @@ A model checked only on the data it was built on always looks good. The 1.0% a y
 
 {% include mf-tries.html %}
 
-With five variants the best one already beats the 1.0% on luck alone. So write down how many you tried, and judge the winner against that number, which is what the [deflated Sharpe ratio](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2460551){: target="_blank"} does formally. Four habits keep the evaluation honest:
+With five variants the best one already beats the 1.0% on luck alone. So write down how many you tried, and judge the winner against that number, which is what the {% include tip.html t="deflatedsharpe" label="deflated Sharpe ratio" %} does formally. Four habits keep the evaluation honest:
 
 {% include mf-cards.html cols="2" tone="you" items="1~Hold data back~Build the score on one part of the history and test it on a part the model has never seen, ideally the most recent. If the 1.0% disappears there, the tilt was fitted to noise.|2~Compare with a benchmark that knows nothing~A model that always says no failure is 98% accurate when 2% of trades fail. For the tilt the benchmark is the market index.|3~Watch for leakage~A statement published in March cannot inform a January decision, so the backtest uses the date a figure became public and not the period it covers.|4~Expect drift~The link between inputs and outcomes changes with the regime. Tag the regimes, test outside them and re-validate when a macro indicator moves." %}
 

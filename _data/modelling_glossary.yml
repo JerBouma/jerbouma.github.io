@@ -220,3 +220,11 @@ hallucination:
 modelcard:
   name: Model card
   text: A short document with a model's purpose, data, limits, validation results and owner.
+autocorrelation:
+  name: Autocorrelation
+  text: A series that is related to its own past, so that today says something about tomorrow. A test that ignores it can be far too sure of its result.
+deflatedsharpe:
+  name: Deflated Sharpe ratio
+  text: A Sharpe ratio marked down for the number of variants that were tried, because the best of many looks good by luck.
+  url: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2460551
+  link: Bailey and López de Prado (2014)
