@@ -85,7 +85,7 @@ policy_rate = economics.get_central_bank_policy_rate(countries=["United States",
 
 Brazil's rate went from 2.0% at the end of 2020 to 13.75% two years later. It then cut to 11.75% in 2023, while the Fed and the Bank of England were still raising. When inflation came back, it started raising again, so by 2025 its policy rate was 15%, higher than at the 2022 peak. The European Central Bank, whose rate stands in for Germany here, was slower to start hiking than the Fed, the Bank of England or Brazil's central bank.
 
-Japan barely took part. After more than a decade of fighting deflation, the Bank of Japan did not react to inflation of around 3% and kept its rate at -0.1% until the end of 2023. Even in 2025 the rate only reached 0.75%.
+Japan barely took part. After more than a decade of fighting deflation, the Bank of Japan did not react to inflation of around 3% and its rate was still -0.1% at the end of 2023. Even in 2025 the rate only reached 0.75%.
 
 ## Only Brazil Kept Its Real Policy Rate Above Zero
 
@@ -142,7 +142,7 @@ unemployment = economics.get_unemployment_rate(countries=["United States", "Unit
 
 The one large jump in the chart comes from the pandemic, when US unemployment went to 8.1% in 2020. It was back at its 2019 level by 2022, the year the Fed started hiking, stayed there in 2023 and only crept up to 4.3% by 2025, when the Fed was already cutting. **The Fed raised its rate by more than five percentage points and unemployment rose by less than one.** The real rate likely explains part of this. It only turned positive in 2023, and then only by a little, close to most estimates of the neutral real rate (the level that neither speeds up nor slows down the economy). So policy was slowing the economy mildly at most. This is my own reading, since the yearly data shows the timing but cannot prove the cause.
 
-From 2022 to 2025, Germany's unemployment rose by about as much as that of the US, and the UK's rose the most of the five, by about one percentage point. Brazil had the highest policy rate of the five in every year, and its unemployment still fell from 13.8% in 2020 to 6.0% in 2025. Japan's policy rate barely moved, and neither did its unemployment. Rates are not the only force in a labour market. When workers are scarce, the price of work goes up, and history has an extreme case of it: [after the Black Death killed almost half of England, real wages doubled](/articles/black-death-economic-effects).
+From 2022 to 2025, Germany's unemployment rose by about as much as that of the US, and the UK's rose the most of the five, by about one percentage point. Brazil had the highest policy rate of the five in every year, and its unemployment still fell from 13.8% in 2020 to 6.0% in 2025. Japan's policy rate barely moved, and neither did its unemployment. When workers are scarce, the price of work goes up, and history has an extreme case of it: [after the Black Death killed almost half of England, real wages doubled](/articles/black-death-economic-effects).
 
 ## US and UK Debt Stayed Well Above Pre-Pandemic Levels
 
