@@ -27,7 +27,7 @@ cover:
   creator: "Harris & Ewing"
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
-Ask Grok what AT&T's net debt to EBITDA was in 2022 and it searches the web and X, which it does quickly. The figure you get then comes from a post or an article, with someone else's definition of EBITDA and fiscal year. A figure that has to be calculated, such as a Beneish M-Score or the rate a Taylor rule calls for, is rarely written down anywhere, and from memory a model tends to produce plausible-sounding mistakes.
+Ask Grok what AT&T's net debt to EBITDA, a measure of debt against yearly earnings, was in 2022 and it searches the web and X, which it does quickly. The figure you get then comes from a post or an article, with someone else's definition of EBITDA and fiscal year. A figure that has to be calculated, such as a Beneish M-Score (a test for manipulated accounts) or the interest rate a Taylor rule calls for, is rarely written down anywhere, and when a model answers from memory it tends to produce plausible-sounding mistakes.
 
 You can solve this by giving Grok a tool that fetches the data and does the calculation. The [Model Context Protocol](https://modelcontextprotocol.io){:target="_blank"} (MCP) is the open standard for such tools, and Grok supports it through custom connectors. The [Finance Toolkit MCP server](/projects/financetoolkit/mcp) is a free, hosted server that connects Grok to financial statements, 80+ ratios, valuation models, risk and performance metrics, technical indicators and macro data for 60+ countries. Every calculation runs through the open-source [Finance Toolkit](/projects/financetoolkit), so the number in the chat is the number you would get by running the code yourself.
 
@@ -94,7 +94,7 @@ curl https://api.x.ai/v1/responses \
   }'
 ```
 
-The key then travels with each request through xAI to the server, so treat the script like any other place where you keep a key. Next to that, without `allowed_tools`, all 36 of the server's tools go into the model's context. Naming the few you need, such as `solvency` and `valuation`, keeps the request smaller. This route works well when you want to build on the numbers, for example to have Grok write a notebook or report around the data from the server.
+The key then travels with each request through xAI to the server, so treat the script like any other place where you keep a key. Next to that, all 36 of the server's tools go into the model's context unless you limit them with `allowed_tools`. Naming the few you need, such as `solvency` and `valuation`, keeps the request smaller. This route works well when you want to build on the numbers, for example to have Grok write a notebook or report around the data from the server.
 
 ## What You Can Ask
 
@@ -123,7 +123,7 @@ Net debt to EBITDA is the debt minus the cash, divided by a year of earnings bef
 
 {% include ft-chart.html id="grokft-telecoms" src="/assets/data/article-charts.json" label="Net debt to EBITDA of Verizon, AT&T and T-Mobile" %}
 
-T-Mobile had the highest ratio in 2020 and 2021, the first years after its merger with Sprint, and reached 5.31 in 2022. AT&T's spike to 11.24 in that same year is an accounting effect, because it wrote down goodwill, which lowered the EBITDA the ratio is calculated on. A year later it was back at 3.40. Verizon's ratio rose from 2.74 in 2019 to 4.27 in 2023 and has come down since.
+T-Mobile had the highest ratio in 2020 and 2021, the first years after its merger with Sprint, and reached 5.31 in 2022. AT&T's spike to 11.24 in that same year is an accounting effect, because it wrote down goodwill (it lowered the book value of past acquisitions), which lowered the EBITDA the ratio is calculated on. A year later it was back at 3.40. Verizon's ratio rose from 2.74 in 2019 to 4.27 in 2023 and has come down since.
 
 <div class="ca-take"><p>All three ended 2025 between 3.4 and 3.7 times EBITDA. One year can look alarming because of a write-down, so ask for several years before drawing a conclusion.</p></div>
 
@@ -133,11 +133,11 @@ T-Mobile had the highest ratio in 2020 and 2021, the first years after its merge
 
 <div class="ca-nums"><span><b>0.50</b>Super Micro Computer 2024</span><span><b>−1.00</b>Super Micro Computer 2022</span><span><b>−2.00</b>Nike 2020</span><span><b>−4.75</b>Boeing 2024</span></div>
 
-The Beneish M-Score combines eight changes in the financial statements, such as receivables that grow faster than sales or falling margins, into one score. Messod Beneish found that companies caught manipulating their earnings tended to score above −1.78. One line crosses it twice:
+The Beneish M-Score combines eight changes in the financial statements, such as receivables that grow faster than sales or falling margins, into one score. Messod Beneish found that companies caught manipulating their earnings tended to score above −1.78. One line crosses that level twice:
 
 {% include ft-chart.html id="grokft-beneish" src="/assets/data/article-charts.json" label="Beneish M-Score of Super Micro Computer, Boeing, Intel and Nike" %}
 
-Super Micro Computer scored −1.00 in fiscal 2022 and 0.50 in fiscal 2024, the year in which its auditor resigned and its annual report came months late. Part of that score is plain growth, as its revenue more than doubled that year. Its fiscal 2026 statements, which the chart leaves out because the other three have not reported that year yet, score 0.09. Boeing, Intel and Nike stayed below the threshold in every year, Nike closest with −2.00 in 2020.
+Super Micro Computer scored −1.00 in fiscal 2022 and 0.50 in fiscal 2024, the year in which its auditor resigned and its annual report came months late. Part of that score is plain growth, as its revenue more than doubled that year. Its fiscal 2026 statements, which the chart leaves out because the other three have not reported that year yet, score 0.09. Boeing, Intel and Nike stayed below the threshold in every year, and Nike came closest with −2.00 in 2020.
 
 <div class="ca-take"><p>The M-Score flags statements that look like those of past manipulators. Fast growth alone can push a company over the line, so a high score is a reason to read the filings closely.</p></div>
 
@@ -153,7 +153,7 @@ The price-to-sales ratio is the market value of a company divided by a year of r
 
 In 2022 Palantir was valued at 7.0 times its revenue, close to Salesforce. By 2025 it was 101.9, while Adobe and Salesforce got cheaper on this measure than in any other year in the chart. The second tab shows part of the reason: Palantir's revenue grew 56.2% in 2025, against 10.5% for Adobe and 9.6% for Salesforce.
 
-<div class="ca-take"><p>Faster growth explains a higher multiple, but Palantir's growth is about six times that of Salesforce and its price-to-sales ratio about twenty times. Ask for both before comparing valuations.</p></div>
+<div class="ca-take"><p>Faster growth explains a higher multiple, but Palantir grows about six times as fast as Salesforce, while its price-to-sales ratio is about twenty times as high. Ask for both before comparing valuations.</p></div>
 
 ### How much cash do Apple, Alphabet, Meta and JPMorgan return through buybacks? {#buybacks-and-dividends}
 
@@ -165,9 +165,9 @@ The buyback yield is the money spent on buying back shares, minus new shares iss
 
 {% include ft-chart.html id="grokft-payouts" src="/assets/data/article-charts.json" label="Buyback yield and dividend yield of Apple, Alphabet, Meta and JPMorgan Chase" %}
 
-Meta's buybacks peaked at 8.6% of its market value in 2022, a year in which its share price fell sharply, so the same dollars bought a larger part of the company. Alphabet's fell from 5.1% in 2022 to 1.2% in 2025. Alphabet and Meta only started paying a dividend in 2024. JPMorgan Chase does both, with a buyback yield of 3.5% and a dividend yield of 1.7% in 2025.
+Meta's buybacks peaked at 8.6% of its market value in 2022, a year in which its share price fell sharply, so the same dollars bought a larger part of the company. Alphabet's buyback yield fell from 5.1% in 2022 to 1.2% in 2025. Alphabet and Meta only started paying a dividend in 2024. JPMorgan Chase had a buyback yield of 3.5% and a dividend yield of 1.7% in 2025.
 
-<div class="ca-take"><p>The bank returned the most cash for its price in 2025. Looking at the dividend yield alone would rank Alphabet and Meta far lower than they are.</p></div>
+<div class="ca-take"><p>The bank returned the most cash for its price in 2025. Looking at the dividend yield alone would miss most of what Apple, Alphabet and Meta return.</p></div>
 
 ### How volatile are Coinbase, Strategy and Tesla? {#crypto-volatility}
 
@@ -175,11 +175,11 @@ Meta's buybacks peaked at 8.6% of its market value in 2022, a year in which its 
 
 <div class="ca-nums"><span><b>39.5%</b>Strategy, February</span><span><b>34.9%</b>Coinbase, February</span><span><b>22.0%</b>Tesla, November</span><span><b>9.2%</b>SPY, November</span></div>
 
-Volatility here is the standard deviation of the daily returns within a month, scaled to a month. The two companies that move with the price of bitcoin are at the top of the chart in every month but November:
+Volatility here is the standard deviation of the daily returns within a month, scaled to a month: in other words, how much the price swings. The two companies that move with the price of bitcoin are at the top of the chart in every month but November:
 
 {% include ft-chart.html id="grokft-volatility" src="/assets/data/article-charts.json" label="Monthly volatility of Coinbase, Strategy, Tesla and SPY in 2026" %}
 
-Strategy, the former MicroStrategy, which holds bitcoin on its balance sheet, never went below 18.4% in a month, and Coinbase never below 14.8%. In an ordinary month SPY stayed around 3%. November stands out for all four: SPY's volatility nearly tripled to 9.2%, and Tesla's reached 22.0%, its highest of the year and above that of Coinbase.
+Strategy, the former MicroStrategy, which holds bitcoin on its balance sheet, never went below 18.4% in a month, and Coinbase never below 14.8%. In an ordinary month SPY, a fund that tracks the S&P 500, stayed around 3%. November stands out for SPY and Tesla: SPY's volatility nearly tripled to 9.2%, and Tesla's reached 22.0%, its highest of the year and above that of Coinbase.
 
 <div class="ca-take"><p>Strategy and Coinbase moved five to ten times as much as SPY in most months. Volatility measures the size of the moves, up and down alike.</p></div>
 
@@ -189,11 +189,11 @@ Strategy, the former MicroStrategy, which holds bitcoin on its balance sheet, ne
 
 <div class="ca-nums"><span><b>2.24</b>ARKK upside 2026</span><span><b>2.47</b>ARKK downside 2026</span><span><b>1.50 / 1.53</b>QQQ 2026</span></div>
 
-The upside capture ratio is a fund's average return on the days the S&P 500 rose, divided by that of the S&P 500. The downside capture does the same for the days it fell. Watch the second tab:
+ARKK is the ARK Innovation fund. The upside capture ratio is a fund's average return on the days the S&P 500 rose, divided by that of the S&P 500. The downside capture does the same for the days it fell. Watch the second tab:
 
 {% include ft-chart.html id="grokft-capture" src="/assets/data/article-charts.json" label="Upside and downside capture of ARKK and QQQ" %}
 
-ARK Innovation's downside capture was 2.0 or higher in every year except 2020, so on an average down day it lost at least twice as much as the market. In 2020 it captured 1.44 of the up days and only 1.00 of the down days, which is the year that made its name. QQQ, which follows the Nasdaq-100, moves more than the market too, but its two ratios stay close to each other.
+ARK Innovation's downside capture was 2.0 or higher in every year except 2020, so on an average down day it lost at least twice as much as the market. The year that made its name is 2020: on an average up day it rose 1.44 times as much as the market, and on an average down day it fell only as much as the market. QQQ, which follows the Nasdaq-100, moves more than the market too, but its two ratios stay close to each other.
 
 <div class="ca-take"><p>In six of the eight years ARKK captured more of the market's falls than of its rises. A fund like that needs a strong market to keep up, which 2020 had.</p></div>
 
@@ -207,7 +207,7 @@ Each fund holds the S&P 500 companies of one sector, so together they show where
 
 {% include ft-chart.html id="grokft-sectors" src="/assets/data/article-charts.json" label="Returns of the S&P 500 sector funds in 2026" %}
 
-Energy rose 38.0% from January 2 to December 10, ten times as much as the index. The two defensive sectors, consumer staples and health care, came next with about 17% to 18%. Technology beat the index with 7.2%, while communication services and consumer discretionary, the funds that hold Alphabet, Meta, Amazon and Tesla, lost money.
+Energy rose 38.0% from January 2 to December 10, ten times as much as the index. Consumer staples and health care, two sectors that tend to hold up in bad times, came next with about 17% to 18%. Technology beat the index with 7.2%, while communication services and consumer discretionary, the funds that hold Alphabet, Meta, Amazon and Tesla, lost money.
 
 <div class="ca-take"><p>Six of the eleven sector funds beat the S&P 500's 3.8% in 2026. The two that lost money hold some of the index's largest companies.</p></div>
 
@@ -231,7 +231,7 @@ In May 2019 Italy paid 2.78 percentage points more than Germany, and France 0.44
 
 <div class="ca-nums"><span><b>19.0%</b>Germany, 2026 Q2</span><span><b>16.9%</b>France</span><span><b>10.5%</b>United States</span><span><b>9.0%</b>United Kingdom</span></div>
 
-The savings rate is the share of their disposable income that households don't spend. The spike of 2020, when shops closed and governments paid incomes, is the same in all four countries:
+The savings rate is the share of their disposable income that households don't spend. The spike of 2020, when shops closed and governments paid incomes, shows up in all four countries:
 
 {% include ft-chart.html id="grokft-savings" src="/assets/data/article-charts.json" label="Household savings rate in the United States, Germany, the United Kingdom and France" %}
 
@@ -245,13 +245,13 @@ After that the countries went different ways. In the second quarter of 2022, whi
 
 <div class="ca-nums"><span><b>1.7% vs 12.7%</b>Fed rate and rule, 2022</span><span><b>1.5% vs 15.3%</b>Bank of England, 2022</span><span><b>4.25% vs 6.0%</b>Bank of England, 2025</span></div>
 
-John Taylor's rule of 1993 sets the policy rate from inflation and the output gap: 2% plus inflation, plus half the gap of inflation to its 2% target and half the output gap. Central banks don't follow it mechanically, but it shows when policy was loose or tight. Each tab is one central bank:
+John Taylor's rule of 1993 sets the policy rate from inflation and the output gap, which is how far the economy runs above or below what it can sustain. The rule takes 2% plus inflation, then adds half the amount by which inflation differs from its 2% target and half the output gap. Central banks don't follow it mechanically, but it shows when policy was loose or tight. Each tab is one central bank:
 
 {% include ft-chart.html id="grokft-taylor" src="/assets/data/article-charts.json" label="Policy rates of the Federal Reserve and the Bank of England and the Taylor rule" %}
 
-In 2022 the rule called for 12.7% in the United States and 15.3% in the United Kingdom, while both central banks averaged under 2% that year. By 2024 the Federal Reserve was within 0.3 points of the rule, and the Bank of England's average rate of 5.11% was even above the rule's 4.76%. In 2025 the rule was above both again, by 0.8 points in the US and 1.8 points in the UK.
+In 2022 the rule called for 12.7% in the United States and 15.3% in the United Kingdom, while both central banks averaged under 2% that year. By 2024 the Federal Reserve was within 0.3 points of the rule, and the Bank of England's average rate of 5.11% was even above the rule's 4.76%. In 2025 the rule was above both rates again, by 0.8 points in the US and 1.8 points in the UK.
 
-<div class="ca-take"><p>Both central banks were far behind the rule in 2021 and 2022. Some of that gap is deliberate. A rule with fixed weights responds in full to every rise in inflation, also one caused by energy prices, which central banks tend to look through.</p></div>
+<div class="ca-take"><p>Both central banks were far behind the rule in 2021 and 2022. Some of that gap is deliberate. A rule with fixed weights responds in full to every rise in inflation, including one caused by energy prices, which central banks tend to look past.</p></div>
 
 Every answer maps to a documented Finance Toolkit method, so you can look up exactly how a number was calculated in the [documentation](/projects/financetoolkit/docs). The [Playground](/projects/mcp-chat?server=ft) has the server's answers to many more questions.
 
@@ -264,9 +264,9 @@ Every answer maps to a documented Finance Toolkit method, so you can look up exa
 ## Tips for Better Answers
 
 <div class="ca-cards ca-cards--3">
-  <div><i class="ca-icon fas fa-database" aria-hidden="true"></i><p class="ca-card-title">Ask for the data</p><p>Grok can also search the web and X. Asking it to calculate the figure, or to use the Finance Toolkit, keeps the number from the server.</p></div>
-  <div><i class="ca-icon fas fa-calendar-days" aria-hidden="true"></i><p class="ca-card-title">Name the period</p><p>"Since 2019" leaves no range to guess. Company data follows fiscal years: June for Super Micro Computer, May for Nike, January for Salesforce.</p></div>
-  <div><i class="ca-icon fas fa-book" aria-hidden="true"></i><p class="ca-card-title">Ask for the definition</p><p>EBITDA and volatility have several definitions. Ask "which formula was used?", as every one is documented.</p></div>
+  <div><i class="ca-icon fas fa-database" aria-hidden="true"></i><p class="ca-card-title">Ask for the data</p><p>Grok can also search the web and X. Asking it to calculate the figure, or to use the Finance Toolkit, makes sure the number comes from the server.</p></div>
+  <div><i class="ca-icon fas fa-calendar-days" aria-hidden="true"></i><p class="ca-card-title">Name the period</p><p>"Since 2019" leaves no range to guess. Company data follows fiscal years, which end in June for Super Micro Computer, May for Nike and January for Salesforce.</p></div>
+  <div><i class="ca-icon fas fa-book" aria-hidden="true"></i><p class="ca-card-title">Ask for the definition</p><p>EBITDA and volatility have several definitions. Ask "which formula was used?", as every formula is documented.</p></div>
   <div><i class="ca-icon fas fa-magnifying-glass" aria-hidden="true"></i><p class="ca-card-title">Check the source</p><p>Each answer from the server names its source: the Finance Toolkit for what it calculates, otherwise the publisher of the data. Ask to have it shown.</p></div>
   <div><i class="ca-icon fas fa-gauge" aria-hidden="true"></i><p class="ca-card-title">Mind the free plan</p><p>FMP's free plan allows 250 requests a day and five years of history, so the questions here that go back further need a paid plan.</p></div>
   <div><i class="ca-icon fas fa-code" aria-hidden="true"></i><p class="ca-card-title">Build on it</p><p>Through the xAI API, ask for the notebook or script around the answer. The numbers still come from the server.</p></div>

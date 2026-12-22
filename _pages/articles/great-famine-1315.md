@@ -24,15 +24,15 @@ cover:
   license: "https://creativecommons.org/publicdomain/zero/1.0/"
 ---
 
-In the summer of 1315 King Edward II stopped at St Albans, north of London, and his household needed bread. According to a chronicler at the abbey there, there was hardly any for sale.[^abbey] It had been raining since May, the grain in the fields would not ripen, and if the king's own table was hard to fill, everyone else's was a good deal harder.
+In the summer of 1315 King Edward II stopped at St Albans, north of London, and his household needed bread. According to a chronicler at the local abbey, there was hardly any for sale.[^abbey] It had been raining since May and the grain in the fields would not ripen. If the king's own table was hard to fill, everyone else's was a good deal harder.
 
 England was a country of farmers at the time, with more than four and a half million people who ate mostly what the last harvest had brought in. Things were not going well before the rain either. The year before, the king had lost the battle of Bannockburn against the Scots, whose raids went on to wreck much of the north. What happens to such a country when the harvest fails, and then fails again?
 
 ## It Rained From May Until the Autumn
 
-The chronicler, a monk called John of Trokelowe, describes grain so wet that it had to be dried in pots before anyone could bake with it. The bread it gave had so little in it that people were hungry again shortly after eating. The rest of the food went the same way. There was no affordable fodder for the pigs, and salt, which people needed to preserve their meat, cost more than anyone could remember.
+The chronicler, a monk called John of Trokelowe, describes grain so wet that it had to be dried in pots before anyone could bake with it. The bread made from it was so poor that people were hungry again shortly after eating. Other food ran short as well. There was no affordable fodder for the pigs, and salt, which people needed to preserve their meat, cost more than anyone could remember.
 
-One bad harvest was something people knew how to get through. The one of 1316 was worse, though, and by then many had little left to fall back on. Consumer prices in England, which mostly meant the price of grain:
+One bad harvest was something people knew how to get through. The harvest of 1316 was worse, though, and by then many had little left to fall back on. Consumer prices in England, which mostly meant the price of grain:
 
 {% capture code_prices %}
 ```python
@@ -99,15 +99,15 @@ data = data.loc["1300":"1330"]
 
 **In 1316 a day's pay bought about a third less than two years before, the least in eight centuries of data.**
 
-Pay itself hardly moved. With so many people looking for work at the same time, an employer had little reason to offer more. A labourer already spent most of his money on bread and ale, so there was not much else to save on, and these figures only count those who still had work.
+Pay itself hardly moved. With so many people looking for work at the same time, an employer had little reason to offer more. A labourer already spent most of his money on bread and ale, so there was not much else to save on. And these figures only count those who still had work.
 
-The records show what people did next. All over the country, smallholders sold small pieces of land to pay their debts and buy food, which helped for a while and left them with less to live on afterwards. Theft went up as well. Trokelowe writes that horse meat became precious and that plump dogs were stolen. He also passes on reports of people who ate their own children, which nobody can check.
+The records show what people did next. All over the country, smallholders sold pieces of their land to pay their debts and buy food, which helped for a while and left them with less to live on afterwards. Theft went up as well. Trokelowe writes that horse meat became precious and that plump dogs were stolen. He also passes on reports of people who ate their own children, which nobody can check.
 
 The harvest of 1318 was finally a good one. Bread became cheap again, and by the next year a day's work bought more than it had before the rain.
 
 ## Just as It Got Better, the Cattle Died
 
-By then grain was growing again and the output of the country, most of which came from the land, was nearly back to where it had been. Then, in 1319, a disease reached the English cattle:
+By then grain was growing again, and the output of the country, most of which came from the land, was nearly back to where it had been. Then, in 1319, a disease reached the English cattle:
 
 {% capture code_output %}
 ```python
@@ -131,7 +131,7 @@ data = data.loc["1300":"1330"]
 
 **The historian Philip Slavin estimates that it killed about six in ten of the cattle and oxen in England and Wales.**[^slavin]
 
-Next to the milk and the meat, this took away the animals that pulled the ploughs. A farmer who had come through the famine with his land and his seed could still be left with no way to work his fields. And in 1321, after a hard winter and a late spring, the harvest failed once more. Output fell by as much in that one year as it had in the two famine years together.
+The disease took away milk and meat, and next to that the animals that pulled the ploughs. A farmer who had come through the famine with his land and his seed could still be left with no way to work his fields. And in 1321, after a hard winter and a late spring, the harvest failed once more. Output fell by as much in that one year as it had in the two famine years together.
 
 So while the famine is usually dated from 1315 to 1317, people at the time lived through some seven years of one setback after another. The economy stayed about a tenth smaller for the rest of the decade, mostly because there were fewer people left to work in it.
 
@@ -154,7 +154,7 @@ population = population.loc["1290":"1348"] / 1000  # in millions
 
 **By 1325 England had lost about one in eight of its people.**
 
-Most of them will not have starved in the literal sense. In a famine, people who are weak from hunger usually die of the diseases that come with it, and the old and the very young go first.
+Most of them probably did not starve in the literal sense. In a famine, people who are weak from hunger usually die of the diseases that come with it, and the old and the very young go first.
 
 It took until the 1340s before the country had as many people as before the rain, and in 1348 the plague arrived. The two disasters worked out very differently for those who survived them. After the Black Death workers were so scarce that [their real wages doubled](/articles/black-death-economic-effects) over the following century. The famine brought them nothing like that. It took fewer lives, spread over more years, and it left the survivors short of oxen and seed.
 
@@ -192,9 +192,9 @@ then_now = {
 
 **The blow to households was about as heavy as in 1316, but this time there was no famine.**
 
-Prices rose by more than half once again, and a day's pay lost almost a third of its value. The agricultural writer Arthur Young described a man near Bury who could once buy his weekly wheat, malt, butter, cheese and tobacco for five shillings. In 1801 he earned nine, received another six from his parish, and still could not pay for the same basket.[^young] Yet the economy kept growing, and according to the historian Bruce Campbell the death rate rose only a little.
+Prices rose by more than half once again, and a day's pay lost almost a third of its value. The agricultural writer Arthur Young described a man near Bury who could once buy his weekly wheat, malt, butter, cheese and tobacco for five shillings. In 1801 he earned nine shillings, received another six from his parish, and still could not pay for the same basket.[^young] Yet the economy kept growing, and according to the historian Bruce Campbell the death rate rose only a little.
 
-Those six shillings are a large part of the answer, I think. In 1315 the poor depended on the charity of the church, which fell well short. By 1800 every parish had to support its poor by law, and in the years right after the crisis about one in nine people in England and Wales received something.[^poor] Next to that, there was grain to buy abroad, mostly from Germany and Denmark, and according to the price historian Thomas Tooke, Parliament guaranteed importers a minimum price. Farming had also become a smaller part of the economy, so a lost harvest no longer dragged everything else down with it. How much each of these counted is my reading, as the data only shows how it ended.
+Those six shillings are a large part of why, I think. In 1315 the poor depended on the charity of the church, which fell well short. By 1800 every parish had to support its poor by law, and in the years right after the crisis about one in nine people in England and Wales received some support.[^poor] Next to that, there was grain to buy abroad, mostly from Germany and Denmark, and according to the price historian Thomas Tooke, Parliament guaranteed importers a minimum price. Farming had also become a smaller part of the economy, so a lost harvest no longer dragged everything else down with it. How much each of these counted is my reading, as the data only shows how it ended.
 
 That is also why I would not judge a food crisis by the price of bread alone. The price says how bad the harvest was. Whether people go hungry also depends on what the poorest earn or are given, and on whether there is grain to bring in from elsewhere.
 
@@ -212,7 +212,7 @@ That is also why I would not judge a food crisis by the price of bread alone. Th
 
 **How the series is built:** the consumer price index follows a basket of food, fuel and clothing, and the real consumption wage divides the day wage of labourers by it. Real GDP is rebuilt per sector from manorial, tithe and trade records. Population is estimated for benchmark years and interpolated between them.
 
-**What I did to it:** I indexed prices, pay, the real wage and output to the average of 1300 to 1314, the fifteen years before the rain. Real GDP per head is real GDP divided by population. For the comparison with 1800 I set 1314 and 1798 to 100, the last year before prices rose, and took two years before and five years after. The wheat prices, the cattle losses and the mortality, wage and relief figures of 1800 and 1801 are quoted from the works named in the text and are not in the dataset.
+**What I did to it:** I indexed prices, pay, the real wage and output to the average of 1300 to 1314, the fifteen years before the rain. Real GDP per head is real GDP divided by population. For the comparison with 1800 I set 1314 and 1798 to 100, the last year before prices rose sharply, and took two years before and five years after. The wheat prices, the cattle losses and the mortality, wage and relief figures of 1800 and 1801 are quoted from the works named in the text and are not in the dataset.
 
 **Limits:** all figures for the fourteenth century are reconstructions. The fall of the population is known for 1315 and 1325 only, so the deaths per year cannot be read from it, and real GDP per head carries the same uncertainty. The real wage is that of a labourer in work, which understates the loss of those who found none. The data covers England, while the famine hit all of northern Europe. With 1310 to 1314 as the base, which includes two expensive years, the real wage of 1316 is 29.5% below average instead of 34.8%.
 
