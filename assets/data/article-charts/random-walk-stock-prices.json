@@ -108,7 +108,8 @@
    ],
    "note": [
     "Each point uses only the daily returns of that decade; the first covers 1928 to 1939 and the last 2020 to 2025.",
-    "Over Lo and MacKinlay's own period, July 1962 to December 1985, the ratio was 1.31; from January 1988 to December 2025 it was 0.85. Both are too far from 1 to be chance in the heteroskedasticity-robust test of Lo and MacKinlay (z of 8.2 and -3.0)."
+    "Over Lo and MacKinlay's own period, July 1962 to December 1985, the ratio was 1.31; from January 1988 to December 2025 it was 0.85. Both are too far from 1 to be chance in the heteroskedasticity-robust test of Lo and MacKinlay (z of 8.2 and -3.0).",
+    "The ratio of a single year was below 1 in 31 of the 38 years from 1988 to 2025 and in 2 of the 24 years from 1962 to 1985. Without October and November 1987, the months of the crash, the ratio of the 1980s is 1.06 instead of 0.98."
    ]
   },
   "rwk-size": {
@@ -219,7 +220,8 @@
    ],
    "note": [
     "Each index in its own currency and on its own trading days. The DAX is a total return index, the others are price indices; dividends barely move a five-day ratio.",
-    "A random walk gives 1. Without 2008, 2009 and the spring of 2020 (15 February to 30 June) the S&P 500's ratio from 1988 to 2025 is 0.91 instead of 0.85."
+    "A random walk gives 1. Without 2008, 2009 and the spring of 2020 (15 February to 30 June) the S&P 500's ratio from 1988 to 2025 is 0.91 instead of 0.85.",
+    "From 2000 to 2025 the heteroskedasticity-robust test of Lo and MacKinlay rejects a ratio of 1 for the S&P 500 (p = 0.003), the FTSE 100 (p = 0.01) and the Russell 2000 (p = 0.03), but not for the Nikkei 225 (p = 0.16) or the DAX (p = 0.29)."
    ]
   },
   "rwk-scaling": {
