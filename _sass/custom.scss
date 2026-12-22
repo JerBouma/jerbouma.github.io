@@ -40,8 +40,8 @@
   --text-primary: #0f172a;
   --text-secondary: #334155;
   --text-muted: #64748b;
-  --accent-color: #0284c7;
-  --accent-hover: #0369a1;
+  --accent-color: #0369a1; // dark enough for small link text on the light background
+  --accent-hover: #075985;
 
   --masthead-bg: rgb(255, 255, 255);
   --masthead-border: rgba(0, 0, 0, 0.1);
@@ -1993,7 +1993,7 @@ body.wide-no-sidebar:not(.no-title) {
       font-weight: 600 !important;
 
       :root[data-theme="light"] & {
-        color: #0284c7 !important;
+        color: var(--accent-color) !important;
         background: rgba(2, 132, 199, 0.1) !important;
       }
     }
@@ -8274,3 +8274,18 @@ body.article-document {
 // action buttons inside a page's text (Database Explorer, API key, guidelines): the site's own buttons
 .page__content .hp-actions { margin: 1.4rem 0; }
 .page__content .hp-actions a { text-decoration: none !important; }
+
+// ── Keyboard ──────────────────────────────────────────────
+// Skip links, out of sight until they get the focus
+.skip-links ul, .skip-links li { margin: 0; padding: 0; height: 0; list-style: none; }
+.skip-links .screen-reader-shortcut:focus {
+  position: fixed !important;
+  top: 8px;
+  left: 8px;
+  color: #0f172a;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+// The "#" link beside a heading shows on hover, and also when it has the focus
+.page__content .header-link:focus-visible { opacity: 1; }
