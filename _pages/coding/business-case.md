@@ -17,6 +17,8 @@ A model produces a number, a person or a rule acts on it, and only the result of
 
 {% include mf-cards.html cols="3" tone="logic" items="1~The model gives a score or a forecast~|2~Someone acts on it, or does not~|3~The outcome is a gain or a loss~" %}
 
+## Six Questions in Order
+
 Six questions, asked in a fixed order, keep the conversation about money and not about technology. They form a cycle, because what the model turns out to earn changes the answers next time. Pick a step:
 
 {% include mf-circle.html center="You" tone="you" items="Which decision?~Which decision changes?~Name the decision, such as which shares go into the fund next month, and not the model.|How good is today?~Who decides now?~On what information and how well it works today. A manager who already picks quality shares sets a higher bar than a random buyer.|Price right and wrong~What does each outcome earn or cost?~A wrong call on a large position can cost far more than a right call on a small one earns. Price both sides first.|The most it can earn~What would it be worth to always be right?~No model can be worth more than knowing the outcome every time, and that ceiling is usually far above anything a backtest shows.|How good must it be?~How well must it work to pay?~Below that level the costs eat the gain.|What is left?~What is left after costs?~Running, review and governance often cost more than the build, and they recur every month." %}

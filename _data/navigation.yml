@@ -4237,6 +4237,11 @@ financescenarios-docs-architecture:
 modelling:
   - title: "Introduction"
     url: /modelling/introduction
+    children:
+      - title: "Four Ways to Automate a Decision"
+        url: /modelling/introduction#four-ways-to-automate-a-decision
+      - title: "The Journey of a Model"
+        url: /modelling/introduction#the-journey-of-a-model
   - title: "Getting Started"
     url: /modelling/getting-started
     children:

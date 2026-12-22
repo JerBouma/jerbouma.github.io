@@ -904,6 +904,17 @@
   }
 }
 
+// every chapter shows its sections; a long list scrolls inside the sidebar
+@media (min-width: 768px) {
+  .mn__list { max-height: calc(100vh - 150px); overflow-y: auto; scrollbar-width: thin; }
+  .mn .mn__item:not(.is-current) .mn__heads { margin-bottom: 4px; a { padding-top: 2px; padding-bottom: 2px; font-size: 0.76rem; } }
+}
+
+// on a phone only the open chapter does
+@media (max-width: 767px) {
+  .mn .mn__item:not(.is-current) .mn__heads { display: none; }
+}
+
 @media (max-width: 767px) {
   // the chapter bar stays under the masthead while reading; the list scrolls inside it
   // (overflow: clip hides side overflow without stopping position: sticky)
