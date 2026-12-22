@@ -108,7 +108,7 @@ def main():
         "note": [
             "Overnight is the return from one day's close to the next day's opening price, trading hours the return from the opening price to the close. The two multiply to the return from close to close, so the held-throughout line is the product of the other two.",
             "Dividends are added to the night on which SPY goes ex-dividend, when its price drops by the dividend before the open. Without them the overnight return is about 8.0% a year instead of 10.0%. No trading costs.",
-            "SPY's opening price is the first trade after 9:30 in New York. IVV, a second fund on the S&P 500, gives the same split over the dates both traded (from May 2000).",
+            "The opening price is SPY's open as reported by Yahoo Finance. IVV, a second fund on the S&P 500, gives the same split over the dates both traded (from May 2000).",
         ],
     }
 
@@ -120,9 +120,8 @@ def main():
         return {
             "type": "bar",
             "label": label,
+            "cards": False,
             "title": "Yearly return of SPY overnight and during trading hours",
-            "subtitle": "Compounded return per year, dividends reinvested, 1993 to 2025",
-            "source": f"{SPY_SOURCE}; {END}",
             "format": "percent",
             "x": list(periods),
             "series": [
@@ -137,6 +136,8 @@ def main():
     charts["ovn-periods"] = {
         "type": "tabs",
         "title": "Yearly return of SPY overnight and during trading hours",
+        "subtitle": "Compounded return per year, dividends reinvested, 1993 to 2025",
+        "source": f"{SPY_SOURCE}; {END}",
         "tabs": [bar(halves, "Before and after 2008"), bar(decades, "By decade")],
         "note": [
             "The first period starts on 29 January 1993, when SPY started trading. 2008 is the year of Cliff, Cooper and Gulen's working paper.",
@@ -152,6 +153,15 @@ def main():
         rows[name] = (annual(d["overnight"]), annual(d["intraday"]), tstat(d["overnight"] - d["intraday"]), d.index[0].date())
         print(name, round(rows[name][0] * 100, 2), round(rows[name][1] * 100, 2), "t", round(rows[name][2], 1), rows[name][3])
     chance = [name for name, v in rows.items() if abs(v[2]) < 2]
+    index_stale = {}
+    for ticker in ["^GDAXI", "^STOXX50E", "^N225"]:
+        p = fetch(ticker, "2007-01-01").loc["2008":"2025"]
+        index_stale[ticker] = (p["Open"] == p["Close"].shift(1)).mean()
+    print("index opens equal to previous close 2008-2025:", {k: round(v, 3) for k, v in index_stale.items()})
+    exs1 = split(fetch("EXS1.DE", "2007-01-01")).loc["2008":"2025"]
+    ewj = split(fetch("EWJ", "2007-01-01")).loc["2008":"2025"]
+    print("EXS1 2008-2025 overnight %.2f intraday %.2f" % (annual(exs1["overnight"]) * 100, annual(exs1["intraday"]) * 100))
+    print("EWJ 2008-2025 overnight %.2f intraday %.2f" % (annual(ewj["overnight"]) * 100, annual(ewj["intraday"]) * 100))
     charts["ovn-markets"] = {
         "type": "bar",
         "title": "Yearly return overnight and during trading hours by market",
@@ -165,7 +175,9 @@ def main():
         ],
         "note": [
             "Each market's overnight return runs from its own close to its own next open. The funds include dividends; of the indices the DAX is a total return index, the Euro Stoxx 50 and Nikkei 225 are price indices, so their dividends are missing from both parts.",
-            f"The gap between overnight and trading hours could be chance for {', '.join(chance)}; for the other markets it is too large to be chance.",
+            f"The gap between overnight and trading hours could be chance for {', '.join(chance)}; for the other markets it is unlikely to be chance (t-values of 2.1 to 3.3).",
+            f"The opening prices of the three indices are their own first values of the day: from 2008 to 2025 they equal the previous close on at most {max(index_stale.values()):.1%} of days. A fund on the DAX traded in Frankfurt (EXS1) gives the same direction, {annual(exs1['overnight']):.1%} a year overnight against {annual(exs1['intraday']):.1%} during trading hours.",
+            f"EWJ, a fund of Japanese shares that trades in New York while Tokyo is closed, went the other way in dollars: {annual(ewj['overnight']):.1%} a year overnight in New York against {annual(ewj['intraday']):.1%} during New York trading hours, which are Tokyo's night.",
         ],
     }
 
@@ -189,13 +201,17 @@ def main():
     charts["ovn-traps"] = {
         "type": "tabs",
         "title": "Two traps in overnight returns",
+        "source": f"{SPY_SOURCE}, and S&P Dow Jones Indices, S&P 500 (^GSPC) via Yahoo Finance; {END}",
+        "note": [
+            "Overnight only means buying SPY at every close and selling it at the next open, about 252 round trips a year. One basis point per round trip is 0.01% of the amount traded, for the spread and commissions together. At 2 basis points the return falls to about 4.6% a year. Taxes and the price impact of large orders are left out.",
+            f"The index's opening price in this data equals the previous close on {stale_share.loc[1996:2005].mean():.0%} of days from 1996 to 2005, so its overnight return is close to zero by construction. From 2014 it never does, and the index comes closer to SPY: about 7% a year overnight from 2014 to 2025, against about 9% for SPY with its dividends.",
+        ],
         "tabs": [
             {
                 "type": "line",
                 "label": "Trading costs",
                 "title": "Growth of $1 in SPY held overnight only, after trading costs",
                 "subtitle": "Value of $1 invested 29 January 1993, month-end, log scale, cost per round trip from close to open",
-                "source": f"{SPY_SOURCE}; {END}",
                 "format": "number",
                 "log": True,
                 "x": cx,
@@ -204,26 +220,17 @@ def main():
                     {"name": "Overnight, no costs", "data": [r(v, 3) for v in costs[0]]},
                     {"name": "Overnight, 1 bp a night", "data": [r(v, 3) for v in costs[1]]},
                 ],
-                "note": [
-                    "Overnight only means buying SPY at every close and selling it at the next open, about 252 round trips a year. One basis point per round trip is 0.01% of the amount traded, for the spread and commissions together. At 2 basis points the return falls to about 4.6% a year.",
-                    "Taxes, the cost of moving cash in and out every day and the price impact of large orders are left out.",
-                ],
             },
             {
                 "type": "bar",
                 "label": "The index's opening price",
                 "title": "Overnight return of the S&P 500 index and of SPY by year",
                 "subtitle": "Return from close to next open, compounded per year, 1993 to 2025",
-                "source": f"S&P Dow Jones Indices, S&P 500 (^GSPC), and {SPY_SOURCE}; {END}",
                 "format": "percent",
                 "x": [str(y) for y in years],
                 "series": [
                     {"name": "SPY", "data": [r(spy_year.get(y)) for y in years]},
                     {"name": "S&P 500 index", "data": [r(idx_year.get(y)) for y in years]},
-                ],
-                "note": [
-                    f"The index's opening price in this data equals the previous close on {stale_share.loc[1996:2005].mean():.0%} of days from 1996 to 2005, so its overnight return is close to zero by construction. From 2014 it never does, and the index comes closer to SPY: about 7% a year overnight from 2014 to 2025, against about 9% for SPY with its dividends.",
-                    "The index is a price index; SPY includes dividends, which add about 2 percentage points a year to its overnight return.",
                 ],
             },
         ],

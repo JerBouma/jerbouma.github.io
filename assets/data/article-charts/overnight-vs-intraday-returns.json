@@ -1620,19 +1620,20 @@
    "note": [
     "Overnight is the return from one day's close to the next day's opening price, trading hours the return from the opening price to the close. The two multiply to the return from close to close, so the held-throughout line is the product of the other two.",
     "Dividends are added to the night on which SPY goes ex-dividend, when its price drops by the dividend before the open. Without them the overnight return is about 8.0% a year instead of 10.0%. No trading costs.",
-    "SPY's opening price is the first trade after 9:30 in New York. IVV, a second fund on the S&P 500, gives the same split over the dates both traded (from May 2000)."
+    "The opening price is SPY's open as reported by Yahoo Finance. IVV, a second fund on the S&P 500, gives the same split over the dates both traded (from May 2000)."
    ]
   },
   "ovn-periods": {
    "type": "tabs",
    "title": "Yearly return of SPY overnight and during trading hours",
+   "subtitle": "Compounded return per year, dividends reinvested, 1993 to 2025",
+   "source": "State Street, SPDR S&P 500 ETF Trust (SPY), daily open and close via Yahoo Finance; data to 31 December 2025",
    "tabs": [
     {
      "type": "bar",
      "label": "Before and after 2008",
+     "cards": false,
      "title": "Yearly return of SPY overnight and during trading hours",
-     "subtitle": "Compounded return per year, dividends reinvested, 1993 to 2025",
-     "source": "State Street, SPDR S&P 500 ETF Trust (SPY), daily open and close via Yahoo Finance; data to 31 December 2025",
      "format": "percent",
      "x": [
       "1993 to 2007",
@@ -1658,9 +1659,8 @@
     {
      "type": "bar",
      "label": "By decade",
+     "cards": false,
      "title": "Yearly return of SPY overnight and during trading hours",
-     "subtitle": "Compounded return per year, dividends reinvested, 1993 to 2025",
-     "source": "State Street, SPDR S&P 500 ETF Trust (SPY), daily open and close via Yahoo Finance; data to 31 December 2025",
      "format": "percent",
      "x": [
       "1993-99",
@@ -1741,19 +1741,25 @@
    ],
    "note": [
     "Each market's overnight return runs from its own close to its own next open. The funds include dividends; of the indices the DAX is a total return index, the Euro Stoxx 50 and Nikkei 225 are price indices, so their dividends are missing from both parts.",
-    "The gap between overnight and trading hours could be chance for S&P 500 (SPY), Nasdaq-100 (QQQ), Dow Jones (DIA), Euro Stoxx 50; for the other markets it is too large to be chance."
+    "The gap between overnight and trading hours could be chance for S&P 500 (SPY), Nasdaq-100 (QQQ), Dow Jones (DIA), Euro Stoxx 50; for the other markets it is unlikely to be chance (t-values of 2.1 to 3.3).",
+    "The opening prices of the three indices are their own first values of the day: from 2008 to 2025 they equal the previous close on at most 0.3% of days. A fund on the DAX traded in Frankfurt (EXS1) gives the same direction, 7.6% a year overnight against -1.9% during trading hours.",
+    "EWJ, a fund of Japanese shares that trades in New York while Tokyo is closed, went the other way in dollars: -4.3% a year overnight in New York against 8.9% during New York trading hours, which are Tokyo's night."
    ]
   },
   "ovn-traps": {
    "type": "tabs",
    "title": "Two traps in overnight returns",
+   "source": "State Street, SPDR S&P 500 ETF Trust (SPY), daily open and close via Yahoo Finance, and S&P Dow Jones Indices, S&P 500 (^GSPC) via Yahoo Finance; data to 31 December 2025",
+   "note": [
+    "Overnight only means buying SPY at every close and selling it at the next open, about 252 round trips a year. One basis point per round trip is 0.01% of the amount traded, for the spread and commissions together. At 2 basis points the return falls to about 4.6% a year. Taxes and the price impact of large orders are left out.",
+    "The index's opening price in this data equals the previous close on 97% of days from 1996 to 2005, so its overnight return is close to zero by construction. From 2014 it never does, and the index comes closer to SPY: about 7% a year overnight from 2014 to 2025, against about 9% for SPY with its dividends."
+   ],
    "tabs": [
     {
      "type": "line",
      "label": "Trading costs",
      "title": "Growth of $1 in SPY held overnight only, after trading costs",
      "subtitle": "Value of $1 invested 29 January 1993, month-end, log scale, cost per round trip from close to open",
-     "source": "State Street, SPDR S&P 500 ETF Trust (SPY), daily open and close via Yahoo Finance; data to 31 December 2025",
      "format": "number",
      "log": true,
      "x": [
@@ -3354,10 +3360,6 @@
         10.052
        ]
       }
-     ],
-     "note": [
-      "Overnight only means buying SPY at every close and selling it at the next open, about 252 round trips a year. One basis point per round trip is 0.01% of the amount traded, for the spread and commissions together. At 2 basis points the return falls to about 4.6% a year.",
-      "Taxes, the cost of moving cash in and out every day and the price impact of large orders are left out."
      ]
     },
     {
@@ -3365,7 +3367,6 @@
      "label": "The index's opening price",
      "title": "Overnight return of the S&P 500 index and of SPY by year",
      "subtitle": "Return from close to next open, compounded per year, 1993 to 2025",
-     "source": "S&P Dow Jones Indices, S&P 500 (^GSPC), and State Street, SPDR S&P 500 ETF Trust (SPY), daily open and close via Yahoo Finance; data to 31 December 2025",
      "format": "percent",
      "x": [
       "1993",
@@ -3479,10 +3480,6 @@
         0.0848
        ]
       }
-     ],
-     "note": [
-      "The index's opening price in this data equals the previous close on 97% of days from 1996 to 2005, so its overnight return is close to zero by construction. From 2014 it never does, and the index comes closer to SPY: about 7% a year overnight from 2014 to 2025, against about 9% for SPY with its dividends.",
-      "The index is a price index; SPY includes dividends, which add about 2 percentage points a year to its overnight return."
      ]
     }
    ]
