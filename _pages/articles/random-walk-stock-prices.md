@@ -4,8 +4,8 @@ seo_title: "Random Walk Test of Stock Prices: S&P 500, 1928 to 2025"
 date: 2033-04-05 15:00:00 +0200
 last_modified_at: 2034-01-10
 permalink: /articles/random-walk-stock-prices
-excerpt: "Over a century the S&P 500 came close to a random walk, but not in every period. From 1962 to 1985 the variance of a week's return was about 30% higher than five separate days would give, and from 1988 about 15% lower."
-description: "Are stock prices a random walk? Variance ratio tests on the S&P 500, 1928 to 2025: daily moves carried on until the 1970s and partly reversed from 1988."
+excerpt: "Over a century the S&P 500 came close to a random walk, but not in every period: until the 1970s a day's move tended to carry on, and since 1988 it has tended to partly reverse."
+description: "Are stock prices a random walk? Variance ratio tests on the S&P 500, 1928 to 2025: close over the century, but daily moves carried on until the 1970s and partly reversed from 1988."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "If prices follow a random walk, yesterday's move says nothing about the next one, and risk grows with the square root of time. A century of daily S&P 500 closes shows when that held."
 key_points:
-  - "From 1928 to 2025 a week of S&P 500 returns varied almost exactly as much as five separate days would give (a variance ratio of 0.96, where a random walk gives 1), and from month to month its returns looked random in both periods tested."
-  - "The century hides two opposite periods: from 1962 to 1985 the variance of a week's return was about 30% higher than five separate days would give, and from 1988 to 2025 about 15% lower."
-  - "Both are too consistent to be chance, but yesterday's move never explained more than about 3.5% of the next day's, and since 1988 less than 1%."
+  - "Over the century from 1928 to 2025, the S&P 500's past moves said very little about its next ones, about as a random walk predicts."
+  - "Inside that century are two opposite periods: until the 1970s a day's move tended to carry on into the next days, and since 1988 part of it has tended to be taken back."
+  - "Both patterns are real but small, and they matter most for risk: since 1988 the usual rule for turning daily risk into monthly risk has overstated it by about a seventh."
 cover:
   image: /assets/images/articles/random-walk-stock-prices/cover.jpg
   alt: "A colour photograph from above of the New York Stock Exchange trading floor, with brokers blurred in motion between trading posts, screens and paper slips on the wooden floor."
@@ -28,15 +28,15 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In 1988 Andrew Lo and Craig MacKinlay published a paper with a blunt title: "Stock Market Prices Do Not Follow Random Walks". On weekly US returns from 1962 to 1985, the random walk was "strongly rejected" over the whole period and every part of it, for several indices and for groups of companies sorted by size.[^lm] On the S&P 500's daily closes over the same years, the variance of a week's return was about 30% higher than that of five separate days added up.
+In 1988 Andrew Lo and Craig MacKinlay published a paper with a blunt title: "Stock Market Prices Do Not Follow Random Walks". On weekly US returns from 1962 to 1985 they "strongly rejected" the idea that each move is independent of the one before.[^lm]
 
-Are stock prices a random walk? Over the century from 1928 to 2025 as a whole, the S&P 500 came close, and from one month to the next its returns looked random in both periods I split it into. But the century hides two opposite periods. From the 1940s to the 1970s a day's move tended to carry on into the next days, and from 1988, the year of the paper, it tended to partly reverse. This matters because a risk model that turns daily volatility into monthly or yearly risk with the square root of time assumes a random walk. The test covers the S&P 500's daily closes from 1928 to 2025, Kenneth French's portfolios of small and big US companies, and four other stock indices from 1988, all to December 2025.
+Were they right? Over the century from 1928 to 2025 as a whole, the S&P 500 came close to a random walk. But the century hides two opposite periods. From the 1940s to the 1970s a day's move tended to carry on into the next days, and from 1988, the year of the paper, part of it tended to be taken back. This matters because risk models that turn daily risk into monthly or yearly risk assume a random walk. I use the S&P 500's daily closes from 1928, Kenneth French's portfolios of small and big US companies and four other stock indices from 1988, all to December 2025.
 
 ## Yesterday's Move Should Say Nothing About the Next
 
 The idea is older than the stock indices it is tested on. In 1900 Louis Bachelier, a French mathematician, modelled prices on the Paris exchange as a sequence of independent moves, in which the past says nothing about the next step.[^bachelier] Eugene Fama later tied it to market efficiency: if prices already hold all public information, only news moves them, and news comes at random.[^fama]
 
-The random walk makes one testable prediction. If each day's move is independent of the one before, the variance of returns over five days is exactly five times the variance of a single day. Lo and MacKinlay turned that into the variance ratio: the variance over a holding period divided by the variance of one day times the number of days. A random walk gives 1. A ratio above 1 means moves carry on, below 1 that they partly reverse. Over the full century, the S&P 500 stayed close to 1 at every holding period from two days to a year:
+Lo and MacKinlay turned that into a test. If each day's move is independent of the one before, the variance of a week's return, a measure of how widely it swings, is exactly five times that of a single day. Their variance ratio divides the one by the other, so a random walk gives 1. Above 1, moves tend to carry on, and below 1 they tend to partly reverse. Over the full century, the S&P 500 stayed close to 1 for every holding period from two days to a year:
 
 {% capture code_horizon %}
 ```python
@@ -55,11 +55,11 @@ print(ratios)
 {% endcapture %}
 {% include ft-chart.html id="rwk-horizon" src="/assets/data/article-charts.json" label="Variance ratio of the S&P 500 by holding period from two days to a year, 1928 to 2025" code=code_horizon mcp="Using the daily closes of the S&P 500 (^GSPC) from 30 December 1927 to 31 December 2025, what was the Lo-MacKinlay variance ratio over 2, 5 and 10 trading days?" %}
 
-**Over five days the ratio was 0.96, about where a random walk would put it.** That is the textbook result, and for most purposes it holds: knowing what the S&P 500 did over the past days told you very little about what it would do next.
+**Over the whole century the S&P 500 came close to a random walk.** That is the textbook result, and for most purposes it holds: knowing what the S&P 500 did over the past days told you very little about what it would do next.
 
 ## Daily Moves Carried On, Then Reversed
 
-The same five-day ratio, measured on the daily returns of each decade on its own, moved far from 1 in both directions:
+Measured one decade at a time, the ratio moved well away from 1, first upwards and later downwards:
 
 {% capture code_decades %}
 ```python
@@ -80,13 +80,13 @@ print(ratios)
 {% endcapture %}
 {% include ft-chart.html id="rwk-decades" src="/assets/data/article-charts.json" label="Five-day variance ratio of the S&P 500 per decade from 1928 to 2025" code=code_decades mcp="For each decade from 1928-1939, the 1940s and so on to 2020-2025, what was the Lo-MacKinlay variance ratio over five days of the S&P 500 (^GSPC), using daily closes and with data to 31 December 2025?" %}
 
-**Over Lo and MacKinlay's own years, 1962 to 1985, the ratio was 1.31, and from 1988 to 2025 it was 0.85.** In the first period a rise on one day made a rise on the following days a little more likely, so a week's return varied more than five separate days would give. In the second, part of a day's move tended to be taken back. The ratio was below 1 in most years from 1988 and in almost none from 1962 to 1985, so both results are too consistent to be chance.
+**From the 1940s to the 1970s a day's move tended to carry on, and since 1988 part of it has tended to be taken back.** Over Lo and MacKinlay's own years, 1962 to 1985, the ratio was about 1.3: a rise on one day made a rise on the following days a little more likely. From 1988 to 2025 it was about 0.85. The ratio was above 1 in almost every year of the first period and below it in most years of the second, so neither result is chance.
 
-Both are also small next to the noise of a single day. From 1962 to 1985, yesterday's return explained about 3.5% of the variation in the next day's return, and from 1988 less than 1%. So the random walk describes a single day well, and the variance ratio picks up the small link that builds up when days are added into weeks.
+Both patterns are small, though. Yesterday's return explained at most a few percent of the next day's, and since 1988 less than 1%. A single day still looks like a random walk, and the variance ratio picks up a small link that only shows when days are added up into weeks.
 
 ## Small Companies Carried the Old Pattern
 
-Lo and MacKinlay found that small companies did most of the rejecting.[^lm] Kenneth French's daily portfolios of small and big US companies show the same split, and show how it changed:
+Lo and MacKinlay found that small companies did most of the rejecting.[^lm] Kenneth French's daily portfolios of small and big US companies show the same thing, and how it changed:
 
 {% capture code_size %}
 ```python
@@ -118,13 +118,13 @@ for decade, start, end in decades:
 {% endcapture %}
 {% include ft-chart.html id="rwk-size" src="/assets/data/article-charts.json" label="Five-day variance ratio of small and big US companies per decade from 1928 to 2025" code=code_size mcp="For each decade from 1928-1939 to 2020-2025, what was the Lo-MacKinlay variance ratio over five days of the daily returns of Kenneth French's six portfolios formed on size and book-to-market, with data to 31 December 2025? Give the average of the three small and of the three big portfolios." %}
 
-**From 1962 to 1985 the small-company ratio was 1.85, against 1.38 for big companies.** Small companies kept a ratio far above 1 through the 1980s and 1990s, while big companies were already close to it. From 2000 both fell below 1. It also explains why the S&P 500 of large companies, measured on weekly returns as Lo and MacKinlay did, looked like a random walk from 1962 to 1985, with a ratio of about 1.00.
+**The pattern of moves that carry on was strongest in small companies, and it lasted there until the 1990s.** Big companies were already close to a random walk by then, and since 2000 both groups have been below 1.
 
-The likely reason is how often shares traded. Many small companies didn't trade every day, so their last recorded price was often a day or more old. When the market moved, their prices caught up on the following days, and that shows up as a move that carries on. Lo and MacKinlay argued that infrequent trading alone could not explain their result. Still, the pattern faded as trading got cheaper and faster, which fits that explanation. That is my reading: the data shows when the pattern faded, not why.
+The likely reason is how often shares traded. Many small companies didn't trade every day, so their last recorded price was often a day or more old. When the market moved, their prices caught up on the following days, which looks like a move that carries on. Lo and MacKinlay argued that this alone could not explain their result. Still, the pattern faded as trading got cheaper and faster, which fits that explanation. That is my reading: the data shows when the pattern faded, not why.
 
 ## Old Prices and Crisis Weeks Shape the Ratio
 
-The first trap is that an index is not always a price anyone could trade. A ratio above 1 built from old prices of small companies is not a move that a buyer could have caught. Four more indices, one of them of small US companies, show where the old pattern lasted and that the reversal was not only American:
+The first trap is that an index is not always a price anyone could trade. A ratio above 1 built from old prices of small companies is not a move a buyer could have caught. Four more indices show that the recent reversal is not only American:
 
 {% capture code_markets %}
 ```python
@@ -145,15 +145,15 @@ print(ratios)
 {% endcapture %}
 {% include ft-chart.html id="rwk-markets" src="/assets/data/article-charts.json" label="Five-day variance ratio of the S&P 500, Russell 2000, FTSE 100, DAX and Nikkei 225 from 1988 to 1999 and from 2000 to 2025" code=code_markets mcp="What was the Lo-MacKinlay variance ratio over five days, on daily closes, of the S&P 500 (^GSPC), Russell 2000 (^RUT), FTSE 100 (^FTSE), DAX (^GDAXI) and Nikkei 225 (^N225), once from 1988 to 1999 and once from 2000 to 2025, with data to 31 December 2025?" %}
 
-**From 2000 to 2025 all five indices had a ratio below 1, from 0.82 for the S&P 500 to 0.95 for the DAX.** For the DAX and the Nikkei 225 the gap from 1 could be chance, and for the other three it is too large to be. In the 1990s the Russell 2000 of small US companies still showed the old pattern at 1.50, while the S&P 500 was below 1. The reversal of recent decades is in traded prices as well: SPY, a fund that tracks the S&P 500, had a ratio of 0.83 from 1993 to 2025, against 0.84 for the index.
+**Since 2000 all five indices have tended to partly reverse their moves.** For the S&P 500, the FTSE 100 and the Russell 2000 that is too large to be chance, and for the DAX and the Nikkei 225 it could simply be chance. The reversal also shows in a price investors could trade: SPY, a fund that tracks the S&P 500, behaved almost exactly like the index.
 
-The second trap is that a few weeks of panic carry a large part of the result. In the financial crisis of 2008 and 2009, and in the spring of 2020, when the pandemic closed down economies, the S&P 500 swung back and forth by several percent a day. Without those periods its ratio from 1988 to 2025 is 0.91 instead of 0.85, so they account for about two fifths of the distance from 1. The rest is spread over ordinary years.
+The second trap is that a few weeks of panic carry a large part of the result. In the financial crisis of 2008 and 2009, and in the spring of 2020, when the pandemic closed down economies, the S&P 500 swung back and forth by several percent a day. Leave those periods out and the S&P 500 moves about two fifths of the way back to a random walk since 1988.
 
-The third trap is size. Yesterday's move explained less than 1% of the next day's from 1988, and that is before any trading costs. The variance ratio is a good way to detect a pattern across many days, but it says little about whether it was worth trading on.
+The third trap is size. Yesterday's move explained less than 1% of the next day's from 1988, before any trading costs. The variance ratio is good at finding a pattern across many days, but it says little about whether the pattern was worth trading on.
 
 ## Over a Month the Square-Root Rule Missed by a Seventh
 
-Where the ratio does matter is in risk. A risk model often measures volatility on daily returns and scales it to a longer period by the square root of time: a month of 21 trading days gets the daily volatility times about 4.6. That rule is exact only for a random walk, and the variance ratio says by how much it missed:
+Where the ratio does matter is in risk. Volatility measures how much returns swing around their average. A risk model often measures it on daily returns and scales it up by the square root of time: a month of 21 trading days gets the daily volatility times about 4.6. That rule is exact only for a random walk:
 
 {% capture code_scaling %}
 ```python
@@ -175,15 +175,15 @@ print(gaps)
 {% endcapture %}
 {% include ft-chart.html id="rwk-scaling" src="/assets/data/article-charts.json" label="S&P 500 volatility over holding periods from a week to a year against the square-root rule, 1962 to 1985 and 1988 to 2025" code=code_scaling mcp="For the S&P 500 (^GSPC), what was the Lo-MacKinlay variance ratio over 5 and 10 trading days on daily closes, once from July 1962 to December 1985 and once from January 1988 to December 2025, with data to 31 December 2025? How much higher or lower than the square-root rule does that make the volatility over a week and over two weeks?" %}
 
-**From 1988 to 2025 the S&P 500's volatility over a month was about 15% lower than its daily volatility scaled by the square root of time, and from 1962 to 1985 about 16% higher.** Over three months the gap from 1988 grew to about a fifth. So the square-root rule overstated risk over a month in the recent period and understated it in the earlier one, by about the same amount.
+**Since 1988 the square-root rule has overstated the S&P 500's risk over a month by about a seventh, and from 1962 to 1985 it understated it by about as much.** Over three months the gap since 1988 grew to about a fifth, and no further after that.
 
-Most of the gap builds up within the first month. Measured on monthly returns instead of daily ones, the S&P 500 looked like a random walk in both periods, with a two-month ratio of 1.02 from 1962 to 1985 and 0.99 from 1988, so one month's return was about as independent of the last as a random walk says. The longer pattern, whether bad decades are followed by better ones, is a separate question that I tested in [whether stock returns revert to the mean](/articles/stock-returns-mean-reversion).
+Most of that gap builds up within the first month. Measured on monthly returns instead of daily ones, the S&P 500 looked like a random walk in both periods. Whether bad decades are followed by better ones is a separate question, which I tested in [whether stock returns revert to the mean](/articles/stock-returns-mean-reversion).
 
 ## What This Means for Scaling Daily Risk
 
-The textbook view holds for what most investors care about: the S&P 500's past moves told very little about its next ones, and over the century from 1928 to 2025 its five-day variance ratio was 0.96, close to a random walk. Lo and MacKinlay were right that the strict random walk failed in their data, and it failed again after them, in the other direction. Neither deviation explained more than a few percent of a day's move, and a rejected random walk is not the same as a market that is easy to predict.
+The textbook view holds for what most investors care about: the S&P 500's past moves told very little about its next ones, and over the century it came close to a random walk. Lo and MacKinlay were right that the strict random walk failed in their data, and it failed again after them, in the other direction. Neither pattern explained more than a few percent of a day's move, and a rejected random walk is not the same as a market that is easy to predict.
 
-For a professional the practical point is the scaling of risk. A daily volatility or value-at-risk scaled to a month with the square root of time assumes a ratio of 1, and from 1988 to 2025 the S&P 500's ratio over a month was about 0.73, so actual monthly volatility was about 15% below what the rule gave. From 1962 to 1985 it was about 16% above it. The safer route is to measure risk on returns over the horizon itself, such as weekly or monthly returns, and to treat the daily-to-monthly conversion as an assumption to check with a variance ratio on the portfolio's own data. The ratio sat above 1 from the 1940s to the 1970s and below it from the 1990s, so a ratio measured on one period says little about the next.
+For a professional the practical point is the scaling of risk. A daily volatility or value-at-risk turned into a monthly one with the square root of time assumes a random walk, and since 1988 that has made the S&P 500 look about a seventh riskier over a month than it was. The safer route is to measure risk on returns over the horizon itself, such as weekly or monthly returns, and to check the conversion with a variance ratio on the portfolio's own data. The pattern flipped once in the past hundred years, so a ratio from one period says little about the next.
 
 [^lm]: [Andrew W. Lo and A. Craig MacKinlay, Stock Market Prices Do Not Follow Random Walks: Evidence from a Simple Specification Test, Review of Financial Studies, 1988](https://doi.org/10.1093/rfs/1.1.41){:target="_blank"}
 [^bachelier]: [Louis Bachelier, Théorie de la spéculation, Annales scientifiques de l'École Normale Supérieure, 1900](http://www.numdam.org/item/ASENS_1900_3_17__21_0/){:target="_blank"}
@@ -193,9 +193,9 @@ For a professional the practical point is the scaling of risk. A daily volatilit
 
 **Source:** daily closes of the S&P 500 (^GSPC) from 30 December 1927, the Russell 2000 (^RUT) from September 1987, the FTSE 100 (^FTSE) from January 1984, the DAX (^GDAXI) from December 1987, the Nikkei 225 (^N225) from January 1965 and the SPY fund from February 1993, all via Yahoo Finance. Next to that, the daily returns of the six portfolios formed on size and book-to-market in Kenneth R. French's Data Library, from July 1926. All of it runs to 31 December 2025.
 
-**How the series is built:** the indices are price indices in their own currency, except the DAX, which includes dividends. Dividends hardly move a ratio over days and weeks. Small and big companies are the bottom and top half of NYSE market values each June, and each group is the average of its three portfolios (low, middle and high book-to-market), value-weighted inside each. French's daily returns have four decimals.
+**How the series is built:** the indices are price indices in their own currency, except the DAX, which includes dividends. Dividends hardly move a ratio over days and weeks. Small and big companies are the bottom and top half of NYSE market values each June, and each group is the average of its three portfolios (low, middle and high book-to-market), value-weighted inside each. French's daily returns have four decimals. From July 1962 to December 1985 the five-day ratio was 1.85 for small companies and 1.38 for big ones.
 
-**What I did to it:** the variance ratio is the one of Lo and MacKinlay (1988), on simple daily returns: the variance of overlapping returns over q trading days, with their unbiased divisor, divided by q times the variance of one-day returns. A month is 21 trading days, three months 63 and a year 252. Each index is fetched on its own, so that no index gets another market's holidays as days without a move. The decades and periods use only the returns inside them. The test of whether a ratio differs from 1 is Lo and MacKinlay's version that allows volatility to change over time: z of 8.2 for 1962 to 1985 and -3.0 for 1988 to 2025 at five days, both far beyond chance. The share of the next day's variation that yesterday explains is the squared first-order autocorrelation of daily returns (0.19 for 1962 to 1985, -0.08 from 1988). The crisis check leaves out 2008, 2009 and 15 February to 30 June 2020. The monthly check uses month-end closes and a ratio over two months, the weekly check Friday closes (a two-week ratio of 1.00 for 1962 to 1985). The two periods leave out 1986 and 1987, the years between Lo and MacKinlay's data and their paper, which hold the crash of October 1987 (a five-day ratio of 0.88 over those two years).
+**What I did to it:** the variance ratio is the one of Lo and MacKinlay (1988), on simple daily returns: the variance of overlapping returns over q trading days, with their unbiased divisor, divided by q times the variance of one-day returns. A month is 21 trading days, three months 63 and a year 252. Each index is fetched on its own, so that no index gets another market's holidays as days without a move. The decades and periods use only the returns inside them. The test of whether a ratio differs from 1 is Lo and MacKinlay's version that allows volatility to change over time: z of 8.2 for 1962 to 1985 and -3.0 for 1988 to 2025 at five days, both far beyond chance. The share of the next day's variation that yesterday explains is the squared first-order autocorrelation of daily returns (0.19 for 1962 to 1985, -0.08 from 1988, so about 3.5% and less than 1% of the next day's variation). The crisis check leaves out 2008, 2009 and 15 February to 30 June 2020. The monthly check uses month-end closes and a ratio over two months (1.02 for 1962 to 1985 and 0.99 from 1988), the weekly check Friday closes (a two-week ratio of 1.00 for 1962 to 1985, so the S&P 500 looked like a random walk on Lo and MacKinlay's weekly data). SPY had a five-day ratio of 0.83 from 1993 to 2025, against 0.84 for the index. The two periods leave out 1986 and 1987, the years between Lo and MacKinlay's data and their paper, which hold the crash of October 1987 (a five-day ratio of 0.88 over those two years).
 
 **Limits:** the variance ratio summarises how returns are linked over a few days in one number and doesn't show which days carry it. Ratios over long holding periods rest on few independent stretches, and a decade of daily data holds only about 500 separate weeks. The indices before the 1980s include shares that didn't trade every day, so their closes are partly old prices. No trading costs are taken into account.
 
