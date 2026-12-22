@@ -87,7 +87,7 @@ def charts() -> dict:
         subtitle="Average price of each month in US dollars per kilogram, January 1974 to December 1979",
         markers=frost,
         note=[
-            "Each point is the average of a month, so the highs of single trading days are not in it. Arabica is the price of mild arabicas from Central America and Colombia, robusta that of robusta from Africa and Asia.",
+            "Each point is the average of a month, so the highs of single trading days are not in it. Arabica is the International Coffee Organization's price of other mild arabicas, mostly from Central America, and robusta its price of robusta, mostly from Africa and Asia.",
             "Arabica averaged $1.23 a kilogram in June 1975, the month before the frost, and $7.00 in April 1977. Robusta went from $1.09 to $6.88 over the same months.",
         ],
         source=PINK_SHEET,
@@ -120,10 +120,10 @@ def charts() -> dict:
         2,
         area=True,
         subtitle="Average price of each month in US dollars per kilogram of December 2025, January 1970 to December 1990",
-        markers=frost + [{"x": "1980-10", "label": "Quotas return"}],
+        markers=frost + [{"x": "1980-10", "label": "Quotas return"}, {"x": "1986-02", "label": "Quotas suspended"}, {"x": "1989-07", "label": "Quotas end"}],
         note=[
             "The monthly prices are corrected for the rise in US consumer prices and shown in dollars of December 2025.",
-            "The International Coffee Agreement's export quotas were suspended from 1 October 1972 to 30 September 1980, so through the whole boom no country was held to a quota.",
+            "The International Coffee Agreement's export quotas were suspended from 1 October 1972 to 30 September 1980, so through the whole boom no country was held to a quota. They were suspended again from 18 February 1986 to 5 October 1987 and ended on 4 July 1989.",
         ],
         source=PINK_SHEET,
     )
@@ -135,7 +135,7 @@ def charts() -> dict:
     out["cf77-2021"] = {
         "type": "tabs",
         "title": "Arabica after the frosts of 1975 and 2021",
-        "subtitle": "Real price by months from June 1975 and June 2021, that month = 100, to December 2025; and the real price of each month, January 1960 to December 2025, in dollars of December 2025",
+        "subtitle": "Real price, month before the frost = 100, to December 2025; and since 1960 in dollars of December 2025",
         "note": [
             "Both series are corrected for the rise in US consumer prices. June 1975 and June 2021 are the last months before the frosts of 18 July 1975 and 20 July 2021. No US consumer price index was published for October 2025, so that month is corrected with the middle of the index of September and November.",
             "In dollars of December 2025, arabica cost $37.81 a kilogram in April 1977, $9.19 in February 2025 and $8.40 in December 2025.",
