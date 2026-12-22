@@ -25,13 +25,13 @@ How does this differ from {% include tip.html t="vibecoding" label="vibe coding"
 
 {% include mf-split.html ltitle="Agentic development" lsub="The model has to be right next year too" licon="shield-halved" logic="You keep the architecture|You read every change as a diff|Tests and linters check the result" rtitle="Vibe coding" rsub="Fine for a throwaway script" ricon="clock" rtone="you" agent="Whatever runs is accepted|The code often goes unread|Nobody writes a test" %}
 
-A model builder looks for what is going on in the data, predicts what comes next and prototypes a solution. An agent does all three faster than you can, so your job moves to asking the right statistical question and judging the answer. For the quality tilt it can show which drivers seem to matter for returns in a model you can interpret, propose cases to test with a more flexible one and produce a first version of the calculation in minutes. Whether a driver that matters in the data is one the fund can explain to its clients stays your call.
+A model builder looks for what is going on in the data, predicts what comes next and prototypes a solution. An agent does all three faster than you can, so your job moves to asking the right statistical question and judging the answer. For the share-picking model it can show which drivers seem to matter for returns in a model you can interpret, propose cases to test with a more flexible one and produce a first version of the calculation in minutes. Whether a driver that matters in the data is one the fund can explain to its clients stays your call.
 
 A demo that works does not mean the model should be built. It has to pass five gates, each with its own owner:
 
 {% include mf-gates.html items="Data~Data owner~Is the data there, clean and allowed to be used?|Technical~Engineering~Can the model be built and run reliably?|Operational~The team~Does it fit how the team works?|Regulatory~Compliance~Is it allowed, and can it be explained?|Strategic~Management~Does it serve what the firm wants to be good at?" %}
 
-For the quality tilt the first gate alone can stop the project, if the fund has no licence for the fundamentals it wants to score.
+For the share-picking model the first gate alone can stop the project, if the fund has no licence for the fundamentals it wants to score.
 
 ## AI or Logic
 

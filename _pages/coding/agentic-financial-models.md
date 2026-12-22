@@ -72,7 +72,7 @@ print("R2:", round(model.rsquared, 3))
 
 Step four, the note, is where a language model writes freely. I gave Claude Sonnet the figures of the regression in December 2026, and this is the note it wrote, word for word:
 
-> BRK-B daily excess returns, 2005 to 2025, show market exposure of 0.70 (95% range 0.63 to 0.76). The stock tilts towards large companies (size -0.18, -0.28 to -0.08) and value (0.44, 0.35 to 0.53), with negative profitability exposure (-0.22, -0.32 to -0.12). Investment exposure (0.04, -0.10 to 0.17) is indistinguishable from zero. Alpha is 4.2% a year, but its range (-1.7% to 10.0%) includes zero. The five Fama and French factors explain 53% of return variation.
+> BRK-B daily excess returns, 2005 to 2025, show market exposure of 0.70 (95% range 0.63 to 0.76). The stock leans towards large companies (size -0.18, -0.28 to -0.08) and value (0.44, 0.35 to 0.53), with negative profitability exposure (-0.22, -0.32 to -0.12). Investment exposure (0.04, -0.10 to 0.17) is indistinguishable from zero. Alpha is 4.2% a year, but its range (-1.7% to 10.0%) includes zero. The five Fama and French factors explain 53% of return variation.
 
 <details class="mf-code" markdown="1">
 <summary>The prompt</summary>

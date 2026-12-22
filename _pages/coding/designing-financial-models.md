@@ -13,7 +13,7 @@ sidebar:
   nav: "modelling"
 ---
 
-A model for an asset manager starts with a question that someone in the room has to answer. For the quality tilt of the EUR 2 billion equity fund there are three: which instruments are in the universe, which numbers feed the score, and how far the 1.0% a year of the backtest can be trusted.
+A model for an asset manager starts with a question that someone in the room has to answer. For the share-picking model of the EUR 2 billion fund there are three: which instruments are in the universe, which numbers feed the score, and how far the 1.0% a year of the backtest can be trusted.
 
 An answer from such a model is judged on three properties:
 
@@ -23,7 +23,7 @@ An answer from such a model is judged on three properties:
 
 Two of my open-source projects, the [Finance Database](/projects/financedatabase) and the [Finance Toolkit](/projects/financetoolkit), form most of the logic in this chapter. Both work as a Python package and as an {% include tip.html t="mcp" %} server ([database](/projects/financedatabase/mcp), [toolkit](/projects/financetoolkit/mcp)), which is how an agent calls them:
 
-{% include mf-cards.html cols="2" tone="data" items="database~Finance Database~Which instruments are in play: 300,000+ stocks, ETFs and indices, plus currencies and cryptocurrencies, filtered by country, sector, industry, exchange, market cap and ETF category. For the quality fund this filter is the investable universe, so write the rule down: a universe that changes between runs changes the backtest.|calculator~Finance Toolkit~What the numbers are: 1400+ metrics from statements, prices and macroeconomic data, such as ratios, WACC, the Altman Z-Score, performance and risk measures, technical indicators, options, bonds and economic data per country." %}
+{% include mf-cards.html cols="2" tone="data" items="database~Finance Database~Which instruments are in play: 300,000+ stocks, ETFs and indices, plus currencies and cryptocurrencies, filtered by country, sector, industry, exchange, market cap and ETF category. For the fund this filter is the investable universe, so write the rule down: a universe that changes between runs changes the backtest.|calculator~Finance Toolkit~What the numbers are: 1400+ metrics from statements, prices and macroeconomic data, such as ratios, WACC, the Altman Z-Score, performance and risk measures, technical indicators, options, bonds and economic data per country." %}
 
 Other libraries fill the gaps: {% include tip.html t="quantlib" %} for fixed income and derivatives, {% include tip.html t="statsmodels" %} for econometrics, {% include tip.html t="pyportfolioopt" %} for portfolio optimisation and {% include tip.html t="scipy" %} for optimisation and statistics. The agent should reach them through code you can read, because a number from a library you have never opened is still a number you have to defend.
 
@@ -33,7 +33,7 @@ In an institution the data sits in a governed platform, the code runs in a contr
 
 {% include mf-platform.html stages="code~Code and release~Azure DevOps pipelines run the tests and linters on every change~-~GitHub, with GitHub Actions running the tests and linters on every pull request|database~Data~-~Delta Lake tables governed in Unity Catalog, with a version history~Files in the repository or a local database, kept apart from the calculations|bolt~Running the logic~Azure Functions or Container Apps~Lakeflow Jobs on a schedule~A scheduled GitHub Actions workflow, or a script on your own machine|robot~Language models and agents~Microsoft Foundry, behind your own tenant~Agent Bricks, with your own data rules~Claude Code, Codex or GitHub Copilot, with their own subscription or API|key~Secrets and access~Azure Key Vault and Microsoft Entra ID~Access to data set in Unity Catalog~GitHub secrets and environment variables, never in the code|gauge~Evaluation and monitoring~Azure Monitor logs the calls the agent sends it~MLflow tracks the evaluation set on every change~The evaluation set in the repository, run by GitHub Actions, with MLflow if you want to track runs" loop="Every change goes around again: the tests, the data, the run, the agent, the access and the evaluation are checked before the next release." %}
 
-The data itself has three layers: raw, cleaned and ready for use. Raw data never changes, so everything after it can be rebuilt. Columns, types and limits are checked on the way in and on the way out, and a manual correction is a row of data with a reason and an owner. For the quality tilt the raw statements stay as they arrived, whatever is later corrected in them.
+The data itself has three layers: raw, cleaned and ready for use. Raw data never changes, so everything after it can be rebuilt. Columns, types and limits are checked on the way in and on the way out, and a manual correction is a row of data with a reason and an owner. For the share-picking model the raw statements stay as they arrived, whatever is later corrected in them.
 
 ## Worked Questions by Asset Class
 
@@ -75,9 +75,9 @@ Weights must sum to 100% and the same data and constraints give the same weights
 
 ### SAA and TAA
 
-Should we tilt towards equities? Strategic asset allocation sets the policy weights, tactical tilts are small moves inside bands that only you can change:
+Should we hold more equities for now? Strategic asset allocation sets the policy weights, tactical moves are small shifts inside bands that only you can change:
 
-{% include mf-cards.html style="figure" cols="2" tone="logic" items="building-columns~Strategic policy~Equities at an assumed 6% return and 16% volatility, bonds at 3% and 6%, a correlation of 0.2 and a target volatility of 8% give 40.5% equities and 59.5% bonds.~40.5% equities|chart-simple~Tactical tilt~On 31 December 2025 SPY closed at 681.9, above its 200-day average of 626.9, so the rule tilts the policy, rounded to 40/60, to 45/55. The signal is code, so the same prices give the same tilt.~45/55" %}
+{% include mf-cards.html style="figure" cols="2" tone="logic" items="building-columns~Strategic policy~Equities at an assumed 6% return and 16% volatility, bonds at 3% and 6%, a correlation of 0.2 and a target volatility of 8% give 40.5% equities and 59.5% bonds.~40.5% equities|chart-simple~Tactical move~On 31 December 2025 SPY closed at 681.9, above its 200-day average of 626.9, so the rule shifts the policy, rounded to 40/60, to 45/55. The signal is code, so the same prices give the same move.~45/55" %}
 
 The checks are that the weights sum to 100% and that the volatility of the policy weights comes out at 8%.
 
@@ -103,7 +103,7 @@ A model checked only on the data it was built on tends to look good. The 1.0% a 
 
 With five variants the best one already beats the 1.0% on luck alone. So write down how many you tried, and judge the winner against that number, which is what the {% include tip.html t="deflatedsharpe" label="deflated Sharpe ratio" %} does formally. Four habits keep the evaluation honest:
 
-{% include mf-cards.html cols="2" tone="you" items="1~Hold data back~Build the score on one part of the history and test it on a part the model has never seen, ideally the most recent. If the 1.0% disappears there, the tilt was fitted to noise.|2~Compare with a benchmark that knows nothing~A model that always says no failure is 98% accurate when 2% of trades fail. For the tilt the benchmark is the market index.|3~Watch for leakage~A statement published in March cannot inform a January decision, so the backtest uses the date a figure became public and not the period it covers.|4~Expect drift~The link between inputs and outcomes changes with the regime. Tag the regimes, test outside them and re-validate when a macro indicator moves." %}
+{% include mf-cards.html cols="2" tone="you" items="1~Hold data back~Build the score on one part of the history and test it on a part the model has never seen, ideally the most recent. If the 1.0% disappears there, the model was fitted to noise.|2~Compare with a benchmark that knows nothing~A model that always says no failure is 98% accurate when 2% of trades fail. For the share-picking model the benchmark is the market index.|3~Watch for leakage~A statement published in March cannot inform a January decision, so the backtest uses the date a figure became public and not the period it covers.|4~Expect drift~The link between inputs and outcomes changes with the regime. Tag the regimes, test outside them and re-validate when a macro indicator moves." %}
 
 Put a price on each kind of error, as in [The Business Case](/modelling/business-case), and the threshold of the model follows.
 
