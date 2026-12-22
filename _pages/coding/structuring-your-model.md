@@ -14,21 +14,17 @@ sidebar:
     nav: "modelling"
 ---
 
-## The Build Lifecycle
-
 A model is built in the order of the standard {% include tip.html t="crispdm" label="data project process" %}, from the business question to the deployment, and work flows back when an evaluation shows that the question was wrong or the data does not hold what the decision needs. This chapter is about the model step, where the agent writes most of its code.
 
 {% include mf-flow.html nodes="you~coins~Question~Business case|data~database~Data~What there is|logic~sitemap~Model~This chapter|test~list-check~Evaluation~Does it work?|agent~gauge-high~Deployment~In use" %}
 
 ## The Folder Structure
 
-An agent writes whatever the project allows, so the first decision is the frame its code has to fit in. I keep one folder per topic. Each folder has a single controller and, next to it, the model files it uses, named after what they cover: `profitability_model.py`, `solvency_model.py`. That is the {% include tip.html t="mvc" label="Model, View, Controller" %} pattern with one rule on top: higher files may call lower ones and never the other way round. The [Finance Toolkit](/projects/financetoolkit) is organised this way. A folder that grows is split by subtopic, each with its own controller, and collecting data gets its own files inside the topic, so a provider that renames a field never touches a ratio. Pick a part to see what it does:
+An agent writes whatever the project allows, so the first decision is the frame its code has to fit in. I keep one folder per topic. Each folder has a single controller and, next to it, the model files it uses, named after what they cover: `profitability_model.py`, `solvency_model.py`. That is the {% include tip.html t="mvc" label="Model, View, Controller" %} pattern with one rule on top: higher files may call lower ones and never the other way round. The [Finance Toolkit](/projects/financetoolkit) is organised this way. A folder that grows is split by subtopic, each with its own controller, and collecting data gets its own files inside the topic, so a provider that renames a field never touches a ratio. Here is the share-picking model as one such folder, with three made-up companies. Follow the request through it:
 
 {% include mf-mvc.html %}
 
-A request for the gross margin of a company runs through it in one direction. The controller picks revenue and cost of revenue, the model subtracts one from the other and divides by revenue, and a view draws the result if a table is not enough. When a margin looks wrong you know where to look, and you can change a chart without touching a formula.
-
-From there the model runs as one flow, from settings to sources to calculation to output. Calculation functions know no files, column names or settings. The controller fetches the input, calls them and stores the result, and reading and writing sit behind a fixed interface, so a test can run on data held in memory. Settings are checked when they are loaded, and an unknown one is refused.
+A model runs as one flow, from settings to sources to calculation to output. Calculation functions know no files, column names or settings. The controller fetches the input, calls them and stores the result, and reading and writing sit behind a fixed interface, so a test can run on data held in memory. Settings are checked when they are loaded, and an unknown one is refused.
 
 Every run records the code version, the input, the valuation date and a run id, and no run overwrites another. I calculate the base first and then variants with one change at a time, so a new weight in the score shows up as a variant next to the base. When an equity figure is missing the score stops and does not fill in a zero.
 

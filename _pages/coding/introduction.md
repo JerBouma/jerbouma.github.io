@@ -17,7 +17,7 @@ sidebar:
 
 <p class="mi-lead">AI coding agents can write much of the code in a financial model. They cannot decide what a good model looks like, and this guide covers that part. It explains what each piece of a model does and why it is there, and how you steer an agent to build it the way you would.</p>
 
-I have spent thousands of hours building financial models in Python, at financial institutions and in open-source projects like the [Finance Toolkit](/projects/financetoolkit). The structure, the conventions and the testing approach in this guide come from that work, including the mistakes I learned the most from. Each chapter goes deep on one component and shows how to work on it with an agent.
+I have spent thousands of hours building financial models in Python, at financial institutions and in open-source projects like the {% include tip.html t="finance-toolkit" %}. The structure, the conventions and the testing approach in this guide come from that work, including the mistakes I learned the most from. Each chapter goes deep on one component and shows how to work on it with an agent.
 
 The guide follows one example from start to finish. A fund manager runs an equity fund of EUR 2 billion and wonders whether a simple model can pick better shares. The model gives every company a score for how profitable it is and how much debt it carries, and the fund buys more of the companies that score well and less of those that score badly. Tested on past years, this would have earned 1.0% a year more than the market, before costs. The fund and its figures are an illustration. Whether the model is worth building depends on how much of that 1.0% survives the costs and the real world, and the guide returns to this question at every step.
 
@@ -80,17 +80,8 @@ Start at the beginning, or jump to the question you have right now.
     </a>
   </li>
   <li class="mi-stop">
-    <a href="/modelling/designing-financial-models">
-      <span class="mi-stop__num" aria-hidden="true">5</span>
-      <span class="mi-stop__q">How do I program the theory?</span>
-      <strong class="mi-stop__title">Designing Financial Models <i class="fas fa-arrow-right" aria-hidden="true"></i></strong>
-      <span class="mi-stop__text">The questions an analyst or PM asks, answered with tested code and an agent on top.</span>
-      <span class="mi-stop__tilt"><b>In the example</b> Which shares are in the universe, which numbers feed the score, and how far can the 1.0% be trusted?</span>
-    </a>
-  </li>
-  <li class="mi-stop">
     <a href="/modelling/agentic-financial-models">
-      <span class="mi-stop__num" aria-hidden="true">6</span>
+      <span class="mi-stop__num" aria-hidden="true">5</span>
       <span class="mi-stop__q">How does it work end to end?</span>
       <strong class="mi-stop__title">Agentic Financial Models <i class="fas fa-arrow-right" aria-hidden="true"></i></strong>
       <span class="mi-stop__text">A factor model, an interest rate hedge and an ALM scenario analysis, built step by step.</span>
@@ -99,7 +90,7 @@ Start at the beginning, or jump to the question you have right now.
   </li>
   <li class="mi-stop">
     <a href="/modelling/governance">
-      <span class="mi-stop__num" aria-hidden="true">7</span>
+      <span class="mi-stop__num" aria-hidden="true">6</span>
       <span class="mi-stop__q">What gets it into production?</span>
       <strong class="mi-stop__title">Governance <i class="fas fa-arrow-right" aria-hidden="true"></i></strong>
       <span class="mi-stop__text">Who signs off, what goes on the model card and what you monitor.</span>

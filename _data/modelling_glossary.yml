@@ -232,3 +232,13 @@ factormodel:
 alpha:
   name: Alpha
   text: The part of a return that the factors in a model do not explain. It can be skill, a missing factor or chance.
+finance-database:
+  name: Finance Database
+  text: My open-source database of 300,000+ stocks, ETFs and indices, plus currencies and cryptocurrencies, which you filter by country, sector, industry and exchange.
+  url: /projects/financedatabase
+  link: Finance Database
+finance-toolkit:
+  name: Finance Toolkit
+  text: My open-source package with 1400+ financial metrics, such as ratios, valuation and risk measures, each with its formula written out.
+  url: /projects/financetoolkit
+  link: Finance Toolkit

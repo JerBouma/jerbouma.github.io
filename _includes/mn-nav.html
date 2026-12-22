@@ -1,5 +1,5 @@
 {%- comment -%}
-Navigation of the modelling guide: the chapters, numbered, with the sections of every chapter
+Navigation of the modelling guide: the chapters, numbered, with the sections of the current chapter
 underneath (the children in _data/navigation.yml). On small
 screens the same list sits behind a bar that says where you are.
 {%- endcomment -%}
@@ -18,7 +18,7 @@ screens the same list sits behind a bar that says where you are.
       {%- for c in chapters %}
       <li class="mn__item{% if c.url == page.url %} is-current{% elsif forloop.index0 < here %} is-done{% endif %}">
         <a href="{{ c.url | relative_url }}"{% if c.url == page.url %} aria-current="page"{% endif %}><span class="mn__num">{% if forloop.first %}<i class="fas fa-layer-group" aria-hidden="true"></i>{% else %}{{ forloop.index0 }}{% endif %}</span><span>{{ c.title }}</span></a>
-        {%- if c.children %}
+        {%- if c.url == page.url and c.children %}
         <ol class="mn__heads">
           {%- for h in c.children %}
           <li><a href="{{ h.url | relative_url }}">{{ h.title }}</a></li>

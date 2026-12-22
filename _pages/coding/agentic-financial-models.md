@@ -6,6 +6,8 @@ description: "Building financial models with AI agents: a factor model, an inter
 permalink: /modelling/agentic-financial-models
 redirect_from:
   - /modelling/designing-ai-models
+  - /modelling/designing-financial-models
+  - /modelling/financial-models
 guide_published: 2026-12-20
 classes: wide-sidebar
 author_profile: false
@@ -13,7 +15,11 @@ sidebar:
   nav: "modelling"
 ---
 
-The three models in this chapter are a factor model that explains where a return comes from, a hedging model that removes a risk, and an ALM scenario analysis that shows what happens to a balance sheet.
+The three models in this chapter are a factor model that explains where a return comes from, a hedging model that removes a risk, and an ALM scenario analysis that shows what happens to a balance sheet. Each one is plain code for the numbers, with an agent on top that calls the code and explains the result. The agent never calculates.
+
+An answer from any of them is judged on three properties:
+
+{% include mf-cards.html cols="3" tone="agent" items="check~Correct~The number matches theory or a reported figure.|fingerprint~Consistent~The same question gives the same numbers, because they come from code and not from a fresh guess.|shield-halved~Reliable~The system flags what does not fit and asks, instead of filling the gap with a plausible value." %}
 
 ## How a Language Model Reads Text {#how-a-language-model-works}
 
@@ -23,171 +29,240 @@ A language model works on text that has been turned into {% include tip.html t="
 
 Models also read charts and tables, but a table is still text to them, so check its figures against the source.
 
+## The Finance Database and the Finance Toolkit
+
+Two of my open-source projects, the {% include tip.html t="finance-database" %} and the {% include tip.html t="finance-toolkit" %}, form most of the logic in these models. Both work as a Python package and as an {% include tip.html t="mcp" %} server ([database](/projects/financedatabase/mcp), [toolkit](/projects/financetoolkit/mcp)), which is how an agent calls them:
+
+{% include mf-cards.html cols="2" tone="data" items="database~Finance Database~Which instruments are in play: 300,000+ stocks, ETFs and indices, plus currencies and cryptocurrencies, filtered by country, sector, industry, exchange, market cap and ETF category. For the fund this filter is the investable universe, so write the rule down: a universe that changes between runs changes the backtest.|calculator~Finance Toolkit~What the numbers are: 1400+ metrics from statements, prices and macroeconomic data, such as ratios, WACC, the Altman Z-Score, performance and risk measures, technical indicators, options, bonds and economic data per country." %}
+
+Other libraries fill the gaps: {% include tip.html t="quantlib" %} for fixed income and derivatives, {% include tip.html t="statsmodels" %} for econometrics, {% include tip.html t="pyportfolioopt" %} for portfolio optimisation and {% include tip.html t="scipy" %} for optimisation and statistics. The agent should reach them through code you can read, because a number from a library you have never opened is still a number you have to defend.
+
 ## A Factor Model: Where Does a Return Come From?
 
-A {% include tip.html t="factormodel" label="factor model" %} measures how much of a return comes from known drivers, such as the market, size and value, and what it leaves over is the {% include tip.html t="alpha" label="alpha" %}. The question is whether the long record of Berkshire Hathaway is skill or just exposure to factors. The steps:
+A {% include tip.html t="factormodel" label="factor model" %} measures how much of a return comes from known drivers, such as the market, size and value, and what it leaves over is the {% include tip.html t="alpha" label="alpha" %}. The question is whether the long record of Berkshire Hathaway is skill or just exposure to factors:
 
-{% include mf-steps.html items="you~Fix the question~Berkshire Hathaway (BRK-B), 2005 to 2025, with the five Fama and French factors. Fix all three before you ask, or the agent picks its own.|agent~Collect and align the data~Daily returns from the Finance Toolkit and the factor returns of the Kenneth French data library, on the same days, minus the risk-free rate.~~Look at the first and last dates the agent reports. A series that starts a month late changes the result without any error message.|logic~Run the regression~The factors explain 53% of the variation, and a market loading of 0.70 fits a share that moves less than the market. The alpha is annualised and tested with standard errors that allow for days that depend on the days before, so a lucky stretch is not mistaken for skill.|agent~Write the finding~A note for a portfolio manager, using only the figures the code returned.~~Every number in the text must appear in the output. If one does not, the text is wrong.|you~Judge the conclusion~Repeat the regression with Carhart's four factors, which include momentum, and see whether the answer changes." %}
+{% include mf-steps.html items="you~What I ask~I name the share, the period and the factors. Leave the factors open and the model guesses which ones to use.~I want to know whether the record of Berkshire Hathaway is skill or factor exposure. Take the B shares from 2005 to 2025 and the five Fama and French factors: market, size, value, profitability and investment. Give me each loading and the alpha with its range, and do not add factors I did not ask for.|logic~The code does the calculation~The Finance Toolkit loads the daily returns of the share and the factor returns of the Kenneth French data library, puts them on the same days, subtracts the risk-free rate and runs one regression.~~I look at the first and last dates of the result. A series that starts a month late changes the answer without any error message.|agent~The agent writes it up~It turns the figures the code returned into a note a portfolio manager can read.~Write a note of at most 90 words, using only these figures.~Every number in the note has to appear in the output.|you~I challenge the answer~Momentum is the obvious factor I left out, so I ask for it.~Does the conclusion change if momentum is added as a fourth factor, as Carhart does?" %}
 
 The loadings show what the return is made of. Berkshire moves less than the market, leans toward value and away from small and profitable companies:
 
-{% include ft-chart.html id="model-factor" src="/assets/data/modelling-charts.json" label="Factor loadings of Berkshire Hathaway" %}
-
-<details class="mf-code" markdown="1">
-<summary>The regression in Python</summary>
-
+{% capture code_factor %}
 ```python
-import io, zipfile, urllib.request
-import pandas as pd
-import statsmodels.api as sm
+# pip install financetoolkit
 from financetoolkit import Toolkit
 
-# Factors: Kenneth French data library, daily, in percent
-URL = "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_5_Factors_2x3_daily_CSV.zip"
-archive = zipfile.ZipFile(io.BytesIO(urllib.request.urlopen(URL).read()))
-raw = archive.read(archive.namelist()[0]).decode()
-rows = [l.split(",") for l in raw.splitlines() if l[:8].isdigit()]
-factors = pd.DataFrame([[float(x) for x in r[1:7]] for r in rows], columns=["Mkt-RF", "SMB", "HML", "RMW", "CMA", "RF"],
-                       index=pd.to_datetime([r[0] for r in rows], format="%Y%m%d"))
+toolkit = Toolkit(["BRK-B"], api_key="FINANCIAL_MODELING_PREP_KEY", start_date="2005-01-01", end_date="2025-12-31")
 
-# Prices: Finance Toolkit (replace the placeholder with your FinancialModelingPrep key)
-toolkit = Toolkit(["BRK-B"], api_key="FINANCIAL_MODELING_PREP_KEY", start_date="2004-12-01", end_date="2025-12-31")
-prices = toolkit.get_historical_data(period="daily")[("Adj Close", "BRK-B")]
-prices.index = prices.index.to_timestamp()
-
-# Daily excess returns in percent, aligned on the same days
-data = pd.concat([prices.pct_change() * 100, factors], axis=1, join="inner").dropna().loc["2005":"2025"]
-y = data.iloc[:, 0] - data["RF"]
-X = sm.add_constant(data[["Mkt-RF", "SMB", "HML", "RMW", "CMA"]])
-model = sm.OLS(y, X).fit(cov_type="HAC", cov_kwds={"maxlags": 5})
-
-print(model.params.round(3).to_string())
-print("alpha per year (%):", round(model.params["const"] * 252, 2), " t:", round(model.tvalues["const"], 2))
-print("R2:", round(model.rsquared, 3))
+# The Toolkit loads the Fama and French factors and runs the regression
+toolkit.performance.get_fama_and_french_model(period="all", show_full_results=True)
 ```
+{% endcapture %}
+{% include ft-chart.html id="model-factor" src="/assets/data/modelling-charts.json" label="Factor loadings of Berkshire Hathaway" code=code_factor mcp="Run the Fama and French five factor model on Berkshire Hathaway B shares (BRK-B) from 2005 to 2025 as one period, with the standard errors." %}
 
-</details>
+**A positive alpha only counts when it is large compared with its uncertainty, and here it is not.** The alpha is 4.2% a year with a 95% range from -2.0% to 10.4%, so the result could simply be chance. With Carhart's four factors it is 3.3% and the answer is the same. The factor set comes from [Fama and French (2015)](https://doi.org/10.1016/j.jfineco.2014.10.010){: target="_blank"} and is one of several that could be used, which is itself a choice to report.
 
-**A positive alpha only counts when it is large compared with its uncertainty, and here it is not.** The alpha is 4.2% a year with a 95% range from -1.7% to 10.0%, so the result could simply be chance. With Carhart's four factors it is 3.3% and the answer is the same. The factor set comes from [Fama and French (2015)](https://doi.org/10.1016/j.jfineco.2014.10.010){: target="_blank"} and is one of several that could be used, which is itself a choice to report.
+Step three, the note, is where a language model writes freely. I gave Claude Sonnet the figures of the regression in December 2026, and this is the note it wrote, word for word:
 
-Step four, the note, is where a language model writes freely. I gave Claude Sonnet the figures of the regression in December 2026, and this is the note it wrote, word for word:
-
-> BRK-B daily excess returns, 2005 to 2025, show market exposure of 0.70 (95% range 0.63 to 0.76). The stock leans towards large companies (size -0.18, -0.28 to -0.08) and value (0.44, 0.35 to 0.53), with negative profitability exposure (-0.22, -0.32 to -0.12). Investment exposure (0.04, -0.10 to 0.17) is indistinguishable from zero. Alpha is 4.2% a year, but its range (-1.7% to 10.0%) includes zero. The five Fama and French factors explain 53% of return variation.
-
-<details class="mf-code" markdown="1">
-<summary>The prompt</summary>
-
-```text
-Write a note for a portfolio manager of at most 90 words about this regression, using only the figures below. Do not add any figure or fact that is not in them.
-
-Berkshire Hathaway B shares (BRK-B), daily excess returns 2005 to 2025 on the five Fama and French factors:
-market 0.70 (95% range 0.63 to 0.76)
-size -0.18 (-0.28 to -0.08)
-value 0.44 (0.35 to 0.53)
-profitability -0.22 (-0.32 to -0.12)
-investment 0.04 (-0.10 to 0.17)
-alpha 4.2% a year (95% range -1.7% to 10.0%)
-R squared 0.53
-```
-
-</details>
+> BRK-B daily excess returns, 2005 to 2025, on the Fama and French five factors: market 0.70 (95% range 0.67 to 0.72), size -0.18 (-0.22 to -0.14), value 0.44 (0.41 to 0.48), profitability -0.22 (-0.28 to -0.16). The shares leaned towards large and value companies and away from highly profitable ones. Investment, 0.04 (-0.03 to 0.11), is indistinguishable from zero. Alpha was 4.2% a year, but its range of -2.0% to 10.4% includes zero. R squared: 0.53.
 
 On Azure and Databricks the tables sit in Delta Lake, the regression runs as a scheduled job and MLflow keeps every run. On GitHub the same script runs in GitHub Actions.
 
 ## Interest Rate Hedging: How Much Should We Hedge?
 
-A hedging model sizes a position that removes a risk without leaving a new one behind. A bond portfolio of EUR 100 million loses value when rates rise, and a pay-fixed interest rate swap gains in that case:
+A hedging model sizes a position that removes a risk without leaving a new one behind. The portfolio here is a book of EUR 500 million in twelve government and corporate bonds with 2 to 30 years to run. Rising rates lower its value, and a swap on which you pay a fixed rate gains when that happens:
 
-{% include mf-steps.html items="you~Fix the risk and the target~The risk is the level of interest rates, the instrument a 10 year pay-fixed swap, and the target a portfolio that does not move with rates. Also say what is not covered: the shape of the curve, which one swap cannot remove.|agent~Read the portfolio~Loads positions, coupons, maturities and yields into a table with the weight of each bond.~~The weights add up to 100% and every bond has a yield on the valuation date. A bond that silently drops out changes the hedge unnoticed.|logic~Measure the exposure and size the swap~Repricing each bond one basis point up and down gives the DV01 of the portfolio, the money lost when rates rise by 0.01 point: EUR 56,600. Divided by the swap's DV01 it gives a notional of EUR 68.4 million.~~Reprice in full and not on duration alone. The notional times the swap DV01 must equal the portfolio DV01, and if it does not, the sizing is wrong, whatever the agent says.|logic~Revalue in scenarios~Rates up one point, down one point and a steeper curve. A parallel move leaves the hedged result within EUR 0.05 million of zero. A steeper curve leaves EUR 0.61 million.|agent~Report what is left~Explains in words a treasurer can use why the hedge works for a parallel move and not for a steeper curve." %}
+{% include mf-steps.html items="you~What I ask~The request names the risk, the instruments I allow and every move of the curve I want to see.~Hedge the interest rate risk of our EUR 500 million bond book. Compare one 10-year swap with four swaps of 2, 5, 10 and 30 years. Show me parallel moves of up to 2 points, a steeper and a flatter curve, moves at only the short end, only the long end and around 7 years, and wider credit spreads. Tell me which risks stay open.|logic~The code reads the book and the curve~It loads the twelve bonds and takes the euro area curve of the European Central Bank at 31 December 2025 from the Finance Toolkit. Each payment is discounted at its own point on the curve plus the spread of its bond.~~The book is worth EUR 498.5 million here, which has to match the report, with all twelve bonds in it.|logic~The code sizes the swaps~The book loses EUR 342,000 when the whole curve rises by one basis point, its DV01. One 10-year swap needs a notional of EUR 407 million to offset that. With four swaps each covers its own part of the curve, with EUR 113, 186, 191 and 43 million.~~After the hedge the DV01 adds up to zero, and with four swaps it is zero at every maturity too.|agent~The agent explains what is left~It says in words a treasurer can use where each hedge fails.~Which risks are still open after each hedge, and what would it take to close them?" %}
 
-Full repricing gives the result per scenario, and the chart shows where the hedge works and where it does not:
+Full repricing gives the result of every scenario. One swap deals with parallel moves and little else, while four swaps follow the shape of the curve:
 
-{% include ft-chart.html id="model-hedge" src="/assets/data/modelling-charts.json" label="Result of the hedge by scenario" %}
-
-<details class="mf-code" markdown="1">
-<summary>The hedge in Python</summary>
-
+{% capture code_hedge %}
 ```python
-# EUR million bonds: (face, maturity, coupon, yield), hedged with a 10-year pay-fixed swap at 3.6%
-bonds = [(40, 3, 0.025, 0.030), (35, 7, 0.035, 0.035), (25, 12, 0.040, 0.038)]
+# pip install financetoolkit
+import numpy as np
+from financetoolkit import FixedIncome
+from financetoolkit.fixedincome.bonds import bond_model
 
-def portfolio(shift=lambda n: 0.0):  # shift(maturity) is the yield change for each bond
-    total = 0.0
-    for face, n, coupon, y in bonds:
-        cash = [face * coupon + (face if t == n else 0) for t in range(1, n + 1)]
-        total += sum(c / (1 + y + shift(n)) ** t for t, c in enumerate(cash, 1))
-    return total
+# Euro area zero-coupon curve of the ECB on 31 December 2025
+fixedincome = FixedIncome(start_date="2025-12-01", end_date="2025-12-31")
+data = fixedincome.get_government_bond_yield_curve("Euro Area").iloc[-1]["Euro Area"]
+curve = data.rename(index=lambda m: int(m[:-1]) / (12 if m.endswith("M") else 1)).sort_index()
 
-def payer_swap(shift=0.0, rate=0.036, years=10):  # value to the payer of fixed, per unit of notional
-    y = rate + shift
-    return 1 - (sum(rate / (1 + y) ** t for t in range(1, years + 1)) + 1 / (1 + y) ** years)
+# (EUR million, years, coupon, spread over the curve, corporate)
+bonds = [
+    (40, 2, 0.0225, 0.0020, False), (55, 5, 0.0275, 0.0020, False), (45, 7, 0.0300, 0.0025, False),
+    (70, 10, 0.0350, 0.0030, False), (35, 15, 0.0400, 0.0035, False), (30, 20, 0.0425, 0.0040, False),
+    (25, 30, 0.0425, 0.0040, False), (45, 3, 0.0325, 0.0090, True), (40, 4, 0.0350, 0.0100, True),
+    (45, 6, 0.0375, 0.0110, True), (40, 8, 0.0400, 0.0120, True), (30, 12, 0.0450, 0.0130, True),
+]
+flat = curve * 0  # a shift of zero, in the shape of the curve
 
-dv01 = (portfolio(lambda n: -0.0001) - portfolio(lambda n: 0.0001)) / 2 * 1e6  # EUR per basis point
-swap_dv01 = (payer_swap(-0.0001) - payer_swap(0.0001)) / 2
-notional = dv01 / abs(swap_dv01) / 1e6  # EUR million
-print(f"DV01 EUR {dv01:,.0f}, swap notional EUR {notional:.1f} million")
 
-def scenario(name, shift):
-    unhedged = portfolio(shift) - portfolio()
-    swap = notional * (payer_swap(shift(10)) - payer_swap())  # the payer gains when rates rise
-    print(f"{name:14} unhedged {unhedged:+.2f}  swap {swap:+.2f}  hedged {unhedged + swap:+.2f}")
+def price(face, coupon, years, rates):
+    return bond_model.get_bond_price_from_curve(face, coupon, years, rates, frequency=1)
 
-scenario("Rates up 1", lambda n: 0.01)
-scenario("Rates down 1", lambda n: -0.01)
-# Steepener: +0.25 at 1 year and below, rising in a straight line to +1.00 at 12 years
-scenario("Steeper", lambda n: (0.25 + 0.75 * min(max((n - 1) / 11, 0), 1)) / 100)
+
+def book(shift=flat, credit=0.0):
+    return sum(price(f, c, n, curve + shift + s + credit * corp) for f, n, c, s, corp in bonds)
+
+
+def par_rate(years):
+    discount = [(1 + np.interp(t, curve.index, curve)) ** -t for t in range(1, years + 1)]
+    return (1 - discount[-1]) / sum(discount)
+
+
+def payer_swap(years, shift=flat):  # value per unit of notional to the payer of the fixed rate
+    return 1 - price(1, par_rate(years), years, curve + shift)
+
+
+def move(maturities, shifts):  # a change of the curve in percentage points
+    return flat + np.interp(curve.index, maturities, shifts) / 100
+
+
+# Key rates: a bump of one basis point around each swap maturity
+keys = [2, 5, 10, 30]
+bumps = [move(keys, [0.01 if k == key else 0 for k in keys]) for key in keys]
+book_dv01 = np.array([book() - book(bump) for bump in bumps])  # EUR million per basis point
+swap_dv01 = np.array([[payer_swap(n, bump) - payer_swap(n) for n in keys] for bump in bumps])
+
+parallel = move([1], [0.01])
+one_swap = {10: (book() - book(parallel)) / (payer_swap(10, parallel) - payer_swap(10))}
+four_swaps = dict(zip(keys, np.linalg.solve(swap_dv01, book_dv01)))
+
+
+def result(hedge, shift=flat, credit=0.0):
+    swaps = sum(n * (payer_swap(years, shift) - payer_swap(years)) for years, n in hedge.items())
+    return book(shift, credit) - book() + swaps
+
+
+scenarios = {
+    "Rates -200bp": move([1], [-2]), "Rates -100bp": move([1], [-1]), "Rates -50bp": move([1], [-0.5]),
+    "Rates +50bp": move([1], [0.5]), "Rates +100bp": move([1], [1]), "Rates +200bp": move([1], [2]),
+    "Steeper": move([1, 30], [0.25, 1]), "Flatter": move([1, 30], [1, 0.25]),
+    "Short end +100bp": move([2, 10], [1, 0]), "Long end +100bp": move([10, 30], [0, 1]),
+    "7 year +100bp": move([2, 7, 15], [0, 1, 0]),
+}
+for name, shift in scenarios.items():
+    print(f"{name:18} {result({}, shift):8.2f} {result(one_swap, shift):8.2f} {result(four_swaps, shift):8.2f}")
+credit = [result(h, credit=0.01) for h in ({}, one_swap, four_swaps)]
+print(f"{'Spreads +100bp':18} {credit[0]:8.2f} {credit[1]:8.2f} {credit[2]:8.2f}")
 ```
+{% endcapture %}
+{% include ft-chart.html id="model-hedge" src="/assets/data/modelling-charts.json" label="Result of the hedge in twelve scenarios" code=code_hedge %}
 
-</details>
+With one swap, a rise at only the short end still costs EUR 6.6 million and a rise around 7 years gains 6.2 million. Four swaps keep every rate scenario within EUR 0.7 million. Neither helps against wider credit spreads, which cost 10 million either way.
 
-**A hedge sized on one number covers only the move that number describes.** The EUR 0.61 million left after the steepener is why professionals also hedge key rate durations, the sensitivity to one maturity at a time.
+Across parallel moves of any size both hedges stay close to zero:
+
+{% include ft-chart.html id="model-hedge-curve" src="/assets/data/modelling-charts.json" label="Result of the hedge for parallel moves of the curve" %}
+
+The difference shows up per maturity. One swap removes the total and leaves offsetting positions along the curve, while four swaps leave nothing at any of the four maturities:
+
+{% include ft-chart.html id="model-hedge-keys" src="/assets/data/modelling-charts.json" label="Sensitivity of the book per key rate" %}
+
+**A hedge covers only the moves it was sized on, so the list of scenarios is part of the request.**
 
 ## ALM Scenario Analysis: Can We Meet the Liabilities?
 
-An ALM scenario analysis revalues assets and liabilities together, because the gap between them is what matters. A pension fund has 130 of assets for every 100 of liabilities, a funding ratio of 130%. How does that ratio move when rates fall and equities drop together? That is a question of {% include tip.html t="alm" label="asset-liability management" %}.
+An ALM scenario analysis revalues assets and liabilities together, because the gap between them is what matters. The pension fund here owes pensions worth EUR 1,000 million over the next 60 years. Against them it holds EUR 1,307 million: 597 in bonds, 450 in equities, 180 in property and 80 in cash, a funding ratio of 130.7%. That is a question of {% include tip.html t="alm" label="asset-liability management" %}:
 
-{% include mf-steps.html items="you~Choose the shocks and the threshold~Rates down one point, rates up one point, equities down 25%, and lower rates together with the equity fall. A failure is a funding ratio below 100%.~~Write the threshold down first, so the result cannot be fitted to it afterwards. It is the step easiest to skip.|agent~Gather the inputs~Reads liabilities and assets from the files, takes the discount curve from the Finance Toolkit and lists what each file contains: assets of 130, liabilities of 100 at 3%, cash flows over 40 years.~~Check the list against the report you already have, not against the model's description.|logic~Value the base case~Discounts the liabilities and prices the bonds on the same curve. The liabilities have a modified duration of 16 years and the bonds mature in 10, which is the source of the gap.~~The base funding ratio must match the last report, or nothing after it can be trusted.|logic~Revalue every scenario~Each side is revalued in full, not by duration, since a 40 year cash flow is not linear for a one point move. Falling rates raise the liabilities by more than the bonds, so the ratio drops from 130% to 115.5%.|agent~Explain the worst scenario~States which scenario hurts most and why.~How much of the worst outcome comes from the duration gap, and how much from the equity fall?~They are separate causes with separate fixes." %}
+{% include mf-steps.html items="you~What I ask~I write the scenarios down, and what counts as failing, before anything runs. Otherwise the line moves to fit the result.~Show me whether our pension fund can still pay its pensions when rates fall by 1 or 2 points, when equities fall 25% or property 20%, when inflation raises the pensions by 10%, and in a recession, a stagflation and a deflation. We fail below a funding ratio of 100%. Then show me the same with three quarters of the interest rate gap hedged.|logic~The code builds the balance sheet~It lays out the pensions year by year, prices the bonds and discounts both on the euro area curve from the Finance Toolkit.~~The starting funding ratio has to match the last report, or nothing after it can be trusted.|logic~The code revalues every scenario~Each side is revalued in full, since pensions that run for 60 years do not move in a straight line with rates. A receive-fixed swap of EUR 810 million closes three quarters of the gap.|agent~The agent explains the weak spot~It names the scenarios the fund does not survive and what drives each of them.~Which scenarios take us below 100%, and how much of the worst one comes from rates and how much from equities and property?~Rates and markets are separate causes with separate fixes." %}
 
-The chart shows the scenarios side by side:
+The scenarios side by side, with and without the hedge:
 
-{% include ft-chart.html id="model-alm" src="/assets/data/modelling-charts.json" label="Funding ratio by scenario" %}
-
-<details class="mf-code" markdown="1">
-<summary>The scenarios in Python</summary>
-
+{% capture code_alm %}
 ```python
-# Pension fund: liabilities of 5 a year for 40 years at 3%, scaled to 100; assets 130
-def liabilities(rate):
-    pv = sum(5 / (1 + rate) ** t for t in range(1, 41))
-    return pv * 100 / sum(5 / 1.03 ** t for t in range(1, 41))
+# pip install financetoolkit
+import numpy as np
+import pandas as pd
+from financetoolkit import FixedIncome
+from financetoolkit.fixedincome.bonds import bond_model
+
+# Euro area zero-coupon curve of the ECB on 31 December 2025
+fixedincome = FixedIncome(start_date="2025-12-01", end_date="2025-12-31")
+data = fixedincome.get_government_bond_yield_curve("Euro Area").iloc[-1]["Euro Area"]
+curve = data.rename(index=lambda m: int(m[:-1]) / (12 if m.endswith("M") else 1)).sort_index()
+
+# Pensions to be paid in each of the next 60 years, EUR million: rising for 20 years, then fading
+years = np.arange(1, 61)
+pensions = pd.Series((years / 20) * np.exp(1 - years / 20), index=years)
+pensions *= 1000 / sum(p / (1 + np.interp(t, curve.index, curve)) ** t for t, p in pensions.items())
+
+# Assets, EUR million: (amount, years, coupon) for bonds, and the holdings that do not move with rates
+bonds = [(150, 3, 0.025), (150, 7, 0.030), (140, 12, 0.035), (90, 20, 0.040), (60, 30, 0.040)]
+equities, real_estate, cash = 450, 180, 80
 
 
-def bonds(rate):  # 75 in 10-year bonds with a 3% annual coupon, priced as par at 3%
-    return 75 * sum((0.03 + (1 if t == 10 else 0)) / (1 + rate) ** t for t in range(1, 11))
+def move(basis_points):
+    return curve + basis_points / 10_000
 
 
-def funding_ratio(rate_shift=0.0, equity_shock=0.0):
-    rate = 0.03 + rate_shift
-    assets = bonds(rate) + 40 * (1 + equity_shock) + 15  # equities and other assets: 15 held flat
-    return assets / liabilities(rate)
+def liabilities(rates):
+    return sum(p / (1 + np.interp(t, rates.index, rates)) ** t for t, p in pensions.items())
 
 
-scenarios = {"Today": (0, 0), "Rates down 1": (-0.01, 0), "Rates up 1": (0.01, 0),
-             "Equities down 25%": (0, -0.25), "Both": (-0.01, -0.25)}
-for name, (dr, eq) in scenarios.items():
-    print(f"{name:18} funding ratio {funding_ratio(dr, eq) * 100:.1f}%")
+def bond_value(rates):
+    return sum(bond_model.get_bond_price_from_curve(f, c, n, rates, frequency=1) for f, n, c in bonds)
+
+
+def swap_value(rates):  # receive fixed for 20 years, per unit of notional
+    discount = [(1 + np.interp(t, curve.index, curve)) ** -t for t in range(1, 21)]
+    fixed = (1 - discount[-1]) / sum(discount)
+    return bond_model.get_bond_price_from_curve(1, fixed, 20, rates, frequency=1) - 1
+
+
+# the swaps that close a given share of the gap in interest rate sensitivity
+gap = (liabilities(curve) - liabilities(move(1))) - (bond_value(curve) - bond_value(move(1)))
+per_unit = swap_value(curve) - swap_value(move(1))
+
+
+def funding_ratio(rate=0, equity=0.0, property_=0.0, inflation=0.0, hedge=0.0, shift=None):
+    rates = move(rate) if shift is None else curve + shift
+    swaps = hedge * gap / per_unit * swap_value(rates)
+    assets = bond_value(rates) + equities * (1 + equity) + real_estate * (1 + property_) + cash + swaps
+    owed = liabilities(rates) * (1 + inflation)
+    return assets / owed
+
+
+scenarios = {
+    "Today": {}, "Rates -100bp": {"rate": -100}, "Rates -200bp": {"rate": -200}, "Rates +100bp": {"rate": 100},
+    "Equities -25%": {"equity": -0.25}, "Property -20%": {"property_": -0.20},
+    "Inflation +10%": {"inflation": 0.10},
+    "Recession": {"rate": -100, "equity": -0.30, "property_": -0.15},
+    "Stagflation": {"rate": 150, "equity": -0.20, "inflation": 0.10},
+    "Deflation": {"rate": -150, "equity": -0.40, "property_": -0.25},
+}
+for name, shock in scenarios.items():
+    print(f"{name:16} no hedge {funding_ratio(**shock):6.1%}  75% hedged {funding_ratio(**shock, hedge=0.75):6.1%}")
 ```
+{% endcapture %}
+{% include ft-chart.html id="model-alm" src="/assets/data/modelling-charts.json" label="Funding ratio per scenario" code=code_alm %}
 
-</details>
+Without a hedge the fund fails in three cases: rates down 2 points (92.3%), a recession (97.5%) and a deflation (84.9%). The hedge lifts the first two above 100% and takes the deflation to 98.8%. It has a price: when rates rise by 1 point the ratio reaches 140% where it would have been 152%.
 
-**The pension fund is exposed to falling rates because its liabilities are longer than its assets.** Falling rates cost 14.5 points of funding ratio, and together with the equity fall the ratio ends close to 107%. It still takes a much larger shock to fail: with rates down one point, equities would have to fall 46% before the ratio drops below 100%.
+How far equities can fall depends on where rates are:
 
-The last step is yours: add duration, hedge or accept the risk. A useful follow-up is the same chart after a hedge of 20 in long swaps. A platform helps most here, because the data comes from several systems, every team needs the same scenarios and others check the report. The [Azure and Databricks building blocks](/modelling/designing-financial-models#azure-and-databricks-as-building-blocks) from the previous chapter cover each stage.
+{% include ft-chart.html id="model-alm-equity" src="/assets/data/modelling-charts.json" label="Funding ratio by move of rates and fall in equities" %}
+
+The hedge level sets how much of the rate risk remains:
+
+{% include ft-chart.html id="model-alm-hedge" src="/assets/data/modelling-charts.json" label="Funding ratio by share of the rate gap hedged" %}
+
+The reason for all of this is in the payments, since the pensions run decades beyond most of the bonds:
+
+{% include ft-chart.html id="model-alm-cash" src="/assets/data/modelling-charts.json" label="Pensions and bond payments per year" %}
+
+**The weakest case is falling rates together with falling markets, and a rate hedge only removes the first.** The last step is yours: hedge more, hold fewer equities or accept the risk. A platform helps most here, because the data comes from several systems, every team needs the same scenarios and others check the report. The [Azure and Databricks building blocks](#azure-and-databricks-as-building-blocks) below cover each stage.
+
+## Azure and Databricks as Building Blocks
+
+In an institution the data sits in a governed platform, the code runs in a controlled environment and the language model sits behind the company's access rules. For many asset managers, insurers and banks those platforms are {% include tip.html t="azure" label="Microsoft Azure" %} and {% include tip.html t="databricks" %}, so an agentic model is designed around them. On your own, GitHub covers much of the same ground, so each stage sets the building blocks next to what you would use without them:
+
+{% include mf-platform.html stages="code~Code and release~Azure DevOps or GitHub Actions run the tests and linters on every change~Git folders linked to Azure DevOps or GitHub~GitHub, with GitHub Actions running the tests and linters on every pull request|database~Data~Azure Data Lake Storage holds the raw, cleaned and ready layers~Delta Lake tables governed in Unity Catalog, with a version history~Files in the repository or a local database, kept apart from the calculations|bolt~Running the logic~Azure Functions or Container Apps~Lakeflow Jobs on a schedule~A scheduled GitHub Actions workflow, or a script on your own machine|robot~Language models and agents~Microsoft Foundry, behind your own tenant~Agent Bricks, with your own data rules~Claude Code, Codex or GitHub Copilot, with their own subscription or API|key~Secrets and access~Azure Key Vault and Microsoft Entra ID~Access to data set in Unity Catalog~GitHub secrets and environment variables, never in the code|gauge~Evaluation and monitoring~Azure Monitor logs the calls the agent sends it~MLflow tracks the evaluation set on every change~The evaluation set in the repository, run by GitHub Actions, with MLflow if you want to track runs" loop="Every change goes around again: the tests, the data, the run, the agent, the access and the evaluation are checked before the next release." %}
+
+The data itself has three layers: raw, cleaned and ready for use. Raw data never changes, so everything after it can be rebuilt. Columns, types and limits are checked on the way in and on the way out, and a manual correction is a row of data with a reason and an owner. For the share-picking model the raw statements stay as they arrived, whatever is later corrected in them.
 
 ## What Comes Next
 
 Each model has a test set with known answers, a code check on every figure and a person who signs off. [Governance](/modelling/governance) says what to write down before a model of your own goes near a decision.
 
 {% include ft-charts-script.html %}
-{% include mf-pick-script.html %}
 {% include tips-script.html %}

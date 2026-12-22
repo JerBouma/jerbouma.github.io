@@ -1,18 +1,26 @@
 {%- comment -%}
-How much of the past result has to repeat for the share-picking model to pay, for a fund of any
-size: size x (1.0% x share - 0.15% costs) - EUR 1.5m. The markup shows the worked example
-(EUR 2bn, 50%), so it reads the same without JavaScript.
+What the model earns a year after costs, for three fund sizes and five shares of the past result that repeat.
+Calculated with the numbers of the table above it.
 {%- endcomment -%}
-<div class="mf-lab" data-lab="haircut">
-  <label class="mf-lab__ask" for="lab-repeat">Share of the past 1.0% that repeats: <output data-out="share">50%</output></label>
-  <input class="mf-lab__range" id="lab-repeat" type="range" min="0" max="100" step="2.5" value="50">
-  <label class="mf-lab__ask" for="lab-size">Size of the fund: <output data-out="size">EUR 2 billion</output></label>
-  <input class="mf-lab__range" id="lab-size" type="range" min="0" max="6" step="1" value="3">
-  <div class="mf-lab__result" aria-live="polite"><span>Net value a year</span><b data-out="net">EUR 5.5 million</b></div>
-  <div class="mf-even" aria-hidden="true">
-    <i class="mf-even__loss" data-out="loss" style="width: 22.5%"></i>
-    <i class="mf-even__mark" data-out="mark" style="left: 50%"></i>
-  </div>
-  <div class="mf-even__scale" aria-hidden="true"><span>0% repeats</span><span>100% repeats</span></div>
-  <p class="mf-lab__note" data-out="note">Break-even for this fund: 22.5% of the backtest has to repeat.</p>
-</div>
+<figure class="mf-grid">
+  <details class="mf-info"><summary aria-label="How this is calculated" title="How this is calculated">i</summary><div><b>How this is calculated</b><p>Fund size times (1.0% a year times the share that repeats, minus 0.15% trading costs), minus EUR 1.5 million running costs.</p><pre><code>aum = 2_000_000_000
+backtest, trading, running = 0.010, 0.0015, 1_500_000
+
+def net_gain(share_that_holds):
+    excess = backtest * share_that_holds
+    return aum * (excess - trading) - running
+
+expected = net_gain(0.5)
+best = net_gain(1.0)
+worst = net_gain(0.0)
+print(expected / 1e6, best / 1e6, worst / 1e6)  # 5.5 15.5 -4.5</code></pre></div></details>
+  <figcaption><b>What the model earns a year after costs</b><span>EUR million, by fund size and by how much of the past 1.0% repeats</span></figcaption>
+  <table>
+    <thead><tr><th scope="col">Fund</th><th scope="col">0%</th><th scope="col">25%</th><th scope="col">50%</th><th scope="col">75%</th><th scope="col">100%</th><th scope="col">Break-even</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">EUR 500 million</th><td class="is-loss" style="--k:25%">-2.2</td><td class="is-loss" style="--k:21%">-1.0</td><td class="is-gain" style="--k:18%">+0.2</td><td class="is-gain" style="--k:23%">+1.5</td><td class="is-gain" style="--k:27%">+2.8</td><td class="mf-grid__be">45%</td></tr>
+      <tr class="is-fund"><th scope="row">EUR 2 billion</th><td class="is-loss" style="--k:33%">-4.5</td><td class="is-gain" style="--k:19%">+0.5</td><td class="is-gain" style="--k:37%">+5.5</td><td class="is-gain" style="--k:54%">+10.5</td><td class="is-gain" style="--k:70%">+15.5</td><td class="mf-grid__be">22.5%</td></tr>
+      <tr><th scope="row">EUR 5 billion</th><td class="is-loss" style="--k:49%">-9.0</td><td class="is-gain" style="--k:30%">+3.5</td><td class="is-gain" style="--k:70%">+16.0</td><td class="is-gain" style="--k:70%">+28.5</td><td class="is-gain" style="--k:70%">+41.0</td><td class="mf-grid__be">18%</td></tr>
+    </tbody>
+  </table>
+</figure>

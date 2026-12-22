@@ -37,36 +37,22 @@ For the share-picking model the first gate alone can stop the project, if the fu
 
 Before choosing any tooling, decide what the agent should do at all.
 
-In December 2026 I asked Claude Sonnet 5.5 five questions about funds and shares, 20 times each, on its own and with the [Finance Toolkit](/projects/financetoolkit) connected. With the tools, every answer was the exact figure. On its own the answers moved from run to run:
+Ask a language model the same question about a share twice and you can get two different numbers. In December 2026 I asked Claude Sonnet 5.5 five questions about funds and shares, 20 times each. Pick one and look at how the answers move from one try to the next:
 
 {% include mf-runs.html %}
 
-<details class="mf-code" markdown="1">
-<summary>How this was measured</summary>
-
-Each question was asked 20 times with and without tools, one run at a time. Without tools the model had no files or web access. With tools it called the Finance Toolkit MCP server. Every figure has a stated period and method.
-
-XLE: annualised return, 3 March 2017 to 28 June 2024 (exact 9.02%). The other four cover 2 January 2020 to 31 December 2025, adjusted close prices. NVDA: annualised volatility, daily returns times the square root of 252 (exact 53.2%). TSLA: beta against SPY, least squares on daily returns (exact 1.70). QQQ: 5th percentile of daily returns, historical Value at Risk (exact -2.5%, one decimal). GLD: Sharpe ratio, mean daily return over its standard deviation times the square root of 252, risk-free rate zero (exact 1.12).
-
-The answers were asked for to one decimal (beta to two), so the Value at Risk answers can differ by 0.1 point from rounding alone. This is one model and five questions, so read it as a demonstration and not as a benchmark.
-
-</details>
-
-**The model on its own was never exact for the energy fund, Nvidia or Tesla, and exact in only 5 of 20 runs for the Nasdaq-100 fund and 1 of 20 for gold.** A language model recalls where it should calculate, so the error shows up where its memory is blurry and nothing in the answer says so. A share's profitability quoted from memory would look plausible, and a backtest built on such figures would look fine until someone checked.
-
-The same happens inside a long task. An agent that gets each step right most of the time still gets the whole task wrong surprisingly often:
-
-{% include mf-chain.html %}
+**Nothing about the prompt changed between tries, and the answer did.** A language model recalls where it should calculate, and nothing in a single answer tells you that the next one will differ. A share's profitability quoted from memory would look plausible, and a backtest built on such figures would look fine until someone ran it again.
 
 A function returns the same output for the same input every time, and an agent works with probabilities. So **anything that can be solved with logic should be**, and one question sorts most tasks:
 
-{% include mf-tree.html question="Can you write a test for it?" yes_title="Plain code" yes_items="Keep the shares that pass a liquidity filter|Compute the profitability ratio|Check that the weights add up to one|Apply the position limit" no_title="The agent" no_items="Read the annual report of a company that changed its accounting|Decide which measure fits the question|Explain why a score moved" %}
+{% include mf-tree.html question="Can you write a test for it?" yes_title="Plain code" yes_items="Keep the shares that pass a liquidity filter|Compute the profitability ratio|Check that the weights add up to one|Apply the position limit" no_title="The agent" no_items="Read the annual report of a company that changed its accounting|Decide which measure fits the question|Explain why a score moved|Draft the commentary on this month's ranking" %}
 
-The [Finance Database](/projects/financedatabase) selects companies and the Finance Toolkit calculates the metrics, so an agent can call them where it would otherwise recall a list or do arithmetic. A question about the large Dutch banks then flows like this:
+The plain code side of that question is not something you have to write from nothing. In finance much of it exists already, and most questions need two things: which companies, and which numbers. I built two open-source projects for those. The {% include tip.html t="finance-database" %} finds the companies and the {% include tip.html t="finance-toolkit" %} calculates the metrics, both with logic that gives the same answer every time. The agent's side stays what it was: understanding your question, choosing what to call and explaining the result.
+
+The two sides then meet in a single question. Ask to compare the large Dutch banks and it runs like this:
 
 {% include mf-flow.html nodes="you~user~You ask~Compare the large Dutch banks|agent~robot~Agent chooses~Which tools, which measures|data~database~Screen~Finds the banks|logic~calculator~Calculate~Calculates the ratios|agent~robot~Agent explains~What the numbers mean" legend="you~You|agent~AI agent|data~Finance Database|logic~Finance Toolkit" %}
 
 When the agent writes code, tests and your review check it. When it runs the analysis, the numbers come from the tools. Before building any of this, check that the model is worth it, which [The Business Case](/modelling/business-case) does.
 
-{% include mf-lab-script.html %}
 {% include tips-script.html %}

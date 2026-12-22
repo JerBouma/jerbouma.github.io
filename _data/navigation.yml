@@ -28,12 +28,10 @@ main:
         url: /modelling/structure-your-model
       - title: Setting up your Project
         url: /modelling/setting-up-your-project
-      - title: Designing Financial Models
-        url: /modelling/designing-financial-models
-      - title: Governance
-        url: /modelling/governance
       - title: Agentic Financial Models
         url: /modelling/agentic-financial-models
+      - title: Governance
+        url: /modelling/governance
   - title: "Insights"
     url: /insights
     sublinks:
@@ -4252,8 +4250,6 @@ modelling:
   - title: "The Business Case"
     url: /modelling/business-case
     children:
-      - title: "Six Questions in Order"
-        url: /modelling/business-case#six-questions-in-order
       - title: "A Worked Example"
         url: /modelling/business-case#a-worked-example
   - title: "Structure your Model"
@@ -4276,30 +4272,21 @@ modelling:
         url: /modelling/setting-up-your-project#hooks
       - title: "MCP Servers"
         url: /modelling/setting-up-your-project#mcp-servers
-      - title: "A Workflow that Keeps You in Control"
-        url: /modelling/setting-up-your-project#a-workflow-that-keeps-you-in-control
-  - title: "Designing Financial Models"
-    url: /modelling/designing-financial-models
-    children:
-      - title: "The Finance Database and the Finance Toolkit"
-        url: /modelling/designing-financial-models#the-finance-database-and-the-finance-toolkit
-      - title: "Azure and Databricks as Building Blocks"
-        url: /modelling/designing-financial-models#azure-and-databricks-as-building-blocks
-      - title: "Worked Questions by Asset Class"
-        url: /modelling/designing-financial-models#worked-questions-by-asset-class
-      - title: "Evaluating Honestly"
-        url: /modelling/designing-financial-models#evaluating-honestly
   - title: "Agentic Financial Models"
     url: /modelling/agentic-financial-models
     children:
       - title: "How a Language Model Works"
         url: /modelling/agentic-financial-models#how-a-language-model-works
+      - title: "The Finance Database and the Finance Toolkit"
+        url: /modelling/agentic-financial-models#the-finance-database-and-the-finance-toolkit
       - title: "A Factor Model"
         url: /modelling/agentic-financial-models#a-factor-model-where-does-a-return-come-from
       - title: "Interest Rate Hedging"
         url: /modelling/agentic-financial-models#interest-rate-hedging-how-much-should-we-hedge
       - title: "ALM Scenario Analysis"
         url: /modelling/agentic-financial-models#alm-scenario-analysis-can-we-meet-the-liabilities
+      - title: "Azure and Databricks as Building Blocks"
+        url: /modelling/agentic-financial-models#azure-and-databricks-as-building-blocks
       - title: "What Comes Next"
         url: /modelling/agentic-financial-models#what-comes-next
   - title: "Governance"
