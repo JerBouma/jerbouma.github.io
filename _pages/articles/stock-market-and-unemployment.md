@@ -4,8 +4,8 @@ seo_title: "The Stock Market and Unemployment: US Recessions Since 1957"
 date: 2033-10-18 15:00:00 +0200
 last_modified_at: 2033-10-18
 permalink: /articles/stock-market-and-unemployment
-excerpt: "In all ten US recessions since 1957 the S&P 500 hit its low before unemployment peaked, at the median seven months earlier, and by then it was a third above that low."
-description: "Does the stock market bottom before unemployment peaks? In ten US recessions since 1957 the S&P 500 hit its low about seven months before unemployment peaked."
+excerpt: "In every US recession since 1957 the S&P 500 hit its low before unemployment peaked, usually about seven months earlier. By the time the jobless rate turned, shares were already about a third above their low."
+description: "Does the stock market bottom before unemployment peaks? In every US recession since 1957 the S&P 500 hit its low first, usually about seven months before the jobless rate peaked."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "Share prices are said to look ahead and the jobless rate to look back. Seventy years of US recessions show how far apart the two turned, and when rising unemployment said something about the years after."
 key_points:
-  - "In all ten US recessions since 1957 the S&P 500 hit its low before the unemployment rate peaked, at the median seven months earlier. Payroll jobs bottomed after shares in all twelve recessions since 1948."
-  - "In the month unemployment peaked, shares were at the median about a third above their low, after falls of between a seventh and more than half on the way into the recession."
-  - "Before 1990 a sharp rise in unemployment came before strong years for shares; since 1990 it hasn't. And four of the eleven bear markets since 1956 came without a recession."
+  - "In every US recession since 1957 the stock market hit its low before unemployment peaked, usually about seven months earlier. The number of jobs also turned after shares did."
+  - "By the month unemployment peaked, shares were typically already about a third above their low, so waiting for the jobs report meant missing much of the rebound."
+  - "Before 1990 a year of sharply rising unemployment came before strong years for shares, but since 1990 it hasn't. And a big fall in shares doesn't mean jobs will follow: four of the eleven bear markets since 1956 came without a recession."
 cover:
   image: /assets/images/articles/stock-market-and-unemployment/cover.jpg
   alt: "An etching of the New York Stock Exchange trading floor seen from above, with crowds of brokers gathered around the trading posts under the high marble walls."
@@ -28,15 +28,15 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-On 9 March 2009, in the depths of the financial crisis, the S&P 500 closed at its lowest point in more than twelve years. The US unemployment rate went on rising for seven more months, to 10% in October. By then shares were already half as much again above their low.
+On 9 March 2009, in the depths of the financial crisis, the S&P 500 closed at its lowest point in more than twelve years. The US unemployment rate went on rising for seven more months, to 10% in October. By then shares were already about half above their low.
 
-Does the stock market bottom before unemployment peaks? In every US recession since 1957 it did, at the median about seven months earlier. That matters for anyone who reads the monthly jobs report as a guide to markets: the jobless rate tells you where the economy has been, and shares had turned before it did. The test is only about when the two turned around: on the way into most of these recessions, shares first fell by a fifth or more. I use the S&P 500's daily closes from 1946, the US unemployment rate from 1955 and the recession dates of the National Bureau of Economic Research, all to December 2025.
+Does the stock market bottom before unemployment peaks? In every US recession since 1957 it did, usually about seven months earlier. That matters for anyone who reads the monthly jobs report as a guide to markets, because the jobless rate tells you where the economy has been, and shares had turned before it did. The test looks only at the order in which the two turned, and leaves out how far shares fell on the way in. I use the S&P 500's daily closes from 1946, the US unemployment rate from 1955 and the recession dates of the National Bureau of Economic Research, all to December 2025.
 
-## Shares Hit Bottom First in Every Recession Since 1957
+## Shares Hit Bottom First in Every Recession
 
-The textbook view is that share prices lead the economy and unemployment lags it. Share prices react to what investors expect profits to be, so they turn when the outlook does. Eugene Fama found in 1990 that a large part of the yearly return of US shares is explained by the growth in production that comes after it.[^fama] The Conference Board counts the S&P 500 among the ten series of its Leading Economic Index.[^cb] Unemployment is the other end: companies hire again only once their sales have recovered, so the jobless rate keeps rising after the economy has turned.
+The textbook view is that share prices lead the economy and unemployment lags it. Share prices move on what investors expect profits to be, so they turn when the outlook does. Eugene Fama found in 1990 that much of the yearly return of US shares is explained by the growth in production that follows it,[^fama] and the Conference Board counts the S&P 500 among the series of its Leading Economic Index.[^cb] Companies, on the other hand, hire again only once their sales have recovered, so the jobless rate keeps rising after the economy has turned.
 
-If that is right, the stock market low of a recession should come before the peak in unemployment. For each recession I take the lowest daily close of the S&P 500 from its first month to two years after it ended, and the month with the highest unemployment rate over the same stretch. In every one of the ten recessions with monthly unemployment data, shares turned first:
+If that is right, the low in shares should come before the peak in unemployment. For each recession I took the lowest close of the S&P 500 from its start to two years after it ended, and the month with the highest unemployment rate over the same stretch. In every recession since monthly unemployment figures began, shares turned first:
 
 {% capture code_lead %}
 ```python
@@ -81,13 +81,13 @@ print(pd.DataFrame(rows).T)
 {% endcapture %}
 {% include ft-chart.html id="sau-lead" src="/assets/data/article-charts.json" label="Months from the S&P 500's recession low to the peak in US unemployment and the low in payroll jobs" code=code_lead mcp="For each US recession dated by the NBER since 1948, how many months passed between the lowest daily close of the S&P 500 (from the first recession month to two years after the last) and the highest US unemployment rate and lowest level of nonfarm payrolls over the same months, with data to 31 December 2025?" %}
 
-**The S&P 500 hit its low before unemployment peaked in all ten recessions, at the median seven months earlier.** The gap was shortest in 2020, one month, when lockdowns against the pandemic threw millions out of work within weeks and the rate peaked in April, a month after shares. It was longest after the recession of 1990-91, twenty months, in what became known as the jobless recovery: the economy grew again, but unemployment kept rising into the summer of 1992.
+**The S&P 500 hit its low before unemployment peaked in all ten recessions since 1957, usually about seven months earlier.** The gap was shortest in 2020, when lockdowns against the pandemic threw millions out of work within weeks and the jobless rate peaked a month after shares. It was longest after the recession of 1990-91, in what became known as the jobless recovery: the economy grew again, but unemployment kept rising until the summer of 1992, well over a year after shares had turned.
 
-The count of payroll jobs, which reaches back to before the 1948-49 recession, tells the same story. The number of jobs hit its low after the stock market did in all twelve recessions since 1948, at the median six months later.
+The number of jobs, which can be followed back further, tells the same story. In all twelve recessions since 1948 it hit its low after the stock market did.
 
 ## By the Time Jobs Turned, Shares Were a Third Higher
 
-A lead of half a year is worth a lot in a market that has just fallen hard. In the financial crisis, shares turned in March 2009 while the jobless rate climbed for seven more months:
+A lead of half a year is worth a lot in a market that has just fallen hard. In the financial crisis, shares were rising again for months while the jobless rate kept climbing:
 
 {% capture code_paths %}
 ```python
@@ -123,15 +123,15 @@ for low, peak in [("2009-03-09", "2009-10"), ("2020-03-23", "2020-04"), ("1990-1
 {% endcapture %}
 {% include ft-chart.html id="sau-paths" src="/assets/data/article-charts.json" label="The S&P 500 and the US unemployment rate month by month through the recessions of 2007-09, 2020, 1990-91, 1981-82 and 1973-75" code=code_paths mcp="Show the S&P 500 at the end of each month and the US unemployment rate from January 2007 to October 2010, with data to 31 December 2025. In which month did each reach its low and its peak?" %}
 
-**In the month unemployment peaked, the S&P 500 was at the median about a third above its recession low.** After the financial crisis it was more than half above it, and after the 1973-75 recession, when the oil embargo had quadrupled the price of oil, almost half.
+**In the typical recession, the S&P 500 was already about a third above its low in the month unemployment peaked.** After the financial crisis it was more than half above it.
 
-That peak is only clear in hindsight. A reader of the jobs report could see that unemployment had turned once it had come down by half a percentage point from its high, and by that month shares were at the median about two fifths above their low. The low in shares was no clearer at the time, of course: it is only the lowest point once prices have risen well above it. But the order of the two was the same in every recession, and waiting for the jobless rate to confirm a recovery meant waiting until most of the first rise in shares was over.
+That peak is only clear in hindsight, and someone who waited for the jobless rate to come down clearly before buying saw shares rise further still. The low in shares was no easier to see at the time, of course, because it only becomes the low once prices have risen well above it. But the order was the same in every recession, and waiting for the jobs report to confirm a recovery meant missing most of the first rise in shares.
 
 ## Rising Unemployment Once Pointed to Better Years for Shares
 
-A second idea goes further. Eugene Fama and Kenneth French showed in 1989 that expected returns are higher when business conditions are weak, because investors ask for more to hold shares in bad times.[^ff] John Boyd, Jian Hu and Ravi Jagannathan found in 2005 that news of rising unemployment usually lifts share prices while the economy is growing, and pushes them down in a recession.[^bhj] If bad times promise better returns, a year of rising unemployment should come before good years for shares.
+A second idea goes further. Eugene Fama and Kenneth French showed in 1989 that investors ask for a higher return to hold shares when business conditions are weak.[^ff] John Boyd, Jian Hu and Ravi Jagannathan found in 2005 that news of rising unemployment usually lifts share prices while the economy is growing.[^bhj] If bad times promise better returns, a year of rising unemployment should come before good years for shares.
 
-To test it I sorted every month since 1956 by how much the unemployment rate had changed over the previous year, and measured the return of the S&P 500 with dividends, after inflation, over the year that followed. The return starts a month later, because each month's rate is published early in the next. Before 1990, a sharp rise in unemployment came before the best years:
+To test it I looked at every month since 1956, checked whether the unemployment rate had risen or fallen by half a percentage point or more over the year before, and measured what the S&P 500 returned after inflation, dividends included, over the year after. Until 1990, a sharp rise in unemployment came before the best years:
 
 {% capture code_ahead %}
 ```python
@@ -161,13 +161,13 @@ for start, end in [("1956-01", "1989-12"), ("1990-01", "2024-11"), ("1956-01", "
 {% endcapture %}
 {% include ft-chart.html id="sau-ahead" src="/assets/data/article-charts.json" label="Return of the S&P 500 after inflation in the year after the US unemployment rate rose or fell, 1956 to 1989 and 1990 to 2024" code=code_ahead mcp="Using Shiller's real total return price of the S&P 500 and the monthly US unemployment rate, what was the average return over the 12 months starting one month later, after the unemployment rate had risen by half a point or more over a year, moved less, or fallen by half a point or more, from 1956 to 1989 and from 1990 to 2024, with data to 31 December 2025?" %}
 
-**From 1956 to 1989, the year after unemployment had risen by half a point or more returned about 15% after inflation, against about 2% after it had fallen.** That gap is too large to be chance. Since 1990 it is gone: after a rise in unemployment shares returned about 8%, a little less than in other years.
+**From 1956 to 1989, shares returned about 15% after inflation in the year after unemployment had risen sharply, against about 2% after it had fallen.** That gap is too large to be chance. Since 1990 it is gone, and the years after a rise in unemployment were a little weaker than the others.
 
-Over the whole period the edge could simply be chance, and it rests on few episodes: the months of rising unemployment fall into sixteen separate stretches. My reading of the change is that in the recessions of 2001 and 2008 unemployment began to climb while shares still had a long way to fall, so a rise in unemployment no longer marked the late part of a fall. The data shows when the link broke down, not why.
+Taken over the whole period, the edge could simply be chance, and it rests on only a handful of episodes. My reading of the change is that in the recessions of 2001 and 2008 unemployment began to climb while shares still had a long way to fall, so a rise in unemployment no longer marked the late part of a fall. The data shows when the link broke down, not why.
 
-## Four Bear Markets Came Without Lost Jobs
+## Some Bear Markets Came Without Lost Jobs
 
-The lead of shares over unemployment holds once a recession is under way. It doesn't work the other way round, because a big fall in shares doesn't mean that jobs will follow. Of the eleven times since 1956 that the S&P 500 fell by a fifth or more from a record, four came without a recession:
+The lead of shares over unemployment holds once a recession is under way. It doesn't work the other way round, because a big fall in shares doesn't mean that jobs will follow. A bear market is a fall of a fifth or more from a record, and the S&P 500 has had eleven of them since 1956. Four came without a recession:
 
 {% capture code_falls %}
 ```python
@@ -208,15 +208,15 @@ for peak, low in falls:
 {% endcapture %}
 {% include ft-chart.html id="sau-falls" src="/assets/data/article-charts.json" label="The rise in the US unemployment rate in each fall of the S&P 500 of 20 percent or more since 1956" code=code_falls mcp="For each fall of the S&P 500 of 20 percent or more from a record close since 1956, how much did the US unemployment rate rise from the month of the record to twelve months after the low, with data to 31 December 2025?" %}
 
-**In 1962, 1966, 1987 and 2022 the S&P 500 fell by a fifth to a third, and the unemployment rate hardly moved.** In 1987 the market lost a third in a few months, most of it in the crash of 19 October, and unemployment went on falling. In 2022 shares fell as the Federal Reserve raised rates at the fastest pace in four decades, and the jobless rate stayed near its low. A professional who reads every bear market as the start of a recession would have been wrong about four in eleven.
+**In 1962, 1966, 1987 and 2022 the S&P 500 fell by at least a fifth, and the unemployment rate hardly moved.** In 1987 most of the fall came in the crash of 19 October, and unemployment went on falling. In 2022 shares fell as the Federal Reserve raised rates at the fastest pace in four decades, and the jobless rate stayed near its low. Anyone who read every bear market as the start of a recession would have been wrong about four times in eleven.
 
-The other trap is that the order says nothing about the length of the wait. After the dot-com bubble burst in 2000, the recession of 2001 was over by November that year, but shares kept falling for almost another year, to October 2002. They still hit bottom eight months before unemployment peaked, so the order held, but anyone who bought when the recession ended faced a further fall of about a third.
+The other trap is that the order says nothing about how long the wait is. After the dot-com bubble burst in 2000, the recession of 2001 was over by November that year, but shares kept falling until October 2002. They still hit bottom before unemployment peaked, so the order held, but anyone who bought when the recession ended faced a further fall of about a third.
 
 ## What This Means for Reading a Jobs Report
 
-In the data the idea holds up. In every US recession since 1957, shares hit bottom before unemployment peaked, at the median seven months earlier, and the count of payroll jobs turned after shares in all twelve since 1948. Shares turned first because they price what investors expect, while companies hire only once demand has come back.
+In the data the textbook view holds up. In every US recession since 1957 shares hit bottom before unemployment peaked, usually about seven months earlier, and the number of jobs turned after shares as well. Shares turn first because they price what investors expect, while companies hire only once demand has come back.
 
-For a professional, the unemployment rate is useful to date a recession, but it came too late to time the market: by the month it was visibly coming down, shares were typically two fifths above their low. A rise in unemployment once marked the late part of a fall in shares, but since 1990 it has not reliably pointed to better years ahead, and a large fall in shares without a recession is common enough that it proves nothing about jobs. The series that turned earlier, such as [the yield curve](/articles/yield-curve-inversion-recession) before a recession and [the sectors that lead out of one](/articles/sector-rotation-business-cycle), say more about the turn than the jobless rate does.
+That makes the unemployment rate useful to date a recession, but too late to time the market: by the time it had peaked, shares had typically already risen by about a third. A rise in unemployment once came before better years for shares, but since 1990 it hasn't. And a big fall in shares happens often enough without a recession that it says little about jobs. Series that turn earlier, such as [the yield curve](/articles/yield-curve-inversion-recession) before a recession and [the sectors that lead out of one](/articles/sector-rotation-business-cycle), say more about the turn than the jobless rate does.
 
 [^fama]: [Eugene F. Fama, Stock Returns, Expected Returns, and Real Activity, Journal of Finance, 1990](https://doi.org/10.1111/j.1540-6261.1990.tb02428.x){:target="_blank"}
 [^cb]: [The Conference Board, US Leading Indicators](https://www.conference-board.org/topics/us-leading-indicators){:target="_blank"}
