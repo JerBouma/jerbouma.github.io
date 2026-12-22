@@ -185,6 +185,7 @@ def main():
         "note": [
             "Alpha: the intercept of a regression of the monthly return of the least minus the most liquid fifth on the factors named, times 12. Four factors: market (Mkt-RF), size (SMB), value (HML) and momentum (MOM).",
             f"Market beta, 1990 to 2025: {betas[4]:.2f} for the least liquid fifth and {betas[0]:.2f} for the most liquid. With four factors the gap loads {full['After four factors'][2]['SMB']:.2f} on size and {full['After four factors'][2]['HML']:.2f} on value. None of the gaps or alphas is far enough from zero to rule out chance: the t-values run from {min(v[1] for v in list(full.values()) + list(recent.values())):.1f} to {max(v[1] for v in list(full.values()) + list(recent.values())):.1f}.",
+            "The average gap a year is the average monthly gap times 12. It is larger than the gap of about one point between the compounded returns of the two fifths, because the least liquid fifth swung more.",
         ],
         "format": "percent",
         "x": list(sets),
@@ -233,6 +234,7 @@ def main():
         "note": [
             "The episodes run from the first to the last month named: August to September 1998, September to November 2008, February to March 2020. Returns are equal-weighted returns with dividends of the fifths sorted each December on Amihud's illiquidity.",
             f"In the tenth of months from 1990 to 2025 with the largest unexpected fall in market-wide liquidity (Pastor and Stambaugh's innovations), the least liquid fifth returned {stats['worst_months'][0]:.1%} on average and the most liquid {stats['worst_months'][1]:.1%}; in the other months {stats['worst_months'][2]:.1%} and {stats['worst_months'][3]:.1%}.",
+            f"Deepest fall from a peak at a month-end, 1990 to 2025: {-stats['drawdown'][4]:.0%} for the least liquid fifth and {-stats['drawdown'][0]:.0%} for the most liquid.",
         ],
         "tabs": [
             {"label": "Three episodes", "type": "bar", "subtitle": "Return of the most and the least liquid fifth over each episode, equal-weighted", "format": "percent", "x": list(episodes), "series": [{"name": "Most liquid fifth", "data": [r(v[0]) for v in falls.values()]}, {"name": "Least liquid fifth", "data": [r(v[4]) for v in falls.values()]}]},
