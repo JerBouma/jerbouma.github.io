@@ -298,9 +298,10 @@ def main():
                 "log": True,
                 "min": 0.5,
                 "x": x,
+                "directLabels": False,
                 "series": [
-                    {"name": "Covered calls (BXY)", "data": [r(v, 3) for v in gm["BXY"]]},
-                    {"name": "Shares and bills", "data": [r(v, 3) for v in gm["mix"]]},
+                    {"name": "Covered calls (BXY)", "color": "#818cf8", "data": [r(v, 3) for v in gm["BXY"]]},
+                    {"name": "Shares and bills", "color": "#f97316", "data": [r(v, 3) for v in gm["mix"]]},
                 ],
             },
             {
