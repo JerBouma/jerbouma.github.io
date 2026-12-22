@@ -13,6 +13,7 @@ import statsmodels.api as sm
 from financetoolkit import Economics
 
 OUT = Path(__file__).resolve().parents[2] / "assets/data/article-charts/gold-real-yields.json"
+SOURCE_TREASURY = "U.S. Department of the Treasury, real par yield curve; data to 31 December 2025"
 SOURCE_US = "U.S. Department of the Treasury, real par yield curve; World Bank, Commodity Price Data; Robert Shiller, US stock market data; data to 31 December 2025"
 
 economics = Economics(start_date="1985-01-01", end_date="2025-12-31")
@@ -20,8 +21,8 @@ economics = Economics(start_date="1985-01-01", end_date="2025-12-31")
 daily = economics.get_real_yield_curve(period="daily")
 real_yields = daily.groupby(daily.index.asfreq("M")).mean()
 gold = economics.get_commodity_prices(commodity="Gold")["Gold"].astype(float)
-gold_gbp = economics.get_commodity_prices(commodity="Gold", currency="GBP")["Gold"].astype(float)
-gold_eur = economics.get_commodity_prices(commodity="Gold", currency="EUR")["Gold"].astype(float)
+gold_gbp = economics.get_commodity_prices(commodity="Gold", currency="GBP", deflate_with="United Kingdom")["Gold"].astype(float)
+gold_eur = economics.get_commodity_prices(commodity="Gold", currency="EUR", deflate_with="Euro Area")["Gold"].astype(float)
 prices = economics.get_shiller_stock_market_data()["Consumer Price Index"].astype(float)
 
 # the gold price in dollars of December 2025
@@ -62,7 +63,7 @@ charts["gry-yield"] = {
         {"x": "2020-03", "label": "Pandemic"},
         {"x": "2022-03", "label": "Fed starts hiking"},
     ],
-    "source": SOURCE_US,
+    "source": SOURCE_TREASURY,
     "note": [
         "The yield is the Treasury's par yield of a 10-year TIPS, the return a buyer earns on top of US consumer price inflation if the bond is held to the end. Daily values are averaged per month, to match the monthly average gold price.",
     ],
@@ -100,6 +101,7 @@ charts["gry-gap"] = {
     "note": [
         "A value of 1 means gold cost what the real yield gave in the relationship of January 2003 to December 2021. After 2021 the same relationship is carried forward with the real yield of each month, without being fitted again.",
         f"In December 2024 gold cost {ratio.loc['2024-12']:.1f} times the price from the real yield, and in December 2025 {ratio.loc['2025-12']:.1f} times.",
+        "Fitted on other windows the relationship gives a different level: on January 2003 to December 2012 gold cost 4.2 times the fitted price in December 2025, on January 2013 to December 2021 3.3 times and on January 2008 to December 2021 3.1 times. The fall in 2022 that the fit implies ranges from about a third to about three fifths.",
     ],
 }
 
@@ -113,11 +115,11 @@ rolling_levels = {}
 for name, (yields, price) in markets.items():
     both = pd.DataFrame({"y": yields, "g": np.log(price)}).dropna()
     rolling_levels[name] = both["y"].rolling(60).corr(both["g"])
-levels = pd.DataFrame(rolling_levels).loc["1989-12":"2025-12"]
+levels = pd.DataFrame(rolling_levels).loc["1992-12":"2025-12"]
 charts["gry-markets"] = {
     "type": "line",
     "title": "Correlation of the gold price and the 10-year real yield in three markets",
-    "subtitle": "correlation of monthly levels over the past five years, gold in local currency, December 1989 to December 2025",
+    "subtitle": "correlation of monthly levels over the past five years, gold in local currency after inflation, December 1992 to December 2025",
     "x": months(levels.index),
     "series": [{"name": name, "data": r(levels[name], 2)} for name in levels.columns],
     "format": "ratio",
@@ -125,14 +127,14 @@ charts["gry-markets"] = {
     "source": "U.S. Department of the Treasury; Bank of England; Deutsche Bundesbank; World Bank, Commodity Price Data; data to 31 December 2025",
     "note": [
         "Each point is the correlation of the monthly real yield and the logarithm of the gold price over the 60 months up to it: -1 means the two always moved in opposite directions, 0 that they had nothing to do with each other.",
-        "United Kingdom: the Bank of England's 10-year real spot yield of index-linked gilts (from 1985) and gold in pounds. Germany: the Bundesbank's 10-year real yield of inflation-linked federal securities (from 2014) and gold in euros. United States: TIPS (from 2003) and gold after US inflation.",
+        "United Kingdom: the Bank of England's 10-year real spot yield of index-linked gilts and gold in pounds after UK consumer price inflation (from 1988). Germany: the Bundesbank's 10-year real yield of inflation-linked federal securities (from 2014) and gold in euros after euro area inflation. United States: TIPS (from 2003) and gold after US inflation.",
     ],
 }
 
 charts["gry-changes"] = {
     "type": "line",
     "title": "Correlation of monthly changes in the gold price and the US 10-year real yield",
-    "subtitle": "over the past three years, December 2005 to December 2025",
+    "subtitle": f"over the past three years, {rolling_changes.index[0].strftime('%B %Y')} to December 2025",
     "x": months(rolling_changes.index),
     "series": [{"name": "Correlation of monthly changes", "data": r(rolling_changes, 2)}],
     "format": "ratio",
