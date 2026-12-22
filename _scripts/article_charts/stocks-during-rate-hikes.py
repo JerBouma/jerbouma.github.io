@@ -294,7 +294,7 @@ def build():
         ],
         "note": [
             "Each bar runs from the close on the day of the hike to the last close 12 months later. The last hike "
-            "of a cycle is only known once the Fed has started to cut, often a year or more later.",
+            "of a cycle is only known once the Fed has started to cut, which since 1986 came two to 15 months later.",
             f"The S&P 500 rose {typical:.0%} in the average 12 months from 1954 to 2024.",
         ],
     }
