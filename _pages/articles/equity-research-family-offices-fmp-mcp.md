@@ -2,9 +2,9 @@
 title: "Equity Research for Family Offices with the FMP MCP Server"
 seo_title: "Equity Research for Family Offices with AI"
 date: 2026-07-23
-last_modified_at: 2026-12-12
+last_modified_at: 2026-12-22
 permalink: /articles/equity-research-family-offices-fmp-mcp
-excerpt: "On July 17, 2026, Axon closed at $510.28, analysts averaged $658.56 and a DCF said $94.30. A full diligence pass for a concentrated portfolio, from returns to insider sales and 13F flows, run question by question through the FMP MCP server."
+excerpt: "On July 17, 2026, Axon closed at $510.28, the average analyst price target was $658.56 and a DCF said $94.30. A full diligence pass for a concentrated portfolio, from returns to insider sales and 13F flows, run question by question through the FMP MCP server."
 description: "How family offices can run equity research diligence, from financial health to insider activity and ownership, with the FMP MCP server in Claude Desktop."
 layout: single
 classes: wide-sidebar article-document
@@ -29,13 +29,13 @@ updates:
     note: "Recalculated Axon's ROIC with the Finance Toolkit's current definition (after-tax operating income over equity and debt): −1.4% in 2025 instead of 2.8%."
 ---
 
-On July 17, 2026, Axon Enterprise closed at $510.28. The analysts covering it put their average price target at $658.56, a standard levered discounted cash flow model put the shares at $94.30, and the company's return on invested capital for 2025 was negative. The highest of those prices is seven times the lowest, and each number comes from a different part of the diligence file.
+On July 17, 2026, Axon Enterprise closed at $510.28. The analysts covering it put their average price target at $658.56, and a standard levered discounted cash flow (DCF) model, which values a company on the cash it is expected to produce after debt payments, put the shares at $94.30. The highest of those prices is seven times the lowest. The company's return on invested capital (ROIC) for 2025 was also negative, and each of these numbers comes from a different part of the diligence file.
 
-A family office running $150 million usually doesn't have a five-person research desk to build that file, and neither does a small fund with eight names in the book. However, the diligence still has to be done, if anything more carefully, because in a concentrated portfolio every position carries real weight and there's no long tail of other holdings to average out a mistake. The FMP MCP server takes over the mechanical part (pulling statements, estimates, insider filings and institutional flow), which you then do by asking questions in Claude Desktop. The judgment stays with the analyst. The usual alternative is a data terminal subscription, which still needs someone to operate it.
+A family office (a firm that manages one family's wealth) running $150 million usually doesn't have a five-person research desk to build that file, and neither does a small fund with eight names in the book. However, the diligence still has to be done, if anything more carefully, because in a concentrated portfolio (one with few holdings) every position carries real weight and there's no long tail of other holdings to average out a mistake. The FMP MCP server takes over the mechanical part, which is pulling statements, estimates, insider filings and institutional flow. An MCP server lets an AI assistant fetch data from a service, so you do this by asking questions in Claude Desktop. The judgment stays with the analyst. The usual alternative is a data terminal subscription, which still needs someone to operate it.
 
 Below I walk through an equity research pass on Axon Enterprise (AXON), the maker of Tasers and body cameras for law enforcement, question by question. Every answer shown is what the server returned on July 17, 2026. The Finance Toolkit dashboard at the end uses prices up to the same day.
 
-**For more information on the FMP MCP server, see [FMP's documentation](https://site.financialmodelingprep.com/developer/docs/mcp-server){:target="_blank"}. To see what it adds on top of FMP, have a look at the [Finance Toolkit MCP server](/projects/financetoolkit/mcp).**
+**For more information on the FMP MCP server, see [FMP's documentation](https://site.financialmodelingprep.com/developer/docs/mcp-server){:target="_blank"}. To see what can be added on top of FMP, have a look at the [Finance Toolkit MCP server](/projects/financetoolkit/mcp).**
 
 ## Setting Things Up
 
@@ -51,7 +51,7 @@ Get an API key at [jeroenbouma.com/fmp](/fmp){:target="_blank"}. The free tier c
 
 ## Financial Health: Returns Fell While the Multiple Doubled
 
-Axon's returns on capital fell while its valuation multiple doubled. FMP's key metrics bundle return on equity, return on invested capital and EV/EBITDA into a single answer, where you would normally pull three statements and build the ratios by hand.
+Axon's returns on capital fell while its valuation multiple doubled. FMP's key metrics bundle return on equity, return on invested capital and EV/EBITDA into a single answer, where you would normally pull three statements and build the ratios by hand. ROE is profit relative to shareholders' equity, ROIC is profit relative to equity and debt together, and EV/EBITDA is the value of the whole company relative to its operating earnings before depreciation and amortisation.
 
 <div class="mcp-show">
 <div class="ca-q"><span class="ca-q__avatar"><i class="fas fa-user" aria-hidden="true"></i></span><p>Pull Axon Enterprise's (AXON) key financial metrics for the last five fiscal years and show me how ROE, ROIC, and EV/EBITDA have moved.<span class="ca-q__tool">FMP MCP · key metrics</span></p></div>
@@ -62,11 +62,11 @@ Axon's returns on capital fell while its valuation multiple doubled. FMP's key m
 <div class="ca-nums"><span><b>6.0% → −1.1%</b>ROIC, 2023 to 2025</span><span><b>105.1x → 236.1x</b>EV/EBITDA, 2023 to 2025</span><span><b>$2.78B</b>revenue 2025, from $0.86B in 2021</span></div>
 </div>
 
-ROIC peaked in 2023 at 6.0% and has since gone negative, while the EV/EBITDA multiple more than doubled over the same stretch, to 236.1 by 2025 (the 2021 multiple is negative because EBITDA was a loss that year). Revenue more than tripled in four years, but EBITDA fell from $437 million in 2024 to $196 million in 2025. **The multiple is expanding faster than the returns funding it**, which is something to look at before sizing a position.
+ROIC peaked in 2023 at 6.0% and has since gone negative, while the EV/EBITDA multiple more than doubled over the same stretch, to 236.1 by 2025 (the 2021 multiple is negative because EBITDA was a loss that year). Revenue more than tripled in four years, but EBITDA fell from $437 million in 2024 to $196 million in 2025. **The multiple is rising while the returns behind it fall**, which is something to look at before deciding how large a position to take.
 
 ## Analyst Estimates: Agreement on Revenue, Not on Margins
 
-A small fund without in-house sell-side coverage can still use consensus, as long as it doesn't treat it as a target to chase. The spread between analysts is usually more useful than the average.
+A small fund without its own research team can still use the consensus, the average of analysts' forecasts, as long as it doesn't treat it as a target to chase. The spread between analysts is usually more useful than the average.
 
 <div class="mcp-show">
 <div class="ca-q"><span class="ca-q__avatar"><i class="fas fa-user" aria-hidden="true"></i></span><p>Show me the current analyst price target range and consensus for AXON, plus 2026 through 2028 revenue and EPS estimates.<span class="ca-q__tool">FMP MCP · price targets, analyst estimates</span></p></div>
@@ -86,7 +86,7 @@ A small fund without in-house sell-side coverage can still use consensus, as lon
 <div class="ca-nums"><span><b>$658.56</b>average target, +29%</span><span><b>$440 to $820</b>target range</span><span><b>$510.28</b>share price</span></div>
 </div>
 
-Against the share price of $510.28 that day, the average target of $658.56 implies roughly 29% upside. The estimates further out tell me more than that average does. By 2028, the analysts covering AXON put net income anywhere from $573 million to $1.81 billion, a range wider than the company's entire 2025 net income of $124.9 million. **They agree on the revenue trajectory and disagree sharply on what margin structure survives three years out**.
+Against the share price of $510.28 that day, the average target of $658.56 implies roughly 29% upside. The estimates further out tell me more than that average does. By 2028, the analysts covering AXON put net income anywhere from $573 million to $1.81 billion, a range wider than the company's entire 2025 net income of $124.9 million. **They agree on the revenue trajectory and disagree sharply on what margins will be left three years out**.
 
 ## A DCF That Can't Price the Growth
 
@@ -100,7 +100,7 @@ A DCF is useful as a pressure test, because it shows whether the current price o
 <div class="ca-nums"><span><b>$94.30</b>levered DCF value</span><span><b>$510.28</b>share price</span><span><b>5.4x</b>price over model value</span></div>
 </div>
 
-The model values the shares at $94.30 against a price of $510.28, so they trade at 5.4 times the model's value. A DCF can price revenue compounding at 30% or more if it is given a separate high-growth stage, but FMP's template runs on its own default assumptions, so the whole bull case for AXON rests on assumptions you have to make yourself. The valuation question is still open after running it, but you do know how much of the investment case comes down to judgment before you write the position up.
+The model values the shares at $94.30 against a price of $510.28, so they trade at 5.4 times the model's value. A DCF can value revenue that compounds at 30% or more if it is given a separate high-growth stage. FMP's template runs on its own default assumptions, however, so the whole bull case (the argument for buying) for AXON rests on assumptions you have to make yourself. Running the model leaves the valuation question open, but you do know how much of the investment case comes down to judgment before you write the position up.
 
 ## What Management Said: "We Passed the Inflection Point"
 
@@ -131,7 +131,7 @@ Claude pulls the full transcript of the call on May 6, 2026, and picks out the m
 
 ## Insider Sales: Routine, Not a Signal
 
-Insider selling is often read as a bad sign by reflex, although much of it is small and scheduled in advance. What you want to know is whether the sales are routine or change the picture.
+Selling by insiders, such as executives and directors, is often read as a bad sign by reflex, although much of it is small and scheduled in advance. What you want to know is whether the sales are routine or change the picture.
 
 <div class="mcp-show">
 <div class="ca-q"><span class="ca-q__avatar"><i class="fas fa-user" aria-hidden="true"></i></span><p>Show me the most recent insider transactions for AXON, including who traded, how much, and at what price.<span class="ca-q__tool">FMP MCP · insider trading</span></p></div>
@@ -154,11 +154,11 @@ Insider selling is often read as a bad sign by reflex, although much of it is sm
 </div>
 </div>
 
-The transactions that come back show Patrick Smith selling in two blocks of about 20,000 shares a month apart, other executives and directors selling smaller amounts between late May and early June, and two newly appointed directors receiving stock awards of 600 shares each. My reading is that none of it is driven by conviction, since the pattern fits scheduled 10b5-1 trading plans, which executives set up in advance so their sales run on a timetable.
+The transactions that come back show Patrick Smith selling in two blocks of about 20,000 shares a month apart, other executives and directors selling smaller amounts between late May and early June, and two newly appointed directors receiving stock awards of 600 shares each. My reading is that none of it signals a view on the shares, since the pattern fits scheduled 10b5-1 trading plans, which executives set up in advance so their sales run on a timetable.
 
 ## Institutional Flow: Fewer Holders, Same Ownership
 
-Before taking a meaningful position, it helps to know whether a fund is early or late relative to institutional flow. A stock where ownership just climbed from 80% to 83% of the float in one quarter is a different setup than one where the same institutions are selling out.
+Before taking a meaningful position, it helps to know whether a fund is early or late compared with large institutions. Their holdings show up in 13F filings, the quarterly reports of large US investment managers. A stock where their ownership just climbed from 80% to 83% of the float (the shares free to trade) in one quarter is in a different position from one where the same institutions are selling out.
 
 <div class="mcp-show">
 <div class="ca-q"><span class="ca-q__avatar"><i class="fas fa-user" aria-hidden="true"></i></span><p>Show me institutional ownership trends for AXON from the latest 13F filings, including how many holders opened new positions versus closed them.<span class="ca-q__tool">FMP MCP · institutional ownership</span></p></div>
@@ -169,11 +169,11 @@ Before taking a meaningful position, it helps to know whether a fund is early or
 <div class="ca-nums"><span><b>1,250 → 1,101</b>institutional holders</span><span><b>+142 → −95</b>positions opened minus closed</span><span><b>82.7% → 83.3%</b>share of the float held</span></div>
 </div>
 
-The result is quite mixed. Total institutional holders slipped from 1,250 in Q2 2025 to 1,101 by Q1 2026, and the balance between new positions opened and positions closed has flipped, from a net of +142 in Q2 2025 to -95 in the latest filing. Ownership of the float has held up, at 83.3% against 82.7% in Q2 2025, which means existing holders are largely staying put even as fewer new funds step in and more trim out. I read that as interest cooling off, with no sign of a rush for the exit. Keep in mind that 13F counts for the latest quarter still move as late filings come in.
+The result is quite mixed. Total institutional holders slipped from 1,250 in Q2 2025 to 1,101 by Q1 2026, and the balance between new positions opened and positions closed has flipped. It went from a net of +142 in Q2 2025 to -95 in the latest filing. Ownership of the float has held up, at 83.3% against 82.7% in Q2 2025, which means existing holders are largely staying put even as fewer new funds step in and more sell out. I read that as interest cooling off, with no sign of a rush for the exit. Keep in mind that 13F counts for the latest quarter still move as late filings come in.
 
 ## Where FMP Stops and the Finance Toolkit MCP Picks Up
 
-Everything above comes straight out of FMP's raw endpoints, and for pulling a specific number, filing or quarter, that's the right tool. FMP does less of the next step, which is to combine those raw numbers into the computed output an analyst would also like to see, such as a Piotroski score, a Sharpe ratio against a benchmark, a five-factor Fama-French regression or a DuPont breakdown of what drives ROE.
+Everything above comes straight out of FMP's raw endpoints, and for pulling a specific number, filing or quarter, that's the right tool. FMP does less of the next step, which is to combine those raw numbers into the calculated measures an analyst would also like to see. Examples are a Piotroski score (a checklist of financial strength), a Sharpe ratio (return per unit of risk) against a benchmark, a five-factor Fama-French regression (which links returns to five common drivers) and a DuPont breakdown of what drives ROE.
 
 The [Finance Toolkit MCP](/projects/financetoolkit/mcp) extends FMP's endpoints in that direction. It's built directly on top of FMP's data, using the same API key, so there's no second account or separate integration to manage, and [connecting Claude to the Finance Toolkit MCP server](/articles/connect-claude-to-financial-data) takes about a minute. Asked for a health check across seven areas, it works through each of them in turn:
 
@@ -191,11 +191,11 @@ The [Finance Toolkit MCP](/projects/financetoolkit/mcp) extends FMP's endpoints 
 <div class="ca-nums"><span><b>52.9%</b>volatility 2025, S&amp;P 500 19.5%</span><span><b>−60.3%</b>maximum drawdown since 2021</span><span><b>1.08</b>beta 2025</span></div>
 </div>
 
-The two work together easily. If you ask for a ratio the Finance Toolkit computes, it pulls the underlying statements from FMP, runs the calculation and returns the answer in the same conversation, with the same connector setup. Each number maps to a documented method in the [Finance Toolkit documentation](/projects/financetoolkit/docs), so an analyst can check how it was calculated.
+The two work together easily. If you ask for a ratio the Finance Toolkit computes, the Toolkit pulls the underlying statements from FMP, runs the calculation and returns the answer in the same conversation, with the same connector setup. Each number maps to a documented method in the [Finance Toolkit documentation](/projects/financetoolkit/docs), so an analyst can check how it was calculated.
 
 ## What This Means for a Small Team
 
-The file on Axon now shows a company that grows revenue above 30% a year and has a strong balance sheet, with a GAAP income statement that doesn't yet show it. The valuation needs that growth to continue for years. Insiders are selling on schedule, and institutions are holding their positions without adding to them. This is the groundwork for a decision, put together in an afternoon where it would otherwise take a week, and it isn't investment advice.
+The file on Axon now shows a company that grows revenue above 30% a year and has a strong balance sheet, while its income statement under GAAP, the US accounting rules, showed no operating profit in 2025. The valuation needs that growth to continue for years. Insiders are selling on schedule, and institutions are holding their positions without adding to them. This is the groundwork for a decision, put together in an afternoon where it would otherwise take a week, and it isn't investment advice.
 
 The FMP answers are snapshots: estimates, price targets and 13F counts change from week to week, and what's shown here is what the server returned on July 17, 2026. A template DCF can't value a company like this, and consensus can't tell you which analyst is right about margins, so those two questions stay with the analyst. For a family office or small fund already running the prompts above, adding the Finance Toolkit MCP as a second connector puts computed analysis on top of the raw data pulls, and a two-person team doesn't have to do the data engineering for it.
 
