@@ -91,7 +91,7 @@ When the investment bank Lehman Brothers failed in September 2008, many of those
 
 **In public the company kept saying that it had no trouble borrowing.**
 
-Meanwhile it was raising money wherever it could. Two weeks after Lehman's failure it sold $3 billion of preferred shares to Warren Buffett's Berkshire Hathaway. These shares carried a fixed dividend of 10% a year. It sold new ordinary shares to the public as well.[^buffett] The Federal Reserve stepped in to buy commercial paper. In November, after Immelt had made his case in Washington, the government agreed to guarantee new debt of GE Capital as well, under a scheme drawn up for banks.
+Meanwhile it was raising money wherever it could. Two weeks after Lehman's failure it sold $3 billion of preferred shares to Warren Buffett's Berkshire Hathaway, which came with a dividend of 10% a year. The company also sold new ordinary shares to the public.[^buffett] The Federal Reserve stepped in to buy commercial paper. In November, after Immelt had made his case in Washington, the government agreed to guarantee new debt of GE Capital as well, under a scheme drawn up for banks.
 
 General Electric survived, and it even reported a profit for that year. In February 2009 it cut its dividend by two-thirds, the first cut since 1938.[^cut] Two weeks later it lost its AAA rating, which had let it borrow so cheaply.
 
@@ -129,7 +129,7 @@ The plan was that the factories would take over from the lender as the source of
 
 It did fail. There were more power plants than needed, and wind and solar power were getting cheaper fast, so orders for large turbines collapsed within two years of the Alstom deal. Immelt left in the summer of 2017. His successor John Flannery had to deal with the consequences, and in December the power division announced that 12,000 people would lose their jobs.
 
-The second blow came from a corner of GE Capital that had taken on no new business for more than ten years. It carried the risk of long-term care policies sold by other insurers. Such policies pay for a nursing home or help at home in old age. People lived longer and needed that care more often than expected, and in January 2018 the company said it would have to put aside about $15 billion to keep the promises made in those policies.[^ltc]
+The second blow came from a corner of GE Capital that had taken on no new business for more than ten years. It carried the risk of long-term care policies sold by other insurers. Such policies pay for a nursing home or help at home in old age. People lived longer and more of them needed that care than expected, and in January 2018 the company said it would have to put aside about $15 billion to keep the promises made in those policies.[^ltc]
 
 **The lender was mostly sold, and its old promises were still on the books.**
 

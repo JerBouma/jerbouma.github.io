@@ -13,7 +13,7 @@ collection: article
 tags: [Fundamental Analysis, Tested on Data]
 share: true
 series: ideas
-standfirst: "The cyclically adjusted price-to-earnings ratio is used in most long-term return assumptions. Over 145 years it sorted good decades from poor ones, but a forecast made with only the data of the time was no better than the plain average."
+standfirst: "The cyclically adjusted price-to-earnings ratio is used in most long-term return assumptions. Over 145 years it sorted good decades from poor ones, but since 1988 a forecast made with only the data of the time has done worse than the plain average."
 key_points:
   - "US shares bought when CAPE was among the lowest fifth of its history returned about 11% a year after inflation over the next ten years. Bought when it was among the highest fifth, they returned about 3.5%."
   - "CAPE says a lot about the next ten years and next to nothing about the next year."

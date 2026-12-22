@@ -27,7 +27,7 @@ cover:
   creator: "Harris & Ewing"
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
-Ask Grok what AT&T's net debt to EBITDA, a measure of debt against yearly earnings, was in 2022 and it searches the web and X, which it does quickly. The figure you get then comes from a post or an article, with someone else's definition of EBITDA and fiscal year. A figure that has to be calculated, such as a Beneish M-Score (a test for manipulated accounts) or the interest rate a Taylor rule calls for, is rarely written down anywhere, and when a model answers from memory it tends to produce plausible-sounding mistakes.
+Ask Grok what AT&T's net debt to EBITDA was in 2022 and it searches the web and X, which it does quickly. The figure you get then comes from a post or an article, with someone else's definition of EBITDA and fiscal year. A figure that has to be calculated, such as a Beneish M-Score (a test for manipulated accounts) or the interest rate a Taylor rule calls for, is rarely written down anywhere, and when a model answers from memory it tends to produce plausible-sounding mistakes.
 
 You can solve this by giving Grok a tool that fetches the data and does the calculation. The [Model Context Protocol](https://modelcontextprotocol.io){:target="_blank"} (MCP) is the open standard for such tools, and Grok supports it through custom connectors. The [Finance Toolkit MCP server](/projects/financetoolkit/mcp) is a free, hosted server that connects Grok to financial statements, 80+ ratios, valuation models, risk and performance metrics, technical indicators and macro data for 60+ countries. Every calculation runs through the open-source [Finance Toolkit](/projects/financetoolkit), so the number in the chat is the number you would get by running the code yourself.
 
@@ -245,7 +245,7 @@ After that the countries went different ways. In the second quarter of 2022, whi
 
 <div class="ca-nums"><span><b>1.7% vs 12.7%</b>Fed rate and rule, 2022</span><span><b>1.5% vs 15.3%</b>Bank of England, 2022</span><span><b>4.25% vs 6.0%</b>Bank of England, 2025</span></div>
 
-John Taylor's rule of 1993 sets the policy rate from inflation and the output gap, which is how far the economy runs above or below what it can sustain. The rule takes 2% plus inflation, then adds half the amount by which inflation differs from its 2% target and half the output gap. Central banks don't follow it mechanically, but it shows when policy was loose or tight. Each tab is one central bank:
+John Taylor's rule of 1993 sets the policy rate from inflation and the output gap, which is how far the economy runs above or below what it can sustain. The rule takes 2% plus inflation, then adds half of the amount by which inflation is above its 2% target (or subtracts it when inflation is below) and half of the output gap. Central banks don't follow it mechanically, but it shows when policy was loose or tight. Each tab is one central bank:
 
 {% include ft-chart.html id="grokft-taylor" src="/assets/data/article-charts.json" label="Policy rates of the Federal Reserve and the Bank of England and the Taylor rule" %}
 
