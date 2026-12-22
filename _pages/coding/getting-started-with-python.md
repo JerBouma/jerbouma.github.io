@@ -41,7 +41,63 @@ Every setup needs the same three things:
 
 {% include mf-cards.html cols="3" tone="logic" items="code~Something to run it~Python, with uv to manage the packages.|layer-group~Something that remembers~A Git repository that records every change.|robot~Something that writes~Claude Code, Codex or GitHub Copilot, in a terminal, an editor or next to your repository." %}
 
-The rhythm matters more than the tool: you describe the task, the agent proposes a change and you review it before it lands. So choose one that shows every change as a diff, asks before it runs commands and works with Git. A good first task for the quality tilt is one small function that ranks shares on profitability, with a test that checks the ranking on five made-up companies. [Setting up your Project](/modelling/setting-up-your-project) shows how to configure the agent so that it keeps to this rhythm.
+The rhythm matters more than the tool: you describe the task, the agent proposes a change and you review it before it lands. So choose one that shows every change as a diff, asks before it runs commands and works with Git.
+
+A good first project for the quality tilt is one function that ranks companies on return on equity, with a test on five made-up companies. With [uv](https://docs.astral.sh/uv/){: target="_blank"} and Git installed, this creates it:
+
+```bash
+uv init --bare quality-tilt && cd quality-tilt && git init
+uv add pandas
+uv add --dev pytest ruff
+mkdir models tests
+printf '.venv/\n__pycache__/\n' > .gitignore
+printf '\n[tool.pytest.ini_options]\npythonpath = ["."]\n' >> pyproject.toml
+```
+
+The calculation goes in `models/profitability.py`:
+
+```python
+import pandas as pd
+
+
+def return_on_equity(net_income, equity_start, equity_end):
+    """Net income over the average equity of the year, as a fraction."""
+    return net_income / ((equity_start + equity_end) / 2)
+
+
+def rank_by_return_on_equity(companies: pd.DataFrame) -> list[str]:
+    """Company names, highest return on equity first."""
+    roe = return_on_equity(
+        companies["net_income"], companies["equity_start"], companies["equity_end"]
+    )
+    return roe.sort_values(ascending=False).index.tolist()
+```
+
+The test, in `tests/test_profitability.py`, holds answers worked out by hand:
+
+```python
+import pandas as pd
+
+from models.profitability import rank_by_return_on_equity, return_on_equity
+
+
+def test_return_on_equity():
+    assert return_on_equity(12, 80, 120) == 0.12  # 12 over an average of 100
+
+
+def test_ranking():
+    companies = pd.DataFrame(
+        {
+            "net_income": [12, 30, 5, -4, 18],
+            "equity_start": [80, 100, 100, 50, 90],
+            "equity_end": [120, 100, 100, 50, 90],
+        },
+        index=["A", "B", "C", "D", "E"],
+    )  # by hand: A 12%, B 30%, C 5%, D -8%, E 20%
+    assert rank_by_return_on_equity(companies) == ["B", "E", "A", "C", "D"]
+```
+
+`uv run pytest` should report two passing tests. From here the agent can add the next measure, and [Setting up your Project](/modelling/setting-up-your-project) shows how to configure it so that it keeps to this rhythm.
 
 You also need enough Python to follow what the agent writes, the finance to tell whether a result is plausible and the judgement to decide what the agent gets to do.
 

@@ -25,7 +25,7 @@ Six questions, asked in a fixed order, keep the conversation about money and not
 
 {% include mf-circle.html center="You" tone="you" items="Decision~Which decision changes?~Name the decision, such as which shares go into the fund next month, and not the model.|Baseline~Who decides now?~On what information and how well it works today. A manager who already picks quality shares sets a higher bar than a random buyer.|Outcomes~What does each outcome earn or cost?~A wrong call on a large position can cost far more than a right call on a small one earns. Price both sides first.|Perfect~What would perfect be worth?~The most any model could add if it always knew the outcome. It is a ceiling.|Break-even~How well must it work to pay?~Below that level the costs eat the gain.|After costs~What is left after costs?~Running, review and governance often cost more than the build, and they recur every month." %}
 
-With every outcome priced, the expected value follows from the performance you can expect. The ceiling and the point where the expected value reaches zero, the minimum viable performance, are the three numbers of the business case, and you check the model against them once it runs.
+With every outcome priced, the expected value follows from the performance you can expect. The expected value, the ceiling and the break-even, where the expected value reaches zero, are the three numbers of the business case, and you check the model against them once it runs.
 
 ## A Worked Example: Is It Worth Building a Share-Picking Model?
 
@@ -57,7 +57,7 @@ def net_gain(share_that_holds):
 expected = net_gain(0.5)
 ceiling = net_gain(1.0)
 floor = net_gain(0.0)
-print(expected, ceiling, floor)  # 5.5m, 15.5m and -4.5m
+print(expected / 1e6, ceiling / 1e6, floor / 1e6)  # 5.5 15.5 -4.5
 ```
 
 Change the two sliders to see where the model stops paying for itself:

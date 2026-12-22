@@ -175,8 +175,6 @@ databricks:
 vibecoding:
   name: Vibe coding
   text: A term from early 2025 for building software by prompting an AI and accepting the result without reading the code.
-  url: https://en.wikipedia.org/wiki/Vibe_coding
-  link: Vibe coding on Wikipedia
 pep257:
   name: PEP 257
   text: "The conventions for docstrings in Python: what a docstring contains and how it is laid out."

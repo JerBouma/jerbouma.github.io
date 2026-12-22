@@ -111,19 +111,19 @@ A hook is a command the tool runs by itself at a fixed moment, whether or not th
 }
 ```
 
-The script reads the command from standard input. Exit code 2 blocks it and sends the message back to the agent, which then tries `uv add` instead. It is `.claude/hooks/block-pip.sh`, and it needs `jq`:
+The script reads the command from standard input. Exit code 2 blocks it and sends the message back to the agent, which then tries `uv add` instead. It is `.claude/hooks/block-pip.sh`, it needs [jq](https://jqlang.org/){: target="_blank"} to read that input and it has to be executable (`chmod +x`):
 
 ```bash
 #!/bin/bash
 COMMAND=$(jq -er '.tool_input.command // ""') || exit 2
-if echo "$COMMAND" | grep -qE '(^|[;&|[:space:]])pip3? install'; then
+if echo "$COMMAND" | grep -qE '(^|[;&|[:space:]])pip3?[[:space:]]+install'; then
   echo "Blocked: use 'uv add <package>' instead of pip install." >&2
   exit 2
 fi
 exit 0
 ```
 
-A `PostToolUse` hook works the same way and can format and lint each Python file after an edit, for which {% include tip.html t="ruff" %} does both. A hook that blocks too much pushes the agent into workarounds, so start with one practice you have seen broken.
+A check like this stops the obvious cases and is no security boundary. A `PostToolUse` hook works the same way and can format and lint each Python file after an edit, for which {% include tip.html t="ruff" %} does both. A hook that blocks too much pushes the agent into workarounds, so start with one practice you have seen broken.
 
 ## MCP Servers
 
