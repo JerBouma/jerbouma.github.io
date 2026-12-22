@@ -50,7 +50,7 @@ You also need enough Python to follow what the agent writes, the finance to tell
 
 ## AI or Logic
 
-Before any tooling comes one question: what should the agent do at all?
+Before choosing any tooling, decide what the agent should do at all.
 
 ### Noise from Free Thinking
 
@@ -85,7 +85,7 @@ The [Finance Database](/projects/financedatabase) selects companies and the Fina
 
 {% include mf-flow.html nodes="you~user~You ask~Compare the large Dutch banks|agent~robot~Agent chooses~Which tools, which measures|data~database~Screen~Finds the banks|logic~calculator~Calculate~Calculates the ratios|agent~robot~Agent explains~What the numbers mean" legend="you~You|agent~AI agent|data~Finance Database|logic~Finance Toolkit" %}
 
-When the agent writes code, tests and your review protect you. When it runs the analysis, the tools protect you, because the numbers come from them. Code needs somewhere to live before an agent can use it, and the next chapters give it that place.
+When the agent writes code, tests and your review protect you. When it runs the analysis, the tools protect you, because the numbers come from them. Before building any of this, check that the model is worth it, which [The Business Case](/modelling/business-case) does.
 
 {% include mf-lab-script.html %}
 {% include tips-script.html %}

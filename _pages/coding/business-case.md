@@ -11,7 +11,7 @@ sidebar:
   nav: "modelling"
 ---
 
-A model is an information asset, and information is only worth something when it changes a decision. A model nobody acts on is worth nothing, while a plain one that stops a recurring loss can be worth a lot. So before you ask an agent to build anything, put a number on what the model has to achieve. This is the step people skip most often, and it is also the cheapest one to get right. An agent will build a model for a question nobody needs answered, and it will do a good job of it, which is exactly the problem.
+A model is an information asset, and information is only worth something when it changes a decision. A model nobody acts on is worth nothing, while a plain one that stops a recurring loss can be worth a lot. So before you ask an agent to build anything, put a number on what the model has to achieve. This is the step people skip most often, and it is also the cheapest one to get right. An agent will just as readily build a model for a question nobody needs answered.
 
 ## Value Comes from the Decision
 
@@ -29,7 +29,7 @@ With every outcome priced, the expected value follows from the performance you c
 
 ## A Worked Example: Is It Worth Building a Share-Picking Model?
 
-Here is a question anyone who has owned a fund can follow. A fund of EUR 2 billion wants to know whether a model can pick better shares than the market, and whether it is worth building. The model gives each company a score for how profitable it is and how safe its finances are, and the fund buys more of the shares that score highest. On past years this would have earned 1.0% a year more than the market. That is a starting point and not yet a result: the model was tuned on those same years, and the future rarely repeats them in full.
+A fund of EUR 2 billion wants to know whether a model can pick better shares than the market, and whether it is worth building. The model gives each company a score for how profitable it is and how safe its finances are, and the fund buys more of the shares that score highest. On past years this would have earned 1.0% a year more than the market. That is a starting point and not yet a result: the model was tuned on those same years, and the future rarely repeats them in full.
 
 The figures in the table are assumptions, so replace them with your own before you trust the outcome:
 

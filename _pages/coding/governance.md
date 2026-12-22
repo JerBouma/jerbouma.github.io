@@ -73,7 +73,7 @@ A drift metric is only useful next to a yardstick. For the tilt the obvious one 
 
 ## A Language Model as a Fallible Employee
 
-A language model writes the most plausible next words, so a {% include tip.html t="hallucination" label="made-up answer" %} is part of how it works and no bug that goes away in the next version. Treat the agent like a new colleague who sometimes sounds sure when they are wrong, and give it what you would give that colleague:
+A language model writes the most plausible next words, so a {% include tip.html t="hallucination" label="made-up answer" %} is part of how it works and not a bug that goes away in the next version. Treat the agent like a new colleague who sometimes sounds sure when they are wrong, and give it what you would give that colleague:
 
 {% include mf-rows.html tone="agent" items="Onboarding~A short job description, a short list of tools and your own documents as reference. Fine-tuning is rarely the first step.|Four eyes~A person signs off before a statement reaches a client.|Performance review~Questions whose answers you already know, asked again and again.|Discipline~Guardrails on what goes in and what comes out.|House rules~Written into its instructions, because training on them does not make it follow them.|Audit trail~A log of the model version behind every answer." %}
 
@@ -87,7 +87,7 @@ A guardrail is a check around the agent, not a request in its prompt. An instruc
 
 For the tilt, the agent drafts the commentary on this month's ranking, but the scores come from the tested function and the output check recomputes them from the statements. If the two disagree, the portfolio manager sees a flag and not a number that looks clean.
 
-Start with tight limits, such as read-only tools and a fixed list of actions, and loosen them only when the evaluation shows it is safe. This is how the [Finance Toolkit and Finance Database MCP servers](/projects/financetoolkit/mcp) are built, and why the hooks in [Setting up your Project](/modelling/setting-up-your-project#hooks) block commands before they run.
+Start with tight limits, such as read-only tools and a fixed list of actions, and loosen them only when the evaluation shows it is safe. The [Finance Toolkit MCP server](/projects/financetoolkit/mcp) starts from that position, since its tools only read and calculate, and it is also why the hooks in [Setting up your Project](/modelling/setting-up-your-project#hooks) block commands before they run.
 
 ## Testing an Agent
 
@@ -107,7 +107,7 @@ Two frames matter for most asset managers and banks. The first is the US guidanc
 | Plain code with fixed rules and simple arithmetic | No, it does not count as a model |
 | The language model and the agent | No, the guidance leaves generative and agentic AI out |
 
-Leaving the agent out does not make it free of rules. The guidance says a bank's own risk management should decide the controls for anything it does not cover, which is what the checks on this page are for.
+Leaving the agent out does not make it free of rules. The guidance says a bank's own risk management should decide the controls for anything it does not cover, which is what the checks in this chapter are for.
 
 The second frame is the [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng){: target="_blank"}, which sorts uses of AI by risk: banned practices, high-risk systems with strict requirements, systems that must be transparent and everything else. Credit scoring of people is high-risk, so for a credit model much of the checklist is a legal requirement, while for a tilt it is good practice. Whether the Act reaches a factor model depends on whether it counts as an AI system, which is a question for your compliance team.
 

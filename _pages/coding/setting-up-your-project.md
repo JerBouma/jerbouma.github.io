@@ -154,6 +154,6 @@ Four habits make the biggest difference:
 
 {% include mf-rows.html tone="you" numbered="true" items="Keep tasks small~The operating margin is something the agent can finish and you can review; the whole profitability module hides its mistakes in a large diff.|Plan larger changes~Anything that touches several files or adds a definition gets a plan you approve first.|Doubt a passing test~It only means something if its expected values were worked out by hand.|Turn corrections into files~Correct the same thing twice and it belongs in the instruction file, a rule or a skill." %}
 
-After each change, review the diff with the [checklist](/modelling/structure-your-model#reviewing-ai-written-code). The next page takes the same project into the models themselves, with the questions each asset class asks and how tested code answers them.
+After each change, review the diff with the [checklist](/modelling/structure-your-model#reviewing-ai-written-code). The next chapter takes the same project into the models themselves, with the questions each asset class asks and how tested code answers them.
 
 {% include tips-script.html %}

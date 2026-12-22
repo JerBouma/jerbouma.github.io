@@ -66,7 +66,7 @@ Both lines run and both pass a test written from their own output. Only a reader
 
 {% include mf-rows.html tone="you" numbered="true" items="Formula~Which earnings does the P/E use, trailing or forward?|Units~Is it 0.05 or 5, and are returns simple or logarithmic?|Periods~252 or 365 days, and are annual and quarterly figures mixed?|Missing data~What happens with a missing quarter or a zero in the denominator?|Hidden numbers~Is a risk-free rate typed into a formula?|Fit~Does the code sit in the right layer, and did it reuse a helper?" %}
 
-Agreeing with a choice you do not understand is the same as not reviewing it.
+When you do not understand a choice, ask the agent to explain it before you accept it.
 
 ## Standards that Keep it Readable
 
