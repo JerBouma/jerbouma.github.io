@@ -280,7 +280,7 @@ def main():
         "tabs": tabs,
         "note": [
             "Gold is the front-month gold futures price in US dollars (GCUSD), which FinancialModelingPrep has from August 2006. Futures and US shares close at different times of the day, so single days can differ; the path over weeks is what counts.",
-            f"Between the failure of Lehman Brothers and the low of 20 November 2008 the S&P 500 lost {abs(stocks_lehman.iloc[-1] / stocks_lehman.iloc[0] - 1) * 100:.0f}% and gold {abs(lehman.iloc[-1] / lehman.iloc[0] - 1) * 100:.0f}%.",
+            f"Between the failure of Lehman Brothers and the low of 20 November 2008 the S&P 500 lost {abs(stocks_lehman.iloc[-1] / stocks_lehman.iloc[0] - 1) * 100:.0f}% and gold {abs(lehman.iloc[-1] / lehman.iloc[0] - 1) * 100:.0f}%. From its high of 22 September to 13 November 2008, gold lost {abs(lehman.loc['2008-11-13'] / lehman.max() - 1) * 100:.0f}% and the S&P 500 {abs(spx['2008-11-13'] / spx['2008-09-22'] - 1) * 100:.0f}%.",
         ],
     }
 

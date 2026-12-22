@@ -102,7 +102,7 @@ print(table(0.15).round(3))
 
 The two losses have something in common. Both came while the Federal Reserve was raising interest rates hard against inflation: under Paul Volcker in the early 1980s, and in 2022, when US inflation reached its highest level in 40 years. The first also came straight after [gold's own peak of January 1980](/articles/gold-peak-1980), so gold was falling from a bubble of its own. My reading is that rising rates hurt gold, which pays no interest, but the Fed was raising rates in 1973-74 too, when gold more than doubled, and seven cases can't settle it.
 
-Government bonds, the usual hedge for shares, did better in most of these falls. A 10-year Treasury gained in six of the seven. In 2022 bonds lost 16% and gold 8%, so in the one bear market where bonds failed, gold lost less than they did. The two cover different crashes: one caused by a shock to growth, when rates fall and bonds rise, and one caused by inflation and rising rates, when bonds fall with shares.
+Government bonds, the usual hedge for shares, did better in most of these falls. A 10-year Treasury gained in six of the seven, although in 1973-74, with prices rising fast, that small gain was a loss of about 15% after inflation. The exception was 2022, when bonds lost 16%, about twice what gold lost. Rising rates hit shares, bonds and gold together that year, and gold only fell less.
 
 ## In the Worst Months, Gold Did What It Usually Did
 
@@ -162,13 +162,14 @@ for peak, low in [("2007-10-09", "2009-03-09"), ("2020-02-19", "2020-03-23"), ("
     print((window / window.iloc[0] * 100).round(1).iloc[[0, -1]])
     print("gold's own largest fall:", round((window["GCUSD"] / window["GCUSD"].cummax() - 1).min(), 3))
 
-# from the failure of Lehman Brothers to the low of November 2008
+# from the failure of Lehman Brothers to the low of November 2008, and gold from its high after the failure
 print((close.loc["2008-11-20"] / close.loc["2008-09-12"] - 1).round(3))
+print((close.loc["2008-11-13"] / close.loc["2008-09-22"] - 1).round(3))
 ```
 {% endcapture %}
 {% include ft-chart.html id="gcr-daily" src="/assets/data/article-charts.json" label="Gold and the S&P 500 day by day in the bear markets of 2007-09, 2020 and 2022" code=code_daily mcp="Using daily closes of the S&P 500 and gold futures, how did both move from 9 October 2007 to 9 March 2009, from 19 February 2020 to 23 March 2020 and from 3 January 2022 to 12 October 2022?" %}
 
-**Between the failure of Lehman Brothers in September 2008 and the low that November, the S&P 500 lost 40% and gold 2%.** Gold did hold its value in the worst weeks of the financial crisis, which is the safe haven in Baur and Lucey's sense. But it was no longer rising: from its high in March 2008 it fell by almost a third into the autumn, and its gain over the whole bear market came in the months after.
+**After Lehman Brothers failed in September 2008, gold first jumped and then lost more than a fifth by mid-November, almost as much as the S&P 500 in the same weeks.** From the failure to the low that November, gold ended only 2% lower while shares lost 40%, so it did keep its value in Baur and Lucey's sense. It gave no protection in the sharpest weeks, though, and by mid-November it was almost a third below its high of March 2008. Its gain over the whole bear market came in the months after.
 
 In 2020 gold fell by about 12% in the three weeks after its February high, while the pandemic spread and investors sold whatever they could to raise dollars. It had made all of that back by early April, but someone who held gold to pay for losses elsewhere had to sell it at the low too. In 2022 it fell by a fifth between March, when the Fed began to raise rates, and September.
 
@@ -176,11 +177,11 @@ Taking every day since 2006, on the worst one in a hundred days for the S&P 500,
 
 ## Where It Misleads: Four of Seven Rests on Old Rules
 
-The strongest result in the table is also the least representative. In 1973-74, during the oil embargo and the first years after the dollar left gold, the price more than doubled while the S&P 500 lost almost half. But private US citizens could not legally own gold bullion until the last day of 1974.[^law] The price had only just been freed from its official level after decades, and my reading is that much of the gain was gold catching up with that, more than a flight from shares. Without that episode, gold rose in three of the six bear markets that remain.
+The strongest result is also the least representative. In 1973-74, during the oil embargo and the first years after the dollar left gold, the price more than doubled while the S&P 500 lost almost half. But private US citizens could not legally own gold bullion until the last day of 1974.[^law] The price had only just been freed from its official level after decades, and my reading is that much of the gain was gold catching up with that, more than a flight from shares. Without that episode, gold rose in three of the six bear markets that remain.
 
-The 20% line matters less. The S&P 500 also fell by between 15% and 20% four times: in 1990, around Iraq's invasion of Kuwait, in 1998, during the Russian default, at the end of 2018, and in the spring of 2025, after the US announced broad new import tariffs. Gold rose in three of those four, so with a 15% line it rose in seven of 11 falls, close to the same share. The month-by-month test from 1975, after the ban ended, gives the same verdict: gold did slightly better in the worst months for shares than in other months, by a margin that could be chance.
+Where the line is drawn matters less. The S&P 500 also fell by between 15% and 20% from a record close four times: in 1990, around Iraq's invasion of Kuwait, in 1998, during the Russian default, at the end of 2018, and in the spring of 2025, after the US announced broad new import tariffs. Gold rose in three of those four, so with a 15% line it rose in seven of 11 falls, close to the same share. The month-by-month test from 1975, after the ban ended, gives the same verdict: gold did slightly better in the worst months for shares than in other months, by a margin that could be chance.
 
-The measure of gold is a monthly average, while the S&P 500's falls are measured from close to close. Where daily gold prices exist, this changes little: in 2020 gold was down 3% from day to day and flat from month to month. It matters more for how deep a fall looks than for which way gold went.
+The measure of gold is a monthly average, while the S&P 500's falls are measured from close to close. Where daily gold prices exist, this changes little: in 2020 gold was 3% lower between the two days and flat between the two months. It matters more for how deep a fall looks than for which way gold went.
 
 ## What This Means for a Portfolio
 
@@ -220,7 +221,7 @@ print(pd.DataFrame({first: levels.loc[last] / levels.loc[first] - 1 for first, l
 
 **With a tenth in gold, the worst fall was 44% instead of 49%, and the return stayed at about 11% a year.** Swings were smaller too. The portfolio fell more than shares alone only in 1980-82, when gold lost more than shares did. Measured from 1975, after the ban ended, the gold holding cost a little under half a point of return a year for the same lower risk.
 
-For a professional, the data supports gold as a diversifier, not as crash insurance. It moved independently of shares for half a century, which is what lowers the risk of a portfolio, and it held up in the long, slow bear markets of 2000-02 and 2007-09. But it fell when rising rates drove the crash, and it was sold in the panic weeks when cash was needed. A portfolio that has to pay out in the first weeks of a crash can't count on gold for that. Bonds did that job in most falls since 1971, and gold in the one where they failed, 2022. [Gold's record against inflation](/articles/gold-inflation-hedge) points the same way: it kept its value over the long run, and was unreliable in any one episode.
+For a professional, the data supports gold as a diversifier, not as crash insurance. It moved independently of shares for half a century, which is what lowers the risk of a portfolio, and it held up in the long, slow bear markets of 2000-02 and 2007-09. But it fell when rising rates drove the crash, and it was sold in the panic weeks when cash was needed. A portfolio that has to pay out in the first weeks of a crash can't count on gold for that. Treasuries gained in six of the seven bear markets, and in 2022, the one where they failed, gold lost value too, only less. [Gold's record against inflation](/articles/gold-inflation-hedge) points the same way: it kept its value over the long run, and was unreliable in any one episode.
 
 [^bl]: [Dirk G. Baur and Brian M. Lucey, Is Gold a Hedge or a Safe Haven? An Analysis of Stocks, Bonds and Gold, The Financial Review, 2010](https://doi.org/10.1111/j.1540-6288.2010.00244.x){:target="_blank"}
 [^law]: [Public Law 93-373, 14 August 1974, which allowed US citizens to own gold from 31 December 1974](https://www.govinfo.gov/content/pkg/STATUTE-88/pdf/STATUTE-88-Pg445.pdf){:target="_blank"}
