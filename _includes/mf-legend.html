@@ -1,5 +1,0 @@
-{%- comment -%}A color legend shown once on a page. legend: "type~Label|..."{%- endcomment -%}
-<div class="mf-legend">
-  {%- assign leg = include.legend | split: "|" -%}
-  {%- for l in leg %}{% assign f = l | split: "~" %}<span class="mf-t-{{ f[0] }}"><i></i>{{ f[1] }}</span>{% endfor %}
-</div>
