@@ -4,8 +4,8 @@ seo_title: "Stocks During Fed Rate Hikes: 16 Hiking Cycles, 1954 to 2023"
 date: 2033-03-15 15:00:00 +0100
 last_modified_at: 2033-12-20
 permalink: /articles/stocks-during-rate-hikes
-excerpt: "In 13 of the Fed's 16 hiking cycles from 1954 to 2023, the S&P 500 was higher at the last hike than at the first. It rose at about 5% a year while the Fed hiked, against about 10% at other times, a gap that could simply be chance."
-description: "How did stocks do during Fed rate hikes? From 1954 to 2023 the S&P 500 ended higher in 13 of 16 hiking cycles, while earnings rose and valuations mostly fell."
+excerpt: "In most of the Fed's hiking cycles since 1954, the S&P 500 ended higher than it started. It rose about half as fast as at other times, because company profits grew while investors paid less for each dollar of them."
+description: "How did stocks do during Fed rate hikes? In 13 of 16 hiking cycles from 1954 to 2023 the S&P 500 ended higher, because profits grew while valuations mostly fell."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -13,11 +13,11 @@ collection: article
 tags: [Macroeconomics, Tested on Data]
 share: true
 series: ideas
-standfirst: "Higher interest rates make future profits worth less, so a Fed that keeps raising them should be bad news for shares. Seventy years of US hiking cycles show what shares did while it happened."
+standfirst: "Higher interest rates make future profits worth less, so a Fed that keeps raising them should be bad news for shares. Seventy years of US hiking cycles show what shares actually did."
 key_points:
-  - "In 13 of the Fed's 16 hiking cycles from 1954 to 2023, the S&P 500 was higher at the last hike than at the first, and in the other three it was less than 3% lower."
-  - "Shares rose at about 5% a year while the Fed was hiking and about 10% at other times, a gap that could simply be chance. Earnings rose in 14 of the 16 cycles, while the price paid for them fell in 11."
-  - "With dividends and after inflation, shares lost ground in five cycles, four of them in the inflation of the late 1960s and 1970s. The last hike is only known once the Fed starts to cut."
+  - "In 13 of the Fed's 16 hiking cycles from 1954 to 2023, the S&P 500 was higher at the last hike than at the first. It did rise only about half as fast as at other times, a gap that could simply be chance."
+  - "Company profits usually grew during a hiking cycle, while investors paid less for each dollar of them. The growth in profits was mostly the larger of the two."
+  - "After inflation, shares lost ground in the cycles of the late 1960s and 1970s, when prices rose fast. And nobody knows which hike is the last until the Fed starts to cut."
 cover:
   image: /assets/images/articles/stocks-during-rate-hikes/cover.jpg
   alt: "A black and white photograph of the Federal Reserve Board's marble building in Washington, with a lawn in front and oak leaves framing the view."
@@ -28,15 +28,15 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-On 17 March 2022 the Federal Reserve's first rate hike in more than three years took effect. Ten more followed, and by July 2023 the target was 5.25% to 5.5%, up from close to zero. Along the way the S&P 500 fell almost a fifth, but on the day of the last hike it was about 3% higher than on the day of the first.
+In March 2022 the Federal Reserve started raising its rate from close to zero, and by July 2023 it stood above 5%. Along the way the S&P 500 fell almost a fifth, but on the day of the last hike it was a little higher than on the day of the first.
 
-Do stocks fall when the Fed raises rates? Over a whole hiking cycle, mostly not. In 13 of the 16 US hiking cycles from 1954 to 2023, the S&P 500 was higher at the last hike than at the first, and in the other three it was less than 3% lower. Shares did rise more slowly than at other times, at about 5% a year against about 10%. Rising profits carried them, while the price investors paid for those profits fell in most cycles. The test covers what shares did while the Fed was hiking, so it mixes the hikes with the strong economy that led to them. I use the US policy rate from 1954, the S&P 500's daily closes and Robert Shiller's data on earnings, dividends and inflation, all to December 2025.
+Do stocks fall when the Fed raises rates? The textbook says higher rates are bad for shares, and over a whole hiking cycle they mostly weren't. In most US hiking cycles since 1954 the S&P 500 ended higher than it started, although it rose more slowly than at other times. The reason is that the Fed raises rates when the economy is strong, so company profits grew while the price investors paid for them fell. That also means the test can't separate the hikes from the strong economy that led to them. I use the US policy rate from 1954, the S&P 500's daily closes and Robert Shiller's data on earnings, dividends and inflation, all to December 2025.
 
 ## Higher Rates Should Weigh on Share Prices
 
-The textbook view is that higher interest rates are bad for shares. A higher rate makes future profits worth less today and makes bonds a better alternative. Next to that, borrowing gets dearer for companies and households. Ben Bernanke and Kenneth Kuttner measured the effect on the day of a Fed decision in 2005: an unexpected change of a quarter point in the Fed's target moved broad US stock indexes by about 1% the other way.[^bk]
+The textbook view is that higher interest rates are bad for shares. A higher rate makes future profits worth less today and makes bonds a better alternative. Next to that, borrowing gets dearer for companies and households. Ben Bernanke and Kenneth Kuttner showed in 2005 that this holds on the day of a decision: a surprise quarter-point hike pushed US shares down by about 1%.[^bk]
 
-A hiking cycle is a different thing from one surprise. The Fed raises rates when the economy is running strong and inflation is picking up, and those are also years in which company profits grow. A hiking cycle here is a rise in the policy rate that lasted at least six months and ended in a first cut, from the first hike to the last. Before the mid-1980s the Fed didn't announce a target, so for those years it is the rise of the market rate it steered. That gives 16 cycles from 1954 to 2023, which took up about 28 of the 71 years:
+A hiking cycle is a different thing from one surprise. The Fed raises rates when the economy is running strong and inflation is picking up, and those are also years in which company profits grow. Here a hiking cycle runs from the first hike to the last, in a rise of the policy rate that lasted at least six months and ended in a first cut. That gives 16 cycles from 1954 to 2023, some slow and gentle, some fast and steep:
 
 {% capture code_rate %}
 ```python
@@ -88,7 +88,7 @@ print(average.loc["1954-07":].round(4))
 {% endcapture %}
 {% include ft-chart.html id="hik-rate" src="/assets/data/article-charts.json" label="The US policy rate from 1954 to 2025 with the Fed's hiking cycles shaded" code=code_rate mcp="Take the daily US central bank policy rate from July 1954 to December 2025 and average it per month, with data to 31 December 2025. Between which months did it rise for at least six months before the first cut, from the low to the peak?" %}
 
-The cycles differ a lot. The one that began in 1961 ran for more than five years at a slow pace. The one that began in 1977 took the rate from under 5% to above 17% while inflation ran out of control, and the one of 2022 raised it by more than five percentage points in 16 months.
+The cycle that began in 1977, when inflation ran out of control, took the rate from under 5% to above 17%. The one of 2022 raised it by more than five percentage points in 16 months.
 
 ## Shares Rose Through Most Hiking Cycles
 
@@ -137,13 +137,15 @@ print((1 + returns[hiking]).prod() ** (252 / hiking.sum()) - 1, (1 + returns[~hi
 {% endcapture %}
 {% include ft-chart.html id="hik-cycles" src="/assets/data/article-charts.json" label="Return of the S&P 500 from the first to the last hike of each Fed hiking cycle from 1954 to 2023" code=code_cycles mcp="For each of these Fed hiking cycles, given as first and last hike (1954-08-02 to 1957-10-01, 1958-06-02 to 1959-11-02, 1961-08-01 to 1966-11-01, 1967-08-01 to 1969-09-02, 1971-03-01 to 1971-08-02, 1972-03-01 to 1973-09-04, 1977-02-01 to 1980-04-01, 1980-08-01 to 1981-01-02, 1983-03-01 to 1984-08-01, 1987-04-30 to 1987-09-04, 1988-03-30 to 1989-02-24, 1994-02-04 to 1995-02-01, 1999-06-30 to 2000-05-16, 2004-06-30 to 2006-06-29, 2015-12-17 to 2018-12-20, 2022-03-17 to 2023-07-27), what was the price return of the S&P 500 between the two days, and the change in Shiller's real total return price of the S&P 500 between the two months, with data to 31 December 2025?" %}
 
-**In 13 of the 16 hiking cycles from 1954 to 2023, the S&P 500 was higher at the last hike than at the first.** Two of the 13 were practically flat, 1967 to 1969 and 1994 to 1995, and in the other three, in 1971, 1972 to 1973 and 1977 to 1980, it was less than 3% lower. Several cycles came with large gains: from 2015 to 2018, nine hikes coincided with a rise of about a fifth.
+**In 13 of the 16 hiking cycles from 1954 to 2023, the S&P 500 was higher at the last hike than at the first.** In the other three it was only a few percent lower. Some cycles came with large gains: from 2015 to 2018 the Fed hiked nine times and the S&P 500 rose by about a fifth.
 
-The hikes did leave a mark. Added together, the days inside the cycles gave the S&P 500 a gain of about 5% a year, against about 10% on the days outside them, so shares did rise more slowly while the Fed was hiking. With only 16 cycles, and stock returns as volatile as they are, that gap could simply be chance. With dividends and after inflation, shares lost ground in five of the 16 cycles. Four of those came in the late 1960s and 1970s, when prices rose fast, and the worst was 1977 to 1980, a loss of about an eighth while inflation reached double digits.
+The hikes did leave a mark. While the Fed was hiking, the S&P 500 rose by about 5% a year, against about 10% at other times. With only 16 cycles, and share prices as jumpy as they are, that gap could simply be chance.
+
+With dividends counted and rising prices taken off, shares lost ground in five cycles, most of them in the late 1960s and 1970s, when inflation ran high. The worst was the cycle of 1977 to 1980, with a loss of about an eighth while inflation reached double digits.
 
 ## Profits Rose While Valuations Fell
 
-The reason shares held up shows when the price change is split in two: the change in earnings per share, and the change in the price-earnings ratio, the price investors paid for each dollar of those earnings. In most cycles the two moved in opposite directions:
+A share price can rise for two reasons: the company earns more, or investors pay more for each dollar it earns. That second part is the price-earnings ratio. During the hiking cycles the two mostly moved in opposite directions:
 
 {% capture code_sources %}
 ```python
@@ -178,13 +180,13 @@ print(pd.DataFrame(rows).T.round(3))
 {% endcapture %}
 {% include ft-chart.html id="hik-sources" src="/assets/data/article-charts.json" label="Change in S&P 500 earnings per share and in the price-earnings ratio during each Fed hiking cycle from 1954 to 2023" code=code_sources mcp="Using Shiller's US stock market data, how much did S&P 500 earnings per share and the price-earnings ratio (price over earnings) change between the first and last month of each of these Fed hiking cycles: 1954-08 to 1957-10, 1958-06 to 1959-11, 1961-08 to 1966-11, 1967-08 to 1969-09, 1971-03 to 1971-08, 1972-03 to 1973-09, 1977-02 to 1980-04, 1980-08 to 1981-01, 1983-03 to 1984-08, 1987-04 to 1987-09, 1988-03 to 1989-02, 1994-02 to 1995-02, 1999-06 to 2000-05, 2004-06 to 2006-06, 2015-12 to 2018-12 and 2022-03 to 2023-07, with data to 31 December 2025?" %}
 
-**Earnings rose in 14 of the 16 cycles, while the price-earnings ratio fell in 11.** In the typical cycle, earnings grew by about a third and the ratio fell by about a sixth. The year of hikes that began in February 1994, which [caught the bond market by surprise](/articles/bond-market-crash-1994), shows it most clearly: earnings rose by about two fifths, the ratio fell by more than a quarter, and the S&P 500 ended where it began.
+**Profits grew in almost every cycle, while investors paid less for each dollar of them.** In the typical cycle earnings grew by about a third and the price-earnings ratio fell by about a sixth, so the growth in profits was the larger of the two. The hikes of 1994, which [caught the bond market by surprise](/articles/bond-market-crash-1994), show it most clearly: earnings rose by about two fifths, the ratio fell by more than a quarter, and the S&P 500 ended where it began.
 
-Here the data agrees with the textbook: the ratio fell in 11 of the 16 cycles, as theory expects when rates rise. In eight of those 11, the growth in profits that came with a strong economy was larger, and shares still ended higher. The cycle of 2022 to 2023 went the other way, as the only one in which earnings clearly fell: the ratio rose instead, and shares still ended about 3% higher.
+So the textbook is right about valuations, as investors paid less for profits when rates rose. What usually made up for it was the growth in profits that came with the strong economy behind the hikes. The cycle of 2022 to 2023 is the exception, the only one in which earnings clearly fell, and there the ratio rose instead.
 
 ## The Last Hike Is Only Known Afterwards
 
-The test runs from the first hike to the last, and that is its first trap. Nobody knew at the time which hike would be the last, because a cycle only ends once the Fed starts to cut, which since 1986 came two to 15 months later. A fairer test for an investor is a fixed window, the 12 months after the first hike, when the Fed has just begun. The year after the last hike shows what the end of the cycle leaves out:
+The test runs from the first hike to the last, and that is its trap. Nobody knew at the time which hike would be the last, because that only shows once the Fed starts to cut. A fairer test for an investor is the year after the first hike, when the Fed has just begun:
 
 {% capture code_windows %}
 ```python
@@ -220,17 +222,15 @@ print(table.mean().round(3), round(typical, 3))
 {% endcapture %}
 {% include ft-chart.html id="hik-windows" src="/assets/data/article-charts.json" label="Return of the S&P 500 in the 12 months after the first and after the last hike of each Fed hiking cycle from 1954 to 2023" code=code_windows mcp="What was the price return of the S&P 500 over the 12 months after each of these days, the first hikes of Fed hiking cycles (1954-08-02, 1958-06-02, 1961-08-01, 1967-08-01, 1971-03-01, 1972-03-01, 1977-02-01, 1980-08-01, 1983-03-01, 1987-04-30, 1988-03-30, 1994-02-04, 1999-06-30, 2004-06-30, 2015-12-17, 2022-03-17) and the last hikes (1957-10-01, 1959-11-02, 1966-11-01, 1969-09-02, 1971-08-02, 1973-09-04, 1980-04-01, 1981-01-02, 1984-08-01, 1987-09-04, 1989-02-24, 1995-02-01, 2000-05-16, 2006-06-29, 2018-12-20, 2023-07-27), with data to 31 December 2025?" %}
 
-**In the year after the first hike, the S&P 500 rose in 12 of the 16 cycles, by about 5% on average, a little less than the 9% of a typical year.** It fell by more than a tenth in the first year of the cycles that began in 1961, 1977 and 2022. The year after the last hike was no safer: shares rose by about 8% on average, but fell in six of the 16. The worst was the year after September 1973, when the Arab oil embargo began a month later and the S&P 500 lost about a third. The last hike of 1987 came six weeks before the crash of Black Monday, 19 October 1987.
+**In the year after the first hike, the S&P 500 rose in 12 of the 16 cycles, though by a little less than in a typical year.** In three, among them the cycles of 1977 and 2022, it fell by more than a tenth. The end of a cycle was no safer either, and in the year after the last hike shares fell in six of the 16 cycles, and after the last hike of September 1973 they lost about a third, as the Arab oil embargo began a month later.
 
-The second trap is the definition of a cycle. Five short rises in the 1960s, 1970s and early 1980s lasted less than six months and count as other times. Counted as hiking instead, they make the gap wider, about 4% a year while the Fed hiked against 11% at other times. Leaving out the first cycle, which starts with the data in 1954 and has the largest gain, gives about 5% against 10%.
-
-The third check is the period. Before 1986, when the data still follow a market rate and not the Fed's announced target, shares rose about 5% a year in the cycles and 9% at other times. From 1986 it was about 6.5% against 10%. Each split gives the same direction, slower while the Fed hiked, and in none of them is the gap large enough to rule out chance.
+Counting a cycle differently, or looking at the years before and after 1986 apart, doesn't change the finding. Shares always rose more slowly while the Fed hiked, and the gap could each time simply be chance.
 
 ## What This Means for Reading a Hiking Cycle
 
-The textbook view holds where it can be measured: other things equal, higher rates lower the price investors pay for profits, and from 1954 to 2023 the price-earnings ratio fell in most hiking cycles. But other things were rarely equal when the Fed hiked. It raised rates in a strong economy with growing profits, and in 13 of 16 cycles the S&P 500 ended the cycle higher, although it rose more slowly than at other times and the gap could simply be chance.
+The textbook view holds where it can be measured: as rates rose, investors paid less for each dollar of profit. But the Fed raised rates in a strong economy with growing profits, and that usually made up for it. In most cycles the S&P 500 ended higher, only more slowly than at other times.
 
-For a professional, a first hike on its own said little about the year ahead for shares: in most cycles the S&P 500 rose in that year, and in three it fell by more than a tenth. A hiking cycle is better read as a squeeze on valuations that growing profits usually offset, and a stress test that assumes shares fall when the Fed starts hiking is assuming something these 16 cycles rarely showed. Two cautions stay. With dividends and after inflation, shares lost ground in five cycles, most of them in the inflation of the 1970s. And the end of a cycle is only known in hindsight, while the year after the last hike held falls of up to a third.
+For a professional, a first hike on its own said little about the year ahead for shares. A hiking cycle is better read as a squeeze on valuations that growing profits usually offset, and a stress test that assumes shares fall when the Fed starts hiking is assuming something these 16 cycles rarely showed. Two cautions stay. When inflation ran high, as in the 1970s, shares lost ground once rising prices were taken off. And the end of a cycle is only known in hindsight, while the year after the last hike held falls of up to a third.
 
 [^bk]: [Ben S. Bernanke and Kenneth N. Kuttner, What Explains the Stock Market's Reaction to Federal Reserve Policy?, Journal of Finance, 2005](https://doi.org/10.1111/j.1540-6261.2005.00760.x){:target="_blank"}
 
@@ -240,7 +240,7 @@ For a professional, a first hike on its own said little about the year ahead for
 
 **How the series is built:** until the Fed's target begins in the data in December 1985, the policy rate is the effective federal funds rate, the rate banks paid each other overnight; from then on it is the Fed's target, and from December 2008 the midpoint of the target range. Shiller's earnings are the S&P 500's reported earnings per share over the past 12 months, and his prices are monthly averages of daily closes.
 
-**What I did to it:** a hiking cycle is a rise in the policy rate that lasted at least six months and ended in a first cut, the mirror of [the first cuts after hikes](/articles/stocks-after-first-rate-cut). Before December 1985 I used the monthly average of the effective rate: a cycle runs from the month after a low to the month of the next peak, where the rate turns by at least 0.75 percentage points each way and the peak comes at least six months after the low, with returns between the first trading days of those months. From December 1985 it runs from the first hike after a cut to the last hike before the next cut, on the days the changes took effect, when that cut came at least six months after the first hike. The single hike of March 1997 is left out, and the five rises that lasted less than six months (1961, 1974, 1975, 1981 and early 1982) count as other times. That gives 16 cycles. Returns are price returns before inflation unless they are marked as with dividends after inflation, which use Shiller's monthly data. The annual rates inside and outside the cycles join all days of each kind from August 1954 to December 2025. The gap between them is not statistically significant (a t-value of -1.1 in a test of daily returns that allows the two groups different variances; -1.7 with the short rises counted as hiking). The typical year is the average 12-month return from every trading day from 1954 to 2024.
+**What I did to it:** a hiking cycle is a rise in the policy rate that lasted at least six months and ended in a first cut, the mirror of [the first cuts after hikes](/articles/stocks-after-first-rate-cut). Before December 1985 I used the monthly average of the effective rate: a cycle runs from the month after a low to the month of the next peak, where the rate turns by at least 0.75 percentage points each way and the peak comes at least six months after the low, with returns between the first trading days of those months. From December 1985 it runs from the first hike after a cut to the last hike before the next cut, on the days the changes took effect, when that cut came at least six months after the first hike. The single hike of March 1997 is left out, and the five rises that lasted less than six months (1961, 1974, 1975, 1981 and early 1982) count as other times. That gives 16 cycles. Returns are price returns before inflation unless they are marked as with dividends after inflation, which use Shiller's monthly data. The annual rates inside and outside the cycles join all days of each kind from August 1954 to December 2025. The gap between them is not statistically significant (a t-value of -1.1 in a test of daily returns that allows the two groups different variances; -1.7 with the short rises counted as hiking). Counted as hiking, those short rises give about 4% a year against 11% at other times; leaving out the first cycle, which starts with the data in 1954 and has the largest gain, gives about 5% against 10%; and before 1986 it was about 5% against 9%, from 1986 about 6.5% against 10%. The typical year is the average 12-month return from every trading day from 1954 to 2024.
 
 **Limits:** sixteen cycles are few, and they overlap with what the economy did, so the test can't separate the hikes from the reasons for them. Before the mid-1980s the dates are turns in a market rate, not announced decisions, and another threshold would move some of them by a month or two. The last hike is known only in hindsight.
 
