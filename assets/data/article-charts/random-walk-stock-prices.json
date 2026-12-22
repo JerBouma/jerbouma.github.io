@@ -1,0 +1,282 @@
+{
+ "charts": {
+  "rwk-horizon": {
+   "type": "line",
+   "title": "Variance ratio of the S&P 500 by holding period",
+   "subtitle": "Variance of returns over the period against that of single days added up, daily closes, 1928 to 2025",
+   "source": "S&P Dow Jones Indices, S&P 500 (daily closes) via Yahoo Finance; data to 31 December 2025",
+   "format": "ratio",
+   "min": 0.8,
+   "xname": "Holding period",
+   "x": [
+    "2 days",
+    "1 week",
+    "2 weeks",
+    "1 month",
+    "3 months",
+    "6 months",
+    "1 year"
+   ],
+   "series": [
+    {
+     "name": "S&P 500",
+     "data": [
+      0.986,
+      0.956,
+      0.939,
+      0.972,
+      0.975,
+      0.946,
+      1.042
+     ]
+    },
+    {
+     "name": "Random walk",
+     "data": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dashed": true
+    }
+   ],
+   "note": [
+    "The variance ratio of Lo and MacKinlay (1988): the variance of overlapping returns over the holding period, divided by the variance of one-day returns times the number of days in it. A random walk gives 1, moves that carry on give more than 1, moves that reverse less than 1.",
+    "Price returns of the index from 30 December 1927 to 31 December 2025, about 24,600 trading days. A month is 21 trading days, a year 252."
+   ]
+  },
+  "rwk-decades": {
+   "type": "line",
+   "title": "Five-day variance ratio of the S&P 500 by decade",
+   "subtitle": "Variance of five-day returns against five times that of one-day returns, 1928 to 2025",
+   "source": "S&P Dow Jones Indices, S&P 500 (daily closes) via Yahoo Finance; data to 31 December 2025",
+   "format": "ratio",
+   "x": [
+    "1928-39",
+    "1940s",
+    "1950s",
+    "1960s",
+    "1970s",
+    "1980s",
+    "1990s",
+    "2000s",
+    "2010s",
+    "2020-25"
+   ],
+   "series": [
+    {
+     "name": "S&P 500",
+     "data": [
+      0.932,
+      1.067,
+      1.049,
+      1.27,
+      1.405,
+      0.983,
+      0.977,
+      0.792,
+      0.901,
+      0.804
+     ]
+    },
+    {
+     "name": "Random walk",
+     "data": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dashed": true
+    }
+   ],
+   "markers": [
+    {
+     "x": "1980s",
+     "label": "Lo and MacKinlay, 1988"
+    }
+   ],
+   "note": [
+    "Each point uses only the daily returns of that decade; the first covers 1928 to 1939 and the last 2020 to 2025.",
+    "Over Lo and MacKinlay's own period, July 1962 to December 1985, the ratio was 1.31; from January 1988 to December 2025 it was 0.85. Both are too far from 1 to be chance in the heteroskedasticity-robust test of Lo and MacKinlay (z of 8.2 and -3.0)."
+   ]
+  },
+  "rwk-size": {
+   "type": "line",
+   "title": "Five-day variance ratio of small and big US companies by decade",
+   "subtitle": "Variance of five-day returns against five times that of one-day returns, 1928 to 2025",
+   "source": "Kenneth R. French, Data Library, six portfolios formed on size and book-to-market (daily); data to 31 December 2025",
+   "format": "ratio",
+   "x": [
+    "1928-39",
+    "1940s",
+    "1950s",
+    "1960s",
+    "1970s",
+    "1980s",
+    "1990s",
+    "2000s",
+    "2010s",
+    "2020-25"
+   ],
+   "series": [
+    {
+     "name": "Small companies",
+     "data": [
+      1.419,
+      1.207,
+      1.061,
+      1.632,
+      1.972,
+      1.627,
+      1.61,
+      0.963,
+      0.939,
+      0.915
+     ]
+    },
+    {
+     "name": "Big companies",
+     "data": [
+      1.082,
+      1.153,
+      1.06,
+      1.353,
+      1.469,
+      1.069,
+      1.087,
+      0.842,
+      0.916,
+      0.859
+     ]
+    },
+    {
+     "name": "Random walk",
+     "data": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dashed": true
+    }
+   ],
+   "note": [
+    "Small and big are the bottom and top half of NYSE market values each June, as in Fama and French; each line is the average of three portfolios (low, middle and high book-to-market) with value weights inside each.",
+    "Returns in the Data Library have four decimals, which leaves a few days in the quiet 1940s and 1950s at zero."
+   ]
+  },
+  "rwk-markets": {
+   "type": "bar",
+   "title": "Five-day variance ratio of five stock indices",
+   "subtitle": "Variance of five-day returns against five times that of one-day returns, 1988 to 2025",
+   "source": "Daily closes of S&P Dow Jones Indices, FTSE Russell, Deutsche Börse and Nikkei via Yahoo Finance; data to 31 December 2025",
+   "format": "ratio",
+   "x": [
+    "S&P 500",
+    "Russell 2000",
+    "FTSE 100",
+    "DAX",
+    "Nikkei 225"
+   ],
+   "series": [
+    {
+     "name": "1988 to 1999",
+     "data": [
+      0.944,
+      1.502,
+      1.058,
+      0.956,
+      0.903
+     ]
+    },
+    {
+     "name": "2000 to 2025",
+     "data": [
+      0.82,
+      0.884,
+      0.874,
+      0.954,
+      0.925
+     ]
+    }
+   ],
+   "note": [
+    "Each index in its own currency and on its own trading days. The DAX is a total return index, the others are price indices; dividends barely move a five-day ratio.",
+    "A random walk gives 1. Without 2008, 2009 and the spring of 2020 (15 February to 30 June) the S&P 500's ratio from 1988 to 2025 is 0.91 instead of 0.85."
+   ]
+  },
+  "rwk-scaling": {
+   "type": "line",
+   "title": "S&P 500 volatility against daily volatility scaled by the square root of time",
+   "subtitle": "Actual volatility over the holding period, above or below the square-root rule, daily closes",
+   "source": "S&P Dow Jones Indices, S&P 500 (daily closes) via Yahoo Finance; data to 31 December 2025",
+   "format": "percent",
+   "xname": "Holding period",
+   "x": [
+    "1 week",
+    "2 weeks",
+    "1 month",
+    "3 months",
+    "6 months",
+    "1 year"
+   ],
+   "series": [
+    {
+     "name": "1962 to 1985",
+     "data": [
+      0.1459,
+      0.1504,
+      0.1567,
+      0.1449,
+      0.1993,
+      0.2014
+     ]
+    },
+    {
+     "name": "1988 to 2025",
+     "data": [
+      -0.0804,
+      -0.128,
+      -0.1456,
+      -0.2075,
+      -0.1954,
+      -0.1638
+     ]
+    },
+    {
+     "name": "Random walk",
+     "data": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "dashed": true
+    }
+   ],
+   "note": [
+    "The square-root rule scales the volatility of one day to a longer period by the square root of its number of trading days. The line is the square root of the variance ratio minus 1: how far the volatility of overlapping returns over the period was above or below that rule. A random walk gives the dashed line at zero.",
+    "July 1962 to December 1985 is Lo and MacKinlay's period; January 1988 to December 2025 begins after their paper."
+   ]
+  }
+ }
+}
