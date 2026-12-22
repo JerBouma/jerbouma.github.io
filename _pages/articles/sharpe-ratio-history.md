@@ -1,7 +1,7 @@
 ---
 title: "Sharpe Ratios Across Assets: Which Paid Best for Risk?"
 seo_title: "Sharpe Ratio History: Stocks, Bonds and Houses Since 1870"
-date: 2028-03-09 15:00:00 +0100
+date: 2031-09-02 15:00:00 +0200
 last_modified_at: 2028-03-09
 permalink: /articles/sharpe-ratio-history
 excerpt: "Over a century, US shares paid about twice as much for their risk as government bonds, and a mix of the two a little more. Most other countries show the same, but over ten years the ranking flips often."

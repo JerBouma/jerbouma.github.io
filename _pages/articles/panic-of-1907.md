@@ -1,10 +1,10 @@
 ---
 title: "The Panic of 1907 Explained: Output Fell 12.6% in One Year"
 seo_title: "The Panic of 1907 Explained: Causes, Trust Companies and Cost"
-date: 2030-07-30 15:00:00 +0200
+date: 2033-06-07 15:00:00 +0200
 last_modified_at: 2030-07-30
 permalink: /articles/panic-of-1907
-excerpt: "A failed corner in a copper share set off a run on New York's trust companies in October 1907. Output per person fell 12.6% the year after, although two thirds of the 37.7% fall in share prices had come before the run began."
+excerpt: "In October 1907 a failed gamble on a copper share set off a run on the trust companies of New York, in a country without a central bank, and the bill came the year after."
 description: "The Panic of 1907 explained with data: a failed copper corner, a run on the trust companies, shares down 37.7% and US output per person 12.6% lower in 1908."
 layout: single
 classes: wide-sidebar article-document
@@ -13,11 +13,7 @@ collection: article
 tags: [Macroeconomics, History]
 share: true
 series: history
-standfirst: "A failed corner in one copper share closed a trust company in New York within a week. Money had been getting dearer for a year by then, and the bill came the year after."
-key_points:
-  - "The Knickerbocker Trust Company suspended on 22 October 1907. The S&P Composite fell 10.9% that month, its largest monthly fall between 1871 and 1913, and stood 37.7% below September 1906 in November."
-  - "Two thirds of that fall came before the run: in September 1907 the index was already 25.7% lower, after a year in which the American short-term rate averaged 7.0%."
-  - "Output per person in the United States was 12.6% lower in 1908 than in 1907. In 1914, when no American banking crisis is recorded, it still fell 9.4%."
+standfirst: "In the autumn of 1907 New York had no central bank. When depositors lined up outside a trust company, it fell to the other banks and one private banker to decide who would be saved."
 cover:
   image: /assets/images/articles/panic-of-1907/cover.jpg
   alt: "Men in bowler hats and two women in long skirts and large hats at the entrance of the Knickerbocker Trust Company in New York, between two fluted stone columns, on the day it reopened in March 1908."
@@ -28,15 +24,13 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-On 22 October 1907 the Knickerbocker Trust Company in New York suspended payments after its depositors had withdrawn nearly $8 million. Six days earlier two speculators had failed to corner the shares of a copper mining company, and the president of the Knickerbocker was known to do business with one of them.
+In 1907 the United States had the largest economy in the world, and it had no central bank. When a bank in New York ran short of cash, it could turn to the other banks of the city or to a wealthy private banker, and if neither would help, it closed. For most of that decade this hardly seemed to matter. Then, in October, a gamble on the shares of a copper company went wrong, and within a week a large trust company in New York had shut its doors. This is the story of how a failed speculation turned into a national panic, and of why the damage only showed the year after.
 
-How could one failed speculation do so much damage? It hit a market that had been short of money for a year, and it hit the part of the banking system that held the least cash. American share prices were already 25.7% below their high when the run began and 37.7% below it a month later, and output per person fell 12.6% in 1908, more than in any other year between 1871 and 1931. A panic of a few weeks can cost more than a long fall in prices, and that is the reason to look at it closely. I use Robert Shiller's monthly data on American shares from 1905 to 1909 and the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} for interest rates, banking crises, money and output from 1850 to 1931.
+## A Failed Corner Started a Run
 
-## Two Thirds of the Fall in Shares Came Before the Run
+In the middle of October two speculators, F. Augustus Heinze and Charles Morse, tried to corner the shares of United Copper: to buy up so much of them that those who had sold the shares short would have to buy from them at any price. The attempt failed, and depositors grew nervous about every bank the two men were connected to. Charles Barney, the president of the Knickerbocker Trust Company, was known to do business with Morse. When that came out, depositors started to queue for their money, and the bank that cleared the Knickerbocker's cheques said it would stop doing so. On 22 October 1907, after depositors had taken out nearly $8 million, the trust closed.
 
-The account of the panic that I follow is the one Jon Moen and Ellis Tallman wrote for the Federal Reserve's [history of the panic](https://www.federalreservehistory.org/essays/panic-of-1907){:target="_blank"}. On 16 October 1907 F. Augustus Heinze and Charles Morse failed in their attempt to corner United Copper. On Friday 18 October it became known that Charles Barney, the president of the Knickerbocker Trust, was an associate of Morse, and depositors started to queue. The following Monday the bank that cleared the Knickerbocker's cheques said that it would stop doing so. On Tuesday the trust closed its doors.
-
-The stock exchange felt it the same day. Brokers borrowed overnight to carry their shares, and the rate on those loans went from 9.5% to 70% on 22 October and to 100% two days later. The S&P Composite, an index of the shares listed in New York, puts those weeks at the end of a much longer fall:
+The stock exchange felt it at once. Brokers borrowed from day to day to carry their shares, and within days the rate on those loans went as high as 100% a year. The S&P Composite, the index of the shares listed in New York, from 1905 to 1909:
 
 {% capture code_stocks %}
 ```python
@@ -74,13 +68,13 @@ dividends_fall = shiller["Dividend"].loc["1908-12"] / shiller["Dividend"].loc["1
 {% endcapture %}
 {% include ft-chart.html id="p07-stocks" src="/assets/data/article-charts.json" label="The price, earnings and dividends of the S&P Composite, monthly, January 1905 to December 1909, with September 1906 at 100" code=code_stocks mcp="What were the price, the earnings and the dividend of the S&P Composite in each month from January 1905 to December 1909 according to Robert Shiller's US stock market data?" %}
 
-**In September 1907, the month before the run, share prices were already 25.7% below their level of September 1906, which is two thirds of the 37.7% they had lost by November.** There had been a first break in March 1907, when the index fell 9.8% in a month. October's fall of 10.9% is the largest of any month between 1871 and 1913, and March 1907 is the second largest.
+**By the time the first depositors queued, share prices had already lost about a quarter of their value.**
 
-The second tab shows why I would not call this a bubble that burst. The earnings of the companies in the index rose until the end of 1906 and were 23.7% lower two years later, and their dividends fell 9.1% in 1908. Share prices started falling while profits were still rising. They passed the level of September 1906 again in August 1909.
+October was still the worst month for shares in the four decades of data before the First World War. But the slide had started a year earlier, in the autumn of 1906, and there had been a sharp break in March 1907. The second tab shows that the profits of the companies in the index kept rising until the end of 1906, so prices started falling while business was still good. I would not call that a bubble that burst. Something else was squeezing the market, and it had to do with the price of money.
 
-## Money Was Dearer Than in Any Year Since 1873
+## An Earthquake Drained London's Gold
 
-What changed in the autumn of 1906 was the price of money, and it changed in London first. In April 1906 an earthquake and fire destroyed much of San Francisco, and a good part of the damage was insured abroad. Kerry Odell and Marc Weidenmier [showed](https://doi.org/10.1017/S0022050704043062){:target="_blank"} that foreign insurers paid their claims out of funds at home, so that large amounts of gold flowed to the United States that autumn. The Bank of England was losing that gold and answered as it always did. It raised Bank Rate from 4% to 6% between 11 and 19 October 1906 and discriminated against American bills in the London market. Short-term rates in three countries, with the yields on government bonds on the second tab:
+In April 1906 an earthquake and the fires after it destroyed much of San Francisco. A good part of the damage was insured in Britain, and the British insurers paid their claims by sending gold to America that autumn.[^odell] The Bank of England, which guarded Britain's gold reserve, did what it always did when gold left the country. It raised its rate twice in October 1906, and it made it harder for American borrowers to sell their bills, the short-term IOUs of trade and finance, in London. Money soon got dearer on both sides of the Atlantic, and in Germany as well:
 
 {% capture code_rates %}
 ```python
@@ -107,13 +101,13 @@ data = short_term.loc["1900":"1913"]
 {% endcapture %}
 {% include ft-chart.html id="p07-rates" src="/assets/data/article-charts.json" label="Short-term interest rates and long-term government bond yields in the United States, the United Kingdom and Germany, yearly, 1900 to 1913" code=code_rates mcp="What were the yearly short-term interest rate and the long-term interest rate of the United States, the United Kingdom and Germany from 1900 to 1913 according to the Global Macro Database?" %}
 
-**The American short-term rate averaged 7.0% over 1907, against 1.8% in 1904, and that is the highest yearly average between 1874 and 1913.** The British rate averaged 4.9% and the German rate 5.1%, and both are the highest of those forty years as well. A country that borrows short in another country's market pays for it when that market turns away, as [Mexico found in the Tequila crisis of 1994](/articles/tequila-crisis-1994).
+**In 1907 short-term money in New York cost more than in any year since the panic of 1873.**
 
-Bond yields moved far less. The American long-term rate rose from 3.43% in 1905 to 3.85% in 1907, which is 42 basis points, and the British one by 19 basis points. The strain was in money for a few days or months, the kind that brokers and trust companies lived on. When the run came the Bank of England raised its rate three more times in eight days, to 7% on 7 November 1907. It had last been that high in 1873.
+That earlier panic had begun with the failure of the banking house Jay Cooke & Company and was followed by years of depression. Rates in London and Berlin were also the highest in forty years. Bond yields barely moved, which shows where the strain was: in money lent for days or months, the kind that brokers and trust companies lived on. A country that borrows short in another country's market pays for it when that market turns away, as [Mexico found in the Tequila crisis of 1994](/articles/tequila-crisis-1994). When the run in New York came, the Bank of England raised its rate three more times in little more than a week, to 7%, a level it had last set in 1873.[^boe]
 
-## Eight Countries Had a Banking Crisis in 1907
+## Banks Failed From Italy to Chile
 
-With money dear everywhere, New York was one of several places where banks failed. The Global Macro Database marks a year as a banking crisis for a country when the research behind it dates runs, failures or rescues across the banking system in that year. Counted by year:
+New York was not the only place where banks got into trouble that year. The Global Macro Database marks a year as a banking crisis for a country when the research behind it dates runs, failures or rescues across that country's banking system. Counted by year:
 
 {% capture code_crises %}
 ```python
@@ -135,22 +129,28 @@ countries_1914 = list(crises.columns[crises.loc["1914"] > 0])
 {% endcapture %}
 {% include ft-chart.html id="p07-crises" src="/assets/data/article-charts.json" label="The number of countries with a banking crisis in each year from 1850 to 1913" code=code_crises mcp="Which countries had a banking crisis in each year from 1850 to 1913 according to the Global Macro Database, and how many were there in 1907?" %}
 
-**Eight countries are marked in 1907: the United States, Italy, Japan, Sweden, Denmark, the Netherlands, Egypt and Chile.** Only 1890, the year of the Baring crisis, has as many between 1850 and 1913, and no other year has more than five. Moen and Tallman call 1907 the first worldwide financial crisis of the twentieth century.
+**Only 1890, when the London bank Barings nearly collapsed over its loans in Argentina, had seen as many countries in a banking crisis at once.**
 
-In New York the weak part was the trust companies. They took deposits like banks, but most of them were not members of the New York Clearing House, the association through which the banks of the city lent to each other in a panic. They kept about 5% of their deposits in cash, where national banks kept 25%. When the Knickerbocker asked for help, the Clearing House refused because it was not a member, and J.P. Morgan refused because nobody could tell him in time whether it was solvent.
+The list for 1907 runs from Italy, Sweden and the Netherlands to Japan, Egypt and Chile, and Jon Moen and Ellis Tallman, who wrote the Federal Reserve's history of the panic, call it the first worldwide financial crisis of the twentieth century. With money dear in every financial centre, a bank that lived on short-term funds was exposed wherever it stood.
 
-After it closed, the run moved to the Trust Company of America and went on for two weeks. This time Morgan collected cash from banks and large companies and had it lent where it was needed, including to the brokers on the stock exchange. On 26 October the banks of the Clearing House restricted the payment of deposits in cash. The trust companies never did, and they lost over 36% of their deposits between 22 August and 19 December 1907, while the deposits of the national banks in the city rose.
+## The Trust Companies Had Nobody to Turn To
 
-## Output Per Person Fell 12.6% in 1908
+In New York the weak spot was the trust companies. They took deposits much like banks did, but they kept far less cash in the vault, about a twentieth of their deposits against a quarter at the national banks.[^fedessay] Most of them were also not members of the New York Clearing House, the association through which the banks of the city helped each other in a panic. When the Knickerbocker asked for help, the Clearing House turned it away because it was not a member. J.P. Morgan, the most powerful banker in the country, refused as well, because nobody could tell him in time whether the trust was solvent.
 
-The panic was over by the end of the year, and its cost came after that. Real GDP per person, which is what a country produces in a year after inflation and divided by its population, in four countries against its level of 1907:
+After it closed, the run moved on to the Trust Company of America and went on for two weeks. This time Morgan stepped in. He collected cash from banks and large companies and had it lent where it was needed, including to the brokers on the stock exchange. Late in October the banks of the Clearing House also limited how much cash their depositors could take out, which slowed the run but meant that for a time people could not get all of their own money in cash.
+
+**The run stopped, but by December the trust companies had lost more than a third of their deposits, while the deposits of the national banks in the city grew.**
+
+## Factories Paid the Bill in 1908
+
+By the end of the year the panic was over, and its cost came after that. Real GDP per person, which is what a country produces in a year after inflation and divided by its population, in four countries against its level of 1907:
 
 {% capture code_output %}
 ```python
 # pip install financetoolkit
 from financetoolkit import Economics
 
-economics = Economics(start_date="1870-01-01", end_date="1931-12-31")
+economics = Economics(start_date="1870-01-01", end_date="2025-12-31")
 
 per_person = economics.get_real_gross_domestic_product_per_capita()
 per_person.index = per_person.index.astype(str)
@@ -161,6 +161,10 @@ data = (per_person / per_person.loc["1907"] * 100).loc["1900":"1913"]
 
 # the largest yearly falls in the United States between 1871 and 1931
 largest_falls = per_person["United States"].pct_change().loc["1871":"1931"].nsmallest(3)
+
+# the third tab: American output per person up to 2025, with 1907 = 100
+since_1900 = (per_person["United States"] / per_person["United States"].loc["1907"] * 100).loc["1900":"2025"]
+largest_falls_since = per_person["United States"].pct_change().loc["1909":"2025"].nsmallest(3)
 
 # the two years after 1873 and after 1892
 change_1873_to_1875 = per_person["United States"].loc["1875"] / per_person["United States"].loc["1873"] - 1
@@ -176,17 +180,17 @@ change_1907_to_1908 = money[["M0", "Deposits"]].loc["1908"] / money[["M0", "Depo
 unemployment = economics.get_unemployment_rate(countries=["United States"], period="yearly")
 ```
 {% endcapture %}
-{% include ft-chart.html id="p07-output" src="/assets/data/article-charts.json" label="Real GDP per person in the United States, Canada, the United Kingdom and Germany, and cash and deposits in the United States, yearly, 1900 to 1913, with 1907 at 100" code=code_output mcp="What was real GDP per capita in the United States, Canada, the United Kingdom and Germany in each year from 1900 to 1913 according to the Global Macro Database, rebased to 100 in 1907?" %}
+{% include ft-chart.html id="p07-output" src="/assets/data/article-charts.json" label="Real GDP per person in the United States, Canada, the United Kingdom and Germany, and cash and deposits in the United States, yearly, 1900 to 1913, with 1907 at 100, and American real GDP per person up to 2025" code=code_output mcp="What was real GDP per capita in the United States, Canada, the United Kingdom and Germany in each year from 1900 to 2025 according to the Global Macro Database, rebased to 100 in 1907?" %}
 
-**Output per person in the United States was 12.6% lower in 1908 than in 1907, the largest fall in one year between 1871 and 1931.** The two years after the panic of 1873 cost 3.4% and the two years after 1892 cost 14.3%. Unemployment went from 2.8% to 8.0%. Canada lost 7.9% and the United Kingdom 4.9%, while Germany, which has no crisis mark in 1907, grew 3.4%.
+**In 1908 Americans produced about an eighth less per person than the year before, the largest fall in any year between 1871 and the Great Depression.**
 
-The second tab has the mechanism. Cash in the United States grew 8.6% between 1907 and 1908 and deposits fell 3.2%. People and banks held on to notes and coin, and a bank that is hoarding cash calls in loans and makes no new ones. That is my reading of how six weeks in New York reached factories in the rest of the country. The data shows the two moving together and can't prove that one caused the other, and the year of dear money before the panic will have done part of the damage.
+Unemployment almost tripled. Canada and Britain also had a bad year, while Germany, which had no banking crisis in 1907, kept growing. The second tab has what I think is the mechanism. People and banks held on to notes and coin, so cash in the United States went up while deposits went down, and a bank that is hoarding cash calls in loans and makes no new ones. That is my reading of how six weeks in New York reached factories in the rest of the country. The data shows the two moving together and can't prove that one caused the other, and the year of dear money before the panic will have done part of the damage.
 
-The recovery is harder to read. Output per person rose 5.0% in 1909 and was still 3.0% below the level of 1907 in 1913. Moen and Tallman write that the real economy recovered in little over a year, and other estimates of output for these years fall less and come back sooner than this one.
+The recovery is harder to read. In this data output per person was still a little below its level of 1907 in 1913, while Moen and Tallman write that the real economy recovered in little over a year, and other estimates of output for these years fall less and come back sooner. The third tab follows American output per person up to 2025. Only one year since fell further than 1908, and that was 1932, the worst year of the Great Depression. In 2025 Americans produced about nine times as much per person as they had in 1907.
 
 ## Then and Now: In 1914 the Banks Held and Output Still Fell
 
-Seven years later the system was tested again, and harder. When war broke out in Europe in the summer of 1914, it set off a financial panic and an outflow of gold from the United States, and the New York Stock Exchange did not open on 31 July. The Federal Reserve Act had been signed the previous December, but the Reserve Banks only [opened on 16 November](https://www.federalreservehistory.org/essays/feds-formative-years){:target="_blank"}. What the banks did have was a law passed after 1907. The Aldrich-Vreeland Act of 1908 let them issue emergency currency in a panic, and the clearing houses issued their loan certificates as they had in 1907. Deposits and output in the years around both episodes:
+Seven years later the system was tested again. When war broke out in Europe in the summer of 1914, it set off a financial panic and an outflow of gold from the United States, and the New York Stock Exchange did not open on 31 July. Congress had passed the Federal Reserve Act the previous December, but the new Reserve Banks only opened in November.[^formative] What the banks did have was a law passed after 1907. The Aldrich-Vreeland Act of 1908 let them issue emergency currency in a panic, and the clearing houses issued their loan certificates as they had in 1907. Deposits and output in the years around both episodes:
 
 {% capture code_then_now %}
 ```python
@@ -225,16 +229,24 @@ unemployment = economics.get_unemployment_rate(countries=["United States"], peri
 {% endcapture %}
 {% include ft-chart.html id="p07-1914" src="/assets/data/article-charts.json" label="Deposits and real GDP per person in the United States by years from 1907 and from 1913, with those years at 100" code=code_then_now mcp="What were the M0 and M2 money supply and real GDP per capita of the United States in each year from 1905 to 1916 according to the Global Macro Database?" %}
 
-**The database marks 14 countries with a banking crisis in 1914, the United Kingdom, Germany and France among them, and the United States is not one of them.** American deposits grew 4.2% between 1913 and 1914, where they had fallen 3.2% after 1907. Margaret Jacobson and Ellis Tallman [describe 1914](https://www.clevelandfed.org/publications/working-paper/2013/wp-1304-liquidity-provision-during-the-crisis-of-1914-private-and-public-sources){:target="_blank"} as a banking panic that was avoided, and they give the credit to temporary credit that reached a wide range of financial firms.
+**In 1914 fourteen countries had a banking crisis, Britain, Germany and France among them, and the United States was not one of them.**
 
-The second tab is less comfortable. Output per person fell 9.4% in 1914 and unemployment rose from 4.3% to 7.9%, about where it had been in 1908. Keeping the banks open did not keep the economy going. The outbreak of a war in Europe was a shock of its own, and emergency currency does nothing about that.
+American deposits kept growing in 1914, where they had shrunk in 1908. Margaret Jacobson and Ellis Tallman describe 1914 as a banking panic that was avoided, and they give the credit to temporary credit that reached a wide range of financial firms.[^jacobson]
 
-So I would be careful with the lesson usually drawn from 1907, that a lender in a panic would have prevented the slump. The two episodes show that such a lender protects deposits. For the rest I would watch what came before the panic in both cases: the short-term rate, which had almost quadrupled in three years by 1907, and how much of the system's deposits sit with firms that have no claim on help. The comparison rests on two years of estimated output, and a revision of a few percent in 1908 or 1914 would change how close the two falls are. It would not turn either year into growth.
+The second tab is less comfortable. Output per person fell by almost a tenth in 1914, not far short of 1908, and unemployment rose to about where it had been then. Keeping the banks open did not keep the economy going. The outbreak of a war in Europe was a shock of its own, and emergency currency does nothing about that.
+
+So I would be careful with the lesson usually drawn from 1907, that a lender in a panic would have prevented the slump. The two episodes show that such a lender protects deposits. For the rest I would watch what came before the panic: how far short-term rates had risen, and how much of the system's deposits sat with firms that had no claim on help. The comparison rests on two years of output estimated long afterwards, and a revision of a few percent in 1908 or 1914 would change how close the two falls are. It would not turn either year into growth.
+
+[^fedessay]: [Jon Moen and Ellis Tallman, The Panic of 1907, Federal Reserve History](https://www.federalreservehistory.org/essays/panic-of-1907){:target="_blank"}
+[^odell]: [Kerry Odell and Marc Weidenmier, Real Shock, Monetary Aftershock, Journal of Economic History, 2004](https://doi.org/10.1017/S0022050704043062){:target="_blank"}
+[^boe]: [Bank of England, changes in Bank Rate since 1694](https://www.bankofengland.co.uk/-/media/boe/files/monetary-policy/baserate.xls){:target="_blank"}
+[^formative]: [Federal Reserve History, The Fed's Formative Years](https://www.federalreservehistory.org/essays/feds-formative-years){:target="_blank"}
+[^jacobson]: [Margaret Jacobson and Ellis Tallman, Liquidity Provision during the Crisis of 1914, Federal Reserve Bank of Cleveland, 2013](https://www.clevelandfed.org/publications/working-paper/2013/wp-1304-liquidity-provision-during-the-crisis-of-1914-private-and-public-sources){:target="_blank"}
 
 
 ### Data and method
 
-**Source:** the American share prices, earnings and dividends are from Robert Shiller's [US stock market data](https://shillerdata.com/){:target="_blank"}, monthly from January 1871 to December 1913. Short-term and long-term interest rates, banking crisis years, money supply, unemployment and real GDP per person are from the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} (Müller, Xu, Lehbib and Chen, 2025), yearly from 1850 to 1931.
+**Source:** the American share prices, earnings and dividends are from Robert Shiller's [US stock market data](https://shillerdata.com/){:target="_blank"}, monthly from January 1871 to December 1913. Short-term and long-term interest rates, banking crisis years, money supply, unemployment and real GDP per person are from the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} (Müller, Xu, Lehbib and Chen, 2025), yearly from 1850 to 1931, and American real GDP per person up to 2025 for the third tab of the output chart.
 
 **How the series is built:** for these years the S&P Composite is the index that the Cowles Commission built in the 1930s from the shares listed in New York. Each value is the average of a month, and earnings and dividends are yearly figures spread over the months. The Global Macro Database joins historical and official sources into one yearly series per country. Its banking crisis years come from the crisis lists of earlier researchers.
 

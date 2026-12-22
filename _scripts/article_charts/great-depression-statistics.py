@@ -74,21 +74,27 @@ def charts() -> dict:
 
     # 1. output: real GDP per person, and GDP in dollars split into volume and prices
     output = (per_person["United States"].loc["1925":"1945"] / per_person["United States"].loc["1929"] * 100).to_frame("per person")
+    # the same series up to 2025, the latest full year in the database
+    recent = Economics(start_date="1900-01-01", end_date="2025-12-31")
+    per_person_2025 = yearly(recent.get_real_gross_domestic_product_per_capita(countries=["United States"]))["United States"]
+    output_2025 = (per_person_2025.loc["1925":"2025"] / per_person_2025.loc["1929"] * 100).to_frame("per person")
     split = pd.DataFrame({"dollars": nominal, "volume": real, "prices": nominal / real}).loc["1929":"1941"]
     split = split / split.loc["1929"] * 100
     out["dep-output"] = {
         "type": "tabs",
         "title": "Output of the United States",
-        "subtitle": "Real GDP per person, yearly, 1925 to 1945, and GDP in dollars, real GDP and the GDP price level, 1929 to 1941, all with 1929 at 100",
+        "subtitle": "Real GDP per person, yearly, 1925 to 1945 and 1925 to 2025 (log scale), and GDP in dollars, real GDP and the GDP price level, 1929 to 1941, all with 1929 at 100",
         "note": [
             "Real GDP per person is output at constant prices divided by the population. It was 28.6% lower in 1933 than in 1929 and passed the level of 1929 again in 1939. In 1937 it stood at 99.7.",
             "In the second tab GDP in dollars is split into its volume (real GDP) and its price level, which is GDP in dollars divided by real GDP. Total real GDP was back at its level of 1929 in 1936, three years before output per person, because the population kept growing.",
             "The figures are yearly, so a peak or a low inside a year does not show. From 1942 the rise is war production.",
+            "The third tab runs the same series to 2025 on a log scale, on which equal distances are equal percentage changes. In 2025 real GDP per person was 713.5 with 1929 at 100, about seven times its level of 1929.",
         ],
         "source": GMDB_SOURCE,
         "tabs": [
-            tab("Per person", chart("line", "Real GDP per person, 1929 = 100", output, {"per person": "Real GDP per person"}, "number", 1)),
+            tab("1925 to 1945", chart("line", "Real GDP per person, 1929 = 100", output, {"per person": "Real GDP per person"}, "number", 1)),
             tab("Dollars, volume and prices", chart("line", "GDP in dollars, real GDP and the price level, 1929 = 100", split, {"dollars": "GDP in dollars", "volume": "Real GDP", "prices": "Price level"}, "number", 1)),
+            tab("1925 to 2025", chart("line", "Real GDP per person, 1929 = 100", output_2025, {"per person": "Real GDP per person"}, "number", 1, log=True)),
         ],
     }
 
@@ -103,6 +109,7 @@ def charts() -> dict:
         "note": [
             "The monthly index is the consumer price index in Shiller's data, which comes from the Bureau of Labor Statistics. Its low was March 1933, 27.2% below September 1929. On yearly averages the fall from 1929 to 1933 is 24.6%.",
             "M2 is currency plus the deposits of the public at banks. M0, the monetary base, is currency plus the reserves of banks at the Federal Reserve. Between 1929 and 1933 M2 fell 33.5% while M0 rose 20.1%.",
+            "At the low of March 1933 a debt fixed in dollars weighed 37.3% more in goods than in September 1929, and against GDP in dollars it was 83% larger in 1933 than in 1929. The long-term interest rate stayed between 3.3% and 3.7%, which with prices falling about 10% a year is a real rate of about 14%.",
         ],
         "source": f"{SHILLER_SOURCE}; {GMDB_SOURCE}",
         "tabs": [

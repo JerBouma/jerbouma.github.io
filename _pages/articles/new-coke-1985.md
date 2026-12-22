@@ -1,7 +1,7 @@
 ---
 title: "New Coke 1985: Coca-Cola Shares Lagged 12%, Then Recovered"
 seo_title: "New Coke 1985: What It Did to Coca-Cola's Share Price"
-date: 2027-02-23 15:00:00 +0100
+date: 2027-05-18 15:00:00 +0200
 last_modified_at: 2027-02-23
 permalink: /articles/new-coke-1985
 excerpt: "In 1985 Coca-Cola replaced the drink that Americans had grown up with, and they wanted it back. What happened to the company and its shares, and why a similar mistake was harder to undo for Sonos."

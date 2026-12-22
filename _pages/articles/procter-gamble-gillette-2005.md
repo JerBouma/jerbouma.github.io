@@ -1,7 +1,7 @@
 ---
 title: "Procter & Gamble and Gillette: Bigger, but Not Faster"
 seo_title: "Procter & Gamble Buys Gillette: The 2005 Merger and Its Results"
-date: 2028-03-07 15:00:00 +0100
+date: 2029-06-12 15:00:00 +0200
 last_modified_at: 2028-03-07
 permalink: /articles/procter-gamble-gillette-2005
 excerpt: "In 2005 Procter & Gamble agreed to buy Gillette for shares worth about $57 billion. Its sales grew by almost half in three years and then stopped growing, and in 2019 it wrote down Gillette's shaving business by $8 billion."

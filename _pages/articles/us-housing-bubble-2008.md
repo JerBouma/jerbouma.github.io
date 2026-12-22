@@ -1,7 +1,7 @@
 ---
 title: "What Caused the 2008 Housing Bubble? US Prices in Data"
 seo_title: "What Caused the Housing Bubble of 2008? US House Prices in Data"
-date: 2028-10-24 15:00:00 +0200
+date: 2030-09-17 15:00:00 +0200
 last_modified_at: 2028-10-24
 permalink: /articles/us-housing-bubble-2008
 excerpt: "In the ten years to 2007 American house prices almost doubled on cheap mortgages and easy loans. When they fell, the loans made on the way up brought down the banks that held them."

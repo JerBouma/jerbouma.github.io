@@ -1,7 +1,7 @@
 ---
 title: "The 1994 Bond Market Crash Began With a Quarter-Point Hike"
 seo_title: "1994 Bond Market Crash: How a Quarter-Point Hike Cost 16%"
-date: 2027-03-16 15:00:00 +0100
+date: 2027-06-29 15:00:00 +0200
 last_modified_at: 2027-03-16
 permalink: /articles/bond-market-crash-1994
 excerpt: "Early in 1994 the Federal Reserve raised its interest rate by the smallest step it uses. Many owners of bonds had bought them with borrowed money, and it became one of the worst years bonds had known."

@@ -153,20 +153,30 @@ def charts() -> dict:
         "format": "amount",
     }
 
+    # Bank Rate up to December 2025, from the daily policy rates of the BIS, averaged over each calendar year
+    recent = Economics(start_date="2003-01-01", end_date="2025-12-31")
+    daily = recent.get_central_bank_policy_rate(countries="United Kingdom", period="daily")["United Kingdom"].dropna().astype(float)
+    daily.index = pd.to_datetime(daily.index.astype(str))
+    calendar = daily.resample("D").ffill().loc["2003-01-01":"2025-12-31"]
+    to_2025 = calendar.groupby(calendar.index.year).mean().to_frame("Bank Rate")
+    to_2025.index = to_2025.index.astype(str)
+
     compare_sheet = pd.DataFrame({"1866": around(britain["Balance sheet"], "1866"), "2008": around(britain["Balance sheet"], "2008")})
     compare_rate = pd.DataFrame({"1866": around(britain["Bank Rate"], "1866"), "2008": around(britain["Bank Rate"], "2008")})
     out["og-2008"] = {
         "type": "tabs",
         "title": "The Bank of England in two crises",
-        "subtitle": "United Kingdom, yearly, by years from the crisis year (0 is 1866 or 2008), 1861 to 1874 and 2003 to 2016: the balance sheet of the Bank of England as a share of GDP, and the average of Bank Rate over the year",
+        "subtitle": "United Kingdom, yearly, by years from the crisis year (0 is 1866 or 2008), 1861 to 1874 and 2003 to 2016: the balance sheet of the Bank of England as a share of GDP and the average of Bank Rate over the year, and Bank Rate from 2003 to 2025",
         "note": [
             "The horizontal axis counts years from the crisis year: -5 is 1861 on one line and 2003 on the other, and +8 is 1874 and 2016. The dataset ends in 2016.",
             "The balance sheet is the total of the Bank's assets against the nominal GDP of the same year. From March 2009 it includes the government bonds that the Bank bought with newly created reserves.",
+            "The third tab runs Bank Rate on by calendar year from 2003 to 2025, as the average of the daily policy rate published by the Bank for International Settlements, because the millennium dataset ends in 2016. For the years both cover the two averages are the same. Bank Rate stood at 3.75% at the end of December 2025, after a cut in the middle of that month.",
         ],
         "source": BOE,
         "tabs": [
             tab("Balance sheet", line("Balance sheet of the Bank of England as a share of GDP", compare_sheet, {"2008": "2008", "1866": "1866"}, "percent", xname="Years from the crisis year")),
             tab("Bank Rate", line("Bank Rate, average over the year", compare_rate, {"2008": "2008", "1866": "1866"}, "percent", xname="Years from the crisis year")),
+            tab("2003 to 2025", line("Bank Rate, average over the year, 2003 to 2025", to_2025, {"Bank Rate": "Bank Rate"}, "percent", kind="bar")),
         ],
     }
 
@@ -231,6 +241,11 @@ def charts() -> dict:
         "4mn of gdp 1866": 4 / millennium["Nominal UK GDP at market prices (£mn)"].loc["1866"],
         "20mn of gdp 1866": 20 / millennium["Nominal UK GDP at market prices (£mn)"].loc["1866"],
         "crisis years": crisis_years,
+        "bank rate 2023 (bis)": to_2025["Bank Rate"].loc["2023"],
+        "bank rate 2024 (bis)": to_2025["Bank Rate"].loc["2024"],
+        "bank rate 2025 (bis)": to_2025["Bank Rate"].loc["2025"],
+        "bank rate end of 2025 (bis)": calendar.iloc[-1],
+        "bis vs millennium 2003-2016 max gap": (to_2025["Bank Rate"].loc["2003":"2016"] - b["Bank Rate"].loc["2003":"2016"]).abs().max(),
     }
     for name, value in facts.items():
         print(f"{name:34s} {value if not isinstance(value, float) else round(value, 4)}")

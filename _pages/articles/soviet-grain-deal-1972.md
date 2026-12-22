@@ -1,7 +1,7 @@
 ---
 title: "The Great Grain Robbery of 1972: Why Wheat Tripled"
 seo_title: "The Great Grain Robbery: The 1972 Soviet Grain Deal in Data"
-date: 2028-01-18 15:00:00 +0100
+date: 2029-03-06 15:00:00 +0100
 last_modified_at: 2028-01-18
 permalink: /articles/soviet-grain-deal-1972
 excerpt: "How a failed Soviet harvest and a few weeks of quiet buying in 1972 tripled the price of American wheat and pushed up food prices a year before the oil shock."

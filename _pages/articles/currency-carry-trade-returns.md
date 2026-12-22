@@ -1,7 +1,7 @@
 ---
 title: "The Carry Trade: 3.6% a Year, All of It From Interest"
 seo_title: "Currency Carry Trade Returns Since 1990: Interest and Crashes"
-date: 2027-08-12 15:00:00 +0200
+date: 2029-07-31 15:00:00 +0200
 last_modified_at: 2027-08-12
 permalink: /articles/currency-carry-trade-returns
 excerpt: "Buying the major currencies with the highest interest rates and borrowing those with the lowest made 3.6% a year from 1990 to 2025, all of it from interest. Most of it was earned before 2008, and October 2008 alone took away almost 16%."

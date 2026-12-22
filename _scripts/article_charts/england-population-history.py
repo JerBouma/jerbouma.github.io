@@ -66,6 +66,12 @@ def charts() -> dict:
     real_per_person = real_gdp / population
     nominal_per_person = nominal_gdp / population
 
+    # the whole United Kingdom, 1900 to 2025, where the England series of the Bank of England stops
+    uk = Economics(start_date="1900-01-01", end_date="2025-12-31")
+    uk_population = uk.get_population_statistics()["United Kingdom"].astype(float)
+    uk_population.index = uk_population.index.astype(str).astype(int)
+    uk_population = uk_population.loc[1900:2025]
+
     growth = pd.DataFrame(
         {"Growth": [(population[last] / population[first]) ** (1 / (last - first)) - 1 for first, last in PERIODS]},
         index=[f"{first} to {last}" for first, last in PERIODS],
@@ -73,16 +79,18 @@ def charts() -> dict:
     out["pop-long"] = {
         "type": "tabs",
         "title": "Population of England",
-        "subtitle": "Millions of people on a log scale, yearly, 1086 to 2016, and the growth of the population a year per period",
+        "subtitle": "Millions of people on a log scale, yearly, 1086 to 2016, the growth of the population a year per period, and the population of the United Kingdom in millions, 1900 to 2025",
         "note": [
             "The first census was held in 1801. Before that the figures are reconstructions: from the Domesday survey of 1086, the poll tax returns of 1377, manorial records and, from 1541, parish registers of baptisms and burials. Between those benchmarks the dataset fills in the years at a steady rate, which is why the line is smooth before 1541.",
             "On a log scale the same slope is the same growth rate, so the steep part of the line after 1750 is faster growth and not just a larger number of people.",
             "The bars show the growth rate a year between the first and the last year of each period.",
+            "The Bank of England's series for England stops in 2016. The third tab is the population of the whole United Kingdom (England, Wales, Scotland and Northern Ireland) from the Global Macro Database, up to 2025. In 2016 it had 65.6 million people, against 55.2 million in England alone, so the two lines are not joined. The Bank of England's own figure for Great Britain and Northern Ireland in 2016, 65.6 million, is about the same.",
         ],
-        "source": BOE,
+        "source": f"{BOE}; Global Macro Database (United Kingdom)",
         "tabs": [
             tab("1086 to 2016", line("Population of England", pd.DataFrame({"Population": population}), {"Population": "Population, millions"}, "number", 3, log=True, min=1, max=100)),
             tab("Growth per period", line("Growth of the population of England a year", growth, {"Growth": "Growth a year"}, "percent", 5, kind="bar")),
+            tab("United Kingdom, 1900 to 2025", line("Population of the United Kingdom", pd.DataFrame({"Population": uk_population}), {"Population": "Population, millions"}, "number", 3, min=30, max=75)),
         ],
     }
 

@@ -1,7 +1,7 @@
 ---
 title: "The Great Debasement: How Henry VIII Doubled England's Coin"
 seo_title: "Great Debasement of Henry VIII: Coin, Prices and Wages"
-date: 2027-06-08 15:00:00 +0200
+date: 2027-12-14 15:00:00 +0100
 last_modified_at: 2027-06-08
 permalink: /articles/great-debasement-henry-viii
 excerpt: "To pay for his wars Henry VIII had the mint make more coins out of the same silver. Prices rose and stayed up, and the people on a day wage paid most of the bill."

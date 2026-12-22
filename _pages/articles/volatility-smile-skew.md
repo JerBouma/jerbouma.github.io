@@ -1,7 +1,7 @@
 ---
 title: "Black-Scholes and the Volatility Smile, Tested Since 1990"
 seo_title: "Volatility Smile and Skew: Crash Odds in S&P 500 Options"
-date: 2027-05-27 15:00:00 +0200
+date: 2028-09-26 15:00:00 +0200
 last_modified_at: 2027-05-27
 permalink: /articles/volatility-smile-skew
 excerpt: "Since 1990, S&P 500 options have priced a large one-month fall as more than three times as likely as the bell curve of Black-Scholes allows. Large falls did come more often than the bell curve says, but far less often than options priced."

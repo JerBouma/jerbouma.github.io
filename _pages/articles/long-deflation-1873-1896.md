@@ -1,9 +1,9 @@
 ---
 title: "The Long Depression of 1873 to 1896: Deflation With Growth"
-date: 2031-02-11 15:00:00 +0100
+date: 2034-03-28 15:00:00 +0200
 last_modified_at: 2031-02-11
 permalink: /articles/long-deflation-1873-1896
-excerpt: "British consumer prices were 23.5% lower in 1896 than in 1873, and real GDP was 49.2% higher. Pay kept its level in pounds, so the fall in prices went to wage earners and came out of profits."
+excerpt: "For more than twenty years after 1873 prices fell in Britain and America, and businessmen spoke of a depression. Output and pay tell a different story."
 description: "The Long Depression of 1873 to 1896 in data: British consumer prices fell 23.5% and wholesale prices 45.1%, while real GDP grew 49.2% and real wages 40.0%."
 layout: single
 classes: wide-sidebar article-document
@@ -12,11 +12,7 @@ collection: article
 tags: [Macroeconomics, History]
 share: true
 series: history
-standfirst: "For 23 years prices fell in Britain and America, and businessmen called it a depression. Output kept growing through most of those years, and so did the pay of anyone with work."
-key_points:
-  - "British consumer prices were 23.5% lower in 1896 than in 1873 and wholesale prices 45.1% lower, after falling in 15 of the 23 years."
-  - "Real GDP grew 49.2% over those years, 1.8% a year against 2.6% in the 23 years before, and the real wage rose 40.0% because earnings per head in pounds ended 7.2% higher."
-  - "Unemployment among trade union members averaged 5.2%, against 4.2% between 1851 and 1873, and the share of labour in income went from 61.9% to 68.4%, so profits paid for the fall."
+standfirst: "In 1873 panics shook Vienna and New York, and prices began a slow slide that would last a generation. Business owners called it a depression. The people who earned a wage saw those years rather differently."
 cover:
   image: /assets/images/articles/long-deflation-1873-1896/cover.jpg
   alt: "A painting of a labourer standing by a hedge on a country road with his tools at his feet, looking into the distance, while his wife and two children rest on the verge beside their bundles."
@@ -27,13 +23,11 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In 1896 British consumer prices were 23.5% lower than in 1873. They had fallen in 15 of the 23 years in between, and wholesale prices, which follow the goods that are traded in bulk, had lost 45.1%. Contemporaries called those years the Great Depression, until the 1930s took the name.
+In May 1873 the stock exchange in Vienna crashed, and in September panic broke out on Wall Street in New York. The year is remembered for those two panics. Something slower started at the same time: the price of almost everything began to fall, in Britain and in America, and it kept falling for more than twenty years. The people who sold goods in those years called it the Great Depression, a name that stuck until the 1930s took it over. Was it one? That depends rather on whose income you look at.
 
-Was it a depression? For prices it was, and the output figures say otherwise. British real GDP grew 49.2% between 1873 and 1896, which is 1.8% a year against 2.6% in the 23 years before, and American real GDP grew 3.9% a year. That matters because a fall in prices is usually read as a sign of a shrinking economy, and here it went together with two decades of growth. Who gained and who lost depended on whether your income was fixed in pounds. I use the Bank of England's millennium dataset for Britain from 1850 to 1913, the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} for the United States and for the comparison with Japan from 1995 to 2012, and Robert Shiller's price index for the United States from 1871.
+## Gold Became the Rule and Prices Began to Slide
 
-## Prices Fell in 15 of 23 Years
-
-The year 1873 is remembered for its panics, in Vienna in May and in New York in September. It was also the year in which the price level turned. The German Empire was moving its new currency onto gold, the United States left the silver dollar out of its [Coinage Act of 12 February 1873](https://www.govinfo.gov/link/statute/17/424){:target="_blank"}, and over the next years most of Europe followed. Prices in both countries with their level of 1873 at 100:
+Until the early 1870s many countries backed their money with silver or with both silver and gold. That changed within a few years. The new German Empire moved its currency onto gold, the United States left the silver dollar out of its Coinage Act of 1873, and most of Europe followed.[^coinage] More countries now wanted the same metal for their money, while the amount of it in the world grew slowly. Prices in Britain and America, with their level of 1873 at 100:
 
 {% capture code_prices %}
 ```python
@@ -41,7 +35,7 @@ The year 1873 is remembered for its panics, in Vienna in May and in New York in 
 import pandas as pd
 from financetoolkit import Economics
 
-economics = Economics(start_date="1840-01-01", end_date="1913-12-31")
+economics = Economics(start_date="1840-01-01", end_date="2025-12-31")
 
 millennium = economics.get_millennium_of_macroeconomic_data(
     series=["Consumer price index", "Wholesale/producer price index"]
@@ -69,17 +63,26 @@ united_states = pd.DataFrame({"Consumer prices": consumer_prices, "Shiller's ind
 united_states = united_states / united_states.loc["1873"] * 100
 
 data = united_kingdom.loc["1860":"1900"].join(united_states.loc["1860":"1900"])
+
+# the yearly change in British consumer prices, 1860 to 2025
+british_inflation = economics.get_inflation_rate(period="yearly")["United Kingdom"]
+british_inflation.index = british_inflation.index.astype(str)
+since_1860 = british_inflation.loc["1860":"2025"]
+last_year_with_a_fall = since_1860[since_1860 < -0.0001].index[-1]
+change_in_2025 = since_1860.loc["2025"]
 ```
 {% endcapture %}
-{% include ft-chart.html id="ld-prices" src="/assets/data/article-charts.json" label="Consumer and wholesale prices in the United Kingdom and two price indices for the United States, yearly, 1860 to 1900, with 1873 at 100" code=code_prices mcp="What were the consumer price index and the wholesale price index of the United Kingdom in each year from 1860 to 1900 according to the Bank of England's millennium of macroeconomic data, rebased to 100 in 1873?" %}
+{% include ft-chart.html id="ld-prices" src="/assets/data/article-charts.json" label="Consumer and wholesale prices in the United Kingdom and two price indices for the United States, yearly, 1860 to 1900, with 1873 at 100, and the yearly change in British consumer prices, 1860 to 2025" code=code_prices mcp="What were the consumer price index and the wholesale price index of the United Kingdom in each year from 1860 to 1900 according to the Bank of England's millennium of macroeconomic data, rebased to 100 in 1873, and what was the yearly inflation rate of the United Kingdom in each year from 1860 to 2025?" %}
 
-**British consumer prices were 23.5% lower in 1896 than in 1873, and wholesale prices 45.1% lower.** No single year did much of it. The largest fall of consumer prices in one year was 4.5%, in 1874, and over the whole period it comes to 1.2% a year. What made it unusual was its length. Consumer prices did not pass their level of 1873 again until 1915.
+**Prices drifted down for more than twenty years, a little at a time.** No single year did much of it, and in most years the fall was small enough to go unnoticed by a shopper. What made it unusual was its length. By 1896 British consumer prices were about a quarter lower than in 1873, and they did not pass their old level again until 1915, during the First World War.
 
-Wholesale prices fell about twice as far, and that gap says where the fall came from. Wheat, cotton, iron and sugar crossed oceans and were sold on exchanges, and each of them got much cheaper to make and to ship. A consumer price index also holds rent, coal delivered to the door and the baker's wage, which did not. The American tab shows the same gap between two indices. Consumer prices in the Global Macro Database were 29.9% lower in 1896 than in 1873, and Shiller's index, which follows wholesale prices before 1913, was 49.0% lower.
+Wholesale prices, which follow goods traded in bulk, fell about twice as far, and that gap says where the fall came from. Wheat, cotton, iron and sugar crossed oceans and were sold on exchanges, and each of them got much cheaper to produce and to ship. A family's cost of living also holds rent, coal delivered to the door and the baker's wage, which did not get cheaper in the same way. American prices tell the same story.
 
-## Output Grew 49.2% While Prices Fell
+After 1896 prices in Britain rose again. The last years in which they fell came in the 1920s and early 1930s, when Britain first squeezed prices down to return to gold at its pre-war value and then went through the Great Depression of that decade. In 2025 British consumer prices rose 3.4%.
 
-In August 1885 the British government [announced a Royal Commission](https://api.parliament.uk/historic-hansard/lords/1885/aug/10/royal-commission-on-the-depression-of){:target="_blank"} to inquire into the depression of trade and industry, and its final report is dated 1886. Its witnesses were manufacturers and merchants, and they described falling prices and thin margins. The estimates of what the country produced tell a different story, here with the same base year:
+## Merchants Complained While the Country Grew
+
+By the middle of the 1880s the complaints were loud enough for the government to act. In 1885 it set up a Royal Commission to inquire into the depression of trade and industry.[^commission] Its witnesses were manufacturers and merchants, and they described falling prices and thin margins. Estimates of what the country produced, made by economic historians long afterwards, with the same base year:
 
 {% capture code_output %}
 ```python
@@ -122,13 +125,13 @@ years_of_falling_output = (real_gdp["United Kingdom"].pct_change().loc["1874":"1
 {% endcapture %}
 {% include ft-chart.html id="ld-output" src="/assets/data/article-charts.json" label="Real GDP of the United Kingdom and the United States, yearly, 1860 to 1900, with 1873 at 100, and average growth a year in three periods between 1850 and 1913" code=code_output mcp="What was the real GDP of the United Kingdom at market prices in each year from 1860 to 1900 according to the Bank of England's millennium of macroeconomic data, rebased to 100 in 1873?" %}
 
-**British real GDP was 49.2% higher in 1896 than in 1873, and American real GDP was 2.4 times its level of 1873.** British output fell in six of the 23 years, never by more than 2.6% in one year. A depression in the sense of the 1930s, with output far below its old level for years, is not in these figures.
+**Britain produced about half as much again in 1896 as in 1873.** Output dipped in a few years, but never by much, and there is nothing in these figures like the 1930s, when output stayed far below its old level for years. The United States grew much faster still.
 
-For Britain they do show a slowdown. The second tab gives the growth a year in three periods: 2.6% between 1850 and 1873, 1.8% between 1873 and 1896 and 1.9% between 1896 and 1913. Growth dropped when prices started to fall, and it hardly improved when they rose again after 1896. In the United States it went from 4.5% to 3.9% and then to 3.4%, and per person it was 1.7% a year before and during the deflation. My reading is that Britain slowed down for reasons of its own, with America and Germany catching up in steel and machinery, and that the price level had little to do with it. The data shows that the two came together in one country and not in the other, which is not enough to settle the cause.
+Growth in Britain did slow down. It was lower in these two decades than in the two before, and it hardly picked up when prices started to rise again after 1896. My reading is that Britain slowed for reasons of its own, with America and Germany catching up in steel and machinery, and that the price level had little to do with it. The data shows the slowdown in one country and not in the other, which is not enough to settle the cause.
 
-## Labour's Share Rose From 61.9% to 68.4%
+## Workers Gained What Employers Lost
 
-If output kept growing, why did the people who lived through it speak of a depression? Because the ones who wrote the reports sold goods, and what they sold lost a quarter to half of its price while what they paid in wages did not. The economist Alfred Marshall told the Gold and Silver Commission in January 1888 that he had read nearly all the evidence given to the earlier commission and found in it ["a depression of prices, a depression of interest, and a depression of profits"](https://archive.org/details/in.ernet.dli.2015.191362){:target="_blank"}, and no reason to believe in a depression of anything else. Earnings per head, consumer prices and the real wage in Britain:
+If the country kept growing, why did the people who lived through it speak of a depression? Because the ones who gave evidence sold goods, and what they sold lost much of its price while what they paid in wages did not. The economist Alfred Marshall told a later commission, on gold and silver, that he had read nearly all the evidence given to the earlier commission and found in it "a depression of prices, a depression of interest, and a depression of profits", and no reason to believe in a depression of anything else.[^marshall] Pay, prices and the real wage in Britain:
 
 {% capture code_wages %}
 ```python
@@ -154,15 +157,13 @@ unemployment_1874_to_1896 = unemployment.loc["1874":"1896"].mean()
 {% endcapture %}
 {% include ft-chart.html id="ld-wages" src="/assets/data/article-charts.json" label="Earnings per head, consumer prices and the real consumption wage in the United Kingdom, yearly, 1860 to 1900, with 1873 at 100, the share of labour in income and the unemployment rate" code=code_wages mcp="What were earnings per head, the consumer price index, real consumption wages, the labour share and the unemployment rate of the United Kingdom in each year from 1860 to 1900 according to the Bank of England's millennium of macroeconomic data?" %}
 
-**Earnings per head in pounds were 7.2% higher in 1896 than in 1873, and with prices 23.5% lower the real wage rose 40.0%.** Money wages gave way a little and then held. At their lowest, in 1879, earnings were 4.0% below the level of 1873, and from 1889 they were above it. An employer could not cut pay by a quarter over 20 years, and the market did cut his prices by that much.
+**Pay in pounds hardly moved, so every fall in prices made a wage buy more.** By 1896 earnings were a little above their level of 1873, and what a wage could buy had risen by about two fifths. An employer could not cut pay by a quarter over twenty years, while the market did cut his prices by that much. The difference came out of profits, and the share of income that went to labour rose from about three fifths to more than two thirds. Gains in the real wage of that size were rare in English history, and the earlier one I wrote about needed [the Black Death](/articles/black-death-economic-effects) to bring it about.
 
-The difference came out of profits. On the second tab the share of labour in income goes from 61.9% in 1873 to 68.4% in 1896, with a high of 71.2% in 1893. For anyone with a job these were good decades, with a gain in the real wage of 1.5% a year against 0.6% between 1850 and 1873. A rise of that size was rare enough in English history that the earlier one I wrote about needed [the Black Death to raise real wages](/articles/black-death-economic-effects).
+A note of caution is due here. The real wage counts people who had work, and work was less certain. Unemployment among trade union members was a little higher than in the two decades before, and it rose sharply at the end of the 1870s. Those figures only cover skilled men in a few trades, so the cost to those out of work is the part of these years the data measures worst.
 
-A note of caution is due here. The real wage counts people in work, and work was less certain. Unemployment among trade union members averaged 5.2% between 1874 and 1896, against 4.2% between 1851 and 1873, and it reached 7.8% in 1879.
+## Too Little Gold for a Growing World
 
-## Money Grew 1.4% a Year and Output 1.8%
-
-The price of everything produced is the amount of money spent divided by the amount of goods, so a price level can fall because money grows slowly or because goods grow fast. Broad money, which is notes and coin plus bank deposits, next to GDP in pounds and real GDP:
+The price of everything a country produces is the money spent on it divided by the amount of goods, so prices can fall because money grows slowly or because goods grow fast. In these years both happened. Broad money, which is notes and coin plus bank deposits, next to GDP in pounds and real GDP:
 
 {% capture code_money %}
 ```python
@@ -199,15 +200,13 @@ average_consol_yield = rates["Consols / long-term government bond yields"].loc["
 {% endcapture %}
 {% include ft-chart.html id="ld-money" src="/assets/data/article-charts.json" label="Broad money, GDP in pounds and real GDP of the United Kingdom, yearly, 1860 to 1900, with 1873 at 100, and the consol yield next to Bank Rate" code=code_money mcp="What were broad money, nominal GDP, real GDP, the consol yield and Bank Rate of the United Kingdom in each year from 1860 to 1900 according to the Bank of England's millennium of macroeconomic data?" %}
 
-**Broad money grew 1.4% a year between 1873 and 1896, against 3.9% a year in the 23 years before, while output grew 1.8%.** People also held a little more money against their income each year, which took another 0.4% off. What was left is the growth of GDP in pounds, 0.9% a year, and with output growing twice as fast the price of that output fell 0.8% a year.
+**Money grew more slowly than the goods it had to pay for.** Under the gold standard the amount of money depended on the gold the banks held, and for two decades little new gold was found while more countries wanted it. British money grew less than half as fast as before 1873. At the same time steamships, railways and cheap steel kept output growing. Michael Bordo, John Landon-Lane and Angela Redish separate the two and conclude that both were at work, and that the shortage of money did little harm to output, which makes it in their words mainly a good deflation.
 
-Both explanations that economists have given for these years are in that sum. Gold was the base of the money supply, more countries wanted it after 1873 and for two decades little new gold was found, which kept money growth low. At the same time steamships, railways and cheap steel made goods cheaper to produce and to move, which kept output growth up. Bordo, Landon-Lane and Redish separate the two for the years from 1880 and conclude that both were at work and that the shortage of money did little harm to output, which makes the deflation in their words primarily a good one. The British figures fit that: money growth fell by more than half, and output growth lost a third.
+Lenders did well out of it. The yield on consols, the government's perpetual bonds, was low, but with prices falling the holder earned about 4% a year in what the money could buy. Whoever owed money paid for that. In the United States, where farmers had mortgages and sold wheat and cotton at falling prices, it became the main political question, and in 1896 William Jennings Bryan ran for president against the gold standard. He lost, and the deflation ended anyway, without a change of policy. Gold had been found on the Witwatersrand in South Africa in 1886,[^witwatersrand] and by 1899 the world produced more than twice as much gold as in 1891.[^gold] With more gold came more money, and prices began to rise.
 
-Lenders did well out of it. The yield on consols, the government's perpetual bonds, went from 3.26% in 1873 to 2.30% in 1896 and averaged 2.84% in between. With prices falling 1.2% a year the holder earned about 4% a year in goods. Whoever owed money paid that. In the United States, where farmers had mortgages and sold wheat and cotton, this became the main political question, and William Jennings Bryan ran for president in 1896 against the gold standard. The deflation ended in that year without a change of policy. Gold had been found on the Witwatersrand in South Africa in 1886, and the world's gold output in 1899 was [more than twice that of 1891](https://www66.statcan.gc.ca/eng/1939/193904100338_p.%20338.pdf){:target="_blank"}. British broad money grew 1.9% a year between 1896 and 1913, and consumer prices rose 17.6%.
+## Then and Now: Japan's Quieter Deflation
 
-## Then and Now: Japan's Prices Fell 4.0% in 14 Years
-
-A century later another large economy went through years of falling prices. Japanese consumer prices were highest in 1998 and lowest in 2012, the year before the Bank of Japan [set itself an inflation target of 2%](https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2013/k130122b.pdf){:target="_blank"} on 22 January 2013. Both countries, counted in years from the year prices were highest:
+A century later another large economy went through years of falling prices. Japanese consumer prices were highest in 1998, the year Japan's banking crisis came to a head, and fell slowly until 2012, the year before the Bank of Japan set itself an inflation target of 2%.[^boj] Both countries, counted in years from the year prices were highest:
 
 {% capture code_then_now %}
 ```python
@@ -248,22 +247,26 @@ japanese_years_of_falling_prices = (inflation["Japan"].loc["1999":"2012"] < 0).s
 {% endcapture %}
 {% include ft-chart.html id="ld-japan" src="/assets/data/article-charts.json" label="Consumer prices, real GDP per person, GDP in own currency and government debt as a share of GDP in the United Kingdom from 1873 and in Japan from 1998, by years from the highest price level" code=code_then_now mcp="What were the yearly inflation rate, real GDP per capita, gross domestic product and government debt to GDP ratio of Japan in each year from 1995 to 2012 and of the United Kingdom from 1870 to 1896 according to the Global Macro Database?" %}
 
-**Japanese consumer prices were 4.0% lower in 2012 than in 1998, after falling in 11 of the 14 years, where British prices had lost 20.3% in the first 14 years after 1873.** By that measure Japan's deflation was the mild one of the two. Output per person looks much the same in both. It was 9.1% higher in Japan after 14 years and 6.4% higher in Britain, and 17.4% higher in Britain after 23.
+**Japan's prices fell far less than Victorian Britain's, and still its debt grew far heavier.** After 14 years Japanese prices were about 4% lower, where British prices had lost about a fifth in the same time. Output per person rose by about as much in both. Where the two differ is the size of the economy in money. Britain's population grew, so its GDP in pounds kept rising, while Japan's population hardly changed and its GDP in yen shrank. Debts are paid out of that figure. British government debt fell against GDP with a budget close to balance, and Japan's almost doubled.
 
-Where the two differ is GDP in money. British GDP in pounds was back at its level of 1873 after 14 years and 23.1% above it in 1896, because the population grew 1.1% a year. Japan's population hardly changed, and its GDP in yen was 7.0% lower in 2012 than in 1998. Debts are measured against that figure. British government debt went from 56.6% of GDP in 1873 to 40.7% in 1896, with a budget that was close to balance, and Japan's went from 101.6% to 197.1%.
+Japan confirms one part of the Victorian record, since in both countries a slow fall in prices went together with rising output per person. Deflation also moved income, from profits to wages fixed in pounds or yen and from borrowers to lenders. Neither fall was fast, and neither came with a wave of bank failures, so they say little about a fast fall in prices, such as the one of the early 1930s. The British figures also lean on estimates of output made a century later, so the case that those years were good ones rests partly on reconstruction.
 
-In both countries a slow fall in prices went together with growing output per person, so Japan confirms that part of the Victorian record. For a professional the series to watch in such years are money wages, because prices that fall under fixed wages move income from profits to labour, the long bond yield next to the change in prices, because that sum is what a lender earns and a borrower pays, and GDP in money next to the debt. Both falls were slow, 1.2% a year at most, and neither came with a wave of bank failures, so they say little about a fast fall in prices. The British finding also leans on estimates of output made a century afterwards, and the unemployment figures cover union members only, so the cost to those out of work is the part of these 23 years that the data measures worst.
-
+[^coinage]: [Coinage Act of 12 February 1873, United States Statutes at Large, volume 17, page 424](https://www.govinfo.gov/link/statute/17/424){:target="_blank"}
+[^commission]: [Hansard, House of Lords, Royal Commission on the Depression of Trade, 10 August 1885](https://api.parliament.uk/historic-hansard/lords/1885/aug/10/royal-commission-on-the-depression-of){:target="_blank"}
+[^marshall]: [Alfred Marshall, Official Papers (Macmillan, 1926), evidence to the Gold and Silver Commission, question 9824](https://archive.org/details/in.ernet.dli.2015.191362){:target="_blank"}
+[^witwatersrand]: [South African History Online, The discovery of gold](https://www.sahistory.org.za/article/discovery-gold-1884){:target="_blank"}
+[^gold]: [Canada Year Book 1939, world production of gold, from the Director of the United States Mint](https://www66.statcan.gc.ca/eng/1939/193904100338_p.%20338.pdf){:target="_blank"}
+[^boj]: [Bank of Japan, the price stability target of 22 January 2013](https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2013/k130122b.pdf){:target="_blank"}
 
 ### Data and method
 
-**Source:** British prices, earnings, real wages, real and nominal GDP, broad money, the labour share, unemployment, the consol yield and Bank Rate are from the Bank of England's [A millennium of macroeconomic data](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"} (version 3.1), yearly from 1850 to 1913. American consumer price inflation, GDP, the GDP deflator and real GDP per person, and the Japanese and British series of the comparison, are from the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} (Müller, Xu, Lehbib and Chen, 2025). The second American price index is from Robert Shiller's [online data](http://www.econ.yale.edu/~shiller/data.htm){:target="_blank"}, monthly from 1871.
+**Source:** British prices, earnings, real wages, real and nominal GDP, broad money, the labour share, unemployment, the consol yield and Bank Rate are from the Bank of England's [A millennium of macroeconomic data](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"} (version 3.1), yearly from 1850 to 1913. American consumer price inflation, GDP, the GDP deflator and real GDP per person, and the Japanese and British series of the comparison, and the yearly change in British consumer prices from 1860 to 2025, are from the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} (Müller, Xu, Lehbib and Chen, 2025). The second American price index is from Robert Shiller's [online data](http://www.econ.yale.edu/~shiller/data.htm){:target="_blank"}, monthly from 1871.
 
 **How the series is built:** the Bank of England joins the work of economic historians to the official statistics. Its consumer price index for these years is a cost of living index for working households, and the unemployment rate before 1913 comes from the records of trade unions. Shiller's index before 1913 is the wholesale price index of Warren and Pearson. The Global Macro Database joins historical reconstructions to official figures in the same way.
 
 **What I did to it:** I set every level to 100 in 1873. American real GDP is GDP in dollars divided by the deflator. The American consumer price level is built from the yearly inflation rates, and Shiller's index is averaged by calendar year. Growth a year is the compound rate between the first and the last year of a period. The yearly change in how much money people held against their income is the growth of GDP in pounds minus the growth of broad money. For the comparison I counted the years from 1873 and from 1998, the years with the highest consumer price level, to 1896 and to 2012.
 
-**Limits:** yearly figures hide the panics and the months in which prices fell fastest. Every output figure before 1900 is an estimate, and the British and American real GDP series are built by different methods. The British consumer price change over the 23 years is 23.5% in the Bank of England's index and 23.4% in the Global Macro Database, which I use only for the comparison with Japan. The dates and events around the series are not in the datasets: the Coinage Act and the Royal Commission are from the linked statute and Hansard, Marshall's words from his Official Papers (Macmillan, 1926, question 9824), the gold output from the Canada Year Book of 1939, which takes it from the Director of the United States Mint, and the year of the Witwatersrand discovery from [South African History Online](https://www.sahistory.org.za/article/discovery-gold-1884){:target="_blank"}.
+**Limits:** yearly figures hide the panics and the months in which prices fell fastest. Every output figure before 1900 is an estimate, and the British and American real GDP series are built by different methods. The British consumer price change over the 23 years is 23.5% in the Bank of England's index and 23.4% in the Global Macro Database, which I use for the comparison with Japan and for the years after 1913. The dates and events around the series are not in the datasets; they come from the sources listed at the foot of the page.
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which reads the three datasets directly ([Economics docs](/projects/financetoolkit/docs/economics)). The Python button on each chart shows the code and the MCP button a question that returns the same data.
 

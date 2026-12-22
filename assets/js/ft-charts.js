@@ -296,6 +296,22 @@
         label: { color: muted, fontSize: 11, formatter: '{b}', position: 'insideEndTop', rotate: 90, align: 'right' },
         data: spec.markers.map(function (m) { return { name: m.label || '', xAxis: m.x }; }) };
     }
+    // hlines: horizontal lines across the whole chart at a level to compare the bars with, labelled
+    // (the portfolio of all markets among the single markets); the last one is drawn in colour
+    if (spec.hlines && series.length) {
+      var hl = series[0].markLine || { silent: true, symbol: 'none', data: [] };
+      hl.silent = true; hl.symbol = 'none';
+      spec.hlines.forEach(function (h, k) {
+        var hot = k === spec.hlines.length - 1;
+        hl.data.push({ name: h.label || '', yAxis: h.value,
+          lineStyle: { color: hot ? PALETTE[2] : muted, type: hot ? 'solid' : 'dashed', width: hot ? 2 : 1.5 },
+          label: { show: true, formatter: '{b}', position: 'insideEndTop', rotate: 0, align: 'right',
+            color: hot ? PALETTE[2] : text, fontSize: 12, fontWeight: 600, padding: [3, 7],
+            backgroundColor: css('--card-bg', '#1e293b'), borderRadius: 4,
+            borderColor: hot ? PALETTE[2] : muted, borderWidth: 1 } });
+      });
+      series[0].markLine = hl;
+    }
     // zones: shaded ranges of the value axis with a meaning, such as the Altman Z-Score's
     // distress zone; red, amber or green (tone) and labelled at their left edge
     if (spec.zones && series.length) {
@@ -676,7 +692,7 @@
     if (chart.cards !== undefined) return !!chart.cards;
     if (chart.type !== 'bar' || chart.stack || !chart.series || !chart.x) return false;
     // a level to read the bars against (p-value 0.05, ratio 1) needs the axis, not cards
-    if (chart.series.some(function (s) { return s.reference; })) return false;
+    if (chart.series.some(function (s) { return s.reference; }) || chart.hlines) return false;
     var series = chart.series.filter(function (s) { return !s.reference; });
     if (!series.length || series.some(function (s) { return s.axis === 1; })) return false;
     if (chart.x.length * series.length > 6) return false;

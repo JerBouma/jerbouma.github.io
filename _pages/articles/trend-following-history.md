@@ -1,7 +1,7 @@
 ---
 title: "Does Trend Following Work? 65 Years in 51 Markets"
 seo_title: "Trend Following History: Tested on 51 Markets Since 1961"
-date: 2028-01-27 15:00:00 +0100
+date: 2031-04-29 15:00:00 +0200
 last_modified_at: 2028-01-27
 permalink: /articles/trend-following-history
 excerpt: "Following the trend in 51 stock, bond, currency and commodity markets earned more than US shares from 1961 to 2025, with smaller swings, and it made money in most bad years for shares. Almost all of that came before 2010."

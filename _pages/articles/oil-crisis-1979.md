@@ -1,7 +1,7 @@
 ---
 title: "The 1979 Oil Crisis: Why the Oil Price Tripled"
 seo_title: "1979 Oil Crisis Explained: Why the Oil Price Tripled"
-date: 2027-02-02 15:00:00 +0100
+date: 2027-04-06 15:00:00 +0200
 last_modified_at: 2027-02-02
 permalink: /articles/oil-crisis-1979
 excerpt: "Strikes stopped Iran's oil exports at the end of 1978, and early the next year the Shah was gone. The world lost little oil, but the panic that followed shook economies for years."

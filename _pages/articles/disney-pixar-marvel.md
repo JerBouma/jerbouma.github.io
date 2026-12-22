@@ -1,7 +1,7 @@
 ---
 title: "Disney's Pixar and Marvel Deals: Shares Rose Sixfold by 2019"
 seo_title: "Disney's Acquisitions: Pixar, Marvel, Lucasfilm and Fox"
-date: 2028-02-22 15:00:00 +0100
+date: 2029-05-15 15:00:00 +0200
 last_modified_at: 2028-02-22
 permalink: /articles/disney-pixar-marvel
 excerpt: "Between 2006 and 2012 Disney bought Pixar, Marvel and Lucasfilm for about $15 billion, and by the end of 2019 its shares were worth six times as much as when Bob Iger took over. Then it paid $71 billion for most of Fox."

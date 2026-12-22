@@ -16,13 +16,13 @@ on:
 
   # Rebuilds every morning so new YouTube shorts (_plugins/youtube_shorts.rb)
   # and the project stats (stars, forks, downloads; _plugins/live_stats.rb)
-  # appear without a commit. The Tuesday, Wednesday and Thursday runs at 13:00 and 14:00 UTC
-  # publish that day's scheduled article at 15:00 Amsterdam time, in summer and in winter
+  # appear without a commit. The Tuesday runs at 13:00 and 14:00 UTC
+  # publish that day's scheduled article (one article a week, every Tuesday) at 15:00 Amsterdam time, in summer and in winter
   # (_plugins/scheduled_articles.rb). The minutes are off the hour on purpose: GitHub
   # skips scheduled runs at the top of the hour when it is busy, and an article stayed hidden.
   schedule:
     - cron: "17 6 * * *"
-    - cron: "7,37 13,14 * * 2,3,4"
+    - cron: "7,37 13,14 * * 2"
 
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
@@ -179,16 +179,21 @@ jobs:
               shutil.copyfile("_site/assets/images/default/share-banner.jpg", f"{d}/{item['key']}.jpg")
           print("Share images: default banner used for every page")
           PY
-      - name: Render the Medium chart images
-        # Every chart of the Medium versions on the unlisted /m7r4 page as a
-        # static image (_plugins/medium_versions.rb writes the list,
-        # _scripts/build-medium-images.js draws them from the built site, only
-        # the charts that changed since the last deploy).
-        # Reuses the Playwright install from the CV step and never blocks a deploy.
+      - name: Add the Medium chart images
+        # The chart images of the Medium versions on the unlisted /m7r4 page are drawn
+        # on the website machine (.claude/automation/medium-images.sh, which runs
+        # _scripts/build-medium-images.js) and kept on the medium-images branch, so
+        # the deploy never waits for Chrome. This copies them in; a chart without an
+        # image yet becomes a link to the original article. Never blocks a deploy.
         continue-on-error: true
         run: |
-          CHROME="$(command -v google-chrome || command -v google-chrome-stable || true)"
-          CHROME="$CHROME" NODE_PATH=_scripts/node_modules node _scripts/build-medium-images.js
+          mkdir -p _site/assets/images/medium
+          if git fetch -q --depth 1 origin medium-images; then
+            git archive FETCH_HEAD | tar -x -C _site/assets/images/medium --wildcards '*.png'
+          else
+            echo "No medium-images branch yet: every chart points to the original"
+          fi
+          node _scripts/build-medium-images.js --finalize-only
       - name: Save the deploy cache
         # for the next deploy (see "Restore the deploy cache"); the scripts
         # have already dropped the entries this run didn't use

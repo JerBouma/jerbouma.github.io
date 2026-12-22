@@ -1,7 +1,7 @@
 ---
 title: "The Price Revolution: Why English Prices Rose Fivefold"
 seo_title: "Price Revolution of the 16th Century: Causes and Effects"
-date: 2027-03-02 15:00:00 +0100
+date: 2027-06-01 15:00:00 +0200
 last_modified_at: 2027-03-02
 permalink: /articles/price-revolution-16th-century
 excerpt: "In the sixteenth century everything in England became dearer, decade after decade. People blamed landlords, merchants and the king's mint, and labourers paid for it."

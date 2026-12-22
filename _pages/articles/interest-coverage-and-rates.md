@@ -1,7 +1,7 @@
 ---
 title: "Do Rising Interest Rates Squeeze Interest Coverage?"
 seo_title: "Interest Coverage Ratio and Interest Rates Since 1929"
-date: 2028-07-06 15:00:00 +0200
+date: 2032-08-24 15:00:00 +0200
 last_modified_at: 2028-07-06
 permalink: /articles/interest-coverage-and-rates
 excerpt: "Over the decades, US companies covered their interest least when rates were highest. After the 2022 rate hikes it went slowly: S&P 500 companies kept paying the low rates of their old bonds, and their coverage stayed above its recession lows."

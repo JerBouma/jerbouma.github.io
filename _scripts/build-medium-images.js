@@ -1,10 +1,14 @@
 // Renders the chart images of the Medium versions (_plugins/medium_versions.rb,
 // shown on /m7r4) from the built site: every chart listed in
 // _site/assets/images/medium/manifest.json becomes
-// _site/assets/images/medium/<chart id>.png in the light theme, one image per
-// tab for a chart with tabs (<id>-1.png, ...), and a dashboard of charts one
-// image (<first chart id>-grid.png). Runs in the deploy workflow after the
-// Jekyll build, like build-share-images.js; a failure only leaves images out.
+// _site/assets/images/medium/<chart id>.png in the light theme. A chart with tabs
+// is one image without the tab buttons: its tabs become panels, two side by side,
+// three as two side by side with the third full width below, four as a grid of
+// 2x2 (more: two columns, an odd last one full width). A dashboard of charts is one
+// image (<first chart id>-grid.png). Runs on the website machine
+// (.claude/automation/medium-images.sh), which keeps the images on the
+// medium-images branch; the deploy copies them in and runs this script with
+// --finalize-only. A failure only leaves images out.
 const fs = require("fs");
 const path = require("path");
 const http = require("http");
@@ -13,7 +17,9 @@ const { Cache, hash, fileText } = require("./deploy-cache");
 
 const site = path.resolve(__dirname, "..", "_site");
 const out = path.join(site, "assets/images/medium");
-const items = JSON.parse(fs.readFileSync(path.join(out, "manifest.json"), "utf8"));
+// --finalize-only (the deploy): draw nothing, only turn the charts without an image into a link to the original
+const finalizeOnly = process.argv.includes("--finalize-only");
+const items = finalizeOnly ? [] : JSON.parse(fs.readFileSync(path.join(out, "manifest.json"), "utf8"));
 const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json",
   ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".woff2": "font/woff2", ".woff": "font/woff" };
 
@@ -36,6 +42,73 @@ const HIDE = ".ft-chart-actions, .masthead, .back-to-top, .progress-bar, .ft-cha
 async function settle(page) {
   await page.mouse.move(0, 0);
   await page.waitForTimeout(1200);
+}
+
+// All tabs of a chart in one image without tab buttons. Each tab is drawn at the
+// size of its panel (half the width, or the full width for an odd last one), then
+// the panels are laid out under the chart's title with the source line below.
+async function composeTabs(p, el, id, tabs, context) {
+  const full = 1000, half = 488;
+  const shots = [];
+  const buttons = await el.$$(".ft-chart__tab");
+  for (let i = 0; i < tabs; i++) {
+    const wide = tabs % 2 === 1 && i === tabs - 1;
+    await el.evaluate((e, w) => { e.style.width = w + "px"; e.style.maxWidth = "none"; }, wide ? full : half);
+    if (buttons[i]) await buttons[i].evaluate((b) => b.click());
+    await settle(p);
+    const info = await el.evaluate((e, i) => ({
+      label: (e.querySelectorAll(".ft-chart__tab")[i] || {}).textContent || "",
+      subtitle: (e.querySelector(".ft-chart__subtitle") || {}).textContent || "",
+    }), i);
+    // a tab without a canvas (cards, a table) is shot as the chart without its head, subtitle and source
+    let target = await el.$(".ft-chart__canvas");
+    if (target && !(await target.isVisible())) target = null; // cards take the canvas' place
+    let hidden = [];
+    if (!target) {
+      // cards need more room than half a column, so they are drawn wider and shrunk into the panel
+      await el.evaluate((e) => { e.style.width = "760px"; });
+      hidden = await el.$$(".ft-chart__head, .ft-chart__subtitle, .ft-chart__source, .ft-chart__title");
+      for (const h of hidden) await h.evaluate((n) => { n.dataset.was = n.style.display; n.style.display = "none"; });
+      await settle(p);
+      target = el;
+    }
+    // a clip of the page, not the element's own screenshot, which waits for the element to be stable and timed out
+    const at = await target.boundingBox();
+    const scroll = await p.evaluate(() => ({ x: window.scrollX, y: window.scrollY }));
+    const box = at && { x: at.x + scroll.x, y: at.y + scroll.y, width: at.width, height: at.height };
+    if (!box || box.width < 10 || box.height < 10) throw new Error("tab " + i + " has no visible area");
+    const buf = await p.screenshot({ clip: box, fullPage: true, timeout: 120000 });
+    for (const h of hidden) await h.evaluate((n) => { n.style.display = n.dataset.was || ""; });
+    shots.push({ ...info, wide, src: "data:image/png;base64," + buf.toString("base64") });
+  }
+  const meta = await el.evaluate((e) => ({
+    title: (e.querySelector(".ft-chart__title") || {}).textContent || "",
+    source: (e.querySelector(".ft-chart__source") || {}).textContent || "",
+  }));
+  // the panels are laid out on a blank page: the article column would clip a wider image
+  // a subtitle that is the same for every tab goes under the title, once
+  const same = shots.every((s) => s.subtitle === shots[0].subtitle);
+  const q = await context.newPage();
+  try {
+    const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+    const panels = shots.map((s) => `<div class="p${s.wide ? " w" : ""}"><p class="c">${esc(s.label)}</p>${!same && s.subtitle ? `<p class="s">${esc(s.subtitle)}</p>` : ""}<img src="${s.src}"></div>`).join("");
+    await q.setContent(`<!doctype html><meta charset="utf-8"><style>
+      body{margin:0;background:#fff;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#0f172a}
+      #card{width:${full}px;box-sizing:border-box;padding:22px 24px 16px;background:#fff;border:1px solid #e2e8f0;border-radius:14px}
+      h1{margin:0 0 6px;font-size:20px;font-weight:700}
+      .top{margin:0 0 12px}
+      .g{display:grid;grid-template-columns:1fr 1fr;gap:18px 24px}
+      .w{grid-column:1/-1}
+      .c{margin:0;font-weight:600;font-size:15px;color:#334155}
+      .s{margin:2px 0 6px;font-size:13px;color:#64748b}
+      img{width:100%;display:block}
+      .src{margin:12px 0 0;font-size:12px;color:#64748b}
+    </style><div id="card"><h1>${esc(meta.title)}</h1>${same && shots[0].subtitle ? `<p class="s top">${esc(shots[0].subtitle)}</p>` : ""}<div class="g">${panels}</div>${meta.source ? `<p class="src">${esc(meta.source)}</p>` : ""}</div>`);
+    await q.waitForTimeout(400);
+    await (await q.$("#card")).screenshot({ path: path.join(out, `${id}.png`), timeout: 120000 });
+  } finally {
+    await q.close().catch(() => {});
+  }
 }
 
 (async () => {
@@ -68,6 +141,8 @@ async function settle(page) {
     // this script changed: one chart is keyed on its own spec, a dashboard on
     // the chart data of its whole page
     const version = hash(fileText(path.join(site, "assets/js/ft-charts.js")), fs.readFileSync(__filename));
+    // a dashboard is also redrawn when its layout changes (bump GRID_LAYOUT), without redrawing every single chart
+    const GRID_LAYOUT = 2;
     const specs = JSON.parse(fileText(path.join(site, "assets/data/article-charts.json")) || "{}").charts || {};
     const pageData = (page) => {
       const html = fileText(path.join(site, page));
@@ -78,10 +153,10 @@ async function settle(page) {
       if (job.grid) {
         job.names = [`${job.grid}-grid.png`];
         const data = pageData(job.page);
-        job.key = data && hash(version, "grid", job.grid, data);
+        job.key = data && hash(fileText(path.join(site, "assets/js/ft-charts.js")), "grid", GRID_LAYOUT, job.grid, data);
       } else {
         const { id, tabs } = job.chart;
-        job.names = tabs ? Array.from({ length: tabs }, (_, i) => `${id}-${i + 1}.png`) : [`${id}.png`];
+        job.names = [`${id}.png`];
         job.key = specs[id] && hash(version, "chart", id, tabs || 0, JSON.stringify(specs[id]));
       }
     }
@@ -91,12 +166,17 @@ async function settle(page) {
         let p;
         try {
           await start();
-          p = await (job.grid ? wide : ctx).newPage();
+          p = await (job.grid || job.chart.tabs ? wide : ctx).newPage();
           await p.goto(base + job.page, { waitUntil: "load" });
           if (job.grid) {
             await p.addStyleTag({ content: HIDE + " .mcp-show__grid .mcp-show__cell--wide { grid-column: auto !important; }" });
             const grid = await p.$(`.mcp-show__grid:has(.ft-chart[data-chart="${job.grid}"])`);
             if (!grid) throw new Error(`no dashboard with ${job.grid}`);
+            // two columns; with an odd number of charts the last one runs the full width
+            await grid.evaluate((g) => {
+              const cells = [...g.querySelectorAll(":scope > .mcp-show__cell")].filter((c) => getComputedStyle(c).display !== "none");
+              if (cells.length % 2) cells[cells.length - 1].style.gridColumn = "1 / -1";
+            });
             await grid.scrollIntoViewIfNeeded();
             await p.waitForTimeout(2500);
             await p.mouse.move(0, 0);
@@ -114,12 +194,8 @@ async function settle(page) {
               await el.screenshot({ path: path.join(out, `${id}.png`) });
               saved++;
             } else {
-              const buttons = await el.$$(".ft-chart__tab");
-              for (let i = 0; i < tabs; i++) {
-                if (buttons[i]) { await buttons[i].click(); await settle(p); }
-                await el.screenshot({ path: path.join(out, `${id}-${i + 1}.png`) });
-                saved++;
-              }
+              await composeTabs(p, el, id, tabs, wide);
+              saved++;
             }
           }
           if (job.key) cache.put(job.key, out, job.names);
@@ -134,7 +210,7 @@ async function settle(page) {
         }
       }
     }
-    cache.prune();
+    if (!finalizeOnly) cache.prune();
   } catch (e) {
     console.error("Medium images: rendering failed:", e.message);
   } finally {

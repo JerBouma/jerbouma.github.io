@@ -1,7 +1,7 @@
 ---
 title: "Walmart's Growth Decades: How It Passed Sears"
 seo_title: "Walmart's Rise to the Largest Retailer: Sales, Margins, Shares"
-date: 2028-06-27 15:00:00 +0200
+date: 2030-01-22 15:00:00 +0100
 last_modified_at: 2028-06-27
 permalink: /articles/walmart-growth-decades
 excerpt: "Walmart passed Sears as the largest retailer in America in the year to January 1991, with sales of $32.6 billion. It kept less of every dollar than its rivals, sold its goods faster, and its shares rose more than a thousandfold from 1976 to 1999."

@@ -1,7 +1,7 @@
 ---
 title: "Microsoft's Lost Decade: Earnings Tripled, the Shares Stalled"
 seo_title: "Microsoft's Lost Decade: Why the Stock Went Nowhere"
-date: 2027-05-18 15:00:00 +0200
+date: 2027-11-02 15:00:00 +0100
 last_modified_at: 2027-05-18
 permalink: /articles/microsoft-lost-decade
 excerpt: "Under Steve Ballmer, Microsoft earned more every year, and its shareholders waited almost 17 years for the share price to pass its 1999 record."

@@ -1,6 +1,6 @@
 ---
 title: "Netflix's 2022 Subscriber Loss: Only the Multiple Fell"
-date: 2027-07-27 15:00:00 +0200
+date: 2028-03-21 15:00:00 +0100
 last_modified_at: 2027-07-27
 permalink: /articles/netflix-subscriber-loss-2022
 excerpt: "In April 2022 Netflix reported its first loss of members in more than ten years, and its shares lost a third in a day while its profit hardly moved."

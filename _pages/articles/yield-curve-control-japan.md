@@ -1,7 +1,7 @@
 ---
 title: "Japan's Yield Curve Control Held the 10-Year Yield Near Zero"
 seo_title: "Yield Curve Control in Japan Explained: 2016 to 2024"
-date: 2029-07-03 15:00:00 +0200
+date: 2031-10-28 15:00:00 +0100
 last_modified_at: 2029-07-03
 permalink: /articles/yield-curve-control-japan
 excerpt: "In 2016 the Bank of Japan promised to hold its 10-year bond yield near zero, and for years the promise alone did most of the work. Then inflation abroad pushed the pressure onto the yen."

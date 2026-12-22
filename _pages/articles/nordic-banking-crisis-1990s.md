@@ -1,7 +1,7 @@
 ---
 title: "The Swedish Banking Crisis: Why Rates Hit 500% in 1992"
 seo_title: "Swedish Banking Crisis of the 1990s: The Nordic Bank Bust"
-date: 2029-03-27 15:00:00 +0200
+date: 2031-06-03 15:00:00 +0200
 last_modified_at: 2029-03-27
 permalink: /articles/nordic-banking-crisis-1990s
 excerpt: "In the early 1990s Sweden, Finland and Norway all ended up owning their own banks, and in the autumn of 1992 Sweden charged its banks 500% a year to hold on to the krona."

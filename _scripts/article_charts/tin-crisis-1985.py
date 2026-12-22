@@ -65,7 +65,7 @@ def around(series: pd.Series, month: str, before: int = 12, after: int = 48) -> 
 
 
 def charts() -> dict:
-    economics = Economics(start_date="1960-01-01", end_date="2023-12-31")
+    economics = Economics(start_date="1960-01-01", end_date="2025-12-31")
     out = {}
 
     metals = ["Tin", "Copper", "Aluminum"]
@@ -76,15 +76,16 @@ def charts() -> dict:
     out["tin-price"] = {
         "type": "tabs",
         "title": "Tin price",
-        "subtitle": "Average price of each month in US dollars per tonne: January 1975 to December 1990, and January 1960 to December 2023 in dollars of December 2023",
+        "subtitle": "Average price of each month in US dollars per tonne: January 1975 to December 1990, and January 1960 to December 2025 in dollars of December 2025",
         "note": [
             "Each point is the average price of a month. Tin did not trade on the London Metal Exchange between 24 October 1985 and June 1989, so the prices of those months come from other markets.",
-            "The second tab is the same series corrected for the rise in US consumer prices, in dollars of December 2023. In those dollars October 1985 comes to $34,967 a tonne and June 1986 to $15,066.",
+            "The second tab is the same series corrected for the rise in US consumer prices, in dollars of December 2025. In those dollars October 1985 comes to $36,940 a tonne, June 1986 to $15,916 and December 2025 to $41,220. The US consumer price index has no figure for October 2025, so that month is missing.",
+            "Tin fell to $5,378 in June 1986, rose to $10,196 in April 1989 and averaged $5,615 in December 1990. Without correcting for prices, the monthly average first passed that of October 1985 in February 2007.",
         ],
         "source": PINK_SHEET,
         "tabs": [
             tab("1975 to 1990", line("Tin price", prices.loc["1975-01":"1990-12"], {"Tin": "Tin"}, "number", 0, area=True)),
-            tab("Since 1960, real", line("Tin price in dollars of December 2023", real.loc["1960-01":"2023-12"], {"Tin": "Tin"}, "number", 0, area=True)),
+            tab("1960 to 2025, real", line("Tin price in dollars of December 2025", real.loc["1960-01":"2025-12"], {"Tin": "Tin"}, "number", 0, area=True)),
         ],
     }
 
@@ -171,6 +172,8 @@ def charts() -> dict:
         "real high after oct 1985": (r.loc["1985-11":].idxmax(), r.loc["1985-11":].max()),
         "real months above oct 1985 after it": [m for m in r.loc["1985-11":].index if r.loc[m] > r.loc["1985-10"]],
         "real low": (r.idxmin(), r.min()),
+        "dec 2025 nominal, real, vs oct 1985 real": (tin.loc["2025-12"], r.loc["2025-12"], r.loc["2025-12"] / r.loc["1985-10"] - 1),
+        "nominal record to 2025": (tin.idxmax(), tin.max()),
         "real average 1960s, 1986-2003, 1975-1984": (r.loc["1960-01":"1969-12"].mean(), r.loc["1986-01":"2003-12"].mean(), r.loc["1975-01":"1984-12"].mean()),
         "index yearly 1970-1990": yearly.loc["1970":"1990"].round(1).to_dict(),
         "index oct 1985, jun 1986, dec 1990": index.loc[["1985-10", "1986-06", "1990-12"]].round(1).to_dict(),

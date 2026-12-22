@@ -1,0 +1,395 @@
+{
+ "charts": {
+  "srb-recession": {
+   "type": "tabs",
+   "title": "US sectors against the market in recessions",
+   "tabs": [
+    {
+     "label": "Average gap",
+     "type": "hbar",
+     "title": "Sector return minus the market in the average recession",
+     "subtitle": "Return over each recession minus the whole US market, percentage points, average of 16 NBER recessions, 1926 to 2020",
+     "source": "Kenneth R. French Data Library, 12 industry portfolios; NBER business cycle dates; data to 31 December 2025",
+     "format": "percent",
+     "x": [
+      "Health care",
+      "Consumer staples",
+      "Retail",
+      "Utilities",
+      "Chemicals",
+      "Telecom",
+      "Technology",
+      "Finance",
+      "Consumer durables",
+      "Manufacturing",
+      "Other",
+      "Energy"
+     ],
+     "series": [
+      {
+       "name": "Gap to the market",
+       "data": [
+        0.0988,
+        0.0942,
+        0.0815,
+        0.0466,
+        0.0365,
+        0.027,
+        0.0176,
+        0.0122,
+        -0.016,
+        -0.041,
+        -0.0591,
+        -0.0595
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Recessions ahead",
+     "type": "hbar",
+     "title": "Recessions in which a sector beat the market",
+     "subtitle": "Number of the 16 NBER recessions from 1926 to 2020 in which the sector returned more than the whole US market",
+     "source": "Kenneth R. French Data Library, 12 industry portfolios; NBER business cycle dates; data to 31 December 2025",
+     "format": "amount",
+     "x": [
+      "Consumer staples",
+      "Health care",
+      "Retail",
+      "Utilities",
+      "Chemicals",
+      "Finance",
+      "Technology",
+      "Telecom",
+      "Energy",
+      "Consumer durables",
+      "Manufacturing",
+      "Other"
+     ],
+     "series": [
+      {
+       "name": "Recessions ahead",
+       "data": [
+        14,
+        13,
+        13,
+        12,
+        10,
+        9,
+        8,
+        7,
+        6,
+        4,
+        3,
+        3
+       ]
+      }
+     ]
+    }
+   ],
+   "note": [
+    "Value-weighted returns of Kenneth French's 12 industry portfolios, with dividends. Consumer staples is his consumer non-durables group: food, drink, tobacco, clothing and household goods. Retail includes wholesale and some services; Other holds mines, construction, transport, hotels and entertainment.",
+    "A recession runs from the month after the NBER peak to the trough month. The market is every US listed stock weighted by its value (French's Mkt-RF plus the Treasury bill rate)."
+   ]
+  },
+  "srb-each": {
+   "type": "tabs",
+   "title": "Defensive sectors and the market in each US recession",
+   "tabs": [
+    {
+     "label": "Gap to the market",
+     "type": "bar",
+     "title": "Defensive sectors minus the market in each US recession",
+     "subtitle": "Return of staples, health care and utilities at equal weights minus the whole US market, percentage points, NBER recessions, 1926 to 2020",
+     "source": "Kenneth R. French Data Library, 12 industry portfolios; NBER business cycle dates; data to 31 December 2025",
+     "format": "percent",
+     "x": [
+      "1926-27",
+      "1929-33",
+      "1937-38",
+      "1945",
+      "1948-49",
+      "1953-54",
+      "1957-58",
+      "1960-61",
+      "1970",
+      "1973-75",
+      "1980",
+      "1981-82",
+      "1990-91",
+      "2001",
+      "2008-09",
+      "2020"
+     ],
+     "series": [
+      {
+       "name": "Defensive sectors minus the market",
+       "data": [
+        0.1002,
+        0.1039,
+        0.1483,
+        0.089,
+        0.0947,
+        -0.0782,
+        0.2301,
+        0.0947,
+        0.0433,
+        0.0379,
+        0.029,
+        0.1599,
+        0.1047,
+        0.0109,
+        0.1274,
+        -0.0028
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Returns",
+     "type": "bar",
+     "title": "Return of defensive sectors and the market in each US recession",
+     "subtitle": "Total return over each NBER recession, 1926 to 2020",
+     "source": "Kenneth R. French Data Library, 12 industry portfolios; NBER business cycle dates; data to 31 December 2025",
+     "format": "percent",
+     "x": [
+      "1926-27",
+      "1929-33",
+      "1937-38",
+      "1945",
+      "1948-49",
+      "1953-54",
+      "1957-58",
+      "1960-61",
+      "1970",
+      "1973-75",
+      "1980",
+      "1981-82",
+      "1990-91",
+      "2001",
+      "2008-09",
+      "2020"
+     ],
+     "series": [
+      {
+       "name": "Defensive sectors",
+       "data": [
+        0.4717,
+        -0.6765,
+        -0.1003,
+        0.2883,
+        0.2528,
+        0.1604,
+        0.2166,
+        0.3075,
+        -0.0139,
+        -0.0501,
+        0.1179,
+        0.3067,
+        0.1921,
+        0.0097,
+        -0.2084,
+        -0.0173
+       ]
+      },
+      {
+       "name": "Whole market",
+       "data": [
+        0.3715,
+        -0.7804,
+        -0.2486,
+        0.1992,
+        0.1581,
+        0.2387,
+        -0.0136,
+        0.2128,
+        -0.0572,
+        -0.088,
+        0.0888,
+        0.1467,
+        0.0873,
+        -0.0012,
+        -0.3359,
+        -0.0145
+       ]
+      }
+     ]
+    }
+   ],
+   "note": [
+    "Defensive sectors are consumer staples, health care and utilities at equal weights, rebalanced every month. The 2020 recession lasted two months.",
+    "The basket moved about 0.78 times as much as the market. Its market beta alone predicts a gap of 0.5 points in the average recession, against the 8.1 points it gained (t-value of the recession effect 3.2, monthly regression on the market, 1926 to 2025).",
+    "Outside recessions the basket trailed the market by about 1.6 points a year. From 1926 to 2025 it returned 10.8% a year, against 10.3% for the market. It led in 11 of the 12 recessions before 1990 and in three of the four after it, and without the Great Depression its average lead stays close to 8 points."
+   ]
+  },
+  "srb-recovery": {
+   "type": "tabs",
+   "title": "US sectors and the market after recessions ended",
+   "tabs": [
+    {
+     "label": "Year after the trough",
+     "type": "hbar",
+     "title": "Sector return minus the market in the year after a recession ended",
+     "subtitle": "Return in the 12 months after the NBER trough minus the whole US market, percentage points, median of 16 recessions, 1927 to 2021",
+     "source": "Kenneth R. French Data Library, 12 industry portfolios; NBER business cycle dates; data to 31 December 2025",
+     "format": "percent",
+     "x": [
+      "Consumer durables",
+      "Chemicals",
+      "Retail",
+      "Manufacturing",
+      "Finance",
+      "Consumer staples",
+      "Other",
+      "Technology",
+      "Health care",
+      "Energy",
+      "Utilities",
+      "Telecom"
+     ],
+     "series": [
+      {
+       "name": "Gap to the market",
+       "data": [
+        0.1143,
+        0.0833,
+        0.0559,
+        0.0454,
+        0.016,
+        0.0035,
+        0.0009,
+        -0.0021,
+        -0.0043,
+        -0.0054,
+        -0.0632,
+        -0.087
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Market around the trough",
+     "type": "line",
+     "title": "The US market around the end of a recession",
+     "subtitle": "Whole US market with dividends, trough month = 100, months from the NBER trough, median of the 8 recessions in which it fell at least a tenth, 1929 to 2020",
+     "source": "Kenneth R. French Data Library, 12 industry portfolios; NBER business cycle dates; data to 31 December 2025",
+     "format": "number",
+     "xname": "Months from the end of the recession",
+     "x": [
+      "-12",
+      "-11",
+      "-10",
+      "-9",
+      "-8",
+      "-7",
+      "-6",
+      "-5",
+      "-4",
+      "-3",
+      "-2",
+      "-1",
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12"
+     ],
+     "series": [
+      {
+       "name": "Whole market",
+       "data": [
+        110.9,
+        106.1,
+        102.9,
+        105.2,
+        100.7,
+        95.1,
+        93.5,
+        92.6,
+        93.5,
+        93.8,
+        94.2,
+        96.0,
+        100.0,
+        105.9,
+        109.4,
+        114.1,
+        113.3,
+        118.3,
+        117.2,
+        118.5,
+        118.1,
+        124.4,
+        128.9,
+        124.0,
+        122.3
+       ]
+      }
+     ],
+     "markers": [
+      {
+       "x": "0",
+       "label": "Recession ends"
+      }
+     ]
+    }
+   ],
+   "note": [
+    "Medians, because two recoveries carry the averages: consumer durables beat the market by 164 points in the year from March 1933 and by 148 points in the year from April 2020. Without those two years the average lead of durables is 12 points, and they were ahead in 12 of the other 14.",
+    "The eight recessions with a fall of at least a tenth from the market's high: 1929-33, 1937-38, 1957-58, 1970, 1973-75, 2001, 2008-09 and 2020."
+   ]
+  },
+  "srb-timing": {
+   "type": "bar",
+   "title": "Defensive sectors against the market: hindsight and the NBER announcements",
+   "subtitle": "Return of staples, health care and utilities minus the whole US market, percentage points, from the peak to the trough and from the announcement of the peak to that of the trough, recessions from 1980",
+   "source": "Kenneth R. French Data Library, 12 industry portfolios; NBER business cycle dates; data to 31 December 2025",
+   "format": "percent",
+   "x": [
+    "1980",
+    "1981-82",
+    "1990-91",
+    "2001",
+    "2008-09",
+    "2020"
+   ],
+   "series": [
+    {
+     "name": "Hindsight dates",
+     "data": [
+      0.029,
+      0.1599,
+      0.1047,
+      0.0109,
+      0.1274,
+      -0.0028
+     ]
+    },
+    {
+     "name": "Announcement dates",
+     "data": [
+      -0.0241,
+      0.0346,
+      -0.0283,
+      0.0004,
+      -0.0905,
+      -0.2439
+     ]
+    }
+   ],
+   "note": [
+    "The NBER's Business Cycle Dating Committee announces peaks and troughs months after they happen. Announcement dates means from the month the peak was announced to the month the trough was announced; the committee's announcements page starts in 1979.",
+    "The peak was announced 4 to 12 months after it happened, the trough 8 to 21 months after. In two of the six recessions, 1990-91 and 2020, the start was announced after the recession had already ended.",
+    "A perfect rotation, holding the basket in each recession and the market otherwise, returned 12.0% a year from 1926 to 2025, against 10.3% for the market. From 1980 it returned 13.2% against 12.2%, and the same rotation on the announcement dates 11.5%."
+   ]
+  }
+ }
+}

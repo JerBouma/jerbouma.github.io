@@ -300,7 +300,7 @@ The Finance Database has a direct integration with the [Finance Toolkit](/projec
 
 To be able to get started, you need to obtain an API Key from FinancialModelingPrep. This gives access to 30+ years of financial statements, both annual and quarterly. Note that the Free plan is limited to 250 requests each day, 5 years of data and only features companies listed on US exchanges.
 
-<div class="hp-actions"><a href="/fmp" target="_blank" rel="noopener" class="hp-btn hp-btn--ghost"><i class="fas fa-key" aria-hidden="true"></i> Obtain an API Key from FinancialModelingPrep</a></div>
+<div class="hp-actions" style="justify-content:center"><a href="/fmp" target="_blank" rel="noopener" class="hp-btn hp-btn--primary"><i class="fas fa-key" aria-hidden="true"></i> Obtain an API Key from FinancialModelingPrep</a></div>
 
 Returning to the three semiconductor companies in the Netherlands:
 

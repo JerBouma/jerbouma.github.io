@@ -1,7 +1,7 @@
 ---
 title: "The Presidential Cycle in Stocks"
 seo_title: "Presidential Cycle and Stocks: S&P 500 Tested From 1872 to 2025"
-date: 2027-03-25 15:00:00 +0100
+date: 2028-01-18 15:00:00 +0100
 last_modified_at: 2027-03-25
 permalink: /articles/presidential-election-cycle
 excerpt: "Since 1928 the S&P 500 has done best in the year before a US presidential election. Before 1928 that was not so, the gap could still be chance, and a trading rule built on it beat the market only in the years it was found in."

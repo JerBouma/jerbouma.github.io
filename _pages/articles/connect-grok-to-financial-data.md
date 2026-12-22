@@ -1,7 +1,7 @@
 ---
 title: How to Connect Grok to Live Financial Data for Stock Analysis
 seo_title: "Connect Grok to Live Financial Data"
-date: 2027-02-10 15:00:00 +0100
+date: 2027-03-30 15:00:00 +0200
 last_modified_at: 2027-02-10
 permalink: /articles/connect-grok-to-financial-data
 excerpt: "Grok reads the news quickly, but a net debt to EBITDA or a Taylor rule rate has to be calculated from filings and data series. With the free, hosted Finance Toolkit MCP server you add live financial data and 1400+ analysis methods to Grok as a custom connector in three steps, with nothing to install."
@@ -10,7 +10,8 @@ layout: single
 classes: wide-sidebar article-document
 author_profile: false
 collection: article
-tags: [MCP Server]
+series: howto
+tags: [MCP Server, Finance How-to]
 share: true
 standfirst: "Grok can tell you what people are saying about a stock today. With a free server connected, it can also tell you how much debt the company carries, or whether a central bank is behind the curve."
 key_points:

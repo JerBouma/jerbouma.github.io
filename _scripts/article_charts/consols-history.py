@@ -147,22 +147,32 @@ def charts() -> dict:
         ["GLTL.L"],
         api_key=os.environ["FINANCIAL_MODELING_PREP_KEY"],
         start_date="2020-01-02",
-        end_date="2024-12-31",
+        end_date="2025-12-31",
         benchmark_ticker=None,
         convert_currency=False,
     )
     history = toolkit.get_historical_data(period="daily")
-    close = history["Close"].dropna().astype(float)
-    adjusted = history["Adj Close"].dropna().astype(float)
+    close_2025 = history["Close"].dropna().astype(float)
+    adjusted = history["Adj Close"].dropna().astype(float).loc[:"2024-12-31"]
+    # the article's period ends in 2024; the second tab runs the same series to December 2025
+    close = close_2025.loc[:"2024-12-31"]
     fund = pd.DataFrame({"Close": close})
     fund.index = fund.index.astype(str)
+    fund_2025 = pd.DataFrame({"Close": close_2025})
+    fund_2025.index = fund_2025.index.astype(str)
+    gilts_line = lambda frame: line("Price of a fund of long gilts", frame, {"Close": "Gilts of 15 years and longer"}, "ratio", 2)
     out["csl-gilts"] = {
-        **line("Price of a fund of long gilts", fund, {"Close": "Gilts of 15 years and longer"}, "ratio", 2),
-        "subtitle": "SPDR Bloomberg 15+ Year Gilt UCITS ETF (GLTL), daily closing price in pounds, 2 January 2020 to 31 December 2024",
+        "type": "tabs",
+        "title": "Price of a fund of long gilts",
+        "subtitle": "SPDR Bloomberg 15+ Year Gilt UCITS ETF (GLTL), daily closing price in pounds, 2 January 2020 to 31 December 2024, and to 31 December 2025",
         "note": [
             "The fund holds British government bonds with 15 years or more to run and pays their interest out, so the closing price leaves that interest out, as the price of a consol does.",
         ],
         "source": "Daily prices via FinancialModelingPrep",
+        "tabs": [
+            tab("2020 to 2024", gilts_line(fund)),
+            tab("2020 to 2025", gilts_line(fund_2025)),
+        ],
     }
 
     # the numbers used in the text
@@ -209,6 +219,8 @@ def charts() -> dict:
         "fund 27 sep 2022, end 2021, end 2022": (close.loc["2022-09-27"], close.loc["2021-12-31"], close.loc["2022-12-30"]),
         "fund end 2024 vs high": close.iloc[-1] / close.max() - 1,
         "days high to low": (close.idxmin().to_timestamp() - close.idxmax().to_timestamp()).days,
+        "fund to 2025 low, end, end vs high": (str(close_2025.idxmin()), close_2025.min(), close_2025.min() / close_2025.max() - 1, str(close_2025.index[-1]), close_2025.iloc[-1], close_2025.iloc[-1] / close_2025.max() - 1),
+        "fund December 2025 mean": close_2025.loc["2025-12"].mean(),
     }
     for name, value in facts.items():
         print(f"{name:52s} {value if not isinstance(value, float) else round(value, 4)}")

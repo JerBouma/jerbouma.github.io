@@ -1,7 +1,7 @@
 ---
 title: "The 2000s Commodity Supercycle: Copper Rose Sixfold"
 seo_title: "Commodity Supercycle Explained: The 2000s Metals Boom"
-date: 2027-09-28 15:00:00 +0200
+date: 2028-07-25 15:00:00 +0200
 last_modified_at: 2027-09-28
 permalink: /articles/commodity-supercycle-2000s
 excerpt: "In the 2000s China built cities, railways and power lines at a speed the world's mines could not keep up with, and metal prices rose for almost a decade."

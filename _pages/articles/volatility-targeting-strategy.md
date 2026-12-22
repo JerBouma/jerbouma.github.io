@@ -1,7 +1,7 @@
 ---
 title: "Does a Volatility Targeting Strategy Beat Holding Stocks?"
 seo_title: "Volatility Targeting Strategy: Tested on US Stocks Since 1926"
-date: 2028-02-17 15:00:00 +0100
+date: 2031-07-01 15:00:00 +0200
 last_modified_at: 2028-02-17
 permalink: /articles/volatility-targeting-strategy
 excerpt: "Holding fewer US shares after restless months and more after calm ones beat a fixed mix with the same risk from 1926 to 2025. Nearly all of that gain came from the most turbulent decades, and the steadier risk was the more reliable result."

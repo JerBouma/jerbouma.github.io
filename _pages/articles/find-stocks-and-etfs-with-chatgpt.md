@@ -1,7 +1,7 @@
 ---
 title: How to Find and Analyze Stocks and ETFs with ChatGPT
 seo_title: "Find and Analyze Stocks and ETFs with ChatGPT"
-date: 2026-12-30 15:00:00 +0100
+date: 2027-01-05 15:00:00 +0100
 last_modified_at: 2026-12-30
 permalink: /articles/find-stocks-and-etfs-with-chatgpt
 excerpt: "ChatGPT names a handful of bitcoin ETFs from memory, while 73 funds with bitcoin in their name trade on the US exchanges. Connect the free Finance Database MCP server to find every stock, ETF or index that fits a question, then the Finance Toolkit MCP server to analyze them, in one conversation."
@@ -10,7 +10,8 @@ layout: single
 classes: wide-sidebar article-document
 author_profile: false
 collection: article
-tags: [MCP Server]
+series: howto
+tags: [MCP Server, Finance How-to]
 share: true
 image: /assets/images/projects/FinanceDatabaseMCP.jpg
 standfirst: "A list from memory misses most of what trades. Six questions show what comes back when ChatGPT can search a database of 300,000+ instruments and then calculate on what it finds."

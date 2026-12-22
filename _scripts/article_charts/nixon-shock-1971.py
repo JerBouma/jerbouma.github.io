@@ -78,7 +78,9 @@ def charts() -> dict:
     }
 
     # 2. gold in the market and at the official price
-    commodities = text_index(economics.get_commodity_prices()).astype(float)
+    # the gold price runs to the end of 2025 for the last tab
+    recent = Economics(start_date="1950-01-01", end_date="2025-12-31")
+    commodities = text_index(recent.get_commodity_prices()).astype(float)
     gold = commodities["Gold"]
     official = pd.Series(35.0, index=gold.index)
     official.loc["1971-12":] = 38.0
@@ -87,7 +89,7 @@ def charts() -> dict:
     out["nx-gold"] = {
         "type": "tabs",
         "title": "Gold price in the market and at the US Treasury",
-        "subtitle": "Gold, monthly average in the London market, and the official US price, US dollars per troy ounce, January 1960 to December 1975; and the market price to December 1982",
+        "subtitle": "Gold, monthly average in the London market, and the official US price, US dollars per troy ounce, January 1960 to December 1975; and the market price to December 1982 and to December 2025",
         "note": [
             "The market price is the monthly average of the London afternoon fixing, which the source rounds to whole dollars. Until March 1968 eight central banks sold gold in London to keep it at $35.",
             "The official price is the one at which the United States valued its gold: $35 until the Smithsonian Agreement of December 1971, $38 after it and $42.22 from February 1973. After 15 August 1971 nobody could buy gold from the Treasury at that price.",
@@ -96,6 +98,7 @@ def charts() -> dict:
         "tabs": [
             tab("1960 to 1975", chart("line", "Gold price, market and official", both.loc["1960-01":"1975-12"], {"market": "Market price", "official": "Official price"}, "price", 2)),
             tab("1960 to 1982", chart("line", "Gold price in the market", both.loc["1960-01":"1982-12"], {"market": "Market price"}, "price", 2, area=True)),
+            tab("1960 to 2025", chart("line", "Gold price in the market", both.loc["1960-01":"2025-12"], {"market": "Market price"}, "price", 2, area=True)),
         ],
     }
 
@@ -133,6 +136,7 @@ def charts() -> dict:
         "note": [
             "For each trading day I took the change of the rate on the day before, without its sign, and averaged those per year. A value of 0.5% means the rate moved half a percent on an ordinary day, up or down.",
             "The yen series starts in December 1969. The pound's value for 1967 holds the devaluation of 18 November of that year.",
+            "The D-mark moved more than 1% against the dollar on 3 of 2,807 trading days from 1960 to 1970, and on 265 of 2,448 trading days from April 1973 to 1982.",
         ],
         "source": BIS_FX_SOURCE,
     }
@@ -149,6 +153,7 @@ def charts() -> dict:
         "note": [
             "Germany is West Germany. Each index is the national consumer price index as the OECD publishes it, not adjusted for the season.",
             "The freeze of wages and prices was ordered on 15 August 1971 for 90 days.",
+            "Between 13 August 1971 and 31 December 1979 the dollar lost 48.9% against the D-mark, and 36.0% once the difference between American and German consumer prices is taken out. Against the yen it lost 33.0%, and 40.5% after prices, because Japanese prices rose faster than American ones.",
         ],
         "source": OECD_SOURCE,
         "tabs": [

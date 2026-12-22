@@ -1,7 +1,7 @@
 ---
 title: "Does GDP Growth Lead to Higher Stock Returns?"
 seo_title: "GDP Growth and Stock Returns: 47 Markets Tested Since 2000"
-date: 2028-01-06 15:00:00 +0100
+date: 2031-02-25 15:00:00 +0100
 last_modified_at: 2028-01-06
 permalink: /articles/gdp-growth-stock-returns
 excerpt: "China's economy grew almost tenfold from 2004 and its shares only tripled. In 47 countries, those that had grown fast did no better on the stock market. Only growth that nobody could know yet came with a higher return."

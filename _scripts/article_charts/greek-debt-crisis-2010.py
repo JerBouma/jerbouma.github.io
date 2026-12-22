@@ -73,7 +73,7 @@ def charts() -> dict:
         "subtitle": "General government budget balance as a share of GDP, Greece, Portugal and Germany, yearly, 2000 to 2010; and the current account balance of Greece as a share of GDP",
         "note": [
             "A negative budget balance is a deficit. These are the figures as they stand after every later revision. The Greek government's forecast for 2009 was a deficit of 3.7% of GDP until October 2009, and Eurostat's first count in April 2010 was 13.6%.",
-            "The current account balance is what the whole country, households, companies and government together, earns abroad minus what it spends there. A deficit has to be borrowed from foreigners or paid for by selling assets to them.",
+            "The current account balance is what the whole country, households, companies and government together, earns abroad minus what it spends there. A deficit has to be borrowed from foreigners or paid for by selling assets to them. Greece's was 14.8% of GDP in 2008.",
         ],
         "source": GMD_SOURCE,
         "tabs": [
@@ -118,7 +118,8 @@ def charts() -> dict:
         "note": [
             "Spending and revenue in euros are the shares of GDP in the source multiplied by GDP in euros of the same year. Spending includes interest and the support given to banks, which is why 2013 stands out.",
             "The primary balance is the budget balance before interest. It shows what the government controls from year to year, because interest follows from the debt of the past.",
-            "Real GDP is output at constant prices, set to 100 in 2008, the highest year.",
+            "Real GDP is output at constant prices, set to 100 in 2008, the highest year. It fell 27.0% between 2008 and 2013. The IMF's evaluation of 2013 notes that real GDP in 2012 was 17% below 2009, where the programme had projected a fall of 5.5%, and that it had assumed each euro of cuts would cost half a euro of output.",
+            "The programme of May 2010 asked for spending cuts and tax increases worth 11% of GDP. Spending in euros was 29.4% lower in 2014 than in 2009, and revenue 9.0% lower.",
         ],
         "source": f"{GMD_SOURCE}; {IMF_SOURCE}",
         "tabs": [
@@ -135,18 +136,26 @@ def charts() -> dict:
     debt_ratio = debt_ratio_all.loc["2000":"2018"].to_frame("Debt ratio")
     halves = pd.DataFrame({"Debt": debt_all, "GDP": gdp}).loc["2000":"2018"]
     rates = dynamics.loc["2000":"2018", ["Effective Interest Rate", "Nominal GDP Growth"]]
+    # where it stands: the same ratio up to 2025
+    recent = Economics(start_date="1995-01-01", end_date="2025-12-31")
+    recent_debt = text(recent.get_government_debt(countries=["Greece"]))["Greece"] / 1000
+    recent_gdp = text(recent.get_gross_domestic_product(countries=["Greece"]))["Greece"] / 1000
+    debt_ratio_2025 = text(recent.get_government_debt_to_gdp_ratio(countries=["Greece"]))["Greece"].loc["2000":"2025"].to_frame("Debt ratio")
     out["hel-debt"] = {
         "type": "tabs",
         "title": "Government debt of Greece",
-        "subtitle": "General government debt as a share of GDP, yearly, 2000 to 2018; debt and GDP in billions of euros; and the average interest rate on the debt next to the growth of GDP in euros",
+        "subtitle": "General government debt as a share of GDP, yearly, 2000 to 2018 and 2000 to 2025; debt and GDP in billions of euros; and the average interest rate on the debt next to the growth of GDP in euros",
         "note": [
             "The debt ratio divides the debt at the end of a year by the GDP of that year, both in euros of the day. It rises when the debt grows and also when GDP shrinks.",
-            "The fall of the debt in 2012 is the exchange of bonds held by private investors in March of that year for new bonds worth less.",
-            "The average interest rate is the interest paid in a year divided by the debt at the end of the year before. When it is above the growth of GDP, the ratio rises even with a budget that is in balance before interest.",
+            "The fall of the debt in 2012, €51 billion in this series, is the exchange of bonds held by private investors in March of that year for new bonds worth less.",
+            "Between 2009 and 2013 the debt in euros grew 6.7% and GDP in euros fell 24.0%, and the ratio went from 128.5% to 180.4%. Had GDP stayed at its level of 2009, the debt of 2013 would have been 137.1% of it.",
+            "The average interest rate is the interest paid in a year divided by the debt at the end of the year before. When it is above the growth of GDP, the ratio rises even with a budget that is in balance before interest. From 2001 to 2007 the rate averaged 5.2% and GDP in euros grew 7.6% a year; from 2010 to 2013 the rate averaged 3.6% and GDP shrank 6.6% a year.",
+            "The tab 2000 to 2025 runs the same ratio to 2025. Between 2019 and 2025 the debt in euros grew 7.0% and GDP in euros 34.1%.",
         ],
         "source": f"{GMD_SOURCE}; {IMF_SOURCE}",
         "tabs": [
-            tab("Share of GDP", chart("line", "Debt as a share of GDP", debt_ratio, {"Debt ratio": "Debt as a share of GDP"}, "percent", 4, area=True)),
+            tab("2000 to 2018", chart("line", "Debt as a share of GDP", debt_ratio, {"Debt ratio": "Debt as a share of GDP"}, "percent", 4, area=True)),
+            tab("2000 to 2025", chart("line", "Debt as a share of GDP, 2000 to 2025", debt_ratio_2025, {"Debt ratio": "Debt as a share of GDP"}, "percent", 4, area=True)),
             tab("In euros", chart("line", "Debt and GDP", halves, {"Debt": "Government debt", "GDP": "GDP"}, "number", 1)),
             tab("Interest and growth", chart("line", "Average interest rate and growth of GDP", rates, {"Effective Interest Rate": "Average interest rate on the debt", "Nominal GDP Growth": "Growth of GDP in euros"}, "percent", 4)),
         ],
@@ -233,6 +242,8 @@ def charts() -> dict:
         "ratio 2013 with gdp of 2009": debt_all.loc["2013"] / gdp.loc["2009"],
         "ratio 2011 with gdp of 2009": debt_all.loc["2011"] / gdp.loc["2009"],
         "mean r, g 2001-2007; 2010-2013": (rates.loc["2001":"2007"].mean().round(4).to_dict(), rates.loc["2010":"2013"].mean().round(4).to_dict()),
+        "debt ratio to 2025": debt_ratio_2025["Debt ratio"].loc["2018":"2025"].round(4).to_dict(),
+        "debt, gdp 2025 vs 2019": (recent_debt.loc["2025"] / recent_debt.loc["2019"] - 1, recent_gdp.loc["2025"] / recent_gdp.loc["2019"] - 1),
         "jobless greece yearly": text(economics.get_unemployment_rate(countries=["Greece"], period="yearly")).loc["2005":"2019", "Greece"].round(4).to_dict(),
         "jobless max/min": (j.loc["2008-01":"2018-12"].max(), j.loc["2008-01":"2018-12"].idxmax(), j.loc["2008-01":"2010-12"].min(), j.loc["2008-01":"2010-12"].idxmin()),
         "jobless 2010-04, 2010-05, 2018-08, 2018-12": (j.loc["2010-04"], j.loc["2010-05"], j.loc["2018-08"], j.loc["2018-12"]),

@@ -1,7 +1,7 @@
 ---
 title: "General Electric's Decline: The Bank Inside the Company"
 seo_title: "General Electric's Decline in Numbers: Debt, Losses, Breakup"
-date: 2027-01-26 15:00:00 +0100
+date: 2027-03-23 15:00:00 +0100
 last_modified_at: 2027-01-26
 permalink: /articles/general-electric-decline
 excerpt: "General Electric was once the most valuable company in the world, with a lender inside it that earned almost half the profit and later got the whole company into trouble."

@@ -1,7 +1,7 @@
 ---
 title: "The Buffett Indicator Tested: Market Cap to GDP"
 seo_title: "Buffett Indicator History: Market Cap to GDP Since 1951"
-date: 2027-10-21 15:00:00 +0200
+date: 2030-05-07 15:00:00 +0200
 last_modified_at: 2027-10-21
 permalink: /articles/buffett-indicator-market-cap-to-gdp
 excerpt: "At the end of 2025 American companies were worth about three times GDP, far above the level Warren Buffett called playing with fire. High readings did come before weaker decades, but his fixed levels stopped working after the 1990s."

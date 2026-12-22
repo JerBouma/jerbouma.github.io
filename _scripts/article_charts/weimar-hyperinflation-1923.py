@@ -149,18 +149,25 @@ def charts() -> dict:
             "Prices": prices / prices.loc["1924"] * 100,
         }
     )
+    # the same yearly series up to the latest complete year
+    since_1925 = text_index(
+        Economics(start_date="1920-01-01", end_date="2025-12-31", rounding=25).get_inflation_rate(period="yearly")["Germany"]
+    ).loc["1925":"2025"]
+
     out["wm-after"] = {
         "type": "tabs",
         "title": "Germany after the Rentenmark",
-        "subtitle": "Change in consumer prices per year, 1925 to 1929, short-term and long-term interest rates, yearly averages, 1924 to 1929, and money issued by the Reichsbank (M0) and consumer prices with 1924 = 100, 1924 to 1929",
+        "subtitle": "Change in consumer prices per year, 1925 to 1929 and 1925 to 2025, short-term and long-term interest rates, yearly averages, 1924 to 1929, and money issued by the Reichsbank (M0) and consumer prices with 1924 = 100, 1924 to 1929",
         "note": [
             "The inflation of 1924 is left out of the bars. The yearly figure for that year is 722.8%, because the average price level of 1923 still held the months before the fastest rise, and it would flatten every bar after it. Prices in marks were stable from late November 1923.",
+            "From 1925 to 2025 the series runs through very different Germanies. Price controls during the Second World War held down the measured prices of those years, and the currency reform of June 1948 replaced the Reichsmark with the Deutsche Mark. Inflation averaged 2.3% a year from 1926 to 2025, and its highest year after 1950 was 2022, at 8.7%.",
             "The short-term rate is a money market rate and the long-term rate a bond yield. The database has no bond yield for 1922 and 1923, when no long-term loans in marks were made.",
             "M0 is the notes and coins in circulation plus the balances that banks hold at the central bank.",
         ],
         "source": GMD,
         "tabs": [
-            tab("Inflation", line("Consumer price inflation in Germany per year", after.loc["1925":"1929"], {"Inflation": "Inflation"}, "percent", kind="bar")),
+            tab("1925 to 1929", line("Consumer price inflation in Germany per year", after.loc["1925":"1929"], {"Inflation": "Inflation"}, "percent", kind="bar")),
+            tab("1925 to 2025", line("Consumer price inflation in Germany per year", pd.DataFrame({"Inflation": since_1925}), {"Inflation": "Inflation"}, "percent", kind="bar")),
             tab("Interest rates", line("Short-term and long-term interest rates in Germany", after.loc["1924":"1929"], {"Short rate": "Short-term rate", "Long rate": "Long-term rate"}, "percent")),
             tab("Money and prices", line("Money and consumer prices in Germany", after.loc["1924":"1929"], {"Money": "Money (M0)", "Prices": "Consumer prices"}, "number", 1)),
         ],

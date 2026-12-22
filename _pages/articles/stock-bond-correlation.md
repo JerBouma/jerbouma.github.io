@@ -1,7 +1,7 @@
 ---
 title: "Stock-Bond Correlation History: When Bonds Hedge Shares"
 seo_title: "Stock-Bond Correlation History From 1871 to 2025"
-date: 2027-07-15 15:00:00 +0200
+date: 2029-04-10 15:00:00 +0200
 last_modified_at: 2027-07-15
 permalink: /articles/stock-bond-correlation
 excerpt: "From 2000 to 2021 US government bonds tended to rise when shares fell. From the mid-1960s to 1999, and again since 2022, they mostly fell with them. Low inflation explains part of that, but before 1914 it was not enough."

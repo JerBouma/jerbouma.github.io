@@ -1,7 +1,7 @@
 ---
 title: "How Long Does the Stock Market Take to Recover?"
 seo_title: "Stock Market Recovery Time: Every Fall Since 1871"
-date: 2028-02-10 15:00:00 +0100
+date: 2031-06-10 15:00:00 +0200
 last_modified_at: 2028-02-10
 permalink: /articles/stock-market-recovery-time
 excerpt: "US shares fell 20% or more fifteen times since 1871. Counting dividends and inflation, half of those falls were made up within about four years, the longest waits lasted about 12, and many other countries waited far longer."

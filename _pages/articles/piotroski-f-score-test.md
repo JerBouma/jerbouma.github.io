@@ -1,7 +1,7 @@
 ---
 title: "Does the Piotroski F-Score Work on Large Companies?"
 seo_title: "Piotroski F-Score Tested on S&P 500 Value Stocks Since 1990"
-date: 2028-05-25 15:00:00 +0200
+date: 2032-04-20 15:00:00 +0200
 last_modified_at: 2028-05-25
 permalink: /articles/piotroski-f-score-test
 excerpt: "Among the cheapest S&P 500 companies, almost 9 in 10 with a high Piotroski F-Score made a profit the next year, against about half of those with a low score. Their shares did no better."

@@ -1,7 +1,7 @@
 ---
 title: "Tobin's Q Tested: Stock Prices Against Replacement Cost"
 seo_title: "Tobin's Q History: Market Value to Replacement Cost Since 1951"
-date: 2027-10-28 15:00:00 +0200
+date: 2030-06-04 15:00:00 +0200
 last_modified_at: 2027-10-28
 permalink: /articles/tobins-q-history
 excerpt: "At the end of 2025 the shares of American companies were worth more than twice what it would cost to replace everything they own, net of debt. Until 2009 a Tobin's Q above 1 always came back down, mostly because the companies grew. Since then it hasn't."

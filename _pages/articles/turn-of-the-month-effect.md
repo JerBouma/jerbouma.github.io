@@ -1,7 +1,7 @@
 ---
 title: "The Turn-of-the-Month Effect"
 seo_title: "Turn-of-the-Month Effect in Stocks: Tested From 1926 to 2025"
-date: 2027-03-11 15:00:00 +0100
+date: 2027-11-23 15:00:00 +0100
 last_modified_at: 2027-03-11
 permalink: /articles/turn-of-the-month-effect
 excerpt: "From 1950 to 1987 four days around the turn of each month carried about nine-tenths of the S&P 500's price gain. Once the pattern was published it faded, and from 2013 to 2025 none of 12 stock markets showed it clearly."

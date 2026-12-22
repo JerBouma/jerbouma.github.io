@@ -69,7 +69,7 @@ def around(series: pd.Series, year: int, before: int = 18, after: int = 8) -> pd
 
 
 def charts() -> dict:
-    economics = Economics(start_date="1940-01-01", end_date="2019-12-31")
+    economics = Economics(start_date="1940-01-01", end_date="2025-12-31")
     out = {}
 
     nominal = years(economics.get_gross_domestic_product())
@@ -81,10 +81,11 @@ def charts() -> dict:
 
     index = (real[["Japan", "Germany", "United States"]] / real[["Japan", "Germany", "United States"]].loc["1955"] * 100).loc["1950":"1990"]
     japan_growth = growth.loc["1950":"1990", ["Japan"]]
+    japan_growth_to_2025 = growth.loc["1950":"2025", ["Japan"]]
     out["jem-growth"] = {
         "type": "tabs",
         "title": "Real GDP of Japan, West Germany and the United States",
-        "subtitle": "Yearly, 1950 to 1990: real GDP with 1955 = 100, and the yearly growth of Japan's real GDP",
+        "subtitle": "Yearly, 1950 to 1990: real GDP with 1955 = 100, and the yearly growth of Japan's real GDP, 1950 to 1990 and 1950 to 2025",
         "note": [
             "Real GDP is GDP in the money of each year divided by the database's GDP deflator. Germany is West Germany for these years.",
             "The levels are set to 100 in 1955, so the chart compares how fast each economy grew and says nothing about its size. In dollars of 1955 Japan's output was 5.9% of that of the United States.",
@@ -93,6 +94,7 @@ def charts() -> dict:
         "tabs": [
             tab("Real GDP", line("Real GDP", index, {"Japan": "Japan", "Germany": "West Germany", "United States": "United States"}, "number", 1)),
             tab("Japan's yearly growth", line("Yearly growth of Japan's real GDP", japan_growth, {"Japan": "Japan"}, "percent", kind="bar")),
+            tab("1950 to 2025", line("Yearly growth of Japan's real GDP, 1950 to 2025", japan_growth_to_2025, {"Japan": "Japan"}, "percent", kind="bar")),
         ],
     }
 
@@ -249,6 +251,8 @@ def charts() -> dict:
         "china growth 2011, 2012, 2019": growth["China"].loc[["2010", "2011", "2012", "2019"]].round(4).to_dict(),
         "china export share 2006, 2011, 2019": exports["China"].loc[["2006", "2011", "2019"]].round(4).to_dict(),
         "china years >= 9% 1993-2011": int((growth["China"].loc["1993":"2011"] >= 0.09).sum()),
+        "japan growth 1990-2025, 2025": (yearly_growth(j, 1990, 2025), growth["Japan"].loc["2025"]),
+        "japan years of falling gdp 1991-2025": [y for y in growth.loc["1991":"2025"].index if growth["Japan"].loc[y] < 0],
     }
     for name, value in facts.items():
         print(f"{name:44s} {value if not isinstance(value, float) else round(value, 4)}")

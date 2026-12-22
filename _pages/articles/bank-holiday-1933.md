@@ -1,7 +1,7 @@
 ---
 title: "The 1933 Bank Holiday: How Closing Every Bank Ended the Runs"
 seo_title: "1933 Bank Holiday Explained: Shares Rose 80% in Four Months"
-date: 2027-05-11 15:00:00 +0200
+date: 2027-10-19 15:00:00 +0200
 last_modified_at: 2027-05-11
 permalink: /articles/bank-holiday-1933
 excerpt: "In March 1933 a new president closed every bank in the United States for a week. When the doors opened again, people queued to bring their savings back."

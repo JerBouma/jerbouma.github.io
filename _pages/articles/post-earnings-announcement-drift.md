@@ -1,7 +1,7 @@
 ---
 title: "Post-Earnings Drift Tested: 26 Years of the S&P 500"
 seo_title: "Post-Earnings Announcement Drift Tested on the S&P 500"
-date: 2028-04-06 15:00:00 +0200
+date: 2031-11-25 15:00:00 +0100
 last_modified_at: 2028-04-06
 permalink: /articles/post-earnings-announcement-drift
 excerpt: "S&P 500 companies with the best earnings surprises beat those with the worst by almost 5 percentage points in the three days around the report. Over the three months after it, the gap hardly moved, so the drift the research describes was gone."

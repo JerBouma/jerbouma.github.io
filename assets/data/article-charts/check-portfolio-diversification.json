@@ -1,0 +1,500 @@
+{
+ "charts": {
+  "diverhow-matrix": {
+   "type": "heatmap",
+   "title": "Correlation of six stocks and the S&P 500",
+   "x": [
+    "AAPL",
+    "MSFT",
+    "JPM",
+    "XOM",
+    "JNJ",
+    "WMT",
+    "SPY"
+   ],
+   "y": [
+    "AAPL (Apple)",
+    "MSFT (Microsoft)",
+    "JPM (JPMorgan Chase)",
+    "XOM (Exxon Mobil)",
+    "JNJ (Johnson & Johnson)",
+    "WMT (Walmart)",
+    "SPY (S&P 500)"
+   ],
+   "digits": 2,
+   "values": [
+    [
+     1.0,
+     0.57,
+     0.27,
+     0.16,
+     0.32,
+     0.31,
+     0.65
+    ],
+    [
+     0.57,
+     1.0,
+     0.34,
+     0.12,
+     0.22,
+     0.33,
+     0.7
+    ],
+    [
+     0.27,
+     0.34,
+     1.0,
+     0.51,
+     0.34,
+     0.23,
+     0.72
+    ],
+    [
+     0.16,
+     0.12,
+     0.51,
+     1.0,
+     0.37,
+     0.1,
+     0.49
+    ],
+    [
+     0.32,
+     0.22,
+     0.34,
+     0.37,
+     1.0,
+     0.38,
+     0.48
+    ],
+    [
+     0.31,
+     0.33,
+     0.23,
+     0.1,
+     0.38,
+     1.0,
+     0.44
+    ],
+    [
+     0.65,
+     0.7,
+     0.72,
+     0.49,
+     0.48,
+     0.44,
+     1.0
+    ]
+   ],
+   "subtitle": "Correlation of the monthly returns, January 2016 to December 2025",
+   "source": "Prices adjusted for dividends via FinancialModelingPrep, data to 31 December 2025",
+   "note": [
+    "The six stocks come from six different sectors: technology (Apple and Microsoft), banking (JPMorgan Chase), energy (Exxon Mobil), health care (Johnson & Johnson) and retail (Walmart). SPY is the ETF that tracks the S&P 500.",
+    "A correlation of 1 means two stocks always moved in the same direction by the same relative amount, 0 that their moves were unrelated. Each value uses the 120 monthly returns of 2016 to 2025."
+   ]
+  },
+  "diverhow-calmer": {
+   "type": "tabs",
+   "title": "Volatility of the holdings and of the portfolio",
+   "subtitle": "Annualised volatility of the monthly returns, equal weights, 2016 to 2025",
+   "source": "Prices adjusted for dividends via FinancialModelingPrep, data to 31 December 2025",
+   "note": [
+    "The five tech stocks are Apple, Microsoft, Nvidia, Alphabet and Amazon. The six stocks come from six different sectors: technology (Apple and Microsoft), banking (JPMorgan Chase), energy (Exxon Mobil), health care (Johnson & Johnson) and retail (Walmart).",
+    "Volatility is the standard deviation of the monthly returns, annualised. The portfolio holds equal weights, rebalanced every month, unless a weight is given. The average of the holdings is the volatility each stock had on its own, averaged with the portfolio weights.",
+    "The diversification ratio is that average over the portfolio's volatility (Choueifaty and Coignard, 2008): 1 when the holdings move as one, higher as they move less together."
+   ],
+   "tabs": [
+    {
+     "type": "bar",
+     "label": "Volatility",
+     "title": "Volatility of the holdings and of the portfolio",
+     "x": [
+      "Five tech stocks",
+      "Six sectors"
+     ],
+     "format": "percent",
+     "series": [
+      {
+       "name": "Average of the holdings",
+       "data": [
+        0.3,
+        0.2237
+       ]
+      },
+      {
+       "name": "Portfolio",
+       "data": [
+        0.2413,
+        0.1459
+       ]
+      }
+     ]
+    },
+    {
+     "type": "bar",
+     "label": "Diversification ratio",
+     "title": "Diversification ratio",
+     "x": [
+      "Five tech stocks",
+      "Six sectors"
+     ],
+     "format": "ratio",
+     "series": [
+      {
+       "name": "Diversification ratio",
+       "data": [
+        1.2433,
+        1.5336
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "diverhow-risk": {
+   "type": "tabs",
+   "title": "Share of the money and share of the risk",
+   "subtitle": "Weight and share of the portfolio's volatility per stock, equal weights, 2016 to 2025",
+   "source": "Prices adjusted for dividends via FinancialModelingPrep, data to 31 December 2025",
+   "note": [
+    "The share of the risk is each stock's contribution to the portfolio's volatility: its weight, times its own volatility, times its correlation with the portfolio, over the portfolio's volatility (the Euler allocation). The shares add up to 100%.",
+    "Volatility is the standard deviation of the monthly returns, annualised. The portfolio holds equal weights, rebalanced every month, unless a weight is given."
+   ],
+   "tabs": [
+    {
+     "type": "bar",
+     "label": "Six sectors",
+     "title": "Share of the money and of the risk, six sectors",
+     "x": [
+      "Apple",
+      "Microsoft",
+      "JPMorgan Chase",
+      "Exxon Mobil",
+      "Johnson & Johnson",
+      "Walmart"
+     ],
+     "format": "percent",
+     "series": [
+      {
+       "name": "Share of the money",
+       "data": [
+        0.1667,
+        0.1667,
+        0.1667,
+        0.1667,
+        0.1667,
+        0.1667
+       ]
+      },
+      {
+       "name": "Share of the risk",
+       "data": [
+        0.2194,
+        0.1533,
+        0.1969,
+        0.1931,
+        0.1196,
+        0.1177
+       ]
+      }
+     ]
+    },
+    {
+     "type": "bar",
+     "label": "Five tech stocks",
+     "title": "Share of the money and of the risk, five tech stocks",
+     "x": [
+      "Apple",
+      "Microsoft",
+      "Nvidia",
+      "Alphabet",
+      "Amazon"
+     ],
+     "format": "percent",
+     "series": [
+      {
+       "name": "Share of the money",
+       "data": [
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2
+       ]
+      },
+      {
+       "name": "Share of the risk",
+       "data": [
+        0.1723,
+        0.1398,
+        0.3343,
+        0.1529,
+        0.2007
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "diverhow-mix": {
+   "type": "tabs",
+   "title": "Share of the money and share of the risk",
+   "subtitle": "Weight and share of the portfolio's volatility per ETF, monthly returns, 2016 to 2025",
+   "source": "Prices adjusted for dividends via FinancialModelingPrep, data to 31 December 2025",
+   "note": [
+    "SPY tracks the S&P 500, AGG the US investment-grade bond market (Treasuries, mortgage-backed and corporate bonds) and GLD holds gold bullion.",
+    "Over 2016 to 2025 the volatility was 15% for SPY, 5% for AGG and 14% for GLD. Volatility is the standard deviation of the monthly returns, annualised. The portfolio holds equal weights, rebalanced every month, unless a weight is given."
+   ],
+   "tabs": [
+    {
+     "type": "bar",
+     "label": "60/40",
+     "title": "Share of the money and of the risk, 60% shares and 40% bonds",
+     "x": [
+      "US shares",
+      "US bonds"
+     ],
+     "format": "percent",
+     "series": [
+      {
+       "name": "Share of the money",
+       "data": [
+        0.6,
+        0.4
+       ]
+      },
+      {
+       "name": "Share of the risk",
+       "data": [
+        0.8837,
+        0.1163
+       ]
+      }
+     ]
+    },
+    {
+     "type": "bar",
+     "label": "Thirds",
+     "title": "Share of the money and of the risk, a third each in shares, bonds and gold",
+     "x": [
+      "US shares",
+      "US bonds",
+      "Gold"
+     ],
+     "format": "percent",
+     "series": [
+      {
+       "name": "Share of the money",
+       "data": [
+        0.3333,
+        0.3333,
+        0.3333
+       ]
+      },
+      {
+       "name": "Share of the risk",
+       "data": [
+        0.4478,
+        0.1425,
+        0.4097
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "diverhow-crash": {
+   "type": "tabs",
+   "title": "Correlation in calm years and in a crash",
+   "subtitle": "Correlation of the daily returns of six stocks, and of weekly returns of shares and bonds",
+   "source": "Prices adjusted for dividends via FinancialModelingPrep, data to 31 December 2025",
+   "note": [
+    "The six stocks come from six different sectors: technology (Apple and Microsoft), banking (JPMorgan Chase), energy (Exxon Mobil), health care (Johnson & Johnson) and retail (Walmart).",
+    "The calm years are January 2017 to December 2019. The crash runs from the S&P 500's high of 19 February 2020 to its low of 23 March 2020, 23 trading days, a short sample for a correlation.",
+    "Shares and bonds are SPY and AGG, with the correlation of their weekly returns within each calendar year."
+   ],
+   "tabs": [
+    {
+     "type": "heatmap",
+     "title": "Six stocks, 2017 to 2019",
+     "x": [
+      "AAPL",
+      "MSFT",
+      "JPM",
+      "XOM",
+      "JNJ",
+      "WMT"
+     ],
+     "y": [
+      "AAPL (Apple)",
+      "MSFT (Microsoft)",
+      "JPM (JPMorgan Chase)",
+      "XOM (Exxon Mobil)",
+      "JNJ (Johnson & Johnson)",
+      "WMT (Walmart)"
+     ],
+     "digits": 2,
+     "values": [
+      [
+       1.0,
+       0.63,
+       0.43,
+       0.37,
+       0.26,
+       0.22
+      ],
+      [
+       0.63,
+       1.0,
+       0.48,
+       0.4,
+       0.37,
+       0.27
+      ],
+      [
+       0.43,
+       0.48,
+       1.0,
+       0.49,
+       0.31,
+       0.25
+      ],
+      [
+       0.37,
+       0.4,
+       0.49,
+       1.0,
+       0.33,
+       0.26
+      ],
+      [
+       0.26,
+       0.37,
+       0.31,
+       0.33,
+       1.0,
+       0.27
+      ],
+      [
+       0.22,
+       0.27,
+       0.25,
+       0.26,
+       0.27,
+       1.0
+      ]
+     ],
+     "label": "Calm years"
+    },
+    {
+     "type": "heatmap",
+     "title": "Six stocks, 19 February to 23 March 2020",
+     "x": [
+      "AAPL",
+      "MSFT",
+      "JPM",
+      "XOM",
+      "JNJ",
+      "WMT"
+     ],
+     "y": [
+      "AAPL (Apple)",
+      "MSFT (Microsoft)",
+      "JPM (JPMorgan Chase)",
+      "XOM (Exxon Mobil)",
+      "JNJ (Johnson & Johnson)",
+      "WMT (Walmart)"
+     ],
+     "digits": 2,
+     "values": [
+      [
+       1.0,
+       0.96,
+       0.89,
+       0.82,
+       0.79,
+       0.83
+      ],
+      [
+       0.96,
+       1.0,
+       0.91,
+       0.85,
+       0.75,
+       0.82
+      ],
+      [
+       0.89,
+       0.91,
+       1.0,
+       0.81,
+       0.72,
+       0.68
+      ],
+      [
+       0.82,
+       0.85,
+       0.81,
+       1.0,
+       0.6,
+       0.63
+      ],
+      [
+       0.79,
+       0.75,
+       0.72,
+       0.6,
+       1.0,
+       0.85
+      ],
+      [
+       0.83,
+       0.82,
+       0.68,
+       0.63,
+       0.85,
+       1.0
+      ]
+     ],
+     "label": "Crash of 2020"
+    },
+    {
+     "type": "bar",
+     "label": "Shares and bonds",
+     "title": "Correlation of US shares and US bonds per year",
+     "x": [
+      "2016",
+      "2017",
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024",
+      "2025"
+     ],
+     "format": "ratio",
+     "series": [
+      {
+       "name": "SPY and AGG, weekly returns",
+       "data": [
+        -0.2079,
+        -0.1739,
+        -0.0736,
+        -0.3662,
+        0.507,
+        -0.1463,
+        0.3833,
+        0.4253,
+        0.2636,
+        -0.2147
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

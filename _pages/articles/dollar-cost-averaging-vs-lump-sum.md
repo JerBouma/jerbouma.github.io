@@ -1,7 +1,7 @@
 ---
 title: "Dollar-Cost Averaging or a Lump Sum? 1871 to 2025"
 seo_title: "Dollar-Cost Averaging vs Lump Sum: 1871 to 2025"
-date: 2027-06-24 15:00:00 +0200
+date: 2029-01-16 15:00:00 +0100
 last_modified_at: 2027-06-24
 permalink: /articles/dollar-cost-averaging-vs-lump-sum
 excerpt: "From 1871 to 2025, putting a sum into US shares at once beat spreading it over a year about two times in three. Spreading lowered the risk, but only because part of the money waited in cash."

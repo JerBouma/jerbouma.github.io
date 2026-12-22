@@ -1,0 +1,648 @@
+{
+ "charts": {
+  "cprof-margins": {
+   "type": "compare",
+   "title": "Margins of Coca-Cola and PepsiCo",
+   "subtitle": "Gross profit, operating income and net income as a share of revenue, fiscal years 2016 to 2025",
+   "source": "Company filings via FinancialModelingPrep, fiscal years 2016 to 2025, retrieved 20 December 2026",
+   "x": [
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ],
+   "format": "percent",
+   "names": {
+    "KO": "Coca-Cola",
+    "PEP": "PepsiCo",
+    "HD": "Home Depot",
+    "LOW": "Lowe's"
+   },
+   "metrics": [
+    {
+     "name": "Gross margin",
+     "series": [
+      {
+       "name": "KO",
+       "data": [
+        0.6067,
+        0.6211,
+        0.619,
+        0.6077,
+        0.5931,
+        0.6027,
+        0.5814,
+        0.5952,
+        0.6106,
+        0.6163
+       ]
+      },
+      {
+       "name": "PEP",
+       "data": [
+        0.5506,
+        0.5467,
+        0.5456,
+        0.5513,
+        0.5482,
+        0.5335,
+        0.5303,
+        0.5421,
+        0.5455,
+        0.5415
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Operating margin",
+     "series": [
+      {
+       "name": "KO",
+       "data": [
+        0.2068,
+        0.2142,
+        0.2668,
+        0.2706,
+        0.2725,
+        0.2667,
+        0.2537,
+        0.2472,
+        0.2123,
+        0.2871
+       ]
+      },
+      {
+       "name": "PEP",
+       "data": [
+        0.1561,
+        0.1618,
+        0.1564,
+        0.1532,
+        0.1432,
+        0.1404,
+        0.1333,
+        0.131,
+        0.1403,
+        0.1224
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Net margin",
+     "series": [
+      {
+       "name": "KO",
+       "data": [
+        0.1559,
+        0.0345,
+        0.1876,
+        0.2394,
+        0.2347,
+        0.2528,
+        0.2219,
+        0.2342,
+        0.2259,
+        0.2734
+       ]
+      },
+      {
+       "name": "PEP",
+       "data": [
+        0.1008,
+        0.0765,
+        0.1935,
+        0.1089,
+        0.1012,
+        0.0959,
+        0.1031,
+        0.0992,
+        0.1043,
+        0.0877
+       ]
+      }
+     ]
+    }
+   ],
+   "note": [
+    "Both companies close their year in late December. Coca-Cola's net margin in 2017 carries a one-time tax charge from the US tax reform of December 2017, and PepsiCo's in 2018 one-off tax benefits from reorganising its international operations. The operating margin is before tax and is not affected."
+   ]
+  },
+  "cprof-returns": {
+   "type": "compare",
+   "title": "Returns on capital of Coca-Cola and PepsiCo",
+   "subtitle": "Return on invested capital, return on equity and return on assets, fiscal years 2016 to 2025",
+   "source": "Company filings via FinancialModelingPrep, fiscal years 2016 to 2025, retrieved 20 December 2026",
+   "x": [
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ],
+   "format": "percent",
+   "names": {
+    "KO": "Coca-Cola",
+    "PEP": "PepsiCo",
+    "HD": "Home Depot",
+    "LOW": "Lowe's"
+   },
+   "metrics": [
+    {
+     "name": "Return on invested capital",
+     "series": [
+      {
+       "name": "KO",
+       "data": [
+        0.1004,
+        0.0213,
+        0.1109,
+        0.1307,
+        0.1092,
+        0.1201,
+        0.1316,
+        0.1361,
+        0.1137,
+        0.1472
+       ]
+      },
+      {
+       "name": "PEP",
+       "data": [
+        0.1565,
+        0.1068,
+        0.2081,
+        0.1723,
+        0.1511,
+        0.1517,
+        0.1697,
+        0.16,
+        0.1643,
+        0.1394
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Return on equity",
+     "series": [
+      {
+       "name": "KO",
+       "data": [
+        0.2685,
+        0.0622,
+        0.3779,
+        0.4961,
+        0.4048,
+        0.462,
+        0.4051,
+        0.4282,
+        0.4186,
+        0.4597
+       ]
+      },
+      {
+       "name": "PEP",
+       "data": [
+        0.5499,
+        0.4419,
+        0.9852,
+        0.4992,
+        0.5042,
+        0.5165,
+        0.5369,
+        0.509,
+        0.5242,
+        0.4286
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Return on assets",
+     "series": [
+      {
+       "name": "KO",
+       "data": [
+        0.0736,
+        0.0143,
+        0.0752,
+        0.1052,
+        0.0892,
+        0.1076,
+        0.102,
+        0.1125,
+        0.1072,
+        0.1276
+       ]
+      },
+      {
+       "name": "PEP",
+       "data": [
+        0.0884,
+        0.0634,
+        0.159,
+        0.0936,
+        0.083,
+        0.0822,
+        0.0965,
+        0.0942,
+        0.0958,
+        0.0797
+       ]
+      }
+     ]
+    }
+   ],
+   "note": [
+    "Return on invested capital is operating income after tax at the effective tax rate, divided by the average of the opening and closing equity plus debt; cash is not deducted. Return on equity is net income over the average shareholders' equity, return on assets net income over average total assets.",
+    "Coca-Cola's 2017 and PepsiCo's 2018 carry one-off tax effects, which move both returns because both are after tax."
+   ]
+  },
+  "cprof-dupont": {
+   "type": "tabs",
+   "title": "Return on equity of Coca-Cola and PepsiCo in three parts",
+   "subtitle": "Net margin \u00d7 asset turnover \u00d7 equity multiplier = return on equity, fiscal years 2016 to 2025",
+   "source": "Company filings via FinancialModelingPrep, fiscal years 2016 to 2025, retrieved 20 December 2026",
+   "tabs": [
+    {
+     "label": "Net margin",
+     "type": "line",
+     "title": "",
+     "x": [
+      "2016",
+      "2017",
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024",
+      "2025"
+     ],
+     "format": "percent",
+     "series": [
+      {
+       "name": "Coca-Cola",
+       "data": [
+        0.1559,
+        0.0345,
+        0.1876,
+        0.2394,
+        0.2347,
+        0.2528,
+        0.2219,
+        0.2342,
+        0.2259,
+        0.2734
+       ]
+      },
+      {
+       "name": "PepsiCo",
+       "data": [
+        0.1008,
+        0.0765,
+        0.1935,
+        0.1089,
+        0.1012,
+        0.0959,
+        0.1031,
+        0.0992,
+        0.1043,
+        0.0877
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Asset turnover",
+     "type": "line",
+     "title": "",
+     "x": [
+      "2016",
+      "2017",
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024",
+      "2025"
+     ],
+     "format": "ratio",
+     "series": [
+      {
+       "name": "Coca-Cola",
+       "data": [
+        0.4723,
+        0.4135,
+        0.4009,
+        0.4395,
+        0.3802,
+        0.4256,
+        0.4596,
+        0.4804,
+        0.4748,
+        0.4669
+       ]
+      },
+      {
+       "name": "PepsiCo",
+       "data": [
+        0.8773,
+        0.8288,
+        0.8213,
+        0.86,
+        0.8208,
+        0.8578,
+        0.9362,
+        0.9495,
+        0.9187,
+        0.9081
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Equity multiplier",
+     "type": "line",
+     "title": "",
+     "x": [
+      "2016",
+      "2017",
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024",
+      "2025"
+     ],
+     "format": "ratio",
+     "series": [
+      {
+       "name": "Coca-Cola",
+       "data": [
+        3.6462,
+        4.3645,
+        5.0249,
+        4.716,
+        4.537,
+        4.2945,
+        3.9724,
+        3.8058,
+        3.9028,
+        3.6013
+       ]
+      },
+      {
+       "name": "PepsiCo",
+       "data": [
+        6.2194,
+        6.973,
+        6.1972,
+        5.3302,
+        6.0717,
+        6.2818,
+        5.5605,
+        5.4045,
+        5.4718,
+        5.3805
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Return on equity",
+     "type": "line",
+     "title": "",
+     "x": [
+      "2016",
+      "2017",
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024",
+      "2025"
+     ],
+     "format": "percent",
+     "series": [
+      {
+       "name": "Coca-Cola",
+       "data": [
+        0.2685,
+        0.0622,
+        0.3779,
+        0.4961,
+        0.4048,
+        0.462,
+        0.4051,
+        0.4282,
+        0.4186,
+        0.4597
+       ]
+      },
+      {
+       "name": "PepsiCo",
+       "data": [
+        0.5499,
+        0.4419,
+        0.9852,
+        0.4992,
+        0.5042,
+        0.5165,
+        0.5369,
+        0.509,
+        0.5242,
+        0.4286
+       ]
+      }
+     ]
+    }
+   ],
+   "note": [
+    "Asset turnover is revenue over average total assets: the sales each dollar of assets brings in. The equity multiplier is average total assets over average equity: the higher it is, the more of the assets is paid for with debt and other liabilities. The three parts multiply into the return on equity of the last tab."
+   ]
+  },
+  "cprof-home-improvement": {
+   "type": "tabs",
+   "title": "Home Depot and Lowe's: equity and returns",
+   "subtitle": "Total equity at each fiscal year end, return on invested capital and return on assets, fiscal years 2016 to 2025",
+   "source": "Company filings via FinancialModelingPrep, fiscal years 2016 to 2025, retrieved 20 December 2026",
+   "tabs": [
+    {
+     "label": "Total equity",
+     "type": "bar",
+     "title": "",
+     "x": [
+      "2016",
+      "2017",
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024",
+      "2025"
+     ],
+     "format": "usd",
+     "series": [
+      {
+       "name": "Home Depot",
+       "data": [
+        4333000000.0,
+        1454000000.0,
+        -1878000000.0,
+        -3116000000.0,
+        3299000000.0,
+        -1696000000.0,
+        1562000000.0,
+        1044000000.0,
+        6640000000.0,
+        12813000000.0
+       ]
+      },
+      {
+       "name": "Lowe's",
+       "data": [
+        6434000000.0,
+        5873000000.0,
+        3644000000.0,
+        1972000000.0,
+        1437000000.0,
+        -4816000000.0,
+        -14254000000.0,
+        -15050000000.0,
+        -14231000000.0,
+        -9917000000.0
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Return on invested capital",
+     "type": "line",
+     "title": "",
+     "x": [
+      "2016",
+      "2017",
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024",
+      "2025"
+     ],
+     "format": "percent",
+     "series": [
+      {
+       "name": "Home Depot",
+       "data": [
+        0.3084,
+        0.3279,
+        0.4252,
+        0.3931,
+        0.3421,
+        0.3816,
+        0.3791,
+        0.3134,
+        0.2688,
+        0.2162
+       ]
+      },
+      {
+       "name": "Lowe's",
+       "data": [
+        0.1639,
+        0.1844,
+        0.1286,
+        0.2109,
+        0.2726,
+        0.3489,
+        0.2996,
+        0.3594,
+        0.3148,
+        0.2566
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Return on assets",
+     "type": "line",
+     "title": "",
+     "x": [
+      "2016",
+      "2017",
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024",
+      "2025"
+     ],
+     "format": "percent",
+     "series": [
+      {
+       "name": "Home Depot",
+       "data": [
+        0.1874,
+        0.1973,
+        0.2512,
+        0.2361,
+        0.2112,
+        0.2307,
+        0.2306,
+        0.198,
+        0.1715,
+        0.1407
+       ]
+      },
+      {
+       "name": "Lowe's",
+       "data": [
+        0.0932,
+        0.0986,
+        0.0661,
+        0.1154,
+        0.1348,
+        0.1841,
+        0.1452,
+        0.1803,
+        0.1635,
+        0.1368
+       ]
+      }
+     ]
+    }
+   ],
+   "note": [
+    "Both companies close their year around the start of February, so fiscal 2025 ended in early 2026 and the call runs to 31 March 2026. The Toolkit shows each fiscal year as the calendar year it mostly falls in.",
+    "Return on equity is left out: with equity close to zero or below it, the ratio swings between large positive and negative values that say nothing about the business. Return on assets is net income over average total assets."
+   ]
+  }
+ }
+}

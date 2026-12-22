@@ -1,10 +1,10 @@
 ---
 title: "Taper Tantrum 2013: 10-Year Yield Up 1.32 Points"
 seo_title: "Taper Tantrum 2013 Explained: Yields, Term Premium, Currencies"
-date: 2029-10-09 15:00:00 +0200
+date: 2032-03-23 15:00:00 +0100
 last_modified_at: 2029-10-09
 permalink: /articles/taper-tantrum-2013
-excerpt: "Between 2 May and 5 September 2013 the 10-year US Treasury yield rose 1.32 percentage points, to 2.98% from 1.66%, while the Federal Reserve kept buying $85 billion of bonds a month. It had only said that it might buy less."
+excerpt: "In 2013 the Federal Reserve only said that it might buy fewer bonds one day, and bond yields and currencies around the world moved as if it already had."
 description: "The taper tantrum of 2013 explained: the 10-year Treasury yield rose 1.32 points in 87 trading days, the term premium 1.30 points and the rupee lost 19.7%."
 layout: single
 classes: wide-sidebar article-document
@@ -13,11 +13,7 @@ collection: article
 tags: [Macroeconomics, History]
 share: true
 series: history
-standfirst: "In the summer of 2013 the Federal Reserve kept buying bonds and left its policy rate alone. Saying that it might slow down later was enough to move bond yields and currencies around the world."
-key_points:
-  - "The 10-year Treasury yield rose 1.32 percentage points in the 87 trading days to 5 September 2013, to 2.98% from 1.66%, its largest rise over that span since June 1996."
-  - "The estimated term premium rose 1.30 points and the expected short rate 0.18 points, and the Indian rupee lost 19.7% against the dollar between 21 May and 28 August 2013."
-  - "Purchases were first cut in January 2014 and ended in October 2014. Over 2014 the yield fell 0.87 points, to 2.17% from 3.04%."
+standfirst: "Five years after the financial crisis, the chairman of the Federal Reserve began to talk about when its bond buying might stop. Markets from New York to Mumbai did not wait to find out."
 cover:
   image: /assets/images/articles/taper-tantrum-2013/cover.jpg
   alt: "Ben Bernanke in a dark suit sits behind a wooden desk with two microphones and gestures with both hands while he speaks, with an American flag and a dark blue curtain behind him."
@@ -28,15 +24,15 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-On Thursday 5 September 2013 the yield on 10-year US Treasury bonds closed at 2.98%. On 2 May, 87 trading days earlier, it had been 1.66%, the lowest level of the year.
+In the spring of 2013 the American economy was still climbing out of the financial crisis of 2008. The Federal Reserve had kept its policy rate close to zero for more than four years, and since the turn of the year it had been buying $85 billion of Treasury bonds and mortgage bonds every month, with no end date. The purchases were meant to keep long-term interest rates low, so that companies would invest and families could afford a mortgage.
 
-What had the Federal Reserve done in those four months to raise the yield by 1.32 percentage points? Its policy rate stayed in the range of 0% to 0.25%, and it bought $85 billion of bonds every month, as it had since January. What changed is that its chairman, Ben Bernanke, said the purchases might slow later in the year, and the market did not wait for that. The episode became known as the taper tantrum, and it shows that the price of a long bond depends on what its largest buyer is expected to do, more than on what that buyer does on the day. I follow it with the daily yields of the U.S. Department of the Treasury from 1990 to 2022, the Treasury's real yields, the term premium estimates of the Federal Reserve Bank of New York and the exchange rates and policy rates of the Bank for International Settlements, and compare it with the taper that was announced in November 2021.
+That spring its chairman, Ben Bernanke, started to talk about when the buying might slow down. He did not stop it, and he did not touch the policy rate. What followed became known as the taper tantrum. How can a central bank move the bond market without doing anything at all? I follow it with the daily yields of the U.S. Department of the Treasury, the term premium estimates of the Federal Reserve Bank of New York and the exchange rates and policy rates of the Bank for International Settlements, and set it against the taper of 2021.
 
-## The 10-Year Yield Rose 1.32 Points in 87 Trading Days
+## A Few Words From Washington Moved the Bond Market
 
-Since [December 2012](https://www.federalreserve.gov/newsevents/pressreleases/monetary20121212a.htm){:target="_blank"} the Federal Reserve had been buying $45 billion of longer-term Treasury securities and $40 billion of mortgage-backed securities a month, without an end date. Its [statement of 1 May 2013](https://www.federalreserve.gov/newsevents/pressreleases/monetary20130501a.htm){:target="_blank"} said that it was "prepared to increase or reduce the pace of its purchases". On 22 May Bernanke [told Congress](https://www.federalreserve.gov/newsevents/testimony/bernanke20130522a.htm){:target="_blank"} that "a premature tightening of monetary policy could lead interest rates to rise temporarily but would also carry a substantial risk of slowing or ending the economic recovery". The [minutes](https://www.federalreserve.gov/monetarypolicy/fomcminutes20130501.htm){:target="_blank"} that came out the same afternoon pointed the other way, because "a number of participants expressed willingness to adjust the flow of purchases downward as early as the June meeting".
+The first signals were mixed. In May Bernanke told Congress that "a premature tightening of monetary policy could lead interest rates to rise temporarily but would also carry a substantial risk of slowing or ending the economic recovery".[^testimony] The minutes of the Fed's spring meeting came out the same afternoon and pointed the other way, because "a number of participants expressed willingness to adjust the flow of purchases downward as early as the June meeting".[^minutes] Investors now had to guess which of the two to believe.
 
-The clearest signal came four weeks later. At his [press conference of 19 June](https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20130619.pdf){:target="_blank"} Bernanke said the committee expected to slow the purchases later in 2013 and to end them "around midyear" in 2014, when the unemployment rate "would likely be in the vicinity of 7 percent". Treasury yields at three maturities through 2013, and the mortgage rate in the second tab:
+In June Bernanke gave a clearer signal. At his press conference he said the committee expected to slow the purchases later in 2013 and to end them around the middle of 2014, once unemployment had come down to about 7%. Until then the purchases had no end date, and now the market had a rough timetable. Yields had already started to climb in May, and over the summer they kept going:
 
 {% capture code_yields %}
 ```python
@@ -61,17 +57,13 @@ mortgage = economics.get_mortgage_rate_30_year()["United States"]
 {% endcapture %}
 {% include ft-chart.html id="tt-yields" src="/assets/data/article-charts.json" label="10-year, 5-year and 2-year US Treasury yields in 2013, and the 30-year fixed mortgage rate" code=code_yields mcp="What were the 2-year, 5-year and 10-year US Treasury par yields on each day from 2 January 2013 to 31 December 2013, how much did each of them rise between 2 May 2013 and 5 September 2013, and what was the weekly 30-year fixed mortgage rate in the United States over the same year?" %}
 
-**The 10-year yield went from 1.66% on 2 May to 2.98% on 5 September 2013, a rise of 1.32 percentage points in 87 trading days.** It had last been that high on 28 July 2011.
+**By early September the 10-year yield had risen from about 1.7% to almost 3%, higher than at any time in the two years before.**
 
-On 21 May, the day before Bernanke spoke to Congress, the yield was already at 1.94%, so 0.28 points of the rise came before the testimony.
+Short-term yields barely moved, since Bernanke had said the policy rate would stay where it was. The move sat in the longer bonds, the very ones the Fed was buying, and households felt it within weeks because American mortgage rates are priced off them. A central bank that was buying mortgage bonds to make home loans cheaper saw the rate on a 30-year mortgage rise by more than a point in a single summer.
 
-The rise was not the same along the curve. The 2-year yield rose 0.32 points over those four months, the 5-year yield 1.20 points and the 30-year yield 1.06 points. A 2-year yield follows the policy rate expected over the next two years, and that expectation hardly moved. The move sat in the maturities the Federal Reserve was buying.
+## Investors Wanted More for Holding a Long Bond
 
-Households noticed it within weeks. The average rate on a 30-year fixed mortgage went from 3.35% in the week of 2 May to 4.58% in the week of 22 August, 1.23 points more and the highest since July 2011. A central bank that was buying mortgage bonds to lower mortgage rates saw them rise by more than a third.
-
-## The Term Premium Rose 1.30 Points and Rate Expectations 0.18
-
-A 10-year yield can be split in two ways, and both say the same about 2013. The first split is between the real yield, which is what inflation-protected Treasuries pay on top of inflation, and the inflation that makes both bonds pay the same. The second is between the average short rate that investors expect over the 10 years and the term premium, the extra return they ask for holding a long bond instead of rolling over short ones. Both splits of the 10-year yield through 2013:
+Why would a long bond fall in price when the central bank still bought as many as before? A 10-year yield is made of two parts. One is the average short-term rate that investors expect over the ten years. The other is the term premium, the extra return they ask for tying up their money in a long bond instead of rolling over short ones. Neither can be observed, but the New York Fed estimates the split every day:
 
 {% capture code_split %}
 ```python
@@ -105,17 +97,15 @@ change_model = model.loc["2013-09-05"] - model.loc["2013-05-02"]
 {% endcapture %}
 {% include ft-chart.html id="tt-split" src="/assets/data/article-charts.json" label="The 10-year real yield and the inflation priced into Treasuries in 2013, and the 10-year term premium and expected short rate" code=code_split mcp="What were the 10-year real yield of US Treasury Inflation-Protected Securities and the 10-year US Treasury par yield on each day from 2 January 2013 to 31 December 2013, and how much did the 10-year term premium and the expected short rate of the Adrian, Crump and Moench model change between 2 May 2013 and 5 September 2013?" %}
 
-The real yield went from -0.62% on 2 May to 0.92% on 5 September, a rise of 1.54 points, which is more than the nominal yield rose.
+**Almost the whole rise came from the term premium, while the expected path of short-term rates hardly changed.**
 
-The inflation priced into the two bonds therefore fell, by 0.22 points to 2.06%. On 7 June the real yield was positive for the first time since January 2012. So expected inflation doesn't explain the sell-off. What investors asked for was a higher return after inflation.
+Two of its economists, Tobias Adrian and Michael Fleming, wrote in August that "nearly all of the recent increase in yields can be explained by a rising term premium".[^lse] Inflation-protected Treasuries point the same way. Their yield rose even more than that of ordinary bonds, which means the return investors asked for after inflation went up, while the inflation they expected came down a little.
 
-**In the model of Adrian, Crump and Moench the term premium rose from 0.27% to 1.57%, or 1.30 points, and the expected short rate over 10 years from 1.39% to 1.57%, or 0.18 points.** Two economists of the New York Fed, Tobias Adrian and Michael Fleming, [reached the same conclusion](https://libertystreeteconomics.newyorkfed.org/2013/08/the-recent-bond-market-selloff-in-historical-perspective/){:target="_blank"} while it was happening. Their estimates of August 2013 "suggest that nearly all of the recent increase in yields can be explained by a rising term premium".
+That was what the Fed had tried to prevent. Bernanke had said that slowing the purchases would be "akin to letting up a bit on the gas pedal as the car picks up speed, not to beginning to apply the brakes".[^presser] My reading is that the premium rose because the purchases had pushed it down in the first place, to below zero in 2012, and once the largest buyer had named a date for leaving, investors wanted to be paid again for the risk. The model shows where the rise sits and can't prove why it happened.
 
-That is what the Federal Reserve had tried to prevent. Bernanke said at the press conference that slowing the purchases would be "akin to letting up a bit on the gas pedal as the car picks up speed, not to beginning to apply the brakes", and that the policy rate would stay where it was long after the purchases ended. The market believed the part about the policy rate, as the 2-year yield shows. My reading is that the premium rose because the purchases had pushed it down in the first place, to -0.14% in June 2012, and the price of a long bond then depended on a buyer who had named a date for leaving. The model shows where the rise sits and can't prove why it happened.
+## The Jobs Report Became the Day to Watch
 
-## Ten Days at Twice the Usual Move Add Up to 1.22 Points
-
-Most of the rise came on a handful of days. A change in a yield says little without knowing what is normal for that market, so I divide each daily change by the standard deviation of the 252 daily changes before it. That gives the move in units of an ordinary day of the year before, which in the summer of 2013 was about 0.04 points. Each day's change of the 10-year yield from May to September 2013 in those units, and the change over 87 trading days since 1990 in the second tab:
+Most of the rise came on a handful of days, when the yield moved several times as much as on an ordinary day of the year before:
 
 {% capture code_moves %}
 ```python
@@ -145,15 +135,15 @@ over_87_days = ten_year.diff(87).dropna()
 {% endcapture %}
 {% include ft-chart.html id="tt-moves" src="/assets/data/article-charts.json" label="Daily changes of the 10-year US Treasury yield in units of volatility from May to September 2013, and the change of the yield over 87 trading days from 1990 to 2022" code=code_moves mcp="How significant was each daily move of the 10-year US Treasury par yield between 1 May 2013 and 30 September 2013, measured as the change in units of its trailing 252-day volatility, and what were the largest rises of that yield over 87 trading days between 1990 and 2022?" %}
 
-**On 10 of the 87 trading days the yield rose by two or more times its usual daily move, and those 10 days add up to 1.22 points, against 1.32 points for the whole rise.** On the other 77 days together the yield rose 0.10 points.
+**The biggest day of the summer came in early July, on a Friday when the Fed said nothing and the monthly jobs report came out.**
 
-Most of those days can be tied to an event. The day of Bernanke's testimony, 22 May, came to 2.2 units and the day of the press conference, 19 June, to 3.2. The largest was Friday 5 July, with 0.21 points and 4.9 units, the highest multiple for a rise since March 1996. The Federal Reserve said nothing that day. The monthly jobs report came out, as it did on 3 May and 7 June, two of the other nine. Because the purchases had been tied to the labour market, every strong jobs figure brought the end of the purchases closer, and the bond market traded it that way.
+Other large days were the ones on which Bernanke spoke. Because he had tied the end of the purchases to the labour market, every strong jobs report brought that end closer, and the bond market traded it that way.
 
-Over 87 trading days the rise of 1.32 points was the largest since June 1996, and no later rise matched it until April 2022. The second tab shows three periods with larger rises between 1990 and 2022, of 1.66 points to May 1994, 1.37 points to June 1996 and 1.60 points to May 2022. In 1994 and in 2022 the Federal Reserve was raising its policy rate. In 2013 the policy rate stayed where it was.
+Rises of this size over four months are rare. Since 1990 only three were larger, in 1994, 1996 and 2022. In 1994, when a [surprise rate rise set off a bond market crash](/articles/bond-market-crash-1994), and again in 2022, the Fed was raising its policy rate quickly.
 
-## The Rupee Lost 19.7% Against the Dollar
+## Money Left the Emerging Markets
 
-The yield on Treasuries is the rate against which the rest of the world borrows in dollars, so the rise did not stay in the United States. During the years of bond purchases, investors had moved money into emerging markets for the higher interest there. A Treasury yield that rises by more than a point makes that trade less attractive, and money that leaves a country has to be exchanged into dollars first. The currencies of India, Brazil and Indonesia against the dollar in 2013, the largest fall of 16 currencies in the second tab and three policy rates in the third:
+In the years of near-zero rates, investors had moved money into emerging markets, where interest rates were higher. A Treasury yield that rises by more than a point makes that trade far less attractive, and money that leaves a country has to be exchanged into dollars on its way out. Over the summer the currencies of countries that relied on foreign money fell hard:
 
 {% capture code_currencies %}
 ```python
@@ -181,30 +171,32 @@ policy = economics.get_central_bank_policy_rate(period="daily")[["Brazil", "Indo
 {% endcapture %}
 {% include ft-chart.html id="tt-currencies" src="/assets/data/article-charts.json" label="The Indian rupee, the Brazilian real and the Indonesian rupiah against the US dollar in 2013, the largest fall of 16 currencies between 21 May and 5 September 2013, and the policy rates of Brazil, Indonesia and India" code=code_currencies mcp="According to the BIS daily exchange rates, how much did the Indian rupee, the Brazilian real, the Indonesian rupiah, the Turkish lira and the South African rand lose against the US dollar between 21 May 2013 and their lowest day up to 5 September 2013, and how did the central bank policy rates of Brazil, Indonesia and India change during 2013?" %}
 
-**The Indian rupee went from 55.42 per dollar on 21 May to 68.98 on 28 August 2013, a loss of 19.7% of its value in dollars and its lowest rate up to that day.**
+**The Indian rupee lost about a fifth of its value against the dollar in three months, and the Brazilian real and the Indonesian rupiah were not far behind.**
 
-The Brazilian real had lost 16.3% by 22 August and the Indonesian rupiah 15.9% by 5 September. Of the 16 currencies in the second tab, 12 fell by 5% or more at some point in those months, while the euro and the Chinese yuan lost less than half a percent.
+Brazil, Indonesia and India raised their interest rates to keep money in the country, even though growth was already slowing. It is the pattern [Mexico went through in 1994](/articles/tequila-crisis-1994), when higher rates in the United States met a country that needed foreign money, though this time no currency peg broke.
 
-Three of the central banks raised rates into a slowing economy to keep money in the country. Brazil's policy rate went from 7.5% in May to 10% at the end of November, Indonesia's from 5.75% to 7.5%, and India's from 7.25% to 7.75% after a cut as late as 3 May. It is the pattern [Mexico went through in 1994](/articles/tequila-crisis-1994), when higher rates in the United States met a country that needed foreign money, though no currency peg broke in 2013.
+Why these countries and not others is still disputed. Barry Eichengreen and Poonam Gupta found that the hardest hit were those that had let their currency rise and their current account deficit widen during the years of purchases, and those with large and liquid financial markets, where investors could sell most easily. In their data lower debt or higher reserves "did not provide insulation".[^eg] An IMF staff note of 2014 concluded that the pressure was "more subdued in countries with stronger fundamentals, deeper financial markets, and better growth prospects".[^imf] The exchange rates show who fell and when, and can't settle which of the two is right.
 
-Why these countries and not others is disputed. Barry Eichengreen and Poonam Gupta [found](https://ideas.repec.org/p/wbk/wbrwps/6754.html){:target="_blank"} that the countries hit hardest were those that had let their currency appreciate and their current account deficit widen during the years of purchases, and those with large and liquid financial markets, where investors could sell most easily. In their data lower debt or higher reserves "did not provide insulation". An [IMF staff note](https://www.imf.org/external/pubs/ft/sdn/2014/sdn1409.pdf){:target="_blank"} of 2014 concluded that pressure was "more subdued in countries with stronger fundamentals, deeper financial markets, and better growth prospects". The exchange rates here show who fell and when, and can't settle which of the two is right.
+## When the Cuts Came, Nobody Panicked
 
-## Yields Fell 0.87 Points While the Purchases Were Cut
-
-The slowdown that markets had priced for September did not come. On 18 September 2013 the committee [decided](https://www.federalreserve.gov/newsevents/pressreleases/monetary20130918a.htm){:target="_blank"} "to await more evidence that progress will be sustained before adjusting the pace of its purchases", and named "the tightening of financial conditions observed in recent months" as a risk to the economy. The 10-year yield fell 0.17 points that day, 3.7 times its usual move. The 10-year yield through 2013 and 2014, and the Federal Reserve's balance sheet in the second tab:
+By September the market expected the first cut, and it did not come. The committee decided "to await more evidence that progress will be sustained before adjusting the pace of its purchases", and named the tightening of financial conditions of recent months as a risk to the economy.[^sept] The Fed was worried about the very rise in yields that its own words had caused, and the yield fell sharply that day. The first cut was announced in December, a small one of $10 billion a month, and more cuts followed at the meetings of 2014 until the purchases ended that October:
 
 {% capture code_taper %}
 ```python
 # pip install financetoolkit
 from financetoolkit import Economics, FixedIncome
 
-fixedincome = FixedIncome(start_date="2013-01-02", end_date="2014-12-31")
+fixedincome = FixedIncome(start_date="2013-01-02", end_date="2025-12-31")
 
 ten_year = fixedincome.get_treasury_rates()["10 Year"].dropna()
 ten_year.index = ten_year.index.astype(str)
 
-# the change over 2014, in points
+# the first tab: 2013 and 2014, and the change over 2014 in points
+two_years = ten_year.loc["2013-01-02":"2014-12-31"]
 change_2014 = ten_year.loc["2014-12-31"] - ten_year.loc["2013-12-31"]
+
+# the third tab: the same yield up to the end of 2025
+end_2025 = ten_year.loc["2025-12-31"]
 
 economics = Economics(start_date="2013-01-01", end_date="2014-12-31")
 
@@ -213,21 +205,17 @@ assets = economics.get_central_bank_balance_sheet(countries="United States", per
 assets = assets * 1_000_000
 ```
 {% endcapture %}
-{% include ft-chart.html id="tt-taper" src="/assets/data/article-charts.json" label="The 10-year US Treasury yield in 2013 and 2014, and the total assets of the Federal Reserve" code=code_taper mcp="What was the 10-year US Treasury par yield on each day from 2 January 2013 to 31 December 2014, how much did it change between 31 December 2013 and 31 December 2014, and what were the weekly total assets of the Federal Reserve over those two years?" %}
+{% include ft-chart.html id="tt-taper" src="/assets/data/article-charts.json" label="The 10-year US Treasury yield in 2013 and 2014, the total assets of the Federal Reserve, and the 10-year yield from 2013 to 2025" code=code_taper mcp="What was the 10-year US Treasury par yield on each day from 2 January 2013 to 31 December 2025, how much did it change between 31 December 2013 and 31 December 2014, what was it on 31 December 2025, and what were the weekly total assets of the Federal Reserve in 2013 and 2014?" %}
 
-The cut came three months later. On 18 December 2013 the committee [announced](https://www.federalreserve.gov/newsevents/pressreleases/monetary20131218a.htm){:target="_blank"} that from January it would buy $40 billion of Treasuries and $35 billion of mortgage-backed securities a month, $10 billion less in total.
+**In the year the purchases were cut to zero, the 10-year yield fell by almost a point.**
 
-The yield rose 0.04 points that day, to 2.89%. More cuts followed at the meetings of 2014, and on 29 October 2014 the committee "[decided to conclude its asset purchase program](https://www.federalreserve.gov/newsevents/pressreleases/monetary20141029a.htm){:target="_blank"}".
+That makes sense if a bond's price moves when the expected path of purchases changes. By January 2014 the whole path had been in the price for half a year, and each cut that came as announced added nothing new. Other things pulled yields down in 2014 too, such as lower inflation and falling yields in Europe, and the data can't separate them from the purchases.
 
-**The 10-year yield ended 2013 at 3.04%, its high of the year, and ended 2014 at 2.17%, so it fell 0.87 points in the year in which the purchases were cut to zero.**
+Low yields lasted long after the purchases ended. In the summer of 2020, when the pandemic closed much of the economy and the Fed bought bonds again, the 10-year yield fell to about half a percent. It climbed to almost 5% in the autumn of 2023, after the Fed had raised its rate quickly to fight the highest inflation in forty years. At the end of December 2025 it was 4.18%, well above anything the tantrum had reached.
 
-The estimated term premium fell from 1.86% to 0.03% over the same year. Meanwhile the balance sheet kept growing, from $3.32 trillion in the second week of May 2013 to $4.49 trillion at the end of October 2014.
+## Then and Now: In 2021 the Fed Gave Fair Warning
 
-So the yield rose while the Federal Reserve bought at full pace and fell while it bought less every few weeks. That makes sense only if the price of a bond moves when the expected path of purchases changes. By January 2014 the whole path had been in the price for half a year, and each cut that came as announced changed nothing about it. Other things pulled yields down in 2014 too, such as lower inflation and falling yields in Europe, and these charts can't separate them from the purchases.
-
-## Then and Now: In 2021 the Same Signal Moved the Yield 0.29 Points
-
-The Federal Reserve got a second attempt eight years later. It had been buying $120 billion of bonds a month, and on 27 August 2021 its chairman Jerome Powell [said](https://www.federalreserve.gov/newsevents/speech/powell20210827a.htm){:target="_blank"} at Jackson Hole that it "could be appropriate to start reducing the pace of asset purchases" before the end of 2021. On 3 November 2021 the committee [decided](https://www.federalreserve.gov/newsevents/pressreleases/monetary20211103a.htm){:target="_blank"} to cut the purchases by $15 billion a month, and on 15 December it [doubled](https://www.federalreserve.gov/newsevents/pressreleases/monetary20211215a.htm){:target="_blank"} that to $30 billion. The change of the 10-year yield over the 87 trading days after each signal, and the yields of 2021 in the second tab:
+The Fed had a second go eight years later, and this time it prepared the ground. It had been buying $120 billion of bonds a month since the pandemic. In August 2021 its chairman Jerome Powell said at the central bankers' meeting at Jackson Hole that it "could be appropriate to start reducing the pace of asset purchases" before the end of the year.[^powell] The cuts started in November and were doubled in December:
 
 {% capture code_then_now %}
 ```python
@@ -261,15 +249,24 @@ change = parts.loc["2021-12-31"] - parts.loc["2021-08-26"]
 {% endcapture %}
 {% include ft-chart.html id="tt-then-now" src="/assets/data/article-charts.json" label="The change of the 10-year US Treasury yield over the 87 trading days after 21 May 2013 and after 26 August 2021, and the 10-year yield, the 2-year yield and the 10-year term premium in the second half of 2021" code=code_then_now mcp="How much did the 10-year US Treasury par yield change between 21 May 2013 and 24 September 2013 and between 26 August 2021 and 3 January 2022, and how much did the 2-year US Treasury par yield and the 10-year term premium of the Adrian, Crump and Moench model change between 26 August 2021 and 31 December 2021?" %}
 
-**In the 87 trading days after 26 August 2021 the 10-year yield rose 0.29 points, against 0.73 points over the same span after 21 May 2013 and 1.04 points at the highest point of that span.** On the day of the decision itself, 3 November 2021, the yield rose 0.04 points, which is one ordinary day. Between Powell's speech and 3 January 2022 no day came to three times the usual move upwards, where the rise of 2013 had five.
+**After the warning of 2021 the 10-year yield rose less than half as much as it had over the same span in 2013.**
 
-In 2021 the other half of the yield moved. Between 26 August and 31 December 2021 the 2-year yield rose 0.48 points and the estimated term premium fell 0.17 points. Over the 87 trading days after 21 May 2013 it was the reverse, with 0.09 points for the 2-year yield and 0.82 points for the premium. In 2021 investors expected rate rises to come sooner, and they did not ask more for holding the long bond.
+The rise also came from a different place. In 2021 the 2-year yield moved and the term premium fell. With prices rising fast, investors expected rate rises to come sooner, and they did not ask more for holding a long bond.
 
-In 2021 the signal came more than two months before the decision, in a prepared speech. In 2013 the market had to piece it together within three weeks from a statement, a testimony and a set of minutes that did not say the same thing. I take from the two episodes that a bond market can absorb the end of a purchase programme, and reacts when it has to guess at it. To see which of the two is happening I would watch the term premium next to the 2-year yield, and the daily change of the 10-year yield in units of its own volatility. A week with several days above two units and a 2-year yield that stays put is the pattern of 2013. The comparison has a limit, because in 2021 the purchases were ended to fight inflation and in 2013 the recovery was the reason, so the two tapers did not meet the same market.
+I take from the two episodes that a bond market can absorb the end of a purchase programme that is announced well ahead, and reacts when it has to guess at it. To tell the two apart while it happens, I would watch the term premium next to the 2-year yield, since a jump in the premium while the 2-year yield stays put is the pattern of 2013. The comparison has a limit, because in 2021 the purchases were ended to fight inflation and in 2013 the recovery was the reason, so the two tapers did not meet the same market.
+
+[^testimony]: [Ben Bernanke, testimony to Congress, 22 May 2013](https://www.federalreserve.gov/newsevents/testimony/bernanke20130522a.htm){:target="_blank"}
+[^minutes]: [Federal Reserve, minutes of the meeting of 30 April and 1 May 2013](https://www.federalreserve.gov/monetarypolicy/fomcminutes20130501.htm){:target="_blank"}
+[^presser]: [Federal Reserve, transcript of the press conference of 19 June 2013](https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20130619.pdf){:target="_blank"}
+[^lse]: [Tobias Adrian and Michael Fleming, Liberty Street Economics, August 2013](https://libertystreeteconomics.newyorkfed.org/2013/08/the-recent-bond-market-selloff-in-historical-perspective/){:target="_blank"}
+[^eg]: [Barry Eichengreen and Poonam Gupta, World Bank Policy Research Working Paper 6754](https://ideas.repec.org/p/wbk/wbrwps/6754.html){:target="_blank"}
+[^imf]: [IMF Staff Discussion Note 14/09, September 2014](https://www.imf.org/external/pubs/ft/sdn/2014/sdn1409.pdf){:target="_blank"}
+[^sept]: [Federal Reserve, statement of 18 September 2013](https://www.federalreserve.gov/newsevents/pressreleases/monetary20130918a.htm){:target="_blank"}
+[^powell]: [Jerome Powell, speech at Jackson Hole, 27 August 2021](https://www.federalreserve.gov/newsevents/speech/powell20210827a.htm){:target="_blank"}
 
 ### Data and method
 
-**Source:** the daily par yield curve rates of the U.S. Department of the Treasury, 1990 to 2022; the Treasury's daily par real yield curve rates of Treasury Inflation-Protected Securities, 2013; the daily term premium estimates of the Federal Reserve Bank of New York after Adrian, Crump and Moench, 2012 to 2021; Freddie Mac's weekly Primary Mortgage Market Survey, 2013; the Federal Reserve's weekly H.4.1 release, 2013 and 2014; and the daily bilateral exchange rates and central bank policy rates of the Bank for International Settlements, 2013.
+**Source:** the daily par yield curve rates of the U.S. Department of the Treasury, 1990 to 2022, and to 31 December 2025 for the last tab of the fifth chart; the Treasury's daily par real yield curve rates of Treasury Inflation-Protected Securities, 2013; the daily term premium estimates of the Federal Reserve Bank of New York after Adrian, Crump and Moench, 2012 to 2021; Freddie Mac's weekly Primary Mortgage Market Survey, 2013; the Federal Reserve's weekly H.4.1 release, 2013 and 2014; and the daily bilateral exchange rates and central bank policy rates of the Bank for International Settlements, 2013.
 
 **How the series is built:** the Treasury derives a par yield for each maturity from the closing prices of its most recently auctioned securities. The real yield is the same kind of par yield for inflation-protected Treasuries, which pay consumer price inflation on top of their yield. The term premium comes from a model that splits a fitted zero-coupon yield into the expected average short rate and a premium. The exchange rates are one reference rate per day in national currency per US dollar.
 

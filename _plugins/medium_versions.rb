@@ -14,7 +14,9 @@ require "kramdown"
 # - each chart becomes a static image, /assets/images/medium/<chart id>.png,
 #   rendered in the deploy by _scripts/build-medium-images.js from the list
 #   this plugin writes to /assets/images/medium/manifest.json. A chart with tabs
-#   becomes one image per tab (<chart id>-1.png, -2.png, ...), a dashboard of
+#   becomes one image without tab buttons (<chart id>.png) with its tabs as panels:
+#   two side by side, three as two side by side and one full width below, four as
+#   a grid of 2x2 (the layout is made in _scripts/build-medium-images.js); a dashboard of
 #   charts (.mcp-show__grid) one image named after its first chart (-grid.png);
 # - tables become aligned plain-text code blocks;
 # - ## headings become Medium's large heading (h3), ### its small one (h4);
@@ -235,15 +237,14 @@ module MediumVersions
       grids << found[0][0]
       figure("#{url}#{IMAGES}/#{found[0][0]}-grid.png", found.map(&:last).join("; "))
     end
-    text.gsub!(/\{%\s*include ft-chart\.html\s+id="([^"]+)"[^%]*?label="([^"]*)"[^%]*%\}/) do
+    text.gsub!(/\{%\s*include ft-chart\.html\s+id="([^"]+)"[^%]*?label="([^"]*)"(?:(?!%\}).)*%\}/m) do
       id, label = Regexp.last_match(1), Regexp.last_match(2)
       spec = chart_specs(site)[id] || {}
       if spec["type"] == "tabs" && spec["tabs"].is_a?(Array) && spec["tabs"].length > 1
-        # every tab becomes its own image, in order: the text above a chart refers to
-        # its tabs ("in the second tab ...") and Medium has no tabs to click
+        # Medium has no tabs to click: all tabs sit in one image, as panels next to each other
         tabs = spec["tabs"]
         charts << { "id" => id, "tabs" => tabs.length }
-        tabs.each_with_index.map { |tab, i| figure("#{url}#{IMAGES}/#{id}-#{i + 1}.png", "#{label}: #{tab['label']}") }.join("\n\n")
+        figure("#{url}#{IMAGES}/#{id}.png", "#{label}: #{tabs.map { |tab| tab['label'] }.join(', ')}")
       else
         charts << { "id" => id, "tabs" => 0 }
         figure("#{url}#{IMAGES}/#{id}.png", label)
@@ -278,9 +279,15 @@ module MediumVersions
   # their images before the article is live. Under /m7r4, so robots.txt keeps it out too.
   def chart_page(site, slug, article)
     page = Jekyll::PageWithoutAFile.new(site, site.source, "m7r4/charts", "#{slug}.html")
-    includes = article.content.scan(/\{%\s*include ft-chart\.html\s+id="([^"]+)"[^%]*?label="([^"]*)"[^%]*%\}/)
-                      .map { |id, label| %({% include ft-chart.html id="#{id}" src="/assets/data/article-charts.json" label="#{label}" %}) }
-    page.content = (includes + ["{% include ft-charts-script.html %}"]).join("\n\n")
+    # a dashboard keeps its grid, so its image can be drawn as it is on the article
+    blocks = article.content.scan(%r{<div class="mcp-show__grid">\n.*?\n</div>\n|\{%-?\s*include ft-chart\.html(?:(?!%\}).)*%\}}m).map do |block|
+      next block if block.start_with?("<div")
+
+      id = block[/id="([^"]+)"/, 1]
+      label = block[/label="([^"]*)"/, 1]
+      %({% include ft-chart.html id="#{id}" src="/assets/data/article-charts.json" label="#{label}" %})
+    end
+    page.content = (blocks + ["{% include ft-charts-script.html %}"]).join("\n\n")
     page.data.merge!("permalink" => "/m7r4/charts/#{slug}", "title" => "Charts", "layout" => "single", "classes" => "wide-sidebar article-document",
                      "author_profile" => false, "sitemap" => false, "noindex" => true, "search" => false, "share" => false)
     page

@@ -1,7 +1,7 @@
 ---
 title: "Russia's 1998 Default: How the Rouble Lost 70%"
 seo_title: "Russia 1998 Financial Crisis: Default and a 70% Rouble Fall"
-date: 2028-04-11 15:00:00 +0200
+date: 2029-08-21 15:00:00 +0200
 last_modified_at: 2028-04-11
 permalink: /articles/russia-1998-default
 excerpt: "In the summer of 1998 Russia stopped paying on its rouble debt and gave up its exchange rate. By the end of the year a rouble was worth less than a third of what it had been."

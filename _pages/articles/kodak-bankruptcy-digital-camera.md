@@ -1,6 +1,6 @@
 ---
 title: "Kodak's Bankruptcy: It Went Digital and Lost the Profit"
-date: 2027-08-24 15:00:00 +0200
+date: 2028-05-16 15:00:00 +0200
 last_modified_at: 2027-08-24
 permalink: /articles/kodak-bankruptcy-digital-camera
 excerpt: "Kodak built the first digital camera and moved to digital faster than its customers, but the new products kept far less of each sale."

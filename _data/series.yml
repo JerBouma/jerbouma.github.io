@@ -1,14 +1,18 @@
 # Article series: an article joins one with `series: <key>` in its front matter. The part
 # number follows the publication date (_includes/article__series.html).
 history:
-  name: Economic history
+  name: Economic History
   url: /insights?tag=history
-  note: A series on economic shocks, read from long historical data. A new part appears every other Tuesday, alternating with the company history series.
+  note: A series on economic shocks, read from long historical data. A new part appears every fourth Tuesday, in turn with the other three series.
 company:
-  name: Company history
+  name: Company History
   url: /insights?tag=company-history
-  note: A series on turning points in the history of listed companies, read from their share prices and financial statements. A new part appears every other Tuesday, alternating with the economic history series.
+  note: A series on turning points in the history of listed companies, read from their share prices and financial statements. A new part appears every fourth Tuesday, in turn with the other three series.
 ideas:
   name: Tested on data
   url: /insights?tag=tested-on-data
-  note: A series that checks one idea from finance theory or one well-known market pattern against long historical data. A new part appears every Thursday.
+  note: A series that checks one idea from finance theory or one well-known market pattern against long historical data. A new part appears every fourth Tuesday, in turn with the other three series.
+howto:
+  name: Finance How-to
+  url: /insights?tag=finance-how-to
+  note: A series of task-led articles that answer one practical question, such as connecting an assistant to live financial data, finding stocks and ETFs with it, or getting a number in Python. A new part appears every fourth Tuesday, in turn with the other three series.

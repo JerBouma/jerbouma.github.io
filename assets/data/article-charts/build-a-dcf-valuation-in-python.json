@@ -1,0 +1,326 @@
+{
+ "charts": {
+  "dcfhow-value": {
+   "type": "tabs",
+   "title": "Value per share and where it comes from",
+   "subtitle": "Five-year DCF at 5% growth, an 8% discount rate and 2.5% growth after year five",
+   "source": "Financial statements and prices of MSFT, PEP and MCD via FinancialModelingPrep, valuation by the Finance Toolkit, data to 31 December 2025",
+   "tabs": [
+    {
+     "label": "Value per share",
+     "type": "bar",
+     "title": "",
+     "x": [
+      "Microsoft",
+      "PepsiCo",
+      "McDonald's"
+     ],
+     "format": "price",
+     "series": [
+      {
+       "name": "Intrinsic value",
+       "data": [
+        192.89,
+        82.95,
+        176.38
+       ]
+      },
+      {
+       "name": "Share price, end of 2025",
+       "data": [
+        483.62,
+        143.52,
+        305.63
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Where the value comes from",
+     "type": "bar",
+     "title": "",
+     "x": [
+      "Microsoft",
+      "PepsiCo",
+      "McDonald's"
+     ],
+     "format": "usd",
+     "series": [
+      {
+       "name": "Cash flows of the five years",
+       "data": [
+        322447603470.0,
+        34159184692.0,
+        39907974438.0
+       ]
+      },
+      {
+       "name": "Terminal value",
+       "data": [
+        1135107037060.0,
+        120250020490.0,
+        140487391227.0
+       ]
+      }
+     ]
+    }
+   ],
+   "note": [
+    "The base is each company's Free Cash Flow to the Firm of its latest fiscal year (Microsoft to June 2025, PepsiCo and McDonald's to December 2025), grown by 5% a year for five years. The terminal value grows the fifth year's cash flow by 2.5% a year forever. Both are discounted at 8%.",
+    "Intrinsic value: the enterprise value plus cash and short-term investments, minus debt, minority interest and preferred stock, divided by the diluted shares. Both bars of the second tab are present values, in US dollars."
+   ]
+  },
+  "dcfhow-sensitivity": {
+   "type": "tabs",
+   "title": "PepsiCo's value per share under other assumptions",
+   "subtitle": "Five-year DCF of PepsiCo, against the share price at the end of 2025",
+   "source": "Financial statements and prices of PEP via FinancialModelingPrep, valuation by the Finance Toolkit, data to 31 December 2025",
+   "tabs": [
+    {
+     "label": "Discount rate",
+     "type": "line",
+     "title": "",
+     "xname": "Discount rate",
+     "x": [
+      "6%",
+      "7%",
+      "8%",
+      "9%",
+      "10%"
+     ],
+     "format": "price",
+     "series": [
+      {
+       "name": "1.5% after year five",
+       "data": [
+        113.17,
+        86.92,
+        68.76,
+        55.44,
+        45.27
+       ]
+      },
+      {
+       "name": "2.5% after year five",
+       "data": [
+        147.9,
+        108.21,
+        82.95,
+        65.48,
+        52.67
+       ]
+      },
+      {
+       "name": "3.5% after year five",
+       "data": [
+        210.41,
+        141.65,
+        103.46,
+        79.16,
+        62.34
+       ]
+      },
+      {
+       "name": "Share price",
+       "data": [
+        143.52,
+        143.52,
+        143.52,
+        143.52,
+        143.52
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Growth in the first five years",
+     "type": "line",
+     "title": "",
+     "xname": "Growth a year",
+     "x": [
+      "0%",
+      "2%",
+      "4%",
+      "6%",
+      "8%",
+      "10%"
+     ],
+     "format": "price",
+     "series": [
+      {
+       "name": "Intrinsic value",
+       "data": [
+        60.72,
+        69.12,
+        78.17,
+        87.91,
+        98.37,
+        109.6
+       ]
+      },
+      {
+       "name": "Share price",
+       "data": [
+        143.52,
+        143.52,
+        143.52,
+        143.52,
+        143.52,
+        143.52
+       ]
+      }
+     ]
+    }
+   ],
+   "note": [
+    "Discount rate: 5% growth in the first five years and 1.5%, 2.5% or 3.5% growth after them. Growth in the first five years: an 8% discount rate and 2.5% growth after year five. Every point is one call of the intrinsic valuation; everything else stays the same."
+   ]
+  },
+  "dcfhow-implied": {
+   "type": "bar",
+   "title": "Growth the share price implies",
+   "subtitle": "Yearly cash flow growth over five years that makes the DCF value equal the price at the end of 2025",
+   "source": "Financial statements and prices of MSFT, PEP and MCD via FinancialModelingPrep, valuation by the Finance Toolkit, data to 31 December 2025",
+   "x": [
+    "Microsoft",
+    "PepsiCo",
+    "McDonald's"
+   ],
+   "format": "percent",
+   "series": [
+    {
+     "name": "Implied by the share price",
+     "data": [
+      0.2779,
+      0.1532,
+      0.1491
+     ]
+    },
+    {
+     "name": "Achieved, 2016 to 2025",
+     "data": [
+      0.151,
+      -0.0016,
+      0.0597
+     ]
+    }
+   ],
+   "note": [
+    "Implied by the share price: the reverse DCF, which solves for the yearly growth of the Free Cash Flow to the Firm over five years at which the value per share equals the share price, with an 8% discount rate and 2.5% growth after year five.",
+    "Achieved: the compound yearly growth of the Free Cash Flow to the Firm from fiscal 2016 to fiscal 2025, from the Toolkit's free cash flow to firm."
+   ]
+  },
+  "dcfhow-coca-cola": {
+   "type": "tabs",
+   "title": "Coca-Cola's cash flow and the value it gives",
+   "subtitle": "Coca-Cola, fiscal years 2016 to 2025",
+   "source": "Financial statements and prices of KO via FinancialModelingPrep, valuation by the Finance Toolkit, data to 31 December 2025",
+   "tabs": [
+    {
+     "label": "Cash flow",
+     "type": "bar",
+     "title": "",
+     "x": [
+      "2016",
+      "2017",
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024",
+      "2025"
+     ],
+     "format": "usd",
+     "series": [
+      {
+       "name": "Operating profit after tax",
+       "data": [
+        6969438299.0,
+        1444073295.0,
+        7205878663.0,
+        8401882996.0,
+        7168806647.0,
+        8133571992.0,
+        8934625963.0,
+        9346945105.0,
+        8131194253.0,
+        11300874734.0
+       ]
+      },
+      {
+       "name": "Free Cash Flow to the Firm",
+       "data": [
+        6273438299.0,
+        4558073295.0,
+        5503878663.0,
+        8078882996.0,
+        8217806647.0,
+        9543571992.0,
+        8105625963.0,
+        7776945105.0,
+        908194253.0,
+        3030874734.0
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Value per share",
+     "type": "line",
+     "title": "",
+     "x": [
+      "2016",
+      "2017",
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024",
+      "2025"
+     ],
+     "format": "price",
+     "series": [
+      {
+       "name": "Intrinsic value",
+       "data": [
+        24.44,
+        15.22,
+        19.59,
+        30.79,
+        31.23,
+        37.93,
+        31.68,
+        30.04,
+        -3.19,
+        6.39
+       ]
+      },
+      {
+       "name": "Share price",
+       "data": [
+        41.46,
+        45.88,
+        47.35,
+        55.35,
+        54.84,
+        59.21,
+        63.61,
+        58.93,
+        62.26,
+        69.91
+       ]
+      }
+     ]
+    }
+   ],
+   "note": [
+    "Operating profit after tax is the NOPAT, the operating income after the effective tax rate. The Free Cash Flow to the Firm deducts capital spending net of depreciation and the increase in working capital from it. The low operating profit after tax of 2017 comes from the one-time tax charge of the US tax reform of December 2017, which raised the effective tax rate of that year.",
+    "Value per share: the intrinsic valuation of every year from that year's cash flow, cash, debt and shares, at 5% growth, an 8% discount rate and 2.5% growth after year five, against the close of the last trading day of the year."
+   ]
+  }
+ }
+}

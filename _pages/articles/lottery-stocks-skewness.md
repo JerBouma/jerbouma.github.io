@@ -1,7 +1,7 @@
 ---
 title: "Do Lottery Stocks Underperform? 36 Years of the S&P 500"
 seo_title: "Lottery Stocks and Skewness: The MAX Effect in the S&P 500"
-date: 2028-03-30 15:00:00 +0200
+date: 2031-11-04 15:00:00 +0100
 last_modified_at: 2028-03-30
 permalink: /articles/lottery-stocks-skewness
 excerpt: "From 1990 to 2025, the S&P 500 members with the biggest one-day jumps earned about the same as the calmest ones, while their value swung almost twice as much. For the market risk they carried, they fell behind."

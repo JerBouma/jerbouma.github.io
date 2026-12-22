@@ -1,7 +1,7 @@
 ---
 title: "Russia's 2014 Rouble Crisis: A 17% Rate Overnight"
 seo_title: "Russian Ruble Crisis 2014: Oil, Sanctions and a 17% Rate"
-date: 2028-12-05 15:00:00 +0100
+date: 2030-12-10 15:00:00 +0100
 last_modified_at: 2028-12-05
 permalink: /articles/russian-ruble-crisis-2014
 excerpt: "In 2014 falling oil and Western sanctions halved the rouble, and the central bank chose to let it fall and keep its reserves."

@@ -68,7 +68,7 @@ def charts() -> dict:
         raise SystemExit("Set FINANCIAL_MODELING_PREP_KEY first.")
     out = {}
 
-    toolkit = Toolkit(["^GSPC"], api_key=API_KEY, start_date="1927-12-30", end_date="2024-12-31", benchmark_ticker=None, progress_bar=False)
+    toolkit = Toolkit(["^GSPC"], api_key=API_KEY, start_date="1927-12-30", end_date="2025-12-31", benchmark_ticker=None, progress_bar=False)
     sp500 = toolkit.get_historical_data()["Close"].astype(float)
     if isinstance(sp500, pd.DataFrame):
         sp500 = sp500.iloc[:, 0]
@@ -107,18 +107,24 @@ def charts() -> dict:
     # 2. the fall: the daily closes and the distance to the record of 11 January 1973
     index = sp500.loc["1972-01-03":"1975-12-31"].to_frame("close")
     below = (sp500 / sp500.loc["1973-01-11"] - 1).loc["1973-01-11":"1980-07-17"].to_frame("below")
+    # the closes up to the end of 2025 are only for the longer tab: the last close of each month
+    since_1972 = sp500.loc["1972-01-03":"2025-12-31"]
+    since_1972 = since_1972.groupby(since_1972.index.str[:7]).last().to_frame("close")
+    events = [{"x": "1973-10-19", "label": "Oil embargo"}, {"x": "1974-08-09", "label": "Nixon resigns"}]
     out["nf-fall"] = {
         "type": "tabs",
         "title": "The fall of 1973 and 1974",
-        "subtitle": "Daily close of the S&P 500, 3 January 1972 to 31 December 1975, and its distance to the record close of 11 January 1973, to the next record on 17 July 1980",
+        "subtitle": "Daily close of the S&P 500, 3 January 1972 to 31 December 1975, its distance to the record close of 11 January 1973, to the next record on 17 July 1980, and its close at the end of each month from January 1972 to December 2025",
         "note": [
-            "The index closed at a record 120.24 on 11 January 1973 and at 62.28 on 3 October 1974, which is 48.2% lower, 436 trading days later.",
-            "The S&P 500 is a price index: dividends are not in it.",
+            "The index closed at a record 120.24 on 11 January 1973 and at 62.28 on 3 October 1974, which is 48.2% lower, 436 trading days later. The 20% mark below the record was passed on 27 November 1973, and from the low the index rose 44.8% by the end of 1975, still 25.0% below the record.",
+            "The S&P 500 is a price index: dividends are not in it. On 31 December 2025 it closed at 6,845.50, about 57 times the record of 1973. On Robert Shiller's monthly data, consumer prices were 7.6 times their level of January 1973 in December 2025, and the index after consumer prices 7.6 times its level of that month.",
+            "The third tab has a log scale, so equal distances are equal percentage changes.",
         ],
         "source": INDEX_SOURCE,
         "tabs": [
-            tab("Index", chart("line", "S&P 500, daily close", index, {"close": "S&P 500"}, "number", 2)),
-            tab("From its record", chart("line", "S&P 500, distance to its record close", below, {"below": "Against the record of 11 January 1973"}, "percent", 4, area="down")),
+            tab("Index", chart("line", "S&P 500, daily close", index, {"close": "S&P 500"}, "number", 2, markers=events)),
+            tab("From its record", chart("line", "S&P 500, distance to its record close", below, {"below": "Against the record of 11 January 1973"}, "percent", 4, area="down", markers=events)),
+            tab("1972 to 2025", chart("line", "S&P 500, close at the end of each month, 1972 to 2025", since_1972, {"close": "S&P 500"}, "number", 2, log=True)),
         ],
     }
 

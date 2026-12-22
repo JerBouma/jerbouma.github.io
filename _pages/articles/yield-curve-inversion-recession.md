@@ -1,7 +1,7 @@
 ---
 title: "The Yield Curve as a Recession Signal"
 seo_title: "Yield Curve Inversion and Recession: Every US Signal Since 1962"
-date: 2027-04-01 15:00:00 +0200
+date: 2028-02-15 15:00:00 +0100
 last_modified_at: 2027-04-01
 permalink: /articles/yield-curve-inversion-recession
 excerpt: "Every US recession since 1962 came after long-term Treasury yields fell below short-term ones, usually about a year earlier. But two of the nine warnings were false alarms, and in four other large economies fewer than half came true."

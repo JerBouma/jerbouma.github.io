@@ -1,7 +1,7 @@
 ---
 title: "The 1982 Tylenol Recall Cost J&J's Shares Six Weeks"
 seo_title: "Tylenol Recall 1982: Johnson & Johnson's Stock and the Cost"
-date: 2027-02-09 15:00:00 +0100
+date: 2027-04-20 15:00:00 +0200
 last_modified_at: 2027-02-09
 permalink: /articles/tylenol-recall-1982
 excerpt: "In 1982 someone put cyanide in Tylenol capsules and seven people died. Johnson & Johnson took the capsules off the shelves everywhere, and its customers came back sooner than the advertising world expected."

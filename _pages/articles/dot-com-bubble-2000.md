@@ -1,6 +1,6 @@
 ---
 title: "Dot-Com Bubble Explained: The Nasdaq's 78% Fall"
-date: 2027-05-25 15:00:00 +0200
+date: 2027-11-16 15:00:00 +0100
 last_modified_at: 2027-05-25
 permalink: /articles/dot-com-bubble-2000
 excerpt: "Investors paid for the profits of the internet before they were made, and when that ended the Nasdaq lost close to four-fifths of its value and needed fifteen years to get back."

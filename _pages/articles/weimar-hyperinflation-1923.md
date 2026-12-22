@@ -1,10 +1,10 @@
 ---
 title: "Weimar Germany's Hyperinflation: Prices Up a Billion Times"
 seo_title: "Weimar Germany's Hyperinflation of 1923 Explained"
-date: 2030-10-08 15:00:00 +0200
+date: 2033-09-20 15:00:00 +0200
 last_modified_at: 2030-10-08
 permalink: /articles/weimar-hyperinflation-1923
-excerpt: "Consumer prices in Germany were on average 1.06 billion times as high in 1923 as in 1922, and 1.3 trillion times as high in 1924 as in 1913. It ended within weeks, once the central bank stopped lending to the government."
+excerpt: "In 1923 German money lost its value so fast that people spent their wages on the day they got them. A new note with a hard limit on lending to the government ended it within weeks."
 description: "Weimar Germany's hyperinflation explained with data: prices rose 1.06 billion times in 1923 and 1.3 trillion times from 1913 to 1924, until the Rentenmark ended it."
 layout: single
 classes: wide-sidebar article-document
@@ -13,11 +13,7 @@ collection: article
 tags: [Macroeconomics, History]
 share: true
 series: history
-standfirst: "Germany paid for a lost war, for reparations and for an occupied Ruhr with new banknotes. The inflation that followed took nine years to build up and a few weeks to stop."
-key_points:
-  - "Consumer prices in Germany were on average 1.06 billion times as high in 1923 as in 1922, and the price level of 1924 was 1.3 trillion times that of 1913. From 1900 to 1913 prices had risen 2.0% a year."
-  - "In 1923 prices rose 2.8 times as much as the money the Reichsbank issued, because nobody held on to a banknote. Real GDP per person fell 13.6% in that year and unemployment went to 10.2% from 1.5%."
-  - "The Rentenmark of 15 November 1923 ended it, because the government could no longer borrow from the central bank. Inflation averaged 2.1% a year from 1926 to 1929, and the government debt had gone to 13.5% of GDP in 1925 from 42.1% in 1913, at the cost of everyone who had saved in marks."
+standfirst: "Germany came out of the First World War with a new republic, a large debt and a bill from the winners. How it paid them changed the life of everyone who had saved in marks."
 cover:
   image: /assets/images/articles/weimar-hyperinflation-1923/cover.jpg
   alt: "Black and white photograph of a man in a dark suit in a bank vault, reaching up to a wall of bundled banknotes that is stacked higher than he is, with more bundles piled up to the ceiling behind him."
@@ -28,13 +24,11 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In 1923 consumer prices in Germany were on average 1.06 billion times as high as in 1922. In the fourteen years before the First World War, from 1900 to 1913, they had risen 2.0% a year.
+In the autumn of 1923 Germans spent a banknote on the day they got it, because by the next morning it would buy less. Germany had lost the war five years earlier, it had a new republic named after the town of Weimar where its constitution was written, and it owed the winners a sum it could not pay. Its government covered the gap with money from the central bank. This is the story of how a large, industrial country printed its money into worthlessness, and of how it stopped within a few weeks.
 
-How does a country with one of the largest economies of its time get there, and how did it stop? Germany paid for the war with debt, and after the war the government covered its deficits with money from the Reichsbank, its central bank. By 1924 the price level was 1.3 trillion times that of 1913. The end came in a few weeks of November 1923, when a new bank with a fixed limit on its notes took over and the government lost its access to the printing press. An inflation of this size follows the budget, and it stops when the central bank stops paying for it. I follow prices, money, the dollar, output and the debt of Germany with the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} from 1900 to 1935, and Bulgaria from 1991 to 2003.
+## A War Paid For on Credit
 
-## Prices Rose 1.3 Trillion Times Between 1913 and 1924
-
-Germany left the gold standard on 4 August 1914, and by 1918 prices were 3.1 times those of 1913, against 2.1 times in both France and the United Kingdom. The war itself explains little of what followed. Prices were 10.4 times the level of 1913 in 1920 and 150 times in 1922. Inflation per year on a log scale, with the price level on the second tab and what 100 marks buy on the third:
+When the war broke out in August 1914, Germany left the gold standard, which meant that a mark no longer had to be exchanged for a fixed amount of gold. The war was paid for with loans from its own citizens, on the assumption that the loser would repay them. By the end of the war prices in Germany had roughly tripled, while in France and Britain they had about doubled. That was a lot, but not out of the ordinary for a country at war. After the war prices did not settle down:
 
 {% capture code_prices %}
 ```python
@@ -66,15 +60,13 @@ purchasing_power = purchasing.get_purchasing_power(period="yearly")["Germany"]
 {% endcapture %}
 {% include ft-chart.html id="wm-prices" src="/assets/data/article-charts.json" label="Consumer price inflation in Germany per year, 1915 to 1925, and the consumer price level with 1913 at 1, 1913 to 1925, both on a log scale, and the purchasing power of 100 marks of 1913, 1913 to 1923" code=code_prices mcp="What was the yearly inflation rate of Germany in each year from 1914 to 1925 according to the Global Macro Database, and how many times higher was the consumer price index of 1924 than that of 1913?" %}
 
-**The price level of 1924 was 1.3 trillion times that of 1913.** Nearly all of it came in one year. A rise of 1.06 billion times between 1922 and 1923 is the same as 465% a month, twelve months in a row.
+**Nearly all of the damage was done in a single year.**
 
-The third tab shows the same years for a saver. By 1921 the 100 marks of 1913 bought what 7.48 marks had bought before the war, and by 1922 what 0.67 marks had bought. After that the line can't be told from zero.
+Prices kept rising after the war, and in 1922 they began to run away. In 1923 they went up so fast that the yearly figures lose their meaning: by 1924 the price level was more than a trillion times that of 1913. The worst came in the autumn of 1923, when prices doubled within a matter of days.[^hanke] Savers saw it most clearly. By 1922, 100 marks put aside before the war bought what less than a single mark had bought in 1913, and a year later they bought nothing at all.
 
-The worst weeks came at the end. Economists use the definition of Phillip Cagan, for whom a hyperinflation starts in the month in which prices rise more than 50%. In the table of all known cases that Steve Hanke and Nicholas Krus put together, the German one peaks in October 1923 at 29,500% in a month, which means that prices doubled in less than four days.
+## The Central Bank Paid the Government's Bills
 
-## In 1923 Prices Rose 2.8 Times as Much as the Money Supply
-
-Where did the money come from? The war had been paid for with bonds, on the assumption that the loser would pay. In May 1921 the Allies set the German reparations at 132 billion gold marks, to be paid in gold or foreign currency. Taxes covered neither that nor the ordinary budget, and the Reichsbank bought the Treasury bills that nobody else wanted with new notes. The money it issued, consumer prices and the price of a dollar, all with 1913 at 1, first to 1922 and with 1923 on the second tab:
+Germany was a republic with many debts and few ways to raise money. In May 1921 the Allies set the reparations it owed at 132 billion gold marks, to be paid in gold or foreign currency rather than in paper marks.[^bresciani] Taxes covered neither that bill nor the ordinary budget. The government issued short-term Treasury bills that hardly anyone wanted to buy, and the Reichsbank, the German central bank, bought them by printing new notes. Those who could get out of the mark did so early:
 
 {% capture code_money %}
 ```python
@@ -110,15 +102,13 @@ short_rate = economics.get_short_term_interest_rate(period="yearly", gmdb_source
 {% endcapture %}
 {% include ft-chart.html id="wm-money" src="/assets/data/article-charts.json" label="Money issued by the Reichsbank, consumer prices and the price of a US dollar in marks with 1913 at 1 on a log scale, 1913 to 1922 and 1913 to 1923, and marks per US dollar on a log scale, 1913 to 1923" code=code_money mcp="What were the M0 money supply and the consumer price index of Germany in each year from 1913 to 1923 according to the Global Macro Database, and by what factor did each rise between 1922 and 1923?" %}
 
-Between 1918 and 1922 the three lines moved in a clear order. The money stock became 39 times as large and prices 49 times as high, while the dollar became 319 times as expensive. Whoever could get out of the mark did so long before the notes had lost their value in the shops.
+Up to 1922 the price of a dollar ran well ahead of both the money supply and prices in the shops. Merchants and banks that dealt abroad saw the mark lose its value long before a baker did.
 
-In 1923 prices took over. On 11 January French and Belgian troops occupied the Ruhr because Germany was behind on its deliveries, and the government paid the workers and firms that stopped working there with new notes until 26 September. The money stock became 384 million times as large in that year. **Prices rose 2.8 times as much as the money supply in 1923**, so all the money in Germany together bought 63.7% less than the year before. People spent a note on the day they got it, and the faster they did, the more notes the government had to print to pay the same bills.
+In January 1923 French and Belgian troops occupied the Ruhr, Germany's coal and steel region, because Germany had fallen behind on its deliveries. The government called on the workers there to stop working and paid their wages with new notes for most of the year. **In 1923 prices rose almost three times as much as the money supply itself.** Nobody wanted to hold a mark for long, and the faster people spent, the more notes the government needed to pay the same bills. Anyone who could borrow marks did so and bought goods or dollars, since the debt would be worth nothing by the time it had to be repaid. The yearly figures can't settle which came first, the fall of the mark abroad or the printing at home. Economists of the time argued about that, and Costantino Bresciani-Turroni, who saw it from Berlin for the Reparation Commission, put the budget first.[^bresciani]
 
-Borrowing was the other way out. The money market rate averaged 390.6% in 1923, which is next to nothing against prices that rise a billion times, so everyone with access to credit borrowed marks and bought goods or dollars. The yearly figures show the order of size and can't settle which came first, the fall of the mark abroad or the notes at home. Economists of the time argued about that, and Costantino Bresciani-Turroni, who was in Berlin for the Reparation Commission, put the budget first.
+## Good Years for Industry, Until the Collapse
 
-## Output per Person Fell 13.6% in 1923 After Three Years of Growth
-
-The early years of the inflation were good years for German industry. Real GDP per person grew 27.7% between 1919 and 1922, and unemployment was 1.5% in 1922. Output per person with 1913 at 100, next to France and the United Kingdom on the second tab and with unemployment on the third:
+For a while the inflation looked like a good deal. Debts in marks melted away, wages lagged behind prices and German exporters could sell cheaply abroad. Hardly anyone was out of work in 1922. Britain had chosen the opposite path, pushing its prices down to bring the pound back to its old value in gold, and it paid for that with years of high unemployment. Then 1923 came, and the German advantage was gone within months:
 
 {% capture code_output %}
 ```python
@@ -144,13 +134,13 @@ unemployment.index = unemployment.index.astype(str)
 {% endcapture %}
 {% include ft-chart.html id="wm-output" src="/assets/data/article-charts.json" label="Real GDP per person with 1913 at 100 in Germany and in Germany, France and the United Kingdom, 1913 to 1929, and unemployment in Germany, 1913 to 1929" code=code_output mcp="What was the real GDP per capita of Germany, France and the United Kingdom in each year from 1913 to 1929 according to the Global Macro Database, and what was the unemployment rate of Germany in 1922, 1923 and 1924?" %}
 
-The United Kingdom is the useful comparison for those years. It pushed prices down after 1920 to get the pound back to its old value in gold, and its output per person fell 12.4% between 1919 and 1922, with unemployment at 9.7% in 1922. In Germany debts in marks melted away, wages lagged behind prices and exporters sold cheaply abroad, and for a while that looked like the better deal.
+**In 1923 output per person fell by about a seventh, and unemployment went from almost nothing to about one worker in ten.**
 
-**In 1923 real GDP per person in Germany fell 13.6%, and unemployment went to 10.2% from 1.5%.** When prices change by the hour, a firm can't set a wage or sign a contract, and farmers stopped selling food for notes. The occupation of the Ruhr took away the largest coal and steel region in the same months, and the data can't separate the two. Output per person passed the level of 1913 again in 1927. France got there in 1924.
+When prices change by the hour, a firm can't set a wage or sign a contract, and farmers stopped selling their food for notes that would be worthless by the time they spent them. The occupation of the Ruhr took away the largest industrial region in the same months, and the data can't separate the two. It took until 1927 before output per person was back above its level of 1913. France, on the winning side, was there in 1924.
 
-## The Rentenmark Ended It in Weeks Because the Lending Stopped
+## A New Note With a Limit
 
-On 15 November 1923 the Rentenbank opened and issued a new currency, the Rentenmark. The law allowed it to lend the government at most 1.2 billion Rentenmarks, and from that day the Reichsbank no longer took the government's Treasury bills. On 20 November the paper mark was fixed at 4.2 trillion to the dollar and one Rentenmark at a trillion paper marks, which made a dollar worth 4.20 Rentenmarks, the rate of before the war. Inflation per year from 1925, with interest rates on the second tab and money against prices on the third:
+On 15 November 1923 a new bank, the Rentenbank, issued a new currency, the Rentenmark. It was said to be backed by a mortgage on German land and industry, which nobody could ever have collected. What counted was that the law set a fixed limit on what it could lend the government, and that from the same day the Reichsbank stopped buying the government's Treasury bills.[^sargent] A few days later the paper mark was fixed at a trillion to the Rentenmark, which put the dollar back at its rate of before the war. In December the government asked the Rentenbank for more credit, and the bank refused. With no printing press left to turn to, the budget had to close: taxes were set in terms of gold, many civil servants lost their jobs, and the Dawes Plan of 1924 spread the reparations over a longer period and came with a foreign loan. In the summer of 1924 the Reichsmark, tied to gold, took over from the Rentenmark at one for one. Prices calmed down almost at once:
 
 {% capture code_after %}
 ```python
@@ -158,7 +148,7 @@ On 15 November 1923 the Rentenbank opened and issued a new currency, the Rentenm
 import pandas as pd
 from financetoolkit import Economics
 
-economics = Economics(start_date="1923-01-01", end_date="1929-12-31", rounding=25)
+economics = Economics(start_date="1923-01-01", end_date="2025-12-31", rounding=25)
 
 inflation = economics.get_inflation_rate(period="yearly")["Germany"].astype(float)
 short_rate = economics.get_short_term_interest_rate(period="yearly", gmdb_source=True)["Germany"].astype(float)
@@ -169,23 +159,31 @@ prices = economics.get_consumer_price_index(period="yearly")["Germany"].astype(f
 after = pd.DataFrame({"Inflation": inflation, "Short-term rate": short_rate, "Long-term rate": long_rate, "Money (M0)": money, "Consumer prices": prices})
 after.index = after.index.astype(str)
 
+# the same yearly inflation up to the latest complete year, and the years after the Rentenmark
+since_1925 = after["Inflation"].loc["1925":"2025"]
+after = after.loc[:"1929"]
+
+average_1926_to_2025 = since_1925.loc["1926":].mean()
+highest_after_1950 = since_1925.loc["1950":].agg(["max", "idxmax"])
+in_2025 = since_1925.loc["2025"]
+
 average_1926_to_1929 = after["Inflation"].loc["1926":"1929"].mean()
 
 # money and prices with 1924 at 100
 since_1924 = after[["Money (M0)", "Consumer prices"]].loc["1924":] / after[["Money (M0)", "Consumer prices"]].loc["1924"] * 100
 ```
 {% endcapture %}
-{% include ft-chart.html id="wm-after" src="/assets/data/article-charts.json" label="Consumer price inflation in Germany per year, 1925 to 1929, short-term and long-term interest rates in Germany, 1924 to 1929, and money issued by the central bank and consumer prices with 1924 at 100, 1924 to 1929" code=code_after mcp="What was the yearly inflation rate of Germany in each year from 1925 to 1929, and what were its short-term and long-term interest rates in each year from 1924 to 1929, according to the Global Macro Database?" %}
+{% include ft-chart.html id="wm-after" src="/assets/data/article-charts.json" label="Consumer price inflation in Germany per year, 1925 to 1929 and 1925 to 2025, short-term and long-term interest rates in Germany, 1924 to 1929, and money issued by the central bank and consumer prices with 1924 at 100, 1924 to 1929" code=code_after mcp="What was the yearly inflation rate of Germany in each year from 1925 to 2025, and what were its short-term and long-term interest rates in each year from 1924 to 1929, according to the Global Macro Database?" %}
 
-**Inflation was 8.6% in 1925 and averaged 2.1% a year from 1926 to 1929.** The Rentenmark was said to be backed by a mortgage on German land and industry, which nobody could have collected. What counted was the limit. When the government asked the Rentenbank for more credit in December 1923, the bank refused, and the budget had to close. Taxes were set in gold terms, a large part of the civil service was dismissed, and the Dawes Plan of 1924 spread the reparations over a longer period and came with a foreign loan. On 30 August 1924 the Reichsmark, tied to gold, replaced the Rentenmark at one for one.
+**Within two years inflation was back to about 2% a year.**
 
-The third tab is the part that surprises. The money issued by the central bank grew 54.5% between 1924 and 1929, and prices rose 17.9%. This is the point Thomas Sargent made about the four hyperinflations that ended in those years: the printing didn't have to stop, and it did not. What had changed is what stood against the new notes, which was gold, foreign currency and commercial bills where it used to be government debt. People held money again, so there was room for more of it.
+The central bank kept issuing money after 1924, and its money grew far faster than prices did. That is the point Thomas Sargent made about the four great inflations that ended in Central Europe in those years: the printing did not stop.[^sargent] What had changed was what stood behind the new notes, gold, foreign currency and loans to business where it used to be government debt. Germans trusted the money again and wanted to hold it, so there was room for more of it. Lenders were slower to forget, and interest rates stayed high for a few years after prices had settled.
 
-The cost shows on the second tab. The money market rate averaged 11.1% in 1924 with stable prices, and came down to 4.9% in 1926. Lenders wanted to be paid for a risk they had just lived through.
+The yearly figures never came near 1923 again in the century that followed, although the years after the Second World War brought another currency reform in 1948. The highest year after 1950 was 2022, when energy prices jumped after Russia invaded Ukraine. In 2025 consumer prices in Germany rose 2.3%.
 
-## The Debt Fell to 13.5% of GDP, and Savers Paid for It
+## Savers Paid the Bill
 
-A government that owes marks gains from an inflation, and the size of that gain is in the debt figures. The database has no German debt figure from 1914 to 1924, so the chart shows the years on either side. Government debt as a share of GDP, with France and the United Kingdom on the second tab:
+A government that owes marks gains when the mark loses its value. Germany's debt can be measured on either side of the inflation, though not during it, since the figures for those years are missing:
 
 {% capture code_debt %}
 ```python
@@ -204,13 +202,15 @@ before_and_after = debt_to_gdp.loc[["1913", "1925"]]
 {% endcapture %}
 {% include ft-chart.html id="wm-debt" src="/assets/data/article-charts.json" label="Government debt of Germany as a share of GDP, 1900 to 1935, with no figures for 1914 to 1924, and government debt of Germany, France and the United Kingdom as a share of GDP, 1910 to 1930" code=code_debt mcp="What was the government debt to GDP ratio of Germany, France and the United Kingdom in 1913 and in 1925 according to the Global Macro Database?" %}
 
-**The German government debt was 13.5% of GDP in 1925, against 42.1% in 1913.** In between lay a war that the two winners in the chart were paying off for decades. In 1925 the debt of the United Kingdom was 176.0% of GDP and that of France 171.7%. Germany's war bonds had been converted at a trillion to one, like every other claim in marks.
+**Germany came out of the inflation owing a third of what it had owed before the war, measured against the size of its economy.**
 
-The other side of that is the saver. A war bond, a mortgage loan, a life insurance policy and a savings account all promised a number of marks, and each of them was worth nothing by November 1923. Whoever owed marks, or owned a house, a farm, a factory or shares, came through with most of it. For an investor this is what the yearly inflation figures understate. Stable prices after 1924 gave nothing back, and the reparations, which were owed in gold, were not touched by the inflation at all.
+France and Britain, on the winning side, were carrying debts far larger than a whole year's output and would be paying off their war for decades. In Germany the war loans had been converted at a trillion to one, like every other claim in marks.
 
-## Then and Now: Bulgaria Ended Its 1997 Hyperinflation With the Same Rule
+The other side of that gain is the saver. A war bond, a mortgage loan, a life insurance policy and a savings account all promised a number of marks, and each of them was worth nothing by November 1923. Whoever owed marks, or owned a house, a farm, a factory or shares, came through with most of what they had. Stable prices after 1924 gave the savers nothing back, and the reparations, which were owed in gold, were not touched by the inflation at all.
 
-In February 1997 consumer prices in Bulgaria rose 242% in one month. Several banks had failed in 1996, and the central bank had lent both to the banks and to the government, whose deficit was 8.1% of GDP that year. The lev went from 71 per dollar on 2 January 1996 to 2,937 on 12 February 1997. Consumer prices with December 1996 at 100, with the lev on the second tab and the government balance on the third:
+## Then and Now: Bulgaria Shut the Same Door in 1997
+
+Some seventy years later Bulgaria went through its own version. In late 1996 about a third of its banking system had been shut down, and the central bank had kept the rest going with fresh money while it also paid for the government's deficit.[^gulde] Early in 1997 the lev collapsed and prices more than tripled in a single month:
 
 {% capture code_then_now %}
 ```python
@@ -244,18 +244,20 @@ after = balance.loc["1997":"2003"].mean()
 {% endcapture %}
 {% include ft-chart.html id="wm-then-now" src="/assets/data/article-charts.json" label="Consumer prices in Bulgaria with December 1996 at 100, monthly to December 1998, leva per US dollar, daily, 2 January 1996 to 30 December 1998, and the government balance of Bulgaria as a share of GDP, 1991 to 2003" code=code_then_now mcp="What was the government deficit of Bulgaria as a share of GDP in each year from 1991 to 2003, and what was its yearly inflation rate in each year from 1996 to 2003, according to the Global Macro Database?" %}
 
-On 1 July 1997 Bulgaria started a currency board. The lev was fixed at 1,000 to the Deutsche Mark, every lev in circulation had to be covered by foreign reserves, and the central bank was no longer allowed to lend to the government. **Consumer prices rose 1.6% between December 1997 and December 1998, after 547.7% in the twelve months before.**
+On 1 July 1997 Bulgaria started a currency board. The lev was fixed at 1,000 to the Deutsche Mark, every lev in circulation had to be covered by foreign reserves, and the central bank's financing of the budget was brought to an end.[^gulde] **Through 1998 prices hardly rose at all.** The budget closed in the same year, with a small surplus where there had been deficits every year since 1991.
 
-The budget closed in the same year. The government had run a deficit of 5.2% of GDP on average from 1991 to 1996. It had a surplus of 1.5% in 1997, and a surplus of 0.4% on average from 1997 to 2003.
+The two countries used different anchors. Germany put a ceiling on a new note and went back to gold a year later, and Bulgaria tied its money to that of another country. What they share is that the government lost the central bank as a lender on a known date, and that the budget was closed in the same months. A fixed exchange rate alone doesn't do that, which [Mexico found out in December 1994](/articles/tequila-crisis-1994), when its reserves ran out behind a rate it had promised to hold.
 
-The two stabilisations used different anchors. Germany put a ceiling on a new note and went back to gold a year later, and Bulgaria tied its currency to that of another country. What they share is that the government lost the central bank as a lender on a known date, and that the budget was closed in the same months. A fixed exchange rate alone doesn't do that, which [Mexico found out in December 1994](/articles/tequila-crisis-1994), when its reserves ran out behind a rate it had promised to hold.
+For anyone who looks at a country with very high inflation, the German story points first to who buys the government's debt, because an inflation of this kind needs a central bank that pays the deficit. Next to that, it is worth watching money against prices: once prices rise faster than the money stock, as in Germany in 1923, people are running from the currency and printing more brings in less. A new currency then holds for as long as the lending stays shut, and the Rentenmark would have gone the way of the mark if the Rentenbank had said yes in December 1923.
 
-For anyone who looks at a country with very high inflation, the German numbers point to three series. The first is who buys the government's debt, because an inflation of this kind needs a central bank that pays the deficit. The second is money against prices: once prices rise faster than the money stock, as in Germany in 1923, people are running from the currency and printing more brings in less. The third is the budget after the reform, because a new currency holds for as long as the lending stays shut, and the Rentenmark would have gone the way of the mark if the Rentenbank had said yes in December 1923.
-
+[^hanke]: [Steve Hanke and Nicholas Krus, World Hyperinflations, Cato Working Paper 8, 2012](https://www.cato.org/working-paper/world-hyperinflations){:target="_blank"}
+[^bresciani]: [Costantino Bresciani-Turroni, The Economics of Inflation, 1937](https://archive.org/details/economicsofinfla0000bres){:target="_blank"}
+[^sargent]: [Thomas Sargent, The Ends of Four Big Inflations, NBER, 1982](https://ideas.repec.org/h/nbr/nberch/11452.html){:target="_blank"}
+[^gulde]: [Anne-Marie Gulde, The Role of the Currency Board in Bulgaria's Stabilization, IMF, 1999](https://www.imf.org/external/pubs/ft/fandd/1999/09/gulde.htm){:target="_blank"}
 
 ### Data and method
 
-**Source:** yearly inflation, the consumer price index, the M0 money supply, the dollar exchange rate, real GDP per person, unemployment, short-term and long-term interest rates and government debt and balance as a share of GDP of Germany, France, the United Kingdom and Bulgaria come from the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} (Müller, Xu, Lehbib and Chen), 1900 to 1935 and 1991 to 2003. Monthly consumer prices of Bulgaria come from Eurostat and the daily exchange rate of the lev from the Bank for International Settlements, 1996 to 1998.
+**Source:** yearly inflation, the consumer price index, the M0 money supply, the dollar exchange rate, real GDP per person, unemployment, short-term and long-term interest rates and government debt and balance as a share of GDP of Germany, France, the United Kingdom and Bulgaria come from the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} (Müller, Xu, Lehbib and Chen), 1900 to 1935 and 1991 to 2003, and German inflation up to 2025. Monthly consumer prices of Bulgaria come from Eurostat and the daily exchange rate of the lev from the Bank for International Settlements, 1996 to 1998.
 
 **How the series is built:** yearly inflation is the change in the average consumer price level of a year on the year before, chained across the currency reforms of 1923 and 1924. M0 is the notes and coins in circulation plus the balances that banks hold at the central bank. Real GDP per person is GDP at constant prices divided by the population.
 

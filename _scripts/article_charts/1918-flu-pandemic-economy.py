@@ -59,7 +59,7 @@ def text_index(frame):
 
 def charts() -> dict:
     out = {}
-    economics = Economics(start_date="1900-01-01", end_date="2021-12-31")
+    economics = Economics(start_date="1900-01-01", end_date="2025-12-31")
 
     # 1. share prices through the pandemic
     shiller = text_index(economics.get_shiller_stock_market_data()).astype(float)
@@ -129,6 +129,7 @@ def charts() -> dict:
         "note": [
             "Real GDP is the Global Macro Database's series in constant prices of each country. For India it covers the territory of British India, and the figures before the 1950s are reconstructions.",
             "Sweden, Switzerland, the Netherlands, Norway, Denmark and Spain did not fight in the First World War, but the blockade and the submarine war cut their trade in 1917 and 1918. India's monsoon failed in 1918.",
+            "Barro, Ursúa and Weng estimate that about 2.1% of the world's population died of the flu between 1918 and 1920, 0.5% in the United States and 5.2% in India, and that the pandemic lowered GDP per person in the typical country by 6%.",
         ],
         "source": GMD_SOURCE,
         "tabs": [
@@ -147,18 +148,22 @@ def charts() -> dict:
     gdp_us = text_index(economics.get_gross_domestic_product(countries=["United States"], inflation_adjusted=True, gmdb_source=True))["United States"].astype(float)
     growth_us = gdp_us.pct_change()
     later = pd.DataFrame({"growth": growth_us, "unemployment": unemployment}).loc["2015":"2021"]
+    # where it stands: the same yearly growth up to 2025
+    latest = pd.DataFrame({"growth": growth_us}).loc["2015":"2025"]
     shares = pd.DataFrame({"price": price}).loc["2019-01":"2021-12"]
     out["flu-2020"] = {
         "type": "tabs",
         "title": "The United States in the pandemic of 2020",
-        "subtitle": "Change in real GDP on the year before, yearly, 2015 to 2021; the unemployment rate; and the S&P Composite, monthly average of daily closing prices, January 2019 to December 2021",
+        "subtitle": "Change in real GDP on the year before, yearly, 2015 to 2021 and 2015 to 2025; the unemployment rate, 2015 to 2021; and the S&P Composite, monthly average of daily closing prices, January 2019 to December 2021",
         "note": [
             "Real GDP and unemployment are the Global Macro Database's yearly series, the same ones as in the chart of 1910 to 1923. The unemployment rate of 2020 is the average of a year in which it went from 3.5% in February to 14.8% in April.",
+            "Real GDP of 2025 was 15% larger than that of 2019, and the unemployment rate averaged 4.3% in 2025.",
             "The share index is the monthly average of daily closing prices in Shiller's file, so its fall of 19.1% between February and March 2020 is smaller than the fall between the highest and the lowest daily close.",
         ],
         "source": f"{GMD_SOURCE}; {SHILLER_SOURCE}",
         "tabs": [
-            tab("Real GDP growth", chart("bar", "Change in real GDP", later, {"growth": "Real GDP growth"}, "percent", 4)),
+            tab("Real GDP growth", chart("bar", "Change in real GDP, 2015 to 2021", later, {"growth": "Real GDP growth"}, "percent", 4)),
+            tab("2015 to 2025", chart("bar", "Change in real GDP, 2015 to 2025", latest, {"growth": "Real GDP growth"}, "percent", 4)),
             tab("Unemployment", chart("line", "Unemployment rate", later, {"unemployment": "Unemployment rate"}, "percent", 4, area=True)),
             tab("Share prices", chart("line", "S&P Composite", shares, {"price": "S&P Composite"}, "number", 2)),
         ],
@@ -211,6 +216,9 @@ def charts() -> dict:
         "neutral average 1917": growth_all.loc["1917", ["Switzerland", "Sweden", "Netherlands", "Norway", "Denmark", "Spain"]].mean(),
         "neutral average 1919": growth_all.loc["1919", ["Switzerland", "Sweden", "Netherlands", "Norway", "Denmark", "Spain"]].mean(),
         "later": later.round(4).to_dict(),
+        "latest": latest.round(4).to_dict(),
+        "gdp 2025 on 2019": gdp_us["2025"] / gdp_us["2019"] - 1,
+        "unemployment 2025": unemployment["2025"],
         "S&P 2020": {m: round(price[m], 2) for m in ("2020-02", "2020-03", "2020-08", "2020-12", "2021-12")},
         "Feb to Mar 2020": price["2020-03"] / price["2020-02"] - 1,
         "first month above Feb 2020": [m for m in price.loc["2020-03":"2021-12"].index if price[m] > price["2020-02"]][0],

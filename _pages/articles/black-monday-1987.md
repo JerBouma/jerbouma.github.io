@@ -1,9 +1,9 @@
 ---
 title: "Black Monday 1987: What Happened When Stocks Fell 20.5%"
-date: 2030-08-13 15:00:00 +0200
+date: 2033-06-28 15:00:00 +0200
 last_modified_at: 2030-08-13
 permalink: /articles/black-monday-1987
-excerpt: "On 19 October 1987 the S&P 500 fell 20.5% in one day, 19.4 times the volatility of the year before. Company earnings rose 20.9% that year and the record was back on 26 July 1989."
+excerpt: "On one Monday in October 1987 American shares lost a fifth of their value. Less than two years later they were at a record again."
 description: "What happened on Black Monday 1987, in daily data: the S&P 500 fell 20.5% on 19 October, 19.4 times a normal day, and set a record again within two years."
 layout: single
 classes: wide-sidebar article-document
@@ -12,11 +12,7 @@ collection: article
 tags: [Risk & Derivatives, History]
 share: true
 series: history
-standfirst: "No day between 1928 and 2024 took more off American shares than 19 October 1987. The companies behind them earned more that year than the year before, which is why the loss lasted under two years."
-key_points:
-  - "The S&P 500 fell 20.5% on 19 October 1987, to 224.84 from 282.70. That was 19.4 times the standard deviation of its daily changes in the year before, and the next largest fall by that measure between 1929 and 2024 was 10.9 times."
-  - "Shares had risen 39.1% between 31 December 1986 and the record of 25 August 1987, to 21.4 times earnings, while the long-term bond yield rose to 8.8% from 7.1%."
-  - "The earnings of the index rose 20.9% in 1987 and 35.7% in 1988, and the index closed at a record again on 26 July 1989. Hong Kong and Australia, which fell by almost half, needed until 1991 and 1993 to get back to their level before the crash."
+standfirst: "In the autumn of 1987 American shares had been rising for five years and new computer strategies promised investors a floor under their losses. One Monday in October tested that promise."
 cover:
   image: /assets/images/articles/black-monday-1987/cover.jpg
   alt: "Black-and-white photograph of the floor of the Amsterdam stock exchange seen from above, with one trader putting an arm around another, a third looking on and two men writing at a desk with telephones."
@@ -27,13 +23,13 @@ cover:
   license: "https://creativecommons.org/publicdomain/zero/1.0/"
 ---
 
-On Monday 19 October 1987 the S&P 500 fell 20.5%, to 224.84 from 282.70 on the Friday before. Between 1928 and 2024 the next worst day was 28 October 1929, with a fall of 12.9%.
+In the summer of 1987 Wall Street had been rising for five years. Pension funds had brought new money into shares, tax breaks on debt for takeovers had lifted the price of any company that might be bought, and a new kind of computer trading told large investors they could limit their losses if the market turned.[^carlson] On Monday 19 October 1987 the market turned, and the S&P 500 had the worst day in its history.
 
-What happened on Black Monday, and why was the loss made good in under two years? Shares had become expensive next to bonds, the index had already lost 10.1% in the three trading days before, and on the Monday a large group of investors sold because prices were falling. Nothing happened to the companies. Their earnings rose 20.9% in 1987 and 35.7% in 1988, and the index closed at a record again on 26 July 1989. A fall in the price that investors pay for earnings can go very fast, and it can be undone when the earnings keep coming. I follow the episode with the daily closes of the S&P 500 from 1928 to 2024, the daily closes of five other share indices and Robert Shiller's monthly data on the earnings and valuation of American shares.
+What happened that day, and why did it do so little lasting harm? I follow the episode with the daily closes of the S&P 500 from the late 1920s, the closes of five other stock markets and Robert Shiller's monthly data on the earnings of American companies.
 
-## Shares Rose 39.1% in Eight Months While Bond Yields Climbed
+## A Bull Market That Ran Ahead of Its Profits
 
-The index closed at a record of 336.77 on 25 August 1987, which was 39.1% above its close of 31 December 1986. Earnings did not explain that. On Shiller's monthly figures the price rose 32.5% between December 1986 and August 1987 and the earnings per share of the previous twelve months rose 6.2%, so most of the rise was a higher price for the same earnings. The index and the yield on shares next to the yield on bonds:
+Through the first months of 1987 share prices climbed far faster than the profits of the companies behind them, and some commentators warned in the press that the market had become too expensive.[^carlson] At the same time interest rates were rising around the world. A growing American trade deficit and a weaker dollar raised fears of inflation, and of higher interest rates at home to fight it. Prices kept going up all the same:
 
 {% capture code_runup %}
 ```python
@@ -74,15 +70,13 @@ last_month_as_expensive = shiller["P/E"].loc[:"1987-07"][shiller["P/E"].loc[:"19
 {% endcapture %}
 {% include ft-chart.html id="bm-runup" src="/assets/data/article-charts.json" label="Daily close of the S&P 500 from January 1986 to 16 October 1987, and the earnings yield of US shares next to the long-term bond yield from 1982 to October 1987" code=code_runup mcp="According to Robert Shiller's US stock market data, what were the price-to-earnings ratio of the S&P Composite and the long-term interest rate in December 1986, August 1987 and October 1987, and how much did the price and the earnings change between December 1986 and August 1987?" %}
 
-**Between 31 December 1986 and 25 August 1987 the index rose 39.1%, to 21.4 times its earnings of the previous twelve months.** It had not been that expensive since December 1961. Bonds moved the other way in those months. The yield on 10-year Treasury bonds rose to 8.8% in August from 7.1% in January.
+**By August a buyer of American shares paid more for each dollar of profit than at any time since the early 1960s.** That might have been easier to defend if savings had paid little, but bond yields had risen over those same months. One way to compare the two is the earnings yield, the profit of a share as a percentage of its price. In August 1987 a 10-year government bond paid about four percentage points more than that, roughly twice the usual gap of the years before. A higher bond yield also makes profits that lie years ahead worth less today, and shares had risen anyway.
 
-Set next to each other, the two say what a buyer of shares gave up. The earnings yield, the earnings as a percentage of the price, was 4.7% in August 1987, which is 4.1 percentage points less than a government bond paid. Between 1982 and 1986 that gap had averaged 2.1 percentage points. A higher bond yield lowers what future earnings are worth, and shares had gone up anyway.
+The selling began on a Wednesday in the middle of October. A committee of the House of Representatives had filed a bill to end the tax benefits of financing takeovers with debt, which made it less likely that many companies would be bought at a premium. The same morning the trade deficit for August came out well above expectations, so the dollar fell and interest rates rose.[^carlson] Shares fell for the rest of the week, and by Friday's close the index had lost a sixth of its value since the summer. On the Saturday, Treasury Secretary James Baker publicly threatened to let the dollar fall further to narrow the trade deficit.[^fedhistory]
 
-The fall started before the Monday. On Wednesday 14 October news organisations reported a bill in the House of Representatives that would end tax benefits for the financing of takeovers, and the trade deficit for August came out above expectations, according to [Mark Carlson's history of the crash](https://www.federalreserve.gov/pubs/feds/2007/200713/200713pap.pdf){:target="_blank"} for the Federal Reserve Board. The index lost 10.1% in three days. On Friday 16 October it closed at 282.70, which was 16.1% below the record.
+## Selling That Fed on Itself
 
-## The Fall Was 19.4 Times a Normal Day
-
-A fall of 20.5% says little without the size of an ordinary day. In the year before 19 October 1987 the standard deviation of the daily changes of the index was 1.05%, so I express each change as a multiple of that figure for the 252 trading days before it. The closes of the autumn, with each day of the second half of 1987 by that measure and the largest falls of the whole series in the other tabs:
+The new computer trading was called portfolio insurance. A fund that bought it followed a model that cut the share of stocks in its portfolio as prices fell and raised it as they rose, mostly by selling or buying futures on the stock index in Chicago rather than the shares themselves. For one investor it worked like a floor under the losses. A week before the crash the Wall Street Journal had printed the worry that, in a falling market, this strategy "could snowball into a stunning rout for stocks".[^carlson] The three days of losses had left the models with plenty still to sell when the market opened on Monday:
 
 {% capture code_day %}
 ```python
@@ -119,19 +113,13 @@ after = (change.loc["1987-10-19":"1987-12-31"].abs() >= 0.03).sum()
 {% endcapture %}
 {% include ft-chart.html id="bm-day" src="/assets/data/article-charts.json" label="Daily close of the S&P 500 from August to December 1987, its daily changes in units of volatility, and the 12 largest falls by that measure between 1929 and 2024" code=code_day mcp="How unusual was the daily move of the S&P 500 (^GSPC) on 16 October, 19 October and 26 October 1987 in units of its trailing one-year volatility, and what were its closes on those days?" %}
 
-**The fall of 19 October 1987 was 19.4 times the standard deviation of the year before, and the next largest between 1929 and 2024 was 10.9 times, on 28 May 1962.** A fall of that size does not fit the statistics that risk models are built on.
+**Nothing in the history of the index comes close to that Monday.** A fall is easiest to judge next to the size of an ordinary day, which is what volatility measures: how far the index usually moves from one day to the next. By that yardstick Black Monday was almost twice as extreme as the next worst day since 1929, and far beyond what the bell curve that most risk models start from allows. That is [why a risk measure built on volatility alone understates days like these](/articles/risk-exposure-major-indices).
 
-Of the 24,109 trading days with a figure, 34 had a fall of more than five times. Under a normal distribution not one of them should have happened, which is [why a risk measure built on volatility alone understates days like these](/articles/risk-exposure-major-indices).
+Inside the exchange the system broke down. Many specialists, the traders who had to keep a market in each stock, did not open their shares during the first hour because there were so many more sellers than buyers. Trades were reported more than an hour late, so investors did not know whether their orders had gone through. One large institution sold shares in thirteen blocks of just under $100 million each over the day.[^carlson] Many of the largest sellers ran portfolio insurance, which is why the official reports pointed to it for the speed of the fall. The closes show that speed, but not who sold.
 
-The usual explanation for the speed is a strategy called portfolio insurance. An investor with this insurance lowered the share of stocks in the portfolio as prices fell, mostly by selling index futures, and raised it as prices rose. It protects one investor. When many do the same, each fall brings out the next round of selling, and the three days before the Monday had given the models plenty to sell. Carlson describes one institution that sold $1.1 billion of shares that day in thirteen blocks. That is the reading of the official reports, and the closes show the speed and not who sold.
+## The Crash Went Round the World
 
-The index ended the Monday at its level of March 1986. It rose 5.3% on the Tuesday and 9.1% on the Wednesday, and fell 8.3% on the Monday after.
-
-The large moves stayed for the rest of the year. In 1987 the index had moved 3% or more on one trading day before 19 October, and it did so on eight days between then and the end of the year.
-
-## Hong Kong and Australia Lost Almost Half
-
-Portfolio insurance was an American product, so it is worth looking at the markets that did not have it. Each index below is set at 100 on its last close before 19 October 1987, in its own currency:
+If computer selling in New York and Chicago caused the crash, the markets that did not use it should have done better. They did not, and the fall moved from one time zone to the next. Each market from its last close before the crash:
 
 {% capture code_world %}
 ```python
@@ -171,17 +159,13 @@ rebased = rebased.loc["1987-10-01":"1987-12-31"].ffill()
 {% endcapture %}
 {% include ft-chart.html id="bm-world" src="/assets/data/article-charts.json" label="Share indices of the United States, the United Kingdom, Japan, Hong Kong, Australia and Canada from October to December 1987, with the last close before 19 October 1987 at 100" code=code_world mcp="What were the daily closes of the FTSE 100 (^FTSE), the Nikkei 225 (^N225), the Hang Seng (^HSI) and the All Ordinaries (^AORD) from 15 October to 30 October 1987, and how far did each fall between its close of 16 October 1987 and its lowest close before the end of 1987?" %}
 
-**From their last close before the crash the Hang Seng fell 49.9% and Australia's All Ordinaries 46.3%, against 20.8% for the S&P 500.** Each figure runs to the lowest close of that market before the end of 1988.
+**Hong Kong and Australia lost about half of their value, more than twice as much as New York.** London had published no index on the Friday before, the day of the great storm in the south of England, and it fell more than a tenth on the Monday and again on the Tuesday. The Hong Kong exchange shut for the rest of the week, and when it opened again its index lost a third in one day.
 
-The FTSE 100 lost 32.0%, Canada's index 21.1% and the Nikkei 225 20.2%. So the United States, where the selling strategy was used, had one of the smaller losses of the six.
+The way back was even more uneven than the fall. Tokyo was above its level before the crash within six months, while Hong Kong took until 1991 and Australia until the end of 1993. A selling strategy used in New York does not explain losses of half in markets that hardly knew it. My reading is that portfolio insurance explains the speed of the fall in New York, and that its size had a wider cause that index closes alone can't name.
 
-The fall went round the clock. The All Ordinaries lost 25.0% on Tuesday 20 October and the Nikkei 14.9%, and the FTSE 100 lost more than a tenth on the Monday and again on the Tuesday. The Hong Kong exchange closed for the rest of the week, and the Hang Seng fell 33.3% on the day it reopened.
+## The Fed Kept the Money Flowing
 
-The way back differed more than the fall. The Nikkei was above its level before the crash on 6 April 1988 and the S&P 500 on 20 October 1988. The Hang Seng needed until 2 April 1991 and the All Ordinaries until 30 December 1993. A selling strategy used in New York and Chicago does not explain losses of almost half in markets without it. My reading is that it explains the speed in New York and that the size of the fall had a wider cause, and index closes can't say which.
-
-## Earnings Rose 20.9% in the Year of the Crash
-
-The low of the S&P 500 came on 4 December 1987, at 223.92, which was 33.5% below the record of August. Even so the index ended 1987 at 247.08, 2.0% above the close of 1986, because the fall took back a rise of the same year. The distance to the record, with the price next to the earnings and the length of every large fall in the other tabs:
+Before the markets opened on the Tuesday, the Federal Reserve put out one sentence. Alan Greenspan had been its chairman for barely two months, and the statement said the Fed affirmed "its readiness to serve as a source of liquidity to support the economic and financial system".[^fedhistory] Next to that, the New York Fed telephoned the heads of the large banks and urged them to keep lending to brokers, who needed cash to settle the losses of the day before. Citicorp's lending to securities firms rose to several times its usual level that day.[^carlson] Trading stayed chaotic, and index futures and options in Chicago stopped for about an hour around midday, and in the afternoon one company after another announced it would buy back its own shares. How the prices came back, and what happened to the profits underneath them:
 
 {% capture code_recovery %}
 ```python
@@ -235,17 +219,13 @@ falls = pd.DataFrame(falls)
 {% endcapture %}
 {% include ft-chart.html id="bm-recovery" src="/assets/data/article-charts.json" label="Distance of the S&P 500 to its record close of 25 August 1987 until 26 July 1989, its price, earnings and price-to-earnings ratio with August 1987 at 100, and the years from record to record after every fall of 20 percent or more" code=code_recovery mcp="What was the largest drawdown of the S&P 500 (^GSPC) between 25 August 1987 and 26 July 1989 and on which date was its low, and on which date did it first close above its close of 25 August 1987?" %}
 
-**The earnings per share of the index were 20.9% higher in December 1987 than a year before, and they rose another 35.7% in 1988.** Splitting the fall shows where it came from. On Shiller's monthly prices the index was 26.8% lower in December 1987 than in August, while earnings were 13.8% higher. The whole fall, and more, was in the multiple, which went to 13.8 from 21.4.
+**The companies behind the index earned more in the year of the crash than the year before, and more again the year after.** Their profits rose by about a fifth in 1987 and by more than a third in 1988. What fell was the price investors were willing to pay for those profits, which went from about 21 times earnings in August to about 14 by December. Once that adjustment was made, rising profits were enough to carry the index up again, and it set a new record in the summer of 1989.
 
-The central bank spoke before the market opened on the Tuesday. The Federal Reserve said it was ready "[to serve as a source of liquidity](https://www.federalreservehistory.org/essays/stock-market-crash-of-1987){:target="_blank"} to support the economic and financial system", and its purchases of securities brought the federal funds rate to about 7% from over 7.5% the day before, according to Carlson. It also encouraged banks to keep lending to brokers on their usual terms. What that was worth can't be read from share prices.
+The crash was not followed by a recession or by a banking crisis.[^fedhistory] What the Fed's statement and phone calls were worth can't be read from share prices, so I leave the credit for that open.
 
-With earnings rising, a lower multiple was enough. The index closed above its level of 16 October 1987 a year and a day after the crash, and on 26 July 1989 it closed at its first record since August 1987. That was 485 trading days after the old record, or 1.9 years.
+## Then and Now: The First Test of the Circuit Breakers
 
-That is short for a fall of this size. Between 1928 and 2024 the index fell 20% or more from a record 12 times. Three of those round trips were shorter and the one that began in 1929 took 25.0 years.
-
-## Then and Now: In 1997 the Record Was Back in 28 Trading Days
-
-The regulators' answer to 1987 was to stop trading when prices fall too fast. From 1988 a fall of 250 points in the Dow Jones Industrial Average halted trading on all securities markets for an hour, and a fall of 400 points for two hours. The first time these circuit breakers were used was Monday 27 October 1997. Both falls by trading day, with the close before each at 100:
+The official answer to 1987 was to stop trading when prices fall too fast, so that buyers and sellers get time to think. From 1988 a large fall in the Dow Jones Industrial Average halted trading on all American markets. These circuit breakers were first used on Monday 27 October 1997, a week after the Asian financial crisis had reached Hong Kong and its index had collapsed. The two falls side by side:
 
 {% capture code_then_now %}
 ```python
@@ -286,30 +266,37 @@ shiller = shiller[["Earnings", "CAPE"]].astype(float)
 
 ten_year_ratio = shiller["CAPE"].loc[["1987-08", "1997-10"]]
 earnings_after_1997 = shiller["Earnings"].loc["1998-10"] / shiller["Earnings"].loc["1997-10"] - 1
+
+# the index from the year of the crash to the end of 2025, month-end closes
+recent = Toolkit(["^GSPC"], api_key="FINANCIAL_MODELING_PREP_KEY", start_date="1986-12-01", end_date="2025-12-31", benchmark_ticker=None)
+since_1987 = recent.get_historical_data()["Close"].dropna().astype(float)
+since_1987.index = since_1987.index.astype(str)
+times_before_the_crash = since_1987.loc["2025-12-31"] / since_1987.loc["1987-10-16"]
+since_1987 = since_1987.loc["1987-01-01":"2025-12-31"]
+since_1987 = since_1987.groupby(since_1987.index.str[:7]).last()
 ```
 {% endcapture %}
-{% include ft-chart.html id="bm-then-now" src="/assets/data/article-charts.json" label="The S&P 500 around its falls of 19 October 1987 and 27 October 1997, from 20 trading days before to 61 trading days after, with the close before each fall at 100" code=code_then_now mcp="How unusual was the daily move of the S&P 500 (^GSPC) on 27 October 1997 in units of its trailing one-year volatility, what was its close on 24, 27 and 28 October 1997, and on which date did it first close above its close of 7 October 1997?" %}
+{% include ft-chart.html id="bm-then-now" src="/assets/data/article-charts.json" label="The S&P 500 around its falls of 19 October 1987 and 27 October 1997, from 20 trading days before to 61 trading days after, with the close before each fall at 100, and its month-end close from January 1987 to December 2025" code=code_then_now mcp="How unusual was the daily move of the S&P 500 (^GSPC) on 27 October 1997 in units of its trailing one-year volatility, what was its close on 24, 27 and 28 October 1997, on which date did it first close above its close of 7 October 1997, and what were its closes on 16 October 1987 and 31 December 2025?" %}
 
-**On 27 October 1997 the index fell 6.9% and it closed at a record again on 5 December, 28 trading days later.** The fall was 7.2 times the standard deviation of the year before. It followed a week in which the Hang Seng lost 23.3% in four trading days, so this fall came from abroad as well.
+**The fall of 1997 was about a third the size of Black Monday, and it was made good in about six weeks.** The halts did not work out as their designers had planned. Their thresholds were set in points, and by 1997 the Dow had more than tripled, so they now kicked in after a much smaller fall. Trading stopped for half an hour in the afternoon, a second threshold ended the session early, and the next day the index bounced back.[^sec] From the spring of 1998 the thresholds were set as percentages of the index.
 
-The halts worked differently from what their designers had in mind, because the thresholds were in points and the Dow had more than tripled. The 250 points of 1988 had been 12% of the index, and the 350 points that applied in 1997 were reached at a fall of 4.54%, according to the [trading analysis of the Securities and Exchange Commission](https://www.sec.gov/news/studies/tradrep.htm){:target="_blank"}.
+Shares in 1997 were in fact far more expensive next to their past profits than they had been in 1987, and the profits of the following year fell. So neither valuation nor earnings explain the quick recovery of 1997, and a single day, however large, says little about what follows. After a day like that I would look first at whether the selling fed on itself, then at what profits did the next year and at whether banks kept lending to the firms that had to pay for the losses. In 1987 the first went as badly as it ever has, and the other two held. Two episodes are a small sample, and that is my reading of them.
 
-Trading stopped for half an hour at 2:36 in the afternoon, and a second threshold ended the session at 3:30, half an hour early. The Dow closed 7.18% lower. From 15 April 1998 the thresholds were percentages, starting at a fall of 10%.
+At the end of December 2025 the S&P 500 stood about 24 times higher than on the Friday before Black Monday, in prices alone and without dividends.
 
-The next day the index rose 5.1%. Valuation does not explain the fast recovery, because shares were far more expensive than ten years before: the price was 32.9 times the average earnings of the previous ten years in October 1997, against 18.3 in August 1987. Earnings do not explain it either. They were 5.9% lower twelve months later.
-
-So a single day, however large, says little about what follows. The largest fall in the series was undone in under two years and one a third of its size in six weeks, while the smaller falls of October 1929 opened a loss that took 25 years. Two episodes are a small sample, and that is my reading of them. What I would watch after such a day is first the size of the move next to the volatility before it, which shows whether selling fed on itself. After that it is the earnings of the following year, and whether banks keep lending to the firms that have to settle the losses. In 1987 the first was extreme and the other two held.
-
+[^carlson]: [Mark Carlson, A Brief History of the 1987 Stock Market Crash, Federal Reserve Board, 2007](https://www.federalreserve.gov/pubs/feds/2007/200713/200713pap.pdf){:target="_blank"}
+[^fedhistory]: [Federal Reserve History, Stock Market Crash of 1987](https://www.federalreservehistory.org/essays/stock-market-crash-of-1987){:target="_blank"}
+[^sec]: [US Securities and Exchange Commission, Trading Analysis of October 27 and 28, 1997](https://www.sec.gov/news/studies/tradrep.htm){:target="_blank"}
 
 ### Data and method
 
-**Source:** the daily closes of the S&P 500 from 30 December 1927 to 31 December 2024, from S&P Dow Jones Indices via FinancialModelingPrep, and the daily closes of the FTSE 100, the Nikkei 225, the Hang Seng, the All Ordinaries and the S&P/TSX Composite from the same provider. Robert Shiller's [US stock market data](http://www.econ.yale.edu/~shiller/data.htm){:target="_blank"}, monthly: price, earnings, the long-term interest rate, the price-to-earnings ratio and the cyclically adjusted price-to-earnings ratio.
+**Source:** the daily closes of the S&P 500 from 30 December 1927 to 31 December 2024, and up to 31 December 2025 for the second tab of the last chart, from S&P Dow Jones Indices via FinancialModelingPrep, and the daily closes of the FTSE 100, the Nikkei 225, the Hang Seng, the All Ordinaries and the S&P/TSX Composite from the same provider. Robert Shiller's [US stock market data](http://www.econ.yale.edu/~shiller/data.htm){:target="_blank"}, monthly: price, earnings, the long-term interest rate, the price-to-earnings ratio and the cyclically adjusted price-to-earnings ratio.
 
 **How the series is built:** all six indices are price indices without dividends, in their own currency. Shiller's price is the average of the daily closes in a month, his earnings are those of the previous twelve months and his long-term interest rate is the yield on 10-year Treasury bonds. His ten-year ratio divides the real price by the average real earnings of the previous ten years.
 
 **What I did to it:** daily moves are percentage changes of the close, and the volatility a move is compared with is the standard deviation of the 252 changes before it. I left out five closes of the S&P 500 (7 January 1931, 16 April, 16 May and 16 August 1935 and 10 October 1938) that jump 6% to 10% and are back the next day, which I read as errors in the series. A fall is counted from a record close to the lowest close before the next record. Each index in the third chart is divided by its last close before 19 October 1987, which for the FTSE 100 is the close of 15 October, and a market without trading on a day keeps its last close. The earnings yield is the inverse of the price-to-earnings ratio.
 
-**Limits:** the indices are in local currency, so the comparison leaves out what exchange rates did to a foreign investor. Six markets are not the world, and the choice follows what the data provider has for 1987. The closes say nothing about trading during the day, when on 19 and 20 October many shares did not trade for hours. What the Federal Reserve, the exchanges and the regulators did comes from the sources named in the text, and its effect can't be measured from the prices. The figures for the Dow Jones Industrial Average are from the report of the Securities and Exchange Commission and are not in the charts.
+**Limits:** the indices are in local currency, so the comparison leaves out what exchange rates did to a foreign investor. Six markets are not the world, and the choice follows what the data provider has for 1987. The closes say nothing about trading during the day, when on 19 and 20 October many shares did not trade for hours. What the Federal Reserve, the exchanges and the regulators did comes from the sources in the notes, and its effect can't be measured from the prices. The figures for the Dow Jones Industrial Average are from the report of the Securities and Exchange Commission and are not in the charts.
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which reads these datasets directly ([Econometrics docs](/projects/financetoolkit/docs/econometrics), [Economics docs](/projects/financetoolkit/docs/economics)). The Python button on each chart shows the code and the MCP button a question that returns the same data.
 

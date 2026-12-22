@@ -1,7 +1,7 @@
 ---
 title: "The Monday Effect"
 seo_title: "Monday Effect in Stocks: Tested From 1927 to 2025"
-date: 2027-02-18 15:00:00 +0100
+date: 2027-08-31 15:00:00 +0200
 last_modified_at: 2027-02-18
 permalink: /articles/monday-effect
 excerpt: "US shares lost money on the average Monday for half a century, from the 1920s to the 1980s. After Kenneth French published the pattern in 1980 it lasted about another decade, and since 1990 Monday has done about as well as any other day."

@@ -1,10 +1,10 @@
 ---
 title: "Germany's 1948 Currency Reform Cut the Money Stock by 89%"
 seo_title: "German Currency Reform of 1948: The Deutsche Mark Explained"
-date: 2031-01-14 15:00:00 +0100
+date: 2034-02-14 15:00:00 +0100
 last_modified_at: 2031-01-14
 permalink: /articles/german-currency-reform-1948
-excerpt: "On 20 June 1948 the Deutsche Mark replaced the Reichsmark, and the money issued by the central bank came out 89.2% smaller than in 1945. Output per person in West Germany was 2.5 times as high in 1960 as in 1948."
+excerpt: "In June 1948 West Germany swapped its worn-out money for a new one and freed most prices within days. The shops filled up, and savers paid for it."
 description: "The German currency reform of 1948 in data: the Deutsche Mark cut the money stock by 89.2%, prices were freed, and output per person grew 2.5 times by 1960."
 layout: single
 classes: wide-sidebar article-document
@@ -13,11 +13,7 @@ collection: article
 tags: [Macroeconomics, History]
 share: true
 series: history
-standfirst: "Germany had eight times as much money as before the war and nothing in the shops to spend it on. One weekend in June 1948 replaced the money, and a few days later most of the price controls went as well."
-key_points:
-  - "The money issued by the German central bank was 8.5 times as large in 1945 as in 1936, while official prices had risen 16.7%. After the reform of 20 June 1948 it was 89.2% smaller than in 1945."
-  - "Real GDP per person in West Germany grew 18.4% in 1949 and was 2.5 times as high in 1960 as in 1948, against 1.7 times in France and 1.4 times in the United Kingdom."
-  - "Output per person had already grown 16.2% in 1947, before the reform, and unemployment went to 8.2% in 1950 from 3.4% in 1948. Savers kept 6.50 Deutsche Marks of every 100 Reichsmarks."
+standfirst: "Three years after the war, Germans had money in their pockets and next to nothing in the shops to spend it on. One week in June 1948 changed both."
 cover:
   image: /assets/images/articles/german-currency-reform-1948/cover.jpg
   alt: "Black and white photograph of a long queue of men and women in coats and hats under a large tree in Frankfurt am Main on 20 June 1948, with a second line of people along a wall in the background."
@@ -28,13 +24,19 @@ cover:
   license: "https://creativecommons.org/licenses/by-sa/4.0/"
 ---
 
-On Sunday 20 June 1948 every person in the three western zones of occupied Germany could hand in 40 Reichsmarks and get 40 Deutsche Marks for them. The rest of the old money was converted in the months after, and savers ended up with 6.50 Deutsche Marks for every 100 Reichsmarks in the bank.
+In the spring of 1948 the war had been over for three years, and Germany was still run by the four powers that had won it. Its cities were full of rubble, millions of refugees and expellees from the east were looking for somewhere to live, and a worker's wage bought little more than what the ration card allowed. The shops had almost nothing on their shelves. Goods were swapped for other goods, and on weekends people from the cities went out to the countryside to barter with farmers for food.
 
-What did taking away nine tenths of a country's money do to its economy? The money issued by the central bank was 89.2% smaller in 1948 than in 1945, and within days most price controls were lifted as well. Real GDP per person grew 18.4% in 1949 and was 2.5 times as high in 1960 as in 1948. The reform shows what money is for. With prices fixed by law and far too much money around, the Reichsmark had stopped working as a means of payment, and people traded goods for goods. A currency that could buy things again brought those goods back to the shops. The yearly figures also show that output was growing before the reform, and that the first two years after it cost jobs. I follow money, prices, output, unemployment and government debt with the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} from 1930 to 1960, and Poland from 1987 to 1996.
+On Sunday 20 June 1948 the American, British and French zones got a new currency, the Deutsche Mark, and a few days later most of the price controls went as well. This is the story of why Germany's old money had stopped working, what the reform took away and from whom, and how much of what came after it can be credited to that one week.
 
-## Germany Had 8.5 Times as Much Money and the Same Prices
+## Money That Could Not Buy Anything
 
-The German government paid for rearmament and the war largely by borrowing from the Reichsbank and from the banks. A price stop of November 1936 kept prices where they were, and rationing decided who got what. The money was there, but it could not push prices up, which economists call repressed inflation. Money and official consumer prices, with the money stock around the reform on the second tab:
+The German government paid for rearmament and then for the war largely by borrowing from the Reichsbank and from the banks. That created money, and normally so much new money pushes prices up. A price stop of November 1936 kept them where they were, and from the start of the war rationing decided who got what. Economists call this repressed inflation, money that is there but is not allowed to show up in prices.
+
+**After the surrender the occupying powers kept the price stop and the ration cards, and the old money slowly stopped being money.** A worker was paid in Reichsmarks at the wages of 1936, and anything beyond the ration had to come from the black market at many times the legal price. Firms paid each other in goods and held on to their stocks, since a sale at the legal price brought in money that bought nothing. In May 1948 workers stayed away from their jobs for more than a full working day a week on average.[^henderson]
+
+## One Weekend Replaced the Money
+
+The western powers founded a new central bank, the Bank deutscher Länder, in March 1948, and the new notes had been printed in the United States. On the Sunday each person could hand in 40 Reichsmarks and get 40 Deutsche Marks for them. Wages, prices and rents went over at one for one, debts were cut to a tenth, and bank balances were converted at ten to one, with part of the new balance blocked and later cancelled.[^lutz] All through the war the money had piled up behind the frozen prices, and the reform took almost all of it away:
 
 {% capture code_money %}
 ```python
@@ -63,42 +65,42 @@ m2_1943_to_1948 = money.loc["1948", "M2"] / money.loc["1943", "M2"] - 1
 {% endcapture %}
 {% include ft-chart.html id="dm-money" src="/assets/data/article-charts.json" label="Money issued by the central bank and official consumer prices in Germany with 1936 at 100, 1936 to 1945, and the money stock M0, M1 and M2 of Germany in billions of marks, 1936 to 1955" code=code_money mcp="What were the M0 and M2 money supply and the consumer price index of Germany in each year from 1936 to 1950 according to the Global Macro Database, and by how much did M0 fall between 1945 and 1948?" %}
 
-**The money issued by the central bank was 8.5 times as large in 1945 as in 1936, and official consumer prices had risen 16.7%.** After the surrender the occupying powers kept the price stop and the ration cards in place. A worker was paid in Reichsmarks at the wages of 1936, and the ration card bought too little to live on. Anything beyond the ration had to come from the black market at many times the legal price, or from barter.
+**The money issued by the central bank came out of the reform almost nine tenths smaller than at the end of the war.** By 1945 there had been eight and a half times as much of it as in 1936, while official prices had hardly moved. The reform brought the money down to the level of the prices, so that what was left could buy something again.
 
-So the Reichsmark stopped doing its job. Firms paid each other in goods and held on to their stocks, since a sale at the legal price brought in money that bought nothing. The economist Henry Wallich, who wrote the standard account in 1955, described how people went out to the countryside each weekend to barter with farmers. In May 1948 workers stayed away from their jobs for 9.5 hours a week on average, according to the figures David Henderson collected.
+## Erhard Let the Prices Go
 
-The second tab shows what the reform did. The American, British and French military governments had founded a new central bank, the Bank deutscher Länder, on 1 March 1948, and the new notes had been printed in the United States. Wages, prices and rents went over at one Deutsche Mark for one Reichsmark. Debts were cut to a tenth. Bank balances were also converted at ten to one, with half of the new balance blocked, and in October 1948 seven tenths of that blocked half was cancelled, which is where the 6.50 per 100 comes from. The money stock that includes savings deposits, M2, was 85.5% smaller in 1948 than in 1943, the final year before the reform for which the database has it.
-
-## Prices Rose 17.5% Once and Then Stayed Flat
-
-New money alone would not have filled the shops at the old prices. Ludwig Erhard, who ran the economic administration of the American and British zones, used the same days to lift the price controls and rationing on most manufactured goods, with a law of 24 June 1948. Basic foods, rents, coal and steel stayed controlled for longer. Inflation per year, with three neighbours on the second tab:
+New money alone would not have filled the shops at the old prices. Ludwig Erhard, who ran the economic administration of the American and British zones, used the same week to lift the controls and the rationing on most manufactured goods. Basic foods, rents, coal and steel stayed controlled for longer. The shops filled up on the Monday after the reform with goods that firms had kept back. "The spirit of the country changed overnight," the economist Henry Wallich wrote in 1955, in what became the standard account.[^henderson] Prices made one jump as the controls went, and then the new money held its value:
 
 {% capture code_prices %}
 ```python
 # pip install financetoolkit
 from financetoolkit import Economics
 
-economics = Economics(start_date="1945-01-01", end_date="1960-12-31")
+economics = Economics(start_date="1945-01-01", end_date="2025-12-31")
 
 countries = ["Germany", "France", "United Kingdom", "Italy"]
 
 # per year: the change in the average price level on the year before
-inflation = economics.get_inflation_rate(period="yearly")[countries].astype(float)
-inflation.index = inflation.index.astype(str)
-inflation = inflation.loc["1946":"1960"]
+inflation_to_2025 = economics.get_inflation_rate(period="yearly")[countries].astype(float)
+inflation_to_2025.index = inflation_to_2025.index.astype(str)
+inflation = inflation_to_2025.loc["1946":"1960"]
 
 average_1952_to_1960 = inflation.loc["1952":"1960"].mean()
+
+# Germany up to the latest complete year
+germany_to_2025 = inflation_to_2025["Germany"].loc["1946":"2025"]
+highest_after_1949 = germany_to_2025.loc["1950":"2025"].idxmax()
 ```
 {% endcapture %}
-{% include ft-chart.html id="dm-prices" src="/assets/data/article-charts.json" label="Consumer price inflation per year in West Germany, 1946 to 1960, and in West Germany, France, the United Kingdom and Italy, 1946 to 1960" code=code_prices mcp="What was the yearly inflation rate of Germany, France, the United Kingdom and Italy in each year from 1946 to 1960 according to the Global Macro Database, and what was the average for each country from 1952 to 1960?" %}
+{% include ft-chart.html id="dm-prices" src="/assets/data/article-charts.json" label="Consumer price inflation per year in West Germany, 1946 to 1960, in West Germany, France, the United Kingdom and Italy, 1946 to 1960, and in Germany, 1946 to 2025" code=code_prices mcp="What was the yearly inflation rate of Germany, France, the United Kingdom and Italy in each year from 1946 to 1960 according to the Global Macro Database, what was the average for each country from 1952 to 1960, and what was the yearly inflation rate of Germany from 1961 to 2025?" %}
 
-**Consumer prices rose 17.5% in 1949 and fell 6.2% in 1950.** The rise is the step from controlled prices to market prices, and it came in the second half of 1948. People spent their new money at once, and by the autumn prices were rising fast enough for the trade unions to call a general strike on 12 November 1948. The Bank deutscher Länder tightened credit in the same month, and prices came down again during 1949.
+**Prices rose by more than a sixth in the year after the controls went, and then came down again.** People spent their new money at once. By the autumn prices rose fast enough for the trade unions to call a general strike in November, and the Bank deutscher Länder tightened credit in the same month.
 
-After that step the new currency held its value better than those of the neighbours. From 1952 to 1960 inflation averaged 1.3% a year in West Germany, against 3.9% in the United Kingdom and 4.9% in France. The occupying powers had made the central bank independent of the German governments and had limited what it could lend them.
+After that step the Deutsche Mark held its value better than the pound or the franc. The occupying powers had made the central bank independent of the German governments and limited what it could lend them, and the new state could not pay its bills with the printing press the way the Reich had. The mark kept that reputation until the euro took its place in 1999. Prices rose fast again in 2022, when Russia's invasion of Ukraine drove up the price of gas and oil, and inflation that year was the highest in Germany since 1949. In 2025 it was 2.3%.
 
-## Output per Person Grew 18.4% in 1949, After 16.2% in 1947
+## The Shops Filled, but the Recovery Had Started Before
 
-The shops filled up on the Monday after the reform, by every account of the time. "The spirit of the country changed overnight," Wallich wrote. Goods that firms had kept back were for sale again, and a wage was worth working for. The index of industrial production of the two zones went to 78% of its 1936 level in December 1948 from 51% in June, and absenteeism fell to 4.2 hours a week by October. Output per person with 1948 at 100, next to three other countries, with the growth per year on the second tab and unemployment on the third:
+With wages worth something again, people came back to their jobs. Industrial production in the American and British zones rose by about half between June and December 1948.[^henderson] Output per person rose fast in the year after the reform, and faster than in France, Britain or Italy for years after that:
 
 {% capture code_output %}
 ```python
@@ -125,15 +127,15 @@ unemployment = unemployment.loc["1946":"1960"]
 {% endcapture %}
 {% include ft-chart.html id="dm-output" src="/assets/data/article-charts.json" label="Real GDP per person with 1948 at 100 in West Germany, France, the United Kingdom and Italy, 1946 to 1960, the change in real GDP per person in West Germany per year, 1947 to 1960, and unemployment in West Germany, 1946 to 1960" code=code_output mcp="What was the real GDP per capita of Germany, France, the United Kingdom and Italy in each year from 1946 to 1960 according to the Global Macro Database, and what was the unemployment rate of Germany in each year from 1946 to 1960?" %}
 
-**Real GDP per person in West Germany grew 18.4% in 1949 and was 2.5 times as high in 1960 as in 1948.** France came to 1.7 times over those twelve years and the United Kingdom to 1.4 times.
+**By 1960 output per person in West Germany was two and a half times its level of 1948.**
 
-The second tab is the caution. Output per person had grown 16.2% in 1947 and 17.6% in 1948, so the recovery did not start in June 1948. The economic historian Werner Abelshauser argued in the 1970s that the repair of the railways and the coal supply in 1947 was the turning point, and that the jump in the statistics after the reform is partly output that firms had made earlier and kept hidden. Others, among them Albrecht Ritschl, recalculated the production figures and found that most of the jump after June 1948 was real. A yearly series can't settle that. My reading is that Germany started from very low and had most of its factories and skilled workers left, so it would have grown anyway, and that the reform decided how fast.
+Output per person had grown about as fast in 1947 and 1948 as it did in 1949, so the recovery did not start in June 1948. Werner Abelshauser, an economic historian, argued in the 1970s that the repair of the railways and the coal supply in 1947 was the turning point, and that the jump in the statistics after the reform is partly output that firms had made earlier and kept hidden. Others, among them Albrecht Ritschl, recalculated the production figures and found that most of the jump was real.[^er] A yearly series can't settle that. My reading is that Germany started from very low and had most of its factories and skilled workers left, so it would have grown anyway, and that the reform decided how fast.
 
-The third tab shows what the first years cost. Money was scarce after the reform, firms that had kept people on for nothing had to pay them from then on in a currency that was worth something, and refugees from the east kept arriving. **Unemployment went to 8.2% in 1950 from 3.4% in 1948**, and it took until 1956 to get back to that level. It was 1.0% in 1960.
+The first years also cost jobs. Money was scarce, firms that had kept people on for next to nothing now had to pay them in a currency that was worth something, and refugees from the east kept arriving. Unemployment more than doubled by 1950 and took until 1956 to get back to where it was before the reform.
 
-## Investment Went to 31.9% of GDP and Exports to 12.9%
+## Machines and Exports Kept It Going
 
-From 1950 to 1960 West German output per person grew 7.1% a year, long after the shelves were full. What kept it going? A fifth of output went into investment in 1948, and exports hardly existed. On 19 September 1949 the Deutsche Mark was devalued to 4.20 per dollar from 3.33, and it stayed at that rate through the 1950s while German prices rose less than those abroad. Investment and exports as a share of GDP:
+West German output kept growing fast through the 1950s, long after the shelves were full. In September 1949 the Deutsche Mark was devalued against the dollar, and it stayed at that rate through the decade while German prices rose less than those abroad, so German goods got cheaper for foreign buyers every year. Investment and exports took over:
 
 {% capture code_shares %}
 ```python
@@ -152,11 +154,11 @@ shares.index = shares.index.astype(str)
 {% endcapture %}
 {% include ft-chart.html id="dm-shares" src="/assets/data/article-charts.json" label="Investment and exports of West Germany as a share of GDP, 1948 to 1960" code=code_shares mcp="What were the investment to GDP ratio and the exports to GDP ratio of Germany in each year from 1948 to 1960 according to the Global Macro Database?" %}
 
-**Investment was 31.9% of GDP in 1960, against 19.9% in 1948, and exports 12.9%, against 1.8%.** Firms were allowed to write off new machines quickly and paid for most of them out of their own profits, since savers had little left to lend. Marshall Plan aid, which started in April 1948, paid for imports of food and raw materials in the first years. The rise in the export share is of the size that [China's exports made after it joined the WTO in 2001](/articles/china-wto-accession), from 22% to 36% of GDP, and West Germany did it from almost nothing.
+**Investment rose to almost a third of output, and exports from almost nothing to an eighth.** Firms could write off new machines quickly and paid for most of them out of their own profits, since savers had little left to lend. Marshall Plan aid, which started in the spring of 1948, paid for imports of food and raw materials in the first years. The rise in exports was about as large as the one [China made after it joined the WTO in 2001](/articles/china-wto-accession).
 
-## The Reich's Debt Went With the Reichsmark
+## Savers Paid, and the Reich's Debt Disappeared
 
-The other side of the money was the debt. The banks, savings banks and insurers of Germany held claims on the Reich where their customers held deposits and policies, and the reform cancelled those claims. Government debt as a share of GDP, with France and the United Kingdom on the second tab:
+The other side of the old money was the debt. The banks, savings banks and insurers of Germany held claims on the Reich where their customers held deposits and policies, and the reform cancelled those claims. Most of what the Reich had borrowed for the war went with the old money:
 
 {% capture code_debt %}
 ```python
@@ -175,13 +177,13 @@ before_and_after = debt_to_gdp.loc[["1943", "1950"]]
 {% endcapture %}
 {% include ft-chart.html id="dm-debt" src="/assets/data/article-charts.json" label="Government debt of Germany as a share of GDP, 1930 to 1960, with no figures for 1944 to 1949, and government debt of West Germany, France and the United Kingdom as a share of GDP, 1946 to 1960" code=code_debt mcp="What was the government debt to GDP ratio of Germany, France and the United Kingdom in 1943 and in each year from 1946 to 1960 according to the Global Macro Database?" %}
 
-**German government debt was 171.6% of GDP in 1943 and 17.7% in 1950.** The United Kingdom, which won the war and honoured its bonds, owed 215.3% of GDP in 1950. So the new West German state started with a budget that had almost no interest to pay.
+**In 1950 West Germany owed less than a fifth of a year's output, while Britain, which had won the war and honoured its bonds, owed more than twice its output.** So the new state started with a budget that had almost no interest to pay.
 
-Savers paid for that. A family with 10,000 Reichsmarks in the bank had 650 Deutsche Marks left, while the owner of a house, a factory or a block of shares kept it, with the mortgage or the bank loan on it cut to a tenth. That was hard to defend, and a law of 1952 tried to repair part of it with a levy of half the value of the property people had owned on 21 June 1948, to be paid over 30 years to those who had lost theirs. The reform also split the country. The Soviet Union answered with a currency of its own in its zone and blocked the roads and railways to West Berlin in the night to 24 June 1948.
+Savers paid for that. A family with 10,000 Reichsmarks in the bank had 650 Deutsche Marks left, while the owner of a house, a factory or a block of shares kept it, with the mortgage or the bank loan on it cut to a tenth.[^lutz] A law of 1952 tried to repair part of it with a levy of half the value of the property people had owned at the reform, to be paid over 30 years to those who had lost theirs. The reform also split the country. The Soviet Union answered with a currency of its own in its zone and blocked the roads and railways to West Berlin a few days later.
 
-## Then and Now: Poland Freed Its Prices in 1990 and Output Fell First
+## Then and Now: Poland Freed Its Prices in 1990
 
-On 1 January 1990 Poland did the two things of 1948 in one day. The government of Tadeusz Mazowiecki, with Leszek Balcerowicz as finance minister, freed most prices, stopped the central bank from paying for the budget and fixed the zloty at 9,500 to the dollar. Poland had the same starting point of controlled prices, long queues, empty shops and more money than there were goods. Inflation per year, with output per person on the second tab and unemployment on the third:
+On 1 January 1990 Poland did the two things of 1948 on one day. The government of Tadeusz Mazowiecki, with Leszek Balcerowicz as finance minister, freed most prices, stopped the central bank from paying for the budget and fixed the zloty against the dollar.[^ls] Poland started from the same queues, empty shops and too much money. It kept its money, so prices had to take the place of the conversion:
 
 {% capture code_then_now %}
 ```python
@@ -205,16 +207,21 @@ unemployment = unemployment.loc["1990":"1996"]
 {% endcapture %}
 {% include ft-chart.html id="dm-then-now" src="/assets/data/article-charts.json" label="Consumer price inflation in Poland per year, 1987 to 1996, real GDP per person in Poland with 1989 at 100, 1987 to 1996, and unemployment in Poland, 1990 to 1996" code=code_then_now mcp="What were the yearly inflation rate and the real GDP per capita of Poland in each year from 1987 to 1996, and its unemployment rate in each year from 1990 to 1996, according to the Global Macro Database?" %}
 
-Poland took the old money away through prices, where Germany had replaced the notes. Consumer prices were on average 567.9% higher in 1990 than in 1989, which made the savings in zloty worth a fraction of what they had been. The shops filled within weeks, as they had in Frankfurt and Hamburg. **Inflation was 76.8% in 1991 and 19.8% in 1996**, so the way down took years, where West Germany had one step and was done.
+**Consumer prices were several times higher in 1990 than in 1989, and it took years before they calmed down.** That made the savings in zloty worth a fraction of what they had been. Inflation was still close to a fifth in 1996, where West Germany had one step and was done.
 
-Output is where the two part. Polish real GDP per person fell 8.9% between 1989 and 1991 and passed the level of 1989 again in 1994. Unemployment went to 16.4% in 1993 from 6.3% in 1990. West Germany in 1948 had private firms with idle machines and hidden stocks, and they could sell more the next morning. Poland had state factories that made things nobody wanted at free prices, and they had to shrink before anything new could grow. By 1996 output per person was 15.4% above 1989.
+Output is where the two part. Polish output per person fell for two years and only passed its level of 1989 again in 1994, and by 1993 about one worker in six was unemployed. West Germany in 1948 had private firms with idle machines and hidden stocks, and they could sell more the next morning. Poland had state factories that made things nobody wanted at free prices, and they had to shrink before anything new could grow.
 
-For anyone who looks at a country that frees its prices or replaces its currency, three series say most. The first is money against official prices before the reform, since that gap is the size of the loss somebody has to take, whether through a conversion rate or through inflation. The second is who can lend to the government afterwards. The Deutsche Mark held its value in the years in which the central bank could refuse, and it would not have if the new state had been able to borrow from it the way the Reich did. The third is unemployment in the first two years, which rose in both countries and is the point at which such a reform is most likely to be turned back. West Germany had its general strike five months after the reform, and Erhard kept the prices free.
+For a country that frees its prices or replaces its currency, I would look first at money against official prices before the reform. That gap is the loss somebody has to take, through a conversion rate or through inflation. Next to that, unemployment in the first two years rose in both countries, and that is when such a reform is most likely to be turned back. West Germany had its general strike five months after the reform, and Erhard kept the prices free.
+
+[^henderson]: [David Henderson, "German Economic Miracle", The Concise Encyclopedia of Economics](https://www.econlib.org/library/Enc/GermanEconomicMiracle.html){:target="_blank"}
+[^lutz]: [Friedrich Lutz, "The German Currency Reform and the Revival of the German Economy", Economica, 1949](https://doi.org/10.2307/2549853){:target="_blank"}
+[^er]: [Barry Eichengreen and Albrecht Ritschl, "Understanding West German Economic Growth in the 1950s", Cliometrica, 2009](https://doi.org/10.1007/s11698-008-0035-7){:target="_blank"}
+[^ls]: [David Lipton and Jeffrey Sachs, "Creating a Market Economy in Eastern Europe: The Case of Poland", Brookings Papers on Economic Activity, 1990](https://www.brookings.edu/articles/creating-a-market-economy-in-eastern-europe-the-case-of-poland/){:target="_blank"}
 
 
 ### Data and method
 
-**Source:** the M0, M1 and M2 money supply, the consumer price index, yearly inflation, real GDP per person, unemployment, investment and exports as a share of GDP and government debt as a share of GDP of Germany, France, the United Kingdom, Italy and Poland come from the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} (Müller, Xu, Lehbib and Chen), 1930 to 1960 and 1987 to 1996.
+**Source:** the M0, M1 and M2 money supply, the consumer price index, yearly inflation, real GDP per person, unemployment, investment and exports as a share of GDP and government debt as a share of GDP of Germany, France, the United Kingdom, Italy and Poland come from the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} (Müller, Xu, Lehbib and Chen), 1930 to 1960 and 1987 to 1996, and the yearly inflation of Germany up to 2025.
 
 **How the series is built:** the database joins the figures of the German Reich to 1945 to those of the western zones of occupation and the Federal Republic after it. Yearly inflation is the change in the average consumer price level of a year on the year before. M0 is the notes and coins in circulation plus the balances that banks hold at the central bank, and M2 adds demand, savings and time deposits. Real GDP per person is GDP at constant prices divided by the population.
 

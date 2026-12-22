@@ -1,7 +1,7 @@
 ---
 title: "Sony's Lost Decade: Its Shares Fell 95% From the 2000 Peak"
 seo_title: "Sony's Lost Decade: Electronics Losses and the Comeback"
-date: 2028-05-30 15:00:00 +0200
+date: 2029-11-27 15:00:00 +0100
 last_modified_at: 2028-05-30
 permalink: /articles/sony-lost-decades
 excerpt: "Between March 2000 and December 2012 Sony's shares lost 95% of their value while its sales hardly moved. The electronics business lost money for a decade, and the recovery came from games, music and image sensors."

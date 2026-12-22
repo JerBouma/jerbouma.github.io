@@ -1,7 +1,7 @@
 ---
 title: "Why Did Gold Peak in 1980? A 19-Fold Rise, Then an 83% Fall"
 seo_title: "Why Did Gold Peak in 1980? The Rise and the 20-Year Fall"
-date: 2027-02-16 15:00:00 +0100
+date: 2027-05-04 15:00:00 +0200
 last_modified_at: 2027-02-16
 permalink: /articles/gold-peak-1980
 excerpt: "In January 1980 people stood in line to sell their gold jewellery at prices nobody had seen before. Whoever bought that month had to wait 45 years to get the same buying power back."

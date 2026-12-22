@@ -1,7 +1,7 @@
 ---
 title: "The Volcker Shock: 20% Interest Rates to Stop Inflation"
 seo_title: "Volcker Shock: Interest Rates Above 20% in 1980 and 1981"
-date: 2028-07-18 15:00:00 +0200
+date: 2030-03-05 15:00:00 +0100
 last_modified_at: 2028-07-18
 permalink: /articles/volcker-shock-1979
 excerpt: "In October 1979 the Federal Reserve let interest rates go wherever the market took them, and they went above 20% before the inflation of the 1970s was beaten."

@@ -1,9 +1,9 @@
 ---
 title: "1973-1974 Stock Market Crash: Profits Rose, Shares Fell 48%"
-date: 2030-09-24 15:00:00 +0200
+date: 2033-08-30 15:00:00 +0200
 last_modified_at: 2030-09-24
 permalink: /articles/stock-market-crash-1973-1974
-excerpt: "Between 11 January 1973 and 3 October 1974 the S&P 500 fell 48.2%, while the earnings of its companies rose 39.2%. After inflation the loss was 53.5%, and it grew to 59.6% by July 1982."
+excerpt: "In 1973 and 1974 American shares lost almost half their value while the companies behind them kept earning more. After inflation, the loss took fourteen years to make good."
 description: "The 1973-1974 stock market crash in data: the S&P 500 fell 48.2% while earnings rose 39.2%, the Nifty Fifty lost half, and after inflation the loss lasted until 1987."
 layout: single
 classes: wide-sidebar article-document
@@ -12,11 +12,7 @@ collection: article
 tags: [Risk & Derivatives, History]
 share: true
 series: history
-standfirst: "The favourite growth shares of 1972 were called one-decision stocks: you bought them and never sold. Two years later the market had halved, in a period when company profits kept growing."
-key_points:
-  - "The S&P 500 closed at a record of 120.24 on 11 January 1973 and at 62.28 on 3 October 1974, a fall of 48.2% in 436 trading days. The next record came on 17 July 1980."
-  - "Between January 1973 and September 1974 the earnings per share of the index rose 39.2%, and the price paid for them fell to 7.5 times earnings from 18.1. Inflation went to 12.3% from 3.6%."
-  - "After consumer prices the index lost 53.5% by December 1974 and 59.6% by July 1982. It was back at its level of January 1973 in August 1987, 175 months later."
+standfirst: "In 1972 American investors had a list of favourite shares that you were supposed to buy and never sell. Then came an oil embargo, a president who resigned and prices that would not stop rising."
 cover:
   image: /assets/images/articles/stock-market-crash-1973-1974/cover.jpg
   alt: "Colour photograph of two office towers in lower Manhattan as dark silhouettes against a hazy orange sky, with the sun low behind them."
@@ -27,15 +23,15 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-On 11 January 1973 the S&P 500 closed at a record of 120.24. On 3 October 1974, 436 trading days later, it closed at 62.28, which is 48.2% lower. Of the 12 falls of 20% or more from a record between 1928 and 2024, only those that started in 1929, 2000 and 2007 went deeper.
+In January 1973 Richard Nixon had just started his second term as president, after a landslide win in November. The economy he governed had been through a strange couple of years. In the summer of 1971 he had stopped exchanging dollars for gold and frozen wages and prices, and the controls that followed were still in force in a looser form.[^gold] On Wall Street the mood was good. On 11 January the S&P 500, the index of the large American companies, closed at a record.
 
-What caused the 1973-1974 stock market crash? Investors paid far less for the same profits. Between January 1973 and September 1974 the earnings per share of the index rose 39.2%, and the price paid for a dollar of those earnings fell by more than half, in the two years in which inflation went to 12.3% from 3.6%. The shares that had been bought at any price, the growth companies known as the Nifty Fifty, fell about as far as the rest. A market can lose half its value with profits intact when the rate at which those profits are valued changes, and inflation then takes a further part of what is left. I follow the episode with the daily closes of the S&P 500 and of 21 Nifty Fifty shares, and with Robert Shiller's monthly data on the earnings, valuation and consumer prices behind the index from 1950 to 2015.
+Less than two years later a large part of that value was gone, in a period in which the companies behind the index earned more than ever. This is the story of the shares everyone had wanted to own, and of why the loss lasted far longer than the fall itself.
 
-## The Favourites Cost 41.9 Times Earnings, the Index 18.9
+## Fifty Shares Nobody Wanted to Sell
 
-The Nifty Fifty were about 50 large American growth companies, among them IBM, Xerox, Polaroid, Coca-Cola and McDonald's, that institutional investors held as 'one-decision' shares: bought once and never sold. Jeremy Siegel, who studied the list kept by Morgan Guaranty Trust, found that in December 1972 these shares [cost 41.9 times their earnings on average, against 18.9 for the S&P 500](https://www.aaii.com/journal/article/valuing-growth-stocks-revisiting-the-nifty-fifty){:target="_blank"}. Polaroid stood at more than 90 times earnings and Xerox at 45.8.
+The favourites of the early 1970s were known as the Nifty Fifty: about 50 large growth companies such as IBM, Xerox, Polaroid, Coca-Cola, McDonald's and Walt Disney. Institutional investors held them as 'one-decision' stocks: you bought them and never had to think about selling.[^siegel] Their profits had grown year after year, and the reasoning was that for a company like that the price you pay hardly matters.
 
-The index as a whole was less extreme. A measure that looks through the business cycle is Shiller's cyclically adjusted price-to-earnings ratio, the price divided by the average earnings of the previous ten years, both adjusted for inflation. The ratio from 1950 to 1985, with the price against twelve-month earnings in the second tab:
+The market as a whole was not nearly as dear. A common way to judge that is the price of the index against the average profits of the previous ten years, after inflation, which evens out good and bad years. On that measure shares were dear in January 1973, though not at their dearest:
 
 {% capture code_valuation %}
 ```python
@@ -65,13 +61,13 @@ rise = sp500.loc["1973-01-11"] / sp500.loc["1970-05-26"] - 1
 {% endcapture %}
 {% include ft-chart.html id="nf-valuation" src="/assets/data/article-charts.json" label="Cyclically adjusted price-to-earnings ratio and price-to-earnings ratio of US shares, 1950 to 1985" code=code_valuation mcp="According to Robert Shiller's US stock market data, what was the cyclically adjusted price-to-earnings ratio (CAPE) of the S&P Composite in January 1966, January 1973 and December 1974, and what was its average from 1881 to 1972?" %}
 
-**In December 1972 the Nifty Fifty cost 41.9 times their earnings, more than twice the 18.9 of the index.** On ten-year earnings the index stood at 18.7 in January 1973. That was above its average of 15.2 between 1881 and 1972 and below the 24.1 of January 1966, so the market as a whole was dear without being at a record.
+**The optimism sat in a short list of companies, far more than in the market as a whole.** Jeremy Siegel, who later went through the list kept by Morgan Guaranty Trust, found that at the end of 1972 these shares cost about 42 times their earnings, more than twice the multiple of the index. Polaroid cost more than 90 times.
 
-The gap between the two tells where the optimism sat. The index had risen 73.5% from its low of 26 May 1970 to the record, and a large part of the money had gone to a short list of companies whose profits had grown every year. The reasoning was that for a company that keeps growing, the price you pay matters little. With a dividend of 1.1% of the price on the Nifty Fifty, according to Siegel, nearly all of the return had to come from that growth.
+The favourites paid small dividends, so nearly all of what an investor hoped to earn had to come from growth that was still to happen, and from other investors who would go on paying for it.
 
-## The Index Lost 48.2% in 436 Trading Days
+## An Embargo, a Scandal and a Slow Slide
 
-There was no single day that gave this fall its name. The index fell 17.4% in 1973 and 29.7% in 1974, month after month, with rallies in between. The daily closes from 1972 to 1975, with the distance to the record in the second tab:
+Through 1973 the Watergate scandal crept closer to the president, and share prices drifted lower. Then in October, during the Yom Kippur War and right after Nixon asked Congress for emergency aid to Israel, the Arab oil exporters stopped shipping oil to the United States.[^oil] The embargo and the production cuts that came with it nearly quadrupled the price of oil within three months. Petrol stations limited how much each customer could buy, and by the end of the year the American economy was in a recession that would last until the spring of 1975.[^nber] The index from the start of 1972 until the end of 1975:
 
 {% capture code_fall %}
 ```python
@@ -79,13 +75,18 @@ There was no single day that gave this fall its name. The index fell 17.4% in 19
 import pandas as pd
 from financetoolkit import Toolkit
 
-toolkit = Toolkit(["^GSPC"], api_key="FINANCIAL_MODELING_PREP_KEY", start_date="1927-12-30", end_date="2024-12-31", benchmark_ticker=None)
+toolkit = Toolkit(["^GSPC"], api_key="FINANCIAL_MODELING_PREP_KEY", start_date="1927-12-30", end_date="2025-12-31", benchmark_ticker=None)
 
 sp500 = toolkit.get_historical_data()["Close"].dropna().astype(float)
 sp500.index = sp500.index.astype(str)
 days = list(sp500.index)
 
 index = sp500.loc["1972-01-03":"1975-12-31"]
+
+# the close at the end of each month up to December 2025, and the last close against the record
+since_1972 = sp500.loc["1972-01-03":"2025-12-31"]
+since_1972 = since_1972.groupby(since_1972.index.str[:7]).last()
+times_record = sp500.loc["2025-12-31"] / sp500.loc["1973-01-11"]
 
 # each close against the record of 11 January 1973, to the next record
 below_record = (sp500 / sp500.loc["1973-01-11"] - 1).loc["1973-01-11":"1980-07-17"]
@@ -112,15 +113,17 @@ for position, level in enumerate(sp500.to_numpy()):
 falls = pd.DataFrame(falls)
 ```
 {% endcapture %}
-{% include ft-chart.html id="nf-fall" src="/assets/data/article-charts.json" label="Daily close of the S&P 500, 1972 to 1975, and its distance to the record close of 11 January 1973 until the next record in July 1980" code=code_fall mcp="What was the largest drawdown of the S&P 500 (^GSPC) between 11 January 1973 and 31 December 1975, on which date was its low, and on which date did it first close above its close of 11 January 1973 again?" %}
+{% include ft-chart.html id="nf-fall" src="/assets/data/article-charts.json" label="Daily close of the S&P 500, 1972 to 1975, its distance to the record close of 11 January 1973 until the next record in July 1980, and its monthly close from 1972 to 2025" code=code_fall mcp="What was the largest drawdown of the S&P 500 (^GSPC) between 11 January 1973 and 31 December 1975, on which date was its low, on which date did it first close above its close of 11 January 1973 again, and what was its close on 31 December 2025?" %}
 
-**From the record of 11 January 1973 to the low of 3 October 1974 the index fell 48.2%, in 436 trading days.** A fall of 20% from a record is the usual threshold for a bear market, and the index passed it on 27 November 1973, five weeks after the Arab oil producers announced their embargo. The embargo and the production cuts that came with it [nearly quadrupled the price of oil](https://www.federalreservehistory.org/essays/oil-shock-of-1973-74){:target="_blank"}, to $11.65 a barrel in January 1974 from $2.90, and the American economy was in recession [from November 1973 to March 1975](https://www.nber.org/research/data/us-business-cycle-expansions-and-contractions){:target="_blank"}.
+**There was no single day of panic, only month after month of lower prices for almost two years.** By late November the index was a fifth below its record, and it kept falling through 1974. That August Nixon resigned over Watergate. The low came in early October 1974, almost half below the record, after which prices rose quickly for a few months.
 
-The way back took far longer than the way down. From the low the index rose 44.8% by the end of 1975, and that left it 25.0% below the record. Its first close above 120.24 came on 17 July 1980, seven and a half years after the record. A drawdown, the distance of a price to its highest earlier level, measures that wait, which is [what volatility leaves out of a fall that runs over years](/articles/risk-exposure-major-indices).
+The way back took far longer than the way down. The index did not close above its record of January 1973 until July 1980, seven and a half years later. A drawdown, how far a price stands below its highest earlier level, measures exactly that wait, and it is [what volatility leaves out of a fall that runs over years](/articles/risk-exposure-major-indices).
 
-## Disney Lost 81.4%, and the Favourites Fell as Far as the Index
+It did get there in the end. In December 2025 the index closed the year at about 57 times its record of January 1973. Prices in the shops had risen more than sevenfold over the same years, so after inflation it stood about seven and a half times higher.
 
-The favourites fell with the rest of the market. Of the Nifty Fifty, 21 have a daily price history under the same listing from 1972. Their change in price between the record and the low of the index, with the same shares held to the end of 1982 in the second tab:
+## The Favourites Fell With Everyone Else
+
+The idea behind the one-decision stocks was that quality would protect you. The bear market tested that on 21 of them, the ones that still trade under the same name:
 
 {% capture code_shares %}
 ```python
@@ -156,15 +159,13 @@ below_start_in_1982 = (shares.loc["1982-12-31"] < shares.loc["1973-01-11"]).sum(
 {% endcapture %}
 {% include ft-chart.html id="nf-shares" src="/assets/data/article-charts.json" label="Change in the price of 21 Nifty Fifty shares and the S&P 500 between 11 January 1973 and 3 October 1974, and the shares held in equal amounts until the end of 1982" code=code_shares mcp="How much did the share prices of Walt Disney (DIS), Coca-Cola (KO), McDonald's (MCD), IBM and Xerox (XRX) and the S&P 500 (^GSPC) change between their closes of 11 January 1973 and 3 October 1974?" %}
 
-**Walt Disney lost 81.4% between those two dates, and the 21 shares lost 50.9% on average, against 48.2% for the index.** American Express, Coca-Cola, McDonald's and PepsiCo each lost between 64.8% and 73.6%. At the other end stood the two oil service companies on the list, Schlumberger and Halliburton, which lost 18.0% and 32.7% in the months in which the oil price quadrupled.
+**Owning some of the best companies in America did not protect anyone from the fall.** Walt Disney lost about four fifths of its value. American Express, Coca-Cola, McDonald's and PepsiCo each lost between two thirds and three quarters. On average the 21 fell slightly further than the index. The two that held up best were the oil service companies Schlumberger and Halliburton, which is easy to understand with oil at its new price.
 
-The favourites did not protect their holders, and they did not fall much further than the rest either. In total 13 of the 21 fell more than the index. The 21 flatter the list, because the companies that were taken over or went bankrupt later are not among them, and Polaroid, Avon Products and Eastman Kodak belong to that group.
+Holders who simply sat on their shares were back where they started in the summer of 1980, in the same month as the index. Some names never did make it back in that decade: at the end of 1982 Xerox was still three quarters below its price of January 1973. Siegel followed the whole list to 1998 and found that it had nearly matched the S&P 500 over those 26 years.[^siegel] The group as a whole was worth roughly what had been paid for it, even if many of the single names were not.
 
-Held without trading, an equal amount in each of the 21 shares was worth 48.7% of the starting sum on 4 October 1974. It was back above that sum on 28 July 1980, the same month as the index, and at the end of 1982 it stood 24.5% above it, against 17.0% for the index. Eight of the 21 shares were below their price of January 1973 at that point, and Xerox was 75.3% below it. Siegel followed the full list to August 1998 and found that it had returned 12.2% a year and nearly matched the S&P 500. On his numbers the group as a whole was worth roughly what was paid for it in 1972, which says little about any single name on it.
+## Profits Grew, but Investors Paid Less for Them
 
-## Earnings Rose 39.2% While the Multiple Fell 58.7%
-
-A share price is the earnings per share times the multiple investors pay for them, so a fall in the price can be split into those two parts. The split from January 1973, with inflation and what shares and bonds yielded in the second tab:
+The unusual part of this fall is that the companies were doing well. A share price is the profit per share times the multiple investors are willing to pay for it, so a fall can be split into those two parts. In the year and a half after the record the two parts went opposite ways:
 
 {% capture code_split %}
 ```python
@@ -198,17 +199,15 @@ rates = pd.DataFrame({
 {% endcapture %}
 {% include ft-chart.html id="nf-split" src="/assets/data/article-charts.json" label="Price, earnings and price-to-earnings ratio of US shares from January 1973 to December 1976, and US inflation, the 10-year bond yield and the earnings yield of shares from 1968 to 1982" code=code_split mcp="According to Robert Shiller's US stock market data, what were the price, the twelve-month earnings per share and the price-to-earnings ratio of the S&P Composite in January 1973 and in September 1974?" %}
 
-**Between January 1973 and September 1974 the earnings per share of the index rose 39.2% and the multiple paid for them fell 58.7%, to 7.5 from 18.1.** The monthly price fell 42.5% over those months, so the whole of the fall, and more, came from the multiple. Even after consumer prices the earnings were 17.2% higher.
+**Profits per share rose by about two fifths, and investors paid less than half as much for each dollar of them.** The whole fall, and more, came from the multiple.
 
-Inflation is the usual explanation for a multiple that falls this far. Consumer prices were 3.6% higher than a year before in January 1973 and 12.3% higher in December 1974. The yield on a 10-year government bond rose to 8.04% in September 1974 from 6.46%, and the earnings yield of shares, the earnings divided by the price, went to 13.4% from 5.5%. Investors asked for a far higher return on shares than before, and a higher required return on the same earnings means a lower price.
+Inflation is the usual explanation. The wage and price controls had slowed the rise in prices only for a while, and with oil on top of it, consumer prices were rising by more than 12% a year by late 1974.[^inflation] Bonds paid more to keep up, and investors wanted a far higher return on shares as well, which means a lower price for the same profits. Gerald Ford, who took over from Nixon, called inflation public enemy number one and launched a campaign called Whip Inflation Now, which asked Americans to spend less and save more. The Federal Reserve's own history calls it a failure.[^inflation]
 
-Why they asked for that much more is an open question. Franco Modigliani and Richard Cohn argued in 1979 that investors made a mistake, by valuing earnings that grow with inflation at an interest rate that already includes inflation. Others read the low multiples as payment for the risks of the decade. The data shows the timing, with the multiple and inflation moving in opposite directions, and it can't tell the two explanations apart.
+Why investors demanded that much more is still argued about. Franco Modigliani and Richard Cohn argued in 1979 that it was a mistake: investors valued profits that grow with inflation at interest rates that already included inflation.[^mc] Others see the low multiples as fair payment for the risks of that decade. The data shows the timing, with the multiple falling as inflation rose, and it can't tell those two explanations apart. The profits did give way in the end, when the recession reached the accounts in the year after the low, but by then share prices were already well on their way up.
 
-The profits did give way later. In the twelve months to September 1975 the earnings per share fell 14.8%, which was the recession arriving in the accounts. By then the index was already well above its low.
+## Inflation Took the Rest
 
-## After Inflation the Loss Was 53.5%, and 59.6% by 1982
-
-A fall of 48.2% in dollars understates what happened to the buying power of an investor, because consumer prices rose 21.8% between January 1973 and December 1974. The level of January 1973 as a starting point, for the price in dollars, the price after consumer prices and the price after consumer prices with dividends reinvested:
+Inflation did more damage than the fall itself. Each year of high inflation took another slice of what the money was worth:
 
 {% capture code_real %}
 ```python
@@ -233,15 +232,13 @@ consumer_prices = shiller["Consumer Price Index"] / shiller["Consumer Price Inde
 {% endcapture %}
 {% include ft-chart.html id="nf-real" src="/assets/data/article-charts.json" label="US shares as a percentage above or below their level of January 1973, in dollars, adjusted for consumer prices, and adjusted with dividends reinvested, 1973 to 1992" code=code_real mcp="According to Robert Shiller's US stock market data, how far did the real price of the S&P Composite fall between January 1973 and December 1974 and between January 1973 and July 1982, and in which month was it first above its level of January 1973 again?" %}
 
-**After consumer prices the index was 53.5% below its level of January 1973 in December 1974, and 59.6% below it in July 1982.** The first number belongs to the bear market and the second to the rest of the decade. In July 1980 the price in dollars was back at its level of 1973, and after consumer prices it was 47.9% below it.
+**In 1980 the index was back in dollars, while its buying power was still about half of what it had been.** After consumer prices it kept falling after the bear market was over, to about three fifths below the start in the summer of 1982, when prices in the shops were more than twice as high as in 1973. By then the Federal Reserve under Paul Volcker had pushed interest rates high enough to bring inflation down, at the cost of two recessions, and that August the long rise of the 1980s began.
 
-The low after inflation came in July 1982, when consumer prices stood at 2.3 times their level of January 1973. Between the record of January 1973 and the next one in July 1980 the index went nowhere in dollars, and consumer prices rose 94.1% over those years.
+Dividends softened it. An investor who reinvested every dividend was back at the buying power of the start in 1985, twelve years after the record. On the price alone it took until 1987, and the crash of that October pushed it back under once more for a few years.
 
-Dividends made up part of it. With every dividend reinvested the loss after inflation was 50.1% in December 1974, and that investor was back at the buying power of the start in January 1985, twelve years later. The price alone, after consumer prices, first passed its level of January 1973 in August 1987, 175 months after the record, and it fell back under it in the crash of that October. It stayed above from April 1991.
+## Then and Now: After 2000 the Loss Came From Profits
 
-## Then and Now: After 2000 the Same Loss Came From Earnings
-
-The fall that looks most like 1973 in size started on 24 March 2000, when the S&P 500 closed at a record of 1,527.46. On 9 October 2002, 637 trading days later, it was 49.1% lower, against 48.2% after 436 days in 1974. Both falls by trading day, with the price after inflation and the earnings in the other tabs:
+The fall that looks most like it in size came after the internet bubble burst in 2000. The S&P 500 again lost about half from its record, over two and a half years instead of less than two. In their first years the two falls ran a similar course:
 
 {% capture code_then_now %}
 ```python
@@ -286,20 +283,22 @@ consumer_prices = shiller["Consumer Price Index"].loc["2003-02"] / shiller["Cons
 {% endcapture %}
 {% include ft-chart.html id="nf-then-now" src="/assets/data/article-charts.json" label="The S&P 500 after its record closes of 11 January 1973 and 24 March 2000, with its price after inflation and its earnings after each" code=code_then_now mcp="How far did the S&P 500 (^GSPC) fall from its record close of 24 March 2000 to its low of 9 October 2002, and how does that compare with its fall from 11 January 1973 to 3 October 1974?" %}
 
-**Between August 2000 and February 2003 the earnings per share of the index fell 44.6% and the multiple paid for them hardly moved, at 28.5 against 28.0.** The monthly price fell 43.7% over those months, about as much as the 43.4% between January 1973 and December 1974. In 1974 investors had paid less than half as much for profits that were intact, and after 2000 they paid the same multiple for profits that had nearly halved.
+**The fall of 2000 came from the profits, where the fall of 1973 came from the price paid for them.** After 2000 the profits per share of the index fell by almost half, and investors paid about the same multiple for what was left. Inflation hardly played a part this time. The valuations had also been far higher at the start, and spread across the technology part of the whole market where in 1972 they sat in one short list.
 
-The start was different as well. In August 2000 the index cost 42.9 times its ten-year earnings, against 18.7 in January 1973, and the high valuations were spread over the technology part of the whole market where in 1972 they sat in a list of 50 names. Inflation played almost no part: consumer prices rose 6.0% between August 2000 and February 2003, against 21.8% in the two years after January 1973.
+After inflation the two took about equally long. Both needed about fourteen years before the index was back at its buying power of the old high, and after 2000 the financial crisis of 2008 came in between. Two episodes are a small sample, so I would not call it a rule. What I would take from it is to look at which route a fall is taking: the price-to-earnings ratio next to inflation and bond yields shows whether the multiple carries the loss, as in 1974, and the profits per share show whether the companies do, as in 2002. Next to that, a fall that runs over years is best read after inflation.
 
-After inflation the two episodes lasted about equally long. The price after consumer prices was back at its level of August 2000 in November 2014, 171 months later, and after 1973 that took 175 months. On the way it fell to 58.6% below the start in March 2009, in the next bear market, which is close to the 59.6% of July 1982.
-
-Two episodes are a small sample, and that is the main limit of this comparison. What they share is that a fall by half in the index took about 14 years to make good in buying power, by two different routes. What I would watch is which route a fall is taking. The price-to-earnings ratio next to inflation and the 10-year bond yield shows whether the multiple is carrying the loss, as in 1974, and the twelve-month earnings show whether the profits are, as in 2002. Next to that, a loss that runs over years should be read after consumer prices. On the same monthly prices the loss of 1974 was 43.4% in dollars and 53.5% in buying power.
-
+[^gold]: [Federal Reserve History, Nixon ends convertibility of US dollars to gold and announces wage/price controls](https://www.federalreservehistory.org/essays/gold-convertibility-ends){:target="_blank"}
+[^siegel]: [Jeremy Siegel, Valuing Growth Stocks: Revisiting the Nifty Fifty, AAII Journal, October 1998](https://www.aaii.com/journal/article/valuing-growth-stocks-revisiting-the-nifty-fifty){:target="_blank"}
+[^oil]: [Federal Reserve History, Oil shock of 1973-74](https://www.federalreservehistory.org/essays/oil-shock-of-1973-74){:target="_blank"}
+[^nber]: [NBER, US business cycle expansions and contractions](https://www.nber.org/research/data/us-business-cycle-expansions-and-contractions){:target="_blank"}
+[^inflation]: [Federal Reserve History, The Great Inflation](https://www.federalreservehistory.org/essays/great-inflation){:target="_blank"}
+[^mc]: [Franco Modigliani and Richard Cohn, Inflation, Rational Valuation and the Market, Financial Analysts Journal, 1979](https://doi.org/10.2469/faj.v35.n2.24){:target="_blank"}
 
 ### Data and method
 
-**Source:** the daily closes of the S&P 500 from 30 December 1927 to 31 December 2024, from S&P Dow Jones Indices via FinancialModelingPrep, and the daily closing prices of 21 shares from 1 December 1972 to 31 December 1982 from the same provider. Robert Shiller's [US stock market data](http://www.econ.yale.edu/~shiller/data.htm){:target="_blank"}, monthly, 1881 to 2015: price, earnings, dividends, consumer prices, the 10-year government bond yield, the real price, the real total return price and the cyclically adjusted price-to-earnings ratio. The valuation of the Nifty Fifty, its dividend yield and its return to 1998 come from Jeremy Siegel's study linked in the text.
+**Source:** the daily closes of the S&P 500 from 30 December 1927 to 31 December 2024, and up to 31 December 2025 for the third tab of the second chart, from S&P Dow Jones Indices via FinancialModelingPrep, and the daily closing prices of 21 shares from 1 December 1972 to 31 December 1982 from the same provider. Robert Shiller's [US stock market data](http://www.econ.yale.edu/~shiller/data.htm){:target="_blank"}, monthly, 1881 to 2015, and December 2025 for the comparison in the note of the second chart: price, earnings, dividends, consumer prices, the 10-year government bond yield, the real price, the real total return price and the cyclically adjusted price-to-earnings ratio. The valuation of the Nifty Fifty, its dividend yield and its return to 1998 come from Jeremy Siegel's study in the sources.
 
-**How the series is built:** the S&P 500 is a price index without dividends. Shiller's price is the average of the daily closes in a month, his earnings and dividends are those of the previous twelve months, interpolated between quarterly figures, and his ten-year ratio divides the real price by the average real earnings of the previous ten years. His real total return price reinvests the dividends every month. The share prices are adjusted for later share splits and leave out dividends.
+**How the series is built:** the S&P 500 is a price index without dividends. Shiller's price is the average of the daily closes in a month, his earnings and dividends are those of the previous twelve months, interpolated between quarterly figures, and his ten-year ratio divides the real price by the average real earnings of the previous ten years. His real total return price reinvests the dividends every month. The share prices are adjusted for later share splits and leave out dividends. The third tab of the second chart takes the last close of each month.
 
 **What I did to it:** a fall is counted from a record close to the lowest close before the next record. The 21 shares are the Nifty Fifty names for which the provider has a daily history under the same listing from 1972: Walt Disney, American Express, Coca-Cola, McDonald's, PepsiCo, Xerox, Baxter, Bristol-Myers, General Electric, International Flavors & Fragrances, IBM, Pfizer, Merck, 3M, Philip Morris, Procter & Gamble, Johnson & Johnson, Texas Instruments, Halliburton, Eli Lilly and Schlumberger. Their average is a plain average, and the held portfolio puts an equal amount in each on 11 January 1973 and never trades. Inflation is the change in consumer prices over twelve months, and the earnings yield is the inverse of the price-to-earnings ratio. In the last chart month 0 is the month with the highest monthly average price, January 1973 and August 2000, which for 2000 is five months after the daily record.
 

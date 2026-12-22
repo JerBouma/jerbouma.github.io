@@ -1,7 +1,7 @@
 ---
 title: How to Connect Gemini to Live Financial Data for Stock Analysis
 seo_title: "Connect Gemini to Live Financial Data"
-date: 2027-01-13 15:00:00 +0100
+date: 2027-02-02 15:00:00 +0100
 last_modified_at: 2027-01-13
 permalink: /articles/connect-gemini-to-financial-data
 excerpt: "Gemini has no filings or price history to calculate a return on equity or a market beta from. With the free, hosted Finance Toolkit MCP server you add live financial data and 1400+ analysis methods to Gemini as a custom app in five steps, with nothing to install."
@@ -10,7 +10,8 @@ layout: single
 classes: wide-sidebar article-document
 author_profile: false
 collection: article
-tags: [MCP Server]
+series: howto
+tags: [MCP Server, Finance How-to]
 share: true
 standfirst: "Gemini can explain what a return on equity or a market beta says, but it has no filings or price history to calculate one from. Connected to a server that has both, it can give you the actual number."
 key_points:
