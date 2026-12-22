@@ -101,11 +101,17 @@
     if (!btn) return;
     var ring = btn.querySelector('.back-to-top__progress');
     var ticking = false;
+    var last = window.scrollY;
+    var small = window.matchMedia('(max-width: 600px)');
+    var up = false;
     function update() {
       ticking = false;
       var max = document.documentElement.scrollHeight - window.innerHeight;
       var y = window.scrollY;
-      btn.classList.toggle('is-shown', y > window.innerHeight * 0.8);
+      // on a phone the button covers text, so it waits there until the reader scrolls back up
+      // up only after a real move, so a small jump while a chart loads does not count
+      if (y > last) { up = false; last = y; } else if (y < last - 40) { up = true; last = y; }
+      btn.classList.toggle('is-shown', y > window.innerHeight * 0.8 && (up || !small.matches));
       if (ring) ring.style.strokeDashoffset = String(100 - (max > 0 ? Math.min(100, (y / max) * 100) : 0));
     }
     window.addEventListener('scroll', function () {
