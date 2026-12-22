@@ -66,7 +66,6 @@ def charts() -> tuple[dict, dict]:
         "x": yrs,
         "series": [{"name": "Total debt", "data": values(debt / 1e9, 2)}],
         "format": "number",
-        "markers": [{"x": "2018", "label": "Juul stake"}, {"x": "2023", "label": "Stake handed back"}],
     }
     facts["total debt bn"] = (debt / 1e9).round(2).to_dict()
     facts["interest expense bn"] = (inc.loc["Interest Expense", yrs] / 1e9).round(2).to_dict()
@@ -81,7 +80,7 @@ def charts() -> tuple[dict, dict]:
         "subtitle": "Billions of US dollars, 2018 to 2025",
         "note": [
             "Operating profit is what the tobacco business earned before interest, tax and the results of the stakes in other companies. The write-downs of the Juul stake sit below it: $8.6 billion in 2019, $2.6 billion in 2020 and $1.5 billion in 2022, all before tax.",
-            "Net income also carries other items: write-downs of the stake in the brewer AB InBev ($6.2 billion in 2021 and $2.5 billion in 2022), losses on the stake in the cannabis company Cronos from 2019, a gain on selling part of the AB InBev stake in 2024, and a $2.1 billion write-down of the e-vapor business NJOY in 2025, which also lowered operating profit that year.",
+            "Net income also carries other items: write-downs of the stake in the brewer AB InBev ($6.2 billion in 2021 and $2.5 billion in 2022), losses on the stake in the cannabis company Cronos from 2019, a gain of $2.7 billion in 2024 on handing the American rights to IQOS, a heated tobacco device, back to Philip Morris International, and a $2.1 billion write-down of the e-vapor business NJOY in 2025, which also lowered operating profit that year.",
         ],
         "source": SOURCE,
         "x": pyrs,
@@ -90,11 +89,12 @@ def charts() -> tuple[dict, dict]:
             {"name": "Net income", "data": values(ni / 1e9, 2)},
         ],
         "format": "number",
-        "markers": [{"x": "2019", "label": "$8.6 billion write-down"}],
     }
     facts["operating income bn"] = (op / 1e9).round(2).to_dict()
     facts["net income bn"] = (ni / 1e9).round(2).to_dict()
     facts["revenue bn"] = (inc.loc["Revenue", yrs] / 1e9).round(2).to_dict()
+    cf = statement(s.get_cash_flow_statement())
+    facts["cash from operations bn"] = (cf.loc["Cash Flow from Operations", yrs] / 1e9).round(2).to_dict()
     lh = toolkit(["MO"], key, "1980-01-01", "2025-12-31")
     li = statement(lh.get_income_statement())
     lni = li.loc["Net Income"]
@@ -169,7 +169,6 @@ def charts() -> tuple[dict, dict]:
             {"name": "Net income", "data": values(ani / 1e9, 2)},
         ],
         "format": "number",
-        "markers": [{"x": "2021", "label": "Rivian listed"}],
     }
     facts["AMZN operating income bn"] = (aop / 1e9).round(2).to_dict()
     facts["AMZN net income bn"] = (ani / 1e9).round(2).to_dict()
