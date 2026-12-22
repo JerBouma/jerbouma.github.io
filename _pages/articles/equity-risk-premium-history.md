@@ -30,7 +30,7 @@ cover:
 
 Between 1871 and 2025 US shares returned 4.6% a year more than ten-year US government bonds. A dollar put into shares in January 1871 grew to the buying power of about $40,000, and a dollar in bonds to about $41.
 
-That gap is the equity risk premium, what shares earn on top of a safe government bond. It goes into every cost of capital, pension contribution and strategic asset mix. Those look 10 to 30 years ahead, and over such periods the premium was far less steady than the long average suggests. Once, shares went more than 20 years without gaining on bonds, and part of the premium came from investors paying more and more for each dollar of earnings.
+That gap is the equity risk premium, what shares earn on top of a safe government bond. It goes into every cost of capital, pension contribution and strategic asset mix. These decisions look 10 to 30 years ahead, and over such periods the premium was far less steady than the long average suggests. Once, shares went more than 20 years without gaining on bonds, and part of the premium came from investors paying more and more for each dollar of earnings.
 
 Finance theory says that shares should earn more than bonds over time, because their value swings more and investors want to be paid for carrying that. This history agrees with it, and the long waits are part of that same risk. What it can't tell you is how large the premium will be from here. I use Robert Shiller's monthly US stock market data from January 1871 to December 2025, and the Jordà-Schularick-Taylor Macrohistory Database for 16 countries, which runs from 1871 to 2020.
 
@@ -126,11 +126,11 @@ lowest_30_years_after_1950 = (rolling[30].loc["1950-01":].idxmin(), rolling[30].
 
 **Over 20 years shares nearly always beat bonds, but the premium ran from a loss of about 2% a year to a gain of 14%.** The worst 20 years ended in 1932, in the depths of the Great Depression, and the best in 1962, after the post-war boom. In a typical 20-year period shares were about 3% a year ahead. The few periods in which bonds came out ahead are spread over the whole history, from the 1890s to 2020.
 
-Over ten years bonds came out ahead far more often, in about one period in seven. Over 30 years they almost never did, but the 30 years to 2011 gave shares only half a percent a year more, which is very little for three decades of carrying their risk.
+Over ten years bonds came out ahead far more often, in about one period in seven. Over 30 years they almost never did, but the 30 years to August 2011 gave shares only half a percent a year more, which is very little for three decades of carrying their risk.
 
 ## Shares Once Needed More Than 20 Years to Get Back Ahead of Bonds
 
-A 20-year period has a fixed start and end, and an investor doesn't choose them. So I also asked how long someone who moved from bonds to shares at the worst moment had to wait before shares were ahead again. That is measured by the drawdown, the distance below the highest earlier level, which [shows the depth and length of a fall where volatility doesn't](/articles/risk-exposure-major-indices). Measured that way, the wait for shares to pay off could be very long:
+A 20-year period has a fixed length, but an investor who is unlucky with the timing may have to wait much longer. So I also asked how long someone who moved from bonds to shares at the worst moment had to wait before shares were ahead again. That is measured by the drawdown: how far shares, compared with bonds, are below their highest earlier level. A drawdown [shows the depth and length of a fall where volatility doesn't](/articles/risk-exposure-major-indices), and it shows that the wait for shares to pay off could be very long:
 
 {% capture code_behind %}
 ```python
@@ -234,9 +234,9 @@ parts = pd.DataFrame(parts).T
 
 **Without the rise in the price-to-earnings ratio, the premium was 3.9% a year instead of 4.6%.** The ratio went from about 11 in 1871 to about 29 at the end of 2025, and that rise accounts for the difference.
 
-Splitting the history at 1950 makes this clearer. Before 1950 the ratio fell and after it the ratio rose. The premium was about 3% a year in the first period and about 6% in the second, while without the change in valuation it was close to 4% in both. So what companies paid out and earned above bonds hardly changed, and nearly all of the difference between the two periods came from what investors were willing to pay.
+Splitting the history at 1950 makes this clearer. Before 1950 the ratio fell and after it the ratio rose. The premium was about 3% a year in the first period and about 6% in the second, while without the change in valuation it was close to 4% in both. So what companies delivered on top of bonds, through dividends and earnings growth, hardly changed, and nearly all of the difference between the two periods came from what investors were willing to pay.
 
-Eugene Fama and Kenneth French came to the same conclusion in [The Equity Premium](https://doi.org/10.1111/1540-6261.00437){:target="_blank"} (2002). For 1951 to 2000 they estimated the premium from the growth of dividends and of earnings at well below what shares actually returned, and concluded that a large part of the return was a gain in valuation that investors had not expected.
+Eugene Fama and Kenneth French came to the same conclusion in [The Equity Premium](https://doi.org/10.1111/1540-6261.00437){:target="_blank"} (2002). They used the growth of dividends and of earnings to estimate what premium investors could have expected between 1951 and 2000. It came out well below what shares actually delivered, and they concluded that a large part of the return was a gain in valuation that investors had not expected.
 
 ## Since 1985 Half of the Premium Came From Higher Valuations
 
@@ -323,9 +323,9 @@ The United States also did better than most other countries. In the Macrohistory
 
 ## What This Means for a Return Assumption
 
-A premium of 4.6% a year over government bonds is what the US history gave, and it is a fair description of the past. As an assumption for the future it includes the part that came from investors paying more for each dollar of earnings. An assumption of 3.9% leaves valuations where they are, and anyone who uses a figure from after 1950 or after 1985 should know that between a third and a half of it came from higher valuations.
+A premium of 4.6% a year over government bonds is what the US history gave, and it is a fair description of the past. As an assumption for the future it includes the part that came from investors paying more for each dollar of earnings. An assumption of 3.9% counts on no further rise in valuations, and anyone who uses a figure from after 1950 or after 1985 should know that between a third and a half of it came from higher valuations.
 
-In a risk model I would look at the range before the average. For example, a 20-year study of assets and liabilities that draws its premium from a narrow band around 4% leaves out what happened from 1929 and from 2000, when shares needed more than 20 and almost 18 years to get back ahead of bonds. Those are two episodes in 155 years, and both began when shares were expensive against their earnings.
+In a risk model I would look at the range before the average. For example, a pension fund that tests its assets against its liabilities over 20 years, with a premium that only varies a little around 4%, leaves out what happened from 1929 and from 2000, when shares needed more than 20 and almost 18 years to get back ahead of bonds. Those are two episodes in 155 years, and both began when shares were expensive against their earnings.
 
 The figure to watch is the premium without the change in valuation. It was close to 4% a year in both halves of this history and 2.7% since 1985, when bonds started with a yield of 11.5%. Whether that lower figure comes from the unusually high starting yield of bonds or from a smaller premium, the data can't say. The history covers one country in detail, the one whose market grew into the largest, and 16 countries more roughly, and none of it includes costs or taxes.
 
