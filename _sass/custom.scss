@@ -8321,7 +8321,7 @@ body.article-document {
     margin: 0;
     border-top: 1px dashed var(--card-border, rgba(148, 163, 184, 0.2));
     > div { flex: 1; min-width: 0; }
-    mjx-container { font-size: 88% !important; margin: 0.3em 0 0 !important; }
+    mjx-container { margin: 0.3em 0 0 !important; } // no font-size: MathJax sets it to fit a wide formula
   }
   &__num {
     flex: none;
@@ -8341,5 +8341,16 @@ body.article-document {
     border-top: 1px solid var(--card-border, rgba(148, 163, 184, 0.25));
     font-size: 0.93rem;
     p { margin: 0; }
+  }
+}
+
+/* On a phone the steps use the full width of the card */
+@media (max-width: 600px) {
+  .page__content .docs-formula {
+    &__final { padding: 12px 10px 6px; }
+    &__steps { padding: 0 10px 10px; }
+    &__step { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 0 10px; align-items: center; }
+    &__step > div { display: contents; }
+    &__step mjx-container { grid-column: 1 / -1; }
   }
 }
