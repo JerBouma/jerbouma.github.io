@@ -1,11 +1,11 @@
 ---
-title: "Bond Convexity: Why Long Bonds Gain More Than They Lose"
+title: "Bond Convexity: What It Adds to Long Bonds and What It Costs"
 seo_title: "Bond Convexity Tested on 40 Years of US Treasury Data"
 date: 2033-10-04 15:00:00 +0200
 last_modified_at: 2033-10-04
 permalink: /articles/bond-convexity
-excerpt: "A 30-year zero-coupon Treasury gained more from a fall in yields than it lost from a rise of the same size, as convexity predicts. A barbell bought for that convexity still earned about 0.8 points a year less than a 10-year bond from 1985 to 2025."
-description: "Bond convexity tested on US Treasury data from 1985 to 2025: long bonds gained more than they lost for equal moves, but a barbell earned 0.8 points a year less than a bullet."
+excerpt: "For moves of equal size, a 30-year zero-coupon Treasury gained more when yields fell than it lost when they rose. A barbell built for that convexity gave up about as much in yield, and earned about 0.8 points a year less than a 10-year bond from 1985 to 2025."
+description: "Bond convexity tested on US Treasuries from 1985 to 2025: long bonds gained more than they lost on equal moves, and a lower yield took that gain back."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -16,7 +16,7 @@ series: ideas
 standfirst: "Duration says how much a bond's price moves when yields change. Convexity is the part it leaves out, and textbooks call it valuable. I checked how much it added for long Treasuries, and what investors paid for it."
 key_points:
   - "In the months since 1985 in which yields moved by half a point or more, a 30-year zero-coupon Treasury gained about 3 points more than duration predicted when yields fell, and lost about 2 points less when they rose."
-  - "The gain is not free. The bond market sets long yields lower to pay for it, and a barbell of 2-year and 30-year bonds with the duration of a 10-year bond earned about 0.8 points a year less than that bond from 1985 to 2025."
+  - "The gain is not free. A barbell of 2-year and 30-year bonds with the duration of a 10-year bond won about 0.7 points a year from convexity and gave up about the same in yield. It ended about 0.8 points a year behind that bond from 1985 to 2025."
   - "The gap could be chance, and in most single years the change in the shape of the yield curve mattered far more than convexity."
 cover:
   image: /assets/images/articles/bond-convexity/cover.jpg
@@ -30,7 +30,7 @@ cover:
 
 In November 2008, the month the Federal Reserve said it would start buying mortgage bonds, the yield on a 30-year zero-coupon US Treasury fell by about 0.7 percentage points and the bond gained 23%. Two months later, in January 2009, the yield rose by almost 0.9 points, a larger move, and the bond lost less: 22%.
 
-Do long bonds really gain more from a fall in yields than they lose from a rise of the same size? On 40 years of US Treasury data they did, by about as much as the theory says. But the extra gain wasn't free. The market sets the yields of long bonds lower to pay for it, and a portfolio built to hold more of it earned less than a plain 10-year bond. That matters to anyone who measures bond risk with duration alone, or picks a barbell over a single bond for its convexity. I use the zero-coupon Treasury curve of the Federal Reserve Board, month by month from December 1985 to December 2025.
+Do long bonds really gain more from a fall in yields than they lose from a rise of the same size? On 40 years of US Treasury data they did, by about as much as the theory says. But the extra gain wasn't free. Bonds with more of it paid a lower yield, about as much lower as convexity gave back, and a portfolio built to hold more of it earned less than a plain 10-year bond. That matters to anyone who measures bond risk with duration alone, or picks a barbell over a single bond for its convexity. I use the zero-coupon Treasury curve of the Federal Reserve Board, month by month from December 1985 to December 2025.
 
 The asymmetry holds only for moves of equal size. It doesn't make a long bond safer than a short one: a 30-year bond still moves far more than a 10-year bond in both directions, as [the losses of 2022](/articles/bond-duration-losses-2022) showed.
 
@@ -177,7 +177,7 @@ average = pd.DataFrame({"Zero-coupon yield": curve.mean().to_numpy()[1:], "Forwa
 {% endcapture %}
 {% include ft-chart.html id="cvx-forward" src="/assets/data/article-charts.json" label="Average zero-coupon yields and one-year forward rates of US Treasuries by maturity" code=code_forward mcp="What were the 10-year, 14-year, 20-year and 30-year zero-coupon yields on the Federal Reserve Board's Treasury curve at the end of every year from 2015 to 2025?" %}
 
-**On average the forward rate for the 30th year was about 5.2%, against about 6% for the 14th year.** There is no obvious reason why investors would expect interest rates to fall from about 15 years ahead onwards, month after month for 40 years. Convexity explains the bend, and so the zero-coupon yield stops rising after about 20 years.
+**On average the forward rate for the 30th year was about 5.2%, against about 6% for the 14th year.** There is no obvious reason why investors would expect interest rates to fall from about 15 years ahead onwards, month after month for 40 years. The Board's economists see convexity as the most likely reason for this bend, which is also why the zero-coupon yield stops rising after about 20 years.
 
 This doesn't prove the market priced convexity exactly right. The forward rate also holds a [term premium](/articles/bond-term-premium-history), the extra return investors ask for holding long bonds, and the two can't be separated from the curve alone.
 
@@ -209,7 +209,7 @@ def price(y, years):
 
 
 def barbell(short, long, mid, start):
-    # a barbell with the duration of the bullet, split into yield and roll-down, convexity and curve shape
+    # a barbell with the duration of the bullet, split into yield, roll-down, convexity and curve shape
     weight = (long - mid) / (long - short)
     months = [m for m in curve.index if m >= start]
     rows = {}
@@ -222,13 +222,15 @@ def barbell(short, long, mid, start):
             same = price(y_at(before, left), left) / price(y0, years) - 1
             parallel = price(y_at(before, left) + shift, left) / price(y0, years) - 1
             actual = price(y_at(after, left), left) / price(y0, years) - 1
-            return np.array([same, parallel, actual])
+            income = (1 + y0) ** (1 / 12) - 1
+            return np.array([same, parallel, actual, income])
 
         bar, bul = weight * leg(short) + (1 - weight) * leg(long), leg(mid)
         rows[b] = {
             "Barbell": bar[2],
             "Bullet": bul[2],
-            "Yield and roll-down": bar[0] - bul[0],
+            "Yield": bar[3] - bul[3],
+            "Roll-down": (bar[0] - bar[3]) - (bul[0] - bul[3]),
             "Convexity": (bar[1] - bar[0]) - (bul[1] - bul[0]),
             "Curve shape": (bar[2] - bar[1]) - (bul[2] - bul[1]),
         }
@@ -254,25 +256,25 @@ for name, test in checks.items():
 
 **From 1985 to 2025 the barbell earned about 6.6% a year and the bullet about 7.4%, so $1 grew to about $13 in the barbell and $17 in the bullet.** The barbell came out ahead in 17 of the 40 years.
 
-Splitting the gap shows where it came from. Convexity added about 0.7 points a year to the barbell, as the theory says. Its lower yield and smaller roll-down, the gain a bond makes as it ages along a rising curve, cost it about 1.4 points a year. The changing shape of the curve took off a little more. Over 40 years the barbell gave up about twice as much in yield as it won from convexity.
+Splitting the gap shows where it came from. Convexity added about 0.7 points a year to the barbell, as the theory says, and its lower yield cost it about the same, so on those two alone the barbell broke about even. It lost its ground on roll-down, the gain a bond makes as it ages along a rising curve. That gain grows with a bond's duration and with how steep the curve is where it sits. The bullet has all of its duration at 10 years, where the curve was still rising, while most of the barbell's duration sits in the 30-year bond, where the curve is flat. That cost the barbell about 0.7 points a year, and the changing shape of the curve took off a little more.
 
-The difference is too small for the number of years to rule out chance, so I wouldn't read it as a rule that bullets beat barbells. The data does show that the convexity had a price, and in this period that price was higher than what convexity paid back. The barbell was also a little less volatile than the bullet, so part of its lower return is simply less exposure to four decades of falling yields.
+The difference is too small for the number of years to rule out chance, so I wouldn't read it as a rule that bullets beat barbells. The data does show that the convexity had a price: the yield given up took back about what convexity added. The barbell was also a little less volatile than the bullet, so part of its lower return is simply less exposure to four decades of falling yields.
 
 ## Where It Misleads: The Shape of the Curve Moves More Than Convexity Pays
 
-Convexity assumes that the yields of all maturities move together. They rarely do. In 34 of the 40 years, the change in the shape of the curve moved the barbell against the bullet by more than convexity did. 2009 shows how far apart the two can be: as the economy came out of recession, long yields rose much more than short ones, and the barbell fell about 10 points behind, while convexity had added about 1 point.
+Comparing a barbell with a bullet of the same duration assumes that the yields of all maturities move together. They rarely do. In 34 of the 40 years, the change in the shape of the curve moved the barbell against the bullet by more than convexity did. 2009 shows how far apart the two can be: as the economy came out of recession, long yields rose much more than short ones, and the barbell fell about 10 points behind, while convexity had added about 1 point.
 
-The first years of the data are a second trap. The 30-year point of the Fed's curve only starts at the end of 1985, and around the turn of 1987 and 1988 it jumps by far more than the 20-year point, which looks more like the fitting than the market. The years 1986 to 1988 give the 30-year bond its three largest convexity gains. Starting in 1990 instead, the average gain falls to about 2.8% a year from about 3.6%, and the barbell's shortfall grows to about 1.2 points a year.
+The first years of the data are a second trap. The 30-year point of the Fed's curve only starts at the end of 1985, and in December 1987 and January 1988 it fell more than twice as much as the 20-year point, which looks more like the fitting than the market. Those two months put 1987 and 1988 among the 30-year bond's three largest convexity gains, next to 1986, when yields fell along the whole curve. Starting in 1990 instead, the average gain falls to about 2.8% a year from about 3.6%, and the barbell's shortfall grows to about 1.2 points a year.
 
-The result doesn't depend on the choice of bonds either. A barbell of 1-year and 10-year bonds against a 5-year bullet, from 1971, earned about 0.4 points a year less. One of 2-year and 20-year bonds against a 7-year bullet, from 1981, earned about 0.7 points less. In each case convexity added something and the lower yield took more away.
+The result doesn't depend on the choice of bonds either. A barbell of 1-year and 10-year bonds against a 5-year bullet, from 1971, earned about 0.4 points a year less. One of 2-year and 20-year bonds against a 7-year bullet, from 1981, earned about 0.7 points less. In each case the yield given up was about as large as the gain from convexity, and roll-down decided the gap.
 
 ## What This Means for a Bond Portfolio
 
 Convexity is real, and a risk model should use it. For a long bond, duration alone overstates the loss from a large rise in yields by a wide margin, and understates the gain from a large fall. A stress test of two percentage points needs the full price calculation, not duration times two.
 
-But it is a property the bond market charges for. A bond with more convexity pays a lower yield, and over the 40 years tested here that lower yield took away more than the convexity gave back. Choosing a barbell over a bullet for its convexity is a bet that yields will move more than the market expects, and the yield given up is the price of that bet.
+But it is a property the bond market charges for. A bond with more convexity pays a lower yield, and over the 40 years tested here that lower yield took away about what convexity gave back. Choosing a barbell over a bullet for its convexity is a bet that yields will move more than the market expects, and the yield given up is the price of that bet.
 
-For a professional the comparison to make is the yield given up against the gain from convexity at the volatility of yields one expects. Next to that, the risk that decided most single years here was the shape of the curve, which convexity says nothing about. That needs a measure of its own, such as key rate durations.
+For a professional the comparison to make is the yield given up against the gain from convexity at the volatility of yields one expects, with the roll-down of each bond next to it. Next to that, the risk that decided most single years here was the shape of the curve, which convexity says nothing about. That needs a measure of its own, such as key rate durations.
 
 [^redington]: [Frank Redington, Review of the Principles of Life-Office Valuations, Journal of the Institute of Actuaries 78 (1952), page 290](https://www.actuaries.org.uk/system/files/documents/pdf/0286-0340.pdf){:target="_blank"}
 [^gsw]: [Refet Gürkaynak, Brian Sack and Jonathan Wright, The U.S. Treasury Yield Curve: 1961 to the Present, Federal Reserve Board, Finance and Economics Discussion Series 2006-28, section 2.4](https://www.federalreserve.gov/pubs/feds/2006/200628/200628pap.pdf){:target="_blank"}
@@ -283,7 +285,7 @@ For a professional the comparison to make is the yield given up against the gain
 
 **How the series is built.** The Board fits a smooth curve every day to off-the-run Treasury notes and bonds and publishes continuously compounded zero-coupon yields for maturities of 1 to 30 years. They are used here compounded once a year. The bond in the first chart is priced with yields compounded twice a year, the market convention.
 
-**What I did to it.** Every month a zero-coupon bond is bought at the yield of its maturity and sold a month later at the yield for one month less, interpolated between whole years. Below one year the 1-year yield is used. The convexity gain is half the convexity times the squared change in the bond's own yield, summed per calendar year. The barbell holds 71% in the 2-year and 29% in the 30-year bond, which matches the 10-year bullet's duration at the start of each month. Its return against the bullet is split into what an unchanged curve gives (yield and roll-down), what a parallel move of the 10-year yield adds (convexity) and the rest (curve shape). The average monthly gap has a t-value of -1.1 over the full period and -1.7 from 1990, so neither is significant.
+**What I did to it.** Every month a zero-coupon bond is bought at the yield of its maturity and sold a month later at the yield for one month less, interpolated between whole years. Below one year the 1-year yield is used. The convexity gain is half the convexity times the squared change in the bond's own yield, summed per calendar year. The barbell holds 71% in the 2-year and 29% in the 30-year bond, which matches the 10-year bullet's duration at the start of each month. Its return against the bullet is split into a month of each bond's own yield, the roll-down that an unchanged curve adds to that, what a parallel move of the 10-year yield adds (convexity) and the rest (curve shape). The average monthly gap has a t-value of -1.1 over the full period and -1.7 from 1990, so neither is significant.
 
 **Limits.** No trading costs, and zero-coupon bonds on a fitted curve rather than bonds that could be bought. The early years of the 30-year point are partly fitting noise. The barbell was less volatile than the bullet, so the gap is not a pure price of convexity, and the forward rates hold a term premium next to the convexity effect.
 

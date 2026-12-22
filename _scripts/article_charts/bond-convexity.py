@@ -89,7 +89,9 @@ def barbell(curve, short, long, mid, start):
             same = price(y_at(before, left), left) / price(y0, years) - 1
             parallel = price(y_at(before, left) + shift, left) / price(y0, years) - 1
             actual = price(y_at(after, left), left) / price(y0, years) - 1
-            return np.array([same, parallel, actual])
+            # the yield alone: a month of the bond's own yield, without the roll-down along the curve
+            income = (1 + y0) ** (1 / 12) - 1
+            return np.array([same, parallel, actual, income])
 
         bar = weight * leg(short) + (1 - weight) * leg(long)
         bul = leg(mid)
@@ -99,6 +101,8 @@ def barbell(curve, short, long, mid, start):
                 "barbell": bar[2],
                 "bullet": bul[2],
                 "carry": bar[0] - bul[0],
+                "yield": bar[3] - bul[3],
+                "roll-down": (bar[0] - bar[3]) - (bul[0] - bul[3]),
                 "convexity": (bar[1] - bar[0]) - (bul[1] - bul[0]),
                 "shape": (bar[2] - bar[1]) - (bul[2] - bul[1]),
                 "yield gap": weight * y_at(before, short) + (1 - weight) * y_at(before, long) - y_at(before, mid),
@@ -119,6 +123,8 @@ def summary(frame):
         "bullet": grow(frame["bullet"]),
         "compounded gap": grow(frame["barbell"]) - grow(frame["bullet"]),
         "carry": frame["carry"].mean() * 12,
+        "yield": frame["yield"].mean() * 12,
+        "roll-down": frame["roll-down"].mean() * 12,
         "convexity": frame["convexity"].mean() * 12,
         "shape": frame["shape"].mean() * 12,
         "mean gap": frame["gap"].mean() * 12,
@@ -247,7 +253,7 @@ def main():
         "series": [{"name": name, "data": [r(by_year[name].get(y)) for y in years]} for name in ("30-year", "10-year")],
         "note": [
             "The gain is the part of the price change that duration leaves out, measured month by month. It grows with the square of the move in yields, so a year of large moves counts far more than a calm one.",
-            "The 30-year point of the curve starts in November 1985. In its first years the fitted curve jumps more at the long end than the shorter maturities do, so 1986 to 1988 are likely too high.",
+            "The 30-year point of the curve starts in November 1985. In December 1987 and January 1988 the fitted 30-year yield fell more than twice as much as the 20-year yield, which makes 1987 and 1988 likely too high. The large moves of early 1986, when yields fell along the whole curve, look real.",
         ],
     }
 
@@ -320,7 +326,7 @@ def main():
         "note": [
             "The barbell holds 71% in a 2-year and 29% in a 30-year zero-coupon bond, which gives it the duration of the 10-year bullet at the start of every month. Its convexity is about two and a half times that of the bullet. No costs.",
             "Over the 40 years the barbell was a little less volatile than the bullet (8.8% against 9.7% a year), so part of the gap is less exposure to the fall in yields. The gap per month is too small and too noisy to rule out chance (t-value -1.1).",
-            "Convexity is what the barbell gained over the bullet from the parallel move of the 10-year yield. Yield and roll-down is what each would have earned with an unchanged curve. The change in the shape of the curve is the rest.",
+            "Convexity is what the barbell gained over the bullet from the parallel move of the 10-year yield. Yield is a month of each bond's own yield, and roll-down the rest of what an unchanged curve would have given. The change in the shape of the curve is what is left.",
         ],
         "tabs": [
             {
