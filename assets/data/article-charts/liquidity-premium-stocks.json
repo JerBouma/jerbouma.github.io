@@ -93,7 +93,8 @@
    "source": "S&P 500 members and their daily prices and volumes via FinancialModelingPrep; Kenneth French Data Library; data to 31 December 2025",
    "note": [
     "Alpha: the intercept of a regression of the monthly return of the least minus the most liquid fifth on the factors named, times 12. Four factors: market (Mkt-RF), size (SMB), value (HML) and momentum (MOM).",
-    "Market beta, 1990 to 2025: 1.10 for the least liquid fifth and 0.96 for the most liquid. With four factors the gap loads 0.41 on size and 0.44 on value. None of the gaps or alphas is far enough from zero to rule out chance: the t-values run from -1.9 to 1.0."
+    "Market beta, 1990 to 2025: 1.10 for the least liquid fifth and 0.96 for the most liquid. With four factors the gap loads 0.41 on size and 0.44 on value. None of the gaps or alphas is far enough from zero to rule out chance: the t-values run from -1.9 to 1.0.",
+    "The average gap a year is the average monthly gap times 12. It is larger than the gap of about one point between the compounded returns of the two fifths, because the least liquid fifth swung more."
    ],
    "format": "percent",
    "x": [
@@ -297,7 +298,8 @@
    "source": "S&P 500 members and their daily prices and volumes via FinancialModelingPrep; Lubos Pastor, liquidity factor data; data to 31 December 2025",
    "note": [
     "The episodes run from the first to the last month named: August to September 1998, September to November 2008, February to March 2020. Returns are equal-weighted returns with dividends of the fifths sorted each December on Amihud's illiquidity.",
-    "In the tenth of months from 1990 to 2025 with the largest unexpected fall in market-wide liquidity (Pastor and Stambaugh's innovations), the least liquid fifth returned -1.1% on average and the most liquid -0.9%; in the other months 1.4% and 1.2%."
+    "In the tenth of months from 1990 to 2025 with the largest unexpected fall in market-wide liquidity (Pastor and Stambaugh's innovations), the least liquid fifth returned -1.1% on average and the most liquid -0.9%; in the other months 1.4% and 1.2%.",
+    "Deepest fall from a peak at a month-end, 1990 to 2025: 63% for the least liquid fifth and 51% for the most liquid."
    ],
    "tabs": [
     {
