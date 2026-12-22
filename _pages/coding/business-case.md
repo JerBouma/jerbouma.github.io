@@ -23,9 +23,9 @@ A model produces a number, a person or a rule acts on it, and only the result of
 
 Six questions, asked in a fixed order, keep the conversation about money and not about technology:
 
-{% include mf-circle.html center="You" tone="you" items="Decision~Which decision changes?~Name the decision, such as which shares go into the fund next month, and not the model.|Baseline~Who decides now?~On what information and how well it works today. A manager who already picks quality shares sets a higher bar than a random buyer.|Outcomes~What does each outcome earn or cost?~A wrong call on a large position can cost far more than a right call on a small one earns. Price both sides first.|Perfect~What would perfect be worth?~The most any model could add if it always knew the outcome. It is a ceiling.|Break-even~How well must it work to pay?~Below that level the costs eat the gain.|After costs~What is left after costs?~Running, review and governance often cost more than the build, and they recur every month." %}
+{% include mf-circle.html center="You" tone="you" items="Decision~Which decision changes?~Name the decision, such as which shares go into the fund next month, and not the model.|Baseline~Who decides now?~On what information and how well it works today. A manager who already picks quality shares sets a higher bar than a random buyer.|Outcomes~What does each outcome earn or cost?~A wrong call on a large position can cost far more than a right call on a small one earns. Price both sides first.|Perfect~What would perfect be worth?~The value of always knowing the outcome. No model can be worth more, and it is usually far more than any backtest shows.|Break-even~How well must it work to pay?~Below that level the costs eat the gain.|After costs~What is left after costs?~Running, review and governance often cost more than the build, and they recur every month." %}
 
-With every outcome priced, the expected value follows from the performance you can expect. The expected value, the ceiling and the break-even, where the expected value reaches zero, are the three numbers of the business case, and you check the model against them once it runs.
+With every outcome priced, the expected value follows from the performance you can expect. The expected value and the break-even, where the expected value reaches zero, are what you check the model against once it runs.
 
 ## A Worked Example: Is It Worth Building a Share-Picking Model?
 
@@ -42,7 +42,7 @@ The figures in the table are assumptions, so replace them with your own before y
 
 Past results flatter a model, so the share that repeats is the assumption to look at first. The three cases on EUR 2 billion:
 
-{% include mf-cards.html style="figure" cols="3" tone="data" items="chart-line~Expected: half of it repeats~The model adds 0.5% a year, 0.35% after trading costs: EUR 7.0 million, and EUR 5.5 million after running costs.~EUR 5.5 million|star~Best case: all of it repeats~The most this model could earn.~EUR 15.5 million|clock~Worst case: none of it repeats~Trading and running costs alone take this out of the fund each year.~-EUR 4.5 million" %}
+{% include mf-cards.html style="figure" cols="3" tone="data" items="chart-line~Expected: half of it repeats~The model adds 0.5% a year, 0.35% after trading costs: EUR 7.0 million, and EUR 5.5 million after running costs.~EUR 5.5 million|star~Best case: all of it repeats~The result if the whole backtest repeats.~EUR 15.5 million|clock~Worst case: none of it repeats~Trading and running costs alone take this out of the fund each year.~-EUR 4.5 million" %}
 
 This is the calculation, which an agent can write and you should check:
 
@@ -55,9 +55,9 @@ def net_gain(share_that_holds):
     return aum * (excess - trading) - running
 
 expected = net_gain(0.5)
-ceiling = net_gain(1.0)
-floor = net_gain(0.0)
-print(expected / 1e6, ceiling / 1e6, floor / 1e6)  # 5.5 15.5 -4.5
+best = net_gain(1.0)
+worst = net_gain(0.0)
+print(expected / 1e6, best / 1e6, worst / 1e6)  # 5.5 15.5 -4.5
 ```
 
 Change the two sliders to see where the model stops paying for itself:

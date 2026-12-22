@@ -63,7 +63,7 @@ Beyond the checklist the model can fail in nine ways. Each needs one owner and o
 
 {% include mf-rows.html tone="agent" items="Model~Error against a simple benchmark, such as equal weights across the same shares~Model validation|Operations~Failed or late runs, such as a trade list that is not ready before the dealing cut-off~Operations|Concentration~Reliance on one data vendor or one model provider, so the design should let either be swapped~Architecture|Security~Instructions hidden in what the agent reads, such as a PDF that tells it to ignore its limits~Security|Privacy~Whether personal data may be sent to a language model at all~Privacy officer|Reputation~The wrong statement in front of a client~Communications|Fairness~Whether the model treats groups alike, which needs a chosen criterion~Model owner|Hallucination~The share of statements the data does not back~Model owner|Concept drift~The error on recent data compared with the past~Model owner" %}
 
-Fairness is the one with a real trade-off. When two groups have different base rates, a model cannot be equally accurate for both and also give both the same share of false alarms. A tilt on shares matters less here than a credit score does, but someone has to pick the criterion and write down why.
+Fairness is the one with a real trade-off. When two groups have different base rates, a score cannot be calibrated for both and also have the same false positive and false negative rates for both. A tilt on shares matters less here than a credit score does, but someone has to pick the criterion and write down why.
 
 A drift metric is only useful next to a yardstick. For the tilt the obvious one is the break-even from the business case: the edge stops paying when 22.5% of the 1.0% backtest holds, which is 0.225% a year of excess return before trading costs. The trouble is how slowly the realised return can tell you which side of that line the model is on:
 
@@ -93,17 +93,17 @@ The reference material is the weakest link. {% include tip.html t="rag" label="R
 
 ## Rules from Regulators
 
-Two frames matter for most asset managers and banks. The first is the US guidance on model risk, [SR 26-2](https://www.federalreserve.gov/supervisionreg/srletters/SR2602.htm){: target="_blank"}, which replaced SR 11-7 in April 2026 ([full text](https://www.federalreserve.gov/supervisionreg/srletters/SR2602a1.pdf){: target="_blank"}). It is written for large banks, sets no enforceable standards and is a useful checklist for anyone else. Its central idea is effective challenge: independent experts who can question a model and have the standing to get it changed. What it covers matters for an agentic model:
+Two frames matter for banks, and are a useful benchmark for anyone else. The first is the US guidance on model risk, [SR 26-2](https://www.federalreserve.gov/supervisionreg/srletters/SR2602.htm){: target="_blank"}, which replaced SR 11-7 in April 2026 ([full text](https://www.federalreserve.gov/supervisionreg/srletters/SR2602a1.pdf){: target="_blank"}). It is written for large banks and sets no enforceable standards. Its central idea is effective challenge: independent experts who can question a model and have the standing to get it changed. What it covers matters for an agentic model:
 
 | Part of the model | Covered by SR 26-2? |
 |---|---|
 | The statistical score behind the tilt | Yes |
-| Plain code with fixed rules and simple arithmetic | No, it does not count as a model |
+| Simple arithmetic and fixed rules | No, if no statistical, economic or financial theory sits behind them |
 | The language model and the agent | No, the guidance leaves generative and agentic AI out |
 
 Leaving the agent out does not make it free of rules. The guidance says a bank's own risk management should decide the controls for anything it does not cover, which is what the checks in this chapter are for.
 
-The second frame is the [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng){: target="_blank"}, which sorts uses of AI by risk: banned practices, high-risk systems with strict requirements, systems that must be transparent and everything else. Credit scoring of people is high-risk, so for a credit model much of the checklist is a legal requirement, while for a tilt it is good practice. Whether the Act reaches a factor model depends on whether it counts as an AI system, which is a question for your compliance team.
+The second frame is the [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng){: target="_blank"}, which sorts uses of AI by risk: banned practices, high-risk systems with strict requirements, systems that must be transparent and everything else. Credit scoring of people is high-risk, so for a credit model much of the checklist becomes a legal requirement on 2 December 2027, the date set by [Regulation (EU) 2026/1744](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng){: target="_blank"}. For a tilt it is good practice. Whether the Act reaches a factor model depends on whether it counts as an AI system, which is a question for your compliance team.
 
 {% include mf-lab-script.html %}
 {% include tips-script.html %}

@@ -7,7 +7,7 @@ uv:
   link: uv documentation
 python:
   name: Python
-  text: The programming language most financial models are written in, with a large ecosystem of data and finance packages.
+  text: A programming language widely used for financial models, with a large ecosystem of data and finance packages, with a large ecosystem of data and finance packages.
   url: https://www.python.org/downloads/
   link: Download Python
 pandas:
@@ -187,7 +187,7 @@ pep484:
   link: PEP 484
 evai:
   name: Expected value of AI
-  text: What a model is worth at its actual accuracy, before running costs. It is the cost of all decisions without the model minus the cost with it.
+  text: What a model is worth at its actual accuracy, after its running costs. It is the cost of all decisions without the model minus the cost with it.
 evpi:
   name: Expected value of perfect information
   text: What a model would be worth if it were never wrong. It is the ceiling for any model of the same decision.

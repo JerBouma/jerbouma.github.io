@@ -50,7 +50,7 @@ rows = [l.split(",") for l in raw.splitlines() if l[:8].isdigit()]
 factors = pd.DataFrame([[float(x) for x in r[1:7]] for r in rows], columns=["Mkt-RF", "SMB", "HML", "RMW", "CMA", "RF"],
                        index=pd.to_datetime([r[0] for r in rows], format="%Y%m%d"))
 
-# Prices: Finance Toolkit (FinancialModelingPrep key from the environment)
+# Prices: Finance Toolkit (replace the placeholder with your FinancialModelingPrep key)
 toolkit = Toolkit(["BRK-B"], api_key="FINANCIAL_MODELING_PREP_KEY", start_date="2004-12-01", end_date="2025-12-31")
 prices = toolkit.get_historical_data(period="daily")[("Adj Close", "BRK-B")]
 prices.index = prices.index.to_timestamp()
