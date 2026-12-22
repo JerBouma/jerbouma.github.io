@@ -162,9 +162,9 @@ The difference shows up per maturity. One swap removes the total and leaves offs
 
 ## ALM Scenario Analysis: Can We Meet the Liabilities?
 
-An ALM scenario analysis revalues assets and liabilities together, because the gap between them is what matters. The pension fund here owes pensions worth EUR 1,000 million over the next 60 years. Against them it holds EUR 1,307 million: 597 in bonds, 450 in equities, 180 in property and 80 in cash, a funding ratio of 130.7%. That is a question of {% include tip.html t="alm" label="asset-liability management" %}:
+An ALM scenario analysis revalues assets and liabilities together, because the gap between them is what matters. The pension fund here owes pensions worth EUR 1,000 million over the next 60 years. Against them it holds EUR 1,310 million: 600 in bonds, 450 in equities, 180 in property and 80 in cash, a funding ratio of 131.0%. That is a question of {% include tip.html t="alm" label="asset-liability management" %}:
 
-{% include mf-steps.html items="you~What I ask~I write the scenarios down, and what counts as failing, before anything runs. Otherwise the line moves to fit the result.~Show me whether our pension fund can still pay its pensions when rates fall by 1 or 2 points, when equities fall 25% or property 20%, when inflation raises the pensions by 10%, and in a recession, a stagflation and a deflation. We fail below a funding ratio of 100%. Then show me the same with three quarters of the interest rate gap hedged.|logic~The code builds the balance sheet~It lays out the pensions year by year, prices the bonds and discounts both on the euro area curve from the Finance Toolkit.~~The starting funding ratio has to match the last report, or nothing after it can be trusted.|logic~The code revalues every scenario~Each side is revalued in full, since pensions that run for 60 years do not move in a straight line with rates. A receive-fixed swap of EUR 810 million closes three quarters of the gap.|agent~The agent explains the weak spot~It names the scenarios the fund does not survive and what drives each of them.~Which scenarios take us below 100%, and how much of the worst one comes from rates and how much from equities and property?~Rates and markets are separate causes with separate fixes." %}
+{% include mf-steps.html items="you~What I ask~I write the scenarios down, and what counts as failing, before anything runs. Otherwise the line moves to fit the result.~Show me whether our pension fund can still pay its pensions when rates fall by 1 or 2 points, when equities fall 25% or property 20%, when inflation raises the pensions by 10%, and in a recession, a stagflation and a deflation. We fail below a funding ratio of 100%. Then show me the same with three quarters of the interest rate gap hedged.|logic~The code builds the balance sheet~It lays out the pensions year by year, prices the bonds and discounts both on the euro area curve from the Finance Toolkit.~~The starting funding ratio has to match the last report, or nothing after it can be trusted.|logic~The code revalues every scenario~Each side is revalued in full, since pensions that run for 60 years do not move in a straight line with rates. A receive-fixed swap of EUR 778 million closes three quarters of the gap.|agent~The agent explains the weak spot~It names the scenarios the fund does not survive and what drives each of them.~Which scenarios take us below 100%, and how much of the worst one comes from rates and how much from equities and property?~Rates and markets are separate causes with separate fixes." %}
 
 The scenarios side by side, with and without the hedge:
 
@@ -187,7 +187,10 @@ pensions = pd.Series((years / 20) * np.exp(1 - years / 20), index=years)
 pensions *= 1000 / sum(p / (1 + np.interp(t, curve.index, curve)) ** t for t, p in pensions.items())
 
 # Assets, EUR million: (amount, years, coupon) for bonds, and the holdings that do not move with rates
-bonds = [(150, 3, 0.025), (150, 7, 0.030), (140, 12, 0.035), (90, 20, 0.040), (60, 30, 0.040)]
+# A ladder: a little matures every year for 30 years, worth EUR 600 million today
+ladder = [(1 - n / 45, n, 0.025 + 0.0005 * n) for n in range(1, 31)]
+scale = 600 / sum(bond_model.get_bond_price_from_curve(f, c, n, curve, frequency=1) for f, n, c in ladder)
+bonds = [(f * scale, n, c) for f, n, c in ladder]
 equities, real_estate, cash = 450, 180, 80
 
 
@@ -236,7 +239,7 @@ for name, shock in scenarios.items():
 {% endcapture %}
 {% include ft-chart.html id="model-alm" src="/assets/data/modelling-charts.json" label="Funding ratio per scenario" code=code_alm %}
 
-Without a hedge the fund fails in three cases: rates down 2 points (92.3%), a recession (97.5%) and a deflation (84.9%). The hedge lifts the first two above 100% and takes the deflation to 98.8%. It has a price: when rates rise by 1 point the ratio reaches 140% where it would have been 152%.
+Without a hedge the fund fails in three cases: rates down 2 points (93.4%), a recession (98.3%) and a deflation (85.9%). The hedge lifts the first two above 100% and takes the deflation to 99.2%. It has a price: when rates rise by 1 point the ratio reaches 140% where it would have been 152%.
 
 How far equities can fall depends on where rates are:
 
@@ -246,7 +249,7 @@ The hedge level sets how much of the rate risk remains:
 
 {% include ft-chart.html id="model-alm-hedge" src="/assets/data/modelling-charts.json" label="Funding ratio by share of the rate gap hedged" %}
 
-The reason for all of this is in the payments, since the pensions run decades beyond most of the bonds:
+The reason for all of this is in the payments, since the bonds mature a little every year for 30 years and the pensions run for 60:
 
 {% include ft-chart.html id="model-alm-cash" src="/assets/data/modelling-charts.json" label="Pensions and bond payments per year" %}
 
