@@ -1,0 +1,749 @@
+{
+ "charts": {
+  "h30-rates": {
+   "type": "tabs",
+   "title": "Bank Rate, the consol yield and the mortgage rate in Britain",
+   "subtitle": "At the end of each year (Bank Rate) and yearly averages, 1925 to 1945, and Bank Rate 1925 to 2025",
+   "note": [
+    "Bank Rate is the rate at the end of each year. It was cut to 2% on 30 June 1932 and stayed there, apart from a few weeks in 1939, until November 1951. The consol yield is the yield on Britain's undated government bonds; the mortgage rate is the average rate charged by building societies.",
+    "The consol yield fell from 4.4% in 1931 to 2.9% in 1935 and the mortgage rate from 5.9% in 1932 to 4.8% in 1939. In December 2025 Bank Rate was 3.75%."
+   ],
+   "source": "Bank of England, A millennium of macroeconomic data (v3.1); Global Macro Database (Müller, Xu, Lehbib and Chen, 2025)",
+   "tabs": [
+    {
+     "type": "line",
+     "title": "Bank Rate, the consol yield and the mortgage rate",
+     "x": [
+      "1925",
+      "1926",
+      "1927",
+      "1928",
+      "1929",
+      "1930",
+      "1931",
+      "1932",
+      "1933",
+      "1934",
+      "1935",
+      "1936",
+      "1937",
+      "1938",
+      "1939",
+      "1940",
+      "1941",
+      "1942",
+      "1943",
+      "1944",
+      "1945"
+     ],
+     "series": [
+      {
+       "name": "Bank Rate",
+       "data": [
+        0.05,
+        0.05,
+        0.045,
+        0.045,
+        0.05,
+        0.03,
+        0.06,
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02
+       ]
+      },
+      {
+       "name": "Consol yield",
+       "data": [
+        0.0444,
+        0.0452,
+        0.0456,
+        0.0447,
+        0.0457,
+        0.0445,
+        0.044,
+        0.0375,
+        0.0338,
+        0.0308,
+        0.029,
+        0.0294,
+        0.033,
+        0.0341,
+        0.0373,
+        0.0338,
+        0.0312,
+        0.0302,
+        0.031,
+        0.0313,
+        0.0289
+       ]
+      },
+      {
+       "name": "Mortgage rate",
+       "data": [
+        0.0585,
+        0.0583,
+        0.0581,
+        0.0579,
+        0.0577,
+        0.0582,
+        0.0587,
+        0.0587,
+        0.0557,
+        0.0544,
+        0.0521,
+        0.0497,
+        0.0487,
+        0.0482,
+        0.0479,
+        0.0476,
+        0.0474,
+        0.0477,
+        0.048,
+        0.0471,
+        0.0468
+       ]
+      }
+     ],
+     "format": "percent",
+     "markers": [
+      {
+       "x": "1932",
+       "label": "Bank Rate 2%"
+      }
+     ],
+     "label": "1925 to 1945"
+    },
+    {
+     "type": "line",
+     "title": "Bank Rate",
+     "x": [
+      "1925",
+      "1926",
+      "1927",
+      "1928",
+      "1929",
+      "1930",
+      "1931",
+      "1932",
+      "1933",
+      "1934",
+      "1935",
+      "1936",
+      "1937",
+      "1938",
+      "1939",
+      "1940",
+      "1941",
+      "1942",
+      "1943",
+      "1944",
+      "1945",
+      "1946",
+      "1947",
+      "1948",
+      "1949",
+      "1950",
+      "1951",
+      "1952",
+      "1953",
+      "1954",
+      "1955",
+      "1956",
+      "1957",
+      "1958",
+      "1959",
+      "1960",
+      "1961",
+      "1962",
+      "1963",
+      "1964",
+      "1965",
+      "1966",
+      "1967",
+      "1968",
+      "1969",
+      "1970",
+      "1971",
+      "1972",
+      "1973",
+      "1974",
+      "1975",
+      "1976",
+      "1977",
+      "1978",
+      "1979",
+      "1980",
+      "1981",
+      "1982",
+      "1983",
+      "1984",
+      "1985",
+      "1986",
+      "1987",
+      "1988",
+      "1989",
+      "1990",
+      "1991",
+      "1992",
+      "1993",
+      "1994",
+      "1995",
+      "1996",
+      "1997",
+      "1998",
+      "1999",
+      "2000",
+      "2001",
+      "2002",
+      "2003",
+      "2004",
+      "2005",
+      "2006",
+      "2007",
+      "2008",
+      "2009",
+      "2010",
+      "2011",
+      "2012",
+      "2013",
+      "2014",
+      "2015",
+      "2016",
+      "2017",
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024",
+      "2025"
+     ],
+     "series": [
+      {
+       "name": "Bank Rate",
+       "data": [
+        0.05,
+        0.05,
+        0.045,
+        0.045,
+        0.05,
+        0.03,
+        0.06,
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.025,
+        0.04,
+        0.035,
+        0.03,
+        0.045,
+        0.055,
+        0.07,
+        0.04,
+        0.04,
+        0.05,
+        0.06,
+        0.045,
+        0.04,
+        0.07,
+        0.06,
+        0.07,
+        0.08,
+        0.07,
+        0.08,
+        0.07,
+        0.05,
+        0.09,
+        0.13,
+        0.115,
+        0.1125,
+        0.1425,
+        0.07,
+        0.125,
+        0.17,
+        0.14,
+        0.1438,
+        0.1,
+        0.0906,
+        0.095,
+        0.1138,
+        0.1088,
+        0.0838,
+        0.1288,
+        0.1488,
+        0.1388,
+        0.1038,
+        0.0688,
+        0.0538,
+        0.0612,
+        0.0638,
+        0.0594,
+        0.0725,
+        0.0625,
+        0.055,
+        0.06,
+        0.04,
+        0.04,
+        0.0375,
+        0.0475,
+        0.045,
+        0.05,
+        0.055,
+        0.02,
+        0.005,
+        0.005,
+        0.005,
+        0.005,
+        0.005,
+        0.005,
+        0.005,
+        0.0025,
+        0.005,
+        0.0075,
+        0.0075,
+        0.001,
+        0.0025,
+        0.035,
+        0.0525,
+        0.0475,
+        0.0375
+       ],
+       "area": true
+      }
+     ],
+     "format": "percent",
+     "markers": [
+      {
+       "x": "1932",
+       "label": "Bank Rate 2%"
+      }
+     ],
+     "label": "1925 to 2025"
+    }
+   ]
+  },
+  "h30-credit": {
+   "type": "bar",
+   "title": "Mortgage debt outstanding in Britain",
+   "x": [
+    "1920",
+    "1921",
+    "1922",
+    "1923",
+    "1924",
+    "1925",
+    "1926",
+    "1927",
+    "1928",
+    "1929",
+    "1930",
+    "1931",
+    "1932",
+    "1933",
+    "1934",
+    "1935",
+    "1936",
+    "1937",
+    "1938",
+    "1939",
+    "1940"
+   ],
+   "series": [
+    {
+     "name": "Mortgage debt, £ million",
+     "data": [
+      62.0,
+      68.0,
+      75.0,
+      89.0,
+      107.0,
+      131.0,
+      154.0,
+      177.0,
+      204.0,
+      240.0,
+      284.0,
+      341.0,
+      348.0,
+      380.0,
+      427.0,
+      475.0,
+      526.0,
+      571.0,
+      616.0,
+      633.0,
+      608.0
+     ]
+    }
+   ],
+   "format": "number",
+   "subtitle": "Loans secured on homes at the end of each year, in millions of pounds of the time, 1920 to 1940",
+   "source": "Bank of England, A millennium of macroeconomic data (v3.1)",
+   "markers": [
+    {
+     "x": "1932",
+     "label": "Bank Rate 2%"
+    }
+   ],
+   "note": [
+    "Secured credit is the stock of loans secured on dwellings, in the 1930s almost all of it lent by building societies. It rose from £341 million in 1931 to £633 million in 1939.",
+    "Consumer prices fell between 1929 and 1933 and were about 4% higher in 1939 than in 1931, so in pounds of 1931 the rise from 1931 to 1939 is about 78%."
+   ]
+  },
+  "h30-prices": {
+   "type": "tabs",
+   "title": "House prices in Britain after inflation and against pay",
+   "subtitle": "Yearly, 1920 to 1940, 1931 = 100",
+   "note": [
+    "The house price index follows Luke Samy's earlier index for London up to 1938; the years 1939 to 1942 are interpolated in the dataset. Divided by the consumer price index it gives house prices after inflation, and divided by average earnings per worker it gives house prices against pay.",
+    "After inflation, house prices peaked in 1933 and were about 5% lower by 1938. Against pay they were about 9% lower in 1938 than in 1931."
+   ],
+   "source": "Bank of England, A millennium of macroeconomic data (v3.1)",
+   "tabs": [
+    {
+     "type": "line",
+     "title": "House prices after inflation",
+     "x": [
+      "1920",
+      "1921",
+      "1922",
+      "1923",
+      "1924",
+      "1925",
+      "1926",
+      "1927",
+      "1928",
+      "1929",
+      "1930",
+      "1931",
+      "1932",
+      "1933",
+      "1934",
+      "1935",
+      "1936",
+      "1937",
+      "1938",
+      "1939",
+      "1940"
+     ],
+     "series": [
+      {
+       "name": "House prices after inflation",
+       "data": [
+        44.4,
+        55.7,
+        66.7,
+        77.0,
+        81.2,
+        86.7,
+        88.7,
+        90.7,
+        91.1,
+        93.7,
+        96.9,
+        100.0,
+        101.1,
+        103.7,
+        99.6,
+        99.8,
+        97.4,
+        95.4,
+        98.3,
+        96.1,
+        89.9
+       ]
+      }
+     ],
+     "format": "number",
+     "markers": [
+      {
+       "x": "1932",
+       "label": "Bank Rate 2%"
+      }
+     ],
+     "label": "After inflation"
+    },
+    {
+     "type": "line",
+     "title": "House prices against pay",
+     "x": [
+      "1920",
+      "1921",
+      "1922",
+      "1923",
+      "1924",
+      "1925",
+      "1926",
+      "1927",
+      "1928",
+      "1929",
+      "1930",
+      "1931",
+      "1932",
+      "1933",
+      "1934",
+      "1935",
+      "1936",
+      "1937",
+      "1938",
+      "1939",
+      "1940"
+     ],
+     "series": [
+      {
+       "name": "House prices against pay",
+       "data": [
+        46.1,
+        56.5,
+        72.4,
+        85.1,
+        87.8,
+        93.0,
+        96.9,
+        94.7,
+        96.3,
+        97.6,
+        99.1,
+        100.0,
+        100.6,
+        101.6,
+        96.5,
+        95.8,
+        91.8,
+        90.6,
+        91.1,
+        90.7,
+        77.0
+       ]
+      }
+     ],
+     "format": "number",
+     "markers": [
+      {
+       "x": "1932",
+       "label": "Bank Rate 2%"
+      }
+     ],
+     "label": "Against pay"
+    }
+   ]
+  },
+  "h30-jobs": {
+   "type": "bar",
+   "title": "Unemployment rate in Britain",
+   "x": [
+    "1920",
+    "1921",
+    "1922",
+    "1923",
+    "1924",
+    "1925",
+    "1926",
+    "1927",
+    "1928",
+    "1929",
+    "1930",
+    "1931",
+    "1932",
+    "1933",
+    "1934",
+    "1935",
+    "1936",
+    "1937",
+    "1938",
+    "1939",
+    "1940"
+   ],
+   "series": [
+    {
+     "name": "Unemployment rate",
+     "data": [
+      0.0195,
+      0.1102,
+      0.0968,
+      0.0799,
+      0.0712,
+      0.0776,
+      0.0867,
+      0.0671,
+      0.0743,
+      0.0718,
+      0.111,
+      0.1488,
+      0.1539,
+      0.1393,
+      0.1173,
+      0.1087,
+      0.0925,
+      0.077,
+      0.092,
+      0.0568,
+      0.0299
+     ]
+    }
+   ],
+   "format": "percent",
+   "subtitle": "Yearly, 1920 to 1940, share of the labour force",
+   "source": "Bank of England, A millennium of macroeconomic data (v3.1)",
+   "markers": [
+    {
+     "x": "1932",
+     "label": "Bank Rate 2%"
+    }
+   ],
+   "note": [
+    "The dataset's unemployment rate for these years is a reconstruction on a modern definition, so it is lower than the insured unemployment rate published at the time.",
+    "Unemployment fell from 15.4% in 1932 to 7.7% in 1937."
+   ]
+  },
+  "h30-then": {
+   "type": "tabs",
+   "title": "House prices and mortgage debt after the cuts to Bank Rate of 1932 and 2009",
+   "subtitle": "Yearly, by years from the year before the cut (= 100): 1931 to 1939 and 2008 to 2016",
+   "note": [
+    "House prices against pay is the house price index divided by average earnings per worker. Mortgage debt is the stock of loans secured on dwellings, divided by the consumer price index.",
+    "By the eighth year house prices against pay were about 9% lower than in 1931, and about 5% higher than in 2008. Mortgage debt after inflation was about 78% higher than in 1931, and slightly lower than in 2008."
+   ],
+   "source": "Bank of England, A millennium of macroeconomic data (v3.1)",
+   "tabs": [
+    {
+     "type": "line",
+     "title": "House prices against pay",
+     "x": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "series": [
+      {
+       "name": "From 1931",
+       "data": [
+        100.0,
+        100.6,
+        101.6,
+        96.5,
+        95.8,
+        91.8,
+        90.6,
+        91.1,
+        90.7
+       ]
+      },
+      {
+       "name": "From 2008",
+       "data": [
+        100.0,
+        91.2,
+        94.2,
+        90.7,
+        89.9,
+        91.1,
+        97.2,
+        100.6,
+        105.4
+       ]
+      }
+     ],
+     "format": "number",
+     "xname": "Years after the year before the cut",
+     "markers": [
+      {
+       "x": "1",
+       "label": "Rate cut"
+      }
+     ],
+     "label": "House prices against pay"
+    },
+    {
+     "type": "line",
+     "title": "Mortgage debt after inflation",
+     "x": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "series": [
+      {
+       "name": "From 1931",
+       "data": [
+        100.0,
+        104.9,
+        116.8,
+        131.3,
+        145.1,
+        159.6,
+        167.4,
+        177.8,
+        177.8
+       ]
+      },
+      {
+       "name": "From 2008",
+       "data": [
+        100.0,
+        100.2,
+        98.3,
+        95.1,
+        93.5,
+        92.3,
+        93.1,
+        96.0,
+        98.8
+       ]
+      }
+     ],
+     "format": "number",
+     "xname": "Years after the year before the cut",
+     "markers": [
+      {
+       "x": "1",
+       "label": "Rate cut"
+      }
+     ],
+     "label": "Mortgage debt after inflation"
+    }
+   ]
+  }
+ }
+}
