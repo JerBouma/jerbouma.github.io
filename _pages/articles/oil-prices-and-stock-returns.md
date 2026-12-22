@@ -4,7 +4,7 @@ seo_title: "Oil Prices and the Stock Market: When They Moved Together"
 date: 2033-09-27 15:00:00 +0200
 last_modified_at: 2033-09-27
 permalink: /articles/oil-prices-and-stock-returns
-excerpt: "US shares lost 16% after inflation while the Gulf War doubled the price of oil in 1990, but rose 53% while oil nearly quadrupled after the pandemic. Why oil rose decided what shares did."
+excerpt: "US shares lost about a sixth after inflation when the Gulf War doubled the price of oil in 1990, but rose by half as oil recovered after the pandemic. Why oil rose decided what shares did."
 description: "Do rising oil prices hurt stocks? Oil shocks and the S&P 500 from 1960 to 2025: shares fell when an embargo or war cut supply, and moved with oil from 2008 to 2020."
 layout: single
 classes: wide-sidebar article-document
@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "Dearer oil is said to act like a tax on companies and consumers, so share prices should fall when it rises. Sixty-five years of oil prices show when that held."
 key_points:
-  - "In two of the three cuts in oil supply, the embargo of 1973 and the Gulf War of 1990, the S&P 500 with dividends lost 11% and 16% after inflation within months. In the three rebounds after a collapse in the oil price, shares rose."
-  - "Month by month, oil and US shares had no steady link from 1974 to 2007 and moved together from 2008 to 2020, with a correlation of 0.49. From 2021 to 2025 the link was gone again."
-  - "The link from 2008 to 2020 holds even without the crisis months of 2008 and 2020, but the split at 2008 was chosen after looking at the data, and the cause of an oil move is a reading, not something the prices show."
+  - "When the embargo of 1973 and the Gulf War of 1990 cut the supply of oil, US shares fell. When oil rose as it recovered from a collapse, shares rose with it."
+  - "Month by month, oil and US shares had no steady link before 2008, moved together from the financial crisis to the pandemic, and parted again from 2021."
+  - "The link from 2008 to 2020 holds without the crisis months, but I chose that split after looking at the data, and the cause of each oil move is my reading of events, which the prices alone can't show."
 cover:
   image: /assets/images/articles/oil-prices-and-stock-returns/cover.jpg
   alt: "A field crowded with wooden oil derricks and storage tanks on flat land under a pale sky."
@@ -30,13 +30,13 @@ cover:
 
 Iraq invaded Kuwait in August 1990, and by October the average price of a barrel of oil was twice what it had been in July. Over the same three months the S&P 500 with dividends lost 16% of its value after inflation, and the US economy was already in a recession.
 
-Do rising oil prices hurt stocks? Mostly when the rise came from a cut in supply. In two of the three supply cuts, the Arab oil embargo of 1973 and the Gulf War of 1990, US shares fell. In the three times oil doubled as it recovered from a collapse, shares rose with it. Month by month, oil and shares had no steady link from 1974 to 2007, moved together from 2008 to 2020 and parted again after that. That matters for anyone who builds an oil shock into a stress test, because the sign of the equity loss depends on why oil moved. I use the World Bank's monthly oil price from 1960 and Robert Shiller's S&P 500 with dividends, after inflation, both to December 2025.
+Do rising oil prices hurt stocks? Mostly when the rise came from a cut in supply. When the Arab oil embargo of 1973 and the Gulf War of 1990 cut supply, US shares fell. In the times oil doubled as it recovered from a collapse, shares rose with it. Month by month there was no steady link for three decades, and oil and shares only moved together from the financial crisis to the pandemic. For anyone who builds an oil shock into a stress test, this means that whether shares fall or rise depends on why oil moved. I use the World Bank's monthly oil price from 1960 and Robert Shiller's S&P 500 with dividends, after inflation, both to December 2025.
 
 ## Oil Shocks Came Before Most Recessions
 
-The idea goes back to James Hamilton, who linked the US recessions after the Second World War to rises in the price of oil in 1983.[^ham] Looking back in 2011, he counted that all but one of the 11 recessions since the war came with a rise in the price of oil, the exception being the recession of 1960.[^ham2] The reasoning is that dearer oil takes money from consumers and raises the costs of companies, so spending and profits fall. Charles Jones and Gautam Kaul tested it on share prices in 1996 and found that the reaction of US and Canadian shares to oil shocks was fully explained by what the shocks later did to companies' real cash flows.[^jk] If the idea holds, shares should fall when oil rises.
+The idea goes back to James Hamilton, who linked the US recessions after the Second World War to rises in the price of oil in 1983.[^ham] Looking back in 2011, he found that all but one of the 11 recessions since the war came with a rise in the price of oil.[^ham2] The reasoning is that dearer oil takes money from consumers and raises the costs of companies, so spending and profits fall. Charles Jones and Gautam Kaul tested it on share prices in 1996, and found that the reaction of US and Canadian shares to oil shocks was fully explained by what the shocks later did to companies' cash flows.[^jk] If the idea holds, shares should fall when oil rises.
 
-The price of oil has moved in a few large jumps and falls since 1960. In prices of December 2025, a barrel cost about $10 in 1970 and about $90 in early 1974, after the Arab oil embargo:
+Since 1960 the price of oil has moved in a few large jumps and falls. In prices of December 2025, a barrel cost about $10 in 1970 and about $90 in early 1974, after the Arab oil embargo:
 
 {% capture code_price %}
 ```python
@@ -56,11 +56,11 @@ print(real_oil.loc[["1970-01", "1974-01", "1980-04", "1986-07", "2008-06", "2020
 {% endcapture %}
 {% include ft-chart.html id="osr-price" src="/assets/data/article-charts.json" label="The price of oil after inflation, 1960 to 2025" code=code_price mcp="Using the World Bank monthly crude oil price (the average of Brent, Dubai and WTI) from 1960 to December 2025, deflated with US consumer prices, what did a barrel cost in US dollars of December 2025 in each month?" %}
 
-Until 1973 the large oil companies set the price, and it hardly moved for years at a time. After that, first OPEC and later the futures markets set it, and it at least doubled within a year six times. In 1973 and 1990 the cause was a cut in supply by an embargo or a war. In 1979 it was the Iranian revolution, which took most of Iran's output off the market. The other rises came after a collapse in the price.
+Until 1973 the large oil companies set the price, and it hardly moved for years at a time. After that OPEC, and later the futures markets, set it, and it at least doubled within a year six times. In 1973 and 1990 an embargo and a war cut supply, and in 1979 the Iranian revolution took most of Iran's output off the market. The other three rises came after a collapse in the price.
 
 ## Shares Fell When an Embargo or a War Cut Supply
 
-Every one of those large moves can be measured the same way. I took each time the oil price at least doubled or halved within 12 months and measured the S&P 500 with dividends after inflation over the months up to each peak or low. The rule finds ten such moves since 1960, and what shares did depended on what was behind each one:
+I took every time since 1960 that the oil price at least doubled or halved within a year, ten moves in all, and measured what US shares did up to each peak or low. What shares did depended on what was behind each move:
 
 {% capture code_episodes %}
 ```python
@@ -108,15 +108,15 @@ print(episodes("down").round(3))
 {% endcapture %}
 {% include ft-chart.html id="osr-episodes" src="/assets/data/article-charts.json" label="US shares in every doubling and halving of the oil price within a year since 1960" code=code_episodes mcp="Using the World Bank monthly crude oil price and Shiller's S&P 500 real total return price from 1960 to December 2025, how much did US shares return after inflation in each period in which the oil price doubled or halved within 12 months?" %}
 
-**When an embargo and a war cut the supply of oil, US shares fell: by 11% after inflation in the first months of the 1973 embargo, while oil rose almost fivefold, and by 16% in the three months after Iraq invaded Kuwait.** Over the whole year in which oil rose sixfold, shares lost 23%, but more than half of that came earlier in 1973, before the embargo. After the Iranian revolution of 1979, the third cut in supply, oil tripled and shares only just kept up with inflation. In the three rebounds, after the collapses of 1986, 1998 and 2020, shares rose every time, by more than half in the recovery from the pandemic.
+**When an embargo and a war cut the supply of oil, US shares fell: by about a tenth after inflation in the first months of the 1973 embargo, and by about a sixth in the three months after Iraq invaded Kuwait.** After the Iranian revolution of 1979, the third cut in supply, shares only just kept up with inflation. In the three rebounds, after the collapses of 1986, 1998 and 2020, shares rose every time, by about half in the recovery from the pandemic.
 
-The falls in the oil price split the same way. In 1986, when Saudi Arabia raised its output to win back market share, oil lost two thirds of its price and shares gained 24%. From 2014 to 2016, when US shale output grew and OPEC decided not to cut, oil fell even further and shares ended about level. In 2008 and 2020 oil collapsed because the world economy did. Shares lost a quarter in the five months after oil peaked in 2008, and in the pandemic they ended a little lower than a year before. [How the 2014 oil price crash unfolded](/articles/oil-price-crash-2014) and [the oil shock of 1990](/articles/oil-price-shock-1990) tell those stories in full.
+The falls in the oil price split the same way. In 1986, when Saudi Arabia raised its output to win back market share, oil lost two thirds of its price and shares gained about a quarter. In 2008 and 2020 oil collapsed because the world economy did, and shares fell with it, by about a quarter in the five months after oil peaked in 2008. From 2014 to 2016, when US shale output grew and OPEC decided not to cut, shares ended about level. [How the 2014 oil price crash unfolded](/articles/oil-price-crash-2014) and [the oil shock of 1990](/articles/oil-price-shock-1990) tell those stories in full.
 
-Lutz Kilian and Cheolbeom Park made the same distinction in 2009, with a model of the oil market: the reaction of US shares to an oil price shock "differs greatly depending on whether the change in the price of oil is driven by demand or supply shocks".[^kp] My grouping of the ten moves by cause is a simpler reading of events, and the prices show what happened, not why.
+Lutz Kilian and Cheolbeom Park made the same distinction in 2009, with a model of the oil market: the reaction of US shares to an oil price shock "differs greatly depending on whether the change in the price of oil is driven by demand or supply shocks".[^kp] My grouping of the ten moves by cause is my own reading of events: the prices show what happened, and they can't say why.
 
-## Month by Month, Oil and Shares Moved Together Only From 2008 to 2020
+## Month by Month, Oil and Shares Moved Together Only Between the Financial Crisis and the Pandemic
 
-Ten moves are few. A broader test uses every month since 1974. The correlation measures how closely two series move together, from 0 for no link to 1 when they always move in the same direction. Over rolling five-year windows it stayed close to zero or below it for three decades, then jumped after the financial crisis:
+Ten moves are few, so a broader test uses every month since 1974. The correlation measures how closely two series move together, from 0 for no link to 1 when they always move in the same direction, and below 0 when they tend to move in opposite directions. Measured over five years at a time, it stayed around zero or below it for three decades, then jumped after the financial crisis:
 
 {% capture code_corr %}
 ```python
@@ -145,13 +145,13 @@ for start, end in [("1974-01", "2007-12"), ("2008-01", "2020-12"), ("2021-01", "
 {% endcapture %}
 {% include ft-chart.html id="osr-corr" src="/assets/data/article-charts.json" label="Rolling five-year correlation of monthly changes in oil and US shares, and shares by fifth of oil months" code=code_corr mcp="Using the World Bank monthly crude oil price and Shiller's S&P 500 real total return price, what was the correlation of their monthly changes over rolling five-year windows from 1974 to December 2025, and what was the average monthly return of shares in each fifth of months sorted by the change in the oil price for 1974 to 2007, 2008 to 2020 and 2021 to 2025?" %}
 
-**From 2008 to 2020 the correlation was 0.49, and in the fifth of months in which oil fell most, US shares lost 2.0% on average.** From 1974 to 2007 the correlation was close to zero over the whole period, and those same months were the best for shares, with a gain of 1.5% on average. Both gaps are too large to be chance. From 2021 to 2025 the link was gone again. Over those five years the correlation was a little below zero, with 2022 as the clearest case: after Russia invaded Ukraine that February, oil rose by about two fifths into June while shares lost almost a fifth.
+**From 2008 to 2020 oil and shares moved together: in the months in which oil fell most, US shares lost about 2% on average.** Before 2008 those same months had been the best ones for shares, and both results are too large to be chance. From 2021 the link was gone again. The clearest case was 2022: after Russia invaded Ukraine that February, oil rose by about two fifths into June while shares lost almost a fifth.
 
 Ben Bernanke gave a reason for the two to move together in 2016: when the world economy weakens, profits and the demand for oil fall together, so oil and shares both drop on the same news.[^bb] My reading is that from 2008 to 2020, with the financial crisis, the slow recovery and the pandemic, the news was mostly about demand, and that before and after it shocks to supply played a larger part.
 
 ## Where It Misleads: A Few Months Carry Part of the Result
 
-The first check is whether a handful of crisis months make the link. Without the financial crisis from September 2008 to March 2009 and the pandemic months of early 2020, the correlation from 2008 to 2020 falls from 0.49 to 0.38. The link builds up more slowly after 2008, but it stays:
+The first check is whether a handful of crisis months make the link. When I leave out the financial crisis from September 2008 to March 2009 and the first months of the pandemic, the link from 2008 to 2020 gets weaker and builds up more slowly, but it stays:
 
 {% capture code_check %}
 ```python
@@ -177,17 +177,17 @@ for start, end in [("1974-01", "2007-12"), ("2008-01", "2020-12"), ("2021-01", "
 {% endcapture %}
 {% include ft-chart.html id="osr-check" src="/assets/data/article-charts.json" label="Correlation of monthly changes in oil and US shares, with and without the crisis months" code=code_check mcp="Using the World Bank monthly crude oil price and Shiller's S&P 500 real total return price, what was the correlation of their monthly changes from 1974 to 2007, 2008 to 2020 and 2021 to 2025, with all months and without August 1990 to February 1991, September 2008 to March 2009 and February to June 2020?" %}
 
-**The negative link of the early 1990s was mostly the Gulf War: without its seven months, the correlation from 1988 to 1995 goes from -0.51 to -0.17.** One war can set the sign of a five-year correlation, which is why that correlation swings so far over time.
+**In the early 1990s oil and shares moved in opposite directions, but that was mostly the Gulf War: without its seven months, most of the link disappears.** One war can decide the direction of a correlation over five years, which is why it swings so far over time.
 
-The split at 2008 is one I chose after looking at the data, so it makes the change look sharper than it was. The correlation already rose in the mid-1980s for a while, and before the financial crisis there were years in which it fell well below zero.
+The split at 2008 is one I chose after looking at the data, so it makes the change look sharper than it was. The correlation also rose for a while in the mid-1980s, and in some years before the financial crisis it fell well below zero.
 
-Next to that, both series are monthly averages, which smooth out the sharpest days. A month in which oil spiked and fell back, such as the attack on Saudi Arabia's Abqaiq plant in September 2019, hardly shows up.
+Next to that, both series are monthly averages, which smooth out the sharpest days. An oil spike that fell back within weeks, such as the one after the attack on Saudi Arabia's Abqaiq plant in September 2019, hardly shows up.
 
 ## What This Means for an Oil Stress Test
 
-The textbook idea holds where it was first measured: in 1973 and 1990, when an embargo and a war cut the supply of oil, US shares fell, as Hamilton's recessions and Jones and Kaul's tests would predict. After the Iranian revolution of 1979 they held level. A rise in the oil price is not always a shock, though. When oil rose because the world economy recovered, shares rose with it, and when it fell because demand collapsed, shares fell too.
+The textbook idea holds where it was first measured: in 1973 and 1990, when an embargo and a war cut the supply of oil, US shares fell, as Hamilton's recessions and Jones and Kaul's tests would predict. A rise in the oil price is not always a shock, though. When oil rose because the world economy recovered, shares rose with it, and when it fell because demand collapsed, shares fell too.
 
-For a stress test, that means the scenario has to say why oil moves before it can say which way shares go. A supply shock pairs dearer oil with falling shares, as in 1973, 1990 and 2022. A demand shock moves both down together, as in 2008 and 2020. A correlation estimated on 2008 to 2020 would have put the wrong sign on the oil shock of 2022. For the same reason, oil was a different diversifier in each period: in the supply shocks it rose when shares fell, which is when a diversifier is worth most, and from 2008 to 2020 it fell with them. [Gold's record in the US bear markets](/articles/gold-stock-market-crashes) shows the same thing for another commodity: it helped in most crashes, but not in every one.
+For a stress test, that means the scenario has to say why oil moves before it can say which way shares go. A supply shock pairs dearer oil with falling shares, as in 1973, 1990 and 2022. A demand shock moves both down together, as in 2008 and 2020. A correlation estimated on 2008 to 2020 would have put the wrong sign on the oil shock of 2022. As a diversifier, oil helped in the supply shocks, when it rose as shares fell, and not from 2008 to 2020, when it fell with them. [Gold's record in the US bear markets](/articles/gold-stock-market-crashes) shows the same thing for another commodity: it helped in most crashes, but not in every one.
 
 [^ham]: [James D. Hamilton, Oil and the Macroeconomy since World War II, Journal of Political Economy, 1983](https://doi.org/10.1086/261140){:target="_blank"}
 [^ham2]: [James D. Hamilton, Historical Oil Shocks, NBER Working Paper 16790, 2011](https://www.nber.org/papers/w16790){:target="_blank"}
