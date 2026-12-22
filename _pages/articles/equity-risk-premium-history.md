@@ -130,7 +130,7 @@ Over ten years bonds came out ahead far more often, in about one period in seven
 
 ## Shares Once Needed More Than 20 Years to Get Back Ahead of Bonds
 
-A 20-year period has a fixed length, but an investor who is unlucky with the timing may have to wait much longer. So I also asked how long someone who moved from bonds to shares at the worst moment had to wait before shares were ahead again. That is measured by the drawdown: how far shares, compared with bonds, are below their highest earlier level. A drawdown [shows the depth and length of a fall where volatility doesn't](/articles/risk-exposure-major-indices), and it shows that the wait for shares to pay off could be very long:
+Those 20-year periods start in every month, but an investor gets only one starting point, and it can be a bad one. So I also asked how long someone who moved from bonds to shares at the worst moment had to wait before shares were ahead again. That is measured by the drawdown: how far shares, compared with bonds, are below their highest earlier level. A drawdown [shows the depth and length of a fall where volatility doesn't](/articles/risk-exposure-major-indices), and it shows that the wait for shares to pay off could be very long:
 
 {% capture code_behind %}
 ```python

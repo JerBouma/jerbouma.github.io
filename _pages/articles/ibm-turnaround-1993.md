@@ -98,7 +98,7 @@ The layoffs in the Hudson Valley came in his last days as chief executive. "Ther
 
 ## An Outsider Kept the Company Whole
 
-Louis Gerstner came from RJR Nabisco, a maker of biscuits and cigarettes, and he turned the job down at first.[^gerstner] He did know IBM as a customer. When he worked at American Express, one of its divisions had bought computers from a competitor, and IBM had threatened to stop supporting the IBM machines that division still used.
+Louis Gerstner came from RJR Nabisco, a maker of biscuits and cigarettes, and he turned the job down at first.[^gerstner] He did know IBM as a customer. When he worked at American Express, one of its divisions had bought computers from a competitor, and IBM had threatened to stop supporting the IBM machines there.
 
 Experts quoted in the press said he would have to carry out the break-up.[^breakup] He stopped it. His idea was that customers were better off with one company that could look after all of their systems than with a dozen that each sold a part. "Some of the media thought that I really lost my mind, but [thinking] as a customer, it was an easy decision," he said years later.[^crimson] He also lowered the price of the mainframe, the product IBM depended on, and cut costs once more, with a last charge and further job losses. The cuts showed in how much of each dollar of revenue IBM kept as profit before tax, and in what it spent:
 
@@ -135,7 +135,7 @@ The growth did not last. Revenue reached its highest level in 2011 and then fell
 
 ## The Profits Went Back to Shareholders
 
-By the middle of the 1990s IBM had a new question, which was what to do with the money. It could have rebuilt the reserves it had lost. Instead it started to buy back its own shares, and kept doing so year after year. Much of it went back to shareholders, as dividends and through buybacks that left fewer shares:
+By the middle of the 1990s IBM had a new question, which was what to do with the money. It could have rebuilt the reserves it had lost. Instead it started to buy back its own shares, and kept doing so year after year. The dividend came on top of that, and the number of shares kept falling:
 
 {% capture code_payout %}
 ```python
@@ -168,7 +168,7 @@ With fewer shares, the same profit counts for more per share, so the recovery lo
 
 ## Investors Gave Up Just Before the Turn
 
-In the summer of 1987, two months before the stock market crash of Black Monday, IBM shares had been at a record. In the years after the crash the market recovered and IBM did not. Set against the S&P 500, the index of large American companies, the shares fell far behind before Gerstner arrived and shot ahead up to the end of 2002, the year in which he handed over to Sam Palmisano:
+In the summer of 1987, two months before the stock market crash of Black Monday, IBM shares had been at a record. In the years after the crash the market recovered and IBM did not. Set against the S&P 500, the index of large American companies, the shares fell far behind before Gerstner arrived and then ran far ahead of it until the end of 2002, the year in which he handed over to Sam Palmisano:
 
 {% capture code_shares %}
 ```python

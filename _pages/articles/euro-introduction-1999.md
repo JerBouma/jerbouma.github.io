@@ -88,7 +88,7 @@ Most people had still not held a euro at that point, since it only existed on pa
 
 ## One Interest Rate for Madrid, Dublin and Frankfurt
 
-Within the euro area another problem was building up. From the first day the European Central Bank set one interest rate for everybody, while the countries were in a very different state. Germany was called 'the sick man of Europe', with little growth and rising unemployment. Spain was building, and at the peak it started more new homes in a year than Germany, France, Italy and the United Kingdom together.[^spain] Prices in the shops went very different ways, and so did the real cost of borrowing:
+Within the euro area another problem was building up. From the first day the European Central Bank set one interest rate for everybody, while the countries were in a very different state. Germany was called 'the sick man of Europe', with little growth and rising unemployment. Spain was building, and at the peak it started more new homes in a year than Germany, France, Italy and the United Kingdom together.[^spain] Prices in the shops rose far faster in some countries than in others, and the real cost of borrowing differed too:
 
 {% capture code_prices %}
 ```python
@@ -147,7 +147,7 @@ Other countries have been in this position before. Mexico lived on foreign money
 
 ## Then and Now: Lenders Told the Countries Apart Again
 
-That ended in October 2009, a year after the financial crisis had made lenders nervous everywhere. A new government in Greece looked at the books and found that the budget deficit was more than three times as large as its predecessor had reported.[^greece] George Papaconstantinou, the finance minister, later called it 'a runaway train'. Greece needed a rescue in the spring of 2010, Ireland and Portugal had to ask for help after that, and investors began to wonder who would be next. Portugal, Spain and Italy suddenly had to pay far more interest than Germany again:
+That ended in October 2009, a year after the financial crisis had made lenders nervous everywhere. A new government in Greece looked at the books and found that the budget deficit was more than three times as large as its predecessor had reported.[^greece] George Papaconstantinou, the finance minister, later called it 'a runaway train'. Greece needed a rescue in the spring of 2010, Ireland and Portugal had to ask for help after that, and investors began to wonder who would be next. Portugal, Spain and Italy had to pay far more interest than Germany again:
 
 {% capture code_then_now %}
 ```python
