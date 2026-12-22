@@ -70,6 +70,30 @@ print("R2:", round(model.rsquared, 3))
 
 **A positive alpha only counts when it is large compared with its uncertainty, and here it is not.** The alpha is 4.2% a year with a 95% range from -1.7% to 10.0%, so the result could simply be chance. With Carhart's four factors it is 3.3% and the answer is the same. The factor set comes from [Fama and French (2015)](https://doi.org/10.1016/j.jfineco.2014.10.010){: target="_blank"} and is one of several that could be used, which is itself a choice to report.
 
+Step four is the part an agent does without supervision. I gave Claude Sonnet the figures of the regression in December 2026, and this is the note it wrote, word for word:
+
+> BRK-B daily excess returns, 2005 to 2025, show market exposure of 0.70 (95% range 0.63 to 0.76). The stock tilts towards large companies (size -0.18, -0.28 to -0.08) and value (0.44, 0.35 to 0.53), with negative profitability exposure (-0.22, -0.32 to -0.12). Investment exposure (0.04, -0.10 to 0.17) is indistinguishable from zero. Alpha is 4.2% a year, but its range (-1.7% to 10.0%) includes zero. The five Fama and French factors explain 53% of return variation.
+
+Every figure in it can be found in the input, which is the check to run before anyone else reads it.
+
+<details class="mf-code" markdown="1">
+<summary>The prompt</summary>
+
+```text
+Write a note for a portfolio manager of at most 90 words about this regression, using only the figures below. Do not add any figure or fact that is not in them.
+
+Berkshire Hathaway B shares (BRK-B), daily excess returns 2005 to 2025 on the five Fama and French factors:
+market 0.70 (95% range 0.63 to 0.76)
+size -0.18 (-0.28 to -0.08)
+value 0.44 (0.35 to 0.53)
+profitability -0.22 (-0.32 to -0.12)
+investment 0.04 (-0.10 to 0.17)
+alpha 4.2% a year (95% range -1.7% to 10.0%)
+R squared 0.53
+```
+
+</details>
+
 On Azure and Databricks the tables sit in Delta Lake, the regression runs as a scheduled job and MLflow keeps every run. On GitHub the same script runs in GitHub Actions.
 
 ## Interest Rate Hedging: How Much Should We Hedge?
