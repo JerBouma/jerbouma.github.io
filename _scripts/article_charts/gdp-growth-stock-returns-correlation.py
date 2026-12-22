@@ -92,7 +92,7 @@ def main():
         "x": [str(y) for y in shrank.index],
         "series": [{"name": "Real return of the S&P 500", "data": [r(v) for v in shrank["return"]]}],
         "note": [
-            f"Real GDP fell in {len(shrank)} of the {len(data)} years from 1930 to 2025, and the S&P 500 rose in {int((shrank['return'] > 0).sum())} of them, by {shrank['return'].mean():.1%} on average after inflation.",
+            f"Real GDP fell in {len(shrank)} of the {len(data)} years from 1930 to 2025. The S&P 500 rose in {int((shrank['return'] > 0).sum())} of them, and over all {len(shrank)} it returned {shrank['return'].mean():.1%} on average after inflation.",
             "The return runs from December to December of Shiller's monthly prices, which are averages of the daily closes, with dividends reinvested and deflated by the consumer price index. GDP is the total over the calendar year, after inflation.",
         ],
     }
@@ -100,7 +100,7 @@ def main():
     # 2. Fifths of the years by this year's and next year's growth
     tabs = []
     stats = {}
-    for key, label, span in [("growth", "This year's growth", (1930, 2025)), ("next", "Next year's growth", (1930, 2024))]:
+    for key, label, span in [("growth", "Same year's growth", (1930, 2025)), ("next", "Next year's growth", (1930, 2024))]:
         part = data.loc[span[0] : span[1], [key, "return"]].dropna().copy()
         part["fifth"] = pd.qcut(part[key], 5, labels=False)
         table = part.groupby("fifth").agg(growth=(key, "mean"), ret=("return", "mean"), n=("return", "size"))
@@ -112,7 +112,7 @@ def main():
             {
                 "label": label,
                 "type": "bar",
-                "title": f"The S&P 500 sorted by {label.lower()}",
+                "title": f"The S&P 500 sorted by the {label.lower()}",
                 "subtitle": f"Average return of the S&P 500 with dividends, after inflation, in the years sorted into fifths by US real GDP growth in the {'same' if key == 'growth' else 'next'} year (average growth of each fifth in brackets), {span[0]} to {span[1]}",
                 "source": f"{SHILLER}; {GMDB}; {END}",
                 "format": "percent",
@@ -198,8 +198,8 @@ def main():
         ],
         "note": [
             f"The median correlation was {table['same'].median():.2f} with the same year's growth and {table['next'].median():.2f} with the next year's; the next year's was higher in {int((table['next'] > table['same']).sum())} of the 16 countries. With 70 years per country, a correlation above about 0.24 is too large to be chance.",
-            "The Jordà-Schularick-Taylor returns end in 2020. Before 1950 the pattern is not there: from 1872 to 1949 the median correlation was "
-            f"{before['same'].median():.2f} with the same year's growth and {before['next'].median():.2f} with the next year's, in years of wars and rougher GDP estimates.",
+            "The Jordà-Schularick-Taylor returns end in 2020. Before 1950 there was no consistent lead: from 1872 to 1949 the median correlation was "
+            f"{before['same'].median():.2f} with the same year's growth and {before['next'].median():.2f} with the next year's, and the next year's was higher in {int((before['next'] > before['same']).sum())} of the 16 countries, in years of wars and rougher GDP estimates.",
         ],
     }
 
