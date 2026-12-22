@@ -28,6 +28,10 @@ An agent writes whatever the project allows, so the first decision is the frame 
 
 A request for the gross margin of a company runs through it in one direction. The controller picks revenue and cost of revenue, the model subtracts one from the other and divides by revenue, and a view draws the result if a table is not enough. When a margin looks wrong you know where to look, and you can change a chart without touching a formula.
 
+From there the model runs as one flow, from settings to sources to calculation to output. Calculation functions know no files, column names or settings. The controller fetches the input, calls them and stores the result, and reading and writing sit behind a fixed interface, so a test can run on data held in memory. Settings are checked when they are loaded, and an unknown one is refused.
+
+Every run records the code version, the input, the valuation date and a run id, and no run overwrites another. I calculate the base first and then variants with one change at a time, so a new weight in the quality score shows up as a variant next to the base. When an equity figure is missing the score stops and does not fill in a zero.
+
 ## Testing and Review
 
 The tests follow the same folders, with one test file for each model file and one for the controller. They answer two questions. Recorded results show whether any number has changed since last time. Whether it was right in the first place is checked against a value you worked out independently, such as a hand calculation, an annual report, a textbook or a second library, because a test that records whatever the function returns only shows that the code agrees with itself. Never let an agent rewrite recorded results to make a test pass. When the agent runs the analysis itself you need an evaluation instead, covered in [Testing an Agent](/modelling/governance#testing-an-agent).

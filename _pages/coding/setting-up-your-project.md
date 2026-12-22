@@ -193,6 +193,8 @@ Four habits make the biggest difference:
 
 Let the agent explain its design choices in the pull request, and keep merging and releasing to yourself. The same discipline applies to the project around the code: a lock file for the packages, the same checks on your machine and on every pull request, and as few core dependencies as you can manage.
 
+On the way to production a change goes through fixed stages: check, build, development, acceptance, approval and production. Build the package once and promote exactly that one, so what was tested is what runs. Going back means releasing an earlier version again.
+
 After each change, review the diff with the [checklist](/modelling/structure-your-model#reviewing-ai-written-code). The next chapter takes the same project into the models themselves, with the questions each asset class asks and how tested code answers them.
 
 {% include mf-pick-script.html %}
