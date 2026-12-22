@@ -4,8 +4,8 @@ seo_title: "Overnight vs Intraday Returns: SPY, 1993 to 2025"
 date: 2033-04-26 15:00:00 +0200
 last_modified_at: 2034-01-31
 permalink: /articles/overnight-vs-intraday-returns
-excerpt: "From 1993 to 2025, $1 in SPY held only from each close to the next open grew to about $23, and $1 held only during trading hours to about $1.23. After 2008 the gap was far smaller, and one basis point of cost a night took more than half the overnight gain."
-description: "Overnight vs intraday returns of SPY, 1993 to 2025: most of the gain came from close to open, less after 2008, tested on seven other markets and after costs."
+excerpt: "From 1993 to 2025 almost all of the gain in SPY, a fund that tracks the S&P 500, came while the New York market was closed. The lead was far smaller after 2008, and even a tiny trading cost took more than half of it."
+description: "Overnight vs intraday returns of SPY, 1993 to 2025: most of the gain came while the market was closed, less after 2008, tested on seven other markets and after costs."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "Stock prices move most while the market is open. Three decades of a fund that tracks the S&P 500 show that its gains mostly came while the market was closed."
 key_points:
-  - "From 1993 to 2025, $1 in SPY, a fund that tracks the S&P 500, held only from each close to the next open grew to about $23, and $1 held only while the market was open to about $1.23."
-  - "After 2008 the gap was far smaller in the large US funds and could be chance, but small US companies, Canada, Germany and Japan kept a clear overnight lead."
-  - "Holding throughout still did best, at about $28, and a cost of one basis point per round trip would have cut the overnight-only dollar to about $10."
+  - "From 1993 to 2025, $1 in SPY held only from each close to the next morning's open grew to about $23, and $1 held only while the market was open to about $1.23."
+  - "After 2008 the night's lead in the large US funds was far smaller and could be chance, but in small US companies, Canada, Germany and Japan it stayed clear."
+  - "Simply holding the fund day and night did best. Trading in and out every day to catch only the nights cost more than half of the gain."
 cover:
   image: /assets/images/articles/overnight-vs-intraday-returns/cover.jpg
   alt: "Van Gogh's painting of a starry night sky over the river Rhône at Arles, with the yellow gas lights of the town reflected in the dark blue water."
@@ -28,15 +28,15 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-One dollar put into SPY, the first US exchange-traded fund on the S&P 500, when it started trading in January 1993 grew to about $28 by the end of 2025, with dividends reinvested. Split each day in two, and almost all of that came while the New York market was closed. Held only from each day's close to the next morning's open, the dollar grew to about $23. Held only from the open to the close, it ended at about $1.23.
+One dollar put into SPY, the first US exchange-traded fund on the S&P 500, when it started trading in January 1993 grew to about $28 by the end of 2025, with dividends reinvested. Almost all of that came while the New York market was closed. Held only from each day's close to the next morning's open, the dollar grew to about $23. Held only from the open to the close, it ended at about $1.23. The two parts multiply, which is how $23 and $1.23 make $28 together.
 
-Do stocks earn their returns overnight? For the US fund over these 33 years, mostly yes: about 10% a year overnight against less than 1% during trading hours. The gap was far smaller after 2008, though, and it was never a gain that was easy to take: buying at every close and selling at every open costs something every night, and even a small cost took more than half of it. It matters for anyone who trades at the open or the close, or who measures risk on daily prices. The test is about when in the day the return arrived. Whether shares pay for their risk is a separate question, and someone who simply holds them earns both parts. It uses SPY's daily open and close from 1993 to 2025, seven other funds and indices in the US, Canada, Europe and Japan from 2008, and the S&P 500 index itself, all to December 2025.
+Do stocks earn their returns overnight? For this fund, mostly yes. The lead of the night was far smaller after 2008, though, and it was never an easy gain to take, since even a tiny cost for trading in and out every day took more than half of it. Whether shares pay for their risk is a separate question: someone who simply holds them earns both parts, and did best. It matters for anyone who trades at the open or the close, or who measures risk on daily prices. I use SPY's daily open and close from 1993 to 2025, seven other funds and indices in the US, Canada, Europe and Japan from 2008, and the S&P 500 index itself, all to December 2025.
 
 ## Most of the Gain Came While the Market Was Closed
 
-That prices move more while a market is open has been known since the 1960s. Where the gains come from is a younger question. In a 2008 working paper titled "Like Night and Day", Michael Cliff, Michael Cooper and Huseyin Gulen split US stock returns into the hours the market traded and the hours it did not,[^ccg] and later work by Michael Kelly and Steven Clark found that US stock returns were on average higher overnight than during the day, as Dong Lou, Christopher Polk and Spyros Skouras sum it up.[^lps]
+I split every trading day in two. The overnight return runs from one day's close to the next day's opening price, and the trading-hours return from that open to the close, so together they make up the return of the whole day. Michael Cliff, Michael Cooper and Huseyin Gulen made this split for US stocks in a 2008 working paper titled "Like Night and Day",[^ccg] and later studies found the same higher return at night.[^lps]
 
-The textbook gives no reason for such a split. Shares earn a return for the risk of holding them, and a holder carries that risk day and night. If anything, the hours with the largest moves should bring most of the return. Here the overnight return runs from one day's close to the next day's opening price, and the trading-hours return from that open to the close, so the two multiply to the return of the whole day. In SPY they went very different ways from the start:
+The textbook gives no reason for it. Shares earn a return for the risk of holding them, and a holder carries that risk day and night. If anything, the hours in which prices move most should bring most of the return. In SPY the two parts went very different ways from the start:
 
 {% capture code_growth %}
 ```python
@@ -64,13 +64,13 @@ print(growth.tail())
 {% endcapture %}
 {% include ft-chart.html id="ovn-growth" src="/assets/data/article-charts.json" label="Growth of 1 dollar in SPY held throughout, only overnight and only during trading hours, 1993 to 2025" code=code_growth mcp="Split the daily returns of SPY from 29 January 1993 to 31 December 2025 into overnight returns (close to next open, dividends included) and trading-hours returns (open to close). What was the compounded return per year of each, and what did 1 dollar grow to in each?" %}
 
-**$1 held only overnight grew to about $23, and $1 held only during trading hours to about $1.23.** That is about 10% a year against 0.6%. The night was also the calmer part. Volatility, how widely the return swings around its average, was about a third lower overnight than during trading hours.
+**$1 held only overnight grew to about $23, and $1 held only during trading hours to about $1.23.** The night was also the calmer part. Its volatility, how widely the return swings around its average, was about a third lower than during trading hours.
 
-At first sight that breaks the rule that a higher return comes with more risk. My reading is that the night carries a risk that volatility misses. Most earnings announcements and the news from Asia and Europe arrive while the New York exchange is closed. Shares and futures do trade before the open and after the close, but in far thinner markets at a higher cost, so whoever holds shares overnight mostly has to wait for the open to sell. Terrence Hendershott, Dmitry Livdan and Dominik Rösch found that stocks with more market risk earned more overnight and less during the trading day, the relation the capital asset pricing model predicts, but only at night.[^hlr] In that reading the overnight gain is the reward for holding shares through the hours in which selling them is hardest.
+At first sight that breaks the rule that a higher return comes with more risk. My reading is that the night carries a risk that volatility misses. Most earnings announcements and the news from Asia and Europe arrive while the New York exchange is closed, and the trading that happens outside its hours is thin and costly, so whoever holds shares overnight mostly has to wait for the open to sell. Terrence Hendershott, Dmitry Livdan and Dominik Rösch found that riskier stocks earned more than safer ones at night, and not during the day.[^hlr] In that reading the overnight gain is the reward for holding shares through the hours in which selling them is hardest.
 
 ## The Gap Was Far Smaller After 2008
 
-A pattern that gets published can shrink once traders act on it. 2008 is the year "Like Night and Day" came out, and also the year of the financial crisis, when Lehman Brothers failed in September. Before it the trading hours lost money on balance, and after it they made some:
+A pattern that gets published can shrink once traders act on it. 2008 is the year "Like Night and Day" came out, and also the year of the financial crisis, when Lehman Brothers failed. The two periods on either side of it look quite different:
 
 {% capture code_periods %}
 ```python
@@ -99,13 +99,13 @@ print(pd.DataFrame(yearly).T)
 {% endcapture %}
 {% include ft-chart.html id="ovn-periods" src="/assets/data/article-charts.json" label="Yearly return of SPY overnight and during trading hours, 1993 to 2007 against 2008 to 2025, and by decade" code=code_periods mcp="Split the daily returns of SPY into overnight returns (close to next open, dividends included) and trading-hours returns (open to close). What was the compounded return per year of each from 29 January 1993 to 31 December 2007, and from 1 January 2008 to 31 December 2025?" %}
 
-**From 1993 to 2007 SPY returned about 13.5% a year overnight and lost about 2.8% a year during trading hours, and from 2008 to 2025 it was 7.2% against 3.5%.** Before 2008 the difference was too large to be chance. After it the nights were still ahead, but by a margin that could simply be chance.
+**Before 2008 the trading hours lost money on balance and the nights earned all of the gain. From 2008 to 2025 both made money, with the nights earning about twice as much: 7.2% a year against 3.5%.** Before 2008 the gap was too large to be chance. After it the nights were still ahead, but by a margin that could simply be chance.
 
-The decades show the same turn. In the 1990s nearly all of the rise came overnight. In the 2000s, when the dot-com bust and the financial crisis left the fund lower after ten years, the trading hours lost about 5% a year while the nights still gained. From 2010 both parts made money. Whether the paper had anything to do with it is hard to say. The fall in the gap is itself not clearly beyond chance, and the years after 2008 also brought cheaper and faster trading. That is my reading; the data shows the timing, not the cause.
+Whether the paper had anything to do with that is hard to say. The shrinking of the gap could itself be chance, and the years after 2008 also brought cheaper and faster trading. That is my reading; the data shows the timing, not the cause.
 
-## Outside the Large US Funds the Nights Stayed Ahead
+## In Four Other Markets the Nights Stayed Clearly Ahead
 
-SPY and the other large US funds are among the most heavily traded securities in the world, so they are where a pattern would be traded away first. Each market's own close and open give the split elsewhere, and from 2008 the nights were ahead in all eight markets shown:
+SPY and the other large US funds are among the most heavily traded securities in the world, so they are where a pattern would be traded away first. Using each market's own close and open, I made the same split from 2008 for seven other funds and indices in the US, Canada, Europe and Japan. The nights were ahead in all of them, and by far in some:
 
 {% capture code_markets %}
 ```python
@@ -134,11 +134,11 @@ print(pd.DataFrame(yearly).T)
 {% endcapture %}
 {% include ft-chart.html id="ovn-markets" src="/assets/data/article-charts.json" label="Yearly return overnight and during trading hours from 2008 to 2025 in eight markets in the US, Canada, Germany, the euro area and Japan" code=code_markets mcp="For SPY, QQQ, DIA, IWM, XIU.TO, the DAX (^GDAXI), the Euro Stoxx 50 (^STOXX50E) and the Nikkei 225 (^N225), split the daily returns from 1 January 2008 to 31 December 2025 into overnight returns (close to next open) and trading-hours returns (open to close). What was the compounded return per year of each?" %}
 
-**In small US companies, Canada, Germany and Japan the trading hours lost money on balance from 2008 to 2025, while the nights earned about 9% to 12% a year.** For these four the gap is unlikely to be chance. For the funds of large US companies and for the Euro Stoxx 50 it could be. After 2008 the pattern became weaker in the large US funds, the most heavily traded of the eight, and stayed clear in four of the others. Japan gives one more check: EWJ, a fund of Japanese shares that trades in New York, gained about 9% a year in dollars during New York trading hours from 2008 to 2025 and lost about 4% a year overnight. New York's day is Tokyo's night, so the gain again came while the home market was closed.
+**In small US companies, Canada, Germany and Japan the trading hours lost money from 2008 to 2025, while the nights earned about 9% to 12% a year.** For these four the gap is unlikely to be chance. For the funds of large US companies and for the Euro Stoxx 50 it could be, so the pattern weakened most where trading is heaviest.
 
-## One Basis Point a Night Took More Than Half the Gain
+## Even a Tiny Trading Cost Took More Than Half the Gain
 
-The first trap is the obvious trade. Holding SPY only overnight means buying it at every close and selling it at every open, about 252 round trips a year, and each one costs a spread and a commission. A basis point, a hundredth of a percent, looks like nothing on a single trade, but the average night paid only about four:
+The obvious trade is to hold SPY only at night, which means buying it at every close and selling it at every open, about 252 times a year. Each round trip costs a spread and a commission. A cost of a hundredth of a percent, one basis point, looks like nothing on a single trade, but the average night only earned about four of them:
 
 {% capture code_traps %}
 ```python
@@ -165,17 +165,15 @@ print(pd.DataFrame({ticker: (1 + values).groupby(values.index.year).prod() - 1 f
 {% endcapture %}
 {% include ft-chart.html id="ovn-traps" src="/assets/data/article-charts.json" label="Growth of 1 dollar in SPY held only overnight after trading costs, and the overnight return of the S&P 500 index against SPY by year" code=code_traps mcp="If you had bought SPY at every close and sold it at every next open from 29 January 1993 to 31 December 2025, with dividends included, what would 1 dollar have grown to with no costs, and after a cost of 1 and of 2 basis points per round trip?" %}
 
-**At a cost of one basis point per round trip, the overnight-only dollar grew to about $10 instead of $23, and at two basis points to about $4.** Holding throughout, with no daily trading at all, gave $28.
+**At a cost of one basis point per round trip, the overnight-only dollar grew to about $10 instead of $23.** Simply holding the fund, with no daily trading at all, gave $28.
 
-The second trap is the index itself. For years the S&P 500's opening price in common data was simply the previous day's close: from 1996 to 2005 on almost every day. An overnight return measured on the index is then close to zero by construction. From 1993 to 2005 the index showed none, while SPY made about 13.6% a year overnight. A test of this pattern needs prices that someone traded, such as a fund's.
-
-The third trap is dividends. SPY goes ex-dividend before the open, so its opening price drops by the dividend that night. Measured on prices alone, the overnight return was about 8% a year instead of 10%. As a check in the other direction, leaving out the ten best nights in 33 years still leaves about 8.5% a year overnight, so the result doesn't rest on a handful of nights.
+Testing this needs prices at which someone actually traded. In common data the S&P 500 index's opening price was for years just the previous day's close, so an overnight return measured on the index itself shows almost nothing before the mid-2000s. A fund such as SPY does not have that problem.
 
 ## What This Means for Trade Timing
 
-The textbook view holds up. Shares paid their holders about 10.7% a year from 1993 to 2025 in SPY, and the investor who simply held them through day and night earned the most. What the split shows is when that return arrived. In the US fund nearly all of it came between the close and the next open before 2008, and the larger part after. In small US companies and in Canada, Germany and Japan the trading hours lost money on balance even from 2008 to 2025.
+The textbook view holds up. Shares paid their holders well over these 33 years, and the investor who simply held them through day and night earned the most. What the split shows is when that return arrived: in SPY nearly all of it came between the close and the next open before 2008, and the larger part after. In small US companies, Canada, Germany and Japan the nights still earned it all.
 
-For a professional the practical point is timing. A portfolio that trades into the market at the open and out at the close is out for the hours that paid, and an order moved from one day's close to the next day's open misses a night. Next to that, risk measured on close-to-close returns mixes two different periods, and the lower volatility of the night hides that the exchange is closed and the trading that does happen is thin. A backtest of overnight returns on index opening prices from before the mid-2000s finds nothing, so it belongs on a traded fund. And on its own the overnight lead was no strategy, since at one basis point per night it fell well below simply holding.
+For a professional the practical point is timing. A portfolio that buys at the open and sells at the close is out of the market for the hours that paid, and an order moved from one day's close to the next day's open misses a night. Next to that, risk measured on daily closing prices mixes two very different parts of the day. And on its own the overnight lead was no strategy, since after even a tiny cost it fell well below simply holding.
 
 [^ccg]: [Michael Cliff, Michael J. Cooper and Huseyin Gulen, Return Differences between Trading and Non-Trading Hours: Like Night and Day, working paper, 2008](https://doi.org/10.2139/ssrn.1004081){:target="_blank"}
 [^lps]: [Dong Lou, Christopher Polk and Spyros Skouras, A Tug of War: Overnight Versus Intraday Expected Returns, working paper, 2015](https://conference.nber.org/conf_papers/f78239/f78239.pdf){:target="_blank"}
