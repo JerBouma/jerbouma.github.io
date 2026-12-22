@@ -294,7 +294,7 @@ correlation = pd.DataFrame(correlation).T
 
 The averages hide a big change over time. Before 1990 bonds made money in only a quarter to a third of such years, and since 1990 in more than eight of ten. Another stock market protected about two thirds of the time before 1914 and only one year in six since 1990, because stock markets have moved closer together. Housing held up best, but its returns are built from house price indices and rents, which move more slowly than a traded price, so its falls are probably understated.
 
-The US count also depends on the series used. With Shiller's data a bond made money in 15 of the 24 bad years and with the database's own returns in 11 of its 25. The two series move together, but a bond return close to zero can flip from a gain to a loss between them, so the US result is better read as a range.
+The US count also depends on the series used. With Shiller's data a bond made money in 15 of the 24 bad years and with the database's own returns in 11 of its 25, slightly fewer than half. The two series move together, but a bond return close to zero can be a gain in one and a loss in the other. So the US result is less certain than 15 of 24 suggests.
 
 ## Thirty-Five Years of Monthly Returns Overstate the Failure
 
