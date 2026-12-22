@@ -30,7 +30,7 @@ Apple never did find somebody else, and Jobs stayed. What did he and the people 
 
 ## A World That Ran on Windows
 
-Apple built its own computers and also wrote the operating system that ran on them, which few others did. In the early 1990s people paid extra for Apple's computers, and the company grew. However, most computers ran on Microsoft's Windows, and those were made by dozens of companies that competed on price. As Windows improved, the difference with a Macintosh became smaller, and Apple had to lower its own prices to keep up.[^k97] Apple's sales and profit tell the story, in fiscal years that end in September:
+Apple built its own computers and also wrote the operating system that ran on them, which few others did. In the early 1990s people paid extra for Apple's computers, and the company grew. However, most computers ran on Microsoft's Windows, and those were made by dozens of companies that competed on price. As Windows improved, the difference with a Macintosh became smaller, and Apple had to lower its own prices to keep up.[^k97] Sales and profit both fell away, in fiscal years that end in September:
 
 {% capture code_sales %}
 ```python
@@ -170,7 +170,7 @@ Only in 2005 did Apple sell more than it had in its best year before the crisis.
 
 ## Then and Now: Nintendo Could Afford to Wait
 
-A Japanese company went through a similar dry spell with far less drama. Around 2008 Nintendo could hardly have done better, since its Wii console was a great success. Its successor, the Wii U, came out in 2012 without the big new games people were waiting for, and it sold only a fraction as many. Revenue, operating income and cash per fiscal year:
+A Japanese company went through a similar dry spell with far less drama. Around 2008 Nintendo could hardly have done better, since its Wii console was a great success. Its successor, the Wii U, came out in 2012 without the big new games people were waiting for, and it sold only a fraction of what the Wii had. Revenue, operating income and cash per fiscal year:
 
 {% capture code_then_now %}
 ```python

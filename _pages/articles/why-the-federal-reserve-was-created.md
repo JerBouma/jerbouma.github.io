@@ -62,7 +62,7 @@ Behind each of those crises is a story like that of 1873, when too many railroad
 
 Britain had known panics of its own, and in 1866 it had had as many crisis years since 1800 as the United States. That year Overend and Gurney, a London firm that everybody trusted, collapsed, and the Bank of England lent out almost everything it had. Walter Bagehot, the editor of The Economist, drew the lesson in 1873: a central bank should keep a large reserve and lend from it "very freely in periods of panic".[^bagehot] From then until the First World War Britain had half as many crisis years as the United States. These counts can't prove that the Bank of England's lending made the difference.
 
-The crises did not stop when the Federal Reserve was founded, although they have come less often since. By 2025 the count for the United States stood at 14, and the latest one is the financial crisis that began in 2007.
+The crises did not stop when the Federal Reserve was founded, although they have come less often since. By 2025 the count for the United States stood at 14, and the latest crisis is the one that began in 2007.
 
 ## The Same Dollar Was Promised Several Times
 
