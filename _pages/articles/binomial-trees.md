@@ -2,7 +2,7 @@
 title: Binomial Trees in the Finance Toolkit
 seo_title: "Binomial Option Pricing in Python"
 date: 2024-02-09
-last_modified_at: 2026-12-12
+last_modified_at: 2026-12-22
 permalink: /articles/binomial-trees
 excerpt: "I built a binomial tree function into the Finance Toolkit that prices both European and American options. This article explains how the tree is built, how much early exercise adds and how the model prices for Apple compare with the market."
 description: "How binomial trees price European and American options, step by step, with worked examples and Python code from the Finance Toolkit."
@@ -32,9 +32,9 @@ cover:
 {% include mermaid.html %}
 
 
-A three-step binomial tree values a one-year call with a $90 strike on a $100 stock at $16.03. Allowing early exercise lifts the matching put to $4.88 from $4.75, while the call doesn't change. I built a binomial tree function into the Finance Toolkit that prices both European and American options. This article explains how the tree is built, how it values each type of option, and how the results for Apple compare with the market.
+A three-step binomial tree values a one-year call with a $90 strike on a $100 stock at $16.03. A call option gives the right to buy the stock at a fixed price, the strike, and a put option the right to sell it at that price. The tree splits the time until the option expires into steps, with the stock moving up or down at each one. Allowing the holder to exercise early, before the option expires, lifts the matching put to $4.88 from $4.75, while the call doesn't change. I built a binomial tree function into the Finance Toolkit that prices both European and American options. This article explains how the tree is built, how it values each type of option, and how the results for Apple compare with the market.
 
-The binomial tree model is based on potential up and down movements in the underlying asset's price, determined by its volatility. The formulas for these movements are:
+The size of those up and down moves depends on the volatility of the underlying asset, which is how strongly its price tends to swing. The formulas for the moves are:
 
 <div style="display: flex; justify-content: space-between;margin-bottom:10px" markdown="1">
 
@@ -95,7 +95,7 @@ Where:
 - $$ S $$ is the price of the underlying asset at expiration.
 - $$ K $$ is the strike price.
 
-The option price at the earlier nodes follows by working backward from expiration with the risk-neutral probabilities:
+The option price at the earlier nodes follows by working backward from expiration with the risk-neutral probabilities. These are not the real odds of the stock going up or down. They are the odds at which the stock would, on average, grow at the risk-free rate minus its dividend yield:
 
 <div style="display: flex; justify-content: space-between;margin-bottom:10px" markdown="1">
 
@@ -140,7 +140,7 @@ Where:
 - $$ P_u $$ is the Put option price at the next up node.
 - $$ P_d $$ is the Put option price at the next down node.
 
-With a risk-free rate of 2%, a dividend yield of 0.5%, volatility of 25%, 1 year to expiration, 3 time steps and a strike price of $90, the root nodes give a call worth $16.03 today and a put worth $4.75:
+With a risk-free rate of 2%, a dividend yield of 0.5%, volatility of 25%, 1 year to expiration, 3 time steps, a stock price of $100 and a strike price of $90, the root nodes give a call worth $16.03 today and a put worth $4.75:
 
 <div class="row">
 <div markdown="1" class="fifty-column-left mobile-max-column-width">
@@ -194,11 +194,11 @@ Step5["$14.60"] -- D --> Step9["$25.14"]:::boxfont
 </div>
 </div>
 
-The price at the root node (time 0) is the fair value of the option today, and the final nodes show what it pays at expiration, which is its intrinsic value. Everything in between is the expected discounted value of the option at that point in time.
+The price at the root node (time 0) is the fair value of the option today. The final nodes show what the option pays at expiration, which is its intrinsic value: what exercising it at that stock price is worth. Each node in between holds the expected value of the option at that point in time, discounted back.
 
 ## American Options
 
-An American option can be exercised at any time up to and including expiration. The tree is built in the same way as the European one, but at each node the holder can now choose between exercising and holding. The value at each node is therefore the maximum of the option's intrinsic value (if exercised immediately) and its expected discounted value (if held).
+An American option can be exercised at any time up to and including expiration. The tree is built in the same way as the European one, but at each node the holder can now choose between exercising and holding. The value at each node is therefore the higher of the option's intrinsic value (if exercised immediately) and its expected discounted value (if held).
 
 This leads to the following formulas for the option price at each node for an American Call Option:
 
@@ -280,13 +280,13 @@ Step5["$15.07"] -- D --> Step9["$25.14"]:::boxfont
 </div>
 </div>
 
-The holder of an American option can take the intrinsic value straight away instead of waiting for expiration, which can make it worth more than the equivalent European option, especially when it is deep in the money. The nodes highlighted in <span style="color:#d67f05; font-weight:bold;">orange</span> are the ones where the American option is worth more than the European one.
+The holder of an American option can take the intrinsic value straight away instead of waiting for expiration, which can make it worth more than the equivalent European option. This matters most when the option is deep in the money, meaning that exercising it straight away would already pay a lot. The nodes highlighted in <span style="color:#d67f05; font-weight:bold;">orange</span> are the ones where the American option is worth more than the European one.
 
 In this example that only happens for the put. After two down moves the stock is at $74.93, and exercising the put there pays $15.07 straight away, more than the $14.60 that holding it is worth. That early-exercise value carries back through the tree, so the American put is worth $4.88 today against $4.75 for the European put. The American call is worth exactly the same as the European call, $16.03: with a dividend yield of only 0.5%, no node in this tree is high enough for exercising the call early to beat holding it.
 
 ## How Many Steps Are Enough
 
-Three steps keep the trees readable, but three steps is a coarse picture of a year. A tree with more steps moves in smaller jumps, and its price converges to the Black-Scholes price for the European call, $16.03. The same call priced with 1 to 200 steps, with the early-exercise value of the put in the second tab:
+Three steps keep the trees readable, but they give only a coarse picture of a year. A tree with more steps moves in smaller jumps, and its price for the European call gets closer and closer to $16.03. That is the price from the Black-Scholes formula, the standard formula for valuing European options. The same call priced with 1 to 200 steps, with the early-exercise value of the put in the second tab:
 
 {% capture code_convergence %}
 ```python
@@ -310,9 +310,9 @@ black_scholes = black_scholes_model.get_black_scholes(100, 90, 0.02, 0.25, 1, 0.
 {% endcapture %}
 {% include ft-chart.html id="binom-convergence" src="/assets/data/article-charts.json" label="Binomial tree price of the European call and the value of early exercise of the put, by number of steps from 1 to 200" code=code_convergence %}
 
-The price zigzags from one number of steps to the next on its way to Black-Scholes, because the strike sits at a different place between the final nodes each time. That the three-step tree lands within a tenth of a cent of Black-Scholes is luck, since with ten steps the tree is 16 cents off. The error only stays within 5 cents from 30 steps on, and within a cent from about 160 steps.
+The price zigzags from one number of steps to the next on its way to Black-Scholes, because the strike sits at a different place between the final nodes each time. It is luck that the three-step tree lands within a tenth of a cent of Black-Scholes, since with ten steps the tree is 16 cents off. The error only stays within 5 cents from 30 steps on, and within a cent from about 160 steps.
 
-**The early-exercise value is about half what the small tree suggests.** In the three-step tree the right to exercise the put early is worth $0.13. With more steps it settles at about $0.06, so the American put is worth around $4.80 rather than $4.88. For a put this far out of the money, a three-step tree overstates what early exercise adds.
+**The early-exercise value is about half what the small tree suggests.** In the three-step tree the right to exercise the put early is worth $0.13. With more steps it settles at about $0.06, so the American put is worth around $4.80 rather than $4.88. This put is out of the money, since exercising it today would pay nothing with the stock at $100 and the strike at $90. For a put like this, the three-step tree overstates what early exercise adds.
 
 ## Using the Finance Toolkit
 
@@ -486,9 +486,9 @@ For Apple, the $190 call last traded at $2.67, below the model's value (rows aro
 |            195 | AAPL240223C00195000 | USD        |         0.95 |    -0.08 |            -7.77 |            7124 |  0.94 |  0.96 | 2024-02-23   | 2024-02-07        |               0.2217 | False          |     4149 |
 |            200 | AAPL240223C00200000 | USD        |         0.34 |    -0.03 |            -8.11 |           17056 |  0.33 |  0.34 | 2024-02-23   | 2024-02-07        |               0.2129 | False          |     2927 |
 
-*Note: the bid, ask and other market data are shown for context, where the source has them*
+*Note: the bid, ask and other market data are shown for context, where the source has them.*
 
-The model's $4.32 is well above the $2.67 the market paid, with the bid and ask close to that last price. On the model's terms the call looks cheap, but the model takes Apple's [historical volatility](/articles/risk-exposure-major-indices-finance-toolkit) from prices between 2013 and 2024 (28.26%), while the option chain shows an implied volatility of 0.2383 for this strike. The market prices in less movement over the next 16 days than Apple's last 11 years would suggest.
+The model's $4.32 is well above the $2.67 the market paid, with the bid and ask close to that last price. By the model's standards the call looks cheap. However, the model takes Apple's [historical volatility](/articles/risk-exposure-major-indices-finance-toolkit) from prices between 2013 and 2024 (28.26%), while the option chain shows an implied volatility of about 24% for this strike (0.2383 in the table). Implied volatility is the volatility at which a model would arrive at the market price. In other words, the market prices in less movement over the next 16 days than Apple's last 11 years would suggest.
 
 The Black-Scholes formula is a second check, through the `get_black_scholes_model` method, here for options expiring within the next 20 days:
 
@@ -510,10 +510,10 @@ For Apple's call options expiring on February 23, 2024, Black-Scholes lands with
 |            195 |         1.96 |         2.10 |         2.24 |         2.37 |         2.50 |         2.63 |         2.76 |
 |            200 |         0.87 |         0.97 |         1.07 |         1.17 |         1.27 |         1.37 |         1.47 |
 
-The binomial tree ($4.32) and Black-Scholes ($4.33) give almost the same fair value for the $190 call expiring on February 23, 2024. That is to be expected, since both use the same 28.26% historical volatility, and the remaining cent is the step error of a 10-step tree described in the previous section. It doesn't confirm that the market's $2.67 is too low. My reading is that part of the gap comes from that one volatility input, which is why I would compare it with the implied volatility in the option chain before calling any contract mispriced.
+The binomial tree ($4.32) and Black-Scholes ($4.33) give almost the same fair value for the $190 call expiring on February 23, 2024. That is to be expected, since both use the same 28.26% historical volatility, and the remaining cent comes from using only 10 steps, the error described under How Many Steps Are Enough. The agreement doesn't confirm that the market's $2.67 is too low. My reading is that part of the gap comes from that one volatility input, which is why I would compare it with the implied volatility in the option chain before calling any contract mispriced.
 
 {: .notice--info}
 **Statistical Option Arbitrage**<br>
-Some traders compare the option prices from a model such as Binomial Trees or Black-Scholes with the prices in the market and trade on the difference, which is sometimes referred to as "Statistical Option Arbitrage." Pure risk-free arbitrage is rare, so this relies on deviations that persist, judged by historical patterns and the assumptions of the model. For the theory behind such strategies, see Ahmet Göncü, "*Statistical Arbitrage in the Black-Scholes Framework*" (Quantitative Finance, 2015) ([researchgate.net](https://www.researchgate.net/publication/263352435_Statistical_Arbitrage_in_the_Black-Scholes_Framework){:target="_blank"}).
+Some traders compare the option prices from a model such as Binomial Trees or Black-Scholes with the prices in the market and trade on the difference, which is sometimes referred to as "Statistical Option Arbitrage." Arbitrage without any risk is rare, so these traders rely on price differences that last, judged by historical patterns and the assumptions of the model. For the theory behind such strategies, see Ahmet Göncü, "*Statistical Arbitrage in the Black-Scholes Framework*" (Quantitative Finance, 2015) ([researchgate.net](https://www.researchgate.net/publication/263352435_Statistical_Arbitrage_in_the_Black-Scholes_Framework){:target="_blank"}).
 
 {% include ft-charts-script.html %}
