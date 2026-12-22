@@ -32,7 +32,7 @@ Between July 1926 and December 2025 the smallest tenth of US companies returned 
 
 Do stocks earn more in January? For large companies the data hardly shows it. The S&P 500 rose 1.2% in the average January and 0.6% in the average other month, a gap that 98 years of data can't tell apart from chance. Small companies did earn far more in January, but their lead shrank to about a third after the effect was published in 1976, and since 2010 it could simply be chance.
 
-The textbook says that small companies earn more because they are riskier, and that reward should be spread over the year. A pattern that everyone knows about should also fade, because investors buy before it starts. The test covers the calendar month only, before costs, so it doesn't say that small companies are a poor investment or that stocks don't pay in the long run. I use the month-end prices of the S&P 500 from 1928, Kenneth French's daily returns of US shares sorted on size from July 1926, and seven other stock indices from the 1960s to the 1990s, all to December 2025.
+The textbook says that small companies earn more because they are riskier, and that reward should be spread over the year. A pattern that everyone knows about should also fade, because investors buy before it starts. The test covers the calendar month only, before costs, so it doesn't say that small companies are a poor investment or that stocks don't pay in the long run. I use the month-end prices of the S&P 500 from 1928, Kenneth French's daily returns of US shares sorted on size from July 1926, and seven other stock indices whose histories start between the 1960s and the 1990s, all to December 2025.
 
 ## January Was Not Clearly Better in the S&P 500
 
@@ -66,7 +66,7 @@ per_decade = returns.groupby(returns.index.year // 10 * 10).apply(
 {% endcapture %}
 {% include ft-chart.html id="je-sp500" src="/assets/data/article-charts.json" label="Average return of the S&P 500 per calendar month, January 1928 to December 2025, and January minus the other months per decade" code=code_sp500 mcp="Using the monthly closing prices of the S&P 500 index ^GSPC from Yahoo Finance between December 1927 and December 2025, what was the average return in each calendar month?" %}
 
-**Over the 98 Januaries from 1928 to 2025 the S&P 500 rose 1.2% on average, against 0.6% in the average other month, a difference that could simply be chance.** January was a good month, but July, December and April did slightly better. The January gap also swung from decade to decade: it was well ahead in the 1980s and behind in the 2000s.
+**Over the 98 Januaries from 1928 to 2025 the S&P 500 rose 1.2% on average, against 0.6% in the average other month, a difference that could simply be chance.** January was a good month, but July, December and April did better. Its lead over the other months also swung from decade to decade: January was well ahead of them in the 1980s and behind them in the 2000s.
 
 ## The Smallest Companies Earned It in January
 
@@ -153,7 +153,7 @@ without_1930s_and_1940s = january_gap[(january_gap.index.year < 1930) | (january
 {% endcapture %}
 {% include ft-chart.html id="je-periods" src="/assets/data/article-charts.json" label="January return of the smallest tenth of US shares minus the largest tenth per decade, and before and after October 1976, January 1927 to January 2025" code=code_periods mcp="Using Kenneth French's ten US portfolios formed on size (value-weighted, daily), compounded to months, what was the average January return of the smallest tenth minus the largest tenth in each decade, and from 1927 to 1976, 1977 to 2025 and 2010 to 2025?" %}
 
-**Before 1977 the smallest tenth beat the largest by about 9% in the average January, and after it by about 3%.** That drop is too large to be chance, and the smaller lead after 1976 is still a real effect. It kept shrinking, though. From 2010 to 2025 the small companies came out ahead in fewer than half of the Januaries, and their lead could simply be chance. In the other months the gap stayed close to zero all along.
+**Before 1977 the smallest tenth beat the largest by about 9% in the average January, and after it by about 3%.** That drop is too large to be chance, and the smaller lead after 1976 is still a real effect. From 2010 to 2025, though, the small companies came out ahead in fewer than half of the Januaries, and their lead could simply be chance. In the other months the gap stayed close to zero all along.
 
 The data only shows when the gap narrowed and can't prove why. My reading is that it has to do with Keim's article of 1983 and with the small-cap funds and index products that grew in the decades after it.
 
@@ -195,7 +195,7 @@ russell_minus_sp500_in_january = gap[gap.index.month == 1].mean()
 {% endcapture %}
 {% include ft-chart.html id="je-markets" src="/assets/data/article-charts.json" label="Average return in January and in the other months of eight stock indices, to December 2025" code=code_markets mcp="Using the monthly closing prices from Yahoo Finance of the FTSE 100 ^FTSE, the DAX ^GDAXI, the CAC 40 ^FCHI and the Hang Seng ^HSI between January 1984 and December 2025, what was the average return in January and in the other eleven months?" %}
 
-**In six of the eight indices January returned no more than the average other month.** The two exceptions, the CAC 40 and the Nikkei 225, did better in January, and in both that could simply be chance. These are indices of large companies, so they test the claim about the market as a whole, and on that claim they match the S&P 500. In most of them January was an ordinary month.
+**In six of the eight indices January returned no more than the average other month.** The two exceptions, the CAC 40 and the Nikkei 225, did better in January, and in both that could simply be chance. Apart from the Russell 2000, these are indices of large companies, so they test the claim about the market as a whole, and on that claim they mostly agree with the S&P 500: January was an ordinary month.
 
 ## The Small-Cap January Lived in Shares Few Could Trade
 
@@ -234,13 +234,13 @@ for start, end in [(1927, 1976), (1977, 2025)]:
 {% endcapture %}
 {% include ft-chart.html id="je-days" src="/assets/data/article-charts.json" label="Sum of the average daily return of the smallest minus the largest tenth of US shares around the turn of the year, Januaries of 1927 to 1976 and of 1977 to 2025" code=code_days mcp="Using Kenneth French's ten US portfolios formed on size (value-weighted, daily), what was the average daily return of the smallest tenth minus the largest tenth on each of the last five trading days of December and the first 20 trading days of January, for the Januaries of 1927 to 1976 and of 1977 to 2025?" %}
 
-**Both before and after 1977, more than half of the January lead of small companies came in the first five trading days of the year.** On those days trading in tiny shares is thin and the gap between the price to buy and the price to sell is wide, so a return measured from closing prices overstates what a buyer could have earned.
+**Both before and after 1977, more than half of the January lead of small companies came in the first five trading days of the year.** On those days trading in tiny shares is thin and the price to buy is far above the price to sell, so a return measured from closing prices overstates what a buyer could have earned.
 
 ## What This Means for a Seasonal Assumption
 
-For the market as a whole, in the United States and in seven other indices, January was not clearly better than the other months. For the smallest US companies it was by far the best month of the year. That lead shrank to about a third after it was published and could simply be chance since 2010. It also sat mostly in shares that few investors could trade cheaply.
+In the S&P 500 and in indices of large companies abroad, January was not clearly better than the other months. For the smallest US companies it was by far the best month of the year. That lead shrank to about a third after it was published and could simply be chance since 2010. It also sat mostly in shares that few investors could trade cheaply.
 
-A January rally in a broad index therefore says little on its own. Next to that, a small-cap backtest built on closing prices should also be run without January and without its first trading days, because that is where both the return and the trading costs of tiny shares sit. A size premium in a cost of equity partly rests on this calendar pattern as well, and the small-cap index an investor can buy did not show it from 1988 to 2025.
+A January rally in a broad index therefore says little on its own. Next to that, a backtest of a small-cap strategy (a test on past prices) that uses closing prices should be run without January and without its first trading days, because that is where both the return and the trading costs of tiny shares sit. The extra return that a cost of equity often adds for small companies, the size premium, also rests partly on this calendar pattern, and the small-cap index an investor can buy did not show it from 1988 to 2025.
 
 The series to watch is the January lead of the smallest tenth over the largest, next to the same lead in an index that can be bought. If it comes back in both, the effect is back in a form an investor can use. The test can't say why the pattern faded, and outside the United States it covers large companies only.
 

@@ -127,9 +127,9 @@ def asset_classes(economics) -> tuple:
     spec = {
         "type": "tabs",
         "title": "Shares against other asset classes in sixteen countries",
-        "subtitle": "Share of the years in which a country's shares lost more than 10% after inflation in which another stock market, its government bonds, its bills and its housing had a gain, and the average correlation of each with the country's shares, per period, 1870 to 2020",
+        "subtitle": "Share of the years in which a country's shares lost more than 10% after inflation in which another stock market, its government bonds and its housing had a gain, and the average correlation of each with the country's shares, per period, 1870 to 2020",
         "note": [
-            "Another stock market is the share of the fifteen other markets with a return of zero or more in the same year, averaged over the country-years of a fall. Bonds, bills and housing are those of the country whose shares fell.",
+            "Another stock market is the share of the fifteen other markets with a return of zero or more in the same year, averaged over the country-years of a fall. Bonds and housing are those of the country whose shares fell.",
             "The number of country-years of a fall differs per class and period: for bonds " + ", ".join(f"{count[('Bonds', start, end)]} between {start} and {end}" for start, end in ERAS) + ". The first period is small.",
             "The housing return is built from house price indices and rents, which move more slowly than prices on an exchange, so its falls are probably smaller than those of a traded asset.",
             "The correlation is between the yearly returns after inflation of a country's shares and of its other asset, averaged over the sixteen countries; for another stock market it is the average of all 120 pairs of markets.",
