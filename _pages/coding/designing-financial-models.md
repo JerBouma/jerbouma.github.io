@@ -13,7 +13,7 @@ sidebar:
   nav: "modelling"
 ---
 
-A model for an asset manager starts with a question that someone in the room has to answer. The equity fund from the introduction shows how this works: a EUR 2 billion fund tilts toward quality, and the backtest of that tilt returns 1.0% a year before costs. The business case in the earlier chapter arrives at EUR 5.5 million net a year once a 50% haircut is applied. That raises the questions of this chapter: which instruments are in the universe, which numbers feed the score, and how far can the 1.0% be trusted?
+A model for an asset manager starts with a question that someone in the room has to answer. For the quality tilt of the EUR 2 billion equity fund there are three: which instruments are in the universe, which numbers feed the score, and how far the 1.0% a year of the backtest can be trusted.
 
 An answer from such a model is judged on three properties:
 
@@ -105,7 +105,7 @@ With five variants the best one already beats the 1.0% on luck alone. So write d
 
 {% include mf-cards.html cols="2" tone="you" items="1~Hold data back~Build the score on one part of the history and test it on a part the model has never seen, ideally the most recent. If the 1.0% disappears there, the tilt was fitted to noise.|2~Compare with a benchmark that knows nothing~A model that always says no failure is 98% accurate when 2% of trades fail. For the tilt the benchmark is the market index.|3~Watch for leakage~A statement published in March cannot inform a January decision, so the backtest uses the date a figure became public and not the period it covers.|4~Expect drift~The link between inputs and outcomes changes with the regime. Tag the regimes, test outside them and re-validate when a macro indicator moves." %}
 
-Put a price on each kind of error, as in [The Business Case](/modelling/business-case), and the threshold of the model follows. For the fund the tilt pays for its costs if 22.5% of the backtest survives, and the evaluation tells you whether it does.
+Put a price on each kind of error, as in [The Business Case](/modelling/business-case), and the threshold of the model follows.
 
 A model that passes these tests is ready to be built end to end, which [Agentic Financial Models](/modelling/agentic-financial-models) does for three questions an investor asks.
 
