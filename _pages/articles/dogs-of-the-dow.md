@@ -1,8 +1,8 @@
 ---
 title: "Did the Dogs of the Dow Beat the Dow?"
 seo_title: "Dogs of the Dow Returns Tested From 2000 to 2025"
-date: 2033-07-05 15:00:00 +0200
-last_modified_at: 2028-10-19
+date: 2027-07-06 15:00:00 +0200
+last_modified_at: 2027-07-06
 permalink: /articles/dogs-of-the-dow
 excerpt: "From 2010 to 2025, the ten highest-yielding Dow stocks earned a little less than all Dow members. Their lead in the 2000s rests on data that misses three members of that decade."
 description: "The Dogs of the Dow tested on the members of the Dow from 2000 to 2025: returns against the Dow, the year before each pick, dividend traps, taxes and survivors."

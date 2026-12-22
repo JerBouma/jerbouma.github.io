@@ -1,8 +1,8 @@
 ---
 title: "The Santa Claus Rally"
 seo_title: "Santa Claus Rally Statistics: Tested From 1926 to 2025"
-date: 2027-10-26 15:00:00 +0200
-last_modified_at: 2027-03-04
+date: 2026-12-22 15:00:00 +0100
+last_modified_at: 2026-12-22
 permalink: /articles/santa-claus-rally
 excerpt: "For decades the S&P 500 rose about five times as much as usual in the last days of December and the first days of January. Since 1990 that Santa Claus rally has faded, in most other markets it went after 2013, and a year without it was no warning."
 description: "The Santa Claus rally tested from 1926 to 2025: the seven days at the turn of the year beat ordinary days for decades, then faded in US shares after 1990 and in most other markets after 2013."
@@ -173,9 +173,9 @@ average_per_day = pd.DataFrame({
 {% endcapture %}
 {% include ft-chart.html id="scr-days" src="/assets/data/article-charts.json" label="Average return of the S&P 500 on each day of the Santa Claus window, December 1950 to January 2025" code=code_days mcp="What was the daily return of the S&P 500 index ^GSPC on the last trading day of December in each year from 2015 to 2024?" %}
 
-**Before 1990 every one of the seven days rose on average, and since then the last trading day of December has fallen in about two of every three years.** The strongest day is now usually the first session after Christmas. The session before Christmas still did well, which is part of the [pre-holiday effect](/articles/pre-holiday-effect).
+**Before 1990 every one of the seven days rose on average, and since then the last trading day of December has fallen in about two of every three years.** The strongest day is now usually the first session after Christmas. The session before Christmas still did well, which is part of the pre-holiday effect.
 
-Much of the old rally came from small companies. French's small-minus-big factor, which buys small companies and sells large ones, gained clearly in the window before 1990, and since then its lead could simply be chance. It is the same turn-of-the-year buying of small companies that drove the [January effect](/articles/january-effect), and it faded in the same years. My reading is that much of the old American rally was the end of tax-loss selling and the rebound after it. The timing fits, but the data can't prove it.
+Much of the old rally came from small companies. French's small-minus-big factor, which buys small companies and sells large ones, gained clearly in the window before 1990, and since then its lead could simply be chance. It is the same turn-of-the-year buying of small companies that drove the January effect, and it faded in the same years. My reading is that much of the old American rally was the end of tax-loss selling and the rebound after it. The timing fits, but the data can't prove it.
 
 ## Outside the US the Window Led Until 2013
 
