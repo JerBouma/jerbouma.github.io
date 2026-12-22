@@ -70,7 +70,7 @@ def charts() -> tuple[dict, dict]:
         {"x": "2016-10-11", "label": "Production ends"},
         {"x": "2017-01-23", "label": "Cause found"},
     ]
-    long_markers = [{"x": snap(long.index, m["x"]), "label": m["label"]} for m in markers[:2]]
+    long_markers = [{"x": snap(long.index, "2016-09-02"), "label": "Note 7"}]
     out["gn7-price"] = {
         "type": "tabs",
         "title": "Share price of Samsung Electronics against the KOSPI",
@@ -133,7 +133,7 @@ def charts() -> tuple[dict, dict]:
         "subtitle": "Trillions of won, per quarter 2015 to 2017 and per year 2010 to 2025",
         "note": [
             "Operating profit of the whole company, in trillions of Korean won, as Samsung reports it under international accounting standards. Its year ends on 31 December.",
-            "Samsung estimated the cost of the Note 7 at about 2.6 trillion won of lost operating profit in the third quarter of 2016 (its estimate fell from 7.8 to 5.2 trillion won) and about 3.5 trillion won in the two quarters after it. These are its own estimates of profit it missed, not one charge in the accounts.",
+            "Samsung cut its estimate for the third quarter of 2016 from 7.8 to 5.2 trillion won, which it said included the direct cost of ending the Note 7. It expected the lost sales to cost about 2.5 trillion won more in the fourth quarter of 2016 and about 1 trillion won in the first quarter of 2017. These are its own estimates, not one charge in the accounts.",
             "The chips, phones, screens and consumer electronics are all in these figures; the accounts in the data don't split them by division.",
         ],
         "source": SOURCE,
@@ -162,29 +162,22 @@ def charts() -> tuple[dict, dict]:
     lc = lc.loc["2021-07-01":"2021-10-29"].dropna()
     lr = lc / lc.loc["2021-08-20"] * 100
     lr.columns = ["LG Chem", "KOSPI"]
-    lq = toolkit(["051910.KS"], key, "2020-01-01", "2022-12-31", quarterly=True)
-    li = lq.get_income_statement().T.astype(float)
-    li.index = [str(i) for i in li.index]
-    lquarters = [f"{y}Q{n}" for y in (2020, 2021, 2022) for n in (1, 2, 3, 4)]
-    l_op = li["Operating Income"].loc[lquarters] / 1e12
     out["gn7-then-now"] = {
-        "type": "tabs",
-        "title": "Share price and operating profit of LG Chem",
-        "subtitle": "Closes in Seoul, 20 August 2021 = 100; operating profit in trillions of won",
+        "type": "line",
+        "title": "Share price of LG Chem against the KOSPI",
+        "subtitle": "Daily closes in Seoul, 20 August 2021 = 100, July to October 2021",
         "note": [
             "LG Chem's shares and the KOSPI are set to 100 at their closes on 20 August 2021, the last day of trading in Seoul before General Motors widened the recall to every Bolt it had built, without dividends.",
-            "LG Energy Solution, the maker of the battery cells, belonged to LG Chem until it was listed on its own on 27 January 2022, so its costs are in LG Chem's accounts for 2021. Operating profit is that of the whole company, chemicals included.",
+            "LG Energy Solution, the maker of the battery cells, belonged to LG Chem until it was listed on its own on 27 January 2022, so its recall costs were in LG Chem's accounts for 2021. LG Chem also made chemicals, so its share price reflects more than batteries.",
         ],
-        "source": "Daily prices and company filings via FinancialModelingPrep",
-        "tabs": [
-            {"type": "line", "label": "Share price, July to October 2021", "x": list(lr.index), "series": [
-                {"name": "LG Chem", "data": values(lr["LG Chem"], 1)},
-                {"name": "KOSPI", "data": values(lr["KOSPI"], 1)},
-            ], "format": "number", "markers": [{"x": "2021-08-23", "label": "All Bolts recalled"}, {"x": "2021-10-13", "label": "Cost agreed"}]},
-            {"type": "bar", "label": "Operating profit, 2020 to 2022", "x": [f"{s[:4]} Q{s[-1]}" for s in lquarters], "series": [
-                {"name": "Operating profit", "data": values(l_op, 2)},
-            ], "format": "number", "markers": [{"x": "2021 Q3", "label": "Bolt recall"}]},
+        "source": PRICES,
+        "x": list(lr.index),
+        "series": [
+            {"name": "LG Chem", "data": values(lr["LG Chem"], 1)},
+            {"name": "KOSPI", "data": values(lr["KOSPI"], 1)},
         ],
+        "format": "number",
+        "markers": [{"x": "2021-08-23", "label": "All Bolts recalled"}, {"x": "2021-10-13", "label": "Cost agreed"}],
     }
     lgc = lc["051910.KS"]
     for d in ["2021-07-23", "2021-07-26", "2021-08-20", "2021-08-23", "2021-10-13", "2021-10-14", "2021-10-29"]:
@@ -192,7 +185,6 @@ def charts() -> tuple[dict, dict]:
         prev = lgc.loc[:d].index[-2]
         facts[f"lg close {d}"] = [i, lr.loc[i].round(1).to_dict(), "day %", round(float((lgc[i] / lgc[prev] - 1) * 100), 1)]
     facts["lg low after 20 aug"] = [lr["LG Chem"].loc["2021-08-23":].idxmin(), round(float(lr["LG Chem"].loc["2021-08-23":].min()), 1)]
-    facts["lg op tn"] = l_op.round(2).to_dict()
     return out, facts
 
 
