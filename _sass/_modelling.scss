@@ -203,7 +203,7 @@
   outline: none;
   white-space: normal;
 
-  &:focus-visible { border-bottom-style: solid; }
+  &:focus-visible { border-bottom-style: solid; outline: 2px solid var(--accent-color); outline-offset: 2px; border-radius: 2px; }
 
   .mf-tip__box {
     position: absolute;
@@ -254,6 +254,7 @@
   &:hover .mf-tip__box,
   &:focus .mf-tip__box,
   &:focus-within .mf-tip__box { opacity: 1; visibility: visible; pointer-events: auto; }
+  &.mf-tip--shut .mf-tip__box { opacity: 0; visibility: hidden; pointer-events: none; }
 
   &.mf-tip--below .mf-tip__box {
     bottom: auto;
@@ -982,7 +983,7 @@
   &__bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 4px;
     button { margin: 0; padding: 7px 14px; border: 1px solid var(--card-border); border-radius: 999px; background: transparent; color: var(--text-secondary); font: inherit; font-size: 0.82rem; cursor: pointer;
       &:hover { border-color: var(--accent-color); color: var(--text-primary); }
-      &[aria-selected="true"] { background: var(--accent-color); border-color: var(--accent-color); color: #fff; font-weight: 700; }
+      &[aria-pressed="true"] { background: var(--accent-color); border-color: var(--accent-color); color: #fff; font-weight: 700; }
     }
   }
   &__pane > h3 { margin-top: 0.9em; }
@@ -1134,4 +1135,13 @@
     > :not(.mf-cards__badge) { grid-column: 2; justify-self: start; }
     > .mf-cards__badge { grid-row: 1 / span 3; }
   }
+}
+
+// White on the light blue accent is hard to read in the dark theme, so text on the accent turns dark there
+html:not([data-theme="light"]) {
+  .mf-pick__bar button[aria-pressed="true"], .mf-pick__bar button b, .is-current .mn__num { color: #0b1220; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class*="mf-"], [class*="mf-"]::before, [class*="mf-"]::after, .mn, .mn * { transition: none !important; animation: none !important; }
 }

@@ -13,7 +13,7 @@ redirect_from:
   - /modelling/working-with-ai
 ---
 
-An agent needs to know the layout, the commands and the habits of your project without being told again in every prompt. Ask one to add a factor to the quality score without that, and it will happily put the data download inside the scoring function, because that is the shortest route to a number. Five building blocks stop it: an instruction file, rules, {% include tip.html t="skill" label="skills" %}, {% include tip.html t="hook" label="hooks" %} and {% include tip.html t="mcp" label="MCP" %} servers.
+An agent needs to know the layout, the commands and the habits of your project without being told again in every prompt. Ask one to add a factor to the quality score without that, and it can easily put the data download inside the scoring function, because that is the shortest route to a number. Five building blocks stop it: an instruction file, rules, {% include tip.html t="skill" label="skills" %}, {% include tip.html t="hook" label="hooks" %} and {% include tip.html t="mcp" label="MCP" %} servers.
 
 ## The Building Blocks
 

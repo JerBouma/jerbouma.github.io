@@ -15,7 +15,7 @@ More and more financial models in Python are built with an {% include tip.html t
 
 ## What Is Agentic Development?
 
-Agentic development means building software with an agent that does the hands-on work. It is an {% include tip.html t="llm" %} in a loop with access to your files and a terminal, so it carries on until the task is done, where an autocomplete suggestion only finishes the line you are typing:
+In agentic development the agent does the hands-on work. It is an {% include tip.html t="llm" %} in a loop with access to your files and a terminal, so it carries on until the task is done, where an autocomplete suggestion only finishes the line you are typing:
 
 {% include mf-flow.html nodes="you~user~You describe~The task|agent~robot~It reads~Your project|agent~code~It changes~Files|logic~gauge-high~It runs~Tests and checks|you~magnifying-glass~You review~The diff" legend="you~You|agent~AI agent|logic~Plain code" %}
 
@@ -143,7 +143,7 @@ The same happens inside a long task. An agent that gets each step right most of 
 
 ### Logic and Agents Apart
 
-A function returns the same output for the same input every time, and an agent works with probabilities. So **whatever can be solved with logic should be solved with logic**, and one question sorts most tasks:
+A function returns the same output for the same input every time, and an agent works with probabilities. So **anything that can be solved with logic should be**, and one question sorts most tasks:
 
 {% include mf-tree.html question="Can you write a test for it?" yes_title="Plain code" yes_items="Keep the shares that pass a liquidity filter|Compute the profitability ratio|Check that the weights add up to one|Apply the position limit" no_title="The agent" no_items="Read the annual report of a company that changed its accounting|Decide which measure fits the question|Explain why a score moved" %}
 
@@ -151,7 +151,7 @@ The [Finance Database](/projects/financedatabase) selects companies and the Fina
 
 {% include mf-flow.html nodes="you~user~You ask~Compare the large Dutch banks|agent~robot~Agent chooses~Which tools, which measures|data~database~Screen~Finds the banks|logic~calculator~Calculate~Calculates the ratios|agent~robot~Agent explains~What the numbers mean" legend="you~You|agent~AI agent|data~Finance Database|logic~Finance Toolkit" %}
 
-When the agent writes code, tests and your review protect you. When it runs the analysis, the tools protect you, because the numbers come from them. Before building any of this, check that the model is worth it, which [The Business Case](/modelling/business-case) does.
+When the agent writes code, tests and your review check it. When it runs the analysis, the numbers come from the tools. Before building any of this, check that the model is worth it, which [The Business Case](/modelling/business-case) does.
 
 {% include mf-lab-script.html %}
 {% include tips-script.html %}

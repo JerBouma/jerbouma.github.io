@@ -25,7 +25,7 @@ Two of my open-source projects, the [Finance Database](/projects/financedatabase
 
 {% include mf-cards.html cols="2" tone="data" items="database~Finance Database~Which instruments are in play: 300,000+ stocks, ETFs and indices, plus currencies and cryptocurrencies, filtered by country, sector, industry, exchange, market cap and ETF category. For the quality fund this filter is the investable universe, so write the rule down: a universe that changes between runs changes the backtest.|calculator~Finance Toolkit~What the numbers are: 1400+ metrics from statements, prices and macroeconomic data, such as ratios, WACC, the Altman Z-Score, performance and risk measures, technical indicators, options, bonds and economic data per country." %}
 
-Other libraries fill the gaps: {% include tip.html t="quantlib" %} for fixed income and derivatives, {% include tip.html t="statsmodels" %} for econometrics, {% include tip.html t="pyportfolioopt" %} for portfolio optimization and {% include tip.html t="scipy" %} for optimization and statistics. The agent should reach them through code you can read, because a number from a library you have never opened is still a number you have to defend.
+Other libraries fill the gaps: {% include tip.html t="quantlib" %} for fixed income and derivatives, {% include tip.html t="statsmodels" %} for econometrics, {% include tip.html t="pyportfolioopt" %} for portfolio optimisation and {% include tip.html t="scipy" %} for optimisation and statistics. The agent should reach them through code you can read, because a number from a library you have never opened is still a number you have to defend.
 
 ## Azure and Databricks as Building Blocks
 
@@ -43,9 +43,9 @@ Pick an asset class. Each one has the questions an analyst would ask, with the r
 
 Equity questions ask what a company is worth and what drives its return. The model turns each into a formula with named inputs, such as the {% include tip.html t="dupont" label="DuPont split" %} of return on equity. The Finance Toolkit has it as [DuPont analysis](/projects/financetoolkit/docs/models/dupont-analysis):
 
-{% include mf-cards.html style="figure" cols="3" tone="logic" items="chart-pie~Why is Apple's return on equity so far above Microsoft's?~Microsoft earns more per sale (net margin 36.2% against 26.9%), and Apple wins on turnover (1.15 against 0.50) and leverage (5.54 against 1.85). The three parts multiply to the return. Both are fiscal 2025, which ends in September for Apple and June for Microsoft.~Apple 171%|percent~What return should a stock earn?~3% risk-free plus a beta of 1.2 times a 5% premium is 9.0%, and a beta of 1 must give the market's 8%. The rate and the premium are assumptions, so you set them.~9.0%|clock~What is a share worth if its dividend grows for ever?~A current dividend of 2.00 growing 4%, discounted at 9%, is worth 41.60. At 10% it is 34.67, a fall of 17%. Growth at or above the return is refused.~41.60" %}
+{% include mf-cards.html style="figure" cols="3" tone="logic" items="chart-pie~Why is Apple's return on equity so far above Microsoft's?~Microsoft keeps more of each sale as profit, a net margin of 36.2% against Apple's 26.9%. Apple's turnover is higher, at 1.15 against 0.50, and so is its leverage, at 5.54 against 1.85. The three parts multiply to the return. Both are fiscal 2025, which ends in September for Apple and June for Microsoft.~Apple 171%|percent~What return should a stock earn?~3% risk-free plus a beta of 1.2 times a 5% premium is 9.0%, and a beta of 1 must give the market's 8%. The rate and the premium are assumptions, so you set them.~9.0%|clock~What is a share worth if its dividend grows for ever?~A current dividend of 2.00 growing 4%, discounted at 9%, is worth 41.60. At 10% it is 34.67, a fall of 17%. Growth at or above the return is refused.~41.60" %}
 
-A valuation rests on a small gap between two rates, which is the lesson to give a portfolio manager.
+A valuation rests on a small gap between two rates.
 
 ### Fixed income
 
@@ -67,11 +67,11 @@ Futures, currencies and private assets answer questions about carry and smoothin
 
 ### Portfolio
 
-Should we move our 60/40 portfolio to minimum variance? The agent measures return, volatility, drawdown and correlation for SPY and AGG before it optimizes anything:
+Should we move our 60/40 portfolio to minimum variance? The agent measures return, volatility, drawdown and correlation for SPY and AGG before it optimises anything:
 
 {% include mf-cards.html style="figure" cols="2" tone="logic" items="chart-pie~What the 60/40 mix did~On monthly returns from February 2015 to December 2025 it returned 9.1% a year with 9.9% volatility and a 20.1% drawdown, against 13.8% and 15.0% for SPY alone.~9.1% a year|sliders~What minimum variance gives~Unconstrained it puts 102% in bonds and a short position in equities. Long-only it ends at 100% bonds, a return of 1.6% with 5.0% volatility. That is a bond portfolio, so the agent says the objective is wrong for this investor and asks for another.~100% bonds" %}
 
-Weights must sum to 100% and the same data and constraints give the same weights. Mean-variance optimization is sensitive to its inputs, which is why the constraints belong in the code and not in a prompt.
+Weights must sum to 100% and the same data and constraints give the same weights. Mean-variance optimisation is sensitive to its inputs, which is why the constraints belong in the code and not in a prompt.
 
 ### SAA and TAA
 
@@ -97,7 +97,7 @@ Treasury questions are mostly arithmetic on exposures, with the hedge ratio and 
 
 ## Evaluating Honestly
 
-A model checked only on the data it was built on always looks good. The 1.0% a year before costs was found on the same history the score was tuned on, and it is the number everyone will quote. The second trap is the number of attempts. The more variants of a score you try, the better the best one looks, even when none of them has any skill:
+A model checked only on the data it was built on tends to look good. The 1.0% a year before costs was found on the same history the score was tuned on, and it is the number everyone will quote. The second trap is the number of attempts. The more variants of a score you try, the better the best one looks, even when none of them has any skill:
 
 {% include mf-tries.html %}
 

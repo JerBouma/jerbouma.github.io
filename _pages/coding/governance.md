@@ -17,7 +17,7 @@ Take the quality tilt from the business case. A model scores shares on profitabi
 
 A model is ready for production when each of nine questions has an answer you can point to. For the tilt:
 
-{% include mf-cards.html cols="3" tone="logic" items="1~Purpose~The decision the model supports. For the tilt that is the portfolio manager who sets the weights each month, and nothing else.|2~Data lineage~Where every input comes from, so a validator can rebuild the score from the raw statements without asking anyone.|3~Model card~A short file with the purpose, the data, the limits and the owner on one page.|4~Risk class~How much evidence the other items need. A tilt on a EUR 2 billion fund can do real damage, so it needs more than a model portfolio nobody trades.|5~Validation~Evidence that the model beats a simple benchmark on data it has not seen.|6~Human in the loop~Who signs off, and on which cases.|7~Monitoring~What is measured while the model runs, and who sees the numbers.|8~Incident response~What happens when the model is wrong.|9~Retirement~When the model is switched off, and what replaces it." %}
+{% include mf-cards.html cols="3" tone="logic" items="1~Purpose~The decision the model supports. For the tilt that is the portfolio manager who sets the weights each month, and nothing else.|2~Data lineage~Every input has a recorded source, so a validator can rebuild the score from the raw statements without asking anyone.|3~Model card~The model card holds the purpose, the data, the limits and the owner on one page.|4~Risk class~The class sets how much evidence the other items need. A tilt on a EUR 2 billion fund can do real damage, so it needs more than a model portfolio nobody trades.|5~Validation~The model has to beat a simple benchmark on data it has not seen.|6~Human in the loop~The card names who signs off, and on which cases.|7~Monitoring~Someone decides what is measured while the model runs, and who sees the numbers.|8~Incident response~Someone decides beforehand what happens when the model is wrong.|9~Retirement~The card says when the model is switched off, and what replaces it." %}
 
 A model that cannot answer one of these is not ready, however good its backtest looks.
 
@@ -55,15 +55,15 @@ The model card is the item that is easiest to keep next to the code. The agent c
 - **Owner:** portfolio analytics, reviewed every quarter
 ```
 
-Write the monitoring thresholds into the card before launch. A threshold agreed after a bad quarter tends to be set wherever that quarter ended.
+Write the monitoring thresholds into the card before launch. A threshold agreed after a bad quarter tends to be set wherever that quarter ended, so agree it beforehand.
 
 ## Nine Risks, Each with an Owner
 
 Beyond the checklist the model can fail in nine ways. Each needs one owner and one thing to watch:
 
-{% include mf-rows.html tone="agent" items="Model~Error against a simple benchmark, such as equal weights across the same shares~Model validation|Operations~Failed or late runs, such as a trade list that is not ready before the dealing cut-off~Operations|Concentration~Reliance on one data vendor or one model provider, so the design should let either be swapped~Architecture|Security~Instructions hidden in what the agent reads, such as a PDF that tells it to ignore its limits~Security|Privacy~Whether personal data may be sent to a language model at all~Privacy officer|Reputation~The wrong statement in front of a client~Communications|Fairness~Whether the model treats groups alike, which needs a chosen criterion~Model owner|Hallucination~The share of statements the data does not back~Model owner|Concept drift~The error on recent data compared with the past~Model owner" %}
+{% include mf-rows.html tone="agent" items="Model~The model can lose to a simple benchmark, such as equal weights across the same shares~Model validation|Operations~A run can fail or arrive late, so that the trade list is not ready before the dealing cut-off~Operations|Concentration~The model may rely on one data vendor or model provider, so the design should let either be swapped~Architecture|Security~A document the agent reads can hide instructions, such as a PDF that tells it to ignore its limits~Security|Privacy~Personal data may not be allowed to reach a language model at all~Privacy officer|Reputation~A wrong statement can reach a client~Communications|Fairness~The model may treat groups differently, which needs a chosen criterion to judge~Model owner|Hallucination~The agent can state things the data does not back, so measure how often~Model owner|Concept drift~The error on recent data can grow compared with the past~Model owner" %}
 
-Fairness is the one with a real trade-off. When two groups have different base rates, a score cannot be calibrated for both and also have the same false positive and false negative rates for both. A tilt on shares matters less here than a credit score does, but someone has to pick the criterion and write down why.
+Fairness involves a real trade-off. When two groups have different base rates, a score cannot be calibrated for both and also have the same false positive and false negative rates for both. A tilt on shares matters less here than a credit score does, but someone has to pick the criterion and write down why.
 
 A drift metric is only useful next to a yardstick. For the tilt the obvious one is the break-even from the business case: the edge stops paying when 22.5% of the 1.0% backtest holds, which is 0.225% a year of excess return before trading costs. The trouble is how slowly the realised return can tell you which side of that line the model is on:
 
@@ -73,13 +73,13 @@ A drift metric is only useful next to a yardstick. For the tilt the obvious one 
 
 ## Guardrails by Design
 
-A language model writes the most plausible next words, so a {% include tip.html t="hallucination" label="made-up answer" %} is part of how it works and not a bug that goes away in the next version. A guardrail is a check around the agent, not a request in its prompt. An instruction such as "do not invent figures" is followed most of the time. A check in code is followed every time, and it can be tested. Layered, the checks keep one failure from reaching a decision:
+A language model writes the most plausible next words, so a {% include tip.html t="hallucination" label="hallucination" %} is part of how it works. A guardrail is a check around the agent. An instruction in its prompt, such as "do not invent figures", is followed most of the time, while a check in code is followed every time and can be tested. Layered, the checks keep one failure from reaching a decision:
 
 {% include mf-steps.html items="logic~Input check~Removes secrets and unexpected instructions before the agent sees the text.|agent~The agent works~Reads, chooses its tools and explains the result.|logic~Output check~Recomputes the figures and checks the format, so a score that does not match the statements is rejected before anyone reads it.|you~Sign-off~A person signs off on what matters." %}
 
 For the tilt, the agent drafts the commentary on this month's ranking, but the scores come from the tested function and the output check recomputes them from the statements. If the two disagree, the portfolio manager sees a flag and not a number that looks clean.
 
-Start with tight limits, such as read-only tools and a fixed list of actions, and loosen them only when the evaluation shows it is safe. The [Finance Toolkit MCP server](/projects/financetoolkit/mcp) starts from that position, since its tools only read and calculate, and it is also why the hooks in [Setting up your Project](/modelling/setting-up-your-project#hooks) block commands before they run.
+Start with tight limits, such as read-only tools and a fixed list of actions, and loosen them only when the evaluation shows it is safe. The [Finance Toolkit MCP server](/projects/financetoolkit/mcp) starts from that position, since its tools only read and calculate. The hooks in [Setting up your Project](/modelling/setting-up-your-project#hooks) block commands before they run.
 
 ## Testing an Agent
 
@@ -89,7 +89,7 @@ An agent needs the tests a function gets, adapted to answers that vary from run 
 
 An accuracy figure is only worth quoting when it comes from your own evaluation set. It depends on the model, the documents and the question, so a vendor's benchmark tells you little about your statements and your reporting dates.
 
-The reference material is the weakest link. {% include tip.html t="rag" label="Retrieval of your own documents" %} can only be as good as the passages it finds. In the [FinanceBench study](https://arxiv.org/abs/2311.11944){: target="_blank"}, one model answered 19% of questions about company filings correctly when all filings sat in one shared search index, 50% with one index per filing and 85% when it was handed the right pages. So test retrieval with questions you know the answers to, and look at which passages came back.
+The reference material is the weakest link. {% include tip.html t="rag" label="Retrieval of your own documents" %} can only be as good as the passages it finds. In the [FinanceBench study](https://arxiv.org/abs/2311.11944){: target="_blank"}, one model answered 19% of questions about company filings correctly when all filings sat in one shared search index. With one index per filing it answered 50%, and 85% when it was handed the right pages. So test retrieval with questions you know the answers to, and look at which passages came back.
 
 ## Rules from Regulators
 

@@ -11,7 +11,7 @@ sidebar:
   nav: "modelling"
 ---
 
-A model is an information asset, and information is only worth something when it changes a decision. A model nobody acts on is worth nothing, while a plain one that stops a recurring loss can be worth a lot. So before you ask an agent to build anything, put a number on what the model has to achieve. This is the step people skip most often, and it is also the cheapest one to get right. An agent will just as readily build a model for a question nobody needs answered.
+A model is worth what it changes in a decision. A model that nobody acts on is worth nothing, while a plain one that stops a recurring loss can be worth a lot. So before you ask an agent to build anything, put a number on what the model has to achieve. Teams often skip this step, although it is the cheapest one to get right, and an agent will just as readily build a model for a question nobody needs answered.
 
 ## Value Comes from the Decision
 
@@ -42,7 +42,7 @@ The figures in the table are assumptions, so replace them with your own before y
 
 Past results flatter a model, so the share that repeats is the assumption to look at first. The three cases on EUR 2 billion:
 
-{% include mf-cards.html style="figure" cols="3" tone="data" items="chart-line~Expected: half of it repeats~The model adds 0.5% a year, 0.35% after trading costs: EUR 7.0 million, and EUR 5.5 million after running costs.~EUR 5.5 million|star~Best case: all of it repeats~The result if the whole backtest repeats.~EUR 15.5 million|clock~Worst case: none of it repeats~Trading and running costs alone take this out of the fund each year.~-EUR 4.5 million" %}
+{% include mf-cards.html style="figure" cols="3" tone="data" items="chart-line~Expected: half of it repeats~The model adds 0.5% a year, or 0.35% after trading costs. That is EUR 7.0 million a year, and EUR 5.5 million after running costs.~EUR 5.5 million|star~Best case: all of it repeats~This is what the fund earns if the whole backtest repeats.~EUR 15.5 million|clock~Worst case: none of it repeats~Trading and running costs alone take this out of the fund each year.~-EUR 4.5 million" %}
 
 This is the calculation, which an agent can write and you should check:
 
@@ -66,13 +66,13 @@ Change the two sliders to see where the model stops paying for itself:
 
 For the EUR 2 billion fund the break-even sits at 22.5%, so up to 77.5% of the past result can fail to repeat before the costs win. At EUR 500 million it is 45%, because the running costs do not shrink with the fund. The gap between EUR 5.5 million and EUR 15.5 million is what the doubt about the past result is worth. A model with a small edge, low turnover and a modest cost base can be worth more than a flashier one that trades heavily.
 
-**The business case turns on how much of the past result repeats.**
+**Most of the business case depends on how much of the past result repeats.**
 
 ## Where the Agent Fits
 
 The agent reads and drafts: it finds the fees and trading costs in your own documents, writes the cost table and the code above and explains the result. The prices and the decision stay with you, and the calculation stays in code so you can rerun it the day a price changes.
 
-The same table says what to measure once the model runs. The share that repeats matters most, because a live model is where you find out whether the past result was too kind, although the return alone takes years to say so, as [Governance](/modelling/governance) shows. Building and checking the model is covered in [Designing Financial Models](/modelling/designing-financial-models).
+The same table says what to measure once the model runs. The share that repeats matters most, because a live model is where you find out whether the past result was too kind. [Governance](/modelling/governance) covers how to check it. Building and checking the model is covered in [Designing Financial Models](/modelling/designing-financial-models).
 
 The next chapters follow the build of a model in the order of a standard {% include tip.html t="crispdm" label="data project" %}, starting with the structure that keeps its calculations apart.
 

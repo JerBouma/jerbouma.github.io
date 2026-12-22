@@ -7,7 +7,7 @@ uv:
   link: uv documentation
 python:
   name: Python
-  text: A programming language widely used for financial models, with a large ecosystem of data and finance packages, with a large ecosystem of data and finance packages.
+  text: A programming language widely used for financial models, with a large set of data and finance packages.
   url: https://www.python.org/downloads/
   link: Download Python
 pandas:
@@ -110,12 +110,12 @@ statsmodels:
   link: statsmodels
 scipy:
   name: SciPy
-  text: A Python package for optimization, statistics and numerical methods.
+  text: A Python package for optimisation, statistics and numerical methods.
   url: https://scipy.org/
   link: SciPy
 pyportfolioopt:
   name: PyPortfolioOpt
-  text: A Python package for portfolio optimization, such as minimum variance and mean-variance weights.
+  text: A Python package for portfolio optimisation, such as minimum variance and mean-variance weights.
   url: https://pyportfolioopt.readthedocs.io/
   link: PyPortfolioOpt
 dupont:
@@ -226,3 +226,9 @@ deflatedsharpe:
   text: A Sharpe ratio marked down for the number of variants that were tried, because the best of many looks good by luck.
   url: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2460551
   link: Bailey and López de Prado (2014)
+factormodel:
+  name: Factor model
+  text: A regression that splits a return into exposure to known drivers and a remainder that none of them explains.
+alpha:
+  name: Alpha
+  text: The part of a return that the factors in a model do not explain. It can be skill, a missing factor or chance.

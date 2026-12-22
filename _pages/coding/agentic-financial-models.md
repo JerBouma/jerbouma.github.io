@@ -13,11 +13,11 @@ sidebar:
   nav: "modelling"
 ---
 
-Three models cover most of what an agent has to handle: a factor model that explains where a return comes from, a hedging model that removes a risk, and an ALM scenario analysis that shows what happens to a balance sheet.
+The three models in this chapter are a factor model that explains where a return comes from, a hedging model that removes a risk, and an ALM scenario analysis that shows what happens to a balance sheet.
 
 ## How a Language Model Reads Text {#how-a-language-model-works}
 
-A language model turns text into numbers, called {% include tip.html t="embedding" label="embeddings" %}, so that similar meanings end up close together. It writes the answer one likely word at a time, and its context window has a size limit and a cost. It writes the most plausible text, not a verified one, so an agent can sound certain and be wrong, which is why the numbers in this chapter come from code. Reading text has four layers. Start with the first and stop as early as the question allows, because each layer costs more and is harder to check:
+A language model works on text that has been turned into {% include tip.html t="embedding" label="embeddings" %}, and it writes its answer one likely word at a time. Its context window has a size limit and a cost. It writes the most plausible text, not a verified one, so an agent can sound certain and be wrong, which is why the numbers in this chapter come from code. Reading text has four layers. Start with the first and stop as early as the question allows, because each layer costs more and is harder to check:
 
 {% include mf-ladder.html items="magnifying-glass~Word search~Counts how often words occur~Easiest to check|list-check~Topic modelling~Groups documents by the words they share|sliders~Embeddings~Compares meaning, not words|comments~Generation~Writes an answer in prose~Hardest to check" %}
 
@@ -25,7 +25,7 @@ Models also read charts and tables, but a table is still text to them, so check 
 
 ## A Factor Model: Where Does a Return Come From?
 
-A factor model splits the return of a share or fund into exposure to known drivers, such as the market, size and value, and a remainder that none of them explains, the alpha. The question is whether the long record of Berkshire Hathaway is skill or just exposure to factors. The steps:
+A {% include tip.html t="factormodel" label="factor model" %} measures how much of a return comes from known drivers, such as the market, size and value, and what it leaves over is the {% include tip.html t="alpha" label="alpha" %}. The question is whether the long record of Berkshire Hathaway is skill or just exposure to factors. The steps:
 
 {% include mf-steps.html items="you~Fix the question~Berkshire Hathaway (BRK-B), 2005 to 2025, with the five Fama and French factors. Fix all three before you ask, or the agent picks its own.|agent~Collect and align the data~Daily returns from the Finance Toolkit and the factor returns of the Kenneth French data library, on the same days, minus the risk-free rate.~~Look at the first and last dates the agent reports. A series that starts a month late changes the result without any error message.|logic~Run the regression~The factors explain 53% of the variation, and a market loading of 0.70 fits a share that moves less than the market. The alpha is annualised and tested with standard errors that allow for days that depend on the days before, so a lucky stretch is not mistaken for skill.|agent~Write the finding~A note for a portfolio manager, using only the figures the code returned.~~Every number in the text must appear in the output. If one does not, the text is wrong.|you~Judge the conclusion~Repeat the regression with Carhart's four factors, which include momentum, and see whether the answer changes." %}
 
@@ -73,8 +73,6 @@ print("R2:", round(model.rsquared, 3))
 Step four, the note, is where a language model writes freely. I gave Claude Sonnet the figures of the regression in December 2026, and this is the note it wrote, word for word:
 
 > BRK-B daily excess returns, 2005 to 2025, show market exposure of 0.70 (95% range 0.63 to 0.76). The stock tilts towards large companies (size -0.18, -0.28 to -0.08) and value (0.44, 0.35 to 0.53), with negative profitability exposure (-0.22, -0.32 to -0.12). Investment exposure (0.04, -0.10 to 0.17) is indistinguishable from zero. Alpha is 4.2% a year, but its range (-1.7% to 10.0%) includes zero. The five Fama and French factors explain 53% of return variation.
-
-Every figure in it can be found in the input, which is the check to run before anyone else reads it.
 
 <details class="mf-code" markdown="1">
 <summary>The prompt</summary>
@@ -142,11 +140,11 @@ scenario("Steeper", lambda n: (0.25 + 0.75 * min(max((n - 1) / 11, 0), 1)) / 100
 
 </details>
 
-**A hedge sized on one number only works for the move that number describes.** The EUR 0.61 million left after the steepener is why professionals also hedge key rate durations, the sensitivity to one maturity at a time.
+**A hedge sized on one number covers only the move that number describes.** The EUR 0.61 million left after the steepener is why professionals also hedge key rate durations, the sensitivity to one maturity at a time.
 
 ## ALM Scenario Analysis: Can We Meet the Liabilities?
 
-An ALM scenario analysis revalues assets and liabilities together, because the gap between them is what matters. A pension fund has 130 of assets for every 100 of liabilities, a funding ratio of 130%. This is asset-liability management (ALM). How does it move when rates fall and equities drop together?
+An ALM scenario analysis revalues assets and liabilities together, because the gap between them is what matters. A pension fund has 130 of assets for every 100 of liabilities, a funding ratio of 130%. How does that ratio move when rates fall and equities drop together? That is a question of {% include tip.html t="alm" label="asset-liability management" %}.
 
 {% include mf-steps.html items="you~Choose the shocks and the threshold~Rates down one point, rates up one point, equities down 25%, and lower rates together with the equity fall. A failure is a funding ratio below 100%.~~Write the threshold down first, so the result cannot be fitted to it afterwards. It is the step easiest to skip.|agent~Gather the inputs~Reads liabilities and assets from the files, takes the discount curve from the Finance Toolkit and lists what each file contains: assets of 130, liabilities of 100 at 3%, cash flows over 40 years.~~Check the list against the report you already have, not against the model's description.|logic~Value the base case~Discounts the liabilities and prices the bonds on the same curve. The liabilities have a modified duration of 16 years and the bonds mature in 10, which is the source of the gap.~~The base funding ratio must match the last report, or nothing after it can be trusted.|logic~Revalue every scenario~Each side is revalued in full, not by duration, since a 40 year cash flow is not linear for a one point move. Falling rates raise the liabilities by more than the bonds, so the ratio drops from 130% to 115.5%.|agent~Explain the worst scenario~States which scenario hurts most and why.~How much of the worst outcome comes from the duration gap, and how much from the equity fall?~They are separate causes with separate fixes." %}
 

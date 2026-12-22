@@ -66,8 +66,15 @@
   };
   [].forEach.call(document.querySelectorAll(".mf-lab[data-lab]"), function (el) {
     var f = kinds[el.getAttribute("data-lab")];
-    el.addEventListener("input", function () { f(el); });
-    f(el); el.classList.add("is-live");
+    // screen readers say the slider's number, so give them the text shown beside it
+    function say() {
+      [].forEach.call(el.querySelectorAll('input[type="range"]'), function (r) {
+        var o = el.querySelector('label[for="' + r.id + '"] output');
+        if (o) r.setAttribute("aria-valuetext", o.textContent.trim());
+      });
+    }
+    el.addEventListener("input", function () { f(el); say(); });
+    f(el); say(); el.classList.add("is-live");
   });
 })();
 </script>

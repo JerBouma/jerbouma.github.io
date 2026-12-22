@@ -13,7 +13,7 @@ sidebar:
   nav: "modelling"
 ---
 
-<p class="mi-lead">AI coding agents can write much of the code in a financial model, but they can't decide what a good model looks like. This guide covers that part. It explains what each piece of a model does and why it is there, and how you steer an agent to build it the way you would.</p>
+<p class="mi-lead">AI coding agents can write much of the code in a financial model. They cannot decide what a good model looks like, and this guide covers that part. It explains what each piece of a model does and why it is there, and how you steer an agent to build it the way you would.</p>
 
 I have spent thousands of hours building financial models in Python, at financial institutions and in open-source projects like the [Finance Toolkit](/projects/financetoolkit). The structure, the conventions and the testing approach in this guide come from that work, including the mistakes I learned the most from. Each chapter goes deep on one component and shows how to work on it with an agent.
 
@@ -29,11 +29,11 @@ When an agent writes the code, three things stay with you:
 
 What separates the four stages of decision automation is who writes the rules:
 
-{% include mf-cards.html cols="2" tone="logic" items="1~Rules on paper~A person reads a policy and applies it by hand, the way a clerk once worked through a credit manual.|2~Hand-coded rules~The same rules in software as a decision tree, so the checklist runs without the clerk.|3~Machine learning~Nobody writes the rules. The model learns its parameters from data by minimising an error, so the data decides how much each signal counts.|4~Deep learning~Neural networks with many layers, the technique behind the language models you will meet in this guide." %}
+{% include mf-cards.html cols="2" tone="logic" items="1~Rules on paper~A person reads a policy and applies it by hand, the way a clerk once worked through a credit manual.|2~Hand-coded rules~The same rules in software as a decision tree, so the checklist runs without the clerk.|3~Machine learning~A person does not write the rules. The model learns its parameters from data by minimising an error, so the data decides how much each signal counts.|4~Deep learning~Neural networks with many layers, the technique behind the language models you will meet in this guide." %}
 
-The move that matters most is from the second stage to the third. For the quality tilt, a learned scoring model might find weights that fit the years it was built on very well, and that is the risk of {% include tip.html t="overfitting" label="overfitting" %}: its error on the build data keeps falling as it gets more flexible, while its error on new data starts to rise. Only data it has not seen tells you how good it is. Agents make it cheap to try many specifications, so try enough variants and one will look good by chance.
+The biggest step is from the second stage to the third. For the quality tilt, a learned scoring model might find weights that fit the years it was built on very well, and that is the risk of {% include tip.html t="overfitting" label="overfitting" %}: its error on the build data keeps falling as it gets more flexible, while its error on new data starts to rise. Only data it has not seen tells you how good it is. Agents make it cheap to try many specifications, and with enough variants one of them looks good by chance.
 
-## The Journey of a Model
+## The Stages of a Model
 
 The chapters follow the quality tilt from idea to production: whether it is worth building, how the code is structured and set up, what the models look like and who signs off. One rule runs through all of them: what has one right answer goes into Python code, which returns the same number every time, and the agent gets the rest, such as reading filings, choosing a method and explaining a result.
 

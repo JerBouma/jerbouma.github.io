@@ -7,6 +7,10 @@
   // closed on small screens (the bar shows where you are), open beside the text on wide ones
   function sync() { fold.open = !small.matches; }
   sync(); small.addEventListener("change", sync);
+  // Escape closes the chapter list on small screens
+  fold.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && small.matches && fold.open) { fold.open = false; fold.querySelector("summary").focus(); }
+  });
   // the bar sticks right under the masthead, whatever its height is
   var head = document.querySelector(".masthead");
   if (head) document.documentElement.style.setProperty("--mn-top", head.offsetHeight + "px");

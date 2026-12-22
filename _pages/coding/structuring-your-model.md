@@ -48,7 +48,7 @@ Four steps, and each file that changes has only one reason to change.
 
 The frame makes testing cheap, because each layer is checked in its own way:
 
-{% include mf-rows.html tone="logic" items="Model~Numbers in, a number out, checked against a value you worked out independently|Controller~A small set of data, checking that the right model is called with it|View~Looked at rather than tested line by line" %}
+{% include mf-rows.html tone="logic" items="Model~The model takes numbers in and returns a number, which is checked against a value you worked out independently|Controller~A small set of data checks that the right model is called with it|View~The view is looked at rather than tested line by line" %}
 
 Have the agent write a test with every function it adds, and put that rule in the instruction file. Two things stay with you. The expected values must come from somewhere independent, such as a hand calculation, an annual report or a textbook, because a test that records whatever the function returns only shows that the code agrees with itself. And never let an agent rewrite recorded results to make a test pass. When the agent runs the analysis itself you need an evaluation instead, covered in [Testing an Agent](/modelling/governance#testing-an-agent).
 
@@ -72,7 +72,7 @@ When you do not understand a choice, ask the agent to explain it before you acce
 
 Let a linter and a type checker enforce the Python style guidelines, so your review can stay on the finance:
 
-{% include mf-rows.html tone="data" items="Names~<code>gross_margin</code> tells a reviewer far more than <code>gm</code>~PEP 8|Docstrings~The formula and the units, in every function~PEP 257|Type hints~What goes in and what comes out, at a glance~PEP 484" %}
+{% include mf-rows.html tone="data" items="Names~<code>gross_margin</code> tells a reviewer far more than <code>gm</code>~PEP 8|Docstrings~Each function states its formula and units~PEP 257|Type hints~Each function shows what goes in and what comes out~PEP 484" %}
 
 [Setting up your Project](/modelling/setting-up-your-project#rules) shows where these conventions live, so the agent follows them in every task.
 

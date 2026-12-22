@@ -12,11 +12,17 @@
     var room = Math.ceil(Math.max(0, Math.min(1, (r.height + 70 - tip.getBoundingClientRect().top) / 1000)));
     tip.classList.toggle('mf-tip--below', room === 1);
   }
-  document.querySelectorAll('.mf-tip').forEach(function (tip) {
-    ['mouseenter', 'focusin'].forEach(function (name) { tip.addEventListener(name, function () { place(tip); }); });
+  document.querySelectorAll('.mf-tip').forEach(function (tip, i) {
+    var box = tip.querySelector('.mf-tip__box');
+    if (box) { box.id = 'mf-tip-' + i; tip.setAttribute('aria-describedby', box.id); }
+    ['mouseenter', 'focusin'].forEach(function (name) {
+      tip.addEventListener(name, function () { tip.classList.remove('mf-tip--shut'); place(tip); });
+    });
   });
+  // Escape closes an open term, also one opened by the pointer, and focus stays where it is
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') { if (document.activeElement) document.activeElement.blur(); }
+    if (e.key !== 'Escape') return;
+    document.querySelectorAll('.mf-tip').forEach(function (tip) { tip.classList.add('mf-tip--shut'); });
   });
 })();
 </script>
