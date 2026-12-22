@@ -4,8 +4,8 @@ seo_title: "Gold and Real Yields: The Link Tested From 2003 to 2025"
 date: 2033-10-25 15:00:00 +0200
 last_modified_at: 2033-10-25
 permalink: /articles/gold-real-yields
-excerpt: "From 2008 to 2021 gold moved closely against the US real yield. After 2022 the link in levels broke: by December 2025 gold cost three to four times what the old relationship gave, though month to month a rise in real yields still pulled it down."
-description: "Do real yields drive gold? Gold moved against the 10-year TIPS yield from 2008 to 2021, then broke away: by 2025 it cost three to four times the model price."
+excerpt: "Until 2021 gold rose when the US real yield fell and fell when it rose. Since 2022 gold has come loose: by December 2025 it cost about four times what the old relationship gave, although a month in which real yields rose was still a weak month for gold."
+description: "Do real yields drive gold? Gold moved against the 10-year TIPS yield until 2021, then broke away: by December 2025 it cost about four times the model price."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "Gold pays no interest, so it should be worth less when safe bonds pay more after inflation. From the financial crisis of 2008 to 2021 the gold price behaved much like that. Then real yields rose and gold went up anyway."
 key_points:
-  - "From 2003 to 2021 the gold price after inflation moved against the 10-year US real yield, most clearly from 2008: each percentage point on the yield came with a gold price about a quarter lower."
-  - "In 2022 the real yield rose by more than two percentage points and the old relationship gave a gold price about half as high. Gold lost about 6% after inflation, and by December 2025 it cost three to four times what the relationship gave."
-  - "Month to month the link held: a month in which the real yield rose was usually a weak month for gold, before 2022 and after it. In Britain the link came and went before 2003, and after 2022 it broke in Britain and Germany too."
+  - "Until 2021 gold moved against the US real yield, the return a safe bond pays on top of inflation: each percentage point more on the yield came with a gold price about a quarter lower."
+  - "In 2022 the real yield jumped and the old relationship said gold should halve. It hardly fell, and by December 2025 it cost about four times what the relationship gave."
+  - "Month to month the link held: a month in which the real yield rose was usually a weak month for gold, before 2022 and after it. Outside the US the link was far less reliable."
 cover:
   image: /assets/images/articles/gold-real-yields/cover.jpg
   alt: "Painting of a woman in a blue jacket and white headscarf weighing gold on a small hand scale at a table by a leaded window, in a room with a gilded leather wall."
@@ -30,13 +30,13 @@ cover:
 
 In 2022 the yield on a 10-year US inflation-protected Treasury rose from about -1% to about 1.4%. By the relationship that had held since the financial crisis of 2008, gold should have lost about half of its value after inflation. It lost about 6%.
 
-Do real yields drive the price of gold? For most of the years from 2003 to 2021 they did: each percentage point on the real yield came with a gold price about a quarter lower. After 2022 the link in levels broke, and by December 2025 gold cost three to four times what the old relationship gave. Month to month, though, a rise in real yields still pulled gold down, after 2022 as much as before. That matters to anyone who values gold, or hedges it, with a model built on real yields. I use the US Treasury's yields on inflation-protected bonds and the World Bank's monthly gold price from January 2003 to December 2025, with Britain from 1988 and Germany from 2014 as a check.
+Do real yields drive the price of gold? Until 2021 they largely did: when the real yield rose, gold fell, and the other way round. Since 2022 the gold price has come loose from it, and by December 2025 gold cost about four times what the old relationship gave. Month to month, though, a rise in real yields still pulled gold down. That matters to anyone who values gold, or hedges it, with a model built on real yields. I use the US Treasury's yields on inflation-protected bonds and the World Bank's monthly gold price from January 2003 to December 2025, with Britain from 1988 and Germany from 2014 as a check.
 
 ## Gold Pays No Interest, So Real Yields Should Matter
 
-A bar of gold pays nothing. An inflation-protected government bond pays a fixed return on top of inflation, the real yield. When that yield is high, holding gold costs a lot in income given up, and when it is below zero, holding gold costs nothing at all. Claude Erb and Campbell Harvey put the two side by side in 2013 and found a correlation of -0.82 since 1997, where -1 would mean that the two always moved in opposite directions.[^eh] They also warned that it could be a coincidence of one period, as in Britain the link was far weaker.
+A bar of gold pays nothing. An inflation-protected government bond pays a fixed return on top of inflation, the real yield. When that yield is high, holding gold costs a lot in income given up, and when it is below zero, holding gold costs nothing at all. Claude Erb and Campbell Harvey put the two side by side in 2013 and found that since 1997 the two had moved closely against each other.[^eh] They also warned that this could be a coincidence of one period, as in Britain the link was far weaker.
 
-The real yield used here is that of a 10-year Treasury Inflation-Protected Security (TIPS), and it went a long way in these years:
+I use the real yield of a 10-year Treasury Inflation-Protected Security (TIPS), and it went a long way in these years:
 
 {% capture code_yield %}
 ```python
@@ -53,11 +53,11 @@ real_yield = real_yields[("United States", "10Y")].groupby(real_yields.index.asf
 {% endcapture %}
 {% include ft-chart.html id="gry-yield" src="/assets/data/article-charts.json" label="US 10-year real yield, January 2003 to December 2025" code=code_yield mcp="Using the US Treasury real par yield curve, what was the 10-year TIPS yield in each month from January 2003 to December 2025, as the average of the trading days of each month?" %}
 
-**The 10-year real yield fell from more than 2% in 2003 to about -1% in 2020 and 2021, and rose back above 2% within two years.** The spike at the end of 2008 came in the weeks after Lehman Brothers failed, when TIPS were among the hardest bonds to sell and their yields jumped, the same stress that [pushed the TIPS breakeven below zero](/articles/tips-breakeven-inflation). The fall to below zero came with the Federal Reserve's bond buying after that crisis and again in the pandemic, and the rise in 2022 with the fastest interest rate increases in the US since the early 1980s.
+**The 10-year real yield fell from more than 2% in 2003 to about -1% in 2020 and 2021, and rose back above 2% within two years.** The fall came with the Federal Reserve's bond buying after the financial crisis and again in the pandemic, and the rise in 2022 with the fastest interest rate increases in the US since the early 1980s. The short spike at the end of 2008 came after Lehman Brothers failed, when TIPS were among the hardest bonds to sell, the same stress that [pushed the TIPS breakeven below zero](/articles/tips-breakeven-inflation).
 
-## From 2003 to 2021 Gold Followed the Real Yield
+## For Over a Decade Gold Followed the Real Yield
 
-If the opportunity cost explains the gold price, a fall in the real yield should lift it. Measured in dollars of December 2025, gold cost about $640 an ounce at the start of 2003 and about $2,500 at its peak in 2011, with the real yield close to zero. A simple relationship between the two, fitted to these 19 years, follows the gold price well from about 2008:
+If the income given up explains the gold price, a fall in the real yield should lift it. To test that, I fitted a simple relationship between the gold price after inflation and the real yield over 2003 to 2021. It gives the price gold 'should' have had at each real yield, and from about 2008 it follows the real price closely:
 
 {% capture code_fit %}
 ```python
@@ -90,15 +90,13 @@ print(data.loc["2013-01":"2021-12", "Real yield"].corr(np.log(data.loc["2013-01"
 {% endcapture %}
 {% include ft-chart.html id="gry-fit" src="/assets/data/article-charts.json" label="Gold price after inflation and the price the 10-year real yield gave, January 2003 to December 2021" code=code_fit mcp="Using the World Bank gold price, deflated with the US consumer price index from Shiller's data, and the US Treasury 10-year real yield, what was the correlation of the real yield and the logarithm of the real gold price from January 2003 to December 2021?" %}
 
-**From 2003 to 2021 each percentage point on the real yield came with a gold price about a quarter lower, and the correlation of the two was -0.82, the same as Erb and Harvey found.** The clearest single episode came in 2013, in the taper tantrum, when the Fed said it would slow its bond buying. The real yield rose by about one and a half points that year, and gold lost more than a quarter of its value after inflation.
+**From 2003 to 2021 each percentage point more on the real yield came with a gold price about a quarter lower.** The clearest single case came in 2013, in the taper tantrum, when the Fed said it would slow its bond buying. The real yield rose by about one and a half points that year, and gold lost more than a quarter of its value after inflation.
 
-In the first five years it did not work. The real yield moved sideways around 2% while gold almost doubled after inflation, so the fitted price starts far above the real one.
+In the first five years it did not work: the real yield moved sideways while gold almost doubled. A pattern found in the data often fades once it is published, but this one held up, and in the years after Erb and Harvey's paper the two moved against each other even more closely. Economists at the Chicago Fed found the same strong link from 2001, and none in the decades before.[^cf]
 
-A pattern found in the data often fades once it is published. This one held up: in the nine years after Erb and Harvey's paper, the two moved against each other even more closely than before. Economists at the Chicago Fed, with a different measure of the real interest rate, found a strong link from 2001 and none in the decades before.[^cf]
+## Then Gold Came Loose From the Real Yield
 
-## After 2022 Gold Came Loose From the Real Yield
-
-Then the real yield rose by more than two percentage points in a single year. By the relationship of 2003 to 2021, gold should have lost about half of its value after inflation in 2022. It lost about 6%, and in the three years that followed, with the real yield still around 2%, it more than doubled:
+In 2022 the real yield rose by more than two percentage points. By the old relationship, gold should have lost about half of its value after inflation that year. It lost about 6%, and in the three years that followed, with the real yield still around 2%, it more than doubled:
 
 {% capture code_gap %}
 ```python
@@ -137,13 +135,13 @@ for start, end in [("2003-01", "2012-12"), ("2013-01", "2021-12"), ("2008-01", "
 {% endcapture %}
 {% include ft-chart.html id="gry-gap" src="/assets/data/article-charts.json" label="Gold price as a multiple of the price the 10-year real yield gave, January 2003 to December 2025" code=code_gap mcp="Using the World Bank gold price in US dollars and the US Treasury 10-year real yield, how did the gold price and the real yield change between December 2021 and December 2025?" %}
 
-**By December 2025 gold cost about four times the price the real yield gave.** Even at the end of 2024, before gold's rise of more than half in 2025, it cost almost three times as much.
+**By December 2025 gold cost about four times the price the real yield gave.**
 
-The gold price can't show by itself what changed. At the end of February 2022, days after Russia invaded Ukraine, the US and its allies froze the reserves the Russian central bank held with them.[^ust] Reserves in dollar bonds turned out to be something another government could take away, and gold in a central bank's own vaults could not be frozen in the same way. Central banks bought more than 1,000 tonnes of gold in each of 2022, 2023 and 2024, more than twice their average of the twelve years before.[^wgc] My reading is that this buyer, which cares far less about the income it gives up, took over from the investors who compare gold with bonds. The data shows the timing, not the cause.
+The gold price can't show by itself what changed. At the end of February 2022, days after Russia invaded Ukraine, the US and its allies froze the reserves the Russian central bank held with them.[^ust] Dollar bonds turned out to be something another government could take away, while gold in a central bank's own vaults could not be frozen in the same way. In each of the next three years central banks bought more than twice as much gold as they had in an average year before.[^wgc] My reading is that this buyer, which cares far less about the income it gives up, took over from the investors who compare gold with bonds. The data shows the timing, not the cause.
 
 ## Month to Month the Link Held
 
-A correlation of two levels is easy to get when both drift in one direction for years, as gold and the real yield did in the 2000s. A stricter test compares the changes: was a month in which the real yield rose a bad month for gold? Over every three years since 2003 it mostly was, including after 2022:
+Two prices that both drift in one direction for years easily look linked, even when they are not. A stricter test looks at the changes: was a month in which the real yield rose a bad month for gold? The correlation measures that, where -1 means the two always moved in opposite directions and 0 means they had nothing to do with each other. Since 2003 the answer has mostly been yes, also after 2022:
 
 {% capture code_changes %}
 ```python
@@ -171,13 +169,11 @@ print(changes.loc[:"2021-12"].corr().iloc[0, 1], changes.loc["2022-01":].corr().
 {% endcapture %}
 {% include ft-chart.html id="gry-changes" src="/assets/data/article-charts.json" label="Correlation of monthly changes in the gold price and the US 10-year real yield over the past three years, December 2005 to December 2025" code=code_changes mcp="Using the World Bank gold price in US dollars and the US Treasury 10-year real yield, what was the correlation of their monthly changes from February 2003 to December 2021, and from January 2022 to December 2025?" %}
 
-**The correlation of the monthly changes was about -0.5 before 2022 and after it.** A rise of a tenth of a percentage point in the real yield in a month came with a gold price about 1% lower in both periods, a link far too strong to be chance.
+**A rise of a tenth of a percentage point in the real yield in a month came with a gold price about 1% lower, before 2022 and after it.** That link is far too strong to be chance. Gold kept reacting to each move in the real yield, only from a price that kept rising for other reasons. The link did weaken in 2025, a year in which the real yield ended about where it began and gold rose by more than half after inflation.
 
-The real yield still mattered to gold after 2022. Gold kept reacting to each move in it, from a price that kept rising for other reasons. The link did weaken in 2025: over the three years to December the correlation was about -0.3, the weakest since early 2008. In 2025 the real yield ended about where it began, and gold rose by more than half after inflation.
+## Outside the US the Link Came and Went
 
-## Before 2003 and Outside the US the Link Came and Went
-
-Erb and Harvey's warning was about Britain, where inflation-linked bonds trade from the early 1980s, much longer than in the US. The same test with gold after inflation in pounds and euros, five years at a time:
+Erb and Harvey's warning was about Britain, where inflation-linked bonds have traded since the early 1980s, far longer than in the US. Gold priced in pounds, and since 2014 in euros, shows how much the link depended on time and place:
 
 {% capture code_markets %}
 ```python
@@ -210,23 +206,23 @@ print(pd.DataFrame(rolling).loc["1992-12":"2025-12"].iloc[::12].round(2))
 {% endcapture %}
 {% include ft-chart.html id="gry-markets" src="/assets/data/article-charts.json" label="Correlation of the gold price and the 10-year real yield over five years in the US, Britain and Germany, 1989 to 2025" code=code_markets mcp="Using the Bank of England 10-year real yield of index-linked gilts and the World Bank gold price in pounds after UK inflation, what was the correlation of the two from January 1988 to December 2002, and from January 2003 to December 2021?" %}
 
-**In Britain before 2003 the link came and went: gold and the real yield moved in opposite directions in the early 1990s and in the same direction in the late 1990s, the reverse of what the idea predicts.** In those later years the British real yield fell and gold fell with it, while European central banks sold large amounts of gold, until they agreed in 1999 to limit their sales.
+**In Britain before 2003 the link came and went, and in the late 1990s it even ran the wrong way.** The British real yield fell in those years and gold fell with it, while European central banks sold large amounts of gold, until they agreed in 1999 to limit their sales.
 
 By 2021 the link was strong in all three markets, and after 2022 it broke in all three at about the same time. That makes it look like a feature of one period, from about 2008 to 2021, more than a law of the market.
 
 ## Where It Misleads: A Fitted Price Is Not a Fair Price
 
-The first trap is to read the fitted price as what gold is worth. It is the price that matched the real yield in one period, and by December 2025 it was a quarter of the market price. A gold position valued on it, or a forecast built on it, would have been wrong by a factor of three to four within four years. How far off depends on the years it is fitted to: fitted to 2003 to 2012 alone it gave a fall of about three fifths in 2022, and fitted to 2013 to 2021 one of about a third. By December 2025 gold cost more than three times the fitted price either way.
+The first trap is to read the fitted price as what gold is worth. It is only the price that matched the real yield in one period. A gold position valued on it, or a forecast built on it, would have been wrong by a factor of three to four within four years. Fitting it to other years changes how far off it is, but by December 2025 gold cost more than three times the fitted price whichever years I used.
 
-The second is the choice of years. Fitted to 2003 to 2012 only, the relationship still tracked gold well until 2021. Fitted to Britain before 2003, it points the other way. Any fit of two levels that both drift for years can look like a law, and Erb and Harvey said as much about their own result.
+The second is that any fit of two prices that both drift for years can look like a law. Fitted to Britain before 2003, the same relationship points the other way, and Erb and Harvey said as much about their own result.
 
-The third is how few independent cases there are. The whole US sample has three large moves of the real yield: a fall after 2008, and two rises, in 2013 and in 2022. In the first two gold moved the way the idea predicts, and in the third it barely moved.
+The third is how few real tests there are. The US data has three large moves of the real yield: a fall after 2008 and two rises, in 2013 and in 2022. In the first two gold moved the way the idea predicts, and in the third it barely moved.
 
 ## What This Means for a Gold Valuation Model
 
 The textbook reason for the link held up: gold pays no income, and a higher real yield makes holding it more expensive. The data agrees month to month, before 2022 and after it, and that is how I would use it: as a sensitivity in a risk model, about 1% off the gold price for each tenth of a point on the real yield.
 
-What the real yield did not give is the level. A model that sets a fair value for gold from the real yield alone worked from about 2008 to 2021 and then missed by a factor of three to four, after the buyers changed. **For a gold allocation, the real yield helps explain gold's moves from month to month and says little about where its price belongs.** Its other textbook role, as a hedge against inflation, [held up mainly in the 1970s](/articles/gold-inflation-hedge), so neither gives gold a fair value on its own.
+What the real yield did not give is the level. A fair value for gold built on the real yield alone worked from about 2008 to 2021 and then missed by a factor of three to four, once the buyers changed. **For a gold allocation, the real yield helps explain gold's moves from month to month and says little about where its price belongs.** Its other textbook role, as a hedge against inflation, [held up mainly in the 1970s](/articles/gold-inflation-hedge), so neither gives gold a fair value on its own.
 
 Next to the real yield, the series to watch are central bank gold purchases and the share of gold in their reserves. What would bring the old relationship back is a long stretch in which central banks stop buying and gold falls toward the price the real yield gives.
 
@@ -241,7 +237,7 @@ Next to the real yield, the series to watch are central bank gold purchases and 
 
 **How the series is built:** the real yield is the 10-year point of each curve, averaged over the trading days of each month to match the monthly average gold price. The US gold price is divided by the US consumer price index and shown in dollars of December 2025. In Britain and Germany the gold price is converted into pounds and euros and divided by UK consumer prices (from 1988) and euro area consumer prices. For the US the result is about the same with or without the adjustment for inflation.
 
-**What I did to it:** I regressed the logarithm of the US gold price after inflation on the 10-year real yield from January 2003 to December 2021 and carried that relationship forward to December 2025 without fitting it again. As a check I fitted it to January 2003 to December 2012, January 2013 to December 2021 and January 2008 to December 2021 as well. The correlations of levels over five years and of monthly changes over three years are rolling windows. The 1,000 tonnes of central bank purchases are the World Gold Council's estimates and are not part of the charts.
+**What I did to it:** I regressed the logarithm of the US gold price after inflation on the 10-year real yield from January 2003 to December 2021 and carried that relationship forward to December 2025 without fitting it again. As a check I fitted it to January 2003 to December 2012, January 2013 to December 2021 and January 2008 to December 2021 as well. The correlations of levels over five years and of monthly changes over three years are rolling windows. The central bank purchases are the World Gold Council's estimates and are not part of the charts.
 
 **Limits:** monthly averages hide the sharpest days. Levels that both trend over years give high correlations easily, which is why the monthly changes are the stricter test. The US sample holds only three large moves of the real yield, and British index-linked gilts pay the retail prices index, a different measure of inflation from the US one. No costs of holding gold are included.
 
