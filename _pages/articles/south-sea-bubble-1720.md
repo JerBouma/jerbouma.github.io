@@ -1,7 +1,7 @@
 ---
 title: "South Sea Bubble: Shares Doubled in 1720 and Fell 58%"
 seo_title: "South Sea Bubble Explained: Share Prices in 1720 and After"
-date: 2029-01-09 15:00:00 +0100
+date: 2028-11-14 15:00:00 +0100
 last_modified_at: 2027-12-21
 permalink: /articles/south-sea-bubble-1720
 excerpt: "In 1720 a trading company offered to take over Britain's war debt, and all of London wanted its shares. Within a year most of that money was gone, and the state came out of it in better shape than the investors."

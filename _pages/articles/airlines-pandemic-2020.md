@@ -1,7 +1,7 @@
 ---
 title: "Airlines in the 2020 Pandemic: Two Thirds of Revenue Gone"
 seo_title: "Airlines in the 2020 Pandemic: Revenue, Debt and Shares"
-date: 2032-04-06 15:00:00 +0200
+date: 2031-08-12 15:00:00 +0200
 last_modified_at: 2032-04-06
 permalink: /articles/airlines-pandemic-2020
 excerpt: "In 2020 American, Delta and United took in almost two thirds less than in 2019. They got through on government grants, about $49 billion of extra debt and new shares, and by 2025 only Delta's and United's shares were back above their level of before the pandemic."

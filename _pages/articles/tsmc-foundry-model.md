@@ -1,7 +1,7 @@
 ---
 title: "TSMC's Foundry Model: Chips for Others Outgrew Intel"
 seo_title: "TSMC and the Foundry Model: Revenue, Margins and Capex, 1997 to 2024"
-date: 2033-07-12 15:00:00 +0200
+date: 2032-11-16 15:00:00 +0100
 last_modified_at: 2033-07-12
 permalink: /articles/tsmc-foundry-model
 excerpt: "TSMC only makes chips that other companies design. Putting a third to half of its revenue back into factories each year, it grew its revenue about 65 times between 1997 and 2024 and passed Intel's in 2022."

@@ -1,7 +1,7 @@
 ---
 title: "Does Insider Buying Predict Returns? 22 Years of the S&P 500"
 seo_title: "Insider Buying and Stock Returns Tested on the S&P 500 Since 2004"
-date: 2032-01-06 15:00:00 +0100
+date: 2031-05-13 15:00:00 +0200
 last_modified_at: 2028-04-20
 permalink: /articles/insider-buying-returns
 excerpt: "From 2004 to 2025, S&P 500 companies whose insiders had just bought shares returned about 11% a year, the same as the companies where nobody bought. Insiders bought most after prices fell, and their buying did not time the market either."

@@ -1,7 +1,7 @@
 ---
 title: "Altria and the 1998 Tobacco Settlement: Smokers Paid the Bill"
 seo_title: "Tobacco Settlement 1998: What It Did to Philip Morris (Altria)"
-date: 2029-03-20 15:00:00 +0100
+date: 2029-01-09 15:00:00 +0100
 last_modified_at: 2028-01-25
 permalink: /articles/altria-tobacco-settlement-1998
 excerpt: "In 1998 the cigarette makers agreed to pay the states $206 billion over 25 years. Philip Morris passed the bill on to smokers, and still its shares lost two thirds in the fifteen months after the deal."

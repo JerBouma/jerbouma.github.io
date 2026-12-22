@@ -1,7 +1,7 @@
 ---
 title: "Kraft Heinz's 2019 Write-Down: The Brands Were Worth Less"
 seo_title: "Kraft Heinz's $15.4 Billion Write-Down of 2019 Explained"
-date: 2032-11-02 15:00:00 +0100
+date: 2032-03-09 15:00:00 +0100
 last_modified_at: 2032-11-02
 permalink: /articles/kraft-heinz-write-down-2019
 excerpt: "In February 2019 Kraft Heinz wrote down its Kraft and Oscar Mayer brands by $15.4 billion and cut its dividend. Its shares lost 27% the next day, and at the end of 2025 they were worth a third of their first price."

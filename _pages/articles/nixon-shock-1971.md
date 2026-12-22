@@ -1,7 +1,7 @@
 ---
 title: "The Nixon Shock of 1971: How the Dollar Left Gold"
 seo_title: "Nixon Shock 1971 Explained: The End of Bretton Woods"
-date: 2032-12-21 15:00:00 +0100
+date: 2032-04-27 15:00:00 +0200
 last_modified_at: 2030-04-09
 permalink: /articles/nixon-shock-1971
 excerpt: "In August 1971 Richard Nixon stopped exchanging dollars for gold, and within two years the fixed exchange rates built on that promise were gone."

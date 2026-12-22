@@ -1,7 +1,7 @@
 ---
 title: "Moderna's Vaccine Boom: $18 Billion in Sales, Then Losses"
 seo_title: "Moderna's COVID Vaccine: Revenue, Profits and Shares"
-date: 2032-06-29 15:00:00 +0200
+date: 2031-11-04 15:00:00 +0100
 last_modified_at: 2032-06-29
 permalink: /articles/moderna-covid-vaccine
 excerpt: "Moderna went from a company without a product to about $18 billion of sales a year with its COVID-19 vaccine, and back to about $2 billion by 2025. What it did with the two years of profit decided what was left."

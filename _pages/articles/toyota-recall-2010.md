@@ -1,6 +1,6 @@
 ---
 title: "Toyota's 2010 Recall: Settlements Cost More Than Repairs"
-date: 2028-12-26 15:00:00 +0100
+date: 2028-11-07 15:00:00 +0100
 last_modified_at: 2027-12-14
 permalink: /articles/toyota-recall-2010
 excerpt: "Toyota recalled millions of cars in 2009 and 2010 because they could speed up by themselves. Repairing them cost about ¥102 billion. The settlement with owners and the payment to the US government came to ¥215 billion."

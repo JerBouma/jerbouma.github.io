@@ -1,7 +1,7 @@
 ---
 title: "What Caused the 2021 Supply Chain Crisis"
 seo_title: "The 2021 Supply Chain Crisis Explained: Causes and Inflation"
-date: 2028-10-17 15:00:00 +0200
+date: 2028-09-12 15:00:00 +0200
 last_modified_at: 2027-11-09
 permalink: /articles/supply-chain-crisis-2021
 excerpt: "In 2021 the factories had reopened, yet ships queued outside the ports and the prices of goods rose faster than most people had ever seen."

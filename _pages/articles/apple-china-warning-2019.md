@@ -1,7 +1,7 @@
 ---
 title: "Apple's 2019 China Warning: One Market Took the Whole Fall"
 seo_title: "Apple's 2019 China Revenue Warning: iPhone Sales, Shares and Services"
-date: 2033-10-04 15:00:00 +0200
+date: 2033-02-08 15:00:00 +0100
 last_modified_at: 2033-10-04
 permalink: /articles/apple-china-warning-2019
 excerpt: "On 2 January 2019 Apple cut its sales forecast for the holiday quarter, and its shares fell 10% the next day. Revenue in Greater China fell by more than the whole company's shortfall, while services kept growing."

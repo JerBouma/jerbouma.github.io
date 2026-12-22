@@ -1,7 +1,7 @@
 ---
 title: "Have Stock Markets Moved Closer Together Since 1970?"
 seo_title: "Global Stock Market Correlation: 14 Markets Since 1970 Tested"
-date: 2033-02-08 15:00:00 +0100
+date: 2032-06-15 15:00:00 +0200
 last_modified_at: 2028-08-31
 permalink: /articles/global-stock-correlation
 excerpt: "Fourteen developed stock markets have moved more than twice as closely together since 2000 as in the 1970s and 1980s. A spread over all of them still made a portfolio calmer, but by about a third as much."

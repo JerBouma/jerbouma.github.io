@@ -1,7 +1,7 @@
 ---
 title: "Earnings Growth vs GDP Growth: The Two Percent Gap"
 seo_title: "Earnings Growth vs GDP Growth Since 1871"
-date: 2030-07-02 15:00:00 +0200
+date: 2029-12-25 15:00:00 +0100
 last_modified_at: 2027-11-04
 permalink: /articles/earnings-growth-vs-gdp-growth
 excerpt: "For more than a century American earnings per share grew about two points a year slower than the economy, because new companies and new shares took part of the growth. Since 2002 they have grown about two points faster, mostly because profits took a larger share of the economy."

@@ -1,7 +1,7 @@
 ---
 title: "Northern Rock: The Bank Run That Began in the Money Market"
 seo_title: "Northern Rock Bank Run Explained: Funding Before Deposits"
-date: 2029-10-16 15:00:00 +0200
+date: 2029-06-12 15:00:00 +0200
 last_modified_at: 2028-05-09
 permalink: /articles/northern-rock-bank-run-2007
 excerpt: "In the summer of 2007 the lenders behind a British mortgage bank quietly stopped lending to it, and the savers who queued in September were the last to leave."

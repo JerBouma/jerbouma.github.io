@@ -1,7 +1,7 @@
 ---
 title: "Texas Instruments Bet on Analog: The Margin Nearly Doubled"
 seo_title: "Texas Instruments: From Calculators to Analog Chips"
-date: 2034-02-07 15:00:00 +0100
+date: 2033-05-31 15:00:00 +0200
 last_modified_at: 2034-02-07
 permalink: /articles/texas-instruments-analog-chips
 excerpt: "Texas Instruments left home computers, defence electronics, memory chips and phone chips to make analog chips. Its gross margin went from about a third of revenue in the mid-1990s to 58% in 2015, on about the same sales."

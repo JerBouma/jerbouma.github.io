@@ -1,7 +1,7 @@
 ---
 title: "Does GDP Growth Lift Stocks in the Same Year?"
 seo_title: "GDP Growth and Stock Returns: The Correlation Since 1930"
-date: 2033-11-08 15:00:00 +0100
+date: 2033-02-01 15:00:00 +0100
 last_modified_at: 2033-11-08
 permalink: /articles/gdp-growth-stock-returns-correlation
 excerpt: "In 2009 the US economy shrank by 2.6% and the S&P 500 returned 27% after inflation. Since 1950 a year's GDP growth has said almost nothing about that year's stock return, while next year's growth said far more."

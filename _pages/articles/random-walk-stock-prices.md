@@ -1,7 +1,7 @@
 ---
 title: "Are Stock Prices a Random Walk? A Century of Tests"
 seo_title: "Random Walk Test of Stock Prices: S&P 500, 1928 to 2025"
-date: 2034-01-10 15:00:00 +0100
+date: 2033-04-05 15:00:00 +0200
 last_modified_at: 2034-01-10
 permalink: /articles/random-walk-stock-prices
 excerpt: "Over a century the S&P 500 came close to a random walk, but not in every period. From 1962 to 1985 the variance of a week's return was about 30% higher than five separate days would give, and from 1988 about 15% lower."

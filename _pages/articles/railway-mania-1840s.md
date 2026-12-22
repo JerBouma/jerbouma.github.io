@@ -1,7 +1,7 @@
 ---
 title: "Railway Mania: Investment Hit 7.3% of GDP in 1847"
 seo_title: "Railway Mania of the 1840s Explained: Shares, Bust and Network"
-date: 2029-04-03 15:00:00 +0200
+date: 2029-01-16 15:00:00 +0100
 last_modified_at: 2028-02-01
 permalink: /articles/railway-mania-1840s
 excerpt: "In the 1840s Britain bought railway shares for a small deposit. When the rest of the money was due, it had to be found in the year of a failed harvest."

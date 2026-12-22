@@ -1,7 +1,7 @@
 ---
 title: "Pfizer's Lipitor Patent Cliff: The Shares Fell First"
 seo_title: "Pfizer and the Lipitor Patent Cliff: Revenue and Shares"
-date: 2032-07-20 15:00:00 +0200
+date: 2031-11-25 15:00:00 +0100
 last_modified_at: 2032-07-20
 permalink: /articles/pfizer-lipitor-patent-cliff
 excerpt: "Lipitor was the best-selling medicine in the world, about a quarter of Pfizer's sales in 2006. Its patent ran out on 30 November 2011, but Pfizer's shares had lost about two thirds of their value long before that day came."

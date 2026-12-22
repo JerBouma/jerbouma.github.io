@@ -1,7 +1,7 @@
 ---
 title: "Unilever's Unification: Amsterdam Lost Most of the Trading"
 seo_title: "Unilever's 2020 Unification: NV, PLC and the Move to London"
-date: 2033-01-25 15:00:00 +0100
+date: 2032-06-01 15:00:00 +0200
 last_modified_at: 2033-01-25
 permalink: /articles/unilever-unification-2020
 excerpt: "For 91 years Unilever had two parent companies, one in Rotterdam and one in London. In November 2020 the Dutch one was folded into the British one. The two shares had been priced almost alike for years, but trading moved: Amsterdam's share of Unilever's trading fell from about two thirds to about a quarter."

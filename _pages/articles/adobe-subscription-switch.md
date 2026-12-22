@@ -1,7 +1,7 @@
 ---
 title: "Adobe's Subscription Switch: Two Lean Years, Then Growth"
 seo_title: "Adobe Subscription Transition: Revenue, Margins and Shares"
-date: 2030-08-06 15:00:00 +0200
+date: 2030-01-22 15:00:00 +0100
 last_modified_at: 2028-10-03
 permalink: /articles/adobe-subscription-switch
 excerpt: "When Adobe stopped selling Creative Suite and rented its software by the month instead, revenue fell for two years and the operating margin dropped from about 27% to 10%. By fiscal 2018 revenue had doubled."

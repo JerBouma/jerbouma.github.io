@@ -1,7 +1,7 @@
 ---
 title: "McDonald's 2003 Turnaround: It Built Fewer Restaurants"
 seo_title: "McDonald's 2003 Turnaround: The First Loss and the Plan to Win"
-date: 2029-04-17 15:00:00 +0200
+date: 2029-01-30 15:00:00 +0100
 last_modified_at: 2028-02-08
 permalink: /articles/mcdonalds-turnaround-2003
 excerpt: "In January 2003 McDonald's reported the first quarterly loss in its history. Its new chief executive cut capital spending by a third and built far fewer restaurants, and from the low that March the shares rose almost fivefold by the end of 2007."

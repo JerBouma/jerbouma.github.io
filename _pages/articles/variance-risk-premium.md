@@ -1,7 +1,7 @@
 ---
 title: "The VIX and Future Volatility: The Variance Premium Tested"
 seo_title: "Variance Risk Premium: The VIX Against Realised Volatility"
-date: 2028-10-24 15:00:00 +0200
+date: 2028-09-19 15:00:00 +0200
 last_modified_at: 2027-06-03
 permalink: /articles/variance-risk-premium
 excerpt: "From 1990 to 2025 the VIX was usually a few points above the volatility that followed. Selling that gap paid in most months, and a handful of crash months took back almost a quarter of the gains."

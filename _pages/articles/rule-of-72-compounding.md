@@ -1,7 +1,7 @@
 ---
 title: "The Rule of 72 Tested on 155 Years of Stock Returns"
 seo_title: "Rule of 72 and Compounding: How Fast Stocks Doubled Since 1871"
-date: 2033-03-01 15:00:00 +0100
+date: 2032-07-06 15:00:00 +0200
 last_modified_at: 2028-09-07
 permalink: /articles/rule-of-72-compounding
 excerpt: "Over 155 years US shares doubled after inflation about every ten years, just what the rule of 72 gives. A single doubling, though, took anywhere from under a year to 24 years, and the slow ones started when shares were expensive."

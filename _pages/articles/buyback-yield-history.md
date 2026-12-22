@@ -1,7 +1,7 @@
 ---
 title: "Buyback Yield History: What the Dividend Yield Leaves Out"
 seo_title: "Buyback Yield History Since 1952"
-date: 2030-07-30 15:00:00 +0200
+date: 2030-01-15 15:00:00 +0100
 last_modified_at: 2027-11-11
 permalink: /articles/buyback-yield-history
 excerpt: "The dividend yield of US shares nearly halved after the early 1980s. Counted with the shares that companies bought back or retired in takeovers, minus the new ones they sold, the payout fell far less: from about 3.4% of market value before 1984 to just under 3% since 1991."

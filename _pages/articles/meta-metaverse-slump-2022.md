@@ -1,7 +1,7 @@
 ---
 title: "Meta's Metaverse Slump: Three Quarters Gone, Then the Cuts"
 seo_title: "Meta Stock Crash of 2022: Metaverse Losses and the Recovery"
-date: 2030-09-03 15:00:00 +0200
+date: 2030-02-12 15:00:00 +0100
 last_modified_at: 2028-10-17
 permalink: /articles/meta-metaverse-slump-2022
 excerpt: "In 2022 Meta's revenue barely moved while its costs rose by almost a quarter, and its shares lost about three quarters of their value. A year of job cuts later the profit was back, and the shares had almost quadrupled from the low."

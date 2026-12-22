@@ -1,7 +1,7 @@
 ---
 title: "The Great Moderation: US Growth Swings More Than Halved"
 seo_title: "The Great Moderation in Economics: 1984 to 2007 in Data"
-date: 2032-09-28 15:00:00 +0200
+date: 2032-02-03 15:00:00 +0100
 last_modified_at: 2030-02-12
 permalink: /articles/great-moderation
 excerpt: "How the American economy went quiet after 1984, and what households and investors did with the calm."

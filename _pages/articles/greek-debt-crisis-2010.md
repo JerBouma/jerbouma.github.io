@@ -1,7 +1,7 @@
 ---
 title: "The Greek Debt Crisis Explained: A €110 Billion Loan in 2010"
 seo_title: "The Greek Debt Crisis Explained: The 2010 Bailout in Numbers"
-date: 2032-02-10 15:00:00 +0100
+date: 2031-06-17 15:00:00 +0200
 last_modified_at: 2029-09-11
 permalink: /articles/greek-debt-crisis-2010
 excerpt: "In 2010 Europe and the IMF lent Greece €110 billion when investors would no longer lend to it, and the debt the loan was meant to bring down kept growing for years."

@@ -1,7 +1,7 @@
 ---
 title: "Do Stocks Fall When the Fed Raises Rates?"
 seo_title: "Stocks During Fed Rate Hikes: 16 Hiking Cycles, 1954 to 2023"
-date: 2033-12-20 15:00:00 +0100
+date: 2033-03-15 15:00:00 +0100
 last_modified_at: 2033-12-20
 permalink: /articles/stocks-during-rate-hikes
 excerpt: "In 13 of the Fed's 16 hiking cycles from 1954 to 2023, the S&P 500 was higher at the last hike than at the first. It rose at about 5% a year while the Fed hiked, against about 10% at other times, a gap that could simply be chance."

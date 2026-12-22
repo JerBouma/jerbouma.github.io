@@ -1,7 +1,7 @@
 ---
 title: "US Inflation Hit 19.7% After WW2 and Was Gone by 1949"
 seo_title: "Inflation After WW2: 19.7% in 1947, Below Zero by 1949"
-date: 2028-09-19 15:00:00 +0200
+date: 2028-08-22 15:00:00 +0200
 last_modified_at: 2027-10-26
 permalink: /articles/inflation-after-ww2
 excerpt: "When the wartime price ceilings came off in 1946, American prices rose by a third in two years and then stopped, while the bond yield stayed below 2.5%."

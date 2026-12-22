@@ -1,7 +1,7 @@
 ---
 title: "Fiat's Chrysler Deal: Twice the Sales, the Same Thin Margin"
 seo_title: "Fiat, Chrysler and Stellantis: From Chapter 11 to the PSA Merger"
-date: 2032-02-03 15:00:00 +0100
+date: 2031-06-10 15:00:00 +0200
 last_modified_at: 2032-02-03
 permalink: /articles/stellantis-fiat-chrysler
 excerpt: "Fiat took over a bankrupt Chrysler in 2009 without paying cash and more than doubled its sales within two years. Its operating margin stayed below 7% until the merger with Peugeot in 2021, and in 2025 Stellantis lost €22 billion."

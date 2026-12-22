@@ -1,7 +1,7 @@
 ---
 title: "Ozempic and Novo Nordisk: Sales Nearly Tripled, Same Margin"
 seo_title: "Novo Nordisk, Ozempic and Wegovy: Sales, Margins and Shares"
-date: 2032-08-31 15:00:00 +0200
+date: 2032-01-06 15:00:00 +0100
 last_modified_at: 2032-08-31
 permalink: /articles/novo-nordisk-glp-1
 excerpt: "Ozempic and Wegovy nearly tripled Novo Nordisk's sales from 2017 to 2025 and made it Europe's most valuable company in 2023. Its operating margin hardly moved. The extra cash went into factories, and after it bought three more plants in 2024, a company with more cash than debt ended 2025 with about DKK 100 billion of net debt."

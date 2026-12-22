@@ -1,7 +1,7 @@
 ---
 title: "Do Stocks Earn Their Returns Overnight?"
 seo_title: "Overnight vs Intraday Returns: SPY, 1993 to 2025"
-date: 2034-01-31 15:00:00 +0100
+date: 2033-04-26 15:00:00 +0200
 last_modified_at: 2034-01-31
 permalink: /articles/overnight-vs-intraday-returns
 excerpt: "From 1993 to 2025, $1 in SPY held only from each close to the next open grew to about $23, and $1 held only during trading hours to about $1.23. After 2008 the gap was far smaller, and one basis point of cost a night took more than half the overnight gain."

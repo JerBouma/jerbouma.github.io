@@ -1,7 +1,7 @@
 ---
 title: "The Industrial Revolution in Numbers: 0.6% Growth a Year"
 seo_title: "Industrial Revolution Economic Growth Statistics, 1700 to 1900"
-date: 2028-11-14 15:00:00 +0100
+date: 2028-10-03 15:00:00 +0200
 last_modified_at: 2027-11-23
 permalink: /articles/industrial-revolution-economic-growth
 excerpt: "Steam engines, cotton mills and railways changed Britain between the 1760s and the 1860s. The growth they brought was slow, and it lasted."

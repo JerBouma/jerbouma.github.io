@@ -1,7 +1,7 @@
 ---
 title: "Factor Crowding: Do Popular Factors Earn Less?"
 seo_title: "Factor Crowding: US Factor Returns Before and After Publication"
-date: 2031-01-14 15:00:00 +0100
+date: 2030-05-21 15:00:00 +0200
 last_modified_at: 2027-12-23
 permalink: /articles/factor-crowding
 excerpt: "Five well-known US factors earned about a third as much after the papers about them appeared as before. How crowded a factor was at any moment turned out to be much harder to use."

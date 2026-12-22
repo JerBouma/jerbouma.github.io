@@ -1,7 +1,7 @@
 ---
 title: "Walmart's 2015 Pay Rise: The Margin Never Came Back"
 seo_title: "Walmart's 2015 Wage Increase: Profit Warning, Share Price and Margins"
-date: 2033-11-15 15:00:00 +0100
+date: 2033-03-22 15:00:00 +0100
 last_modified_at: 2033-11-15
 permalink: /articles/walmart-wage-rise-2015
 excerpt: "In 2015 Walmart raised pay for half a million workers, and in October a profit warning took 10% off its shares in a day. Its operating margin fell from 5.6% to about 4% and was still 4.2% ten years later."

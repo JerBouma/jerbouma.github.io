@@ -1,7 +1,7 @@
 ---
 title: "GameStop's 2021 Squeeze: It Sold Shares Into the Rally"
 seo_title: "GameStop's 2021 Short Squeeze: Short Interest, Shares and Cash"
-date: 2032-06-08 15:00:00 +0200
+date: 2031-10-14 15:00:00 +0200
 last_modified_at: 2032-06-08
 permalink: /articles/gamestop-short-squeeze-2021
 excerpt: "In January 2021 GameStop's shares rose to about 18 times their price at the end of 2020, while the shop chain itself kept shrinking. The company sold new shares at the high prices, paid off its bonds, and by January 2025 held almost $5 billion in cash."

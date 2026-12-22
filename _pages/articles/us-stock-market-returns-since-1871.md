@@ -1,7 +1,7 @@
 ---
 title: "US Stock Market Returns Since 1871: $1 Became $35,812"
 seo_title: "US Stock Market Returns History: 1871 to 2024 After Inflation"
-date: 2031-02-18 15:00:00 +0100
+date: 2030-06-25 15:00:00 +0200
 last_modified_at: 2029-01-16
 permalink: /articles/us-stock-market-returns-since-1871
 excerpt: "What a dollar put into American shares in 1871 became after inflation, where most of that return came from, and how long investors sometimes had to wait for it."

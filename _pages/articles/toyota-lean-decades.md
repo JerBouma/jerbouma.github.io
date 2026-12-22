@@ -1,7 +1,7 @@
 ---
 title: "Toyota's Lean Decades: How It Overtook General Motors"
 seo_title: "Toyota's Rise to the Largest Carmaker: Margins and Shares"
-date: 2029-12-25 15:00:00 +0100
+date: 2029-08-07 15:00:00 +0200
 last_modified_at: 2028-06-13
 permalink: /articles/toyota-lean-decades
 excerpt: "Through the 2000s Toyota kept about 9 yen of every 100 in sales as operating profit, while Ford kept less than 2 cents of each dollar. In 2008 Toyota passed General Motors as the largest carmaker, in the year it made its first operating loss since 1938."

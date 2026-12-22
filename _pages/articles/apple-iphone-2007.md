@@ -1,7 +1,7 @@
 ---
 title: "The iPhone: How One Phone Became Two Thirds of Apple"
 seo_title: "iPhone Revenue Share: How One Phone Took Over Apple, 2007 to 2015"
-date: 2030-11-26 15:00:00 +0100
+date: 2030-04-16 15:00:00 +0200
 last_modified_at: 2030-11-26
 permalink: /articles/apple-iphone-2007
 excerpt: "Apple showed the iPhone in January 2007, when it was still a maker of computers and music players. Eight years later the phone brought in two thirds of Apple's revenue, which had grown twelvefold, and the operating margin had more than doubled."

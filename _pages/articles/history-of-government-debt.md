@@ -1,7 +1,7 @@
 ---
 title: "Wars Built Government Debt and Peace Took It Down"
 seo_title: "History of Government Debt: UK and US Debt to GDP Since 1700"
-date: 2031-09-16 15:00:00 +0200
+date: 2031-01-21 15:00:00 +0100
 last_modified_at: 2029-06-05
 permalink: /articles/history-of-government-debt
 excerpt: "For three centuries Britain and the United States borrowed to fight their wars and let the peace that followed wear the debt down, until it rose again after 2007 with no large war to explain it."

@@ -1,7 +1,7 @@
 ---
 title: "Berkshire Hathaway's Long Record: The Lead Came Before 1998"
 seo_title: "Berkshire Hathaway's Long-Term Performance: Book Value and Shares"
-date: 2030-03-19 15:00:00 +0100
+date: 2029-10-09 15:00:00 +0200
 last_modified_at: 2028-07-25
 permalink: /articles/berkshire-hathaway-long-record
 excerpt: "From January 1988 to the day it agreed to buy General Re in June 1998, Berkshire Hathaway's share rose about 36% a year, twice the S&P 500 with dividends. From that day to the end of 2025 it did slightly worse than the index."

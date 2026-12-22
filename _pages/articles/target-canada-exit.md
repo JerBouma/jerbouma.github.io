@@ -1,7 +1,7 @@
 ---
 title: "Target's Canada Exit: Its Only Yearly Loss Since 1985"
 seo_title: "Target Canada: Why Target Left Canada in 2015 and What It Cost"
-date: 2033-12-27 15:00:00 +0100
+date: 2033-05-03 15:00:00 +0200
 last_modified_at: 2033-12-27
 permalink: /articles/target-canada-exit
 excerpt: "Target opened 133 stores in Canada in under two years and closed all of them in January 2015. Canada cost it about $5.1 billion after tax and gave Target a net loss of $1.6 billion for the year, its only yearly loss in the accounts since 1985."

@@ -1,7 +1,7 @@
 ---
 title: "Heineken's Global Growth: Sales Doubled, the Margin Did Not"
 seo_title: "Heineken's Acquisitions: Revenue, Margin, Debt and Shares"
-date: 2033-02-15 15:00:00 +0100
+date: 2032-06-22 15:00:00 +0200
 last_modified_at: 2033-02-15
 permalink: /articles/heineken-global-growth
 excerpt: "From 2008 Heineken bought brewers in Britain, Mexico, Asia and Africa. Its revenue more than doubled to €28.8 billion in 2025, while its operating margin ended about where it started, near 12%."

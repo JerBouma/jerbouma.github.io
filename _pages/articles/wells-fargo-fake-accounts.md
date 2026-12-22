@@ -1,7 +1,7 @@
 ---
 title: "Wells Fargo's Fake Accounts: A Bank Not Allowed to Grow"
 seo_title: "Wells Fargo Fake Accounts Scandal and the Fed's Asset Cap"
-date: 2031-08-19 15:00:00 +0200
+date: 2030-12-03 15:00:00 +0100
 last_modified_at: 2031-10-28
 permalink: /articles/wells-fargo-fake-accounts
 excerpt: "The fines for Wells Fargo's fake accounts were small next to its profit. The Federal Reserve's cap on its size was not: it kept the bank at about $1.95 trillion for seven years while JPMorgan grew by three quarters."

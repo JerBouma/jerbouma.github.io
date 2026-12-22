@@ -1,7 +1,7 @@
 ---
 title: "Deutsche Bank's Long Decline: Nine Tenths Gone by 2019"
 seo_title: "Deutsche Bank's Decline 2007-2019: Losses, Fines and Shares"
-date: 2031-10-21 15:00:00 +0200
+date: 2031-02-25 15:00:00 +0100
 last_modified_at: 2031-10-21
 permalink: /articles/deutsche-bank-decline
 excerpt: "In May 2007 Deutsche Bank's shares stood at a record. Twelve years of thin capital, legal bills, losses and new shares later, they had lost about nine tenths of their value, while the DAX had risen by three quarters."

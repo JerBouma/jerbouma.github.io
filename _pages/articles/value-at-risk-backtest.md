@@ -1,7 +1,7 @@
 ---
 title: "How Value at Risk Models Did in 2008 and 2020"
 seo_title: "Value at Risk Backtest: How VaR Models Did in 2008 and 2020"
-date: 2031-09-23 15:00:00 +0200
+date: 2031-01-28 15:00:00 +0100
 last_modified_at: 2028-03-16
 permalink: /articles/value-at-risk-backtest
 excerpt: "A 99% Value at Risk should be breached on about one day in a hundred. In the autumn of 2008 the usual one-year version for the S&P 500 was breached on 10 days where about one was expected, and none of the models I tested kept its promise."

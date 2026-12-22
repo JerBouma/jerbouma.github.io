@@ -1,6 +1,6 @@
 ---
 title: "Consols History: 263 Years of Britain's Perpetual Bond"
-date: 2034-01-24 15:00:00 +0100
+date: 2033-05-24 15:00:00 +0200
 last_modified_at: 2030-12-31
 permalink: /articles/consols-history
 excerpt: "For 263 years Britain paid interest on a loan it never had to repay. Wars knocked its price down and it came back, but the inflation after 1945 cost its holders most of their money."

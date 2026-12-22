@@ -1,7 +1,7 @@
 ---
 title: "AB InBev's Debt-Fuelled Deals: Beer Bought on Borrowed Money"
 seo_title: "AB InBev, Anheuser-Busch and SABMiller: Debt, Dividend and Shares"
-date: 2032-11-23 15:00:00 +0100
+date: 2032-03-30 15:00:00 +0200
 last_modified_at: 2032-11-23
 permalink: /articles/ab-inbev-sabmiller-debt
 excerpt: "AB InBev borrowed to buy Anheuser-Busch in 2008 and SABMiller in 2016. After the second deal its net debt passed $110 billion, the dividend was halved, and by the end of 2025 the shares stood about half below where they were on the day SABMiller was bought."

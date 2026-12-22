@@ -1,7 +1,7 @@
 ---
 title: "Dash for Cash 2020: Treasury Yields Up 0.64 Points"
 seo_title: "Dash for Cash March 2020 Explained: Treasuries Sold With Shares"
-date: 2034-04-18 15:00:00 +0200
+date: 2033-06-28 15:00:00 +0200
 last_modified_at: 2031-02-25
 permalink: /articles/dash-for-cash-march-2020
 excerpt: "In March 2020, as the pandemic shut down much of the world, investors sold even the safest bonds they had, because what they needed was dollars."

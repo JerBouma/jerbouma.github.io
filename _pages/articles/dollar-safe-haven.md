@@ -1,7 +1,7 @@
 ---
 title: "Does the Dollar Rise When Stock Markets Fall?"
 seo_title: "The Dollar as a Safe Haven: Every US Bear Market Since 1971"
-date: 2033-09-06 15:00:00 +0200
+date: 2032-11-30 15:00:00 +0100
 last_modified_at: 2033-09-06
 permalink: /articles/dollar-safe-haven
 excerpt: "The dollar rose in most US bear markets since 1971, but only since 2008 has it reliably gained in the worst months for US shares."

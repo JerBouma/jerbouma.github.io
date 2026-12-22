@@ -1,6 +1,6 @@
 ---
 title: "AIG's 2008 Bailout: The Insurer That Sold Itself Off"
-date: 2029-02-20 15:00:00 +0100
+date: 2028-12-19 15:00:00 +0100
 last_modified_at: 2028-01-11
 permalink: /articles/aig-2008-bailout
 excerpt: "AIG needed $182 billion of government support in 2008 over contracts that it thought could never cost it a dollar. It spent the years after that selling the company piece by piece."

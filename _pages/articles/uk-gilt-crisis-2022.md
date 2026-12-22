@@ -1,7 +1,7 @@
 ---
 title: "UK Gilt Crisis 2022: The Largest Yield Moves Since 1985"
 seo_title: "UK Gilt Crisis 2022 Explained: Mini-Budget and Pension Funds"
-date: 2029-11-13 15:00:00 +0100
+date: 2029-07-03 15:00:00 +0200
 last_modified_at: 2028-05-23
 permalink: /articles/uk-gilt-crisis-2022
 excerpt: "A budget of tax cuts in September 2022 shook the market for British government bonds, and the investors caught out worst were the pension funds that held the safest ones."

@@ -1,7 +1,7 @@
 ---
 title: "Apple's Buybacks: Borrowing $17 Billion to Shrink Its Shares"
 seo_title: "Apple Buybacks History: The 2013 Bond and Two Fifths Fewer Shares"
-date: 2030-12-24 15:00:00 +0100
+date: 2030-05-07 15:00:00 +0200
 last_modified_at: 2030-12-24
 permalink: /articles/apple-buybacks-2013
 excerpt: "In 2013 Apple held more than $140 billion in cash and still borrowed $17 billion to buy back its own shares. Over the next thirteen years it spent about $816 billion on them, and the number of Apple shares fell by more than two fifths."

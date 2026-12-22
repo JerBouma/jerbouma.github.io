@@ -1,6 +1,6 @@
 ---
 title: "The 2022 LME Nickel Squeeze: $101,365 and Cancelled Trades"
-date: 2034-01-03 15:00:00 +0100
+date: 2033-05-10 15:00:00 +0200
 last_modified_at: 2030-12-17
 permalink: /articles/lme-nickel-squeeze-2022
 excerpt: "In March 2022 the price of nickel in London ran away overnight, and the exchange decided that a morning of trading would not count."

@@ -1,7 +1,7 @@
 ---
 title: "Costco's Membership Model: The Fees Were Most of the Profit"
 seo_title: "Costco's Membership Model: Fees, Margins and Share Price"
-date: 2033-12-06 15:00:00 +0100
+date: 2033-04-12 15:00:00 +0200
 last_modified_at: 2033-12-06
 permalink: /articles/costco-membership-model
 excerpt: "Costco keeps about half the gross margin of Walmart on what it sells, and its membership fees were equal to more than half of its operating profit in every year from 2019 to 2025. Its shares rose about ninetyfold from 1993 to 2025."

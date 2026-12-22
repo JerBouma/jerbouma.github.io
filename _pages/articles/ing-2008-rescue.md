@@ -1,7 +1,7 @@
 ---
 title: "ING's 2008 Rescue: Ten Billion From the State, Then a Split"
 seo_title: "ING in the 2008 Crisis: State Aid, the Split and the Shares"
-date: 2031-12-02 15:00:00 +0100
+date: 2031-04-08 15:00:00 +0200
 last_modified_at: 2031-12-02
 permalink: /articles/ing-2008-rescue
 excerpt: "In October 2008 the Dutch state put 10 billion euros into ING. The bank paid it back with a premium, but Brussels made it sell its insurers, and from its 2007 high to March 2009 the share lost 93%."

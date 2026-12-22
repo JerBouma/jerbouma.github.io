@@ -1,7 +1,7 @@
 ---
 title: "Kraft Heinz's $143 Billion Bid: Unilever Borrowed to Say No"
 seo_title: "Unilever and the 2017 Kraft Heinz Bid: Buybacks and Debt"
-date: 2032-10-12 15:00:00 +0200
+date: 2032-02-17 15:00:00 +0100
 last_modified_at: 2032-10-12
 permalink: /articles/unilever-kraft-heinz-bid-2017
 excerpt: "Kraft Heinz offered about $143 billion for Unilever in February 2017 and walked away two days later. To keep investors on its side, Unilever paid out about €19.5 billion in two years and its debt rose by half."

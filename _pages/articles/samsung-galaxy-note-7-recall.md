@@ -1,7 +1,7 @@
 ---
 title: "Samsung's Galaxy Note 7 Recall: Six Trillion Won, Then a Record"
 seo_title: "Samsung Galaxy Note 7 Recall: Cost, Profit and Share Price"
-date: 2033-05-31 15:00:00 +0200
+date: 2032-10-05 15:00:00 +0200
 last_modified_at: 2033-05-31
 permalink: /articles/samsung-galaxy-note-7-recall
 excerpt: "Samsung put the cost of ending the Galaxy Note 7 in October 2016 at about 6 trillion won of operating profit. Its profit for 2016 still beat 2015, and its shares ended the year 14% above their level before the recall."

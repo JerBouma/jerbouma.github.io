@@ -1,7 +1,7 @@
 ---
 title: "Peloton's Boom and Bust: Sales Doubled, Then Bikes Piled Up"
 seo_title: "Peloton's Boom and Bust: Revenue, Inventory and Shares"
-date: 2032-05-18 15:00:00 +0200
+date: 2031-09-23 15:00:00 +0200
 last_modified_at: 2032-05-18
 permalink: /articles/peloton-boom-and-bust
 excerpt: "Peloton's revenue more than doubled in the first year of the pandemic, and it kept building for that demand after buyers had moved on. By the end of 2021 its unsold stock was six times its level of two years earlier, and at the end of 2025 its shares were worth about a quarter of their first day's close."

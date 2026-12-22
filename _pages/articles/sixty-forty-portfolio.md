@@ -1,7 +1,7 @@
 ---
 title: "60/40 Portfolio History: When Shares and Bonds Both Fell"
 seo_title: "60/40 Portfolio History: Returns From 1871 to 2025"
-date: 2029-03-13 15:00:00 +0100
+date: 2029-01-02 15:00:00 +0100
 last_modified_at: 2027-07-08
 permalink: /articles/sixty-forty-portfolio
 excerpt: "From 1872 to 2025 US shares and bonds both lost money after inflation in 18 of 154 calendar years. In nearly all of them prices were rising fast, which is when a 60/40 portfolio protected least."

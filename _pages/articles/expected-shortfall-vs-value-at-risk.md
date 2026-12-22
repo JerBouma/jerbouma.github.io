@@ -1,7 +1,7 @@
 ---
 title: "Expected Shortfall vs Value at Risk: Did the Switch Help?"
 seo_title: "Expected Shortfall vs Value at Risk: A Test on the S&P 500"
-date: 2031-10-14 15:00:00 +0200
+date: 2031-02-18 15:00:00 +0100
 last_modified_at: 2028-03-23
 permalink: /articles/expected-shortfall-vs-value-at-risk
 excerpt: "On the worst days of the S&P 500 from 1990 to 2025, Expected Shortfall got the size of the loss about right. In a crisis those days still came far too often: 18 in the autumn of 2008, where about two were expected."

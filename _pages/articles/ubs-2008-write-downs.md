@@ -1,7 +1,7 @@
 ---
 title: "UBS's 2008 Write-Downs: Rescued by the Swiss State"
 seo_title: "UBS in the 2008 Crisis: Write-Downs, Losses and the Rescue"
-date: 2031-11-11 15:00:00 +0100
+date: 2031-03-18 15:00:00 +0100
 last_modified_at: 2031-11-11
 permalink: /articles/ubs-2008-write-downs
 excerpt: "UBS lost more than 20 billion francs in 2008 on American mortgage securities it had kept as safe. From its record in June 2007 to March 2009 its shares lost almost nine tenths, and the Swiss state had to step in."

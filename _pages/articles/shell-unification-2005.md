@@ -1,7 +1,7 @@
 ---
 title: "Royal Dutch Shell's Unification: Twin Shares, Two Prices"
 seo_title: "Royal Dutch Shell Unification of 2005 and the Twin-Share Price Gap"
-date: 2033-01-04 15:00:00 +0100
+date: 2032-05-11 15:00:00 +0200
 last_modified_at: 2033-01-04
 permalink: /articles/shell-unification-2005
 excerpt: "For 98 years Shell had two parent companies, Royal Dutch with 60% and Shell Transport with 40%, and their shares often disagreed on what the group was worth. In the late 1990s Royal Dutch cost about a tenth more than its slice justified. The last of that premium went in a single day in July 2002, when Royal Dutch was taken out of the S&P 500, years before the two became one company."

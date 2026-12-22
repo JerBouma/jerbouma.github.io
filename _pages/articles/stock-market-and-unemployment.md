@@ -1,7 +1,7 @@
 ---
 title: "Do Stocks Bottom Before Unemployment Peaks?"
 seo_title: "The Stock Market and Unemployment: US Recessions Since 1957"
-date: 2033-10-18 15:00:00 +0200
+date: 2033-01-11 15:00:00 +0100
 last_modified_at: 2033-10-18
 permalink: /articles/stock-market-and-unemployment
 excerpt: "In every US recession since 1957 the S&P 500 hit its low before unemployment peaked, usually about seven months earlier. By the time the jobless rate turned, shares were already about a third above their low."

@@ -1,7 +1,7 @@
 ---
 title: "Quality Factor Returns: Do Profitable Companies Earn More?"
 seo_title: "Quality Factor Returns: Profitable US Shares Since 1963"
-date: 2030-11-19 15:00:00 +0100
+date: 2030-04-09 15:00:00 +0200
 last_modified_at: 2027-12-09
 permalink: /articles/quality-factor-returns
 excerpt: "Between 1963 and 2025 the most profitable US companies did a little better than the market, and the least profitable ones clearly worse. Most of the gap comes from the weak companies, and a large quality fund only matched the S&P 500."

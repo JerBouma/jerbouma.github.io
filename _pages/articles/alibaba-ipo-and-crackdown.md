@@ -1,7 +1,7 @@
 ---
 title: "Alibaba's IPO and China's Crackdown: Four Fifths Gone"
 seo_title: "Alibaba's 2014 IPO and the 2020 Crackdown: Share Price and Revenue"
-date: 2033-04-19 15:00:00 +0200
+date: 2032-08-24 15:00:00 +0200
 last_modified_at: 2033-04-19
 permalink: /articles/alibaba-ipo-and-crackdown
 excerpt: "Alibaba listed in New York in 2014 in the largest share sale the world had seen. By October 2020 its shares were worth almost five times the offer price; two years of pressure from Beijing later, they had lost four fifths of that and were back below it."

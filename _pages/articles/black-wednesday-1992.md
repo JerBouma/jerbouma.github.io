@@ -1,7 +1,7 @@
 ---
 title: "Black Wednesday 1992: Why the Pound Left the ERM"
 seo_title: "Black Wednesday 1992 Explained: The Pound Leaves the ERM"
-date: 2033-03-15 15:00:00 +0100
+date: 2032-07-20 15:00:00 +0200
 last_modified_at: 2030-06-04
 permalink: /articles/black-wednesday-1992
 excerpt: "On a Wednesday in September 1992 Britain spent a whole day defending the pound and gave up that evening. The years after it went better than many people expected."

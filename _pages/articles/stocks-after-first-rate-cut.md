@@ -1,7 +1,7 @@
 ---
 title: "How Stocks Did After the Fed's First Rate Cut"
 seo_title: "Stocks After the First Fed Rate Cut: 17 Easings, 1957 to 2024"
-date: 2033-11-29 15:00:00 +0100
+date: 2033-02-22 15:00:00 +0100
 last_modified_at: 2033-11-29
 permalink: /articles/stocks-after-first-rate-cut
 excerpt: "After the Fed's first rate cut, the S&P 500 was higher a year later every time no recession followed, by about 15% on average. When a recession began within the year, shares were mostly lower."

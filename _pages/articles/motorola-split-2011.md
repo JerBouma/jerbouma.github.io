@@ -1,7 +1,7 @@
 ---
 title: "Motorola's Split: Phones Went to Google, Radios Paid Off"
 seo_title: "Motorola's 2011 Split: Revenue, Margins and Share Price"
-date: 2031-03-25 15:00:00 +0100
+date: 2030-07-30 15:00:00 +0200
 last_modified_at: 2031-04-15
 permalink: /articles/motorola-split-2011
 excerpt: "Motorola split in two on 4 January 2011. Google bought the phone half for $12.5 billion and agreed to sell it on less than two years after the deal closed, while the half that made police radios had an operating margin of about 26% by 2025."

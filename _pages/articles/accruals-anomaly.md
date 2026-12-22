@@ -1,7 +1,7 @@
 ---
 title: "The Accruals Anomaly Tested: 34 Years of the S&P 500"
 seo_title: "Accruals Anomaly Tested on S&P 500 Companies Since 1990"
-date: 2032-06-01 15:00:00 +0200
+date: 2031-10-07 15:00:00 +0200
 last_modified_at: 2028-06-08
 permalink: /articles/accruals-anomaly
 excerpt: "On accounts up to 2001, the S&P 500 companies with the least profit on paper beat those with the most by about 8 percentage points a year. From 2002 the gap was gone."
