@@ -4,7 +4,7 @@ Writes assets/data/article-charts/dollar-safe-haven.json and nothing else. Every
 
 - daily closes of the ICE US Dollar Index (DX-Y.NYB) from January 1971 and of the S&P 500 (^GSPC) from 1970, both
   from Yahoo Finance (`Toolkit.get_historical_data` with enforce_source="YahooFinance": FinancialModelingPrep has the
-  dollar index only from 2007, and its S&P 500 history is stuck at one value for weeks in early 1993);
+  dollar index only from 2007, and its S&P 500 history is stuck at 330.22 from January 1991 to February 1993);
 - daily exchange rates per US dollar from the Bank for International Settlements (`Economics.get_exchange_rates`).
 
     set -a; . /etc/personal-brand/finance-toolkit.env; set +a

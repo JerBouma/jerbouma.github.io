@@ -4,8 +4,8 @@ seo_title: "The Dollar as a Safe Haven: Every US Bear Market Since 1971"
 date: 2033-09-06 15:00:00 +0200
 last_modified_at: 2033-09-06
 permalink: /articles/dollar-safe-haven
-excerpt: "The dollar rose in five of the seven US bear markets since 1971, but only from 2008 did it reliably gain in the worst months for US shares."
-description: "Is the dollar a safe haven? The dollar index rose in five of seven US bear markets from 1971 to 2025, but only since 2008 has it reliably risen when shares fell."
+excerpt: "The dollar rose in five of the seven US bear markets since 1971, but only from 2008 did it gain on average in the worst months for US shares."
+description: "Is the dollar a safe haven? The dollar index rose in five of seven US bear markets from 1971 to 2025, but only since 2008 has it risen on average when shares fell."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -13,7 +13,7 @@ collection: article
 tags: [Macroeconomics, Tested on Data]
 share: true
 series: ideas
-standfirst: "When markets panic, the world is said to run to the dollar. Half a century of US bear markets shows when that held, and against which currencies the dollar never was a refuge."
+standfirst: "When markets panic, the world is said to run to the dollar. Half a century of US bear markets shows when that held, and against which currencies it did not."
 key_points:
   - "The dollar index rose in five of the seven falls of 20% or more in the S&P 500 since 1971, by 35% in 1980-82 and 18% in 2022, and lost value in 1973-74 and 1987."
   - "From 1971 to 2007 the dollar did nothing special in the worst months for US shares. From 2008 to 2025 it rose 1.9% in the worst tenth of months, against 0.1% in the average month."
@@ -97,9 +97,9 @@ The two largest gains have something besides falling shares in common: high US i
 
 The two losses came when the dollar itself was the problem. In early 1973 it was devalued, which I come back to below. In 1987 it had been falling for two years, since the largest economies agreed in the Plaza Accord of 1985 to push it down, and it kept falling through the crash of October 1987.
 
-## Month by Month the Link Only Appeared After 2008
+## Month by Month the Link Is Strongest Since 2008
 
-Seven bear markets are few. A broader test takes every month since 1971, sorts the months into ten groups by how US shares did, and looks at the dollar in each group. A second measure is the correlation, which shows how closely two series move together, from 0 for not at all to -1 for always in opposite directions. Measured over rolling five-year windows, it changed sign around the financial crisis:
+Seven bear markets are few. A broader test takes every month since 1971, sorts the months into ten groups by how US shares did, and looks at the dollar in each group. A second measure is the correlation, which shows how closely two series move together, from 0 for not at all to -1 for always in opposite directions. Measured over rolling five-year windows, it fell far below zero after the financial crisis:
 
 {% capture code_corr %}
 ```python
@@ -130,15 +130,15 @@ for start, end in [("1971-09", "2007-12"), ("2008-01", "2025-12")]:
 {% endcapture %}
 {% include ft-chart.html id="dsh-corr" src="/assets/data/article-charts.json" label="Rolling five-year correlation of the dollar index with the S&P 500, and the dollar by tenth of months for US shares" code=code_corr mcp="Using monthly closes of the ICE US Dollar Index (DX-Y.NYB) and the S&P 500 from September 1971 to December 2025, what was the correlation of their monthly changes over rolling five-year windows, and how much did the dollar index change on average in the worst tenth of months for the S&P 500 before and after 2008?" %}
 
-**From 2008 to 2025 the dollar index rose 1.9% in the worst tenth of months for US shares, against 0.1% in the average month, while from 1971 to 2007 it did nothing special in those months.** The later gap is too large to be chance. Before 2008 there was no gap at all, and for much of the 1990s the dollar even tended to rise with US shares, in years when a strong US economy drew money into both.
+**From 2008 to 2025 the dollar index rose 1.9% in the worst tenth of months for US shares, against 0.1% in the average month, while from 1971 to 2007 it did nothing special in those months.** The later gap is too large to be chance. Before 2008 there was no gap at all. The link has been there before, though: from the late 1970s to the mid-1980s the correlation was also below zero, as low in 1983 as it was in 2020, and in the 1990s there was little or no link.
 
-The split at 2008 is one I chose after looking at the data, so it overstates how sharp the change was. Over the whole half century the dollar did a little better in the worst months than in others, and that gap on its own could be chance. Ranaldo and Söderlind, studying exchange rates from 1993 to 2008, found that the Swiss franc and the yen gained against the dollar when US shares fell, so in their sample money left the dollar in a crisis.[^rs]
+The split at 2008 is one I chose after looking at the data, so it overstates how sharp the change was. Over the whole period the dollar did a little better in the worst months than in others, and that gap on its own could be chance. Ranaldo and Söderlind, studying exchange rates from 1993 to 2008, found that the Swiss franc and the yen gained against the dollar when US shares fell, so in their sample money left the dollar in a crisis.[^rs]
 
 My reading of the change is that after 2008 far more of the world borrowed in dollars, so a panic anywhere became a scramble for dollars to pay those debts. The data shows the change in behaviour, not its cause.
 
 ## In the Panic Weeks the World Wanted Dollars
 
-The sharpest moves came in the weeks when markets broke down. Daily closes show how the dollar behaved in the three bear markets since 2007:
+The sharpest moves came in the weeks when markets broke down. In each of the three bear markets since 2007 the dollar first drifted, and then jumped when the scramble for cash began:
 
 {% capture code_daily %}
 ```python
@@ -166,11 +166,11 @@ print(dollar.loc["2020-03-20"] / dollar.loc["2020-03-09"] - 1, spx.loc["2020-03-
 {% endcapture %}
 {% include ft-chart.html id="dsh-daily" src="/assets/data/article-charts.json" label="The dollar index and the S&P 500 day by day in the bear markets of 2007-09, 2020 and 2022" code=code_daily mcp="Using daily closes of the ICE US Dollar Index (DX-Y.NYB) and the S&P 500, how did both move from 9 October 2007 to 9 March 2009, from 19 February 2020 to 30 April 2020 and from 3 January 2022 to 12 October 2022?" %}
 
-**After Lehman Brothers failed in September 2008, the dollar index rose 11% in the two months to the November low, while the S&P 500 lost 40%.** In the first nine months of that bear market the dollar had kept falling, to the lowest level in the index's history in the spring of 2008, and it stayed close to that until July. It turned only when the crisis spread from US housing to the world's banks, which had borrowed dollars and now could not roll those loans over.
+**After Lehman Brothers failed in September 2008, the dollar index rose 11% in the two months to the November low, while the S&P 500 lost 40%.** In the first nine months of that bear market the dollar had kept falling, to the lowest level in the index's history in the spring of 2008, and it stayed close to that until mid-July. About half of its rise came before Lehman failed. My reading is that the turn came as the crisis spread from US housing to banks around the world, which had borrowed dollars and found it ever harder to roll those loans over.
 
 March 2020 was the same scramble, faster. The dollar index first fell in the opening days of the sell-off, then rose 8% in nine trading days. It peaked the day after the Federal Reserve opened dollar swap lines with nine more central banks, from Australia and Brazil to Mexico and Sweden, so that they could lend dollars to their own banks.[^fed] Within a week of that peak it had given back half of its gain.
 
-The year 2022 looked different. The dollar climbed steadily from March, when the Fed began to raise rates, and peaked shortly before shares did. Like 1980-82, it was a year of rising US rates more than a panic.
+The year 2022 looked different. The dollar climbed steadily from March, when the Fed began to raise rates, and peaked about two weeks before shares hit their low that October. Like 1980-82, it was a year of rising US rates more than a panic.
 
 ## Where It Misleads: Safe Against Some Currencies Only
 
@@ -194,7 +194,7 @@ for start, end in [("2007-10-09", "2009-03-09"), ("2020-02-19", "2020-03-23"), (
 {% endcapture %}
 {% include ft-chart.html id="dsh-fx" src="/assets/data/article-charts.json" label="Change of the dollar against the yen, Swiss franc, euro, pound, Australian dollar, Korean won and Mexican peso in the US bear markets of 2007-09, 2020 and 2022" code=code_fx mcp="Using the Bank for International Settlements daily exchange rates per US dollar, how much did the dollar rise or fall against the yen, Swiss franc, euro, pound, Australian dollar, Korean won and Mexican peso from 9 October 2007 to 9 March 2009, from 19 February to 23 March 2020 and from 3 January to 12 October 2022?" %}
 
-**In 2007-09 the dollar gained 70% against the Korean won and 47% against the pound, but it lost 15% against the yen.** Against the Swiss franc it hardly moved. The dollar was a refuge from the currencies of countries that depend on foreign money, such as Korea, Mexico and Australia, but the yen and the franc were the havens from the dollar, as Ranaldo and Söderlind found. In 2022, when the crash came from rising US rates, the dollar gained against the yen as well.
+**In 2007-09 the dollar gained 70% against the Korean won and 47% against the pound, but it lost 15% against the yen.** Against the Swiss franc it hardly moved. The dollar was a refuge from the currencies of countries that depend on foreign money, such as Korea, Mexico and Australia, but in that crash the yen and the franc were the havens from the dollar, as Ranaldo and Söderlind found. In 2022, when the crash came from rising US rates, the dollar gained against the yen and the franc as well.
 
 Where the line is drawn matters too. The S&P 500 also fell by between 15% and 20% from a record close four times: in 1990, after Iraq invaded Kuwait, in 1998, during Russia's default, at the end of 2018, while the Fed was still raising rates, and in the spring of 2025, after the US announced broad new import tariffs. The dollar fell in three of those four. With a 15% line, it rose in six of 11 falls, close to a coin toss. In 2025 the sell-off started in US policy, and the dollar went down with US shares.
 
@@ -202,7 +202,7 @@ The opposite correction applies to 1973-74. That bear market began in January 19
 
 ## What This Means for a Currency Hedge
 
-The textbook claim holds in its own terms: over the crashes since 2008, the world's reserve currency gained when shares fell, as Maggiori's model predicts. For an investor outside the US who owns US shares without a currency hedge, that rise softens the fall. Measured in euros, the S&P 500 lost clearly less than in dollars in three of the seven bear markets:
+The textbook claim holds in its own terms: in the three bear markets since 2007, the world's reserve currency gained while shares fell, as Maggiori's model predicts. For an investor outside the US who owns US shares without a currency hedge, that rise softens the fall. Measured in euros, the S&P 500 lost clearly less than in dollars in three of the seven bear markets:
 
 {% capture code_eur %}
 ```python
@@ -228,7 +228,7 @@ print(pd.DataFrame({peak: {"In dollars": spx.loc[low] / spx.loc[peak] - 1, "In e
 
 **In euros, the S&P 500 lost 13% in the 2022 bear market instead of 25%, and 52% in 2007-09 instead of 57%.** In 1980-82 the dollar's rise made up for almost all of the fall. But in 1973-74 and 1987 a German investor lost more than an American one, and in 2000-02 and 2020 the currency made little difference.
 
-For a professional, the dollar has been a crisis hedge for the period since 2008, and the half century before shows that this can change. Since 2008 it rose in the worst months for shares, and most of all in the panic weeks when the world needed dollars to pay its debts. In the decades before, it didn't, and when the trouble came from US policy, in 1973, 1987 and 2025, it fell with US shares. Even then it was no haven against the yen or the franc. A hedging policy that counts on the dollar to rise in the next crash is relying on one regime, and the series to watch is the rolling correlation of the dollar with US shares: as long as it stays well below zero, the unhedged dollar works as a cushion, and as it moves back towards zero, that cushion goes. [Gold's record in the same bear markets](/articles/gold-stock-market-crashes) points the same way: a diversifier that helped in most crashes, without paying out in every one.
+For a professional, the dollar has been a crisis hedge for the period since 2008, and the decades before show that this can change. Since 2008 it rose on average in the worst months for shares, and most of all in the panic weeks when the world needed dollars to pay its debts. In the decades before, it didn't, and in 1973, 1987 and the spring of 2025 it fell with US shares. Even in 2007-09 it lost against the yen. A hedging policy that counts on the dollar to rise in the next crash is relying on one period's behaviour. The rolling correlation of the dollar with US shares shows whether that behaviour holds, but it looks back five years: it stood well below zero at the end of 2024 and gave no warning before the dollar fell with shares in 2025. [Gold's record in the same bear markets](/articles/gold-stock-market-crashes) points the same way: a diversifier that helped in most crashes, without paying out in every one.
 
 [^mag]: [Matteo Maggiori, Financial Intermediation, International Risk Sharing, and Reserve Currencies, American Economic Review, 2017](https://doi.org/10.1257/aer.20130479){:target="_blank"}
 [^ice]: [ICE Futures U.S., US Dollar Index (USDX) brochure](https://www.ice.com/publicdocs/ICE_USDX_Brochure.pdf){:target="_blank"}
@@ -243,7 +243,7 @@ For a professional, the dollar has been a crisis hedge for the period since 2008
 
 **What I did to it:** a bear market runs from a record close of the S&P 500 to the lowest close before the next record, with a fall of at least 20% (15% for the check), and the dollar is measured between the closes of the same two days. For the test by month, I sorted the months by the S&P 500's change into ten groups and averaged the dollar index's monthly change in each, separately for September 1971 to December 2007 (436 months) and January 2008 to December 2025 (216 months). The worst tenth against the other months gives a t-value of 2.9 after 2008, -0.1 before and 1.9 over the whole period; the correlation of the monthly changes is -0.46 after 2008 and -0.01 before. The S&P 500 in euros uses the daily rate of euros per dollar, with the Deutschmark converted at 1.95583 before 1999.
 
-**Limits:** seven bear markets are few, and the split at 2008 was chosen after looking at the data. The dollar index leaves out the currencies of China, Mexico, Korea and other large trading partners, and against those the dollar rose far more in the crashes since 2007 than the index shows. Rates of the peso and the won were managed or pegged for parts of the period, so they are only compared after 2007. FinancialModelingPrep has the dollar index only from 2007, and its S&P 500 history shows one price for several weeks in early 1993, so both come from Yahoo Finance.
+**Limits:** seven bear markets are few, and the split at 2008 was chosen after looking at the data. The dollar index leaves out the currencies of China, Mexico, Korea and other large trading partners, and against those the dollar rose far more in the crashes since 2007 than the index shows. Rates of the peso and the won were managed or pegged for parts of the period, so they are only compared after 2007.
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which reads daily prices and the Bank for International Settlements' exchange rates ([Economics docs](/projects/financetoolkit/docs/economics)). The Python button on each chart shows the code and the MCP button a question that returns the data behind it.
 
