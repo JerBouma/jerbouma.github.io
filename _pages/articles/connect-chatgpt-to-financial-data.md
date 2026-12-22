@@ -2,7 +2,7 @@
 title: How to Connect ChatGPT to Live Financial Data for Stock Analysis
 seo_title: "Connect ChatGPT to Live Financial Data"
 date: 2026-12-16 15:00:00 +0100
-last_modified_at: 2026-12-16
+last_modified_at: 2026-12-23
 permalink: /articles/connect-chatgpt-to-financial-data
 excerpt: "A language model has no financial statements to calculate a cost of capital or a cash conversion cycle from. With the free, hosted Finance Toolkit MCP server you add live financial data and 1400+ analysis methods to ChatGPT as a plugin in five steps, with nothing to install."
 description: "Connect ChatGPT to live financial data with the free Finance Toolkit MCP server: five steps, then valuation, solvency, factor exposures and macro data."
@@ -29,7 +29,7 @@ cover:
 ---
 A language model has no price feed and no database of filings. When you ask it for Walmart's price-to-earnings ratio, the number comes from training data that may be a year or more old, or from a web page that used its own definition. It gets harder with a ratio that has to be calculated, such as a cost of capital or a cash conversion cycle, where a model that works from memory tends to produce plausible-sounding mistakes.
 
-This can be solved by giving ChatGPT a tool that fetches the data and does the calculation. The [Model Context Protocol](https://modelcontextprotocol.io){:target="_blank"} (MCP) is the open standard for this, which ChatGPT supports, and I built the [Finance Toolkit MCP server](/projects/financetoolkit/mcp) on top of it, a free, hosted server that connects ChatGPT to financial statements, 80+ ratios, valuation models, risk and performance metrics, technical indicators and macro data for 60+ countries. Every calculation runs through the open-source [Finance Toolkit](/projects/financetoolkit), so the chat shows the same number you would get by running the code yourself.
+This can be solved by giving ChatGPT a tool that fetches the data and does the calculation. The [Model Context Protocol](https://modelcontextprotocol.io){:target="_blank"} (MCP) is the open standard for this, and ChatGPT supports it. I built the [Finance Toolkit MCP server](/projects/financetoolkit/mcp) on top of it. It is a free, hosted server that connects ChatGPT to financial statements, 80+ ratios, valuation models, risk and performance metrics, technical indicators and macro data for 60+ countries. Every calculation runs through the open-source [Finance Toolkit](/projects/financetoolkit), so the chat shows the same number you would get by running the code yourself.
 
 <div class="ca-strip">
   <div><strong>5 steps</strong><span>to add the server to ChatGPT as a plugin</span></div>
@@ -73,11 +73,11 @@ ChatGPT adds a custom MCP server as a plugin. In the web app:
 
 You don't have to install or update anything, since the hosted server always runs the latest Finance Toolkit release.
 
-In a Business, Enterprise or Edu workspace the admin decides who may add a custom server, so if the **+** button offers none there, ask your admin. The [Finance Toolkit MCP server](/projects/financetoolkit/mcp#remote-chatgpt) page keeps these steps current when ChatGPT's menus change.
+In a Business, Enterprise or Edu workspace the admin decides who may add a custom server, so if the **+** button doesn't offer one there, ask your admin. The [Finance Toolkit MCP server](/projects/financetoolkit/mcp#remote-chatgpt) page keeps these steps current when ChatGPT's menus change.
 
 ## Connecting Codex
 
-Codex, OpenAI's coding agent for the terminal, takes the same server with two commands. The first registers it:
+Codex, OpenAI's coding agent for the terminal, connects to the same server with two commands. The first registers it:
 
 ```bash
 codex mcp add finance-toolkit --url https://financetoolkit.jeroenbouma.com/mcp
@@ -118,7 +118,7 @@ Costco has the highest multiple in every year, and the two lines below it moved 
 
 {% include ft-chart.html id="gptft-valuation" src="/assets/data/article-charts.json" label="Price to earnings and EV to EBITDA of Walmart, Costco and Target" %}
 
-Walmart's price-to-earnings ratio went from 28.8 in 2023 to 43.7 in 2025, while Target's fell from 16.3 to 13.0. The second tab shows the same on EV/EBITDA, which also counts the debt: Walmart rose from 13.0 to 23.1 in two years.
+Walmart's price-to-earnings ratio went from 28.8 in 2023 to 43.7 in 2025, while Target's fell from 16.3 to 13.0. The second tab shows the same on EV/EBITDA, which compares the value of a company, debt included, with its operating result before depreciation: Walmart rose from 13.0 to 23.1 in two years.
 
 <div class="ca-take"><p>Costco is the most expensive on both multiples, but Walmart's valuation changed the most, with an EV/EBITDA that nearly doubled in two years.</p></div>
 
@@ -144,9 +144,9 @@ EBITDA interest coverage is the number of times the operating result before depr
 
 {% include ft-chart.html id="gptft-airlines" src="/assets/data/article-charts.json" label="EBITDA interest coverage and debt to assets of Delta, United and American Airlines" %}
 
-None of the three is back at its 2019 coverage. Delta comes closest in balance sheet terms: its debt was 26.0% of assets in 2025, below the 26.7% of 2019. American earned its interest 2.1 times in 2025, less than half of the 4.9 times of 2019, and debt still makes up 58% of its assets.
+None of the three is back at its 2019 coverage. On the balance sheet Delta has done best: its debt was 26.0% of assets in 2025, below the 26.7% of 2019. American earned its interest 2.1 times in 2025, less than half of the 4.9 times of 2019, and debt still makes up 58% of its assets.
 
-<div class="ca-take"><p>The order is the same as before 2020: Delta, United, American. Delta's balance sheet is back at its 2019 level, and American's is not.</p></div>
+<div class="ca-take"><p>The order is the same as before 2020: Delta carries its debt best, then United, then American. Delta's balance sheet is back at its 2019 level, and American's is not.</p></div>
 
 ### What is the cost of capital of ExxonMobil and Chevron? {#cost-of-capital}
 
@@ -154,13 +154,13 @@ None of the three is back at its 2019 coverage. Delta comes closest in balance s
 
 <div class="ca-nums"><span><b>6.2%</b>ExxonMobil WACC 2025</span><span><b>6.5%</b>Chevron WACC 2025</span><span><b>6.6% vs 7.1%</b>cost of equity</span></div>
 
-The WACC weighs the return shareholders require and the interest lenders receive by their share in the financing. For both oil majors it stayed between 4.8% and 6.5% over six years:
+The weighted average cost of capital (WACC) is the average of the return shareholders require and the interest lenders receive, each weighted by its share in the financing. For both oil majors it stayed between 4.8% and 6.5% over six years:
 
 {% include ft-chart.html id="gptft-wacc" src="/assets/data/article-charts.json" label="Weighted average cost of capital, cost of equity and cost of debt of ExxonMobil and Chevron" %}
 
-The first two tabs look alike because there is so little debt. Debt was 8% of ExxonMobil's capital at market value in 2025 and 13% of Chevron's, so the WACC of both is close to the cost of equity. The answer also lists each input, from the market value of equity to the tax rate, which is where you check a number like this.
+The WACC looks a lot like the cost of equity because there is so little debt. Debt was 8% of ExxonMobil's capital at market value in 2025 and 13% of Chevron's, so the cost of debt counts for little. The answer also lists each input, from the market value of equity to the tax rate, so you can check a number like this.
 
-<div class="ca-take"><p>With so little debt, the cost of capital of an oil major is essentially its cost of equity, and that moves with beta and the risk-free rate.</p></div>
+<div class="ca-take"><p>With so little debt, the cost of capital of an oil major is essentially its cost of equity, and that moves with beta (how strongly the share moves with the market) and the risk-free rate.</p></div>
 
 ### How have the dividend yields of three dividend payers moved? {#dividend-yields}
 
@@ -168,7 +168,7 @@ The first two tabs look alike because there is so little debt. Debt was 8% of Ex
 
 <div class="ca-nums"><span><b>2.5%</b>Johnson &amp; Johnson 2025</span><span><b>2.6%</b>Procter &amp; Gamble</span><span><b>2.3%</b>McDonald's</span></div>
 
-All three stayed between 2.0% and 3.6% for ten years, with one clear jump:
+All three stayed between 2.0% and 3.6% for ten years, with a few jumps:
 
 {% include ft-chart.html id="gptft-dividends" src="/assets/data/article-charts.json" label="Dividend yield of Johnson & Johnson, Procter & Gamble and McDonald's" %}
 
@@ -182,13 +182,13 @@ Johnson & Johnson's yield rose to 3.4% in 2024 and was back at 2.5% a year later
 
 <div class="ca-nums"><span><b>$441.60</b>close on December 10</span><span><b>$440.71</b>lower band</span><span><b>$486.00</b>20-day average</span></div>
 
-Bollinger Bands sit two standard deviations above and below the 20-day moving average, so they widen when the price starts to move more. The right-hand side of the chart is where to look:
+Bollinger Bands sit above and below the average price of the last 20 days, at a distance of two standard deviations (a measure of how much the price swings), so they widen when the price starts to move more. The right-hand side of the chart is where to look:
 
 {% include ft-chart.html id="gptft-bollinger" src="/assets/data/article-charts.json" label="Microsoft's weekly close with its Bollinger Bands in 2026" %}
 
 On December 10 Microsoft closed at $441.60, less than a dollar above its lower band. Of the 50 weekly closes in the chart, five were below the lower band: one in January, two in March and two in the last four weeks. The second one in March, at $354.64, is the lowest weekly close of the year.
 
-<div class="ca-take"><p>Closes below the lower band come in clusters during a fall. They tell you that the move is large compared to the last 20 days, but you can't tell from them whether it is over.</p></div>
+<div class="ca-take"><p>Closes below the lower band come in clusters during a fall. They tell you that the move is large compared to the last 20 days, but they don't tell you whether it is over.</p></div>
 
 ### Which factor tilts do ExxonMobil, JPMorgan and Netflix have? {#factor-exposures}
 
@@ -196,11 +196,11 @@ On December 10 Microsoft closed at $441.60, less than a dollar above its lower b
 
 <div class="ca-nums"><span><b>1.02</b>ExxonMobil value slope</span><span><b>0.97</b>JPMorgan Chase</span><span><b>−0.27</b>Netflix</span></div>
 
-The model explains a share's daily return with five factors: the market, size, value, profitability and investment. The value bars separate the three companies the most:
+The model explains a share's daily return with five factors: the market, size, value, profitability and investment. A slope says how strongly the share moves along with a factor. The value bars separate the three companies the most:
 
 {% include ft-chart.html id="gptft-factors" src="/assets/data/article-charts.json" label="Fama and French five-factor slopes of ExxonMobil, JPMorgan Chase and Netflix" %}
 
-ExxonMobil and JPMorgan Chase move with value stocks, with slopes of 1.02 and 0.97, and Netflix moves against them at −0.27. All three have a negative size slope, which is what you expect of large companies. ExxonMobil's market slope of 0.78 is the lowest of the three.
+ExxonMobil and JPMorgan Chase move with value stocks (shares that are cheap compared with their book value), with slopes of 1.02 and 0.97, and Netflix moves against them at −0.27. All three have a negative size slope, which is what you expect of large companies. ExxonMobil's market slope of 0.78 is the lowest of the three.
 
 <div class="ca-take"><p>An oil major and a bank share a value tilt of about 1, while Netflix is the growth stock of the three. The chart's Notes give the fit of each regression.</p></div>
 
@@ -244,7 +244,7 @@ Real house prices are prices after inflation, here as an index with 2015 at 100.
 
 German real house prices peaked at 145.4 at the end of 2021 and stood at 114.1 in the second quarter of 2026, a fall of 21.5%. The Netherlands fell first, to 95.9 in early 2014, and reached a record of 157.9 in the first quarter of 2026. The United States has moved sideways just under its late-2024 high of 154.8.
 
-<div class="ca-take"><p>After inflation, a German house has lost a fifth of its value since 2021, while Dutch prices are at a record.</p></div>
+<div class="ca-take"><p>After inflation, a German house has lost a fifth of its value since 2021, while Dutch prices reached a record in early 2026.</p></div>
 
 Every answer maps to a documented Finance Toolkit method, so you can look up exactly how a number was calculated in the [documentation](/projects/financetoolkit/docs). The [Playground](/projects/mcp-chat?server=ft) has the server's answers to many more questions.
 
@@ -258,8 +258,8 @@ Every answer maps to a documented Finance Toolkit method, so you can look up exa
 
 <div class="ca-cards ca-cards--3">
   <div><i class="ca-icon fas fa-at" aria-hidden="true"></i><p class="ca-card-title">Select the plugin</p><p>Type <code>@</code> and pick <em>Finance Toolkit</em> at the start of a chat, so the question goes to the server.</p></div>
-  <div><i class="ca-icon fas fa-calendar-days" aria-hidden="true"></i><p class="ca-card-title">Name the period</p><p>"Since 2020" avoids ChatGPT picking a range for you. Company data follows fiscal years: January for Walmart and Home Depot, August for Costco.</p></div>
-  <div><i class="ca-icon fas fa-book" aria-hidden="true"></i><p class="ca-card-title">Ask for the definition</p><p>P/E and WACC have several definitions. Ask "which formula was used?" and look it up, as every one is documented.</p></div>
+  <div><i class="ca-icon fas fa-calendar-days" aria-hidden="true"></i><p class="ca-card-title">Name the period</p><p>Saying "since 2020" stops ChatGPT from picking a range for you. Company data follows fiscal years: January for Walmart and Home Depot, August for Costco.</p></div>
+  <div><i class="ca-icon fas fa-book" aria-hidden="true"></i><p class="ca-card-title">Ask for the definition</p><p>P/E and WACC have several definitions. Ask "which formula was used?" and look it up, since every one is documented.</p></div>
   <div><i class="ca-icon fas fa-magnifying-glass" aria-hidden="true"></i><p class="ca-card-title">Check the source</p><p>Each answer from the server names its source: the Finance Toolkit for what it calculates, otherwise the publisher of the data. Ask to have it shown.</p></div>
   <div><i class="ca-icon fas fa-gauge" aria-hidden="true"></i><p class="ca-card-title">Mind the free plan</p><p>FMP's free plan allows 250 requests a day and five years of history, so the ten-year questions here need a paid plan.</p></div>
   <div><i class="ca-icon fas fa-code" aria-hidden="true"></i><p class="ca-card-title">Build on it</p><p>In Codex, ask for the notebook or script around the answer. The numbers still come from the server.</p></div>
@@ -278,6 +278,6 @@ The same server works with any MCP-compatible client, each with step-by-step ins
   <a href="/projects/financetoolkit/mcp#remote-cursor"><i class="fas fa-i-cursor" aria-hidden="true"></i>Cursor<i class="fas fa-arrow-right ca-clients__go" aria-hidden="true"></i></a>
 </div>
 
-Clients that only support the stdio transport can use the local installation. If you would rather skip the assistant altogether, the [Finance Toolkit](/projects/financetoolkit) Python library exposes the same 1400+ methods directly. Problems or ideas for a new tool are welcome as an issue on [GitHub](https://github.com/JerBouma/FinanceToolkit/issues){:target="_blank"}.
+Clients that can only talk to a server on your own machine (the stdio transport) can use the local installation. If you would rather skip the assistant altogether, the [Finance Toolkit](/projects/financetoolkit) Python library gives you the same 1400+ methods directly. Problems or ideas for a new tool are welcome as an issue on [GitHub](https://github.com/JerBouma/FinanceToolkit/issues){:target="_blank"}.
 
 {% include ft-charts-script.html %}
