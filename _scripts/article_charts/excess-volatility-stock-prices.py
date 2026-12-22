@@ -75,7 +75,7 @@ charts["exv-pstar"] = {
             "label": "1871 to 1979",
             "type": "line",
             "title": "US share prices and the value of the dividends that followed",
-            "subtitle": "real price in January and p*, both divided by the long-run growth trend of the price, average price = 100, 1871 to 1979",
+            "subtitle": "against the long-run trend of the price, average price = 100, 1871 to 1979",
             "x": [str(y) for y in paper.index],
             "series": [
                 {"name": "Price", "data": r(paper["Price"])},
@@ -89,7 +89,7 @@ charts["exv-pstar"] = {
             "label": "1871 to 2025",
             "type": "line",
             "title": "US share prices and the value of the dividends that followed",
-            "subtitle": "real price in January and p*, both divided by the long-run growth trend of the price, average price = 100, 1871 to 2025",
+            "subtitle": "against the long-run trend of the price, average price = 100, 1871 to 2025",
             "x": [str(y) for y in full.index],
             "series": [
                 {"name": "Price", "data": r(full["Price"])},
@@ -102,7 +102,7 @@ charts["exv-pstar"] = {
     ],
     "source": SOURCE,
     "note": [
-        "p* is the value in each January of the dividends the S&P Composite actually paid in the years after it, discounted at one constant rate. As in Shiller (1981), price and dividends are first divided by the long-run growth trend of the price, the discount rate is the average dividend over the average price (4.6% a year on top of that trend from 1871 to 1979, 3.8% from 1871 to 2025), and the dividends after the last year are valued at the average detrended price.",
+        "The price is the real S&P Composite price in January. p* is the value in each January of the dividends the S&P Composite actually paid in the years after it, discounted at one constant rate. As in Shiller (1981), price and dividends are first divided by the long-run growth trend of the price, the discount rate is the average dividend over the average price (4.6% a year on top of that trend from 1871 to 1979, 3.8% from 1871 to 2025), and the dividends after the last year are valued at the average detrended price.",
         "Shiller deflated with wholesale prices and found price swings 5.6 times those of p* for 1871 to 1979; with consumer prices, as in his current data, the same method gives 3.8. From about 2000 on, half or more of p* is the value assumed for the dividends after 2025, so its last decades say little.",
         "January figures miss both the 1929 peak and the 1932 low.",
     ],
@@ -127,13 +127,13 @@ print("full period:", full_ratio)
 charts["exv-swings"] = {
     "type": "bar",
     "title": "How much more US share prices moved than dividends",
-    "subtitle": "standard deviation of the change in the real price divided by that of the real dividend, December to December, over one, five and ten years",
+    "subtitle": "price swings divided by dividend swings, after inflation, 1871 to 2025",
     "x": ["One year", "Five years", "Ten years"],
     "series": [{"name": name, "data": data} for name, data in swings.items()],
     "format": "multiple",
     "source": SOURCE,
     "note": [
-        "A value of 1 means prices moved as much as dividends, which is what a constant required return and dividends that wander without returning to a trend would give: the price then stays a fixed multiple of the dividend. Changes are in logarithms of the real price and the real dividend (twelve-month dividends) in December, with overlapping five- and ten-year windows.",
+        "Each bar is the standard deviation of the change in the logarithm of the real price, December to December, divided by that of the real twelve-month dividend, over one, five and ten years. A value of 1 means prices moved as much as dividends, which is what a constant required return and dividends that wander without returning to a trend would give: the price then stays a fixed multiple of the dividend. Changes are in logarithms of the real price and the real dividend (twelve-month dividends) in December, with overlapping five- and ten-year windows.",
         "Over 1871 to 2025 as a whole the ratio is {} over one year, {} over five and {} over ten.".format(*full_ratio),
     ],
 }
@@ -146,7 +146,7 @@ print("price/dividend 1980-2025 median", round(price_dividend.loc[1980:].median(
 charts["exv-ratio"] = {
     "type": "line",
     "title": "Price-to-dividend ratio of US shares",
-    "subtitle": "S&P Composite price in December divided by the dividends of the past twelve months, 1871 to 2025",
+    "subtitle": "December price over twelve-month dividends, 1871 to 2025",
     "x": [str(y) for y in price_dividend.index],
     "series": [{"name": "Price-to-dividend ratio", "data": r(price_dividend)}],
     "format": "number",
@@ -172,7 +172,7 @@ print("1929-1932 p* with interest rates:", round(varying.loc[1932, "p*"] / varyi
 charts["exv-rates"] = {
     "type": "line",
     "title": "US share prices and the value of later dividends at changing interest rates",
-    "subtitle": "real price in January, p* at a constant rate and p* at the real long-term interest rate plus a constant premium, all divided by the long-run growth trend of the price, average price = 100, 1881 to 1979",
+    "subtitle": "against the long-run trend of the price, average price = 100, 1881 to 1979",
     "x": [str(y) for y in varying.index],
     "series": [
         {"name": "Price", "data": r(varying["Price"])},
@@ -184,7 +184,7 @@ charts["exv-rates"] = {
     "markers": [{"x": "1929", "label": "1929 crash"}],
     "source": SOURCE,
     "note": [
-        "The real long-term interest rate is Shiller's long-term government bond yield in January minus the average consumer price inflation of the ten years before, a rough stand-in for the inflation investors expected. A constant premium brings its average to the constant rate, so both versions of p* discount at the same rate on average. The data starts in 1881 because the inflation average needs ten years.",
+        "p* at interest rates discounts with the real long-term interest rate plus a constant premium. The real long-term interest rate is Shiller's long-term government bond yield in January minus the average consumer price inflation of the ten years before, a rough stand-in for the inflation investors expected. A constant premium brings its average to the constant rate, so both versions of p* discount at the same rate on average. The data starts in 1881 because the inflation average needs ten years.",
         "Over 1881 to 1979 the price swung {:.1f} times as much as p* at a constant rate and {:.1f} times as much as p* at interest rates. The correlation of the price with p* fell from {:.2f} to {:.2f}.".format(swing_ratio(constant), swing_ratio(varying), constant["Price"].corr(constant["p*"]), varying["Price"].corr(varying["p*"])),
     ],
 }
@@ -216,14 +216,41 @@ payout = (dividend / shiller["Real Earnings"].groupby(years).mean()).loc[1871:19
 earnings_based, _ = ex_post_rational_price(1871, 1979, cash=shiller["Real Earnings"].groupby(years).mean() * payout)
 print("earnings-based p*:", round(swing_ratio(earnings_based), 2), "payout", round(payout, 2))
 
+# the same test when dividends return to their trend (persistence 0.9 a year) and the price is
+# the present value of the dividends investors then expect
+rng_trend = np.random.default_rng(1979)
+rate_trend = 0.0462 + growth.mean()  # Shiller's discount rate for 1871 to 1979 plus trend growth
+horizon = np.arange(400)
+trend_ratios = []
+for _ in range(1000):
+    shocks = rng_trend.normal(0, growth.std(), 109)
+    gap = np.zeros(109)
+    for i in range(1, 109):
+        gap[i] = 0.9 * gap[i - 1] + shocks[i]
+    d = np.exp(growth.mean() * np.arange(109) + gap)
+    p = np.array([np.sum((1 + rate_trend) ** -(horizon + 1) * np.exp(growth.mean() * (i + horizon) + 0.9 ** horizon * gap[i])) for i in range(109)])
+    t = np.arange(109)
+    trend = np.exp(np.polyfit(t, np.log(p), 1)[0]) ** t
+    p_detrended, d_detrended = p / trend, d / trend
+    rate = d_detrended.mean() / p_detrended.mean()
+    p_star = np.empty(109)
+    value = p_detrended.mean()
+    for i in range(108, -1, -1):
+        value = (value + d_detrended[i]) / (1 + rate)
+        p_star[i] = value
+    trend_ratios.append(p_detrended.std() / p_star.std())
+trend_ratios = np.array(trend_ratios)
+print("dividends around a trend: median", round(np.median(trend_ratios), 2), "95th percentile", round(np.percentile(trend_ratios, 95), 2), "max", round(trend_ratios.max(), 2), "share above 1", round((trend_ratios > 1).mean(), 2))
+
 edges = [0, 1, 2, 3, 4, 5, np.inf]
 labels = ["Below 1", "1 to 2", "2 to 3", "3 to 4", "4 to 5", "5 or more"]
 shares = [float(((ratios >= low) & (ratios < high)).mean()) for low, high in zip(edges[:-1], edges[1:])]
 print("shares", [round(x, 3) for x in shares])
 charts["exv-random"] = {
     "type": "bar",
-    "title": "Shiller's test on 5,000 random histories with rational prices",
-    "subtitle": "share of histories by price swings divided by p* swings over 109 years, when the price is always the same multiple of a dividend that follows a random walk",
+    "cards": False,
+    "title": "Shiller's test on random histories with rational prices",
+    "subtitle": "share of 5,000 histories of 109 years, by price swings divided by p* swings",
     "x": labels,
     "series": [{"name": "Share of random histories", "data": [round(x, 3) for x in shares]}],
     "format": "percent",
@@ -232,6 +259,7 @@ charts["exv-random"] = {
     "note": [
         "Each history draws 109 years of yearly real dividend growth with the average ({:.1%}) and volatility ({:.1%}) of the S&P Composite from 1872 to 1979. The price is always the dividend divided by 4.5%, which is what a constant required return gives when dividends follow a random walk, so it never moves more than the news justifies. Each history then goes through the same detrending and p* calculation as the real data.".format(growth.mean(), growth.std()),
         "All {:,} histories came out above 1, the bound Shiller tested, and {:.1%} of them reached the US value of {:.1f}.".format(len(ratios), (ratios >= actual).mean(), actual) if (ratios > 1).all() else "{:.0%} of the histories came out above 1, the bound Shiller tested, and {:.1%} reached the US value of {:.1f}.".format((ratios > 1).mean(), (ratios >= actual).mean(), actual),
+        "When dividends instead return to their trend (each year 90% of the gap to the trend is still there) and the price is the value of the dividends investors then expect, the same test gives a median of {:.1f}, and the highest of 1,000 histories reached {:.1f}, far below the US value.".format(np.median(trend_ratios), trend_ratios.max()),
     ],
 }
 
