@@ -161,7 +161,7 @@ def main():
         "source": SOURCE,
         "note": [
             "Each December, the members of the S&P 500 with more than 200 days of returns and volume that year are sorted into five equal groups on Amihud's illiquidity: the average of the daily absolute return divided by the dollar volume of that day. The top and bottom 1% are left out, as in Amihud (2002). Each group is held with equal weights through the next year, rebalanced monthly.",
-            "Least minus most liquid fifth: 1.7% a year from 1990 to 2025 (t-value 1.0), -0.3% from 2010 to 2025 (t-value -0.2). Returns are price returns, before costs.",
+            "Least minus most liquid fifth: 1.7% a year from 1990 to 2025 (t-value 1.0), -0.3% from 2010 to 2025 (t-value -0.2). Returns include dividends and are before costs.",
         ],
         "tabs": [
             {"label": "Return a year", "type": "bar", "subtitle": "Compounded return a year of each fifth, equal-weighted, January 1990 to December 2025", "format": "percent", "x": LABELS, "series": [{"name": "Return a year", "data": [r(v) for v in returns_a_year]}]},
@@ -171,8 +171,10 @@ def main():
     }
 
     # how much of the gap is size, value and momentum
-    sets = {"Return gap": [], "After market and size": ["Mkt-RF", "SMB"], "After four factors": ["Mkt-RF", "SMB", "HML", "MOM"]}
+    sets = {"Return gap": [], "After market risk": ["Mkt-RF"], "After four factors": ["Mkt-RF", "SMB", "HML", "MOM"]}
     full = {k: regression(spread, factors, v) for k, v in sets.items()}
+    excess = groups.sub(factors.loc[groups.index, "RF"], axis=0)
+    betas = [regression(excess[g], factors, ["Mkt-RF"])[2]["Mkt-RF"] for g in range(5)]
     recent = {k: regression(spread.loc["2010":], factors, v) for k, v in sets.items()}
     stats["size"] = {"full": full, "recent": recent}
     charts["liq-size"] = {
@@ -182,7 +184,7 @@ def main():
         "source": SOURCE,
         "note": [
             "Alpha: the intercept of a regression of the monthly return of the least minus the most liquid fifth on the factors named, times 12. Four factors: market (Mkt-RF), size (SMB), value (HML) and momentum (MOM).",
-            f"From 1990 to 2025 the gap loads {full['After four factors'][2]['SMB']:.2f} on size and {full['After four factors'][2]['HML']:.2f} on value. None of the gaps or alphas is far enough from zero to rule out chance: the t-values run from {min(v[1] for v in list(full.values()) + list(recent.values())):.1f} to {max(v[1] for v in list(full.values()) + list(recent.values())):.1f}.",
+            f"Market beta, 1990 to 2025: {betas[4]:.2f} for the least liquid fifth and {betas[0]:.2f} for the most liquid. With four factors the gap loads {full['After four factors'][2]['SMB']:.2f} on size and {full['After four factors'][2]['HML']:.2f} on value. None of the gaps or alphas is far enough from zero to rule out chance: the t-values run from {min(v[1] for v in list(full.values()) + list(recent.values())):.1f} to {max(v[1] for v in list(full.values()) + list(recent.values())):.1f}.",
         ],
         "format": "percent",
         "x": list(sets),
@@ -198,16 +200,17 @@ def main():
     before, after = traded.loc[:"2002"], traded.loc["2003":]
     stats["ps"] = {"before": (yearly(before), regression(before, factors, ["Mkt-RF", "SMB", "HML", "MOM"])[:2]), "after": (yearly(after), regression(after, factors, ["Mkt-RF", "SMB", "HML", "MOM"])[:2]), "t_before": before.mean() / before.std() * np.sqrt(len(before)), "t_after": after.mean() / after.std() * np.sqrt(len(after)), "growth_2002": growth.loc["2002-12"], "growth_2025": growth.iloc[-1], "since_2010": yearly(traded.loc["2010":])}
     yearly_growth = growth.groupby(growth.index.year).last()
+    diff_t = (before.mean() - after.mean()) / np.sqrt(before.var() / len(before) + after.var() / len(after))
     charts["liq-ps"] = {
         "type": "tabs",
         "title": "Pastor and Stambaugh's traded liquidity factor",
         "source": PS_SOURCE,
         "note": [
             "The traded factor is the value-weighted return of the tenth of US stocks with the highest liquidity betas minus the tenth with the lowest, re-sorted each year (Pastor and Stambaugh, 2003). A liquidity beta measures how much a stock moves with market-wide liquidity.",
-            f"Average return a year 1968 to 2002: {before.mean() * 12:.1%} (t-value {stats['ps']['t_before']:.1f}); 2003 to 2025: {after.mean() * 12:.1%} (t-value {stats['ps']['t_after']:.1f}). After market, size, value and momentum: alpha {stats['ps']['before'][1][0]:.1%} (t-value {stats['ps']['before'][1][1]:.1f}) and {stats['ps']['after'][1][0]:.1%} (t-value {stats['ps']['after'][1][1]:.1f}).",
+            f"Average return a year 1968 to 2002: {before.mean() * 12:.1%} (t-value {stats['ps']['t_before']:.1f}); 2003 to 2025: {after.mean() * 12:.1%} (t-value {stats['ps']['t_after']:.1f}). The difference between the two periods has a t-value of {diff_t:.1f}. After market, size, value and momentum: alpha {stats['ps']['before'][1][0]:.1%} (t-value {stats['ps']['before'][1][1]:.1f}) and {stats['ps']['after'][1][0]:.1%} (t-value {stats['ps']['after'][1][1]:.1f}).",
         ],
         "tabs": [
-            {"label": "Value of $1", "type": "line", "subtitle": "Value of one dollar in the long-short factor from January 1968, year-end, to 2025", "format": "number", "x": [str(y) for y in yearly_growth.index], "series": [{"name": "Traded liquidity factor", "data": [r(v, 3) for v in yearly_growth]}], "markers": [{"x": "2003", "label": "Paper published"}]},
+            {"label": "Value of $1", "type": "line", "subtitle": "Value of one dollar in the long-short factor from January 1968, year-end, to 2025", "format": "number", "x": [str(y) for y in yearly_growth.index], "series": [{"name": "Traded liquidity factor", "data": [r(v, 3) for v in yearly_growth]}], "markers": [{"x": "2003", "label": "Paper published"}, {"x": "2008", "label": "2008 crisis"}]},
             {"label": "Return a year", "type": "bar", "subtitle": "Compounded return a year of the long-short factor, before and after the paper was published", "format": "percent", "x": ["1968 to 2002", "2003 to 2025"], "series": [{"name": "Return a year", "data": [r(yearly(before)), r(yearly(after))]}]},
         ],
     }
@@ -228,7 +231,7 @@ def main():
         "title": "Market-wide liquidity and the fifths of the S&P 500",
         "source": SOURCE.replace("Kenneth French Data Library", "Lubos Pastor, liquidity factor data"),
         "note": [
-            "The episodes run from the first to the last month named: August to September 1998, September to November 2008, February to March 2020. Returns are equal-weighted price returns of the fifths sorted each December on Amihud's illiquidity.",
+            "The episodes run from the first to the last month named: August to September 1998, September to November 2008, February to March 2020. Returns are equal-weighted returns with dividends of the fifths sorted each December on Amihud's illiquidity.",
             f"In the tenth of months from 1990 to 2025 with the largest unexpected fall in market-wide liquidity (Pastor and Stambaugh's innovations), the least liquid fifth returned {stats['worst_months'][0]:.1%} on average and the most liquid {stats['worst_months'][1]:.1%}; in the other months {stats['worst_months'][2]:.1%} and {stats['worst_months'][3]:.1%}.",
         ],
         "tabs": [

@@ -6,7 +6,7 @@
    "source": "S&P 500 members and their daily prices and volumes via FinancialModelingPrep; Kenneth French Data Library; data to 31 December 2025",
    "note": [
     "Each December, the members of the S&P 500 with more than 200 days of returns and volume that year are sorted into five equal groups on Amihud's illiquidity: the average of the daily absolute return divided by the dollar volume of that day. The top and bottom 1% are left out, as in Amihud (2002). Each group is held with equal weights through the next year, rebalanced monthly.",
-    "Least minus most liquid fifth: 1.7% a year from 1990 to 2025 (t-value 1.0), -0.3% from 2010 to 2025 (t-value -0.2). Returns are price returns, before costs."
+    "Least minus most liquid fifth: 1.7% a year from 1990 to 2025 (t-value 1.0), -0.3% from 2010 to 2025 (t-value -0.2). Returns include dividends and are before costs."
    ],
    "tabs": [
     {
@@ -93,12 +93,12 @@
    "source": "S&P 500 members and their daily prices and volumes via FinancialModelingPrep; Kenneth French Data Library; data to 31 December 2025",
    "note": [
     "Alpha: the intercept of a regression of the monthly return of the least minus the most liquid fifth on the factors named, times 12. Four factors: market (Mkt-RF), size (SMB), value (HML) and momentum (MOM).",
-    "From 1990 to 2025 the gap loads 0.41 on size and 0.44 on value. None of the gaps or alphas is far enough from zero to rule out chance: the t-values run from -1.0 to 1.0."
+    "Market beta, 1990 to 2025: 1.10 for the least liquid fifth and 0.96 for the most liquid. With four factors the gap loads 0.41 on size and 0.44 on value. None of the gaps or alphas is far enough from zero to rule out chance: the t-values run from -1.9 to 1.0."
    ],
    "format": "percent",
    "x": [
     "Return gap",
-    "After market and size",
+    "After market risk",
     "After four factors"
    ],
    "series": [
@@ -106,7 +106,7 @@
      "name": "1990 to 2025",
      "data": [
       0.0169,
-      0.0067,
+      0.004,
       0.0042
      ]
     },
@@ -114,7 +114,7 @@
      "name": "2010 to 2025",
      "data": [
       -0.0034,
-      -0.0151,
+      -0.0398,
       -0.0125
      ]
     }
@@ -126,7 +126,7 @@
    "source": "Lubos Pastor, liquidity factor data (Pastor and Stambaugh, 2003); data to 31 December 2025",
    "note": [
     "The traded factor is the value-weighted return of the tenth of US stocks with the highest liquidity betas minus the tenth with the lowest, re-sorted each year (Pastor and Stambaugh, 2003). A liquidity beta measures how much a stock moves with market-wide liquidity.",
-    "Average return a year 1968 to 2002: 4.9% (t-value 2.5); 2003 to 2025: 1.6% (t-value 0.5). After market, size, value and momentum: alpha 5.2% (t-value 2.5) and -0.4% (t-value -0.1)."
+    "Average return a year 1968 to 2002: 4.9% (t-value 2.5); 2003 to 2025: 1.6% (t-value 0.5). The difference between the two periods has a t-value of 0.9. After market, size, value and momentum: alpha 5.2% (t-value 2.5) and -0.4% (t-value -0.1)."
    ],
    "tabs": [
     {
@@ -263,6 +263,10 @@
       {
        "x": "2003",
        "label": "Paper published"
+      },
+      {
+       "x": "2008",
+       "label": "2008 crisis"
       }
      ]
     },
@@ -292,7 +296,7 @@
    "title": "Market-wide liquidity and the fifths of the S&P 500",
    "source": "S&P 500 members and their daily prices and volumes via FinancialModelingPrep; Lubos Pastor, liquidity factor data; data to 31 December 2025",
    "note": [
-    "The episodes run from the first to the last month named: August to September 1998, September to November 2008, February to March 2020. Returns are equal-weighted price returns of the fifths sorted each December on Amihud's illiquidity.",
+    "The episodes run from the first to the last month named: August to September 1998, September to November 2008, February to March 2020. Returns are equal-weighted returns with dividends of the fifths sorted each December on Amihud's illiquidity.",
     "In the tenth of months from 1990 to 2025 with the largest unexpected fall in market-wide liquidity (Pastor and Stambaugh's innovations), the least liquid fifth returned -1.1% on average and the most liquid -0.9%; in the other months 1.4% and 1.2%."
    ],
    "tabs": [
