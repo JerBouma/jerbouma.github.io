@@ -40,17 +40,7 @@
      ]
     }
    ],
-   "format": "number",
-   "markers": [
-    {
-     "x": "2018",
-     "label": "Juul stake"
-    },
-    {
-     "x": "2023",
-     "label": "Stake handed back"
-    }
-   ]
+   "format": "number"
   },
   "jul-profit": {
    "type": "bar",
@@ -58,7 +48,7 @@
    "subtitle": "Billions of US dollars, 2018 to 2025",
    "note": [
     "Operating profit is what the tobacco business earned before interest, tax and the results of the stakes in other companies. The write-downs of the Juul stake sit below it: $8.6 billion in 2019, $2.6 billion in 2020 and $1.5 billion in 2022, all before tax.",
-    "Net income also carries other items: write-downs of the stake in the brewer AB InBev ($6.2 billion in 2021 and $2.5 billion in 2022), losses on the stake in the cannabis company Cronos from 2019, a gain on selling part of the AB InBev stake in 2024, and a $2.1 billion write-down of the e-vapor business NJOY in 2025, which also lowered operating profit that year."
+    "Net income also carries other items: write-downs of the stake in the brewer AB InBev ($6.2 billion in 2021 and $2.5 billion in 2022), losses on the stake in the cannabis company Cronos from 2019, a gain of $2.7 billion in 2024 on handing the American rights to IQOS, a heated tobacco device, back to Philip Morris International, and a $2.1 billion write-down of the e-vapor business NJOY in 2025, which also lowered operating profit that year."
    ],
    "source": "Company filings via FinancialModelingPrep",
    "x": [
@@ -99,13 +89,7 @@
      ]
     }
    ],
-   "format": "number",
-   "markers": [
-    {
-     "x": "2019",
-     "label": "$8.6 billion write-down"
-    }
-   ]
+   "format": "number"
   },
   "jul-price": {
    "type": "tabs",
@@ -11547,13 +11531,7 @@
      ]
     }
    ],
-   "format": "number",
-   "markers": [
-    {
-     "x": "2021",
-     "label": "Rivian listed"
-    }
-   ]
+   "format": "number"
   }
  }
 }
