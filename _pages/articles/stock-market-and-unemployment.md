@@ -45,6 +45,8 @@ import pandas as pd
 
 from financetoolkit import Economics, Toolkit
 
+# payrolls before the last three years need a free FRED API key, as the FRED_API_KEY environment
+# variable or as Economics(..., fred_api_key="...")
 economics = Economics(start_date="1939-01-01", end_date="2025-12-31")
 toolkit = Toolkit(["^GSPC"], api_key="FINANCIAL_MODELING_PREP_KEY", start_date="1946-01-02", end_date="2025-12-31", benchmark_ticker=None, enforce_source="YahooFinance")
 
@@ -204,7 +206,7 @@ for peak, low in falls:
     print(peak.date(), low.date(), round(close[low] / close[peak] - 1, 3), round(rise * 100, 1))
 ```
 {% endcapture %}
-{% include ft-chart.html id="sau-falls" src="/assets/data/article-charts.json" label="The rise in the US unemployment rate in each fall of the S&P 500 of 20% or more since 1956" code=code_falls mcp="For each fall of the S&P 500 of 20 percent or more from a record close since 1956, how much did the US unemployment rate rise from the month of the record to twelve months after the low, with data to 31 December 2025?" %}
+{% include ft-chart.html id="sau-falls" src="/assets/data/article-charts.json" label="The rise in the US unemployment rate in each fall of the S&P 500 of 20 percent or more since 1956" code=code_falls mcp="For each fall of the S&P 500 of 20 percent or more from a record close since 1956, how much did the US unemployment rate rise from the month of the record to twelve months after the low, with data to 31 December 2025?" %}
 
 **In 1962, 1966, 1987 and 2022 the S&P 500 fell by a fifth to a third, and the unemployment rate hardly moved.** In 1987 the market lost a third in a few months, most of it in the crash of 19 October, and unemployment went on falling. In 2022 shares fell as the Federal Reserve raised rates at the fastest pace in four decades, and the jobless rate stayed near its low. A professional who reads every bear market as the start of a recession would have been wrong about four in eleven.
 

@@ -221,11 +221,12 @@ def main():
             {
                 "label": name,
                 "type": "bar",
-                "title": f"The S&P 500 in the year after unemployment rose or fell, {name}",
-                "subtitle": f"Average return of the S&P 500 with dividends, after inflation, over the 12 months starting one month later, by the change of the US unemployment rate over the previous 12 months, {name}",
+                "title": "The S&P 500 in the year after unemployment rose or fell",
+                "subtitle": f"Average return of the S&P 500 with dividends, after inflation, over the 12 months starting one month later, after the US unemployment rate fell or rose by half a percentage point or more over the previous 12 months, or moved less (flat), {name}",
                 "source": f"Robert Shiller, US stock market data; {BLS}; {END}",
                 "format": "percent",
-                "x": groups,
+                "cards": False,
+                "x": ["Fell", "Flat", "Rose"],
                 "series": [{"name": "Return over the next 12 months", "data": [r(v) for v in means]}],
                 "note": [
                     f"Months from {pd.Period(start, 'M').strftime('%B %Y')} to {pd.Period(end, 'M').strftime('%B %Y')}: {counts.iloc[0]}, {counts.iloc[1]} and {counts.iloc[2]} months in the three groups; all months averaged {part['ahead'].mean():.1%}. The return starts a month after the change in unemployment, because each month's rate is published early in the next. Shiller's prices are monthly averages of daily closes.",
