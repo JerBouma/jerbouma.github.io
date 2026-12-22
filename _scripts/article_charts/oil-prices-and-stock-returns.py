@@ -34,7 +34,7 @@ CRISIS = [("2008-09", "2009-03"), ("2020-02", "2020-06")]
 GULF = [("1990-08", "1991-02")]
 PERIODS = [("1974-01", "2007-12", "1974 to 2007"), ("2008-01", "2020-12", "2008 to 2020"), ("2021-01", "2025-12", "2021 to 2025")]
 NAMES = {
-    "1973": "1973-74 embargo",
+    "1973": "1973-74",
     "1978": "1979 Iran",
     "1986": "1986-87 rebound",
     "1990": "1990 Kuwait",
@@ -129,7 +129,7 @@ def main():
 
     # 2. Shares in every doubling and halving of the oil price
     tabs = []
-    for kind, label, title, span in [("up", "Oil doubled", "Shares when the price of oil doubled within a year", "1973 to 2021"), ("down", "Oil halved", "Shares when the price of oil halved within a year", "1985 to 2020")]:
+    for kind, label, title, span, word in [("up", "Oil doubled", "Shares when the price of oil doubled within a year", "1973 to 2021", "peak"), ("down", "Oil halved", "Shares when the price of oil halved within a year", "1985 to 2020", "low")]:
         rows = []
         for start, end in episodes(oil, kind):
             rows.append({"name": NAMES[str(start.year)], "start": str(start), "end": str(end), "oil": oil[end] / oil[start] - 1, "shares": shares[end] / shares[start] - 1})
@@ -140,9 +140,10 @@ def main():
                 "label": label,
                 "type": "bar",
                 "title": title,
-                "subtitle": f"S&P 500 with dividends, after inflation, from the turn in the oil price to its peak or low, {span}",
+                "subtitle": f"S&P 500 with dividends, after inflation, in the months up to each {word} of the oil price, {span}",
                 "source": SOURCE,
                 "format": "percent",
+                "cards": False,
                 "x": table["name"].tolist(),
                 "series": [{"name": "S&P 500 after inflation", "data": [r(v) for v in table["shares"]]}],
                 "periods": [f"{a} to {b}" for a, b in zip(table["start"], table["end"])],
@@ -160,6 +161,7 @@ def main():
             "An episode is every time the World Bank's monthly oil price at least doubled (or halved) within 12 months since 1960, measured from the lowest (highest) month in the 12 months before the peak (low) to that peak (low). Overlapping moves count as one. The rule picks these moves by itself; only the names are mine.",
             "Rises: " + note_up + ".",
             "Falls: " + note_down + ".",
+            "The Arab oil embargo began in October 1973. From September 1973 to January 1974, while oil rose almost fivefold, US shares lost {:.0%} after inflation; the rest of the 1973-74 loss came earlier in 1973.".format(-(shares["1974-01"] / shares["1973-09"] - 1)),
         ],
     }
 
@@ -224,16 +226,22 @@ def main():
     print("1988-1995 with and without the Gulf War", round(early["Oil"].corr(early["Shares"]), 2), round(drop(early, GULF)["Oil"].corr(drop(early, GULF)["Shares"]), 2))
     nominal = pd.DataFrame({"Oil": oil.pct_change(), "Price": shiller["Price"].pct_change()}).loc["2008-01":"2020-12"]
     print("2008-2020 nominal price only", round(nominal["Oil"].corr(nominal["Price"]), 2))
+    calm = drop(monthly, CRISIS + GULF)
+    rolling_calm = calm["Oil"].rolling(60).corr(calm["Shares"]).reindex(monthly.index).loc["1978-12":]
+    print("rolling without crisis months, December", rolling_calm[rolling_calm.index.month == 12].round(2).to_dict())
     charts["osr-check"] = {
-        "type": "bar",
+        "type": "line",
         "title": "Correlation of monthly changes in oil and US shares, with and without the crisis months",
-        "subtitle": "S&P 500 with dividends after inflation, 1974 to 2025",
+        "subtitle": "Over rolling five-year windows, S&P 500 with dividends after inflation, 1978 to 2025",
         "source": SOURCE,
         "format": "ratio",
-        "x": [label for _, _, label in PERIODS],
-        "series": [{"name": "All months", "data": [r(v, 3) for v in check_all]}, {"name": "Without the crisis months", "data": [r(v, 3) for v in check_ex]}],
+        "x": [str(m) for m in rolling.index],
+        "series": [{"name": "All months", "data": [r(v, 3) for v in rolling]}, {"name": "Without the crisis months", "data": [r(v, 3) for v in rolling_calm]}],
+        "directLabels": False,
+        "markers": [{"x": "1990-08", "label": "Gulf War"}, {"x": "2008-09", "label": "Lehman"}, {"x": "2020-02", "label": "Pandemic"}],
         "note": [
-            "Left out: the Gulf War months of August 1990 to February 1991, the financial crisis from September 2008 to March 2009 and the pandemic months of February to June 2020.",
+            "Left out: the Gulf War months of August 1990 to February 1991, the financial crisis from September 2008 to March 2009 and the pandemic months of February to June 2020. Without them, each point uses the last 60 of the remaining months, and the months left out show as gaps.",
+            "Over whole periods, the correlation without these months is {:.2f} from 1974 to 2007 (instead of {:.2f}), {:.2f} from 2008 to 2020 (instead of {:.2f}) and {:.2f} from 2021 to 2025.".format(check_ex[0], check_all[0], check_ex[1], check_all[1], check_ex[2]),
         ],
     }
 
