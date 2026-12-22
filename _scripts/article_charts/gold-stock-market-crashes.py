@@ -329,6 +329,7 @@ def main():
         ],
         "note": [
             "Monthly averages of the S&P 500 with dividends reinvested and of the gold price, before costs and taxes. Monthly averages show a smaller fall than daily closes: 49% instead of 57% at worst, in 2007-09.",
+            "Measured from 1975, after the ban on private gold ownership in the US ended, the tenth in gold cost a little under half a percentage point of return a year.",
         ],
     }
 
