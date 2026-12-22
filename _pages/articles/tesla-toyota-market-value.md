@@ -24,13 +24,13 @@ cover:
   license: "https://creativecommons.org/licenses/by/2.0/"
 ---
 
-On 1 July 2020 Tesla's shares rose to a record in the first hour of trading in New York, and the maker of electric cars became the most valuable carmaker in the world. It passed Toyota, which had been the most valuable carmaker for years and was one of the most profitable.[^fortune] Tesla delivered about half a million cars that year,[^deliveries] and the Toyota group sold about 9.5 million, close to twenty times as many.[^toyota]
+On 1 July 2020 Tesla's shares rose in the first hour of trading in New York, and the maker of electric cars became the most valuable carmaker in the world. It passed Toyota, which had been the most valuable carmaker for years and was one of the most profitable.[^fortune] Tesla delivered about half a million cars that year,[^deliveries] and the Toyota group sold about 9.5 million, close to twenty times as many.[^toyota]
 
 How could a company that made a twentieth of the cars be worth more? Investors paid for the cars they expected Tesla to sell in later years, and they paid far more for each dollar of its sales than for each dollar of Toyota's. That is worth understanding, because a market value built on expected growth reacts very differently to bad news than one built on profits already made. The figures are the accounts of both companies from 2015 to 2025 and their daily share prices from 2019 to the end of 2025.
 
 ## Toyota Once Owned Part of Tesla
 
-The two companies knew each other well. In May 2010, a month before Tesla went public, Toyota agreed to buy $50 million of its shares, and Tesla bought the car factory in Fremont, California, where Toyota and General Motors had built cars together for a quarter of a century until it closed that spring, for $42 million.[^nummi] Tesla went on to build its cars there. Next to that, the two worked together on an electric version of the RAV4, but the partnership faded, and Toyota sold the last of its Tesla shares in 2016.[^sold]
+The two companies knew each other well. In May 2010, a month before Tesla went public, Toyota agreed to buy $50 million of its shares, and Tesla bought the car factory in Fremont, California, where Toyota and General Motors had built cars together for a quarter of a century until it closed that spring.[^nummi] Tesla went on to build its cars there. Next to that, the two worked together on an electric version of the RAV4, but the partnership faded, and Toyota sold the last of its Tesla shares in 2016.[^sold]
 
 In the middle of 2019 Tesla still looked like a company in trouble. It was losing money, its shares had fallen to their lowest in years and it was worth less than a fifth of Toyota. Then it reported a profit in the last two quarters of 2019, opened a factory in Shanghai, and stayed profitable in the spring of 2020, when the pandemic closed its American factory for weeks. Its shares took off:
 
@@ -41,14 +41,14 @@ from financetoolkit import Toolkit
 
 toolkit = Toolkit(["TSLA", "TM"], api_key="FINANCIAL_MODELING_PREP_KEY", start_date="2018-06-01", end_date="2025-12-31", quarterly=True, benchmark_ticker=None)
 
-# closing price times the shares outstanding of the latest quarter, in billions of dollars
+# closing price times the average shares outstanding of the latest quarter, in billions of dollars
 market_value = toolkit.ratios.get_market_cap(show_daily=True, diluted=False) / 1e9
 market_value = market_value.loc["2019-01-02":"2025-12-31"]
 ```
 {% endcapture %}
 {% include ft-chart.html id="tvt-value" src="/assets/data/article-charts.json" label="Market value of Tesla and Toyota in billions of dollars, 2019 to 2025" code=code_value mcp="What was the daily market capitalisation of Tesla (TSLA) and Toyota (TM), using quarterly shares outstanding and not diluted, from 2 January 2019 to 31 December 2025?" %}
 
-**In a year and a half Tesla went from less than a fifth of Toyota's value to more than all of it.** At the end of 2020, after it had joined the S&P 500 in December, it was worth about three times as much as Toyota. From late 2021 to the end of 2022 the shares lost about two thirds of their value, when interest rates rose and investors stopped paying as much for growth, but they recovered. On 31 December 2025 Tesla was worth about $1.45 trillion and Toyota about $280 billion: five times as much for Tesla.
+**In little more than a year Tesla went from less than a fifth of Toyota's value to more than all of it.** At the end of 2020, after it had joined the S&P 500 in December, it was worth about three times as much as Toyota. From late 2021 to the end of 2022 the shares lost about two thirds of their value, when interest rates rose and investors stopped paying as much for growth, but they recovered. On 31 December 2025 Tesla was worth about $1.45 trillion and Toyota about $280 billion: five times as much for Tesla.
 
 ## Tesla Sold a Tenth as Much
 
@@ -70,7 +70,7 @@ revenue = revenue.loc[:, "2015":"2025"]
 {% endcapture %}
 {% include ft-chart.html id="tvt-revenue" src="/assets/data/article-charts.json" label="Revenue of Tesla and Toyota in billions of dollars, 2015 to 2025" code=code_revenue mcp="What was the yearly revenue of Tesla (TSLA) and Toyota (TM) from 2015 to 2025, in dollars, from FinancialModelingPrep?" %}
 
-**Tesla's revenue grew about four times between 2019 and 2023, to nearly $100 billion, while Toyota's rose by little more than a tenth.** The Model Y and new factories in Shanghai, Berlin and Texas turned Tesla into a large carmaker in its own right. Even so, at its best Tesla sold about a third as much as Toyota, and its sales stalled in 2024 and fell in 2025, with cheaper electric cars from China and price cuts of its own eating into them. Toyota, which kept selling hybrids next to petrol cars, had its highest revenue yet in the year from April 2024.
+**Tesla's revenue grew about four times between 2019 and 2023, to nearly $100 billion, while Toyota's rose by little more than a tenth in dollars.** In yen Toyota's revenue grew by about half, but the yen lost much of its value against the dollar from 2022. The Model Y and new factories in Shanghai, Berlin and Texas turned Tesla into a large carmaker in its own right. Even so, at its best Tesla sold about a third as much as Toyota, and its sales stalled in 2024 and fell in 2025, with cheaper electric cars from China and price cuts of its own eating into them. Toyota, which kept selling hybrids next to petrol cars, had its highest revenue yet in the year from April 2024.
 
 ## Investors Paid for the Cars Still to Come
 
@@ -114,13 +114,13 @@ net_income = net_income.loc[:, "2015":"2025"]
 {% endcapture %}
 {% include ft-chart.html id="tvt-profit" src="/assets/data/article-charts.json" label="Net income of Tesla and Toyota in billions of dollars, 2015 to 2025" code=code_profit mcp="What was the yearly net income of Tesla (TSLA) and Toyota (TM) from 2015 to 2025, in dollars, from FinancialModelingPrep?" %}
 
-**Tesla's profit peaked at about $12.6 billion in 2022 and fell to $3.8 billion in 2025.** The $15 billion of 2023 looks higher, but more than a third of it was a one-off tax gain.[^tax] The price cuts that kept Tesla's cars selling from 2023 came out of its margin. Toyota earned more than Tesla in every one of these years, and in the year from April 2024 it made about $31 billion, four times Tesla's profit of 2024.
+**Tesla's profit peaked at about $12.6 billion in 2022 and fell to $3.8 billion in 2025.** The $15 billion of 2023 looks higher, but more than a third of it was a one-off tax gain.[^tax] The price cuts that kept Tesla's cars selling from 2023 came out of its margin. Toyota earned more than Tesla in every year from 2015 to 2024, and in the year from April 2024 it made about $31 billion, four times Tesla's profit of 2024.
 
 That says nothing about what either company should be worth. It does show that the market value of 2020 rested on a much larger Tesla still to come. At the end of 2025 investors were still paying for that, with Tesla worth five times Toyota while earning a fraction of its profit.
 
 ## Then and Now: Rivian Passed Ford on Its First Day
 
-Rivian, a maker of electric pick-up trucks and vans that Ford had backed with a stake of about an eighth, went public on 10 November 2021, near the top of the market for growth shares. By the end of its first day it was worth more than Ford, and within a week almost twice as much, although it had hardly delivered any vehicles yet.[^rivian] Within a few months most of that value was gone:
+Rivian, a maker of electric pick-up trucks and vans that Ford had backed with a stake of about an eighth, went public on 10 November 2021, near the top of the market for growth shares. By the end of its first day it was worth more than Ford, and within a week almost twice as much, although it had delivered only about 150 of its pick-up trucks.[^rivian] Within a few months most of that value was gone:
 
 {% capture code_then_now %}
 ```python
@@ -129,13 +129,13 @@ from financetoolkit import Toolkit
 
 toolkit = Toolkit(["RIVN", "F", "GM"], api_key="FINANCIAL_MODELING_PREP_KEY", start_date="2021-01-04", end_date="2025-12-31", quarterly=True, benchmark_ticker=None)
 
-# closing price times the shares outstanding of the latest quarter, in billions of dollars
+# closing price times the average shares outstanding of the latest quarter, in billions of dollars
 market_value = toolkit.ratios.get_market_cap(show_daily=True, diluted=False) / 1e9
 
-# Rivian's 2021 share counts average a year it was mostly unlisted: use its first listed quarter
+# Rivian's 2021 share counts average a year it was mostly unlisted: use its first full listed quarter until that count applies
 shares = toolkit.get_income_statement().loc[("RIVN", "Weighted Average Shares")]
 close = toolkit.get_historical_data()["Close"]["RIVN"]
-market_value.loc["2021-11-10":"2021-12-31", "RIVN"] = close.loc["2021-11-10":"2021-12-31"] * shares.iloc[4] / 1e9
+market_value.loc["2021-11-10":"2022-03-30", "RIVN"] = close.loc["2021-11-10":"2022-03-30"] * shares.iloc[4] / 1e9
 market_value = market_value.loc["2021-11-10":"2025-12-31"]
 ```
 {% endcapture %}
@@ -148,8 +148,8 @@ Tesla and Rivian were both valued on the company they might become, and both pas
 [^fortune]: [Fortune, "Tesla is now the world's most valuable automaker", 1 July 2020](https://fortune.com/2020/07/01/tesla-stock-price-tsla-shares-market-cap-toyota-worlds-most-valuable-automaker-elon-musk/){:target="_blank"}
 [^deliveries]: [Tesla, "Tesla Q4 2020 Vehicle Production & Deliveries", 2 January 2021](https://ir.tesla.com/press-release/tesla-q4-2020-vehicle-production-deliveries){:target="_blank"}
 [^toyota]: [Toyota, "Sales, Production, and Export Results for December 2020", 28 January 2021](https://global.toyota/en/company/profile/production-sales-figures/202012.html){:target="_blank"}
-[^nummi]: [NPR, "Jump Start: NUMMI Is Reborn For Electric Cars", 26 May 2010](https://www.npr.org/2010/05/26/127140659/jump-start-nummi-is-reborn-for-electric-cars){:target="_blank"}
-[^sold]: [CNN Money, "Toyota dumps stake in Tesla as former partners become rivals", 5 June 2017](https://money.cnn.com/2017/06/05/investing/toyota-sells-tesla-stake){:target="_blank"}
+[^nummi]: [Palo Alto Online, "'Historic' Toyota/Tesla deal will use NUMMI plant", 20 May 2010](https://www.paloaltoonline.com/news/2010/05/20/historic-toyotatesla-deal-will-use-nummi-plant/){:target="_blank"}
+[^sold]: [Fortune, "Toyota Has Sold Final Tesla Stake, Bringing EV Collaboration to a Close", 4 June 2017](https://fortune.com/2017/06/04/toyota-tesla-collaboration-sale/){:target="_blank"}
 [^tax]: [Tesla, Q4 2023 Update, 24 January 2024](https://www.sec.gov/Archives/edgar/data/1318605/000095017024007073/tsla-ex99_1.htm){:target="_blank"}
 [^rivian]: [AP via WJLA, "Electric truck maker Rivian zooms to $86B market value", 10 November 2021](https://wjla.com/news/nation-world/electric-truck-maker-rivian-zooms-to-86b-market-value){:target="_blank"}
 
@@ -157,9 +157,9 @@ Tesla and Rivian were both valued on the company they might become, and both pas
 
 **Source:** the yearly accounts of Tesla (TSLA) and Toyota (TM) for 2015 to 2025, the quarterly accounts of Tesla, Toyota, Rivian (RIVN), Ford (F) and General Motors (GM), and their daily closing prices in New York from 2019 (Rivian from its listing on 10 November 2021) to 31 December 2025 are from FinancialModelingPrep. The deliveries and sales of 2020, the 2010 deal, the sale of Toyota's stake, Tesla's 2023 tax gain and Rivian's first day follow the sources above.
 
-**How the series is built:** market value is the daily closing price times the shares outstanding in the latest quarterly accounts. Toyota's is its American depositary share in New York, in dollars, and its shares outstanding leave out the shares Toyota holds itself, so it comes out lower than the Tokyo figures in the press of July 2020. Toyota's financial year runs from April to March and is shown under the year in which it starts; its accounts are converted from yen to dollars, and the year from April 2025 had not ended by December 2025, so its yearly series stop at the year from April 2024. Tesla, Rivian, Ford and GM report calendar years. The price-to-sales ratio is the share price over revenue per share at the end of each financial year.
+**How the series is built:** market value is the daily closing price times the average shares outstanding in the latest quarterly accounts. Toyota's is its American depositary share in New York, in dollars, and its shares outstanding leave out the shares Toyota holds itself, so it comes out lower than the Tokyo figures in the press of July 2020. Toyota's financial year runs from April to March and is shown under the year in which it starts; its accounts are converted from yen to dollars, and the year from April 2025 had not ended by December 2025, so its yearly series stop at the year from April 2024. Tesla, Rivian, Ford and GM report calendar years. The price-to-sales ratio is the share price over revenue per share at the end of each financial year.
 
-**What I did to it:** on this measure Tesla first closed above Toyota on 10 June 2020 ($188 billion against $183 billion), fell back the next day and closed above it every day from 29 June; on 1 July it was worth $208 billion against $173 billion. Tesla was worth $31 billion on 3 June 2019 against Toyota's $169 billion, $671 billion against $216 billion on 31 December 2020, $388 billion on 30 December 2022 and $1,453 billion against $279 billion on 31 December 2025. Tesla's revenue was $24.6 billion in 2019, $96.8 billion in 2023 and $94.8 billion in 2025, against $274.7 billion for Toyota in the year from April 2019 and $315.2 billion in the year from April 2024. The price-to-sales ratio was 3.0 for Tesla at the end of 2019, 24.2 at the end of 2020 and 16.7 at the end of 2025, and 0.9 for Toyota in March 2021 and 0.7 in March 2025. Net income was $12.6 billion for Tesla in 2022, $15.0 billion in 2023 (with a $5.9 billion tax gain), $7.1 billion in 2024 and $3.8 billion in 2025, and $31.3 billion for Toyota in the year from April 2024. Rivian's accounts for 2021 average its shares over a year in which it was not yet listed, so until the end of 2021 its market value uses the 900 million shares of January to March 2022; it was $91 billion on 10 November 2021 against $77 billion for Ford and $86 billion for GM, $155 billion on 16 November 2021 against $79 billion and $91 billion, and $24 billion on 31 December 2025 against $52 billion and $75 billion. Its revenue in 2025 was $5.4 billion and its net loss $3.6 billion. The chart of Tesla and Toyota shows the last trading day of each week, the one of Rivian every trading day.
+**What I did to it:** on this measure Tesla first closed above Toyota on 10 June 2020 ($188 billion against $183 billion), fell back the next day and closed above it every day from 29 June; on 1 July it was worth $208 billion against $173 billion. Tesla was worth $31 billion on 3 June 2019 against Toyota's $169 billion, $671 billion against $216 billion on 31 December 2020, $388 billion on 30 December 2022 and $1,453 billion against $279 billion on 31 December 2025. Tesla's revenue was $24.6 billion in 2019, $96.8 billion in 2023 and $94.8 billion in 2025, against $274.7 billion for Toyota in the year from April 2019 and $315.2 billion in the year from April 2024. The price-to-sales ratio was 3.0 for Tesla at the end of 2019, 24.2 at the end of 2020 and 16.7 at the end of 2025, and 0.9 for Toyota in March 2021 and 0.7 in March 2025. Net income was $12.6 billion for Tesla in 2022, $15.0 billion in 2023 (with a $5.9 billion tax gain), $7.1 billion in 2024 and $3.8 billion in 2025, and $31.3 billion for Toyota in the year from April 2024. Rivian's accounts for 2021 average its shares over a year in which it was not yet listed, so until the end of March 2022 its market value uses the average of 900 million shares of January to March 2022; it was $91 billion on 10 November 2021 against $77 billion for Ford and $86 billion for GM, $155 billion on 16 November 2021 against $79 billion and $91 billion, and $24 billion on 31 December 2025 against $52 billion and $75 billion. Its revenue in 2025 was $5.4 billion and its net loss $3.6 billion. The chart of Tesla and Toyota shows the last trading day of each week, the one of Rivian every trading day.
 
 **Limits:** market value depends on the share count used, and press reports at the time, counting differently or at intraday prices, put the day Tesla passed Toyota on 1 July 2020 and Rivian's first-day value between $86 billion and $100 billion. Toyota's figures in dollars move with the yen, which fell sharply against the dollar from 2022, so part of the gap in revenue and value after that is the exchange rate. Prices leave out dividends, which Toyota pays and Tesla and Rivian do not.
 

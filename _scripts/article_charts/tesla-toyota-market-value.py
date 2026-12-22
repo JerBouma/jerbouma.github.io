@@ -87,7 +87,7 @@ def charts() -> tuple[dict, dict]:
         "title": "Market value of Tesla and Toyota",
         "subtitle": "Billions of dollars, weekly, 2019 to 2020 and 2019 to 2025",
         "note": [
-            "Market value is the closing price times the shares outstanding in the latest quarterly accounts. For Toyota that is its depositary share in New York, in dollars, and the shares outstanding leave out the shares Toyota holds itself. Reports in July 2020 that counted those shares, at Tokyo prices, put Toyota's value at about $200 billion; on this measure it was about $175 billion.",
+            "Market value is the closing price times the average shares outstanding in the latest quarterly accounts. For Toyota that is its depositary share in New York, in dollars, and the shares outstanding leave out the shares Toyota holds itself. Reports in July 2020 that counted those shares, at Tokyo prices, put Toyota's value at about $200 billion; on this measure it was about $175 billion.",
             "On this measure Tesla first closed above Toyota on 10 June 2020, fell back a day later, and stayed ahead from 29 June. The chart shows the last trading day of each week.",
         ],
         "source": SOURCE,
@@ -164,16 +164,16 @@ def charts() -> tuple[dict, dict]:
     r = Toolkit(["RIVN", "F", "GM"], api_key=key, start_date="2021-01-04", end_date="2025-12-31", quarterly=True, benchmark_ticker=None, progress_bar=False)
     rv = r.ratios.get_market_cap(show_daily=True, diluted=False).astype(float) / 1e9
     rv.index = rv.index.astype(str)
-    # Rivian's 2021 share counts are averages over a year it spent mostly unlisted: until its
-    # first quarter as a listed company, use the shares of that quarter (January to March 2022)
+    # Rivian's 2021 share counts are averages over a year it spent mostly unlisted: until the
+    # count of its first full quarter as a listed company (January to March 2022) applies, use that count
     shares = r.get_income_statement().loc[("RIVN", "Weighted Average Shares")].astype(float)
     shares.index = shares.index.astype(str)
     close = r.get_historical_data()["Close"]["RIVN"].astype(float)
     close.index = close.index.astype(str)
-    early = close.loc["2021-11-10":"2021-12-31"] * shares.loc["2022Q1"] / 1e9
+    early = close.loc["2021-11-10":"2022-03-30"] * shares.loc["2022Q1"] / 1e9
     rv.loc[early.index, "RIVN"] = early
     rv = rv.loc["2021-11-10":"2025-12-31"].dropna()
-    for d in ["2021-11-10", "2021-11-16", "2021-12-31", "2022-12-30", "2025-12-31"]:
+    for d in ["2021-11-10", "2021-11-16", "2021-12-31", "2022-01-03", "2022-03-30", "2022-03-31", "2022-05-11", "2022-12-30", "2025-12-31"]:
         facts[f"rivian {d}"] = rv.loc[snap(rv.index, d)].round(1).to_dict()
     facts["rivian peak"] = (rv["RIVN"].idxmax(), round(float(rv["RIVN"].max()), 1))
     facts["rivian close peak, end"] = (round(float(close.max()), 2), round(float(close.loc["2025-12-31"]), 2))
@@ -188,7 +188,7 @@ def charts() -> tuple[dict, dict]:
         "title": "Market value of Rivian, Ford and General Motors",
         "subtitle": "Billions of dollars, daily, 10 November 2021 to 31 December 2025",
         "note": [
-            "Market value is the closing price times the shares outstanding in the latest quarterly accounts. Rivian's accounts for 2021 average its shares over a year in which it was not yet listed, so until the end of 2021 its value uses the shares of its first quarter as a listed company, January to March 2022.",
+            "Market value is the closing price times the average shares outstanding in the latest quarterly accounts. Rivian's accounts for 2021 average its shares over a year in which it was mostly not yet listed, so until the end of March 2022 its value uses the average shares of its first full quarter as a listed company, January to March 2022.",
             "Rivian listed on 10 November 2021 at an offer price of $78 a share.",
         ],
         "source": SOURCE,
