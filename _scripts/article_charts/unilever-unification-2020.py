@@ -137,7 +137,7 @@ def charts() -> tuple[dict, dict]:
         "subtitle": "Value traded in Amsterdam as a share of Amsterdam and London together, monthly, 2015 to 2025",
         "note": [
             "Euro value of the shares traded on the main market in Amsterdam (Unilever NV until 27 November 2020, Unilever PLC after it) against the value traded on the London Stock Exchange (Unilever PLC), with London's values converted at the day's euro-sterling rate. Trades on other venues and the listing in New York are left out.",
-            "The data provider adjusts London's earlier prices and volumes for the share consolidation and the ice cream demerger of December 2025, so London's value traded can be off by a few percent; that moves the share by about a percentage point.",
+            "The data provider adjusts London's earlier prices and volumes for the share consolidation and the ice cream demerger of December 2025, and Amsterdam's prices switch to the new basis only in December 2025, so London's value traded can be off by up to about a tenth against Amsterdam's; that moves Amsterdam's share by at most about two percentage points.",
         ],
         "source": TRADING,
         "x": list(share.index),
@@ -198,17 +198,17 @@ def charts() -> tuple[dict, dict]:
     facts["crh ny share monthly 2023 %"] = (cshare.loc["2023-01":"2023-12"] * 100).round(1).to_dict()
 
     cp = history(key, ["CRH"], 2023, "2025-12-31", benchmark_ticker="^GSPC")["Close"][["CRH", "Benchmark"]].astype(float).dropna()
-    cp = cp.loc["2023-02-28":]
+    cp = cp.loc["2023-03-01":]
     cp = cp / cp.iloc[0] * 100
     cpw = weekly(cp)
     crh_events = [("2023-09-25", "New York primary listing"), ("2025-12-22", "Joins S&P 500")]
     out["uln-then-now"] = {
         "type": "tabs",
         "title": "CRH: where its shares were traded, and its share price",
-        "subtitle": "Share of value traded in New York, monthly, 2022 to 2025; share price against the S&P 500, 28 February 2023 = 100, to 31 December 2025",
+        "subtitle": "Share of value traded in New York, monthly, 2022 to 2025; share price against the S&P 500, 1 March 2023 = 100, to 31 December 2025",
         "note": [
             "Value traded in New York against New York and London together, in dollars, with London's values converted at the day's sterling-dollar rate. Before September 2023 CRH also had a listing in Dublin, which is not in the data and is left out, so New York's share in those months is overstated.",
-            "28 February 2023 is the last close before CRH said it would move its primary listing to New York. Prices are without dividends.",
+            "1 March 2023 is the last close before CRH said, with its results of 2 March, it would move its primary listing to New York. Prices are without dividends.",
         ],
         "source": TRADING,
         "tabs": [
@@ -220,7 +220,7 @@ def charts() -> tuple[dict, dict]:
             ], "format": "number", "markers": [{"x": snap(cpw.index, d), "label": l} for d, l in crh_events]},
         ],
     }
-    for day in ["2023-03-01", "2023-09-22", "2023-09-25", "2023-12-29", "2024-12-31", "2025-12-31"]:
+    for day in ["2023-03-02", "2023-09-22", "2023-09-25", "2023-12-29", "2024-12-31", "2025-12-31"]:
         d = snap(cp.index, day)
         facts[f"crh rebased {d}"] = cp.loc[d].round(1).to_dict()
     return out, facts
