@@ -1,6 +1,6 @@
 ---
 title: "The Long Depression of 1873 to 1896: Deflation With Growth"
-date: 2034-03-28 15:00:00 +0200
+date: 2033-06-21 15:00:00 +0200
 last_modified_at: 2031-02-11
 permalink: /articles/long-deflation-1873-1896
 excerpt: "For more than twenty years after 1873 prices fell in Britain and America, and businessmen spoke of a depression. Output and pay tell a different story."

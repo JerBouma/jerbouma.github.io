@@ -1,7 +1,7 @@
 ---
 title: "The 1967 Pound Devaluation: From $2.80 to $2.40"
 seo_title: "1967 Pound Devaluation: Why Sterling Fell to $2.40"
-date: 2030-08-20 15:00:00 +0200
+date: 2030-01-29 15:00:00 +0100
 last_modified_at: 2028-10-10
 permalink: /articles/pound-devaluation-1967
 excerpt: "In November 1967 Britain gave up the fight for its exchange rate and cut the pound against the dollar. The government had borrowed for three years to avoid it, and people soon felt it in the shops."

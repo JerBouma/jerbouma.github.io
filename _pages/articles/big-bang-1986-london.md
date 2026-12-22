@@ -1,6 +1,6 @@
 ---
 title: "Big Bang 1986: What London's Deregulation Did for Shares"
-date: 2030-05-28 15:00:00 +0200
+date: 2029-11-27 15:00:00 +0100
 last_modified_at: 2028-08-29
 permalink: /articles/big-bang-1986-london
 excerpt: "In October 1986 London opened up its stock exchange in a single day. The firms of the City changed for good, and British share prices took far less notice."

@@ -1,7 +1,7 @@
 ---
 title: "Foxconn and the iPhone: Apple Kept the Margin"
 seo_title: "Foxconn and Apple: Margins of the iPhone Assembler, 2007 to 2020"
-date: 2033-06-21 15:00:00 +0200
+date: 2032-10-26 15:00:00 +0200
 last_modified_at: 2033-06-21
 permalink: /articles/foxconn-apple-supply-chain
 excerpt: "Foxconn's revenue roughly tripled between 2007 and 2020 as it built the iPhone, while its operating margin fell from about 5.5% to about 2%. Apple kept a quarter to a third of its sales as operating profit."

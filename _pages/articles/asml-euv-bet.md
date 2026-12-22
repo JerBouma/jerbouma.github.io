@@ -1,7 +1,7 @@
 ---
 title: "ASML's EUV Bet: Its Customers Paid to Build the Machine"
 seo_title: "ASML and the EUV Bet: How One Machine Built a Monopoly"
-date: 2029-10-30 15:00:00 +0100
+date: 2029-06-26 15:00:00 +0200
 last_modified_at: 2028-05-16
 permalink: /articles/asml-euv-bet
 excerpt: "In 2012 Intel, TSMC and Samsung paid €3.85 billion for a stake in ASML to get a machine that did not work yet. Revenue rose almost six times by 2023, and ASML became the only maker of EUV lithography machines."

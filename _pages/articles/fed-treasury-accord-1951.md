@@ -1,7 +1,7 @@
 ---
 title: "The Fed-Treasury Accord of 1951 Ended the 2.5% Yield Cap"
 seo_title: "Fed-Treasury Accord 1951: The End of the 2.5% Yield Cap"
-date: 2031-08-05 15:00:00 +0200
+date: 2030-12-10 15:00:00 +0100
 last_modified_at: 2029-05-08
 permalink: /articles/fed-treasury-accord-1951
 excerpt: "For nine years the Federal Reserve held the interest rate on long government bonds down so the Treasury could borrow cheaply. In early 1951, with a new war and prices rising fast, it fought the White House to stop."

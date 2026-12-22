@@ -1,7 +1,7 @@
 ---
 title: "The 1973 Oil Crisis: The Embargo and the End of the Boom"
 seo_title: "1973 Oil Crisis Explained: The Embargo and the End of the Boom"
-date: 2030-04-02 15:00:00 +0200
+date: 2029-10-16 15:00:00 +0200
 last_modified_at: 2028-08-01
 permalink: /articles/oil-crisis-1973
 excerpt: "In the autumn of 1973 a war in the Middle East made oil dear for good, and the long post-war boom of the rich economies ended with it."

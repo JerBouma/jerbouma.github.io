@@ -1,6 +1,6 @@
 ---
 title: "The Credit Crisis of 1772 and the Fall of the Ayr Bank"
-date: 2033-11-01 15:00:00 +0100
+date: 2033-03-08 15:00:00 +0100
 last_modified_at: 2030-11-05
 permalink: /articles/credit-crisis-of-1772
 excerpt: "In June 1772 a London banker fled from his debts, and two weeks later a young Scottish bank that lived on credit from London stopped paying."

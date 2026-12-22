@@ -1,7 +1,7 @@
 ---
 title: "Tencent and China's Game Rules: Shares Fell, Sales Held"
 seo_title: "Tencent and China's Gaming Crackdown: Share Price and Revenue"
-date: 2033-05-10 15:00:00 +0200
+date: 2032-09-14 15:00:00 +0200
 last_modified_at: 2033-05-10
 permalink: /articles/tencent-gaming-crackdown
 excerpt: "From January 2021 to October 2022 Tencent's shares lost almost three quarters of their value while Beijing froze game approvals and limited children to three hours of play a week. Its revenue fell by only 1%, in 2022."

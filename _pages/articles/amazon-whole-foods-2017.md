@@ -1,7 +1,7 @@
 ---
 title: "Amazon Buys Whole Foods: Grocers Fell, Its Stores Stayed Small"
 seo_title: "Amazon Buys Whole Foods (2017): Grocery Stocks, Kroger and Physical Stores"
-date: 2033-10-25 15:00:00 +0200
+date: 2033-03-01 15:00:00 +0100
 last_modified_at: 2033-10-25
 permalink: /articles/amazon-whole-foods-2017
 excerpt: "On 16 June 2017 Amazon agreed to buy Whole Foods Market for $13.7 billion, and America's grocers lost more market value that day than Amazon paid. Eight years later its physical stores were about 3% of Amazon's revenue."

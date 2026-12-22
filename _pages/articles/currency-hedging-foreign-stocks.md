@@ -1,7 +1,7 @@
 ---
 title: "Does Currency Hedging Pay Off for Foreign Stocks?"
 seo_title: "Currency Hedging of Foreign Stocks: 9 Countries Since 1980"
-date: 2031-03-18 15:00:00 +0100
+date: 2030-07-23 15:00:00 +0200
 last_modified_at: 2028-01-13
 permalink: /articles/currency-hedging-foreign-stocks
 excerpt: "For investors in nine countries from 1980 to 2025, a currency hedge made foreign shares calmer and hardly changed what they returned. Australians and Canadians were the exception, because their own currency already softened the falls."

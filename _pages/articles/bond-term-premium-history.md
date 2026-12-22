@@ -1,7 +1,7 @@
 ---
 title: "The Bond Term Premium Since 1960: 1.3 Points a Year"
 seo_title: "Bond Term Premium History: Treasuries vs Bills Since 1960"
-date: 2029-10-23 15:00:00 +0200
+date: 2029-06-19 15:00:00 +0200
 last_modified_at: 2027-09-02
 permalink: /articles/bond-term-premium-history
 excerpt: "Since 1960 10-year US Treasuries have paid about 1.3 points a year more than Treasury bills, the reward theory promises for lending long. An investor who switched from bills to bonds in the early 1960s still waited almost 30 years for it."

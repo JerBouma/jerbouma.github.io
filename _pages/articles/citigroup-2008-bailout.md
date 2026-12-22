@@ -1,6 +1,6 @@
 ---
 title: "Citigroup's 2008 Bailout: Taxpayers Won, Shareholders Lost"
-date: 2029-01-23 15:00:00 +0100
+date: 2028-11-28 15:00:00 +0100
 last_modified_at: 2027-12-28
 permalink: /articles/citigroup-2008-bailout
 excerpt: "Citigroup survived the financial crisis with $45 billion from the US government. Taxpayers earned more than $13 billion on it. For the people who owned the shares, the rescue came with almost six times as many shares."

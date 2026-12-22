@@ -1,7 +1,7 @@
 ---
 title: "Do High Profit Margins Revert to the Mean?"
 seo_title: "Profit Margins and Mean Reversion Since 1947"
-date: 2030-08-27 15:00:00 +0200
+date: 2030-02-05 15:00:00 +0100
 last_modified_at: 2027-11-18
 permalink: /articles/profit-margins-mean-reversion
 excerpt: "Companies with a high profit margin give up part of it within ten years. The profits of the US economy as a whole kept returning to about 6% of its income until 1999, then settled near 10%, and lower taxes are a large part of the reason."

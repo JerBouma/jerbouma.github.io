@@ -1,6 +1,6 @@
 ---
 title: "How Ford Avoided a Bailout: It Borrowed Two Years Early"
-date: 2028-11-28 15:00:00 +0100
+date: 2028-10-17 15:00:00 +0200
 last_modified_at: 2027-11-30
 permalink: /articles/ford-2006-loan
 excerpt: "Ford borrowed against its factories and its logo at the end of 2006, while banks were still lending easily, and that money was most of what it had left when the crisis put General Motors and Chrysler in bankruptcy."

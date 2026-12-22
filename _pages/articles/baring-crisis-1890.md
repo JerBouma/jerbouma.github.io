@@ -1,7 +1,7 @@
 ---
 title: "Baring Crisis 1890: The Rescue That Kept London Calm"
 seo_title: "Baring Crisis 1890: How the Bank of England Rescued Barings"
-date: 2030-07-23 15:00:00 +0200
+date: 2030-01-08 15:00:00 +0100
 last_modified_at: 2028-09-26
 permalink: /articles/baring-crisis-1890
 excerpt: "In 1890 Barings could not pay its debts after lending too much to Argentina, and the Bank of England had a week to keep a panic out of London."

@@ -1,7 +1,7 @@
 ---
 title: "The 1990 Oil Price Shock: Oil Doubled, Then Fell Back"
 seo_title: "1990 Oil Price Shock: Iraq's Invasion of Kuwait Explained"
-date: 2029-05-29 15:00:00 +0200
+date: 2029-02-27 15:00:00 +0100
 last_modified_at: 2028-02-29
 permalink: /articles/oil-price-shock-1990
 excerpt: "In August 1990 Iraq overran Kuwait and the price of oil doubled within three months. What that did to shares, jobs and prices, and why it was over so quickly."

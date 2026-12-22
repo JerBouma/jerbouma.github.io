@@ -1,7 +1,7 @@
 ---
 title: "The Panic of 1907 Explained: Output Fell 12.6% in One Year"
 seo_title: "The Panic of 1907 Explained: Causes, Trust Companies and Cost"
-date: 2033-06-07 15:00:00 +0200
+date: 2032-10-12 15:00:00 +0200
 last_modified_at: 2030-07-30
 permalink: /articles/panic-of-1907
 excerpt: "In October 1907 a failed gamble on a copper share set off a run on the trust companies of New York, in a country without a central bank, and the bill came the year after."

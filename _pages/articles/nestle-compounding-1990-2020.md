@@ -1,7 +1,7 @@
 ---
 title: "Nestlé's Long Compounding: Shares Up 15 Times in 30 Years"
 seo_title: "Nestlé Long-Term Returns: Share Price and Dividends, 1991 to 2020"
-date: 2029-10-02 15:00:00 +0200
+date: 2029-06-05 15:00:00 +0200
 last_modified_at: 2028-05-02
 permalink: /articles/nestle-compounding-1990-2020
 excerpt: "From the end of 1990 to the end of 2020 Nestlé's share price rose about 15-fold, twice as much as the Swiss market, while its sales in francs grew by less than a fifth from 1998. Wider margins, fewer shares and a dividend that went up every year did the rest."

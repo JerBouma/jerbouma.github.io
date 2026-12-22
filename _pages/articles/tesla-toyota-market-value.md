@@ -1,7 +1,7 @@
 ---
 title: "Tesla Passes Toyota: Worth More on a Twentieth of the Cars"
 seo_title: "Tesla vs Toyota Market Cap: When Tesla Became Worth More"
-date: 2033-03-08 15:00:00 +0100
+date: 2032-07-13 15:00:00 +0200
 last_modified_at: 2033-03-08
 permalink: /articles/tesla-toyota-market-value
 excerpt: "In the summer of 2020 Tesla became worth more than Toyota while delivering half a million cars against Toyota's 9.5 million. By the end of 2025 it was worth five times as much."

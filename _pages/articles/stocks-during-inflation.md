@@ -1,7 +1,7 @@
 ---
 title: "Stocks During Inflation: Real Returns Vanish Above 6%"
 seo_title: "Stocks During Inflation: Real Returns Since 1871"
-date: 2029-05-08 15:00:00 +0200
+date: 2029-02-13 15:00:00 +0100
 last_modified_at: 2027-07-22
 permalink: /articles/stocks-during-inflation
 excerpt: "When prices rose slowly, US shares returned about 11% a year after inflation. When inflation passed 6%, they lost money on average, because investors paid less for company profits that did keep up with prices."

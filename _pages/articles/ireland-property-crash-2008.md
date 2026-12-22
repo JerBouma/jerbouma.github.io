@@ -1,7 +1,7 @@
 ---
 title: "Irish Property Crash 2008: From Housing Boom to Bailout"
 seo_title: "Irish Property Crash 2008 Explained: Housing Boom to Bailout"
-date: 2030-06-25 15:00:00 +0200
+date: 2029-12-18 15:00:00 +0100
 last_modified_at: 2028-09-12
 permalink: /articles/ireland-property-crash-2008
 excerpt: "Through the 2000s Ireland borrowed and built, and when house prices fell, the debts of its banks became the debts of the state."

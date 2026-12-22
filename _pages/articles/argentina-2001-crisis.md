@@ -1,7 +1,7 @@
 ---
 title: "Argentina's 2001 Crisis: Peg, Corralito and Default"
 seo_title: "Argentina 2001 Crisis Explained: Peg, Corralito, Default"
-date: 2031-01-07 15:00:00 +0100
+date: 2030-05-14 15:00:00 +0200
 last_modified_at: 2028-12-19
 permalink: /articles/argentina-2001-crisis
 excerpt: "For ten years a peso in Argentina was worth a dollar, until a run on the banks, a default and a devaluation ended it within a few weeks."

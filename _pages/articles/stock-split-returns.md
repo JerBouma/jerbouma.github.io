@@ -1,7 +1,7 @@
 ---
 title: "Do Stock Splits Lift Returns? 35 Years of the S&P 500"
 seo_title: "Stock Splits and Returns Tested on the S&P 500 Since 1991"
-date: 2032-02-17 15:00:00 +0100
+date: 2031-06-24 15:00:00 +0200
 last_modified_at: 2028-05-04
 permalink: /articles/stock-split-returns
 excerpt: "S&P 500 companies that split their shares from 1991 to 2025 had beaten the index by a wide margin in the year before. In the year after, they did about as well as the index."

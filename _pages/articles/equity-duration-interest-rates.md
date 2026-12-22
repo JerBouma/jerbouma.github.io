@@ -1,7 +1,7 @@
 ---
 title: "Do Rising Interest Rates Hurt Growth Stocks More?"
 seo_title: "Equity Duration: Growth vs Value Stocks When Rates Rise"
-date: 2030-10-22 15:00:00 +0200
+date: 2030-03-19 15:00:00 +0100
 last_modified_at: 2027-12-02
 permalink: /articles/equity-duration-interest-rates
 excerpt: "When rates rose in 2022, US growth shares lost about a quarter and value shares hardly moved. A valuation model explains only a small part of that gap, and before 2010 rising yields didn't favour value shares at all."

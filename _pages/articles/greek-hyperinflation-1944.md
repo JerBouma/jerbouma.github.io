@@ -1,6 +1,6 @@
 ---
 title: "The Greek Hyperinflation of 1944: Prices Up 8 Trillion-Fold"
-date: 2033-07-19 15:00:00 +0200
+date: 2032-11-23 15:00:00 +0100
 last_modified_at: 2030-08-27
 permalink: /articles/greek-hyperinflation-1944
 excerpt: "Occupied Greece paid for three foreign armies with new banknotes until the drachma stopped working as money, and it took more than ten years and foreign aid to get prices under control again."

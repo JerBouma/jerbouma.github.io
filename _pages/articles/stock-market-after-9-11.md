@@ -1,7 +1,7 @@
 ---
 title: "The Stock Market After 9/11: Down 11.6%, Back in 19 Sessions"
 seo_title: "Stock Market After 9/11: How Far It Fell and When It Recovered"
-date: 2033-02-01 15:00:00 +0100
+date: 2032-06-08 15:00:00 +0200
 last_modified_at: 2030-05-07
 permalink: /articles/stock-market-after-9-11
 excerpt: "Wall Street stayed shut for four days after the attacks of 11 September 2001, and when it opened again the fall was over within a month, inside a much longer decline."

@@ -1,7 +1,7 @@
 ---
 title: "Sequence-of-Returns Risk: Same Return, Different Retirement"
 seo_title: "Sequence of Returns Risk Tested on US Data Since 1871"
-date: 2033-05-24 15:00:00 +0200
+date: 2032-09-28 15:00:00 +0200
 last_modified_at: 2028-10-05
 permalink: /articles/sequence-of-returns-risk
 excerpt: "Two US retirements that began in 1923 and 1969 earned the same return. Taking 4% a year, one ended with almost three times its starting money and the other ran out. Since 1871, every 4% plan that ran out did so because the bad years came first."

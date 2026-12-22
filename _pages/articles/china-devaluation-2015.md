@@ -1,7 +1,7 @@
 ---
 title: "China's 2015 Devaluation: A 2% Move That Shook Markets"
 seo_title: "China Devaluation 2015: The Yuan's 1.9% Fall Explained"
-date: 2029-07-24 15:00:00 +0200
+date: 2029-04-10 15:00:00 +0200
 last_modified_at: 2028-03-28
 permalink: /articles/china-devaluation-2015
 excerpt: "In August 2015 China let its tightly managed yuan slip by less than 2%, and markets around the world spent the next weeks working out what that said about China."

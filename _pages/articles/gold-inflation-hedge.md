@@ -1,7 +1,7 @@
 ---
 title: "Gold as an Inflation Hedge: It Worked in the 1970s"
 seo_title: "Gold as an Inflation Hedge: Returns Since 1971"
-date: 2029-06-05 15:00:00 +0200
+date: 2029-03-06 15:00:00 +0100
 last_modified_at: 2027-07-29
 permalink: /articles/gold-inflation-hedge
 excerpt: "Gold beat US inflation by a wide margin in the 1970s. After 1980 it usually lost purchasing power in the years in which prices rose fast."

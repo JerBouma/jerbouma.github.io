@@ -1,7 +1,7 @@
 ---
 title: "Do Commodity Prices Follow the Seasons?"
 seo_title: "Commodity Seasonality: Harvest and Heating, Tested Since 1960"
-date: 2032-12-07 15:00:00 +0100
+date: 2032-04-13 15:00:00 +0200
 last_modified_at: 2028-08-10
 permalink: /articles/commodity-seasonality
 excerpt: "From 1960 to 2025 US grain was cheapest at the harvest and about 6% dearer in its peak month, and European gas was dearest in the autumn. Funds that held futures earned little of that season, because the futures price already had it in."

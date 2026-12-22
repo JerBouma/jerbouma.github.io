@@ -1,7 +1,7 @@
 ---
 title: "Microsoft's Antitrust Case: The Break-Up That Never Came"
 seo_title: "Microsoft Antitrust Ruling of 2000: The Break-Up Order and the Shares"
-date: 2033-09-13 15:00:00 +0200
+date: 2033-01-18 15:00:00 +0100
 last_modified_at: 2033-09-13
 permalink: /articles/microsoft-antitrust-ruling-2000
 excerpt: "In June 2000 a federal judge ordered Microsoft split in two. A year later the appeals court threw the order out, and by then the shares had gained three quarters from their low."

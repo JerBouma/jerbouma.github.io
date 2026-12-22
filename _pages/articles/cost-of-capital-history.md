@@ -1,7 +1,7 @@
 ---
 title: "Does the Cost of Capital Follow Interest Rates?"
 seo_title: "Cost of Capital History: US WACC Since 1961"
-date: 2032-09-14 15:00:00 +0200
+date: 2032-01-20 15:00:00 +0100
 last_modified_at: 2028-07-13
 permalink: /articles/cost-of-capital-history
 excerpt: "The cost of capital of US companies peaked at about 16.5% in 1981 and fell to about 5% in 2020. Until 2000 it followed interest rates almost point for point. After that it fell far less than rates, because investors asked more extra return on shares."

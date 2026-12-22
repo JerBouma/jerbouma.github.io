@@ -1,6 +1,6 @@
 ---
 title: "The Founding of the Bank of England: A War Loan at 8%"
-date: 2034-05-09 15:00:00 +0200
+date: 2033-07-05 15:00:00 +0200
 last_modified_at: 2031-03-11
 permalink: /articles/founding-of-the-bank-of-england
 excerpt: "In 1694 England was at war with France and short of money, and a group of London lenders offered it a loan in return for a royal charter."

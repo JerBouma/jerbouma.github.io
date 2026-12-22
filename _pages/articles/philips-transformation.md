@@ -1,7 +1,7 @@
 ---
 title: "Philips Turns to Health: A Third Smaller, the Shares Flat"
 seo_title: "Philips' Transformation: From TVs and Lighting to Health Technology"
-date: 2032-12-14 15:00:00 +0100
+date: 2032-04-20 15:00:00 +0200
 last_modified_at: 2032-12-14
 permalink: /articles/philips-transformation
 excerpt: "From 2011 Philips sold its televisions, its lighting and its kitchen appliances to become a health technology company. Revenue fell by about a third and the gross margin rose, but at the end of 2025 the shares stood only about 14% above where they were in March 2011, while the AEX had risen 2.6 times."

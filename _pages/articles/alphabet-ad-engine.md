@@ -1,7 +1,7 @@
 ---
 title: "Alphabet's Ad Engine: A Text Ad That Paid for Everything"
 seo_title: "Google Revenue History: Alphabet's Ad Engine From 2004 to 2025"
-date: 2030-10-29 15:00:00 +0100
+date: 2030-03-26 15:00:00 +0100
 last_modified_at: 2030-10-29
 permalink: /articles/alphabet-ad-engine
 excerpt: "Google listed in 2004 on the strength of small text ads next to its search results. By 2025 revenue had grown more than a hundredfold to $403 billion, ads were still about three quarters of it, and the company kept 32 cents of every dollar as operating profit."

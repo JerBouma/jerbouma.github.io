@@ -1,7 +1,7 @@
 ---
 title: "Bayer's Monsanto Deal: All of Bayer Worth Less Than Monsanto"
 seo_title: "Bayer's Monsanto Acquisition: Roundup Lawsuits, Losses and Shares"
-date: 2032-09-21 15:00:00 +0200
+date: 2032-01-27 15:00:00 +0100
 last_modified_at: 2032-09-21
 permalink: /articles/bayer-monsanto-acquisition
 excerpt: "Bayer paid about $63 billion, or €53 billion, for Monsanto in June 2018. Two months later a jury ruled against Roundup, and by the end of 2024 the stock market valued all of Bayer at about €19 billion."

@@ -1,7 +1,7 @@
 ---
 title: "Do Rising Oil Prices Hurt Stocks?"
 seo_title: "Oil Prices and the Stock Market: When They Moved Together"
-date: 2033-09-27 15:00:00 +0200
+date: 2032-12-21 15:00:00 +0100
 last_modified_at: 2033-09-27
 permalink: /articles/oil-prices-and-stock-returns
 excerpt: "US shares lost about a sixth after inflation when the Gulf War doubled the price of oil in 1990, but rose by half as oil recovered after the pandemic. Why oil rose decided what shares did."

@@ -1,7 +1,7 @@
 ---
 title: "Infosys and Indian IT Outsourcing: Sales Up Seventyfold"
 seo_title: "Infosys and Indian IT Outsourcing: Growth and Margins, 1999 to 2015"
-date: 2033-08-02 15:00:00 +0200
+date: 2032-12-07 15:00:00 +0100
 last_modified_at: 2033-08-02
 permalink: /articles/infosys-indian-it-outsourcing
 excerpt: "Infosys listed on Nasdaq in March 1999 with revenue of about $120 million. By the year to March 2015 it sold $8.7 billion, about seventy times as much, and kept a quarter or more of it as operating profit."

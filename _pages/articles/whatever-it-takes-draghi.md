@@ -1,7 +1,7 @@
 ---
 title: "Whatever It Takes: What Draghi's 2012 Speech Meant"
 seo_title: "Whatever It Takes: Meaning of Draghi's 2012 Euro Speech"
-date: 2029-05-01 15:00:00 +0200
+date: 2029-02-06 15:00:00 +0100
 last_modified_at: 2028-02-15
 permalink: /articles/whatever-it-takes-draghi
 excerpt: "In 2012 investors feared the euro would break apart, and one sentence from the European Central Bank changed their minds without the bank buying a single bond under its promise."

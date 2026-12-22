@@ -1,7 +1,7 @@
 ---
 title: "Airlines After 9/11: Southwest Kept Earning, Its Rivals Went Bust"
 seo_title: "Airlines After 9/11: Southwest, the Losses and the Bankruptcies"
-date: 2032-02-24 15:00:00 +0100
+date: 2031-07-01 15:00:00 +0200
 last_modified_at: 2032-02-24
 permalink: /articles/airlines-after-9-11
 excerpt: "After 11 September 2001 American, United and Delta lost about $25 billion on their flying in five years, and United, Delta and US Airways went bankrupt. Southwest made an operating profit in every one of those years."

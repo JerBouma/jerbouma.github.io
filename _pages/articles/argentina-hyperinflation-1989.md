@@ -1,7 +1,7 @@
 ---
 title: "Argentina's Hyperinflation of 1989: 3,079% in One Year"
 seo_title: "Argentina's Hyperinflation of 1989 and 1990 in Data"
-date: 2031-04-01 15:00:00 +0200
+date: 2030-08-06 15:00:00 +0200
 last_modified_at: 2029-02-13
 permalink: /articles/argentina-hyperinflation-1989
 excerpt: "In 1989 prices in Argentina almost tripled in a single month, after two plans to stop inflation had failed. The third plan tied the peso to the dollar by law."

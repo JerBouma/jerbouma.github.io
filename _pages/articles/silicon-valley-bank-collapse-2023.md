@@ -1,7 +1,7 @@
 ---
 title: "Why Did Silicon Valley Bank Fail? A $42 Billion Run in a Day"
 seo_title: "Why Did Silicon Valley Bank Fail? The 2023 Run Explained"
-date: 2031-08-26 15:00:00 +0200
+date: 2030-12-31 15:00:00 +0100
 last_modified_at: 2029-05-22
 permalink: /articles/silicon-valley-bank-collapse-2023
 excerpt: "In March 2023 the bank of America's start-ups lost its depositors in a day, after a year in which its safest assets had quietly lost value."

@@ -1,7 +1,7 @@
 ---
 title: "Chipotle's E. Coli Crisis: A 17% Margin Fell Below 1%"
 seo_title: "Chipotle E. Coli Outbreak 2015: Sales, Margins and Shares"
-date: 2031-09-30 15:00:00 +0200
+date: 2031-01-14 15:00:00 +0100
 last_modified_at: 2031-09-30
 permalink: /articles/chipotle-food-safety-2015
 excerpt: "In the autumn of 2015 a string of E. coli and norovirus outbreaks kept customers away from Chipotle. Its operating margin fell from 17% to under 1% in a year, and the shares took almost four years to reach their old record."

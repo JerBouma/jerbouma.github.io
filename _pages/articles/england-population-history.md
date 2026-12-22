@@ -1,7 +1,7 @@
 ---
 title: "England's Population History: 1.7 Million to 55 Million"
 seo_title: "England's Population History, 1086 to 2016"
-date: 2033-10-11 15:00:00 +0200
+date: 2033-02-15 15:00:00 +0100
 last_modified_at: 2030-10-22
 permalink: /articles/england-population-history
 excerpt: "England lost almost half its people to the Black Death and each survivor produced more, until that old link between people and output broke."

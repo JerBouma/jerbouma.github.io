@@ -1,7 +1,7 @@
 ---
 title: "Fannie Mae and Freddie Mac: Seized by Washington in a Weekend"
 seo_title: "Fannie Mae and Freddie Mac in 2008: The Conservatorship"
-date: 2031-12-23 15:00:00 +0100
+date: 2031-04-29 15:00:00 +0200
 last_modified_at: 2031-12-23
 permalink: /articles/fannie-mae-freddie-mac-2008
 excerpt: "On 7 September 2008 the US government took control of Fannie Mae and Freddie Mac. The next day their shares lost most of what was left, and the Treasury later collected far more in dividends than it had put in."

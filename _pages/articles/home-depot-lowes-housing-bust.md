@@ -1,7 +1,7 @@
 ---
 title: "Home Depot vs Lowe's: How Lowe's Won the Housing Boom"
 seo_title: "Home Depot vs Lowe's: The Housing Boom and the 2008 Bust"
-date: 2030-02-19 15:00:00 +0100
+date: 2029-09-18 15:00:00 +0200
 last_modified_at: 2028-07-11
 permalink: /articles/home-depot-lowes-housing-bust
 excerpt: "From December 2000 to January 2007 Home Depot's share price rose 1% while that of Lowe's more than tripled. Home Depot had raised its margins by cutting costs in its stores, and in the housing bust that followed the two traded places again."

@@ -1,7 +1,7 @@
 ---
 title: "BlackBerry's Collapse: Its Best Year Came After the iPhone"
 seo_title: "BlackBerry's Collapse: Revenue, Margins and Share Price"
-date: 2031-03-04 15:00:00 +0100
+date: 2030-07-09 15:00:00 +0200
 last_modified_at: 2031-03-18
 permalink: /articles/blackberry-collapse
 excerpt: "BlackBerry's sales kept rising for four years after the iPhone, to almost $20 billion in the year to February 2011. Within six years they had fallen by more than nine tenths, and in 2016 the company stopped designing its own phones."

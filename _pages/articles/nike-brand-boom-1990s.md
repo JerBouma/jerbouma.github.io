@@ -1,7 +1,7 @@
 ---
 title: "Nike's 1990s Boom: Sales Up Tenfold, Then the Shares Halved"
 seo_title: "Nike's Growth History: Revenue, Margins and Shares, 1986-2000"
-date: 2031-06-17 15:00:00 +0200
+date: 2030-10-22 15:00:00 +0200
 last_modified_at: 2031-08-05
 permalink: /articles/nike-brand-boom-1990s
 excerpt: "Nike's revenue fell below $1 billion in fiscal 1987, when Reebok had taken the lead. Eleven years later it was more than $9.5 billion, and then shoppers turned to other shoes and the shares lost more than half their value in 19 months."

@@ -1,7 +1,7 @@
 ---
 title: "Southwest's Fuel Hedges: Cheap Oil Locked In Before 2008"
 seo_title: "Southwest Airlines Fuel Hedging: Profits From Oil at $51"
-date: 2032-03-16 15:00:00 +0100
+date: 2031-07-22 15:00:00 +0200
 last_modified_at: 2032-03-16
 permalink: /articles/southwest-fuel-hedging
 excerpt: "Southwest Airlines had fixed most of its fuel for 2008 at about $51 a barrel, the year oil passed $130. In 2005 its hedges saved $892 million, more than its profit before tax. When oil fell, they made losses and billions in cash went back to the banks."

@@ -1,7 +1,7 @@
 ---
 title: "The Investment Factor: Do Fast Growers Return Less?"
 seo_title: "Investment Factor (CMA): Asset Growth and US Shares Since 1963"
-date: 2030-12-17 15:00:00 +0100
+date: 2030-04-30 15:00:00 +0200
 last_modified_at: 2027-12-16
 permalink: /articles/investment-factor-cma
 excerpt: "For half a century, US companies that grew their balance sheet the least were better for their shareholders than those that grew it the fastest. Since 2014 the order has turned around, led by a few very large companies such as Amazon."

@@ -1,7 +1,7 @@
 ---
 title: "Purchasing Power Parity Works in Decades, Not Years"
 seo_title: "Purchasing Power Parity Test: 68 Currencies Since 1950"
-date: 2029-08-28 15:00:00 +0200
+date: 2029-05-08 15:00:00 +0200
 last_modified_at: 2027-08-19
 permalink: /articles/purchasing-power-parity
 excerpt: "Differences in inflation explain about two thirds of what exchange rates did over 20 years, and only a tenth of what they did over one. A currency that looked cheap against the dollar tended to rise over five years, but not after 2015."

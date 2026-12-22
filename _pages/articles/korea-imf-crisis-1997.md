@@ -1,7 +1,7 @@
 ---
 title: "Korea's 1997 IMF Crisis: The Won Lost Half Its Value"
 seo_title: "Korea IMF Crisis 1997: Why the Won Fell by Half"
-date: 2030-10-15 15:00:00 +0200
+date: 2030-03-12 15:00:00 +0100
 last_modified_at: 2028-11-07
 permalink: /articles/korea-imf-crisis-1997
 excerpt: "In the autumn of 1997 South Korea, one of the fastest-growing economies in the world, ran out of dollars within weeks and had to ask the IMF for help."

@@ -1,7 +1,7 @@
 ---
 title: "Does the Altman Z-Score Work? 36 Years of the S&P 500"
 seo_title: "Altman Z-Score Tested on S&P 500 Companies Since 1990"
-date: 2032-03-30 15:00:00 +0200
+date: 2031-08-05 15:00:00 +0200
 last_modified_at: 2028-05-18
 permalink: /articles/altman-z-score-test
 excerpt: "Large US companies in the Altman Z-Score's distress zone saw their shares collapse about four times as often as those in the safe zone. But nearly all of them came through, and a low score paid no extra return."

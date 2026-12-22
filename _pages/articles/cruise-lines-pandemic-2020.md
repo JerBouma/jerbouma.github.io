@@ -1,7 +1,7 @@
 ---
 title: "Cruise Lines in the Pandemic: Carnival's Debt Tripled"
 seo_title: "Cruise Lines in the Pandemic: Carnival and Royal Caribbean"
-date: 2032-04-27 15:00:00 +0200
+date: 2031-09-02 15:00:00 +0200
 last_modified_at: 2032-04-27
 permalink: /articles/cruise-lines-pandemic-2020
 excerpt: "Carnival and Royal Caribbean sailed almost no passengers for more than a year after March 2020. Carnival's debt tripled to $36 billion and its share count nearly doubled, and at the end of 2025 its shares were still about 40% below their level of before the pandemic."

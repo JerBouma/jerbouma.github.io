@@ -1,7 +1,7 @@
 ---
 title: "What Gold Did in Every Stock Market Crash Since 1971"
 seo_title: "Gold During a Stock Market Crash: Every Bear Market Since 1971"
-date: 2033-08-16 15:00:00 +0200
+date: 2032-11-09 15:00:00 +0100
 last_modified_at: 2033-08-16
 permalink: /articles/gold-stock-market-crashes
 excerpt: "Gold rose in four of the seven US bear markets since 1971 and fell in two. In the worst months for shares it did about what it did in any other month."

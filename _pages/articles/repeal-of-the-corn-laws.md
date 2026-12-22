@@ -1,7 +1,7 @@
 ---
 title: "The Repeal of the Corn Laws: Effects on Prices and Wages"
 seo_title: "Repeal of the Corn Laws: Effects on Prices and Wages"
-date: 2029-06-26 15:00:00 +0200
+date: 2029-03-20 15:00:00 +0100
 last_modified_at: 2028-03-14
 permalink: /articles/repeal-of-the-corn-laws
 excerpt: "In 1846 Britain let in foreign grain to give its workers cheap bread. The bread stayed dear for a generation, and the workers gained in another way."

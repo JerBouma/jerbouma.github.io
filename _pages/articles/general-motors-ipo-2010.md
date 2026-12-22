@@ -1,7 +1,7 @@
 ---
 title: "GM's 2010 IPO: A $20 Billion Sale, Then Years Below $33"
 seo_title: "General Motors' 2010 IPO After Bankruptcy: Shares and Profits"
-date: 2032-01-13 15:00:00 +0100
+date: 2031-05-20 15:00:00 +0200
 last_modified_at: 2032-01-13
 permalink: /articles/general-motors-ipo-2010
 excerpt: "Seventeen months after its bankruptcy, General Motors sold shares at $33 in one of the largest stock market listings in US history. Twenty months later they were down 43%, and by the end of 2025 they had risen about 150% against almost 500% for the S&P 500."

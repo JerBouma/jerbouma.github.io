@@ -1,7 +1,7 @@
 ---
 title: "Commodity Returns: Prices Rose 26%, the Fund Lost 42%"
 seo_title: "Commodities: Long-Term Returns, Spot Prices and Roll Yield"
-date: 2029-07-03 15:00:00 +0200
+date: 2029-03-27 15:00:00 +0200
 last_modified_at: 2027-08-05
 permalink: /articles/commodities-long-term-returns
 excerpt: "The futures prices in the S&P GSCI rose 26% from the end of 2006 to the end of 2025. The fund that follows the index lost 42%, because replacing expiring contracts cost more than the prices and the interest brought in."

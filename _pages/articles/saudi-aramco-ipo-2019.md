@@ -1,7 +1,7 @@
 ---
 title: "Saudi Aramco's 2019 IPO: The Dividend Did the Work"
 seo_title: "Saudi Aramco's 2019 IPO: Share Price, Dividends and Profits"
-date: 2033-03-29 15:00:00 +0200
+date: 2032-08-03 15:00:00 +0200
 last_modified_at: 2033-03-29
 permalink: /articles/saudi-aramco-ipo-2019
 excerpt: "Saudi Aramco sold 1.5% of itself in December 2019 in the largest share sale the world had seen. By the end of 2025 its shares were about 10% below the offer price, while its dividends had turned that into a gain of about 18%."

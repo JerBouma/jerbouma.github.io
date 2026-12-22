@@ -1,6 +1,6 @@
 ---
 title: "Cocoa Price Spike 2024: Four Times the Price in Two Years"
-date: 2034-08-01 15:00:00 +0200
+date: 2033-08-02 15:00:00 +0200
 last_modified_at: 2031-05-06
 permalink: /articles/cocoa-price-spike-2024
 excerpt: "One wet season in West Africa was enough to send cocoa to a record and leave the chocolate makers with the bill a year later. Then the price started to come down again."

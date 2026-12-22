@@ -1,7 +1,7 @@
 ---
 title: "Uber's Road to Profit: Fourteen Years to an Operating Profit"
 seo_title: "Uber's Road to Profit: Losses, Free Cash Flow and the First Profit"
-date: 2033-08-23 15:00:00 +0200
+date: 2032-12-28 15:00:00 +0100
 last_modified_at: 2033-08-23
 permalink: /articles/uber-road-to-profit
 excerpt: "Uber lost about $29 billion on its operations between 2016 and 2022 and told investors at its 2019 listing that it might never make a profit. In 2023 it made its first operating profit, and by 2025 it kept about 11 cents of every dollar of revenue."

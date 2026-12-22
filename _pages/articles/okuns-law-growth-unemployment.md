@@ -1,7 +1,7 @@
 ---
 title: "Okun's Law Tested: Growth and Unemployment"
 seo_title: "Okun's Law Tested: US Growth and Unemployment Since 1961"
-date: 2030-03-12 15:00:00 +0100
+date: 2029-10-02 15:00:00 +0200
 last_modified_at: 2027-10-07
 permalink: /articles/okuns-law-growth-unemployment
 excerpt: "In the 2010s US unemployment fell every year on modest growth, where Arthur Okun's equation of 1962 said it should rise. His link between growth and jobs still holds, but the growth it takes to keep unemployment steady fell from about 4% a year to about 2.4%."

@@ -1,7 +1,7 @@
 ---
 title: "IBM Buys Red Hat: Debt Up by Half, Shares Flat for Years"
 seo_title: "IBM's $34 Billion Red Hat Deal: Debt, Margins and Shares"
-date: 2034-01-17 15:00:00 +0100
+date: 2033-05-17 15:00:00 +0200
 last_modified_at: 2034-01-17
 permalink: /articles/ibm-buys-red-hat
 excerpt: "IBM paid $34 billion for Red Hat in 2019 and borrowed much of it: its debt rose by about half in a year, to $68 billion. The shares closed below their level of the day before the deal for the last time in October 2022."

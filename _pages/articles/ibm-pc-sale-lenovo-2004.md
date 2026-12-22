@@ -1,7 +1,7 @@
 ---
 title: "IBM Sells Its PCs to Lenovo: Less Revenue, a Better Margin"
 seo_title: "IBM's PC Sale to Lenovo in 2004: Revenue, Margins and Shares"
-date: 2031-01-21 15:00:00 +0100
+date: 2030-05-28 15:00:00 +0200
 last_modified_at: 2031-01-21
 permalink: /articles/ibm-pc-sale-lenovo-2004
 excerpt: "In December 2004 IBM sold the personal computer business it had started in 1981 to Lenovo of China. IBM lost about $5 billion of revenue in a year, and its gross margin went from 37% to 40%."

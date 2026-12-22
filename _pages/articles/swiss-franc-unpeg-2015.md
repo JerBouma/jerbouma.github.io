@@ -1,7 +1,7 @@
 ---
 title: "The Swiss Franc's 2015 Unpegging: 16.8% in One Day"
 seo_title: "Swiss Franc 2015 Unpeg: Why the SNB Dropped the Euro Floor"
-date: 2031-03-11 15:00:00 +0100
+date: 2030-07-16 15:00:00 +0200
 last_modified_at: 2029-01-30
 permalink: /articles/swiss-franc-unpeg-2015
 excerpt: "For three years Switzerland's central bank held the franc down against the euro, and one January morning in 2015 it let go without warning."

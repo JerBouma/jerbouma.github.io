@@ -1,7 +1,7 @@
 ---
 title: "Goldman Sachs' IPO and the Crisis: Back to $53 in 2008"
 seo_title: "Goldman Sachs IPO of 1999 and the 2008 Crisis: Profit and Shares"
-date: 2031-09-30 15:00:00 +0200
+date: 2031-02-04 15:00:00 +0100
 last_modified_at: 2031-12-23
 permalink: /articles/goldman-sachs-ipo-crisis
 excerpt: "Goldman Sachs sold its first shares at $53 in May 1999. New capital and a lot of borrowing took it to over a trillion dollars in assets, and in November 2008 its shares closed at $52."

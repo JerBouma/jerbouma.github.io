@@ -1,7 +1,7 @@
 ---
 title: "Merck's Vioxx Withdrawal: A Quarter Gone in One Day"
 seo_title: "Merck and the Vioxx Withdrawal: Lawsuits, Profit and Shares"
-date: 2032-08-10 15:00:00 +0200
+date: 2031-12-16 15:00:00 +0100
 last_modified_at: 2032-08-10
 permalink: /articles/merck-vioxx-withdrawal
 excerpt: "On 30 September 2004 Merck took its painkiller Vioxx off the market worldwide, and its shares fell about 27% that day. The pill was about a tenth of its sales. The lawsuits were the larger worry, and by 2007 Merck's profit had more than halved."
