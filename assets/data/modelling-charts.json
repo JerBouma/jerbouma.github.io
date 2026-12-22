@@ -487,11 +487,11 @@
   "model-hedge": {
    "type": "bar",
    "title": "Result of the hedge by scenario",
-   "subtitle": "Gain or loss on a EUR 100 million bond portfolio, with and without a pay-fixed swap, EUR million",
+   "subtitle": "Gain or loss on a EUR 100 million bond portfolio when rates move by 1 point or the curve steepens, with and without a pay-fixed swap, EUR million",
    "source": "Illustrative portfolio, full repricing in Python",
    "x": [
-    "Rates up 1 point",
-    "Rates down 1 point",
+    "Rates +1",
+    "Rates -1",
     "Steeper curve"
    ],
    "format": "ratio",
@@ -519,18 +519,19 @@
     "The portfolio holds EUR 40 million of a 3 year 2.5% bond at a yield of 3.0%, EUR 35 million of a 7 year 3.5% bond at 3.5% and EUR 25 million of a 12 year 4.0% bond at 3.8%, all with annual coupons. Its DV01 is EUR 56,600.",
     "The hedge is a pay-fixed 10 year swap at 3.6% with a notional of EUR 68.4 million, sized so its DV01 equals that of the portfolio. In the steeper curve the yield rises 0.25 points at one year or less and in a straight line to 1 point at 12 years, so the 10 year swap rate moves 0.83 points."
    ],
-   "cards": false
+   "cards": false,
+   "valueLabels": true
   },
   "model-alm": {
    "type": "bar",
    "title": "Funding ratio by scenario",
-   "subtitle": "Assets divided by the present value of liabilities. The fund fails in the shaded area, below 100%.",
+   "subtitle": "Assets divided by the present value of liabilities, with rates moving by 1 point. The fund fails in the shaded area, below 100%.",
    "source": "Illustrative pension fund, full revaluation in Python",
    "x": [
     "Today",
-    "Rates down 1 point",
-    "Rates up 1 point",
-    "Equities down 25%",
+    "Rates -1",
+    "Rates +1",
+    "Equities -25%",
     "Both"
    ],
    "format": "percent",
@@ -558,80 +559,8 @@
      "to": 1,
      "tone": "bad"
     }
-   ]
-  },
-  "model-business": {
-   "type": "tabs",
-   "title": "Value of a quality tilt for an equity fund",
-   "subtitle": "Yearly net gain in EUR million, fund of EUR 2 billion",
-   "source": "Illustrative example, calculated in Python",
-   "note": [
-    "The backtest shows 1.0% a year over the benchmark before costs. Trading costs are 0.15% a year of the fund and running costs EUR 1.5 million a year.",
-    "The first view shows three cases: the backtest holds in full, half of it holds, and none of it holds. The second view varies the share that holds, and the net gain turns positive at about 22%."
    ],
-   "tabs": [
-    {
-     "type": "bar",
-     "label": "Three cases",
-     "title": "Yearly net gain of the tilt",
-     "x": [
-      "Backtest holds",
-      "Half holds",
-      "None holds"
-     ],
-     "format": "number",
-     "series": [
-      {
-       "name": "Net gain",
-       "data": [
-        15.5,
-        5.5,
-        -4.5
-       ],
-       "color": "#0ea5e9"
-      }
-     ]
-    },
-    {
-     "type": "line",
-     "label": "By share that holds",
-     "title": "Yearly net gain by share of the backtest that holds",
-     "xname": "Share of the backtest that holds",
-     "x": [
-      "0%",
-      "10%",
-      "20%",
-      "30%",
-      "40%",
-      "50%",
-      "60%",
-      "70%",
-      "80%",
-      "90%",
-      "100%"
-     ],
-     "format": "number",
-     "series": [
-      {
-       "name": "Net gain",
-       "data": [
-        -4.5,
-        -2.5,
-        -0.5,
-        1.5,
-        3.5,
-        5.5,
-        7.5,
-        9.5,
-        11.5,
-        13.5,
-        15.5
-       ],
-       "color": "#0ea5e9"
-      }
-     ]
-    }
-   ]
+   "valueLabels": true
   }
  }
 }

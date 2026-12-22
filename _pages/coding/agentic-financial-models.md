@@ -1,7 +1,7 @@
 ---
 title: Agentic Financial Models
 seo_title: "Building Financial Models with AI Agents"
-excerpt: "Three worked agentic models, a factor model, an interest rate hedge and an ALM scenario analysis: how to approach each one, what the agent does, what stays in code and how it runs on Azure and Databricks."
+excerpt: "Three worked agentic models, a factor model, an interest rate hedge and an ALM scenario analysis: how to approach each one, what the agent does, what stays in code and where Azure, Databricks or GitHub come in."
 description: "Building financial models with AI agents: a factor model, an interest rate hedge and an ALM scenario analysis, built in Python on top of tested logic."
 permalink: /modelling/agentic-financial-models
 redirect_from:
@@ -13,7 +13,7 @@ sidebar:
   nav: "modelling"
 ---
 
-Three models cover most of what an agent has to handle: a factor model that explains where a return comes from, a hedging model that removes a risk, and an ALM scenario analysis that shows what happens to a balance sheet. Each model ends with the building blocks you would use on {% include tip.html t="azure" label="Azure" %} and {% include tip.html t="databricks" label="Databricks" %}, or on GitHub if you work on your own.
+Three models cover most of what an agent has to handle: a factor model that explains where a return comes from, a hedging model that removes a risk, and an ALM scenario analysis that shows what happens to a balance sheet.
 
 ## How a Language Model Reads Text {#how-a-language-model-works}
 
@@ -68,7 +68,7 @@ print("R2:", round(model.rsquared, 3))
 
 </details>
 
-**A positive alpha only counts when it is large compared with its uncertainty, and here it is not.** The alpha is 4.2% a year, but its own uncertainty is wide enough that the result could simply be chance. The factor set comes from [Fama and French (2015)](https://doi.org/10.1016/j.jfineco.2014.10.010){: target="_blank"} and is one of several that could be used, which is itself a choice to report.
+**A positive alpha only counts when it is large compared with its uncertainty, and here it is not.** The alpha is 4.2% a year with a 95% range from -1.7% to 10.0%, so the result could simply be chance. With Carhart's four factors it is 3.3% and the answer is the same. The factor set comes from [Fama and French (2015)](https://doi.org/10.1016/j.jfineco.2014.10.010){: target="_blank"} and is one of several that could be used, which is itself a choice to report.
 
 On Azure and Databricks the tables sit in Delta Lake, the regression runs as a scheduled job and MLflow keeps every run. On GitHub the same script runs in GitHub Actions.
 
@@ -158,9 +158,9 @@ for name, (dr, eq) in scenarios.items():
 
 </details>
 
-**The pension fund is exposed to falling rates because its liabilities are longer than its assets.** Falling rates cost 14.5 points of funding ratio, and together with the equity fall the ratio ends close to 107%.
+**The pension fund is exposed to falling rates because its liabilities are longer than its assets.** Falling rates cost 14.5 points of funding ratio, and together with the equity fall the ratio ends close to 107%. It still takes a much larger shock to fail: with rates down one point, equities would have to fall 46% before the ratio drops below 100%.
 
-The last step is yours: add duration, hedge or accept the risk. A useful follow-up is the same table after a hedge of 20 in long swaps. A platform helps most here, because the data comes from several systems, every team needs the same scenarios and others check the report. The [Azure and Databricks building blocks](/modelling/designing-financial-models#azure-and-databricks-as-building-blocks) from the previous chapter cover each stage.
+The last step is yours: add duration, hedge or accept the risk. A useful follow-up is the same chart after a hedge of 20 in long swaps. A platform helps most here, because the data comes from several systems, every team needs the same scenarios and others check the report. The [Azure and Databricks building blocks](/modelling/designing-financial-models#azure-and-databricks-as-building-blocks) from the previous chapter cover each stage.
 
 ## What Comes Next
 

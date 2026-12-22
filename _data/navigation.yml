@@ -4324,8 +4324,6 @@ modelling:
         url: /modelling/governance#the-nine-item-checklist
       - title: "Nine Risks"
         url: /modelling/governance#nine-risks-each-with-an-owner
-      - title: "A Fallible Employee"
-        url: /modelling/governance#a-language-model-as-a-fallible-employee
       - title: "Guardrails by Design"
         url: /modelling/governance#guardrails-by-design
       - title: "Testing an Agent"

@@ -23,7 +23,7 @@ If a test fails, the agent reads the error and tries again before you see the re
 
 How does this differ from {% include tip.html t="vibecoding" label="vibe coding" %}? The agent is the same and the rules you work by differ:
 
-{% include mf-split.html ltitle="Agentic development" lsub="The model has to be right next year too" licon="shield-halved" logic="You keep the architecture|You read every change as a diff|Tests and linters check the result" rtitle="Vibe coding" rsub="Fine for a throwaway script" ricon="clock" rtone="you" agent="Whatever runs is accepted|The code often goes unread|A glance replaces the test" %}
+{% include mf-split.html ltitle="Agentic development" lsub="The model has to be right next year too" licon="shield-halved" logic="You keep the architecture|You read every change as a diff|Tests and linters check the result" rtitle="Vibe coding" rsub="Fine for a throwaway script" ricon="clock" rtone="you" agent="Whatever runs is accepted|The code often goes unread|Nobody writes a test" %}
 
 ## Where an Agent Helps
 
@@ -41,7 +41,7 @@ Every setup needs the same three things:
 
 {% include mf-cards.html cols="3" tone="logic" items="code~Something to run it~Python, with uv to manage the packages.|layer-group~Something that remembers~A Git repository that records every change.|robot~Something that writes~Claude Code, Codex or GitHub Copilot, in a terminal, an editor or next to your repository." %}
 
-The rhythm matters more than the tool: you describe the task, the agent proposes a change and you review it before it lands. So choose one that shows every change as a diff, asks before it runs commands and works with Git.
+Whichever you choose, you describe the task, the agent proposes a change and you review it before it lands. So pick one that shows every change as a diff, asks before it runs commands and works with Git.
 
 A good first project for the quality tilt is one function that ranks companies on return on equity, with a test on five made-up companies. With [uv](https://docs.astral.sh/uv/){: target="_blank"} and Git installed, this creates it:
 
@@ -55,6 +55,9 @@ printf '\n[tool.pytest.ini_options]\npythonpath = ["."]\n' >> pyproject.toml
 ```
 
 The calculation goes in `models/profitability.py`:
+
+<details class="mf-code" markdown="1">
+<summary>models/profitability.py</summary>
 
 ```python
 import pandas as pd
@@ -73,7 +76,12 @@ def rank_by_return_on_equity(companies: pd.DataFrame) -> list[str]:
     return roe.sort_values(ascending=False).index.tolist()
 ```
 
+</details>
+
 The test, in `tests/test_profitability.py`, holds answers worked out by hand:
+
+<details class="mf-code" markdown="1">
+<summary>tests/test_profitability.py</summary>
 
 ```python
 import pandas as pd
@@ -96,6 +104,8 @@ def test_ranking():
     )  # by hand: A 12%, B 30%, C 5%, D -8%, E 20%
     assert rank_by_return_on_equity(companies) == ["B", "E", "A", "C", "D"]
 ```
+
+</details>
 
 `uv run pytest` should report two passing tests. From here the agent can add the next measure, and [Setting up your Project](/modelling/setting-up-your-project) shows how to configure it so that it keeps to this rhythm.
 

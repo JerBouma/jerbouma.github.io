@@ -66,7 +66,7 @@ Change the two sliders to see where the model stops paying for itself:
 
 For the EUR 2 billion fund the break-even sits at 22.5%, so up to 77.5% of the past result can fail to repeat before the costs win. At EUR 500 million it is 45%, because the running costs do not shrink with the fund. The gap between EUR 5.5 million and EUR 15.5 million is what the doubt about the past result is worth. A model with a small edge, low turnover and a modest cost base can be worth more than a flashier one that trades heavily.
 
-**How much of the past result repeats decides the business case.**
+**The business case turns on how much of the past result repeats.**
 
 ## Where the Agent Fits
 

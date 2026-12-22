@@ -49,7 +49,7 @@ A valuation rests on a small gap between two rates, which is the lesson to give 
 
 ### Fixed income
 
-Bonds are where the model gives exact answers, using {% include tip.html t="duration" %} and {% include tip.html t="convexity" %}, both among the Toolkit's [duration metrics](/projects/financetoolkit/docs/fixedincome/duration-metrics):
+Bonds are where the model gives exact answers, using {% include tip.html t="duration" %} and {% include tip.html t="convexity" %}, which the Toolkit has as [duration metrics](/projects/financetoolkit/docs/fixedincome/duration-metrics) and [convexity](/projects/financetoolkit/docs/fixedincome/convexity):
 
 {% include mf-cards.html style="figure" cols="3" tone="logic" items="chart-simple~What do we lose if yields rise one point?~A 10-year bond with a 4% coupon prices at 100.00 with a modified duration of 8.11. Duration and convexity give a fall of 7.71%, and repricing at 5% gives 92.28, a fall of 7.72%. The pricing function refuses to run without coupon frequency, compounding and day count.~About 8% per point|chart-line~What does the curve expect?~A 3.0% one-year and a 3.5% two-year rate imply 4.0% for year two. Add a 4.0% three-year rate and year three is 5.0%. The curve is an assumption and comes with its date.~5.0% in year three|percent~What are the yield and the spread?~A five-year 4% bond at 95 yields 5.16%, found by a numerical solver. Against an assumed government yield of 3.5% that is 166 basis points. If the solver does not converge it stops with an error.~166 basis points" %}
 

@@ -1,7 +1,7 @@
 ---
 title: Governance for AI Models
 seo_title: "Model Governance for AI Financial Models"
-excerpt: "What decides whether a model reaches production: a checklist of nine items, nine risks with an owner, guardrails by design and how to treat a language model like a fallible employee."
+excerpt: "What decides whether a model reaches production: a checklist of nine items, nine risks with an owner, guardrails by design, how to test an agent and what SR 26-2 covers."
 description: "Model governance for AI financial models: a nine-item checklist, how much review a model needs, risks with owners, guardrails, SR 26-2 and the EU AI Act."
 permalink: /modelling/governance
 guide_published: 2026-12-20
@@ -65,23 +65,15 @@ Beyond the checklist the model can fail in nine ways. Each needs one owner and o
 
 Fairness is the one with a real trade-off. When two groups have different base rates, a model cannot be equally accurate for both and also give both the same share of false alarms. A tilt on shares matters less here than a credit score does, but someone has to pick the criterion and write down why.
 
-A drift metric is only useful next to a yardstick. For the tilt the obvious one is the break-even from the business case: the edge stops paying when 22.5% of the 1.0% backtest holds, which is 0.225% a year. The trouble is how slowly the realised return can tell you which side of that line the model is on:
+A drift metric is only useful next to a yardstick. For the tilt the obvious one is the break-even from the business case: the edge stops paying when 22.5% of the 1.0% backtest holds, which is 0.225% a year of excess return before trading costs. The trouble is how slowly the realised return can tell you which side of that line the model is on:
 
 {% include mf-watch.html %}
 
 **The return alone cannot tell a working tilt from a useless one for many years.** So the card also lists what arrives sooner: whether shares with higher scores did better than shares with lower scores each month, whether turnover and trading costs stay near the 0.15% a year of the business case, and whether the inputs still arrive complete and on time. The owner reads these each quarter next to the excess return, and writes down beforehand which result leads to a review of the score, a smaller allocation or retirement.
 
-## A Language Model as a Fallible Employee
-
-A language model writes the most plausible next words, so a {% include tip.html t="hallucination" label="made-up answer" %} is part of how it works and not a bug that goes away in the next version. Treat the agent like a new colleague who sometimes sounds sure when they are wrong, and give it what you would give that colleague:
-
-{% include mf-rows.html tone="agent" items="Onboarding~A short job description, a short list of tools and your own documents as reference. Fine-tuning is rarely the first step.|Four eyes~A person signs off before a statement reaches a client.|Performance review~Questions whose answers you already know, asked again and again.|Discipline~Guardrails on what goes in and what comes out.|House rules~Written into its instructions, because training on them does not make it follow them.|Audit trail~A log of the model version behind every answer." %}
-
-The reference material is the weakest link. {% include tip.html t="rag" label="Retrieval of your own documents" %} can only be as good as the passages it finds. In the [FinanceBench study](https://arxiv.org/abs/2311.11944){: target="_blank"}, one model answered 19% of questions about company filings correctly when all filings sat in one shared search index, 50% with one index per filing and 85% when it was handed the right passage. So test retrieval with questions you know the answers to, and look at which passages came back.
-
 ## Guardrails by Design
 
-A guardrail is a check around the agent, not a request in its prompt. An instruction such as "do not invent figures" is followed most of the time. A check in code is followed every time, and it can be tested. Layered, the checks keep one failure from reaching a decision:
+A language model writes the most plausible next words, so a {% include tip.html t="hallucination" label="made-up answer" %} is part of how it works and not a bug that goes away in the next version. A guardrail is a check around the agent, not a request in its prompt. An instruction such as "do not invent figures" is followed most of the time. A check in code is followed every time, and it can be tested. Layered, the checks keep one failure from reaching a decision:
 
 {% include mf-steps.html items="logic~Input check~Removes secrets and unexpected instructions before the agent sees the text.|agent~The agent works~Reads, chooses its tools and explains the result.|logic~Output check~Recomputes the figures and checks the format, so a score that does not match the statements is rejected before anyone reads it.|you~Sign-off~A person signs off on what matters." %}
 
@@ -97,9 +89,11 @@ An agent needs the tests a function gets, adapted to answers that vary from run 
 
 An accuracy figure is only worth quoting when it comes from your own evaluation set. It depends on the model, the documents and the question, so a vendor's benchmark tells you little about your statements and your reporting dates.
 
+The reference material is the weakest link. {% include tip.html t="rag" label="Retrieval of your own documents" %} can only be as good as the passages it finds. In the [FinanceBench study](https://arxiv.org/abs/2311.11944){: target="_blank"}, one model answered 19% of questions about company filings correctly when all filings sat in one shared search index, 50% with one index per filing and 85% when it was handed the right pages. So test retrieval with questions you know the answers to, and look at which passages came back.
+
 ## Rules from Regulators
 
-Two frames matter for most asset managers and banks. The first is the US guidance on model risk, [SR 26-2](https://www.federalreserve.gov/supervisionreg/srletters/SR2602.htm){: target="_blank"}, which replaced SR 11-7 in April 2026. It is written for large banks, sets no enforceable standards and is a useful checklist for anyone else. Its central idea is effective challenge: independent experts who can question a model and have the standing to get it changed. What it covers matters for an agentic model:
+Two frames matter for most asset managers and banks. The first is the US guidance on model risk, [SR 26-2](https://www.federalreserve.gov/supervisionreg/srletters/SR2602.htm){: target="_blank"}, which replaced SR 11-7 in April 2026 ([full text](https://www.federalreserve.gov/supervisionreg/srletters/SR2602a1.pdf){: target="_blank"}). It is written for large banks, sets no enforceable standards and is a useful checklist for anyone else. Its central idea is effective challenge: independent experts who can question a model and have the standing to get it changed. What it covers matters for an agentic model:
 
 | Part of the model | Covered by SR 26-2? |
 |---|---|
