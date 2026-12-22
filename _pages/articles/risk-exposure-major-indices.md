@@ -2,7 +2,7 @@
 title: What Volatility Misses About Risk in Major Indices
 seo_title: "Tail Risk Across Major Indices"
 date: 2026-07-21
-last_modified_at: 2026-12-12
+last_modified_at: 2026-12-22
 permalink: /articles/risk-exposure-major-indices-finance-toolkit
 excerpt: "Six trading days in April 2025 pushed the S&P 500's kurtosis to 26.6, nine times its 2023 reading, while its volatility rose by about half. Five risk measures across six major indices show what volatility misses."
 description: "Value at Risk, CVaR, maximum drawdown, skewness and kurtosis for SPY, QQQ, DIA, IWM, EFA and EEM from 2019 to 2025, and what volatility alone misses."
@@ -26,13 +26,13 @@ cover:
   license: "https://creativecommons.org/publicdomain/zero/1.0/"
 ---
 
-On April 9, 2025, the day the US paused most of its new tariffs, the S&P 500 ETF (SPY) rose 10.5%, its largest daily gain between 2019 and 2025. Five days earlier it had fallen 5.85%. Those few days pushed the kurtosis of SPY's daily returns for 2025, a measure of how fat the tails are, to 26.6, about nine times its reading in 2023.
+On April 9, 2025, the day the US paused most of its new tariffs, the S&P 500 ETF (SPY) rose 10.5%, its largest daily gain between 2019 and 2025. Five days earlier it had fallen 5.85%. Those few days pushed the kurtosis of SPY's daily returns for 2025, a measure of how much extreme days stand out, to 26.6, about nine times its reading in 2023.
 
-Those days set most of the tail risk of 2025, and volatility is the measure that shows it least, as SPY's was only about 1.5 times its 2023 level. Without the six trading days from April 3 to April 10 the kurtosis drops to 4.4, close to its 2024 reading. A standard deviation spreads risk evenly over the year, so it can't tell a year of many bad days from a year with a few extreme ones, and those call for different protection. I compare five measures across six index ETFs, the S&P 500 (SPY), Nasdaq 100 (QQQ), Dow Jones (DIA), Russell 2000 (IWM), MSCI EAFE (EFA) and MSCI Emerging Markets (EEM), with daily prices from FinancialModelingPrep for 2019 to 2025.
+Those days set most of the tail risk of 2025, meaning its risk of very large moves. Volatility, the usual measure of how much returns swing, shows this far less, as SPY's was only about 1.5 times its 2023 level. Without the six trading days from April 3 to April 10 the kurtosis drops to 4.4, close to its 2024 reading. Volatility, the standard deviation of returns, is a single figure for the whole year, so it can't tell a year of many bad days from a year with a few extreme ones, and those call for different protection. I compare five measures across six index ETFs (funds that track an index), the S&P 500 (SPY), Nasdaq 100 (QQQ), Dow Jones (DIA), Russell 2000 (IWM), MSCI EAFE (EFA) and MSCI Emerging Markets (EEM), with daily prices from FinancialModelingPrep for 2019 to 2025.
 
 ## In 2020 the Worst Days Were About 30% Worse Than Volatility Implied
 
-To see how far the worst days went beyond what volatility implied, I use two measures. Value at Risk (VaR) at 95% confidence is the daily loss that is only exceeded on the worst 5% of trading days, and [Conditional Value at Risk](/projects/financetoolkit/docs/risk/conditional-value-at-risk-cvar) (CVaR) is the average loss on those days. Both can be read from the actual returns (historical) or from a normal distribution with the same mean and volatility, which is what volatility alone implies. Where the historical figure sits beyond the normal one, the tail was fatter than volatility suggests.
+To see how far the worst days went beyond what volatility implied, I use two measures. Value at Risk (VaR) at 95% confidence is the daily loss that is only exceeded on the worst 5% of trading days, and [Conditional Value at Risk](/projects/financetoolkit/docs/risk/conditional-value-at-risk-cvar) (CVaR) is the average loss on those days. Each can be calculated in two ways. The historical figure comes from the actual returns. The normal figure assumes that returns follow a bell curve (a normal distribution) with the same average and volatility, so it shows what volatility alone implies. Where the historical loss is larger than the normal one, the worst days were worse than volatility suggests.
 
 Compare the historical and normal CVaR of 2020 with those of 2022, with one tab per index:
 
@@ -53,9 +53,9 @@ historical_cvar = toolkit.risk.get_conditional_value_at_risk(period="yearly", wi
 
 In 2020 SPY's historical CVaR was -5.45%, while a normal distribution with the same volatility put it at -4.25%. **The worst days of 2020 were about 30% worse than volatility implied, and every index shows a gap of at least 24% that year.**
 
-In 2022 the two were close to equal for all six indices, which fits a bear market made of many bad days and few extreme ones. The calm year 2019, on the other hand, had SPY's historical CVaR 29% beyond the normal one, driven by the trade-war selloffs of May and August.
+In 2022 the historical and normal CVaR were close to equal for all six indices, which fits a bear market (a long decline) made of many bad days and few extreme ones. The calm year 2019, on the other hand, had SPY's historical CVaR 29% beyond the normal one, driven by the trade-war selloffs of May and August.
 
-The year 2025 sits between the two. The April days pushed up volatility for the whole year, so the normal VaR was more cautious than the historical one in every index, and still SPY's historical CVaR ended up 12% beyond its normal value. Next to that, IWM has the worst or second-worst historical CVaR in every year, including 2024 at -2.9%, a calm year for SPY and DIA.
+The year 2025 sits between the two. The April days pushed up volatility for the whole year, so the normal VaR predicted a larger loss than the historical one in every index. Even so, SPY's historical CVaR ended up 12% beyond its normal value. Next to that, IWM has the worst or second-worst historical CVaR in every year, including 2024 at -2.9%, a calm year for SPY and DIA.
 
 ## Small Caps Fell the Furthest, 41.1% in 2020
 
@@ -77,7 +77,7 @@ max_drawdown = toolkit.risk.get_maximum_drawdown(period="yearly", within_period=
 
 **The COVID crash took IWM down 41.1% in 2020, the deepest fall of any index in any year here.** My reading is that this comes from small caps having less balance sheet cushion and thinner trading in a panic, although the data only shows how far they fell. In 2022 QQQ had the deepest fall at 34.8%, the year [the Fed, the Bank of England and the ECB raised rates against inflation](/articles/macroeconomic-indicators-finance-toolkit). Growth stocks, whose earnings lie furthest ahead, are the most exposed to higher rates.
 
-DIA never had the worst drawdown of a year, and in 2022 it held up best of the six at 20.8%, although in the 2020 crash only IWM fell further. EEM had the worst year in 2019 and 2021, two years without a global crisis, so a bad year for emerging markets doesn't need one.
+DIA never had the worst drawdown of a year, and in 2022 it held up best of the six at 20.8%, although in the 2020 crash only IWM fell further than it. EEM had the worst year in 2019 and 2021, two years without a global crisis, so a bad year for emerging markets doesn't need one.
 
 ## One Day Turned the Skew of 2025 Positive
 
@@ -97,13 +97,13 @@ skewness = toolkit.risk.get_skewness(period="yearly", within_period=True)
 {% endcapture %}
 {% include ft-chart.html id="risk-skew" src="/assets/data/article-charts.json" label="Skewness of daily returns" code=code_skew mcp="What was the skewness of the returns of SPY, QQQ, DIA, IWM, EFA and EEM within each calendar year from 2019 to 2025, and which years show the most negative skew?" %}
 
-Those were the trade-war days of August 2019 and the COVID crash, and EFA and EEM were the most negative in 2020, at -1.21 and -1.24. In 2022 the skew turned slightly positive for five of the six. That bear market went down day after day without one big crash, even though every index fell between 20% and 35% from its peak.
+The selloffs behind this were the trade-war days of August 2019 and the COVID crash. EFA and EEM were the most negative in 2020, at -1.21 and -1.24. In 2022 the skew turned slightly positive for five of the six. That bear market went down day after day without one big crash, even though every index fell between 20% and 35% from its peak.
 
-In 2025 every index had positive skew, led by SPY at 1.51. That comes almost entirely from April 9 and its 10.5% jump. **Leave out that one day and SPY's skewness for 2025 becomes -1.51.** With one year of daily data, a single day can flip the sign, so a yearly skewness is best read next to the days behind it.
+In 2025 every index had positive skew, led by SPY at 1.51. SPY's figure comes almost entirely from April 9 and its 10.5% jump. **Leave out that one day and SPY's skewness for 2025 becomes -1.51.** With one year of daily data, a single day can flip the sign, so a yearly skewness is best read next to the days behind it.
 
 ## Six Trading Days Pushed SPY's Kurtosis to 26.6
 
-The April days show most clearly in the kurtosis, which measures how often extreme days happen, in either direction, compared with a bell curve (a kurtosis of 3).
+The April days show most clearly in the kurtosis, which measures how much extreme days, in either direction, stand out. A bell curve has a kurtosis of 3, and a higher figure means more extreme days than a bell curve would have.
 
 The 2025 row, and SPY's cell in it, stands out from every other year:
 
@@ -130,11 +130,11 @@ IWM's 2025 kurtosis of 8.9 was the lowest of the six. Small caps already move mo
 | 2023 | 13.1% | 2.8 |
 | 2025 | 19.5% | 26.6 |
 
-**By volatility, 2025 was a calmer year for SPY than 2022, and by kurtosis it was the most extreme of the seven.** This is because volatility weighs every day of the year, while kurtosis weighs the largest moves most, and in 2025 those were a handful of April days.
+**By volatility, 2025 was a calmer year for SPY than 2022, and by kurtosis it was the most extreme of the seven.** This is because volatility weighs every day of the year, while kurtosis gives by far the most weight to the largest moves, and in 2025 those were a handful of April days.
 
 ## At 99% Confidence the 2020 Gap Grows to 71%
 
-Every figure so far depends on a 95% confidence level, calendar-year windows, prices that include dividends and averages over seven years, and each of those choices can change the reading. The confidence level comes first. At 99% the CVaR is the average of the worst 1% of days, which is two or three days in a year.
+The figures so far depend on a 95% confidence level, calendar-year windows and prices that include dividends, and the comparison further down also averages over seven years. Each of those choices can change the reading. The confidence level comes first. At 99% the CVaR is the average of the worst 1% of days, which is two or three days in a year.
 
 At 99% the gap between historical and normal CVaR in 2020 more than doubles in every index, with one tab per index:
 
@@ -172,15 +172,15 @@ average_cvar_without_2020 = historical_cvar_95[historical_cvar_95.index.year != 
 {% endcapture %}
 {% include ft-chart.html id="risk-tail" src="/assets/data/article-charts.json" label="Historical CVaR beyond the normal CVaR at 95 and 99 percent confidence" code=code_tail mcp="For SPY, QQQ, DIA, IWM, EFA and EEM, how far did the historical Conditional Value at Risk go beyond the Conditional Value at Risk under a normal distribution within each calendar year from 2019 to 2025, at both the 95 and the 99 percent confidence level?" %}
 
-At 95% SPY's worst days of 2020 were 28% worse than a normal distribution implied, which the first section rounds to about 30%. **At 99% confidence they were 71% worse, so the 30% is the cautious figure.** No index is below 61% at that level.
+At 95%, SPY's worst days of 2020 were 28% worse than a normal distribution implied, the 'about 30%' of the first section. **At 99% confidence they were 71% worse, so the 30% is the cautious figure.** No index is below 61% for 2020 at that level.
 
-The year 2025 moves the most, from 12% to 58% for SPY, because its worst 1% are all April days. 2022 stays near or below zero at both levels, so the reading of that bear market as many bad days and few extreme ones holds. Each 99% figure rests on two or three days, which makes it far noisier than the 95% one, and that is why the yearly charts use 95%.
+For SPY, 2025 moves the most, with the gap going from 12% to 58%, because the worst 1% of its days that year are all April days. The gap for 2022 stays near or below zero at both levels, so the view of that bear market as many bad days and few extreme ones holds. Each 99% figure rests on two or three days, which makes it far noisier than the 95% one, and that is why the yearly charts use 95%.
 
 Calendar years can also cut a fall in two. EEM peaked in February 2021 and reached its low in October 2022, a fall of 39.8% that the drawdown chart splits into 16.6% in 2021 and 32.7% in 2022. Over the whole period only IWM's 41.1% in 2020 went deeper.
 
-Prices without dividends add losses that never happened. EFA pays most of its dividend in June, and on June 7, 2023, its ex-dividend day, the price fell 2.7% while the total return was -0.9%. With that day and the December one counted as losses, EFA's 2023 historical CVaR becomes -1.87% on prices against -1.70% on total returns. All figures here use total returns, which matters most for EFA and EEM, the two funds where dividends add the most to the return.
+Prices without dividends add losses that never happened. EFA pays most of its dividend in June. On June 7, 2023, its ex-dividend day (when the price drops because new buyers no longer get that dividend), the price fell 2.7% while the total return was -0.9%. If that day and the December ex-dividend day are counted as losses, EFA's 2023 historical CVaR is -1.87% on prices, against -1.70% on total returns. All figures here use total returns (price changes plus dividends), which matters most for EFA and EEM, the two funds where dividends add the most to the return.
 
-One year also carries the averages in the next section. Without 2020, QQQ has the deepest average drawdown at 17.3% and the worst average CVaR at -2.91%, just ahead of IWM at 16.8% and -2.86%. IWM's place at the top of both columns comes from the COVID crash.
+One year also has a large effect on the averages in the next section. Without 2020, QQQ has the deepest average drawdown at 17.3% and the worst average CVaR at -2.91%, just ahead of IWM at 16.8% and -2.86%. IWM's place at the top of both columns comes from the COVID crash.
 
 ## What This Means for Portfolio Construction
 
@@ -195,11 +195,11 @@ Averaged over the yearly figures from 2019 to 2025, each measure ranks the indic
 | MSCI EAFE (EFA) | -16.2% | -2.47% | 7.5 |
 | Emerging Markets (EEM) | -19.2% | -2.84% | 6.3 |
 
-With 2020 included, IWM had the deepest drawdowns and the worst CVaR, so by the usual loss measures it carried the most risk. It also had the lowest kurtosis, with or without 2025. Its risk is spread over many volatile days, which volatility and VaR already pick up. SPY is the other way around, with one of the smaller drawdowns and the highest average kurtosis at 8.3, which is 5.2 without 2025, so more of its risk sat in a few days that volatility smooths over.
+With 2020 in the averages, IWM had the deepest drawdowns and the worst CVaR, so by the usual loss measures it carried the most risk. It also had the lowest kurtosis, with or without 2025. Its risk is spread over many volatile days, which volatility and VaR already pick up. SPY is the other way around, with one of the smaller drawdowns and the highest average kurtosis, at 8.3. Much of that comes from 2025, since without it the average is 5.2. So more of SPY's risk sat in a few days that volatility smooths over.
 
-DIA had the smallest average drawdown at 14.4% and EFA the mildest CVaR, while EEM drew down in years without a US crisis. In terms of diversification, each index brings its own kind of risk to a portfolio, which you can't see from one volatility figure per index.
+DIA had the smallest average drawdown at 14.4% and EFA the mildest CVaR, while EEM had large falls in years without a US crisis. In terms of diversification, each index brings its own kind of risk to a portfolio, which you can't see from one volatility figure per index.
 
-Besides volatility, I would watch how far the historical CVaR sits beyond the normal one, which grows when losses cluster in a few days, and the yearly kurtosis, which shows when a handful of days set the tail of a whole year. Each yearly figure rests on about 250 trading days, so a single day can move it, as April 9 showed. When both measures are high, as in 2020, a stress test built on that year's worst days says more than its standard deviation.
+Besides volatility, I would watch two things. The first is how far the historical CVaR sits beyond the normal one, a gap that grows when losses cluster in a few days. The second is the yearly kurtosis, which shows when a handful of days set the tail of a whole year. Each yearly figure rests on about 250 trading days, so a single day can move it, as April 9 showed. When both measures are high, as in 2020, a stress test built on that year's worst days says more than its standard deviation.
 
 ### Data and method
 
