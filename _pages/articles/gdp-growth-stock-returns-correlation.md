@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "Strategy outlooks often start with a forecast for next year's economy. Ninety-six years of US data show how little a year's growth told you about that same year on the stock market."
 key_points:
-  - "In 12 of the 18 years US real GDP shrank since 1930, the S&P 500 still rose after inflation. Over all 18 years it returned about 12% on average."
-  - "Since 1950 the link between a year's growth and that year's stock return was close to zero, while the link with the next year's growth was strong. Shares moved first, by roughly a quarter to half a year."
-  - "The result depends partly on how the year is measured: with average prices over the year the same-year link is clearly positive. And before 1950 there was no consistent lead: the next year's growth was the closer link in only nine of 16 countries."
+  - "The US economy shrank in 18 years since 1930, and in twelve of them the S&P 500 still rose after inflation."
+  - "Since 1950 a year's growth said almost nothing about that year's stock return, while the next year's growth said far more. Shares moved about a quarter ahead of the economy."
+  - "The lead depends on how the year is measured: with average prices over the year, shares and the same year's growth do move together. Before 1950 there was no consistent lead across countries."
 cover:
   image: /assets/images/articles/gdp-growth-stock-returns-correlation/cover.jpg
   alt: "A black and white photograph of a young mechanic in a sleeveless shirt bending over a huge riveted steam pump, turning a bolt with a large wrench."
@@ -30,13 +30,13 @@ cover:
 
 In 2009, the year after the collapse of Lehman Brothers, US real GDP shrank by 2.6%, the largest fall since 1946, when wartime production wound down. The S&P 500 returned 27% that year, with dividends and after inflation.
 
-Does a growing economy mean a good year for shares? Taken year by year, it hardly does. Since 1950 the link between a year's GDP growth and the stock market's return in that same year was close to zero, while the link with the next year's growth was strong. That matters for anyone who builds a return view on a GDP forecast, because by the time the growth shows up in the national accounts, shares have usually moved already. The test looks at single years. Over decades, shares and the economy did grow together. I use US real GDP from 1929 and Robert Shiller's data on the S&P 500 with dividends, both to December 2025, quarterly GDP from 1947 and sixteen countries from 1950.
+Does a growing economy mean a good year for shares? Taken year by year, it hardly does. Since 1950 a year's GDP growth said almost nothing about the stock market's return in that same year, while the growth of the next year said a lot. Shares look ahead, so by the time the growth shows up in the national accounts they have usually moved already. That matters for anyone who builds a return view on a GDP forecast. Over decades, shares and the economy did grow together, and this test is only about single years. I use US real GDP from 1929 and Robert Shiller's data on the S&P 500 with dividends, both to December 2025, quarterly GDP from 1947 and sixteen countries from 1950.
 
 ## Shares Rose in Most Years the Economy Shrank
 
 The textbook link runs through profits. A share is a claim on a company's future profits, and over the long run total profits broadly follow the economy, even though earnings per share grew more slowly than GDP, as I showed in [earnings growth against GDP growth](/articles/earnings-growth-vs-gdp-growth). Eugene Fama found in 1990 that a large part of the yearly swings in US share prices can be traced to what happened to production afterwards.[^fama] If prices look ahead, a weak year for the economy doesn't have to be a weak year for shares.
 
-US real GDP fell in 18 of the 96 years from 1930 to 2025. In twelve of them the S&P 500 still went up after inflation:
+Most of the years in which the US economy shrank were good years for shares:
 
 {% capture code_shrink %}
 ```python
@@ -64,13 +64,13 @@ print("years:", len(shrank), "shares up:", (stock_return.loc[shrank.index] > 0).
 {% endcapture %}
 {% include ft-chart.html id="gyr-shrink" src="/assets/data/article-charts.json" label="Return of the S&P 500 after inflation in each year US real GDP fell, 1930 to 2025" code=code_shrink mcp="Using US real GDP from the Global Macro Database and Shiller's real total return price of the S&P 500, what was the S&P 500's return from December to December in each year from 1930 to 2025 in which US real GDP fell, with data to 31 December 2025?" %}
 
-**In the 18 years US real GDP shrank since 1930, the S&P 500 rose in twelve, and over all 18 it returned about 12% on average after inflation.** The best of those years came at the end of a downturn. In 1933, when Franklin Roosevelt took office and closed the banks to end the banking panic, the economy was still a little smaller than the year before and shares rose by half. In 2020, the year of the pandemic lockdowns, GDP fell by about 2% and shares still returned 17%.
+**In the 18 years US real GDP shrank since 1930, the S&P 500 rose after inflation in twelve.** The best of those years came at the end of a downturn. In 1933, when Franklin Roosevelt took office and closed the banks to end the banking panic, the economy was still a little smaller than the year before and shares rose by half. In 2020, the year of the pandemic lockdowns, GDP fell and shares still returned 17%.
 
 Some of the losing years came early in a downturn. In 1974, during the first oil crisis, shares lost about a third while the economy had barely begun to shrink, and in 1975, with GDP still a little lower, they rose by almost as much.
 
 ## The Same Year's Growth Said Little, the Next Year's Said More
 
-To see whether this holds beyond the extreme years, I sorted all the years from 1930 into five groups by their GDP growth, from the slowest fifth to the fastest. Then I did the same with the growth of the following year. A correlation measures how closely two series move together, from -1 to 1, where 0 means no link at all. Years of fast growth and good years for shares rarely matched, while the years just before fast growth did well:
+To see whether this also holds in ordinary years, I sorted all the years from 1930 into five equal groups by their GDP growth, from the slowest fifth to the fastest, and took the average stock return of each group. Then I did the same with the growth of the following year. Fast growth did little for shares in the same year, while the years just before fast growth were the good ones:
 
 {% capture code_fifths %}
 ```python
@@ -106,13 +106,13 @@ print("year averages", round(data["Return on year averages"].corr(data["Growth"]
 {% endcapture %}
 {% include ft-chart.html id="gyr-fifths" src="/assets/data/article-charts.json" label="Average return of the S&P 500 after inflation in years sorted by US GDP growth in the same year and in the next year, 1930 to 2025" code=code_fifths mcp="Using US real GDP from the Global Macro Database and Shiller's real total return price of the S&P 500 from December to December, sort the years 1930 to 2025 into fifths by real GDP growth in the same year, and separately by growth in the next year. What was the average return of the S&P 500 in each fifth, with data to 31 December 2025?" %}
 
-**In the years the economy grew fastest, shares returned about 11% after inflation, hardly more than the 9% of the years it grew slowest.** Sorted on the next year's growth, the gap is wide: shares lost about 9% in the years before the weakest growth and gained almost 19% in the years before the strongest.
+**Shares did about as well in the years the economy grew fastest as in the years it grew slowest.** Sorted on the next year's growth, the gap is wide: shares lost about 9% after inflation in the years before the weakest growth and gained almost 19% in the years before the strongest.
 
-The correlation with the same year's growth was about 0.1 from 1930, which could simply be chance, and close to zero from 1950. The correlation with the next year's growth was about 0.3 from 1930 and above 0.5 from 1950, too strong to be chance.
+A correlation measures how closely two series move together: 1 means they always move in step and 0 means there is no link at all. Since 1950 the correlation between a year's stock return and that year's growth was close to zero. With the next year's growth it was above a half, which is too strong to be chance.
 
 ## Shares Moved About a Quarter Ahead
 
-Years are a coarse measure. Quarterly GDP figures, available from 1947, show the timing more precisely. I compared the return of the S&P 500 in each quarter with GDP growth from a year earlier to a year later:
+Years are a coarse measure. Quarterly GDP figures, available from 1947, show the timing more precisely, and shares were most in step with the quarter still to come:
 
 {% capture code_lead %}
 ```python
@@ -141,15 +141,15 @@ for quarters in range(-4, 5):
 {% endcapture %}
 {% include ft-chart.html id="gyr-lead" src="/assets/data/article-charts.json" label="Correlation of quarterly S&P 500 returns with US GDP growth from four quarters earlier to four quarters later, 1947 to 2025" code=code_lead mcp="What is the correlation between the quarterly return of Shiller's real total return price of the S&P 500 and US quarterly real GDP growth from four quarters earlier to four quarters later, from 1947 to 2025, with data to 31 December 2025?" %}
 
-**The link was strongest with the GDP growth of the quarter after, a correlation of about 0.33 against about 0.11 for the same quarter.** Growth two and three quarters later still showed some link. Growth that had already happened showed no link, if anything a slightly negative one, so a weak quarter that was already in the figures didn't push shares down further.
+**Shares moved about three times as closely with the next quarter's GDP growth as with the same quarter's.** Growth two and three quarters later still showed some link. Growth that had already happened showed none, so a weak quarter that was already in the figures didn't push shares down further.
 
 That fits how the figures come out. The first estimate of a quarter's GDP is published about a month after the quarter ends and is revised for years after that. By then, investors have already seen company results, jobs reports and surveys for most of the period.
 
 ## How the Year Is Measured Changes the Answer
 
-The weak same-year link is partly a result of how the two are measured, and this is the first trap. GDP is the total over a year, while a stock return runs from one point to another, here from December to December. If I use the average share price of each year instead, measured like GDP, the correlation with the same year's growth rises to about 0.34 from 1930 and 0.41 from 1950. An average over the year reaches back into the year before, when shares were already pricing the growth, so it picks up part of the lead. On that measure the next year no longer comes out ahead: its correlation is about 0.18 from 1930 and 0.39 from 1950. The lead of shares rests on the year-end returns and on the quarterly data. The statement that a year's growth says nothing about that year's return only holds for returns measured from one year end to the next.
+The first trap is how the year is measured. GDP is the total over a whole year, while the stock return here runs from one December to the next. If I use the average share price of each year instead, measured the same way as GDP, shares and the same year's growth do move together, and the next year no longer comes out ahead. An average over the year reaches back into the months when shares were already pricing the growth, so it picks up part of the lead. The finding that a year's growth says little about that year's return therefore only holds for returns from one year end to the next. The quarterly data still show shares moving first.
 
-The second check is other countries and another period. In sixteen countries with long stock market records, the next year's growth was more closely linked to the stock return than the same year's in fifteen, from 1950 to 2020:
+The second check is other countries. From 1950 to 2020 the same pattern showed up almost everywhere:
 
 {% capture code_countries %}
 ```python
@@ -180,15 +180,15 @@ print(pd.DataFrame(rows).T.sort_values("Next year", ascending=False).round(2))
 {% endcapture %}
 {% include ft-chart.html id="gyr-countries" src="/assets/data/article-charts.json" label="Correlation of yearly stock returns with real GDP growth in the same and the next year in 16 countries, 1950 to 2020" code=code_countries mcp="For the 16 countries with equity returns in the Jordà-Schularick-Taylor database, what is the correlation between the yearly real equity return and real GDP growth from the Global Macro Database in the same year and in the next year, from 1950 to 2020?" %}
 
-**From 1950 to 2020 the typical country had a correlation of about 0.26 with the next year's growth and close to zero with the same year's.** Japan was the one exception, with the same year slightly ahead. Before 1950 there was no consistent lead: the next year's growth was the closer link in only nine of the sixteen countries. Those were decades of wars, hyperinflation and rougher GDP estimates, so my reading is that the lead belongs to the post-war economy and its data, and may not hold in every period.
+**In fifteen of sixteen countries, stock returns were more closely linked to the next year's growth than to the same year's.** Japan was the one exception. Before 1950 there was no consistent lead. Those were decades of wars, hyperinflation and rougher GDP estimates, so my reading is that the lead belongs to the post-war economy and its data, and may not hold in every period.
 
-The third trap is that growth is only one of the things shares price. In 2022 the US economy grew by 2.5% and grew again the year after, yet the S&P 500 lost a fifth after inflation, as the Federal Reserve raised interest rates at the fastest pace in four decades. A year in which inflation or interest rates move a lot can overrule anything the growth figures say.
+The third trap is that growth is only one of the things shares price. In 2022 the US economy grew, yet the S&P 500 lost a fifth after inflation as the Federal Reserve raised interest rates at the fastest pace in four decades. In a year when inflation or interest rates move a lot, that can outweigh anything the growth figures say.
 
 ## What This Means for a Macro Forecast
 
-The textbook view holds up in the data, but its timing makes it hard to use. Shares price the economy, but the economy they price is the one that is still to come. From 1950 the S&P 500's return in a year had almost no link with that year's GDP growth and a strong one with the next year's, and quarterly data puts the lead at roughly a quarter to half a year. In sixteen countries the pattern was the same after 1950.
+The textbook view holds up in the data, but its timing makes it hard to use. Shares price the economy that is still to come. Since 1950 a year's stock return had almost no link with that year's GDP growth and a strong one with the next year's, and the quarterly data put the lead at about a quarter. Other countries showed the same pattern after 1950.
 
-For a strategist that means a GDP forecast for the coming year is a weak base for a return forecast for the same year. By the time the growth is in the national accounts, shares have usually moved on it, and in two of every three years the economy shrank, shares were already rising. What could matter is a view on growth further out than the market has priced, and that is a far harder thing to have. Series that turn earlier than GDP, such as [the yield curve](/articles/yield-curve-inversion-recession), say more about the cycle than the GDP release does, and the jobless rate turns later still, [after shares have hit bottom](/articles/stock-market-and-unemployment). Over decades, the link between shares and the economy runs through profits and how much of the growth reaches existing shareholders, which is a different question from the one in [whether fast-growing countries had better stock markets](/articles/gdp-growth-stock-returns).
+For a strategist that means a GDP forecast for the coming year is a weak base for a return forecast for the same year. By the time the growth is in the national accounts, shares have usually moved on it. What could help is a view on growth further out than the market has priced, which is far harder to have. Series that turn earlier than GDP, such as [the yield curve](/articles/yield-curve-inversion-recession), say more about the cycle than the GDP release does, and the jobless rate turns later still, [after shares have hit bottom](/articles/stock-market-and-unemployment). Over decades, the link between shares and the economy runs through profits and how much of the growth reaches existing shareholders, which is the question in [whether fast-growing countries had better stock markets](/articles/gdp-growth-stock-returns).
 
 [^fama]: [Eugene F. Fama, Stock Returns, Expected Returns, and Real Activity, Journal of Finance, 1990](https://doi.org/10.1111/j.1540-6261.1990.tb02428.x){:target="_blank"}
 
@@ -198,7 +198,7 @@ For a strategist that means a GDP forecast for the coming year is a weak base fo
 
 **How the series is built:** Shiller's prices are monthly averages of daily closes, with dividends reinvested and deflated by the consumer price index. GDP is the inflation-adjusted total over the calendar year; quarterly growth is on the quarter before, seasonally adjusted and not annualized. The Jordà-Schularick-Taylor returns are total returns in local currency, deflated by consumer prices.
 
-**What I did to it:** the yearly return runs from December to December; the quarterly return from the last month of one quarter to the last month of the next. I sorted the years 1930 to 2025 into fifths by real GDP growth in the same year, and the years 1930 to 2024 by growth in the next year, and averaged the returns in each fifth. Correlations are Pearson correlations: the same-year correlation is 0.11 from 1930 to 2025 (t-value 1.1) and 0.01 from 1950, the next-year correlation 0.32 (t-value 3.3) and 0.55 from 1950. For the check with year averages, the return compares the average of the twelve monthly prices of a year with that of the year before. The Toolkit returns equity series for 16 of the database's 18 countries; Canada and Ireland are not among them.
+**What I did to it:** the yearly return runs from December to December; the quarterly return from the last month of one quarter to the last month of the next. I sorted the years 1930 to 2025 into fifths by real GDP growth in the same year, and the years 1930 to 2024 by growth in the next year, and averaged the returns in each fifth. Correlations are Pearson correlations: the same-year correlation is 0.11 from 1930 to 2025 (t-value 1.1) and 0.01 from 1950, the next-year correlation 0.32 (t-value 3.3) and 0.55 from 1950. For the check with year averages, the return compares the average of the twelve monthly prices of a year with that of the year before; on that measure the same-year correlation is 0.34 from 1930 and 0.41 from 1950, and the next-year correlation 0.18 and 0.39. The Toolkit returns equity series for 16 of the database's 18 countries; Canada and Ireland are not among them.
 
 **Limits:** a correlation says nothing about cause, and the yearly sample from 1950 holds 76 years. GDP is revised long after it is first published; the test uses the revised figures, which investors at the time didn't have. Before 1950 the lead isn't consistent across countries, so the post-war result may not carry to every period.
 
