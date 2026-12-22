@@ -488,7 +488,7 @@ For Apple, the $190 call last traded at $2.67, below the model's value (rows aro
 
 *Note: the bid, ask and other market data are shown for context, where the source has them.*
 
-The model's $4.32 is well above the $2.67 the market paid, with the bid and ask close to that last price. By the model's standards the call looks cheap. However, the model takes Apple's [historical volatility](/articles/risk-exposure-major-indices-finance-toolkit) from prices between 2013 and 2024 (28.26%), while the option chain shows an implied volatility of 0.2383 for this strike. Implied volatility is the volatility at which a model would arrive at the market price, written here as a decimal. In other words, the market prices in less movement over the next 16 days than Apple's last 11 years would suggest.
+The model's $4.32 is well above the $2.67 the market paid, with the bid and ask close to that last price. By the model's standards the call looks cheap. However, the model takes Apple's [historical volatility](/articles/risk-exposure-major-indices-finance-toolkit) from prices between 2013 and 2024 (28.26%), while the option chain shows an implied volatility of about 24% for this strike (0.2383 in the table). Implied volatility is the volatility at which a model would arrive at the market price. In other words, the market prices in less movement over the next 16 days than Apple's last 11 years would suggest.
 
 The Black-Scholes formula is a second check, through the `get_black_scholes_model` method, here for options expiring within the next 20 days:
 
@@ -514,6 +514,6 @@ The binomial tree ($4.32) and Black-Scholes ($4.33) give almost the same fair va
 
 {: .notice--info}
 **Statistical Option Arbitrage**<br>
-Some traders compare the option prices from a model such as Binomial Trees or Black-Scholes with the prices in the market and trade on the difference, which is sometimes referred to as "Statistical Option Arbitrage." Arbitrage without any risk is rare, so these traders rely on price differences that keep coming back, judged by historical patterns and the assumptions of the model. For the theory behind such strategies, see Ahmet Göncü, "*Statistical Arbitrage in the Black-Scholes Framework*" (Quantitative Finance, 2015) ([researchgate.net](https://www.researchgate.net/publication/263352435_Statistical_Arbitrage_in_the_Black-Scholes_Framework){:target="_blank"}).
+Some traders compare the option prices from a model such as Binomial Trees or Black-Scholes with the prices in the market and trade on the difference, which is sometimes referred to as "Statistical Option Arbitrage." Arbitrage without any risk is rare, so these traders rely on price differences that last, judged by historical patterns and the assumptions of the model. For the theory behind such strategies, see Ahmet Göncü, "*Statistical Arbitrage in the Black-Scholes Framework*" (Quantitative Finance, 2015) ([researchgate.net](https://www.researchgate.net/publication/263352435_Statistical_Arbitrage_in_the_Black-Scholes_Framework){:target="_blank"}).
 
 {% include ft-charts-script.html %}
