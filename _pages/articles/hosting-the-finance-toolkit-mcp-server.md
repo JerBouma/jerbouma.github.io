@@ -30,7 +30,7 @@ When people connect Claude, ChatGPT or Cursor to `https://financetoolkit.jeroenb
 
 That may sound like a hobby setup for a public service, but it suits an MCP server really well. The server needs little compute and holds no user data, and Cloudflare already provides for free what a public endpoint does require: TLS (the encryption behind HTTPS), protection against abuse and a stable address. This article explains how the pieces fit together and what to think about if you want to host an MCP server of your own.
 
-**The code side of the server (the router pattern behind its 22 categorical tools, the OAuth 2.1 flow and how API keys are handled) is covered under [How It Works](/projects/financetoolkit/mcp#how-it-works) on the server's page. This article is about where and how it runs.**
+**The code side of the server (the router pattern behind its 22 categorical tools, the OAuth 2.1 login flow and how API keys are handled) is covered under [How It Works](/projects/financetoolkit/mcp#how-it-works) on the server's page. This article is about where and how it runs.**
 
 ## Why Not a Cloud Platform?
 
@@ -132,7 +132,7 @@ cf-cache-status: DYNAMIC
 
 Cloudflare also takes care of several things that I would otherwise have to arrange myself:
 
-- **TLS.** Cloudflare handles the HTTPS connection with a certificate it renews itself. MCP clients require HTTPS for remote servers and for OAuth (the login standard the server uses), so without it nothing connects.
+- **TLS.** Cloudflare handles the HTTPS connection with a certificate it renews itself. MCP clients require HTTPS for remote servers and for OAuth, so without it nothing connects.
 - **No open ports at home.** With a [Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/){:target="_blank"}, a small `cloudflared` agent next to the service opens an outbound connection to Cloudflare, and Cloudflare sends traffic back through it. Nothing on the home router needs to be forwarded, and the home IP address is never published.
 - **Protection.** Cloudflare's firewall and rate limiting stop floods and obvious abuse before they reach the Mini PC, which has far less capacity than Cloudflare's edge.
 - **No caching of answers.** Every MCP call is personal (it runs with the caller's own API key), so nothing on `/mcp` may be cached. Cloudflare leaves these requests alone and passes them straight through, which is what the `cf-cache-status: DYNAMIC` header above confirms.
