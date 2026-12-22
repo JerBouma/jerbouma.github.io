@@ -41,7 +41,7 @@ Pick an asset class. Each one has the questions an analyst would ask, with the r
 
 ### Equities
 
-Equity questions ask what a company is worth and what drives its return. The model turns each into a formula with named inputs, such as the {% include tip.html t="dupont" label="DuPont split" %} of return on equity:
+Equity questions ask what a company is worth and what drives its return. The model turns each into a formula with named inputs, such as the {% include tip.html t="dupont" label="DuPont split" %} of return on equity. The Finance Toolkit has it as [DuPont analysis](/projects/financetoolkit/docs/models/dupont-analysis):
 
 {% include mf-cards.html style="figure" cols="3" tone="logic" items="chart-pie~Why is Apple's return on equity so far above Microsoft's?~Microsoft earns more per sale (net margin 36.2% against 26.9%), and Apple wins on turnover (1.15 against 0.50) and leverage (5.54 against 1.85). The three parts multiply to the return. Both are fiscal 2025, which ends in September for Apple and June for Microsoft.~Apple 171%|percent~What return should a stock earn?~3% risk-free plus a beta of 1.2 times a 5% premium is 9.0%, and a beta of 1 must give the market's 8%. The rate and the premium are assumptions, so you set them.~9.0%|clock~What is a share worth if its dividend grows for ever?~A current dividend of 2.00 growing 4%, discounted at 9%, is worth 41.60. At 10% it is 34.67, a fall of 17%. Growth at or above the return is refused.~41.60" %}
 
@@ -49,11 +49,13 @@ A valuation rests on a small gap between two rates, which is the lesson to give 
 
 ### Fixed income
 
-Bonds are where the model gives exact answers, using {% include tip.html t="duration" %} and {% include tip.html t="convexity" %}:
+Bonds are where the model gives exact answers, using {% include tip.html t="duration" %} and {% include tip.html t="convexity" %}, both among the Toolkit's [duration metrics](/projects/financetoolkit/docs/fixedincome/duration-metrics):
 
 {% include mf-cards.html style="figure" cols="3" tone="logic" items="chart-simple~What do we lose if yields rise one point?~A 10-year bond with a 4% coupon prices at 100.00 with a modified duration of 8.11. Duration and convexity give a fall of 7.71%, and repricing at 5% gives 92.28, a fall of 7.72%. The pricing function refuses to run without coupon frequency, compounding and day count.~About 8% per point|chart-line~What does the curve expect?~A 3.0% one-year and a 3.5% two-year rate imply 4.0% for year two. Add a 4.0% three-year rate and year three is 5.0%. The curve is an assumption and comes with its date.~5.0% in year three|percent~What are the yield and the spread?~A five-year 4% bond at 95 yields 5.16%, found by a numerical solver. Against an assumed government yield of 3.5% that is 166 basis points. If the solver does not converge it stops with an error.~166 basis points" %}
 
 ### Derivatives
+
+Options have a closed formula to check against, the [Black-Scholes model](/projects/financetoolkit/docs/options/black-scholes-model), and a fair price for a forward follows from the spot and the rates:
 
 {% include mf-cards.html style="figure" cols="3" tone="logic" items="scale-balanced~What is the call worth, and how does it move?~Black-Scholes for one year at a price and strike of 100, a 3% rate and 20% volatility gives a call of 9.41 and a put of 6.46. Delta is 0.60, gamma 0.019 and vega 0.39 per volatility point. Put-call parity checks that call minus put is 2.96.~Call 9.41|magnifying-glass~Is the put quote fair?~A one-year at-the-money put quoted at 7.00 sits 0.54 above the parity value of 6.46. The agent compares the quote but cannot move it, and the tolerance lives in code.~0.54 above parity|clock~What is a fair forward?~With a 3% rate and a 1% dividend yield a price of 100 gives a forward of 102.02, so a quote of 103 is 0.98 above it. A zero rate and yield give back the spot.~102.02" %}
 
