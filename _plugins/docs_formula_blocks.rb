@@ -20,7 +20,7 @@ module DocsFormulaBlocks
   # does formula b use the result of a, as written or as its average?
   def self.uses?(b, a)
     name = name_of(a)
-    !name.nil? && rhs_of(b).match?(/\\text\{(?:Average )?#{Regexp.escape(name)}\}/)
+    !name.nil? && rhs_of(b).match?(/\\text\{(?:Average |Present Value of )?#{Regexp.escape(name)}s?\}/)
   end
 
   # [result, steps] when one formula is built from others in the run, otherwise nil. The result is
@@ -53,8 +53,9 @@ module DocsFormulaBlocks
     title = name_of(final)
     out = +%(<div class="docs-formula">\n)
     out << %(<div class="docs-formula__final"><p class="docs-formula__label">Formula</p>\\[#{final}\\]</div>\n)
-    out << %(<details class="docs-formula__build" open><summary>Built up from #{steps.size} #{steps.size == 1 ? "step" : "steps"}</summary><ol class="docs-formula__steps">#{steps.join}</ol></details>\n)
-    out << %(<div class="docs-formula__where">#{where}</div>\n) if where
+    # folded until asked for; the "Where ..." paragraph explains the steps' letters, so it folds with them
+    explained = where ? %(<div class="docs-formula__where">#{where}</div>) : ""
+    out << %(<details class="docs-formula__build"><summary>Built up from #{steps.size} #{steps.size == 1 ? "step" : "steps"}</summary><ol class="docs-formula__steps">#{steps.join}</ol>#{explained}</details>\n)
     out << "</div>\n\n"
     out
   end
