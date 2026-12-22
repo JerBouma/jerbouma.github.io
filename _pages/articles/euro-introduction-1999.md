@@ -32,7 +32,7 @@ It had taken ten years to get there. In 1989 a committee led by Jacques Delors, 
 
 For a long time many people did not expect Italy to be there on the first day. In September 1992, seven months after the signing in Maastricht, the lira had been forced out of the Exchange Rate Mechanism, the agreement that kept European currencies close to each other in value, and it kept losing value until the spring of 1995.[^prodi] Whoever lent money to the Italian government in lire wanted to be paid for the risk that those lire would be worth less later on.
 
-The treaty asked for low inflation, a small budget deficit, a limited public debt and a long-term interest rate close to that of the members with the lowest inflation. Italy was a long way off, with a deficit more than twice as large as allowed. What Italy, Spain and Germany paid to borrow for ten years, with the gap between them in the second tab:
+The treaty asked for low inflation, a small budget deficit, a limited public debt and a long-term interest rate close to that of the members with the lowest inflation. Italy was a long way off, with a deficit more than twice as large as allowed. Lenders charged Italy, and Spain too, far more than Germany to borrow for ten years:
 
 {% capture code_yields %}
 ```python
@@ -53,7 +53,7 @@ gap = yields.sub(yields["Germany"], axis=0)
 
 A good part of that story is about Romano Prodi, who became prime minister in 1996 with the promise to take Italy into Europe. That September he had a stormy meeting in Valencia with his Spanish colleague José María Aznar, and it convinced him that Italy had to join at the start. He went back to Rome and pushed a much tougher budget through parliament, including a one-off income tax that became known as the 'eurotax'. In November the lira was back in the Exchange Rate Mechanism.
 
-Investors drew their own conclusion. If the lira was going to disappear, it could no longer be devalued, and there was less and less reason to ask for extra interest. That also helped Italy to qualify, because a government with a large debt saves a lot of money when its interest rate falls. Yields came down in Germany as well in these years, but most of what Italy gained came from the gap. When the European leaders chose the eleven members in May 1998, the bond market had already made up its mind.
+Investors drew their own conclusion. If the lira was going to disappear, it could no longer be devalued, and there was less and less reason to ask for extra interest. That also helped Italy to qualify, because a government with a large debt saves a lot of money when its interest rate falls. German yields came down in these years as well, but most of the fall in Italy's came from the gap closing. When the European leaders chose the eleven members in May 1998, the bond market had already made up its mind.
 
 ## A Warm Welcome, Then a Long Slide
 
@@ -82,13 +82,13 @@ high_day = dollars_per_euro.idxmax()
 
 **In less than two years the euro lost 30% of its value against the dollar.**
 
-The usual explanation is that the money went to the United States, where the economy grew faster and the internet boom was pushing up share prices. I don't test that here, and the exchange rate alone can't tell. By September 2000 the European Central Bank was worried enough to buy euros together with the United States and Japan, because of their 'shared concern' about what the weak euro could do to the world economy.[^intervention] It helped only briefly, and the euro reached its lowest point five weeks later.
+The usual explanation is that the money went to the United States, where the economy grew faster and the internet boom was pushing up share prices. I don't test that here, and the exchange rate alone can't show it. By September 2000 the European Central Bank was worried enough to buy euros together with the United States and Japan, because of their 'shared concern' about what the weak euro could do to the world economy.[^intervention] The buying helped only briefly, and the euro reached its lowest point five weeks later.
 
 Most people had still not held a euro at that point, since it only existed on paper, in bank accounts and on the financial markets. The notes and coins came in January 2002, by then in twelve countries because Greece had joined. The changeover itself went quickly, and within a week more than half of all cash payments were made in euros. The exchange rate recovered as well. By the spring of 2003 the euro was back where it had started, and it kept rising until the summer of 2008.
 
 ## One Interest Rate for Madrid, Dublin and Frankfurt
 
-Within the euro area another problem was building up. From the first day the European Central Bank set one interest rate for everybody, while the countries were in a very different state. Germany was called 'the sick man of Europe', with little growth and rising unemployment. Spain was building, and at the peak it started more new homes in a year than Germany, France, Italy and the United Kingdom together.[^spain] What happened to prices in the shops, and in the second tab what the central bank's rate was worth after each country's own inflation:
+Within the euro area another problem was building up. From the first day the European Central Bank set one interest rate for everybody, while the countries were in a very different state. Germany was called 'the sick man of Europe', with little growth and rising unemployment. Spain was building, and at the peak it started more new homes in a year than Germany, France, Italy and the United Kingdom together.[^spain] Prices in the shops rose far faster in some countries than in others, and the real cost of borrowing differed too:
 
 {% capture code_prices %}
 ```python
@@ -119,7 +119,7 @@ policy_rate_minus_inflation = (-inflation).add(policy_rate, axis=0)
 
 **From 1998 to 2007 prices rose by almost a third in Spain, more than twice as much as in Germany.**
 
-A central bank normally raises its rate when an economy runs too hot and lowers it when an economy is struggling. This one had to look at the euro area as a whole, so its rate was rather high for Germany and far too low for Spain and Ireland. In about half of these years it was below inflation in both countries, which means that short-term money cost next to nothing once you take the rising prices into account. Money was cheapest exactly where prices were already rising the fastest.
+A central bank normally raises its rate when an economy runs too hot and lowers it when an economy is struggling. This one had to look at the euro area as a whole, so its rate was rather high for Germany and far too low for Spain and Ireland. In about half of these years it was below inflation in both countries, which means that the central bank's rate did not even make up for the rising prices. Money was cheapest exactly where prices were already rising the fastest.
 
 In the old days the peseta would probably have been devalued at some point, and Spanish goods would have been cheap again for foreigners. Inside the euro that way out was closed. Spanish wages and prices simply became higher and higher next to German ones.
 
@@ -147,7 +147,7 @@ Other countries have been in this position before. Mexico lived on foreign money
 
 ## Then and Now: Lenders Told the Countries Apart Again
 
-That ended in October 2009, a year after the financial crisis had made lenders nervous everywhere. A new government in Greece looked at the books and found that the budget deficit was more than three times as large as its predecessor had reported.[^greece] George Papaconstantinou, the finance minister, later called it 'a runaway train'. Greece needed a rescue in the spring of 2010, Ireland and Portugal had to ask for help after that, and investors began to wonder who would be next. The extra interest that Portugal, Spain and Italy paid in those years, with the longer history in the second tab and the current accounts in the third:
+That ended in October 2009, a year after the financial crisis had made lenders nervous everywhere. A new government in Greece looked at the books and found that the budget deficit was more than three times as large as its predecessor had reported.[^greece] George Papaconstantinou, the finance minister, later called it 'a runaway train'. Greece needed a rescue in the spring of 2010, Ireland and Portugal had to ask for help after that, and investors began to wonder who would be next. Portugal, Spain and Italy had to pay far more interest than Germany again:
 
 {% capture code_then_now %}
 ```python
@@ -174,13 +174,13 @@ current_account = current_account.loc["2007":"2012"]
 {% endcapture %}
 {% include ft-chart.html id="euro-then-now" src="/assets/data/article-charts.json" label="Ten-year yield gap with Germany of Portugal, Spain and Italy, monthly, 2007 to 2012 and 1993 to 2025, and current account balances" code=code_then_now mcp="What was the monthly ten-year government bond yield of Germany, Italy, Spain, Portugal and Greece from January 1993 to December 2025, in which month between 2007 and 2012 was each country's gap with the German yield the largest, and how large was it in December 2025?" %}
 
-**By November 2011 the gap between Italy and Germany was as wide as it had been in the days of the lira.**
+**By November 2011 the gap between Italy and Germany was back to levels last seen in the days of the lira.**
 
 That month Silvio Berlusconi resigned as prime minister, and hundreds of people gathered in Rome to show that they approved. In the 1990s lenders had feared a cheaper lira. Now they feared that a government would not pay them back, or that a country would leave the euro altogether.
 
 The turn came in the summer of 2012, when Mario Draghi, the president of the European Central Bank, told an audience of investors in London that the bank was ready 'to do whatever it takes to preserve the euro'.[^draghi] In September the bank said that it could buy the bonds of countries in trouble without a limit set in advance, provided they accepted strict conditions. The gaps became smaller after that, with another scare for Italy in 2018. In December 2025 Italy paid about 0.7 percentage points more than Germany, which is little, although it is more than in the calm years before the crisis.
 
-Spain had to become cheaper without a peseta to devalue. By 2012 it no longer borrowed from abroad, but this came with a recession, and at the end of that year one in four Spaniards who wanted to work had no job.[^unemployment] When countries share a currency, similar interest rates say very little about how similar their economies are. I would look at their prices and at what they borrow from each other, because that is where the differences went.
+Spain had to become cheaper without a peseta to devalue. By 2012 it no longer borrowed from abroad, but this came with a recession, and at the end of that year one in four Spaniards who wanted to work had no job.[^unemployment] When countries share a currency, similar interest rates say very little about how similar their economies are. I would look at their prices and at what they borrow from each other, because that is where the differences showed up.
 
 [^csm]: [Christian Science Monitor, report on the first trading day, 6 January 1999](https://www.csmonitor.com/1999/0106/p5s1.html){:target="_blank"}
 [^prodi]: [Irish Times, on Italy's budget and the Prodi government](https://www.irishtimes.com/business/italy-s-fiscal-stamina-is-the-emu-issue-1.41360){:target="_blank"}
