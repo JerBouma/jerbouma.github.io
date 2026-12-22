@@ -21,7 +21,9 @@ A model is ready for production when each of nine questions has an answer you ca
 
 A model that cannot answer one of these is not ready, however good its backtest looks.
 
-### How Much Review a Model Gets
+<div class="mf-pick" markdown="1">
+
+### How much review
 
 The nine answers do not need the same weight for every model. US guidance on model risk calls this materiality, which follows from how much money the output touches and what it is used for:
 
@@ -29,7 +31,7 @@ The nine answers do not need the same weight for every model. US guidance on mod
 
 The two ends follow the guidance, and the wording of the four cells is mine. A tilt that sets the weights of a EUR 2 billion fund sits bottom right.
 
-### What the Validator Checks
+### What gets checked
 
 The validator's first question is whether the 1.0% a year is honest, because choices made on the same history it is tested on can produce much of it. Four checks follow, starting with {% include tip.html t="overfitting" label="overfitting" %} and {% include tip.html t="leakage" label="leakage" %}:
 
@@ -37,13 +39,18 @@ The validator's first question is whether the 1.0% a year is honest, because cho
 
 The validator writes a short report with one verdict: approved, approved with limits or rejected. The limits go straight into the model card.
 
-### Who Signs Off
+### Who signs off
 
 {% include mf-rows.html tone="you" items="Model owner~A portfolio analyst, who writes the model card and answers for the monitoring|Validator~Someone who did not build the model, who checks the evidence|Risk function~Confirms the risk class|Head of portfolio management~Decides on the use, because that is where the money moves" %}
 
 I would not let one person be both owner and validator, even on a small fund. The person who wrote the score is the last one who should judge whether it works.
 
+</div>
+
 The model card is the item that is easiest to keep next to the code. The agent can draft it from the code and the tests, and the owner checks every figure against the validation report. For the tilt it could read:
+
+<details class="mf-code" markdown="1">
+<summary>Example: the model card of the tilt</summary>
 
 ```markdown
 # Model card: quality tilt model
@@ -54,6 +61,8 @@ The model card is the item that is easiest to keep next to the code. The agent c
 - **Limits:** not validated for small caps or after a change in the index, and the edge fades when many funds use the same signal
 - **Owner:** portfolio analytics, reviewed every quarter
 ```
+
+</details>
 
 Write the monitoring thresholds into the card before launch. A threshold agreed after a bad quarter tends to be set wherever that quarter ended, so agree it beforehand.
 
@@ -70,8 +79,6 @@ A drift metric is only useful next to a yardstick. For the tilt the obvious one 
 {% include mf-watch.html %}
 
 **The return alone cannot tell a working tilt from a useless one for many years.** So the card also lists what arrives sooner: whether shares with higher scores did better than shares with lower scores each month, whether turnover and trading costs stay near the 0.15% a year of the business case, and whether the inputs still arrive complete and on time. The owner reads these each quarter next to the excess return, and writes down beforehand which result leads to a review of the score, a smaller allocation or retirement.
-
-## Guardrails by Design
 
 A language model writes the most plausible next words, so a {% include tip.html t="hallucination" label="hallucination" %} is part of how it works. A guardrail is a check around the agent. An instruction in its prompt, such as "do not invent figures", is followed most of the time, while a check in code is followed every time and can be tested. Layered, the checks keep one failure from reaching a decision:
 
@@ -106,4 +113,5 @@ Leaving the agent out does not make it free of rules. The guidance says a bank's
 The second frame is the [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng){: target="_blank"}, which sorts uses of AI by risk: banned practices, high-risk systems with strict requirements, systems that must be transparent and everything else. Credit scoring of people is high-risk, so for a credit model much of the checklist becomes a legal requirement on 2 December 2027, the date set by [Regulation (EU) 2026/1744](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng){: target="_blank"}. For a tilt it is good practice. Whether the Act reaches a factor model depends on whether it counts as an AI system, which is a question for your compliance team.
 
 {% include mf-lab-script.html %}
+{% include mf-pick-script.html %}
 {% include tips-script.html %}

@@ -1,0 +1,17 @@
+{%- comment -%} The four parts of a topic folder. Click a part to read it; arrows show who may call whom. {%- endcomment -%}
+<div class="mf-mvc">
+  <input type="radio" name="mf-mvc" id="mvc-c" checked><input type="radio" name="mf-mvc" id="mvc-m"><input type="radio" name="mf-mvc" id="mvc-v"><input type="radio" name="mf-mvc" id="mvc-h">
+  <div class="mf-mvc__map">
+    <label for="mvc-c" class="mf-mvc__c"><b>Controller</b><code>quality_controller.py</code></label>
+    <span class="mf-mvc__calls mf-mvc__cm" aria-hidden="true">calls ↙</span>
+    <span class="mf-mvc__calls mf-mvc__cv" aria-hidden="true">↘ calls</span>
+    <label for="mvc-m" class="mf-mvc__m"><b>Model</b><code>profitability_model.py</code><code>solvency_model.py</code></label>
+    <span class="mf-mvc__calls mf-mvc__vm" aria-hidden="true">← calls</span>
+    <label for="mvc-v" class="mf-mvc__v"><b>View</b><code>quality_view.py</code></label>
+    <label for="mvc-h" class="mf-mvc__h"><b>Helper</b><code>helpers.py</code></label>
+  </div>
+  <div class="mf-mvc__pane mf-mvc__pane--c"><p><strong>The controller manages the topic.</strong> It asks a model for numbers or a view for a chart and does no calculation itself beyond slicing and filtering. It is always a class, and each folder has exactly one.</p></div>
+  <div class="mf-mvc__pane mf-mvc__pane--m"><p><strong>A model collects data and calculates.</strong> Its functions are deliberately “dumb”: they never call a view or a controller and work for any input of the right type, so most take plain series of numbers rather than a table with particular columns. A folder can hold several.</p></div>
+  <div class="mf-mvc__pane mf-mvc__pane--v"><p><strong>A view draws.</strong> It may get data from a model or receive it from the controller, and it never calls the controller. It is a set of functions, and you only need one when a table is not enough. The Finance Toolkit has none, because a table is its output.</p></div>
+  <div class="mf-mvc__pane mf-mvc__pane--h"><p><strong>The helper holds the technical chores</strong>, such as calculating growth or showing a value as a percentage. It never calls a view or a controller and there is one per folder. When it grows too large, it is time to split it up into models.</p></div>
+</div>

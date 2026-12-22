@@ -13,13 +13,13 @@ sidebar:
   nav: "modelling"
 ---
 
+{% include mi-banner.html %}
+
 <p class="mi-lead">AI coding agents can write much of the code in a financial model. They cannot decide what a good model looks like, and this guide covers that part. It explains what each piece of a model does and why it is there, and how you steer an agent to build it the way you would.</p>
 
 I have spent thousands of hours building financial models in Python, at financial institutions and in open-source projects like the [Finance Toolkit](/projects/financetoolkit). The structure, the conventions and the testing approach in this guide come from that work, including the mistakes I learned the most from. Each chapter goes deep on one component and shows how to work on it with an agent.
 
 The guide follows one example from start to finish. A fund manager runs an equity fund of EUR 2 billion and wants to try a quality tilt. A model scores each share on profitability and balance sheet strength, and the portfolio leans toward the shares with the best scores. A backtest of that idea returns 1.0% a year before costs. The fund and its figures are an illustration. Whether the fund should build the model at all depends on what survives the costs, the doubts about the backtest and the real world, and the guide returns to these numbers at every step.
-
-## What You Own
 
 When an agent writes the code, three things stay with you:
 
@@ -27,11 +27,13 @@ When an agent writes the code, three things stay with you:
 
 ## Four Ways to Automate a Decision
 
-What separates the four stages of decision automation is who writes the rules:
+What separates the four stages of decision automation is who writes the rules. Each step up finds more in the data and is harder to explain:
 
-{% include mf-cards.html cols="2" tone="logic" items="1~Rules on paper~A person reads a policy and applies it by hand, the way a clerk once worked through a credit manual.|2~Hand-coded rules~The same rules in software as a decision tree, so the checklist runs without the clerk.|3~Machine learning~A person does not write the rules. The model learns its parameters from data by minimising an error, so the data decides how much each signal counts.|4~Deep learning~Neural networks with many layers, the technique behind the language models you will meet in this guide." %}
+{% include mi-stages.html %}
 
 The biggest step is from the second stage to the third. For the quality tilt, a learned scoring model might find weights that fit the years it was built on very well, and that is the risk of {% include tip.html t="overfitting" label="overfitting" %}: its error on the build data keeps falling as it gets more flexible, while its error on new data starts to rise. Only data it has not seen tells you how good it is. Agents make it cheap to try many specifications, and with enough variants one of them looks good by chance.
+
+{% include mi-fit.html %}
 
 ## The Journey of a Model
 
@@ -39,17 +41,72 @@ The chapters follow the quality tilt from idea to production: whether it is wort
 
 Start at the beginning, or jump to the question you have right now.
 
-<div class="mi-path">
-  {%- assign steps = "getting-started|Getting Started|Where do I begin?|Where an agent helps, which feasibility gates a model has to pass, what you need to start and where AI ends and logic begins.|fa-graduation-cap;business-case|The Business Case|Is the model worth building?|What the model is worth at its actual accuracy, what a perfect model would be worth, and how accurate it has to be to pay off.|fa-coins;structure-your-model|Structure your Model|How should a model be designed?|A short model-view-controller structure, how the layers connect, the tests you give an agent, and how to review its code.|fa-sitemap;setting-up-your-project|Setting up your Project|How do I set up the agent?|The instruction files, rules, skills, hooks and MCP servers, and how to turn a best practice into a rule, hook or skill.|fa-folder-open;designing-financial-models|Designing Financial Models|How do I program the theory?|The questions an analyst or PM asks, answered with tested logic and an agent on top. It covers an honest evaluation and platforms such as Azure and Databricks.|fa-chart-line;agentic-financial-models|Agentic Financial Models|How does it work end to end?|How a language model works, then a factor model, an interest rate hedge and an ALM scenario analysis, built step by step.|fa-robot;governance|Governance|What gets it into production?|Who signs off, the model card, monitoring, and what happens when the signal fades.|fa-scale-balanced" | split: ";" %}
-  {%- for s in steps %}{% assign f = s | split: "|" %}
-  <a class="mi-step" href="/modelling/{{ f[0] }}">
-    <span class="mi-step__top"><i class="fas {{ f[4] }}" aria-hidden="true"></i><span class="mi-step__num">{{ forloop.index }}</span></span>
-    <span class="mi-step__q">{{ f[2] }}</span>
-    <strong class="mi-step__title">{{ f[1] }}</strong>
-    <span class="mi-step__text">{{ f[3] }}</span>
-    <span class="mi-step__more">Read chapter <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
-  </a>
-  {%- endfor %}
-</div>
+<ol class="mi-journey">
+  <li class="mi-end mi-end--start"><span class="mi-end__label">The idea</span> A quality tilt that returns 1.0% a year in a backtest, before costs.</li>
+  <li class="mi-stop">
+    <a href="/modelling/getting-started">
+      <span class="mi-stop__num" aria-hidden="true">1</span>
+      <span class="mi-stop__q">Where do I begin?</span>
+      <strong class="mi-stop__title">Getting Started <i class="fas fa-arrow-right" aria-hidden="true"></i></strong>
+      <span class="mi-stop__text">Where an agent helps, and the gates a model has to pass before you build it.</span>
+      <span class="mi-stop__tilt"><b>Quality tilt</b> Is there a licence for the company figures the fund wants to score? Without it the project stops here.</span>
+    </a>
+  </li>
+  <li class="mi-stop">
+    <a href="/modelling/business-case">
+      <span class="mi-stop__num" aria-hidden="true">2</span>
+      <span class="mi-stop__q">Is the model worth building?</span>
+      <strong class="mi-stop__title">The Business Case <i class="fas fa-arrow-right" aria-hidden="true"></i></strong>
+      <span class="mi-stop__text">What the model is worth at its actual accuracy, and how accurate it has to be to pay off.</span>
+      <span class="mi-stop__tilt"><b>Quality tilt</b> If half of the backtest repeats, the tilt is worth EUR 5.5 million a year after all costs.</span>
+    </a>
+  </li>
+  <li class="mi-stop">
+    <a href="/modelling/structure-your-model">
+      <span class="mi-stop__num" aria-hidden="true">3</span>
+      <span class="mi-stop__q">How should a model be designed?</span>
+      <strong class="mi-stop__title">Structure your Model <i class="fas fa-arrow-right" aria-hidden="true"></i></strong>
+      <span class="mi-stop__text">Data, calculations and checks each get their own place, so you can review what the agent writes.</span>
+      <span class="mi-stop__tilt"><b>Quality tilt</b> Adding return on equity to the score changes a few named files, in a set order.</span>
+    </a>
+  </li>
+  <li class="mi-stop">
+    <a href="/modelling/setting-up-your-project">
+      <span class="mi-stop__num" aria-hidden="true">4</span>
+      <span class="mi-stop__q">How do I set up the agent?</span>
+      <strong class="mi-stop__title">Setting up your Project <i class="fas fa-arrow-right" aria-hidden="true"></i></strong>
+      <span class="mi-stop__text">Instruction files, rules, skills, hooks and MCP servers.</span>
+      <span class="mi-stop__tilt"><b>Quality tilt</b> A written rule fixes the definition of return on equity, so the score does not move with the agent's habits.</span>
+    </a>
+  </li>
+  <li class="mi-stop">
+    <a href="/modelling/designing-financial-models">
+      <span class="mi-stop__num" aria-hidden="true">5</span>
+      <span class="mi-stop__q">How do I program the theory?</span>
+      <strong class="mi-stop__title">Designing Financial Models <i class="fas fa-arrow-right" aria-hidden="true"></i></strong>
+      <span class="mi-stop__text">The questions an analyst or PM asks, answered with tested code and an agent on top.</span>
+      <span class="mi-stop__tilt"><b>Quality tilt</b> Which shares are in the universe, which numbers feed the score, and how far can the 1.0% be trusted?</span>
+    </a>
+  </li>
+  <li class="mi-stop">
+    <a href="/modelling/agentic-financial-models">
+      <span class="mi-stop__num" aria-hidden="true">6</span>
+      <span class="mi-stop__q">How does it work end to end?</span>
+      <strong class="mi-stop__title">Agentic Financial Models <i class="fas fa-arrow-right" aria-hidden="true"></i></strong>
+      <span class="mi-stop__text">A factor model, an interest rate hedge and an ALM scenario analysis, built step by step.</span>
+      <span class="mi-stop__tilt"><b>Quality tilt</b> A factor model shows how much of a return was already market, size or value.</span>
+    </a>
+  </li>
+  <li class="mi-stop">
+    <a href="/modelling/governance">
+      <span class="mi-stop__num" aria-hidden="true">7</span>
+      <span class="mi-stop__q">What gets it into production?</span>
+      <strong class="mi-stop__title">Governance <i class="fas fa-arrow-right" aria-hidden="true"></i></strong>
+      <span class="mi-stop__text">Who signs off, what goes on the model card and what you monitor.</span>
+      <span class="mi-stop__tilt"><b>Quality tilt</b> Month by month, the scores show sooner than the return whether the tilt still works.</span>
+    </a>
+  </li>
+  <li class="mi-end mi-end--finish"><span class="mi-end__label">In production</span> Signed off, monitored and with a plan for when the signal fades.</li>
+</ol>
 
 {% include tips-script.html %}

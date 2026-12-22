@@ -11,111 +11,207 @@
     line-height: 1.6 !important;
   }
 
-  // the six chapters, numbered, each opening with the question it answers
-  .mi-path {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 14px;
-    margin: 1.2em 0 0.4em;
-    counter-reset: step;
+  // the seven chapters as stops along one winding road, from the idea to production
+  .mi-journey {
+    --road: rgba(148, 163, 184, 0.35);
+    --stop-bg: #0f172a;
+    --edge: 24px;   // distance of the road from the side
+    --bend: 44px;
+    margin: 1.4em 0 0.4em;
+    padding: 0;
+    list-style: none;
+
+    li { position: relative; margin: 0 !important; }
   }
 
-  .mi-step {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    padding: 20px;
-    border: 1px solid var(--card-border);
-    border-radius: 16px;
-    background: var(--card-bg);
-    color: var(--text-secondary) !important;
-    text-decoration: none !important;
-    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  .mi-end {
+    padding: 4px 0 18px 58px;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
 
-    &:hover {
-      transform: translateY(-3px);
-      border-color: var(--card-hover-border);
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.2);
-
-      .mi-step__more i { transform: translateX(3px); }
+    &::before {
+      content: "";
+      position: absolute;
+      left: calc(var(--edge) - 8px);
+      top: 8px;
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      background: var(--accent-color);
+      box-shadow: 0 0 0 5px rgba(56, 189, 248, 0.18);
     }
 
-    &__top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 6px;
+    &__label { display: block; color: var(--text-primary); font-weight: 700; }
+  }
 
-      i {
-        width: 40px;
-        height: 40px;
-        display: grid;
-        place-items: center;
-        border-radius: 11px;
-        background: rgba(56, 189, 248, 0.12);
-        color: var(--accent-color);
-        font-size: 1rem;
-      }
+  .mi-end--start::after {
+    content: "";
+    position: absolute;
+    left: var(--edge);
+    top: 32px;
+    bottom: 0;
+    border-left: 3px solid var(--road);
+  }
+
+  .mi-end--finish { padding-top: 22px; }
+
+  // a stop: its stretch of road runs down one side and crosses to the other at the bottom
+  .mi-stop {
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: var(--edge);
+      right: calc(var(--edge) + var(--bend) - 3px);
+      border-left: 3px solid var(--road);
+      border-bottom: 3px solid var(--road);
+      border-bottom-left-radius: var(--bend);
+    }
+
+    a {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-left: calc(var(--edge) + 34px);
+      max-width: 560px;
+      padding: 26px 0 40px;
+      color: var(--text-secondary) !important;
+      text-decoration: none !important;
+
+      &:hover .mi-stop__title i { transform: translateX(4px); }
+      &:hover .mi-stop__num { background: var(--accent-color); color: var(--stop-bg); }
     }
 
     &__num {
-      color: var(--text-muted);
-      font-size: 2rem;
+      position: absolute;
+      top: 28px;
+      left: -56px;
+      display: grid;
+      place-items: center;
+      width: 45px;
+      height: 45px;
+      border: 3px solid var(--accent-color);
+      border-radius: 50%;
+      background: var(--stop-bg);
+      color: var(--accent-color);
       font-weight: 800;
-      line-height: 1;
-      opacity: 0.35;
       font-variant-numeric: tabular-nums;
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
-    &__q {
-      color: var(--accent-color);
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
+    &__q { color: var(--accent-color); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+    &__title { color: var(--text-primary); font-size: 1.35rem; line-height: 1.3; i { font-size: 0.7em; color: var(--accent-color); transition: transform 0.2s ease; } }
+    &__text { font-size: 0.95rem; line-height: 1.55; }
 
-    &__title { color: var(--text-primary); font-size: 1.15rem; line-height: 1.3; }
-
-    &__text { flex: 1; font-size: 0.92rem; line-height: 1.55; }
-
-    &__more {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+    &__tilt {
       margin-top: 6px;
-      color: var(--accent-color);
-      font-size: 0.88rem;
-      font-weight: 600;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.08);
+      color: var(--text-primary);
+      font-size: 0.9rem;
+      line-height: 1.5;
 
-      i { font-size: 0.8em; transition: transform 0.2s ease; }
+      b { display: block; color: var(--text-muted); font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; }
     }
   }
 
+  // every second stop sits on the other side of the road
+  .mi-stop:nth-child(odd) {
+    &::before {
+      left: calc(var(--edge) + var(--bend) - 3px);
+      right: var(--edge);
+      border-left: 0;
+      border-bottom-left-radius: 0;
+      border-right: 3px solid var(--road);
+      border-bottom-right-radius: var(--bend);
+    }
 
+    a { margin-left: auto; margin-right: calc(var(--edge) + 34px); }
+    .mi-stop__num { left: auto; right: -56px; }
+  }
+
+  // the bend at the top of a stop, where the crossing from the stop before turns down
+  .mi-stop + .mi-stop::after {
+    content: "";
+    position: absolute;
+    top: -3px;
+    left: var(--edge);
+    width: var(--bend);
+    height: var(--bend);
+    border-left: 3px solid var(--road);
+    border-top: 3px solid var(--road);
+    border-top-left-radius: var(--bend);
+  }
+
+  .mi-stop + .mi-stop::before { top: calc(var(--bend) - 3px); }
+
+  .mi-stop:nth-child(odd) + .mi-stop::after { left: var(--edge); }
+
+  .mi-stop + .mi-stop:nth-child(odd)::after {
+    left: auto;
+    right: var(--edge);
+    border-left: 0;
+    border-top-left-radius: 0;
+    border-right: 3px solid var(--road);
+    border-top-right-radius: var(--bend);
+  }
+
+  // the first stop continues straight from the start, the last one ends without a crossing
+  .mi-end--start + .mi-stop::before { top: 0; }
+
+  .mi-stop:nth-last-child(2)::before {
+    border-bottom: 0;
+    border-radius: 0;
+  }
+
+  // the road fills with colour as you travel down it
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .mi-stop::before,
+      .mi-stop::after {
+        animation: mi-travel linear both;
+        animation-timeline: view();
+        animation-range: entry 20% cover 45%;
+      }
+    }
+  }
 }
 
-@media (max-width: 1100px) {
-  .modelling-intro .page__content .mi-path { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@keyframes mi-travel {
+  to { border-color: var(--accent-color); }
 }
 
+// on a phone the road runs straight down the left
 @media (max-width: 760px) {
   .modelling-intro .page__content {
-    .mi-path { grid-template-columns: 1fr; }
+    .mi-journey { --edge: 14px; }
+    .mi-end { padding-left: 42px; }
+    .mi-end::before { left: calc(var(--edge) - 7px); }
+
+    .mi-journey .mi-stop {
+      &::before {
+        top: 0;
+        left: var(--edge);
+        right: auto;
+        width: 0;
+        border: 0;
+        border-left: 3px solid var(--road);
+        border-radius: 0;
+      }
+
+      &::after { display: none; }
+      a { margin: 0 0 0 42px; padding: 18px 0 14px; }
+      .mi-stop__num { top: 18px; left: -43px; right: auto; width: 31px; height: 31px; font-size: 0.85rem; }
+      .mi-stop__title { font-size: 1.15rem; }
+    }
   }
 }
-
-// seven chapters: the last card takes the whole row instead of standing alone
-.modelling-intro .page__content .mi-path > .mi-step:last-child { grid-column: 1 / -1; }
 
 // On phones the chapter path is a compact list: number, question and title.
 @media (max-width: 760px) {
-  .modelling-intro .page__content .mi-path { gap: 8px; }
-  .modelling-intro .page__content .mi-path .mi-step { padding: 12px 14px; gap: 2px; }
-  .modelling-intro .page__content .mi-path .mi-step__top { margin-bottom: 2px; i { display: none; } }
-  .modelling-intro .page__content .mi-path .mi-step__top { position: absolute; right: 14px; top: 10px; }
-  .modelling-intro .page__content .mi-path :is(.mi-step__text, .mi-step__more) { display: none; }
 }
 
 // Drawn components for the modelling guide: rows of components joined by arrows (mf-flow),
@@ -1099,7 +1195,6 @@
 .mf-steps__check { margin-top: 8px !important; padding: 7px 10px; border-radius: 8px; border: 1px dashed color-mix(in srgb, var(--c) 55%, transparent); color: var(--text-primary) !important; }
 
 :root[data-theme="light"] {
-  .modelling-intro .page__content .mi-step__num { opacity: 1; color: #475569; }
 }
 
 // business case: the share of the backtest that has to repeat
@@ -1159,4 +1254,257 @@ html:not([data-theme="light"]) {
 
 @media (prefers-reduced-motion: reduce) {
   [class*="mf-"], [class*="mf-"]::before, [class*="mf-"]::after, .mn, .mn * { transition: none !important; animation: none !important; }
+}
+
+:root[data-theme="light"] .modelling-intro .page__content .mi-journey { --stop-bg: #f8fafc; }
+
+// the drawings of the overview page share their colours
+.modelling-intro .page__content :is(.mi-banner, .mi-stages, .mi-fit) {
+  .s-bar, .s-dot { fill: var(--accent-color); }
+  .s-head { fill: var(--accent-color); opacity: 0.35; }
+  .s-line { fill: var(--text-muted); opacity: 0.35; }
+  .s-axis, .s-axis-box { fill: none; stroke: var(--text-muted); stroke-width: 1.5; opacity: 0.6; }
+  .s-stroke { fill: none; stroke: var(--accent-color); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .s-net { fill: none; stroke: var(--accent-color); stroke-width: 1; opacity: 0.35; }
+  .s-warn { fill: none; stroke: #f59e0b; stroke-width: 3; stroke-linecap: round; }
+  .s-guide { stroke: var(--text-muted); stroke-width: 1.5; stroke-dasharray: 5 5; opacity: 0.6; }
+  text { fill: var(--text-muted); font-size: 13px; }
+  .t-warn { fill: #f59e0b; font-weight: 700; }
+  .t-main { fill: var(--accent-color); font-weight: 700; }
+}
+
+.modelling-intro .page__content {
+  .mi-banner {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    margin: 0 0 1.6em;
+    border: 1px solid var(--card-border);
+    border-radius: 18px;
+    background: radial-gradient(ellipse at 20% 0%, rgba(56, 189, 248, 0.18), transparent 60%), var(--card-bg);
+    overflow: hidden;
+
+    &__panel {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 20px 18px 14px;
+
+      & + & { border-left: 1px solid var(--card-border); }
+      // the arrow to the next panel
+      & + &::before {
+        content: "\203A";
+        position: absolute;
+        left: -11px;
+        top: 50%;
+        width: 21px;
+        height: 21px;
+        margin-top: -11px;
+        border: 1px solid var(--card-border);
+        border-radius: 50%;
+        background: var(--card-bg);
+        color: var(--accent-color);
+        font-weight: 700;
+        line-height: 17px;
+        text-align: center;
+      }
+
+      svg { display: block; width: 100%; height: auto; margin: auto 0; }
+      pre {
+        margin: auto 0;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: var(--text-secondary);
+        font-size: 11px;
+        line-height: 1.7;
+        overflow: hidden;
+        b { color: var(--accent-color); }
+        i { color: var(--text-primary); font-style: normal; font-weight: 700; }
+      }
+      > span { color: var(--text-primary); font-size: 0.82rem; font-weight: 600; text-align: center; }
+    }
+  }
+
+  .mi-stages {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: end;
+    gap: 10px;
+    margin: 1.2em 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  // a staircase: every stage stands a step higher than the one before
+  .mi-stage {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 16px 14px;
+    border: 1px solid var(--card-border);
+    border-bottom: 4px solid rgba(56, 189, 248, 0.35);
+    border-radius: 14px;
+    background: var(--card-bg);
+    font-size: 0.86rem;
+    line-height: 1.5;
+
+    &:nth-child(1) { margin-bottom: 0; }
+    &:nth-child(2) { margin-bottom: 26px; border-bottom-color: rgba(56, 189, 248, 0.55); }
+    &:nth-child(3) { margin-bottom: 52px; border-bottom-color: rgba(56, 189, 248, 0.75); }
+    &:nth-child(4) { margin-bottom: 78px; border-bottom-color: var(--accent-color); }
+    &--data { background: linear-gradient(180deg, rgba(56, 189, 248, 0.12), transparent 70%), var(--card-bg); }
+
+    svg { width: 100%; max-width: 130px; height: 70px; align-self: center; }
+    strong { color: var(--text-primary); font-size: 1rem; }
+    &__who { color: var(--accent-color); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+    &__why { margin-top: auto; padding-top: 8px; border-top: 1px dashed var(--card-border); b { display: block; color: var(--text-primary); } }
+  }
+
+  .mi-axis {
+    display: flex;
+    justify-content: space-between;
+    margin: -66px 0 1.6em !important;
+    padding-top: 8px;
+    width: 50%;
+    border-top: 0;
+    color: var(--text-muted);
+    font-size: 0.8rem !important;
+  }
+
+  .mi-fit {
+    max-width: 560px;
+    margin: 1.2em auto 1.6em;
+    svg { display: block; width: 100%; height: auto; }
+    figcaption { margin-top: 6px; color: var(--text-muted); font-size: 0.85rem; text-align: center; }
+  }
+}
+
+// the axis sits under the stairs as a full-width arrow
+.modelling-intro .page__content .mi-axis {
+  position: relative;
+  width: 100%;
+  margin: 12px 0 1.6em !important;
+  padding-top: 10px;
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, rgba(56, 189, 248, 0.15), var(--accent-color));
+  }
+}
+
+@media (max-width: 1100px) {
+  .modelling-intro .page__content {
+    .mi-banner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .mi-banner__panel:nth-child(3) { border-left: 0; &::before { display: none; } }
+    .mi-banner__panel:nth-child(n+3) { border-top: 1px solid var(--card-border); }
+    .mi-stages { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+    .mi-stages .mi-stage { margin-bottom: 0; }
+  }
+}
+
+@media (max-width: 600px) {
+  .modelling-intro .page__content {
+    .mi-banner__panel { padding: 12px 10px 10px; pre { font-size: 8px; } }
+    .mi-stages { grid-template-columns: 1fr; }
+  }
+}
+
+// the cycle: the radios pick the step, only its text shows
+.mf-circle {
+  > input { position: absolute; opacity: 0; pointer-events: none; }
+  label.mf-circle__node { cursor: pointer; margin: 0; }
+  label.mf-circle__node b { transition: transform 0.2s ease, background 0.2s ease; }
+  label.mf-circle__node:hover b { transform: scale(1.12); }
+  &__node em { font-size: clamp(0.68rem, 2.6vw, 0.86rem); line-height: 1.25; }
+
+  // arrowheads on the ring, between the steps, clockwise
+  &__arrow {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    color: var(--c);
+    font-size: 1.7rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+  @for $i from 1 through 6 {
+    &__arrow--#{$i} { transform: translate(-50%, -50%) rotate(#{($i - 1) * 60 + 30}deg) translateY(calc(min(100vw - 40px, 440px) * -0.35)) translateY(-1px); }
+    > input:nth-of-type(#{$i}):checked ~ .mf-circle__ring .mf-circle__node--#{$i} b { background: var(--c); color: #0f172a; transform: scale(1.18); }
+    > input:nth-of-type(#{$i}):focus-visible ~ .mf-circle__ring .mf-circle__node--#{$i} b { outline: 2px solid var(--text-primary); outline-offset: 3px; }
+    > input:nth-of-type(#{$i}):checked ~ .mf-circle__panes .mf-circle__pane--#{$i} { display: block; }
+  }
+
+  &__panes { max-width: 560px; margin: 14px auto 0; }
+  &__pane {
+    display: none;
+    min-height: 150px;
+    padding: 16px 20px;
+    border: 1px solid color-mix(in srgb, var(--c) 45%, transparent);
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--c) 8%, var(--card-bg));
+    text-align: center;
+    p { margin: 0 0 10px !important; }
+    p strong { display: block; margin-bottom: 4px; }
+    label { cursor: pointer; margin: 0; color: var(--c); font-weight: 600; font-size: 0.88rem; }
+  }
+}
+
+// the parts of a topic folder
+.mf-mvc {
+  margin: 1.4em 0;
+  > input { position: absolute; opacity: 0; pointer-events: none; }
+
+  &__map {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr auto;
+    grid-template-areas: ". c . ." "cm . cv ." "m vm v h";
+    gap: 8px 10px;
+    align-items: center;
+
+    label {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      margin: 0;
+      padding: 14px 12px;
+      border: 1px solid var(--card-border);
+      border-top: 4px solid var(--p);
+      border-radius: 12px;
+      background: var(--card-bg);
+      cursor: pointer;
+      text-align: center;
+      b { color: var(--text-primary); }
+      code { font-size: 0.7rem; overflow-wrap: anywhere; background: none; padding: 0; }
+    }
+  }
+  &__c { grid-area: c; --p: #f97316; }
+  &__m { grid-area: m; --p: #38bdf8; }
+  &__v { grid-area: v; --p: #a78bfa; }
+  &__h { grid-area: h; --p: #94a3b8; }
+  &__calls { color: var(--text-muted); font-size: 0.8rem; text-align: center; white-space: nowrap; }
+  &__cm { grid-area: cm; justify-self: end; }
+  &__cv { grid-area: cv; justify-self: start; }
+  &__vm { grid-area: vm; }
+  &__pane { display: none; margin-top: 12px; padding: 4px 18px; border-left: 4px solid var(--p); p { margin: 0.6em 0 !important; } }
+
+  @each $k, $col in (c: #f97316, m: #38bdf8, v: #a78bfa, h: #94a3b8) {
+    #mvc-#{"" + $k}:checked ~ .mf-mvc__map .mf-mvc__#{"" + $k} { background: color-mix(in srgb, #{$col} 18%, var(--card-bg)); border-color: #{$col}; }
+    #mvc-#{"" + $k}:focus-visible ~ .mf-mvc__map .mf-mvc__#{"" + $k} { outline: 2px solid var(--text-primary); }
+    #mvc-#{"" + $k}:checked ~ .mf-mvc__pane--#{"" + $k} { display: block; --p: #{$col}; }
+  }
+
+  @media (max-width: 600px) {
+    &__map { grid-template-columns: 1fr 1fr; grid-template-areas: "c c" "m v" "h h"; }
+    &__calls { display: none; }
+  }
 }
