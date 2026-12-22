@@ -1137,9 +1137,24 @@
   }
 }
 
-// White on the light blue accent is hard to read in the dark theme, so text on the accent turns dark there
+// Readable text on the accent and in the tone colours. The dark theme's accent and tones are light,
+// the light theme's are too pale on white, so both are pulled towards a readable shade.
 html:not([data-theme="light"]) {
-  .mf-pick__bar button[aria-pressed="true"], .mf-pick__bar button b, .is-current .mn__num { color: #0b1220; }
+  .mf-pick__bar button[aria-pressed="true"], .mn .is-current .mn__num, .page__content .mf-files__name b, .page__content .mf-platform__num { color: #0b1220; }
+  .page__content { .mf-cards__badge, .mf-circle__node b, .mf-circle__n, .mf-steps__num, .mf-grid2__cell em { color: color-mix(in srgb, var(--c, var(--accent-color)) 55%, var(--text-primary)); } }
+}
+:root[data-theme="light"] {
+  .mf-pick__bar button[aria-pressed="true"], .mn .is-current .mn__num, .page__content .mf-files__name b, .page__content .mf-platform__num { background: #0369a1; border-color: #0369a1; color: #fff; }
+  .page__content {
+    .mf-cards__badge, .mf-circle__node b, .mf-circle__n, .mf-steps__num, .mf-steps__title em, .mf-grid2__cell em, .mf-tree__a b, .mf-rows__n, .mf-platform__lane em, .mf-lab__result b {
+      color: color-mix(in srgb, var(--c, var(--accent-color)) 42%, var(--text-primary));
+    }
+    .mf-code summary { color: #0369a1; }
+  }
+  .mn .is-done:not(.is-current) .mn__num { color: #0369a1; }
+  .page__content {
+    .mf-lab__note, .mf-lab__result span, .mf-files__note { color: #475569; }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -43,9 +43,7 @@ Pick an asset class. Each one has the questions an analyst would ask, with the r
 
 Equity questions ask what a company is worth and what drives its return. The model turns each into a formula with named inputs, such as the {% include tip.html t="dupont" label="DuPont split" %} of return on equity. The Finance Toolkit has it as [DuPont analysis](/projects/financetoolkit/docs/models/dupont-analysis):
 
-{% include mf-cards.html style="figure" cols="3" tone="logic" items="chart-pie~Why is Apple's return on equity so far above Microsoft's?~Microsoft keeps more of each sale as profit, a net margin of 36.2% against Apple's 26.9%. Apple's turnover is higher, at 1.15 against 0.50, and so is its leverage, at 5.54 against 1.85. The three parts multiply to the return. Both are fiscal 2025, which ends in September for Apple and June for Microsoft.~Apple 171%|percent~What return should a stock earn?~3% risk-free plus a beta of 1.2 times a 5% premium is 9.0%, and a beta of 1 must give the market's 8%. The rate and the premium are assumptions, so you set them.~9.0%|clock~What is a share worth if its dividend grows for ever?~A current dividend of 2.00 growing 4%, discounted at 9%, is worth 41.60. At 10% it is 34.67, a fall of 17%. Growth at or above the return is refused.~41.60" %}
-
-A valuation rests on a small gap between two rates.
+{% include mf-cards.html style="figure" cols="3" tone="logic" items="chart-pie~Why is Apple's return on equity so far above Microsoft's?~Mostly leverage, at 5.54 against 1.85. Apple's turnover is higher too, while Microsoft keeps more of each sale as profit. Both are fiscal 2025.~Apple 171%|percent~What return should a stock earn?~3% risk-free plus a beta of 1.2 times a 5% premium is 9.0%, and a beta of 1 must give the market's 8%. The rate and the premium are assumptions, so you set them.~9.0%|clock~What is a share worth if its dividend grows for ever?~A current dividend of 2.00 growing 4%, discounted at 9%, is worth 41.60. At 10% it is 34.67, a fall of 17%. Growth at or above the return is refused.~41.60" %}
 
 ### Fixed income
 

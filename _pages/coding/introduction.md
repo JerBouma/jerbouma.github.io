@@ -33,7 +33,7 @@ What separates the four stages of decision automation is who writes the rules:
 
 The biggest step is from the second stage to the third. For the quality tilt, a learned scoring model might find weights that fit the years it was built on very well, and that is the risk of {% include tip.html t="overfitting" label="overfitting" %}: its error on the build data keeps falling as it gets more flexible, while its error on new data starts to rise. Only data it has not seen tells you how good it is. Agents make it cheap to try many specifications, and with enough variants one of them looks good by chance.
 
-## The Stages of a Model
+## The Journey of a Model
 
 The chapters follow the quality tilt from idea to production: whether it is worth building, how the code is structured and set up, what the models look like and who signs off. One rule runs through all of them: what has one right answer goes into Python code, which returns the same number every time, and the agent gets the rest, such as reading filings, choosing a method and explaining a result.
 
