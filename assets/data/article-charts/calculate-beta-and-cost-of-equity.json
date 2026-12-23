@@ -386,7 +386,7 @@
     }
    ],
    "note": [
-    "The risk-free rate is the 10-year US Treasury yield at the end of each year, the beta is that year's beta from daily returns, and the equity risk premium is Aswath Damodaran's latest total equity risk premium for the United States, 4.46%, used for every year."
+    "The risk-free rate is the average 10-year US Treasury yield over each year, the beta is that year's beta from daily returns, and the equity risk premium is Aswath Damodaran's latest total equity risk premium for the United States, 4.46%, used for every year."
    ]
   },
   "betahow-steadier": {
@@ -604,7 +604,7 @@
     }
    ],
    "note": [
-    "One-year beta: the cost of equity of the WACC calculation, with the beta of each fiscal year's daily returns. Five-year Blume beta: the 10-year Treasury yield at the end of each year plus the Blume-adjusted beta of the 60 monthly returns up to December, times the same premium.",
+    "One-year beta: the cost of equity of the WACC calculation, with the beta of each fiscal year's daily returns and the average 10-year Treasury yield over that year. Five-year Blume beta: the 10-year Treasury yield at the end of each year plus the Blume-adjusted beta of the 60 monthly returns up to December, times the same premium. The 10-year Treasury line is that year-end yield.",
     "The Blume adjustment takes two thirds of the measured beta plus one third, which pulls it towards 1."
    ]
   }

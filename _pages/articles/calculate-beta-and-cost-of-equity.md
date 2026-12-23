@@ -200,7 +200,7 @@ That is why Coca-Cola's beta was 0.05: in those two years very little of the sha
 
 <div class="ca-q"><span class="ca-q__avatar"><i class="fas fa-user" aria-hidden="true"></i></span><p>Give the cost of equity of Coca-Cola, Amazon and Tesla for each fiscal year from 2015 to 2025, as calculated in their weighted average cost of capital.<span class="ca-q__tool">Finance Toolkit · cost_of_capital · get_weighted_average_cost_of_capital</span></p></div>
 
-The CAPM cost of equity is the risk-free rate plus beta times the equity risk premium, the extra return investors require for holding shares over government bonds. The Toolkit calculates it as part of the weighted average cost of capital (WACC), with the 10-year Treasury yield at each year end as the risk-free rate, that year's beta and the equity risk premium that Aswath Damodaran estimates for the United States, 4.46% in his update of January 2026. To get it:
+The CAPM cost of equity is the risk-free rate plus beta times the equity risk premium, the extra return investors require for holding shares over government bonds. The Toolkit calculates it as part of the weighted average cost of capital (WACC), with the average 10-year Treasury yield over each year as the risk-free rate, that year's beta and the equity risk premium that Aswath Damodaran estimates for the United States, 4.46% in his update of January 2026. To get it:
 
 ```python
 wacc = stocks.models.get_weighted_average_cost_of_capital()
@@ -288,7 +288,7 @@ To check whether a company can carry its debts before you value it, see [how to 
 
 **Source:** daily share prices of Coca-Cola, Amazon and Tesla and of the SPY ETF for the S&P 500, the companies' financial statements, the 10-year Treasury yield and Aswath Damodaran's equity risk premium by country (his update of January 2026), via Financial Modeling Prep, for 2010 to 2025, retrieved on 20 December 2026.
 
-**How the series is built:** the yearly beta is the covariance of a stock's daily returns with those of SPY within each calendar year, divided by the variance of SPY's returns. The five-year beta uses the 60 monthly returns up to December of each year, and the Blume beta is two thirds of that beta plus one third. The R-squared is the squared correlation of the daily returns within each year. The cost of equity is the 10-year Treasury yield at the end of each year plus beta times Damodaran's total equity risk premium for the United States, 4.46%.
+**How the series is built:** the yearly beta is the covariance of a stock's daily returns with those of SPY within each calendar year, divided by the variance of SPY's returns. The five-year beta uses the 60 monthly returns up to December of each year, and the Blume beta is two thirds of that beta plus one third. The R-squared is the squared correlation of the daily returns within each year. The cost of equity is a 10-year Treasury yield plus beta times Damodaran's total equity risk premium for the United States, 4.46%. The WACC calculation takes the average yield over each year, and the five-year Blume version in the last chart takes the yield at the end of the year.
 
 **What I did to it:** nothing beyond the Toolkit's own calculations, other than adding the year-end yield to the five-year Blume beta times the premium for the last chart. All three companies have fiscal years that end in December.
 
