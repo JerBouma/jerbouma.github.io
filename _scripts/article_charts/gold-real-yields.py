@@ -53,7 +53,7 @@ charts = {}
 charts["gry-yield"] = {
     "type": "line",
     "title": "US 10-year real yield",
-    "subtitle": "yield of 10-year Treasury Inflation-Protected Securities, monthly average, January 2003 to December 2025",
+    "subtitle": "Yield of 10-year Treasury Inflation-Protected Securities, monthly average, January 2003 to December 2025",
     "x": months(us.index),
     "series": [{"name": "10-year real yield", "data": r(us["Real yield"])}],
     "format": "percent",
@@ -92,7 +92,7 @@ ratio = us["Gold"] / us["Fitted"]
 charts["gry-gap"] = {
     "type": "line",
     "title": "Gold price as a multiple of the price the real yield gave",
-    "subtitle": "gold price after inflation divided by the price from the 2003-2021 relationship with the 10-year real yield, monthly, January 2003 to December 2025",
+    "subtitle": "Gold price after inflation divided by the price from the 2003-2021 relationship with the 10-year real yield, monthly, January 2003 to December 2025",
     "x": months(us.index),
     "series": [{"name": "Gold / price from the real yield", "data": r(ratio, 2)}],
     "format": "multiple",
@@ -119,7 +119,7 @@ levels = pd.DataFrame(rolling_levels).loc["1992-12":"2025-12"]
 charts["gry-markets"] = {
     "type": "line",
     "title": "Correlation of the gold price and the 10-year real yield in three markets",
-    "subtitle": "correlation of monthly levels over the past five years, gold in local currency after inflation, December 1992 to December 2025",
+    "subtitle": "Correlation of monthly levels over the past five years, gold in local currency after inflation, December 1992 to December 2025",
     "x": months(levels.index),
     "series": [{"name": name, "data": r(levels[name], 2)} for name in levels.columns],
     "format": "ratio",
@@ -134,7 +134,7 @@ charts["gry-markets"] = {
 charts["gry-changes"] = {
     "type": "line",
     "title": "Correlation of monthly changes in the gold price and the US 10-year real yield",
-    "subtitle": f"over the past three years, {rolling_changes.index[0].strftime('%B %Y')} to December 2025",
+    "subtitle": f"Over the past three years, {rolling_changes.index[0].strftime('%B %Y')} to December 2025",
     "x": months(rolling_changes.index),
     "series": [{"name": "Correlation of monthly changes", "data": r(rolling_changes, 2)}],
     "format": "ratio",
