@@ -24,13 +24,13 @@ cover:
   license: "https://creativecommons.org/licenses/by/4.0/"
 ---
 
-In the early 1990s the economies of East Asia grew faster than almost any others, often by close to 10% a year, and Thailand was one of the stars. Its central bank kept the baht steady against the dollar, money from abroad poured in, and Bangkok filled up with new office towers and apartment blocks. From the middle of 1996 that began to go wrong. Exports slowed, property developers ran into trouble, share prices fell and speculators started to bet that the baht would not hold. The Bank of Thailand spent months and much of its reserves defending the currency, until on 2 July 1997 it gave up and let the baht float.[^thailand]
+In the early 1990s the economies of East Asia grew faster than almost any others, often by close to 10% a year, and Thailand was one of the stars. Its central bank kept the baht steady against the dollar, money from abroad poured in, and Bangkok filled up with new office towers and apartment blocks. From the middle of 1996 things began to go wrong. Exports slowed, property developers ran into trouble, share prices fell and speculators started to bet that the baht would not hold. The Bank of Thailand spent months and much of its reserves defending the currency, until on 2 July 1997 it gave up and let the baht float.[^thailand]
 
 Some of those towers were never finished, and the crisis did not stay in Bangkok either. Within six months it had reached Indonesia and South Korea, two larger economies. How did the fall of one currency travel that far, and what did it cost the people who lived through it?
 
 ## One Currency After the Other
 
-All five currencies had been pegged to the dollar or kept close to it. What the baht, the rupiah and the won were worth in dollars, with 1 July 1997 at 100:
+Five East Asian currencies, those of Thailand, Indonesia, South Korea, Malaysia and the Philippines, had been pegged (fixed) to the dollar or kept close to it. What the baht, the rupiah and the won were worth in dollars, with 1 July 1997 at 100:
 
 {% capture code_currencies %}
 ```python
@@ -73,9 +73,9 @@ monthly = long_value.groupby(long_value.index.str[:7]).last()
 
 **By the end of 1997 the baht, the rupiah and the won had each lost about half of their dollar value.** They got there by different roads. The baht dropped sharply on its first day without the peg. Over the summer the peso, the rupiah and the ringgit came under the same pressure, as lenders began to look at the Philippines, Indonesia and Malaysia with the doubts they now had about Thailand. Korea held out longest. Until the autumn the won had hardly moved, and then it collapsed in the weeks before Christmas.
 
-A single shock would have moved the five currencies together. These fell one after the other, which is what economists call contagion, the spread of a crisis from one country to another. The rupiah did not stop at half. In the spring of 1998, as Indonesia slid into political turmoil, it kept falling, until a dollar cost more than six times as many rupiah as it had a year earlier.
+A single shock would have moved the five currencies together. These fell one after the other, which is what economists call contagion, the spread of a crisis from one country to another. The rupiah did not stop at half its value. In the spring of 1998, as Indonesia slid into political turmoil, it kept falling, until a dollar cost more than six times as many rupiah as it had a year earlier.
 
-None of the three went back to its old rate. The baht won back a good part of its value in the years after the crisis, the won less, and the rupiah kept losing ground long after it was over. In December 2025 the baht bought about three quarters of the dollars it had bought on the last day of its peg, the won about three fifths and the rupiah about a seventh.
+None of the three got all the way back to its old rate. The baht and the won recovered part of their value in the years after the crisis, while the rupiah kept losing ground long after the crisis was over. In December 2025 the baht bought about three quarters of the dollars it had bought on the last day of its peg, the won about three fifths and the rupiah about a seventh.
 
 ## Thailand's Boom Ran on Borrowed Money
 
@@ -114,15 +114,15 @@ average_growth = real_gdp.pct_change().loc["1990":"1996"].mean()
 {% endcapture %}
 {% include ft-chart.html id="afc-before" src="/assets/data/article-charts.json" label="Current account as a share of GDP, credit to the private non-financial sector as a share of GDP and reserves in months of imports of Thailand, Indonesia and South Korea, 1990 to 1997" code=code_before mcp="What were the current account balance as a share of GDP and the total reserves in months of imports of Thailand, Indonesia and South Korea in each year from 1990 to 1997, and what was the BIS credit to GDP ratio of the three countries in the first quarter of 1990 and the second quarter of 1997?" %}
 
-**In the two years before the float Thailand borrowed 8% of everything it produced from abroad.** As long as the baht was fixed, a Thai bank or finance company could borrow dollars cheaply, lend baht at a higher rate and treat the difference as profit without any exchange rate risk. Much of that money went into property and shares, and credit to Thai companies and households grew from about the size of the economy to about twice its size.
+**In each of the two years before the float Thailand borrowed from abroad about 8% of the value of everything it produced.** As long as the baht was fixed, a Thai bank or finance company could borrow dollars cheaply, lend baht at a higher rate and treat the difference as profit without any exchange rate risk. Much of that money went into property and shares, and credit to Thai companies and households grew from about the size of the economy to about twice its size.
 
-These measures do not explain who fell next. Indonesia and Korea ran far smaller deficits, and by the usual yardstick of reserves Thailand looked the safest of the three. What they shared was the kind of debt. When the IMF lent to Thailand it put the country's foreign debt at half of GDP, much of it in loans of a few months.[^thailand] Such loans have to be renewed all the time, and a lender who doubts the exchange rate simply does not renew them. Short-term dollar debt behind a defended exchange rate had also been the weak point when [the Mexican peso lost half its value in 1994](/articles/tequila-crisis-1994).
+These measures do not explain which country fell next. Indonesia and Korea ran far smaller deficits, and going by reserves measured in months of imports, the usual yardstick, Thailand looked the safest of the three. What they shared was the kind of debt. When the International Monetary Fund (IMF) lent to Thailand, it put the country's foreign debt at half of GDP, much of it in loans of a few months.[^thailand] Such loans have to be renewed all the time, and a lender who doubts the exchange rate simply does not renew them. Short-term dollar debt behind a defended exchange rate had also been the weak point when [the Mexican peso lost half its value in 1994](/articles/tequila-crisis-1994).
 
 Once Thailand had shown what could happen, foreign banks pulled back from countries that looked like it, the Japanese banks that had been major lenders in the region among them.[^fed] The data shows the order of the falls, and why each lender left is my reading of these sources rather than something the numbers prove.
 
 ## The IMF Arrived, and So Did the Bank Failures
 
-The rescue came country by country, in the order of the falls: Thailand in August, Indonesia in November and Korea in early December. With the money of other governments and lenders the loans for the three came to more than $100 billion.[^fed] How many countries were in a currency crisis in each year, according to the Global Macro Database:
+The rescue came country by country, in the order of the falls: Thailand in August, Indonesia in November and Korea in early December. Including money from other governments and lenders, the loans to the three came to more than $100 billion.[^fed] How many countries were in a currency crisis in each year, according to the Global Macro Database:
 
 {% capture code_crises %}
 ```python
@@ -156,13 +156,13 @@ crisis_years = {country: list(currency_crises[country][currency_crises[country] 
 {% endcapture %}
 {% include ft-chart.html id="afc-crises" src="/assets/data/article-charts.json" label="Number of countries in a currency crisis and in a banking crisis in each year from 1990 to 2005, with Thailand, Indonesia, South Korea, Malaysia and the Philippines counted apart" code=code_crises mcp="In which years between 1990 and 2005 does the Global Macro Database mark a currency crisis and a banking crisis for Thailand, Indonesia, South Korea, Malaysia and the Philippines?" %}
 
-**Half of the currency crises the database counts in 1998 were in these five East Asian countries.** The IMF's money came with conditions. Thailand had to close dozens of insolvent finance companies, raise taxes and cut spending. Indonesia closed a group of failing banks, and because nobody knew which deposits the government would stand behind, the IMF later wrote that this sped up the runs on the banks that were left.[^recovery] In Korea, with its reserves almost gone, the Federal Reserve Bank of New York called American banks together on Christmas Eve, and they agreed to keep their short-term loans to Korea in place.[^fed]
+**Half of the currency crises the database counts in 1998 were in these five East Asian countries.** The IMF's money came with conditions. Thailand had to close dozens of insolvent finance companies, which could no longer pay their debts, raise taxes and cut spending. Indonesia closed a group of failing banks, and because nobody knew which deposits the government would stand behind, the IMF later wrote that this sped up the runs on the banks that were left.[^recovery] In Korea, with its reserves almost gone, the Federal Reserve Bank of New York called American banks together on Christmas Eve, and they agreed to keep their short-term loans to Korea in place.[^fed]
 
 Each of the five also had a banking crisis. Economists call that combination a twin crisis, and its two halves feed each other. A bank that owes dollars and is owed baht or rupiah becomes insolvent when the currency halves. An insolvent bank stops lending and cannot repay its foreign creditors, who then sell the currency.
 
 ## In Indonesia the Crisis Brought Down a President
 
-The loss of credit reached output the year after the currencies fell. How much the economies of Thailand, Indonesia and South Korea grew or shrank each year:
+The loss of credit hit the economy in the year after the currencies fell. How much the economies of Thailand, Indonesia and South Korea grew or shrank each year:
 
 {% capture code_output %}
 ```python
@@ -191,9 +191,9 @@ highest_inflation = inflation.loc["1997":"1999"].max()
 {% endcapture %}
 {% include ft-chart.html id="afc-output" src="/assets/data/article-charts.json" label="Real GDP growth of Thailand, Indonesia, South Korea, Malaysia and the Philippines from 1996 to 1999 and the level of real GDP from 1996 to 2004, 1996 = 100" code=code_output mcp="What was the yearly real GDP growth of Thailand, Indonesia, South Korea, Malaysia and the Philippines in each year from 1996 to 2004, according to the Global Macro Database?" %}
 
-**Indonesia's economy shrank by about 13% in 1998, the deepest fall of the five.** The ranking follows the currencies. The Philippines, where the peso fell least, hardly lost any output, while in Indonesia prices in the shops rose far faster than in any of the other four countries. A company with dollar debts that had grown sixfold in rupiah could not repay them out of rupiah sales, whatever the interest rate. The poor were hit hardest, and the government needed emergency imports and food subsidies to keep rice in the shops.[^recovery] In May 1998, amid social and political upheaval, President Suharto stepped down.
+**Indonesia's economy shrank by about 13% in 1998, the deepest fall of the five.** The ranking roughly follows the currencies. The Philippines, where the peso fell least, hardly lost any output. Indonesia also saw prices in the shops rise far faster than any of the other four countries. A company whose dollar debts had grown sixfold in rupiah could not repay them out of rupiah sales, whatever the interest rate. The poor were hit hardest, and the government needed emergency imports and food subsidies to keep rice in the shops.[^recovery] In May 1998, amid social and political upheaval, President Suharto stepped down.
 
-The IMF later admitted that it had not foreseen how deep the recessions would be and that its first demands for budget cuts had been too tight.[^recovery] The damage lasted for years. Korea's output never fell below its level of 1996 and was well above it by 1999. Thailand and Indonesia only got there in the early 2000s.
+The IMF later admitted that it had not foreseen how deep the recessions would be and that its first demands for budget cuts had been too tight.[^recovery] For Thailand and Indonesia the damage lasted for years, as their output only got back to its level of 1996 in the early 2000s. Korea's output never fell below that level and was well above it by 1999.
 
 ## The Borrowing Stopped and the Deficits Became Surpluses
 
@@ -230,13 +230,13 @@ ringgit_range = (ringgit.min(), ringgit.max())
 {% endcapture %}
 {% include ft-chart.html id="afc-adjustment" src="/assets/data/article-charts.json" label="Current account as a share of GDP, investment as a share of GDP and reserves in months of imports of Thailand, Indonesia and South Korea, 1994 to 2001" code=code_adjustment mcp="What were the current account balance as a share of GDP, investment as a share of GDP and the total reserves in months of imports of Thailand, Indonesia and South Korea in each year from 1994 to 2001?" %}
 
-**By 1998 Thailand earned more from the rest of the world than it spent there, a surplus of about an eighth of its output.** The surpluses came from spending that stopped. Companies that could not borrow did not build, and what they no longer built they no longer imported. Investment in Thailand fell by more than half as a share of the economy and did not come back with output. Some of the old level had gone into buildings that nobody needed, so the lower share is partly a correction. The surpluses went into reserves instead, and by the end of the decade Indonesia and Korea held far more of them than before the crisis.
+**By 1998 Thailand earned more from the rest of the world than it spent there, a surplus of about an eighth of its output.** The surpluses came from spending that stopped. Companies that could not borrow did not build, and without the building there was less to import. Investment in Thailand fell by more than half as a share of the economy and did not recover when output did. Some of the earlier investment had gone into buildings that nobody needed, so the lower share is partly a correction. The money from the surpluses went into reserves, and by the end of the decade Indonesia and Korea held far more of them than before the crisis.
 
 Malaysia took a different road and never borrowed from the IMF. In September 1998 its government pegged the ringgit to the dollar and put controls on money leaving the country.[^malaysia] Its economy shrank about as much as Thailand's in 1998 and recovered faster. Korea also recovered quickly, with an IMF programme, and Thailand slowly, so these numbers do not settle which approach worked better.
 
 ## Then and Now: In 2013 Foreign Money Left Again
 
-Sixteen years later, in May 2013, the chairman of the Federal Reserve, Ben Bernanke, told Congress that the central bank could start to slow its bond purchases, and investors pulled money out of emerging markets in what became known as the taper tantrum.[^bernanke] The dollar kept rising against the Asian currencies until the Fed raised its interest rate at the end of 2015. What the rupiah was worth in dollars after the float of 1997 and after Bernanke's testimony:
+Sixteen years later, in May 2013, the chairman of the Federal Reserve, Ben Bernanke, told Congress that the central bank could start to slow its bond purchases, and investors pulled money out of emerging markets in what became known as the taper tantrum.[^bernanke] The dollar kept rising against the Asian currencies until the Federal Reserve (the Fed) raised its interest rate at the end of 2015. What the rupiah was worth in dollars after the float of 1997 and after Bernanke's testimony:
 
 {% capture code_then_now %}
 ```python
@@ -285,7 +285,7 @@ import_cover.index = import_cover.index.astype(str)
 {% endcapture %}
 {% include ft-chart.html id="afc-then-now" src="/assets/data/article-charts.json" label="Dollar value of the Indonesian rupiah, the Malaysian ringgit and the Thai baht after 1 July 1997 and after 22 May 2013, and real GDP growth of the three countries from 2012 to 2015" code=code_then_now mcp="What were the daily BIS exchange rates of Indonesia, Malaysia and Thailand against the US dollar from 22 May 2013 to 31 December 2015, on which day was each highest, and what was the yearly real GDP growth of the three countries from 2012 to 2015?" %}
 
-**Between 2013 and 2015 the rupiah and the ringgit lost about a third of their dollar value, and neither country had a crisis.** The falls took more than two years instead of a few months, both economies kept growing by about 5% a year, and the database marks no currency crisis and no banking crisis in any of the five countries.
+**Between 2013 and 2015 the rupiah and the ringgit lost about a third of their dollar value, and neither country had a crisis.** The falls took more than two years instead of a few months. Both economies kept growing by about 5% a year, and the database marks no currency crisis and no banking crisis in any of the five countries.
 
 The deficits do not explain the difference, since Indonesia's was a little larger in 2013 than in 1996. Two other things had changed. The central banks held larger reserves, which they had built up after 1998. And there was no peg left to break, so nobody had borrowed dollars on the assumption that the rate would hold, and the currency could give way a little every month.
 

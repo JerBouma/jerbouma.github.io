@@ -24,13 +24,13 @@ cover:
   license: "https://creativecommons.org/licenses/by/2.0/"
 ---
 
-On 17 December 1996 the US Food and Drug Administration approved Lipitor, a pill that lowers the cholesterol in the blood. It had been found in the laboratories of Warner-Lambert, a company better known for its chewing gum and mouthwash, and Warner-Lambert signed a deal with Pfizer to sell the drug together, using Pfizer's far larger sales force. Within four years Lipitor was the second-largest-selling medicine of any kind in the world, and Pfizer wanted all of it.[^ar00]
+On 17 December 1996 the US Food and Drug Administration approved Lipitor, a pill that lowers the cholesterol in the blood. It had been found in the laboratories of Warner-Lambert, a company better known for its chewing gum and mouthwash, and Warner-Lambert signed a deal with Pfizer to sell the drug together, using Pfizer's far larger sales force. Within four years Lipitor was the second best-selling medicine of any kind in the world, and Pfizer wanted all of it.[^ar00]
 
-How does a company prepare for the day its largest product loses its patent, when everyone knows that day years in advance? Pfizer had about a decade to get ready for the end of Lipitor's US patent in November 2011, and its sales did fall sharply when copies arrived. Its shareholders, however, did not wait for that day. The share price peaked in 1999 and had lost about two thirds of its value by the end of 2010, while Pfizer was still selling more every year. The figures are Pfizer's accounts from 1998 and its share price from the day of the approval, both to 2025.
+How does a company prepare for the day its largest product loses its patent, when everyone knows that day years in advance? Pfizer had about a decade to get ready for the end of Lipitor's US patent in November 2011, and its sales did fall sharply when copies arrived. Its shareholders, however, did not wait for that day. The share price peaked in 1999 and had lost about two thirds of its value by the end of 2010, while Pfizer was selling far more than in 1999. The figures come from Pfizer's accounts from 1998 and its share price from the day of the approval, both up to 2025.
 
 ## Pfizer Bought the Company to Own the Pill
 
-Warner-Lambert had just agreed to merge with another drug company, American Home Products, when Pfizer made a hostile bid for it in November 1999. Pfizer won, paid in its own shares, and completed the deal on 19 June 2000.[^ar00] Lipitor was the prize. It sold $5 billion that year and kept growing, as doctors gave it to millions of people who would take a pill every day for the rest of their lives. Pfizer then bought Pharmacia in 2003, and its revenue rose year after year:
+Warner-Lambert had just agreed to merge with another drug company, American Home Products, when Pfizer made a hostile bid for it in November 1999. Pfizer won, paid in its own shares, and completed the deal on 19 June 2000.[^ar00] Lipitor was the prize. It sold $5 billion that year and kept growing, as doctors gave it to millions of people who would take a pill every day for the rest of their lives. Pfizer then bought Pharmacia in 2003, which lifted its revenue again:
 
 {% capture code_revenue %}
 ```python
@@ -72,7 +72,7 @@ to_2012 = rebased.loc[:"2012-12-31"]
 {% endcapture %}
 {% include ft-chart.html id="pfl-price" src="/assets/data/article-charts.json" label="Share price of Pfizer against the S&P 500, 17 December 1996 = 100, 1996 to 2012 and 1996 to 2025" code=code_price mcp="What were the closing prices of Pfizer (PFE) and the S&P 500 (^GSPC) on 17 December 1996, 12 April 1999, 31 December 2010, 30 November 2011, 31 December 2012 and 31 December 2025, from FinancialModelingPrep?" %}
 
-**From its record close in April 1999 to the end of 2010, Pfizer's share price fell by about two thirds, while the S&P 500 lost less than a tenth.** Over the same years Pfizer's revenue more than doubled. A share price is a bet on what a company will earn over the next ten or twenty years, and the further investors looked ahead, the larger the hole that Lipitor would leave. Next to that, the high valuations of large drug companies at the end of the 1990s did not last, so part of the fall had little to do with Pfizer itself.
+**From its record close in April 1999 to the end of 2010, Pfizer's share price fell by about two thirds, while the S&P 500 lost less than a tenth.** Over the same years Pfizer's revenue more than doubled. A share price is a bet on what a company will earn over the next ten or twenty years, and the further investors looked ahead, the more clearly they saw the hole that Lipitor would leave. Next to that, the high prices investors paid for large drug companies at the end of the 1990s did not last, so part of the fall had little to do with Pfizer itself.
 
 That is also why the day itself was quiet. From the end of the patent on 30 November 2011 to the end of 2012, Pfizer's shares rose by about a quarter, more than the market. My reading is that the bad news had been in the price for years, although the data shows the timing and not the cause.
 
@@ -80,11 +80,11 @@ That is also why the day itself was quiet. From the end of the patent on 30 Nove
 
 Pfizer's own laboratories did not find a new Lipitor. So in January 2009, in the middle of the financial crisis, it agreed to buy Wyeth, a maker of medicines, vaccines and baby food, for about $68 billion in cash and shares.[^wyeth] It borrowed for the cash part, and its debt almost tripled in a year. The deal was completed in October 2009 and brought in Wyeth's best sellers, among them Prevnar, a vaccine against pneumonia for babies, and Enbrel, a treatment for rheumatoid arthritis.
 
-The revenue that Wyeth added came just in time. Pfizer reached about $65 billion in 2010, the year before the patent ended. When copies of Lipitor arrived in the United States at the end of 2011, its sales fell by more than half in a single year, from $9.6 billion in 2011 to $3.9 billion in 2012.[^ar12] Pfizer's total revenue fell by about a sixth from 2011 to 2013, far less than the loss of its largest product alone would suggest.
+The revenue that Wyeth added came just in time. Pfizer's revenue reached about $65 billion in 2010, the year before the patent ended. When copies of Lipitor arrived in the United States at the end of 2011, the drug's sales fell by more than half in a single year, from $9.6 billion in 2011 to $3.9 billion in 2012.[^ar12] Pfizer's total revenue fell by about a sixth from 2011 to 2013, far less than the loss of its largest product alone would suggest.
 
 ## Profit Held Up Because Research Was Cut
 
-A company that loses a quarter of its sales would normally see its profit fall even faster, because many of its costs stay the same. Pfizer did not let that happen. It closed research sites, cut jobs and spent less on finding new medicines. That kept its operating income, the profit from its business before interest and tax, at about the same level through the cliff:
+A company that loses a large part of its sales would normally see its profit fall even faster, because many of its costs stay the same. Pfizer did not let that happen. It closed research sites, cut jobs and spent less on finding new medicines. That kept its operating income, the profit from its business before interest and tax, at about the same level through the patent cliff, as the sudden drop in sales at the end of a patent is called:
 
 {% capture code_profit %}
 ```python
@@ -103,9 +103,9 @@ operating_margin = operating_income / (income.loc["Revenue"].astype(float) / 1e9
 {% endcapture %}
 {% include ft-chart.html id="pfl-profit" src="/assets/data/article-charts.json" label="Operating income and research spending of Pfizer in billions of US dollars, and its operating margin, 2004 to 2015" code=code_profit mcp="What were the operating income, the research and development expenses and the operating margin of Pfizer (PFE) in each year from 2004 to 2015, from FinancialModelingPrep?" %}
 
-**Pfizer earned about $17 billion of operating income in each year from 2010 to 2012, while it cut its research spending by more than a quarter from 2010 to 2013.** Next to that, it bought back about $33 billion of its own shares from 2011 to 2013, so each remaining share got a larger part of the profit. That kept the profit per share up for a while, although less research also meant fewer new medicines later on, the same problem that had made Pfizer buy Wyeth.
+**Pfizer earned about $17 billion of operating income in each year from 2010 to 2012, while it cut its research spending by more than a quarter from 2010 to 2013.** Next to that, it bought back about $33 billion of its own shares from 2011 to 2013, so each remaining share got a larger part of the profit. That kept the profit per share up for a while. Less research also meant fewer new medicines later on, though, which was the same problem that had made Pfizer buy Wyeth.
 
-Pfizer did not grow its way out of the cliff. Revenue stayed below the level of 2010 for a decade, as other patents ran out and Pfizer sold or spun off whole businesses, from baby food to animal health. It only went above it in 2021 and 2022, with the COVID-19 vaccine it made with BioNTech, and then fell back. In 2025 Pfizer's revenue was about $63 billion. On 31 December 2025 its shares closed at $24.90, about half of the record of April 1999, while the S&P 500 had risen to about five times its level of that day.
+Pfizer did not grow its way out of the cliff. Revenue stayed below the level of 2010 for a decade, as other patents ran out and Pfizer sold or spun off (split off as separate companies) whole businesses, from baby food to animal health. Revenue only went above that level again in 2021 and 2022, with the COVID-19 vaccine it made with BioNTech, and then fell back. In 2025 Pfizer's revenue was about $63 billion. On 31 December 2025 its shares closed at $24.90, about half of its high of April 1999, while the S&P 500 had risen to about five times its level of that day.
 
 ## Then and Now: Bristol Myers Squibb and Revlimid
 
