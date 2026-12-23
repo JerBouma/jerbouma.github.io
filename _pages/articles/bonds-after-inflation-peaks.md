@@ -4,8 +4,8 @@ seo_title: "Bonds After Inflation Peaks: What 75 Years of Data Show"
 date: 2034-06-20 15:00:00 +0200
 last_modified_at: 2034-06-20
 permalink: /articles/bonds-after-inflation-peaks
-excerpt: "After the eight US inflation peaks since 1950, a 10-year Treasury earned about 4% a year after inflation over the next two years, twice the usual. In the first year yields often kept rising, and across 16 countries there was no such lead."
-description: "Do bonds do well after inflation peaks? After eight US peaks since 1950, 10-year Treasuries earned about 4% a year above inflation over two years, twice the usual."
+excerpt: "After the eight US inflation peaks since 1950, a 10-year Treasury earned about twice its usual return after inflation over the next two years. But the first year often disappointed, and across 16 countries the lead disappeared."
+description: "Do bonds do well after inflation peaks? After eight US peaks since 1950, 10-year Treasuries earned about twice the usual over two years, but often lost in the first year."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "Once inflation has peaked, bond yields should come down and bond prices go up. I checked what a 10-year Treasury earned after every US inflation peak since 1950, and what bonds did after the peaks of 15 other countries."
 key_points:
-  - "After the eight US inflation peaks since 1950, a 10-year Treasury earned about 4% a year after inflation over the next two years, against about 2% for any two years. With eight peaks, that lead could simply be chance."
-  - "The first year was often poor: the yield was higher a year after the peak in five of the eight cases, and the bond clearly beat inflation in only three."
-  - "Across 16 countries from 1950 to 2020, bonds earned about the same in the two years after an inflation peak as in any two years. The peak itself is only known afterwards, and in the 1970s inflation fell by a third twice before going higher."
+  - "After the eight US inflation peaks since 1950, a 10-year Treasury earned about 4% a year after inflation over the next two years, twice the usual. With only eight peaks, that lead could simply be chance."
+  - "The first year often disappointed: in five of the eight cases the yield was higher a year after the peak, and the bond did not keep up with inflation."
+  - "Across 16 countries, bonds did no better after an inflation peak than at other times. And a peak is only known afterwards: in the 1970s inflation fell by a third twice before it went higher."
 cover:
   image: /assets/images/articles/bonds-after-inflation-peaks/cover.jpg
   alt: "Woodblock print of Mount Fuji, its slopes coloured deep red with streaks of snow near the summit, under a blue sky full of rows of small white clouds."
@@ -28,17 +28,17 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In June 2022 US consumer prices were 9.1% higher than a year earlier, the fastest rise since November 1981. It was the peak: a year later inflation was down to about 3%. Yet a 10-year Treasury bought that month lost about 8% after inflation over the next two years, because the yield kept climbing, from about 3% to almost 5% in the autumn of 2023.
+In June 2022 US consumer prices were 9.1% higher than a year earlier, the fastest rise since November 1981. It was the peak: a year later inflation was down to about 3%. Yet a 10-year Treasury bought that month lost about 4% a year after inflation over the next two years. Its yield kept climbing, from about 3% to almost 5% in the autumn of 2023, and when yields rise, the price of a bond someone already holds falls.
 
-Do bonds do well once inflation has peaked? In the US, over two years, mostly yes. After the eight inflation peaks since 1950, a 10-year Treasury earned about 4% a year after inflation over the following two years, twice what any two years gave. But the first year was often poor, eight peaks are too few to rule out chance, and across 16 countries bonds did no better after a peak than at other times. I use Robert Shiller's monthly US consumer prices and 10-year Treasury yields from 1950 to December 2025, and the Jordà-Schularick-Taylor returns of 16 countries from 1950 to 2020.
+Do bonds do well once inflation has peaked? In the US, over two years and on average, they did: a 10-year Treasury earned about twice its usual return after inflation. But the first year often went wrong, eight peaks are too few to rule out chance, and across 16 countries bonds did no better after a peak than at other times. I use Robert Shiller's monthly US consumer prices and 10-year Treasury yields from 1950 to December 2025, and the Jordà-Schularick-Taylor returns of 16 countries from 1950 to 2020.
 
 ## Yields Follow Inflation, Slowly
 
-The idea goes back to Irving Fisher. In The Theory of Interest (1930) he argued that lenders ask for a higher money rate of interest when they expect prices to rise, to keep the real return they are after. Looking at British and American data, he also found that this happens late: "When prices begin to rise, money interest is scarcely affected", and the adjustment is "very slow".[^fisher] Yields catch up with inflation only after it has been around for a while.
+The idea goes back to Irving Fisher. In The Theory of Interest (1930) he argued that lenders ask for a higher interest rate when they expect prices to rise, so that they keep the real return they are after. He also found that this happens late: "When prices begin to rise, money interest is scarcely affected", and the adjustment is "very slow".[^fisher]
 
-That gives the prediction tested here. If yields still hold the inflation of the past when it peaks, they are too high for the lower inflation that follows. As inflation comes down, yields should fall and bond prices rise, so a bond bought at the peak should earn more than usual after inflation.
+That gives the prediction tested here. If yields are still catching up with inflation when it peaks, they are too high for the lower inflation that follows. As inflation comes down, yields should fall and bond prices rise, so a bond bought at the peak should earn more than usual after inflation.
 
-In the US the yield did follow inflation up and down, but with a delay, and never by the full amount:
+In the US the yield did follow inflation up and down, but late and never by the full amount:
 
 {% capture code_path %}
 ```python
@@ -68,11 +68,11 @@ print(pd.DataFrame({"Inflation": inflation[peaks], "10-year yield": rate[peaks]}
 {% endcapture %}
 {% include ft-chart.html id="bai-path" src="/assets/data/article-charts.json" label="US 12-month inflation and the 10-year Treasury yield, monthly, 1950 to 2025" code=code_path mcp="Using Robert Shiller's monthly data, show the 12-month change in the US consumer price index and the 10-year Treasury yield from January 1950 to December 2025. In which months did inflation reach a peak of at least 4 percent that was the highest of the 24 months before and after?" %}
 
-I count a month as an inflation peak when inflation was at least 4% and higher than in any of the 24 months before and after it. That gives eight since 1950: the Korean War in 1951, the late 1960s, the two oil shocks of 1974 and 1980, the Gulf War in 1990, the energy prices of 2005 and 2008, and 2022, after the pandemic and Russia's invasion of Ukraine.
+I count a month as an inflation peak when inflation was at least 4% and higher than in the two years before and after it. That gives eight since 1950: the Korean War in 1951, the late 1960s, the two oil shocks of 1974 and 1980, the Gulf War in 1990, the energy prices of 2005 and 2008, and 2022, after the pandemic and Russia's invasion of Ukraine.
 
 ## Two Years After a Peak, Bonds Earned About Twice the Usual
 
-To test it, I buy a 10-year Treasury in the month of the peak, roll it into a new one each month, and measure what it earned after inflation over the next two years. Here is that return for each peak, next to the average of all two-year periods since 1950:
+To test it, I buy a 10-year Treasury in the month of the peak, swap it for a new one every month so that it stays a 10-year bond, and look at what it earned after inflation over the next two years:
 
 {% capture code_after %}
 ```python
@@ -116,13 +116,13 @@ print("Average after a peak:", round(after["Two years, a year"].mean(), 3), "Any
 {% endcapture %}
 {% include ft-chart.html id="bai-after" src="/assets/data/article-charts.json" label="Real return of a 10-year US Treasury over the two years and the first year after each of eight inflation peaks since 1950" code=code_after mcp="Using Robert Shiller's monthly 10-year Treasury yield and consumer price index, what did a 10-year Treasury bought at par and rolled every month return after inflation in the 12 and 24 months after each US inflation peak since 1950 (June 2022, July 2008, March 1980 and the others), against all 24-month periods from 1950, with data to 31 December 2025?" %}
 
-**Over the two years after a peak, the bond earned about 4% a year after inflation, against about 2% for any two years since 1950.** It beat inflation after seven of the eight peaks. The exception was 2022, when the Federal Reserve raised rates faster than in four decades. The best results came after 1969 and 1990, when the yield at the peak was already above inflation, and after 2008, when investors fled into Treasuries in the financial crisis.
+**Over the two years after a peak, the bond earned about 4% a year after inflation, twice the 2% of the average two-year period since 1950.** It beat inflation after seven of the eight peaks. The exception was 2022, when the Federal Reserve raised rates faster than it had in four decades.
 
-That is in line with Fisher's prediction, but I would not lean on it too hard. Eight peaks are few, and a gap this size turned up in about one in five random draws of eight starting months. The lead could simply be chance.
+That fits Fisher's prediction, but I would not lean on it too hard. With only eight peaks, a lead like this could simply be chance.
 
 ## The First Year Was Often Poor
 
-The two-year average hides a rough start. In the first twelve months the bond clearly beat inflation after only three of the eight peaks, while about half of all twelve-month periods since 1950 did. The reason is that yields often kept rising after inflation had turned:
+The two-year average hides a rough start, because yields often kept rising after inflation had turned:
 
 {% capture code_yield %}
 ```python
@@ -149,13 +149,13 @@ for peak in ["1974-12", "1980-03", "1990-10", "2022-06"]:
 {% endcapture %}
 {% include ft-chart.html id="bai-yield" src="/assets/data/article-charts.json" label="US inflation and the 10-year Treasury yield from a year before to three years after the inflation peaks of 1974, 1980, 1990 and 2022" code=code_yield mcp="Using Robert Shiller's monthly data, show US 12-month consumer price inflation and the 10-year Treasury yield from March 1979 to March 1983. In which month did inflation peak, and in which month was the yield highest?" %}
 
-**A year after the peak, the yield was higher than at the peak in five of the eight cases.** In 1980 it took a year and a half to top out, in September 1981, while Paul Volcker's Federal Reserve kept interest rates high to break inflation (the [Volcker shock](/articles/volcker-shock-1979)). In 2022 it took 16 months. Only in 1990 and 2008 did the yield peak in the same month as inflation.
+**In five of the eight cases the yield was higher a year after the peak, and in that first year the bond did not keep up with inflation.** In 1980 the yield took a year and a half to top out, while Paul Volcker's Federal Reserve kept interest rates high to break inflation (the [Volcker shock](/articles/volcker-shock-1979)). In 2022 it took 16 months.
 
-This is Fisher's slow adjustment working the other way. Inflation of 9% does not turn into 3% overnight, and a central bank that wants to be sure it gets there keeps rates high on the way down. A bond bought at the peak first pays for that. How much it loses depends on how low its yield was to begin with, as the [comparison of 2022 and 1980](/articles/bond-duration-losses-2022) shows: in 1980 the high coupon made up for most of the fall in price.
+This is Fisher's slow adjustment working the other way. Inflation of 9% does not turn into 3% overnight, and a central bank that wants to be sure it gets there keeps rates high on the way down. A bond bought at the peak first pays for that. How much it loses depends on how high its yield was to begin with, as the [comparison of 2022 and 1980](/articles/bond-duration-losses-2022) shows: in 1980 the high interest payments made up for most of the fall in price.
 
-## Other Countries Show No Lead
+## Across Sixteen Countries, the Lead Disappears
 
-If the slow adjustment of yields were a general rule, bonds should do well after inflation peaks elsewhere too. The Jordà-Schularick-Taylor database has the yearly returns of government bonds in 16 countries from 1950 to 2020. With the same idea applied to yearly inflation (a year of at least 4% that was higher than the two years before and after it), there are 106 peaks. Only the US stands out:
+If slow-moving yields were a general rule, bonds should do well after inflation peaks elsewhere too. The Jordà-Schularick-Taylor database has the yearly returns of government bonds in 16 countries, the US among them, from 1950 to 2020. I applied the same idea of a peak to their yearly inflation:
 
 {% capture code_world %}
 ```python
@@ -188,15 +188,11 @@ print(pd.DataFrame(rows).T.sort_values("After a peak", ascending=False).round(3)
 {% endcapture %}
 {% include ft-chart.html id="bai-world" src="/assets/data/article-charts.json" label="Real government bond returns over the two years after an inflation peak against all two-year periods in 16 countries, 1950 to 2020" code=code_world mcp="Using the Jorda-Schularick-Taylor long-run returns on government bonds, nominal and real, for all 16 countries from 1950 to 2020, take inflation from the two and find the years in which it was at least 4 percent and higher than in the two years before and after. What did bonds return a year after inflation over the two years after those peak years, against all two-year periods?" %}
 
-**Pooled over all 16 countries, bonds earned about 2.6% a year after inflation in the two years after a peak, against 2.7% in any two years.** Bonds did better after a peak in nine countries and worse in seven. In Portugal and Spain they even lost money after inflation in the two years after a peak, on average.
-
-In this yearly data the US has the largest lead of the 16, so its result is not a quirk of the monthly measure. But a pattern that is clear in one country and absent from the pooled data of 16 is a weak basis for expecting it again. The database ends in 2020, so the peaks of 2022 are not in it.
+**Taken together, bonds in the 16 countries earned about the same after an inflation peak as in any other two years, a little under 3% a year after inflation.** The US had the largest lead of all, so its result is not a quirk of the monthly data. But a pattern that is clear in one country and gone in the data of 16 is a weak basis for expecting it again. The database ends in 2020, so the peaks of 2022 are not in it.
 
 ## A Peak Is Only Known Afterwards
 
-### Inflation Fell a Third Twice in the 1970s Before Going Higher
-
-The test so far buys the bond in the month of the peak, which is only clear with hindsight. At the time, inflation that has started to come down can go up again. A more honest test waits for proof: the first month in which inflation has fallen to two thirds of its high, with the bond bought a month later, when the figure is out. In the 1970s that proof came twice, and both times it was wrong:
+So far the bond is bought in the month of the peak, which is only clear with hindsight. At the time, inflation that has started to come down can go up again. A fairer test waits for proof: the first month in which inflation has fallen by a third from its high, with the bond bought a month later, once the figure is out. In the 1970s that proof came twice, and both times it was wrong:
 
 {% capture code_signal %}
 ```python
@@ -240,19 +236,15 @@ for month, high in signals:
 {% endcapture %}
 {% include ft-chart.html id="bai-signal" src="/assets/data/article-charts.json" label="US 12-month inflation and the 10-year Treasury yield, 1965 to 1990, with the months in which inflation had fallen to two thirds of its high" code=code_signal mcp="Using Robert Shiller's monthly data, show US 12-month consumer price inflation and the 10-year Treasury yield from January 1965 to December 1990. In which months had inflation fallen to two thirds of its previous high, and how high did it go in the five years after each of them?" %}
 
-**In the autumns of 1971 and 1975 inflation had fallen by a third, and within a few years it was higher than before.** A bond bought after the 1971 signal lost about 2% a year after inflation over the next two years. Over the whole period since 1950 the rule gave nine signals, and on average the bond did well after them, about 6% a year after inflation over two years. Waiting for proof cost nothing on average, because the yield was usually higher by then.
+**In the autumns of 1971 and 1975 inflation had fallen by a third, and within a few years it was higher than before.** A bond bought after the 1971 signal lost money after inflation over the next two years.
 
-### One Episode Carries the Real-Time Lead
-
-That average leans on 1981. When inflation had fallen a third in the spring of 1981, the 10-year yield was about 14%, and the bond earned about 17% a year after inflation over the next two years as Volcker's tightening worked. Without that signal, the average of the other eight is about 4% a year, the same as the hindsight result.
-
-The definition of a peak matters less. With a threshold of 3% instead of 4% there are twelve peaks, and the two-year result hardly changes. With a narrower or a wider window than 24 months it comes out somewhat higher.
+Over the whole period since 1950, waiting for proof still paid off on average, but much of that came from one signal. When inflation had fallen by a third in the spring of 1981, the 10-year yield was about 14%, and the bond earned about 17% a year after inflation over the next two years as Volcker's tightening worked. Without that one, the other signals did about as well as buying at the peak.
 
 ## What This Means for a Bond Allocation
 
-The textbook claim holds up. Bond yields carry expected inflation, and when inflation comes down for good, yields follow and bonds gain. Over two years after a US inflation peak, a 10-year Treasury did earn more than usual after inflation. What the data does not support is the idea that the peak itself is a good moment to buy. The yield was often higher a year later, the gain came mostly in the second year, and in other countries the lead was gone.
+The textbook claim is that bond yields carry expected inflation, so when inflation comes down for good, yields follow and bonds gain. The US data fits that over two years, though not clearly enough to rule out chance. What it does not support is the idea that the peak itself is a good moment to buy: the yield was often higher a year later, and across 16 countries the lead was gone.
 
-For a duration decision, I would read the turn in inflation as the start of a process instead of a signal on its own. What seemed to matter more was where the yield stood against inflation. When the yield was well above inflation, as at the peaks of 1969 and 1990 or by the spring of 1981, the bond did well quickly. When it was far below, as in 1951 and 2022, the bond first had to wait for the yield to catch up. That is my reading of eight cases, and I have not tested it as a rule. The series to watch are the yield against the latest inflation, the central bank's policy rate, and whether inflation keeps falling for a year, not just for a few months.
+For a duration decision, I would read the turn in inflation as the start of a process instead of a signal on its own. What seemed to matter more was where the yield stood against inflation. When the yield was already above inflation, as at the peaks of 1969 and 1990 or by the spring of 1981, the bond did well quickly. When it was far below, as in 1951 and 2022, the bond first had to wait for the yield to catch up. That is my reading of eight cases, and I have not tested it as a rule. The series to watch are the yield against the latest inflation, the central bank's policy rate, and whether inflation keeps falling for a year instead of a few months.
 
 [^fisher]: [Irving Fisher, The Theory of Interest, 1930, chapter XIX, The Relation of Interest to Money and Prices (Library of Economics and Liberty)](https://www.econlib.org/library/YPDBooks/Fisher/fshToI.html?chapter_num=23#book-reader){:target="_blank"}
 
