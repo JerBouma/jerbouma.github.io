@@ -24,7 +24,7 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In fiscal 1986, its financial year that ended around 31 October, Deere & Company, the maker of the green and yellow John Deere tractors, lost $229 million. American farmers were in the worst crisis since the 1930s. They had borrowed heavily in the 1970s to buy land at ever higher prices, and when interest rates went to record highs and crop prices fell, many could not pay. In Iowa farmland lost almost two thirds of its value from 1981 to 1987.[^land] Farmers who were fighting to keep their land did not buy new tractors, and two of Deere's oldest rivals, International Harvester and Allis-Chalmers, sold their farm machinery businesses during the crisis.
+In its 1986 financial year, which ended around 31 October, Deere & Company, the maker of the green and yellow John Deere tractors, lost $229 million. American farmers were in the worst crisis since the 1930s. They had borrowed heavily in the 1970s to buy land at ever higher prices, and when interest rates went to record highs and crop prices fell, many could not pay. In Iowa farmland lost almost two thirds of its value from 1981 to 1987.[^land] Farmers who were fighting to keep their land did not buy new tractors, and two of Deere's oldest rivals, International Harvester and Allis-Chalmers, sold their farm machinery businesses during the crisis.
 
 Thirty years later the same thing seemed to happen again. After a boom driven by ethanol and a drought, corn prices halved between 2012 and 2016, and Deere's revenue fell by almost a third. Yet this time Deere stayed well in profit, and its shares fell far less. What made the second bust so much milder than the first? As far as I can tell, it was mostly the state the farmers were in when prices turned. The figures are Deere's accounts for fiscal 1985 to 2025, its share price from 1980 and the World Bank's prices of corn and soybeans.
 
@@ -121,7 +121,7 @@ to_2016 = rebased.loc[:"2016-12-30"]
 {% endcapture %}
 {% include ft-chart.html id="jdf-price" src="/assets/data/article-charts.json" label="Share price of Deere against the S&P 500, 2 January 1980 set to 100, 1980 to 2016 and 1980 to 2025" code=code_price mcp="What were the daily closing prices of Deere (DE) and the S&P 500 (^GSPC) from 2 January 1980 to 31 December 2025, rebased to 100 on 2 January 1980?" %}
 
-**From its high of December 1980 to its low of August 1986, Deere's share price fell by 56%.** Over the same years the S&P 500 rose by about 70%. In the second bust the shares dipped too, and at the start of 2016 they stood about a quarter below their high of 2011. Still, over the three years from the end of 2013 they rose by about an eighth. Investors seem to have treated the slump as a pause in buying that the company could sit out.
+**From its high of December 1980 to its low of August 1986, Deere's share price fell by 56%.** Over the same years the S&P 500 rose by about 70%. In the second bust the shares dipped too, and at the start of 2016 they stood more than a quarter below their high of 2011. Still, over the three years from the end of 2013 they rose by about an eighth. Investors seem to have treated the slump as a pause in buying that the company could sit out.
 
 At the end of December 2025 a Deere share cost about $466, roughly four and a half times its price at the end of 2016. The S&P 500 roughly tripled over the same years. Neither figure includes dividends.
 

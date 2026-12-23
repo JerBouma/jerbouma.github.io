@@ -30,7 +30,7 @@ cover:
 
 One dollar put into the S&P 500 in January 1990 grew to about $42 by December 2025, with dividends reinvested. The same dollar grew to only about $21 if a put was also bought every month. A put is an option, and this one pays out the amount by which the index ends the month below 95% of its starting level.
 
-So the insurance cost about 2 percentage points of return a year. That is what theory expects, since insurance is meant to cost money and a portfolio with less risk is expected to earn less. The question is what it bought. The puts cut most of the loss in sudden crashes such as the pandemic fall of 2020, did far less in slow bear markets, long falls that take months or years, and in the end did about as well as simply keeping about a quarter of the money in Treasury bills, which are short-term US government debt. At the prices at which puts actually traded, they did worse. The test uses the S&P 500, the Treasury bill rate and the VIX, an index of the swings the options market expects, from 1990 to 2025. It also uses an index from the options exchange Cboe that follows the same strategy with traded puts.
+So the insurance cost about 2 percentage points of return a year. That is what theory expects, since insurance is meant to cost money and a portfolio with less risk is expected to earn less. The question is what it bought. The puts cut most of the loss in sudden crashes such as the pandemic fall of 2020, and did far less in slow bear markets, long falls that take months or years. In the end they did about as well as simply keeping about a quarter of the money in Treasury bills, which are short-term US government debt. At the prices at which puts actually traded, they did worse. The test uses the S&P 500, the Treasury bill rate and the VIX, an index of the swings the options market expects, from 1990 to 2025. It also uses an index from the options exchange Cboe that follows the same strategy with traded puts.
 
 ## With the Puts, a Dollar Grew to Half as Much
 
@@ -88,7 +88,7 @@ print((1 + returns).prod() ** (12 / len(returns)) - 1)
 
 ## About Two Thirds of the Premiums Came Back
 
-What the insurance really cost is the premiums, the prices paid for the puts, minus what the puts paid out. The payouts came in a few bursts:
+The net cost of the insurance is the premiums paid for the puts minus what the puts paid out. The payouts came in a few bursts:
 
 {% capture code_cost %}
 ```python
@@ -174,7 +174,7 @@ print(price.loc["2008-09":"2008-11"], price.loc["2020-02":"2020-03"])
 {% endcapture %}
 {% include ft-chart.html id="ppt-price" src="/assets/data/article-charts.json" label="Price of a one-month put 5% below the S&P 500 on each monthly purchase date, 1990 to 2025" code=code_price mcp="Using the daily closes of the S&P 500 ^GSPC, the VIX ^VIX and the 13-week Treasury bill rate ^IRX, price a one-month put with a strike at 0.95 times the S&P 500 with Black-Scholes at the VIX on each monthly option expiry from September to November 2008 and from February to March 2020. What did each put cost as a share of the index?" %}
 
-**A month of protection usually cost about 0.4% of the portfolio, and in October 2008, in the middle of the crash, it cost more than 6%.** The price jumped again in March 2020, to about 5%, after the first weeks of the pandemic. Protection bought in a calm market was cheap, so a hedge, protection against a fall, that is only switched on after the first bad weeks pays the highest price of the whole cycle.
+**A month of protection usually cost about 0.4% of the portfolio, and in October 2008, in the middle of the crash, it cost more than 6%.** The price jumped again in March 2020, to about 5%, after the first weeks of the pandemic. Protection bought in a calm market was cheap, so an investor who only buys protection after the first bad weeks pays the highest price of the whole cycle.
 
 ## Sudden Crashes Were Covered, Slow Ones Much Less
 
@@ -291,7 +291,7 @@ print(weight, (1 + returns).prod() ** (12 / len(returns)) - 1)
 
 **The mix of shares and bills earned slightly more than the puts priced at the VIX, about 9.2% a year against 8.9%, with almost the same worst fall.** For the same risk, the puts therefore cost about nothing extra. What they bought was protection of a different kind: in early 2020 the mix still lost more than a fifth while the puts held the loss to about 5%, and in 2022 the mix lost less.
 
-Next to that, puts this far below the index usually cost more than the VIX implies, and they are bought at the asking price, the higher price that sellers ask. Cboe's S&P 500 5% Put Protection Index runs the same strategy with traded puts,[^cboe] and it earned about a point and a half a year less than the mix of shares and bills. Roni Israelov made the same comparison with traded options and also found the puts the worse deal.[^isr]
+Next to that, puts this far below the index usually cost more than the VIX implies, and they are bought at the asking price, which is higher than the price at which they can be sold. Cboe's S&P 500 5% Put Protection Index runs the same strategy with traded puts,[^cboe] and it earned about a point and a half a year less than the mix of shares and bills. Roni Israelov made the same comparison with traded options and also found the puts the worse deal.[^isr]
 
 With so few payouts, the day the puts are bought matters as well. Bought at the end of each month instead of on the expiry date, the same puts did about 2 points a year worse, mostly because the fall of March 2020 was then split over two puts that each covered only part of it.
 

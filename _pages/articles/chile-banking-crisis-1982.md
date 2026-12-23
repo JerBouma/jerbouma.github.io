@@ -4,7 +4,7 @@ seo_title: "Chile's 1982 Banking Crisis Explained"
 date: 2033-08-16 15:00:00 +0200
 last_modified_at: 2033-08-16
 permalink: /articles/chile-banking-crisis-1982
-excerpt: "Chile fixed its peso, opened its doors to foreign loans and let its banks lend freely. By January 1983 the government had taken over the largest banks, and output per person had fallen by almost a fifth."
+excerpt: "Chile fixed its peso, opened its doors to foreign loans and let its banks lend freely. In January 1983 the government took over the largest banks, and between 1981 and 1983 output per person fell by almost a fifth."
 description: "Chile's 1982 banking crisis in data: a peso fixed at 39 to the dollar, borrowing of 13.5% of GDP, an 18% devaluation and government debt from 11% to 79% of GDP."
 layout: single
 classes: wide-sidebar article-document
@@ -49,7 +49,7 @@ real_exchange_rate = real_exchange_rate / real_exchange_rate.loc["1979"].iloc[0]
 {% endcapture %}
 {% include ft-chart.html id="cl82-setup" src="/assets/data/article-charts.json" label="Inflation in Chile and the real effective exchange rate of the peso, yearly, 1975 to 1990" code=code_setup mcp="Using the Global Macro Database, what were the yearly inflation rate and the real effective exchange rate of Chile in each year from 1975 to 1990?" %}
 
-**Between 1979 and 1981 the peso became about a third more expensive against the currencies of Chile's trading partners.** This is the real exchange rate, which adjusts the value of the peso for the difference in inflation between Chile and those countries. With the peso stuck at 39 and Chilean prices still rising faster than foreign ones, Chilean goods became dearer abroad every month, and imported goods cheaper at home.
+**Between 1979 and 1981 the peso became about a third more expensive against the currencies of Chile's trading partners.** The measure behind this is the real exchange rate, which adjusts the value of the peso for the difference in inflation between Chile and those countries. With the peso stuck at 39 and Chilean prices still rising faster than foreign ones, Chilean goods became dearer abroad every month, and imported goods cheaper at home.
 
 For a while that felt like prosperity. Imported cars, televisions and clothes were within reach of far more people than before, and the shops in Santiago filled with them. All of it had to be paid for in dollars, though.
 
@@ -100,7 +100,7 @@ peso = peso.loc["1977-01":"1986-12"]
 
 **After inflation, a tonne of copper fetched about half as much in the middle of 1982 as it had in 1979.** Less money from copper meant fewer dollars coming in, just when the dollar loans became more expensive. Foreign banks became cautious, and after Mexico stopped paying in August 1982 they stopped lending to the region almost altogether, as I describe in [the Latin American debt crisis](/articles/latin-american-debt-crisis-1982).
 
-The government had promised the peso would stay at 39, and for months it tried to wait out the pressure, hoping that prices and wages would fall instead. Output and jobs fell faster than prices did. In June 1982 it gave up and devalued the peso by 18%.[^memoria] The new rate did not hold either, and by the end of 1982 a dollar cost almost twice as many pesos as in May.
+The government had promised the peso would stay at 39, and for months it tried to wait out the pressure, hoping that prices and wages would fall instead. Output and jobs fell first. In June 1982 it gave up and devalued the peso by 18%.[^memoria] The new rate did not hold either, and by the end of 1982 a dollar cost almost twice as many pesos as in May.
 
 For every company with a dollar loan, that meant the debt nearly doubled in pesos within half a year, while its sales in pesos were falling. Many could not pay, and their loans sat with the banks.
 
