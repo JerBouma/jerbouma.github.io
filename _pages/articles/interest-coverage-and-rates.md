@@ -4,7 +4,7 @@ seo_title: "Interest Coverage Ratio and Interest Rates Since 1929"
 date: 2031-12-30 15:00:00 +0100
 last_modified_at: 2028-07-06
 permalink: /articles/interest-coverage-and-rates
-excerpt: "Over the decades, US companies covered their interest least when rates were highest. After the 2022 rate hikes it went slowly: S&P 500 companies kept paying the low rates of their old bonds, and their coverage stayed above its recession lows."
+excerpt: "Over the decades, US companies' interest coverage was thin when rates were high. After the 2022 rate hikes the squeeze came slowly: S&P 500 companies kept paying the low rates of their old bonds, and their coverage stayed above its recession lows."
 description: "The interest coverage ratio tested against interest rates: all US companies since 1929 and the S&P 500 through the 2022 rate hikes, with the traps."
 layout: single
 classes: wide-sidebar article-document
@@ -15,7 +15,7 @@ share: true
 series: ideas
 standfirst: "Interest coverage tells a lender how many times a company's profit pays its interest bill. I compared it with corporate bond yields for all US companies since 1929 and for the S&P 500 through the 2022 rate hikes."
 key_points:
-  - "Over the decades, US companies covered their interest least when rates were highest: less than three times over in the late 1980s, when corporate bonds yielded about 10%, against about ten times in 2024."
+  - "Over the decades, US companies' interest coverage was thin when rates were high: less than three times over in the late 1980s, when corporate bonds yielded about 10%, against about ten times in 2024."
   - "After the 2022 rate hikes, S&P 500 companies kept paying the low rates of their old fixed-rate bonds, so the rate they paid on their debt rose far more slowly than the yield on new bonds."
   - "The coverage of the typical S&P 500 company fell, but stayed above where the 2009 and 2020 recessions left it, and the shares of thinly covered companies didn't reliably trail in the years yields rose."
 cover:
@@ -28,15 +28,15 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In 2021 a US company with a Baa credit rating, the lowest rung of investment grade, could borrow for the long term at about 3.4% a year. By 2024 the same bond yielded almost 6%. Yet the typical company in the S&P 500 paid less than a point more on its debt in 2024 than in 2021.
+In 2021 a US company with a Baa credit rating, the lowest rung of investment grade (the borrowers seen as reasonably safe), could borrow for the long term at about 3.4% a year. By 2024 the yield on such a bond, the interest a buyer earns on it each year, was almost 6%. Yet the typical company in the S&P 500 paid less than one percentage point more on its debt in 2024 than in 2021.
 
-Do rising rates squeeze interest coverage, the number of times a company's operating profit pays its interest? The textbook says they do: higher rates raise the interest bill, and a company that only just covers its interest is closer to default. Over the decades the data agrees. Within one cycle of rate hikes it goes slowly, because large companies mostly borrow at fixed rates for many years, and after the rate hikes of 2022 the coverage of the S&P 500 stayed above its lows of the 2009 and 2020 recessions. I used the national accounts for all US non-financial companies from 1929 to 2025, and the yearly accounts of the S&P 500 members from 2008 to 2024.
+Do rising rates squeeze interest coverage, the number of times a company's operating profit pays its interest? The textbook says they do: higher rates raise the interest bill, and a company that only just covers its interest is closer to default, which means failing to pay what it owes. Over the decades the data agrees. Within a single round of rate hikes the squeeze comes slowly, because large companies mostly borrow at fixed rates for many years. After the rate hikes of 2022, the coverage of the S&P 500 stayed above its lows of the 2009 and 2020 recessions. I used the national accounts, the official figures for the whole economy, for all US non-financial companies from 1929 to 2025, and the yearly accounts of the S&P 500 members from 2008 to 2024.
 
 ## Coverage Was Thinnest When Rates Were Highest
 
-Credit analysts have long judged a borrower by this ratio. Benjamin Graham taught it with railroads at the New York Institute of Finance in 1946, and warned that it looks better than it is when a railroad rents its equipment instead of borrowing to buy it.[^graham] The ratio divides operating profit before interest by the interest, so at 1 the profit just pays the interest.
+Credit analysts have long judged a borrower by this ratio. Benjamin Graham taught it at the New York Institute of Finance in 1946, using railroads, and warned that the ratio flatters a railroad that rents its equipment instead of borrowing to buy it.[^graham] The ratio divides operating profit before interest by the interest, so at a value of 1 the profit is just enough to pay the interest.
 
-For all US non-financial companies together, the national accounts add up profit and interest back to 1929. Over the decades, coverage went down when the corporate bond yield went up:
+The national accounts add up profit and interest for all US non-financial companies together, back to 1929. Over the decades, coverage tended to fall when the corporate bond yield rose:
 
 {% capture code_history %}
 ```python
@@ -54,13 +54,13 @@ baa = fixed_income.get_moodys_corporate_bond_yields(period="yearly")["Baa"]
 {% endcapture %}
 {% include ft-chart.html id="icr-history" src="/assets/data/article-charts.json" label="Interest coverage of US non-financial corporations from the national accounts and the Moody's Baa corporate bond yield, 1929 to 2025" code=code_history mcp="Give the interest coverage ratio of all US non-financial corporations from the national accounts, profits before tax plus net interest over net interest, for every year from 1929 to 2025, and the yearly average Moody's Baa corporate bond yield over the same years." %}
 
-**In the late 1980s, when corporate bonds yielded about 10%, US companies earned their interest less than three times over, and in 2024 about ten times.** In 1932, the worst year of the Great Depression, profits didn't cover the interest at all.
+**In the late 1980s, when corporate bonds yielded about 10%, US companies earned their interest less than three times over. In 2024 it was about ten times.** In 1932, the worst year of the Great Depression, profits didn't cover the interest at all.
 
-After the Second World War, with rates low and little debt, coverage was far higher, and from there it slid for four decades. Companies borrowed more in the 1950s and 1960s, and then the inflation of the 1970s pushed rates up, until in 1982 the Federal Reserve under Paul Volcker had raised them to a record to break it. Coverage only recovered as rates fell from the 1990s. The rate is only part of the ratio, though, as how much companies borrow and how much they earn matter just as much.
+After the Second World War, rates were low and companies had little debt, so coverage was very high. From there it slid for four decades. Companies borrowed more in the 1950s and 1960s, and then the inflation of the 1970s pushed rates up. To break that inflation, the Federal Reserve under Paul Volcker raised rates to a record by 1982. Coverage only recovered from the 1990s, as rates fell. The rate is only part of the ratio, though. How much companies borrow and how much they earn matter just as much.
 
 ## Companies Paid the Old Rate for Years
 
-Coverage depends on what a company pays on all its debt, most of which it borrowed years before, and that can be far from the yield on a new bond. The two came far apart after 2022, when the Federal Reserve raised rates at the fastest pace since the 1980s to bring down inflation:
+Coverage depends on what a company pays on all its debt. It borrowed most of that years earlier, so the rate it pays can be far from the yield on a new bond. The two came far apart after 2022, when the Federal Reserve raised rates at the fastest pace since the 1980s to bring down inflation:
 
 {% capture code_rate %}
 ```python
@@ -131,9 +131,9 @@ baa = fixed_income.get_moodys_corporate_bond_yields(period="yearly")["Baa"]
 {% endcapture %}
 {% include ft-chart.html id="icr-rate" src="/assets/data/article-charts.json" label="Median interest rate S&P 500 non-financial members paid on their debt and the Moody's Baa corporate bond yield, fiscal years 2008 to 2024" code=code_rate mcp="For the S&P 500 members from 2008 to 2024, including companies that left the index later and leaving out financial companies and real estate, give the interest expense and the total debt without lease liabilities from the yearly accounts, and per fiscal year the median of the interest expense over the average debt at the start and end of the year. Then give the yearly average Moody's Baa corporate bond yield for 2008 to 2024." %}
 
-**From 2021 to 2024 the yield on new Baa bonds rose by more than two percentage points, while the rate the typical S&P 500 company paid on its debt rose by less than one.** It worked the same way when rates fell: after 2011 the rate companies paid kept falling for years, while old bonds with higher coupons matured.
+**From 2021 to 2024 the yield on new Baa bonds rose by more than two percentage points, while the rate the typical S&P 500 company paid on its debt rose by less than one.** It worked the same way when rates fell: after 2011 the rate companies paid kept falling for years, as old bonds with higher interest rates came due.
 
-Two Federal Reserve notes found the same. In the first, the cost of companies' existing debt rose much more slowly than the rates on new loans, which market commentators put down to the long fixed-rate bonds companies sold while rates were low during the pandemic.[^kitsul] The second expected the share of debt at risk to keep rising for two to three years as that debt matures.[^kadyrzhanova] So fixed-rate debt delays the higher rate rather than avoiding it, because every bond that matures is refinanced at the new rate.
+Two Federal Reserve notes found the same. The first found that the cost of companies' existing debt rose much more slowly than the rates on new loans. Market commentators put that down to the long fixed-rate bonds companies sold while rates were low during the pandemic.[^kitsul] The second expected the share of debt at risk, owed by companies that may struggle to pay, to keep rising for two to three years as old debt comes due.[^kadyrzhanova] So fixed-rate debt only delays the higher rate, because every bond that comes due has to be replaced at the new rate.
 
 ## Coverage Stayed Above the Recession Lows
 
@@ -208,13 +208,13 @@ operating_change = np.nanmedian(after["operating"].to_numpy() / before["operatin
 {% endcapture %}
 {% include ft-chart.html id="icr-sp500" src="/assets/data/article-charts.json" label="Median interest coverage of S&P 500 non-financial members and the share with coverage below 1.5 times, fiscal years 2008 to 2024" code=code_sp500 mcp="For the S&P 500 members from 2008 to 2024, including companies that left the index later and leaving out financial companies and real estate, give the interest coverage ratio from the yearly accounts of every company that reports an interest expense, and per fiscal year the median and the share of companies with a coverage below 1.5." %}
 
-**The typical S&P 500 company covered its interest about 7.6 times in 2024, down from almost ten times in 2021 but still more than in the recessions of 2009 and 2020.** That was a larger fall than in either recession, but it started from a peak, because 2021 was a year of record profits after the pandemic. For the companies that were members in all four years, the interest bill then grew more than twice as fast as operating profit.
+**The typical S&P 500 company covered its interest about 7.6 times in 2024, down from almost ten times in 2021 but still more than in the recessions of 2009 and 2020.** That was a larger fall than in either recession, but it started from a high point, because 2021 was a year of record profits after the pandemic. For the companies that were members in all four years from 2021 to 2024, the interest bill grew more than twice as fast as operating profit.
 
 A lender worries most about companies whose profit covers their interest less than 1.5 times, a thin cushion. After the rate hikes that group stayed small, at about 6% of the companies in 2024, while in the 2020 lockdowns it was about 17%. Among the companies with the least room, the recessions did far more damage than the rate hikes.
 
 ## Thinly Covered Shares Didn't Reliably Trail When Yields Rose
 
-If rising rates hurt the companies that cover their interest least, their shares should trail in the years yields rise. To test it I split the members each year into five equal groups by coverage and followed their shares over the next year, from 1 May after the accounts, against the average member:
+If rising rates hurt the companies that cover their interest least, their shares should do worse than the rest in the years yields rise. To test it I split the members each year into five equal groups by coverage and compared their share returns over the following year, starting on 1 May after the accounts, with those of the average member:
 
 {% capture code_returns %}
 ```python
@@ -319,13 +319,13 @@ by_fifth_rising = by_fifth[rising].mean()
 {% endcapture %}
 {% include ft-chart.html id="icr-returns" src="/assets/data/article-charts.json" label="Return in the year after the accounts by fifth on interest coverage, against the equally weighted average member, in all years and in the years the Baa yield rose, and the lowest minus the highest fifth each year, S&P 500 non-financial members, fiscal years 2008 to 2023" code=code_returns mcp="For the S&P 500 members from 2008 to 2023, including companies that left the index later and leaving out financial companies and real estate, take the interest coverage ratio from the yearly accounts of every company that reports an interest expense. Each year, sort the members into five equal groups on it and give per group the average total return over the year from 1 May of the next year minus that of the equally weighted average member, and the lowest minus the highest group for each year. Also give the Moody's Baa corporate bond yield at the end of every April from 2009 to 2025." %}
 
-**The shares of the most thinly covered companies didn't reliably trail the rest, not even in the years yields rose.** In the years the bond yield rose, they trailed by less than a point a year, a gap that could simply be chance. Over all years they even did slightly better, but only because of the rebound after the financial crisis, when the most indebted companies recovered most.
+**The shares of the most thinly covered companies didn't reliably trail the rest, not even in the years yields rose.** In the years the bond yield rose, they trailed the best-covered companies by less than one percentage point a year, a gap that could simply be chance. Over all years they even did slightly better, but only because of the rebound after the financial crisis, when the most indebted companies recovered most.
 
-Their worst year came after the rate hikes, from May 2023, when they trailed the best-covered companies by about 12 points. That is a single year, so a note of caution is due. The test is also about share returns only. Whether thin coverage leads to more defaults among weaker borrowers is a separate question, which a sample of the largest US companies can't answer.
+Their worst year against the best-covered companies started in May 2023, after the rate hikes, when they trailed by about 12 percentage points. That is a single year, so a note of caution is due. The test is also about share returns only. Whether thin coverage leads to more defaults among weaker borrowers is a separate question, which a sample of the largest US companies can't answer.
 
 ## Net Interest and Leases Make Coverage Look Better
 
-The ratio divides two numbers, and both can mean something other than what the reader assumes. For this test that mattered in three places, and the first is net against gross interest. The national accounts count the interest companies pay minus what they receive, and large companies held so much cash that higher rates also raised their interest income. After the rate hikes the net figure hardly moved, while the S&P 500 members paid far more:
+The ratio divides two numbers, and either can mean something other than what the reader assumes. In this test that mattered in three places. The first is the difference between gross interest, all the interest a company pays, and net interest, what it pays minus what it receives. The national accounts count net interest, and large companies held so much cash that higher rates also raised what they earned on it. After the rate hikes the net figure hardly moved, while the S&P 500 members paid far more:
 
 {% capture code_traps %}
 ```python
@@ -399,17 +399,17 @@ for column in ["debt", "debt_with_leases"]:
 {% endcapture %}
 {% include ft-chart.html id="icr-traps" src="/assets/data/article-charts.json" label="Net interest of US non-financial corporations from the national accounts and the gross interest expense of S&P 500 non-financial members, 2021 = 100, and the median rate S&P 500 members paid with and without lease liabilities as debt, 2008 to 2024" code=code_traps mcp="For the S&P 500 members from 2008 to 2024, including companies that left the index later and leaving out financial companies and real estate, give per fiscal year the sum of the interest expense of the members that report one, and the net interest of all US non-financial corporations from the national accounts, both as an index with 2021 = 100. Then give per fiscal year the median of the interest expense over the average debt, once without and once with lease liabilities counted as debt." %}
 
-**The interest bill of the S&P 500 members rose by about 30% from 2021 to 2024, while the net interest of all US non-financial companies was slightly lower.** That is why the economy-wide coverage climbed so high in 2024. Net interest is fair for a company that has both debt and cash, and says little about a company with debt and hardly any cash.
+**The interest bill of the S&P 500 members rose by about 30% from 2021 to 2024, while the net interest of all US non-financial companies was slightly lower.** That is why the economy-wide coverage climbed so high in 2024. Net interest is a fair measure for a company that has both debt and cash, but says little about a company with debt and hardly any cash.
 
-Next to that, there are Graham's rentals. Since 2019 US companies carry their leases on the balance sheet, but the cost of a lease stays among the operating expenses, so the ratio never sees it. Counting leases as debt even makes the rate a company pays look lower, without a dollar more or less of interest. A retailer that rents its stores can show a high coverage and still have large fixed payments.
+The second is Graham's rentals. Since 2019 US companies have carried their leases on the balance sheet, but the cost of a lease stays among the operating expenses, so the ratio never counts it as interest. Counting leases as debt even makes the rate a company pays look lower, without a dollar more or less of interest. A retailer that rents its stores can show a high coverage and still have large fixed payments.
 
-Finally, there is the sample itself. The S&P 500 holds the largest companies, most of them rated investment grade, with long fixed-rate bonds. Smaller companies rely more on bank loans, whose rate usually resets every few months,[^kitsul] and Federal Reserve staff singled out smaller, more indebted companies with weaker balance sheets as the most vulnerable.[^kadyrzhanova] A Boston Fed study found that about half of a rise in the policy rate passed into the average company's interest costs, with the largest effect after a little more than a year.[^braeuning] This test doesn't cover those smaller borrowers.
+The third is the sample itself. The S&P 500 holds the largest companies, most of them rated investment grade, with long fixed-rate bonds. Smaller companies rely more on bank loans, whose rate usually resets every few months,[^kitsul] and Federal Reserve staff singled out smaller, more indebted companies with weaker balance sheets as the most vulnerable.[^kadyrzhanova] A Boston Fed study found that about half of a rise in the policy rate, the rate the central bank sets, passed into the average company's interest costs, with the largest effect after a little more than a year.[^braeuning] This test doesn't cover those smaller borrowers.
 
 ## What This Means for a Credit Analysis
 
-The textbook claim holds. Higher rates raise interest costs and lower coverage, and over the decades US companies covered their interest least when rates were highest. The data adds how slowly it happens. For large companies with fixed-rate bonds, a rate shock reaches the interest bill over years, as debt matures, while a recession reaches profits within months. The rate hikes of 2022 lowered the coverage of the typical S&P 500 company, but left it above its recession lows and pushed far fewer companies onto a thin cushion than the recessions did.
+The textbook claim holds. Higher rates raise interest costs and lower coverage, and over the decades US companies' coverage was thin when rates were high. What the data adds is how slowly it happens. For large companies with fixed-rate bonds, a sudden rise in rates reaches the interest bill over years, as debt matures, while a recession reaches profits within months. The rate hikes of 2022 lowered the coverage of the typical S&P 500 company, but left it above its recession lows and pushed far fewer companies onto a thin cushion than the recessions did.
 
-For an analyst, my reading is that coverage is best read next to the company's debt maturities and its share of floating-rate debt, and with the rate on new bonds when much of the debt is due soon. Gross interest is the safer measure for a company with debt and little cash, and lease payments belong among the fixed charges of a company that rents much of what it uses.
+For an analyst, my reading is that coverage says more once you know when the company's debt comes due and how much of it has a floating rate. When much of it is due soon, the rate on new bonds matters too. Gross interest is the safer measure for a company with debt and little cash, and lease payments belong among the fixed charges of a company that rents much of what it uses.
 
 [^graham]: [Benjamin Graham, Current Problems in Security Analysis, Lecture Number Three, New York Institute of Finance, 1946-1947 (Columbia Business School)](https://business.columbia.edu/sites/default/files-efs/imce-uploads/Graham_Sept1946Feb1947_CurrentProblemsinSecurityAnalysis_Lecture3.pdf){:target="_blank"}
 [^kitsul]: [Kitsul, Y., Lang, B., and Samadi, M. (2023). Monetary Policy Tightening and Debt Servicing Costs of Nonfinancial Companies. FEDS Notes, Board of Governors of the Federal Reserve System, 1 December 2023](https://www.federalreserve.gov/econres/notes/feds-notes/monetary-policy-tightening-and-debt-servicing-costs-of-nonfinancial-companies-20231201.html){:target="_blank"}

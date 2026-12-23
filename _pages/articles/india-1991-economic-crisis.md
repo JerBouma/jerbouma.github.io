@@ -28,7 +28,7 @@ On 24 July 1991 Manmohan Singh rose in the Indian parliament to present his firs
 
 ## The Rupee Was Cut Twice in One Week
 
-The first steps had come before the budget. In 1991 the rupee did not trade freely: the Reserve Bank of India, the central bank, set its rate and had let it slide a little at a time for years. In the first week of July, while the new government was still settling in, it cut the rate in two steps, on the Monday and again on the Wednesday. The Reserve Bank's own chronology calls it a devaluation "in two stages", taken in the middle of an external payments crisis.[^rbi] The price of a dollar in rupees that summer:
+The government had already acted before the budget. In 1991 the rupee did not trade freely: the Reserve Bank of India, the central bank, set its rate and had let it slide a little at a time for years. In the first week of July, while the new government was still settling in, it cut the value of the rupee in two steps, on the Monday and again on the Wednesday. The Reserve Bank's own chronology calls it a devaluation "in two stages", taken in the middle of a crisis over paying the country's foreign bills.[^rbi] The price of a dollar in rupees that summer:
 
 {% capture code_rupee %}
 ```python
@@ -57,7 +57,7 @@ largest_moves = rupee.pct_change().nlargest(5)
 
 **Within three days the rupee lost about a fifth of its value against the dollar.**
 
-Over a longer stretch the rupee had been losing value for years before 1991 and kept doing so after, so a weaker rupee was nothing new for India. What made July 1991 different was that the fall came all at once and by decision. A government only does that when it can no longer pay to defend the old rate, which raises the question of where the money had gone.
+The rupee had been losing value for years before 1991 and kept losing it afterwards, so a weaker rupee was nothing new for India. What made July 1991 different was that the fall came all at once and by decision. A government only does that when it can no longer pay to defend the old rate, which raises the question of where the money had gone.
 
 ## A Decade of Borrowing Met a War in the Gulf
 
@@ -95,13 +95,13 @@ brent = commodities["Crude oil Brent"].loc["1990-01":"1991-12"]
 
 **By the end of 1990 the reserves covered two months of imports, a third of what they had covered four years earlier.**
 
-Most of the trouble was made at home. Through the 1980s the government spent far more than it collected, year after year, and Singh told parliament that this had pushed the country as a whole into deficits with the rest of the world. Those were paid for with loans from abroad and with the deposits of Indians living overseas, so the foreign debt kept growing. Politics made things worse. Confidence abroad, Singh said, had held until November 1989, while Congress, the party of the new government, was still in office. After that, the political instability, the budget and "the Gulf crisis" together caused "a great weakening of international confidence".[^budget]
+Most of the trouble was made at home. Through the 1980s the government spent far more than it collected, year after year, and Singh told parliament that this had left the country as a whole spending more abroad than it earned. Loans from abroad and the deposits of Indians living overseas filled the gap, so the foreign debt kept growing. Politics made things worse. Confidence abroad, Singh said, had held until November 1989, while Congress, the party of the new government, was still in office. After that, the political instability, the budget and "the Gulf crisis" together caused "a great weakening of international confidence".[^budget]
 
-The Gulf crisis began in August 1990, when Iraq invaded Kuwait. The price of oil more than doubled within a few months, which made India's oil imports far more expensive, and the money that Indians working in the Gulf sent home fell away. Banks abroad lent less, and Indians abroad stopped adding to their deposits at home. India borrowed from the IMF twice, in the summer of 1990 and in January 1991, and still the reserves kept falling. By July the Reserve Bank had pledged part of the country's gold with the Bank of England to raise a loan.[^gold]
+The Gulf crisis began in August 1990, when Iraq invaded Kuwait. The price of oil more than doubled within a few months, which made India's oil imports far more expensive, and the money that Indians working in the Gulf sent home fell away. Banks abroad lent less, and Indians abroad stopped adding to their deposits at home. In the summer of 1990 and again in January 1991, India borrowed from the International Monetary Fund (IMF), which lends to countries in a crisis, and still the reserves kept falling. By July the Reserve Bank had pledged part of the country's gold with the Bank of England as security for a loan.[^gold]
 
 ## Imports Were Squeezed to Close the Gap
 
-The new government went back to the IMF for a larger loan, and that loan came with conditions.[^imf] In the meantime it had to stop more money from leaving than came in. What happened to prices at home, and to what India bought and sold abroad:
+The new government went back to the IMF for a larger loan, and that loan came with conditions.[^imf] In the meantime the government had to stop more money leaving the country than was coming in. What happened to prices at home, and to what India bought and sold abroad:
 
 {% capture code_crisis %}
 ```python
@@ -134,13 +134,15 @@ current_account = economics.get_current_account_balance_to_gdp_ratio(countries=[
 
 **India bought about a tenth less from abroad in 1991, and the deficit with the rest of the world all but closed within the year.**
 
-Exports grew a little that year, so nearly all of the adjustment came from imports. Part of that was the devaluation, which made foreign goods more expensive in rupees. Part was the government holding imports back by rule, a policy the budget called "import compression". Growth slowed as well, to less than in any year of the late 1980s.
+Exports grew a little that year, so nearly all of the adjustment came from imports. Part of that was the devaluation, which made foreign goods more expensive in rupees. Part was the government holding imports back by rule, a policy the budget called "import compression". Growth slowed as well, to a slower pace than in any year of the late 1980s.
 
-At home the crisis was felt in the shops. Prices were rising by more than 16% a year by that autumn, and Singh pointed out that this hurt the poorest most, since their incomes did not rise with prices. The Reserve Bank raised its rate twice that year, but it stayed below inflation, so the squeeze came mostly from the budget and the rules on imports.
+At home the crisis was felt in the shops. Prices were rising by more than 16% a year by that autumn, and Singh pointed out that this hurt the poorest most, since their incomes did not rise with prices. The Reserve Bank raised its rate twice that year, but the rate stayed below inflation, so the squeeze came mostly from the budget and the rules on imports.
 
 ## A Budget That Opened the Economy
 
-Next to closing the gap, Singh's budget took on the rules that had kept foreign goods and money out. For four decades India had protected its industry from foreign competition, and Singh said the time had come to expose it "in a phased manner". Some import duties stood at "more than 300 percent", and he cut the maximum to 150%. Foreign companies could own up to 51% of a business in industries the government gave high priority, and would get prompt approval to do so. The currency followed in steps: a market rate next to the official one in 1992, a single market rate a year later, and from 1994 a rupee that could be exchanged freely for trade. Singh closed the speech with Victor Hugo, "no power on earth can stop an idea whose time has come", and said that India's rise as a major economic power was such an idea.[^budget] India's exports and imports as a share of its economy:
+Next to closing the gap, Singh's budget took on the rules that had kept foreign goods and money out. For four decades India had protected its industry from foreign competition, and Singh said the time had come to expose it "in a phased manner". Some import duties stood at "more than 300 percent", and he cut the maximum to 150%. Foreign companies could own up to 51% of a business in industries the government gave high priority, and would get prompt approval to do so.
+
+The currency followed in steps: a market rate next to the official one in 1992, a single market rate a year later, and from 1994 a rupee that could be exchanged freely for trade. Singh closed the speech with Victor Hugo, "no power on earth can stop an idea whose time has come", and said that India's rise as a major economic power was such an idea.[^budget] India's exports and imports as a share of its economy:
 
 {% capture code_trade %}
 ```python
@@ -165,9 +167,9 @@ reserves = economics.get_foreign_exchange_reserves(countries=["India"])["India"]
 {% endcapture %}
 {% include ft-chart.html id="ind-trade" src="/assets/data/article-charts.json" label="India's exports and imports as a share of GDP, total reserves in months of imports and total reserves in billions of US dollars, 1980 to 2012" code=code_trade mcp="What were India's exports and imports as a share of GDP in 1980, 1990, 2000 and 2012, and how many months of imports did its total reserves cover at the end of each of those years?" %}
 
-**Over the following ten years India's trade grew from about a sixth of its economy to more than a quarter.**
+**Over the following ten years India's exports and imports together grew from about a sixth of its economy to more than a quarter.**
 
-The figure had hardly moved during the 1980s, so this was a real change of direction, and it kept going in the decade after. The reserves recovered with it. Within four years they paid for more imports than they had before the crisis.
+The figure had ended the 1980s about where it began, so this was a real change of direction, and it kept going in the decade after. The reserves recovered with it. Within four years they paid for more months of imports than in the years just before the crisis.
 
 ## Growth Had Already Picked Up in the 1980s
 
@@ -205,13 +207,13 @@ average_deficit = current_account["India"].loc["1992":"2000"].mean()
 
 **The economy grew about as fast in the nine years after the crisis as in the ten years before it, close to 6% a year.**
 
-Single years swing with the monsoon and the harvest, which is why I compare averages over a decade. The clear break in the series is around 1980, and a second, smaller step up came only in the 2000s. Dani Rodrik and Arvind Subramanian, who studied the question, also date the pick-up to around 1980.
+Single years swing with the monsoon and the harvest, which is why I compare averages over a decade. The clearest change of pace came around 1980, and a second, smaller step up came only in the 2000s. Dani Rodrik and Arvind Subramanian, who studied the question, also date the pick-up to around 1980.
 
-So what did 1991 change? The growth of the 1980s was paid for with government borrowing and foreign loans, and it ended with two weeks of reserves. The growth of the 1990s ran at about the same speed with a much smaller deficit towards the rest of the world and with reserves that grew almost every year. My reading is that the reforms made India's growth something the country could pay for. The series show when growth changed and how it was financed, but they can't prove what caused it.
+So what did 1991 change? The growth of the 1980s was paid for with government borrowing and foreign loans, and it ended with two weeks of reserves. The growth of the 1990s ran at about the same speed with a much smaller deficit with the rest of the world and with reserves that grew almost every year. My reading is that the reforms made India's growth something the country could pay for. The data shows when growth changed and how it was financed, but it can't prove what caused it.
 
 ## Then and Now: In 2013 the Rupee Fell Again and India Borrowed Nothing
 
-Twenty-two years later the rupee came under pressure once more. In May 2013 Ben Bernanke, the chairman of the Federal Reserve, told Congress that the American central bank could slow its bond purchases.[^bernanke] Money left the countries that relied on foreign capital, and India was one of them. The dollar value of the rupee after the last day before the 1991 devaluation and after Bernanke's testimony:
+Twenty-two years later the rupee came under pressure once more. In May 2013 Ben Bernanke, the chairman of the Federal Reserve, told Congress that the American central bank could slow its bond purchases.[^bernanke] Money left the countries that relied on foreign capital, and India was one of them. What a rupee was worth in dollars after the last day before the 1991 devaluation, and again after Bernanke spoke:
 
 {% capture code_then_now %}
 ```python
@@ -261,11 +263,11 @@ growth = real_gdp.pct_change()
 
 **The rupee lost about as much as in 1991, but over three months instead of three days.**
 
-On paper India looked more exposed than in 1990, with a larger deficit towards the rest of the world as a share of its economy. Yet it did not go to the IMF, did not pledge gold and did not hold back imports by rule. The Reserve Bank raised its interest rate and offered banks a swap for new dollar deposits from Indians abroad, which raised more than $30 billion within a few months.[^swap] By the end of 2014 the rupee had won back part of its loss.
+On paper India looked more exposed than in 1990, with a larger deficit with the rest of the world as a share of its economy. Yet it did not go to the IMF, did not pledge gold and did not hold back imports by rule. The Reserve Bank raised its interest rate and offered banks a swap: the banks handed over the new dollars they collected from Indians abroad, got rupees in return and could swap them back later. This raised more than $30 billion within a few months.[^swap] By the end of 2014 the rupee had won back part of its loss.
 
-Two things had changed since 1991. The rupee now floated, so it could fall a little each day without anyone having to defend a level, as Mexico had tried to do until [the peso gave way in December 1994](/articles/tequila-crisis-1994). And the buffer was far larger: at the end of 2012 the reserves paid for about three times as many months of imports as in 1990.
+Two things had changed since 1991. The rupee now floated, which means the market set its price. It could fall a little each day without anyone having to defend a fixed level, as Mexico had tried to do until [the peso gave way in December 1994](/articles/tequila-crisis-1994). And the reserves, the buffer against such a shock, were far larger: at the end of 2012 the reserves paid for about three times as many months of imports as in 1990.
 
-The buffer kept growing after that. At the end of 2025 India's reserves came to about $700 billion and paid for almost eight months of imports, close to four times the cover of 1990. For a country that depends on foreign money, I would watch the reserves against what it has to pay abroad within a year more closely than the deficit itself.
+The buffer kept growing after that. At the end of 2025 India's reserves came to about $700 billion and paid for almost eight months of imports, close to four times the cover of 1990. For a country that depends on foreign money, I would watch how its reserves compare with what it has to pay abroad within a year, more closely than the deficit itself.
 
 [^budget]: [Manmohan Singh, budget speech for 1991-92, 24 July 1991](https://www.indiabudget.gov.in/doc/bspeech/bs199192.pdf){:target="_blank"}
 [^rbi]: [Reserve Bank of India, chronology of 1991](https://rbi.org.in/Scripts/chro_1991.aspx){:target="_blank"}

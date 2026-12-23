@@ -28,17 +28,17 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-From 1998 to 2024 a typical retailer in the S&P 500 had its cash tied up for about 37 days between paying for its goods and getting the money from its customers. A typical maker of machinery, aircraft or electrical equipment took about 78 days, twice as long. That number of days is the cash conversion cycle, which Verlyn Richards and Eugene Laughlin proposed in 1980 as a way to judge how fast a company's working capital turns back into cash.[^rl]
+From 1998 to 2024 a typical retailer in the S&P 500 had its cash tied up for about 37 days between paying for its goods and getting the money from its customers. A typical maker of machinery, aircraft or electrical equipment took about 78 days, twice as long. That number of days is the cash conversion cycle, which Verlyn Richards and Eugene Laughlin proposed in 1980 as a way to judge how fast a company's working capital, the money tied up in its day-to-day business, turns back into cash.[^rl]
 
-Does a shorter cycle pay? Two well-known studies say it does. Marc Deloof found that Belgian companies with fewer days of stock and unpaid invoices were more profitable, and Baolian Wang found that US shares with the shortest cycles earned more than those with the longest. In the largest US companies the first holds up: when a company shortened its cycle, its profit rose in the same year. The second didn't show up at all.
+Does a shorter cycle pay? Two well-known studies say it does. Marc Deloof found that Belgian companies with fewer days of stock and unpaid invoices were more profitable, and Baolian Wang found that US shares with the shortest cycles earned more than those with the longest. In the largest US companies the first holds up: when a company shortened its cycle, its profit usually rose in the same year. The second didn't show up at all.
 
-The cycle matters because every day of it has to be financed, by the shareholders, by a bank or, when the cycle is negative, by the suppliers. I used the yearly accounts of about 540 companies that were in the S&P 500 at some point from 1998 to 2024, including those that later left it. Banks, insurers and real estate are left out, as their balance sheets work differently.
+The cycle matters because every day of it has to be financed, by the shareholders or by a bank. When the cycle is negative, the suppliers finance the business instead. I used the yearly accounts of about 540 companies that were in the S&P 500 at some point from 1998 to 2024, including those that later left it. Banks, insurers and real estate are left out, as their balance sheets work differently.
 
 ## Retailers Are Paid at the Till
 
 The cycle has three parts. Days of inventory count how long goods sit in stock before they are sold. Days of sales outstanding count how long customers take to pay. Days of payables count how long the company itself takes to pay its suppliers. The cycle is the first two added up, minus the third.
 
-Retailers and manufacturers held their goods for about as long, and the difference came at the other end:
+Retailers and manufacturers held their goods for about as long, and the difference came when it was time to be paid:
 
 {% capture code_groups %}
 ```python
@@ -202,15 +202,15 @@ trend["All members"] = study.groupby("Year")["ccc"].median()
 {% endcapture %}
 {% include ft-chart.html id="ccc-trend" src="/assets/data/article-charts.json" label="Median cash conversion cycle of S&P 500 retailers, industrial manufacturers and all non-financial members by fiscal year, 1998 to 2024" code=code_trend mcp="For the S&P 500 members from 1998 to 2024, including companies that left the index later and leaving out financial companies and real estate, give the cash conversion cycle from the yearly accounts, and per fiscal year the median for the retailers, for the manufacturers of machinery, aerospace and defence, electrical equipment, tools and car parts, and for all members." %}
 
-**The typical retailer's cycle fell from about seven weeks to about three, while the typical manufacturer's stayed close to three months.**
+**The typical retailer's cycle fell from about seven weeks to about three, while the typical manufacturer's ended where it started, at almost three months.**
 
-For two decades the retailers' cycle shortened slowly. Then in 2021, when spending on goods jumped and [supply chains could not keep up](/articles/supply-chain-crisis-2021), they sold their stock faster than they could replace it, and the typical cycle fell to about 9 days before settling in the low twenties. Manufacturers built up stock during and after those shortages, which lengthened their cycle again in the last few years. That is my reading of the timing, as the data shows the days and not the reason.
+For two decades the retailers' cycle shortened slowly. Then in 2021, when spending on goods jumped and [supply chains could not keep up](/articles/supply-chain-crisis-2021), they sold their stock faster than they could replace it, and the typical cycle fell to about 9 days before settling in the low twenties. Manufacturers built up stock during and after those shortages, which lengthened their cycle again in the last few years. That is my reading of the timing, as the data shows the number of days and not the reason.
 
 ## A Shorter Cycle Goes With Higher Profit in the Same Company
 
 Deloof studied about 1,000 large Belgian companies in the 1990s and concluded that managers can raise profitability by cutting the days of stock and unpaid invoices.[^deloof] To test it I used the return on assets, which is a company's yearly profit on each dollar of its assets.
 
-Simply comparing one company with another gives the wrong answer here. Companies with long cycles were on average more profitable, because long cycles belong to sectors with high margins, such as drugmakers. The fair test follows the same company from year to year, and there the textbook link shows up clearly:
+Simply comparing one company with another gives the wrong answer here. Companies with long cycles were on average more profitable, largely because long cycles are common in sectors with high margins, such as drugmaking. The fair test follows the same company from year to year, and there the textbook link shows up clearly:
 
 {% capture code_profit %}
 ```python
@@ -302,11 +302,11 @@ next_year = change.dropna(subset=["Change next year"]).groupby(["Year", "Change 
 
 **Companies that shortened their cycle the most in a year saw their return on assets rise by about 0.6 percentage points that year, and those that lengthened it the most saw it fall by about as much.** That difference is too large to be chance. A year later there was no clear effect left.
 
-So a shorter cycle and a higher profit come together, but the data can't show that cutting days raises profit later. My reading is that a good year does both: sales rise, stock leaves the shelves faster and the profit goes up. A bad year runs the other way.
+So a shorter cycle and a higher profit come together, but the data can't show that cutting days raises profit later. My reading is that a good year brings both: sales rise, stock leaves the shelves faster and the profit goes up. A bad year runs the other way.
 
 ## The Market Paid Nothing Extra for a Short Cycle
 
-Wang found that the tenth of US shares with the shortest cycles beat the tenth with the longest by 5% to 7% a year more than a standard risk model explains, also among large companies.[^wang] To test it on the S&P 500, I sorted the members each year into five groups by the length of their cycle and followed their shares over the next year. The shortest cycles did no better than the longest:
+Wang found that the tenth of US shares with the shortest cycles did better than the tenth with the longest. After allowing for the usual risks with a standard model, the gap was still 5% to 7% a year, among large companies too.[^wang] To test it on the S&P 500, I sorted the members each year into five groups by the length of their cycle and followed their shares over the next year. Shares of companies with the shortest cycles did no better than those with the longest:
 
 {% capture code_returns %}
 ```python
@@ -427,11 +427,11 @@ shortest_minus_longest = by_fifth[1] - by_fifth[5]
 
 **Shares with the shortest cycles earned practically the same as those with the longest, a gap of about 0.1 percentage points a year that could simply be chance.** They did well in some years and badly in others, without a lasting lead. Sorting into tenths, as Wang did, or within each sector gives the same answer.
 
-This test is narrower than Wang's. It covers only S&P 500 members, compares each group with the average member and doesn't adjust for other risk factors. So it doesn't overturn his result, but among the largest US companies over these years the effect didn't show up.
+This test is narrower than Wang's. It covers only S&P 500 members, compares each group with the average member and doesn't adjust for risk as his model does. So it doesn't overturn his result, but among the largest US companies over these years the effect didn't show up.
 
 ## A Long Cycle Can Be a Loan Book or a Grounded Plane
 
-A very short or very long cycle often means something other than fast or slow working capital, as each of its three parts can hold something the formula doesn't expect. Two of the largest US companies ran their cycles far below zero for most of these years, and two others far above:
+A very short or very long cycle often says something other than how quickly a company gets its cash back, as each of its three parts can hold something the formula doesn't expect. Two of the largest US companies ran their cycles far below zero for most of these years, and two others far above:
 
 {% capture code_traps %}
 ```python
@@ -446,15 +446,15 @@ cycle = cycle.loc[:, "1998":"2024"]
 {% endcapture %}
 {% include ft-chart.html id="ccc-traps" src="/assets/data/article-charts.json" label="Cash conversion cycle of Apple, Amazon, Caterpillar and Boeing, fiscal years 1998 to 2024" code=code_traps mcp="Give the cash conversion cycle of Apple, Amazon, Caterpillar and Boeing from the yearly accounts for 1998 to 2024." %}
 
-**Apple's cycle was about minus 73 days in 2024 and Boeing's about plus 400.** A negative cycle means suppliers finance the business. Apple holds little stock and pays for its components long after its customers have paid it. That cash comes back out when sales shrink, so it is a source of funding that can turn. Next to that, some companies take longer to pay through supplier finance, in which a bank pays the supplier early and the company pays the bank later. That makes the cycle look shorter without changing the business.
+**Apple's cycle was about minus 73 days in 2024 and Boeing's about plus 400.** A negative cycle means suppliers finance the business. Apple holds little stock and pays for its components long after its customers have paid it. If sales shrink, that cash flows out again, so this kind of funding can turn against a company. Next to that, some companies stretch their payments with supplier finance, in which a bank pays the supplier early and the company pays the bank later. That makes the cycle look shorter without changing the business.
 
-Caterpillar's cycle is long because its receivables include the loans its finance arm makes to the customers who buy its machines. Boeing's cycle was about 44 days in 2008. After the 737 MAX was grounded in 2019, following two crashes, [it kept building planes it could not deliver](/articles/boeing-737-max-grounding), and those sat in its inventory.
+Caterpillar's cycle is long because its receivables include the loans its finance arm makes to the customers who buy its machines. Boeing's cycle started growing well before 2019, from about 44 days in 2008. After the 737 MAX was grounded in 2019, following two crashes, [it kept building planes it could not deliver](/articles/boeing-737-max-grounding), and with those planes sitting in its inventory the cycle roughly doubled.
 
 ## What This Means for a Working Capital Analysis
 
-The textbook says that cash tied up in stock and unpaid invoices has to be financed, so a shorter cycle frees cash and goes with higher profit. For the largest US companies that held within a company: the years in which its cycle shortened were the years in which its profit rose. Across companies the cycle mostly tells you the type of business.
+The textbook says that cash tied up in stock and unpaid invoices has to be financed, so a shorter cycle frees cash and goes with higher profit. For the largest US companies that held when a company was compared with itself: in the years its cycle shortened, its profit usually rose. Across companies the cycle mostly tells you the type of business.
 
-For an analyst, my reading is that the cycle is best compared within a sector and against the company's own past. A cycle that lengthens because stock piles up while sales slow is a warning about that year. A very long one should be checked for a finance arm or unsold products, and a short or negative one shows who is financing the business. For choosing shares it didn't help, since in the S&P 500 the companies with the shortest cycles earned no more than the rest.
+For an analyst, my reading is that the cycle is best compared within a sector and against the company's own past. A cycle that lengthens because stock piles up while sales slow is a warning about that year. A very long one should be checked for a finance arm or unsold products, and a short or negative one shows who is financing the business. For choosing shares it didn't help, since in the S&P 500 the shares of companies with the shortest cycles earned no more than those with the longest.
 
 [^rl]: [Richards, V. D., and Laughlin, E. J. (1980). A Cash Conversion Cycle Approach to Liquidity Analysis. Financial Management, 9(1)](https://doi.org/10.2307/3665310){:target="_blank"}
 [^deloof]: [Deloof, M. (2003). Does Working Capital Management Affect Profitability of Belgian Firms? Journal of Business Finance & Accounting, 30(3-4), 573-588](https://doi.org/10.1111/1468-5957.00008){:target="_blank"}
