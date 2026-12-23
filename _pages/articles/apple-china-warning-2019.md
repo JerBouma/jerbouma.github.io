@@ -36,7 +36,7 @@ Two other things from that evening stayed with investors. Apple said it would st
 
 Shareholders later sued over that sentence, arguing that Apple already knew demand in China was falling. Apple denied it and in March 2024 settled the case for $490 million, to avoid the cost of going on.[^settle] The shares fell 7% the day after the results, and kept falling with the rest of the market through November and December.
 
-## China Sales Fell by More Than Apple's Total Revenue
+## China Sales Fell by More Than Apple's Total Revenue Did
 
 Greater China is Apple's name for mainland China, Hong Kong and Taiwan, at the time about a fifth of its sales. In the year before the warning it had been one of Apple's fastest-growing regions. Then, in the holiday quarter, it turned:
 

@@ -90,10 +90,6 @@ index = index / index.loc["1913"]
 
 from_1918_to_1922 = index.loc["1922"] / index.loc["1918"]
 
-# the money stock at the prices of 1913
-real_money = index["Money (M0)"] / index["Consumer prices"]
-fall_in_1923 = real_money.loc["1923"] / real_money.loc["1922"] - 1
-
 # the money market rate, yearly average
 short_rate = economics.get_short_term_interest_rate(period="yearly", gmdb_source=True)["Germany"]
 ```
@@ -248,7 +244,7 @@ On 1 July 1997 Bulgaria started a currency board. The lev was fixed at 1,000 to 
 
 The two countries anchored their money differently. Germany put a ceiling on what its new bank could lend the government and went back to gold a year later, and Bulgaria tied its money to that of another country. What they share is that the government lost the central bank as a lender on a known date, and that the budget was closed in the same months. A fixed exchange rate alone doesn't do that, which [Mexico found out in December 1994](/articles/tequila-crisis-1994), when its reserves ran out behind a rate it had promised to hold.
 
-For anyone who looks at a country with very high inflation, the first question the German story raises is who buys the government's debt, because an inflation of this kind needs a central bank that pays the deficit. Next to that, it is worth watching money against prices: once prices rise faster than the money stock, as in Germany in 1923, people are running from the currency and printing more brings in less. A new currency then holds for as long as the central bank refuses to lend to the government, and the Rentenmark would have gone the way of the mark if the Rentenbank had said yes in December 1923.
+For anyone who looks at a country with very high inflation, the first question the German story raises is who buys the government's debt, because an inflation of this kind needs a central bank that pays the deficit. Next to that, it is worth watching money against prices: once prices rise faster than the money stock, as in Germany from the summer of 1922, people are running from the currency and printing more brings in less. A new currency then holds for as long as the central bank refuses to lend to the government, and the Rentenmark would have gone the way of the mark if the Rentenbank had said yes in December 1923.
 
 [^hanke]: [Steve Hanke and Nicholas Krus, World Hyperinflations, Cato Working Paper 8, 2012](https://www.cato.org/working-paper/world-hyperinflations){:target="_blank"}
 [^bresciani]: [Costantino Bresciani-Turroni, The Economics of Inflation, 1937](https://archive.org/details/economicsofinfla0000bres){:target="_blank"}
@@ -261,7 +257,7 @@ For anyone who looks at a country with very high inflation, the first question t
 
 **How the series is built:** yearly inflation is the change in the average consumer price level of a year on the year before, chained across the currency reforms of 1923 and 1924. M0 is the notes and coins in circulation plus the balances that banks hold at the central bank. Real GDP per person is GDP at constant prices divided by the population.
 
-**What I did to it:** the price level, the money stock and the dollar are set to 1 in 1913 and output per person to 100 in 1913. The database expresses German and Bulgarian money in euros, so I converted the dollar rate back to paper marks at 1.95583 marks per euro and a trillion paper marks per Reichsmark, and the lev at 1,955.83 old leva per euro. The monthly rate for 1923 is the twelfth root of the yearly rise. The money stock at the prices of 1913 is the money index divided by the price index. The inflation of 1924 is left out of the bar chart of the years after the Rentenmark, and money and prices are set to 100 in 1924 there. The German figures are read with 25 decimals, because a price index that ends near 15 starts at a hundred-billionth of a unit.
+**What I did to it:** the price level, the money stock and the dollar are set to 1 in 1913 and output per person to 100 in 1913. The database expresses German and Bulgarian money in euros, so I converted the dollar rate back to paper marks at 1.95583 marks per euro and a trillion paper marks per Reichsmark, and the lev at 1,955.83 old leva per euro. The monthly rate for 1923 is the twelfth root of the yearly rise. The inflation of 1924 is left out of the bar chart of the years after the Rentenmark, and money and prices are set to 100 in 1924 there. The German figures are read with 25 decimals, because a price index that ends near 15 starts at a hundred-billionth of a unit.
 
 **Limits:** the figures for 1914 to 1924 are reconstructions, and a yearly average hides the months in which everything happened: the peak month, the dates and the terms of the Rentenmark, the reparations, the Ruhr, the revaluation of old debts and the comparison of prices with money from the summer of 1922 come from the literature. The database has no German debt figure from 1914 to 1924 and no bond yield for 1922 and 1923. It does not say on which day of the year the money stock is measured, so the gap between money and prices in a single year is an order of size. The German debt of 1925 leaves out the reparations.
 
