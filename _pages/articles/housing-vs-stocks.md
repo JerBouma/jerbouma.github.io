@@ -110,7 +110,7 @@ typical = pd.concat([volatility.median(), years_with_a_loss.median()], keys=["Vo
 
 ## After 1980 Shares Pulled Ahead
 
-The 150-year average hides two different eras. Shares had a bad first half of the twentieth century, with two world wars and the Great Depression, while rents kept coming in. Around 1980 inflation peaked and interest rates began four decades of decline, and from then on the ranking turned around:
+The 150-year average hides two different eras. Shares had a bad first half of the twentieth century, with two world wars and the Great Depression, while rents kept coming in. Around 1980 inflation peaked and interest rates began four decades of decline, and over those four decades as a whole shares came out ahead in most countries:
 
 {% capture code_decades %}
 ```python

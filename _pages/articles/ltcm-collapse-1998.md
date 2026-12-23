@@ -156,7 +156,7 @@ The large days also came in several markets at once, even though the fund had co
 
 By the middle of September LTCM could no longer meet its lenders' demands, and those lenders were also the other party to thousands of its contracts. The New York Fed feared that in a default each of them would rush to close out its contracts and sell the collateral at once, in markets that already had too few buyers, and called the largest creditors together.[^mcd] On the morning of 23 September an outside investor group's offer to buy the fund lapsed, and later that day 14 banks and securities firms agreed to put in new capital in return for 90% of it.[^pwg]
 
-Alan Greenspan, the chairman of the Federal Reserve, told Congress a week later that if the failure had made markets seize up, "substantial damage could have been inflicted on many market participants, including some not directly involved with the firm".[^greenspan] In the weeks that followed, the Fed lowered its main interest rate, the federal funds target, while shares in three of those creditors fell further:
+Alan Greenspan, the chairman of the Federal Reserve, told Congress a week later that if the failure had made markets seize up, "substantial damage could have been inflicted on many market participants, including some not directly involved with the firm".[^greenspan] In the weeks that followed, the Fed lowered its main interest rate, the federal funds target, and shares in three of those creditors fell for another two weeks before they recovered:
 
 {% capture code_rescue %}
 ```python
