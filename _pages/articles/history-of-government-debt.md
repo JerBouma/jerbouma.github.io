@@ -71,15 +71,15 @@ peace_years_rising = (change[~war_year] > 0).sum()
 ```
 {% endcapture %}
 {% include ft-chart.html id="dh-uk" src="/assets/data/article-charts.json" label="Public debt of the United Kingdom as a share of GDP, 1700 to 2016, and the change in that share in war years and in peace years" code=code_uk mcp="What was the UK public sector debt as a share of nominal GDP (measure 1) in each year from 1700 to 2016 in the Bank of England's millennium of macroeconomic data, and how much did it change over the war years 1702 to 1713, 1740 to 1748, 1756 to 1763, 1775 to 1783, 1793 to 1815, 1914 to 1918 and 1939 to 1945?" %}
-**The war years added far more to the debt than the years of peace could take off again.** Added up, the yearly rises in war came to almost four times the size of the economy, and all the other years together took off a little over three times its size.
+**The war years added far more to the debt than the years of peace could take off again.** Added together, the war years pushed the debt up by almost four years of output, and all the other years together brought it down by a little over three.
 
 In the eighteenth century the peace never lasted long enough. Each of those wars added less than the two world wars would later, even though the world wars were the shortest of the seven, and each gap between them took off less than the war before had added. By the time of the French Revolution the debt was larger than a year of the country's output, where at the start of the century it had been a fifth of it. It took the war against Napoleon to push it far higher, and the long peace after Waterloo to bring it down.
 
-The way down was not smooth. After both of the longest wars the ratio went on rising for years once the fighting was over, because prices fell and the debt, fixed in pounds, did not.
+The way down was not smooth. After the war against Napoleon and after the First World War the ratio went on rising for years once the fighting was over, because prices fell and the debt, fixed in pounds, did not.
 
 ## Two Different Ways Down
 
-The debt was hardly repaid in either of Britain's two long declines, the one after Waterloo and the one after 1945. A falling ratio can come from a smaller debt, a larger output or higher prices, since the value of what a country produces is the amount it makes times the prices it sells at. The debt next to the value of the economy, and the economy split into output and prices:
+The debt was hardly repaid in either of Britain's two long declines, the one after Waterloo and the one after 1945. A falling ratio can come from a smaller debt, a larger output or higher prices, since the value of what a country produces is the amount it makes times the prices it sells at. So it matters which of the three moved:
 
 {% capture code_growth %}
 ```python
@@ -120,15 +120,15 @@ index = index / index.loc["1700"] * 100
 ```
 {% endcapture %}
 {% include ft-chart.html id="dh-growth" src="/assets/data/article-charts.json" label="Public debt, nominal GDP, real GDP and the GDP deflator of the United Kingdom, 1700 to 2016" code=code_growth mcp="Using the Bank of England's millennium of macroeconomic data, how did the UK public sector debt, nominal UK GDP at market prices and the GDP deflator at market prices change from 1822 to 1913 and from 1946 to 1990?" %}
-**In the nineteenth century the economy grew around a debt that stayed put, and after 1946 rising prices did much of the work.** The first decline ran from 1822, when the peace and the return of the pound to gold in the year before had pushed prices down and the ratio to its peak, to 1913, the last year before the First World War. Governments in those years ran budgets that covered the interest and a little more, so the debt fell by about a fifth in pounds.[^budgets] Over those nine decades output grew about six times, and that is what made the debt small. I wrote about the start of that peace in [How Britain Outgrew Its Debt After the Napoleonic Wars](/articles/uk-debt-after-napoleonic-wars).
+**In the nineteenth century the economy grew around a debt that stayed put, and after 1946 rising prices did much of the work.** The first decline ran from 1822 to 1913, the last year before the First World War. It started from a peak, because the peace and the return of the pound to gold in 1821 had pushed prices down and the ratio up. Governments in those years ran budgets that covered the interest and a little more, so the debt fell by about a fifth in pounds.[^budgets] Over those nine decades output grew about six times, and that is what made the debt small. I wrote about the start of that peace in [How Britain Outgrew Its Debt After the Napoleonic Wars](/articles/uk-debt-after-napoleonic-wars).
 
-The second decline, from the end of the Second World War to the late 1980s, worked in another way. Output grew faster than in the nineteenth century, but the debt in pounds also grew, about six times over. What brought the ratio down was inflation, together with rules that kept the interest on government bonds low, a policy economists later called financial repression.[^budgets][^liquidation] Without the rise in prices the debt would have been larger than four years of output by the end of it.
+The second decline, from the end of the Second World War to 1990, worked in another way. Output grew faster than in the nineteenth century, but the debt in pounds also grew, about six times over. What brought the ratio down was inflation, together with rules that kept the interest on government bonds low, a policy economists later called financial repression.[^budgets][^liquidation] Without the rise in prices the debt would have been larger than four years of output by the end of it.
 
 Who paid depends on the route. After 1822 the bondholders were paid in money that kept its value, and taxpayers carried the interest for three generations. After 1946 the people who held fixed-rate government bonds were repaid in pounds that had lost most of what they could buy.
 
 ## America Paid Off Its Debt Once
 
-The new federal government started in 1790 with the debts of the War of Independence, which came to more than a third of the young country's output. It paid them down in peacetime, and by 1835 the debt was briefly gone altogether, after years of selling federal land and cutting the budget.[^treasury] It did not stay that way. The federal debt as a share of the economy since 1790:
+The new federal government started in 1790 with the debts of the War of Independence, which came to more than a third of the young country's output. It paid them down in peacetime, and by 1835 the debt was briefly gone altogether, after years of selling federal land and cutting the budget.[^treasury] It did not stay that way. Measured against the economy, the federal debt has gone up and down many times since:
 
 {% capture code_us %}
 ```python
@@ -153,13 +153,13 @@ gdp_change = gdp["1939"] / gdp["1929"] - 1
 ```
 {% endcapture %}
 {% include ft-chart.html id="dh-us" src="/assets/data/article-charts.json" label="Federal debt of the United States as a share of GDP, 1790 to 2024" code=code_us mcp="What was the central government debt of the United States as a share of GDP in each year from 1790 to 2024 according to the Global Macro Database, in which year was it highest, and in which year was it lowest?" %}
-**The American debt rose with each large war and fell in the peace after it, with one exception.** The Civil War and the First World War each added more than a quarter of a year's output.[^treasury] The exception is the Great Depression of the 1930s. With no war at all, the ratio rose almost as much as in the Civil War, partly because the government borrowed more and partly because the economy it was measured against was about a tenth smaller at the end of the decade than at the start.
+**Up to the 1970s the American debt rose with each large war and fell in the peace after it, with one exception.** The Civil War and the First World War each added more than a quarter of a year's output.[^treasury] The exception is the Great Depression of the 1930s. With no war at all, the ratio rose almost as much as in the Civil War, partly because the government borrowed more and partly because the economy it was measured against was about a tenth smaller at the end of the decade than at the start.
 
 The Second World War took the debt to its highest point, a little over a year's output in 1946. In the almost three decades after it the ratio fell, into the high inflation of the 1970s, while the debt itself kept growing in dollars. That story has its own article, [The US Never Paid Off Its Second World War Debt](/articles/us-debt-after-second-world-war). The rise that follows on the chart, in the 1980s and early 1990s, came in peacetime.
 
 ## Then and Now: Two Crises Took the Place of a War
 
-At the end of both series the debt rises as it used to in a large war, and none of the wars of those years came close in scale to the seven before. The banking crisis of 2008 and the pandemic of 2020 did it instead:
+At the end of both series the debt rises as it used to in a large war, yet no war of those years came close in scale to the seven before. This time it was the banking crisis of 2008 and the pandemic of 2020:
 
 {% capture code_then_now %}
 ```python
@@ -203,13 +203,13 @@ for country in countries:
 ```
 {% endcapture %}
 {% include ft-chart.html id="dh-then-now" src="/assets/data/article-charts.json" label="Central government debt of the United Kingdom and the United States as a share of GDP, 1990 to 2025, with debt, real GDP and the GDP deflator of each country from 2007 to 2024" code=code_then_now mcp="Using the Global Macro Database, what was the central government debt of the United Kingdom and of the United States as a share of GDP in each year from 2007 to 2025, and how did the debt in national currency, real GDP and the GDP deflator of each country change between 2007 and 2024?" %}
-**Between 2007 and 2024 the debt of both countries went from about two fifths of a year's output to about a full year.** In the British series only the two world wars added more. Most of it came in two bursts, in the years after the banks failed and in the year of the pandemic, when governments paid wages and supported businesses while much of the economy was closed.[^treasury]
+**Between 2007 and 2024 the debt of both countries went from about two fifths of a year's output to about a full year.** In the British series only the two world wars added more. Most of it came in two bursts, in the years after the banks failed and during the pandemic, when governments paid wages and supported businesses while much of the economy was closed.[^treasury]
 
 The same split as before shows why it stuck. The debt became between four and five times as large in pounds and in dollars, while the value of each economy roughly doubled, with prices up by about half. In 2025, the latest year in the data, the federal debt of the United States was about 103% of GDP, slightly higher again than a year earlier. The British central government series ends in 2024, at just over 100%.
 
-For anyone who looks at a government's debt, the thing to watch is how fast the debt grows next to how fast the economy grows in money terms, and how much of the latter is prices. Both debts are in the country's own currency, which is what lets growth and inflation work on them at all. A debt tied to another currency gets no such help, as [Mexico's dollar-linked bills showed in the Tequila crisis of 1994](/articles/tequila-crisis-1994).
+For anyone who looks at a government's debt, the thing to watch is how fast the debt grows next to how fast the economy grows in money terms, before inflation is taken out, and how much of that growth is just higher prices. The British and American debts are in each country's own currency, which is what lets growth and inflation work on them at all. A debt tied to another currency gets no such help, as [Mexico's dollar-linked bills showed in the Tequila crisis of 1994](/articles/tequila-crisis-1994).
 
-That wars caused the earlier rises is my reading of the timing, since the data has the debt per year and not what the money was spent on. The declines after 1822 and 1946 each needed decades in which the economy grew faster than the debt, and at the end of the data neither country had started on one.
+That wars caused the earlier rises is my own reading of the timing. The data shows the debt year by year, not what the money was spent on. The declines after 1822 and 1946 each needed decades in which the economy grew faster than the debt, and at the end of the data neither country had started on one.
 
 [^bank]: [Bank of England, our history](https://www.bankofengland.co.uk/about/history){:target="_blank"}
 [^budgets]: [Economics Observatory, what can we learn from the past about how to pay for a crisis](https://www.economicsobservatory.com/what-can-we-learn-past-about-how-pay-crisis){:target="_blank"}

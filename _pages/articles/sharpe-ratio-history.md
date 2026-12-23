@@ -4,7 +4,7 @@ seo_title: "Sharpe Ratio History: Stocks, Bonds and Houses Since 1870"
 date: 2031-01-07 15:00:00 +0100
 last_modified_at: 2028-03-09
 permalink: /articles/sharpe-ratio-history
-excerpt: "Over a century, US shares paid about twice as much for their risk as government bonds, and a mix of the two a little more. Most other countries show the same, but over ten years the ranking flips often."
+excerpt: "Over a century, US shares paid about twice as much for their risk as government bonds, and a mix of the two a little more. Shares also led bonds in most other countries, but over ten years the ranking flips often."
 description: "Sharpe ratio history: since 1927 US shares paid about twice as much for their risk as Treasury bonds and a 60/40 mix a little more, and shares led bonds in most of 16 markets since 1870."
 layout: single
 classes: wide-sidebar article-document
@@ -13,7 +13,7 @@ collection: article
 tags: [Risk & Derivatives, Tested on Data]
 share: true
 series: ideas
-standfirst: "Shares earn more than bonds because they swing more. William Sharpe's ratio asks how much more per unit of that swing, and a century of returns in the US and 16 other markets gives the answer."
+standfirst: "Shares earn more than bonds because they swing more. William Sharpe's ratio asks how much more per unit of that swing, and a century of returns in 16 markets, the US among them, gives the answer."
 key_points:
   - "From 1927 to 2025 US shares paid about twice as much for their risk as ten-year Treasury bonds, and a 60/40 mix of the two a little more than shares alone."
   - "In most of 16 markets since 1870, shares also paid more for their risk than government bonds."
@@ -30,13 +30,13 @@ cover:
 
 From 1927 to 2025 the US stock market returned about twice as much a year as ten-year Treasury bonds. It also swung up and down more than twice as much, so the higher return came with far more risk.
 
-Which asset paid best for the risk it carried? William Sharpe's ratio answers that by dividing the extra return an asset earned above a safe rate by how much it swung. Over a century, US shares paid about twice as much per unit of risk as bonds, and a mix of the two did a little better still. Most other countries show the same. That is what the textbooks say: higher risk earns a higher return, and spreading money over assets that don't move together improves the deal. Over ten years, though, the measure jumps around so much that it says little, and housing looks better than it is because its prices are smoothed.
+Which asset paid best for the risk it carried? William Sharpe's ratio answers that by dividing the extra return an asset earned above a safe rate by how much it swung. Over a century, US shares paid about twice as much per unit of risk as bonds, and a mix of the two did a little better still. In most other countries shares also paid more than bonds. That is what the textbooks say: higher risk earns a higher return, and spreading money over assets that don't move together improves the deal. Over ten years, though, the measure jumps around so much that it says little, and housing looks better than it is because its measured prices move more smoothly than real ones.
 
 I use Kenneth French's US market and Treasury bill returns from 1926, Robert Shiller's ten-year Treasury yield, and the yearly returns of shares, government bonds, housing and bills in 16 markets from 1870 to 2020 from the Jordà-Schularick-Taylor database. The test covers whole asset classes before costs and taxes. It doesn't cover single funds, or whether volatility is the right measure of risk for every investor.
 
 ## Shares Paid About Twice as Much per Unit of Risk as Bonds
 
-William Sharpe proposed the measure in [Mutual Fund Performance](https://doi.org/10.1086/294846){:target="_blank"} (Journal of Business, 1966) as a way to rank funds. In [The Sharpe Ratio](https://web.stanford.edu/~wfsharpe/art/sr/sr.htm){:target="_blank"} (Journal of Portfolio Management, 1994) he noted that others had started calling it by his name. It is the average return above Treasury bills divided by how much that extra return swings from year to year, its volatility. Put simply, it says how much extra return an investor got for every unit of swing they sat through. Over the century since 1927 the order was clear:
+William Sharpe proposed the measure in [Mutual Fund Performance](https://doi.org/10.1086/294846){:target="_blank"} (Journal of Business, 1966) as a way to rank funds. In [The Sharpe Ratio](https://web.stanford.edu/~wfsharpe/art/sr/sr.htm){:target="_blank"} (Journal of Portfolio Management, 1994) he noted that others had started calling it by his name. The ratio is the average return above Treasury bills divided by how much that extra return swings from year to year, its volatility. Put simply, it says how much extra return an investor got for every unit of swing they sat through. Over the century since 1927 the order was clear:
 
 {% capture code_us %}
 ```python
@@ -77,15 +77,15 @@ volatility = yearly.std()
 {% endcapture %}
 {% include ft-chart.html id="shr-us" src="/assets/data/article-charts.json" label="Sharpe ratio, return and volatility of US shares, ten-year Treasury bonds and a 60/40 mix, 1927 to 2025, and before and after 1966" code=code_us mcp="What were the yearly Mkt-RF and RF returns in Kenneth French's US factor data from 1927 to 2025?" %}
 
-**US shares paid about twice as much for their risk as Treasury bonds, with a ratio of 0.44 against 0.23.** Shares earned a much higher return and swung much more, and even after dividing one by the other they came out ahead.
+**US shares paid about twice as much for their risk as Treasury bonds, with a ratio of 0.44 against 0.23.** Shares earned a much higher return and swung much more, and they still came out ahead after the return was divided by the swing.
 
 A 60/40 mix of the two did a little better than shares alone, which is what theory predicts. Harry Markowitz showed in 1952 that combining assets that don't move in step lowers risk by more than it lowers return, so a mix can pay more per unit of risk than anything in it. Shares and bonds moved only loosely together. Over the whole century the mix's lead over shares is small enough to be chance, but it points the way the theory says.
 
-The ratio of shares was also about the same after Sharpe published his paper as before. That is to be expected, because the measure is a yardstick, with no pattern in it for investors to trade away.
+The ratio of shares was also about the same after Sharpe published his paper in 1966 as before. That is to be expected, because the measure is a yardstick, with no pattern in it for investors to trade away.
 
 ## Over Ten Years the Ranking Flipped Often
 
-A century of data gives a fairly precise ratio. Ten years do not, and the ratios of shares and bonds moved a lot from one decade to the next:
+A century of data gives a fairly precise ratio. Ten years of data do not, and the ratios of shares and bonds moved a lot from one decade to the next:
 
 {% capture code_rolling %}
 ```python
@@ -124,7 +124,7 @@ bonds_ahead = (rolling_sharpe["Bonds"] > rolling_sharpe["Stocks"]).mean()
 
 Most of that movement is chance. Ten years of returns are too few to tell an asset that pays well for its risk from one that was lucky, so one decade says little about the next.
 
-The decade to 2025 shows how fast it can turn. Shares ended it well ahead, while bonds earned less than bills, because the rate rises of 2022, when the Federal Reserve fought the highest inflation in four decades, wiped out years of coupons. Ten years earlier, bonds had been ahead.
+The decade to 2025 shows how fast it can turn. Shares ended it well ahead, while bonds earned less than bills, because the rate rises of 2022, when the Federal Reserve fought the highest inflation in four decades, wiped out years of interest payments. In the decade to 2015, ten years earlier, bonds had been ahead.
 
 ## Shares Beat Bonds per Unit of Risk in Most Markets
 
@@ -209,19 +209,19 @@ result = pd.DataFrame(rows).T.sort_values("Housing", ascending=False)
 {% endcapture %}
 {% include ft-chart.html id="shr-housing" src="/assets/data/article-charts.json" label="Sharpe ratio of housing as measured and unsmoothed, and of shares, in 16 markets, 1870 to 2020" code=code_housing mcp="What were the yearly real total returns of housing in France, Japan, Sweden and the United States from 2010 to 2020, in the Jorda-Schularick-Taylor data?" %}
 
-**Correcting for the smoothing cut the ratio of housing by almost a third.** A house price index is built from appraisals and sales spread over months, so it moves more slowly than any single house would trade. One year's return partly repeats the last, which hides some of the swings.
+**Correcting for the smoothing cut the ratio of housing by almost a third.** A house price index is built from appraisals and sales spread over months, so it moves more slowly than the price of any single house. One year's return partly repeats that of the year before, which hides some of the swings.
 
 Even corrected, housing stayed ahead of shares in almost every market, so smoothing is only part of the story. The rest is risk that volatility doesn't see. A national index is spread over millions of homes, while an owner holds one or a few. Next to that, buying and selling a house costs several percent, money in one is hard to get out quickly, and the rents are estimates. Nobody could have earned the index return as measured.
 
-The same trap catches bonds. From 1942 to 1951 the Federal Reserve held long-term Treasury yields at about 2.5% to help finance the war, and with the price held still, US bonds hardly swung at all. That is why they look so much better before 1966 than after it in the US data.
+The same trap catches bonds. From 1942 to 1951 the Federal Reserve held long-term Treasury yields at about 2.5% to help finance the war, and with the price held still, US bonds hardly swung at all. That helps explain why US bonds look so much better before 1966 than after it.
 
 ## What This Means for an Asset Allocation
 
-Over a century the Sharpe ratio confirms what the textbook says. Shares paid more for their risk than government bonds in the US and in most other markets, and a mix of the two paid a little more than shares alone. **For a long-run assumption, history supports a ratio of about 0.3 to 0.45 for shares and about 0.2 for government bonds, with a mix at or a little above shares.**
+Over a century the Sharpe ratio confirms what the textbook says. Shares paid more for their risk than government bonds in the US and in most other markets, and in the US a mix of the two paid a little more than shares alone. **For a long-run assumption, history supports a ratio of about 0.3 to 0.45 for shares and about 0.2 for government bonds, with a mix at or a little above shares.**
 
-Over ten years the same measure can't separate a good asset from a lucky one. A fund with a high ratio over a decade may have nothing more on offer than one with a low ratio, so a ten-year track record says more about the decade than about the asset.
+Over ten years the same measure can't separate a good asset from a lucky one. A fund with a high ratio over a decade may be no better than one with a low ratio, so a ten-year track record says more about the decade than about the asset.
 
-The trap to watch is anything whose price doesn't move every day: housing, private equity, private credit, or a bond market whose price is held by policy. Their ratios look high because their swings are measured low. Before comparing them with listed assets, I would correct the returns for smoothing and add the costs of buying, selling and waiting to sell. The thing to check next to the ratio is how much one year's return repeats the last: the more it does, the more the swings are understated.
+The trap to watch is anything whose price doesn't move every day: housing, private equity, private credit, or a bond market whose price is held by policy. Their ratios look high because their swings are understated. Before comparing them with listed assets, I would correct the returns for smoothing and add the costs of buying, selling and waiting to sell. The thing to check next to the ratio is how much one year's return repeats the last: the more it does, the more the swings are understated.
 
 ### Data and method
 
@@ -231,7 +231,7 @@ The trap to watch is anything whose price doesn't move every day: housing, priva
 
 **What I did to it:** the US Sharpe ratios use calendar-year returns from 1927 to 2025, the average excess return over bills divided by its standard deviation. The ten-year windows use monthly returns from January 1953, annualised by multiplying the monthly ratio by the square root of 12. In the 16 markets each ratio uses the years that market has data for, which leaves out 1923 in Germany and gaps around the world wars, and starts some markets later. Housing is unsmoothed with David Geltner's method: each year's return minus its first-order autocorrelation times last year's return, divided by one minus that autocorrelation.
 
-**Limits:** returns are before costs, fees and taxes. Volatility treats gains and losses alike and misses crashes that come rarely, so the ratio understates the risk of assets with large, sudden losses. The bond and housing ratios depend on how smooth their data are, as the last section shows.
+**Limits:** returns are before costs, fees and taxes. Volatility treats gains and losses alike and misses crashes that come rarely, so the ratio understates the risk of assets with large, sudden losses. The bond and housing ratios depend on how smooth their data are, as the housing section shows.
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library. The Python button on each chart shows the code and the MCP button a question about the data behind it.
 
