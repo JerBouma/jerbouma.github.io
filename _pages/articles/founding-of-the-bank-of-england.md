@@ -25,13 +25,13 @@ cover:
 
 In the summer of 1694 England had been at war with France for five years, and the money was running out. William III, the Dutch prince who had taken the English throne in the revolution of 1688, was fighting Louis XIV in the Low Countries, and the taxes Parliament voted could not keep up with the cost of the armies and the fleet. On 27 July 1694 a group of London lenders received a royal charter as the Bank of England, and their whole capital went straight to the government as a loan. In the Bank's own words, it was "primarily founded to fund the war effort against France".[^boe]
 
-A loan to a king at war was nothing new, and many such loans had ended badly for the lenders. What made this one different, and what did the state get from the company beyond its first loan? The answer took a century to play out, and it says a lot about why some governments can borrow far more than others. I follow it in the yearly series of the Bank of England's millennium dataset, from 1689 to 2016, and close with France a century later.
+A loan to a king at war was nothing new, and many such loans had ended badly for the lenders. What made this one different, and what did the state get from the company beyond its first loan? The answers took a century to play out, and they say a lot about why some governments can borrow far more than others. I follow the story in the yearly series of the Bank of England's millennium dataset, from 1689 to 2016, and close with France a century later.
 
 ## A Tax Law Created a Bank
 
 The Bank came out of a tax law. The Act of 1694 put new duties on the tonnage of ships and on beer and other liquors, to reward those who would advance money "towards the carrying on the Warr against France".[^act] Most of that money, £1.2 million, was to come from subscribers who would be made into a company, "The Governor and Company of the Banke of England", and Parliament set aside £100,000 a year from the duties to pay them. That came to 8% interest, plus a small fee for managing the loan. The Bank opened its doors a few days after the charter, in a rented hall in the City, since it had no building of its own.
 
-The war was eating money far faster than any one loan could supply. The debt of the government over the years of the war:
+The war was eating money far faster than any one loan could supply it. The debt of the government over the years of the war:
 
 {% capture code_debt %}
 ```python
@@ -63,13 +63,13 @@ borrowing_of_1696_to_gdp = borrowed[1696] / data["Nominal GDP of England at mark
 {% endcapture %}
 {% include ft-chart.html id="f94-debt" src="/assets/data/article-charts.json" label="Public debt of England at the end of each year in millions of pounds, 1691 to 1720, and the amount the government borrowed in each year, 1689 to 1720" code=code_debt mcp="What were the UK public sector debt and the public sector net lending or borrowing in millions of pounds in each year from 1689 to 1720 according to the Bank of England's millennium of macroeconomic data?" %}
 
-**The Bank's loan paid for only a small part of the war, less than a tenth of all the borrowing.** The public debt grew more than six-fold in six years, and by the peace of 1697 the government owed more than £20 million.
+**The Bank's loan paid for only a small part of the war, less than a tenth of what the government borrowed for it.** The public debt grew more than six-fold in six years, and by the peace of 1697 the government owed more than £20 million.
 
 What set the Bank apart was the form of its loan. Earlier lenders had depended on the word of the king, and Charles II had stopped repayments to the London goldsmiths in 1672, which ruined several of them. This time Parliament had tied a tax to the interest by law, and the lenders were a company that would still be there the next time the Treasury came asking.
 
 ## Lenders Came to Trust the State
 
-The 8% of 1694 was the price of that doubt. From the early 1700s the dataset follows the yield the government paid on its long-term loans, next to the rate the Bank itself charged:
+The 8% of 1694 was the price of the doubt about being repaid. From the early 1700s the dataset follows the yield the government paid on its long-term loans, next to the rate the Bank itself charged:
 
 {% capture code_yield %}
 ```python
@@ -103,13 +103,13 @@ interest_at_3_percent = debt_1713 * 0.03, debt_1713 * 0.03 / gdp_1713
 {% endcapture %}
 {% include ft-chart.html id="f94-yield" src="/assets/data/article-charts.json" label="Yield on long-term government loans in Great Britain as the average of each year from 1703, and Bank Rate at the end of each year, 1694 to 1760" code=code_yield mcp="What were the yield on consols or long-term government bonds and Bank Rate in the United Kingdom in each year from 1694 to 1760 according to the Bank of England's millennium of macroeconomic data?" %}
 
-**Within thirty years of the charter the government borrowed for the long term at 3%, little more than a third of what it paid in 1694.** The way down was not straight. During the War of the Spanish Succession, England's next war with Louis XIV, the yield rose to almost 9% in 1711, when the government borrowed more in one year than ever before. After the Peace of Utrecht ended that war in 1713 it fell quickly, and through the 1720s and 1730s it stayed close to 3%. For a state that already owed tens of millions, that difference decided how much of its tax income went on interest.
+**Within thirty years of the charter the government borrowed for the long term at 3%, little more than a third of what it paid in 1694.** The way down was not straight. During the War of the Spanish Succession, England's next war with Louis XIV, the yield rose to almost 9% in 1711, when the government borrowed more in one year than ever before. After the Peace of Utrecht ended that war in 1713 it fell quickly, and through the 1720s and 1730s it stayed close to 3%. For a state that already owed tens of millions, the difference between paying 9% and 3% decided how much of its tax income went on interest.
 
-Why lenders came to ask so much less is a question the series cannot answer. The best-known explanation is that of the economists Douglass North and Barry Weingast. After the revolution of 1688 Parliament controlled taxes and spending, so the king could no longer walk away from a debt on his own, and lenders priced that in.[^nw] The Bank fits that story as the place where the creditors were organised and close to the Treasury. That is a reading of the timing, and peace and a growing London money market have their part in it too.
+Why lenders came to ask so much less is a question the series cannot answer. The best-known explanation is that of the economists Douglass North and Barry Weingast. After the revolution of 1688 Parliament controlled taxes and spending, so the king could no longer walk away from a debt on his own, and lenders were willing to ask less.[^nw] The Bank fits that story as the place where the creditors were organised and close to the Treasury. That is a reading of the timing, and peace and a growing London money market played their part too.
 
 ## The Company Outgrew Its First Loan
 
-The company that was set up around one loan did not stay small. It issued notes, took deposits, discounted the bills of merchants and kept lending to the government, and within two years Parliament allowed it to almost double its capital. By the 1730s it had become a large part of the economy:
+The company that was set up around one loan did not stay small. It issued notes, took deposits, bought merchants' bills before they fell due, and kept lending to the government, and within two years Parliament allowed it to almost double its capital. By the 1730s it had become a large part of the economy:
 
 {% capture code_balance %}
 ```python
@@ -133,9 +133,9 @@ next_year_above_that = balance_sheet.loc[1733:][balance_sheet.loc[1733:] > centu
 {% endcapture %}
 {% include ft-chart.html id="f94-balance" src="/assets/data/article-charts.json" label="Total assets of the Bank of England as a share of nominal GDP, 1701 to 1800" code=code_balance mcp="What was the balance sheet of the Bank of England as a share of nominal GDP in each year from 1701 to 1800 according to the Bank of England's millennium of macroeconomic data?" %}
 
-**In a generation the Bank grew from a small lender into a balance sheet the size of a fifth of the economy.** In 1734 it moved into its own building on Threadneedle Street, where it still stands.[^boe] In the dataset its balance sheet did not reach that size again until the years after the financial crisis of 2008, when the Bank bought government bonds on a large scale.
+**In a generation the Bank grew from a small lender into a company whose assets were worth about a fifth of a year's output.** In 1734 it moved into its own building on Threadneedle Street, where it still stands.[^boe] In the dataset its balance sheet did not reach that size again until the years after the financial crisis of 2008, when the Bank bought government bonds on a large scale.
 
-All this time the Bank was a private company. Its stock belonged to shareholders who received a dividend, and the state only took it over in 1946, after the Second World War.[^boe] For two and a half centuries the government's banker was owned by people who lent to the government. That gave the lenders a seat close to the Treasury, and it gave the Treasury one address for its short-term borrowing.
+All that time the Bank was a private company. Its stock belonged to shareholders who received a dividend, and the state only took it over in 1946, after the Second World War.[^boe] For two and a half centuries the government's banker was owned by people who lent to the government. That gave the lenders a seat close to the Treasury, and it gave the Treasury one address for its short-term borrowing.
 
 ## Every War Added Debt and the Lenders Stayed
 
@@ -179,9 +179,9 @@ highest_debt = data["Debt to GDP"].idxmax(), data["Debt to GDP"].max()
 {% endcapture %}
 {% include ft-chart.html id="f94-century" src="/assets/data/article-charts.json" label="Public debt of Great Britain as a share of nominal GDP, 1700 to 1800, the yield on long-term government loans and consols, 1703 to 1800, and the long-term yield and ten-year gilt yield up to 2025" code=code_century mcp="What were the UK public sector debt as a share of nominal GDP (measure 1) and the yield on consols or long-term government bonds in each year from 1700 to 1800 according to the Bank of England's millennium of macroeconomic data, how did that yield continue up to 2016, and what was the yearly long-term interest rate of the United Kingdom from 1960 to 2025?" %}
 
-**Late in the century Britain owed almost one and a half times its yearly output and still borrowed at less than 6%.** In 1711, when it owed less than 60% of GDP, it had paid more. A plain rule of credit says that more debt makes a borrower dearer. In this century a long record of paying on time counted for more than the size of the debt.
+**Late in the century Britain owed almost one and a half times its yearly output and still borrowed at less than 6%.** In 1711, when it owed less than 60% of a year's output, it had paid more. A plain rule of lending says that the more a borrower owes, the more it has to pay. In the eighteenth century a long record of paying on time counted for more than the size of the debt.
 
-The wars also show the limit. In every one of them the yield rose, and in 1797, with French troops landing in Wales and a run on its gold, the Bank had to stop paying out gold for its notes, which I describe in [the Bank Restriction Act of 1797](/articles/bank-restriction-act-1797).
+The wars also show the limit of that. In every one of them the yield rose, and in 1797, with French troops landing in Wales and a run on its gold, the Bank had to stop paying out gold for its notes, which I describe in [the Bank Restriction Act of 1797](/articles/bank-restriction-act-1797).
 
 The yield on long British loans went much higher in the twentieth century, to about 15% in 1974, when inflation took off after the first oil crisis, and much lower, to well under 1% for the ten-year gilt in 2020, when the pandemic closed the economy. In 2025 the ten-year gilt yielded about 4.6% on average, more than the 3% that a government at peace paid in the 1720s.
 
@@ -213,11 +213,11 @@ lowest, highest = bank_rate.idxmin(), bank_rate.idxmax()
 
 **From 1719 to 1821 Bank Rate stood at 5% at the end of every single year.** A law of 1714 allowed no more than 5% on a loan, so the Bank could not charge more, and it did not charge less.[^usury] A rate that cannot go up is of little use for steering anything.
 
-That changed after the wars with Napoleon, once the Bank was back on gold. In the decades up to the First World War it moved its rate often, between 2% and 8%, to protect its gold reserve, and through that it moved every other short rate in London. The function that the Bank is best known for came more than a century after the charter and was nowhere in the Act of 1694. The formal step came later still, in 1997, when the government handed the Bank the task of setting the rate, and I describe elsewhere [what that decision did to gilt yields](/articles/bank-of-england-independence-1997).
+That changed after the wars with Napoleon, once the Bank was back on gold. In the decades up to the First World War it moved its rate often, between 2% and 8%, to protect its gold reserve, and with it the other short-term rates in London. The job the Bank is best known for, steering the economy with that rate, came more than a century after the charter and was nowhere in the Act of 1694. The formal step came later still, in 1997, when the government handed the Bank the task of setting the rate, and I describe elsewhere [what that decision did to gilt yields](/articles/bank-of-england-independence-1997).
 
 ## Then and Now: France Followed After a Default
 
-A century after London, Paris went through the same sequence from a much worse start. In 1797 the French republic, bankrupt after years of revolution and war, paid off two thirds of its debt in paper that soon lost its value and kept only one third on the books. Two years later Napoleon Bonaparte took power, and early in 1800 a group of bankers founded the Banque de France at his instigation, with private capital. In 1803 it received the right to issue notes in Paris.[^bdf] The French yield next to the British one:
+A century after London, Paris went through the same sequence from a much worse start. In 1797 the French republic, bankrupt after years of revolution and war, paid off two thirds of its debt in paper that soon lost its value and kept only one third on the books. Two years later Napoleon Bonaparte took power, and early in 1800 a group of bankers founded the Banque de France at his urging, with private capital. In 1803 it received the right to issue notes in Paris.[^bdf] The French yield next to the British one:
 
 {% capture code_france %}
 ```python
@@ -243,11 +243,11 @@ smallest_gap_to_1825 = gap.loc[1798:1825].idxmin(), gap.loc[1798:1825].min()
 {% endcapture %}
 {% include ft-chart.html id="f94-france" src="/assets/data/article-charts.json" label="Yield on long-term government debt in France and in Britain in each year from 1798 to 1830" code=code_france mcp="What was the long-term interest rate of France in each year from 1798 to 1830 according to the Global Macro Database, and what was the yield on consols in the United Kingdom in those years according to the Bank of England's millennium of macroeconomic data?" %}
 
-**France got its borrowing cost down in less than a decade, from over a third a year to about 6%.** England had needed close to thirty years to go from 8% to 3%, but France started from a default that had left lenders expecting the worst.
+**France got its borrowing cost down in less than a decade, from more than a third a year to about 6%.** England had needed close to thirty years to go from 8% to 3%, but France started from a default that had left lenders expecting the worst.
 
-The bank was not the only thing that changed in those years. The whole of the public finances was reorganised under Bonaparte, and the data shows the timing and cannot tell these apart. What it does show is how long a default is remembered: for a quarter of a century France paid more than Britain, even though Britain owed well over 100% of its GDP at the time.
+The Banque de France was not the only change of those years. The whole of the public finances was reorganised under Bonaparte, and the data shows the timing but cannot separate the effects. What it does show is how long a default is remembered: in every year up to 1830 France paid more than Britain, even though Britain owed well over 100% of its GDP at the time.
 
-Both cases leave a professional with the same things to watch. The first is the gap between the yield of a government and that of the borrower lenders trust most, since that gap is the price of doubt about being paid. The second is who stands between the Treasury and its lenders, and whether a tax is set aside for the interest. England in 1694 and France in 1800 changed those arrangements first and saw the yield follow over years. The debt itself kept growing in both countries, and the lenders went along with it as long as the interest came in on time.
+Both cases leave a professional with the same things to watch. The first is the gap between the yield of a government and that of the borrower lenders trust most, since that gap is the price of doubt about being paid. The second is who stands between the Treasury and its lenders, and whether a tax is set aside for the interest. England in 1694 and France in 1800 changed those arrangements first, and the yield followed over the years. The debt itself kept growing in both countries, and the lenders went along with it as long as the interest came in on time.
 
 [^boe]: [Bank of England, our history](https://www.bankofengland.co.uk/about/history){:target="_blank"}
 [^act]: [Act of 1694, 5 & 6 William and Mary, chapter 20, Statutes of the Realm (British History Online)](https://www.british-history.ac.uk/statutes-realm/vol6/pp483-495){:target="_blank"}

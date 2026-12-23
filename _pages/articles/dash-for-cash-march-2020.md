@@ -24,7 +24,7 @@ cover:
   license: "https://creativecommons.org/licenses/by/2.0/"
 ---
 
-In early March 2020 the new coronavirus had left China. Northern Italy was going into lockdown, the World Health Organization was days away from calling the outbreak a pandemic, and share prices had been falling for two weeks. Investors did what they had done in earlier crises: they sold shares and bought US Treasuries, the bonds of the American government. Bond prices rose, and the interest rate they pay, the yield, fell to the lowest since the Treasury's daily records begin in 1990.
+By early March 2020 the new coronavirus had spread well beyond China. Northern Italy was going into lockdown, the World Health Organization was days away from calling the outbreak a pandemic, and share prices had been falling for two weeks. Investors did what they had done in earlier crises: they sold shares and bought US Treasuries, the bonds of the American government. Bond prices rose, and their yield, the interest an investor earns by buying at that price, fell to its lowest level since the Treasury's daily records began in 1990.
 
 Then, in the middle of March, that stopped working. The Financial Stability Board later called what followed the 'dash for cash'. This is the story of those days, of who was selling and why, and of how it ended. The 10-year and 30-year Treasury yields and the S&P 500 through the spring of 2020:
 
@@ -59,11 +59,11 @@ shares = close.loc["2020-03-18"] / close.loc["2020-03-09"] - 1
 
 A rise in a yield is a fall in the price of the bond, so an investor who held both shares and long Treasuries lost money on both. The timing made it stranger. On Sunday 15 March the Federal Reserve, the American central bank, cut its interest rate to zero, the second cut in two weeks.[^fed15] A lower rate normally pushes bond yields down. Instead, on the Tuesday after, the 10-year yield had its largest rise in a single day since 1996.
 
-For almost two years after the dash for cash the yield stayed below 2%, and it went a little lower once more in the summer of 2020. It climbed quickly from 2022, when inflation came back and the Federal Reserve raised its rate. It came close to 5% in October 2023. At the end of December 2025 it stood at 4.18%, nearly eight times its low of March 2020.
+The yield stayed below 2% for almost two years after the dash for cash, and in the summer of 2020 it even fell just below the low of March. It climbed quickly from 2022, when inflation came back and the Federal Reserve raised its rate. It came close to 5% in October 2023. At the end of December 2025 it stood at 4.18%, nearly eight times its low of March 2020.
 
 ## Usually the Money Runs Into Treasuries
 
-How odd was this? I looked at every day since 1990 on which the S&P 500 had lost a tenth or more of its value over seven trading days, the length of the rise in yields in 2020, and at what the 10-year yield did over the same days. Each bar is one of those days:
+How odd was this? The rise in yields in 2020 took seven trading days. So I looked at every day since 1990 on which the S&P 500 had lost a tenth or more of its value over seven trading days, and at what the 10-year yield did over the same days. Each bar is one of those days:
 
 {% capture code_windows %}
 ```python
@@ -96,13 +96,13 @@ median_change = falls["10-year yield"].median()
 
 **On about seven in ten of those days the yield had fallen, and the rise of March 2020 is the largest of them all.**
 
-That is the pattern of August 1998, when Russia stopped paying its debts, of the weeks after the attacks of September 2001 and of August 2011, when S&P took away the top credit rating of the United States. Each time the money that left shares went into Treasuries, even in 2011, when the credit of the US government itself was in question.
+That is the pattern of August 1998, when Russia stopped paying its debts, of the weeks after the attacks of September 2001 and of August 2011, when the rating agency S&P took away the top credit rating of the United States. Each time the money that left shares went into Treasuries, even in 2011, when the credit of the US government itself was in question.
 
 Outside March 2020 the largest rises came in October 2008, a month after the collapse of Lehman Brothers, and in June 2022. In June 2022 inflation was the highest in forty years and the bond market expected the Federal Reserve to raise its rate quickly, which is bad news for shares and bonds at the same time. In March 2020 that reason was missing, since the central bank had just cut its rate to zero.
 
 ## Investors Swapped Long Bonds for Bills
 
-If investors had sold Treasuries out of fear of inflation, it would show in the price of inflation-protected Treasuries, which pay a fixed yield on top of inflation, the real yield. The ordinary yield minus the real yield is the inflation at which both bonds pay the same. The real yield and that inflation, and the yields of the shortest Treasury bills and the longest bonds:
+If investors had sold Treasuries because they feared inflation, it would show in the price of inflation-protected Treasuries. These pay a fixed yield on top of inflation, called the real yield. The ordinary yield minus the real yield is the rate of inflation at which both kinds of bond pay the same, or the inflation priced into them. The real yield and that inflation, next to the yields of the shortest Treasury bills and the longest bonds:
 
 {% capture code_real %}
 ```python
@@ -135,9 +135,9 @@ bills_and_bonds = treasury[["1 Month", "10 Year", "30 Year"]]
 
 **The bond that protects against inflation was sold even harder than the ordinary one.**
 
-The real yield rose by more than a full percentage point in under two weeks, more than at any time since that series starts in 2003. So the inflation priced into the bonds fell, and fear of rising prices can't have been the reason for the selling.
+The real yield rose by more than a full percentage point in under two weeks, the biggest such rise since that series begins in 2003. So the inflation priced into the bonds fell, and fear of rising prices can't have been the reason for the selling.
 
-The money went to the shortest bills. A Treasury bill that is repaid within a month is almost cash, and late in March investors accepted a yield of zero on it, while they sold the 30-year bond of the same government. The credit of the United States was the same on both. What investors gave up was time to maturity, and the harder a bond was to sell, the more they had to give up to sell it.
+The money went to the shortest bills. A Treasury bill that is repaid within a month is almost cash, and late in March investors accepted a yield of zero on it, while they sold the 30-year bond of the same government. Both carried the credit of the United States. Investors were getting rid of long maturities, and the harder a bond was to sell, the lower the price they had to accept for it.
 
 ## Everyone Needed Dollars at the Same Time
 
@@ -175,13 +175,13 @@ in_dollars = (rates.loc["2020-03-09"] / rates.loc["2020-03-18"] - 1).sort_values
 
 Gold fell too, as did the bonds of companies and of American cities. Gold and long Treasuries had both gained in the weeks before, which made them the easiest holdings to sell at a profit to cover losses elsewhere.
 
-Most of all, the world needed dollars. Banks and companies around the world had borrowed in dollars, and to help them, central banks outside the United States sold the Treasuries they held in their reserves. Lorie Logan of the New York Fed later said that these foreign official accounts "were also large net sellers", and that American investment funds sold almost $200 billion of Treasuries in the first quarter.[^logan] It is the same need for dollars that [emptied Mexico's reserves in 1994](/articles/tequila-crisis-1994), this time in dozens of countries at once.
+Most of all, the world needed dollars. Banks and companies in many countries had borrowed in dollars, and to help them, central banks outside the United States sold the Treasuries they held in their reserves. Lorie Logan of the New York Fed later said that foreign official accounts, meaning central banks and governments abroad, "were also large net sellers", and that American investment funds sold almost $200 billion of Treasuries in the first quarter.[^logan] It is the same need for dollars that [emptied Mexico's reserves in 1994](/articles/tequila-crisis-1994), this time in dozens of countries at once.
 
-Hedge funds were selling as well. Economists at the Bank for International Settlements pointed to "forced selling of treasury securities by investors who had attempted to exploit small yield differences", funds that held Treasuries with borrowed money against futures and had to unwind when prices moved against them.[^bis] All of it had to pass through the dealers, the large banks that buy from one investor and sell to another, and they could not take on that much. The prices show what was sold and when, and the names of the sellers come from these accounts.
+Hedge funds were selling as well. Economists at the Bank for International Settlements pointed to "forced selling of treasury securities by investors who had attempted to exploit small yield differences". These funds had bought Treasuries with borrowed money and sold futures against them, and they had to close both positions when prices moved against them.[^bis] All of it had to pass through the dealers, the large banks that buy from one investor and sell to another, and they could not take on that much. The prices show what was sold and when, and the names of the sellers come from the reports quoted here.
 
 ## The Federal Reserve Became the Buyer
 
-The cut to zero on 15 March came with a promise to buy hundreds of billions of dollars of Treasuries, and the yields of the days after show it was not enough. On Monday 23 March the Federal Reserve dropped the amounts and said it would buy "in the amounts needed to support smooth market functioning".[^fed23] The Federal Reserve's balance sheet and its policy rate through 2019 and 2020:
+The cut to zero on 15 March came with a promise to buy hundreds of billions of dollars of Treasuries, and the yields of the days after show it was not enough. On Monday 23 March the Federal Reserve dropped the fixed amounts and said it would buy "in the amounts needed to support smooth market functioning".[^fed23] The Federal Reserve's balance sheet and its policy rate through 2019 and 2020:
 
 {% capture code_fed %}
 ```python
@@ -210,11 +210,11 @@ policy_rate = policy_rate.loc["2019-01-02":"2020-12-31"]
 
 By June it had added almost $3 trillion. Most of it was Treasuries and mortgage bonds, and the rest was loans to banks and dealers and dollars lent to other central banks, so that they no longer had to sell Treasuries to get them. By the day the limit was dropped the 10-year yield was back below 1%, and by the end of April it was close to its low again.
 
-A central bank usually buys bonds to push interest rates down and help the economy. In March 2020 it bought them because the market in which every other dollar asset is priced had stopped working, and it stood in for the dealers. That is my reading of the order of events. The balance sheet shows how much was bought and when, and it can't show what yields would have done without it.
+A central bank usually buys bonds to push interest rates down and help the economy. In March 2020 it bought them because the Treasury market, against which every other dollar asset is priced, had stopped working. The central bank stood in for the dealers. That is my reading of the order of events. The balance sheet shows how much was bought and when, and it can't show what yields would have done without it.
 
 ## Then and Now: A Different Kind of Sell-Off in April 2025
 
-Five years later yields rose again in a fall of shares. On 2 April 2025 the American government announced tariffs on imports from nearly every country, and within a week the S&P 500 had lost about an eighth of its value. The 10-year yield first fell and then rose by almost half a percentage point in a week. The 10-year yield after its low in both years, and the dollar against the euro over the same days:
+Five years later yields rose again while shares fell. On 2 April 2025 the American government announced tariffs on imports from nearly every country, and within a week the S&P 500 had lost about an eighth of its value. The 10-year yield first fell and then rose by almost half a percentage point in a week. The 10-year yield after its low in both years, and the dollar against the euro over the same days:
 
 {% capture code_then_now %}
 ```python
@@ -253,11 +253,11 @@ dollar = dollar / dollar.iloc[0] * 100
 
 **This time the dollar fell together with Treasuries, and the shortest bills did not move.**
 
-At first sight it looked like March 2020. The series from the earlier sections say otherwise. Nobody was paying up for cash, and almost all of the rise in the yield was in the real yield. In 2020 investors sold Treasuries to hold dollars. In 2025 they sold dollar assets and did not keep the dollars.
+At first sight it looked like March 2020. The measures from the earlier sections tell a different story. Investors were not paying extra to hold cash, and almost all of the rise in the yield was in the real yield. In 2020 investors sold Treasuries to hold dollars. In 2025 they sold dollar assets and did not keep the dollars.
 
 The Federal Reserve bought nothing in those weeks, and its balance sheet stayed flat. On 9 April the government suspended most of the new tariffs, and by the end of the month the 10-year yield had come down most of the way again.
 
-I take from the two episodes that a rising Treasury yield in a sell-off needs a second look before it gets a name. I would put three series next to it: the yield on the shortest bill, the dollar against other large currencies and the real yield. When bills go to zero and the dollar rises, investors are short of cash, and a central bank can end it by buying, as it did in 2020. When bills stay put and the dollar falls, investors want less of the country's debt, and buying bonds doesn't solve that. A note of caution is due here: in 2025 the yield started from about 4%, and in 2020 from about half a percent, so the two markets did not start from the same place.
+I take from the two episodes that a rising Treasury yield in a sell-off needs a second look before it gets a name. I would put three series next to it: the yield on the shortest bill, the dollar against other large currencies and the real yield. When bill yields go to zero and the dollar rises, investors are short of cash, and a central bank can end it by buying, as it did in 2020. When bill yields stay put and the dollar falls, investors want less of the country's debt, and buying bonds doesn't solve that. A note of caution is due here: in 2025 the yield started from about 4%, and in 2020 from about half a percent, so the two markets did not start from the same place.
 
 [^fsb]: [Financial Stability Board, Holistic Review of the March Market Turmoil, 17 November 2020](https://www.fsb.org/2020/11/holistic-review-of-the-march-market-turmoil/){:target="_blank"}
 [^fed15]: [Federal Reserve, statement of 15 March 2020](https://www.federalreserve.gov/newsevents/pressreleases/monetary20200315a.htm){:target="_blank"}
@@ -273,7 +273,7 @@ I take from the two episodes that a rising Treasury yield in a sell-off needs a 
 
 **What I did to it:** I took 9 March 2020 as the start because it is the day of the low of 0.54%, and counted seven trading days to the high of 18 March. I calculated changes in yields in percentage points and subtracted the real from the nominal yield. For every trading day since 1990 I took the change of the S&P 500 and of the 10-year yield over seven trading days and kept the days with a fall in shares of 10% or more. Fund prices are closing prices without interest or dividends. I inverted the exchange rates to the value of each currency in dollars, filled days without a quote with the last rate and left out currencies that did not move against the dollar. Total assets are converted from millions of dollars to dollars.
 
-**Limits:** daily closing values hide the moves within a day, and in March 2020 those were large. The 50 days with a fall in shares of 10% overlap, so they stand for about a dozen sell-offs and not for 50 separate ones. Bond funds closed below the value of their holdings in those days, which makes their falls larger than those of the bonds. The nominal minus the real yield mixes expected inflation with the lower liquidity of inflation-protected Treasuries. The prices and yields show what was sold and when, and the names of the sellers come from the sources I quote.
+**Limits:** daily closing values hide the moves within a day, and in March 2020 those were large. The 50 days with a fall in shares of 10% or more overlap, so they stand for about a dozen sell-offs and not for 50 separate ones. Bond funds closed below the value of their holdings in those days, which makes their falls larger than those of the bonds. The nominal minus the real yield mixes expected inflation with the lower liquidity of inflation-protected Treasuries. The prices and yields show what was sold and when, and the names of the sellers come from the sources I quote.
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which reads all of these datasets directly ([Fixed income docs](/projects/financetoolkit/docs/fixedincome), [Economics docs](/projects/financetoolkit/docs/economics)). The Python button on each chart shows the code and the MCP button a question that returns the same data.
 
