@@ -167,7 +167,7 @@ rolling = changes["Real yield"].rolling(36).corr(changes["Gold"])
 print(changes.loc[:"2021-12"].corr().iloc[0, 1], changes.loc["2022-01":].corr().iloc[0, 1])
 ```
 {% endcapture %}
-{% include ft-chart.html id="gry-changes" src="/assets/data/article-charts.json" label="Correlation of monthly changes in the gold price and the US 10-year real yield over the past three years, December 2005 to December 2025" code=code_changes mcp="Using the World Bank gold price in US dollars and the US Treasury 10-year real yield, what was the correlation of their monthly changes from February 2003 to December 2021, and from January 2022 to December 2025?" %}
+{% include ft-chart.html id="gry-changes" src="/assets/data/article-charts.json" label="Correlation of monthly changes in the gold price and the US 10-year real yield over the past three years, January 2006 to December 2025" code=code_changes mcp="Using the World Bank gold price in US dollars and the US Treasury 10-year real yield, what was the correlation of their monthly changes from February 2003 to December 2021, and from January 2022 to December 2025?" %}
 
 **A rise of a tenth of a percentage point in the real yield in a month came with a gold price about 1% lower, before 2022 and after it.** That link is far too strong to be chance. Gold still reacted to each move in the real yield, but from a price that kept rising for other reasons. The link did weaken in 2025, a year in which the real yield ended about where it began and gold rose by more than half after inflation.
 
@@ -204,7 +204,7 @@ for country, price in gold.items():
 print(pd.DataFrame(rolling).loc["1992-12":"2025-12"].iloc[::12].round(2))
 ```
 {% endcapture %}
-{% include ft-chart.html id="gry-markets" src="/assets/data/article-charts.json" label="Correlation of the gold price and the 10-year real yield over five years in the US, Britain and Germany, 1989 to 2025" code=code_markets mcp="Using the Bank of England 10-year real yield of index-linked gilts and the World Bank gold price in pounds after UK inflation, what was the correlation of the two from January 1988 to December 2002, and from January 2003 to December 2021?" %}
+{% include ft-chart.html id="gry-markets" src="/assets/data/article-charts.json" label="Correlation of the gold price and the 10-year real yield over five years in the US, Britain and Germany, December 1992 to December 2025" code=code_markets mcp="Using the Bank of England 10-year real yield of index-linked gilts and the World Bank gold price in pounds after UK inflation, what was the correlation of the two from January 1988 to December 2002, and from January 2003 to December 2021?" %}
 
 **In Britain before 2003 the link came and went, and in the late 1990s it even ran the wrong way.** The British real yield fell in those years and gold fell with it. At the time European central banks were selling large amounts of gold, until they agreed in 1999 to limit their sales.
 
