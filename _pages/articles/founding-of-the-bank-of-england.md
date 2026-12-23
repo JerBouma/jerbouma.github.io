@@ -181,7 +181,7 @@ highest_debt = data["Debt to GDP"].idxmax(), data["Debt to GDP"].max()
 
 **Late in the century Britain owed almost one and a half times its yearly output and still borrowed at less than 6%.** In 1711, when it owed less than 60% of a year's output, it had paid more. A plain rule of lending says that the more a borrower owes, the more it has to pay. In the eighteenth century a long record of paying on time counted for more than the size of the debt.
 
-The wars also show the limit of that. In every one of them the yield rose, and in 1797, with French troops landing in Wales and a run on its gold, the Bank had to stop paying out gold for its notes, which I describe in [the Bank Restriction Act of 1797](/articles/bank-restriction-act-1797).
+The wars also show the limits of that trust. In every one of them the yield rose, and in 1797, with French troops landing in Wales and a run on its gold, the Bank had to stop paying out gold for its notes, which I describe in [the Bank Restriction Act of 1797](/articles/bank-restriction-act-1797).
 
 The yield on long British loans went much higher in the twentieth century, to about 15% in 1974, when inflation took off after the first oil crisis, and much lower, to well under 1% for the ten-year gilt in 2020, when the pandemic closed the economy. In 2025 the ten-year gilt yielded about 4.6% on average, more than the 3% that a government at peace paid in the 1720s.
 

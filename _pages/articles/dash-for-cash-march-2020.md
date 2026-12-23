@@ -135,7 +135,7 @@ bills_and_bonds = treasury[["1 Month", "10 Year", "30 Year"]]
 
 **The bond that protects against inflation was sold even harder than the ordinary one.**
 
-The real yield rose by more than a full percentage point in under two weeks, the biggest such rise since that series begins in 2003. So the inflation priced into the bonds fell, and fear of rising prices can't have been the reason for the selling.
+The real yield rose by more than a full percentage point in under two weeks, the biggest such rise since that series began in 2003. So the inflation priced into the bonds fell, and fear of rising prices can't have been the reason for the selling.
 
 The money went to the shortest bills. A Treasury bill that is repaid within a month is almost cash, and late in March investors accepted a yield of zero on it, while they sold the 30-year bond of the same government. Both carried the credit of the United States. Investors were getting rid of long maturities, and the harder a bond was to sell, the lower the price they had to accept for it.
 
