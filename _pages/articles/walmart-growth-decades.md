@@ -13,7 +13,7 @@ collection: article
 tags: [Fundamental Analysis, Company History]
 share: true
 series: company
-standfirst: "For a hundred years Sears was where America went shopping. A discounter that had started in the small towns of Arkansas, where the big chains did not bother to build, took that place from it in less than three decades."
+standfirst: "For a hundred years Sears was where America went shopping. A discounter that started in the small towns of Arkansas, where the big chains did not bother to build, took over that role in less than three decades."
 cover:
   image: /assets/images/articles/walmart-growth-decades/cover.jpg
   alt: "A brick corner building and a white shopfront with the sign Walton's 5-10 on a town square at dusk, with cars parked along the street."
@@ -36,7 +36,7 @@ The stores came in clusters. Each one stood no more than a day's drive from a la
 
 ## Past Sears in Five Years
 
-Walmart went public in 1970 to pay for new stores, and in 1983 it added Sam's Club, a warehouse club that sold in bulk to small businesses and families. Every year the new stores added more sales than the year before:
+Walmart went public in 1970 to pay for new stores, and in 1983 it added Sam's Club, a warehouse club that sold in bulk to small businesses and families. Sales grew every year, and until the middle of the 1990s each year added more than the one before:
 
 {% capture code_revenue %}
 ```python
@@ -84,7 +84,7 @@ roe = roe.loc["1985":"2000"]
 
 The return on equity is a company's profit as a share of the money its shareholders have put in and left in the business. On this measure Dayton Hudson came out behind. Every dollar that Walmart had in stores, stock and trucks brought in about $2.80 of sales a year, against less than $1.90 at Dayton Hudson, because its shelves emptied and were refilled so much faster.
 
-**From 1985 to 2000 Walmart kept about 5 cents less of each dollar of sales than Dayton Hudson, and it still earned more than half as much again on its shareholders' money.** Next to that, Walmart's own gross margin slipped over these years as it kept its prices low while it grew, and most of the profit it kept went into new stores. Part of the gap is the department stores that Dayton Hudson also owned, which charge more and sell more slowly than any discount chain.
+**From 1985 to 2000 Walmart kept about 5 cents less of each dollar of sales than Dayton Hudson, and it still earned more than half as much again on its shareholders' money.** Walmart's own gross margin also slipped over these years, as it kept its prices low while it grew, and most of the profit it held on to went into new stores. Part of the gap with Dayton Hudson comes from the department stores that it also owned, which charge more and sell more slowly than any discount chain.
 
 ## Growth Slowed After Walton
 
@@ -112,13 +112,15 @@ price = close / close.loc["1976-01-02"] * 100
 {% endcapture %}
 {% include ft-chart.html id="wmt-price" src="/assets/data/article-charts.json" label="Daily closing price of Walmart and the S&P 500 with 2 January 1976 set to 100, 1976 to 2000 and 1976 to 2025" code=code_price mcp="What were the closing prices of Walmart (WMT) and the S&P 500 (^GSPC) on 2 January 1976, 18 December 1992, 3 January 1995, 28 December 1999 and 31 December 2025?" %}
 
-In the middle of the 1990s Walmart's sales grew by about an eighth a year, after a quarter or more for most of the decade before, and its operating profit fell to about 4 cents on each dollar. The shares lost more than a third of their value between the end of 1992 and the start of 1995, in years when the S&P 500 went up. The Supercenters and the stores abroad got growth going again, and from the end of 1996 to the end of 1999 the share price rose about sixfold.
+In the middle of the 1990s Walmart's sales grew far more slowly than before. Its operating profit, what is left after the costs of running the business, fell to about 4 cents on each dollar of sales. The shares lost more than a third of their value between the end of 1992 and the start of 1995, in years when the S&P 500 went up. The Supercenters and the stores abroad got growth going again, and from the end of 1996 to the end of 1999 the share price rose about sixfold.
 
-**At its peak on 28 December 1999 a Walmart share was worth about 1,400 times its price at the start of 1976, against 16 times for the S&P 500.** That price had run ahead of the business. Walmart's sales kept rising after 2000, but the shares did not close above their 1999 peak again until the summer of 2012. On 31 December 2025 a share was worth about 6,600 times its 1976 price, and the S&P 500 about 75 times, both without dividends.
+**At its peak on 28 December 1999 a Walmart share was worth about 1,400 times its price at the start of 1976, against 16 times for the S&P 500.**
+
+That price had run ahead of the business. Walmart's sales kept rising after 2000, but the shares did not close above their 1999 peak again until the summer of 2012. On 31 December 2025 a share was worth about 6,600 times its 1976 price, and the S&P 500 about 75 times, both without dividends.
 
 ## Then and Now: Amazon Passed Walmart
 
-Three decades later Walmart was the one being caught. Amazon started out selling books online in 1995, and like Walmart before it, it sold for less, built its own warehouses and delivery network, and put its profits back into growth for many years. Its revenue came closer every year:
+Three decades later Walmart was the one being caught. Amazon started out selling books online in 1995. Like Walmart before it, the company sold for less, built its own warehouses and delivery network, and put its profits back into growth for many years. Its revenue came closer every year:
 
 {% capture code_then_now %}
 ```python
@@ -143,7 +145,7 @@ revenue = revenue.loc["2015":"2025"]
 
 **Amazon's revenue of $716.9 billion in 2025 passed Walmart's $713.2 billion for the year to January 2026, the first time it was the larger of the two.**[^npr] Much of that lead came from Amazon's cloud computing business, which rents out computing power to other companies and has nothing to do with shops. Walmart itself kept about 4 cents of every dollar of sales as operating profit in the year to January 2026, close to what it earned in the middle of the 1990s.
 
-In both cases the sales figures crossed only after years in which the challenger grew far faster than the leader. Walmart paid for its growth with a thin margin on goods that sold quickly, and Amazon with a cloud business that earned the money its shops did not. In a retailer I would watch the return on its shareholders' money next to the gross margin, because a low margin is only a weakness when the goods sit on the shelves.
+Both times, the sales figures crossed only after years in which the challenger grew far faster than the leader. Walmart paid for its growth with a thin margin on goods that sold quickly, and Amazon with a cloud business that earned the money its shops did not. When I look at a retailer, I would watch the return on its shareholders' money next to the gross margin, because a low margin is only a weakness when the goods sit on the shelves.
 
 [^time]: [Time, "Mr. Sam Stuns Goliath", by Janice Castro, 25 February 1991](https://content.time.com/time/subscriber/article/0,33009,972405-1,00.html){:target="_blank"}
 [^history]: [Walmart, "Walmart History"](https://corporate.walmart.com/about/history){:target="_blank"}

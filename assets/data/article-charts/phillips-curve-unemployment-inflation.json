@@ -2238,7 +2238,7 @@
    "source": "Global Macro Database",
    "note": [
     "A correlation of -1 means that the two always move in opposite directions, 0 that they have nothing to do with each other and 1 that they always move together. Between about -0.6 and 0.6 a correlation over ten years can simply be chance, and between about -0.4 and 0.4 one over thirty years.",
-    "With the change in inflation instead of its level, 20 of the twenty are below zero from 1961 to 1983."
+    "With the change in inflation instead of its level, all twenty are below zero from 1961 to 1983."
    ],
    "tabs": [
     {

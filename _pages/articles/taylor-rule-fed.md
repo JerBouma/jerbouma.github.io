@@ -28,17 +28,17 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In the first quarter of 2022 the Federal Reserve kept its interest rate close to zero, while prices without food and energy had gone up 5.5% in a year. The best-known rule for setting that rate asked for almost 10%.
+In the first quarter of 2022 the Federal Reserve kept its interest rate close to zero, while prices without food and energy had gone up 5.5% in a year. The best-known rule for setting that rate, the Taylor rule, asked for almost 10%.
 
 How closely did the Fed follow the Taylor rule? It came close for a few years around 1990, and in most other years it was more than a percentage point away. The rate was below the rule during the inflation of the 1970s, above it while that inflation was brought down, and far below it again in 2021 and 2022.
 
-That matters to anyone who forecasts interest rates or judges whether money is cheap. The rule is a yardstick. A gap shows that the Fed did something else, and whether that was a mistake is a separate question. I compare the two per quarter from 1960 to 2025, and per year for eleven countries from 1985.
+That matters to anyone who forecasts interest rates or judges whether money is cheap. The rule is a yardstick. A gap shows that the Fed did something else, and whether that was a mistake is a separate question. I compare the Fed's rate with the rule quarter by quarter from 1960 to 2025, and year by year for eleven countries from 1985.
 
 ## The Rule Came Close for Six Years
 
-John Taylor, an economist at Stanford, published the rule in 1993. It starts from a neutral rate, the interest rate that neither speeds up nor slows down the economy, which Taylor put at 2% after inflation. With inflation at 2%, the rule therefore gives a rate of 4%. Every point of inflation above 2% adds one and a half points to it, and a weak economy takes some off. Taylor wrote that it fitted what the Fed had done ["remarkably well"](https://web.stanford.edu/~johntayl/Papers/Discretion.PDF){:target="_blank"}.
+John Taylor, an economist at Stanford, published the rule in 1993. It starts from a neutral rate, the interest rate that neither speeds up nor slows down the economy. Taylor put it at 2% on top of inflation, so with inflation at 2% the rule gives a rate of 4%. Every point of inflation above 2% adds one and a half points to it, and a weak economy takes some off. Taylor wrote that it fitted what the Fed had done ["remarkably well"](https://web.stanford.edu/~johntayl/Papers/Discretion.PDF){:target="_blank"}.
 
-The Fed printed the rule in its [Monetary Policy Report of June 2025](https://www.federalreserve.gov/monetarypolicy/2025-06-mpr-part2.htm){:target="_blank"} with unemployment as the measure of a weak economy, and that is the version I use. Every point of unemployment above its natural rate, the level that fits a healthy economy, takes a point off the rate. In Taylor's own years the two went up and came down together:
+The Fed printed the rule in its [Monetary Policy Report of June 2025](https://www.federalreserve.gov/monetarypolicy/2025-06-mpr-part2.htm){:target="_blank"} with unemployment as the measure of a weak economy, and that is the version I use. For inflation I take core inflation, the rise in prices without food and energy. Every point of unemployment above its natural rate, the level that fits a healthy economy, takes a point off the rate. In the years Taylor looked at, the Fed's rate and the rule went up and came down together:
 
 {% capture code_fit %}
 ```python
@@ -130,7 +130,7 @@ The textbook says that cheap money leads to higher inflation later, and the data
 
 ## After 1979 the Rate Moved More Than Inflation
 
-The most useful part of the rule is how strongly it reacts. When inflation goes up by a point, the rate goes up by one and a half. What counts is the rate after inflation, the interest rate minus the rise in prices, which is what borrowing really costs. If the rate goes up by less than inflation, borrowing becomes cheaper exactly when prices rise faster. This is known as the Taylor principle, and the rate after inflation shows when the Fed kept to it:
+The most useful part of the rule is how strongly it reacts. When inflation goes up by a point, the rate goes up by one and a half. The reason is that the real cost of borrowing is the rate after inflation: the interest rate minus the rise in prices. If the rate goes up by less than inflation, borrowing becomes cheaper exactly when prices rise faster. Raising the rate by more than inflation is known as the Taylor principle, and the rate after inflation shows when the Fed kept to it:
 
 {% capture code_real %}
 ```python
@@ -210,11 +210,11 @@ gap = rate - rule
 
 **In the first quarter of 2022 the Fed's rate was almost 10 points below the rule, the widest gap since 1960.** Nearly all of that came from inflation, and only a small part from the tight labour market.
 
-The Fed began to raise its rate in March 2022, by more than 5 points in a year and a half. By then inflation had come down and so had the rule, and at the end of 2024 the two were less than a point apart. So the gap closed from both sides, and the rate never went near 10%. The Fed did raise its rate a lot, and next to that, prices that had gone up because of supply problems and the war in Ukraine stopped rising as fast. The data can't tell how much each of the two did.
+The Fed began to raise its rate in March 2022, by more than 5 points in a year and a half. By then inflation had come down and so had the rule, and at the end of 2024 the two were less than a point apart. So the gap closed from both sides, and the rate never went near 10%. While the Fed raised its rate a lot, prices that had gone up because of supply problems and the war in Ukraine also stopped rising as fast. The data can't tell how much each of the two did to bring inflation down.
 
 ## Other Central Banks Did the Same in 2022
 
-Was this only the Fed? The same rule can be calculated for other countries, with yearly consumer prices and the OECD's estimate of how far each economy was from what it can sustain:
+Was this only the Fed? The same rule can be calculated for other countries, with yearly consumer prices and the OECD's estimate of how far each economy's output was from what it can sustain:
 
 {% capture code_banks %}
 ```python
@@ -241,11 +241,11 @@ below_the_rule = (gap < 0).sum(axis=1)
 
 **In 2022 all eleven countries had a policy rate below the rule, from about 5 points in Japan to 14 in Germany, which has the rate of the European Central Bank.**
 
-The years before the pandemic look alike. From 2016 to 2019 every one of the eleven was below the rule in every year. When so many central banks are on the same side for so long, the 2% that Taylor took for the neutral rate after inflation may have become too high.
+The years before the pandemic show the same pattern. From 2016 to 2019 every one of the eleven was below the rule in every year. When so many central banks are on the same side for so long, the 2% that Taylor took for the neutral rate after inflation may have become too high.
 
 ## One Rule Gives Several Answers
 
-That is the first place where the rule misleads. The neutral rate can't be observed, so it has to be estimated, and economists of the New York Fed and the Federal Reserve Board put it well below Taylor's 2% after 2008. The measure of inflation is a second choice, and both move the outcome:
+The neutral rate is the first place where the rule can mislead. It can't be observed, so it has to be estimated, and economists of the New York Fed and the Federal Reserve Board put it well below Taylor's 2% after 2008. The measure of inflation is a second choice, and both move the outcome:
 
 {% capture code_inputs %}
 ```python
@@ -286,19 +286,19 @@ pandemic = gaps.loc["2021Q1":"2022Q4"].mean()
 {% endcapture %}
 {% include ft-chart.html id="tay-inputs" src="/assets/data/article-charts.json" label="The Taylor rule with three sets of inputs, 2000 to 2025" code=code_inputs mcp="What was the Holston-Laubach-Williams natural rate of interest for the United States at the end of every year from 2000 to 2025?" %}
 
-**Depending on the measure of inflation and the neutral rate, the rule gave answers almost 2 points apart on average since 2000.** The years 2003 to 2005 show what that does to a debate. Taylor [argued in 2007](https://ideas.repec.org/p/nbr/nberwo/13682.html){:target="_blank"} that the low rate of 2002 to 2005 may have helped to cause the housing boom. Ben Bernanke, then chairman of the Fed, [answered in 2010](https://www.federalreserve.gov/newsevents/speech/bernanke20100103a.htm){:target="_blank"} that the Fed should look at expected inflation, which left a much smaller gap. In my figures the gap in those years was about half as large with core inflation as with all consumer prices.
+**Depending on the measure of inflation and the neutral rate, the rule's answers have been almost 2 points apart on average since 2000.** The years 2003 to 2005 show what that does to a debate. Taylor [argued in 2007](https://ideas.repec.org/p/nbr/nberwo/13682.html){:target="_blank"} that the low rate of 2002 to 2005 may have helped to cause the housing boom. Ben Bernanke, then chairman of the Fed, [answered in 2010](https://www.federalreserve.gov/newsevents/speech/bernanke20100103a.htm){:target="_blank"} that the Fed should look at expected inflation, which left a much smaller gap. In my figures the gap in those years was about half as large with core inflation as with all consumer prices.
 
 The large departures don't depend on that choice. The 1970s and the years 2021 and 2022 come out far below the rule in all three versions. A gap of one point says very little, as its sign often depends on the input.
 
 The second trap is hindsight. I use figures after years of revisions, and the Fed had to decide with the first estimates. Athanasios Orphanides showed in 2001 that the rule gives [considerably different advice](https://ideas.repec.org/a/aea/aecrev/v91y2001i4p964-985.html){:target="_blank"} with the data of the time, so part of the gap of the 1970s may come from a wrong idea of how weak the economy was.
 
-The third is the floor. Several times after 2008 the rule asked for a rate below zero. The Fed bought bonds instead, which its interest rate doesn't show, so those years are harder to judge than the gap suggests.
+The third is that interest rates can hardly go below zero. Several times after 2008 the rule asked for a rate below zero. The Fed bought bonds instead, which its interest rate doesn't show, so those years are harder to judge than the gap suggests.
 
 ## What This Means for a Rate Forecast
 
-Taylor himself wrote that following such a rule mechanically "is not practical", and in its report of June 2025 the Fed said it looks at several rules without following any one of them. As a forecast of the next meeting the rule is therefore weak. It does better as a check on a scenario. If inflation goes up by 3 points in a scenario and the policy rate by only 2, the central bank in it reacts more weakly than the Fed of the 1970s did. That can be a fair assumption for a supply shock, as long as it was made on purpose.
+Taylor himself wrote that following such a rule mechanically "is not practical", and in its report of June 2025 the Fed said it looks at several rules without following any one of them. As a forecast of what the Fed will do at its next meeting, the rule is therefore weak. It does better as a check on a scenario. If inflation goes up by 3 points in a scenario and the policy rate by only 2, the central bank in it reacts more weakly than the Fed of the 1970s did. That can be a fair assumption for a supply shock, as long as it was made on purpose.
 
-I would calculate it with at least two measures of inflation and two neutral rates, and only talk about a departure when all of them agree. At the end of 2025 the Fed's rate of 3.9% was more than a point below the rule with Taylor's fixed neutral rate, and almost exactly on it with the estimated one, from the same inflation and the same unemployment.
+I would calculate the rule with at least two measures of inflation and two neutral rates, and only talk about a departure when all of them agree. At the end of 2025 the Fed's rate of 3.9% was more than a point below the rule with Taylor's fixed neutral rate, and almost exactly on it with the estimated one, from the same inflation and the same unemployment.
 
 What I would watch is the rate after inflation when inflation rises. In the 1970s and in 2021 it fell, and both times the Fed had to raise its rate by a lot in the years after.
 
