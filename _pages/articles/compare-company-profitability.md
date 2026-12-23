@@ -4,7 +4,7 @@ seo_title: "Compare Two Companies' Margins, ROIC and ROE in Python"
 date: 2027-06-22 15:00:00 +0200
 last_modified_at: 2027-06-22
 permalink: /articles/compare-company-profitability
-excerpt: "Coca-Cola's operating margin is more than twice PepsiCo's, yet PepsiCo earned the higher return on its capital in nine of the ten years to 2025. Four worked examples in Python with margins, return on invested capital, return on equity and the DuPont analysis."
+excerpt: "In 2025 Coca-Cola's operating margin was more than twice PepsiCo's, yet PepsiCo earned the higher return on its capital in nine of the ten years to 2025. Four worked examples in Python with margins, return on invested capital, return on equity and the DuPont analysis."
 description: "Compare the margins, return on invested capital and return on equity of two companies in Python, and see why a higher margin does not mean a higher return."
 layout: single
 classes: wide-sidebar article-document
