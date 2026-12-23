@@ -4,7 +4,7 @@ seo_title: "Starbucks' 2008 Turnaround: Store Closures, Profits and Shares"
 date: 2030-11-12 15:00:00 +0100
 last_modified_at: 2031-09-02
 permalink: /articles/starbucks-reset-2008
-excerpt: "Howard Schultz came back to Starbucks in January 2008, closed hundreds of stores and halved the spending on new ones. It made its first quarterly loss as a listed company, and two years later its free cash flow was five times as large."
+excerpt: "Howard Schultz came back to Starbucks in January 2008, closed hundreds of stores and halved the spending on new ones. It made its first quarterly loss as a listed company, and by fiscal 2010 its free cash flow was about five times that of 2007."
 description: "How Starbucks turned around in 2008: Schultz's return, 600 store closures, its first quarterly loss and capital spending halved, with the margin back above 13%."
 layout: single
 classes: wide-sidebar article-document
@@ -24,13 +24,13 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-On the evening of 26 February 2008 Starbucks locked the doors of its company-run stores across America for three and a half hours. Inside, the baristas were being taught again how to pour an espresso and steam the milk. Howard Schultz, who had built the company and had come back as its chief executive seven weeks earlier, wanted them to "teach, educate and share our love for coffee".[^training] For the people who followed the shares it was also an admission, from a company that had been opening several stores a day, that the stores it already had were not good enough.
+On the evening of 26 February 2008 Starbucks locked the doors of its company-run stores across America for three and a half hours. Inside, the baristas were being taught again how to pour an espresso and steam the milk. Howard Schultz, who had built the company and had come back as its chief executive seven weeks earlier, wanted them to "teach, educate and share our love for coffee".[^training] The company had been opening several stores a day. For the people who followed the shares, the training evening was also an admission that the stores it already had were not good enough.
 
-What does it cost a chain to stop growing by opening stores, and what does it get back? Starbucks closed hundreds of shops, made its first quarterly loss as a listed company and cut the money it spent on new stores by more than half. Within two years its operating margin was higher than before the trouble, and the cash it kept after investing was about five times as large. For anyone reading the accounts of a chain, it shows how new openings can hide what happens in the old stores. The figures are Starbucks' yearly and quarterly accounts for fiscal 2003 to 2012 and its share price against the S&P 500 from the start of 2006.
+What does it cost a chain to stop growing by opening stores, and what does it get back? Starbucks closed hundreds of shops, made its first quarterly loss as a listed company and cut the money it spent on new stores by more than half. By fiscal 2010 its operating margin was higher than before the trouble, and the cash it kept after investing was about five times as large as in 2007. For anyone reading the accounts of a chain, the story shows how new openings can hide what happens in the old stores. The figures are Starbucks' yearly and quarterly accounts for fiscal 2003 to 2012 and its share price against the S&P 500 from the start of 2006.
 
 ## Stores Opened Faster Than Customers Came
 
-Starbucks listed on the stock market in 1992 with fewer than 200 coffee shops. By the autumn of 2007 there were more than 15,000, and in its fiscal 2007 alone it opened more than 1,300 stores of its own, next to the ones run by licensees in airports, supermarkets and abroad.[^tenk] The sales of each new store added to revenue, which rose by about a fifth that year. What the total hid was that fewer people were coming into the stores that were already open.
+Starbucks listed on the stock market in 1992 with fewer than 200 coffee shops. By the autumn of 2007 there were more than 15,000, and in its fiscal 2007 alone it opened more than 1,300 stores of its own, next to the ones run by licensees in airports, supermarkets and abroad.[^tenk] Each new store added its sales to revenue, which rose by about a fifth that year. What that total hid was that fewer people were coming into the stores that were already open.
 
 Schultz, then the chairman, had warned about it a year earlier. In a memo that leaked to the press, he wrote that the push for growth had led "to the watering down of the Starbucks experience", and that automatic espresso machines, bagged coffee and look-alike stores had taken away "much of the romance and theatre" of the old coffee bars.[^memo] Then the American housing market turned, and fewer people were willing to pay four dollars for a latte.
 
@@ -53,7 +53,7 @@ to_2010 = rebased.loc[:"2010-12-31"]
 {% endcapture %}
 {% include ft-chart.html id="sbx-price" src="/assets/data/article-charts.json" label="Share price of Starbucks against the S&P 500 with 4 January 2008 set to 100, 2006 to 2010 and 2006 to 2025" code=code_price mcp="What were the closing prices of Starbucks (SBUX) and the S&P 500 (^GSPC) on 5 May 2006, 31 December 2007, 4 January 2008, 20 November 2008, 31 December 2010 and 31 December 2025, from Yahoo Finance?" %}
 
-**From its record in May 2006 to the end of 2007, Starbucks' share price fell by about half, while the S&P 500 rose by about a tenth.** The business was still growing, and net income for fiscal 2007 was higher than the year before. What fell was the belief that the growth could go on at the same pace, and a share price that assumed it would had a long way to fall.
+**From its record in May 2006 to the end of 2007, Starbucks' share price fell by about half, while the S&P 500 rose by about a tenth.** The business was still growing, and net income for fiscal 2007 was higher than the year before. What fell was the belief that the growth could go on at the same pace. The share price had assumed that it would, so it had a long way to fall.
 
 ## Schultz Came Back and Closed Stores
 
@@ -82,7 +82,7 @@ net_income = income["Net Income"].loc["2006Q4":"2010Q4"] / 1e6
 
 ## Spending on New Stores Was Cut by More Than Half
 
-The change that saved the most cash was one that customers hardly saw, as Starbucks built far fewer new stores. Capital expenditure is the money a company spends on buildings, fittings and machines, and for a coffee chain most of it goes into new shops. Cash from operations is the money the stores bring in once the coffee, staff and rent are paid. What is left after both is the free cash flow, the cash a company can use to pay off debt, pay dividends or buy back shares:
+The change that saved the most cash was one that customers hardly saw: Starbucks built far fewer new stores. Capital expenditure is the money a company spends on buildings, fittings and machines, and for a coffee chain most of it goes into new shops. Cash from operations is the money the stores bring in once the coffee, staff and rent are paid. What is left after both is the free cash flow, the cash a company can use to pay off debt, pay dividends or buy back shares:
 
 {% capture code_cash %}
 ```python
@@ -102,13 +102,13 @@ free_cash_flow = cash_from_operations - capital_expenditure
 {% endcapture %}
 {% include ft-chart.html id="sbx-cash" src="/assets/data/article-charts.json" label="Cash from operations and capital expenditure of Starbucks, fiscal years 2003 to 2012" code=code_cash mcp="What were the cash flow from operations, the capital expenditure and the free cash flow of Starbucks (SBUX) for each fiscal year from 2003 to 2012, from FinancialModelingPrep?" %}
 
-**Starbucks' capital expenditure fell from about $1.1 billion in fiscal 2007 to under half a billion in fiscal 2009, and by fiscal 2010 its free cash flow was about five times what it had been in 2007.** The cash from the stores hardly dipped, even in the recession, because the shops that were left were the better ones. In 2007 almost all of that cash had gone straight back into new stores. Three years later most of it was left over.
+**Starbucks' capital expenditure fell from about $1.1 billion in fiscal 2007 to under half a billion in fiscal 2009, and by fiscal 2010 its free cash flow was about five times what it had been in 2007.** The cash from the stores hardly dipped, even in the recession, because the shops that were left were the better ones. In 2007 about four fifths of that cash had gone straight back into stores and equipment. Three years later most of it was left over.
 
-McDonald's had done the same thing five years earlier, when [it stopped building so many restaurants in 2003](/articles/mcdonalds-turnaround-2003) and put the money into the ones it had. In both cases the total revenue had kept rising during the bad years, because every new outlet added sales, and the trouble only showed in the sales of the existing ones.
+McDonald's had done the same thing five years earlier, when [it stopped building so many restaurants in 2003](/articles/mcdonalds-turnaround-2003) and put the money into the ones it had. In both cases total revenue had kept rising during the bad years, because every new outlet added sales. The trouble only showed in the sales of the existing ones.
 
 ## The Margin Came Back Higher Than Before
 
-The operating margin is what is left of each dollar of sales after the cost of the coffee, the staff, the rent and the head office. For a chain it shows best whether the stores it already has are earning their keep:
+The operating margin is what is left of each dollar of sales after the cost of the coffee, the staff, the rent and the head office. For a chain, it is one of the best signs of whether the stores it already has are earning their keep:
 
 {% capture code_margin %}
 ```python
@@ -127,17 +127,17 @@ to_2012 = operating_margin.loc["2003":"2012"]
 {% endcapture %}
 {% include ft-chart.html id="sbx-margin" src="/assets/data/article-charts.json" label="Operating margin of Starbucks, fiscal years 2003 to 2012 and 2003 to 2025" code=code_margin mcp="What was the operating margin of Starbucks (SBUX) for each fiscal year from 2003 to 2025, from FinancialModelingPrep?" %}
 
-**Starbucks' operating margin fell from about 11% in fiscal 2007 to under 5% in fiscal 2008, and by fiscal 2010 it was above 13%, higher than in any year before the trouble.** Part of that came from the closures, which removed the stores that lost money, and part from the cuts at the head office and in the way the stores were run. The recovery in the margin came before the recovery in sales: revenue only passed its 2008 level again in fiscal 2010.
+**Starbucks' operating margin fell from about 11% in fiscal 2007 to under 5% in fiscal 2008, and by fiscal 2010 it was above 13%, higher than in any year before the trouble.** Part of that came from the closures, which removed the stores that lost money, and part from cuts at the head office and changes in the way the stores were run. The recovery in the margin came before the recovery in sales: revenue only passed its 2008 level again in fiscal 2010.
 
-The shares followed, and by the end of 2010 they were about three quarters above where they had been before Schultz came back, while the S&P 500 was still about a tenth below.
+The shares followed. By the end of 2010 they were about three quarters above their level before Schultz came back, while the S&P 500 was still about a tenth below its own.
 
-Starbucks grew for a long time after that, and in fiscal 2025, the year to September 2025, its revenue was about $37 billion, more than three times as much as in 2008. Its operating margin that year was about 8%, half that of the year before. It was also the year in which Starbucks again announced store closures and about 900 job cuts, this time under Brian Niccol, who had become chief executive in 2024.[^niccol] At the end of 2025 the shares were about nine times their level of early January 2008, against almost five times for the S&P 500.
+Starbucks grew for a long time after that. In fiscal 2025, the year to September 2025, its revenue was about $37 billion, more than three times that of 2008. Its operating margin, though, was about 8%, half that of the year before. In that year Starbucks again announced store closures, together with about 900 job cuts, this time under Brian Niccol, who had become chief executive in 2024.[^niccol] Even so, at the end of 2025 the shares were about nine times their level of early January 2008, against almost five times for the S&P 500.
 
 ## Then and Now: Under Armour's Founder Came Back
 
 On 13 March 2024 Under Armour, the sportswear company from Baltimore, said that Kevin Plank, who had founded it in 1996 and run it until the start of 2020, would take over again as chief executive from Stephanie Linnartz.[^plank] Like Starbucks, it had chased growth, in its case by selling more and more of its clothes at a discount, and the brand had lost its pull. Plank set out to sell fewer of its clothes at a discount and to cut costs, and in the year to March 2025 its revenue fell by almost a tenth.
 
-Under Armour against the S&P 500 from the day before the news:
+Under Armour against the S&P 500 from the last close before the news:
 
 {% capture code_then_now %}
 ```python
@@ -163,9 +163,9 @@ revenue = income["Revenue"].loc["2023":"2024"] / 1e9
 {% endcapture %}
 {% include ft-chart.html id="sbx-then-now" src="/assets/data/article-charts.json" label="Share price of Under Armour against the S&P 500 with 13 March 2024 set to 100, to 31 December 2025" code=code_then_now mcp="What were the closing prices of Under Armour (UAA) and the S&P 500 (^GSPC) on 13 March 2024, 14 March 2024, 7 November 2024, 20 November 2025 and 31 December 2025, from Yahoo Finance?" %}
 
-**By the end of 2025 Under Armour's shares were about 40% below where they had been before Plank's return was announced, while the S&P 500 had risen by about a third.** The shares fell by about a tenth the day after the news, rose well above their old level in the autumn of 2024 and then fell back as the sales kept shrinking. Starbucks' recovery took about two years to show; at the end of 2025 Plank had been back for less than two.
+**By the end of 2025 Under Armour's shares were about 40% below where they had been before Plank's return was announced, while the S&P 500 had risen by about a third.** The shares fell by about a tenth the day after the news. They rose well above their old level in the autumn of 2024 and then fell back as sales kept shrinking. Starbucks' recovery took about two years to show; at the end of 2025 Plank had been back for less than two.
 
-Both men started by giving up sales to protect the brand. That shows up in the accounts quickly, in lower revenue and in the costs of closing stores or clearing stock. Whether it works shows up later, and the figures I would watch are the sales of the existing stores or of full-price goods, the capital expenditure against the cash from operations, and the margin once the one-off costs have gone.
+Both men started by giving up sales to protect the brand. That shows up in the accounts quickly, in lower revenue and in the costs of closing stores or clearing stock. Whether it works shows up later. The figures I would watch are the sales of the existing stores or of full-price goods, capital expenditure against cash from operations, and the margin once the one-off costs have gone.
 
 [^training]: [ABC News, "Starbucks Shut Down 3.5 Hours for Training", 26 February 2008](https://abcnews.com/WN/story?id=4350603){:target="_blank"}
 [^tenk]: [Starbucks Corporation, annual report on Form 10-K for the fiscal year ended 30 September 2007](https://www.sec.gov/Archives/edgar/data/829224/000095013407024667/v33834e10vk.htm){:target="_blank"}
