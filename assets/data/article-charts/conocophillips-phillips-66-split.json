@@ -3,9 +3,9 @@
   "cop-margins": {
    "type": "tabs",
    "title": "Net margin of ConocoPhillips and Phillips 66",
-   "subtitle": "Net income as a share of revenue, years to 31 December",
+   "subtitle": "Net income as a share of revenue, years to 31 December, ConocoPhillips from continuing operations",
    "note": [
-    "Phillips 66's figures for 2011 come from the accounts it published for its business before the separation. ConocoPhillips' 2011 figure is its profit from continuing operations, the business that stayed with it; for 2012 to 2014 its net income includes small gains from businesses it sold, booked as discontinued operations.",
+    "ConocoPhillips' figures are its revenue and its profit from continuing operations, the business it kept. Its results from Phillips 66 up to the separation and from oil and gas fields it sold later are booked apart, as discontinued operations, and left out. From 2015 the profit from continuing operations equals net income. Phillips 66's figures for 2011 come from the accounts it published for its business before the separation.",
     "In 2011 the two had revenue of about $64 billion (ConocoPhillips) and $197 billion (Phillips 66), and profit of about $7.2 billion and $4.8 billion. The two figures don't add up to the old group's total, because the oil that one half sold to the other is counted in both."
    ],
    "source": "Company filings via FinancialModelingPrep",
@@ -26,11 +26,11 @@
        "name": "ConocoPhillips",
        "data": [
         0.112,
-        0.1454,
-        0.1683,
-        0.1308,
-        -0.1498,
-        -0.1526
+        0.1291,
+        0.1477,
+        0.1106,
+        -0.1478,
+        -0.1502
        ]
       },
       {
@@ -78,20 +78,20 @@
        "name": "ConocoPhillips",
        "data": [
         0.112,
-        0.1454,
-        0.1683,
-        0.1308,
-        -0.1498,
-        -0.1526,
-        -0.0294,
-        0.1718,
-        0.2207,
-        -0.1441,
-        0.1759,
-        0.2372,
-        0.1945,
-        0.1684,
-        0.1351
+        0.1291,
+        0.1477,
+        0.1106,
+        -0.1478,
+        -0.1502,
+        -0.0272,
+        0.1731,
+        0.2228,
+        -0.1413,
+        0.1763,
+        0.238,
+        0.1952,
+        0.1689,
+        0.1355
        ]
       },
       {
@@ -131,7 +131,7 @@
    "subtitle": "Closing prices, 30 April 2012 = 100",
    "note": [
     "All lines are set to 100 at the close of 30 April 2012, the last trading day before the separation. Phillips 66 was already trading on a when-issued basis that day. ConocoPhillips' prices before the separation are adjusted by the data provider for the shares it handed out, so they show only the part that stayed with ConocoPhillips.",
-    "The holding is two ConocoPhillips shares and the one Phillips 66 share they received, valued at the day's closes. Dividends are left out: both companies paid out a large part of their profit, so all lines understate what an owner earned. The longer tabs show the close of each week on a log scale, on which the same percentage move has the same height."
+    "The holding is two ConocoPhillips shares and the one Phillips 66 share they received, valued at the day's closes. Dividends are left out: both companies paid out a large part of their profit, so all lines understate what an owner earned. The longer tabs show the close of each week."
    ],
    "source": "Daily prices via Yahoo Finance",
    "tabs": [
@@ -5596,7 +5596,6 @@
       "2025-12-26",
       "2026-01-02"
      ],
-     "log": true,
      "series": [
       {
        "name": "ConocoPhillips",
@@ -8477,7 +8476,6 @@
       "2025-12-26",
       "2026-01-02"
      ],
-     "log": true,
      "series": [
       {
        "name": "Holding",
@@ -9925,9 +9923,9 @@
   "cop-income": {
    "type": "tabs",
    "title": "Revenue and net income of ConocoPhillips",
-   "subtitle": "Billions of US dollars, years to 31 December",
+   "subtitle": "Billions of US dollars, years to 31 December, net income from continuing operations",
    "note": [
-    "Net income for 2012 to 2014 includes about $1 billion a year from businesses ConocoPhillips sold, booked as discontinued operations. The later years include the companies it bought, among them Concho Resources (2021) and Marathon Oil (2024).",
+    "Net income is the profit from continuing operations. For 2012 it leaves out Phillips 66's results up to the separation, and for 2012 to 2014 about $1 billion a year from oil and gas fields ConocoPhillips sold, both booked as discontinued operations. From 2015 it equals net income. The later years include the companies ConocoPhillips bought, among them Concho Resources (2021) and Marathon Oil (2024).",
     "On 4 February 2016 ConocoPhillips cut its quarterly dividend to 25 cents a share from 74 cents."
    ],
    "source": "Company filings via FinancialModelingPrep",
@@ -9956,11 +9954,11 @@
       {
        "name": "Net income",
        "data": [
-        8.43,
-        9.16,
-        6.87,
-        -4.43,
-        -3.62
+        7.48,
+        8.04,
+        5.81,
+        -4.37,
+        -3.56
        ]
       }
      ],
@@ -10014,20 +10012,20 @@
       {
        "name": "Net income",
        "data": [
-        8.43,
-        9.16,
-        6.87,
-        -4.43,
-        -3.62,
-        -0.85,
-        6.26,
-        7.19,
-        -2.71,
-        8.06,
-        18.62,
-        10.92,
-        9.22,
-        7.96
+        7.48,
+        8.04,
+        5.81,
+        -4.37,
+        -3.56,
+        -0.79,
+        6.3,
+        7.26,
+        -2.65,
+        8.08,
+        18.68,
+        10.96,
+        9.24,
+        7.99
        ]
       }
      ],
@@ -10046,8 +10044,7 @@
    "title": "Share prices of Murphy Oil and Murphy USA against the S&P 500",
    "subtitle": "Closing prices of each week, 29 August 2013 = 100, to 31 December 2019",
    "note": [
-    "All lines are set to 100 at the close of 29 August 2013, the last trading day before Murphy USA was spun off; it was trading on a when-issued basis that day. Murphy Oil's earlier prices are adjusted by the data provider for the shares it handed out. Dividends are left out.",
-    "Murphy Oil's owners received one Murphy USA share for every four Murphy Oil shares."
+    "All lines are set to 100 at the close of 29 August 2013, the last trading day before Murphy USA was spun off; it was trading on a when-issued basis that day. Murphy Oil's earlier prices are adjusted by the data provider for the shares it handed out. Dividends are left out."
    ],
    "source": "Daily prices via Yahoo Finance",
    "x": [
