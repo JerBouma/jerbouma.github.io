@@ -28,9 +28,9 @@ In the autumn of 1981 an American family that wanted to buy a house was quoted m
 
 ## The Fed Let Rates Go Where They Had To
 
-The inflation of the 1970s had several sources. The Federal Reserve had allowed the supply of money to grow too fast for years, and two oil shocks made it worse: the Arab oil embargo of 1973, which quadrupled the price of crude, and the Iranian revolution of 1979, which tripled it again.[^inflation] Each time prices jumped, people came to expect the next jump, and lenders asked more to make up for it.
+The inflation of the 1970s had several sources. The Federal Reserve had allowed the supply of money to grow too fast for years, and two oil shocks made it worse: the Arab oil embargo of 1973, which quadrupled the price of crude, and the Iranian revolution of 1979, which tripled it again.[^inflation] Each time prices jumped, people came to expect the next jump, and lenders asked for higher interest to make up for it.
 
-Paul Volcker became chairman of the Fed in August 1979. On a Saturday evening in October, after an unscheduled meeting, he called a rare press conference and said the Fed would from then on manage the amount of reserves in the banking system instead of the day-to-day level of the federal funds rate, the overnight rate at which banks lend to each other.[^volcker] In plain terms, the Fed would let short-term rates rise as far as it took to bring inflation down. Long-term rates followed them up.
+Paul Volcker became chairman of the Fed in August 1979. On a Saturday evening in October, after an unscheduled meeting, he called a rare press conference and announced a change of method. From then on the Fed would manage the amount of reserves, the money banks hold at the Fed, instead of steering the federal funds rate from day to day. That is the overnight rate at which banks lend to each other.[^volcker] In plain terms, the Fed would let short-term rates rise as far as it took to bring inflation down. Long-term rates followed them up.
 
 The 10-year Treasury yield and the 30-year mortgage rate from 1960:
 
@@ -71,9 +71,9 @@ payment = payment.loc[["1977-01-07", "1981-10-09"]]
 {% endcapture %}
 {% include ft-chart.html id="r81-peak" src="/assets/data/article-charts.json" label="Monthly average 10-year Treasury yield, January 1960 to December 2024, and monthly average rate on new 30-year fixed-rate mortgages in the United States from April 1971, with the gap between them" code=code_peak mcp="What was the long-term interest rate of the United States in each month from January 1977 to December 1982 according to the OECD, in which month was it highest, and what was the 30-year mortgage rate in each week of September to November 1981?" %}
 
-**Within five years the cost of borrowing for a decade had doubled, for the government and for home buyers alike.**
+**Within five years the cost of long-term borrowing had doubled, for the government and for home buyers alike.**
 
-For a household the rate decides what a house costs each month. In early 1977 a 30-year loan of $100,000 came to under $800 a month. At the peak in October 1981 the same loan cost more than $1,550, so a family that could afford a given payment could borrow about half as much as five years before. Mortgage lenders also asked more on top of the Treasury yield than they used to, as a borrower can repay early when rates fall and the lender could not count on earning that rate for long.
+For a household the rate decides what a house costs each month. In early 1977 a 30-year loan of $100,000 cost under $800 a month. At the peak in October 1981 the same loan cost more than $1,550, so a family that could afford a given payment could borrow about half as much as five years before. Mortgage lenders also asked more on top of the Treasury yield than they used to. A borrower can repay early when rates fall, so a lender could not count on earning that high rate for long.
 
 The economy paid for it. A recession started in the summer of 1981 and lasted well into the next year, and by late 1982 almost one in nine Americans who wanted a job was without one.[^recession] Farmers protested at the Fed's headquarters in Washington, and car dealers sent coffins containing the keys of cars they could not sell.[^volcker]
 
@@ -113,17 +113,17 @@ above_14 = long_rate[long_rate > 0.14].index
 {% endcapture %}
 {% include ft-chart.html id="r81-history" src="/assets/data/article-charts.json" label="Long-term US government bond yield, monthly, January 1871 to December 2024, and the number of months at each level of the yield" code=code_history mcp="Using Robert Shiller's US stock market data, what was the long interest rate in each month from 1871 to 2024, how unusual was its level in September 1981 against its own history, and in how many months was it above 10 percent?" %}
 
-**The early 1980s are the only years in the data in which the yield was above 10%.**
+**The years from late 1979 to 1985 are the only ones in the data in which the yield was above 10%.**
 
-For almost a century, until the mid-1960s, the yield moved in a narrow band and never rose above 6%. It passed that old high in the late 1960s, as inflation began to pick up, and it rose above 10% in the month of Volcker's announcement. It came back below 10% in 1985, and in the data up to 2025 it never returned there.
+For almost a century, until the mid-1960s, the yield moved in a narrow band and never rose above 6%. It broke out of that band in the late 1960s, as inflation began to pick up, and it rose above 10% in the month of Volcker's announcement. It came back below 10% in 1985, and in the data up to 2025 it never returned there.
 
-Someone in 1965 who took those hundred years as a guide to what a government bond could yield would have been wrong by a factor of almost three. The history was long, but it held nothing like the inflation of the 1970s, so it said little about what yields could do once prices rose by more than a tenth a year.
+Someone in 1965 who took those hundred years as a guide to what a government bond could yield would have been wrong by a factor of almost three. The history was long, but it held nothing like the inflation of the 1970s, so it said little about what yields could do once prices rose by more than 10% a year.
 
 ## Lenders Expected the Squeeze to Last
 
-A 10-year yield is made of two parts. The first is the average short-term rate that investors expect over those ten years. The second, the term premium, is the extra they ask for tying their money up for so long when rates may turn out differently. Neither part can be observed, so the split comes from a model. I use the one of Tobias Adrian, Richard Crump and Emanuel Moench, which the Federal Reserve Bank of New York estimates for every day from 1961.
+A 10-year yield is made of two parts. The first is the average short-term rate that investors expect over those ten years. The second, the term premium, is the extra they ask for tying their money up for so long when rates may turn out differently. Neither part can be observed, so the split comes from a model. I use the model of Tobias Adrian, Richard Crump and Emanuel Moench, which the Federal Reserve Bank of New York estimates for every day from 1961.
 
-Most of the rise was a higher expected path for short rates, and the premium on top of it grew as well:
+Most of the rise came from investors expecting higher short-term rates, and the premium on top grew as well:
 
 {% capture code_parts %}
 ```python
@@ -157,9 +157,9 @@ inflation_after = (prices.loc["1991-09"] / prices.loc["1981-09"]) ** (1 / 10) - 
 {% endcapture %}
 {% include ft-chart.html id="r81-parts" src="/assets/data/article-charts.json" label="10-year US Treasury yield split into the expected short rate and the term premium by the model of Adrian, Crump and Moench, monthly averages, June 1961 to December 2024" code=code_parts mcp="What were the daily Adrian, Crump and Moench term premium, expected short rate and fitted yield of the 10-year US Treasury in January 1977 and in September 1981, and what was the average of each over those two months?" %}
 
-**At the peak, investors expected short-term rates to stay around 10% for a whole decade, and asked about four points on top of that.**
+**At the peak, investors expected short-term rates to average around 10% for a whole decade, and asked about four percentage points on top of that.**
 
-Inflation was 11% in the year to September 1981, so expecting the Fed to keep rates that high for years was not strange. The premium had its own history. Anyone who had held government bonds since the early 1940s had lost money after inflation over those four decades, and I read the extra four points as what lenders asked after being wrong about inflation for that long. That is my reading; the model gives the size of the premium, not the reason for it.
+Inflation was 11% in the year to September 1981, so expecting the Fed to keep rates that high for years was not strange. Lenders also had a history to go on. Anyone who had held government bonds since the early 1940s had lost money after inflation over those four decades. I read the extra four points as what lenders asked after being wrong about inflation for that long. That is my reading; the model gives the size of the premium, not the reason for it.
 
 In the summer of 1982 the data showed that the recession had bottomed out, and the Fed eased its grip.[^recession] Inflation came down much faster than lenders had feared, and over the ten years after 1981 consumer prices rose by about 4% a year.
 
@@ -167,7 +167,7 @@ In the summer of 1982 the data showed that the recession had bottomed out, and t
 
 From that peak the yield came down for almost four decades, with interruptions such as 1994, when [higher dollar rates made it harder for Mexico to keep its foreign investors](/articles/tequila-crisis-1994). A falling yield pays a bondholder in two ways, through the coupon fixed at the old, high rate and through a higher price for the bond itself.
 
-To measure both, I take a 10-year Treasury bought at the yield of the month, sold a month later and replaced by a new one, with the coupons reinvested, and divide the result by consumer prices. Shares, with dividends reinvested, are the comparison:
+To measure both, I buy a 10-year Treasury at the month's yield, sell it a month later and replace it with a new one, reinvesting the coupons. Dividing by consumer prices gives the return after inflation. Shares, with dividends reinvested, are the comparison:
 
 {% capture code_decline %}
 ```python
@@ -224,7 +224,7 @@ years_lower = (yearly.diff().loc["1982":"2020"] < 0).sum()
 
 Over long periods shares usually earn more than bonds, because their owners carry more risk, and they did so here as well. The bonds did come close, though. Shares were far ahead around 2000, but in early 2009, after the financial crisis had pulled share prices down, the bondholder of 1981 had caught up with them and was briefly ahead, with far smaller swings along the way.
 
-That return could only be earned once. It needed a start above 15% and a fall of almost 15 points, and with the yield below 1% in the summer of 2020, during the first months of the pandemic, there was no such fall left.
+That return could only be earned once. It needed a start above 15% and a fall of almost 15 points, and in the summer of 2020, during the first months of the pandemic, the yield was below 1%. No such fall was left.
 
 ## Then and Now: From Below 1% the Same Bond Lost a Quarter
 
@@ -281,13 +281,13 @@ years_of_coupon = {level: -price_fall[level] / (level * 100) for level in price_
 {% endcapture %}
 {% include ft-chart.html id="r81-then-now" src="/assets/data/article-charts.json" label="10-year US Treasury yield, monthly, January 2019 to December 2024 and to December 2025, and the loss on a 10-year Treasury from its earlier high with coupons reinvested, by months from June 1979 and from July 2020" code=code_then_now mcp="Using Robert Shiller's US stock market data, what was the long interest rate in each month from January 2019 to December 2025, in which months was it lowest and highest, and how does that rise compare with the rise from June 1979 to September 1981?" %}
 
-**The rise after 2020 was smaller than the one into 1981, and it cost the bondholder far more, the largest loss of that bond in the data since 1871.**
+**The rise after 2020 was smaller than the one into 1981, yet it cost the bondholder far more: the largest loss on that bond in the data since 1871.**
 
-The difference comes from where the rise started. A bond with a large coupon pays a big part of its value back early, so a rise in rates hurts its price less, and the coupon soon makes up the damage. At a yield of 15% about four months of coupon covered a rise of one percentage point. Below 1% it took almost 15 years. The bond position of 1979 was back at its high by the spring of 1982.
+The difference comes from where the rise started. A bond with a large coupon pays a big part of its value back early, so a rise in rates hurts its price less, and the coupon soon makes up the damage. At a yield of 15% about four months of coupon made up for the price fall from a rise of one percentage point. Below 1% it took almost 15 years. The bondholder who started in 1979 was back at the earlier high by the spring of 1982.
 
-The one that started in the summer of 2020 had a much longer road back. In December 2025, more than five years later, it was about 14% below its high, with the yield at 4.1%.
+The one who started in the summer of 2020 had a much longer road back. In December 2025, more than five years later, that investment was still about 14% below its high, with the yield at 4.1%.
 
-This is why I would not read the level of a yield on its own. Next to it I would put the two parts the model gives, inflation over the past year, and the coupon as a measure of how much of a rise in rates the bond can absorb.
+This is why I would not read the level of a yield on its own. Next to it I would look at the two parts the model gives, at inflation over the past year, and at the coupon, which shows how much of a rise in rates the bond can absorb.
 
 [^inflation]: [Federal Reserve History, The Great Inflation](https://www.federalreservehistory.org/essays/great-inflation){:target="_blank"}
 [^volcker]: [Federal Reserve History, Volcker's Announcement of Anti-Inflation Measures](https://www.federalreservehistory.org/essays/anti-inflation-measures){:target="_blank"}
