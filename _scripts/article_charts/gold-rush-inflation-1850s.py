@@ -120,6 +120,12 @@ def charts() -> tuple[dict, dict]:
     out["gw-uk"] = {
         "type": "tabs",
         "title": "Prices in Britain and the United States",
+        "source": BOE,
+        "note": [
+            "Wholesale prices are those of goods traded in bulk, such as grain, cotton, iron and coal. Consumer prices follow what a household bought, with food the largest part.",
+            "The Crimean War of 1854 to 1856 and poor harvests pushed prices up in the same years as the new gold, so the peak of 1854 to 1857 overstates what the gold did on its own. The average of 1858 to 1862, after the war, is the fairer comparison.",
+            "The tab from 1845 to 2025 uses the Global Macro Database for both countries, because the Bank of England's dataset ends in 2016. Its British index rises somewhat less in the 1850s than the Bank of England's. On its log scale an equal distance means an equal percentage change.",
+        ],
         "tabs": [
             {
                 **line(
@@ -129,10 +135,6 @@ def charts() -> tuple[dict, dict]:
                     subtitle="Price indices, average of 1845 to 1849 = 100, 1815 to 1875",
                     source=BOE,
                     markers=[AUSTRALIA, CRIMEA],
-                    note=[
-                        "Wholesale prices are those of goods traded in bulk, such as grain, cotton, iron and coal. Consumer prices follow what a household bought, with food the largest part.",
-                        "The Crimean War of 1854 to 1856 and poor harvests pushed prices up in the same years as the new gold, so the peak of 1854 to 1857 overstates what the gold did on its own. The average of 1858 to 1862, after the war, is the fairer comparison.",
-                    ],
                 ),
                 "label": "1815 to 1875",
             },
@@ -145,10 +147,6 @@ def charts() -> tuple[dict, dict]:
                     source=GMD,
                     log=True,
                     markers=[{"x": "1914", "label": "First World War"}, {"x": "1931", "label": "Britain leaves gold"}],
-                    note=[
-                        "This tab uses the Global Macro Database for both countries, because the Bank of England's dataset ends in 2016. Its British index rises somewhat less in the 1850s than the Bank of England's.",
-                        "On a log scale an equal distance means an equal percentage change.",
-                    ],
                 ),
                 "label": "1845 to 2025",
             },
@@ -181,6 +179,7 @@ def charts() -> tuple[dict, dict]:
         markers=[CALIFORNIA, AUSTRALIA],
         note=[
             "Australia and the United States come from the Global Macro Database, Britain from the Bank of England. The American level is built from the database's yearly inflation rates.",
+            "The early Australian index swings widely: it also jumped in 1846, before any gold was found, so single years should be read with care.",
             "The chart stops in 1860. In the Civil War that began in 1861 the Union paid with paper money that could not be turned into gold, and American prices doubled by 1865, which had nothing to do with the gold finds.",
         ],
     )
@@ -209,7 +208,7 @@ def charts() -> tuple[dict, dict]:
         markers=[AUSTRALIA],
         note=[
             "Coin is the coin held outside the Bank of England. Prices are the GDP deflator. Real GDP is output at constant prices, and the GDP deflator is the price of everything the economy produced, which rose less in the 1850s than consumer prices.",
-            "GDP in pounds is real GDP times the deflator. By 1870 it was 85% above its level of 1851, close to the 116% rise in coin.",
+            "GDP in pounds is real GDP times the deflator. By 1870 it was 85% above its level of 1851, against a rise of 116% in coin.",
         ],
     )
 
