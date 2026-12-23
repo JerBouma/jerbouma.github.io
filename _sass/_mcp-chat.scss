@@ -405,6 +405,7 @@ $mcpc-gradient: linear-gradient(120deg, #38bdf8, #818cf8 60%, #c084fc);
     .mcpc-next .mcpc-chip, .mcpc-chips--inline .mcpc-chip { display: flex !important; }
     .mcpc-msg--user p { max-width: 88%; }
     .mcpc-bar__badge { display: none; }
+    .mcpc-bar__live { margin-left: auto; }
     .mcpc-live b { display: none; }
   }
 }
