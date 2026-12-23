@@ -13,7 +13,7 @@ collection: article
 tags: [Risk & Derivatives, Tested on Data]
 share: true
 series: ideas
-standfirst: "For 80 years, shares that are cheap against their book value beat expensive ones, and a whole style of investing was built on that. Then they trailed them for almost 14 years."
+standfirst: "For 80 years, shares that are cheap against their book value beat expensive ones, and a whole style of investing was built on that. Then the cheap shares trailed for almost 14 years."
 key_points:
   - "Over a century of US data, shares that are cheap against their book value beat expensive ones by about 4% a year, too much to be chance."
   - "From the end of 2006 to 2020 an investment in that lead lost almost three fifths of its value, the longest fall in the data. Cheap shares still made money in those years, but expensive ones made far more."

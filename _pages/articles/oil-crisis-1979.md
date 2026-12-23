@@ -125,7 +125,7 @@ inflation = inflation.loc["1970":"1986"]
 
 **Japanese inflation had gone above 20% after the first shock, and after the second it stayed below 8%.**
 
-The ministry gives two reasons in its history of the period. The central bank raised its interest rate early, a lesson from the first crisis. Next to that, companies and workers adjusted. Companies invested in ways to use less energy, and workers held back their wage demands so that wages and prices would not chase each other upwards.
+The ministry gives two reasons in its history of the period. The central bank raised its interest rate early, a lesson from the first crisis. Next to that, companies invested in ways to use less energy, and workers held back their wage demands so that wages and prices would not chase each other upwards.
 
 The United States and the United Kingdom went into 1979 with prices already rising much faster than in Japan or Germany, and the expensive oil came on top of that. I think this head start explains a good part of the difference, although the chart only shows that it was there.
 
