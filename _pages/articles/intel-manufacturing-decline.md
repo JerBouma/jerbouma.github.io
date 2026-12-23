@@ -29,7 +29,7 @@ How can a chipmaker fall behind in its factories and still have its best year, a
 
 ## A Two-Year Rhythm Broke Down
 
-Each new generation of chips has smaller transistors, which makes a chip faster, more efficient and cheaper per transistor. The generations are named in nanometers (billionths of a metre), although by now that number is more of a brand than a measurement. For a long time Intel brought out a new one about every two years, a rhythm it called tick-tock, and the rest of the industry measured itself against that pace.
+Each new generation of chips has smaller transistors, which makes a chip faster, more efficient and cheaper per transistor. The generations are named in nanometers, although by now that number is more of a brand than a measurement. For a long time Intel brought out a new one about every two years, a rhythm it called tick-tock, and the rest of the industry measured itself against that pace.
 
 The rhythm broke in the summer of 2015, when Intel said that its 10 nanometer chips, planned for 2016, would not arrive until the second half of 2017.[^tick] In the spring of 2018 it pushed them back again, to 2019, because too many chips had defects. Brian Krzanich, its chief executive at the time, said that the company "bit off a little too much" by making the step from the previous generation so large.[^bit] Two years later the generation after that was delayed as well. Through all of it, the money kept coming in:
 
@@ -110,7 +110,7 @@ without_charges = gross_margin.loc["2024", "INTC"] + 3.3 / revenue["2024"]
 {% endcapture %}
 {% include ft-chart.html id="ims-margin" src="/assets/data/article-charts.json" label="Gross margin of Intel and TSMC per year, and Intel's revenue and cost of sales in billions of dollars, 2010 to 2025" code=code_margin mcp="What was the gross margin of Intel (INTC) and TSMC (TSM) in each year from 2010 to 2025?" %}
 
-**In three years revenue fell by a third, while the cost of making the chips stayed about where it was.** Most of the costs of a chip factory are for the building and the machines, and these don't get lower when fewer chips are sold. Nearly the whole fall of the margin, from about 55% in 2021 to a third in 2024, comes from selling less at the same total cost. Intel itself also points to the higher cost per chip of its newest generations.[^tenk] Two items in its accounts, spreading the cost of some machines over more years from 2023 and large charges on its factories in 2024, move the margin of single years up or down, but not its direction.
+**In three years revenue fell by a third, while the cost of making the chips stayed about where it was.** Most of the costs of a chip factory are for the building and the machines, and these don't get lower when fewer chips are sold. Nearly the whole fall of the margin, from about 55% in 2021 to a third in 2024, comes from selling less at the same total cost. Intel itself also points to the higher cost per chip of its newest generations.[^tenk] Two things in its accounts move the margin of single years up or down without changing its direction. From 2023 Intel spread the cost of some machines over more years, and in 2024 it booked large charges on its factories.
 
 Not all of the lost revenue has to do with the delays. After the pandemic fewer people needed a new computer, and Intel's own reports mention that first. It also sold its memory business. TSMC dealt with the same weak market, though, and its margin in those years was higher than in any of the ten years before 2020.
 

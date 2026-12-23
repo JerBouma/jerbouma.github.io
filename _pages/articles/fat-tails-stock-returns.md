@@ -17,7 +17,7 @@ standfirst: "Most risk models start from the bell curve. Benoit Mandelbrot argue
 key_points:
   - "The S&P 500 had about a hundred very large days from 1928 to 2025, and the bell curve expects one such day in about 7,000 years of trading. Ordinary days fit the bell curve well."
   - "Calm and wild years explain part of that gap, but even measured against the past year's swings, very large days came in every decade and in all 11 stock markets tested."
-  - "Large moves are less extreme than in the model Mandelbrot proposed, and over a whole year returns came close to normal. A Value at Risk (a loss limit that should rarely be passed) built on the bell curve was right for an ordinary bad day, but its one-in-a-hundred loss was exceeded twice as often as it should be."
+  - "Large moves are less extreme than in the model Mandelbrot proposed, and over a whole year returns came close to normal. A Value at Risk (the loss a portfolio should exceed only on rare days) built on the bell curve was right for an ordinary bad day, but its one-in-a-hundred loss was exceeded twice as often as it should be."
 cover:
   image: /assets/images/articles/fat-tails-stock-returns/cover.jpg
   alt: "Painting of lightning striking from dark storm clouds over the flat land outside Dordrecht, with its church tower and windmills on the horizon and cattle resting calmly in the foreground."
@@ -30,7 +30,7 @@ cover:
 
 From January 1928 to December 2025 the S&P 500 rose or fell by more than five standard deviations on 102 days. A standard deviation is the typical size of a day's move, about 1.2% for this index, so these were days of five times that or more, often called five-sigma days. A normal distribution, the bell curve under most textbook risk models, expects one such day in about 7,000 years of trading.
 
-Fat tails means that very large moves come far more often than the bell curve expects. How fat are they in stock returns, and what does that do to a risk model? The bell curve is a fair guide to an ordinary bad day, but it makes the rare, very bad day look close to impossible. Part of the gap comes from years that were far wilder than others. Even when each day is measured against the swings of the year before it, the very large days remain thousands of times more common than the bell curve allows. Mandelbrot proposed a model of his own with even heavier tails. Stock returns are less extreme than that, though, and over a whole year the fat tails almost disappear. I use the daily closes of the S&P 500 from 1928 to 2025 and of ten other stock markets from 2000 to 2025. This tests how large the moves of a single day can get. What stocks earn over the long run for that risk is a separate question.
+Fat tails mean that very large moves come far more often than the bell curve expects. How fat are they in stock returns, and what does that do to a risk model? The bell curve is a fair guide to an ordinary bad day, but it makes the rare, very bad day look close to impossible. Part of the gap comes from years that were far wilder than others. Even when each day is measured against the swings of the year before it, the very large days remain thousands of times more common than the bell curve allows. Mandelbrot proposed a model of his own with even heavier tails. Stock returns are less extreme than that, though, and over a whole year the fat tails almost disappear. I use the daily closes of the S&P 500 from 1928 to 2025 and of ten other stock markets from 2000 to 2025. This tests how large the moves of a single day can get. What stocks earn over the long run for that risk is a separate question.
 
 ## Very Large Days Came Far More Often Than the Bell Curve Allows
 
@@ -71,7 +71,7 @@ excess_kurtosis = stats.kurtosis(sp500)
 
 **The S&P 500 moved more than five standard deviations on 102 days, where a normal distribution expects almost none.** For moves of two standard deviations the bell curve is about right, and further out the gap opens fast. The largest day was Black Monday, 19 October 1987, when the index fell by a fifth.
 
-The bell curve also gets the quiet days wrong. More than half of all days were very calm, against less than two fifths under a normal distribution, so there are more calm days as well as more extreme ones. A number called excess kurtosis sums up how much more of both there is. It is zero for a normal distribution, and here it was about 17.
+The bell curve also gets the quiet days wrong. More than half of all days were very calm, against less than two fifths under a normal distribution, so there are more calm days as well as more extreme ones. A number called excess kurtosis sums up how far the returns are from the bell curve in this way. It is zero for a normal distribution, and here it was about 17.
 
 A Student t distribution, a bell curve with fatter tails, has the opposite problem when it is fitted to all 98 years: it expects more extreme days than there were. One fixed distribution has to cover both the wild 1930s and the calm 1960s, which hints at where much of the fat tail comes from.
 
@@ -140,7 +140,7 @@ tail_index = pd.DataFrame({
 
 **The tail index of the S&P 500's daily falls and rises was close to 3, above Mandelbrot's limit of 2.** That matches the "inverse cubic law" that Parameswaran Gopikrishnan, Martin Meyer, Luís Amaral and Eugene Stanley described in [Inverse Cubic Law for the Distribution of Stock Price Variations](https://doi.org/10.1007/s100510050292){:target="_blank"} (European Physical Journal B, 1998). They found a tail index of about 3 in the trade-by-trade prices of US stocks in 1994 and 1995. So the tails are fat, but the variance exists and volatility is a meaningful number.
 
-Longer horizons point the same way. In Mandelbrot's model yearly returns would be as fat-tailed as daily ones. They were not. Among days and months, moves of more than three standard deviations came far more often than the bell curve expects, but among the 98 years there were none. The tails fade slowly as the days add up, which is what you would expect if the variance has a fixed value, and a month is still far from normal. Next to that, 98 years is a short sample for counting rare years.
+Longer horizons point the same way. In Mandelbrot's model yearly returns would be as fat-tailed as daily ones. They were not. Among days and months, moves of more than three standard deviations came far more often than the bell curve expects, but among the 98 years there were none. The tails do fade as the days add up, which is what you would expect if the variance has a fixed value, but slowly: a month is still far from normal. Next to that, 98 years is a short sample for counting rare years.
 
 ## A Bell-Curve Value at Risk Was Exceeded Twice as Often as It Should Be
 
