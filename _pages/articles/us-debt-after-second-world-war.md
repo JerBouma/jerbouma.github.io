@@ -58,7 +58,7 @@ war_deficit = balance["United States"].loc["1942":"1945"].mean()
 {% include ft-chart.html id="wd-debt" src="/assets/data/article-charts.json" label="Federal debt of the United States as a share of GDP and in dollars, 1940 to 1980, and the share of GDP up to 2025" code=code_debt mcp="What was the central government debt of the United States as a share of GDP in each year from 1940 to 2025 according to the Global Macro Database, in which year was it highest, and how large was the debt in dollars in 1946 and in 1974?" %}
 **By 1946 the government owed more than the whole country produced in a year.**
 
-That was the high point. In the years that followed the burden came down steadily, to little more than a quarter of a year's output by 1974, its lowest point. What makes this odd is that the debt was never paid down. In dollars it fell a little in the first years after the war, then grew again in most of the years that followed, and by 1974 it was well above its 1946 level.
+That was the high point. In the years that followed the burden came down steadily, to little more than a quarter of a year's output by 1974, its lowest point. What makes this odd is that the debt was never paid off. In dollars it fell a little in the first years after the war, then grew again in most of the years that followed, and by 1974 it was well above its 1946 level.
 
 ## Peace Brought Growth and Rising Prices
 
@@ -232,7 +232,7 @@ Growth and inflation could therefore do little more than keep up with the intere
 
 The debt climbed back after the financial crisis of 2008 and again after the pandemic, and at the end of 2025 the federal debt stood at about 103% of GDP, close to where it was in 1946.
 
-For anyone who looks at a highly indebted government, three things say more than the debt ratio itself: whether the economy grows faster than the interest rate on the debt, whether the budget is in balance and whether inflation runs above that interest rate. After 1946 all of them pointed the same way for most of three decades. It also took a debt in the country's own currency, because inflation does nothing for a government whose debt follows the dollar, as [Mexico found with its dollar-linked bills in the Tequila crisis of 1994](/articles/tequila-crisis-1994). My reading is that the cap on yields is why the first five years went so fast, but the data shows only the timing and not the cause.
+For anyone who looks at a highly indebted government, three things say more than the debt ratio itself: whether the economy grows faster than the interest rate on the debt, whether the budget is in balance and whether inflation runs above that interest rate. After 1946 growth and the budget helped for most of three decades, while inflation ran above the interest rate mainly in the first years. It also took a debt in the country's own currency, because inflation does nothing for a government whose debt follows the dollar, as [Mexico found with its dollar-linked bills in the Tequila crisis of 1994](/articles/tequila-crisis-1994). My reading is that the cap on yields is why the first five years went so fast, but the data shows only the timing and not the cause.
 
 [^bonds]: [TreasuryDirect, The Volunteer Program and Series E Savings Bonds](https://www.treasurydirect.gov/research-center/history-of-savings-bond/volunteer-program/){:target="_blank"}
 [^accord]: [Federal Reserve History, The Treasury-Fed Accord](https://www.federalreservehistory.org/essays/treasury-fed-accord){:target="_blank"}

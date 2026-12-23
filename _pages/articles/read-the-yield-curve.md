@@ -165,7 +165,7 @@ inverted = {name: spread[spread < 0].index for name, spread in spreads.items()}
 
 The ten-year minus two-year spread went below zero in the summer of 2022, a few months after the Fed began raising rates, and stayed there for two years. It turned positive again around the Fed's first rate cut, in September 2024. The three-month spread inverted later, in the autumn of 2022, went deeper, to about 1.9 percentage points below zero, and kept slipping back below zero until the summer of 2025.
 
-In 2019 only the three-month spread inverted, for a few months before the pandemic.
+At month-ends in 2019, only the three-month spread was below zero, for a few months before the pandemic.
 
 <div class="ca-take"><p>Name the spread you use: the 10-year minus 2-year and the 10-year minus 3-month did not invert at the same time.</p></div>
 
@@ -182,7 +182,7 @@ economics = Economics(start_date="2019-01-01", end_date="2025-12-31")
 slope = economics.get_yield_curve_slope(countries=["United States", "Euro Area", "United Kingdom", "Japan"], period="monthly")
 ```
 
-Three of the four curves inverted after 2022, and Japan's never did:
+From late 2022 three of the four curves inverted, and Japan's did not:
 
 {% capture code_countries %}
 ```python

@@ -167,7 +167,7 @@ before_and_after = {"1928 to 1956": get_kelly_criterion(excess.loc["1928":"1956"
 {% endcapture %}
 {% include ft-chart.html id="kc-decades" src="/assets/data/article-charts.json" label="Kelly fraction of the US stock market per decade, average daily return above Treasury bills over its variance, 1928 to 2025" code=code_decades mcp="Using Kenneth French's daily US market return above the one-month Treasury bill rate, what was the continuous Kelly criterion (average over variance) of US stocks from 1928 to 1939, in each decade from the 1940s to the 2010s, and from 2020 to 2025?" %}
 
-**Decade by decade the Kelly fraction swung from a small short position in the 2000s to almost 15 times the capital in the 1950s.** Most decades were far from the long-run 2.5.
+**Decade by decade the Kelly fraction swung from a small short position in the 2000s to almost 15 times the capital in the 1950s.** A short position is a bet that prices fall. Most decades were far from the long-run 2.5.
 
 The reason is the average return. It is the hardest input to measure, and the Kelly fraction moves in proportion to it. Even 98 years of daily data only narrow the right bet down to somewhere between about one and a half and almost four times the capital, and a shorter track record leaves a far wider range.
 
