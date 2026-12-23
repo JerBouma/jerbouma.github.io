@@ -30,7 +30,7 @@ What changes when a company with two homes picks one of them? The same factories
 
 ## Two Parents Priced as One
 
-The 1929 deal did not turn the two into one company. Each parent kept its own shareholders and listings. The same directors sat on both boards, and an agreement between them made sure that a shareholder of either received the same dividend and the same share of the group's value. Since 2006, when the face values printed on the two shares were made equal, one NV share and one PLC share had exactly the same claim on the group. Unilever NV was traded mostly in Amsterdam and Unilever PLC in London, and both had a listing in New York, which makes it possible to set their prices side by side in one currency and at one closing time.
+The 1929 deal did not turn the two into one company. Each parent kept its own shareholders and listings. The same directors sat on both boards, and an agreement between them made sure that a shareholder of either received the same dividend and the same share of the group's value. Since 2006, when the face values of the two shares were made equal, one NV share and one PLC share had exactly the same claim on the group. Unilever NV was traded mostly in Amsterdam and Unilever PLC in London, and both had a listing in New York, which makes it possible to set their prices side by side in one currency and at one closing time.
 
 At [Royal Dutch Shell](/articles/shell-unification-2005), with the same kind of structure, the prices of the two halves were often a tenth apart. Unilever's two shares stayed much closer:
 
