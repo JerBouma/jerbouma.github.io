@@ -80,7 +80,7 @@ net_income = toolkit.get_income_statement().loc["Net Income"].astype(float) / 1e
 {% endcapture %}
 {% include ft-chart.html id="vio-profit" src="/assets/data/article-charts.json" label="Net income of Merck in billions of US dollars, 1999 to 2007" code=code_profit mcp="What was the yearly net income of Merck (MRK) from 1999 to 2007, from FinancialModelingPrep?" %}
 
-**Merck's net income fell by more than half, from about $7 billion in 2003 to $3.3 billion in 2007.** The lost Vioxx sales explain part of it, and so does Zocor, a large cholesterol drug on which Merck lost its exclusive rights in the United States in June 2006. The last drop, in 2007, came from one-off items, above all the settlement. Merck's annual report says that the settlement and a few other special items took $1.71 a share off that year's earnings, which came to $1.49 a share.[^annual]
+**Merck's net income fell by more than half, from about $7 billion in 2003 to $3.3 billion in 2007.** The lost Vioxx sales and the legal costs explain part of it, and so does Zocor, a large cholesterol drug on which Merck lost its exclusive rights in the United States in June 2006. The last drop, in 2007, came from one-off items, above all the settlement. Merck's annual report says that the settlement and a few other special items took $1.71 a share off that year's earnings, which came to $1.49 a share.[^annual]
 
 That settlement came on 9 November 2007. Merck agreed to pay $4.85 billion to settle the US claims over heart attacks and strokes, about 26,600 lawsuits in all, without admitting that Vioxx had caused them.[^settle] It was a large sum, close to two years of Vioxx sales at their peak. Even so, Merck's shares rose by about 2% that day, while the S&P 500 fell by more than 1%.
 
