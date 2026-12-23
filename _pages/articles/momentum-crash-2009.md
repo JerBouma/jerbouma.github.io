@@ -28,17 +28,17 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In the spring of 2009, as the US stock market climbed out of the financial crisis, one of the best-paid strategies in finance collapsed. Between the end of February and the end of May the market rose by about a quarter, while a portfolio that held the shares that had done best over the past year and sold those that had done worst lost half its value.
+In the spring of 2009, as the US stock market climbed out of the financial crisis, one of the best-paid strategies in finance collapsed. Between the end of February and the end of May the market rose by about a quarter. In the same three months a portfolio that held the shares that had done best over the past year, and sold those that had done worst, lost half its value.
 
-That strategy is called momentum: buy what has gone up and sell what has gone down, on the idea that shares that rose tend to keep rising for a while. Does it pay? In US shares it did, by about 5.6% a year over the 99 years to the end of 2025, which is too much to be chance. The textbook says a higher return comes with more risk, and the data agrees, but the risk of momentum hardly shows in its ordinary ups and downs. It came as two crashes, in 1932 and in 2009, each right after the market turned up from a long fall.
+That strategy is called momentum: buy what has gone up and sell what has gone down, on the idea that shares that rose tend to keep rising for a while. Does it pay? In US shares it did, by about 5.6% a year over the 99 years to the end of 2025, which is too much to be chance. The textbook says a higher return comes with more risk, and the data agrees, but the risk of momentum hardly shows in its ordinary ups and downs. It showed up as two crashes, in 1932 and in 2009, each right after the market turned up from a long fall.
 
-The test covers a portfolio on paper that buys winners, sells losers and pays no costs, so it doesn't show what a momentum fund earned. I use the daily returns of Kenneth French's US portfolios sorted on size and past return from January 1927 to December 2025, and his momentum data for the developed markets outside the United States from November 1990.
+What I test is a portfolio on paper that buys winners, sells losers and pays no costs, so it doesn't show what a momentum fund earned. I use the daily returns of Kenneth French's US portfolios sorted on size and past return from January 1927 to December 2025, and his momentum data for the developed markets outside the United States from November 1990.
 
 ## Past Winners Kept Beating Past Losers
 
-The pattern got its name from Narasimhan Jegadeesh and Sheridan Titman. In [Returns to Buying Winners and Selling Losers](https://doi.org/10.1111/j.1540-6261.1993.tb04702.x){:target="_blank"} (1993) they showed that the US shares that had done best over the past six months kept beating those that had done worst between 1965 and 1989. [Mark Carhart](https://doi.org/10.1111/j.1540-6261.1997.tb03808.x){:target="_blank"} used a one-year version in 1997 to explain why mutual funds with a good year tended to have another one, and since then momentum has been the usual fourth factor next to the market, size and value.
+The pattern got its name from Narasimhan Jegadeesh and Sheridan Titman. In [Returns to Buying Winners and Selling Losers](https://doi.org/10.1111/j.1540-6261.1993.tb04702.x){:target="_blank"} (1993) they showed that the US shares that had done best over the past six months kept beating those that had done worst between 1965 and 1989. [Mark Carhart](https://doi.org/10.1111/j.1540-6261.1997.tb03808.x){:target="_blank"} used a one-year version in 1997 to explain why mutual funds with a good year tended to have another one, and since then momentum has usually been the fourth factor used to explain returns, next to the market, company size and value (cheap against expensive shares).
 
-I use Kenneth French's version of it. Every month he sorts all US shares on their return over the past year, leaving out the last month, and the portfolio buys the 30% that did best, the winners, and sells the 30% that did worst, the losers. One dollar put into it at the end of 1926 had grown to almost 89 dollars by early 2009:
+I use Kenneth French's version of it. Every month he sorts all US shares on their return over the past year, leaving out the last month, and the portfolio buys the 30% that did best, the winners, and sells the 30% that did worst, the losers. It sells those short, which means borrowing the shares, selling them and buying them back later, so it gains when they fall and loses when they rise. One dollar put into it at the end of 1926 had grown to almost 89 dollars by early 2009:
 
 {% capture code_growth %}
 ```python
@@ -75,7 +75,7 @@ per_decade = momentum.groupby(momentum.index.year // 10 * 10).mean() * 12
 {% endcapture %}
 {% include ft-chart.html id="mom-growth" src="/assets/data/article-charts.json" label="Value of one dollar in US momentum, December 1926 to December 2025, and the average return per year of momentum per decade" code=code_growth mcp="Using Kenneth French's six US portfolios on size and prior return, what was the average return per year of past winners minus past losers in each decade from January 1927 to December 2025, and what was one dollar in it worth at the end?" %}
 
-**Over the 99 years past winners returned about 5.6% a year more than past losers.** The years were very uneven, though. It paid most in the late 1920s and in the 1990s, lost money all through the 1930s and has paid much less since 2000.
+**Over the 99 years past winners returned about 5.6% a year more than past losers.** The years were very uneven, though. It paid most in the late 1920s and in the 1990s, lost money over the 1930s as a whole and has paid much less since 2000.
 
 ## Twice It Lost More Than Half in a Few Months
 
@@ -136,7 +136,7 @@ In each of its ten worst months the market rose, and nine of them came after two
 
 ## The Shares It Had Sold Nearly Doubled
 
-With a loss of half you would expect the winners to have collapsed, but they went up as well. The portfolio is the difference between two groups of shares, and around the market's low the two moved very differently:
+With a loss of half you might expect the winners to have collapsed, but they went up. The portfolio is the difference between two groups of shares, and around the market's low the two moved very differently:
 
 {% capture code_sides %}
 ```python
@@ -191,7 +191,7 @@ In the year and a half before, while the market lost half its value, the losers 
 
 ## After a Long Fall the Portfolio Bets Against the Market
 
-Beta measures how much a share moves with the market: at a beta of 1 it moves in step, and above 1 it moves more. After a long fall the past losers are the shares that fell most with the market, which tend to have a high beta, and the past winners are the ones that held up. Momentum then owns shares that move little with the market and sells shares that move a lot, which makes it a bet against the market. That bet cost money whenever the market turned up:
+Beta measures how much a share moves with the market: at a beta of 1 it moves in step, and above 1 it moves more. After a long fall the past losers are the shares that fell most with the market, which tend to have a high beta, and the past winners are the ones that held up. Momentum then owns shares that move much less with the market than the ones it sells, which makes it a bet against the market. That bet cost money whenever the market turned up:
 
 {% capture code_states %}
 ```python
@@ -260,11 +260,11 @@ volatility_before_march_2009, median_volatility = realised["2009-03"], realised.
 {% endcapture %}
 {% include ft-chart.html id="mom-states" src="/assets/data/article-charts.json" label="Average return per year of US momentum after a two-year fall in the market and in all other months, and the market beta of past winners and past losers in both states, January 1929 to December 2025" code=code_states mcp="Using Kenneth French's six US portfolios on size and prior return, what was the average return per year of past winners minus past losers from January 1929 to December 2025 in months after a two-year fall in the US market and in all other months?" %}
 
-**In the months after a two-year fall in the market, momentum lost about 15% a year, against a gain of about 9% a year in all other months.** That gap is too large to be chance. After such a fall the losers moved more than one and a half times as much as the market and the winners about as much as it, while in the other months the two sides were close.
+**In the months after a two-year fall in the market, momentum lost about 15% a year, against a gain of about 9% a year in all other months.** That gap is too large to be chance. After such a fall the losers moved more than one and a half times as much as the market and the winners about as much as the market, while in the other months the two sides were close.
 
 When the market kept falling, momentum did well, and when it rose, momentum lost heavily. Kent Daniel and Tobias Moskowitz describe the crashes the same way in [Momentum Crashes](https://doi.org/10.1016/j.jfineco.2015.12.002){:target="_blank"} (2016): they come after market falls, when volatility is high, and together with a rebound.
 
-A second warning comes from the portfolio itself. [Pedro Barroso and Pedro Santa-Clara](https://doi.org/10.1016/j.jfineco.2014.11.010){:target="_blank"} (2015) found that the risk of momentum changes a lot over time and can be predicted. In the six months before March 2009 its swings were more than four times their usual size, and over the whole period momentum lost money after its wildest spells and did well after its calmest ones.
+A second warning comes from the portfolio itself. [Pedro Barroso and Pedro Santa-Clara](https://doi.org/10.1016/j.jfineco.2014.11.010){:target="_blank"} (2015) found that the risk of momentum changes a lot over time and can be predicted. In the six months before March 2009 its swings were more than four times as large as in a typical half year, and over the whole period momentum lost money after its wildest spells and did well after its calmest ones.
 
 ## Momentum Kept Paying After It Was Published, Until 2009
 
@@ -324,13 +324,13 @@ large_after, small_after = large.loc["1990-01":].mean() * 12, small.loc["1990-01
 {% endcapture %}
 {% include ft-chart.html id="mom-periods" src="/assets/data/article-charts.json" label="Average return per year of US momentum in four periods between January 1927 and December 2025, and the same for small and for large companies" code=code_periods mcp="Using Kenneth French's six US portfolios on size and prior return, what was the average return per year of past winners minus past losers, for small and for large companies, in 1927 to 1964, 1965 to 1989, 1990 to 2008 and 2009 to 2025?" %}
 
-**In the 19 years after the sample of Jegadeesh and Titman, momentum paid about 11% a year, more than in the sample itself.** The two authors came back to it in [2001](https://doi.org/10.1111/0022-1082.00342){:target="_blank"} and found that the profits had continued in the 1990s. From 2009 to 2025 it earned close to nothing, which could simply be chance.
+**In the 19 years after the sample of Jegadeesh and Titman, momentum paid about 11% a year, more than in the sample itself.** The two authors came back to it in [2001](https://doi.org/10.1111/0022-1082.00342){:target="_blank"} and found that the profits had continued in the 1990s. From 2009 to 2025 momentum earned close to nothing, and the small loss in those years could simply be chance.
 
-Over all 36 years since the sample, momentum paid less than in it, but not by enough to rule out chance, so the data can't say whether it weakened once it was known. The break at the end of 2008 looks clear, but I put the split there knowing that the crash came next, so it says little about what to expect. Among large companies, where most of the money in a momentum fund goes, it also paid less after the sample than in it.
+Taken together, the 36 years since the sample paid less than the sample itself, but the gap could simply be chance, so the data can't say whether it weakened once it was known. The break at the end of 2008 looks clear, but I put the split there knowing that the crash came next, so it says little about what to expect. Among large companies, where most of the money in a momentum fund goes, it also paid less after the sample than during it.
 
 ## Five Months Take a Third Off the Long-Run Return
 
-Large losses weigh more on what an investor ends up with than on the average. The compound return, the rate at which a dollar actually grew, was 4.2% a year over the 99 years. **Leaving out just five months, July and August 1932 and March to May 2009, raises it to 6.2% a year, so five months out of almost 1,200 take a third off.** A backtest that holds no market turn of that size says little about them.
+Large losses weigh more on what an investor ends up with than on the average return. The compound return, the rate at which a dollar actually grew, was 4.2% a year over the 99 years. **Leaving out just five months, July and August 1932 and March to May 2009, raises it to 6.2% a year, so five months out of almost 1,200 take a third off.** A backtest, a test on past data, that contains no market turn of that size says little about this risk.
 
 If the crashes were an accident of US shares, momentum in other markets should have escaped them, and it did not:
 
@@ -392,19 +392,19 @@ table = pd.DataFrame({
 {% endcapture %}
 {% include ft-chart.html id="mom-regions" src="/assets/data/article-charts.json" label="Value of one dollar in momentum in the United States and in the developed markets outside it, October 1990 to December 2025, and momentum in four markets before and after December 2008" code=code_regions mcp="Using Kenneth French's monthly momentum factor of the developed markets outside the United States, Europe and Japan, what was the average return per year (the monthly mean times 12) from November 1990 to December 2008 and from January 2009 to December 2025?" %}
 
-In the developed markets outside the United States momentum paid about 8% a year from 1990, against about 5% in the United States, and it lost more than a third in the spring of 2009 as well. Unlike in the United States, it went on to pay after 2008. Japan is the exception, with almost nothing over the whole period, which is what Eugene Fama and Kenneth French found in [Size, Value, and Momentum in International Stock Returns](https://doi.org/10.1016/j.jfineco.2012.05.011){:target="_blank"} (2012): momentum everywhere except Japan.
+In the developed markets outside the United States momentum paid about 8% a year from 1990, against about 5% in the United States, and there too it lost more than a third in the spring of 2009. Unlike in the United States, it went on to pay after 2008. Japan is the exception, with almost nothing over the whole period, which is what Eugene Fama and Kenneth French found in [Size, Value, and Momentum in International Stock Returns](https://doi.org/10.1016/j.jfineco.2012.05.011){:target="_blank"} (2012): momentum everywhere except Japan.
 
-Next to that, nobody could hold this portfolio as it is drawn, since it is formed again every month, pays no costs and sells short the shares that fell most. A fund that only buys the winners avoids the short side, and in the spring of 2009 it would have gained about a sixth while the market gained about a quarter.
+Next to that, nobody could earn exactly these returns, since the portfolio is formed again every month, pays no costs and sells short the shares that fell most. A fund that only buys the winners avoids the short side, and in the spring of 2009 it would have gained about a sixth while the market gained about a quarter.
 
 ## What This Means for a Risk Budget
 
-Few patterns can match the record of momentum, which paid about 5.6% a year over 99 years in the United States and paid outside it as well. Its risk is harder to put in one number. Volatility describes the ordinary months and says nothing about losing two thirds in two months, so a risk budget for momentum has to be set on those episodes.
+Few patterns can match the record of momentum, which paid about 5.6% a year over 99 years in the United States and paid outside it as well. Its risk is harder to put in one number. Volatility describes the ordinary months and says nothing about losing two thirds in two months, so anyone deciding how much loss to allow for when holding momentum has to start from those episodes.
 
-The exposure also changes with the market. In most months the portfolio hardly moves with the market. After a two-year fall it becomes a bet against it, and a book that holds momentum next to other positions is then short the recovery, whether it was meant to be or not.
+How much momentum depends on the market also changes. In most months the portfolio hardly moves with the market. After a two-year fall it becomes a bet against it, and an investor who holds momentum next to other investments is then betting against the recovery, whether they meant to or not.
 
 Two signs gave a warning before 1932 and before 2009: a market that had fallen for two years, and swings of momentum itself that had grown very large. Neither says when the market turns, though. In almost half of the months after a two-year fall the market fell again and momentum did well, so stepping aside has its own price.
 
-The test covers one definition of momentum, French's portfolios before costs, and US data that holds two market turns of this size in 99 years. It can't say whether the 17 years after 2008 were the end of the premium or the long way back from a crash, which took 37 years the first time.
+The test covers one definition of momentum, French's portfolios before costs, and US data that holds two market turns of this size in 99 years. It can't say whether the 17 years after 2008 were the end of momentum's extra return or the long way back from a crash, which took 37 years the first time.
 
 ### Data and method
 

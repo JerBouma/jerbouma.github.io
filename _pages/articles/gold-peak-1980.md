@@ -55,11 +55,11 @@ setback = gold.loc["1976-08"] / gold.loc["1974-12"] - 1
 
 **In ten years the price of an ounce rose to 19 times what it had been.**
 
-It was not a smooth ride. The first wave came in the years around the oil embargo of 1973, when Arab producers cut off shipments to the United States and the cost of living jumped. Americans could only watch, since the government had forbidden them to own gold bullion since 1933, in the depths of the Great Depression. The ban was lifted on the last day of 1974, and the timing was painful. The price had just reached its high for the next three years, and those who rushed in on the first day saw a large part of their money disappear before it recovered.
+It was not a smooth ride. The first wave came in the years around the oil embargo of 1973, when Arab producers cut off shipments to the United States and the cost of living jumped. Americans could only watch, because the government had forbidden them to own gold bullion since 1933, in the depths of the Great Depression. The ban was lifted on the last day of 1974, and the timing was painful. The price had just reached a level it would not get back to for more than three years, and those who rushed in on the first day saw a large part of their money disappear before the price recovered.
 
 ## Savings Lost Value in the Bank
 
-Gold pays no interest, and keeping it safe costs money. In normal times that is a good reason to leave it alone, because a savings account or a short-term government bond does pay something. The 1970s were not normal times. The interest rate set by the Federal Reserve, the American central bank, next to inflation, with the difference between the two in the second tab:
+Gold pays no interest, and keeping it safe costs money. In normal times that is a good reason to leave it alone, because a savings account or a short-term government bond does pay something. The 1970s were not normal times. The interest rate set by the Federal Reserve, the American central bank, is shown next to inflation below, with the difference between the two in the second tab:
 
 {% capture code_rates %}
 ```python
@@ -92,7 +92,7 @@ averages = before.mean(), after.mean()
 
 Someone who carefully put money aside could buy less with it a year later, interest included. Seen that way, a metal that paid nothing was no worse than cash, and no government could print more of it. The Federal Reserve itself had a part in this. Its own history blames the inflation on years in which it let the amount of money grow too fast, partly in the belief that a bit more inflation would buy lower unemployment.
 
-How much of the gold price this explains is less certain. Economists at the Chicago Fed looked at five decades of data and found that until 2000 gold mostly followed what people expected inflation to be, while the link with interest rates after inflation only became clear later.[^chicago] The two are hard to pull apart in the 1970s, as it was the fear of more inflation that made cash look so poor.
+How much of the gold price this explains is less certain. Economists at the Chicago Fed looked at five decades of data and found that until 2000 gold mostly followed what people expected inflation to be, while the link with the interest rate left after inflation only became clear later.[^chicago] In the 1970s the two are hard to pull apart, as it was the fear of more inflation that made cash look so poor.
 
 ## Fear Did the Rest
 
@@ -121,9 +121,9 @@ months_above_600 = gold[gold > 600].loc[:"2005-12"].index.tolist()
 
 **Within twelve months gold had almost tripled, and most of that came in the last two months.**
 
-Interest rates can't explain such a jump, since the gap between the Fed's rate and inflation hardly moved during 1979. The Federal Reserve Bank of Cleveland published an article that January on who was probably buying. There were people who no longer believed that inflation could be brought under control, which the article called "truly sobering".[^cleveland] Next to that, there were buyers in the Middle East and Asia who feared war or revolution and wanted something they could hide and carry. And there were speculators, who bought because the price was going up and planned to sell to somebody else.
+Interest rates can't explain such a jump, since the gap between the Fed's rate and inflation hardly moved during 1979. In January 1980 the Federal Reserve Bank of Cleveland published an article on who was probably buying. There were people who no longer believed that inflation could be brought under control, which the article called "truly sobering".[^cleveland] Next to that, there were buyers in the Middle East and Asia who feared war or revolution and wanted something they could hide and carry. And there were speculators, who bought because the price was going up and planned to sell to somebody else.
 
-Silver had a story of its own. The Hunts, a Texan oil family, had built up an enormous position in it, which a staff report of the Securities and Exchange Commission later described, and its price went up even faster than that of gold and came down harder.[^hunts]
+Silver had a story of its own. The Hunts, a Texan oil family, had built up an enormous position in it, which a staff report of the Securities and Exchange Commission later described. The price of silver went up even faster than that of gold, and it came down harder.[^hunts]
 
 On 21 January the London price reached $850 an ounce.[^peak] The article from Cleveland, published a week later, ended with the remark that what goes up sometimes comes back down.
 
@@ -131,7 +131,7 @@ On 21 January the London price reached $850 an ounce.[^peak] The article from Cl
 
 The person who took away the reason to own gold had been in office since the previous summer. Paul Volcker, the new chairman of the Federal Reserve, had called reporters together on a Saturday evening in October 1979 to say that the Fed would now limit the amount of money itself, and let interest rates go wherever that took them. The gold buyers of that winter do not seem to have been convinced. But by the middle of 1981 the Fed's rate was far above inflation, and money in the bank clearly gained value again.
 
-The country paid dearly for it. Unemployment rose to almost 11% in the recession that followed, farmers protested in front of the Fed's headquarters and car dealers sent coffins with the keys of the cars they could not sell.[^volcker] Inflation did come down, though, and the fear that had carried gold went with it. The price in dollars of the day and after inflation, with the distance to the peak in the second tab and the years up to 2025 in the third:
+The country paid dearly for it. Unemployment rose to almost 11% in the recession that followed, farmers protested in front of the Fed's headquarters and car dealers sent the Fed coffins with the keys of the cars they could not sell.[^volcker] Inflation did come down, though, and the fear that had carried gold went with it. The price in dollars of the day and after inflation, with the distance to the peak in the second tab and the years up to 2025 in the third:
 
 {% capture code_real %}
 ```python
@@ -178,7 +178,7 @@ gain_per_year = (1 + gain) ** (12 / 551) - 1
 
 **After inflation, an ounce bought at the peak lost more than four fifths of its value in two decades.**
 
-These were also years in which shops raised their prices again and again, only more slowly. Gold is often called a protection against inflation, but anyone who bought in January 1980 lost out to it for twenty years. What buyers had paid for that winter was protection against a loss of trust in money, and that trust was coming back.
+These were also years in which shops raised their prices again and again, only more slowly. Gold is often called a protection against inflation, but anyone who bought in January 1980 saw inflation outrun their gold for twenty years. What buyers had paid for that winter was protection against a loss of trust in money, and that trust was coming back.
 
 ## Even Governments Sold Their Gold
 
@@ -188,7 +188,7 @@ In May 1999 the British Treasury announced that it would sell a large part of it
 
 That autumn a group of European central banks promised to limit their sales, and the long decline was nearly over.
 
-Early in 2025 the buyer of January 1980 was finally whole again after inflation, 45 years later. The World Gold Council, the trade body of the gold mines, describes that year as one of investors looking for safety and central banks that were buyers this time. In December 2025 an ounce averaged about $4,300, roughly half as much again as at the old peak in real terms. For almost half a century of waiting that comes down to less than 1% a year.
+Early in 2025 the buyer of January 1980 was finally whole again after inflation, 45 years later. The World Gold Council, the trade body of the gold mines, describes 2025 as a year in which investors looked for safety and central banks were buying this time. By December an ounce was worth roughly half as much again as at the old peak, after inflation. For almost half a century of waiting that comes down to less than 1% a year.
 
 ## Then and Now: A Crisis of Banks Instead of Prices
 
@@ -223,7 +223,7 @@ gap = real.loc["2011-09"] / real.loc["1980-01"] - 1
 
 **Newspapers wrote about record prices in 2011, but after inflation gold had been more expensive in 1980.**
 
-There were similarities. Cash again paid less than inflation, and people worried about what their money would be worth. But this time the great inflation never came. Prices in the United States were hardly rising by 2015, and gold had lost about 40% of its real value by the end of that year, without a Volcker to push it down. The Fed only raised its rate again that December.
+There were similarities. Cash again paid less than inflation, and people worried about what their money would be worth. But this time the great inflation never came. Prices in the United States were hardly rising by 2015, and gold had lost about 40% of its real value by the end of that year, without a Volcker to push it down. The Fed did not raise its rate again until that December.
 
 What the two have in common, in my reading, is that gold did well when people doubted whether somebody was looking after their money, and lost its shine once that doubt faded. The prices alone can't prove it. When gold is in the news again, I would look at what cash pays after inflation, and then at how fast the price has been rising. By the time people queue around the block, a lot of the fear is already in the price.
 
@@ -243,7 +243,7 @@ What the two have in common, in my reading, is that gold did well when people do
 
 **What I did to it:** I restated the gold price in dollars of December 2015 with the US consumer price index, and in dollars of December 2025 for the series that runs to that month. I averaged the daily federal funds rate per month and subtracted the 12-month inflation rate from it for the real rate. The drawdown is each month's price divided by the highest price up to that month, minus one. For the two peaks, each line is the real price divided by the real price of the peak month.
 
-**Limits:** US consumer prices were not published for October 2025, so the real price has no value for that month. Monthly averages hide the daily extremes, so the $675 of January 1980 sits well below the $850 fixing of 21 January. The real rate subtracts the inflation of the past 12 months and not the inflation investors expected, which can't be observed in these series. The data shows that gold and the real rate turned together. That one caused the other, and the part played by Afghanistan, Iran and the silver market in the last months, comes from the sources named in the text.
+**Limits:** US consumer prices were not published for October 2025, so the real price has no value for that month. Monthly averages hide the daily extremes, so the $675 of January 1980 sits well below the $850 fixing of 21 January. The real rate subtracts the inflation of the past 12 months and not the inflation investors expected, which can't be observed in these series. The data shows that gold and the real rate turned together. That one caused the other comes from the sources named in the text, as does the part played by Afghanistan, Iran and the silver market in the last months.
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which reads all three datasets directly ([Economics docs](/projects/financetoolkit/docs/economics)). The Python button on each chart shows the code and the MCP button a question that returns the same data.
 

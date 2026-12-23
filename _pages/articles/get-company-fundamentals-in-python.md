@@ -30,7 +30,7 @@ cover:
 ---
 Every listed company in the United States files an income statement, a balance sheet and a cash flow statement each year, and most of them each quarter as well. The numbers are public, but getting them into a form you can work with is another matter. Annual reports are long PDFs, and the same item is called "net sales" by one company and "total revenues" by the next, so comparing a few companies by hand quickly becomes an afternoon of copying and checking.
 
-How do you get those three statements as tables in Python? With the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, it takes one object and three method calls: `get_income_statement`, `get_balance_sheet_statement` and `get_cash_flow_statement`. Each one returns a pandas DataFrame with the line items as rows and the years as columns, using the same line names for every company, so a comparison of ten companies takes as long as one. Below are five worked examples with statements up to the 2025 fiscal year, retrieved on 20 December 2026.
+How do you get those three statements as tables in Python? With the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, it takes one object and three method calls: `get_income_statement`, `get_balance_sheet_statement` and `get_cash_flow_statement`. Each one returns a pandas DataFrame with the line items as rows and the years as columns, using the same line names for every company, so comparing ten companies takes no longer than looking at one. Below are five worked examples with statements up to the 2025 fiscal year, retrieved on 20 December 2026.
 
 <div class="ca-strip">
   <div><strong>3 lines</strong><span>from import to a full income statement</span></div>
@@ -79,7 +79,7 @@ balance_sheet = toolkit.get_balance_sheet_statement()
 cash_flow_statement = toolkit.get_cash_flow_statement()
 ```
 
-The income statement has 31 rows, from Revenue and Cost of Goods Sold down to EPS and the share count, the balance sheet 53 and the cash flow statement 39. You rarely need all of them, so `show_columns` keeps only the lines you name:
+The income statement has 31 rows, from Revenue and Cost of Goods Sold down to earnings per share (EPS) and the share count. The balance sheet has 53 rows and the cash flow statement 39. You rarely need all of them, so `show_columns` keeps only the lines you name:
 
 ```python
 toolkit.get_income_statement(show_columns=["Revenue", "Net Income"])
@@ -92,7 +92,7 @@ Which returns:
 | Revenue | 29,697,844,000 | 31,615,550,000 | 33,723,297,000 | 39,000,966,000 | 45,183,036,000 |
 | Net Income | 5,116,228,000 | 4,491,924,000 | 5,407,990,000 | 8,711,631,000 | 10,981,201,000 |
 
-The amounts are in the company's reporting currency, here US dollars. Pass several tickers and the rows get a second level with the ticker, so `income_statement.loc["NFLX"]` gives one company back.
+The amounts are in the company's reporting currency, here US dollars. Pass several tickers and the rows get an extra level for the ticker, so `income_statement.loc["NFLX"]` gives you the rows of one company.
 
 ## What You Can Get
 
@@ -132,7 +132,7 @@ growth = toolkit.get_income_statement(growth=True, show_columns=["Revenue", "Ope
 {% endcapture %}
 {% include ft-chart.html id="pyfund-netflix" src="/assets/data/article-charts.json" label="Revenue, operating income and net income of Netflix" code=code_netflix mcp="Give the revenue, operating income and net income of Netflix per fiscal year from 2021 to 2025, and their growth on the year before." %}
 
-Revenue grew every year, from $29.7 billion in 2021 to $45.2 billion in 2025, while net income more than doubled to $11.0 billion. The growth tab shows where the two part ways. In 2022, the year Netflix lost subscribers for the first time in a decade, sales still rose 6% but net income fell 12%. In 2024 sales rose 16% and net income 61%, so most of the extra revenue reached the bottom line.
+Revenue grew every year, from $29.7 billion in 2021 to $45.2 billion in 2025, while net income more than doubled to $11.0 billion. The growth tab shows where revenue and net income moved differently. In 2022, the year Netflix lost subscribers for the first time in a decade, sales still rose 6% but net income fell 12%. In 2024 sales rose 16% and net income 61%, so most of the extra revenue ended up as profit.
 
 <div class="ca-take"><p>Profit grew far faster than sales, which is what a wider margin looks like in an income statement.</p></div>
 
@@ -162,7 +162,7 @@ common_size = companies.get_income_statement(common_size=True, show_columns=["Gr
 {% endcapture %}
 {% include ft-chart.html id="pyfund-common-size" src="/assets/data/article-charts.json" label="Gross, operating and net margin of Costco and Visa" code=code_common_size mcp="Give the common-size income statements of Costco and Visa from 2021 to 2025: gross profit, operating income and net income as a share of revenue per fiscal year." %}
 
-Costco kept 2.9 cents of every dollar of sales as profit in 2025 and Visa 49.6 cents, which mostly comes from the two business models. Costco sells goods at close to what it paid for them and earns its money on volume and membership fees, while Visa's costs barely grow with the number of payments it handles. Next to that, the common-size view makes a change easy to spot: Visa's net margin dropped from 55% to 50% in 2025, a fall you would hardly see in the amounts.
+Costco kept 2.9 cents of every dollar of sales as profit in 2025 and Visa 49.6 cents, a gap that mostly comes from the two business models. Costco sells goods at close to what it paid for them and earns its money on volume and membership fees, while Visa's costs barely grow with the number of payments it handles. Next to that, the common-size view makes a change easy to spot: Visa's net margin, the share of sales left as profit, dropped from 55% to 50% in 2025, a fall you would hardly see in the amounts.
 
 <div class="ca-take"><p>Common-size statements put a retailer and a payments network on the same scale, and show how differently they make money.</p></div>
 
@@ -192,7 +192,7 @@ balance_sheet = boeing.get_balance_sheet_statement(show_columns=["Total Debt", "
 {% endcapture %}
 {% include ft-chart.html id="pyfund-boeing" src="/assets/data/article-charts.json" label="Total debt, cash and total equity of Boeing" code=code_boeing mcp="Give Boeing's total debt, cash and cash equivalents and total equity at each fiscal year end from 2021 to 2025." %}
 
-Boeing's equity was below zero for four of these five years, at its lowest −$17.2 billion at the end of 2023. Years of share buybacks had already eaten into it, and the losses after the 737 MAX was grounded in 2019, when two crashes kept the plane out of the sky for almost two years, and the pandemic that followed pushed it below zero. After a large share sale in late 2024, equity was back above zero by the end of 2025, at $5.5 billion, while debt stayed at about $54 billion throughout.
+Boeing's equity was below zero for four of these five years, at its lowest −$17.2 billion at the end of 2023. Years of share buybacks had already eaten into it. Then, in 2019, two crashes led to the grounding of the 737 MAX, which kept the plane out of the sky for almost two years, and the pandemic followed. The losses of those years pushed equity below zero. After a large share sale in late 2024, equity was back above zero by the end of 2025, at $5.5 billion, while debt was about $54 billion in both 2024 and 2025.
 
 <div class="ca-take"><p>Debt hardly moved, so Boeing's balance sheet recovered on the equity side, with new money from shareholders.</p></div>
 
@@ -222,7 +222,7 @@ cash_flow = amazon.get_cash_flow_statement(show_columns=["Operating Cash Flow", 
 {% endcapture %}
 {% include ft-chart.html id="pyfund-amazon" src="/assets/data/article-charts.json" label="Operating cash flow, capital expenditure, free cash flow and net income of Amazon" code=code_amazon mcp="Give Amazon's operating cash flow, capital expenditure, free cash flow and net income per fiscal year from 2021 to 2025." %}
 
-Amazon's operating cash flow reached $139.5 billion in 2025, but capital expenditure rose to $131.8 billion, much of it for data centres for artificial intelligence. That left $7.7 billion of free cash flow, against a net income of $77.7 billion. The second tab shows the two moving apart: profit rose every year after 2022, while free cash flow fell in 2025 to about a quarter of the year before.
+Amazon's operating cash flow reached $139.5 billion in 2025, but capital expenditure rose to $131.8 billion, much of it for data centres for artificial intelligence. That left $7.7 billion of free cash flow, the cash that remains after this spending, against a net income of $77.7 billion. The second tab shows the two moving apart: profit rose every year after 2022, while free cash flow fell in 2025 to about a quarter of the year before.
 
 <div class="ca-take"><p>In 2025 Amazon reinvested almost all of its operating cash flow, so its profit says little about the cash it had left.</p></div>
 
@@ -230,7 +230,7 @@ Amazon's operating cash flow reached $139.5 billion in 2025, but capital expendi
 
 <div class="ca-q"><span class="ca-q__avatar"><i class="fas fa-user" aria-hidden="true"></i></span><p>Show Netflix's revenue per quarter since 2023, and the revenue over the last four quarters at each quarter end.<span class="ca-q__tool">Finance Toolkit · get_income_statement · quarterly, trailing</span></p></div>
 
-Annual statements come out once a year, so between reports analysts use the trailing twelve months (TTM): the sum of the last four quarters. With `quarterly=True` the Toolkit returns quarters, and `trailing=4` adds up each quarter with the three before it:
+Annual statements come out once a year, so between annual reports analysts use the trailing twelve months (TTM): the sum of the last four quarters. With `quarterly=True` the Toolkit returns quarters, and `trailing=4` adds up each quarter with the three before it:
 
 ```python
 quarters = Toolkit(["NFLX"], api_key="FINANCIAL_MODELING_PREP_KEY", start_date="2023-01-01", end_date="2025-12-31", quarterly=True)
@@ -254,15 +254,15 @@ trailing_twelve_months = quarters.get_income_statement(trailing=4, show_columns=
 {% endcapture %}
 {% include ft-chart.html id="pyfund-quarterly" src="/assets/data/article-charts.json" label="Netflix's revenue per quarter and over the last four quarters" code=code_quarterly mcp="Give Netflix's revenue per quarter from the first quarter of 2023 to the fourth quarter of 2025, and the trailing twelve-month revenue at each quarter end." %}
 
-Netflix's revenue was $12.1 billion in the fourth quarter of 2025, and $45.2 billion over the four quarters up to it, the same as the annual figure because Netflix's year ends in December. A price-to-earnings or price-to-sales ratio calculated between two annual reports is built on this trailing figure. Quarterly statements may need a paid Financial Modeling Prep plan, so check yours if the call comes back empty.
+Netflix's revenue was $12.1 billion in the fourth quarter of 2025, and $45.2 billion over the four quarters up to it, the same as the annual figure because Netflix's year ends in December. A price-to-earnings or price-to-sales ratio calculated between two annual reports is built on this trailing figure. Quarterly statements may need a paid Financial Modeling Prep plan, so check your plan if the call comes back empty.
 
 <div class="ca-take"><p>Between two annual reports, the trailing twelve months are the most recent full-year figure there is.</p></div>
 
 ## A December End Date Drops January Fiscal Years
 
-The Toolkit shows every fiscal year as the calendar year it mostly falls in, so companies compare like for like. Nvidia's fiscal year 2026 ran from February 2025 to January 2026, which makes it the Toolkit's 2025. With `end_date="2025-12-31"` that year ends after the end date, and the 2025 column is simply not there: the latest year Nvidia shows is 2024, with revenue of $130.5 billion. Set the end date to March 2026 and 2025 appears, with revenue of $215.9 billion and net income of $120.1 billion. **Set the end date a few months past the last year end you want**, or the latest year of a company with a January or June year end goes missing without a warning.
+The Toolkit shows every fiscal year as the calendar year it mostly falls in, so that companies can be compared like for like. Nvidia's fiscal year 2026 ran from February 2025 to January 2026, which makes it the Toolkit's 2025. With `end_date="2025-12-31"` that year ends after the end date, and the 2025 column is simply not there: the latest year Nvidia shows is 2024, with revenue of $130.5 billion. Set the end date to March 2026 and 2025 appears, with revenue of $215.9 billion and net income of $120.1 billion. **Set the end date a few months past the last year end you want**, or the latest year of a company with a January or June year end goes missing without a warning.
 
-Outflows are negative numbers: capital expenditure, dividends paid and share buybacks all come back below zero, so free cash flow is operating cash flow plus capital expenditure. And a ratio with equity in it means nothing when equity is negative, as it was at Boeing until 2025; a return on equity of a company with negative equity can come out positive while it makes a loss.
+Money going out is shown as a negative number: capital expenditure, dividends paid and share buybacks all come back below zero, so free cash flow is operating cash flow plus capital expenditure. And a ratio with equity in it means nothing when equity is negative, as it was at Boeing until 2025. The return on equity of such a company can even come out positive while it makes a loss.
 
 ## Tips for Working with Statements
 
