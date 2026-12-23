@@ -30,11 +30,11 @@ cover:
 
 Between the end of 1927 and the end of 2025 the S&P 500 closed at a record on about one trading day in 17. In 1995 alone it set 77 of them.
 
-Is a record a bad time to buy? Over the next year it made no difference: the index rose about 8% on average after a record, the same as after any other day. A record did come with calmer markets, though not with less risk of a crash. That matters for anyone who keeps cash on the side when the market is at a high, waiting for a dip that history says gave no better start. I use the daily closes of the S&P 500 from 1928 to 2025, with five other stock markets as a check.
+Is a record a bad time to buy? Over the next year it made no difference: the index rose about 8% on average after a record, the same as after any other day. A record did come with calmer markets, though not with less risk of a crash. That matters for anyone who keeps cash on the side when the market is at a high, waiting for a dip. History gives no sign that waiting led to a better start. I use the daily closes of the S&P 500 from 1928 to 2025, with five other stock markets as a check.
 
 ## Where the Fear of Buying at a Record Comes From
 
-A record is the most visible price there is, and buying there feels like buying at the top. Psychologists call this anchoring: people judge a price against a reference point, even when that point says little about what comes next. In a 2012 paper, Jun Li and Jianfeng Yu tested it on the Dow Jones Industrial Average. They found that a Dow close to its highest level ever went on to earn less.[^ly]
+A record is the most visible price there is, and buying there feels like buying at the top. Psychologists call this anchoring: people judge a price against a reference point, even when that point says little about what comes next. In a 2012 paper, Jun Li and Jianfeng Yu tested it on the Dow Jones Industrial Average. They found that when the Dow was close to its highest level ever, it went on to earn less.[^ly]
 
 The textbook view says a record should tell you nothing. In an efficient market, as Eugene Fama described it in 1970, prices already reflect what is known, so a past price, a record or not, tells you little about the next one.[^fama] Records are common enough to test that, but they come in runs, with long droughts between them:
 
@@ -88,7 +88,7 @@ share_higher = data.groupby("Group", observed=True)["Next year"].apply(lambda x:
 
 **In the year after a record the S&P 500 rose about 8% on average, the same as in the year after any other day.** In both cases it was higher a year later about seven times in ten. Buying after a fall didn't clearly do better either.
 
-So over the century as a whole the fear doesn't show up. My reading is that two forces cancel out. A market at a record has momentum behind it, which tends to carry on for a while, and it has often become expensive, which weighs on the years after.
+So over the century as a whole, a record did not mean a worse year ahead. My reading is that two forces cancel out. A market at a record has been rising, and such momentum tends to carry on for a while. It has also often become expensive, which weighs on the years after.
 
 ## Markets Were Calmer After a Record
 
@@ -128,7 +128,7 @@ chance_of_fall = data.dropna(subset=["Fall"]).groupby("Group", observed=True)["F
 {% endcapture %}
 {% include ft-chart.html id="ath-volatility" src="/assets/data/article-charts.json" label="Volatility of the S&P 500 in the next month and chance of a 20 percent fall within a year, by how far it was below its record" code=code_volatility mcp="Using daily S&P 500 (^GSPC) closes from Yahoo Finance from 1 January 2007 to 31 December 2009, what was the drawdown from the highest close so far at the end of each month?" %}
 
-**In the month after a record the market swung about a quarter less than after other days, a gap too large to be chance.** The calm simply carried on from before. Quiet weeks tend to follow quiet weeks, as I showed in the article on [volatility clustering](/articles/volatility-clustering-garch), and markets mostly climb to records in quiet times. The wildest months came in the middle of bear markets, far below a record.
+**In the month after a record the market swung about a quarter less than after other days, a gap too large to be chance.** The calm simply carried on from before. Quiet weeks tend to follow quiet weeks, as I showed in the article on [volatility clustering](/articles/volatility-clustering-garch), and markets mostly climb to records in quiet times. The wildest months came in the middle of long, deep falls, far below a record.
 
 That calm didn't make a record safe. About one record in five was followed by a fall of 20% or more within a year, the usual threshold of a bear market. From a day just below a record the chance was about the same.
 
@@ -193,7 +193,7 @@ for ticker in ["^GSPC", "^N225", "^FTSE", "^GDAXI", "^GSPTSE", "^HSI"]:
 {% endcapture %}
 {% include ft-chart.html id="ath-checks" src="/assets/data/article-charts.json" label="Return in the year after a record and after other days, by period and by market" code=code_checks mcp="Using daily closes from Yahoo Finance, what were the S&P 500 (^GSPC) and the S&P/TSX Composite (^GSPTSE) at the end of each year from 2012 to 2025?" %}
 
-From 1990 to 2011 a record was followed by a clearly better year than other days, mostly because nearly all records of that period fell in the boom of the 1990s. Since 2012 it has been followed by a clearly worse one, the direction Li and Yu found. In other markets it was just as mixed: Japan and Germany did better after a record, Britain, Canada and Hong Kong did worse. More often than not a record came before a somewhat weaker year, but that is a lean at most, and too unsteady to plan around.
+From 1990 to 2011 a record was followed by a clearly better year than other days were, mostly because nearly all records of that period fell in the boom of the 1990s. Since 2012 a record has been followed by a clearly worse year, which is the direction Li and Yu found. In other markets it was just as mixed: Japan and Germany did better after a record, Britain, Canada and Hong Kong did worse. More often than not a record came before a somewhat weaker year, but the tendency is slight at most, and too unsteady to plan around.
 
 Counting dividends doesn't change the picture either. With dividends reinvested, the year after a record and the year after other days were again about the same.
 
