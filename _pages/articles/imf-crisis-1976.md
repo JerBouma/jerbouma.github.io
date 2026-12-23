@@ -30,7 +30,7 @@ A country that borrows in its own currency can always print the money to pay its
 
 ## Prices Ran Away After the Oil Shock
 
-The trouble started with prices. In late 1973, during the war between Israel and its Arab neighbours, the oil producers cut supply, and the price of a barrel more than tripled within a year. Every rich country paid more for its oil, but in Britain prices were already rising fast before it arrived, and afterwards they rose faster than in America or Germany:
+The trouble started with prices. In late 1973, during the war between Israel and its Arab neighbours, the oil producers cut supply, and the price of a barrel more than tripled within a year. Every rich country paid more for its oil, but in Britain prices were already rising fast before the oil shock, and afterwards they rose faster than in America or Germany:
 
 {% capture code_inflation %}
 ```python

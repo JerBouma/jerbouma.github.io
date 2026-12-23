@@ -36,7 +36,7 @@ The stores came in clusters. Each one stood no more than a day's drive from a la
 
 ## Past Sears in Five Years
 
-Walmart went public in 1970 to pay for new stores, and in 1983 it added Sam's Club, a warehouse club that sold in bulk to small businesses and families. Sales grew every year, and until the middle of the 1990s each year added more than the one before:
+Walmart went public in 1970 to pay for new stores, and in 1983 it added Sam's Club, a warehouse club that sold in bulk to small businesses and families. Until the middle of the 1990s, sales went up by more each year than the year before:
 
 {% capture code_revenue %}
 ```python
@@ -84,7 +84,7 @@ roe = roe.loc["1985":"2000"]
 
 The return on equity is a company's profit as a share of the money its shareholders have put in and left in the business. On this measure Dayton Hudson came out behind. Every dollar that Walmart had in stores, stock and trucks brought in about $2.80 of sales a year, against less than $1.90 at Dayton Hudson, because its shelves emptied and were refilled so much faster.
 
-**From 1985 to 2000 Walmart kept about 5 cents less of each dollar of sales than Dayton Hudson, and it still earned more than half as much again on its shareholders' money.** Walmart's own gross margin also slipped over these years, as it kept its prices low while it grew, and most of the profit it held on to went into new stores. Part of the gap with Dayton Hudson comes from the department stores that it also owned, which charge more and sell more slowly than any discount chain.
+**From 1985 to 2000 Walmart kept about 5 cents less of each dollar of sales than Dayton Hudson, and it still earned more than half as much again on its shareholders' money.** Walmart's own gross margin also slipped over these years, as it kept its prices low while it grew, and most of the profit it held on to went into new stores. Part of the gap comes from the department stores that Dayton Hudson also owned, which charge more and sell more slowly than any discount chain.
 
 ## Growth Slowed After Walton
 
@@ -145,7 +145,7 @@ revenue = revenue.loc["2015":"2025"]
 
 **Amazon's revenue of $716.9 billion in 2025 passed Walmart's $713.2 billion for the year to January 2026, the first time it was the larger of the two.**[^npr] Much of that lead came from Amazon's cloud computing business, which rents out computing power to other companies and has nothing to do with shops. Walmart itself kept about 4 cents of every dollar of sales as operating profit in the year to January 2026, close to what it earned in the middle of the 1990s.
 
-Both times, the sales figures crossed only after years in which the challenger grew far faster than the leader. Walmart paid for its growth with a thin margin on goods that sold quickly, and Amazon with a cloud business that earned the money its shops did not. When I look at a retailer, I would watch the return on its shareholders' money next to the gross margin, because a low margin is only a weakness when the goods sit on the shelves.
+Both times, the sales figures crossed only after years in which the challenger grew far faster than the leader. Walmart paid for its growth with a thin margin on goods that sold quickly, and Amazon with a cloud business that earned the money its shops did not. For a retailer I would watch the return on its shareholders' money next to the gross margin, because a low margin is only a weakness when the goods sit on the shelves.
 
 [^time]: [Time, "Mr. Sam Stuns Goliath", by Janice Castro, 25 February 1991](https://content.time.com/time/subscriber/article/0,33009,972405-1,00.html){:target="_blank"}
 [^history]: [Walmart, "Walmart History"](https://corporate.walmart.com/about/history){:target="_blank"}
