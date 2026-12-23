@@ -24,7 +24,7 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-On the morning of 11 December 2019 shares of Saudi Aramco traded on the Saudi stock exchange in Riyadh for the first time. They rose by 10%, the most the exchange allows in a day, and closed at SAR 35.20, which valued the oil company at about $1.9 trillion.[^firstday] A week earlier Aramco had sold 1.5% of its shares at SAR 32 each, and with the extra shares it sold a month later, the sale raised $29.4 billion, the largest stock market listing in the world until then.[^greenshoe]
+On the morning of 11 December 2019 shares of Saudi Aramco traded on the Saudi stock exchange in Riyadh for the first time. They rose by 10%, the most the exchange allows in a day, and closed at SAR 35.20, which valued the oil company at about $1.9 trillion.[^firstday] A week earlier Aramco had sold 1.5% of its shares at SAR 32 each. With the extra shares sold a month later, the sale raised $29.4 billion, the largest stock market listing in the world until then.[^greenshoe]
 
 What did the buyers get for their money? Very little from the share price. At the end of 2025 the shares stood about 10% below the price of 2019, while the Saudi market as a whole had risen by about 30%. The dividend made up for it: with the payouts counted, an investor who bought in the listing was about 18% up. When a state sells a small part of a company it keeps control of, the buyers get a share of the profits and very little say, and Aramco shows how much then depends on the dividend. The figures are Aramco's yearly accounts from 2017 to 2025 and its share price against the Tadawul All Share Index from the listing to the end of 2025.
 
@@ -62,9 +62,9 @@ to_2020 = aramco.loc[:"2020-12-31"], tasi.loc[:"2020-12-31"]
 
 ## The Dividend Held When the Oil Price Fell
 
-Three months after the listing came the hardest test Aramco could have had. In March 2020 talks between Saudi Arabia and Russia on cutting oil output broke down, Saudi Arabia answered by pumping more and cutting its prices, and at the same time the pandemic emptied the roads and the skies. Aramco's revenue fell by almost a third that year, and its shares were 13% below the offer price at their low in the middle of March.
+Three months after the listing came the hardest test Aramco could have had. In March 2020 talks between Saudi Arabia and Russia on cutting oil output broke down. Saudi Arabia answered by pumping more and cutting its prices, just as the pandemic emptied the roads and the skies. Aramco's revenue fell by almost a third that year, and its shares were 13% below the offer price at their low in the middle of March.
 
-What the investors had been promised was a dividend of $75 billion a year, and Aramco paid it in full. It did so even though the cash its business brought in after investment, known as free cash flow, was far smaller:
+Investors had been promised a dividend of $75 billion a year, and Aramco paid it in full. It did so even though the cash its business brought in after investment, known as free cash flow, was far smaller:
 
 {% capture code_dividend %}
 ```python
@@ -86,7 +86,7 @@ debt_and_cash = balance[["Total Debt", "Cash and Cash Equivalents"]].loc["2017":
 {% endcapture %}
 {% include ft-chart.html id="ara-dividend" src="/assets/data/article-charts.json" label="Free cash flow, dividends paid, total debt and cash of Saudi Aramco in billions of dollars, 2017 to 2025" code=code_dividend mcp="What were the free cash flow, dividends paid, total debt and cash of Saudi Aramco (2222.SR) in each year from 2017 to 2025, from FinancialModelingPrep?" %}
 
-**In 2020 Aramco earned about $49 billion of free cash flow and paid out about $75 billion in dividends for the year.**[^results2020] The gap was borrowed. In the same year Aramco completed the purchase of 70% of SABIC, the Saudi chemicals company, from the Public Investment Fund for $69.1 billion, to be paid in instalments up to 2028.[^sabic] Together with SABIC's own debts, that is why Aramco's total debt tripled in 2020, to about $140 billion.
+**In 2020 Aramco earned about $49 billion of free cash flow and paid out about $75 billion in dividends for the year.**[^results2020] The gap was borrowed. In the same year Aramco completed the purchase of 70% of SABIC, the Saudi chemicals company, from the Public Investment Fund for $69.1 billion, to be paid in instalments up to 2028.[^sabic] The money still owed for it, together with SABIC's own debts, is why Aramco's total debt tripled in 2020, to about $140 billion.
 
 For the new shareholders that worked out well, as their dividend came through a very bad year for oil intact. It also shows who the dividend was really for. The Saudi state still owned about 98% of Aramco, so almost all of the money went to the state, and the purchase of SABIC moved more of Aramco's cash to the state's investment fund. Next to that, a company that borrows to pay its dividend in a bad year can only keep doing so if the good years come back.
 
@@ -110,11 +110,11 @@ profit = income[["Net Income", "Revenue"]].loc["2017":"2025"] / 3.75 / 1e9
 {% endcapture %}
 {% include ft-chart.html id="ara-profit" src="/assets/data/article-charts.json" label="Net income and revenue of Saudi Aramco in billions of dollars, 2017 to 2025" code=code_profit mcp="What were the revenue and net income of Saudi Aramco (2222.SR) in each year from 2017 to 2025, from FinancialModelingPrep?" %}
 
-**Aramco's profit more than tripled from 2020 to 2022, to about $160 billion, mostly because the oil price rose.** That is what a buyer of the shares really signs up for. Aramco pumps oil at a lower cost than almost any other company, so it makes money at nearly every oil price, but how much it makes depends on a price that neither the company nor its shareholders set. In 2022 the shares rose to about 46% above the offer price, a market value of about $2.5 trillion.
+**Aramco's profit more than tripled from 2020 to 2022, to about $160 billion, mostly because the oil price rose.** That is what a buyer of the shares really signs up for. Aramco pumps oil at a lower cost than almost any other company, so it makes money at nearly every oil price, but how much it makes depends on a price that neither the company nor its shareholders set. In 2022 the shares rose to about 46% above the offer price.
 
-With the profits came larger dividends. From 2023 Aramco added a second dividend linked to its results, and in 2024 it paid out about $124 billion, far more than its free cash flow of about $85 billion. In June 2024 the state also sold another slice of the company, at a price close to that of 2019 once the bonus shares are taken into account.[^secondary] Oil prices were lower by then, and in 2025 Aramco cut the extra dividend, bringing the total back to about $85 billion.[^cut]
+With the profits came larger dividends. From 2023 Aramco added a second dividend linked to its results, and in 2024 it paid out about $124 billion, far more than the free cash flow it brought in that year. In June 2024 the state also sold another slice of the company, at a price close to that of 2019 once the bonus shares are taken into account.[^secondary] Oil prices were lower by then, and in 2025 Aramco cut the extra dividend, bringing the total back to about $85 billion.[^cut]
 
-In 2025 Aramco earned about $93 billion, close to what it made in 2019. At the end of that year the company was worth about $1.5 trillion, a little less than at the offer price six years earlier.
+In 2025 Aramco earned about $93 billion, close to what it made in 2019. At the end of that year the company was worth a little less than at the offer price six years earlier.
 
 ## Then and Now: Porsche
 
@@ -139,9 +139,9 @@ dax = close["Benchmark"].loc["2022-09-29":] / close.loc[:"2022-09-28", "Benchmar
 {% endcapture %}
 {% include ft-chart.html id="ara-then-now" src="/assets/data/article-charts.json" label="Share price of Porsche AG against the DAX with the offer price of 82.50 euros and the DAX on 28 September 2022 set to 100, to 30 December 2025" code=code_then_now mcp="What were the closing prices of Porsche AG (P911.DE) and the DAX (^GDAXI) on 28 and 30 September 2022, 22 May 2023 and at the end of each year from 2022 to 2025, from FinancialModelingPrep?" %}
 
-**At the end of 2025 Porsche's shares stood at €45.62, about 45% below the offer price, while the DAX had about doubled.** Its sales in China fell, and in 2025 Porsche earned less than a tenth of its profit of 2023. Unlike Porsche's buyers, those of Aramco had a dividend large enough to carry them through years in which the share price went nowhere.
+**At the end of 2025 Porsche's shares stood about 45% below the offer price, while the DAX had about doubled.** Its sales in China fell, and in 2025 Porsche earned less than a tenth of its profit of 2023. Aramco's buyers, unlike Porsche's, had a dividend large enough to carry them through years in which the share price went nowhere.
 
-For a share sale like these, the figures I would watch are the dividend against free cash flow, which shows whether the payout is earned or borrowed, and how much of the company its owner may still sell. For Aramco's investors of 2019 the dividend decided what they made, far more than the share price did.
+For share sales like these, the figures I would watch are the dividend against free cash flow, which shows whether the payout is earned or borrowed, and how much of the company its owner may still sell. For Aramco's investors of 2019 the dividend decided what they made, far more than the share price did.
 
 [^firstday]: [Argaam, "Saudi Aramco's share closes 10% higher at SAR 35.20", 11 December 2019](https://www.argaam.com/en/article/articledetail/id/1334668){:target="_blank"}
 [^greenshoe]: [Gulf News, "Aramco raises IPO to record $29.4 bln through greenshoe option", 12 January 2020](https://gulfnews.com/business/aramco-raises-ipo-to-record-294-bln-through-greenshoe-option-1.68959262){:target="_blank"}
