@@ -30,7 +30,7 @@ cover:
 
 In June 2024 Nvidia split each of its shares into ten. A shareholder with one share worth about $1,200 woke up with ten shares worth about $120 each, and the company was worth exactly as much as the day before. Even so, investors follow splits closely, because a company tends to split after its shares have risen a lot, when its board expects them to keep rising.
 
-Do stock splits lift returns? In the S&P 500 from 1991 to 2025, the gain came before the split and not after it. In the year before, the typical splitting company beat the average company in the index by about 19 percentage points. In the year after, it did about as well as that average company. Anyone who reads a split as good news should know that the strong run behind it is already in the price.
+Do stock splits lift returns? In the S&P 500 from 1991 to 2025, the gain came before the split and not after it. In the year before, the typical splitting company beat the average company in the index by about 19 percentage points. In the year after, splitting companies as a group did about as well as that average company. Anyone who reads a split as good news should know that the strong run behind it is already in the price.
 
 The textbook view is that a split changes the number of shares and the price of each one, not the value of the company, and the data agrees. The question studied by academics is narrower: whether a split tells the market something about the future that it takes time to believe. I tested that on 626 splits by S&P 500 members from 1991 to 2025, including the companies that later left the index.
 
