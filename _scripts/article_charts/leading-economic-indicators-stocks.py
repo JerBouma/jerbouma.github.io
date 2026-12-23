@@ -13,8 +13,8 @@ the Finance Toolkit:
 
 The stock market low of a recession is the lowest daily close of the S&P 500 from the first recession month to 24
 months after the last (or the month before the next recession); the indicator's low is the month with its lowest
-reading over the same months. For the returns, the change of the indicator in month m (against month m-1) is published
-in month m+1, so it is compared with the share price change of month m+2.
+reading over the same months. For the returns, the change of the indicator in month m (against month m-1) is compared with
+the share price change of month m+2, to leave time for publication.
 """
 
 import json
@@ -105,7 +105,7 @@ def recessions(recession, close, cli):
 
 
 def rising_falling(price, cli, start, end):
-    """Average monthly price change, annualised, in month m+2 after the indicator rose or fell in month m."""
+    """Average monthly price change, annualised, in month m+2 after the indicator rose or fell in month m (time for publication)."""
     ret = price.pct_change().shift(-2)
     rising = (cli.diff() > 0).where(cli.diff().notna())
     data = pd.DataFrame({"ret": ret, "rising": rising}).loc[start:end].dropna()
@@ -126,9 +126,12 @@ def spells(cli, recession, months=6):
             if (month - start).n >= months:
                 out.append((start, month - 1))
             start = None
+    # a spell still running at the end of the data
+    if start is not None and (cli.index[-1] - start).n + 1 >= months:
+        out.append((start, cli.index[-1]))
     rows = []
     for a, b in out:
-        rows.append({"start": a, "end": b, "recession": bool(recession.loc[a - 1 : a + 18].max() == 1), "low": cli.loc[a:b].min()})
+        rows.append({"start": a, "end": b, "recession": bool(recession.loc[a - 1 : a + 18].max() == 1), "within12": bool(recession.loc[a - 1 : a + 12].max() == 1), "low": cli.loc[a:b].min()})
     return pd.DataFrame(rows)
 
 
@@ -154,7 +157,7 @@ def main():
         "series": [{"name": "Months", "data": [int(v) for v in table["gap"]]}],
         "note": [
             "Both lows are taken from the first month of the recession to 24 months after its last month, or to the month before the next recession. A positive number means the S&P 500 hit its low first; in 1982 the indicator turned three months before shares did.",
-            f"In the month of the indicator's low, the S&P 500 stood a median {table['gain'].median():.0%} above its own low. The indicator is the OECD's revised series as published in December 2025, not the readings available at the time.",
+            f"In the month of the indicator's low, the S&P 500 stood a median {table['gain'].median():.0%} above its own low. The indicator is the OECD's revised series as available in December 2026, not the readings available at the time.",
         ],
     }
 
@@ -202,12 +205,8 @@ def main():
                 "source": f"{SPX}; {OECD}; {END}",
                 "format": "percent",
                 "cards": False,
-                "x": ["Indicator rose", "Indicator fell"],
+                "x": ["Rose", "Fell"],
                 "series": [{"name": "Price change a year", "data": [r(res["rising"]), r(res["falling"])]}],
-                "note": [
-                    f"{res['n_up']} months after a rise and {res['n_down']} after a fall; all months averaged {res['all']:.1%} a year. The indicator for a month is published in the month after, so the share price change is that of the month after publication. Price changes only, without dividends.",
-                    f"The gap between the two has a t-value of {res['t']:.1f} (Welch). The indicator is the OECD's revised series as published in December 2025: its smoothing uses later months, so the gap overstates what the readings of the time could have given.",
-                ],
             }
         )
     world = {k: rising_falling(shares[k].dropna(), cli[k].dropna(), "1961-01", "2025-12") for k in OTHERS}
@@ -234,12 +233,12 @@ def main():
     )
     early, late = us_res["1956 to 1989"], us_res["1990 to 2025"]
     notes = [
-        "The indicator for a month is published in the month after, so each rise or fall is compared with the price change of the month after publication. Price changes only, without dividends: month-end closes for the S&P 500, and for the other markets the OECD share price indices, which are monthly averages of daily prices in local currency.",
+        "To leave time for publication, each month's rise or fall of the indicator is compared with the price change two months later. Price changes only, without dividends: month-end closes for the S&P 500, and for the other markets the OECD share price indices, which are monthly averages of daily prices in local currency.",
         f"From 1956 to 1989, {early['n_up']} months followed a rise and {early['n_down']} a fall, and all months averaged {early['all']:.1%} a year; the gap between the two groups has a t-value of {early['t']:.1f} (Welch). From 1990 to 2025, {late['n_up']} and {late['n_down']} months, an average of {late['all']:.1%} and a t-value of {late['t']:.1f}. In the other markets the t-values are " + ", ".join(f"{world[k]['t']:.1f} ({k})" for k in OTHERS) + ".",
-        "The indicator is the OECD's revised series as published in December 2025. Its smoothing uses later months, so these gaps overstate what the readings of the time could have given.",
+        "The indicator is the OECD's revised series as available in December 2026, and the OECD developed it in the 1970s, so the earlier readings did not exist at the time. Its smoothing uses later months, so these gaps probably overstate what the readings of the time could have given.",
     ]
-    for tab in tabs:
-        tab.pop("note")
+    for tab in tabs:  # notes sit on the chart, not on the tabs
+        tab.pop("note", None)
     charts["lei-ret"] = {"type": "tabs", "title": "Share prices after the leading indicator rose or fell", "source": f"{SPX}; OECD, Share prices; {OECD}; {END}", "note": notes, "tabs": tabs}
 
     # hindsight check: the indicator's change against the share price change of the months around it
@@ -249,7 +248,7 @@ def main():
 
     # 4. Spells below 100
     sp = spells(us, recession)
-    print(sp.to_string(), "without", (~sp["recession"]).sum(), "of", len(sp))
+    print(sp.to_string(), "without", (~sp["recession"]).sum(), "of", len(sp), "with a 12-month window", (~sp["within12"]).sum())
     span = pd.period_range("1957-01", "2025-12", freq="M")
     months = recession.loc["1957-01":"2025-12"]
     starts = [m for m in months.index[1:] if months[m] == 1 and months[m - 1] == 0]
@@ -266,8 +265,8 @@ def main():
         "series": [{"name": "Leading indicator", "data": [r(us.get(m), 2) for m in span]}, {"name": "Long-run average", "data": [100] * len(span)}],
         "bands": [{"from": str(a), "to": str(b), "label": ""} for a, b in zip(starts, lasts)],
         "note": [
-            f"Since 1957 the indicator stayed below 100 for six months or more {len(sp)} times. {len(false)} of them came with no recession under way or starting within 18 months: " + ", ".join(str(a.year) for a in false["start"]) + ".",
-            "The 2018-20 spell is counted as followed by a recession, the one of the pandemic in the spring of 2020, which no indicator of the economy foresaw.",
+            f"Since 1957 the indicator stayed below 100 for six months or more {len(sp)} times, the last one still running at the end of 2025. {len(false)} of them came with no recession under way or starting within 18 months: " + ", ".join(str(a.year) for a in false["start"]) + ".",
+            f"The spells that began in 1989 and 2018 count as followed by a recession only because of the 18-month window; with a window of 12 months, {(~sp['within12']).sum()} of the {len(sp)} came without one. The recession of 2020 was caused by the pandemic.",
         ],
     }
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)

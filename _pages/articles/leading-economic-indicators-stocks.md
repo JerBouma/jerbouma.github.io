@@ -17,7 +17,7 @@ standfirst: "A leading indicator is built to warn of turns in the economy months
 key_points:
   - "In eight of the ten US recessions since 1957 the S&P 500 hit its low before the OECD's leading indicator for the US did, usually by a month or two, and both mostly turned before the recession was over."
   - "In the indicator's revised history, shares rose about 16% a year after it had risen and were flat after it had fallen, from 1956 to 1989. Since 1990 the gap has been smaller and could simply be chance."
-  - "That history is smoothed with later data and contains share prices, so it flatters the indicator. Six of the 16 times it stayed below 100 for half a year came without a recession."
+  - "That history is smoothed with later data and contains share prices, so it flatters the indicator. Seven of the 17 times it stayed below 100 for half a year came without a recession."
 cover:
   image: /assets/images/articles/leading-economic-indicators-stocks/cover.jpg
   alt: "Photograph of a red metal weather vane in the shape of a rooster on a rusty pole, with the compass letters N, E, S and W below it, against a clear blue evening sky."
@@ -34,7 +34,7 @@ Which turns first, the stock market or the leading indicators? Usually the stock
 
 ## Shares Hit Bottom Before the Leading Indicator
 
-The idea of a leading indicator goes back to Wesley Mitchell and Arthur Burns at the National Bureau of Economic Research. In May 1938, with the US in a second deep slump, they went through 487 monthly and quarterly series to find the ones that had turned up before the economy did. The Dow Jones index of industrial stock prices made their short list of the most trustworthy, with an average lead of seven months at the revivals they studied.[^mb] They also warned that no single series could be trusted on its own, because each one sometimes turned without the economy following.
+The idea of a leading indicator goes back to Wesley Mitchell and Arthur Burns at the National Bureau of Economic Research. In May 1938, with the US in a second deep slump, they went through 487 monthly and quarterly series to find the most reliable signs of a revival. The Dow Jones index of industrial stock prices made their short list of the most trustworthy, with an average lead of seven months at the revivals they studied.[^mb] They also warned that no single series could be trusted on its own, because each one sometimes turned without the economy following.
 
 The OECD builds its composite leading indicator in that spirit. It combines series that tend to turn early, such as new orders, building, business and consumer surveys and share prices, into one index that is meant to lead turns in economic activity by six to nine months on average.[^oecd] The index is scaled so that its long-run average is 100: above 100 points to activity above its trend, below 100 to activity below it. If both the index and the stock market lead the economy, the question is which one leads the other.
 
@@ -120,13 +120,13 @@ for name, (start, end) in spans.items():
 {% endcapture %}
 {% include ft-chart.html id="lei-paths" src="/assets/data/article-charts.json" label="The S&P 500 and the OECD composite leading indicator for the US month by month through the recessions of 1973-75, 1981-82, 2001 and 2007-09" code=code_paths mcp="Show the S&P 500 at the end of each month and the OECD composite leading indicator for the United States from July 2006 to March 2010, with data to 31 December 2025. In which month did each reach its low?" %}
 
-**Shares and the indicator usually turned within a few months of each other, and before the recession was over.** The exception was the recession of 2001, after the dot-com bubble had burst. It ended in November that year, but shares kept falling for almost another year and the indicator for longer still. Neither of them had signalled the recovery when it came.
+**Shares and the indicator usually turned within a few months of each other, and before the recession was over.** The exception was the recession of 2001, after the dot-com bubble had burst. Both rose for a few months around its end in November that year and then fell again, shares to a low almost a year later and the indicator for a few months more.
 
 ## Shares Rose More After the Indicator Had Risen
 
-A turn at the bottom is one test. The broader claim is that the indicator says something about the months ahead for shares. That doesn't fit easily with the textbook view of an efficient market, where public news is in prices as soon as it is out. It does fit with the work of Eugene Fama and Kenneth French, who showed in 1989 that the returns investors expect from shares rise when business conditions are poor and fall when they are good.[^ff]
+A turn at the bottom is one test. The broader claim is that the indicator says something about the months ahead for shares. In the textbook view of an efficient market it shouldn't, because public news is in prices as soon as it is out.
 
-To test it, I took every month since 1956 and checked whether the indicator rose or fell from the month before. The reading for a month is published in the next one, so I measured the change in the S&P 500 a month after that. Until 1990 the gap was wide:
+To test it, I took every month since 1956 and checked whether the indicator rose or fell from the month before. To leave time for each reading to be published, I measured the change in the S&P 500 two months later. Until 1990 the gap was wide:
 
 {% capture code_ret %}
 ```python
@@ -152,7 +152,7 @@ month_end.index = month_end.index.to_period("M")
 
 
 def after(price, indicator, start, end):
-    # the indicator for month m is published in month m+1, so compare it with the price change of month m+2
+    # compare the indicator's change in month m with the price change of month m+2, to leave time for publication
     change = price.pct_change().shift(-2)
     rising = indicator.diff().gt(0).where(indicator.diff().notna())
     data = pd.DataFrame({"Change": change, "Rising": rising}).loc[start:end].dropna()
@@ -178,7 +178,7 @@ Germany, Japan, the United Kingdom, France and Canada show the same pattern from
 
 The OECD removes the long-run trend from each series and smooths out the short wiggles with a filter that works on the whole history at once.[^oecd] For a month in the past, that filter also uses the months that came after it, so the reading of 1974 or 2008 in the data is not the one that was published at the time. The newest readings change most as later data comes in, and a turn is often only clear several months on.
 
-You can see that in the data: the revised indicator's moves partly line up with the share prices of the month after a reading, a month in which it had not even been published. The readings of the time are not in the data I used, so I can't say how much of the gap in returns would have been left, only that it would have been smaller.
+Next to that, the OECD only developed the indicator in the 1970s,[^oecd] so for many of the years before 1990, when the gap in returns was widest, nobody could have read it at all. The readings of the time are not in the data I used, so I can't say how much of the gap would have been left, but it was probably smaller.
 
 ### Share Prices Are Part of the Indicator
 
@@ -186,7 +186,7 @@ Share prices are one of the series in the US indicator,[^fred] and the OECD coun
 
 ### Many Warnings Came Without a Recession
 
-The indicator has a more practical problem as a warning sign. Since 1957 it stayed below 100 for half a year or more 16 times, and six of those came without a recession under way or one following within a year and a half:
+The indicator has a more practical problem as a warning sign. Since 1957 it stayed below 100 for half a year or more 17 times, and seven of those came without a recession under way or one following within a year and a half:
 
 {% capture code_false %}
 ```python
@@ -211,6 +211,9 @@ for month, below in (leading < 100).items():
         if (month - start).n >= 6:
             spells.append((start, month - 1))
         start = None
+# a spell still running at the end of the data
+if start is not None and (leading.index[-1] - start).n + 1 >= 6:
+    spells.append((start, leading.index[-1]))
 
 for first, last in spells:
     followed = recession.loc[first - 1 : first + 18].max() == 1
@@ -219,7 +222,7 @@ for first, last in spells:
 {% endcapture %}
 {% include ft-chart.html id="lei-false" src="/assets/data/article-charts.json" label="The OECD composite leading indicator for the US and NBER recessions, 1957 to 2025" code=code_false mcp="Show the OECD composite leading indicator for the United States every month from 1957 to 2025, with data to 31 December 2025. In which periods did it stay below 100 for six months or more, and was the US in a recession then or within the next 18 months?" %}
 
-**Six of the 16 long spells below 100 since 1957 came without a recession, among them the slowdowns of 1966, 1995 and 2015.** Share prices give false alarms too: four of the eleven bear markets in the S&P 500 since 1956 came without a recession, as the [article on stocks and unemployment](/articles/stock-market-and-unemployment) shows. Putting shares together with other early series in one index still left more than one false alarm in three.
+**Seven of the 17 long spells below 100 since 1957 came without a recession, among them the slowdowns of 1966 and 1995 and the one that began in 2022, as the Federal Reserve raised interest rates quickly.** Share prices give false alarms too: four of the eleven bear markets in the S&P 500 since 1956 came without a recession, as the [article on stocks and unemployment](/articles/stock-market-and-unemployment) shows. Putting shares together with other early series in one index still left about two false alarms in five.
 
 ## What This Means for Reading a Leading Indicator
 
@@ -227,20 +230,19 @@ The textbook view holds up: share prices do lead the economy, as Mitchell and Bu
 
 For a professional, I would read a leading indicator next to share prices instead of as a way to get ahead of them, and expect false alarms from both. Next to that, any test of it on its revised history flatters it, because that history was smoothed with data that came later, so a strategy built on it needs the readings as they were first published. Series that are not revised, such as [the yield curve](/articles/yield-curve-inversion-recession), are easier to test honestly.
 
-[^mb]: [Wesley C. Mitchell and Arthur F. Burns, Statistical Indicators of Cyclical Revivals, NBER Bulletin 69, 28 May 1938](https://www.nber.org/books-and-chapters/statistical-indicators-cyclical-revivals){:target="_blank"}
+[^mb]: [Wesley C. Mitchell and Arthur F. Burns, Statistical Indicators of Cyclical Revivals, NBER Bulletin 69, 28 May 1938](https://www.nber.org/chapters/c4251.pdf){:target="_blank"}
 [^oecd]: [OECD, OECD System of Composite Leading Indicators, April 2012](https://www.oecd.org/content/dam/oecd/en/data/methods/OECD-System-of-Composite-Leading-Indicators.pdf){:target="_blank"}
-[^ff]: [Eugene F. Fama and Kenneth R. French, Business Conditions and Expected Returns on Stocks and Bonds, Journal of Financial Economics, 1989](https://doi.org/10.1016/0304-405X(89)90095-0){:target="_blank"}
 [^fred]: [OECD, Leading Indicators OECD: Component Series: Share Prices: Normalised for United States, via FRED](https://fred.stlouisfed.org/series/USALOCOSPNOSTSAM){:target="_blank"}
 
 ### Data and method
 
-**Source:** the OECD composite leading indicator, amplitude adjusted, monthly, for the United States from January 1955 and for Germany, Japan, the United Kingdom, France and Canada from the late 1950s or early 1960s, as published in December 2025; the OECD share price indices of those five countries; daily closes of the S&P 500 index (^GSPC) via Yahoo Finance; and the National Bureau of Economic Research's recession months; all to 31 December 2025.
+**Source:** the OECD composite leading indicator, amplitude adjusted, monthly, for the United States from January 1955 and for Germany, Japan, the United Kingdom, France and Canada from the late 1950s or early 1960s, as available in December 2026; the OECD share price indices of those five countries; daily closes of the S&P 500 index (^GSPC) via Yahoo Finance; and the National Bureau of Economic Research's recession months; all to 31 December 2025.
 
 **How the series is built:** the OECD combines several early series per country (such as orders, building, surveys and share prices, depending on the country), takes out their long-run trend and short wiggles with a Hodrick-Prescott filter (as described in the OECD's method note of 2012), scales each one and averages them into an index with a long-run average of 100. Past readings are revised as new data comes in. The OECD share price indices are monthly averages of daily prices in local currency, without dividends.
 
-**What I did to it:** the stock market low of a recession is the lowest daily close from the first recession month to 24 months after the last, or to the month before the next recession; the indicator's low is its lowest reading over the same months. For the returns, a month counts as rising when the indicator was higher than the month before, and I compared it with the price change two months later, the month after the reading is published; month-end closes for the S&P 500, from January 1956 to December 2025 (the last reading used is that of October 2025). The gap between months after a rise and after a fall has a t-value of 3.1 from 1956 to 1989 and 1.4 from 1990 to 2025 (Welch), and between 3.7 and 5.9 in the five other countries. The revised indicator's monthly change has a correlation of 0.17 with the S&P 500's price change in the month after, before it is published. A long spell below 100 is one of at least six months in a row; it counts as a warning that came true when a recession was under way or began within 18 months of its start.
+**What I did to it:** the stock market low of a recession is the lowest daily close from the first recession month to 24 months after the last, or to the month before the next recession; the indicator's low is its lowest reading over the same months. For the returns, a month counts as rising when the indicator was higher than the month before, and I compared it with the price change two months later, to leave time for publication; month-end closes for the S&P 500, from January 1956 to December 2025 (the last reading used is that of October 2025). The gap between months after a rise and after a fall has a t-value of 3.1 from 1956 to 1989 and 1.4 from 1990 to 2025 (Welch), and between 3.7 and 5.9 in the five other countries. A long spell below 100 is one of at least six months in a row; it counts as a warning that came true when a recession was under way or began within 18 months of its start. With 12 months instead, nine of the 17 came without a recession, because the spells of 1989 and 2018 began more than a year before the recessions of 1990 and 2020. The last spell began in June 2022 and was still running at the end of the data.
 
-**Limits:** ten recessions are few, and the split at 1990 was chosen after looking at the data. The readings of the indicator that were available at the time are not in the data, so every test of returns here uses hindsight. The S&P 500's price changes leave out dividends, which doesn't change the comparison between the two groups much because dividends are steady from month to month.
+**Limits:** ten recessions are few, and the split at 1990 was chosen after looking at the data. The readings of the indicator that were available at the time are not in the data, and the OECD developed the indicator in the 1970s, so every test of returns here uses hindsight. The S&P 500's price changes leave out dividends, which doesn't change the comparison between the two groups much because dividends are steady from month to month.
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which reads the OECD indicators and share prices, the NBER recession dates and the S&P 500's daily prices ([Economics docs](/projects/financetoolkit/docs/economics)). The Python button on each chart shows the code and the MCP button a question that returns the data behind it.
 
