@@ -24,15 +24,15 @@ cover:
   license: "https://creativecommons.org/publicdomain/zero/1.0/"
 ---
 
-On the evening of 7 December 2004 in New York, the morning of 8 December in Beijing, IBM agreed to sell its personal computer business to Lenovo, the largest PC maker in China. Lenovo paid $650 million in cash and $600 million in its own shares, which made IBM the owner of almost a fifth of Lenovo, and it took on about $500 million of IBM's liabilities.[^8k] The ThinkPad laptops and the ThinkCentre desktops went with it.
+On the evening of 7 December 2004 in New York, the morning of 8 December in Beijing, IBM agreed to sell its personal computer business to Lenovo, the largest PC maker in China. Lenovo paid $650 million in cash and $600 million in its own shares, which made IBM the owner of almost a fifth of Lenovo. Lenovo also took on about $500 million of IBM's liabilities, meaning bills and other obligations it would now have to pay.[^8k] The ThinkPad laptops and the ThinkCentre desktops went with it.
 
-Why would a company give up the product it is best known for? For IBM the PC had become a business that made money for its suppliers and its rivals, and lost it for IBM. The sale cost IBM about a twentieth of its revenue, and the share of revenue it kept after the direct costs went up in the year after. For anyone reading a company's accounts it is a clear case of a business getting smaller and more profitable at the same time. The figures here are the yearly accounts of IBM from 1999 and of Lenovo from its fiscal year to March 2002, both to 2025, and the share prices of both companies from the day of the deal to the end of 2010.
+Why would a company give up the product it is best known for? The PC had become a business that made money for IBM's suppliers and rivals, while IBM itself lost money on it. In 2005, the year the PCs left, IBM's revenue fell by about a twentieth, and the share of revenue it kept after direct costs went up. For anyone reading a company's accounts it is a clear case of a business getting smaller and more profitable at the same time. I use the yearly accounts of IBM from 1999 and of Lenovo from its fiscal year to March 2002, both to 2025. Next to that, I follow the share prices of both companies from the day of the deal to the end of 2010.
 
 ## IBM Made the PC and Others Made the Money
 
 IBM launched its Personal Computer on 12 August 1981.[^chm] To get it to market quickly, it built the machine from parts anyone could buy: a processor from Intel and an operating system from a small company called Microsoft. That made the design easy to copy. Within a few years Compaq, Dell and many others sold machines that ran the same software for less, and Intel and Microsoft earned on every one of them. IBM was left with a product that sold in large numbers and earned little.
 
-Inside IBM the PCs were hidden in the hardware group, next to far more profitable servers, so investors never saw what they earned. A filing for the sale did show it: from the start of 2001 to the middle of 2004 the PC business lost close to a billion dollars before tax.[^losses] The company as a whole made a solid profit in those years:
+Inside IBM the PCs were hidden in the hardware group, next to far more profitable servers, so investors never saw what the PCs earned. A filing for the sale did show it: from the start of 2001 to the middle of 2004 the PC business lost close to a billion dollars before tax.[^losses] The company as a whole made a solid profit in those years:
 
 {% capture code_revenue %}
 ```python
@@ -50,11 +50,11 @@ net_income = income["Net Income"].loc["1999":"2008"] / 1e9
 {% endcapture %}
 {% include ft-chart.html id="ipc-revenue" src="/assets/data/article-charts.json" label="Revenue and net income of IBM per year, 1999 to 2008, in billions of dollars" code=code_revenue mcp="What were the revenue and net income of IBM in each year from 1999 to 2008?" %}
 
-**IBM's revenue fell by about $5 billion in 2005, the year the PCs left, and its profit still went up.** Revenue went from $96 billion to $91 billion, although IBM kept the PCs for the first four months of the year. A business that brought in close to a tenth of IBM's sales and lost money on them was gone, and the rest of the company could grow from a smaller base.
+**IBM's revenue fell by about $5 billion in 2005, the year the PCs left, and its profit still went up.** Revenue went from $96 billion to $91 billion, although IBM kept the PCs for the first four months of the year. The PCs had brought in close to a tenth of IBM's sales and lost money on them. With that business gone, the rest of the company could grow from a smaller base.
 
 ## Lenovo Grew Almost Five Times in a Year
 
-Until then Lenovo sold its computers almost only in China. With the deal it got the ThinkPad and IBM's customers in large companies and governments around the world. Yang Yuanqing of Lenovo became chairman and Stephen Ward, who had run IBM's PC business, chief executive. Some members of the US Congress worried about a Chinese company buying a part of IBM, and a US committee that reviews foreign takeovers on national security grounds looked at the deal before it cleared it in March 2005.[^cfius] The sale was completed on 1 May 2005, and Lenovo became the third-largest PC maker in the world.[^close]
+Until then Lenovo sold its computers almost only in China. With the deal it got the ThinkPad brand and IBM's customers in large companies and governments around the world. Yang Yuanqing of Lenovo became chairman and Stephen Ward, who had run IBM's PC business, chief executive. Some members of the US Congress worried about a Chinese company buying a part of IBM, and a US committee that reviews foreign takeovers on national security grounds looked at the deal before it cleared it in March 2005.[^cfius] The sale was completed on 1 May 2005, and Lenovo became the third-largest PC maker in the world.[^close]
 
 What Lenovo bought is easy to see in its accounts. Its fiscal year ends in March, so its first year with the IBM business ran from April 2005 to March 2006:
 
@@ -77,13 +77,13 @@ operating_income = income["Operating Income"].loc["2002":"2025"] / 1e9
 {% endcapture %}
 {% include ft-chart.html id="ipc-lenovo" src="/assets/data/article-charts.json" label="Revenue and operating income of Lenovo per fiscal year to March, 2002 to 2012, and revenue to 2025, in billions of dollars" code=code_lenovo mcp="What were the revenue and operating income of Lenovo (0992.HK) in each fiscal year from 2001 to 2024?" %}
 
-**Lenovo's revenue went from about $3 billion to $13 billion in a year, and its operating profit fell.** The extra $10 billion of sales came with almost no extra profit, which is what IBM had been living with for years. Lenovo's own investors were not convinced at first: by the end of December 2004 its shares had lost about an eighth of their value.
+**Lenovo's revenue went from about $3 billion to $13 billion in a year, and its operating profit fell.** The extra $10 billion of sales brought no extra profit, and IBM had been living with a business like that for years. Lenovo's own investors were not convinced at first: by the end of December 2004 its shares had lost about an eighth of their value.
 
 Lenovo did make the business work, at a scale IBM never wanted. In its fiscal year to March 2025 it sold $69 billion worth of computers, phones, servers and services, about as much as IBM's revenue in 2025.
 
 ## IBM's Margin Rose Once the PCs Were Gone
 
-The gross margin is the share of revenue left after the direct cost of the goods and services sold. It is what a company has to pay for research, sales, administration and profit. A PC maker buys most of its parts from others, so its gross margin is low. IBM's software costs little to deliver once it is written, and its services are paid for the work of skilled people, so their margins are much higher:
+The gross margin is the share of revenue left after the direct cost of the goods and services sold. It is what a company has to pay for research, sales, administration and profit. A PC maker buys most of its parts from others, so its gross margin is low. Software costs little to deliver once it is written, and services sell the know-how of skilled people, so IBM's margins on both are much higher:
 
 {% capture code_margin %}
 ```python
@@ -103,9 +103,9 @@ lenovo_gross_margin = (income.loc[("0992.HK", "Gross Profit")] / income.loc[("09
 {% endcapture %}
 {% include ft-chart.html id="ipc-margin" src="/assets/data/article-charts.json" label="Gross margin of IBM per year, 1999 to 2008 and 1999 to 2025, and of IBM and Lenovo, 2005 to 2011" code=code_margin mcp="What was the gross margin of IBM and of Lenovo (0992.HK) in each fiscal year from 1999 to 2025?" %}
 
-**IBM's gross margin went from 37% in 2004 to 40% in 2005 and kept rising.** In Lenovo's first year with the PCs its own gross margin was 14%. Selling the PCs alone did not do all of it, since IBM also kept moving towards software and services. But removing a large business with a margin of that size lifts the average of what remains almost by itself.
+**IBM's gross margin went from 37% in 2004 to 40% in 2005 and kept rising.** In Lenovo's first year with the PCs its own gross margin was 14%. The sale was not the only reason, since IBM also kept moving towards software and services. But removing a large business with such a low margin lifts the average of what remains almost by itself.
 
-IBM went down the same road twice more. In 2014 it sold its x86 servers, the ones built on Intel-type chips, to Lenovo as well, and in 2021 it split off Kyndryl, the part of its services that ran other companies' computer systems. In 2025 IBM's gross margin was 58% on revenue of $68 billion, less revenue than in 1999 and far more left over from each dollar of it.
+IBM went down the same road twice more. In 2014 it sold its x86 servers, the ones built on Intel-type chips, to Lenovo as well, and in 2021 it split off Kyndryl, the part of its services that ran other companies' computer systems. In 2025 IBM's gross margin was 58%. Its revenue was lower than in 1999, but far more was left over from each dollar of it.
 
 ## Investors Waited for the Profits
 
@@ -128,7 +128,7 @@ rebased = close / close.iloc[0] * 100
 
 **By the end of April 2005 IBM's shares were about a fifth lower than on the day of the deal.** They stayed behind the market until 2008. In the financial crisis of that year, when Lehman Brothers collapsed and the S&P 500 lost more than a third, IBM fell far less, and its profit kept growing. By the end of 2010 its shares were worth about half as much again as in December 2004, while the S&P 500 was less than a tenth higher.
 
-That is my reading of the timing. The data shows that IBM's profit and its share price rose after the PCs left, but it cannot show how much of that came from the sale, the growth of software and services, or the buybacks IBM paid for with the cash the business produced.
+That investors waited for the profits is my reading of the timing. The data shows that IBM's profit and share price rose after the PCs left. It cannot show how much of that came from the sale, from the growth of software and services, or from the company buying back its own shares with the cash it earned.
 
 ## Then and Now: Philips Left the Light Bulb
 
@@ -157,7 +157,7 @@ rebased = close / close.iloc[0] * 100
 
 **Without lighting, Philips's revenue fell by more than a quarter and its gross margin rose from 43% in 2016 to 47% in 2018.** From the day before the listing to the end of 2019 its shares rose about four fifths, against about a third for the AEX.
 
-Both companies gave up the product they had started with once others could make it as well and for less. For a company that sells such a business, a professional would watch the gross margin of what is left, the revenue that goes with the sale, what the buyer pays for it, and whether the cash it frees up goes into the businesses that remain or back to shareholders.
+Both companies gave up a product they were known for once others could make it just as well and for less. For a company that sells such a business, a professional would watch the gross margin of what is left, the revenue that goes with the sale, what the buyer pays for it, and whether the cash it frees up goes into the businesses that remain or back to shareholders.
 
 [^8k]: [IBM, Form 8-K on the agreement with Lenovo, 7 December 2004 (SEC filing)](https://www.sec.gov/Archives/edgar/data/0000051143/000110465904038729/a04-14476_18k.htm){:target="_blank"}
 [^chm]: [Computer History Museum, "August 12: IBM Introduces Personal Computer", This Day in History](https://www.computerhistory.org/tdih/August/12/){:target="_blank"}
