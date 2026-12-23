@@ -4,8 +4,8 @@ seo_title: "Abenomics Explained: The Yen, Japanese Shares and Inflation"
 date: 2033-09-06 15:00:00 +0200
 last_modified_at: 2033-09-06
 permalink: /articles/abenomics
-excerpt: "Japan's central bank tripled the money it creates to end fifteen years of falling prices. The yen lost more than a third of its value and shares more than doubled, but inflation reached 2% only in the year a sales tax went up."
-description: "Abenomics explained with data: the yen lost 37% against the dollar, the Nikkei 225 rose 141%, and inflation hit 2.8% only in 2014, the year the consumption tax rose."
+excerpt: "Japan's central bank more than tripled the money it creates to end fifteen years of falling prices. The yen lost more than a third of its value and shares more than doubled, but until 2022 inflation reached 2% only in the year a sales tax went up."
+description: "Abenomics explained with data: the yen lost 37% against the dollar, the Nikkei 225 rose 141%, and inflation hit 2.8% in 2014, the year the consumption tax rose."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -24,15 +24,15 @@ cover:
   license: "https://creativecommons.org/licenses/by/4.0/"
 ---
 
-On 14 November 2012, in a debate in parliament, Japan's prime minister Yoshihiko Noda told the leader of the opposition, Shinzo Abe, that he would dissolve the lower house in two days. Abe was almost certain to win the election that followed, and for weeks he had said what he would do with it: push the Bank of Japan to create money, without limit if needed, until prices rose again. The yen started to fall the next day.
+On 14 November 2012, in a debate in parliament, Japan's prime minister Yoshihiko Noda told the leader of the opposition, Shinzo Abe, that he would dissolve the lower house in two days. Abe was almost certain to win the election that followed, and for weeks he had said what he would do with that victory: push the Bank of Japan to create money, without limit if needed, until prices rose again. The yen started to fall the next day.
 
-Abe won in December, and his plan soon became known as Abenomics. It had three "arrows": bold monetary easing, more government spending, and reforms to make the economy grow faster. The first arrow was the one markets cared about. So what did the Bank of Japan's mass bond buying do to the yen, Japanese shares and prices? The yen lost more than a third of its value against the dollar and shares more than doubled, but inflation reached 2% only in the year a sales tax went up. A large part of the move in the yen and in shares came before the Bank had bought a single extra bond. The data I use is the daily yen and Nikkei 225 from 2010 to 2016, with yearly money, prices and jobs from the Global Macro Database.
+Abe won in December, and his plan soon became known as Abenomics. It had three "arrows": bold monetary easing, more government spending, and reforms to make the economy grow faster. The first arrow was the one markets cared about. So what did the Bank of Japan's mass bond buying do to the yen, Japanese shares and prices? The yen lost more than a third of its value against the dollar and shares more than doubled, but until 2022 inflation reached 2% only in the year a sales tax went up. A large part of the move in the yen and in shares came before the Bank had bought a single extra bond. I use daily data on the yen and on the Nikkei 225, Japan's best-known share index, from 2010 to 2016, with yearly figures on money, prices and jobs from the Global Macro Database.
 
 ## The Yen Fell Before the Bank Bought a Bond
 
-Prices in Japan had been falling slowly since the late 1990s, after the [bubble of 1989](/articles/japan-bubble-economy-1989) burst and the banks spent a decade with bad loans. Next to that, the yen had become very strong. Investors bought it as a safe place for their money after the crisis of 2008 and again after the earthquake and tsunami of March 2011. That made Japanese exports dear and pushed prices down further.
+Prices in Japan had been falling slowly since the late 1990s. The [bubble of 1989](/articles/japan-bubble-economy-1989) had burst, and the banks had spent a decade struggling with bad loans. Next to that, the yen had become very strong. Investors bought it as a safe place for their money after the crisis of 2008 and again after the earthquake and tsunami of March 2011. That made Japanese exports expensive and pushed prices down further.
 
-In January 2013 the new government and the Bank of Japan signed a joint statement that set a target of 2% inflation for the first time.[^joint] In March Haruhiko Kuroda became governor of the Bank. At his first meeting, on 4 April 2013, he announced that the Bank would double the monetary base and its holdings of government bonds in two years, and reach the 2% "at the earliest possible time, with a time horizon of about two years".[^qqe] The currency market did not wait for him:
+In January 2013 the new government and the Bank of Japan signed a joint statement that set a target of 2% inflation for the first time.[^joint] In March Haruhiko Kuroda became governor of the Bank. At his first meeting, on 4 April 2013, he announced that the Bank would double the monetary base (the money the central bank itself creates) and its holdings of government bonds in two years, and reach the 2% "at the earliest possible time, with a time horizon of about two years".[^qqe] The currency market had not waited for him:
 
 {% capture code_yen %}
 ```python
@@ -55,15 +55,15 @@ loss_to_june_2015 = 1 - before / weakest
 {% endcapture %}
 {% include ft-chart.html id="ab-yen" src="/assets/data/article-charts.json" label="Japanese yen per US dollar, daily, 2010 to 2016 and 2010 to 2025" code=code_yen mcp="What was the daily exchange rate of the Japanese yen against the US dollar from January 2010 to December 2025 according to the Bank for International Settlements, and what was it on 13 November 2012, 3 April 2013 and at its weakest point in 2015?" %}
 
-**By the day Kuroda announced his plan, the yen had already lost about a sixth of its value against the dollar.**
+**By the day Kuroda announced his plan, the yen had already lost about 15% of its value against the dollar.**
 
-The fall went on for two more years. By June 2015 a yen bought 37% fewer dollars than in November 2012. Traders sold yen as soon as they believed the Bank of Japan would create far more of them, so the bond buying itself mostly confirmed a move that had already started.
+The fall went on for two more years. By June 2015 a yen bought 37% fewer dollars than in November 2012. Traders sold yen as soon as they believed the Bank of Japan would create far more yen, so part of the effect was there before the bond buying began.
 
 The yen never went back to where it was. At the end of December 2025 a dollar cost about 157 yen, against about 80 on the day before the election was called.
 
 ## Shares More Than Doubled in Yen
 
-Japanese shares moved with the yen. A weaker yen makes the dollar earnings of Toyota, Sony and other exporters worth more yen, and the Bank also bought shares itself, through exchange-traded funds, at a pace of one trillion yen a year. By the time Kuroda spoke, the Nikkei 225 was already more than 40% above its level of November. In yen the rise kept going until the summer of 2015:
+Japanese shares rose as the yen fell. A weaker yen makes the dollar earnings of Toyota, Sony and other exporters worth more yen, and the Bank also bought shares itself, through exchange-traded funds (funds that trade like shares), at a pace of one trillion yen a year. By the time Kuroda spoke, the Nikkei 225 was already more than 40% above its level of November. In yen the rise kept going until the summer of 2015:
 
 {% capture code_shares %}
 ```python
@@ -91,11 +91,11 @@ rise_to_high = rebased.loc[high] / 100 - 1
 {% endcapture %}
 {% include ft-chart.html id="ab-shares" src="/assets/data/article-charts.json" label="Nikkei 225, daily closes, 2010 to 2016, and the Nikkei 225 in yen and in US dollars with 13 November 2012 at 100, to December 2016" code=code_shares mcp="What were the daily closing prices of the Nikkei 225 (^N225) from November 2012 to December 2016, and by how much did the index rise between 13 November 2012 and its high of June 2015?" %}
 
-**From the day before the election was called to the high of June 2015, the Nikkei 225 rose by about 140% in yen, but by about 55% in dollars.**
+**From the day before the election was called to the high of June 2015, the Nikkei 225 rose by about 140% in yen, but by only about 55% in dollars.**
 
-On 23 May 2013 the index fell more than 7% in one day, after a weak Chinese factory survey and a hint from the Federal Reserve that it would slow its own bond buying, the start of the [taper tantrum](/articles/taper-tantrum-2013). By the end of November it was back above its May high.
+On 23 May 2013 the index fell more than 7% in one day, after a weak Chinese factory survey and a hint from the Federal Reserve that it would slow its own bond buying. That hint started the [taper tantrum](/articles/taper-tantrum-2013). By the end of November the index was back above its May high.
 
-An investor who bought Japanese shares with dollars and did not hedge the currency kept far less of the gain. A good part of the rise in yen was simply the yen losing value, which is what the policy was meant to do.
+An investor who bought Japanese shares with dollars and did not protect themselves against the fall of the yen kept far less of the gain. A good part of the rise measured in yen was simply the yen losing value, which is what the policy was meant to do.
 
 ## The Money Grew, Prices Hardly Did
 
@@ -126,13 +126,13 @@ inflation_to_2025 = inflation.loc["2008":"2025"]
 
 **By 2017 the monetary base was three and a half times its size of 2012, while consumer prices were about 4% higher.**
 
-Most of the new money never left the banks. They sold their bonds to the Bank of Japan and kept the payment in their accounts there, since companies and households did not want to borrow much more. Money that sits in a bank's account at the central bank does not buy anything in the shops. My reading is that the base mattered mainly through what it told markets about the future, through the yen and share prices, and very little through spending. The data shows the two lines side by side, not why one moved and the other didn't.
+Most of the new money never left the banks. They sold their bonds to the Bank of Japan and kept the payment in their accounts there, since companies and households did not want to borrow much more. Money that sits in a bank's account at the central bank does not buy anything in the shops. My reading is that the larger base mattered mainly as a signal to markets about the future, which moved the yen and share prices, and very little through more spending. The data shows money and prices side by side, not why one grew so much and the other hardly did.
 
 ## Inflation Touched 2% Only in the Year of a Tax Rise
 
-In 2014 inflation did go above 2%, for the only time in these years. On 1 April 2014 the government raised the consumption tax, Japan's sales tax, from 5% to 8%, to pay for the pensions and health care of an ageing population and to narrow the budget deficit. The Bank of Japan's own estimate was that the tax alone would add 2 percentage points to inflation over the following twelve months.[^outlook] The tax counted for nine months of 2014, so without it prices that year would have risen by a little over 1%.
+In 2014 inflation did go above 2%, for the only time between 2013 and 2019. On 1 April 2014 the government raised the consumption tax, Japan's sales tax, from 5% to 8%, to pay for the pensions and health care of an ageing population and to narrow the budget deficit. The Bank of Japan's own estimate was that the tax alone would add 2 percentage points to inflation over the following twelve months.[^outlook] The tax was in force for nine months of 2014, so without it prices that year would have risen by a little over 1%.
 
-Oil prices began to fall in the second half of 2014, and in October the Bank raised its bond buying to about 80 trillion yen a year, by five votes to four.[^more] In January 2016 it added a negative interest rate on part of the money banks kept with it. Inflation was still slightly below zero that year, and in September 2016 the Bank changed course again and began to [aim at the 10-year yield](/articles/yield-curve-control-japan) instead of at the amount of money.
+Oil prices began to fall in the second half of 2014, and in October the Bank raised its bond buying to about 80 trillion yen a year, by five votes to four.[^more] In January 2016 it added a negative interest rate on part of the money banks kept with it, which meant that banks had to pay to leave that money there. Inflation was slightly below zero that year, and in September 2016 the Bank changed course again and began to [aim at the 10-year yield](/articles/yield-curve-control-japan), the interest rate on 10-year government bonds, instead of at the amount of money.
 
 **Inflation came back only when prices rose all over the world.** In 2022, the year energy and food became dearer after Russia's invasion of Ukraine, inflation in Japan went above 2% and stayed there. In 2025 it was 3.2%.
 
@@ -164,7 +164,7 @@ average_growth_2013_2019 = jobs["Growth per person"].loc["2013":"2019"].mean()
 
 Part of the reason is that Japan's working-age population shrank every year, so fewer people were looking for work. Output per person, the amount the economy produces for each inhabitant after taking out the rise in prices, grew a little over 1% a year from 2013 to 2019. That is respectable for an ageing country, though far from a boom.
 
-The other two arrows were weaker than the first. Government spending was raised in 2013 and then partly undone by the tax rise of 2014, which made output per person grow by less than 1% that year. The reforms came slowly. The data can't separate what the Bank of Japan did from what a cheaper yen and a growing world economy would have done anyway.
+The other two arrows were weaker than the first. Government spending was raised in 2013, but the tax rise of 2014 partly undid that boost, and output per person grew by less than 1% that year. The reforms came slowly. The data can't separate what the Bank of Japan did from what a cheaper yen and a growing world economy would have done anyway.
 
 ## Then and Now: The Euro Fell by a Quarter and Prices Stayed Low
 
@@ -204,11 +204,11 @@ euro_area_inflation = euro_area_inflation.loc["2013-01":"2019-12"]
 {% endcapture %}
 {% include ft-chart.html id="ab-euro" src="/assets/data/article-charts.json" label="What one yen and one euro bought in US dollars by trading days from 13 November 2012 and 8 May 2014, and euro area inflation, monthly, 2013 to 2019" code=code_euro mcp="What was the daily exchange rate of the Japanese yen from November 2012 to December 2015 and of Germany from May 2014 to May 2017 against the US dollar according to the Bank for International Settlements, and what was the monthly inflation rate of the Euro Area from 2013 to 2019?" %}
 
-**Three years after the first signal, a euro bought about a quarter fewer dollars, and a yen about a third fewer.**
+**Three years after each central bank's first signal, a euro bought about a quarter fewer dollars, and a yen about a third fewer.**
 
-Prices did about as little as in Japan. Euro area inflation averaged around 1% from 2015 to 2019 and only touched 2% for a few months, when oil prices rose. In both places a weaker currency made imports dearer for a while, and then inflation went back to where wages and spending kept it.
+Prices hardly moved, just as in Japan. Euro area inflation averaged around 1% from 2015 to 2019 and only reached 2% in a few months, when oil prices rose. In both places a weaker currency made imports dearer for a while, and then inflation went back to where wages and spending kept it.
 
-When a central bank tries to raise inflation by buying bonds, I would first watch the currency in the months before the buying starts, since that is where most of the effect showed both times. Next to that, inflation without the one-off moves of taxes and energy tells whether prices are really rising, and wages tell whether it can last, since prices rarely keep rising for long when pay does not.
+When a central bank tries to raise inflation by buying bonds, I would first watch the currency in the months before the buying starts, since a large part of the effect showed there both times. Next to that, inflation without the one-off effects of taxes and energy tells you whether prices are really rising. Wages tell you whether the rise can last, since prices rarely keep rising for long when pay does not.
 
 [^joint]: [Government of Japan and Bank of Japan, Joint Statement on Overcoming Deflation and Achieving Sustainable Economic Growth, 22 January 2013](https://www.boj.or.jp/en/announcements/release_2013/k130122c.pdf){:target="_blank"}
 [^qqe]: [Bank of Japan, Introduction of the Quantitative and Qualitative Monetary Easing, 4 April 2013](https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2013/k130404a.pdf){:target="_blank"}
