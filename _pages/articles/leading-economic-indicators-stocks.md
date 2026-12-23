@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "A leading indicator is built to warn of turns in the economy months ahead, and share prices are said to do the same. I checked which of the two turned first in every US recession since 1957, and what the indicator said about shares."
 key_points:
-  - "In eight of the ten US recessions since 1957 the S&P 500 hit its low before the OECD's leading indicator for the US did, usually by a month or two, and both mostly turned before the recession was over."
-  - "In the indicator's revised history, shares rose about 16% a year after it had risen and were flat after it had fallen, from 1956 to 1989. Since 1990 the gap has been smaller and could simply be chance."
-  - "That history is smoothed with later data and contains share prices, so it flatters the indicator. Seven of the 17 times it stayed below 100 for half a year came without a recession."
+  - "In eight of the ten US recessions since 1957 the S&P 500 hit its low before the OECD's leading indicator for the US did, usually by a month or two. Both mostly turned before the recession was over."
+  - "Until 1990, shares did far better in the months after the indicator had risen than after it had fallen. Since then the gap has been smaller and could simply be chance."
+  - "The indicator's history was smoothed with later data and contains share prices, so it flatters the indicator. About two in five of the times it stayed below its long-run average for half a year or more came without a recession."
 cover:
   image: /assets/images/articles/leading-economic-indicators-stocks/cover.jpg
   alt: "Photograph of a red metal weather vane in the shape of a rooster on a rusty pole, with the compass letters N, E, S and W below it, against a clear blue evening sky."
@@ -30,15 +30,15 @@ cover:
 
 In October 1974, almost a year into the recession that followed the Arab oil embargo, the S&P 500 reached the low of its worst bear market since the Second World War. The OECD's composite leading indicator for the US, a series built to turn before the economy does, kept falling for three more months, until January 1975.
 
-Which turns first, the stock market or the leading indicators? Usually the stock market. In eight of the ten US recessions since 1957 the S&P 500 hit bottom before the OECD's indicator did, mostly by a month or two, and in 2009 both turned in the same month. That matters because leading indicators are often read as a guide to markets, while share prices are themselves one of the series such an indicator is made of. I use the OECD's indicator for the US from 1955, the daily closes of the S&P 500 and the recession dates of the National Bureau of Economic Research, all to December 2025, with five other countries as a check.
+Which turns first, the stock market or the leading indicators? Usually the stock market. In eight of the ten US recessions since 1957 the S&P 500 hit bottom before the OECD's indicator did, mostly by a month or two. That matters because leading indicators are often read as a guide to markets, while share prices are themselves one of the series the indicator is made of. I use the OECD's indicator for the US from 1955, the daily closes of the S&P 500 and the recession dates of the National Bureau of Economic Research, all to December 2025, with five other countries as a check.
 
 ## Shares Hit Bottom Before the Leading Indicator
 
-The idea of a leading indicator goes back to Wesley Mitchell and Arthur Burns at the National Bureau of Economic Research. In May 1938, with the US in a second deep slump, they went through 487 monthly and quarterly series to find the most reliable signs of a revival. The Dow Jones index of industrial stock prices made their short list of the most trustworthy, with an average lead of seven months at the revivals they studied.[^mb] They also warned that no single series could be trusted on its own, because each one sometimes turned without the economy following.
+The idea of a leading indicator goes back to Wesley Mitchell and Arthur Burns at the National Bureau of Economic Research. In May 1938, with the US in a second deep slump, they went through hundreds of series to find the most reliable signs of a revival. Stock prices made their short list, turning about seven months before the economy did.[^mb] They also warned that no single series could be trusted on its own, because each one sometimes turned without the economy following.
 
-The OECD builds its composite leading indicator in that spirit. It combines series that tend to turn early, such as new orders, building, business and consumer surveys and share prices, into one index that is meant to lead turns in economic activity by six to nine months on average.[^oecd] The index is scaled so that its long-run average is 100: above 100 points to activity above its trend, below 100 to activity below it. If both the index and the stock market lead the economy, the question is which one leads the other.
+The OECD builds its composite leading indicator in that spirit. It combines series that tend to turn early, such as new orders, building, surveys and share prices, into one index that is meant to turn six to nine months before the economy.[^oecd] The index is scaled so that its long-run average is 100: above 100 points to activity above its trend, below 100 to activity below it. If both the index and the stock market run ahead of the economy, the question is which one runs ahead of the other.
 
-For each recession I took the month of the S&P 500's lowest daily close and the month of the indicator's lowest reading, from the start of the recession to two years after its end. In eight of the ten, shares turned first:
+For each recession I compared the month in which the S&P 500 hit its low with the month of the indicator's low. In most of them, shares got there first:
 
 {% capture code_low %}
 ```python
@@ -84,13 +84,13 @@ print(pd.DataFrame(rows).T)
 {% endcapture %}
 {% include ft-chart.html id="lei-low" src="/assets/data/article-charts.json" label="Months from the S&P 500's recession low to the low of the OECD composite leading indicator for the US, ten recessions since 1957" code=code_low mcp="For each US recession dated by the NBER since 1957, in which month did the S&P 500 have its lowest daily close and in which month did the OECD composite leading indicator for the United States have its lowest reading, from the first recession month to two years after the last, with data to 31 December 2025?" %}
 
-**In eight of the ten US recessions since 1957 the S&P 500 hit its low before the leading indicator, usually by a month or two.** In 2009 both turned in March, in the depths of the financial crisis. The only time the indicator came first was in 1982, when it turned three months ahead of shares, which only took off in August as interest rates began to come down.
+**In eight of the ten US recessions since 1957 the S&P 500 hit its low before the leading indicator, usually by a month or two.** In 2009 both turned in the same month, in the depths of the financial crisis. The indicator came first only in 1982, when shares took off in August as interest rates began to come down.
 
-A gap of a month or two is small, and the indicator is smoothed, which on its own can push its turns a little later. Still, the indicator gave no earlier sign of the bottom than share prices did. By the month of its low, the S&P 500 was typically already about a tenth above its own.
+A month or two is not much, and the OECD smooths out the short wiggles in the indicator, which on its own can push its turns a little later. Still, it gave no earlier sign of the bottom than share prices did. By the time it hit its low, the S&P 500 was typically already about a tenth above its own.
 
 ## Both Usually Turned Before the Recession Ended
 
-That is in line with what Mitchell and Burns found for share prices. In most recessions shares and the indicator both turned a few months before the economy itself began to grow again. The recession of 1981-82, when the Federal Reserve held interest rates high to break inflation, and the financial crisis of 2007-09 followed that pattern:
+That is in line with what Mitchell and Burns found for share prices. In most recessions both turned some months before the economy itself began to grow again, as in 1981-82, when the Federal Reserve held interest rates high to break inflation, and in the financial crisis of 2007-09:
 
 {% capture code_paths %}
 ```python
@@ -120,13 +120,13 @@ for name, (start, end) in spans.items():
 {% endcapture %}
 {% include ft-chart.html id="lei-paths" src="/assets/data/article-charts.json" label="The S&P 500 and the OECD composite leading indicator for the US month by month through the recessions of 1973-75, 1981-82, 2001 and 2007-09" code=code_paths mcp="Show the S&P 500 at the end of each month and the OECD composite leading indicator for the United States from July 2006 to March 2010, with data to 31 December 2025. In which month did each reach its low?" %}
 
-**Shares and the indicator usually turned within a few months of each other, and before the recession was over.** The exception was the recession of 2001, after the dot-com bubble had burst. Both rose for a few months around its end in November that year and then fell again, shares to a low almost a year later and the indicator for a few months more.
+**Shares and the indicator usually turned within a few months of each other, and before the recession was over.** The exception was 2001, after the dot-com bubble had burst. Both picked up for a few months around the end of the recession and then fell again, shares to a low almost a year later.
 
 ## Shares Rose More After the Indicator Had Risen
 
-A turn at the bottom is one test. The broader claim is that the indicator says something about the months ahead for shares. In the textbook view of an efficient market it shouldn't, because public news is in prices as soon as it is out.
+A turn at the bottom is one test. The broader claim is that the indicator tells you something about how shares will do in the months ahead. In the textbook view of an efficient market it shouldn't, because public news is in prices as soon as it is out.
 
-To test it, I took every month since 1956 and checked whether the indicator rose or fell from the month before. To leave time for each reading to be published, I measured the change in the S&P 500 two months later. Until 1990 the gap was wide:
+To test it, I split the months since 1956 into those in which the indicator rose and those in which it fell, and looked at what the S&P 500 did two months later, which leaves time for each reading to be published. Until 1990 the difference was large:
 
 {% capture code_ret %}
 ```python
@@ -168,25 +168,25 @@ for country in countries[1:]:
 {% endcapture %}
 {% include ft-chart.html id="lei-ret" src="/assets/data/article-charts.json" label="Average price change of the S&P 500 a year, two months after the OECD composite leading indicator for the US rose or fell, 1956 to 1989 and 1990 to 2025, and of share prices in five other countries" code=code_ret mcp="Using the monthly OECD composite leading indicator and the S&P 500 at the end of each month, what was the average monthly price change of the S&P 500, annualised, two months after a month in which the indicator for the United States rose, and after one in which it fell, from 1956 to 1989 and from 1990 to 2025, with data to 31 December 2025?" %}
 
-**From 1956 to 1989, the S&P 500 rose about 16% a year after a month in which the indicator had risen, and was flat after one in which it had fallen.** That gap is too large to be chance. From 1990 it was smaller, about 14% against 6%, a difference that could simply be chance.
+**From 1956 to 1989, the S&P 500 rose at a pace of about 16% a year after a month in which the indicator had risen, and was flat after one in which it had fallen.** That gap is too large to be chance. Since 1990 it has been about half as wide, and could simply be chance.
 
-Germany, Japan, the United Kingdom, France and Canada show the same pattern from the early 1960s. In all five, share prices rose by well over a tenth a year after their own indicator had risen and fell slightly after it had fallen. On these numbers the indicator looks like a useful guide for shares, but they come from a history of the indicator that was rewritten with later data.
+Germany, Japan, the United Kingdom, France and Canada show the same pattern: in all five, shares did far better after their own indicator had risen. On these numbers the indicator looks like a useful guide for shares, but they come from a history of the indicator that was rewritten with later data.
 
 ## The Indicator's History Knows Too Much
 
 ### Its Past Is Smoothed With Later Data
 
-The OECD removes the long-run trend from each series and smooths out the short wiggles with a filter that works on the whole history at once.[^oecd] For a month in the past, that filter also uses the months that came after it, so the reading of 1974 or 2008 in the data is not the one that was published at the time. The newest readings change most as later data comes in, and a turn is often only clear several months on.
+The OECD smooths out the short wiggles in each series with a filter that works on the whole history at once.[^oecd] For a month in the past, that filter also uses the months that came after it, so the reading for 1974 or 2008 in the data is not the one people saw at the time. A turn is often only clear several months after it happened.
 
-Next to that, the OECD only developed the indicator in the 1970s,[^oecd] so for many of the years before 1990, when the gap in returns was widest, nobody could have read it at all. The readings of the time are not in the data I used, so I can't say how much of the gap would have been left, but it was probably smaller.
+Next to that, the OECD only developed the indicator in the 1970s,[^oecd] so for many of the years before 1990, when the gap in returns was widest, nobody could have read it at all. I don't have the readings of the time, so I can't say how much of the gap would have been left, but it was probably smaller.
 
 ### Share Prices Are Part of the Indicator
 
-Share prices are one of the series in the US indicator,[^fred] and the OECD counts them among the series that react early because they move on expectations.[^oecd] So part of what the indicator says about the stock market is the stock market itself, with a delay. That also explains why it turned at about the same time as shares in most recessions: it can't turn much earlier than one of its own ingredients.
+Share prices are one of the series in the US indicator,[^fred] and the OECD counts them among those that react early because they move on expectations.[^oecd] So part of what the indicator says about the stock market is the stock market itself, with a delay. That also explains why it turned at about the same time as shares in most recessions: it can't turn much earlier than one of its own ingredients.
 
 ### Many Warnings Came Without a Recession
 
-The indicator has a more practical problem as a warning sign. Since 1957 it stayed below 100 for half a year or more 17 times, and seven of those came without a recession under way or one following within a year and a half:
+As a warning sign the indicator has a more practical problem. Since 1957 it has often stayed below 100 for half a year or more without a recession under way or one following within a year and a half:
 
 {% capture code_false %}
 ```python
@@ -222,13 +222,13 @@ for first, last in spells:
 {% endcapture %}
 {% include ft-chart.html id="lei-false" src="/assets/data/article-charts.json" label="The OECD composite leading indicator for the US and NBER recessions, 1957 to 2025" code=code_false mcp="Show the OECD composite leading indicator for the United States every month from 1957 to 2025, with data to 31 December 2025. In which periods did it stay below 100 for six months or more, and was the US in a recession then or within the next 18 months?" %}
 
-**Seven of the 17 long spells below 100 since 1957 came without a recession, among them the slowdowns of 1966 and 1995 and the one that began in 2022, as the Federal Reserve raised interest rates quickly.** Share prices give false alarms too: four of the eleven bear markets in the S&P 500 since 1956 came without a recession, as the [article on stocks and unemployment](/articles/stock-market-and-unemployment) shows. Putting shares together with other early series in one index still left about two false alarms in five.
+**About two in five of those long spells below 100 came without a recession, among them the slowdowns of 1966 and 1995 and the one that began in 2022, as the Federal Reserve raised interest rates quickly.** Share prices give false alarms too: some bear markets in the S&P 500 came without a recession, as the [article on stocks and unemployment](/articles/stock-market-and-unemployment) shows. Combining shares with other early series in one index did not get rid of them.
 
 ## What This Means for Reading a Leading Indicator
 
-The textbook view holds up: share prices do lead the economy, as Mitchell and Burns found in 1938, and so does a leading indicator. But at the bottom of a recession the OECD's indicator for the US turned at about the same time as shares or a little later, in eight of the ten recessions since 1957. It is a summary of the early signs in the economy, and shares are one of them. That makes it useful for reading where the economy is heading, but it rarely told an investor anything the stock market had not already shown.
+The textbook view holds up: share prices do turn before the economy, as Mitchell and Burns found in 1938, and so does a leading indicator. But at the bottom of a recession the OECD's indicator for the US usually turned a little after shares. It is a summary of the early signs in the economy, and shares are one of them. That makes it useful for reading where the economy is heading, but it rarely told an investor anything the stock market had not already shown.
 
-For a professional, I would read a leading indicator next to share prices instead of as a way to get ahead of them, and expect false alarms from both. Next to that, any test of it on its revised history flatters it, because that history was smoothed with data that came later, so a strategy built on it needs the readings as they were first published. Series that are not revised, such as [the yield curve](/articles/yield-curve-inversion-recession), are easier to test honestly.
+I would read a leading indicator next to share prices instead of as a way to get ahead of them, and expect false alarms from both. Any test of it on its revised history flatters it, so a strategy built on it needs the readings as they were first published. Series that are not revised, such as [the yield curve](/articles/yield-curve-inversion-recession), are easier to test honestly.
 
 [^mb]: [Wesley C. Mitchell and Arthur F. Burns, Statistical Indicators of Cyclical Revivals, NBER Bulletin 69, 28 May 1938](https://www.nber.org/chapters/c4251.pdf){:target="_blank"}
 [^oecd]: [OECD, OECD System of Composite Leading Indicators, April 2012](https://www.oecd.org/content/dam/oecd/en/data/methods/OECD-System-of-Composite-Leading-Indicators.pdf){:target="_blank"}
