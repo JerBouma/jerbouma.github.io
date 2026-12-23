@@ -28,17 +28,17 @@ cover:
   license: "https://creativecommons.org/publicdomain/zero/1.0/"
 ---
 
-In December 1980, three-month money paid almost 19% a year in the United States and about 10% in Germany. For both to pay the same, the dollar had to lose about 7% against the mark over the next year. It gained 15%.
+In December 1980, three-month money paid almost 19% a year in the United States and about 10% in Germany. For money in the two countries to earn the same, the dollar had to lose about 7% against the mark over the next year. It gained 15%.
 
 Was that an exception? The theory says a currency with a high interest rate falls by about as much as it pays extra, so that no country is the better place to keep your money. For nine major currencies from 1980 to 2025 the opposite happened on average: the one that paid more tended to rise. Economists call this the forward premium puzzle. Most of it comes from the 1980s, and since 1990 a higher rate has told you nothing about where these currencies went next.
 
-It matters for everyone who hedges a currency, because the forward rate in a hedging contract is often read as the market's forecast. The puzzle is about moves over a few months in major currencies. Over ten years, and in countries with high inflation, currencies with a high interest rate did tend to fall. I use exchange rates and policy rates of the Bank for International Settlements (BIS) and interbank rates and bond yields of the OECD, up to the end of 2025.
+It matters for everyone who hedges a currency, because the forward rate in a hedging contract, the exchange rate fixed today for a later date, is often read as the market's forecast. The puzzle is about moves over a few months in major currencies. Over ten years, and in countries with high inflation, currencies with a high interest rate did tend to fall. I use exchange rates and central bank policy rates of the Bank for International Settlements (BIS) and interbank rates and bond yields of the OECD, up to the end of 2025.
 
 ## Interest Rates Set the Forward Rate
 
-A bank that sells dollars for delivery in a year can buy them today, put them in a deposit and borrow the marks to pay for them. The forward rate it quotes is therefore today's rate adjusted for the gap between the two interest rates. If the currency with the higher rate didn't trade at a discount in the forward market, anyone could lock in the difference without risk.
+A bank that sells dollars for delivery in a year can buy them today, put them in a deposit and borrow the marks to pay for them. The forward rate it quotes is therefore today's rate adjusted for the gap between the two interest rates. If the forward rate didn't make the currency with the higher rate cheaper than it is today, anyone could lock in the difference without risk.
 
-The theory adds one step. If investors don't mind the risk, they only keep money in the low-rate currency when they expect it to rise by the gap. This is called uncovered interest parity, and it turns the forward rate into a forecast. Irving Fisher wrote the logic down in 1896 and [tested it on American bonds](https://archive.org/details/appreciationinte00fish){:target="_blank"} that paid in gold or in paper dollars. From 1870, paper rose more than twice as fast as the yields implied.
+The theory adds one step. If investors don't mind the risk, they only keep money in the low-rate currency when they expect it to rise by the gap. This is called uncovered interest parity, and it turns the forward rate into a forecast. Irving Fisher wrote the logic down in 1896 and [tested it on American bonds](https://archive.org/details/appreciationinte00fish){:target="_blank"} that paid in gold or in paper dollars. From 1870, the paper dollar gained on gold more than twice as fast as the difference between the two yields implied.
 
 The first check is whether three currencies followed the path that their interest rates pointed to:
 
@@ -91,7 +91,7 @@ dollar_1981 = fx["Germany"]["1981-12"] / fx["Germany"]["1980-12"] - 1
 
 ## All Nine Currencies Had the Wrong Sign
 
-One currency is one history, so economists run a regression over all of them. It compares the change of each currency over the next three months with its interest gap at the start, and gives one number: how much of the extra interest the currency gave back by falling. The theory says all of it, which is a value of 1. The test is usually traced to [a paper by Eugene Fama from 1984](https://ideas.repec.org/a/eee/moneco/v14y1984i3p319-338.html){:target="_blank"}. How much each of the nine gave back against the dollar:
+One currency is one history, so economists run a regression, a statistical fit, over all of them. It compares the change of each currency over the next three months with its interest gap at the start, and gives one number: how much of the extra interest the currency gave back by falling. The theory says all of it, which is a value of 1. A value below zero is the wrong sign: the currency rose when it should have fallen. The test is usually traced to [a paper by Eugene Fama from 1984](https://ideas.repec.org/a/eee/moneco/v14y1984i3p319-338.html){:target="_blank"}. This is how much each of the nine gave back against the dollar:
 
 {% capture code_slopes %}
 ```python
@@ -163,7 +163,7 @@ together = {label: slope(gap, fall, start, end) for label, (start, end) in perio
 
 **All nine currencies tended to rise when they paid more interest than usual, so an investor earned the extra interest and about 0.6 points on top for each point of it.** That is too far from the theory to be chance. The rise itself could be chance, so the safe conclusion is that these currencies didn't fall the way they should have.
 
-The interest gap also says almost nothing about any single quarter, as exchange rates move many times more than the gap. That is the same problem that [purchasing power parity has over short periods](/articles/purchasing-power-parity). The wrong sign is an average over 46 years, and you would hardly notice it from one quarter to the next.
+The interest gap also says almost nothing about any single quarter, as exchange rates move many times more than the gap. That is the same problem that [purchasing power parity has over short periods](/articles/purchasing-power-parity). The rise where a fall was due is an average over 46 years, and you would hardly notice it from one quarter to the next.
 
 ## The 1980s Carry the Result
 
@@ -248,15 +248,15 @@ quarters = [slope(gap.iloc[k::3], fall.iloc[k::3], "1979-12", "2025-09")[0] for 
 {% endcapture %}
 {% include ft-chart.html id="uip-time" src="/assets/data/article-charts.json" label="Slope of exchange rate changes on the interest gap over ten-year periods and by base currency, 1980 to 2025" code=code_time mcp="What were the central bank policy rates of the United States, Japan and the United Kingdom at the end of each year from 1979 to 2025?" %}
 
-**In half of the ten-year periods the currencies with higher rates did fall, but rarely by close to the amount the theory predicts.** After the financial crisis the number jumped far above 1, because interest rates were close to zero almost everywhere and a gap of a few tenths of a point had to explain a large rise of the dollar. Matthieu Bussière, Menzie Chinn, Laurent Ferrara and Jonas Heipertz found the same change of sign and called it [the New Fama Puzzle](https://ideas.repec.org/p/nbr/nberwo/24342.html){:target="_blank"}.
+**In half of the ten-year periods the currencies with higher rates did fall, but rarely by close to the amount the theory predicts.** After the financial crisis the number jumped far above 1. Interest rates were close to zero almost everywhere, so a gap of a few tenths of a point had to explain a large rise of the dollar. Matthieu Bussière, Menzie Chinn, Laurent Ferrara and Jonas Heipertz found the same change of sign and called it [the New Fama Puzzle](https://ideas.repec.org/p/nbr/nberwo/24342.html){:target="_blank"}.
 
 Why the 1980s? American interest rates were high in the first half of the decade and the dollar rose until February 1985. After that both came down. My reading is that the regression mostly picks up this one large move, which all nine currencies share because they are measured against the same dollar. James Lothian and Liuren Wu, who went back two centuries, also [find the wrong sign only when the 1980s dominate the sample](https://ideas.repec.org/a/eee/jimfin/v30y2011i3p448-473.html){:target="_blank"}.
 
-The choice of the dollar points the same way. Measured against the mark and later the euro, or against the yen, currencies with a higher rate did fall over the whole period, though by less than the theory says.
+The choice of currency to measure against points the same way. Measured against the mark and later the euro, or against the yen, currencies with a higher rate did fall over the whole period, though by less than the theory says.
 
 ## Ten Years Work Better Than Three Months
 
-Investors with a longer horizon can use bond yields instead. If a ten-year bond in one country pays 2 points more than in another, its currency should lose 2% a year for ten years. Over longer periods the currencies came closer to that:
+Investors with a longer horizon can use bond yields instead. If a ten-year bond in one country pays 2 points more than in another, the currency of the first country should lose 2% a year for ten years. Over longer periods the currencies came closer to that:
 
 {% capture code_horizons %}
 ```python
@@ -336,11 +336,11 @@ for label, months, source in [("3 months", 3, rates), ("1 year", 12, rates), ("5
 
 **Over ten years the currencies with higher yields did fall, by about a third of the gap since 1980 and two thirds since 1990.** Menzie Chinn and Guy Meredith reported this first, with [long-horizon results closer to the theory than to zero](https://ideas.repec.org/a/pal/imfstp/v51y2004i3p409-430.html){:target="_blank"}. Their explanation is that central banks react to the exchange rate in the short run, which blurs the relation, and that the reaction fades over the years.
 
-I would be careful with the two thirds. The 46 years hold only four separate periods of ten years, and the nine currencies share the same dollar in each of them. Next to that, coming closer to the theory doesn't make it a good forecast. Over ten years the forecast from bond yields typically missed by about 30%, and simply assuming no change by 27%. No change did better at every horizon.
+I would be careful with the two thirds. The 46 years hold only four separate periods of ten years, and the nine currencies share the same dollar in each of them. Next to that, coming closer to the theory doesn't make it a good forecast. Over ten years the forecast from bond yields typically missed by about 30%, and simply assuming no change by 27%. Assuming no change did better at every horizon.
 
 ## Large Gaps Do End in a Fall
 
-The nine major currencies have small gaps, mostly because their inflation was close to that of the United States. Emerging markets give a better test, as their gaps are much larger. Whether the countries with the highest rates also had the weakest currencies since 1999:
+The nine major currencies have small gaps, mostly because their inflation was close to that of the United States. Emerging markets give a better test, as their gaps are much larger. The question is whether the countries with the highest rates since 1999 also had the weakest currencies:
 
 {% capture code_averages %}
 ```python
@@ -412,7 +412,7 @@ large_gap = both[both["Interest gap"] > 0.03].mean()
 
 **Across 24 currencies, the countries with the highest rates had the currencies that fell the most, giving back about four fifths of their extra interest.** In Turkey the interest rate was more than 13 points above the American one on average, and the lira lost a little more than that each year.
 
-How does this fit with the result of zero since 1990? The earlier test asks whether a currency falls when its gap is larger than usual for that currency. This one asks whether countries that pay a lot of interest have falling currencies, and that is mostly a question about inflation. A rate of 12% in a country with 10% inflation says where prices go, and over decades exchange rates follow prices. Lothian and Wu also found that large gaps predict better than small ones.
+How does this fit with the result of zero since 1990? The earlier test asks whether a currency falls when its gap is larger than usual for that currency. This one asks whether countries that pay a lot of interest have falling currencies, and that is mostly a question about inflation. A rate of 12% in a country with 10% inflation says where prices are going, and over decades exchange rates follow prices. Lothian and Wu also found that large gaps predict better than small ones.
 
 ## One Country and One Decade Move the Answer
 
@@ -420,13 +420,13 @@ Turkey carries part of that last result. Without it, the other 23 currencies gav
 
 For the wrong sign, the choice of decade matters most. Using policy rates instead of interbank rates, starting in 1973 or measuring from other months each moved the result by about a tenth of a point. **Leaving out the 1980s moves it more than four times as much as any of these.**
 
-The third trap is the crash. If a high-rate currency doesn't fall, an investor in it keeps the whole interest gap. That is the [carry trade](/articles/currency-carry-trade-returns), which made a few percent a year from 1990 to 2025 and lost about 16% in October 2008 alone. In a sample of calm years the theory looks worse than it is, because the crash that the extra interest may pay for is missing.
+There is also the crash. If a high-rate currency doesn't fall, an investor in it keeps the whole interest gap. That is the [carry trade](/articles/currency-carry-trade-returns), which made a few percent a year from 1990 to 2025 and lost about 16% in October 2008 alone. In a sample of calm years the theory looks worse than it is, because the crash that the extra interest may pay for is missing.
 
 ## What This Means for a Hedging Decision
 
-I would read the forward rate as a price. It says what a hedge costs or earns, and that is known in advance. As a forecast it did worse than no change at all for nine major currencies. If hedging dollars into euros costs 2% a year, the question is whether removing the risk is worth 2%. The forward rate gives no reason to expect the dollar to fall by that amount.
+I would read the forward rate as a price. It says what a hedge costs or earns, and that is known in advance. As a forecast it did worse than assuming no change at all for nine major currencies. If hedging dollars into euros costs 2% a year, the question is whether removing the risk is worth 2%. The forward rate gives no reason to expect the dollar to fall by that amount.
 
-The opposite mistake is to trust the wrong sign. It invites you to leave every high-rate currency unhedged, and it comes from one decade with one large move of the dollar. For a major currency I would assume no change over a few years and part of the yield gap over ten. For a country with high inflation I would take at least half of the gap as the expected fall, and the whole gap in a stress test.
+The opposite mistake is to trust the wrong sign. It invites you to leave every high-rate currency unhedged, yet it comes from one decade with one large move of the dollar. For a major currency I would assume no change over a few years and a fall of part of the yield gap over ten. For a country with high inflation I would take at least half of the gap as the expected fall, and the whole gap in a stress test.
 
 The size of the gap tells you which of the two applies. Among the 24 currencies, those that paid up to 3 points more than the dollar hardly moved on average, while those that paid more lost a little over half of the gap each year. I would change my mind if currencies kept giving back close to their whole gap over several ten-year periods in a row, against different base currencies. In these 46 years that didn't happen.
 
