@@ -28,17 +28,19 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In 2013, the economist Robert Novy-Marx published a measure of profit that is about as simple as accounting gets: revenue minus the cost of the goods sold, divided by the company's total assets. He found that this gross profitability predicted share returns about as well as a low price-to-book ratio, the classic sign of a value share, and that it worked best right next to it.[^novy]
+In 2013, the economist Robert Novy-Marx published a measure of profit that is about as simple as accounting gets: revenue minus the cost of the goods sold, divided by the company's total assets. He found that this gross profitability predicted share returns about as well as a low price-to-book ratio, and that the two worked best together.[^novy] The price-to-book ratio compares a company's share price with the value of its assets minus its debts on the balance sheet, and a low one is the classic sign of a value share.
 
-Did it hold for the largest US companies? On its own, only a little. From 1990 to 2023 the S&P 500 companies with the most gross profit on their assets beat those with the least by about 2 percentage points a year, a gap that could simply be chance. It was more useful as a partner for value investing, and within each sector the gap disappeared.
+Did this hold for the largest US companies? On its own, only a little. From 1990 to 2023 the S&P 500 companies with the most gross profit on their assets beat those with the least by about 2 percentage points a year, a gap that could simply be chance. It was more useful as a partner for value investing, and within each sector the gap disappeared.
 
-Profitable companies are no secret, so their shares usually cost more, and a higher price normally means a lower return later. Novy-Marx's point was that the profitable ones earned more anyway. I used the members of the S&P 500 from 1990 onwards, including the companies that later left the index, and left out banks, insurers and real estate, as he did. The test weighs each company equally and leaves out trading costs, and since it covers only large companies, a pattern that lives mostly in smaller ones would not show here.
+Profitable companies are no secret, so their shares usually cost more, and a higher price normally means a lower return later. Novy-Marx's point was that the profitable ones earned more anyway.
+
+I used the members of the S&P 500 from 1990 onwards, including the companies that later left the index, and left out banks, insurers and real estate, as he did. The test weighs each company equally and leaves out trading costs, and since it covers only large companies, a pattern that lives mostly in smaller ones would not show here.
 
 ## Profitable Companies Did a Little Better Despite Costing More
 
 Novy-Marx chose gross profit because it sits at the top of the income statement. Further down, profit is reduced by spending that is really an investment, such as advertising and research, and by interest and taxes. Gross profit on assets says how much a company's assets earn before those choices.
 
-Each year I sorted the companies into five groups of equal size on that measure and followed each group for a year from 1 May, when almost every annual report is out, against the average member of the index. The most profitable group came out ahead, though not by much:
+Each year I sorted the companies into five groups of equal size on that measure. I then compared each group with the average member of the index over the year from 1 May, when almost every annual report is out. The most profitable group came out ahead, though not by much:
 
 {% capture code_fifths %}
 ```python
@@ -159,11 +161,11 @@ median_price_to_book = 1 / study.groupby("Fifth")["BM"].median()
 
 **The most profitable fifth beat the least profitable by about 2 percentage points a year.** That is the direction Novy-Marx found, but it is too small and too uneven from year to year to tell apart from chance.
 
-These were also the expensive shares. The price-to-book ratio compares a company's share price with the value of its assets minus its debts on the balance sheet, and on that measure the most profitable fifth cost about three times as much as the least profitable. A low price is supposed to be what earns the extra return, yet here the expensive shares did slightly better. That fits what Novy-Marx found, and also the wider evidence on [quality shares](/articles/quality-factor-returns).
+These were also the expensive shares. On the price-to-book ratio, the most profitable fifth cost about three times as much as the least profitable. A low price is supposed to be what earns the extra return, yet here the expensive shares did slightly better. That fits what Novy-Marx found, and also the wider evidence on [quality shares](/articles/quality-factor-returns).
 
 ## Profitability Paid in the Years Value Did Not
 
-Because profitable companies are the expensive ones, a profitability strategy is close to the opposite of a value strategy, which buys the cheapest shares for their book value. That is why Novy-Marx's title calls it the other side of value. In most years one of the two won when the other lost:
+Because profitable companies are the expensive ones, a profitability strategy is close to the opposite of a value strategy, which buys the shares that are cheapest compared with their book value, the assets minus the debts. That is why the title of Novy-Marx's paper calls profitability the other side of value. In most years one of the two won when the other lost:
 
 {% capture code_value %}
 ```python
@@ -284,7 +286,7 @@ swings = pd.Series({"Profitability": profitability.std(), "Value": value.std(), 
 {% endcapture %}
 {% include ft-chart.html id="gpr-value" src="/assets/data/article-charts.json" label="Return of the most minus the least profitable fifth and of value minus growth among S&P 500 non-financial members, by fiscal year, 1990 to 2023" code=code_value mcp="For the S&P 500 members from 1990 to 2023, including companies that left the index later and leaving out financial companies and real estate, take the gross profitability of Novy-Marx and the price-to-book ratio on the yearly accounts. Each year, give the average total return over the year from 1 May of the next year, against the equally weighted average member, of the most minus the least profitable fifth and of the fifth with the lowest price to book minus the fifth with the highest, and the correlation between the two." %}
 
-**In about four years out of five, profitability and value pointed in opposite directions.** In the late 1990s, when expensive technology and growth shares ran up, the profitable companies won by a wide margin and value lost. When that boom collapsed after 2000, value won it back.
+**In about four years out of five, profitability and value pointed in opposite directions.** In the late 1990s, when expensive technology and growth shares ran up, the profitable companies won by a wide margin and value lost. When that boom collapsed after 2000, value made up the lost ground.
 
 Novy-Marx found the same pattern in all US stocks. Because the two took turns, a portfolio split half and half between them earned about as much as either, and its return rose and fell less than half as much from year to year as that of value on its own. In this data, that was the most useful thing about the measure.
 
@@ -414,13 +416,13 @@ before, after = gaps.loc[:2009].mean(), gaps.loc[2010:].mean()
 {% endcapture %}
 {% include ft-chart.html id="gpr-years" src="/assets/data/article-charts.json" label="Return of the S&P 500 non-financial members with the highest combined rank on gross profitability and book-to-market minus those with the lowest, by fiscal year, 1990 to 2023" code=code_years mcp="For the S&P 500 members from 1990 to 2023, including companies that left the index later and leaving out financial companies and real estate, take the gross profitability of Novy-Marx and the price-to-book ratio on the yearly accounts. Each year, rank the members on gross profitability and on book to market, add the two ranks and give the average total return over the year from 1 May of the next year, against the equally weighted average member, of the 30 percent with the highest sum minus the 30 percent with the lowest, and the average for 1990 to 2009 and 2010 to 2023." %}
 
-**Up to the 2009 accounts, the last ones his data could follow, ranking on both earned about 7 percentage points a year, and after that nothing.** The profitability half didn't cause the fall, as it did a little better on its own after 2009 than before. The value half turned from a gain into a loss.
+**Up to the accounts of 2009, the last year his research covers, the companies ranked highest on both beat those ranked lowest by about 7 percentage points a year, and after that by nothing.** The profitability half didn't cause this drop, as it did a little better on its own after 2009 than before. The value half turned from a gain into a loss.
 
-That loss overlaps the long stretch from 2007 to 2020, after the financial crisis, in which cheap US shares fell behind expensive ones, the subject of the [value premium article](/articles/value-premium-drawdown). Many patterns in share prices weaken once they are published, because investors start to trade on them.[^mclean] Profitability held up after the paper appeared. My reading is that the combination stopped working because value did, though the data shows the timing, not the reason.
+That loss overlaps the long stretch from 2007 to 2020 in which cheap US shares fell behind expensive ones, the subject of the [value premium article](/articles/value-premium-drawdown). Many patterns in share prices weaken once they are published, because investors start to trade on them.[^mclean] Profitability held up after the paper appeared. My reading is that the combination stopped working because value did, though the data shows the timing, not the reason.
 
 ## The Gap Disappears Within Each Sector
 
-The largest trap is what the measure picks up in large companies. A supermarket turns its assets over many times a year and a power company owns power plants, so their gross profit on assets differs for reasons that have nothing to do with how well each is run. In the typical year a consumer staples company earned about four times as much gross profit on its assets as a utility did. Comparing each company only with others in its own sector changes the picture:
+The biggest catch is what the measure picks up in large companies. A supermarket sells its stock many times a year, while a power company needs expensive power plants. Their gross profit on assets therefore differs for reasons that have nothing to do with how well each is run. In the typical year a company selling consumer staples, such as food and household goods, earned about four times as much gross profit on its assets as a utility did. Comparing each company only with others in its own sector changes the picture:
 
 {% capture code_checks %}
 ```python
@@ -549,9 +551,9 @@ The exact definition matters too. Net profit on assets, a measure further down t
 
 ## What This Means for a Profitability Screen
 
-The textbook view is that a cheap share earns more than an expensive one, and that a company's profitability is already in its price. This test doesn't overturn either. The profitable companies were the expensive ones, and their small extra return in the S&P 500 could be chance and was gone within sectors. What did hold up is the reason Novy-Marx gave for using the measure next to value: the two won in different years, so together they rose and fell far less than value alone.
+The textbook view is that a cheap share earns more than an expensive one, and that a company's profitability is already in its price. This test doesn't overturn either. The profitable companies were the expensive ones, and their small extra return in the S&P 500 could be chance and was gone within sectors. What did hold up is the reason Novy-Marx gave for using the measure next to value: the two won in different years. Together they rose and fell far less than value alone.
 
-For a portfolio of large companies, my reading is that gross profitability belongs in a value screen as a check that a cheap company is not cheap because its business earns little, and that it should be compared within a sector, never across them. On its own it is not an expected return. The combination of the two stopped working when value did, so what would change this conclusion is value coming back, more than any change in profitability.
+For a portfolio of large companies, my reading is that gross profitability belongs in a value screen, as a check that a cheap company is not cheap because its business earns little. It should be compared within a sector, never across sectors. On its own it is no reason to expect a higher return. The combination of the two stopped working when value did, so what would change this conclusion is value coming back, more than any change in profitability.
 
 [^novy]: [Novy-Marx, R. (2013). The Other Side of Value: The Gross Profitability Premium. Journal of Financial Economics, 108(1), 1-28](https://doi.org/10.1016/j.jfineco.2013.01.003){:target="_blank"}
 [^mclean]: [McLean, R. D., and Pontiff, J. (2016). Does Academic Research Destroy Stock Return Predictability? Journal of Finance, 71(1), 5-32](https://doi.org/10.1111/jofi.12365){:target="_blank"}

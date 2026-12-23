@@ -25,7 +25,7 @@ cover:
 ---
 
 
-On Thursday 23 June 2016 the United Kingdom voted on whether to stay in the European Union, a referendum that the Prime Minister, David Cameron, had promised years before and in which he campaigned for Remain. The pound had risen in the week before, which fits a market that expected the country to stay, and it closed that day at its highest of the year. After the polls closed the counting started in town halls and sports halls across the country. One of the first results came from Sunderland in the north east of England, and it showed a much larger vote to leave than had been expected.
+On Thursday 23 June 2016 the United Kingdom voted on whether to stay in the European Union. The Prime Minister, David Cameron, had promised this referendum years before, and he campaigned for Remain. The pound had risen in the week before, which fits a market that expected the country to stay, and it closed that day at its highest of the year. After the polls closed the counting started in town halls and sports halls across the country. One of the first results came from Sunderland in the north east of England, and it showed a much larger vote to leave than had been expected.
 
 By the morning Leave had won a narrow majority and Cameron said he would step down. What follows is what the pound did that night and in the years after it, who gained and who lost from it, and why a fall six years later, which looked much the same at first, ended so differently.
 
@@ -67,7 +67,7 @@ against_the_euro = euros_per_pound.loc["2015-01-02":"2017-12-29"]
 
 **On the first day after the vote the pound lost close to 8% against the dollar.**
 
-Nobody knew what would come in place of the membership, how long it would take to agree or what it would cost, and with that much doubt investors at home and abroad wanted to own fewer things priced in pounds. The fall went on through the summer and autumn, while the new government of Theresa May worked out what leaving would mean, and the pound reached its low in January 2017, almost a fifth below its level of the referendum day.
+Nobody knew what would come in place of the membership, how long it would take to agree or what it would cost, and with that much doubt investors at home and abroad wanted to own fewer things priced in pounds. The fall went on through the summer and autumn, while the new government of Theresa May worked out what leaving would mean, and the pound reached its low in January 2017, almost a fifth below its level on the day of the referendum.
 
 The pound never got back to where it was on the evening of the vote. The country formally left the European Union at the end of January 2020, the pound hit a lower point still in the autumn of 2022, and on 31 December 2025 a pound bought about $1.35, roughly a tenth less than on the day of the referendum.
 
@@ -116,7 +116,7 @@ daily_volatility = volatility.loc["2008-01-02":"2017-12-29"]
 {% endcapture %}
 {% include ft-chart.html id="bx-move" src="/assets/data/article-charts.json" label="Daily change of the pound against the US dollar from 2008 to 2017, and the volatility of the 252 daily changes before each day" code=code_move mcp="How unusual was the one-day move of the dollar value of the pound sterling on 24 June 2016, taking the reciprocal of the BIS daily rate of pounds per US dollar since 1953, measured in units of the volatility of the 252 daily changes before it, and when was the last fall on one day that was at least as large?" %}
 
-**The fall was about 13 times the size of a normal day for the pound in the year before.**
+**The fall was about 13 times the size of a normal daily move of the pound in the year before.**
 
 The date of the vote had been known since February, and the pound had been nervous in the months before it, so this was not a quiet currency taken by surprise. In the whole series, which goes back to the 1950s, only one day was worse: November 1967, when the government of Harold Wilson devalued the pound under the fixed exchange rates of that time.
 
@@ -165,7 +165,7 @@ back_in_dollars = after[after["FTSE 100 in dollars"] >= 100].index[0]
 
 That looked odd while the currency was falling, but many of the companies in the index are oil producers, miners, drug makers and banks that earn a large part of their money abroad. A dollar of profit was worth more pounds after the vote than before it. An investor outside the country who counted in dollars saw the same shares lose value, and had to wait until the spring of 2017 to see the level of the vote again.
 
-The FTSE 250, with companies that sell more at home, fell harder and needed weeks to recover even in pounds. My reading is that the gap between the two shows what investors thought the vote meant for British business. The prices show that the two indices parted on the day, but they can't show why.
+The FTSE 250, whose companies sell more at home, fell harder and needed weeks to recover even in pounds. My reading is that the gap between the two shows what investors thought the vote meant for British business. The prices show that the two indices parted on the day, but they can't show why.
 
 ## Prices in the Shops Followed About a Year Later
 
@@ -210,9 +210,9 @@ brent = commodities["Crude oil Brent"].loc[["2016-06", "2017-11"]]
 
 **Inflation went from almost nothing in the summer of the vote to above 3% by the end of 2017.**
 
-The Bank of England saw it coming and chose to accept it. In August 2016 it cut its interest rate for the first time since 2009 and bought more government bonds, while writing that "the fall in sterling is likely to push up on CPI inflation in the near term".[^aug] It called this a trade-off between keeping inflation at its target of 2% and supporting jobs and growth, and it chose growth. When it raised the rate again in November 2017, it said the overshoot "predominantly reflects the effects on import prices of the referendum-related fall in sterling".[^nov] Oil had also become dearer in those months, so that word is the Bank's own estimate of the split, which these figures can't check.
+The Bank of England saw it coming and chose to accept it. In August 2016 it cut its interest rate for the first time since 2009 and bought more government bonds, while writing that "the fall in sterling is likely to push up on CPI inflation in the near term", CPI being the consumer price index.[^aug] It called this a trade-off between keeping inflation at its target of 2% and supporting jobs and growth, and it chose growth. When it raised the rate again in November 2017, it said the overshoot, the part of inflation above that target, "predominantly reflects the effects on import prices of the referendum-related fall in sterling".[^nov] Oil had also become dearer in those months, so "predominantly" is the Bank's own judgement of how much the pound mattered, which these figures can't check.
 
-On the gilt market, where the government borrows, investors did the opposite of what they did with the currency. They sold pounds and bought the government's bonds, and in August the 10-year yield fell to the lowest in the Bank of England's series. My reading is that they expected a weaker economy and lower rates, and had no doubt that the government would pay them back.
+Gilts are the bonds with which the British government borrows, and here investors did the opposite of what they did with the currency. They sold pounds but bought gilts. A higher price for a bond means a lower yield, the interest an investor earns by buying it, and in August the yield on 10-year gilts fell to the lowest in the Bank of England's series. My reading is that they expected a weaker economy and lower rates, and had no doubt that the government would pay them back.
 
 ## Trade With the World Hardly Changed
 
@@ -292,9 +292,9 @@ back = after_2022[after_2022 >= dollars_per_pound.loc["2022-09-22"]].index[0]
 
 **This time investors doubted the government itself, and it backed down within weeks.**
 
-In 2022 investors sold the pound and the gilts together, and the 10-year yield rose by about a percentage point in less than three weeks. When a country's currency and its bonds fall together, investors want to be paid more for lending to its government, and that is the more dangerous kind of fall. Within a week the Bank of England started "temporary purchases of long-dated UK government bonds".[^gilt] The pound was back at its level from before the plan within two weeks, and less than a month after the plan a new Chancellor said he would "reverse almost all the tax measures announced in the Growth Plan".[^reverse] A plan could be withdrawn, and it was. The result of a referendum could not, and the pound stayed down.
+In 2022 investors sold the pound and the gilts together, and the 10-year yield rose by about a percentage point in less than three weeks. A rising yield means that bond prices are falling. When a country's currency and its bonds fall together, investors want to be paid more for lending to its government, and that is the more dangerous kind of fall. Within a week the Bank of England started "temporary purchases of long-dated UK government bonds".[^gilt] The pound was back at its level from before the plan within two weeks, and less than a month after the plan a new Chancellor said he would "reverse almost all the tax measures announced in the Growth Plan".[^reverse] A plan could be withdrawn, and it was. The result of a referendum could not, and the pound stayed down.
 
-For a fall of a floating currency I would therefore look first at what the government's bond yields do on the same day. Falling yields point to a blow to growth that the central bank can soften, as in 2016. Rising yields point to doubt about the government's finances. After that, the share of company profits earned abroad decides whether the share index says anything about the economy at home, and import prices carry the fall into the shops about a year later.
+When a floating currency falls, I would therefore look first at what the government's bond yields do on the same day. Falling yields point to a blow to growth that the central bank can soften, as in 2016. Rising yields point to doubt about the government's finances. After that, the share of company profits earned abroad decides whether the share index says anything about the economy at home, and import prices carry the fall into the shops about a year later.
 
 
 [^float]: [House of Lords, statement on floating the pound, 23 June 1972](https://api.parliament.uk/historic-hansard/lords/1972/jun/23/sterling-floating-pound-decision){:target="_blank"}
