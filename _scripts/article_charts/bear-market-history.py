@@ -24,6 +24,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from scipy.stats import mannwhitneyu
 
 warnings.filterwarnings("ignore")
 logging.disable(logging.CRITICAL)
@@ -61,8 +62,29 @@ def bear_markets(close, down=0.2, up=0.2):
     return data
 
 
-def month_label(d):
-    return d.strftime("%b %Y")
+def year_labels(dates):
+    """The year of each high, with the month only where a year holds more than one."""
+    years = [d.year for d in dates]
+    return [d.strftime("%b %Y") if years.count(d.year) > 1 else str(d.year) for d in dates]
+
+
+def falls_from_records(close, threshold=0.2):
+    """Every fall of 20% or more from a record close, to the lowest close before the record is regained."""
+    values, dates, rows, peak, k = close.to_numpy(), close.index, [], 0, 0
+    while k < len(values):
+        if values[k] >= values[peak]:
+            peak, k = k, k + 1
+            continue
+        back = k
+        while back < len(values) and values[back] < values[peak]:
+            back += 1
+        low = peak + int(np.argmin(values[peak:back]))
+        if values[low] / values[peak] - 1 <= -threshold:
+            rows.append((dates[peak], dates[low], values[low] / values[peak] - 1))
+        peak, k = (back, back + 1) if back < len(values) else (peak, len(values))
+    data = pd.DataFrame(rows, columns=["Peak", "Trough", "Fall"])
+    data["Months"] = (data["Trough"] - data["Peak"]).dt.days / 30.44
+    return data
 
 
 def main():
@@ -117,7 +139,7 @@ def main():
     }
 
     # 2. each bear market: the fall and the months from the high to the low, by recession
-    labels = [month_label(p) for p in bears["Peak"]]
+    labels = year_labels(list(bears["Peak"]))
     with_r, without_r = bears[bears["Recession"]], bears[~bears["Recession"]]
 
     def split(column, digits):
@@ -125,8 +147,6 @@ def main():
             {"name": "With a recession", "data": [r(v, digits) if rec else None for v, rec in zip(bears[column], bears["Recession"])]},
             {"name": "Without a recession", "data": [r(v, digits) if not rec else None for v, rec in zip(bears[column], bears["Recession"])]},
         ]
-
-    from scipy.stats import mannwhitneyu
 
     p_fall = mannwhitneyu(with_r["Fall"], without_r["Fall"]).pvalue
     p_months = mannwhitneyu(with_r["Months"], without_r["Months"]).pvalue
@@ -138,13 +158,13 @@ def main():
     tab_fall = {
         "type": "bar", "stack": True, "label": "Fall from the high",
         "title": "Fall of each S&P 500 bear market",
-        "subtitle": "% from the high to the low close, by the month of the high, 1929 to 2022",
+        "subtitle": "% from the high to the low close, by the year of the high, 1929 to 2022",
         "x": labels, "series": split("Fall", 4), "format": "percent", "source": DAILY, "note": note_each,
     }
     tab_months = {
         "type": "bar", "stack": True, "label": "Months to the low",
         "title": "Length of each S&P 500 bear market",
-        "subtitle": "months from the high to the low close, by the month of the high, 1929 to 2022",
+        "subtitle": "months from the high to the low close, by the year of the high, 1929 to 2022",
         "x": labels, "series": split("Months", 1), "format": "number", "source": DAILY, "note": note_each,
     }
     charts["bmh-each"] = {"type": "tabs", "title": "S&P 500 bear markets", "source": DAILY, "note": note_each,
@@ -159,7 +179,7 @@ def main():
         "type": "bar",
         "title": "Share of S&P 500 bear markets that reached their low within the next six months",
         "subtitle": "by the months since the high, 27 bear markets from 1929 to 2022",
-        "x": [f"{k} months" for k in ages],
+        "x": [str(k) for k in ages],
         "series": [{"name": "Reached the low within six months", "data": [r(e / a) for e, a in zip(ended, alive)]}],
         "format": "percent",
         "cards": False,
@@ -177,8 +197,8 @@ def main():
         b["Months"] = (b["Trough"].dt.year - b["Peak"].dt.year) * 12 + b["Trough"].dt.month - b["Peak"].dt.month
         return b, {
             "type": "bar", "label": label, "title": title,
-            "subtitle": "% from the high to the low of each fall of 20% or more, monthly averages, by the month of the high, 1871 to 2025",
-            "x": [month_label(p) for p in b["Peak"]],
+            "subtitle": "% from the high to the low of each fall of 20% or more, monthly averages, by the year of the high, 1871 to 2025",
+            "x": year_labels(list(b["Peak"])),
             "series": [{"name": "Fall from the high", "data": [r(v) for v in b["Fall"]]}],
             "format": "percent", "source": SHILLER,
         }
@@ -195,6 +215,32 @@ def main():
     tab_price["note"] = tab_real["note"] = note_monthly
     charts["bmh-monthly"] = {"type": "tabs", "title": "Bear markets in monthly US stock prices", "source": SHILLER,
                              "note": note_monthly, "tabs": [tab_price, tab_real]}
+
+    # 5. counted from record highs: a fall lasts until the record is regained
+    records = falls_from_records(close)
+    records["Recession"] = [
+        recession.loc[p.to_period("M").to_timestamp():t.to_period("M").to_timestamp()].sum() > 0
+        for p, t in zip(records["Peak"], records["Trough"])
+    ]
+    rec_labels = year_labels(list(records["Peak"]))
+    note_records = [
+        f"Here a fall starts at a record close and runs to the lowest close before that record is regained, however large the rebounds in between. That gives {len(records)} falls of 20% or more from 1928 to 2025, with a median fall of {-records['Fall'].median():.0%} and a median of {records['Months'].median():.0f} months from the record to the low.",
+        f"The {int(records['Recession'].sum())} falls with a recession month between the record and the low fell by a median {-records[records['Recession']]['Fall'].median():.0%}, the other {int((~records['Recession']).sum())} by {-records[~records['Recession']]['Fall'].median():.0%}; with so few falls that gap could be chance (Mann-Whitney test, p = {mannwhitneyu(records[records['Recession']]['Fall'], records[~records['Recession']]['Fall']).pvalue:.2f}).",
+    ]
+    rec_tabs = []
+    for column, label, fmt, digits, title, sub in [
+        ("Fall", "Fall from the record", "percent", 4, "Fall of the S&P 500 from each record high", "% from the record close to the lowest close before the record was regained, by the year of the record, 1929 to 2022"),
+        ("Months", "Months to the low", "number", 1, "Months from each S&P 500 record high to the low", "months from the record close to the lowest close before the record was regained, by the year of the record, 1929 to 2022"),
+    ]:
+        rec_tabs.append({"type": "bar", "label": label, "title": title, "subtitle": sub, "x": rec_labels,
+                         "series": [{"name": label, "data": [r(v, digits) for v in records[column]]}],
+                         "format": fmt, "cards": False, "source": DAILY, "note": note_records})
+    rec_months = records["Months"].to_numpy()
+    share_at = lambda m, k: ((m >= k) & (m < k + 6)).sum() / (m >= k).sum()
+    charts["bmh-age"]["note"].append(
+        f"Counted from record highs instead ({len(records)} falls), the share is {share_at(rec_months, 0):.0%} at the start, {share_at(rec_months, 12):.0%} for the {(rec_months >= 12).sum()} falls that had run a year and {share_at(rec_months, 18):.0%} for the {(rec_months >= 18).sum()} that had run a year and a half.")
+    charts["bmh-records"] = {"type": "tabs", "title": "Falls of the S&P 500 from a record high", "source": DAILY,
+                             "note": note_records, "tabs": rec_tabs}
 
     # numbers used in the text
     near = bear_markets(close, 0.15, 0.15)
