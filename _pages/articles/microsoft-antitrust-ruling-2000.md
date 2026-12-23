@@ -26,7 +26,7 @@ cover:
 
 On 18 May 1998 the United States Justice Department and 20 states sued Microsoft in the federal court in Washington. Windows ran on almost every personal computer sold. The government said Microsoft had used that hold to crush Netscape, whose browser people used to get onto the internet, and to "extend that monopoly to internet browsing software".[^doj] Microsoft had built its own browser, Internet Explorer, gave it away and built it into Windows. Two years later Judge Thomas Penfield Jackson agreed with the government, and in June 2000 he ordered the company split in two.
 
-The break-up never happened. So what did four years in court do to Microsoft's business and to its shares? The business kept growing throughout. The shares had two very bad days in the spring of 2000, and by the time the appeals court threw out the break-up they were back where they had stood when it was ordered, though still about a third below their level of March 2000. For investors, a case like this is about what the company will be allowed to keep, and they put a price on that long before the courts decide. I follow the case through Microsoft's share price from the eve of the filing to the end of 2002, and through its accounts for the financial years 1995 to 2002, which each end in June.
+The break-up never happened. So what did four years in court do to Microsoft's business and to its shares? The business kept growing throughout. The shares had two very bad days in the spring of 2000, and by the time the appeals court threw out the break-up they were back where they had stood when it was ordered, though still about a third below their level of March 2000. For investors, a case like this is about what the company will be allowed to keep, and they put a price on that long before the courts decide. I follow the case through Microsoft's share price from the eve of the filing to the end of 2002, and through its accounts for the fiscal years 1995 to 2002, which each end in June.
 
 ## The Trial Did Not Stop the Shares
 
@@ -102,7 +102,7 @@ From the eve of the filing to the end of 2002, Microsoft's shares were up about 
 
 ## The Business Kept Growing Through the Case
 
-The case was about the way Microsoft sold Windows, and the court never touched the money it made from it. Here are its revenue, its operating income (what is left after the costs of running the business) and its net income for each financial year to June:
+The case was about the way Microsoft sold Windows, and the court never touched the money it made from it. Here are its revenue, its operating income (what is left after the costs of running the business) and its net income for each fiscal year to June:
 
 {% capture code_business %}
 ```python
@@ -120,7 +120,7 @@ operating_margin = business.loc["Operating Income"] / business.loc["Revenue"]
 {% endcapture %}
 {% include ft-chart.html id="mat-business" src="/assets/data/article-charts.json" label="Revenue, operating income and net income of Microsoft in billions of US dollars, per fiscal year to June, 1995 to 2002 and 1995 to 2025" code=code_business mcp="What were the revenue, operating income and net income of Microsoft (MSFT) in each fiscal year from 1995 to 2025, and what was its operating margin in 2000 and in 2025, from FinancialModelingPrep?" %}
 
-**Revenue nearly doubled between the fiscal years to June 1998 and 2002, and Microsoft kept more than 40 cents of operating income on every dollar of it.** Margins like that came from selling copies of software that cost almost nothing to make. The dip in net income in 2001 came from write-downs, cuts in the recorded value, of the stakes Microsoft had bought in other companies during the boom, not from the case.
+**Revenue nearly doubled between the fiscal years to June 1998 and 2002, and Microsoft kept more than 40 cents of operating income on every dollar of it.** Margins like that came from selling copies of software that cost almost nothing to make. The dip in net income in 2001 came from write-downs: Microsoft cut the recorded value of the stakes it had bought in other companies during the boom. It did not come from the case.
 
 The settlement left that business whole. In the fiscal year to June 2025 Microsoft's revenue was about $280 billion, and it kept 46 cents of operating income on every dollar, close to the 48 cents of the year of the ruling (the second tab). By then Windows was a small part of the company, next to its cloud business and Office.
 
@@ -142,7 +142,7 @@ price_to_earnings = price_to_earnings.loc[:, "1996":"2002"]
 {% endcapture %}
 {% include ft-chart.html id="mat-pe" src="/assets/data/article-charts.json" label="Price-to-earnings ratio of Microsoft at the end of each fiscal year to June, 1996 to 2002" code=code_pe mcp="What was the price-to-earnings ratio of Microsoft (MSFT) at the end of each fiscal year from 1996 to 2002, from FinancialModelingPrep?" %}
 
-**In June 1998, a month after the case was filed, a Microsoft share cost 65 times its yearly earnings, and in June 2002 it cost 39 times.** The ratio held up for most of the trial and was much lower two years after the ruling, in years when the bubble burst for every technology company. My reading is that the case was a small part of this. Investors in 1999 paid for growth that the next decade did not bring, and the ratio kept falling long after the settlement, as I describe in [Microsoft's lost decade](/articles/microsoft-lost-decade).
+**In June 1998, a month after the case was filed, a Microsoft share cost 65 times its yearly earnings, and in June 2002 it cost 39 times.** The ratio held up for most of the trial and was much lower two years after the ruling. By then the bubble had burst for every technology company. My reading is that the case was a small part of this. Investors in 1999 paid for growth that the next decade did not bring, and the ratio kept falling long after the settlement, as I describe in [Microsoft's lost decade](/articles/microsoft-lost-decade).
 
 ## Then and Now: Google Kept Chrome
 

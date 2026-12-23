@@ -119,7 +119,7 @@ falls = pd.DataFrame(falls)
 
 The way back took far longer than the way down. The index did not close above its record of January 1973 until July 1980, seven and a half years later. The drawdown, how far a price stands below its highest earlier level, shows exactly that wait, and it is [what volatility leaves out of a fall that runs over years](/articles/risk-exposure-major-indices).
 
-The index did climb far past that level in the end. It closed 2025 at about 57 times its record of January 1973. Prices in the shops had risen more than sevenfold over the same years, so after inflation it stood about seven and a half times higher.
+The index did climb far past that level in the end. It closed 2025 at about 57 times its record of January 1973. Prices in the shops had risen more than sevenfold over the same years, so after inflation it stood at about seven and a half times its level of January 1973.
 
 ## The Favourites Fell With Everyone Else
 
@@ -165,7 +165,7 @@ Someone who held equal amounts of all 21 and did nothing was back where they sta
 
 ## Profits Grew, but Investors Paid Less for Them
 
-The unusual part of this fall is that the companies were doing well. A share price is the profit per share times the number of times that profit investors are willing to pay, known as the multiple or price-to-earnings ratio. A fall can therefore be split into those two parts. Between the record and the autumn of 1974 the two went opposite ways:
+The unusual part of this fall is that the companies were doing well. A share price is the profit per share multiplied by what investors pay for each dollar of that profit, known as the price-to-earnings ratio or the multiple. A fall can therefore be split into those two parts. Between the record and the autumn of 1974 the two went opposite ways:
 
 {% capture code_split %}
 ```python
