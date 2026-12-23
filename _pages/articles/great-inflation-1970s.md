@@ -153,7 +153,7 @@ months_below_zero = (real_rate.loc["1973-01":"1979-09"] < 0).sum()
 
 Over the years from 1973 to the autumn of 1979 the policy rate was on average below inflation in all seven countries, and in Italy it was below inflation in every single month. The Federal Reserve did raise its rate when prices rose, but it cut again as soon as the economy weakened. Arthur Burns, who chaired it from 1970 to 1978, would later say that full employment was the first priority of the public and the government at the time.[^fedgi] Athanasios Orphanides has argued that policymakers also aimed for a level of output the economy could not reach, because the estimates they had of its capacity were too high. I can't test that with these series, but they do show the outcome: money was cheap while prices were rising fast.
 
-The cheap money ended with Paul Volcker. He became chairman of the Federal Reserve in August 1979, with inflation above 11%, and in October the Fed stopped steering the interest rate. Instead it started limiting how fast the money that banks could lend was allowed to grow. Interest rates shot up, the economy fell into recession in 1980 and again from the summer of 1981, and unemployment rose to nearly 11%.[^fedgi] Inflation came down, and for the rest of the 1980s the seven central banks kept their rates well above it.
+The cheap money ended with Paul Volcker. He became chairman of the Federal Reserve in August 1979, with inflation above 11%, and in October the Fed stopped steering the interest rate. Instead it started limiting the growth of the money banks could lend. Interest rates shot up, the economy fell into recession in 1980 and again from the summer of 1981, and unemployment rose to nearly 11%.[^fedgi] Inflation came down, and for the rest of the 1980s the seven central banks kept their rates well above it.
 
 ## The Trade That Stopped Working
 
@@ -196,7 +196,7 @@ At the end of the 1960s unemployment was low and inflation only moderately high,
 
 ## Savers and Shareholders Paid for It
 
-For investors the damage was larger than the share index in dollars makes it look. Taking inflation out of the S&P Composite, a broad index of American shares, shows what shareholders lost, and bond buyers can be judged by what they were paid against the inflation that followed:
+For investors the damage was larger than the share index in dollars makes it look. Taking inflation out of the S&P Composite, a broad index of American shares, shows what shareholders lost, and the yield bond buyers were paid can be set against the inflation that followed:
 
 {% capture code_investors %}
 ```python

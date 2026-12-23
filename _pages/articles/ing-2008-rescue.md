@@ -24,7 +24,7 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-On Sunday 19 October 2008 the Dutch government announced that it would put 10 billion euros into ING, the largest financial group in the Netherlands.[^oct2008] On the Friday before, its shares had lost more than a quarter of their value.
+On Sunday 19 October 2008 the Dutch government announced that it would put 10 billion euros into ING, the largest financial group in the Netherlands.[^oct2008] On the Friday before, its shares had lost more than a quarter of their value in a single day.
 
 How did a group with savers and policyholders in dozens of countries end up needing the state, and what did the rescue cost its shareholders? ING carried a very large balance sheet on a thin layer of equity, the shareholders' own money. Part of what it owned was American mortgage bonds, which lost value when the housing market in the United States turned. The state got its money back with a premium, but to have the aid approved by the European Commission, ING had to give up its insurance businesses.
 

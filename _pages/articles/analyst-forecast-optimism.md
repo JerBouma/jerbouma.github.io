@@ -186,7 +186,7 @@ reached = (targets["Return"] >= targets["Implied Upside"]).mean()
 
 **On average a target promised a rise of about 17%, and the shares returned about half of that in the year after.** Fewer than four in ten targets were reached, the same share Bradshaw and his co-authors found for 2000 to 2009.
 
-The targets moved far less than the returns did. Targets set in 2021 were followed by a small loss, and only those set in 2023, before shares rallied, were beaten on average. It looks as if a target of roughly 15% above the price was the starting point, whatever the market did next. These were good years for shares overall, so in a period with more bad years the gap would likely have been wider.
+The targets moved far less than the returns did. Targets set in 2021 were followed by a small loss, and only those set in 2023, before shares rallied, were beaten on average. It looks as if analysts started from a rise well above zero, whatever the market did next. These were good years for shares overall, so in a period with more bad years the gap would likely have been wider.
 
 ## Where It Misleads: In a Downturn the Last Forecast Was Too High
 

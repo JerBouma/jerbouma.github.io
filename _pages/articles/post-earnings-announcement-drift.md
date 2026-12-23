@@ -297,7 +297,7 @@ yearly = by_year[4.0] - by_year[0.0]
 
 **The two deepest losses came in 2000, when the dot-com bubble burst, and in 2009, when the market rebounded from its low of March 2009 and the shares that had been hit hardest rose most.** Many of the companies with the worst earnings were among those shares, so in 2009 the worst surprises beat the best by a wide margin.
 
-Leaving those two years out, the strategy did a little better, but that could still be chance.
+Without those two years the strategy did a little better, but that could still be chance.
 
 ## Other Measures Agree, but Small Companies Are Left Out
 
@@ -403,7 +403,7 @@ The early years are also thin. The surprise needs an analyst consensus and two y
 
 Earnings surprises move prices, and fast. Among the S&P 500 members from 2000 to 2025, the price finished its move in about three days, and the next three months added nothing reliable. Before 2013 a small lead lasted about two weeks, and from 2013 not even that.
 
-I would read a large move after a report as the market's verdict on the news. In a large company it is rarely the start of a trend. A strategy built on drift in large US shares has to show that it beats costs after 2013, because the classic papers tested an earlier market. The number to watch is the gap between the best and worst surprises over the three months after the report, averaged over a year of reports. If it stays above about one point for several years, the drift has come back to large companies.
+I would read a large move after a report as the market's verdict on the news. In a large company I would rarely read it as the start of a trend. A strategy built on drift in large US shares has to show that it beats costs after 2013, because the classic papers tested an earlier market. The number to watch is the gap between the best and worst surprises over the three months after the report, averaged over a year of reports. If it stays above about one point for several years, the drift has come back to large companies.
 
 [^ball]: [Ray Ball and Philip Brown, An Empirical Evaluation of Accounting Income Numbers, Journal of Accounting Research, 1968](https://doi.org/10.2307/2490232){:target="_blank"}
 [^bernard]: [Victor Bernard and Jacob Thomas, Post-Earnings-Announcement Drift: Delayed Price Response or Risk Premium?, Journal of Accounting Research, 1989](https://doi.org/10.2307/2491062){:target="_blank"}
