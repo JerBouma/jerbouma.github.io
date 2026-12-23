@@ -136,7 +136,7 @@ import_cover = import_cover.loc["2008":"2018"]
 
 Until then the Bank of Russia had kept the rouble within a band, a set range against a basket (a fixed mix) of dollars and euros, and sold foreign currency whenever it touched the edge. Money was leaving the country faster than at any time since the end of the 1990s, and over the year the reserves fell by about a quarter. On 10 November the bank announced that it had "abolished the exchange rate policy mechanism".[^band] From then on the price of a dollar was set by whoever needed dollars that day.
 
-That decision protected what was left of the reserves, and the exchange rate paid the price. Every company with a dollar loan to repay in December now had to buy its dollars in a market the central bank had just stepped out of, with no lender abroad willing to renew the loan.
+That decision protected what was left of the reserves, and the exchange rate paid the price. Companies with dollar loans to repay in December had to find those dollars in a market the central bank had just stepped out of, with no lender abroad willing to renew the loans.
 
 ## A Rate Rise in the Middle of the Night
 
@@ -227,7 +227,7 @@ debt_to_gdp.index = debt_to_gdp.index.astype(str)
 
 **Output per person fell about 2% in 2015, and by 2018 it was back above its level of 2014.**
 
-Share prices show the same split as the oil price. Between June and the end of 2014 a Russian investor counting in roubles had lost almost nothing, while in dollars the same shares lost about two fifths of their value. Companies with dollar income and rouble costs were worth as many roubles as before and far fewer dollars. Abroad the cheaper rouble did the adjusting, as imports became expensive and fell and the surplus on the current account (what the country earns abroad minus what it spends there) grew.
+Share prices show the same split as the oil price. Between June and the end of 2014 a Russian investor counting in roubles lost almost nothing, while in dollars the same shares lost about two fifths of their value. Companies with dollar income and rouble costs were worth as many roubles as before and far fewer dollars. Abroad the cheaper rouble did the adjusting, as imports became expensive and fell and the surplus on the current account (what the country earns abroad minus what it spends there) grew.
 
 The banks came through as well, and the IMF's verdict was that "a banking crisis was avoided".[^imf] That is a different ending from [1998, when Russia defended its exchange rate and ended up defaulting on its debt](/articles/russia-1998-default). In 2014 the exchange rate took the loss instead.
 

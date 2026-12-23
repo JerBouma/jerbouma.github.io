@@ -64,7 +64,7 @@ Katharina Knoll, Moritz Schularick and Thomas Steger found the same pattern in 1
 
 ## Pay Kept Ahead Until the Late 1990s
 
-For a buyer the price of a house next to their pay matters more than its price next to prices in the shops. House prices divided by earnings per head since 1845, next to both in money:
+For a buyer, how house prices compare with pay matters more than how they compare with prices in the shops. House prices divided by earnings per head since 1845, next to both in money:
 
 {% capture code_earnings %}
 ```python

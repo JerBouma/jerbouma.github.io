@@ -36,7 +36,7 @@ That looks odd at first sight. Profits are public, so a good company should simp
 
 ## Most of the Gap Comes From the Weak Companies
 
-'Quality' is a loose word. Robert Novy-Marx made it measurable in [The Other Side of Value](https://doi.org/10.1016/j.jfineco.2013.01.003){:target="_blank"} (2013), and found that how profitable a company is said about as much about its later returns as how cheap its shares are. Eugene Fama and Kenneth French added it to their model in [A Five-Factor Asset Pricing Model](https://doi.org/10.1016/j.jfineco.2014.10.010){:target="_blank"} (2015). Their measure is the operating profit after interest, divided by the money shareholders have put into the company (book equity).
+'Quality' is a loose word. Robert Novy-Marx made it measurable in [The Other Side of Value](https://doi.org/10.1016/j.jfineco.2013.01.003){:target="_blank"} (2013), and found that a company's profitability said about as much about its later returns as how cheap its shares were. Eugene Fama and Kenneth French added it to their model in [A Five-Factor Asset Pricing Model](https://doi.org/10.1016/j.jfineco.2014.10.010){:target="_blank"} (2015). Their measure is the operating profit after interest, divided by the money shareholders have put into the company (book equity).
 
 Every June all US companies are sorted on that number into five groups. The least profitable fifth is clearly different from the other four:
 
