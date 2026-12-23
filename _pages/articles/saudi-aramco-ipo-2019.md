@@ -110,11 +110,11 @@ profit = income[["Net Income", "Revenue"]].loc["2017":"2025"] / 3.75 / 1e9
 {% endcapture %}
 {% include ft-chart.html id="ara-profit" src="/assets/data/article-charts.json" label="Net income and revenue of Saudi Aramco in billions of dollars, 2017 to 2025" code=code_profit mcp="What were the revenue and net income of Saudi Aramco (2222.SR) in each year from 2017 to 2025, from FinancialModelingPrep?" %}
 
-**Aramco's profit more than tripled from 2020 to 2022, to about $160 billion, mostly because the oil price rose.** That is what a buyer of the shares really signs up for. Aramco pumps oil at a lower cost than almost any other company, so it makes money at nearly every oil price, but how much it makes depends on a price that neither the company nor its shareholders set. In 2022 the shares rose to about 46% above the offer price, a market value of about $2.5 trillion.
+**Aramco's profit more than tripled from 2020 to 2022, to about $160 billion, mostly because the oil price rose.** That is what a buyer of the shares really signs up for. Aramco pumps oil at a lower cost than almost any other company, so it makes money at nearly every oil price, but how much it makes depends on a price that neither the company nor its shareholders set. In 2022 the shares rose to about 46% above the offer price.
 
 With the profits came larger dividends. From 2023 Aramco added a second dividend linked to its results, and in 2024 it paid out about $124 billion, far more than the free cash flow it brought in that year. In June 2024 the state also sold another slice of the company, at a price close to that of 2019 once the bonus shares are taken into account.[^secondary] Oil prices were lower by then, and in 2025 Aramco cut the extra dividend, bringing the total back to about $85 billion.[^cut]
 
-In 2025 Aramco earned about $93 billion, close to what it made in 2019. At the end of that year the company was worth about $1.5 trillion, a little less than at the offer price six years earlier.
+In 2025 Aramco earned about $93 billion, close to what it made in 2019. At the end of that year the company was worth a little less than at the offer price six years earlier.
 
 ## Then and Now: Porsche
 
@@ -139,7 +139,7 @@ dax = close["Benchmark"].loc["2022-09-29":] / close.loc[:"2022-09-28", "Benchmar
 {% endcapture %}
 {% include ft-chart.html id="ara-then-now" src="/assets/data/article-charts.json" label="Share price of Porsche AG against the DAX with the offer price of 82.50 euros and the DAX on 28 September 2022 set to 100, to 30 December 2025" code=code_then_now mcp="What were the closing prices of Porsche AG (P911.DE) and the DAX (^GDAXI) on 28 and 30 September 2022, 22 May 2023 and at the end of each year from 2022 to 2025, from FinancialModelingPrep?" %}
 
-**At the end of 2025 Porsche's shares stood at €45.62, about 45% below the offer price, while the DAX had about doubled.** Its sales in China fell, and in 2025 Porsche earned less than a tenth of its profit of 2023. Aramco's buyers, unlike Porsche's, had a dividend large enough to carry them through years in which the share price went nowhere.
+**At the end of 2025 Porsche's shares stood about 45% below the offer price, while the DAX had about doubled.** Its sales in China fell, and in 2025 Porsche earned less than a tenth of its profit of 2023. Aramco's buyers, unlike Porsche's, had a dividend large enough to carry them through years in which the share price went nowhere.
 
 For share sales like these, the figures I would watch are the dividend against free cash flow, which shows whether the payout is earned or borrowed, and how much of the company its owner may still sell. For Aramco's investors of 2019 the dividend decided what they made, far more than the share price did.
 

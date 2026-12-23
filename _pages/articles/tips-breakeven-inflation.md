@@ -122,7 +122,7 @@ januaries = forecasts[forecasts.index.month == 1][["Breakeven", "Followed"]]
 
 **In the years in which the market priced the most inflation, the decade that followed was mostly cooler than average.** The hottest decade, the one from 2015 that took in the surge of 2021, started from one of the lowest breakevens. If anything, the link ran the wrong way.
 
-The simplest forecast did at least as well. A flat 2%, the inflation goal the Federal Reserve made explicit in 2012, missed by less than the breakeven. There are two caveats to that. The flat 2% has the advantage of hindsight, as no one knew in 1999 that inflation would average close to it. And the data covers fewer than two separate decades, which is too little to say with confidence which forecast is better.
+The simplest forecast did at least as well. A flat 2%, the inflation goal the Federal Reserve made explicit in 2012, missed by less than the breakeven. There are two caveats to that. The flat 2% has the advantage of hindsight, as no one knew in 1999 that inflation would average close to it. And ten-year periods that start a month apart share almost all of their years, so the test rests on only a few separate decades, too few to say with confidence which forecast is better.
 
 ## In Britain the Market Priced Too Much Inflation Until the Bank Became Independent
 

@@ -119,7 +119,7 @@ After inflation the policy rate, the rate set by the Bank of England, was above 
 
 ## The Market Stopped Believing
 
-In the summer of 1992 the doubts spread to the whole arrangement. Danish voters rejected the Maastricht treaty in June, which put the plan for a single European currency in question, and France was to hold its own vote on 20 September. According to the Bank of England's later account, the market expected new central rates right after the French vote.[^boe] That made it cheap to sell the weaker currencies for a few weeks and wait. Italy devalued the lira on the weekend before Black Wednesday, and the small cut the Bundesbank made on the Monday was "smaller than some market participants had expected".[^boe] The selling turned to the pound, which had been close to its floor since late August:
+In the summer of 1992 the doubts spread to the whole arrangement. Danish voters rejected the Maastricht treaty in June, which put the plan for a single European currency in question, and France was to hold its own vote on 20 September. According to the Bank of England's later account, the market expected new central rates right after the French vote. That made it cheap to sell the weaker currencies for a few weeks and wait.[^boe] Italy devalued the lira on the weekend before Black Wednesday, and the small cut the Bundesbank made on the Monday was "smaller than some market participants had expected".[^boe] The selling turned to the pound, which had been close to its floor since late August:
 
 {% capture code_pound %}
 ```python
@@ -172,7 +172,7 @@ currencies = currencies / currencies.loc["1992-09-11"] * 100
 
 The government had already announced that it would borrow billions in foreign currency to support the pound, and on the Wednesday the Bank's account speaks of "massive intervention".[^boe] The other defence was the interest rate, and the market did not believe in it. Few in the money market thought a large rise likely, the Bank wrote, "because it would have been so contrary to domestic needs as to be unsustainable".[^boe] A country in recession was not going to live with rates of 15%, so the rises did not lift the pound from its floor, and the next morning the rate was back where it had started.
 
-Britain was not alone. The lira left the mechanism the same night and Spain devalued the peseta. Sweden, which was defending its own peg that week, raised its overnight rate to 500% and let the krona go two months later. The French franc came under attack as well, but held.
+Britain was not alone. The lira left the mechanism the next day and Spain devalued the peseta. Sweden, which was defending its own peg that week, raised its overnight rate to 500% and let the krona go two months later. The French franc came under attack as well, but held.
 
 The fall did not last. By the summer of 1997 the pound was back at its old central rate, and in the first years of the euro, which replaced the D-mark in 1999, it was worth more than that. It lost ground in the financial crisis of 2008 and again after the referendum of 2016, in which Britain voted to leave the European Union. In December 2025 a pound bought 1.15 euros, which at the conversion rate of 1999 is 2.24 D-marks, about a quarter below the rate Britain had tried to defend.
 
