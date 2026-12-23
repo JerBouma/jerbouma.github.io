@@ -4,7 +4,7 @@ seo_title: "Market Breadth Before Stock Market Tops, Tested Since 1926"
 date: 2032-03-23 15:00:00 +0100
 last_modified_at: 2028-08-03
 permalink: /articles/market-breadth-tops
-excerpt: "Most US stock market tops since 1929 came while most industries were still rising. But when the market set a record carried by fewer industries, a fall of 20% or more within a year followed about twice as often as after a broad record."
+excerpt: "Most US stock market tops since 1929 came while most industries were still above their long-run trend. But when the market set a record carried by fewer industries, a fall of 20% or more within a year followed about twice as often as after a broad record."
 description: "Market breadth before stock market tops, tested on 49 US industries from 1926 to 2025: how often a record high carried by fewer industries led to a 20% fall within a year."
 layout: single
 classes: wide-sidebar article-document
@@ -15,7 +15,7 @@ share: true
 series: ideas
 standfirst: "Market technicians have long held that a rally carried by a handful of large companies is a weak one. I checked that against a century of US industry returns, from the top of 1929 to the end of 2025."
 key_points:
-  - "Of the 21 US market tops since 1929, only 6 came while the market was narrow, with more than a fifth of its industries below their long-run trend. At the tops of 1987, 2007 and 2020 most industries were still rising."
+  - "Of the 21 US market tops since 1929, only 6 came while the market was narrow, with more than a fifth of its industries below their long-run trend. At the tops of 1987, 2007 and 2020 most industries were still above it."
   - "When the market set a record on narrow breadth, a fall of 20% or more followed within a year in about three in ten cases, twice as often as after a broad record."
   - "Two in three narrow records were not followed by such a fall, so breadth said something about how fragile a rally was and little about when it would end."
 cover:
@@ -30,11 +30,11 @@ cover:
 
 On 24 March 2000 the US stock market closed at a record, about a third higher than a year before. Yet about half of its 49 industries had lost value over that year. Chip makers, computer makers and software firms carried the index, while food, tobacco, banks and utilities fell.
 
-Does a market that narrows like that warn of a top? Sometimes, but most tops gave no such warning: at the tops of 1987, 2007 and 2020 most industries were still rising. When the market did set a record that only a part of its industries carried, a large fall within the next year followed about twice as often as after a broad record. For anyone who sets risk limits, breadth says something about how fragile a rally is, and little about when it ends. I use the daily returns of 49 US industries from Ken French's data library, from 1926 to 2025.
+Does a market that narrows like that warn of a top? Sometimes, but most tops gave no such warning: at the tops of 1987, 2007 and 2020 most industries were still above their long-run trend. When the market did set a record that only some of its industries carried, a large fall within the next year followed about twice as often as after a record that most of them shared in. For anyone who sets risk limits, breadth (how many industries take part in a rise) says something about how fragile a rally is, and little about when it ends. I use the daily returns of 49 US industries from Ken French's data library, from 1926 to 2025.
 
 ## A Rule From Market Practice
 
-The idea comes from market practice. Bob Farrell, who spent 45 years at Merrill Lynch and was its chief stock market analyst, put it in his list of ten market rules: 'Markets are strongest when they are broad and weakest when they narrow to a handful of blue-chip names.'[^cnbc] The classic tool for it is the advance-decline line, the running total of the stocks that rose each day minus those that fell. When the index reaches a new high and the line does not, technicians read it as a warning.
+The idea comes from market practice. Bob Farrell, who spent 45 years at Merrill Lynch and was its chief stock market analyst, put it in his list of ten market rules: 'Markets are strongest when they are broad and weakest when they narrow to a handful of blue-chip names.'[^cnbc] The classic tool for it is the advance-decline line, the running total of the stocks that rose each day minus those that fell. When the index reaches a new high and the line does not, technical analysts, who study price patterns, read it as a warning.
 
 Academics came to it late. When Arthur Zakon and James Pennypacker tested the line in 1968, they noted that its value as a leading indicator 'has not been subjected to rigorous statistical analysis'.[^zp] To follow breadth back to 1926, I count the share of the 49 industries whose value is above its own average of the past 200 trading days, the [200-day moving average](/articles/200-day-moving-average) many investors use as a trend line. On a typical record day more than nine in ten industries were above it. The dot-com top of 2000 was the textbook case of a narrow market, and the top of 2007 the opposite:
 
@@ -63,7 +63,7 @@ fell = (year_2000 < 0).sum()
 {% endcapture %}
 {% include ft-chart.html id="brd-2000" src="/assets/data/article-charts.json" label="Share of US industries above their 200-day average, 1998 to 2000 and 2006 to 2007" code=code_example mcp="Using the daily value-weighted 49 industry portfolios of Ken French, what was the return of each industry from 25 March 1999 to 24 March 2000, and how many of them lost value?" %}
 
-**On the day of the record in March 2000, fewer than half of the industries were above their 200-day average, while at the record of October 2007 more than four in five were.** From the summer of 1999 the share fell from about nine in ten to well under half while the index kept rising, which is the warning Farrell described. In 2007, a year before the collapse of Lehman Brothers turned the housing slump into a financial crisis, breadth gave no warning at all.
+**On the day of the record in March 2000, fewer than half of the industries were above their 200-day average, while at the record of October 2007 more than four in five were.** From the summer of 1999 the share fell from about nine in ten to well under half while the index kept rising, which is the warning Farrell described. In 2007, a year before the collapse of Lehman Brothers turned the housing slump into a financial crisis, breadth gave no warning at the top.
 
 ## Most Tops Came With a Broad Market
 
@@ -165,9 +165,9 @@ Whether the gap is real is harder to say. Records come in clusters, so the narro
 
 The first trap is to read the higher odds as a signal to sell. About two in three narrow records were not followed by a fall of 20% within a year. In the late 1990s the market set narrow records for more than two years before the top came, and selling at the first one meant missing a rise of about two thirds.
 
-The second is the measure. The classic advance-decline line counts every stock, while I count industries, each weighted by the market value of its companies. A rally carried by a few giants, inside one industry or across all of them, doesn't show up as narrow here. Individual stocks are no option over a century, because a list of an index's members taken today leaves out every company that dropped out along the way, which makes past breadth look better than it was.
+The second trap is the measure. The classic advance-decline line counts every stock, while I count industries, and within an industry the largest companies weigh most. A rally carried by a few giants in each industry doesn't show up as narrow here. Individual stocks are no option over a century, because a list of an index's members taken today leaves out every company that dropped out along the way, which makes past breadth look better than it was.
 
-The third is the cut-off of 80% and the 200-day average. To check that they weren't a lucky choice, I ran the test again on the years before and after 1990, with a stricter cut-off and with a shorter average:
+The third trap is the cut-off of 80% and the 200-day average. To check that they weren't a lucky choice, I ran the test again on the years before and after 1990, with a stricter cut-off and with a shorter average:
 
 {% capture code_periods %}
 ```python
@@ -221,7 +221,7 @@ checks = {
 
 The textbook view holds: a market that narrows is a weaker one, and after a record carried by fewer industries a large fall was about twice as likely within a year. What the data doesn't support is breadth as a timing tool. Most tops came while breadth was still broad, and most narrow records were not followed by a large fall. Fang, Qin and Jacobsen came to a similar view of technical indicators in general: they tested 93 of them, the advance-decline line among them, and found little evidence that they predict stock market returns.[^fqj]
 
-For a risk model that means using breadth to scale a scenario rather than to call a top. A record on narrow breadth is a reason to give a 20% fall more weight in a stress test and to look at how much of a portfolio sits in the few industries that carry the index. A broad record is no all-clear either: the falls of 1987, 2007 and 2020 all started from one, with a shock that breadth had no way of seeing.
+For a risk model that means using breadth to decide how much weight a stress scenario gets, rather than to call a top. A record on narrow breadth is a reason to give a 20% fall more weight in a stress test and to look at how much of a portfolio sits in the few industries that carry the index. A broad record is no all-clear either: the falls of 1987, 2007 and 2020 all started from one, with a shock that breadth had no way of seeing.
 
 [^cnbc]: [CNBC, This Wall Street legend's 10 rules for investing are very applicable to today's bull market, 11 February 2020](https://www.cnbc.com/2020/02/11/this-wall-street-legends-10-rules-for-investing-are-very-applicable-to-this-bull-market.html){:target="_blank"}
 [^zp]: [Zakon, A. J., and Pennypacker, J. C. (1968). An Analysis of the Advance-Decline Line as a Stock Market Indicator. Journal of Financial and Quantitative Analysis, 3(3), 299-314](https://www.cambridge.org/core/journals/journal-of-financial-and-quantitative-analysis/article/an-analysis-of-the-advancedecline-line-as-a-stock-market-indicator/0381B292609316D5EC5D11D2C87EA746){:target="_blank"}
