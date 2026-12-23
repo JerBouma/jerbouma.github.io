@@ -64,7 +64,7 @@ crisis_years = crises.index[crises["Greece"] == 1]
 {% endcapture %}
 {% include ft-chart.html id="gr-years" src="/assets/data/article-charts.json" label="The number of years Greece spent in default on its foreign debt against the years since its independence, and the share, 1829 to 2012" code=code_years mcp="In which years between 1800 and 2012 did a sovereign debt crisis start in Greece according to the Global Macro Database?" %}
 
-**For half a century Greece was shut out of foreign lending, and in the end the bondholders got back about what they had lent.**
+**For half a century Greece was shut out of foreign lending, and in the end the bondholders got back about as much as had reached Greece.**
 
 In 1878 they settled for roughly the sum that had reached Greece in the 1820s and gave up more than 50 years of unpaid interest. A default of this kind cost little while nobody would lend anyway. It became expensive once Greece wanted railways, roads and a navy, and the year after the settlement it sold bonds abroad again.
 
