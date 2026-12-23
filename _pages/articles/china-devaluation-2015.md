@@ -259,7 +259,7 @@ paths = pd.DataFrame({"Around 11 August 2015": around("2015-08-10"), "Around 5 A
 
 The fall of that day was a little smaller than the one of 2015, and the S&P 500 lost 3%, its worst day of the year. The US Treasury named China a currency manipulator the same evening.[^treasury]
 
-**This time the S&P 500 first got back above where it had stood before the fall within four trading days, where in 2015 that had taken about three months.** The size of the move can't explain the difference. In 2015 nobody outside the central bank knew what the new rule meant or how far the yuan would be allowed to go, and the Chinese stock market was falling at the same time. In 2019 the rule had been in use for four years and the cause, the tariffs, was public.
+**This time the S&P 500 needed about a month to get properly back above where it had stood before the fall, where in 2015 that had taken about three months.** It had already got there briefly on the fourth trading day, before slipping back. The size of the move can't explain the difference. In 2015 nobody outside the central bank knew what the new rule meant or how far the yuan would be allowed to go, and the Chinese stock market was falling at the same time. In 2019 the rule had been in use for four years and the cause, the tariffs, was public.
 
 The yuan has moved in both directions since. It was strongest early in 2022 and weakest in April 2025, when the United States and China raised their tariffs on each other's goods once more. At the end of 2025 a dollar still bought about 13% more yuan than on the day before the devaluation of 2015.
 
