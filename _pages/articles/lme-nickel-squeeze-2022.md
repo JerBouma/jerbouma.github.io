@@ -98,7 +98,7 @@ margin_per_lot = (80000 - 48078) * 6
 
 What nickel had and the others did not was a group of sellers with very large short positions. A short position is a sale of metal for delivery later, which a producer uses to fix the price of what it has yet to produce. When the price rises, the seller loses, and on an exchange that loss is paid in cash every day as margin to the clearing house, which stands behind every trade. A seller who can't pay has to buy the contract back. That buying lifts the price, and the higher price brings the next margin call. This is called a short squeeze.
 
-The court case that followed shows who was short. Those who took the exchange to court pointed at Tsingshan, a Chinese industrial group that uses nickel, and the independent review that the exchange ordered afterwards found several holders of large short positions.[^hc] Most of the ten largest short positions were held at least partly over the counter, in private contracts outside the exchange, which the exchange could not see. According to the regulator, the review concluded that these hidden positions, and the margin that was never demanded on them, were a major cause of how fast and how far the price rose.
+The court case that followed shows who was short. Those who took the exchange to court pointed at Tsingshan, a Chinese stainless steel group that is also one of the world's largest nickel producers,[^tsingshan] and the independent review that the exchange ordered afterwards found several holders of large short positions.[^hc] Most of the ten largest short positions were held at least partly over the counter, in private contracts outside the exchange, which the exchange could not see. According to the regulator, the review concluded that these hidden positions, and the margin that was never demanded on them, were a major cause of how fast and how far the price rose.
 
 ## The Exchange Cancelled the Morning
 
@@ -143,7 +143,7 @@ None of this settles whether the cancellation was fair. Whoever sold at $80,000 
 
 The exchange had automatic limits, called price bands, that reject trades too far from the last price. Its staff had widened them through the Monday and switched them off just before 5am on the Tuesday, while only a junior team in Hong Kong was on duty. That was the moment the steepest part of the rise began. In March 2025 the Financial Conduct Authority, the British regulator, fined the exchange a little over £9 million.[^fca] Nickel trading in Asian hours had only been restored two years before the fine.
 
-## Then and Now: Tin Stopped Trading in 1985 and Did Not Come Back
+## Then and Now: Tin Stopped Trading in 1985 for More Than Three Years
 
 The London Metal Exchange had stopped a metal once before. The International Tin Council, a body of producing and consuming countries, bought tin to keep its price up, and it borrowed from banks and metal brokers to do so. In October 1985 it announced that it could not pay its debts. It held more than 100,000 tonnes of tin in metal and forward contracts,[^unctad] and it defaulted on almost £900 million.[^ids] Tin did not trade on the exchange again for more than three years. Without its largest buyer, the price had nothing left to hold it:
 
@@ -183,6 +183,7 @@ For a professional, the first warning in 2022 came before the weekend, when nick
 
 [^fca]: [Financial Conduct Authority, Final Notice to the London Metal Exchange, 19 March 2025](https://www.fca.org.uk/publication/final-notices/london-metal-exchange-2025.pdf){:target="_blank"}
 [^hc]: [High Court, R (Elliott Associates and Jane Street) v The London Metal Exchange, [2023] EWHC 2969 (Admin)](https://caselaw.nationalarchives.gov.uk/ewhc/admin/2023/2969){:target="_blank"}
+[^tsingshan]: [Reuters, via Euronews, on Tsingshan's short position, 13 March 2022](https://www.euronews.com/next/2022/03/13/lme-nickel-tsingshan-focus){:target="_blank"}
 [^ca]: [Court of Appeal, Elliott's appeal dismissed, [2024] EWCA Civ 1168](https://caselaw.nationalarchives.gov.uk/ewca/civ/2024/1168){:target="_blank"}
 [^unctad]: [UNCTAD, report on the tin market after the crisis of 1985](https://unctad.org/system/files/official-document/pocomd54.en.pdf){:target="_blank"}
 [^ids]: [Michael Prest, The Collapse of the International Tin Agreement, IDS Bulletin, 1986](https://www.ids.ac.uk/publications/the-collapse-of-the-international-tin-agreement){:target="_blank"}

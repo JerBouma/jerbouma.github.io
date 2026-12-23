@@ -28,7 +28,7 @@ On Sunday 28 October 2018 IBM said it would buy Red Hat, the largest seller of o
 
 What does a company get for $34 billion, much of it borrowed? IBM got a software business that kept growing, and about half again as much debt as it had before. Its shareholders had to wait four years before the shares stayed above where they were on the Friday before the deal. A deal paid for with debt leaves the buyer less room for years, which is why the balance sheet matters as much here as the strategy. The figures are IBM's yearly accounts from 2008 to 2025 and its share price from October 2018 to the end of 2025.
 
-## Seven Years of Shrinking Sales
+## Six Years of Shrinking Sales
 
 IBM had been the largest computer company in the world for most of the twentieth century, and by the 2010s most of its money came from running data centres for other companies, from software and from mainframes, its large business computers. Those businesses were losing ground. Companies moved their computing to Amazon, Microsoft and Google, which rented out servers by the hour. As they did, they had less and less need for IBM to run their machines. IBM's sales shrank for most of that decade:
 
