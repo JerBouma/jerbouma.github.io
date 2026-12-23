@@ -213,7 +213,7 @@ January 1990 shows what went wrong. The yield was low by the standard of the cen
 
 The first trap in using the yield is that companies changed how they pay. From the 1980s American companies returned more of their cash through buybacks and less through dividends. Gustavo Grullon and Roni Michaely showed in [Dividends, Share Repurchases, and the Substitution Hypothesis](https://doi.org/10.1111/1540-6261.00474){:target="_blank"} (Journal of Finance, 2002) that this was money that would otherwise have raised dividends. In their words, "before 1983, regulatory constraints inhibited firms from aggressively repurchasing shares". The dividend yield then sits lower for the same valuation, and a forecast built on the old average reads that as expensive shares.
 
-There are two ways around it. One is to compare the yield with its own average over the past 30 years, so a slow shift in that average drops out. The other is to use a measure that doesn't depend on payout, such as CAPE, the price against ten years of earnings. Both did better than the raw yield over the whole history, but since 1988 neither clearly beat the plain average:
+There are two ways around it. One is to compare the yield with its own average over the past 30 years, so a slow shift in that average drops out. The other is to use a measure that doesn't depend on payout, such as CAPE, the price against ten years of earnings. Both did better than the raw yield over the whole history. Since 1988, though, CAPE did worse than the plain average, and the yield against its own past only a little better:
 
 {% capture code_check %}
 ```python
