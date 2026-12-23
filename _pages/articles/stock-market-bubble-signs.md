@@ -4,7 +4,7 @@ seo_title: "Stock Market Bubble Signs Tested on 100 Years of Data"
 date: 2032-03-02 15:00:00 +0100
 last_modified_at: 2028-07-27
 permalink: /articles/stock-market-bubble-signs
-excerpt: "When a US industry doubled in two years, beating the market by as much, a fall of 40% or more followed within two years in close to half of the cases, about three times the normal chance. On average it still earned about what the market earned."
+excerpt: "When a US industry doubled in two years and also beat the market by more than 100 percentage points, a fall of 40% or more followed within two years in close to half of the cases, about three times the normal chance. On average it still earned about what the market earned."
 description: "Stock market bubble signs tested on US industries from 1926 to 2025: how often a doubling ended in a 40% fall, and whether speed, volatility or CAPE helped."
 layout: single
 classes: wide-sidebar article-document
@@ -15,7 +15,7 @@ share: true
 series: ideas
 standfirst: "Eugene Fama said in 2016 that nobody had found a way to identify a bubble before it bursts. Robin Greenwood, Andrei Shleifer and Yang You put that to the test on a century of industry returns, and I ran it again up to 2025."
 key_points:
-  - "After a US industry had doubled in two years, also after taking off the market's rise, a fall of 40% or more followed within two years in close to half of the cases, about three times as often as for any industry in any month."
+  - "After a US industry had doubled in two years, even after taking off the market's rise, a fall of 40% or more followed within two years in close to half of the cases, about three times as often as for any industry in any month."
   - "On average those industries still earned about what the market earned over the same two years, because about half of them kept rising."
   - "A rise that sped up at the end and an expensive market made a crash somewhat more likely, but both gaps could be chance. For the whole US market, a high CAPE made a large fall more likely without saying when it would come."
 cover:
@@ -30,13 +30,13 @@ cover:
 
 In the two years to December 1999, the shares of American chip and electronics makers almost tripled. Within two years they had lost almost three quarters of the peak they reached in the spring of 2000. Healthcare shares had more than doubled in the two years to the spring of 1978, and over the next two years they more than doubled again.
 
-Can you tell a bubble before it bursts? Not from the rise alone. When a US industry doubled in two years, beating the market by as much, a fall of 40% or more followed within two years in close to half of the cases. For any industry in any month that chance was about one in seven. Yet on average the industries that doubled still earned about what the market earned, because the other half kept rising. That matters for anyone who sets position limits or stress scenarios: after a big rise, what changes is how badly it can go, while the return you can expect stays about the same. I use the returns of 49 US industries from 1926 to 2025, and Robert Shiller's data for the whole US market from 1881.
+Can you tell a bubble before it bursts? Not from the rise alone. When a US industry doubled in two years and also beat the market by more than 100 percentage points, a fall of 40% or more followed within two years in close to half of the cases. For any industry in any month that chance was about one in seven. Yet on average the industries that doubled still earned about what the market earned, because the other half kept rising. That matters for anyone who sets limits on positions or builds stress scenarios: after a big rise, what changes is how badly it can go, while the return you can expect stays about the same. I use the returns of 49 US industries from 1926 to 2025, and Robert Shiller's data for the whole US market from 1881.
 
 ## Fama Said Nobody Can Spot a Bubble
 
-Eugene Fama, who shared the Nobel prize in 2013 for his empirical work on asset prices, rejected the word. In his Nobel lecture he described a bubble as an irrational rise in price that implies a predictable strong decline, and argued that the data don't show such declines.[^fama] In a 2016 conversation with Richard Thaler he put it plainly: 'statistically, people have not come up with a way of identifying bubbles.'[^booth]
+Eugene Fama, who shared the 2013 Nobel prize for his empirical work on asset prices, rejected the word 'bubble' as it is often used. In his Nobel lecture he described a bubble as an irrational rise in price that implies a predictable strong decline, and argued that the data don't show such declines.[^fama] In a 2016 conversation with Richard Thaler he put it plainly: 'statistically, people have not come up with a way of identifying bubbles.'[^booth]
 
-Robin Greenwood, Andrei Shleifer and Yang You took him at his word.[^gsy] They looked for every US industry whose shares more than doubled in two years, also after taking off the market's return, and asked what came next. In their data about half of those run-ups were followed by a fall of 40% or more within two years. I rebuilt the test on Ken French's 49 US industries, and the two examples from the start show why the question is hard:
+Robin Greenwood, Andrei Shleifer and Yang You took him at his word.[^gsy] They looked for every US industry whose shares more than doubled in two years, even after taking off the market's return, and asked what came next. In their data about half of those sharp rises, or run-ups, were followed by a fall of 40% or more within two years. I rebuilt the test on the 49 US industries in Ken French's data library, and the two examples from the start show why the question is hard:
 
 {% capture code_paths %}
 ```python
@@ -122,7 +122,7 @@ The average hides a very wide spread. A dozen of the run-ups lost more than half
 
 ## A Crash Became Three Times as Likely
 
-The chance of a large fall tells a different story. I call it a crash when an industry fell 40% or more from its highest point at some moment in the next two years. Across all industries and months since 1928 that happened after about one in seven months, and far more often after a large rise above the market:
+The chance of a large fall tells a different story. I call it a crash when an industry fell 40% or more from its highest point at some moment in the next two years. Across all industries and months since 1928, that happened in about one case in seven, and far more often after a large rise above the market:
 
 {% capture code_crash %}
 ```python
@@ -169,7 +169,7 @@ So both sides have a point. A sharp rise did not predict a poor average return, 
 
 ## Other Signs Added Little
 
-If the rise alone can't tell which run-ups will crash, perhaps something else can. Greenwood, Shleifer and You found that crashes were more likely when the rise sped up towards the end, when the shares swung up and down a lot, when companies issued many new shares and when the whole market was expensive. With industry returns I can test three of them: the speed of the rise, how much the industry swung, and how expensive the whole market was, measured by CAPE, its price over ten years of average earnings:
+If the rise alone can't tell which run-ups will crash, perhaps something else can. Greenwood, Shleifer and You found that crashes were more likely when the rise sped up towards the end, when the shares swung up and down a lot, when companies issued many new shares and when the whole market was expensive. With industry returns I can test three of them: the speed of the rise, how much the industry swung, and how expensive the whole market was. I measure that with CAPE, the price of shares divided by their average earnings over ten years:
 
 {% capture code_signs %}
 ```python
@@ -233,15 +233,15 @@ by_fifth = (whole["Fall"] <= -0.4).groupby(pd.qcut(whole["CAPE"], 5)).mean()
 {% endcapture %}
 {% include ft-chart.html id="bub-signs" src="/assets/data/article-charts.json" label="Chance of a 40 percent fall after a run-up by speed, volatility and market valuation, and for the whole US market by CAPE" code=code_signs mcp="What was the CAPE in Robert Shiller's US stock market data in March 1929, December 1972, December 1999 and December 2021, and how far did the real total return price fall from its peak in the two years after each?" %}
 
-**A rise that sped up at the end and an expensive market both made a crash somewhat more likely, as in the paper, but too few run-ups lie behind either result to rule out chance.** Of the run-ups that sped up in their second year, about half crashed, against close to two in five of the slower ones. How much the industry swung made no difference at all, which may be because I can only measure it for the industry as a whole, where the paper used the daily swings of each stock.
+**A rise that sped up at the end and an expensive market both made a crash somewhat more likely, as in the paper, but too few run-ups lie behind either result to rule out chance.** Of the half of the run-ups that sped up most in their second year, about half crashed, against close to two in five of the other half. How much the industry swung made no difference at all, which may be because I can only measure it for the industry as a whole, where the paper used the daily swings of each stock.
 
-For the whole US market since 1881, valuation did matter. In the most expensive fifth of months, with a CAPE above about 22, a fall of 40% or more after inflation followed within two years in about one in nine, while in the cheapest months it almost never did. Still, most expensive months were not followed by such a fall, so a high CAPE made a large fall more likely without saying when it would come. [The test of CAPE as a forecast](/articles/cape-ratio-predictive-power) looks at what it says about the ten years after.
+For the whole US market since 1881, valuation did matter. In the most expensive fifth of months, with a CAPE above about 22, a fall of 40% or more after inflation followed within two years about one time in nine. In the cheapest months it almost never did. Still, most expensive months were not followed by such a fall, so a high CAPE made a large fall more likely without saying when it would come. [The test of CAPE as a forecast](/articles/cape-ratio-predictive-power) looks at what it says about the ten years after.
 
 ## A Crash Is Not the Same as a Loss
 
-The first trap is the definition. A crash here is a fall from the highest point after the run-up, so an industry that first rose much further and then fell 40% still counts. Seven of the run-ups that crashed were worth more two years later than when the run-up was first seen, and on those, someone who sold at the first sign did worse than someone who simply held on.
+The first trap in reading these numbers is the definition of a crash. A crash here is a fall from the highest point after the run-up, so an industry that first rose much further and then fell 40% still counts. Seven of the run-ups that crashed were worth more two years later than when the run-up was first seen, and on those, someone who sold at the first sign did worse than someone who simply held on.
 
-Next to that, there are fewer separate cases than the count suggests. Run-ups bunch together in a handful of moments: the recovery of the mid-1930s, the oil and gold boom around 1980, the technology boom of 1999 and the rise of energy and metals shares in 2022. So the 104 run-ups are closer to a few dozen separate episodes, and how often they crashed changed over time:
+The second trap is that there are fewer separate cases than the count suggests. Run-ups bunch together in a handful of moments: the recovery of the mid-1930s, the oil and gold boom around 1980, the technology boom of 1999 and the rise of energy and metals shares in 2022. So the 104 run-ups are closer to a few dozen separate episodes, and how often they crashed changed over time:
 
 {% capture code_periods %}
 ```python
@@ -296,13 +296,13 @@ without_five_years = find_runups((two_years > 1) & (net > 1))["Crash"].mean()
 
 **Before 1970 more than half of the run-ups crashed, and from 1970 to 2014 about two in five, both far above the normal chance.** After 2014, where the paper's data ended, there were only eight run-ups with two full years behind them, far too few to say whether crashes became rarer once the paper was known.
 
-The third trap is a condition the paper adds: the industry must also have risen 50% over five years, so that a recovery from a deep fall doesn't count as a run-up. Without it a little fewer run-ups crashed, about two in five, which is still close to three times the normal chance.
+The third trap is a condition the paper adds: the industry must also have risen 50% over five years, so that a recovery from a deep fall doesn't count as a run-up. Without it a slightly smaller share of the run-ups crashed, about two in five, which is still close to three times the normal chance.
 
 ## What This Means for a Risk Model
 
 The textbook view holds on average: buying an industry after it doubled earned about the market's return over the next two years, so a sharp rise is no reason to expect a poor return. What changes is how badly it can go. After a run-up, a fall of 40% or more within two years was about three times as likely as normal, while a few industries doubled again.
 
-For a risk model, a run-up is therefore a warning about the size of the possible loss, while the expected return stays close to the market's. An industry or theme that has beaten the market by 100 percentage points in two years deserves a crash scenario with close to even odds of a 40% fall within two years, and a concentration limit that holds while it keeps rising. Greenwood, Shleifer and You found that this crash risk is higher than the industry's past swings would explain. The data doesn't give the timing, though. Even a rise that sped up or an expensive market left most run-ups without a clear answer in advance.
+For a risk model, a run-up is therefore a warning about the size of the possible loss, while the expected return stays close to the market's. An industry or theme that has beaten the market by 100 percentage points in two years deserves a crash scenario with close to even odds of a 40% fall within two years. It also deserves a limit on how much of the portfolio it may take up, one that holds while it keeps rising. Greenwood, Shleifer and You found that this crash risk is higher than the industry's past swings would explain. The data doesn't give the timing, though. Neither a rise that sped up nor an expensive market told you reliably which run-ups would crash.
 
 [^fama]: [Fama, E. F. (2014). Two Pillars of Asset Pricing. American Economic Review, 104(6), 1467-1485](https://www.aeaweb.org/articles?id=10.1257/aer.104.6.1467){:target="_blank"}
 [^booth]: [Chicago Booth Review, Are markets efficient? Eugene Fama and Richard Thaler in conversation, June 2016](https://www.chicagobooth.edu/review/are-markets-efficient){:target="_blank"}
@@ -316,7 +316,7 @@ For a risk model, a run-up is therefore a warning about the size of the possible
 
 **What I did to it.** I followed Greenwood, Shleifer and You: a run-up is an industry whose return over the past 24 months is above 100%, both on its own and minus the market's return, and above 50% over 60 months where five years of data exist. A run-up is dated at the first month that holds, and the same industry can start a new one 24 months later at the earliest. A crash is a fall of 40% or more from a peak at any point in the next 24 months. That gives 106 run-ups, of which 104 had two full years after them by December 2025. The average return over those two years was 9.1%, against 8.0% for the market (t-value of the gap 0.3). Speed is the two-year return minus the return of the first year; volatility is the standard deviation of the monthly returns over the two years, ranked against the other industries. Run-ups and months that overlap are counted as they come, so the tests are less independent than the counts suggest.
 
-**Limits.** The paper builds its own industries, with newly listed firms included. Its working paper version counts 41 run-ups from 1928 to 2012, of which 22 crashed; Ken French's 49 industries give 94 for the same years, of which 49% crashed. I could not trace the difference in the count. Turnover, share issuance and the age of the firms, which the paper also tested, aren't in industry returns, so I left them out. The crash threshold and the two-year window are choices: a longer window would count more crashes, as Robert Shiller's warning about the market in December 1996 shows, which was followed by three more years of rising prices.
+**Limits.** The paper builds its own industries, with newly listed firms included. Its working paper version counts 41 run-ups from 1928 to 2012, of which 22 crashed; Ken French's 49 industries give 94 for the same years, of which 49% crashed. I could not trace the difference in the count. Turnover, share issuance and the age of the firms, which the paper also tested, aren't in industry returns, so I left them out. The crash threshold and the two-year window are choices: a longer window would count more crashes. Robert Shiller's warning about the market in December 1996 shows why: prices kept rising for three more years.
 
 **Reproduce it.** Everything runs on the [Finance Toolkit](/projects/financetoolkit), my open-source Python library: the Fama-French portfolios and factor returns of its [performance module](/projects/financetoolkit/docs/performance) and [Shiller's data](/projects/financetoolkit/docs/economics/shiller-stock-market-data). Each chart's Python button shows the code behind it, and its MCP button a question that returns the same data from the Finance Toolkit MCP server.
 

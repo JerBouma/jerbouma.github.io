@@ -4,7 +4,7 @@ seo_title: "Kraft Heinz's $15.4 Billion Write-Down of 2019 Explained"
 date: 2032-03-09 15:00:00 +0100
 last_modified_at: 2032-11-02
 permalink: /articles/kraft-heinz-write-down-2019
-excerpt: "In February 2019 Kraft Heinz wrote down its Kraft and Oscar Mayer brands by $15.4 billion and cut its dividend. Its shares lost 27% the next day, and at the end of 2025 they were worth a third of their first price."
+excerpt: "In February 2019 Kraft Heinz wrote down brands such as Kraft and Oscar Mayer, and parts of its business, by $15.4 billion and cut its dividend. Its shares lost 27% the next day, and at the end of 2025 they were worth a third of their first price."
 description: "Kraft Heinz's $15.4 billion write-down of February 2019: goodwill and brands on the balance sheet, the dividend cut, the SEC case and the share price to 2025."
 layout: single
 classes: wide-sidebar article-document
@@ -26,13 +26,13 @@ cover:
 
 On the evening of Thursday 21 February 2019 Kraft Heinz, the maker of Heinz ketchup, Kraft macaroni and cheese and Oscar Mayer hot dogs, published its results for 2018. They held three pieces of bad news at once. It wrote down the value of its Kraft and Oscar Mayer brands and of some of its businesses by $15.4 billion, it said that the US Securities and Exchange Commission was looking into its purchasing accounts,[^results] and it cut its dividend by more than a third.[^dividend] The next day its shares lost 27%.
 
-A write-down costs no cash, so why did it cost the shareholders a quarter of their money in a day? Because it was the company admitting that its brands would earn less than it had paid for them, and that the plan behind the merger of 2015, cutting costs to grow profits, had run out of room. It is a useful case for anyone reading a balance sheet full of brands and goodwill, because those numbers only show the price that was once paid. The figures are Kraft Heinz's accounts from 2015 to 2025 and its share price from its first day of trading in July 2015 to the end of 2025, next to the S&P 500.
+A write-down lowers the value of something in a company's accounts and costs no cash. So why did this one cost the shareholders a quarter of their money in a day? Because with it the company admitted that its brands would earn less than it had paid for them, and that the plan behind the merger of 2015, cutting costs to grow profits, had run out of room. It is a useful case for anyone reading a balance sheet full of brands and goodwill, because those numbers only show the price that was once paid. I use Kraft Heinz's accounts from 2015 to 2025 and its share price from its first day of trading in July 2015 to the end of 2025, next to the S&P 500.
 
 ## A Merger Built on Cutting Costs
 
 The story starts in 2013, when Berkshire Hathaway, Warren Buffett's company, and 3G Capital, a Brazilian investment firm, bought H.J. Heinz for about $28 billion including its debt.[^heinz] 3G was known for zero-based budgeting: every cost has to be justified again from zero each year, from factories down to the travel budget. In March 2015 Heinz agreed to merge with Kraft Foods Group, and Kraft's shareholders received a special dividend of $16.50 a share, paid for by Berkshire and 3G.[^merger] The merged company started trading in New York in July 2015.
 
-Kraft and Heinz sold old, well-known brands that grew slowly, so any extra profit had to come from running them for less. For two years that worked on the profit line, while sales did not move at all:
+Kraft and Heinz sold old, well-known brands that grew slowly, so any extra profit had to come from running them for less. For two years that raised profits, while sales did not move at all:
 
 {% capture code_sales %}
 ```python
@@ -50,9 +50,9 @@ operating_margin = (income.loc["Operating Income"] / income.loc["Revenue"]).loc[
 {% endcapture %}
 {% include ft-chart.html id="khw-sales" src="/assets/data/article-charts.json" label="Operating margin and revenue of Kraft Heinz, 2016 to 2025" code=code_sales mcp="What were the yearly revenue and operating income of Kraft Heinz (KHC) from 2016 to 2025, from FinancialModelingPrep?" %}
 
-**Kraft Heinz kept about 21 cents of operating profit from every dollar of sales in 2016 and about 26 cents in 2017, on the same $26 billion of sales.** The operating margin is what is left of each dollar of sales after the costs of making, selling and running the business. Unilever, a far larger maker of food and soap, kept about 15 cents. Investors paid for that difference: the highest close of the shares came on 17 February 2017, the day Kraft Heinz made its offer for Unilever. Unilever said no, and Kraft Heinz withdrew two days later (see [the article on that bid](/articles/unilever-kraft-heinz-bid-2017)).
+**Kraft Heinz kept about 21 cents of operating profit from every dollar of sales in 2016 and about 26 cents in 2017, on the same $26 billion of sales.** The operating margin is what is left of each dollar of sales after the costs of making and selling its products and running the business. Unilever, a far larger maker of food and soap, kept about 15 cents. Investors rewarded that difference: the highest close of the shares came on 17 February 2017, the day Kraft Heinz made its offer for Unilever. Unilever said no, and Kraft Heinz withdrew two days later (see [the article on that bid](/articles/unilever-kraft-heinz-bid-2017)).
 
-Without Unilever there was nothing new to cut. My reading is that the cuts had also reached the spending that keeps a brand alive, such as advertising and new products, at a time when shoppers in the US were moving to fresher food and to the cheaper own brands of the supermarkets. The data shows that sales stood still, but not why.
+Without Unilever to take over, there was nothing new to cut. My reading is that the cuts had also reached the spending that keeps a brand alive, such as advertising and new products, at a time when shoppers in the US were moving to fresher food and to the cheaper own brands of the supermarkets. The data shows that sales stood still, but not why.
 
 ## Nearly Nine Tenths of Its Assets Were Brands
 
@@ -77,7 +77,7 @@ share_of_assets = (goodwill + intangibles) / (balance_sheet.loc["Total Assets", 
 
 **At the end of 2017 goodwill and brands were about $104 billion, close to 87% of everything Kraft Heinz owned.** The factories, the stock in its warehouses and its cash were the small part. With so much of the balance sheet in brands, the yearly test of their value carried a lot of weight: if the brands earned a little less than was assumed in 2015, a large part of the balance sheet would have to go.
 
-That is what happened at the end of 2018. Kraft Heinz lowered the value of its Kraft and Oscar Mayer trademarks and the goodwill of its refrigerated foods business in the US and its Canadian grocery business. The total fell to about $86 billion. It kept falling after that, and at the end of 2025 goodwill and brands were about $60 billion, still almost three quarters of the company's assets.
+That is what happened at the end of 2018. Kraft Heinz lowered the value of its Kraft and Oscar Mayer trademarks and the goodwill of its refrigerated foods business in the US and its Canadian grocery business. That brought goodwill and brands down to about $86 billion. The figure kept falling after that, and at the end of 2025 goodwill and brands were about $60 billion, still almost three quarters of the company's assets.
 
 ## The Shares Fell 27% in a Day
 
@@ -102,13 +102,13 @@ rebased = rebased / rebased.loc["2019-02-21"] * 100
 
 **Kraft Heinz's shares fell 27% on Friday 22 February 2019, from about $48 to about $35, on a day the S&P 500 rose.** They kept falling in the weeks after. On the Monday Buffett told CNBC: "We overpaid for Kraft."[^buffett]
 
-The money for the brands had been spent in 2015, so what the shareholders lost on that Friday was the belief that the brands would grow back into their price. The lower dividend said the same thing in cash, and the SEC subpoena put a question mark next to the cost savings that had carried the margin. In my view the three together explain the fall better than the size of the write-down alone, though a share price can't say which of them weighed most.
+The money for the brands had been spent in 2015, so what changed on that Friday was that shareholders stopped believing the brands would grow into their price. The lower dividend said the same thing in cash, and the SEC subpoena raised doubts about the cost savings behind the margin. In my view the three together explain the fall better than the size of the write-down alone, though a share price can't say which of them weighed most.
 
 ## The Write-Down Did Not End It
 
-The SEC case took two more years. In June 2019 Kraft Heinz restated its earlier accounts for $208 million of cost savings that should not have been booked, spread over nearly 300 deals with suppliers, and in September 2021 it paid a $62 million penalty to settle the charges.[^sec] The amount was small next to the write-down, but it showed that part of the savings had been on paper.
+The SEC case took two more years. In June 2019 Kraft Heinz corrected its earlier accounts to take out $208 million of cost savings that should not have been booked, spread over nearly 300 deals with suppliers. In September 2021 it paid a $62 million penalty to settle the charges.[^sec] The savings at issue were small next to the write-down, but the case showed that part of the savings had been on paper.
 
-Sales never got back to where they started. Kraft Heinz had about $26 billion of revenue in 2016 and about $25 billion in 2025. In the middle of 2025 it wrote down its brands and goodwill again, by about $9 billion this time, and in September it said it would split itself into two companies, one with Heinz ketchup, Philadelphia cream cheese and Kraft macaroni and cheese, and one for North American groceries such as Oscar Mayer and Kraft Singles.[^split] The shares never came back to their price before the results:
+Sales did not grow over the following years. Kraft Heinz had about $26 billion of revenue in 2016 and about $25 billion in 2025. In the middle of 2025 it wrote down its brands and goodwill again, by about $9 billion this time. In September it said it would split itself into two companies. One would get Heinz ketchup, Philadelphia cream cheese and Kraft macaroni and cheese, the other North American groceries such as Oscar Mayer and Kraft Singles.[^split] The shares never came back to their price before the results:
 
 {% capture code_price %}
 ```python
@@ -133,7 +133,7 @@ What I take from it is that goodwill and brand values are the price of a past de
 
 ## Then and Now: Warner Bros. Discovery Wrote Down Its TV Networks
 
-Warner Bros. Discovery went through the same thing in 2024. It was formed in April 2022, when AT&T's WarnerMedia, the owner of HBO, CNN and the Warner Bros. film studio, merged with Discovery, the owner of cable channels such as Discovery and Food Network. Like Kraft Heinz, it came out of the deal with a balance sheet full of goodwill and brands, a lot of debt, and businesses that were not growing, in this case television channels that were losing viewers to streaming. On 7 August 2024 it wrote down the goodwill of its TV networks by $9.1 billion. It pointed to the gap between its market value and its book value, to the weak market for TV advertising and to the uncertain renewal of sports rights such as those of the NBA.[^wbd] By then the shares had already done most of the falling:
+Warner Bros. Discovery went through the same thing in 2024. It was formed in April 2022, when AT&T's WarnerMedia, the owner of HBO, CNN and the Warner Bros. film studio, merged with Discovery, the owner of cable channels such as Discovery and Food Network. Like Kraft Heinz, it came out of the deal with a balance sheet full of goodwill and brands, a lot of debt, and businesses that were not growing, in this case television channels that were losing viewers to streaming. On 7 August 2024 it wrote down the goodwill of its TV networks by $9.1 billion. It pointed to the gap between what the stock market said the company was worth and the value in its own accounts (its book value), to the weak market for TV advertising and to the uncertain renewal of sports rights such as those of the NBA.[^wbd] By then the shares had already done most of the falling:
 
 {% capture code_then_now %}
 ```python
@@ -152,9 +152,9 @@ rebased = rebased / rebased.iloc[0] * 100
 {% endcapture %}
 {% include ft-chart.html id="khw-then-now" src="/assets/data/article-charts.json" label="Share price of Warner Bros. Discovery against the S&P 500, 11 April 2022 = 100, to December 2024" code=code_then_now mcp="What were the daily closing prices of Warner Bros. Discovery (WBD) and the S&P 500 (^GSPC) from 11 April 2022 to 31 December 2024?" %}
 
-**On the day before the write-down Warner Bros. Discovery's shares were about 69% below their first close, and the next day they lost another 9%.** That is a much smaller fall than Kraft Heinz's, and my reading is that the market had priced the lower value of the networks long before the accounts did. There was no dividend to cut. By the end of 2024 the shares had risen again, after the company said in December that it would put its cable channels and its streaming and studio businesses into two separate divisions, though they were still less than half of their first price.
+**On the day before the write-down Warner Bros. Discovery's shares were about 69% below their first close, and the next day they lost another 9%.** That is a much smaller fall than Kraft Heinz's, and my reading is that the market had marked down the value of the networks long before the accounts did. There was no dividend to cut. By the end of 2024 the shares had risen again, after the company said in December that it would put its cable channels and its streaming and studio businesses into two separate divisions. They were still worth less than half of their first price.
 
-What I would watch at companies like these is goodwill and brands as a share of total assets next to the growth of sales, and the company's market value next to its book value. When the brands make up most of the assets, sales stay flat and the market values the whole company at less than its books, a write-down usually follows, and often after the share price has already fallen.
+What I would watch at companies like these is goodwill and brands as a share of total assets next to the growth of sales, and the company's market value next to its book value. When the brands make up most of the assets, sales stay flat and the market values the whole company at less than its book value, a write-down usually follows, and often after the share price has already fallen.
 
 [^results]: [Kraft Heinz, "Kraft Heinz Reports Fourth Quarter and Full Year 2018 Results", 21 February 2019](https://news.kraftheinzcompany.com/press-releases-details/2019/Kraft-Heinz-Reports-Fourth-Quarter-and-Full-Year-2018-Results/default.aspx){:target="_blank"}
 [^dividend]: [Fortune, "Kraft Heinz stock plunges after SEC probe and $15 billion write-down", 21 February 2019](https://fortune.com/2019/02/21/kraft-heinz-stock-sec-probe/){:target="_blank"}
