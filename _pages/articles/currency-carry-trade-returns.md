@@ -17,7 +17,7 @@ standfirst: "Theory says a currency with a high interest rate should fall by eno
 key_points:
   - "Buying the three major currencies with the highest interest rates and borrowing the three with the lowest made 3.6% a year from 1990 to 2025. All of it came from the interest, and the exchange rates added nothing."
   - "The losses came in a few months. From 2007 to early 2009 the trade lost about a third of its value, which wiped out more than six years of interest."
-  - "Since 2008 it made so little that it could simply be chance, because the interest gap halved and the exchange rates turned against it."
+  - "Since 2008 it has made so little that it could simply be chance, because the interest gap halved and the exchange rates turned against it."
 cover:
   image: /assets/images/articles/currency-carry-trade-returns/cover.jpg
   alt: "Painting of an old man with glasses who studies a coin by candlelight, surrounded by piles of papers and account books."
@@ -27,9 +27,9 @@ cover:
   creator: "Rembrandt van Rijn"
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
-In October 2008 a well-known currency trade lost almost 16% in a single month. The trade buys the three major currencies with the highest interest rates, with money borrowed in the three with the lowest, and until then it had made about 6% a year since 1990.
+In October 2008 a well-known currency trade, the carry trade, lost almost 16% in a single month. It buys the three major currencies with the highest interest rates, with money borrowed in the three with the lowest, and until then it had made more than 5% a year since 1990.
 
-Does this carry trade pay? Over the 36 years to the end of 2025 it did, with 3.6% a year, and all of that came from the interest. Theory says the exchange rates should take the interest away again, and for the major currencies they hardly did. The return came with sharp crashes, though, and most of it was earned before 2008. This matters beyond hedge funds, because anyone who holds foreign bonds without a currency hedge has a similar position. I use the policy rates and exchange rates of the Bank for International Settlements (BIS) for ten major currencies from 1990 to 2025, and for 14 emerging and smaller ones from 2000.
+Does the carry trade pay? Over the 36 years to the end of 2025 it did, with 3.6% a year, and all of that came from the interest. Theory says that changes in exchange rates should take the interest away again, and for the major currencies they hardly did. The return came with sharp crashes, though, and most of it was earned before 2008. This matters beyond hedge funds, because anyone who holds foreign bonds without a currency hedge (protection against exchange rate moves) has a similar position. I use the policy rates (the interest rates set by central banks) and exchange rates of the Bank for International Settlements (BIS) for ten major currencies from 1990 to 2025, and for 14 emerging and smaller ones from 2000.
 
 ## The Interest Was the Whole Return
 
@@ -127,9 +127,9 @@ table = table.sort_values("Gap with US rate")
 {% endcapture %}
 {% include ft-chart.html id="cct-currencies" src="/assets/data/article-charts.json" label="Average policy rate above the US rate and yearly change against the US dollar of nine currencies, 1990 to 2025" code=code_currencies mcp="What were the exchange rates of Japan, Switzerland, the United Kingdom, Australia and New Zealand per US dollar at the end of 1989 and at the end of 2025, according to the Bank for International Settlements?" %}
 
-Take the two ends of the table. The yen paid about 2 percentage points less interest than the dollar, so by the rule it should have gained about 2% a year against it. The New Zealand dollar paid about 2 points more and should have lost that much. **Both ended 36 years almost where they started against the dollar.**
+Take the two extremes. The yen paid about 2 percentage points less interest than the dollar, so by the rule it should have gained about 2% a year against it. The New Zealand dollar paid about 2 points more and should have lost that much. **Both ended 36 years almost where they started against the dollar.**
 
-The rule did work for some currencies. The Swiss franc paid less interest than the dollar and rose by even more, so borrowing in francs ended up more expensive than borrowing in dollars. The trade lives off the places where the rule failed, and it used the yen and the New Zealand dollar most of the time, the yen to borrow in and the New Zealand dollar to buy.
+The rule did work for some currencies. The Swiss franc paid less interest than the dollar and rose by even more than that gap, so borrowing in francs ended up more expensive than borrowing in dollars. The trade lives off the places where the rule failed, and most of the time it borrowed yen and bought New Zealand dollars.
 
 ## The Losses Came in a Few Months
 
@@ -197,9 +197,9 @@ fall_2024 = pair["2024-08-05"] / pair["2024-07-11"] - 1
 
 **From June 2007 to January 2009 the trade lost about a third of its value, which wiped out more than six years of interest.** It took until April 2013 to get back to its old high. October 2008 was the worst month by far, and most of the trade's largest monthly moves were losses.
 
-A single pair of currencies moves faster still. Between July 2008 and February 2009 the Australian dollar lost almost half of its value in yen. It happened again on a smaller scale in the summer of 2024, when the Australian dollar lost about a sixth against the yen in less than a month.
+A single pair of currencies can move even more sharply. Between July 2008 and February 2009 the Australian dollar lost almost half of its value in yen. It happened again on a smaller scale in the summer of 2024, when the Australian dollar lost about a sixth against the yen in less than a month.
 
-Volatility, the usual measure of how much a result swings around its average, makes the trade look calm, at about 8% a year. By that measure a month like October 2008 should almost never happen, which makes it a poor guide to the size of the risk.
+Volatility, the usual measure of how much a result swings around its average, makes the trade look calm, at about 8% a year. By that measure a month like October 2008 should almost never happen, which makes volatility a poor guide to the size of the risk.
 
 ## It Loses When Shares Lose
 
@@ -276,13 +276,13 @@ bear_markets = {
 {% endcapture %}
 {% include ft-chart.html id="cct-vix" src="/assets/data/article-charts.json" label="Average monthly result of the carry trade and the S&P 500 by change in the VIX, 1990 to 2025" code=code_vix mcp="What were the closing values of the VIX and the S&P 500 at the end of each month from August 2008 to March 2009?" %}
 
-**In the months in which fear rose the most, the carry trade lost money on average, and in all other months it made money.** Lukas Menkhoff and his co-authors found the same with the swings of exchange rates themselves, which [explain more than 90%](https://openaccess.city.ac.uk/id/eprint/3391/1/CTVOL_R3_v4_paper.pdf){:target="_blank"} of the gap in return between high- and low-rate currencies. In their view the return is payment for carrying that risk. It makes the trade look a lot like [selling insurance against volatility](/articles/variance-risk-premium): a small premium in most months and a large claim now and then.
+**In the months in which fear rose the most, the carry trade lost money on average, and in each of the other groups of months it made money on average.** Lukas Menkhoff and his co-authors found the same when they looked at the swings of exchange rates themselves, which [explain more than 90%](https://openaccess.city.ac.uk/id/eprint/3391/1/CTVOL_R3_v4_paper.pdf){:target="_blank"} of the gap in return between high- and low-rate currencies. In their view the return is payment for carrying that risk. That makes the trade look a lot like [selling insurance against volatility](/articles/variance-risk-premium): a small premium in most months and a large claim now and then.
 
-The link with shares hasn't always been there. Until 2007 the trade and the S&P 500 hardly moved together, and after that they did, quite closely. When shares fell by almost half between 2000 and 2002, the trade made money. My reading is that a fall in shares with forced selling, like 2008, is the kind that hurts.
+The link with shares hasn't always been there. Until 2007 the trade and the S&P 500 hardly moved together, and after that they did move together, quite closely. When shares fell by almost half between 2000 and 2002, the trade made money. My reading is that a fall in shares with forced selling, like the one in 2008, is the kind that hurts.
 
 ## Since 2008 the Trade Has Hardly Paid
 
-The best known papers on the carry trade use data that ends in 2009 at the latest. How much the interest and the exchange rates added before and after 2008:
+The best-known papers on the carry trade use data that ends in 2009 at the latest. How much the interest and the exchange rates added before and after 2008:
 
 {% capture code_periods %}
 ```python
@@ -357,9 +357,9 @@ without_october_2008 = contributions(trade.drop("2008-10"))["Per year"]
 {% endcapture %}
 {% include ft-chart.html id="cct-periods" src="/assets/data/article-charts.json" label="Contribution of interest and exchange rates to the carry trade per period, for ten and for 24 currencies" code=code_periods mcp="What were the central bank policy rates of Brazil, Turkey, South Africa and Mexico at the end of each year from 2007 to 2025, and how did their exchange rates against the US dollar change over those years?" %}
 
-**Since 2008 the trade made so little, about 1% a year, that it could simply be chance.** Both parts got worse. The interest gap halved, because most central banks of rich countries kept rates close to zero for much of the 2010s, and the exchange rates turned against the trade.
+**Since 2008 the trade has made so little, about 1% a year, that it could simply be chance.** Both parts got worse. The interest gap halved, because most central banks of rich countries kept rates close to zero for much of the 2010s, and the exchange rates turned against the trade.
 
-Emerging markets don't make up for it. With 14 more currencies, from the Brazilian real to the Turkish lira, the interest gap since 2008 was more than four times as large, but the exchange rates took most of it back. The lira shows why: the Turkish policy rate reached 50% in 2024, and the currency lost almost all of its value in dollars. For these currencies the theory did most of its work.
+Emerging markets don't make up for it. With 14 more currencies, from the Brazilian real to the Turkish lira, the interest gap since 2008 was more than four times as large, but the exchange rates took most of it back. The lira shows why: the Turkish policy rate reached 50% in 2024, and the currency lost almost all of its value in dollars. For these currencies the theory largely held.
 
 ## Three Choices Move the Answer
 
@@ -367,15 +367,15 @@ The first is a single month. Without October 2008 the return since 2008 roughly 
 
 The second is the number of currencies. I bought three and borrowed three. Since 2008, two on each side still made about 3% a year, and five on each side lost money. So the choice decides whether the trade still paid, and I wouldn't read much into any one version of it.
 
-The third is the interest rate. Central banks set the policy rate, and a trader pays and earns the market rate. With market rates the return hardly changes, and trading costs matter even less, because the ranking changes slowly. Some losses are missing from any test like this, though. Argentina and Russia had high rates for years at which foreign investors couldn't freely move their money, so I left them out, and Turkey's rate only starts after the lira's crisis of 2001.
+The third is the interest rate. Central banks set the policy rate, but a trader pays and earns the market rate. With market rates the return hardly changes, and trading costs matter even less, because the ranking changes slowly. Some losses are missing from any test like this, though. For years Argentina and Russia had high rates, but foreign investors couldn't freely move their money at those rates, so I left both countries out. Turkey's rate also only starts after the lira's crisis of 2001.
 
 ## What This Means for a Currency Position
 
-The interest gap is the income of the position, and it is known in advance. For the major currencies, the forecast that the exchange rate will take it back was wrong, and for emerging currencies after 2007 it was mostly right. For a return assumption I would count part of the gap for a major currency, and next to nothing for a currency with high inflation.
+The interest gap is the income of the position, and it is known in advance. For the major currencies, the forecast that the exchange rate will take it back was wrong, and for emerging currencies after 2007 it was mostly right. When assuming a future return, I would count part of the gap for a major currency, and next to nothing for a currency with high inflation.
 
-In a risk model the trade belongs with shares and credit, because it loses when they do. Its volatility says a loss like October 2008 is close to impossible, so a stress test with the moves of that month says more. I would also look at positions that aren't called a carry trade, such as foreign bonds held without a hedge because the hedge costs interest.
+In a risk model the trade belongs with shares and credit, because it loses when they do. Its volatility says a loss like October 2008 is close to impossible, so a stress test, which applies the moves of that month to today's positions, says more. I would also look at positions that aren't called a carry trade, such as foreign bonds held without a hedge because the hedge costs interest.
 
-Two things are worth watching: the interest gap between the highest and the lowest rates, and the VIX. With the gap of before 2008, a month like October 2008 cost about three years of interest, and with the smaller gap since then it costs more than six. My conclusion would change if the trade got through a crash with forced selling without a large loss, or if the major currencies started to follow the interest gap as the theory says.
+Two things are worth watching: the interest gap between the highest and the lowest rates, and the VIX. With the interest gap as it was before 2008, a month like October 2008 cost about three years of interest, and with the smaller gap since then it costs more than six. My conclusion would change if the trade got through a crash with forced selling without a large loss, or if the major currencies started to follow the interest gap as the theory says.
 
 ### Data and method
 

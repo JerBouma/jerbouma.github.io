@@ -24,13 +24,13 @@ cover:
   license: "https://creativecommons.org/publicdomain/zero/1.0/"
 ---
 
-In the summer of 2015 China's economy was the second largest in the world and its currency was one of the calmest. For ten years the People's Bank of China had let the yuan rise against the dollar in small, careful steps, and traders had come to treat its rate almost as a given. Earlier that summer the Shanghai stock market had boomed and then crashed, and the government was trying hard to hold it up. Then, on a Tuesday morning in August, the central bank announced a small technical change to the way it set the yuan's daily rate.
+In the summer of 2015 China's economy was the second largest in the world and its currency was one of the calmest. For ten years the People's Bank of China had let the yuan rise against the dollar in small, careful steps, and traders had come to treat its rate almost as a given. By that summer the Shanghai stock market had boomed and then crashed, and the government was trying hard to hold it up. Then, on a Tuesday morning in August, the central bank announced a small technical change to the way it set the yuan's daily rate.
 
-The yuan fell by less than 2% that day, a move that would go unnoticed in most currencies. Yet within two weeks share prices around the world were falling hard and investors were asking what China knew about its own economy that they did not. This is the story of why such a small step caused so much worry, what it cost China to keep the fall slow, and why a larger fall of the yuan four years later passed almost without notice.
+The yuan fell by less than 2% that day, a move that would go unnoticed in most currencies. Yet within two weeks share prices around the world were falling hard and investors were asking what China knew about its own economy that they did not. This is the story of why such a small step caused so much worry, what it cost China to keep the fall slow, and why the yuan's next sharp fall, four years later, worried markets far less.
 
 ## A Currency That Hardly Moved
 
-Until July 2005 the yuan was pegged to the dollar, at the same rate day after day. China then revalued it slightly and let it rise slowly, with a pause during the financial crisis of 2008, when the central bank held it still again for two years. A dollar in yuan since 2005:
+Until July 2005 the yuan was pegged to the dollar, at the same rate day after day. China then revalued it slightly and let it rise slowly, with a pause during the financial crisis of 2008, when the central bank held it still again for two years. What a dollar has cost in yuan since 2005:
 
 {% capture code_yuan %}
 ```python
@@ -59,11 +59,11 @@ summer_2015 = yuan.loc["2015-07-01":"2015-09-30"]
 {% endcapture %}
 {% include ft-chart.html id="cny-yuan" src="/assets/data/article-charts.json" label="Chinese yuan per US dollar from 2005 to 2016, and in the summer of 2015" code=code_yuan mcp="What was the daily exchange rate of the Chinese yuan against the US dollar in the BIS data from 3 January 2005 to 30 December 2016, by how much did it change on 11 August 2015 against the day before, and what was the largest one-day change between 22 July 2005 and 10 August 2015?" %}
 
-**Over almost nine years a dollar came to buy about a quarter fewer yuan, and the rate never moved by more than 0.8% in a day.** For Chinese exporters that meant a slowly rising price abroad. For everyone else it meant that the yuan was a currency the central bank steered, and that any change in its direction would come from Beijing and not from the market.
+**In the almost nine years after that first step, a dollar came to buy about a quarter fewer yuan, and the rate never moved by as much as 1% in a day.** For Chinese exporters that meant a slowly rising price abroad. For everyone else it meant that the yuan was a currency the central bank steered, and that any change in its direction would come from Beijing and not from the market.
 
 That is why the announcement of 11 August 2015 mattered. Each morning the People's Bank of China sets a fixing, a midpoint around which the yuan may trade 2% up or down. From that day on, the fixing would be based on where the yuan had closed the day before, so that the market would have more say. The central bank called the lower rate that came with the change a "one-off" adjustment that closed the gap between its fixing and the market rate.[^pboc] The yuan fell 1.9% that day and about 3% over three days, its largest moves since the end of the peg.
 
-In principle the new rule allowed far more. John Clark of the Federal Reserve Bank of New York notes that it would have let the yuan fall as much as 10% in a week, and that the authorities stepped in heavily to prevent that.[^clark]
+In principle the new rule allowed a far larger fall. John Clark of the Federal Reserve Bank of New York notes that it would have let the yuan fall as much as 10% in a week, and that the authorities stepped in heavily to prevent that.[^clark]
 
 ## A Strong Dollar Had Pulled the Yuan Up With It
 
@@ -93,13 +93,13 @@ rise = effective.loc["2015"] / effective.loc["2013"] - 1
 {% endcapture %}
 {% include ft-chart.html id="cny-dollar" src="/assets/data/article-charts.json" label="Price of a US dollar in yuan, euros and yen from June 2014 to August 2015, and the real effective exchange rate of China from 2005 to 2016" code=code_dollar mcp="How did the daily BIS exchange rates of the Chinese yuan, the euro and the Japanese yen against the US dollar move between 30 June 2014 and 10 August 2015 when 30 June 2014 is set to 100, and what was the real effective exchange rate of China in each year from 2005 to 2016?" %}
 
-**While the dollar rose by about a quarter against the euro and the yen, the yuan stayed where it was, and Chinese goods became dearer for everyone outside America.** The real effective exchange rate, which measures the yuan against the currencies of all of China's trading partners and corrects for inflation, was about 13% higher in 2015 than two years earlier. That hurt an economy that had grown on exports since [it joined the World Trade Organization in 2001](/articles/china-wto-accession), and a fall of 2% against the dollar gave back only a small part of it.
+**While the dollar rose by about a quarter against the euro and the yen, the yuan stayed where it was, and Chinese goods became dearer for everyone outside America.** The real effective exchange rate, which measures the yuan against the currencies of all of China's trading partners and corrects for inflation, was about 13% higher in 2015 than two years earlier. That hurt an economy that had grown on exports since [it joined the World Trade Organization in 2001](/articles/china-wto-accession), and a fall of 2% against the dollar won back only a small part of that rise.
 
-There was a second motive. The International Monetary Fund was deciding whether the yuan should join the Special Drawing Right, the Fund's own reserve asset, next to the dollar, the euro, the pound and the yen. A currency whose rate followed the market fitted that ambition better than one set by the central bank each morning, and in November 2015 the Fund agreed to include it.[^imf] The data can't tell the two motives apart, and both fit what happened.
+There was a second motive. The International Monetary Fund was deciding whether the yuan should join the dollar, the euro, the pound and the yen in the Special Drawing Right, the Fund's own reserve asset, whose value is based on a basket of currencies. A currency whose rate followed the market fitted that ambition better than one set by the central bank each morning, and in November 2015 the Fund agreed to include it.[^imf] The data can't tell the two motives apart, and both fit what happened.
 
 ## Shanghai Was Already in Trouble
 
-Investors did not see a technical reform, and the Chinese stock market explains why. In the year to June 2015 share prices in Shanghai had risen two and a half times. Then the market turned:
+Investors did not see a technical reform in the announcement, and the Chinese stock market explains why. In the year to June 2015 share prices in Shanghai had become two and a half times as high. Then the market turned:
 
 {% capture code_shanghai %}
 ```python
@@ -132,9 +132,9 @@ policy_rate = policy_rate.loc["2015-06-26":"2015-08-27"]
 
 Within a month the index had lost about a third. The government responded with one measure after another. The central bank cut its interest rate, brokerages and fund managers promised to buy shares with cash that the central bank made available, and shareholders who held more than 5% of a company were barred from selling for six months. At the worst point about half of all listed companies had simply asked for their shares to be suspended.[^rescue]
 
-**The day before the devaluation, the Shanghai market stood about a quarter below its high of June.** So the same government that was spending heavily to hold up share prices now let its currency fall. To many investors that looked like an economy in more trouble than the official figures showed, one that needed a cheaper currency to keep growing. That is my reading of the mood, and Robert McCauley and Chang Shu of the Bank for International Settlements put it more briefly: the fixing reform "shook global markets".[^bis]
+**The day before the devaluation, the Shanghai market stood about a quarter below its high of June.** So the same government that was spending heavily to hold up share prices now let its currency fall. To many investors that looked like an economy in more trouble than the official figures showed, one that needed a cheaper currency to keep growing. That is my reading of the mood, and Robert McCauley and Chang Shu of the Bank for International Settlements put it more briefly: the change to the fixing "shook global markets".[^bis]
 
-The second leg down came a week later. On 24 August the Shanghai index lost 8.5%, its worst day since early 2007, and two days later the central bank cut its rate again. The fall did not end there. By the start of 2016 the index had lost about half of its value from the high.
+A second round of falls started a week after the devaluation. On 24 August the Shanghai index lost 8.5%, its worst day since early 2007, and two days later the central bank cut its rate again. The fall did not end there. By the start of 2016 the index had lost about half of its value from the high.
 
 ## Wall Street Took a Week to Worry
 
@@ -178,13 +178,13 @@ currencies = currencies / currencies.loc["2015-08-10"] * 100
 {% endcapture %}
 {% include ft-chart.html id="cny-sp500" src="/assets/data/article-charts.json" label="S&P 500 and VIX from July to December 2015, and the Malaysian ringgit, Turkish lira and yuan against the dollar from July to September 2015" code=code_sp500 mcp="What were the daily closes of the S&P 500 (^GSPC) and the VIX (^VIX) from 1 July 2015 to 31 December 2015, how far did the S&P 500 fall between its close of 17 August 2015 and its close of 25 August 2015, and how did the BIS exchange rates of the Malaysian ringgit, the Turkish lira and the Chinese yuan against the US dollar move from 1 July 2015 to 30 September 2015 when 10 August 2015 is set to 100?" %}
 
-**In six trading days the S&P 500 fell by more than a tenth, the first fall of that size since 2011.** The VIX, a measure of how much movement option traders expect over the next month and often called the fear index, tripled in a week. By then the yuan had steadied, and American shares moved with the Chinese stock market instead. I think the devaluation mattered mostly because it changed how investors looked at China. The series give the dates, but they can't prove the cause.
+**In six trading days the S&P 500 fell by more than a tenth, the first fall of that size since 2011.** The VIX, a measure of how much movement option traders expect over the next month and often called the fear index, tripled in a week. By then the yuan had steadied, and American shares were now moving with the Chinese stock market rather than with the currency. I think the devaluation mattered mostly because it changed how investors looked at China. The data gives the dates, but it can't prove the cause.
 
-The currencies of countries that sell to China or compete with it, such as Malaysia and Turkey, fell further against the dollar than the yuan did. In September the Federal Reserve, which had been expected to raise its interest rate for the first time since 2006, left it unchanged and wrote that "recent global economic and financial developments may restrain economic activity somewhat".[^fed] By early November the S&P 500 was back at its level of mid-August.
+The currencies of countries that sell to China or compete with it, such as Malaysia and Turkey, fell further against the dollar than the yuan did. In September the Federal Reserve, which had been expected to raise its interest rate for the first time since 2006, left the rate unchanged and wrote that "recent global economic and financial developments may restrain economic activity somewhat".[^fed] By early November the S&P 500 was back at its level of mid-August.
 
 ## Keeping the Fall Slow Cost a Fifth of the Reserves
 
-After the first three days the People's Bank of China did what it could to keep the yuan from falling fast. Once people expect a currency to lose value, they move money abroad before it does, and a central bank that wants a slow fall has to sell dollars to everyone who leaves. China's reserves of foreign currency and gold at the end of each year:
+After the first three days the People's Bank of China did what it could to keep the yuan from falling fast. Once people expect a currency to lose value, they move money abroad before that happens, and a central bank that wants a slow fall has to sell dollars to everyone who leaves. China's reserves of foreign currency and gold at the end of each year:
 
 {% capture code_reserves %}
 ```python
@@ -211,9 +211,9 @@ weaker = yuan.loc["2016-12-30"] / yuan.loc["2015-08-10"] - 1
 {% endcapture %}
 {% include ft-chart.html id="cny-reserves" src="/assets/data/article-charts.json" label="Foreign exchange reserves of China at the end of each year, 2005 to 2017" code=code_reserves mcp="What were the total foreign exchange reserves of China including gold at the end of each year from 2005 to 2017 according to the World Bank, and by how much did they fall between the end of 2014 and the end of 2016?" %}
 
-**In two years China's reserves fell by about $800 billion, a fifth of what it had built up.** In each of the nine years before they had grown. Part of the fall came from the lower dollar value of the euros and yen in the reserves, and the rest mostly from selling dollars to slow the yuan's fall.
+**In two years China's reserves fell by about $800 billion, a fifth of the total.** In each of the nine years before they had grown. Part of the fall came from the lower dollar value of the euros and yen in the reserves, and the rest mostly from selling dollars to slow the yuan's fall.
 
-The 'one-off' adjustment turned into a slide all the same. By the end of 2016 a dollar bought about 12% more yuan than on the day before the devaluation. China had reached that point in small steps over a year and a half, and it had spent a fifth of its reserves to make sure it did not happen in a week.
+The 'one-off' adjustment turned into a slide all the same. By the end of 2016 a dollar bought about 12% more yuan than on the day before the devaluation. China had reached that point in small steps over a year and a half, and while it kept the fall from happening in a week, its reserves shrank by a fifth.
 
 ## Then and Now: The Yuan Passed 7 and Markets Shrugged
 
@@ -259,9 +259,9 @@ paths = pd.DataFrame({"Around 11 August 2015": around("2015-08-10"), "Around 5 A
 
 The fall of that day was a little smaller than the one of 2015, and the S&P 500 lost 3%, its worst day of the year. The US Treasury named China a currency manipulator the same evening.[^treasury]
 
-**This time the S&P 500 was back above its level within four trading days, where in 2015 that had taken about three months.** The size of the move can't explain the difference. In 2015 nobody outside the central bank knew what the new rule meant or how far the yuan would be allowed to go, and the Chinese stock market was falling at the same time. In 2019 the rule had been in use for four years and the cause, the tariffs, was public.
+**This time the S&P 500 first got back above where it had stood before the fall within four trading days, where in 2015 that had taken about three months.** The size of the move can't explain the difference. In 2015 nobody outside the central bank knew what the new rule meant or how far the yuan would be allowed to go, and the Chinese stock market was falling at the same time. In 2019 the rule had been in use for four years and the cause, the tariffs, was public.
 
-The yuan has moved in both directions since. It was strongest early in 2022 and weakest in April 2025, at about 7.35 per dollar, when the United States and China raised their tariffs on each other's goods once more. In December 2025 a dollar cost 7.00 yuan, about 13% more than on the day before the devaluation of 2015.
+The yuan has moved in both directions since. It was strongest early in 2022 and weakest in April 2025, when the United States and China raised their tariffs on each other's goods once more. At the end of 2025 a dollar still bought about 13% more yuan than on the day before the devaluation of 2015.
 
 For a managed currency I would therefore watch more than the rate itself. Next to the rate, the effective exchange rate shows the pressure that builds up while the rate against the dollar looks calm, the reserves show what that calm costs, and the country's own stock market shows how nervous investors already are on the day the rate moves.
 
