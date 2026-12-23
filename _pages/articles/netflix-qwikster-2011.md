@@ -4,7 +4,7 @@ seo_title: "Netflix and Qwikster in 2011: The Price Rise Did the Damage"
 date: 2028-02-22 15:00:00 +0100
 last_modified_at: 2027-07-13
 permalink: /articles/netflix-qwikster-2011
-excerpt: "In one autumn of 2011 Netflix raised its prices, renamed its DVD service and took the name back, and its shares needed two years to recover."
+excerpt: "In a few months of 2011 Netflix raised its prices, renamed its DVD service and took the name back, and its shares needed more than two years to recover."
 description: "Netflix and Qwikster in 2011: a 60% price rise cost 800,000 US subscribers and 79% of the share price, while the 2012 profit fall came mostly from abroad."
 layout: single
 classes: wide-sidebar article-document
@@ -28,7 +28,7 @@ In the summer of 2011 Netflix was still best known for its red envelopes. Custom
 
 ## A Price Rise Announced in July
 
-Until then one plan had covered both ways to watch. Netflix split it in two, one for streaming and one for DVDs, and charged the same for each, so a customer who wanted to keep both now paid 60% more.[^prices] New customers paid the new prices straight away and existing ones from September. Netflix later admitted that it had hardly explained why: streaming content was getting more expensive while the DVDs cost about the same as before.[^october] Netflix and the S&P 500, both set to 100 on that day in July:
+Until then one plan had covered both ways to watch. Netflix split it in two, one for streaming and one for DVDs, and charged the same price for each, so a customer who wanted to keep both now paid 60% more.[^prices] New customers paid the new prices straight away and existing ones from September. Netflix later admitted that it had hardly explained why. Films and series for streaming were getting more expensive, while the DVDs cost about the same as before.[^october] From the day after the July announcement, Netflix's shares and the wider stock market went very different ways:
 
 {% capture code_price %}
 ```python
@@ -70,13 +70,13 @@ Customers cancelled faster than Netflix had expected, and in the middle of Septe
 
 ## An Apology and a Second Name
 
-Three days later, on a Sunday, Reed Hastings, Netflix's co-founder and chief executive, published a blog post that opened with "I messed up. I owe everyone an explanation." Many members, he wrote, felt the company had lacked "respect and humility" in the way it announced the change.[^qwikster] The prices stayed. Instead the DVD service would become a separate business called Qwikster, with its own website and its own bill, so someone with both plans would from then on deal with two companies. The idea lasted about three weeks. In October Netflix dropped the name, kept the DVDs under its own, and again left the prices as they were.
+Three days later, on a Sunday, Reed Hastings, Netflix's co-founder and chief executive, published a blog post that opened with "I messed up. I owe everyone an explanation." Many members, he wrote, felt the company had lacked "respect and humility" in the way it announced the change.[^qwikster] The prices stayed. The DVD service, however, would become a separate business called Qwikster, with its own website and its own bill, so someone with both plans would from then on deal with two companies. The idea lasted about three weeks. In October Netflix dropped the name, kept the DVDs under the Netflix name, and again left the prices as they were.
 
 **Netflix's own account put most of the damage on the price.** Late in October it reported how many customers had left, and the next day its shares fell by about a third. The letter to shareholders that came with those results was rather frank. "What we misjudged was how quickly to move there," it said about the new prices, and many long-term members had "felt shocked" by them. The name had caused "a temporary cancellation surge", but "compared to our price change, its impact was relatively minor."[^october] Coca-Cola had gone through something similar with a product instead of a price, and [brought the old Coke back after 79 days](/articles/new-coke-1985). Netflix never brought back the old price.
 
 ## Fewer Customers Left Than the Panic Suggested
 
-In the year before the price rise the number of American subscribers had grown by almost two thirds. Subscribers at the end of each quarter, and from the autumn of 2011 the two plans separately:
+In the year before the price rise the number of American subscribers had grown by almost two thirds. That growth stopped for one quarter after the price rise and then picked up again:
 
 {% capture code_subscribers %}
 ```python
@@ -106,13 +106,13 @@ dvd_decline = plans["DVD"].pct_change()["2011Q4"]
 {% endcapture %}
 {% include ft-chart.html id="qk-subscribers" src="/assets/data/article-charts.json" label="Netflix's unique subscribers in the United States at the end of each quarter, first quarter of 2010 to third quarter of 2012, and its streaming and DVD subscriptions, third quarter of 2011 to fourth quarter of 2013, in millions" code=code_subscribers mcp="What was Netflix's (NFLX) revenue in each quarter from the first quarter of 2010 to the fourth quarter of 2013, and how much did it grow compared with the same quarter a year earlier?" %}
 
-**Netflix lost about 800,000 American subscribers that summer, and within two quarters it had more than before the price rise.** Next to the size of the business that was a small loss. Next to what Netflix had been used to adding it was a large one, since the same three months a year earlier had brought in more than twice as many new subscribers as it now lost.
+**Netflix lost about 800,000 American subscribers that summer, and within two quarters it had more than before the price rise.** Next to the size of the business that was a small loss. Next to what Netflix had been used to adding it was a large one, since in the same three months a year earlier it had gained more than twice as many subscribers as it now lost.
 
-What changed was what people paid for. DVD subscriptions fell by a fifth in the last three months of 2011 alone and halved over the next two years, while streaming grew in every quarter. That was the direction Netflix wanted to go in, only it got there faster than planned, and the DVD customers who left were the more profitable ones. Most of the DVD library had been paid for long ago, so in the first quarter for which Netflix split its figures, a dollar of DVD revenue earned almost five times as much as a dollar of American streaming revenue.
+What changed was what people paid for. DVD subscriptions fell by a fifth in the last three months of 2011 alone and had halved by the end of 2013, while streaming grew in every quarter. That was where Netflix wanted to go, only it got there faster than planned. The DVD customers who left were also the more profitable ones. Most of the DVD library had been paid for long ago, so in the first quarter for which Netflix split its figures, a dollar of DVD revenue left almost five times as much profit before overheads as a dollar of American streaming revenue.
 
 ## The Money Went Abroad
 
-In 2012 Netflix's operating income fell by almost nine tenths, which is easy to read as the bill for the price rise. The profit of the American business and of the other countries, and the company as a whole:
+In 2012 Netflix's operating income, the profit from running the business before interest and tax, fell by almost nine tenths, which is easy to read as the bill for the price rise. Setting the American business apart from the other countries shows where it went:
 
 {% capture code_profit %}
 ```python
@@ -143,15 +143,15 @@ other_costs = (operating_income["2012"] - operating_income["2011"]) - change.sum
 {% endcapture %}
 {% include ft-chart.html id="qk-profit" src="/assets/data/article-charts.json" label="Netflix's contribution profit in the United States and in other countries per quarter, 2010 to 2012, and its operating income and revenue per quarter, 2010 to 2013, in millions of dollars" code=code_profit mcp="What were Netflix's (NFLX) quarterly revenue, operating income and net income from the first quarter of 2010 to the fourth quarter of 2013, and what was its operating income in total for 2011 and for 2012?" %}
 
-**Most of the profit that disappeared in 2012 was spent outside the US.** In the same weeks as the price rise took effect, Netflix launched in 43 countries in Latin America, and in January 2012 it followed with the UK and Ireland.[^january] A new country needs films, series and marketing long before it has enough subscribers to pay for them, and Netflix expected large losses abroad for some time. The American business still earned a little more than the year before.
+**Most of the profit that disappeared in 2012 was spent outside the US.** Around the time the price rise took effect, Netflix launched in 43 countries in Latin America, and in January 2012 it followed with the UK and Ireland.[^january] A new country needs films, series and marketing long before it has enough subscribers to pay for them, and Netflix expected large losses abroad for some time. The American business still earned a little more than the year before.
 
 That doesn't make the price rise free. The profit of the American business had grown fast in 2011, and in 2012 it hardly grew at all. Netflix had planned its expansion with a growing home market to pay for it, and that growth stopped in the year the bills came. The figures can't show what the US would have earned without the price rise, since part of the slowdown came from the higher spending on streaming content that the price rise was meant to pay for.
 
-Investors had also paid a great deal for that growth. At the peak in July 2011 the shares cost about 85 times the profit of the past year, and most of the fall down to the low of the next autumn came from investors no longer willing to pay that much, more than from the lower profit itself.
+Investors had also paid a great deal for that growth. At the peak in July 2011 investors paid about 85 dollars for each dollar the company had earned in the past year. Most of the fall to the low in the autumn of 2012 came from investors no longer being willing to pay that much, and less from the lower profit itself.
 
 ## Bought at $222, Sold at $70
 
-Netflix went into the summer of 2011 buying back its own shares, and by November it was raising new capital. What it paid for shares and what it raised by selling them, per quarter:
+Netflix went into the summer of 2011 buying back its own shares, and by November it was raising new capital. Within a few months it went from buyer to seller:
 
 {% capture code_capital %}
 ```python
@@ -174,13 +174,13 @@ shares_sold_per_share_bought = 2_857_143 / 899_847
 {% endcapture %}
 {% include ft-chart.html id="qk-capital" src="/assets/data/article-charts.json" label="Shares Netflix bought back and sold per quarter, 2010 to 2012, and its cash and short-term investments at the end of each quarter, 2010 to 2013, in millions of dollars" code=code_capital mcp="How much did Netflix (NFLX) spend on buying back its own shares and how much did it raise by issuing shares in each quarter from 2010 to 2012, and what were its cash and short-term investments at the end of each quarter?" %}
 
-**For the same money it had spent on its own shares earlier that year, Netflix now gave out three times as many new ones.** It raised $200 million that way and borrowed the same amount from Technology Crossover Ventures, an investment firm with a seat on Netflix's board, through a convertible note that paid no interest and could later be exchanged for shares.[^capital] Netflix was not running out of money. It called the new capital "a stronger safety-net for an aggressive, fast moving business" and said it did not intend to spend it.[^january] I find this the most telling cost of the whole episode. It came from the share price rather than from the customers, and it diluted the existing shareholders by about 5% in a year in which the company ended up making only a small profit.
+**For about the same money as it had spent on its own shares earlier that year, Netflix now gave out three times as many new ones.** It raised $200 million that way and borrowed the same amount from Technology Crossover Ventures, an investment firm with a seat on Netflix's board, through a convertible note that paid no interest and could later be exchanged for shares.[^capital] Netflix was not running out of money. It called the new capital "a stronger safety-net for an aggressive, fast moving business" and said it did not intend to spend it.[^january] I find this the most telling cost of the whole episode. It came from the share price rather than from the customers, and it shrank the existing shareholders' slice of the company by about 5% in a year in which the company ended up making only a small profit.
 
 The shares needed more than two years to get back above their level of July 2011, which they did in September 2013. The largest step came early that year, when they rose by about two fifths in a single day after Netflix reported that two million more Americans had signed up for streaming in three months. The last tab of the first chart follows the shares further: in December 2025 they were worth about 22 times their price of that July day, against about five times for the S&P 500.
 
 ## Then and Now: Unity Took Back Its Fee
 
-Unity makes the software that many other companies use to build their games. In September 2023 it announced a Runtime Fee: from January 2024, developers above a certain size would pay up to 20 cents for each new installation of their game, on top of their subscription.[^unity] The reaction was so strong that Unity's own annual report later described a boycott and customers holding back on new contracts and renewals. Unity's shares and the S&P 500 from the day of the announcement to the end of 2024:
+Unity makes the software that many other companies use to build their games. In September 2023 it announced a Runtime Fee: from January 2024, developers above a certain size would pay up to 20 cents for each new installation of their game, on top of their subscription.[^unity] The reaction was so strong that Unity's own annual report later described a boycott and customers holding back on new contracts and renewals. Here is how the shares did from the day of the announcement to the end of 2024, next to the S&P 500:
 
 {% capture code_then_now %}
 ```python
@@ -221,7 +221,7 @@ Both companies changed the price for customers they already had, and in both cas
 
 **How the series is built:** a unique subscriber counts once, also with two plans, and free trials are included. Contribution profit is revenue minus the cost of revenue and marketing, as first reported. Share prices are adjusted for splits and leave out dividends.
 
-**What I did to it:** the share prices are set to 100 on 13 July 2011 for Netflix and on 12 September 2023 for Unity. Amounts per share in the text are in dollars of 2011 to 2013, which is the adjusted price times 70, for the splits of 7 for 1 in 2015 and 10 for 1 in 2025. Earnings per share are net income divided by the diluted number of shares, added up over the last four quarters that had been published on the day. The shares of 62% and 38% are the logarithms of the change in the ratio and in those earnings, each divided by the logarithm of the change in the price. The change in operating income is split into the change in contribution profit of the US and of the other countries, with the rest as other operating costs.
+**What I did to it:** the share prices are set to 100 on 13 July 2011 for Netflix and on 12 September 2023 for Unity. Amounts per share in the text are in dollars of 2011 to 2013, which is the adjusted price times 70, for the splits of 7 for 1 in 2015 and 10 for 1 in 2025. Earnings per share are net income divided by the diluted number of shares, added up over the last four quarters that had been published on the day. The split of the fall into 62% and 38%, given in the notes of the first chart, uses the logarithms of the change in the ratio and in those earnings, each divided by the logarithm of the change in the price. The change in operating income is split into the change in contribution profit of the US and of the other countries, with the rest as other operating costs.
 
 **Limits:** adjusted prices from before November 2011 are rounded to cents, so the daily prices of 2011 can be off by some tens of cents in dollars of the time. Netflix counted its members slightly differently from the first quarter of 2012, which it said lowered the total by less than 200,000. The share price also moved on news about content deals and competitors, and the dates alone can't separate those from the price rise.
 

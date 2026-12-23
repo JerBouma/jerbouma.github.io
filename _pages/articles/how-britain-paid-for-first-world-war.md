@@ -13,7 +13,7 @@ collection: article
 tags: [Macroeconomics, History]
 share: true
 series: history
-standfirst: "In August 1914 Britain went to war expecting a short one. It lasted more than four years, and how the country paid for it shaped its budget for the twenty years that followed."
+standfirst: "In August 1914 Britain went to war expecting it to be short. It lasted more than four years, and how the country paid for it shaped its budget for the twenty years that followed."
 cover:
   image: /assets/images/articles/how-britain-paid-for-first-world-war/cover.jpg
   alt: "A black and white photograph of a warehouse floor covered with long rows of upright 12-inch artillery shells, with a soldier writing in a notebook and a woman worker tightening the top of a shell."
@@ -30,7 +30,7 @@ It lasted more than four years, and it cost far more than anyone had planned for
 
 ## A Short War That Kept Getting More Expensive
 
-The army that went to France in 1914 was small, and by 1916 Britain had millions of men in uniform, conscription and factories that worked day and night on shells. All of it was paid for by the state. Public spending against receipts, which are mostly taxes, and on the second tab the gap between them:
+The army that went to France in 1914 was small. By 1916 Britain had millions of men in uniform, it had introduced conscription, and its factories worked day and night on shells. The state paid for all of it, and its spending soon ran far ahead of its receipts, which are mostly taxes:
 
 {% capture code_budget %}
 ```python
@@ -66,13 +66,13 @@ data = data.loc["1900":"1930"]
 
 **Within two years the state was spending close to half of everything the country produced.**
 
-The government did raise taxes, and by a lot. By 1918 the standard rate of income tax was five times its level before the war. Next to that, from 1915 companies paid an excess profits duty on what they earned above their profits from before the war, and most of that extra profit went to the state by the end. Firms that made shells, ships and uniforms did very well out of the war, and this was meant to make sure the state got a large part of it.
+The government did raise taxes, and by a lot. By 1918 the standard rate of income tax was five times its level before the war. Next to that, from 1915 companies paid an excess profits duty on whatever they earned above their profits from before the war, and by the end the state took most of that extra profit. Firms that made shells, ships and uniforms did very well out of the war, and the duty was meant to make sure the state got a large part of those gains.
 
 Still, taxes could not be raised as fast as the army spent. New taxes take time to set up and collect, and a government that taxes too hard in wartime risks the support it needs. Over the five years of war the extra taxes paid for a little more than a quarter of the extra spending, and the rest had to come from somewhere else.
 
 ## The Bank of England Secretly Filled the Gap
 
-What taxes did not cover was borrowed, mostly from the British public and later also in the United States. The debt as a share of GDP, with the debt in pounds on the second tab, the yield on government bonds on the third and the debt ratio up to 2025 on the fourth:
+What taxes did not cover was borrowed, mostly from the British public and later also in the United States. The debt grew quickly during the war, and the interest rate on government bonds went up as well:
 
 {% capture code_debt %}
 ```python
@@ -106,15 +106,15 @@ data = data.loc["1900":"1938"]
 
 **By the end of 1919 the state owed about eleven times what it had owed before the war.**
 
-The first big War Loan, in November 1914, went badly. The public bought less than a third of what the Treasury had hoped to raise. The Financial Times reported that the loan was oversubscribed, while the Bank of England plugged the gap itself and hid the bonds in its books under the names of its chief cashier and his deputy.[^warloan] A failure in public would have been bad news for a country that had to borrow so much more.
+The first big War Loan, in November 1914, went badly. The public bought less than a third of what the Treasury had hoped to raise. The Financial Times reported that the loan was oversubscribed. In fact the Bank of England had plugged the gap itself, and it hid the bonds in its books under the names of its chief cashier and his deputy.[^warloan] A public failure would have been bad news for a country that had to borrow so much more.
 
-The later loans were made more attractive instead, with a higher interest rate each time, up to 5% for the War Loan of January 1917. Holders of the earlier loans could switch into the new one, so the higher rate spread to most of what had been lent before. The state borrowed more and more, and on dearer terms each time. While the war lasted that mattered little next to winning it. After the war it mattered a great deal.
+The later loans were made more attractive instead, with a higher interest rate each time, up to 5% for the War Loan of January 1917. Holders of the earlier loans could switch into the new one, so the higher rate spread to most of what had been lent before. While the war lasted, that cost mattered little next to winning it. After the war it mattered a great deal.
 
 Britain would carry an even larger debt after the Second World War, but it came down over the decades that followed. In 2025 the debt was about as large as the economy, at 102% of GDP.
 
 ## Paper Money Paid Part of the Bill
 
-The third way to pay was new money. From August 1914 the Treasury printed its own notes of £1 and 10 shillings. The government also borrowed from the banks and from the Bank of England, and that lending created new deposits. Prices and money with 1913 at 100, and on the second tab the yearly inflation:
+The third way to pay was new money. From August 1914 the Treasury printed its own notes of £1 and 10 shillings. The government also borrowed from the banks and from the Bank of England, and that lending created new deposits. Prices rose fast, and so did the amount of money in the country:
 
 {% capture code_prices %}
 ```python
@@ -146,13 +146,13 @@ inflation = data["Inflation"].loc["1900":"1930"]
 
 **By the last year of the war prices had doubled, and the amount of money in the country had grown just as fast.**
 
-Rising prices work like a tax on everyone who holds money or is owed a fixed sum, such as savers and the holders of government bonds, whose interest bought less and less in the shops, and Parliament never had to vote on it. Workers did better. With so many men in the army there was hardly anyone out of work, a shortage of labour of the kind that [doubled English real wages after the Black Death](/articles/black-death-economic-effects), and earnings rose with prices.
+Rising prices work like a tax that Parliament never has to vote on. It falls on everyone who holds money or is owed a fixed sum, such as savers and the holders of government bonds, whose interest bought less and less in the shops. Workers did better. With so many men in the army, hardly anyone was out of work and earnings rose with prices. It was a shortage of labour of the kind that [doubled English real wages after the Black Death](/articles/black-death-economic-effects).
 
 The data shows money and prices rising together, but it cannot say how much of the inflation came from the borrowing. Shipping losses and scarce imports pushed prices up as well.
 
 ## Peace Made the Debt Heavier
 
-The fighting stopped in November 1918, and by 1920 the budget was back in surplus. The debt in pounds hardly moved after that, and the debt ratio rose anyway. Debt and nominal GDP with 1920 at 100, with GDP split into output and prices on the second tab and my estimate of the interest on the third:
+The fighting stopped in November 1918, and by 1920 the budget was back in surplus. The debt in pounds hardly moved after that, yet next to the size of the economy it grew heavier:
 
 {% capture code_after %}
 ```python
@@ -193,15 +193,15 @@ interest = data["Interest"].loc["1913":"1938"]
 
 **In the slump after the war the debt stayed the same in pounds and still grew heavier.**
 
-Prices kept climbing for more than a year after the armistice. In the spring of 1920 the Bank of England raised its rate sharply to stop them, and the government wanted the pound back on gold at its value from before the war, which it reached in 1925. Both needed prices to fall, and they did. Prices fell, unemployment rose sharply in the slump of 1921, and the economy measured in pounds shrank while the debt did not. By 1923 the debt was close to twice the size of the economy.
+Prices kept climbing for more than a year after the armistice. In the spring of 1920 the Bank of England raised its rate sharply to stop them, and the government wanted the pound back on gold at its value from before the war, which it reached in 1925. Both needed prices to fall, and they did. Unemployment rose sharply in the slump of 1921, and the economy measured in pounds shrank while the debt did not. By 1923 the debt was close to twice the size of the economy.
 
-For the taxpayer this was the most expensive combination there is. The debt had been borrowed in the cheap pounds of the war years, at high rates, and it was serviced in pounds that bought more each year. By my estimate the interest took about 30% of everything the state collected. After the war, taxpayers paid back to the bondholders part of what inflation had taken from them during it.
+For the taxpayer this was the most expensive combination there is. The money had been borrowed in the cheap pounds of the war years, at high rates, and it was serviced in pounds that bought more each year. By my estimate the interest took about 30% of everything the state collected. After the war, taxpayers paid back to the bondholders part of what inflation had taken from them during it.
 
-The relief came only in 1932. Neville Chamberlain, then Chancellor of the Exchequer, asked the holders of the War Loan of 1917 to accept a lower rate or be repaid in cash, and appealed to their "good sense and patriotism".[^conversion] The conversion went ahead, and the interest bill came down.
+The relief came only in 1932. Neville Chamberlain, then Chancellor of the Exchequer, asked the holders of the War Loan of 1917 to accept a lower rate or be repaid in cash, and appealed to their "good sense and patriotism".[^conversion] The switch to the lower rate went ahead, and the interest bill came down.
 
 ## Then and Now: The Second War Was Paid for Differently
 
-Britain entered the Second World War with the debt of the first one still on its books, and it went about the bill in another way. The two wars by years since the last year of peace, with receipts on the first tab, consumer prices on the second and the consol yield on the third:
+Britain entered the Second World War with the debt of the first one still on its books, and this time it handled the bill differently. The two wars look quite different when you set them side by side, year by year from the last year of peace:
 
 {% capture code_then_now %}
 ```python
@@ -246,9 +246,9 @@ yields = pd.DataFrame({"First World War": list(first["Consol yield"]), "Second W
 
 **In the second war extra taxes covered close to half of the extra spending, nearly twice the share of the first.**
 
-Income tax went far higher than in the first war, and the deficits were still as large, because spending went even higher. The difference was in the other two lines. Food and clothing were rationed and prices and the movement of capital were controlled, so prices rose by about half over the war years, where they had more than doubled the first time. The government also borrowed far more cheaply than in the first war, from beginning to end. John Maynard Keynes had argued for much of this in 1940, in his pamphlet "How to Pay for the War".
+Income tax went far higher than in the first war, and the deficits were still as large, because spending went even higher. The bigger differences were in prices and in the cost of borrowing. Food and clothing were rationed, and the government controlled prices and the movement of capital, so prices rose by about half over the war years. The first time they had more than doubled. After the first year of the war, the government also borrowed far more cheaply than it had the first time. John Maynard Keynes had argued for much of this in 1940, in his pamphlet "How to Pay for the War".
 
-If you look at a government with a sudden, very large bill, this comparison points to three things to follow: the share of the extra spending that taxes cover, the rate at which the rest is borrowed, and how fast money grows next to prices. In the first war all three went the wrong way, and most of the cost came afterwards. The second war left an even larger debt, but at a rate the budget could carry. I would add that a low rate only helps the taxpayer when prices don't fall afterwards, and letting them fall was a choice the governments of the 1920s made themselves.
+For any government facing a sudden, very large bill, this comparison points to three things to watch: the share of the extra spending that taxes cover, the rate at which the rest is borrowed, and how fast money grows next to prices. In the first war all three went the wrong way, and most of the cost came afterwards. The second war left an even larger debt, but at an interest rate the budget could carry. I would add that a low rate only helps the taxpayer when prices don't fall afterwards, and letting them fall was a choice the governments of the 1920s made themselves.
 
 
 [^warloan]: [Anson, Cohen, Owens and Todman, "Your country needs funds" (Bank Underground, 2017)](https://bankunderground.co.uk/2017/08/08/your-country-needs-funds-the-extraordinary-story-of-britains-early-efforts-to-finance-the-first-world-war/){:target="_blank"}
