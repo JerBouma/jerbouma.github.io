@@ -4,8 +4,8 @@ seo_title: "Beta Stability: How Much a Stock's Beta Changes Over Time"
 date: 2034-05-09 15:00:00 +0200
 last_modified_at: 2034-05-09
 permalink: /articles/beta-stability
-excerpt: "A stock's beta changes, and partly in a predictable direction. From 1991 to 2025 the five-year betas of 108 large US companies lost about a third of their distance to the average every five years, close to Marshall Blume's rule of 1971."
-description: "Beta stability tested: five-year betas of 108 S&P 500 companies from 1991 to 2025 and 49 US industries since 1931 lost about a third of their gap to the average."
+excerpt: "A stock's beta changes, and partly in a predictable direction. From 1991 to 2025 the five-year betas of 111 large US companies lost about a quarter of their distance to the average every five years, and US industries about a third since 1931, close to Marshall Blume's rule of 1971."
+description: "Beta stability tested: five-year betas of 111 S&P 500 companies (1991-2025) and 49 US industries (1931-2025) lost a quarter to a third of their gap to the average."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "Beta goes into almost every cost of equity and hedge ratio, but it is measured on the past. Marshall Blume found in 1971 that betas measured in one period come out less extreme in the next. I checked how far they moved over 95 years of data."
 key_points:
-  - "From 1991 to 2025 the five-year beta of 108 large US companies lost about a third of its distance to the average in the next five years, close to the third that Blume's rule takes off."
-  - "Kenneth French's 49 US industries drifted almost the same way from 1931 to 2025, in the decades before Blume's paper and in those after it."
-  - "Measured on 60 monthly returns instead of daily returns, half of the gap closed, because fewer returns measure a beta less precisely."
+  - "From 1991 to 2025 the five-year beta of 111 large US companies lost about a quarter of its distance to the average in the next five years, a little less than the third that Blume's rule takes off."
+  - "Kenneth French's 49 US industries lost about a third from 1931 to 2025, a little less in the decades before Blume's paper than in those after it."
+  - "Measured on 60 monthly returns instead of daily returns, about half of the gap closed, largely because fewer returns measure a beta less precisely."
 cover:
   image: /assets/images/articles/beta-stability/cover.jpg
   alt: "Photograph of the brass bob of a Foucault pendulum hanging just above a dark dial with gold lines and a compass rose, on the marble floor of Saint Isaac's Cathedral in Leningrad in 1984."
@@ -30,9 +30,9 @@ cover:
 
 In the five years to December 1995, Walmart's shares moved about 1.4% for every 1% move in the S&P 500. In the five years to December 2025 they moved less than half a percent. That ratio is the share's beta, and it fell to a third of its earlier value while Walmart stayed one of the largest companies in the index.
 
-How stable is a stock's beta? It changes a lot, and partly in a direction you can predict. In 1971 Marshall Blume found that betas measured in one period come out closer to the average in the next. From 1991 to 2025 the five-year betas of 108 large US companies lost about a third of their distance to the average every five years, and US industries did almost exactly the same from 1931 onwards.
+How stable is a stock's beta? It changes a lot, and partly in a direction you can predict. In 1971 Marshall Blume found that betas measured in one period come out closer to the average in the next. From 1991 to 2025 the five-year betas of 111 large US companies lost about a quarter of their distance to the average every five years, and US industries about a third from 1931 onwards, close to the third that Blume's rule of thumb takes off.
 
-That matters because beta goes into the cost of equity of nearly every valuation and into the hedge ratio of many portfolios, while it is always measured on returns that have already happened. A measured beta does say a lot: as a guide to the next five years, it was far better than assuming a beta of 1 for every share. I use the daily returns of the 108 companies that were in the S&P 500 at the end of 1990 and still in it at the end of 2025, and Kenneth French's 49 US industry portfolios from 1931 to 2025. This tests how beta changes over time, not whether a high beta earns a higher return, which is the subject of the [CAPM test](/articles/capm-beta-test).
+That matters because beta goes into the cost of equity of nearly every valuation and into the hedge ratio of many portfolios, while it is always measured on returns that have already happened. A measured beta does say a lot: as a guide to the next five years, it was far better than assuming a beta of 1 for every share. I use the daily returns of the 111 companies that were in the S&P 500 at the end of 1990 and were not removed from it before 2026, and Kenneth French's 49 US industry portfolios from 1931 to 2025. This tests how beta changes over time, not whether a high beta earns a higher return, which is the subject of the [CAPM test](/articles/capm-beta-test).
 
 ## Extreme Betas Came Back Towards the Average
 
@@ -43,6 +43,7 @@ To see whether the drift held later, I sorted the companies every five years int
 {% capture code_sort %}
 ```python
 # pip install financetoolkit
+import numpy as np
 import pandas as pd
 
 from financetoolkit import Discovery, Toolkit
@@ -50,9 +51,10 @@ from financetoolkit import Discovery, Toolkit
 discovery = Discovery(api_key="FINANCIAL_MODELING_PREP_KEY")
 members = discovery.get_index_constituents("S&P 500", date="1990-12-31")
 
-# members added by the end of 1990 and still in the index at the end of 2025
+# members added by the end of 1990 and not removed from the index before 2026
 added = pd.to_datetime(members["Date Added"], errors="coerce")
-members = members[members["Date Removed"].isna() & (added <= "1990-12-31")]
+removed = pd.to_datetime(members["Date Removed"], errors="coerce")
+members = members[(added <= "1990-12-31") & (removed.isna() | (removed > "2025-12-31"))]
 
 toolkit = Toolkit(list(members.index), api_key="FINANCIAL_MODELING_PREP_KEY", start_date="1990-01-02", end_date="2025-12-31", benchmark_ticker="^GSPC")
 
@@ -73,9 +75,16 @@ rows = []
 for start, end in zip(windows.index[:-1], windows.index[1:]):
     pair = pd.DataFrame({"before": windows.loc[start], "after": windows.loc[end]}).dropna()
     pair["group"] = pd.qcut(pair["before"].rank(method="first"), 5, labels=False)
+    # the distance of each beta from the average of its own window
+    pair["gap_before"] = pair["before"] - pair["before"].mean()
+    pair["gap_after"] = pair["after"] - pair["after"].mean()
     rows.append(pair)
 pairs = pd.concat(rows)
 print(pairs.groupby("group")[["before", "after"]].mean())
+
+# the share of the gap to the average closed five years later
+slope = (pairs["gap_before"] * pairs["gap_after"]).sum() / (pairs["gap_before"] ** 2).sum()
+print("shares", 1 - slope)
 
 # Kenneth French's 49 industries above the Treasury bill, against the market above the bill
 french = Toolkit(["SPY"], benchmark_ticker=None)
@@ -89,14 +98,18 @@ for end in range(1935, 2026, 5):
     market = factors["Mkt-RF"].loc[x.index]
     industry_windows[end] = x.apply(lambda s: s.cov(market) / market.var() if s.notna().mean() > 0.99 else None)
 industry_windows = pd.DataFrame(industry_windows).T
-print(industry_windows.round(2))
+
+gaps = industry_windows.sub(industry_windows.mean(axis=1), axis=0)
+before, after = gaps.iloc[:-1].to_numpy(), gaps.iloc[1:].to_numpy()
+both = ~(np.isnan(before) | np.isnan(after))
+print("industries", 1 - (before[both] * after[both]).sum() / (before[both] ** 2).sum())
 ```
 {% endcapture %}
 {% include ft-chart.html id="bst-sort" src="/assets/data/article-charts.json" label="Average five-year beta of five groups of S&P 500 shares and of US industries, in the five years they were sorted on and in the next five years" code=code_sort mcp="What was the beta of Walmart, Oracle and Exxon Mobil against the S&P 500 index (^GSPC) over the 1,260 trading days up to the last trading day of each year from 1995 to 2025, from daily returns?" %}
 
-**A beta lost about a third of its distance to the average over the next five years, close to the third that Blume's rule takes off.** For the shares the group with the highest betas came down from 1.31 to 1.15. For the industries the highest group came down and the lowest went up by about as much, and a straight line through all the pairs of betas, 0.33 plus 0.65 times the earlier beta, is almost Blume's rule itself.
+**A beta lost between a quarter and a third of its distance to the average over the next five years, about what Blume's rule takes off.** For the shares the group with the highest betas came down from 1.31 to 1.15, and for the industries the highest group came down and the lowest went up by about as much. Measured from the average of each five years, the shares lost about a quarter of their distance to it and the industries about a third.
 
-The shares with the lowest betas hardly went up. That is because the average these companies drifted towards was itself below 1 for most of the period, a point I come back to below.
+The shares with the lowest betas hardly went up. That is because the average these companies drifted towards was itself below 1 throughout, a point I come back to below.
 
 ## Most of the Change Was Real
 
@@ -115,7 +128,8 @@ discovery = Discovery(api_key="FINANCIAL_MODELING_PREP_KEY")
 members = discovery.get_index_constituents("S&P 500", date="1990-12-31")
 
 added = pd.to_datetime(members["Date Added"], errors="coerce")
-members = members[members["Date Removed"].isna() & (added <= "1990-12-31")]
+removed = pd.to_datetime(members["Date Removed"], errors="coerce")
+members = members[(added <= "1990-12-31") & (removed.isna() | (removed > "2025-12-31"))]
 
 toolkit = Toolkit(list(members.index), api_key="FINANCIAL_MODELING_PREP_KEY", start_date="1990-01-02", end_date="2025-12-31", benchmark_ticker="^GSPC")
 
@@ -132,9 +146,9 @@ print(month_end[["WMT", "ORCL", "XOM"]])
 print(month_end.mean(axis=1))
 ```
 {% endcapture %}
-{% include ft-chart.html id="bst-roll" src="/assets/data/article-charts.json" label="Five-year beta of Walmart, Oracle and Exxon Mobil and the average of 108 S&P 500 shares, 1995 to 2025" code=code_roll mcp="What was the beta of Walmart, Oracle and Exxon Mobil against the S&P 500 index (^GSPC) over the prior 1,260 trading days at the end of every month from December 1995 to December 2025, from daily returns?" %}
+{% include ft-chart.html id="bst-roll" src="/assets/data/article-charts.json" label="Five-year beta of Walmart, Oracle and Exxon Mobil and the average of 111 S&P 500 shares, 1995 to 2025" code=code_roll mcp="What was the beta of Walmart, Oracle and Exxon Mobil against the S&P 500 index (^GSPC) over the prior 1,260 trading days at the end of every month from December 1995 to December 2025, from daily returns?" %}
 
-Whole groups moved together too. The average beta of these 108 companies fell from about 0.9 to about 0.7 around the turn of the century. Technology shares had led the S&P 500 to its dot-com peak in March 2000, and older companies moved less with an index that was more and more made up of those shares. It rose back to about 0.95 after the collapse of Lehman Brothers in September 2008, when almost everything fell together. Over the five years to December 2025, when a handful of very large technology companies made up a growing part of the index, it was about 0.7 again.
+Whole groups moved together too. The average beta of these 111 companies fell from about 0.9 to about 0.7 around the turn of the century. Technology shares had led the S&P 500 to its dot-com peak in March 2000, and older companies moved less with an index that was more and more made up of those shares. It rose back to about 0.95 after the collapse of Lehman Brothers in September 2008, when almost everything fell together. Over the five years to December 2025, when a handful of very large technology companies made up a growing part of the index, it was about 0.7 again.
 
 **The betas of these companies changed because the companies and the market changed, not mainly because five years of data measured them badly.** Walmart's fall from about 1.4 to below 0.5 is a different business in a different index, and no adjustment rule would have forecast it.
 
@@ -165,7 +179,7 @@ print(year_end.round(2))
 {% endcapture %}
 {% include ft-chart.html id="bst-ind" src="/assets/data/article-charts.json" label="Five-year beta of the utilities, computers and food products industries, 1931 to 2025" code=code_ind mcp="What were the daily returns of the utilities (Util), computers (Hardw) and food products (Food) portfolios among Kenneth French's 49 US industry portfolios, and the daily US market factor and Treasury bill rate, from 2021 to 2025?" %}
 
-**The drift was there in the four decades before Blume described it and in the five decades after.** In the five-year windows up to 1970, industry betas lost a little over a quarter of their distance to the average over the next five years, and from then on a little under 40%. Investors could not trade it away, because it comes from how betas change and how they are measured.
+**The drift was there in the four decades before Blume described it and in the five decades after.** In the five-year windows up to 1970, industry betas lost about a quarter of their distance to the average over the next five years, and from then on about a third. Investors could not trade it away, because it comes from how betas change and how they are measured.
 
 A single industry can move a long way. Computers had a beta of about 0.9 in the five years to 1935 and of more than 1.7 in the five years to 2005, after the bubble in technology shares had burst. A beta that was right for a whole industry in one decade could be far off two decades later.
 
@@ -187,7 +201,8 @@ discovery = Discovery(api_key="FINANCIAL_MODELING_PREP_KEY")
 members = discovery.get_index_constituents("S&P 500", date="1990-12-31")
 
 added = pd.to_datetime(members["Date Added"], errors="coerce")
-members = members[members["Date Removed"].isna() & (added <= "1990-12-31")]
+removed = pd.to_datetime(members["Date Removed"], errors="coerce")
+members = members[(added <= "1990-12-31") & (removed.isna() | (removed > "2025-12-31"))]
 
 toolkit = Toolkit(list(members.index), api_key="FINANCIAL_MODELING_PREP_KEY", start_date="1990-01-02", end_date="2025-12-31", benchmark_ticker="^GSPC")
 
@@ -215,23 +230,23 @@ for name, betas in {"Daily returns": windows(daily), "Monthly returns": windows(
     print(name, np.round(closed, 2))
 ```
 {% endcapture %}
-{% include ft-chart.html id="bst-freq" src="/assets/data/article-charts.json" label="Share of the gap to the average beta closed five years later, five-year betas of 108 S&P 500 shares from daily and from monthly returns, 1991 to 2025" code=code_freq mcp="What was the beta of Walmart, Oracle and Exxon Mobil against the S&P 500 index (^GSPC) over the prior 60 monthly returns at the end of 1995, 2000, 2005, 2010, 2015, 2020 and 2025?" %}
+{% include ft-chart.html id="bst-freq" src="/assets/data/article-charts.json" label="Share of the gap to the average beta closed five years later, five-year betas of 111 S&P 500 shares from daily and from monthly returns, 1991 to 2025" code=code_freq mcp="What was the beta of Walmart, Oracle and Exxon Mobil against the S&P 500 index (^GSPC) over the prior 60 monthly returns at the end of 1995, 2000, 2005, 2010, 2015, 2020 and 2025?" %}
 
-**With monthly returns half of the gap closed, against about a third with daily returns.** The same companies over the same years drift more, only because their betas are measured with more error. How far to pull a measured beta towards the average depends on the data it was measured on: about a third for five years of daily returns, closer to half for 60 monthly ones. The [how-to on beta and the cost of equity](/articles/calculate-beta-and-cost-of-equity) shows how much that choice moves a cost of equity.
+**With monthly returns about half of the gap closed, against about a quarter with daily returns.** The same companies over the same years drift more, largely because their betas are measured with more error. So the pull that forecast the next beta best depends on the data it was measured on: about a quarter of the way back for five years of daily returns and about a third for 60 monthly ones, with half doing almost as well. The [how-to on beta and the cost of equity](/articles/calculate-beta-and-cost-of-equity) shows how much that choice moves a cost of equity.
 
-### The Average Was Not Always 1
+### Pulling Towards 1 Worked About as Well as Towards the Group
 
-Blume's rule pulls every beta towards 1, the beta of the market. These 108 companies averaged below that for most of the 35 years, and close to 0.7 around the dot-com peak and in the five years to 2025. As a forecast of the next five-year beta of a share, the rule improved on the last measured beta only slightly, by about 3%. **Assuming a beta of 1 for every share was the worst forecast of all, with an error about 40% larger than that of the last measured beta.** For a group of companies whose average differs from the market's, the average of that group is the better target.
+Blume's rule pulls every beta towards 1, the beta of the market. These 111 companies averaged below that throughout the 35 years, close to 0.7 around the dot-com peak and in the five years to 2025, so pulling towards their own average looks more sensible. It made almost no difference: as a forecast of the next five-year beta, a pull towards 1 and the same pull towards the average of the group came out within about 1% of each other. What mattered was pulling at all, which cut the error of the last measured beta by about 4% for daily betas and by about 10% for monthly ones. **Assuming a beta of 1 for every share was the worst forecast of all, with an error about 45% larger than that of the last measured beta.**
 
 ### Only Companies That Lasted
 
-The 108 companies are the members of 1990 that were still in the index 35 years later. Those that were taken over, failed or dropped out are missing, and their betas probably changed more than those of the survivors. The industries have no such gap and lost about the same third of the distance, so the main result doesn't rest on the survivors.
+The 111 companies are the members of 1990 that stayed in the index for 35 years. Those that were taken over, failed or dropped out are missing, and their betas probably changed more than those of the survivors. The industries have no such gap and lost about a third of the distance, so if anything the survivors make the drift look smaller.
 
 ## What This Means for a Beta Estimate
 
-A measured beta is a fair guide to how a share will move with the market, and it was a far better one than assuming every share moves like the market. But it is a number that changes. About a third of an extreme reading faded over five years, in the 1930s as well as after 2000, and the beta of a company could change completely when its business or the index around it did.
+A measured beta is a fair guide to how a share will move with the market, and it was a far better one than assuming every share moves like the market. But it is a number that changes. A quarter to a third of an extreme reading faded over five years, in the 1930s as well as after 2000, and the beta of a company could change completely when its business or the index around it did.
 
-**For a cost of equity or a hedge ratio, I would pull a five-year beta towards the average of comparable companies, by about a third when it is measured on daily returns and by about half on 60 monthly returns, and measure it again every few years.** A change in the business, such as a retailer that became a defensive share or a technology company that matured, is a reason to look again sooner. Next to that, a beta far from that of its peers says as much about the window it was measured in as about the company.
+**For a cost of equity or a hedge ratio, I would pull a five-year beta part of the way back, by about a quarter when it is measured on daily returns and by about a third on 60 monthly returns, and measure it again every few years.** Whether it goes towards 1 or towards the average of comparable companies mattered little in this data. A change in the business, such as a retailer that became a defensive share or a technology company that matured, is a reason to look again sooner.
 
 [^blume]: [Marshall E. Blume, On the Assessment of Risk, Journal of Finance (1971)](https://doi.org/10.1111/j.1540-6261.1971.tb00584.x){:target="_blank"}
 
@@ -239,14 +254,14 @@ A measured beta is a fair guide to how a share will move with the market, and it
 
 **Source:** daily prices of the S&P 500 members and of the S&P 500 index from FinancialModelingPrep, January 1990 to December 2025, with the members of the index on 31 December 1990 rebuilt from the dated list of index changes. Kenneth French's Data Library: the 49 value-weighted US industry portfolios, the US market factor and the one-month Treasury bill, daily from July 1926 to December 2025.
 
-**How the series are built:** the shares are the members of 31 December 1990 that were added on or before that date and were still in the index at the end of 2025, 114 companies. Six of them (General Electric, Intel, JPMorgan Chase, Merck, Pfizer and Wells Fargo) have gaps in their daily prices before the 2010s and are left out, leaving 108. Their betas are measured against the S&P 500 price index, which leaves out dividends. For a beta on daily returns that makes almost no difference. The industries are measured above the Treasury bill against the market above the bill, and an industry enters a window only with returns on almost every day of it.
+**How the series are built:** the shares are the members of 31 December 1990 that were added on or before that date and were not removed from the index before 2026, 117 companies. Companies that left the index and came back later are not counted. Six of them (General Electric, Intel, JPMorgan Chase, Merck, Pfizer and Wells Fargo) have gaps in their daily prices before the 2010s and are left out, leaving 111. Their betas are measured against the S&P 500 price index, which leaves out dividends. For a beta on daily returns that makes almost no difference. The industries are measured above the Treasury bill against the market above the bill, and an industry enters a window only with returns on almost every day of it.
 
-**What I did to it:** a five-year beta is the covariance of a share's returns with those of the index over 1,260 trading days, divided by the variance of the index's returns (the monthly version uses 60 monthly returns). For each pair of consecutive windows, 1991-1995 against 1996-2000 up to 2016-2020 against 2021-2025 for the shares and from 1931-1935 for the industries, I regressed the later betas on the earlier ones, as Blume did. The slopes were 0.69 for the daily share betas (648 pairs), 0.50 for the monthly ones and 0.65 for the industries (836 pairs), with intercepts of 0.24, 0.43 and 0.33, and the share of the gap closed is one minus the slope. Measurement error is the standard error of each beta from its regression, and the spread of the change it would give between two windows is 0.06, against a measured spread of 0.26. The forecasts compared are the last beta, Blume's two thirds plus one third, halfway to the average of the group, and 1 for every share, by their mean absolute error against the next window's beta: 0.21, 0.20, 0.21 and 0.29 for the daily share betas, and 0.18, 0.17, 0.18 and 0.23 for the industries.
+**What I did to it:** a five-year beta is the covariance of a share's returns with those of the index over 1,260 trading days, divided by the variance of the index's returns (the monthly version uses 60 monthly returns). For each pair of consecutive windows, 1991-1995 against 1996-2000 up to 2016-2020 against 2021-2025 for the shares and from 1931-1935 for the industries, I regressed the later betas on the earlier ones, as Blume did, with each beta measured from the average of its own window so that a shift of the average itself doesn't count. The slopes were 0.77 for the daily share betas (666 pairs), 0.53 for the monthly ones and 0.68 for the industries (836 pairs), and the share of the gap closed is one minus the slope. For the industries it was 27% in the windows up to 1966-1970 and 35% from then on. Measurement error is the standard error of each beta from its regression, and the spread of the change it would give between two windows is 0.06, against a measured spread of 0.26. The forecasts compared are the last beta, the last beta pulled a quarter, a third or half of the way towards 1 or towards the average of its window, and 1 for every share, by their mean absolute error against the next window's beta. For the daily share betas that was 0.206 for the last beta, 0.198 for a quarter of the way (either target), 0.200 to 0.201 for a third, 0.210 to 0.215 for half and 0.298 for 1. For the monthly ones it was 0.358, 0.322 at best (a third towards 1) and 0.404, and for the industries 0.182, 0.168 at best and 0.231.
 
 **Limits:** the shares are survivors, large US companies only. The windows are fixed calendar blocks of five years, and single pairs of windows give quite different slopes, as the chart of the six pairs shows. A beta on daily returns can be too low for a share that trades thinly or reacts to the market a day late, which matters little for these large companies. I could not open Blume's 1971 paper itself. His method and findings are described here as later studies report them, and his coefficients are not quoted.
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which rebuilds the S&P 500 of a past date, has the [beta](/projects/financetoolkit/docs/performance/beta) with Blume's and Vasicek's adjustments for any ticker, and reads Kenneth French's portfolios directly. The Python button on each chart shows the code and the MCP button a question that returns the data behind it. Related articles: [the CAPM tested](/articles/capm-beta-test) and [how to calculate beta and the cost of equity](/articles/calculate-beta-and-cost-of-equity).
 
-**Further reading:** Oldrich A. Vasicek, [A Note on Using Cross-Sectional Information in Bayesian Estimation of Security Betas](https://doi.org/10.1111/j.1540-6261.1973.tb01452.x){:target="_blank"} (Journal of Finance, 1973), the shrinkage towards the average of a group. Keshav Sahadev, Mike Ward and Chris Muller, [A Volume-Weighted-Average-Price (VWAP) Method for Estimating Beta in the Context of Reference-Day Risk](https://repository.up.ac.za/server/api/core/bitstreams/814baf74-a45b-4e44-b11b-71e766188ad4/content){:target="_blank"} (Gordon Institute of Business Science, University of Pretoria, 2018), with a review of the Blume, Vasicek and Dimson adjustments.
+**Further reading:** Andrea Frazzini and Lasse Heje Pedersen, [Betting Against Beta](https://www.nber.org/papers/w16601){:target="_blank"} (NBER Working Paper 16601, 2010), whose betas are pulled part of the way towards 1 before they are used. Keshav Sahadev, Mike Ward and Chris Muller, [A Volume-Weighted-Average-Price (VWAP) Method for Estimating Beta in the Context of Reference-Day Risk](https://repository.up.ac.za/server/api/core/bitstreams/814baf74-a45b-4e44-b11b-71e766188ad4/content){:target="_blank"} (Gordon Institute of Business Science, University of Pretoria, 2018), with a review of the Blume, Vasicek and Dimson adjustments.
 
 {% include ft-charts-script.html %}

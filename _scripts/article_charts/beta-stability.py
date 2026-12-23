@@ -3,7 +3,7 @@
 Writes assets/data/article-charts/beta-stability.json and nothing else. Everything comes through the Finance Toolkit:
 
 - the S&P 500 members on 31 December 1990 (`Discovery.get_index_constituents`), kept when they were added on or
-  before that date, were still members at the end of 2025 and have daily prices on at least 99% of the trading days
+  before that date, were not removed before 2026 and have daily prices on at least 99% of the trading days
   from January 1991 to December 2025 (FinancialModelingPrep, needs an API key in FINANCIAL_MODELING_PREP_KEY);
 - their five-year betas against the S&P 500 index from 1,260 daily returns (`Toolkit.performance.get_beta` with
   period="daily", rolling=1260) and from 60 monthly returns (period="monthly", rolling=60);
@@ -16,8 +16,9 @@ Writes assets/data/article-charts/beta-stability.json and nothing else. Everythi
 
 Blume (1971) regressed the betas of one period on those of the period before. Here every share (or industry) gives
 one pair of betas for each two consecutive five-year windows, 1991-1995 to 2021-2025 for the shares and 1931-1935 to
-2021-2025 for the industries. "Share of the gap closed" is 1 minus the slope of that regression: the part of a
-beta's distance from the average of all betas that was gone five years later.
+2021-2025 for the industries. Each beta is measured against the average of its own window, so a shift of the
+average itself doesn't count, and "share of the gap closed" is 1 minus the slope of the later distance on the
+earlier one: the part of a beta's distance from the average that was gone five years later.
 """
 
 import json
@@ -64,12 +65,17 @@ def pairs(windows):
     for start, end in zip(windows.index[:-1], windows.index[1:]):
         both = pd.DataFrame({"before": windows.loc[start], "after": windows.loc[end]}).dropna()
         both["window"] = start
+        both["mean_before"] = both["before"].mean()
+        both["mean_after"] = both["after"].mean()
         rows.append(both)
     return pd.concat(rows)
 
 
 def slope(p):
-    return np.polyfit(p["before"], p["after"], 1)
+    """Slope of the distance to the window's average in the next window on that in the window before."""
+    x = p["before"] - p["mean_before"]
+    y = p["after"] - p["mean_after"]
+    return (x * y).sum() / (x * x).sum()
 
 
 def groups(p):
@@ -80,28 +86,29 @@ def groups(p):
 
 
 def errors(p):
-    """Mean absolute error of four forecasts of the next window's beta."""
-    mean = p.groupby("window")["before"].transform("mean")
-    return {
-        "Last beta": (p["after"] - p["before"]).abs().mean(),
-        "Blume": (p["after"] - (0.67 * p["before"] + 0.33)).abs().mean(),
-        "Halfway to the average": (p["after"] - (0.5 * p["before"] + 0.5 * mean)).abs().mean(),
-        "Beta of 1 for all": (p["after"] - 1).abs().mean(),
-    }
+    """Mean absolute error of forecasts of the next window's beta: the last beta, pulled a quarter, a third or
+    half of the way towards 1 or towards the average of the window, and 1 or the average for every share."""
+    out = {"Last beta": (p["after"] - p["before"]).abs().mean()}
+    for k in (0.25, 1 / 3, 0.5):
+        out[f"{k:.2f} towards 1"] = (p["after"] - ((1 - k) * p["before"] + k)).abs().mean()
+        out[f"{k:.2f} towards the average"] = (p["after"] - ((1 - k) * p["before"] + k * p["mean_before"])).abs().mean()
+    out["1 for every share"] = (p["after"] - 1).abs().mean()
+    return {name: round(float(v), 3) for name, v in out.items()}
 
 
 # --- the shares --------------------------------------------------------------------------------------------------
 discovery = Discovery(api_key=API_KEY)
 members = discovery.get_index_constituents("S&P 500", date="1990-12-31")
 added = pd.to_datetime(members["Date Added"], errors="coerce")
-members = members[members["Date Removed"].isna() & (added <= "1990-12-31")]
+removed = pd.to_datetime(members["Date Removed"], errors="coerce")
+members = members[(added <= "1990-12-31") & (removed.isna() | (removed > "2025-12-31"))]
 
 toolkit = Toolkit(list(members.index), api_key=API_KEY, start_date="1990-01-02", end_date="2025-12-31",
                   benchmark_ticker="^GSPC", progress_bar=False)
 returns = toolkit.get_historical_data(period="daily")["Return"]
 covered = returns.loc["1991-01-02":].drop(columns="Benchmark").notna().mean()
 tickers = sorted(covered[covered >= 0.99].index)
-print(len(members), "members added by 1990 and still in the index,", len(tickers), "with full daily prices")
+print(len(members), "members added by 1990 and not removed before 2026,", len(tickers), "with full daily prices")
 print("left out:", sorted(set(members.index) - set(tickers)))
 
 daily = toolkit.performance.get_beta(period="daily", rolling=1260, rounding=None)[tickers]
@@ -112,13 +119,13 @@ stock_monthly = year_end(monthly)
 
 stock_pairs = pairs(stock_windows)
 monthly_pairs = pairs(stock_monthly)
-b, a = slope(stock_pairs)
-print(f"shares, daily: next = {a:.2f} + {b:.2f} x beta, share of gap closed {1 - b:.2f}, n={len(stock_pairs)}")
-bm, am = slope(monthly_pairs)
-print(f"shares, monthly: next = {am:.2f} + {bm:.2f} x beta, share of gap closed {1 - bm:.2f}")
+b = slope(stock_pairs)
+print(f"shares, daily: slope {b:.3f}, share of gap closed {1 - b:.2f}, n={len(stock_pairs)}")
+bm = slope(monthly_pairs)
+print(f"shares, monthly: slope {bm:.3f}, share of gap closed {1 - bm:.2f}")
 print("average beta of the shares per window", stock_windows.mean(axis=1).round(2).to_dict())
-print("errors daily", {k: round(v, 3) for k, v in errors(stock_pairs).items()})
-print("errors monthly", {k: round(v, 3) for k, v in errors(monthly_pairs).items()})
+print("errors daily", errors(stock_pairs))
+print("errors monthly", errors(monthly_pairs))
 print("median absolute change, daily", round((stock_pairs["after"] - stock_pairs["before"]).abs().median(), 2),
       "monthly", round((monthly_pairs["after"] - monthly_pairs["before"]).abs().median(), 2))
 for t, name in NAMES.items():
@@ -159,13 +166,13 @@ for end in range(1935, 2026, 5):
     industry_windows[end] = x.apply(lambda s: s.cov(m) / m.var() if s.notna().mean() > 0.99 else np.nan)
 industry_windows = pd.DataFrame(industry_windows).T
 industry_pairs = pairs(industry_windows)
-bi, ai = slope(industry_pairs)
-print(f"industries: next = {ai:.2f} + {bi:.2f} x beta, share of gap closed {1 - bi:.2f}, n={len(industry_pairs)}")
+bi = slope(industry_pairs)
+print(f"industries: slope {bi:.3f}, share of gap closed {1 - bi:.2f}, n={len(industry_pairs)}")
 before = industry_pairs[industry_pairs["window"] < 1970]
 after = industry_pairs[industry_pairs["window"] >= 1970]
-print("industries, windows up to 1966-1970:", slope(before).round(2), "share closed", round(1 - slope(before)[0], 2),
-      "| from 1966-1970 on:", slope(after).round(2), "share closed", round(1 - slope(after)[0], 2))
-print("errors industries", {k: round(v, 3) for k, v in errors(industry_pairs).items()})
+print("industries, windows up to 1966-1970: share closed", round(1 - slope(before), 3),
+      "| from 1966-1970 on:", round(1 - slope(after), 3))
+print("errors industries", errors(industry_pairs))
 for c, name in INDUSTRIES.items():
     print(name, industry_windows[c].round(2).tolist())
 
@@ -196,7 +203,7 @@ charts["bst-sort"] = {
         "against 1996-2000 to 2016-2020 against 2021-2025, and 18 for the industries, from 1931-1935 on.",
         "Betas are measured on daily returns: the shares against the S&P 500 index, the industries above the "
         "Treasury bill against French's market factor above the bill. The shares are the "
-        f"{len(tickers)} S&P 500 members of December 1990 that were still in the index at the end of 2025 and "
+        f"{len(tickers)} S&P 500 members of December 1990 that were not removed from the index before 2026 and "
         "have daily prices for the whole period.",
     ],
     "tabs": [
@@ -227,8 +234,8 @@ charts["bst-roll"] = {
         "The beta over the 1,260 trading days (about five years) up to the end of each month, from daily returns "
         "against the S&P 500 index, so the first value covers January 1991 to December 1995. A beta of 1 means a "
         "share moved one for one with the index.",
-        f"The average is the plain average of the {len(tickers)} S&P 500 members of December 1990 that were still in "
-        "the index at the end of 2025. Because the index itself is an average of its members weighted by size, "
+        f"The average is the plain average of the {len(tickers)} S&P 500 members of December 1990 that were not "
+        "removed from the index before 2026. Because the index itself is an average of its members weighted by size, "
         "the betas of the largest members average 1, and a group of older companies can average less when the "
         "largest companies move differently.",
     ],
@@ -259,15 +266,15 @@ charts["bst-ind"] = {
         "Kenneth French's value-weighted industry portfolios: utilities (Util), computers (Hardw) and food products "
         "(Food). The beta is the covariance of the industry's daily return above the one-month Treasury bill with "
         "that of the market over the prior 1,260 trading days, divided by the variance of the market's.",
-        f"Over all 49 industries and 18 pairs of five-year windows, the beta of the next five years was "
-        f"{ai:.2f} + {bi:.2f} x the beta of the five years before. In the windows up to 1966-1970 the slope was "
-        f"{slope(before)[0]:.2f}, from 1966-1970 on {slope(after)[0]:.2f}.",
+        f"Over all 49 industries and 18 pairs of five-year windows, an industry's distance from the average beta of "
+        f"its window shrank by {1 - bi:.0%} over the next five years (slope {bi:.2f}). In the windows up to 1966-1970 "
+        f"it shrank by {1 - slope(before):.0%}, from 1966-1970 on by {1 - slope(after):.0%}.",
     ],
 }
 
 steps = sorted(stock_pairs["window"].unique())
-closed_daily = [1 - slope(stock_pairs[stock_pairs["window"] == w])[0] for w in steps]
-closed_monthly = [1 - slope(monthly_pairs[monthly_pairs["window"] == w])[0] for w in steps]
+closed_daily = [1 - slope(stock_pairs[stock_pairs["window"] == w]) for w in steps]
+closed_monthly = [1 - slope(monthly_pairs[monthly_pairs["window"] == w]) for w in steps]
 print("closed daily", np.round(closed_daily, 2), "monthly", np.round(closed_monthly, 2))
 charts["bst-freq"] = {
     "type": "bar",
@@ -280,8 +287,8 @@ charts["bst-freq"] = {
                {"name": "Monthly returns", "data": [r(v) for v in closed_monthly]}],
     "note": [
         "For each pair of five-year windows, one minus the slope of a regression of the shares' betas in the later "
-        "window on their betas in the earlier one: the part of a beta's distance from the average that was gone "
-        "five years later. Daily betas use the 1,260 daily returns of each window, monthly betas its 60 monthly "
+        "window on their betas in the earlier one, each measured from the average of its own window: the part of "
+        "a beta's distance from the average that was gone five years later. Daily betas use the 1,260 daily returns of each window, monthly betas its 60 monthly "
         "returns.",
         f"Over all six pairs together the daily betas closed {1 - b:.0%} of the gap and the monthly betas {1 - bm:.0%}. "
         "Measurement error alone would have moved a daily five-year beta by about "
