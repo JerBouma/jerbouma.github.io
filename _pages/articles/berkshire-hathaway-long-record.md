@@ -24,15 +24,15 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-On 19 June 1998 Berkshire Hathaway agreed to buy General Re, one of the largest reinsurers in the world, and to pay for it with about $22 billion of its own shares.[^genre] It was the biggest deal Warren Buffett had ever made. That day an A share of Berkshire closed at $80,900, a price it would not see again for more than five years.
+On 19 June 1998 Berkshire Hathaway agreed to buy General Re, one of the largest reinsurers in the world, and to pay for it with about $22 billion of its own shares.[^genre] It was the biggest deal Warren Buffett had ever made. That day an A share, the original kind of Berkshire share, closed at $80,900, a price it would not see again for more than five years.
 
 How good was Berkshire's record, and when was it made? From early 1988 to that day the share rose about twice as fast as the stock market. From that day to the end of 2025 it rose a little more slowly than the market. The figures here are Berkshire's accounts from 1990 and the price of its A share from January 1988, set against the S&P 500 with its dividends reinvested.
 
 ## A Textile Mill Bought Out of Spite
 
-Berkshire Hathaway was a New England textile maker that had been losing money for years and closing its mills one after the other. Buffett started buying its shares in 1962 because the company used the money from each closed mill to buy back its own shares. In 1964 its manager offered to buy his shares at a price an eighth of a point below what the two had agreed. Buffett was annoyed, bought more shares instead, and took control of the company in May 1965. He later called it "a monumentally stupid decision".[^fifty]
+Berkshire Hathaway was a New England textile maker that had been losing money for years and closing its mills one after the other. Buffett started buying its shares in 1962 because the company used the money from each closed mill to buy back its own shares. In 1964 its manager offered to buy back Buffett's shares at a price an eighth of a dollar below what the two had agreed. Buffett was annoyed, bought more shares instead, and took control of the company in May 1965. He later called it "a monumentally stupid decision".[^fifty]
 
-The mills kept losing money until Buffett closed them in 1985, so the company was built on what he bought with it instead. In 1967 Berkshire paid $8.6 million for National Indemnity, a small insurer in Omaha. An insurer collects its premiums long before it pays the claims, and Buffett invested that money in shares and, later, in whole companies.
+The mills kept losing money until Buffett closed them in 1985, so Berkshire grew through what Buffett bought with the company's money instead. In 1967 Berkshire paid $8.6 million for National Indemnity, a small insurer in Omaha. An insurer collects its premiums long before it pays the claims, and Buffett invested that money in shares and, later, in whole companies.
 
 His yardstick for all of this was book value per share: what the company owns minus what it owes, divided by its number of shares. For decades it was the first number in his letter to shareholders, because most of what Berkshire owned was shares of other companies, which the accounts value at their market price.
 
@@ -56,13 +56,13 @@ price = close / close.iloc[0] * 100
 {% endcapture %}
 {% include ft-chart.html id="brk-price" src="/assets/data/article-charts.json" label="Share price of Berkshire Hathaway's A share and the S&P 500 with dividends, 4 January 1988 = 100, 1988 to 2003 and 1988 to 2025" code=code_price mcp="What were the closing prices of Berkshire Hathaway (BRK-A) and the S&P 500 total return index (^SP500TR) on 4 January 1988, 19 June 1998, 10 March 2000 and 31 December 2025, from Yahoo Finance?" %}
 
-**From January 1988 to the day of the General Re deal, Berkshire's share rose about 36% a year, twice as fast as the S&P 500 with its dividends.** Then it lost almost half its value in less than two years. Its low came on 10 March 2000, the day the dot-com boom peaked, when investors wanted technology shares and had no time for an insurer that owned Coca-Cola and See's Candies. The S&P 500 went up by almost 30% over the same months.
+**From January 1988 to the day of the General Re deal, Berkshire's share rose about 36% a year, twice as fast as the S&P 500 with its dividends.** Then it lost almost half its value in less than two years. Its low came on 10 March 2000, the day the dot-com boom peaked, when investors wanted technology shares and had no time for an insurer that owned a large stake in Coca-Cola and the chocolate maker See's Candies. The S&P 500 went up by almost 30% over the same months.
 
 In his letter for 1999 Buffett wrote: "We had the worst absolute performance of my tenure and, compared to the S&P, the worst relative performance as well." He gave himself a D for how he had invested the company's money.[^1999] General Re itself ran into problems soon after the deal, enough to make commentators, and briefly Buffett himself, believe he had made a huge mistake.[^fifty] The share passed its 1998 price again only in November 2003.
 
 ## Book Value Grew 46 Times, Then Slower
 
-In 1990 Berkshire's shareholders' equity was about $5 billion. By 2025 it was more than $700 billion, and book value per share rose with it:
+In 1990 Berkshire's shareholders' equity, its total book value, was about $5 billion. By 2025 it was more than $700 billion, and book value per share rose with it:
 
 {% capture code_book %}
 ```python
@@ -93,7 +93,7 @@ book = pd.DataFrame({"Book value per share": book, "Share price": year_end}).loc
 {% endcapture %}
 {% include ft-chart.html id="brk-book" src="/assets/data/article-charts.json" label="Book value per share and year-end share price of Berkshire Hathaway's A share, 1990 to 2018 and 1990 to 2025" code=code_book mcp="What were the total shareholder equity and weighted average shares of Berkshire Hathaway (BRK-A) in each year from 1990 to 2025, and its last closing price of each year from Yahoo Finance?" %}
 
-**From 1990 to 2018 Berkshire's book value per share rose about 46 times, close to 15% a year, and the share price kept pace with it.** Most of that came early. In the 1990s book value grew by about a quarter a year, and from 2000 to 2018 by about a tenth. A company that earns 10% on $40 billion has to find $4 billion of new investments a year. On $500 billion it has to find $50 billion, and there are far fewer deals that large.
+**From 1990 to 2018 Berkshire's book value per share rose about 46 times, close to 15% a year, and the share price kept pace with it.** Most of that came early. In the 1990s book value grew by about a quarter a year, and from 2000 to 2018 by about a tenth. A company that earns 10% on $40 billion has $4 billion a year to find new investments for. On $500 billion it has $50 billion, and there are far fewer deals that large.
 
 Buffett said as much in his letter for 2014, Berkshire's fiftieth year. Its gains, he wrote, "cannot be dramatic and will not come close to those achieved in the past 50 years. The numbers have become too big."[^fifty] He expected Berkshire to do better than the average American company, but added that its advantage, if any, "won't be great".
 
@@ -101,7 +101,7 @@ Buffett said as much in his letter for 2014, Berkshire's fiftieth year. Its gain
 
 In the letter of 23 February 2019 the book value table appeared for the last time. Buffett wrote that it had "lost the relevance it once had".[^2018] By then most of Berkshire's value sat in companies it owned outright, and the accounts carry those far below what they are worth, while its shares in other companies are valued at market prices. Next to that, Berkshire was going to buy back its own shares above book value, which lowers book value per share even though each remaining share is worth more. From then on he pointed to the share price.
 
-The price-to-book ratio is the share price divided by book value per share: how much investors pay for each dollar of book value. They paid less for it as the company grew:
+The price-to-book ratio is the share price divided by book value per share: how much investors pay for each dollar of book value. Investors paid less for that dollar as the company grew:
 
 {% capture code_pb %}
 ```python
@@ -164,9 +164,9 @@ price = close.loc["2008-08-29":] / close.loc["2008-08-29"] * 100
 {% endcapture %}
 {% include ft-chart.html id="brk-then-now" src="/assets/data/article-charts.json" label="Shareholders' equity of AutoZone per fiscal year, 2000 to 2025, and its share price against the S&P 500 with dividends, 29 August 2008 to 31 December 2025" code=code_then_now mcp="What were the total equity of AutoZone (AZO) in each fiscal year from 2000 to 2025, and its closing price and that of the S&P 500 total return index (^SP500TR) on 29 August 2008 and 31 December 2025, from Yahoo Finance?" %}
 
-**From the end of August 2008 to the end of 2025 AutoZone's share price rose about 25 times, against about seven and a half times for the S&P 500 with dividends, while its book value was below zero.** At the end of 2025 investors valued the company at about $57 billion. Its book value said nothing about that, because the money it had earned had gone back to shareholders instead of staying on its balance sheet.
+**From the end of August 2008 to the end of 2025 AutoZone's share price rose about 25 times, against about seven and a half times for the S&P 500 with dividends, with a book value below zero for nearly all of that time.** At the end of 2025 investors valued the company at about $57 billion. Its book value said nothing about that, because the money it had earned had gone back to shareholders instead of staying on its balance sheet.
 
-Berkshire kept nearly all its profits, so for decades its book value was a fair record of what it had built, and its later buybacks were small next to that. Book value measures the money that was put into a company and left there. For a company that hands its profits back, like AutoZone, I would rather look at earnings per share and the price it pays in its buybacks.
+Berkshire kept nearly all its profits, so for decades its book value was a fair record of what it had built, and its later buybacks were small next to what it had kept. Book value measures the money that was put into a company and left there. For a company that hands its profits back, like AutoZone, I would rather look at earnings per share and the price it pays in its buybacks.
 
 [^genre]: [Berkshire Hathaway, annual report on Form 10-K for 1998, filed with the SEC](https://www.sec.gov/Archives/edgar/data/0001067983/000095015099000379/0000950150-99-000379.txt){:target="_blank"}
 [^fifty]: [Warren Buffett, letter to the shareholders of Berkshire Hathaway for 2014, 27 February 2015](https://www.berkshirehathaway.com/letters/2014ltr.pdf){:target="_blank"}
