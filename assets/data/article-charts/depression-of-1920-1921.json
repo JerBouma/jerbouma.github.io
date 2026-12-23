@@ -194,7 +194,7 @@
      "markers": [
       {
        "x": "Jun 20",
-       "label": "7% discount rate"
+       "label": "7% rate"
       },
       {
        "x": "Jul 21",
@@ -387,7 +387,7 @@
      "markers": [
       {
        "x": "Jun 20",
-       "label": "7% discount rate"
+       "label": "7% rate"
       },
       {
        "x": "Jul 21",
@@ -835,16 +835,6 @@
       }
      ],
      "format": "percent",
-     "markers": [
-      {
-       "x": "1914",
-       "label": "War"
-      },
-      {
-       "x": "1921",
-       "label": "Prices fall"
-      }
-     ],
      "label": "1913 to 2025"
     }
    ]
@@ -934,12 +924,6 @@
       }
      ],
      "format": "number",
-     "markers": [
-      {
-       "x": "1920",
-       "label": "Peak"
-      }
-     ],
      "label": "Pay and prices"
     },
     {
@@ -991,7 +975,7 @@
    "title": "Unemployment and output in the United States and the United Kingdom",
    "subtitle": "Unemployment as a share of the labour force, yearly, 1913 to 1929, and real output, 1913 = 100: GDP per person for the United States, GDP for the United Kingdom",
    "note": [
-    "Unemployment of these years is an estimate made long afterwards, and estimates differ: Christina Romer's work makes the American slump of 1921 somewhat milder than the older figures used here.",
+    "Unemployment and output of these years are estimates made long afterwards, and different estimates give a deeper or a milder slump.",
     "British output is real GDP within the borders after 1922, so the departure of most of Ireland does not show as a fall. It includes the coal lockout from April to June 1921."
    ],
    "source": "Global Macro Database; Bank of England, A millennium of macroeconomic data (v3.1)",
@@ -1065,12 +1049,6 @@
       }
      ],
      "format": "percent",
-     "markers": [
-      {
-       "x": "1921",
-       "label": "Slump"
-      }
-     ],
      "label": "Unemployment"
     },
     {
@@ -1142,12 +1120,6 @@
       }
      ],
      "format": "number",
-     "markers": [
-      {
-       "x": "1921",
-       "label": "Slump"
-      }
-     ],
      "label": "Output"
     }
    ]

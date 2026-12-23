@@ -95,7 +95,7 @@ def charts() -> tuple[dict, dict]:
     window = shiller.loc["1917-01":"1923-12"]
     prices = (window[["Consumer Price Index"]] / cpi.loc["1920-06"] * 100).rename(columns={"Consumer Price Index": "CPI"})
     shares = (window[["Price"]] / window.loc["1920-06", "Price"] * 100)
-    peak_markers = [{"x": "Jun 20", "label": "7% discount rate"}, {"x": "Jul 21", "label": "Recession ends"}]
+    peak_markers = [{"x": "Jun 20", "label": "7% rate"}, {"x": "Jul 21", "label": "Recession ends"}]
     facts["cpi_feb19_to_jun20"] = cpi.loc["1920-06"] / cpi.loc["1919-02"] - 1
     facts["cpi_jun20_to_low"] = cpi.loc["1920-07":"1923-12"].min() / cpi.loc["1920-06"] - 1
     facts["cpi_low_month"] = cpi.loc["1920-07":"1923-12"].idxmin()
@@ -131,13 +131,13 @@ def charts() -> tuple[dict, dict]:
         "subtitle": "Change in the average price level on the year before, 1913 to 1925 and 1913 to 2025",
         "note": [
             "Each year compares the average price level of that year with the year before, so a fall that started in the middle of 1920 shows mostly in 1921.",
-            "The worst year of the Great Depression was 1932 in the United States, when prices fell 10.3%, against 10.9% in 1921. In Britain the worst was 1931, at 4.3%, against 14.0% in 1922. Over the whole of the 1930s prices fell further than in the two years after 1920.",
+            "The worst year of the Great Depression was 1932 in the United States, when prices fell 10.3%, against 10.9% in 1921. In Britain the worst was 1931, at 4.3%, against 14.0% in 1922. Over the whole of the 1930s American prices fell further than in the two years after 1920.",
             "In 2025 inflation was 2.7% in the United States and 3.4% in the United Kingdom.",
         ],
         "source": GMD,
         "tabs": [
             tab("1913 to 1925", line("Consumer price inflation", inflation.loc["1913":"1925"], {"United States": "United States", "United Kingdom": "United Kingdom"}, "percent", kind="bar", markers=war)),
-            tab("1913 to 2025", line("Consumer price inflation", inflation.loc["1913":"2025"], {"United States": "United States", "United Kingdom": "United Kingdom"}, "percent", markers=war)),
+            tab("1913 to 2025", line("Consumer price inflation", inflation.loc["1913":"2025"], {"United States": "United States", "United Kingdom": "United Kingdom"}, "percent")),
         ],
     }
 
@@ -160,7 +160,7 @@ def charts() -> tuple[dict, dict]:
         ],
         "source": BOE,
         "tabs": [
-            tab("Pay and prices", line("Pay and prices in the United Kingdom, 1920 = 100", uk, {"Earnings per head": "Earnings per head", "Consumer price index": "Consumer prices", "Wholesale/producer price index": "Wholesale prices"}, "number", 1, markers=[{"x": "1920", "label": "Peak"}])),
+            tab("Pay and prices", line("Pay and prices in the United Kingdom, 1920 = 100", uk, {"Earnings per head": "Earnings per head", "Consumer price index": "Consumer prices", "Wholesale/producer price index": "Wholesale prices"}, "number", 1)),
             tab("Real wages", line("Real consumption wages in the United Kingdom, 1913 = 100", real_wages, {"Real consumption wages": "Real consumption wages"}, "number", 1, area=True)),
         ],
     }
@@ -184,13 +184,13 @@ def charts() -> tuple[dict, dict]:
         "title": "Unemployment and output in the United States and the United Kingdom",
         "subtitle": "Unemployment as a share of the labour force, yearly, 1913 to 1929, and real output, 1913 = 100: GDP per person for the United States, GDP for the United Kingdom",
         "note": [
-            "Unemployment of these years is an estimate made long afterwards, and estimates differ: Christina Romer's work makes the American slump of 1921 somewhat milder than the older figures used here.",
-            "British output is real GDP within the borders of after 1922, so the departure of most of Ireland does not show as a fall. It includes the coal lockout from April to June 1921.",
+            "Unemployment and output of these years are estimates made long afterwards, and different estimates give a deeper or a milder slump.",
+            "British output is real GDP within the borders after 1922, so the departure of most of Ireland does not show as a fall. It includes the coal lockout from April to June 1921.",
         ],
         "source": f"{GMD}; {BOE}",
         "tabs": [
-            tab("Unemployment", line("Unemployment", jobs, {"United States": "United States", "United Kingdom": "United Kingdom"}, "percent", markers=[{"x": "1921", "label": "Slump"}])),
-            tab("Output", line("Real output, 1913 = 100", output, {"United States": "United States, GDP per person", "United Kingdom": "United Kingdom, GDP"}, "number", 1, markers=[{"x": "1921", "label": "Slump"}])),
+            tab("Unemployment", line("Unemployment", jobs, {"United States": "United States", "United Kingdom": "United Kingdom"}, "percent")),
+            tab("Output", line("Real output, 1913 = 100", output, {"United States": "United States, GDP per person", "United Kingdom": "United Kingdom, GDP"}, "number", 1)),
         ],
     }
 
@@ -225,7 +225,7 @@ def charts() -> tuple[dict, dict]:
         "format": "number",
         "markers": [{"x": "0", "label": "Peak"}],
         "note": [
-            f"Month 0 is the month in which consumer prices were highest: June 1920 after the First World War and {label_1948} after the Second. The chart runs from two years before to three years after each peak, to June 1923 and to the same month of 1951.",
+            f"Month 0 is the month in which consumer prices were highest: June 1920 after the First World War and {label_1948} after the Second. The chart runs from two years before to three years after each peak, to June 1923 and to August 1951.",
         ],
         "source": SHILLER,
     }
