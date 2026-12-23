@@ -32,7 +32,7 @@ FULL = {"start_date": "2016-01-01", "end_date": "2025-12-31"}
 CALM = {"start_date": "2017-01-01", "end_date": "2019-12-31"}
 CRASH = {"start_date": "2020-02-19", "end_date": "2020-03-23"}
 SOURCE = "Prices adjusted for dividends via FinancialModelingPrep, data to 31 December 2025"
-SIX_NOTE = ("The six stocks come from six different sectors: technology (Apple and Microsoft), banking (JPMorgan "
+SIX_NOTE = ("The six stocks come from five different sectors: technology (Apple and Microsoft), banking (JPMorgan "
             "Chase), energy (Exxon Mobil), health care (Johnson & Johnson) and retail (Walmart).")
 VOL_NOTE = ("Volatility is the standard deviation of the monthly returns, annualised. The portfolio holds equal "
             "weights, rebalanced every month, unless a weight is given.")
@@ -130,7 +130,7 @@ async def main() -> None:
     checks["six pairs sorted"] = sorted(pairs.items(), key=lambda kv: kv[1])
     checks["with SPY"] = {t: m[t]["Benchmark"] for t in SIX}
 
-    # 2. How much calmer the portfolio is than its holdings: five tech stocks against six sectors
+    # 2. How much calmer the portfolio is than its holdings: five tech stocks against six stocks from five sectors
     tech_risk, six_risk = await risk(TECH), await risk(SIX)
     tech_metrics, six_metrics = await metrics(TECH), await metrics(SIX)
     tech_matrix = matrix(await ask("performance", indicator="get_correlation_matrix", tickers=",".join(TECH),
@@ -140,7 +140,7 @@ async def main() -> None:
         "six": sum(six_risk[t]["Weight"] * six_risk[t]["Volatility"] for t in SIX),
     }
     portfolio_volatility = {"tech": tech_risk["Total"]["Volatility"], "six": six_risk["Total"]["Volatility"]}
-    groups = ["Five tech stocks", "Six sectors"]
+    groups = ["Five tech stocks", "Six stocks"]
     charts["diverhow-calmer"] = {
         "type": "tabs",
         "title": "Volatility of the holdings and of the portfolio",
@@ -196,7 +196,7 @@ async def main() -> None:
             VOL_NOTE,
         ],
         "tabs": [
-            weight_risk_tab("Six sectors", "Share of the money and of the risk, six sectors", six_risk, SIX),
+            weight_risk_tab("Six stocks", "Share of the money and of the risk, six stocks", six_risk, SIX),
             weight_risk_tab("Five tech stocks", "Share of the money and of the risk, five tech stocks", tech_risk,
                             TECH),
         ],

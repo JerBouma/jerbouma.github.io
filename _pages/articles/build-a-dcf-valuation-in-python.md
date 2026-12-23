@@ -28,9 +28,9 @@ cover:
   creator: "Thomas Cole"
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
-In 2025 Coca-Cola earned $11.3 billion from its operations after tax. A discounted cash flow valuation on that year's cash flow still puts its share at about $6, against a share price of $70 at the end of the year, because two one-off payments took most of the cash of 2024 and 2025.
+In 2025 Coca-Cola earned $11.3 billion from its operations after tax. A discounted cash flow valuation on that year's cash flow still puts its share at about $6, against a share price of $70 at the end of the year, because a large one-off payment took most of that year's cash.
 
-How do you value a company by the cash it generates, and how do you know which of your assumptions carry the answer? A discounted cash flow (DCF) valuation projects the cash flow for a number of years, adds a value for everything after them and discounts both to today. With the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, that is one method call for as many companies as you like. Below are three worked examples with financial statements and prices up to 31 December 2025, retrieved on 20 December 2026, and a section on what went wrong with Coca-Cola.
+How do you value a company by the cash it generates, and how do you know which of your assumptions carry the answer? A discounted cash flow (DCF) valuation projects the cash flow for a number of years, adds a value for everything after them and discounts both to today at the discount rate, the yearly return investors require. With the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, that is one method call for as many companies as you like. Below are three worked examples with financial statements and prices up to 31 December 2025, retrieved on 20 December 2026, followed by a section on why the valuation of Coca-Cola goes wrong.
 
 <div class="ca-strip">
   <div><strong>3 inputs</strong><span>growth, the discount rate and growth after year five</span></div>
@@ -60,7 +60,7 @@ The steps are the same for every company:
 
 1. Install the library with `pip install financetoolkit`.
 2. Create a `Toolkit` with the tickers, your key and the period you want.
-3. Call `get_intrinsic_valuation` from `toolkit.models` with your growth rate, discount rate and growth after the projection.
+3. Call `get_intrinsic_valuation` from `toolkit.models` with your growth rate, discount rate and growth rate after the projection.
 {: .ca-steps}
 
 The three companies are ones whose cash flow moved fairly steadily over the last ten years: Microsoft, PepsiCo and McDonald's. To create a Toolkit for them from 2016 to the end of 2025:
@@ -85,11 +85,11 @@ Which returns, with the amounts in billions:
 | Present Value of Terminal Value | 1,135.1 | 120.3 | 140.5 |
 | Enterprise Value | 1,457.6 | 154.4 | 180.4 |
 | Equity Value | 1,439.9 | 113.9 | 126.4 |
-| Intrinsic Value | 192.89 | 82.96 | 176.38 |
+| Intrinsic Value | 192.89 | 82.95 | 176.38 |
 
-The cash flow is the Free Cash Flow to the Firm of the latest fiscal year: what is left of the operating profit after tax once the company has paid for new equipment and working capital, before anything goes to lenders or shareholders. The terminal value is everything after year five, as a cash flow that grows by 2.5% a year forever. Together they make the enterprise value, and after adding the cash and subtracting the debt, the equity value per diluted share is the intrinsic value.
+The cash flow is the Free Cash Flow to the Firm of the latest fiscal year: what is left of the operating profit after tax once the company has paid for new equipment and working capital, before anything goes to lenders or shareholders. The terminal value is what everything after year five is worth, for a cash flow that grows by 2.5% a year forever. Together with the present value of the first five years it makes the enterprise value, the value of the whole business. Add the cash and subtract the debt and you have the equity value, the part for shareholders. Divided by the number of diluted shares (which counts shares that could still be issued), that is the intrinsic value.
 
-Without the three rates, the Toolkit fills them in itself: the growth the company's reinvestment supports, its own weighted average cost of capital and that growth kept between 0% and 2.5% after year five. Those defaults are a starting point. I pass my own here, so that you can see what each one does.
+If you leave out the three rates, the Toolkit fills them in itself. It takes the growth that the company's reinvestment supports, and as discount rate the company's weighted average cost of capital, the average return its lenders and shareholders require. After year five it takes that same growth, kept between 0% and 2.5%. Those defaults are a starting point. I pass my own here, so that you can see what each one does.
 
 ## What You Can Check
 
@@ -135,15 +135,15 @@ present_value_of_terminal_value = valuation.xs("Present Value of Terminal Value"
 
 On these assumptions all three companies are worth far less than their share price: Microsoft $193 against $484, PepsiCo $83 against $144 and McDonald's $176 against $306. A gap that size means the market assumes more growth, a lower discount rate or both, and the next two examples show how much of either.
 
-The second tab shows where the value comes from. **For all three, about 78% of the enterprise value comes from the terminal value, the years after the fifth.** The share is the same for each, as it only depends on the three rates, and it is the reason the growth after year five and the discount rate matter so much more than the five years you projected.
+The second tab shows where the value comes from. **For all three, about 78% of the enterprise value comes from the terminal value, the years after the fifth.** That percentage is the same for each company, as it only depends on the three rates, and it is the reason the growth after year five and the discount rate matter so much more than the five years you projected.
 
-<div class="ca-take"><p>The intrinsic value follows from the assumptions you put in. Read it next to the share of the terminal value, which shows how much of it rests on the years you did not project.</p></div>
+<div class="ca-take"><p>The intrinsic value follows from the assumptions you put in. Read it next to the part that is terminal value, which shows how much of it rests on the years you did not project.</p></div>
 
 ### Which assumption moves the value most? {#sensitivity}
 
 <div class="ca-q"><span class="ca-q__avatar"><i class="fas fa-user" aria-hidden="true"></i></span><p>For PepsiCo, give the intrinsic value per share of a five-year DCF with 5% growth for discount rates of 6% to 10% and perpetual growth rates of 1.5%, 2.5% and 3.5%, and for growth rates of 0% to 10% at an 8% discount rate and 2.5% perpetual growth.<span class="ca-q__tool">Finance Toolkit · models · get_intrinsic_valuation</span></p></div>
 
-A sensitivity check changes one assumption at a time and keeps the rest. PepsiCo is a good company to do it on, as its cash flow stayed between $6 billion and $8 billion in most of the last ten years. To value it at a 6% discount rate and 3.5% growth after year five, for example:
+A sensitivity check changes one assumption at a time and keeps the rest the same. PepsiCo is a good company to do it on, as its cash flow stayed between $6 billion and $8 billion in most of the last ten years. To value it at a 6% discount rate and 3.5% growth after year five, for example:
 
 ```python
 pepsico = Toolkit(["PEP"], api_key="FINANCIAL_MODELING_PREP_KEY", start_date="2016-01-01", end_date="2025-12-31")
@@ -180,17 +180,17 @@ for growth_rate in [0.0, 0.02, 0.04, 0.06, 0.08, 0.10]:
 {% endcapture %}
 {% include ft-chart.html id="dcfhow-sensitivity" src="/assets/data/article-charts.json" label="PepsiCo's value per share under other assumptions" code=code_sensitivity mcp="For PepsiCo (PEP), give the intrinsic value per share of a five-year DCF with a growth rate of 5% for weighted average costs of capital of 6%, 7%, 8%, 9% and 10% and perpetual growth rates of 1.5%, 2.5% and 3.5%, and for growth rates of 0%, 2%, 4%, 6%, 8% and 10% with an 8% weighted average cost of capital and 2.5% perpetual growth, next to the share price at the end of 2025." %}
 
-The discount rate moves the value most. **Going from 8% to 6% raises PepsiCo's value per share from $83 to $148, a little above its share price of $144**, while 10% brings it down to $53. One percentage point on the growth after year five does a little less than one on the discount rate in the other direction, as the terminal value depends on the gap between the two. The growth in the first five years matters least: from no growth to 10% a year the value goes from $61 to $110, and the share price stays above it.
+The discount rate moves the value most. **Going from 8% to 6% raises PepsiCo's value per share from $83 to $148, a little above its share price of $144**, while 10% brings it down to $53. Adding one percentage point to the growth after year five does a little less than taking one off the discount rate, as the terminal value depends on the gap between the two. The growth in the first five years matters least: from no growth to 10% a year the value goes from $61 to $110, and the share price stays above it.
 
-For PepsiCo, the return you require matters more than what you assume for its next five years. At a discount rate a little above 6%, its share price fits a company whose cash flow grows by 5% a year for five years and 2.5% after. For how that rate is built from the risk-free rate and a beta, see [how to calculate a stock's beta and cost of equity](/articles/calculate-beta-and-cost-of-equity).
+For PepsiCo, the return you require matters more than what you assume for its next five years. At a discount rate a little above 6%, its share price fits a company whose cash flow grows by 5% a year for five years and 2.5% after. For how that rate is built from the risk-free rate and a beta (how strongly a share moves with the market), see [how to calculate a stock's beta and cost of equity](/articles/calculate-beta-and-cost-of-equity).
 
-<div class="ca-take"><p>Spend the most time on the discount rate and the growth after year five. A one-point change in either moves the value far more than the growth you project for the next five years.</p></div>
+<div class="ca-take"><p>Spend the most time on the discount rate and the growth after year five. A one-point change in either moves the value far more than a one-point change in the growth you project for the next five years.</p></div>
 
 ### What growth does the share price assume? {#implied}
 
 <div class="ca-q"><span class="ca-q__avatar"><i class="fas fa-user" aria-hidden="true"></i></span><p>For Microsoft, PepsiCo and McDonald's, what yearly growth of the Free Cash Flow to the Firm over five years does the share price at the end of 2025 imply at an 8% discount rate and 2.5% perpetual growth, and how fast did that cash flow grow from 2016 to 2025?<span class="ca-q__tool">Finance Toolkit · models · get_reverse_discounted_cash_flow</span></p></div>
 
-A reverse DCF turns the question around. It takes the share price as given and solves for the yearly growth over the five years at which the DCF gives exactly that price. That number is the market's expectation, which you can hold against what the company has achieved. To get it:
+A reverse DCF turns the question around. It takes the share price as given and solves for the yearly growth over the five years at which the DCF gives exactly that price. That number is what the market expects at your discount rate, and you can compare it with what the company has achieved. To get it:
 
 ```python
 companies.models.get_reverse_discounted_cash_flow(weighted_average_cost_of_capital=0.08, perpetual_growth_rate=0.025)
@@ -215,15 +215,15 @@ achieved_growth = (free_cash_flow_to_firm.iloc[:, -1] / free_cash_flow_to_firm.i
 {% endcapture %}
 {% include ft-chart.html id="dcfhow-implied" src="/assets/data/article-charts.json" label="Growth the share price implies" code=code_implied mcp="For Microsoft (MSFT), PepsiCo (PEP) and McDonald's (MCD), give the implied growth rate of a reverse DCF at the share price of the end of 2025 with an 8% weighted average cost of capital and 2.5% perpetual growth, and the compound yearly growth of their Free Cash Flow to the Firm from 2016 to 2025." %}
 
-Microsoft's share price asks for the most: 28% a year for five years, against 15% a year from 2016 to 2025. Part of that gap is the base year. Microsoft spent heavily on data centres for AI in its 2025 fiscal year, which held its cash flow down well below its operating profit after tax, so the projection starts low. PepsiCo's price implies 15% a year, from a cash flow that hardly grew over the ten years, and McDonald's 15% against 6%.
+Microsoft's share price asks for the most: 28% a year for five years, against 15% a year from 2016 to 2025. Part of that gap is the base year. Microsoft spent heavily on data centres for AI in its 2025 fiscal year, which kept its cash flow well below its operating profit after tax, so the projection starts low. PepsiCo's price implies 15% a year, although its cash flow hardly grew over the ten years. McDonald's price implies 15% too, against 6% achieved.
 
-That puts a number on the gap in the first example. **At an 8% discount rate, each of the three share prices assumes cash flow growth well above what the company achieved over the last ten years.** If you don't believe that growth, the alternative is that investors require less than 8%, which the previous example showed for PepsiCo.
+That puts a number on the gap in the first example. **At an 8% discount rate, each of the three share prices assumes cash flow growth well above what the company achieved over the last ten years.** If you don't believe that growth, the other explanation is that investors require less than 8% a year, as the previous example showed for PepsiCo.
 
 <div class="ca-take"><p>Use the reverse DCF to see what a share price already assumes. An implied growth far above the company's history means either a lower discount rate or a lot of optimism.</p></div>
 
 ## Coca-Cola's Value Rests on One Year's Cash Flow
 
-A DCF projects one cash flow, by default that of the latest year, so when that year is unusual the whole valuation follows it. Coca-Cola is an example, as its operating profit after tax was between $7 billion and $11 billion in most years, while its Free Cash Flow to the Firm fell below $1 billion in 2024 and to $3 billion in 2025:
+A DCF projects forward from one cash flow, by default that of the latest year, so when that year is unusual the whole valuation follows it. Coca-Cola is an example. Its operating profit after tax was between $7 billion and $11 billion in most years, while its Free Cash Flow to the Firm fell below $1 billion in 2024 and to $3 billion in 2025:
 
 {% capture code_coca_cola %}
 ```python
@@ -244,11 +244,11 @@ share_price = coca_cola.get_historical_data(period="yearly")["Close"]
 {% endcapture %}
 {% include ft-chart.html id="dcfhow-coca-cola" src="/assets/data/article-charts.json" label="Coca-Cola's cash flow and the value it gives" code=code_coca_cola mcp="For Coca-Cola (KO), give the net operating profit after taxes and the Free Cash Flow to the Firm of every year from 2016 to 2025, and the intrinsic value per share of every year (historical) with a growth rate of 5%, an 8% weighted average cost of capital and 2.5% perpetual growth, next to the share price at the end of each year." %}
 
-Both dips come from one-off payments. In 2024 Coca-Cola paid a deposit of $6.0 billion to the US tax authority over a long-running tax dispute, and in 2025 it paid $6.1 billion to the former owners of fairlife, the milk brand it bought in 2020, as part of the purchase price. Both payments went through operating cash flow, so the Toolkit counts them as an increase in working capital. **Valued on these two years, Coca-Cola's share was worth less than nothing in 2024 and about $6 in 2025**, while from 2019 to 2023 the same assumptions gave $30 to $38.
+Both dips come from one-off payments. In 2024 Coca-Cola paid a deposit of $6.0 billion to the US tax authority over a long-running tax dispute, and in 2025 it paid $6.1 billion to the former owners of fairlife, the milk brand it bought in 2020, as part of the purchase price. Both payments went through operating cash flow, so the Toolkit counts them as an increase in working capital (the money tied up in day-to-day business), which comes off the cash flow. **Valued on these two years, Coca-Cola's share was worth less than nothing in 2024 and about $6 in 2025**, while from 2019 to 2023 the same assumptions gave $30 to $38.
 
 The second tab also shows that even in the normal years the DCF stayed well below Coca-Cola's share price, as it did for the three companies above, so the one-offs made an existing gap far larger.
 
-The first thing to do is look at the cash flow over several years before you trust a value, as in the first tab, and leave out or adjust a year that holds a one-off. Next to that, there is `terminal_method="value_driver"`, which bases the terminal value on the operating profit after tax and the return on new investments instead of the last cash flow. For Coca-Cola in 2025 it gives $24 a share instead of $6, as the terminal value no longer grows a cash flow that was cut by a single payment.
+Before you trust a value, look at the cash flow over several years, as in the first tab, and leave out or adjust a year that holds a one-off payment. Next to that, there is `terminal_method="value_driver"`, which bases the terminal value on the operating profit after tax and the return on new investments instead of the last cash flow. For Coca-Cola in 2025 it gives $24 a share instead of $6, as the terminal value no longer grows a cash flow that was cut by a single payment.
 
 ## Tips for Building a DCF
 
@@ -258,7 +258,7 @@ The first thing to do is look at the cash flow over several years before you tru
   <div><i class="ca-icon fas fa-arrow-rotate-left" aria-hidden="true"></i><p class="ca-card-title">Run it in reverse</p><p><code>get_reverse_discounted_cash_flow</code> gives the growth the share price implies at your discount rate, which is often easier to judge than a value.</p></div>
   <div><i class="ca-icon fas fa-mountain-sun" aria-hidden="true"></i><p class="ca-card-title">Pick the terminal value</p><p><code>terminal_method</code> takes <code>"perpetuity"</code>, <code>"value_driver"</code> or <code>"exit_multiple"</code>. Compare them when most of the value sits after year five.</p></div>
   <div><i class="ca-icon fas fa-clock-rotate-left" aria-hidden="true"></i><p class="ca-card-title">Value every year</p><p><code>historical=True</code> values each year from that year's cash flow, cash, debt and shares, which shows how much the value jumps with the base year.</p></div>
-  <div><i class="ca-icon fas fa-dice" aria-hidden="true"></i><p class="ca-card-title">Draw the assumptions</p><p><code>get_monte_carlo_intrinsic_valuation</code> draws the three rates many times and gives the spread of the values, next to the chance that the value is above the share price.</p></div>
+  <div><i class="ca-icon fas fa-dice" aria-hidden="true"></i><p class="ca-card-title">Draw the assumptions</p><p><code>get_monte_carlo_intrinsic_valuation</code> draws the three rates many times and gives the spread of the values, along with the chance that the value is above the share price.</p></div>
 </div>
 
 ## Not a Python User?

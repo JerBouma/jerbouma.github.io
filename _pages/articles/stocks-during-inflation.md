@@ -30,7 +30,7 @@ cover:
 
 In 1974 US consumer prices rose by more than 12%, and shares lost about a third of their value after inflation. In the average year since 1872 they gained close to 9%.
 
-Do shares protect against inflation? Over decades they have: in every period of 20 years since 1946 US shares returned more than inflation. Over a single year they don't. When prices rose by less than 6% a year, shares returned about 11% on average after inflation, and when prices rose faster they lost money. Company profits kept up with prices in those years, and the loss came from the price investors were willing to pay for them.
+Do shares protect against inflation? Over decades they have: in every period of 20 years since 1946 US shares returned more than inflation. Over a single year they don't. When prices rose by less than 6% a year, shares returned about 11% on average after inflation, and when prices rose faster they lost money on average. Company profits kept up with prices in those years, and the loss came from the price investors were willing to pay for them.
 
 This matters for anyone with obligations that grow with prices, such as a pension fund with indexed pensions, because shares fall behind just when those obligations grow fastest. The test is about the stock market as a whole in the year of the inflation itself, so it is no argument against owning shares for the long run. I use Robert Shiller's monthly US data from January 1871 to December 2025 and the yearly returns of 16 markets from 1871 to 2020, where that database ends.
 
@@ -149,7 +149,7 @@ sixteen_markets = by_direction(pooled["returns"], pooled["inflation"], pooled["c
 
 **In the 16 markets, shares lost money on average when inflation was above 4% and still rising, and returned about 6% a year when it was above 4% and falling.** That difference is too large to be chance. The United States points the same way, but on its own it rests on too few episodes to rule chance out.
 
-Inflation that everybody expects is already in share prices and interest rates, and an increase is news. Five authors from Man Group and Duke University reach a similar conclusion in [The Best Strategies for Inflationary Times](https://doi.org/10.3905/jpm.2021.1.274){:target="_blank"} (2021). High inflation that was falling wasn't good for shares either, though: in the United States they returned less than half of what they made when inflation was low.
+Inflation that everybody expects is already reflected in share prices and interest rates, while a rise in inflation comes as news. Five authors from Man Group and Duke University reach a similar conclusion in [The Best Strategies for Inflationary Times](https://doi.org/10.3905/jpm.2021.1.274){:target="_blank"} (2021). High inflation that was falling wasn't good for shares either, though: in the United States they returned less than half of what they made when inflation was low.
 
 ## Earnings Kept Up, Valuations Did Not
 
@@ -203,11 +203,11 @@ multiples = shiller.loc["1982-07"] / shiller.loc["1966-01"]
 
 The longest stretch of this ran from January 1966 to July 1982. Consumer prices roughly tripled and profits per share rose nearly as much, but the index itself rose by less than a fifth. A shareholder who reinvested every dividend ended those 16 years about a quarter poorer after inflation. [The crash of 1973 and 1974](/articles/stock-market-crash-1973-1974) was the steepest part of it.
 
-Why would investors pay less for profits that keep up with prices? Franco Modigliani and Richard Cohn thought in 1979 that it was a mistake, with investors discounting real profits at interest rates that include inflation, and John Campbell and Tuomo Vuolteenaho found support for that in [Inflation Illusion and Stock Prices](https://ideas.repec.org/p/nbr/nberwo/10263.html){:target="_blank"} (2004). It may also be that the profits were flattered by depreciation booked at old prices, or that investors expected the central bank to raise rates until the economy slowed. The data shows that the loss was in the valuation, and it can't tell these explanations apart.
+Why would investors pay less for profits that keep up with prices? Franco Modigliani and Richard Cohn argued in 1979 that it was a mistake: investors judged profits that rise with prices against interest rates that were high because of inflation. John Campbell and Tuomo Vuolteenaho found support for that in [Inflation Illusion and Stock Prices](https://ideas.repec.org/p/nbr/nberwo/10263.html){:target="_blank"} (2004). It may also be that the profits looked better than they were, because the wear on machines and buildings was still booked at old prices, or that investors expected the central bank to raise rates until the economy slowed. The data shows that the loss was in the valuation, and it can't tell these explanations apart.
 
 ## Over Decades Shares Came Closer to a Hedge
 
-A valuation can't fall forever, so shares should do better against inflation over longer periods. Jacob Boudoukh and Matthew Richardson looked into this in [Stock Returns and Inflation: A Long-Horizon Perspective](https://ideas.repec.org/a/aea/aecrev/v83y1993i5p1346-55.html){:target="_blank"} (1993), because nearly all of the studies before them stopped at one year. A simple measure is how much of an extra point of inflation shows up in the return in money, where all of it means shares kept pace in full. The longer the period, the more of it came through:
+A valuation can't fall forever, so shares should do better against inflation over longer periods. Jacob Boudoukh and Matthew Richardson looked into this in [Stock Returns and Inflation: A Long-Horizon Perspective](https://ideas.repec.org/a/aea/aecrev/v83y1993i5p1346-55.html){:target="_blank"} (1993), because nearly all of the studies before them stopped at one year. A simple way to measure this is to ask how much of each extra point of inflation shows up in the return in money. If all of it does, shares have kept pace in full. The longer the period, the more of it came through:
 
 {% capture code_horizon %}
 ```python
@@ -243,7 +243,7 @@ slopes, beat_prices = pd.DataFrame(slopes), pd.DataFrame(beat_prices)
 
 **Over one year a little more than a third of any extra inflation showed up in the return, and over 30 years about four fifths.** The data since 1946 looks worse, with higher inflation even coming with lower returns over a single year, but it holds fewer than three separate periods of 30 years, so its long-run answer says little.
 
-Keeping up with inflation and being a hedge against it are two different things. In every period of 20 years since 1946 US shares returned more than inflation, which is what [the record of long holding periods](/articles/time-diversification) also shows. They managed that because their average return was high, which left room to lose some of it to inflation.
+Beating inflation over time and being a hedge against it are two different things, since a hedge is something whose return rises when inflation does. In every period of 20 years since 1946 US shares returned more than inflation, which is what [the record of long holding periods](/articles/time-diversification) also shows. They managed that because their average return was high, which left room to lose some of it to inflation.
 
 ## Other Markets Show the Same Pattern
 
@@ -296,11 +296,11 @@ The third trap is the group with falling prices. Its average return looks high, 
 
 ## What This Means for an Inflation Hedge
 
-The pattern held after the papers came out, with the same result for 1977 to 2025. For a pension fund with indexed pensions or an insurer with claims that grow with prices, shares can pay for inflation over decades, but they are no match for those obligations in the year itself.
+The pattern held after Fama and Schwert published their paper, with the same result for 1977 to 2025. For a pension fund with indexed pensions or an insurer with claims that grow with prices, shares can pay for inflation over decades, but they are no match for those obligations in the year itself.
 
-For a stress test I would let the price-to-earnings ratio fall and leave profits alone, because that is how the losses of the 1970s came about. I would let the bonds lose too, since [the correlation between shares and bonds](/articles/stock-bond-correlation) was positive in the periods with high inflation.
+For a stress test, a calculation of how badly things could go, I would let the price-to-earnings ratio fall and leave profits alone, because that is how the losses of the 1970s came about. I would let bonds lose value as well, since [the correlation between shares and bonds](/articles/stock-bond-correlation) was positive in periods of high inflation, which means they tended to move in the same direction.
 
-The series to watch is inflation over 12 months, and whether it is rising. The exception to look for is inflation above 6% while valuations hold. That happened in 2021, when shares gained about a fifth after inflation, and in 2022 they lost about a fifth on the same measure.
+The series to watch is inflation over 12 months, and whether it is rising. The exception to look for is inflation above 6% while valuations hold. That happened in 2021, when shares gained about a fifth after inflation. In 2022 they lost about a fifth, also after inflation.
 
 ### Data and method
 

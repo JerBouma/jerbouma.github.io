@@ -32,7 +32,7 @@ What does a cold summer do to an economy that still lives on its harvest? In Eng
 
 Tambora is the largest eruption in recorded history. It killed more than 70,000 people on Sumbawa and the neighbouring island of Lombok, and the sulphur it threw high into the stratosphere cooled the summer of the next year.[^tambora] In western and central Europe the summer of 1816 was several degrees colder than normal, and June brought about twice the usual rain.[^summer] In England, July 1816 is still the coldest July in a temperature record that goes back to 1659.[^cet]
 
-For England it came at an odd moment. With the war over, prices had been falling fast, and in 1815 a household's basket cost almost a quarter less than two years before. Bread weighed heavily in that basket, and the failed harvest turned it around:
+For England it came at an odd moment. With the war over, prices had been falling fast, and in 1815 a household's basket cost almost a quarter less than two years before. Bread weighed heavily in that basket, and the failed harvest turned prices around:
 
 {% capture code_prices %}
 ```python
@@ -72,7 +72,7 @@ long_run = pd.concat(
 
 The prices of most traded goods kept falling in 1816, so what rose was the price of food. Taken on its own, the rise was nothing unusual for the time, and the price level stayed well under that of the war years. What stood out was the turn, from cheap bread in the first year of peace to dear bread in the second.
 
-Inflation has gone much higher since, to about a quarter during the First World War. In 2022, when Russia invaded Ukraine and energy prices jumped, it came close to the rate of 1816 again, and in 2025 it was 3.4%.
+Inflation has gone much higher since then, to about a quarter during the First World War. In 2022, when Russia invaded Ukraine and energy prices jumped, it came close to the rate of 1816 again, and in 2025 it was 3.4%.
 
 ## Bread Cost More and Pay Did Not Follow
 
@@ -144,7 +144,7 @@ How much of that was the weather cannot be read from these series. The harvest f
 
 ## Far From the Sea, Bread Became Scarce
 
-Next to the continent, England got off lightly. The summer was just as cold everywhere, and yet prices went very different ways:
+Compared with much of the continent, England got off lightly. The summer was just as cold everywhere, and yet prices went very different ways:
 
 {% capture code_europe %}
 ```python
@@ -173,7 +173,7 @@ The spike broke with the next harvest, and German prices fell by more than half 
 
 ## Then and Now: Thirty Years Later the Ports Were Open
 
-England's own ports were shut to foreign grain through the summer of 1816. The Corn Law, passed in the spring of 1815 to protect landowners and farmers, kept foreign wheat off the home market as long as the price stayed below 80 shillings a quarter. The ports opened only in November, "after one of the worst harvests known in this country", as Lord Goderich told the House of Lords years later.[^goderich]
+England's own ports were shut to foreign grain through the summer of 1816. The Corn Law, passed in the spring of 1815 to protect landowners and farmers, kept foreign wheat off the home market as long as the price stayed below 80 shillings a quarter (a measure of grain). The ports opened only in November, "after one of the worst harvests known in this country", as Lord Goderich told the House of Lords years later.[^goderich]
 
 Thirty years later the harvest failed again, and the potato crop with it. This time the law changed within the year: Parliament repealed the Corn Laws in the summer of 1846 and suspended what was left of the duties early in 1847. Prices rose by more the second time, and still England came through it far better:
 
@@ -206,13 +206,13 @@ then_now = {
 {% endcapture %}
 {% include ft-chart.html id="yws-then-now" src="/assets/data/article-charts.json" label="Consumer prices, real wages, import volumes and real GDP of England around 1816 and 1846" code=code_then_now mcp="Using the Bank of England's millennium of macroeconomic data, compare the consumer price index, real consumption wages, import volumes and real GDP of England from 1813 to 1820 with 1843 to 1850, each as an index with 1815 and 1845 at 100." %}
 
-**Where imports had fallen in 1816, in the two years after 1845 they rose by about a fifth.**
+**Two years on from 1815, England was importing slightly less than before, while two years on from 1845 it was importing about a fifth more.**
 
 The economic historian Paul Sharp counts more than ten times as much foreign wheat and flour coming onto the market in 1847 as in 1816.[^sharp] Prices rose almost twice as much as after 1815 and the real wage fell by about as much, but output stayed above its level of 1845, and by 1848 the real wage was back at its level of 1845.
 
 There are two cautions here. England in 1846 was in the middle of its railway boom, so the stronger output is not only the work of open ports. And the comparison is about England. Ireland, in the same kingdom and under the same law, lost about one million people in the famine of those years, because grain that comes in by ship only helps those who can pay for it.[^ograda]
 
-The grain also had to be paid for abroad, which added to the strain on the money market. In the spring of 1847 the Bank of England's gold reserve drained away, and that October the government suspended the Bank Charter Act to stop a panic. A shortage of food had become partly a shortage of gold, which was the easier of the two for England to live through.
+The grain also had to be paid for abroad, which added to the strain on the money market. In the spring of 1847 the Bank of England's gold reserve drained away, and that October the government suspended the Bank Charter Act to stop a panic. A shortage of food had become partly a shortage of gold, and for England that was the easier of the two to live through.
 
 When a harvest fails, or another shock takes food off the market, the price tells you how large the shortage is in the place where you measure it. Whether it stays a price spike depends on what can be brought in and on who can afford it, so the series to watch next to the price are the volume of imports, the real wage of the lowest paid and the reserves that pay for the imports.
 
@@ -229,11 +229,11 @@ When a harvest fails, or another shock takes food off the market, the price tell
 
 **Source:** the Bank of England's "[A millennium of macroeconomic data for the UK](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}" (version 3.1), 1810 to 1822 and 1843 to 1850, with longer stretches for the rankings (inflation from 1790, real GDP from 1760 to 1860) and for inflation from 1810 to 2016. The inflation rates of the United Kingdom, France and Germany, 1811 to 1822, are from the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} of Müller, Xu, Lehbib and Chen (2025), which also gives the inflation rate of the United Kingdom from 2017 to 2025.
 
-**How the series is built:** the consumer price index follows a household basket, and the real consumption wage divides pay by it. Real GDP is that of England, rebuilt per sector. The Global Macro Database joins the price series of historians per country, which for these years are baskets in a few towns.
+**How the series is built:** the consumer price index follows a household basket, and the real consumption wage divides pay by it. Real GDP is that of England, rebuilt per sector. The Global Macro Database joins up historians' price series for each country, which for these years are baskets in a few towns.
 
 **What I did to it:** I indexed prices, pay, the real wage and output to 1815, the last year before the cold summer. The long inflation series is the Bank of England's up to 2016 and the Global Macro Database's from 2017, which differ by less than 0.1 percentage points in 2010 to 2016. The price levels of the three countries are compounded from the yearly inflation rates and set to 100 in 1815. For the comparison with 1846 I set 1815 and 1845 to 100, the last year before each failed harvest, and took two years before and five years after. The temperatures, the size of the navy, the quantities of foreign wheat and the deaths are quoted from the sources in the notes and are not in the datasets.
 
-**Limits:** 1816 was also the first full year of peace, and the series cannot separate the harvest from the end of war spending. Import volumes cover all goods, not grain alone. The unemployment rate is a reconstruction. The German and French price series are rough, and Germany was a collection of states with very different outcomes: the 172% is one series, not a national average in the modern sense. With the average of 1805 to 1814 as the base instead of 1815, the real wage of 1817 is 3.7% below it instead of 12.2%.
+**Limits:** 1816 was also the first full year of peace, and the series cannot separate the harvest from the end of war spending. Import volumes cover all goods, not grain alone. The unemployment rate is a reconstruction. The German and French price series are rough, and Germany was a collection of states with very different outcomes: the rise of 172% in German prices is one series, not a national average in the modern sense. With the average of 1805 to 1814 as the base instead of 1815, the real wage of 1817 is 3.7% below it instead of 12.2%.
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which reads both datasets directly ([Economics docs](/projects/financetoolkit/docs/economics)). The Python button on each chart shows the code and the MCP button a question that returns the same data.
 

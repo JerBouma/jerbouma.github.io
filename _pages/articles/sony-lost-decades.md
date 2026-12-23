@@ -13,7 +13,7 @@ collection: article
 tags: [Fundamental Analysis, Company History]
 share: true
 series: company
-standfirst: "In the 1990s Sony was the company that gave the world the Walkman, the Trinitron television and the PlayStation. Then it spent the better part of fifteen years selling as much as ever and earning almost nothing on it."
+standfirst: "By the 1990s Sony had given the world the Walkman and the Trinitron television, and the PlayStation followed. Then it spent the better part of fifteen years selling as much as ever and earning almost nothing on it."
 cover:
   image: /assets/images/articles/sony-lost-decades/cover.jpg
   alt: "Camera image sensors on clear stands at a trade fair, the one in focus with a pink sensor surface in a dark metal frame, a circuit board blurred behind it."
@@ -30,7 +30,7 @@ How did the company that made the Walkman and the PlayStation lose almost all of
 
 ## Sales Held Up, the Profit Did Not
 
-Sony went into the new century as Japan's best-known brand. Under Nobuyuki Idei, who ran the company from 1995, it wanted to join its electronics with its films, music and games, so that a Sony television, a Sony computer and a PlayStation would all play Sony content. That plan needed the electronics to keep earning, and they didn't. Televisions moved from heavy tubes to flat panels, a technology in which Samsung and Sharp were ahead, and once every maker could buy the same panels, prices fell by a large part every year.
+Sony went into the new century as Japan's best-known brand. Under Nobuyuki Idei, who ran the company from 1995, it wanted to join its electronics with its films, music and games, so that a Sony television, a Sony computer and a PlayStation would all play Sony's films, music and games. That plan needed the electronics to keep earning, and they didn't. Televisions moved from heavy tubes to flat panels, a technology in which Samsung and Sharp were ahead, and once every maker could buy the same panels, prices fell by a large part every year.
 
 Revenue, the money Sony took in from everything it sold, grew in the late 1990s and then barely moved for well over a decade:
 
@@ -59,7 +59,7 @@ revenue = revenue.loc["1996":"2014"]
 
 The share price had already turned before the Sony shock. Sony peaked on 1 March 2000, at the top of the dot-com boom, when investors valued it as a technology company with a games console and a film studio attached. By the end of 2002 more than two thirds of that value was gone, and April 2003 took a large part of what was left.
 
-In March 2005 Sony made Howard Stringer, the head of its American business and a former president of CBS News, its first chief executive who was not Japanese.[^stringer] He cut jobs and closed factories, but the timing was against him. The PlayStation 3 came out at the end of 2006 and cost far more to build than Sony charged for it, and in 2008 the financial crisis hit demand while a strong yen cut what Sony's sales abroad were worth at home:
+In March 2005 Sony named Howard Stringer, the head of its American business and a former president of CBS News, as its first chief executive who was not Japanese.[^stringer] He cut jobs and closed factories, but the timing was against him. The PlayStation 3 came out at the end of 2006 and cost far more to build than Sony charged for it, and in 2008 the financial crisis hit demand while a strong yen cut what Sony's sales abroad were worth at home:
 
 {% capture code_price %}
 ```python
@@ -107,15 +107,15 @@ net_income = net_income.loc["1996":"2025"]
 {% endcapture %}
 {% include ft-chart.html id="sny-profit" src="/assets/data/article-charts.json" label="Net income of Sony in trillions of yen per fiscal year to 31 March, 1996 to 2014 and 1996 to 2025" code=code_profit mcp="What was the net income of Sony (6758.T) in each fiscal year from 1995 to 2024?" %}
 
-**Sony lost money in six of the seven years to March 2009 to 2015, about ¥1.1 trillion in total.** The worst was the year to March 2012, with a loss of ¥457 billion, the largest in its history.[^loss] Part of it was an accounting charge on tax credits that Sony no longer expected to use, but the television business alone had lost money for eight years in a row by then.
+**Sony lost money in six of the seven fiscal years from the one ending in March 2009 to the one ending in March 2015, about ¥1.1 trillion in total.** The worst was the year to March 2012, with a loss of ¥457 billion, the largest in its history.[^loss] Part of that loss was an accounting charge for tax credits that Sony no longer expected to use. But by then the television business alone had also lost money for eight years in a row.
 
-In February 2012 Sony named Kazuo Hirai, who had run the PlayStation business, to take over from Stringer that April.[^hirai] Hirai did what his predecessors had not: he gave up on being everywhere in consumer electronics. In February 2014 Sony agreed to sell its VAIO personal computers to an investment fund and to put its loss-making televisions into a separate company, where they had to pay for themselves.[^vaio] What it kept was what earned money: the PlayStation, music, films, financial services and the image sensors that sit in a large share of the world's smartphone cameras.
+In February 2012 Sony named Kazuo Hirai, who had run the PlayStation business, to take over from Stringer that April.[^hirai] Hirai did what his predecessors had not: he gave up on being everywhere in consumer electronics. In February 2014 Sony agreed to sell its VAIO personal computers to an investment fund and to put its loss-making televisions into a separate company, where they had to pay for themselves.[^vaio] What it kept was what earned money: the PlayStation, music, films, financial services and image sensors, the chips that capture the picture in a large share of the world's smartphone cameras.
 
 In the year to March 2025 Sony earned a net profit of ¥1.14 trillion, the most in its history. Its shares first climbed back above their level of the end of 1999 in January 2022, and on 30 December 2025 they closed about a third above it, after a record high that November. The Nikkei 225 had risen more than two and a half times over those 26 years, so a shareholder who bought Sony at the end of 1999 still did far worse than the market.
 
 ## Then and Now: Sharp After Foxconn Bought It
 
-Sharp, Sony's rival in flat-panel televisions, went through the same squeeze a few years later and came out of it differently. It had borrowed heavily to build one of the largest panel factories in the world, in Sakai near Osaka, just as panel prices fell, and in the two years to March 2013 it lost more than ¥900 billion. Its banks rescued it in 2015, and in 2016 it sold two thirds of itself to Hon Hai Precision, the Taiwanese company better known as Foxconn, which assembles iPhones. Foxconn paid about ¥389 billion and took control in August 2016.[^sharp] Its new boss cut costs hard:
+Sharp, Sony's rival in flat-panel televisions, was squeezed by the same falling prices a few years later and came out of it differently. It had borrowed heavily to build one of the largest panel factories in the world, in Sakai near Osaka, just as panel prices fell, and in the two years to March 2013 it lost more than ¥900 billion. Its banks rescued it in 2015, and in 2016 it sold two thirds of itself to Hon Hai Precision, the Taiwanese company better known as Foxconn, which assembles iPhones. Foxconn paid about ¥389 billion and took control in August 2016.[^sharp] Its new boss cut costs hard:
 
 {% capture code_then_now %}
 ```python
@@ -144,9 +144,9 @@ net_income = income["Net Income"].loc["2012":"2020"] / 1e9
 {% endcapture %}
 {% include ft-chart.html id="sny-then-now" src="/assets/data/article-charts.json" label="Daily closing price of Sharp and the Nikkei 225 with 1 April 2016 set to 100, January 2015 to December 2019, and Sharp's net income per fiscal year to March 2012 to 2020" code=code_then_now mcp="What were the closing prices of Sharp (6753.T) and the Nikkei 225 (^N225) on 1 April 2016, 4 April 2017 and 30 December 2019, and what was the net income of Sharp in each fiscal year from 2011 to 2019?" %}
 
-**Sharp was back in profit in the year to March 2018, and its shares had quadrupled within a year of the deal.** In December 2017 it returned to the first section of the Tokyo exchange. Cutting costs fixed the accounts much faster than Sony's slow sale of businesses had. Sharp still made panels and televisions, the business that had sunk it, and by the end of 2018 the shares had fallen back below their level before the deal. At the end of 2019 they were about a third above it, behind the Nikkei.
+**Sharp was back in profit in the year to March 2018, and its shares had quadrupled within a year of the deal.** In December 2017 it returned to the first section of the Tokyo exchange. Cutting costs fixed Sharp's accounts much faster than the slow sale of businesses had fixed Sony's. Sharp still made panels and televisions, the business that had sunk it, and by the end of 2018 the shares had fallen back below their level before the deal. At the end of 2019 they were about a third above it, behind the Nikkei.
 
-Sony recovered once it stopped making the products that lost money and put its weight behind the ones that earned it. Sharp's owner fixed the costs and kept the business, and in the year to March 2023 Sharp lost money again. In a company like this I would watch the margin on its sales more than their size, and whether the business that keeps losing money is being fixed or left behind.
+Sony recovered once it stopped making the products that lost money and put its weight behind the ones that earned it. Sharp's owner fixed the costs and kept the business, and in the year to March 2023 Sharp lost money again. In a company like this I would watch the profit margin more closely than the size of its sales, and whether the business that keeps losing money is being fixed or left behind.
 
 [^shock]: [The Irish Times, "Sony shares fall on weak profits shock", 25 April 2003](https://www.irishtimes.com/news/sony-shares-fall-on-weak-profits-shock-1.473943){:target="_blank"}
 [^stringer]: [NPR, "Sony names new non-Japanese CEO", 7 March 2005](https://www.npr.org/2005/03/07/4524896/sony-names-new-non-japanese-ceo){:target="_blank"}

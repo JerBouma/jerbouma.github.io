@@ -26,7 +26,7 @@ cover:
 
 In the summer of 1946 the Second World War had been over for a year. Since 1942 the Office of Price Administration had set ceilings on most consumer prices, and meat, sugar and many other goods had been rationed. American households had spent the war earning good wages with little to buy, so they held a great deal of savings in bank deposits and war bonds.
 
-What happens to prices when a government that has created a lot of money lets go of them? In America after the war the answer came quickly, and then it stopped, which is the part of the story that is less well known. I follow consumer prices, the bond yield and share prices month by month in Robert Shiller's US market data, from 1941 to 1953, and money, output and the federal budget per year in the Global Macro Database, from 1939 to 1953.
+What happens when a government that has created a lot of money stops holding prices down? In America after the war prices rose quickly, and then the rise stopped, which is the part of the story that is less well known. I follow consumer prices, share prices and the bond yield (the interest rate on long-term government bonds) month by month in Robert Shiller's US market data, from 1941 to 1953, and money, output and the federal budget per year in the Global Macro Database, from 1939 to 1953.
 
 ## The Ceilings Came Off in One Summer and Autumn
 
@@ -70,13 +70,13 @@ inflation = inflation.loc["1941-01":"1949-12"]
 
 **By the spring of 1947 prices were almost a fifth higher than a year before, the fastest rise since 1920.**
 
-On paper the ceilings had worked during the war, as inflation was low from 1943 onwards. But the price rises had only been put off, and they arrived in about two years. By the summer of 1948 consumer prices were close to a third above their level in the last month of the controls, and there they stopped. It was a single step in the price level, and no spiral of wages and prices followed it.
+On paper the ceilings had worked during the war, as inflation was low from late 1943 until the controls went. But the price rises had only been put off, and they arrived in about two years. By the summer of 1948 consumer prices were close to a third above their level in the last month of the controls, and there they stopped. It was a single step in the price level, and no spiral of wages and prices followed it.
 
 Nothing like it happened again in peacetime. The highest inflation since then came in the spring of 1980, after the Iranian revolution had sent the price of oil up for the second time in a decade, and it was about 15%. In December 2025 consumer prices were 2.7% higher than a year earlier.
 
 ## The War Had Left Behind Far More Money Than Goods
 
-The war was paid for largely with borrowed and newly created money, and the money supply grew much faster than the amount the economy produced. Dividing the money supply by real output gives the amount of money for every unit of goods and services, and that ratio ran far ahead of prices until the controls went:
+The war was paid for largely with borrowed and newly created money, and the money supply (cash and money in bank accounts) grew much faster than the amount the economy produced. Dividing the money supply by output adjusted for inflation gives the amount of money for every unit of goods and services, and that ratio ran far ahead of prices until the controls went:
 
 {% capture code_money %}
 ```python
@@ -160,7 +160,7 @@ For anyone who owned government bonds, the cap on the yield was expensive. The y
 
 ## Profits Boomed and Shares Fell Anyway
 
-Shares are often described as protection against inflation, because companies can raise their prices and their earnings rise along with them. After the war the earnings did exactly that. A share price is the earnings per share times what investors are willing to pay for one dollar of those earnings, the price to earnings ratio. Share prices peaked in the spring of 1946, a few weeks before the ceilings came off:
+Shares are often described as protection against inflation, because companies can raise their prices and their earnings rise along with them. After the war the earnings did exactly that. A share price is the earnings per share times what investors are willing to pay for one dollar of those earnings, which is called the price to earnings ratio. Share prices peaked in the spring of 1946, a few weeks before the ceilings came off:
 
 {% capture code_shares %}
 ```python
@@ -199,7 +199,7 @@ The rest is investors paying less for every dollar of earnings, perhaps because 
 
 ## Then and Now: Korea Brought a Smaller Burst, and Shares Rose
 
-Four years later came a second test. North Korea invaded the South in June 1950, and households and companies that remembered the shortages of the war started to buy ahead. In January 1951 the government froze most prices and wages.[^korea] Two months later the Treasury and the Federal Reserve agreed that the Fed no longer had to hold the bond yield down.[^accord] Over the three years that followed, the two bursts took different paths:
+A second test came four years after the controls ended. North Korea invaded the South in June 1950, and households and companies that remembered the shortages of the war started to buy ahead. In January 1951 the government froze most prices and wages.[^korea] Two months later the Treasury and the Federal Reserve agreed that the Fed no longer had to hold the bond yield down.[^accord] Over the three years that followed, the two bursts took different paths:
 
 {% capture code_then_now %}
 ```python
@@ -250,7 +250,7 @@ balance = economics.get_government_deficit_to_gdp_ratio(countries="United States
 
 The difference fits what the first episode showed. There was no stock of unspent money this time, since prices had already caught up with it, and the budget was in surplus again in 1951. Shares went the other way as well. They entered the episode cheap, at about seven times earnings, and three years later they were worth more after inflation.
 
-For anyone watching a burst of inflation, the two episodes point to a few series. The money supply against output and prices says how far prices could still go, the budget balance says whether the money keeps growing, and the price investors pay for earnings at the start says more about what shares do next than the inflation rate itself. The bond yield said little in 1946, because the Federal Reserve set it, and that holds for any period in which a central bank caps yields.
+For anyone watching a burst of inflation, the two episodes point to a few things to follow. The money supply compared with output and prices shows how far prices could still go, the budget balance shows whether the money keeps growing, and the price investors pay for earnings at the start says more about what shares do next than the inflation rate itself. The bond yield said little in 1946, because the Federal Reserve set it, and that holds for any period in which a central bank caps yields.
 
 
 [^veto]: [Harry S. Truman, veto of the price control bill, 29 June 1946, The American Presidency Project](https://www.presidency.ucsb.edu/documents/veto-the-price-control-bill){:target="_blank"}

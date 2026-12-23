@@ -4,7 +4,7 @@ seo_title: "TSMC and the Foundry Model: Revenue, Margins and Capex, 1997 to 2024
 date: 2032-11-16 15:00:00 +0100
 last_modified_at: 2033-07-12
 permalink: /articles/tsmc-foundry-model
-excerpt: "TSMC only makes chips that other companies design. Putting a third to half of its revenue back into factories each year, it grew its revenue about 65 times between 1997 and 2024 and passed Intel's in 2022."
+excerpt: "TSMC only makes chips that other companies design. It put a large share of its revenue, usually a third or more, back into factories, grew its revenue about 65 times between 1997 and 2024 and passed Intel's in 2022."
 description: "How TSMC's foundry model worked, 1997 to 2024: revenue, margins and capital spending of the chip factory for others, its pass of Intel and GlobalFoundries."
 layout: single
 classes: wide-sidebar article-document
@@ -13,7 +13,7 @@ collection: article
 tags: [Fundamental Analysis, Company History]
 share: true
 series: company
-standfirst: "TSMC was set up to make chips that other companies design, and never to sell a chip of its own. It took decades of building factories, through good years and bad, before that modest idea outgrew the companies that designed and made their own."
+standfirst: "TSMC was set up to make chips that other companies design, and never to sell a chip of its own. It took decades of building factories, through good years and bad, before the company behind that modest idea outgrew the chip makers that designed and made their own."
 cover:
   image: /assets/images/articles/tsmc-foundry-model/cover.jpg
   alt: "The grey and white buildings of TSMC's Fab 18 in Tainan behind a strip of trees, with a green field in the foreground and a cloudy sky."
@@ -26,7 +26,7 @@ cover:
 
 In 1987 the government of Taiwan asked Morris Chang, who had spent most of his career at Texas Instruments and then ran Taiwan's industrial research institute, to start a chip company. He set up Taiwan Semiconductor Manufacturing Company in Hsinchu with money from a government fund, the Dutch electronics company Philips and a group of Taiwanese firms.[^start] Its plan was unusual for the time. TSMC would make chips that other companies had designed, and it would never sell a chip under its own name, so that no customer had to worry about handing its designs to a rival.
 
-How did a company that only makes other people's chips grow bigger than Intel, the company that designed and made the chips in most of the world's computers? It put a third to half of its revenue back into new factories year after year, in bad years as well, while the companies without factories of their own grew into its customers. In 2022 its revenue passed Intel's. In a business like this a factory is paid for years before it brings in a sale, so when a company spends counts as much as how much it spends. The figures are TSMC's yearly accounts from 1997 to 2025, Intel's from 2006, and TSMC's share price on the Taiwan stock exchange from 1999.
+How did a company that only makes other people's chips grow bigger than Intel, the company that designed and made the chips in most of the world's computers? It kept putting a large share of its revenue, usually a third or more, back into new factories, and it didn't stop in bad years. Meanwhile, the companies without factories of their own grew into its customers. In 2022 its revenue passed Intel's. In a business like this you pay for a factory years before it brings in its first sale, so the timing of the spending counts as much as the amount. I use TSMC's yearly accounts from 1997 to 2025, Intel's from 2006, and TSMC's share price on the Taiwan stock exchange from 1999.
 
 ## A Factory for Companies That Had None
 
@@ -54,9 +54,9 @@ revenue = income["Revenue"].loc["1997":"2025"] / 1e9
 
 ## The 2001 Slump Showed What a Factory Costs
 
-The risk of the model sat on TSMC's side. When the dot-com boom ended in 2001, orders for chips dried up, and TSMC's revenue fell by about a fifth. The factories it had paid for still had to be written off and kept running, whether they were full or not.
+In this model, TSMC carried the risk. When the dot-com boom ended in 2001, orders for chips dried up, and TSMC's revenue fell by about a fifth. The company still had to run the factories it had paid for, full or not, and write off their cost year by year.
 
-The margins showed it within the year:
+The margins showed the cost within the year:
 
 {% capture code_margin %}
 ```python
@@ -74,13 +74,13 @@ margins = {"Gross margin": gross_margin.loc[:, "1997":"2025"].T, "Operating marg
 {% endcapture %}
 {% include ft-chart.html id="tsm-margin" src="/assets/data/article-charts.json" label="Gross and operating margin of TSMC, 1997 to 2024 and 1997 to 2025" code=code_margin mcp="What were the yearly gross margin and operating margin of Taiwan Semiconductor Manufacturing (2330.TW) from 1997 to 2025?" %}
 
-The operating margin is the share of revenue left as profit after the cost of making the chips and the running costs of the company. **In 2001 TSMC's operating margin fell from 37% to 6%.** A business with high fixed costs earns a great deal when its factories are full and very little when they are not, and TSMC had just spent more than ever on new ones. It recovered quickly, and from 2004 the margin stayed above 30% in every year, including the financial crisis of 2008 and 2009.
+The operating margin is the share of revenue left as profit after the cost of making the chips and the running costs of the company. The gross margin takes off only the cost of making the chips. **In 2001 TSMC's operating margin fell from 37% to 6%.** A business with high fixed costs, which stay much the same however much it sells, earns a great deal when its factories are full and very little when they are not, and TSMC had just spent more than ever on new ones. It recovered quickly, and from 2004 the margin stayed above 30% in every year, including the financial crisis of 2008 and 2009.
 
-The margin was highest at the end. In 2025 TSMC kept about half of its revenue as operating profit and 60% as gross profit, more than in any earlier year in the data.
+Both margins were highest in 2025, the last year in the data. TSMC kept about half of its revenue as operating profit and 60% as gross profit.
 
 ## In the 2009 Crisis, TSMC Built More
 
-In the financial crisis TSMC first cut back like everyone else, and in 2008 it spent less than a fifth of its revenue on factories and machines, the least of any year in the data. In June 2009 Morris Chang, then 77, took back the job of chief executive, which he had handed over four years earlier.[^ceo] What followed was the largest building programme in the company's history up to then:
+In the financial crisis TSMC first cut back like everyone else, and in 2008 it spent less than a fifth of its revenue on factories and machines, the least of any year in the data. In June 2009 Morris Chang, then 77, took back the job of chief executive, which he had handed over four years earlier.[^ceo] Then came the largest building programme in the company's history up to that point:
 
 {% capture code_capex %}
 ```python
@@ -107,7 +107,7 @@ TSMC paid for it out of its own cash. In every year from 2001 for which the data
 
 ## Revenue Passed Intel's in 2022
 
-Intel took the opposite route: it designed its own chips and made them in its own factories, and for most of these years it was far larger than TSMC. How it fell behind on the newest production is told in [Intel's manufacturing decline](/articles/intel-manufacturing-decline). Measured in dollars, the two companies crossed:
+Intel took the opposite route: it designed its own chips and made them in its own factories, and for most of these years it was far larger than TSMC. How it fell behind on the newest production is told in [Intel's manufacturing decline](/articles/intel-manufacturing-decline). Measured in dollars, TSMC in the end overtook Intel:
 
 {% capture code_intel %}
 ```python
@@ -126,13 +126,13 @@ capex = -cash_flow.loc[(slice(None), "Capital Expenditure"), "2006":"2025"].T / 
 {% endcapture %}
 {% include ft-chart.html id="tsm-intel" src="/assets/data/article-charts.json" label="Revenue and capital spending of TSMC and Intel in billions of US dollars, 2006 to 2025" code=code_intel mcp="What were the yearly revenue and capital expenditure of TSMC (TSM) and Intel (INTC) in US dollars from 2006 to 2025?" %}
 
-**In 2022 TSMC's revenue of about $76 billion passed Intel's $63 billion for the first time.** It had spent more than Intel on factories in every year since 2020. Making chips for nearly everyone let TSMC spread the cost of each new factory over far more chips than any single chip company could sell by itself. In 2025 its revenue was about $123 billion, more than twice Intel's.
+**In 2022 TSMC's revenue of about $76 billion passed Intel's $63 billion for the first time.** It had spent more than Intel on factories in every year since 2020. Making chips for nearly everyone let TSMC spread the cost of each new factory over far more chips than any single chip company could sell by itself. By 2025 its revenue was more than twice Intel's.
 
 Making things for others doesn't usually pay this well. Foxconn assembles phones and computers for others too, and [kept 2 to 3 cents of every dollar of sales as operating profit](/articles/foxconn-apple-supply-chain), because many companies can assemble a phone. Very few can make the most advanced chips, and in my reading that is where TSMC's margin came from.
 
 ## The Shares Left Taiwan's Market Far Behind
 
-Investors took some time to see it that way. TSMC's shares lost about two thirds of their value between early 2000 and the autumn of 2002, as the dot-com bust hit every chip company. After that, the gap with the rest of the Taiwanese market kept widening:
+Investors took some time to see that. TSMC's shares lost about two thirds of their value between early 2000 and the autumn of 2002, as the dot-com bust hit every chip company. After that, the gap with the rest of the Taiwanese market kept widening:
 
 {% capture code_price %}
 ```python
@@ -150,13 +150,13 @@ to_2024 = rebased.loc[:"2024-12-31"]
 {% endcapture %}
 {% include ft-chart.html id="tsm-price" src="/assets/data/article-charts.json" label="Share price of TSMC against the TAIEX, 5 May 1999 set to 100, to 2024 and to 2025" code=code_price mcp="What were the closing prices of Taiwan Semiconductor Manufacturing (2330.TW) and the TAIEX (^TWII) on 5 May 1999, 31 December 2024 and 31 December 2025, from FinancialModelingPrep?" %}
 
-**From May 1999 to the end of 2024 TSMC's share price rose about 33 times, and the TAIEX, Taiwan's main index, about 3 times.** That understates the difference, since TSMC became so large that it makes up a big part of the index itself. At the end of 2025 the shares stood at about 47 times their level of May 1999.
+**From May 1999 to the end of 2024 TSMC's share price rose to about 33 times its starting level, and the TAIEX, Taiwan's main index, to about 3 times.** The real gap is even larger, because TSMC became so large that it makes up a big part of the index itself. At the end of 2025 the shares stood at about 47 times their level of May 1999.
 
 ## Then and Now: GlobalFoundries Left the Race
 
-GlobalFoundries is the same business model without the scale. It began in 2009 with the factories AMD sold off, owned by Mubadala, an investment fund of the government of Abu Dhabi, and it grew into one of the larger foundries. In August 2018 it stopped work on its 7 nanometer process, the next generation of the most advanced chips, saying that too few customers needed it to make it pay.[^gf] AMD moved its newest chips to TSMC. GlobalFoundries went on with older, more specialised processes, for cars, radios and power chips, and in October 2021 it listed its shares in New York at $47.[^ipo]
+GlobalFoundries has the same business model as TSMC, on a much smaller scale. It began in 2009 with the factories AMD sold off, owned by Mubadala, an investment fund of the government of Abu Dhabi, and it grew into one of the larger foundries. In August 2018 it stopped work on its 7 nanometer process, the next generation of the most advanced chips, saying that too few customers needed it to make it pay.[^gf] AMD moved its newest chips to TSMC. GlobalFoundries went on with older, more specialised processes, for cars, radios and power chips, and in October 2021 it listed its shares in New York at $47.[^ipo]
 
-Once it stepped back from the newest chips, it began to make money:
+A few years after it stepped back from the newest chips, it began to sell its chips for more than they cost to make:
 
 {% capture code_then_now %}
 ```python
@@ -175,7 +175,7 @@ capex = -cash_flow.loc[(slice(None), "Capital Expenditure"), "2018":"2025"].T / 
 {% endcapture %}
 {% include ft-chart.html id="tsm-then-now" src="/assets/data/article-charts.json" label="Gross margin and capital spending of GlobalFoundries and TSMC, 2018 to 2025" code=code_then_now mcp="What were the yearly gross margin and capital expenditure in US dollars of GlobalFoundries (GFS) and TSMC (TSM) from 2018 to 2025?" %}
 
-**GlobalFoundries' gross margin went from a loss in 2018 to about a quarter of revenue from 2022, while TSMC's never fell below 45%.** In 2025 TSMC spent about $41 billion on factories, six times GlobalFoundries' entire revenue of under $7 billion. On 31 December 2025 GlobalFoundries' shares closed at about $35, a quarter below the price of its listing. For a chip factory I would watch capital spending as a share of revenue together with the gross margin. When both stay high, the foundry is in the race for the newest chips. GlobalFoundries shows what happens when the spending stops: a smaller market, and a margin less than half of TSMC's.
+**GlobalFoundries went from a gross loss in 2018 to a gross margin of about a quarter of revenue from 2022, while TSMC's margin never fell below 45% in those years.** In 2025 TSMC spent about $41 billion on factories, six times GlobalFoundries' entire revenue. On 31 December 2025 GlobalFoundries' shares closed a quarter below the price of its listing. For a chip factory I would watch capital spending as a share of revenue together with the gross margin. When both stay high, the foundry is in the race for the newest chips. GlobalFoundries shows what happens when the spending stops: a smaller market, and a margin less than half of TSMC's.
 
 [^start]: [TechInsights, Dick James, "A Trip Down TSMC Memory Lane, Part 1"](https://www.techinsights.com/blog/trip-down-tsmc-memory-lane-part-1){:target="_blank"}
 [^ceo]: [TSMC, "TSMC Board of Directors Unanimously Re-elects Dr. Morris Chang as Chairman", Form 6-K, 11 June 2009](https://www.sec.gov/Archives/edgar/data/0001046179/000095012309013137/h03425e6vk.htm){:target="_blank"}
@@ -190,7 +190,7 @@ capex = -cash_flow.loc[(slice(None), "Capital Expenditure"), "2018":"2025"].T / 
 
 **What I did to it:** revenue is shown in billions of Taiwan dollars: 44.1 in 1997, 130.2 in 2001 (166.2 in 2000), 2,894 in 2024 (65.7 times 1997) and 3,809 in 2025. The operating margin was 36.9% in 2000, 6.3% in 2001, 45.7% in 2024 and 50.8% in 2025; the gross margin 59.9% in 2025. Capital spending was 17.8% of revenue in 2008 (59.2 billion Taiwan dollars), 29.7% in 2009 (87.8 billion), 44.6% in 2010 (186.9 billion) and 48.6% in 2013. In US dollars TSMC's revenue was $76.1 billion in 2022 against Intel's $63.1 billion, and $122.6 billion against $52.9 billion in 2025; its capital spending was $17.7 billion against $14.5 billion in 2020. The share prices are set to 100 at their closes on 5 May 1999, the first in the data; TSMC stood at 3,265 and the TAIEX at 304 on 31 December 2024, and at 4,707 and 383 on 31 December 2025. TSMC's highest close of 2000 was on 11 February and its low on 8 October 2002, 68% lower. GlobalFoundries' gross margin was -7.3% in 2018 and 24.9% in 2025, its revenue $6.8 billion in 2025 against TSMC's capital spending of $41.3 billion, and its close $34.92 on 31 December 2025. The price chart shows the last close of each week.
 
-**Limits:** the accounts show the spending and the margins, not the decisions behind them, so the link between Chang's return and the building of 2010 is my reading of the timing. TSMC's revenue is not split by customer here, and the margins are those of the whole company. FinancialModelingPrep's figures for capital spending in 1999 differ between the Taipei and New York listings; I used the Taipei one.
+**Limits:** the accounts show the spending and the margins, not the decisions behind them, so the link between Chang's return and the building of 2010 is my reading of the timing. TSMC's revenue is not split by customer here, and the margins are those of the whole company. FinancialModelingPrep's figures for capital spending differ between the Taipei and New York listings in some years, such as 1999 and 2010. The figures in Taiwan dollars come from the Taipei listing and those in US dollars from the New York one.
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library ([ratios docs](/projects/financetoolkit/docs/ratios)). The Python button on each chart shows the code, and the MCP button has a question that returns the same data.
 

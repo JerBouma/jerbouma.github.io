@@ -4,7 +4,7 @@ seo_title: "Shiller's Excess Volatility Test on US Stocks, 1871 to 2025"
 date: 2033-11-15 15:00:00 +0100
 last_modified_at: 2033-11-15
 permalink: /articles/excess-volatility-stock-prices
-excerpt: "From 1871 to 1979, US share prices swung about four times as much as the dividends that followed could justify. The famous test behind that number is weaker than it looks, but prices also moved about one and a half times as much as dividends before 1980, and about twice as much after."
+excerpt: "From 1871 to 1979, US share prices swung about four times as much as the dividends that followed could justify. The famous test behind that number is weaker than it looks, but prices also moved about one and a half times as much as dividends before 1980, and two to two and a half times as much after."
 description: "Shiller's excess volatility test on US stocks from 1871 to 2025: prices swung far more than later dividends justified, though the test itself is fragile."
 layout: single
 classes: wide-sidebar article-document
@@ -17,7 +17,7 @@ standfirst: "If a share price is the value of the dividends to come, it should m
 key_points:
   - "From 1871 to 1979, US share prices swung around their trend about four times as much as the value of the dividends that were actually paid afterwards. Robert Shiller found 5.6 times with his version of the data."
   - "That famous test is fragile: a price that always moves exactly with dividends fails it too when dividends wander without a trend, and about one in twelve such random histories fails it as badly as the US did."
-  - "A simpler check holds up: over one to ten years, prices moved about one and a half times as much as dividends before 1980 and about twice as much after, because dividends became much calmer while prices did not."
+  - "A simpler check holds up: over one to ten years, prices moved about one and a half times as much as dividends before 1980 and two to two and a half times as much after, because dividends became much calmer while prices did not."
 cover:
   image: /assets/images/articles/excess-volatility-stock-prices/cover.jpg
   alt: "Black and white photograph of a seismograph with a large drum wound with recording paper and a thin pen arm, on a marble table in an observatory."
@@ -34,7 +34,7 @@ Do stock prices move more than the dividends that follow can justify? On the lon
 
 ## A Price Should Swing Less Than What It Forecasts
 
-In the simplest model of the stock market, the price is the present value of all the dividends investors expect, discounted at a rate that stays the same over time. Robert Shiller turned that into a test in 1981.[^shiller] He computed what he called the ex post rational price, p*: the value in each year of the dividends that were actually paid afterwards, which nobody could know at the time. The price is a forecast of p*, and a good forecast swings less than the thing it forecasts. Shiller asked what we would think of a weather forecaster whose forecasts swung wildly while the temperature itself hardly moved.
+In the simplest model of the stock market, the price is what all the dividends investors expect are worth today. Money that arrives later counts for less, and in this model the rate at which it is marked down, the discount rate, stays the same over time. Robert Shiller turned that into a test in 1981.[^shiller] He computed what he called the ex post rational price, p\*: the value in each year of the dividends that were actually paid afterwards, which nobody could know at the time. I also call it the value of later dividends. The price is a forecast of p\*, and a good forecast swings less than the thing it forecasts. Shiller asked what we would think of a weather forecaster whose forecasts swung wildly while the temperature itself hardly moved.
 
 Put next to each other, the two series look nothing alike:
 
@@ -93,7 +93,7 @@ The crash of 1929 is the clearest case, and Shiller used it himself: the fall "c
 
 ## A Rational Price Can Fail the Same Test
 
-The test has a weak spot. To compare the two series, Shiller first divides both by the long-run growth trend of the price. That only works if dividends return to such a trend. If dividends wander instead, the way a random walk does, a fall in dividends is permanent and a rational price should fall with it, all the way.
+The test has a weak spot. To compare the two series, Shiller first divides both by the long-run growth trend of the price. That only works if dividends return to such a trend. Dividends could instead wander like a random walk, where each year's change starts from wherever the last one ended and nothing pulls them back. A fall in dividends is then permanent, and a rational price should fall with it, all the way.
 
 To see how much that matters, I made 5,000 random histories of 109 years in which dividends wander like that, with the growth and the yearly swings of the real US dividend from 1871 to 1979. In each of them the price is always the same multiple of the dividend, so it never moves more than the news about dividends justifies. Then I put every history through the same test:
 
@@ -189,7 +189,7 @@ for horizon in (1, 5, 10):
 {% endcapture %}
 {% include ft-chart.html id="exv-swings" src="/assets/data/article-charts.json" label="Swings of US real share prices divided by swings of real dividends, over one, five and ten years" code=code_swings mcp="Using Shiller's US stock market data, what was the standard deviation of the yearly change in the real price and in the real dividend of the S&P Composite from 1872 to 1979 and from 1980 to 2025, measured from December to December?" %}
 
-**Before 1980 prices moved about one and a half times as much as dividends, and after 1980 about twice as much.** The gap grew because dividends became much calmer, while prices moved about as much as before. In a typical year the real dividend moved about 13% before 1980 and about 6% after, while the real price moved about 19% and 16%.
+**Before 1980 prices moved about one and a half times as much as dividends, and after 1980 two to two and a half times as much.** The gap grew because dividends became much calmer, while prices moved about as much as before. In a typical year the real dividend moved about 13% before 1980 and about 6% after, while the real price moved about 19% and 16%.
 
 The same gap shows up in the price-to-dividend ratio, which would stay flat if prices only followed dividends:
 
@@ -211,11 +211,11 @@ print(price_dividend.loc[:1979].min(), price_dividend.loc[:1979].max(), price_di
 {% endcapture %}
 {% include ft-chart.html id="exv-ratio" src="/assets/data/article-charts.json" label="Price-to-dividend ratio of US shares, 1871 to 2025" code=code_ratio mcp="Using Shiller's US stock market data, what was the price-to-dividend ratio of the S&P Composite in each December from 1871 to 2025?" %}
 
-Before 1980 the ratio moved between about 10 and 37. That is the clean range, because from the 1980s companies paid out more and more through share buybacks, which lifted the ratio for reasons that have nothing to do with excess volatility. Where those swings went is the subject of [whether dividend yields predict stock returns](/articles/dividend-yield-predict-returns): a high price compared with dividends was followed by lower returns in the next decade, and hardly at all by faster dividend growth.
+Before 1980 the ratio moved between about 10 and 37. Those years give the cleanest picture. From the 1980s companies paid out more and more through share buybacks, where they buy their own shares, and that lifted the ratio for reasons that have nothing to do with excess volatility. Where those swings went is the subject of [whether dividend yields predict stock returns](/articles/dividend-yield-predict-returns): a high price compared with dividends was followed by lower returns in the next decade, and hardly at all by faster dividend growth.
 
 ## Changing Interest Rates Do Not Close the Gap
 
-The obvious way to save the model is to let the discount rate change. If investors asked for a higher return when interest rates were high, prices should fall when rates rise, even with the same dividends. I discounted the dividends with the real long-term interest rate plus a constant premium, so that the rate averages the same as before but rises and falls with bond yields:
+The obvious way to save the model is to let the discount rate change. If investors asked for a higher return when interest rates were high, prices should fall when rates rise, even with the same dividends. To test this, I discounted the dividends with the long-term interest rate after inflation plus a fixed extra return for holding shares. That rate has the same average as before but rises and falls with bond yields:
 
 {% capture code_rates %}
 ```python
@@ -258,7 +258,7 @@ print(result.std()["Price"] / result.std(), result.corr()["Price"])
 {% endcapture %}
 {% include ft-chart.html id="exv-rates" src="/assets/data/article-charts.json" label="US real share price and the value of later dividends at a constant rate and at interest rates, 1881 to 1979" code=code_rates mcp="Using Shiller's US stock market data, what were the long interest rate, the consumer price index and the real price of the S&P Composite in January of each year from 1881 to 1979?" %}
 
-**With interest rates in the discount rate, p* swings far more, but it moves at the wrong times.** From 1881 to 1979 the price swung five times as much as p* at a constant rate and twice as much as p* at interest rates. Yet the price went up and down with the first version and, if anything, against the second. Through the crash of 1929 to 1932, p* at interest rates even rose a little. Shiller reached the same verdict with short-term rates in 1981: the movements in interest rates that would justify the prices are far larger than any that were seen.
+**With interest rates in the discount rate, p* swings far more, but it moves at the wrong times.** From 1881 to 1979 the price swung five times as much as p* at a constant rate, and twice as much as p* at interest rates. The smaller gap does not help, because the price tended to move in the same direction as the first version of p* and, if anything, in the opposite direction to the second. Through the crash of 1929 to 1932, p* at interest rates even rose a little. Shiller reached the same verdict with short-term rates in 1981: the movements in interest rates that would justify the prices are far larger than any that were seen.
 
 That leaves two readings that the data can't separate. Either the return investors demand from shares changes a lot by itself, for reasons that bond yields don't capture, such as how much risk people are willing to carry after a crash. Or prices overshoot and come back. John Cochrane, who leans to the first reading, summed up the research since Shiller in 2011: "Now it seems all price-dividend variation corresponds to discount-rate variation."[^cochrane] Eugene Fama, the best-known defender of efficient markets, and Robert Shiller shared the Nobel prize in economics in 2013, together with Lars Peter Hansen, for their work on asset prices.
 
@@ -266,7 +266,7 @@ That leaves two readings that the data can't separate. Either the return investo
 
 ### The Value After the Last Year Shapes p*
 
-p* needs a value for the dividends after the end of the data, and Shiller took the average detrended price. Halve or double that value and the gap for 1871 to 1979 falls from about four times to about two times or less. On the full data to 2025 the gap is only 1.8 times. Part of that is the same problem: from about 2000 on, half or more of p* is the assumed value after 2025 and not dividends that were paid. The level test says the most about the years far from the end of the data, and little about recent decades.
+p* needs a value for the dividends after the end of the data. For this Shiller took the average detrended price, which is the average price once the growth trend is taken out. If I halve or double that value, the price swings only about twice as much as p* or less over 1871 to 1979, instead of about four times. On the full data to 2025 the figure is only 1.8 times. Part of that lower figure comes from the same weakness: from about 2000 on, half or more of p* is the assumed value after 2025 and not dividends that were paid. Shiller's test says the most about the years far from the end of the data, and little about recent decades.
 
 ### Dividends Are Not All the Cash
 

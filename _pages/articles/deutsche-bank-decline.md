@@ -30,9 +30,9 @@ How did Germany's largest bank get there, and what did it cost its shareholders?
 
 ## A Balance Sheet Built to Compete With Wall Street
 
-Deutsche Bank was founded in Berlin in 1870 to finance German trade, and for most of the 20th century it was a German lender to German industry. In 1989 it bought Morgan Grenfell in London and in 1999 Bankers Trust in New York, and its investment bank grew into the largest part of the business. Josef Ackermann, who led the bank from 2002 to 2012, set it a goal of a 25% return on equity before tax, a return few European banks came close to.[^ackermann]
+Deutsche Bank was founded in Berlin in 1870 to finance German trade, and for most of the 20th century it was a German lender to German industry. In 1989 it bought Morgan Grenfell in London and in 1999 Bankers Trust in New York, and its investment bank grew into the largest part of the business. Josef Ackermann, who led the bank from 2002 to 2012, set it the goal of a 25% return on equity before tax: 25 cents of profit a year on each euro of the shareholders' money. Few European banks came close to that.[^ackermann]
 
-A return like that is far easier to reach when a bank has little equity, the money of its shareholders, against a lot of assets. One way to see this is to divide the bank's total assets by its equity, which says how many euros of loans, securities and derivatives stand on each euro of the shareholders' own money. In the years up to the crisis that number only grew:
+A return like that is far easier to reach when a bank has little equity against a lot of assets. One way to see this is to divide the bank's total assets by its equity, which says how many euros of loans, securities and derivatives stand on each euro of the shareholders' own money. In the years up to the crisis that number only grew:
 
 {% capture code_leverage %}
 ```python
@@ -50,7 +50,7 @@ leverage = (balance["Total Assets"] / balance["Total Equity"]).loc["2006":"2019"
 {% endcapture %}
 {% include ft-chart.html id="dbk-leverage" src="/assets/data/article-charts.json" label="Total assets of Deutsche Bank per euro of equity at the end of each year, 2006 to 2019" code=code_leverage mcp="What were the total assets and total equity of Deutsche Bank (DBK.DE) at the end of each year from 2006 to 2019, from FinancialModelingPrep?" %}
 
-**At the end of 2008 Deutsche Bank held about 69 euros of assets for each euro of equity.** A fall of less than 1.5% in the value of its assets would have wiped out its shareholders. Part of that height came from derivatives, whose value swelled in the crisis and which the accounts show in full on both sides, but the equity behind them was thin either way.
+**At the end of 2008 Deutsche Bank held about 69 euros of assets for each euro of equity.** A fall of less than 1.5% in the value of its assets would have wiped out its shareholders. Part of that high ratio came from derivatives, contracts whose value depends on the price of something else. Their value swelled in the crisis, and the accounts show them in full on both sides of the balance sheet, but the equity behind them was thin either way.
 
 The bank lost almost 4 billion euros in 2008. Unlike Commerzbank, the second largest German bank, it took no capital from the German state, and in 2009 it was back in profit. For a while it looked like one of the winners of the crisis, the bank that had come through [the collapse of Lehman Brothers](/articles/lehman-brothers-2008-financial-crisis) on its own.
 
@@ -58,7 +58,7 @@ The bank lost almost 4 billion euros in 2008. Unlike Commerzbank, the second lar
 
 The costs of the years before 2008 arrived slowly, through courts and regulators. In April 2015 Deutsche Bank agreed to pay about $2.5 billion to American and British authorities over the manipulation of Libor, the interest rate that banks charged each other and on which loans worth trillions were priced.[^libor] Mortgage securities that it had sold to investors before the crisis were next. In September 2016 the US Department of Justice opened its talks over them with a demand for $14 billion.[^doj14] The bank settled in January 2017 for $7.2 billion, more than half of it as relief for American homeowners.[^doj]
 
-What that did to its profit:
+The bills showed up in the profit:
 
 {% capture code_income %}
 ```python
@@ -77,7 +77,7 @@ to_2019 = net_income.loc["2006":"2019"]
 {% endcapture %}
 {% include ft-chart.html id="dbk-net-income" src="/assets/data/article-charts.json" label="Net income of Deutsche Bank, 2006 to 2019 and 2006 to 2025" code=code_income mcp="What was the yearly net income of Deutsche Bank (DBK.DE) from 2006 to 2025, from FinancialModelingPrep?" %}
 
-**In 2015 Deutsche Bank lost about 7 billion euros, and from 2015 to 2019 it lost about 15 billion euros in total.** John Cryan, a British banker who became co-chief executive in the summer of 2015, wrote down the value of businesses the bank had bought and set aside more money for the legal cases. Next to the fines, the investment bank itself was earning less. New rules after the crisis made trading more expensive in capital, and low interest rates in Europe squeezed what the bank earned on its loans and deposits.
+**In 2015 Deutsche Bank lost about 7 billion euros, and from 2015 to 2019 it lost more than 15 billion euros in total.** John Cryan, a British banker who became co-chief executive in the summer of 2015, wrote down the value of businesses the bank had bought and set aside more money for the legal cases. Next to the fines, the investment bank itself was earning less. New rules after the crisis made trading more expensive in capital, and low interest rates in Europe squeezed what the bank earned on its loans and deposits.
 
 ## Shareholders Paid for the Repairs
 
@@ -105,7 +105,7 @@ shares = (balance["Common Stock"] / 2.56 / 1e9).loc["2006":"2019"]
 
 In March 2019 Deutsche Bank and Commerzbank began talks about a merger, encouraged by the German finance ministry. Six weeks later, on 25 April, the two banks said a merger would not be worth its costs and risks.[^cmz] Christian Sewing, chief executive since April 2018, chose to shrink instead, and the announcement of July 2019 followed.
 
-The shares had been falling the whole time:
+Over those years the shares lost most of their value:
 
 {% capture code_price %}
 ```python
@@ -125,13 +125,13 @@ to_2019 = rebased.loc[:"2019-12-31"]
 {% endcapture %}
 {% include ft-chart.html id="dbk-price" src="/assets/data/article-charts.json" label="Share price of Deutsche Bank with dividends against the DAX with its record close of 11 May 2007 set to 100, 2007 to 2019 and 2007 to 2025" code=code_price mcp="What were the adjusted closing prices of Deutsche Bank (DBK.DE) and the DAX (^GDAXI) on 11 May 2007 and at the end of each year from 2007 to 2025, from Yahoo Finance?" %}
 
-**From its record in May 2007 to the end of 2019, Deutsche Bank's shares lost about 90% of their value with dividends included, while the DAX rose by about three quarters.** The fall came in steps. The crisis of 2008 took away most of it, the Justice Department's demand sent the shares down by about 8% the next day, and in 2018 they halved again as profit stayed out of reach. A bank with more capital could have carried each of these blows on its own, and Deutsche Bank took them one after another for more than a decade.
+**From its record in May 2007 to the end of 2019, Deutsche Bank's shares lost about 90% of their value with dividends included, while the DAX rose by about three quarters.** The fall came in steps. The crisis of 2008 took away most of it, the Justice Department's demand sent the shares down by about 8% the next day, and in 2018 they halved again as profit stayed out of reach. A bank with more capital could have absorbed each of these blows. Deutsche Bank, with little to spare, took them one after another for more than a decade.
 
 The retreat did work, slowly. Deutsche Bank made a small profit in 2020 and about 5 billion euros in 2022. In 2025 its net income was about 6.2 billion euros, the highest since 2007, and it held about 18 euros of assets for each euro of equity. At the end of 2025 its shares, with dividends, were worth more than five times their level at the end of 2019, and still almost half below their 2007 record. The DAX had more than tripled since that record.
 
 ## Then and Now: Credit Suisse
 
-Credit Suisse, the second largest Swiss bank, went down the same road and did not come back. In March 2021 investment funds it had sold to its clients, which lent to the finance company Greensill, were frozen when Greensill collapsed. A few weeks later the family office Archegos could not pay its debts, and Credit Suisse lost about 5 billion Swiss francs on it, more than any other bank. In 2022 a new chief executive came with a new strategy. The bank lost about 7.3 billion francs that year, and in October its clients began to take their money out.
+Credit Suisse, the second largest Swiss bank, went down the same road and did not come back. In March 2021 the finance company Greensill collapsed, and investment funds that Credit Suisse had sold to its clients, and that had lent to Greensill, were frozen. A few weeks later Archegos, a family office (a private firm that invests a family's money), could not pay its debts, and Credit Suisse lost about 5 billion Swiss francs on it, more than any other bank. In 2022 a new chief executive came with a new strategy. The bank lost about 7.3 billion francs that year, and in October its clients began to take their money out.
 
 Credit Suisse against the Swiss stock market, to its last day of trading:
 

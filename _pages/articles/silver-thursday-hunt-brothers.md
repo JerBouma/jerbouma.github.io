@@ -59,7 +59,7 @@ The monthly average hides how wild the top was. In the middle of January 1980 si
 
 ## Gold Rose Too, but Silver Ran Much Further
 
-Part of the rise had nothing to do with the Hunts. Gold climbed fast in the same months, and the Soviet invasion of Afghanistan at the end of 1979 only added to the worries. One way to separate the two is the gold-silver ratio, the number of ounces of silver that one ounce of gold buys. A low ratio means silver is expensive compared with gold. The ratio by month:
+Part of the rise had nothing to do with the Hunts. Gold climbed fast in the same months, and the Soviet invasion of Afghanistan at the end of 1979 only added to the worries. One way to separate that part from the rest is the gold-silver ratio, the number of ounces of silver that one ounce of gold buys. A low ratio means silver is expensive compared with gold. The ratio by month:
 
 {% capture code_ratio %}
 ```python
@@ -86,13 +86,15 @@ rise = metals.loc["1980-01"] / metals.loc["1979-01"]
 
 **Against gold, silver became about twice as expensive as it had been through the 1970s.**
 
-Gold itself roughly tripled over that year, which was already a lot. The gap between the two metals is the part of silver's rise that a general flight into precious metals does not explain. That it measures the Hunts' buying is my reading: the ratio shows that silver outran gold, and the cause comes from the reports of the time.
+Gold itself roughly tripled in the year to January 1980, which was already a lot. The gap between the two metals is the part of silver's rise that a general flight into precious metals does not explain. That the gap reflects the Hunts' buying is my reading. The ratio shows that silver outran gold, while the cause comes from the reports of the time.
 
 ## The Exchanges Changed the Rules
 
 The people who run an exchange can change its rules, and in January 1980 they did. Comex in New York first limited how many contracts a speculator could hold, and two weeks later it allowed only trades that closed an existing position. The Chicago Board of Trade followed a day later.[^sec] Nobody could open a new position to buy, so the buyers that a rising price needs were gone.
 
-Borrowing had become expensive at the same time. Paul Volcker had taken over the Federal Reserve in the summer of 1979, and from October it fought inflation with interest rates higher than the country had ever seen. It also asked banks not to lend for speculation in commodities. The Hunts had borrowed against their silver, so a falling price hit them twice: the collateral for their loans was worth less, and their futures needed more margin, the cash that the holder of a contract has to add when the price moves against him. The S&P 500, the index of large American companies, and the federal funds rate, at which US banks lend to each other overnight, in the first half of 1980:
+Borrowing had become expensive at the same time. Paul Volcker had taken over the Federal Reserve in the summer of 1979, and from October it fought inflation with interest rates higher than the country had ever seen. It also asked banks not to lend for speculation in commodities.
+
+The Hunts had borrowed against their silver, so a falling price hit them twice: the collateral for their loans was worth less, and their futures needed more margin, the cash that the holder of a contract has to add when the price moves against them. The S&P 500, the index of large American companies, and the federal funds rate, at which US banks lend to each other overnight, in the first half of 1980:
 
 {% capture code_stocks %}
 ```python
@@ -126,17 +128,17 @@ inflation = inflation.loc["1980-01":"1980-06"]
 {% endcapture %}
 {% include ft-chart.html id="sth-stocks" src="/assets/data/article-charts.json" label="S&P 500 and the federal funds rate, January to June 1980" code=code_stocks mcp="What were the daily closes of the S&P 500 from 2 January to 30 June 1980, on which day was the lowest close and how far was it below the close of 13 February 1980, and what was the daily federal funds rate in the BIS central bank policy rates over the same months?" %}
 
-**By the spring silver had lost two thirds of its price, and on Thursday 27 March 1980 the brothers could not pay.**
+**By the spring silver had lost two thirds of its price, and in late March 1980 the brothers could no longer pay.**
 
-Two days earlier the Hunts had told their broker, Bache Halsey Stuart Shields, that they could not meet its call for more margin. A broker that isn't paid has to sell what the customer holds, and Bache held silver and shares of the Hunts as collateral. On the Thursday the price of silver fell by about a third in a single day, and the day became known as Silver Thursday. The worry on Wall Street was that a broker could go down with the brothers, and that forced sales would drag other markets with it.
+Things came to a head on Thursday 27 March. Two days earlier the Hunts had told their broker, Bache Halsey Stuart Shields, that they could not meet its call for more margin. A broker that isn't paid has to sell what the customer holds, and Bache held silver and shares of the Hunts as collateral. That Thursday the price of silver fell by about a third in a single day, and the day became known as Silver Thursday. The worry on Wall Street was that a broker could go down with the brothers, and that forced sales would drag other markets with it.
 
-The stock market itself took it rather calmly. The index was already well below its high of February, mostly because of the interest rates, and it hardly moved that day before rising the next. The damage stayed limited because the debts were refinanced. A group of banks lent more than a billion dollars to Placid Oil, a company of the Hunt family, against its oil and gas fields, and Volcker told the Senate in May that the Federal Reserve would not object, provided the money did not pay for new speculation.[^volcker]
+The stock market itself took it rather calmly. The index was already well below its high of February, mostly because of the interest rates, and it hardly moved on the Thursday and rose the day after. The damage stayed limited because the debts were refinanced. A group of banks lent more than a billion dollars to Placid Oil, a company of the Hunt family, against its oil and gas fields, and Volcker told the Senate in May that the Federal Reserve would not object, provided the money did not pay for new speculation.[^volcker]
 
 The lawsuits took far longer. The brothers said they had bought silver to protect themselves against inflation, and they denied that they had tried to corner the market, which means buying up so much of it that sellers have to come to you at your price. A jury in New York saw it differently. In 1988 it found them liable for manipulating the silver market and ordered them to pay Minpeco, a Peruvian minerals company that had lost money on the other side. A month later both brothers filed for bankruptcy.[^jury]
 
 ## Silver Did Not Come Back
 
-To compare prices over four decades I restate them in the dollars of one fixed month, December 2015, with US consumer prices. Next to the price, I look at the drawdown: how far it is below its earlier peak. Silver in dollars of the day and of December 2015:
+To compare prices over four decades I restate them in the dollars of one fixed month, December 2015, using US consumer prices, which takes out the effect of inflation. Next to the price, I look at the drawdown: how far the price is below its highest earlier level. Silver in dollars of the day and of December 2015:
 
 {% capture code_real %}
 ```python
@@ -185,7 +187,7 @@ december_2025 = since_1970.loc["2025-12"] / since_1970.loc["1980-01"] - 1
 
 Even someone who bought in January 1979, before the Hunts' largest purchases, had lost about three quarters of the money by then.
 
-So the fall went much further than undoing the corner. The corner explains the height of the peak. The two decades after it had their own causes, among them the high interest rates of the early 1980s, and a price series can't separate those.
+So the price fell much further than the end of the corner alone would explain. The corner explains the height of the peak. The two decades after it had their own causes, among them the high interest rates of the early 1980s, and prices alone can't separate them.
 
 ## Then and Now: In 2011 the Exchange Ended the Run Again
 
@@ -220,11 +222,11 @@ gap = real.loc["2011-04"] / real.loc["1980-01"] - 1
 
 **After inflation the peak of 2011 was well under half that of 1980.**
 
-The run-up had been slower as well. The end, however, had one thing in common with 1980: the exchange made it more expensive to hold futures. It raised the margin on silver contracts several times in two weeks from late April, and in the first week of May the futures price fell by more than a quarter.[^margin] What came after was milder than in 1980, and it went the same way. Silver was not the only commodity that fell in those years, as [the oil price crash of 2014](/articles/oil-price-crash-2014) shows.
+The run-up had been slower as well. The end, however, had one thing in common with 1980: the exchange made it more expensive to hold futures. It raised the margin on silver contracts several times in two weeks from late April, and in the first week of May the futures price fell by more than a quarter.[^margin] The fall that followed went the same way, though it was milder than in 1980. Silver was not the only commodity that fell in those years, as [the oil price crash of 2014](/articles/oil-price-crash-2014) shows.
 
-The third tab of the long-run chart follows the price to the end of 2025. Silver more than doubled during that year, and in December 2025 it averaged $62.30 an ounce, the highest monthly average in the data. After inflation it was about 62% below January 1980, roughly level with the peak of 2011.
+In 2025 silver more than doubled, and in December it averaged $62.30 an ounce, the highest monthly average in the data. After inflation it was about 62% below January 1980, roughly level with the peak of 2011.
 
-For a market like this I would watch who holds the open futures contracts and the stocks in the exchange warehouses, what margin the exchange asks, what it costs to borrow and where the gold-silver ratio stands against its own history. A price that rests on one buyer with borrowed money can be ended by the exchange with a change of rules.
+For a market like this I would watch who holds the open futures contracts and the stocks in the exchange warehouses, what margin the exchange asks, what it costs to borrow and where the gold-silver ratio stands against its own history. A price that depends on one buyer with borrowed money can be brought down by an exchange that changes its rules.
 
 
 [^sec]: [Securities and Exchange Commission staff, The Silver Crisis of 1980, October 1982](https://web.archive.org/web/20260310013934/https://www.sechistorical.org/collection/papers/1980/1982_1001_SECSilverCrisis_01.pdf){:target="_blank"}

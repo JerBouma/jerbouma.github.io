@@ -30,7 +30,7 @@ cover:
 
 One dollar in the fifth of American companies that expanded the least grew to about $2,300 between 1963 and the end of 2025. In the fifth that expanded the fastest it became about $330.
 
-Do companies that grow quickly return less to their shareholders? Over these 62 years they did. Nearly all of that gap was earned before 2014, though. In the twelve years after, the fast growers were ahead, and a few of the largest companies made the difference.
+Do companies that grow quickly return less to their shareholders? Over these 62 years they did. All of that gap was earned before 2014, though. In the twelve years after, the fast growers were ahead, and a few of the largest companies made the difference.
 
 A company needs to invest to have a future, and nothing here says that it shouldn't. I only test whether the growth of a company's balance sheet tells one share apart from the next, with Kenneth French's data for US companies from 1963 and for other regions from 1990.
 
@@ -76,13 +76,13 @@ alpha = {name: fit.params["const"] * 12 for name, fit in fits.items()}
 
 **The slowest growers returned about 13% a year and the fastest less than 10%.** The three groups in between are close together, so this is mostly a story about the two ends.
 
-The fast growers also had the roughest ride. Their volatility, how much the return swings up and down, was about a quarter higher than the market's. You would expect the riskier group to earn more, and for shares as a whole against Treasury bills that holds. It doesn't hold between these groups, just as it didn't between [shares with a high and a low beta](/articles/capm-beta-test).
+The fast growers also had the roughest ride. Their volatility, how much the return swings up and down, was about a quarter higher than the market's. You would expect the riskier group to earn more. That holds for shares as a whole compared with Treasury bills, but not between these groups, just as it didn't between [shares with a high and a low beta](/articles/capm-beta-test), a measure of how strongly a share moves with the market.
 
 ## Two Explanations That Agree on the Numbers
 
-The first explanation is about mistakes. Sheridan Titman, John Wei and Feixue Xie found in [Capital Investments and Stock Returns](https://www.nber.org/papers/w9951){:target="_blank"} (2004) that companies lagged their benchmark after a large increase in capital spending. They connect it to 'empire building', managers who like a larger company more than a profitable one, which investors are slow to see through. Michael Cooper, Huseyin Gulen and Michael Schill showed the same for the growth of all assets in [Asset Growth and the Cross-Section of Stock Returns](https://doi.org/10.1111/j.1540-6261.2008.01370.x){:target="_blank"} (2008).
+The first explanation is about mistakes. Sheridan Titman, John Wei and Feixue Xie found in [Capital Investments and Stock Returns](https://www.nber.org/papers/w9951){:target="_blank"} (2004) that companies lagged their benchmark after a large increase in capital spending. They connect it to 'empire building', where managers care more about running a larger company than a profitable one, and investors are slow to see through it. Michael Cooper, Huseyin Gulen and Michael Schill showed the same for the growth of all assets in [Asset Growth and the Cross-Section of Stock Returns](https://doi.org/10.1111/j.1540-6261.2008.01370.x){:target="_blank"} (2008).
 
-The other explanation needs no mistakes by anyone. A company builds what earns more than its cost of capital, and when investors ask for a low return, more plans pass that test. So a lot of investment and a low expected return belong together. Eugene Fama and Kenneth French make this argument in [A Five-Factor Asset Pricing Model](https://doi.org/10.1016/j.jfineco.2014.10.010){:target="_blank"} (2015), where higher expected growth "implies a lower expected return".
+The other explanation needs no mistakes by anyone. A company goes ahead with a plan when it expects to earn more than its cost of capital, which is the return its investors ask for. When they ask for a low return, more plans pass that test. So a lot of investment and a low expected return belong together. Eugene Fama and Kenneth French make this argument in [A Five-Factor Asset Pricing Model](https://doi.org/10.1016/j.jfineco.2014.10.010){:target="_blank"} (2015), where higher expected growth "implies a lower expected return".
 
 If managers waste money or investors overlook something, I would expect it to be worst where fewer people are watching. That is where the gap is largest:
 
@@ -118,7 +118,7 @@ by_size = {
 
 **Among the smallest companies the slow growers returned about twice as much a year as the fast ones.** Among the largest the gap was much smaller, small enough that it could simply be chance. That fits the story of overlooked mistakes better, but small companies also tend to pay more for their capital, so it doesn't settle the matter.
 
-The practical side is less open. Many of those small fast growers hardly trade, so a large investor can avoid them but can't do much more with them.
+The practical side is clearer. Many of those small fast growers hardly trade, so a large investor can avoid them but can't do much more with them.
 
 ## The Factor Lost Money After 2013
 
@@ -162,13 +162,13 @@ by_market = pd.DataFrame({
 
 **The factor earned about 4% a year up to 2013 and lost money after it.** The gain before 2014 is too large to be chance, and so is the change from one period to the next. The loss itself is small enough to be chance, so I can't say that slow growers will keep losing.
 
-Its best year since was 2022, when inflation was high and the Federal Reserve raised its interest rate quickly. By the end of 2025 that gain was gone again.
+Its best year since then was 2022, when inflation was high and the Federal Reserve raised its interest rate quickly. By the end of 2025 that gain was gone again.
 
 Europe looks much the same, and in Japan the factor never earned clearly more than chance. Long dry spells are normal for this factor: the 1990s had also brought close to nothing.
 
 ## Amazon Was in the 'Wrong' Group Almost Every Year
 
-The turn came from the largest companies, where the fast growers were clearly ahead after 2013. Among the smallest the slow growers stayed in front. A few very large companies weigh heavily in that group, and Amazon is the clearest example. Here it is next to Apple, with the growth above which a company joins the fastest fifth:
+The turn came from the largest companies, where the fast growers were clearly ahead after 2013, while among the smallest the slow growers stayed in front. A few giants weigh heavily in the largest group, and Amazon is the clearest example. Here it is next to Apple, with the growth above which a company joins the fastest fifth:
 
 {% capture code_companies %}
 ```python
@@ -231,17 +231,17 @@ value_after_investment = sm.OLS(factors["HML"], sm.add_constant(factors[["Mkt-RF
 
 The first trap is to count these two as separate ideas. A correlation measures how closely two returns move together, from 1 for always in step to 0 for no relation at all. **The two factors have a correlation of about 0.7, so a portfolio with both is less spread out than two names suggest.** Fama and French went further and called value "redundant" once investment and profitability are in the model, at least in US data up to 2013. After 2013 both of them lost money, at about the same pace.
 
-The second trap is the word 'investment'. Cooper, Gulen and Mihai Ion show that the factor [explains much less](https://ideas.repec.org/a/eee/jfinec/v151y2024ics0304405x23001861.html){:target="_blank"} when it is built on traditional measures of investment. Most of the information sits in the growth of inventories and unpaid customer bills, which can pile up when sales disappoint.
+The second trap is the word 'investment'. Cooper, Gulen and Mihai Ion show that the factor [explains much less](https://ideas.repec.org/a/eee/jfinec/v151y2024ics0304405x23001861.html){:target="_blank"} when it is built on traditional measures of investment. Most of what asset growth says about later returns comes from the growth of inventories and unpaid customer bills, which can pile up when sales disappoint.
 
-The third is one period. When [the dot-com bubble](/articles/dot-com-bubble-2000) burst in 2000, the fastest growers lost about two thirds of their value in two and a half years, and the slowest less than a quarter. More than a quarter of everything the factor earned since 1963 came from that one fall. Without it the factor still earned more than chance would give.
+The third trap is that one period carries a large part of the result. When [the dot-com bubble](/articles/dot-com-bubble-2000) burst in 2000, the fastest growers lost about two thirds of their value in two and a half years, and the slowest less than a quarter. More than a quarter of everything the factor earned since 1963 came from that one fall. Without it the factor still earned more than chance would give.
 
 ## What This Means for a Factor Allocation
 
-I would not put the old 4% a year in a return assumption for this factor. The average over all 62 years is about 3%, before the costs of trading and of selling many small companies short, and the twelve years that Fama and French hadn't seen were negative. For a portfolio that already holds value, only the part that value doesn't explain is new, and that was about 2% a year over the whole period and close to nothing after 2013.
+I would not put the old 4% a year in a return assumption for this factor. The average over all 62 years is about 3%, before the costs of trading and of selling many small companies short (selling borrowed shares to bet on a fall), and the twelve years that Fama and French hadn't seen were negative. For a portfolio that already holds value, only the part that value doesn't explain is new, and that was about 2% a year over the whole period and close to nothing after 2013.
 
-For risk the data is more useful. Fast growers fell harder than the market: in the first nine months of 2022 they lost about a third, when the market lost a quarter. A portfolio with many of them needs a larger equity shock than the index.
+For risk the data is more useful. Fast growers fell harder than the market: in the first nine months of 2022 they lost about a third, when the market lost a quarter. So when you stress test a portfolio with many of them, assume a larger fall than for the index.
 
-As a check on a single company I find asset growth more helpful than as a factor. When the balance sheet grows by 20% or 30% in a year, I want to know what was bought, how it was paid for and whether inventories grew faster than sales. Among small companies the average answer was poor, and among the largest it depended on the company. The gap between fast and slow growers among the largest is what I would watch to see whether the old pattern returns.
+As a check on a single company I find asset growth more helpful than as a factor. When the balance sheet grows by 20% or 30% in a year, I want to know what was bought, how it was paid for and whether inventories grew faster than sales. Among small companies fast growth was on average bad news for shareholders, and among the largest it depended on the company. The gap between fast and slow growers among the largest is what I would watch to see whether the old pattern returns.
 
 ### Data and method
 

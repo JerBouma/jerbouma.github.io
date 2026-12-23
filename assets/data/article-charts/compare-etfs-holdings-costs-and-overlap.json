@@ -79,6 +79,7 @@
    "source": "Fund holdings via FinancialModelingPrep, as published on 19 and 20 December 2026",
    "note": [
     "Share classes of one company count as one holding: Alphabet is its A shares (GOOGL) and C shares (GOOG) together, matched on the issuer code of their CUSIP.",
+    "The Toolkit counts 510 holdings for VOO and 3,449 for VTI, which includes a few lines that are not companies, such as swap contracts and rights. Without those VOO holds 500 companies and VTI about 3,400.",
     "VOO and VTI are Vanguard's S&P 500 and total US stock market funds, SCHD is Schwab's US Dividend Equity fund."
    ],
    "tabs": [

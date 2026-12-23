@@ -26,13 +26,15 @@ cover:
 
 On Sunday 19 October 2008 the Dutch government announced that it would put 10 billion euros into ING, the largest financial group in the Netherlands.[^oct2008] On the Friday before, its shares had lost more than a quarter of their value in a single day.
 
-How did a group with savers and policyholders in dozens of countries end up needing the state, and what did the rescue cost its shareholders? ING carried a very large balance sheet on a thin layer of equity, and part of it was American mortgage bonds that lost value when the housing market in the United States turned. The state got its money back with a premium, but to have the aid approved by the European Commission, ING had to give up its insurance businesses. From its highest point of 2007, in February, to its low in March 2009 the share lost 93% of its value. For anyone who reads the accounts of a financial group, it shows that state aid saves the company first, and its shareholders only much later, if at all. The figures are ING's yearly accounts from 2000 to 2025 and its share price against the Amsterdam AEX index from its high of 2007.
+How did a group with savers and policyholders in dozens of countries end up needing the state, and what did the rescue cost its shareholders? ING carried a very large balance sheet on a thin layer of equity, the shareholders' own money. Part of what it owned was American mortgage bonds, which lost value when the housing market in the United States turned. The state got its money back with a premium, but to have the aid approved by the European Commission, ING had to give up its insurance businesses.
+
+From its highest point of 2007, in February, to its low in March 2009 the share lost 93% of its value. For anyone who reads the accounts of a financial group, ING shows that state aid saves the company first, and its shareholders only much later, if at all. The figures are ING's yearly accounts from 2000 to 2025 and its share price against the Amsterdam AEX index from its high of 2007.
 
 ## A Bank and an Insurer on Thin Equity
 
 ING was formed in 1991, when a Dutch insurer merged with NMB Postbank. The Postbank part came from the state's own postal savings bank and giro service, which millions of Dutch households used for their payments. The idea was bancassurance: one group that sells savings accounts, mortgages, life insurance and pensions to the same customers. In the years after, ING bought Barings, the British bank that had collapsed in 1995, and opened online savings banks under the name ING Direct in the United States, Canada, Germany, Spain and other countries. Those savings banks paid a good rate on deposits and had to put the money somewhere. In the United States a large part went into bonds built from American mortgages.
 
-The group's balance sheet grew to well over a trillion euros. One way to see how much risk that carried is to divide the total assets by the equity, which says how many euros of loans, bonds and other assets stand on each euro of the shareholders' own money:
+The group's balance sheet, everything it owned and had lent out, grew to well over a trillion euros. One way to see how much risk that carried is to divide the total assets by the equity, which says how many euros of loans, bonds and other assets stand on each euro of the shareholders' own money:
 
 {% capture code_leverage %}
 ```python
@@ -50,15 +52,15 @@ leverage = (balance["Total Assets"] / balance["Total Equity"]).loc["2000":"2012"
 {% endcapture %}
 {% include ft-chart.html id="ing-leverage" src="/assets/data/article-charts.json" label="Total assets of ING per euro of equity at the end of each year, 2000 to 2012" code=code_leverage mcp="What were the total assets and total equity of ING at the end of each year from 2000 to 2012 in euros, from FinancialModelingPrep?" %}
 
-**At the end of 2007 ING held about 33 euros of assets for each euro of equity, and a year later about 46, even after the state's money had come in.** The jump in 2008 came from the equity. The loss of the year, the fall in the shares and bonds the insurer held and the write-downs on the mortgage bonds took a large bite out of the shareholders' money, while the balance sheet stayed as large as it was. For a group that looked after the savings and pensions of millions of clients, that left very little room for losses.
+**At the end of 2007 ING held about 33 euros of assets for each euro of equity, and a year later about 46, even after the state's money had come in.** The jump in 2008 came from the equity, which shrank. The loss of the year, the fall in value of the insurer's shares and bonds and the write-downs on the mortgage bonds took a large bite out of the shareholders' money, while the balance sheet stayed as large as it was. For a group that looked after the savings and pensions of millions of clients, that left very little room for losses.
 
 ## The Weekend the State Stepped In
 
-October 2008 was the month in which European governments rescued one bank after another, a few weeks after Lehman Brothers collapsed in New York. In the Netherlands the state had already taken over the Dutch parts of Fortis, including ABN AMRO. ING's own trouble came from the falling value of its investments and from American mortgage bonds of the Alt-A kind, loans to borrowers who were a step above subprime but often had to show little proof of income.
+October 2008 was the month in which European governments rescued one bank after another, a few weeks after Lehman Brothers collapsed in New York. In the Netherlands the state had already taken over the Dutch parts of Fortis, including ABN AMRO. ING's own trouble came from the falling value of its investments and from American mortgage bonds of the Alt-A kind, built from loans to borrowers who were a step above subprime but often had to show little proof of income.
 
-The state did not buy ordinary shares. It bought special securities for 10 billion euros, which counted as core capital, the strongest kind of capital a bank can hold, and which ING could buy back at any time at 150% of their price. In January 2009 a second deal followed: the state took over most of the risk on ING's American Alt-A mortgage bonds.[^iabf] On the same day its chief executive Michel Tilmant stepped down, and Jan Hommen, the chairman of the supervisory board, took his place.[^ceo]
+The state did not buy ordinary shares. It bought special securities for 10 billion euros, which counted as core capital, the strongest kind of capital a bank can hold, and which ING could buy back at any time for 150% of what the state had paid. In January 2009 a second deal followed: the state took over most of the risk on ING's American Alt-A mortgage bonds.[^iabf] On the same day ING's chief executive Michel Tilmant stepped down, and Jan Hommen, the chairman of the supervisory board, took his place.[^ceo]
 
-The shares had been falling since early 2007, and they moved wildly on each step of the rescue:
+The share had been falling since early 2007, and it moved wildly on each step of the rescue:
 
 {% capture code_price %}
 ```python
@@ -78,13 +80,13 @@ to_2009 = rebased.loc[:"2009-12-31"]
 {% endcapture %}
 {% include ft-chart.html id="ing-price" src="/assets/data/article-charts.json" label="Share price of ING against the AEX with its highest close of 2007, on 9 February, set to 100, 2007 to 2009 and 2007 to 2025" code=code_price mcp="What were the closing prices of ING (INGA.AS) and the AEX (^AEX) on 9 February 2007, 6 March 2009 and at the end of each year from 2007 to 2025, from Yahoo Finance?" %}
 
-**From its high of 9 February 2007 to its low on 6 March 2009, the ING share lost about 93% of its value, while the AEX lost about 61%.** On the Monday after the rescue the share rose by more than a quarter, and it did the same on the day of the mortgage deal in January. Neither stopped the fall for long. Once the state had settled that ING would survive, the open question for investors in the winter of 2008 and 2009 was how much of it would still belong to its shareholders.
+**From its high of 9 February 2007 to its low on 6 March 2009, the ING share lost about 93% of its value, while the AEX lost about 61%.** On the Monday after the rescue the share rose by more than a quarter, and it did the same on the day of the mortgage deal in January. Neither jump stopped the fall for long. Once the state had settled that ING would survive, the open question for investors in the winter of 2008 and 2009 was how much of it would still belong to its shareholders.
 
 ## Brussels Asked for a Split
 
-State aid in the European Union needs the approval of the European Commission, which asks a rescued company to give something up, so that it does not compete with its rivals on taxpayers' money. ING gave up half of its business. In October 2009 it announced that it would split the bank from its insurance and investment management businesses and sell those, sell ING Direct in the United States, and raise 7.5 billion euros from its own shareholders to pay back half of the state's money. In return the state accepted a premium of at most 13% on that half, instead of the 50% of the original deal.[^plan] On the day of the announcement the share fell by almost a fifth.
+State aid in the European Union needs the approval of the European Commission, which asks a rescued company to give something up, so that it does not compete with its rivals on taxpayers' money. ING gave up its whole insurance side. In October 2009 it announced that it would split off its insurance and investment management businesses and sell them, sell ING Direct in the United States, and raise 7.5 billion euros from its own shareholders to pay back half of the state's money. In return the state agreed that ING would pay at most 13% extra on that half, instead of the 50% of the original deal.[^plan] On the day of the announcement the share fell by almost a fifth.
 
-The sales took five years. ING Direct USA went to Capital One in 2012, the American insurance business was listed in New York in 2013 and the European one in Amsterdam in 2014, after which ING sold its remaining shares in both. What was left was a bank:
+The sales took until 2016. ING Direct USA went to Capital One in 2012, the American insurance business was listed in New York in 2013 and the European one in Amsterdam in 2014, after which ING sold its remaining shares in both. What was left was a bank:
 
 {% capture code_assets %}
 ```python
@@ -102,15 +104,15 @@ assets = (balance["Total Assets"] / 1e9).loc["2005":"2016"]
 {% endcapture %}
 {% include ft-chart.html id="ing-assets" src="/assets/data/article-charts.json" label="Total assets of ING at the end of each year in billions of euros, 2005 to 2016" code=code_assets mcp="What were the total assets of ING at the end of each year from 2005 to 2016 in euros, from FinancialModelingPrep?" %}
 
-**By the end of 2016 ING's balance sheet was about 845 billion euros, more than a third smaller than at the end of 2008.** The state was paid back in steps, and the last payment came in November 2014. In total ING paid 13.5 billion euros, interest and premiums included, for the 10 billion it had received.[^repay] The shareholders did far less well. The rights issue of December 2009 sold new shares to the existing shareholders below the market price, so those who did not pay in more owned a smaller part of the bank afterwards.
+**By the end of 2016 ING's balance sheet was about 845 billion euros, more than a third smaller than at the end of 2008.** The state was paid back in steps, and the last payment came in November 2014. In total ING paid 13.5 billion euros, interest and premiums included, for the 10 billion it had received.[^repay] The shareholders did far less well. In the rights issue of December 2009, ING sold new shares to its existing shareholders below the market price, so those who did not pay in more owned a smaller part of the bank afterwards.
 
-The bank that remained did well. In 2025 ING earned about 6.3 billion euros. A shareholder who bought in February 2007 and took up the new shares of 2009 was about 10% behind at the end of 2025, before dividends, while the AEX stood almost twice as high as it did then. Dividends narrow that gap. Even so, the shareholders of 2007 ended up owning a smaller part of a smaller company.
+The bank that remained did well. In 2025 ING earned about 6.3 billion euros. A shareholder who bought in February 2007 and took up the new shares of 2009 was still about 10% down at the end of 2025, before dividends, while the AEX stood almost twice as high as it did then. Dividends narrow that gap. Even so, what the shareholders of 2007 held at the end was a stake in a smaller company.
 
 ## Then and Now: TUI
 
-In the spring of 2020 the pandemic stopped travel, and TUI, the German tour operator with its own airlines, hotels and cruise ships, had almost no income for months. The German state helped in three rounds in 2020, with loans from the state bank KfW and money from the Economic Stabilisation Fund, partly in securities that could later be turned into shares.[^tui] As with ING, the state wanted its money back, and TUI paid it largely with new shares sold to its own shareholders.
+In the spring of 2020 the pandemic stopped travel, and TUI, the German tour operator with its own airlines, hotels and cruise ships, had almost no income for months. The German state helped in three rounds in 2020, with loans from the state bank KfW and money from the Economic Stabilisation Fund, partly in securities that could later be turned into shares.[^tui] As with ING, the state wanted its money back, and TUI paid it back largely by selling new shares to its own shareholders.
 
-TUI against the DAX, from the end of 2019:
+TUI's shares did not recover the way the DAX, Germany's main share index, did:
 
 {% capture code_then_now %}
 ```python

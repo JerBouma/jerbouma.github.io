@@ -30,13 +30,13 @@ On Sunday 20 June 1948 the American, British and French zones got a new currency
 
 ## Money That Could Not Buy Anything
 
-The German government paid for rearmament and then for the war largely by borrowing from the Reichsbank and from the banks. That created money, and normally so much new money pushes prices up. A price stop of November 1936 kept them where they were, and from the start of the war rationing decided who got what. Economists call this repressed inflation, money that is there but is not allowed to show up in prices.
+The German government paid for rearmament and then for the war largely by borrowing from the Reichsbank, its central bank, and from the other banks. That created money, and normally so much new money pushes prices up. A price stop of November 1936, a legal freeze on prices, kept them where they were, and from the start of the war rationing decided who got what. Economists call this repressed inflation, money that is there but is not allowed to show up in prices.
 
-**After the surrender the occupying powers kept the price stop and the ration cards, and the old money slowly stopped being money.** A worker was paid in Reichsmarks at the wages of 1936, and anything beyond the ration had to come from the black market at many times the legal price. Firms paid each other in goods and held on to their stocks, since a sale at the legal price brought in money that bought nothing. In May 1948 workers stayed away from their jobs for more than a full working day a week on average.[^henderson]
+**After the surrender the occupying powers kept the price stop and the ration cards, and the old money slowly stopped being money.** A worker was paid in Reichsmarks at the wages of 1936, and anything beyond the ration had to come from the black market at many times the legal price. Firms paid each other in goods and held on to what they had in store, since a sale at the legal price brought in money that bought nothing. In May 1948 workers stayed away from their jobs for more than a full working day a week on average.[^henderson]
 
 ## One Weekend Replaced the Money
 
-The western powers founded a new central bank, the Bank deutscher Länder, in March 1948, and the new notes had been printed in the United States. On the Sunday each person could hand in 40 Reichsmarks and get 40 Deutsche Marks for them. Wages, prices and rents went over at one for one, debts were cut to a tenth, and bank balances were converted at ten to one, with part of the new balance blocked and later cancelled.[^lutz] All through the war the money had piled up behind the frozen prices, and the reform took almost all of it away:
+The western powers founded a new central bank, the Bank deutscher Länder, in March 1948, and the new notes had been printed in the United States. On the Sunday each person could hand in 40 Reichsmarks and get 40 Deutsche Marks for them. Wages, prices and rents were converted at one for one, debts were cut to a tenth, and bank balances were converted at ten to one, with part of the new balance blocked and later cancelled.[^lutz] All through the war the money had piled up behind the frozen prices, and the reform took almost all of it away:
 
 {% capture code_money %}
 ```python
@@ -158,7 +158,7 @@ shares.index = shares.index.astype(str)
 
 ## Savers Paid, and the Reich's Debt Disappeared
 
-The other side of the old money was the debt. The banks, savings banks and insurers of Germany held claims on the Reich where their customers held deposits and policies, and the reform cancelled those claims. Most of what the Reich had borrowed for the war went with the old money:
+The other side of the old money was the Reich's debt. Against their customers' deposits and policies, German banks, savings banks and insurers held claims on the Reich, and the reform cancelled those claims. Most of what the Reich had borrowed for the war went with the old money:
 
 {% capture code_debt %}
 ```python
@@ -179,11 +179,11 @@ before_and_after = debt_to_gdp.loc[["1943", "1950"]]
 
 **In 1950 West Germany owed less than a fifth of a year's output, while Britain, which had won the war and honoured its bonds, owed more than twice its output.** So the new state started with a budget that had almost no interest to pay.
 
-Savers paid for that. A family with 10,000 Reichsmarks in the bank had 650 Deutsche Marks left, while the owner of a house, a factory or a block of shares kept it, with the mortgage or the bank loan on it cut to a tenth.[^lutz] A law of 1952 tried to repair part of it with a levy of half the value of the property people had owned at the reform, to be paid over 30 years to those who had lost theirs. The reform also split the country. The Soviet Union answered with a currency of its own in its zone and blocked the roads and railways to West Berlin a few days later.
+Savers paid for that. A family with 10,000 Reichsmarks in the bank had 650 Deutsche Marks left, while the owner of a house, a factory or a block of shares kept it, with the mortgage or the bank loan on it cut to a tenth.[^lutz] A law of 1952 tried to repair part of this. It put a levy of half their value on the property people had owned at the reform, to be paid over 30 years to those who had lost theirs. The reform also split the country. The Soviet Union answered with a currency of its own in its zone and blocked the roads and railways to West Berlin a few days later.
 
 ## Then and Now: Poland Freed Its Prices in 1990
 
-On 1 January 1990 Poland did the two things of 1948 on one day. The government of Tadeusz Mazowiecki, with Leszek Balcerowicz as finance minister, freed most prices, stopped the central bank from paying for the budget and fixed the zloty against the dollar.[^ls] Poland started from the same queues, empty shops and too much money. It kept its money, so prices had to take the place of the conversion:
+On 1 January 1990 Poland freed its prices and stabilised its money on one day. The government of Tadeusz Mazowiecki, with Leszek Balcerowicz as finance minister, freed most prices, stopped the central bank from paying for the budget and fixed the zloty against the dollar.[^ls] Poland started from the same queues, empty shops and too much money. Unlike West Germany it kept its old money, so higher prices had to do the work of the conversion:
 
 {% capture code_then_now %}
 ```python

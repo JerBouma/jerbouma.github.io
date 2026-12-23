@@ -29,7 +29,7 @@ This is the story of how an occupied country lost its currency, and of how long 
 
 ## The Occupiers Sent Their Bill to Athens
 
-The Greek state that stayed behind under the occupation had lost most of its tax income, and on top of its own spending it was made to pay for the German, Italian and Bulgarian troops. The Bank of Greece covered both by printing notes.[^lazaretou] With every new issue there was more money chasing fewer goods. How fast Greek prices rose, year by year:
+The Greek state that stayed behind under the occupation had lost most of its tax income. On top of its own spending, it was also made to pay for the German, Italian and Bulgarian troops. The Bank of Greece covered both by printing notes.[^lazaretou] With every new issue there was more money chasing fewer goods. How fast Greek prices rose, year by year:
 
 {% capture code_inflation %}
 ```python
@@ -54,13 +54,13 @@ times_1939_to_1946 = level.loc["1946"]
 {% endcapture %}
 {% include ft-chart.html id="grd-inflation" src="/assets/data/article-charts.json" label="Consumer price inflation in Greece per year, 1940 to 1950, and the consumer price level with 1939 at 1, 1939 to 1950, both on a log scale" code=code_inflation mcp="What was the yearly inflation rate of Greece in each year from 1939 to 1950 according to the Global Macro Database, and how many times higher was the price level of 1946 than that of 1939?" %}
 
-**By 1946 prices were about eight trillion times as high as before the war.** Prices already rose many times over in 1942, the year of the famine, but the worst came in the last year of the occupation. Economists call it hyperinflation when prices rise by more than half in a single month, and by that measure Greece was in one from late 1943 until the end of 1944.[^lazaretou]
+**By 1946 prices were about eight trillion times as high as before the war.** In 1942, the year of the famine, prices already rose many times over, but the worst came in the last year of the occupation. Economists call it hyperinflation when prices rise by more than half in a single month, and by that measure Greece was in one from late 1943 until the end of 1944.[^lazaretou]
 
-At the worst point, in October 1944, prices doubled about every four days.[^hanke] Money lost half its value in less than a week, so people spent it the moment they got it. Whoever could turned to British gold sovereigns and kept those in place of the notes. The drachma was still legal tender, and in November the Bank of Greece printed its largest note, for 100 billion drachmas.
+At the worst point, in October 1944, prices doubled about every four days.[^hanke] Money lost half its value in less than a week, so people spent it the moment they got it. Whoever could turned to British gold sovereigns, which are gold coins, and held on to those instead of notes. The drachma was still legal tender, and in November the Bank of Greece printed its largest note, for 100 billion drachmas.
 
 ## A Country That Lost Most of What It Made
 
-Printing money alone does not explain the size of it. At the same time there was less and less to buy. Greece had always imported much of its grain, and with the country cut into three zones under three occupiers, that grain no longer came in. Economists measure this with real GDP per person, the output of the economy after inflation divided by the number of people. How it fell in Greece, and in two other occupied countries:
+Printing money alone does not explain how far prices went. At the same time there was less and less to buy. Greece had always imported much of its grain, and with the country cut into three zones under three occupiers, that grain no longer came in. The usual measure of how much a country makes is real GDP per person, the output of the economy after inflation divided by the number of people. How far it fell in Greece, and in two other occupied countries:
 
 {% capture code_output %}
 ```python
@@ -91,11 +91,11 @@ prices_1946 = (1 + inflation.loc["1940":"1946"]).prod()
 
 **Output per person fell by almost three quarters during the occupation.** Most of that fall had already happened by 1942. The worst of the famine came in the first winter of the occupation, and the historian Violetta Hionidou estimates that the famine killed about 5% of the population.
 
-France and the Netherlands also paid occupation costs and also lost a large part of their output. Both were back above their pre-war level before the end of the 1940s, while Greece only got there in 1959. Yet prices there rose a few times over at most, nowhere near trillions of times. My reading is that the difference lies in what was left of the state. In France and the Netherlands the administration kept collecting taxes and most goods were sold at controlled prices. In Greece the state lost its income almost at once, so nearly all of the bill became new money. The data shows how large both falls were, and it can't prove that one caused the other.
+France and the Netherlands also paid occupation costs and also lost a large part of their output. Both were back above their pre-war level before the end of the 1940s, while Greece only got there in 1959. Yet prices in France and the Netherlands rose a few times over at most, nowhere near trillions of times. My reading is that the difference lies in what was left of the state. In France and the Netherlands the administration kept collecting taxes and most goods were sold at controlled prices. In Greece the state lost its income almost at once, so nearly all of the bill became new money. The data shows how large the falls in output were, but it can't prove what made prices behave so differently.
 
 ## The New Drachma Changed the Notes but Not the Budget
 
-The German army left Athens in October 1944, and the government came back from exile a week later. On 11 November 1944 it introduced a new drachma, worth 50 billion old ones. The database has no budget figures for the war years, so the chart can only show the years on either side. What the state collected and spent before the war and after it:
+The German army left Athens in October 1944, and the government came back from exile a week later. On 11 November 1944 it introduced a new drachma, worth 50 billion old ones. The database has no budget figures for the war years. What the state collected and spent before the war and after it:
 
 {% capture code_budget %}
 ```python
@@ -120,13 +120,13 @@ deficit_1953_to_1960 = budget["Deficit"].loc["1953":"1960"].mean()
 {% endcapture %}
 {% include ft-chart.html id="grd-budget" src="/assets/data/article-charts.json" label="Government revenue and spending of Greece as a share of GDP, 1932 to 1960, with no figures for 1940 to 1947, and the government deficit as a share of GDP, 1948 to 1960" code=code_budget mcp="What were the government revenue, government expenditure and government deficit of Greece as a share of GDP in 1939 and in each year from 1948 to 1960 according to the Global Macro Database?" %}
 
-**Three years after the war the state still collected a third less of a much smaller economy than in 1939.** That gap is why the reform of November 1944 did not hold. It changed the currency and left taxes and spending as they were. In the first two months the government's receipts covered barely 2% of what it spent, the limit on borrowing from the central bank was soon broken, and prices started rising again.[^makinen]
+**Three years after the war the state's revenue, as a share of the economy, was still a third lower than in 1939, and the economy itself was much smaller.** A gap like this is why the reform of November 1944 did not hold. It changed the currency and left taxes and spending as they were. In the first two months the government's receipts covered barely 2% of what it spent, the limit on borrowing from the central bank was soon broken, and prices started rising again.[^makinen]
 
-A second attempt came in the summer of 1945 under Kyriakos Varvaressos, who devalued the drachma. Receipts improved, but not by enough, and he resigned within a few months. The third attempt, an agreement with Britain early in 1946, came with a British loan behind the notes, a Currency Committee whose members all had to agree before any new money was issued, and sales of gold sovereigns by the central bank.[^makinen] It nearly worked. Then civil war broke out, and it lasted until 1949.
+A second attempt came in the summer of 1945 under Kyriakos Varvaressos, who devalued the drachma, lowering its value against other currencies. Receipts improved, but not by enough, and he resigned within a few months. The third attempt was an agreement with Britain early in 1946. It came with a British loan behind the notes, a Currency Committee whose members all had to agree before any new money was issued, and sales of gold sovereigns by the central bank.[^makinen] It nearly worked. Then civil war broke out, and it lasted until 1949.
 
 ## Foreign Aid Bought the Time to Fix the Budget
 
-The deficits of the civil war years were still large, and this time they did not bring the hyperinflation back. A large part of the difference was money from abroad. In March 1947 President Truman asked Congress for aid to Greece and Turkey, and the Marshall Plan followed a year later.[^truman] From then on much of the gap in the budget was filled with money from outside instead of new notes. How prices behaved once the aid arrived, and in the decades after:
+The deficits of the civil war years were still large, and this time they did not bring the hyperinflation back. A large part of the reason was money from abroad. In March 1947 President Truman asked Congress for aid to Greece and Turkey, and the Marshall Plan followed a year later.[^truman] From then on much of the gap in the budget was filled with money from outside instead of new notes. How prices behaved once the aid arrived, and in the decades after:
 
 {% capture code_after %}
 ```python
@@ -154,15 +154,15 @@ in_2022_and_2025 = to_2025.loc[["2022", "2025"]]
 {% endcapture %}
 {% include ft-chart.html id="grd-after" src="/assets/data/article-charts.json" label="Consumer price inflation in Greece per year, 1947 to 1960 and 1947 to 2025, and government debt of Greece as a share of GDP, 1927 to 1960, with no figures for 1940 to 1947" code=code_after mcp="What was the yearly inflation rate of Greece in each year from 1947 to 2025 and its government debt to GDP ratio in 1939, 1948 and 1955 according to the Global Macro Database?" %}
 
-**Prices settled only once the budget did, and that took until the mid-1950s.** In the years of the civil war prices still rose by more than a tenth in most years, which is high but a different thing from prices doubling every few days. Once the fighting was over, the government closed most of its deficit, devalued once more and introduced yet another drachma. From 1955 inflation stayed under 6% a year, more than ten years after the first new drachma.
+**Prices settled only once the budget did, and that took until the mid-1950s.** In the years of the civil war prices still rose by more than a tenth in most years, which is high but a different thing from prices doubling every few days. Once the fighting was over, the government closed most of its deficit, devalued once more and introduced yet another drachma. From 1955, more than ten years after the first new drachma, inflation stayed under 6% a year.
 
 The government debt shows who paid for the war in the end. The government owed about seven tenths of a year's GDP before the war, and a small fraction of that after it. A debt in drachmas does not survive a price level that is trillions of times higher, and neither does a bank deposit, an insurance policy or a pension. The state came out of the hyperinflation almost without domestic debt, and the people who had saved in drachmas came out without their savings. That loss is never made good once prices settle down.
 
-The calm of the 1950s did not last. After 1973, when the Arab oil embargo quadrupled the price of oil, Greek inflation went above a quarter in a year and stayed in double digits for about twenty years. It came down in the 1990s as Greece prepared to join the euro, which it did in 2001, and prices even fell for a few years during the [debt crisis that began in 2010](/articles/greek-debt-crisis-2010). The jump in energy prices after Russia invaded Ukraine pushed it above 9% in 2022, and in 2025 prices in Greece rose 2.9%.
+Prices stayed calm until the early 1970s. After 1973, when the Arab oil embargo quadrupled the price of oil, Greek inflation went above a quarter in a year and stayed in double digits for about twenty years. It came down in the 1990s as Greece prepared to join the euro, which it did in 2001. Prices even fell for a few years during the [debt crisis that began in 2010](/articles/greek-debt-crisis-2010). The jump in energy prices after Russia invaded Ukraine pushed it above 9% in 2022, and in 2025 prices in Greece rose 2.9%.
 
 ## Then and Now: Venezuela Got There Without a War
 
-In 2018 prices in Venezuela rose about as much in a year as Greek prices had in 1944, and no army had occupied the country. Oil brought in nearly all of its exports and a large part of the government's income, and in [the oil price fall that began in 2014](/articles/oil-price-crash-2014) a barrel lost more than half its price. How the two hyperinflations compare, year by year:
+In 2018 prices in Venezuela rose about as much in a year as Greek prices had in 1944, and no army had occupied the country. Oil brought in nearly all of its exports and a large part of the government's income. In [the oil price fall that began in 2014](/articles/oil-price-crash-2014) a barrel lost more than half its price. How the two hyperinflations compare, year by year:
 
 {% capture code_then_now %}
 ```python
@@ -214,7 +214,7 @@ brent_2016 = brent.loc["2016-01":"2016-12"].mean()
 {% endcapture %}
 {% include ft-chart.html id="grd-then-now" src="/assets/data/article-charts.json" label="Consumer price inflation in Greece by years since 1944 and in Venezuela by years since 2018 on a log scale, real GDP per person over the ten years after 1939 and 2013 with those years at 100, and government revenue and spending of Venezuela as a share of GDP, 2008 to 2023" code=code_then_now mcp="What was the yearly inflation rate of Venezuela in each year from 2014 to 2023, and what were its government revenue and government expenditure as a share of GDP in each of those years, according to the Global Macro Database?" %}
 
-**Venezuela's government lost most of its income, kept spending, and had the central bank print the difference.** Revenue went from about a third of GDP to under a tenth within seven years, while spending stayed far higher.[^venezuela] This is the picture that is missing for Greece, where nobody kept national accounts during the occupation. Output fell almost exactly as far as it had in Greece.
+**Venezuela's government lost most of its income, kept spending, and had the central bank print the difference.** Revenue went from about a third of GDP to under a tenth within seven years, while spending stayed far higher.[^venezuela] For Greece this picture is missing, because nobody kept national accounts during the occupation. In Venezuela, output per person fell almost exactly as far as it had in Greece.
 
 Venezuela also took zeros off its currency, twice, and as in Greece in November 1944 that did not stop the rise. Inflation only came down after the government dropped most of its price controls, let people pay in dollars and cut its spending hard. Five years on, Venezuela's prices still rose by more than 300% a year, far more than Greece's had. Greece had foreign aid to carry it through the years it could not cover its budget itself, and Venezuela had no such lender.
 

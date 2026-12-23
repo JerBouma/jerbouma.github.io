@@ -8821,7 +8821,7 @@ b = \left(2 \cdot n \cdot \pi^{-} - \theta^{2} \cdot (\pi^{+} - \pi^{-})\right) 
 $$
 
 $$
-c = n \cdot \pi^{-}^{2}
+c = n \cdot \left(\pi^{-}\right)^{2}
 $$
 
 $$

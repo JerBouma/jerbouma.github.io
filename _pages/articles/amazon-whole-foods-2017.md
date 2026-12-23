@@ -24,15 +24,15 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-Before the market opened on Friday 16 June 2017, Amazon said it would buy Whole Foods Market, the American chain of organic supermarkets, for $42 a share in cash. Including Whole Foods' net debt the deal was worth about $13.7 billion, by far the largest purchase Amazon had made.[^deal] Within minutes the shares of America's grocers were falling, and by the close Kroger, Costco, Walmart and Target were together worth about $20 billion less than the day before.
+Before the market opened on Friday 16 June 2017, Amazon said it would buy Whole Foods Market, the American chain of organic supermarkets, for $42 a share in cash. Including Whole Foods' net debt, the deal was worth about $13.7 billion, by far the largest purchase Amazon had ever made.[^deal] Within minutes the shares of America's grocers were falling, and by the close Kroger, Costco, Walmart and Target were together worth about $20 billion less than the day before.
 
-Was the fear justified? On the day, investors acted as if Amazon would do to food what it had done to books. Over the next eight years it didn't: Kroger's sales kept growing, and Amazon's own stores never made up more than a small part of its business. When a company with a large balance sheet enters a low-margin industry, the threat gets priced in on the first day, while the damage depends on what the newcomer does next. The figures are the share prices of Amazon and its rivals from 2017 to 2025, the accounts of Kroger and Costco, and Amazon's revenue from its physical stores from 2017 to 2025.
+Was the fear justified? On the day, investors acted as if Amazon would do to food what it had done to books. Over the next eight years that didn't happen. Kroger's sales went on to grow, and Amazon's own stores never made up more than a small part of its business. When a company with a large balance sheet enters a low-margin industry, the threat gets priced in on the first day, while the damage depends on what the newcomer does next. To check this I use the share prices of Amazon and its rivals, the accounts of Kroger and Costco, and Amazon's revenue from its physical stores, up to 2025.
 
 ## Whole Foods Was Looking for a Way Out
 
-Whole Foods had grown for almost four decades by selling organic food at prices its customers were willing to pay. By 2016 that was harder. Conventional supermarkets, Costco and Walmart had added organic ranges of their own, often for less, and sales in Whole Foods stores open at least a year had fallen in every quarter for more than a year. In April 2017 the activist fund Jana Partners disclosed a stake of more than 8% and said it wanted to talk about the company's future, including a possible sale.[^jana]
+Whole Foods had grown for almost four decades by selling organic food at prices its customers were willing to pay. By 2016 that had become harder. Conventional supermarkets, Costco and Walmart had added organic ranges of their own, often at lower prices. Sales in Whole Foods stores open at least a year had been falling, quarter after quarter, for more than a year. In April 2017 the activist fund Jana Partners disclosed a stake of more than 8% and said it wanted to talk about the company's future, including a possible sale.[^jana]
 
-In May Whole Foods replaced part of its board and promised lower prices, and a few weeks later it had agreed to sell to Amazon instead. For Amazon the deal brought more than 460 stores in the United States, Canada and the United Kingdom, a brand that well-off shoppers trusted, and about $16 billion of yearly sales.[^deal] It had sold groceries online for a decade without making much of a dent, as most people still wanted to pick their own fruit and meat.
+In May Whole Foods replaced part of its board and promised lower prices, and a few weeks later it had agreed to sell to Amazon instead. For Amazon the deal brought more than 460 stores in the United States, Canada and the United Kingdom, a brand that well-off shoppers trusted, and about $16 billion of yearly sales.[^deal] Amazon had sold groceries online for a decade without making much of a dent, as most people still wanted to pick their own fruit and meat.
 
 ## Grocers Lost More Than Amazon Paid
 
@@ -59,11 +59,11 @@ moved = shares * (close.loc["2017-06-16"] - close.loc["2017-06-15"]).reindex(sha
 {% endcapture %}
 {% include ft-chart.html id="wfm-day" src="/assets/data/article-charts.json" label="Share prices of Amazon, Kroger and Costco, 15 June 2017 set to 100, June to September 2017 and 2017 to 2025" code=code_day mcp="What were the daily closing prices of Amazon (AMZN), Kroger (KR), Costco (COST), Walmart (WMT), Target (TGT) and the S&P 500 (^GSPC) from 1 June to 29 September 2017, rebased to 100 on 15 June 2017?" %}
 
-**On 16 June 2017 Amazon's shares rose 2.4%, adding about $12 billion to its market value, close to the price it had agreed to pay.** Kroger fell another 9%, Costco 7% and Walmart 5%. Investors had in effect handed Amazon the shop for free and charged its rivals for it.
+**On 16 June 2017 Amazon's shares rose 2.4%, adding about $12 billion to its market value, close to the price it had agreed to pay.** The shares of its rivals dropped, with Kroger down another 9%. Investors had in effect handed Amazon the shop for free and charged its rivals for it.
 
-The second blow came in August. On the 24th Amazon said the deal would close the following Monday and that Whole Foods would cut its prices on bananas, eggs, salmon and other staples from that day, with Prime, its paid membership, to become the store's loyalty scheme.[^close] Kroger fell 8% and Costco 5%. By the end of September Kroger's shares were a third below their level before its own warning.
+The second blow came in August. On the 24th Amazon said the deal would close the following Monday and that Whole Foods would cut its prices on bananas, eggs, salmon and other staples from that day. Prime, Amazon's paid membership, was to become the stores' loyalty scheme.[^close] Kroger fell 8% and Costco 5%. By the end of September Kroger's shares were a third below their level before its own warning.
 
-The fear faded slowly. Kroger's shares were back at their level of mid-June 2017 for good only in early 2020. By December 2025 they had about doubled from there, while the S&P 500 had almost tripled and Costco had done as well as Amazon.
+The fear faded slowly. Only in the spring of 2020 did Kroger's shares get back, for good, to where they stood before its own warning. By December 2025 they had about doubled from that level. Over the same years the S&P 500 had almost tripled, and Costco had done as well as Amazon.
 
 ## Kroger Kept Selling, at a Thinner Margin
 
@@ -87,13 +87,13 @@ revenue_billions = revenue / 1e9
 {% endcapture %}
 {% include ft-chart.html id="wfm-grocers" src="/assets/data/article-charts.json" label="Operating margin and revenue of Kroger and Costco, fiscal years 2013 to 2024" code=code_grocers mcp="What were the yearly revenue and operating income of Kroger (KR) and Costco (COST) from fiscal 2013 to 2024, and their operating margin?" %}
 
-**Kroger's operating margin fell from 3% in the year before the deal to below 2% in 2019, while its revenue kept rising.** Costco, which sells in bulk to members who pay a yearly fee, kept its margin above 3% throughout and grew far faster.
+**Kroger's operating margin fell from 3% in the year before the deal to below 2% in 2019, even though it was selling more than before.** Costco, which sells in bulk to members who pay a yearly fee, kept its margin above 3% in the years after the deal and grew far faster.
 
-The accounts show when Kroger's margin fell, not why. Part of the fall came from one-off charges, and the price cuts had started before Amazon made its offer. My reading is that the deal made Kroger spend more, and sooner, on lower prices and on online orders than it would have done otherwise. That cost it more than the customers it lost. By 2024 its margin was back above 2.5%, on sales almost a third higher than in 2016.
+The accounts show when Kroger's margin fell, not why. Part of the fall came from one-off charges, and the price cuts had started before Amazon made its offer. My reading is that the deal made Kroger spend more, and sooner, on lower prices and on online orders than it would have done otherwise. That spending cost Kroger more than any loss of customers did. By 2024 its margin was back above 2.5%, on sales more than a quarter higher than in 2016.
 
 ## Whole Foods Stayed a Small Part of Amazon
 
-Amazon reports the sales in its own shops as physical stores, and most of that is Whole Foods. Groceries ordered online and delivered from a Whole Foods count as online sales, so the figure misses part of what the stores did for Amazon:
+Amazon reports the sales in its own shops under the heading 'physical stores', and most of those sales come from Whole Foods. Groceries ordered online and delivered from a Whole Foods count as online sales, so the figure misses part of what the stores did for Amazon:
 
 {% capture code_stores %}
 ```python
@@ -114,7 +114,7 @@ share = products.loc["Physical Stores", "2018":"2025"] / income.loc["Revenue", "
 
 **In 2025 Amazon's physical stores brought in $22.6 billion, about 3% of its revenue, against 7% in 2018, their first full year.** Sales in the stores grew by about a third in seven years, while Amazon as a whole grew more than threefold.
 
-Amazon did cut prices, but never deep enough to start the price war the market had feared on the first day. Running supermarkets turned out to be a slow business, even for Amazon. What it did get was a network of shops close to well-off customers, which it used for deliveries, returns and to sign people up for Prime. For Kroger and Costco the competitor that mattered most was still Walmart.
+Amazon did cut prices, but never deep enough to start the price war the market had feared on the first day. Running supermarkets turned out to be a slow business, even for Amazon. What it did get was a network of shops close to well-off customers, which it used to handle deliveries and returns and to sign people up for Prime. For Kroger and Costco the competitor that mattered most was still Walmart.
 
 ## Then and Now: PillPack and the Drugstores
 
@@ -136,7 +136,7 @@ june_july = rebased.loc[:"2018-07-31"]
 {% endcapture %}
 {% include ft-chart.html id="wfm-then-now" src="/assets/data/article-charts.json" label="Share prices of CVS and Walgreens against the S&P 500, 27 June 2018 set to 100, June and July 2018 and 2018 to 2025" code=code_then_now mcp="What were the closing prices of CVS Health (CVS), Walgreens Boots Alliance (WBA) and the S&P 500 (^GSPC) from 1 June 2018 to 31 December 2025, rebased to 100 on 27 June 2018?" %}
 
-**By the time Walgreens was taken private in August 2025, its shares had lost more than four fifths of their value since the day before the PillPack deal.**[^sycamore] CVS ended 2025 about an eighth higher, while the S&P 500 had more than doubled. Two drugstores fell by much the same on the same morning and then went very different ways, and Amazon's pharmacy, which never grew large enough to be reported on its own, had little to do with either. Walgreens' fall came mostly from its own business, with thinner margins on prescriptions and large losses on VillageMD, a chain of doctors' clinics it had bought into.
+**By the time Walgreens was taken private in August 2025, its shares had lost more than four fifths of their value since the day before the PillPack deal.**[^sycamore] CVS ended 2025 about an eighth higher, while the S&P 500 had more than doubled. The two drugstores both fell on the same morning and then went very different ways. Amazon's pharmacy, which never grew large enough to be reported on its own, had little to do with either. Walgreens' fall came mostly from its own business, with thinner margins on prescriptions and large losses on VillageMD, a chain of doctors' clinics it had bought into.
 
 Both deals went the same way. The market marked down every incumbent on the day Amazon arrived, and Amazon then found the business about as hard as they did. For a company facing such a newcomer I would watch the incumbent's operating margin, which shows how much it gives up to defend itself, and the newcomer's own segment revenue, which shows whether it is winning customers at all.
 

@@ -26,7 +26,7 @@ cover:
 
 In 1979 Texas Instruments started selling a home computer, the TI 99/4, for $1,150. Four years later it was selling the successor, the 99/4A, for less than $100, in a price war with Commodore that it could not win. Commodore's machine was newer and cheaper to build, and TI was by then probably losing money on every computer it sold. After an operating loss of $330 million in the third quarter of 1983, TI said in the last week of October that it would leave the home computer market.[^cc]
 
-How does a company that made its name with calculators and gadgets end up as one of the most profitable chipmakers in the world? Texas Instruments did it by leaving almost everything that was not an analog chip: home computers in 1983, defence electronics in 1997, memory chips in 1998 and chips for smartphones in 2012. By 2015 it kept 58 cents of every dollar of sales after the cost of making its products, against about 34 cents in the mid-1990s. The figures are TI's accounts from 1985 to 2025 and its share price from 1980 to 2025.
+How does a company that made its name with calculators and gadgets end up as one of the most profitable chipmakers in the world? Texas Instruments did it by leaving almost every business that was not analog chips: home computers in 1983, defence electronics in 1997, memory chips in 1998 and chips for smartphones in 2012. By 2015 it kept 58 cents of every dollar of sales after the cost of making its products, against about 34 cents in the mid-1990s. The figures are TI's accounts from 1985 to 2025 and its share price from 1980 to 2025.
 
 ## Investors Cheered the Exit
 
@@ -71,9 +71,9 @@ by_segment = segments.loc[:, "2011":"2025"]
 {% endcapture %}
 {% include ft-chart.html id="txn-revenue" src="/assets/data/article-charts.json" label="Revenue of Texas Instruments, 1994 to 2015, and by product line, 2011 to 2025" code=code_revenue mcp="What was the yearly revenue of Texas Instruments (TXN) from 1994 to 2015, and its revenue by segment (Analog, Embedded Processing, Wireless and other) from 2011 to 2025?" %}
 
-**Revenue was about the same in 2015 as in 1995, at around $13 billion against $11 billion, after twenty years of selling businesses.** TI sold its car and industrial sensors to Bain Capital in 2006, and in 2011 it bought the biggest piece in the other direction: National Semiconductor, an analog chipmaker, for $6.5 billion in cash.[^nsm] In 2012 it stopped making chips for smartphones and tablets, a market where large customers were starting to design their own.[^tenk12] Analog chips went from under half of TI's revenue in 2011 to about two thirds in 2015.
+**After twenty years of selling businesses, revenue was about the same: around $13 billion in 2015 against $11 billion in 1995.** TI sold its car and industrial sensors to Bain Capital in 2006, and in 2011 it made its biggest move in the other direction: it bought National Semiconductor, an analog chipmaker, for $6.5 billion in cash.[^nsm] In 2012 it stopped making chips for smartphones and tablets, a market where large customers were starting to design their own.[^tenk12] Analog chips went from under half of TI's revenue in 2011 to about two thirds in 2015.
 
-## Analog Chips Doubled the Profit Margin
+## Analog Chips Nearly Doubled the Gross Margin
 
 An analog chip deals with the real world: it turns sound, heat, pressure or light into signals, and manages the power in anything from a car to a factory robot. TI sold more than 100,000 different chips, and its high-performance analog products often stay on the market for more than ten years.[^tenk13] A chip that a car maker designs into a model keeps selling for as long as that model is built. The margins show what that is worth:
 
@@ -93,7 +93,7 @@ operating_margin = income.loc["Operating Income", "1985":"2025"] / revenue
 {% endcapture %}
 {% include ft-chart.html id="txn-margins" src="/assets/data/article-charts.json" label="Gross and operating margin of Texas Instruments, 1985 to 2015 and 1985 to 2025" code=code_margins mcp="What were the gross margin and the operating margin of Texas Instruments (TXN) in each year from 1985 to 2025?" %}
 
-**In the five years to 1998 TI kept on average about 34 cents of every dollar of sales after the cost of making its products, and in 2015 it kept 58.** The operating margin, what is left after research, sales and overheads too, went from about 7% to 33% over the same years. Before that, with calculators, defence and memory chips under one roof, TI had an operating loss in three of the seven years from 1985 to 1991. The dip in 2011 and 2012 came in the years it took over National Semiconductor and closed down its phone chips.
+**In the five years to 1998 TI kept on average about 34 cents of every dollar of sales after the cost of making its products, and in 2015 it kept 58.** The operating margin, which is what is left after research, sales and overheads as well, went from about 7% to 33% over the same years. Before that, with calculators, defence and memory chips under one roof, TI had an operating loss in three of the seven years from 1985 to 1991. The dip in 2011 and 2012 came in the years it took over National Semiconductor and closed down its phone chips.
 
 In 2025 Texas Instruments had revenue of $17.7 billion, of which analog chips were close to four fifths, and a gross margin of 57%. That is well below the record of almost 69% in 2022, when chips were scarce after the pandemic, and about where it was in 2015.
 
@@ -119,7 +119,7 @@ paid_out = -(cash_flow.loc["Dividends Paid", "1989":"2025"] + cash_flow.loc["Com
 {% endcapture %}
 {% include ft-chart.html id="txn-cash" src="/assets/data/article-charts.json" label="Capital spending of Texas Instruments as a share of revenue and free cash flow, 1989 to 2025" code=code_cash mcp="What were the capital expenditure, free cash flow, dividends paid and share buybacks of Texas Instruments (TXN) in each year from 1989 to 2025, and capital expenditure as a share of revenue?" %}
 
-**From 1989 to 2001 TI spent on average about 14% of its revenue on factories and equipment, and from 2012 to 2020 less than 5%.** In 2015 it had free cash flow, the cash left after that spending, of $3.7 billion, close to 29% of revenue. It paid out more than that to shareholders in dividends and buybacks in most of those years.
+**From 1989 to 2001 TI spent on average about 14% of its revenue on factories and equipment, and from 2012 to 2020 less than 5%.** In 2015 it had free cash flow, the cash left after that spending, of $3.7 billion, close to 29% of revenue. In most years from 2012 to 2020 it paid out more than its free cash flow to shareholders as dividends and share buybacks.
 
 From 2021 the spending went up again. TI bought a factory from Micron in Lehi, Utah, and started building new ones in Texas, to make more of its chips itself on 300-millimetre wafers. From 2023 to 2025 it spent more than a quarter of its revenue on factories each year. In 2025 its free cash flow was $2.6 billion, less than half of the $6.3 billion of 2021.
 
@@ -172,7 +172,7 @@ rebased = close / close.iloc[0] * 100
 {% endcapture %}
 {% include ft-chart.html id="txn-then-now" src="/assets/data/article-charts.json" label="Infineon's gross and operating margin, fiscal years 2007 to 2019, and its share price against the DAX from 9 August 2006 to 30 December 2019" code=code_then_now mcp="What were the gross margin and operating margin of Infineon (IFX.DE) in each fiscal year from 2007 to 2019, and its daily closing prices and those of the DAX (^GDAXI) from 9 August 2006 to 30 December 2019, rebased to 100 on 9 August 2006?" %}
 
-**Infineon's operating margin went from about 3% in the year to September 2007 to between 9% and 19% in every year from 2010 to 2019.** On the way it came close to the edge: in March 2009 its shares had lost about 95% of their value since Qimonda's listing. By the end of 2019 they stood almost three times higher than on that day in 2006, ahead of the DAX, which includes dividends.
+**Infineon's operating margin went from about 3% in the year to September 2007 to between 9% and 19% in every year from 2010 to 2019.** On the way it came close to the edge: in March 2009 its shares had lost about 95% of their value since Qimonda's listing. By the end of 2019 they stood at almost three times their price on the day of that listing, ahead of the DAX, which includes dividends.
 
 Both companies left businesses where they had to win on price every year and kept the chips that customers design in and then buy for years. For a chipmaker like this I would look at the gross margin and at capital spending as a share of revenue first. A falling margin means prices are under pressure, and high spending means the cash for shareholders has to wait.
 

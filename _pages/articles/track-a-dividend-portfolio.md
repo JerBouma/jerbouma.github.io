@@ -13,10 +13,10 @@ collection: article
 series: howto
 tags: [Fundamental Analysis, Finance How-to]
 share: true
-standfirst: "A dividend is only worth its yield if the company can keep paying it. Whether it can is in four numbers you can follow for every holding: the yield, the share of profit and of free cash flow that goes out, and how fast the dividend grows. In Python, each is one method call."
+standfirst: "A dividend is only worth its yield if the company can keep paying it. Whether it can shows in four numbers you can follow for every holding: the yield, the share of profit and of free cash flow that goes out, and how fast the dividend grows. In Python, each is one method call."
 key_points:
-  - "Six well-known US dividend payers yielded 3.0% on average at the end of 2025. The highest yields of 2022, Intel and 3M, were the two dividends that were cut within two years."
-  - "Intel's free cash flow turned negative in 2022, a year before it cut its dividend by two thirds. Its payout of profit, 75% that year, didn't look alarming on its own."
+  - "Six well-known US dividend payers yielded 3.0% on average at the end of 2025. Intel and 3M, two of the three highest yields of 2022, both cut their dividend within two years."
+  - "Intel's free cash flow turned negative in 2022, before it cut its dividend by two thirds in February 2023. Its payout of profit, 75% that year, didn't look alarming on its own."
   - "One-off charges can make a dividend look unaffordable: the US tax reform of 2017 lifted Coca-Cola's average payout over 2015 to 2025 from 82% to 120% of its profit."
 image: /assets/images/articles/track-a-dividend-portfolio/cover.jpg
 cover:
@@ -28,9 +28,9 @@ cover:
   creator: "National Photo Company"
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
-At the end of 2022 Intel's shares yielded 5.5%, more than Coca-Cola, PepsiCo or Johnson & Johnson and second only to Verizon among the companies in this article. Two months later Intel cut its dividend by about two thirds, and from the end of 2024 it stopped paying one at all. A shareholder who had bought it for the income ended up with almost none.
+At the end of 2022 Intel's shares yielded 5.5%, more than Coca-Cola, PepsiCo or Johnson & Johnson and second only to Verizon among the companies in this article. Two months later Intel cut its dividend by about two thirds, and from the end of 2024 it paid none at all. A shareholder who had bought it for the income ended up without any.
 
-The yield alone doesn't tell you which dividends a company can keep paying, and in Intel's case it pointed the wrong way, since it was high because the share price had fallen. How much of its profit and its free cash flow a company pays out says far more, and so does whether the dividend has been growing. Intel's free cash flow had already turned negative in 2022. With the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, each of these is one method call for every company you hold. Below are four worked examples on six well-known US dividend payers, with their fiscal years from 2015 to 2025, and a section on the numbers that can mislead.
+The yield alone doesn't tell you which dividends a company can keep paying, and in Intel's case it pointed the wrong way, since it was high because the share price had fallen. Far more telling are how much of its profit and of its free cash flow (the cash left after investments) a company pays out, and whether the dividend has been growing. Intel's free cash flow had already turned negative in 2022. With the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, each of these is one method call for every company you hold. Below are four worked examples on six well-known US dividend payers, with their fiscal years from 2015 to 2025, and a section on the numbers that can mislead.
 
 <div class="ca-strip">
   <div><strong>6 companies</strong><span>Coca-Cola, PepsiCo, Johnson &amp; Johnson, Verizon, 3M and Intel</span></div>
@@ -112,7 +112,7 @@ dividend_yield = toolkit.ratios.get_dividend_yield()
 dividend_yield.mean()
 ```
 
-The three steady payers stayed close to 3% for most of the decade, while the three highest yields moved far more:
+The three steady payers stayed close to 3% for most of the decade, while the yields of Verizon, 3M and Intel moved far more:
 
 {% capture code_yield %}
 ```python
@@ -132,7 +132,7 @@ portfolio_yield = dividend_yield.mean()
 
 The six together yielded 3.0% at the end of 2025. The average peaked at 4.1% at the end of 2022, and most of that rise came from Intel and 3M, whose shares had fallen. Those two were the dividends that were cut within the next two years. Verizon yielded the most for the whole decade, at 6.7% in 2025, and kept paying.
 
-PepsiCo shows the other way a yield can rise. Its dividend grew every year, and still its yield went from 2.5% at the end of 2022 to 3.9% at the end of 2025, because its shares ended about a fifth lower. A rising yield can be a growing dividend or a falling price, and only the second needs a closer look at the company. Next to that, a high yield didn't mean a higher return in these years: when I [sorted the Dow stocks into groups on their valuation ratios](/articles/sort-stocks-into-value-portfolios), the companies with the highest dividend yield more often did worse over the following year.
+PepsiCo shows the other way a yield can rise. Its dividend grew every year, and still its yield went from 2.5% at the end of 2022 to 3.9% at the end of 2025, because its shares ended about a fifth lower. A rising yield can come from a growing dividend or from a falling price, and only the second needs a closer look at the company. Next to that, a high yield didn't mean a higher return in these years: when I [sorted the Dow stocks into groups on their valuation ratios](/articles/sort-stocks-into-value-portfolios), the companies with the highest dividend yield more often did worse over the following year.
 
 <div class="ca-take"><p>Read a high yield as a question about the price: did the dividend rise, or did the shares fall?</p></div>
 
@@ -165,7 +165,7 @@ cash_payout_ratio = toolkit.ratios.get_free_cash_flow_payout_ratio()
 
 Verizon, with the highest yield, paid out 67% of its profit and 58% of its free cash flow in 2025, so its dividend was covered by the cash the business made. Johnson & Johnson paid out less than half of its profit that year. PepsiCo is the one to watch. It paid out about all of its free cash flow in 2024 and 2025, and 93% of its profit in 2025. A company can keep that up for a while, but it leaves little room if profits fall.
 
-Coca-Cola's cash payout jumped to 176% in 2024 and 166% in 2025. In 2024 it paid a deposit of $6.0 billion to the IRS over a tax dispute, and in 2025 a payment of $6.1 billion for fairlife, the milk company it bought in 2020. Without those two payments its free cash flow covered the dividend with room to spare.
+Coca-Cola's payout of free cash flow jumped to 176% in 2024 and 166% in 2025. In 2024 it paid a deposit of $6.0 billion to the IRS over a tax dispute, and in 2025 a payment of $6.1 billion for fairlife, the milk company it bought in 2020. Without those two payments its free cash flow covered the dividend with room to spare.
 
 <div class="ca-take"><p>Check the payout on cash next to the payout on profit, and look up the reason before you trust a single year.</p></div>
 
@@ -179,7 +179,7 @@ John Lintner found in 1956 that managers raise the dividend only when they belie
 toolkit.ratios.get_dividend_growth(years=5)
 ```
 
-PepsiCo raised its dividend fastest, and Verizon, with the highest yield, slowest:
+Among the four that didn't cut, PepsiCo raised its dividend fastest, and Verizon, with the highest yield, slowest:
 
 {% capture code_growth %}
 ```python
@@ -195,11 +195,11 @@ yearly_growth = toolkit.ratios.get_dividend_growth()
 {% endcapture %}
 {% include ft-chart.html id="divhow-growth" src="/assets/data/article-charts.json" label="Growth of the dividend per share" code=code_growth mcp="By how much per year did the dividend per share of Coca-Cola, PepsiCo, Johnson and Johnson, Verizon, 3M and Intel (KO, PEP, JNJ, VZ, MMM, INTC) grow over the five years to 2025, and what was the growth of KO, PEP and VZ in each year from 2016 to 2025?" %}
 
-PepsiCo's dividend grew 6.9% a year over the five years, Verizon's 1.9%. At those rates PepsiCo's dividend doubles in about ten years and Verizon's in more than 35. The gap in yield between the two narrows every year, which makes the choice one between more cash now and more cash later. Coca-Cola and Johnson & Johnson sit in between, at 4.5% and 5.2% a year.
+PepsiCo's dividend grew 6.9% a year over the five years, Verizon's 1.9%. At those rates PepsiCo's dividend doubles in about ten years and Verizon's in more than 35. If those rates hold, the income from PepsiCo catches up a little with that from Verizon every year, so the choice is between more cash now and more cash later. Coca-Cola and Johnson & Johnson sit in between, at 4.5% and 5.2% a year.
 
-The yearly growth shows how steady those raises were: Verizon added about 2% every single year, and Coca-Cola slowed to about 2.5% a year from 2019 to 2021 before speeding up again. 3M and Intel are below zero over the five years because of their cuts.
+The yearly growth shows how steady those raises were: Verizon added about 2% every single year, and Coca-Cola slowed to about 2.5% a year from 2019 to 2021 before speeding up again. The dividends of 3M and Intel shrank over the five years because of their cuts.
 
-<div class="ca-take"><p>Compare the yield with the growth: a low yield that grows fast can pay more within a decade than a high one that hardly moves.</p></div>
+<div class="ca-take"><p>Compare the yield with the growth: a low yield that grows fast can pay more in the long run than a high one that hardly moves.</p></div>
 
 ### Did the numbers warn before a cut? {#cuts}
 
@@ -212,7 +212,7 @@ toolkit.ratios.get_free_cash_flow_payout_ratio()
 toolkit.ratios.get_dividend_events(method="omission")
 ```
 
-Intel's ratio on cash stops in 2022, the year its free cash flow turned negative:
+Intel has no payout of free cash flow after 2021, because its free cash flow turned negative in 2022:
 
 {% capture code_cuts %}
 ```python
@@ -231,21 +231,21 @@ omissions = toolkit.ratios.get_dividend_events(method="omission")
 {% endcapture %}
 {% include ft-chart.html id="divhow-warning" src="/assets/data/article-charts.json" label="Intel and 3M before their dividend cuts" code=code_cuts mcp="What share of their net income and of their free cash flow did Intel and 3M (INTC, MMM) pay out as dividends in each fiscal year from 2018 to 2025, and in which months from 2022 to 2025 was a dividend that was due on their own schedule not paid?" %}
 
-In 2022 Intel paid out 75% of its profit, up from under 30% a year earlier, which is high but not alarming on its own. Its free cash flow was below zero, though, as it spent heavily on new chip factories, so every dollar of dividend came from its cash or from borrowing. **The cash flow showed the problem a year before the cut, while the payout of profit still looked normal.** The dividend events mark November 2024 as the first month in which Intel's quarterly dividend was due and didn't come.
+In 2022 Intel paid out 75% of its profit, up from under 30% a year earlier, which is high but not alarming on its own. Its free cash flow was below zero, though, as it spent heavily on new chip factories, so every dollar of dividend came from its cash or from borrowing. **The cash flow showed the problem before the cut, while the payout of profit didn't look alarming yet.** The dividend events mark November 2024 as the first month in which Intel's quarterly dividend was due and didn't come.
 
-3M gave a less clear warning. Its payout of cash was 88% in 2022 and 65% in 2023, high but covered, and its net loss of 2023 came from the settlements over its earplugs and the PFAS chemicals in drinking water. The cut followed from the split of the company: 3M set its new dividend at about 40% of its adjusted free cash flow after Solventum left. The ratios showed the pressure, but not when the board would act.
+3M gave a less clear warning. Its payout of free cash flow was 88% in 2022 and 65% in 2023, high but covered, and its net loss of 2023 came from the settlements over its earplugs and the PFAS chemicals in drinking water. The cut followed from the split of the company: 3M set its new dividend at about 40% of its adjusted free cash flow after Solventum left. The ratios showed the pressure, but not when the board would act.
 
 <div class="ca-take"><p>Watch the free cash flow first: a payout of profit that looks fine can hide a dividend paid from borrowed money.</p></div>
 
 ## One-Off Charges and Short Histories Bend the Numbers
 
-Each of these ratios uses one year of a company's statements, and three things can make them say something they don't mean.
+Three things can make these numbers say something they don't mean.
 
 The first is a one-off charge. When the US tax reform passed at the end of 2017, companies with profits held abroad booked a one-time tax on them, which cut that year's profit. Coca-Cola's payout ratio jumped to 506% and Johnson & Johnson's to 688%, while their dividends were as safe as before. Averaged over 2015 to 2025, Coca-Cola paid out 120% of its profit; leave out 2017 and it is 82%. **Use the median or leave out the odd year, and check the free cash flow, which a tax charge on paper doesn't touch.**
 
-Next to that, a loss turns the payout ratio negative. 3M's ratio for 2023 is -47%, and a screen for payouts below 60% would have marked it as one of the safest dividends of that year. A free cash flow below zero gives no ratio at all, so Intel's years from 2022 simply drop out of a screen on the cash payout, and the company with the worst cover disappears from the list instead of standing at the top.
+The second is a loss, which turns the payout ratio negative. 3M's ratio for 2023 is -47%, and a screen for payouts below 60% would have marked it as one of the safest dividends of that year. A free cash flow below zero gives no ratio at all, so Intel's years from 2022 simply drop out of a screen on the cash payout, and the company with the worst cover disappears from the list instead of standing at the top.
 
-The last is the dividend growth streak, the number of years in a row a company has raised its dividend. `get_dividend_growth(method="streak")` counts it from the dividend payments in the data, and even with payments back to 1962, Coca-Cola comes out at 23 years in 2025, against the 63 years it reported itself that February. The dividend history in the data holds one payment twice in September 2001, which makes 2001 look like a big raise and 2002 like a cut. Johnson & Johnson, with a clean history, comes out at 62 against the 63 it reports. Check the payments behind a broken streak before you drop a company for it.
+The third is the dividend growth streak, the number of years in a row a company has raised its dividend. `get_dividend_growth(method="streak")` counts it from the dividend payments in the data, and even with payments back to 1962, Coca-Cola comes out at 23 years in 2025, against the 63 years it reported itself that February. The reason is that the data holds one payment twice in September 2001, which makes 2001 look like a big raise and 2002 like a cut. Johnson & Johnson, with a clean history, comes out at 62 against the 63 it reports. Check the payments behind a broken streak before you drop a company for it.
 
 ## Tips for Dividend Portfolios
 
@@ -273,7 +273,7 @@ To find more dividend payers by sector, country or size, see [how to find and an
 
 ### Data and method
 
-**Source:** daily prices, dividend payments and annual financial statements of the six companies via Financial Modeling Prep, fiscal years 2015 to 2025 (from 2010 for the five-year growth and from 1962 for the streak), retrieved on 21 December 2026. The amounts of Coca-Cola's tax deposit and fairlife payment are from its results for 2024 and 2025, the dividend streaks the companies report from their own announcements of February and April 2025.
+**Source:** daily prices, dividend payments and annual financial statements of the six companies via Financial Modeling Prep, fiscal years 2015 to 2025 (from 2010 for the five-year growth and from 1962 for the streak), retrieved on 21 December 2026. The amounts of Coca-Cola's tax deposit and fairlife payment are from its results for 2024 and 2025, and the dividend streaks the companies report are from their own announcements of February and April 2025.
 
 **How the series is built:** the dividend yield is the dividends with an ex-dividend date in the fiscal year, adjusted for splits, divided by the share price at the end of that year. The payout ratio divides the dividends paid in the cash flow statement by net income, and the free cash flow payout ratio by the cash flow from operations minus capital expenditure. The dividend growth compounds the change in the dividend per share over one or five years. An omission is a month in which a dividend was due on the company's own schedule, judged by the gap between its last two payments, and none was paid.
 

@@ -4,8 +4,8 @@ seo_title: "Cost of Capital History: US WACC Since 1961"
 date: 2032-01-20 15:00:00 +0100
 last_modified_at: 2028-07-13
 permalink: /articles/cost-of-capital-history
-excerpt: "The cost of capital of US companies peaked at about 16.5% in 1981 and fell to about 5% in 2020. Until 2000 it followed interest rates almost point for point. After that it fell far less than rates, because investors asked more extra return on shares."
-description: "The cost of capital (WACC) of US companies from 1961 to 2025, tested against interest rates: it followed them closely until 2000 and far less after, as investors asked more on shares."
+excerpt: "The cost of capital of US companies peaked at about 16.5% in 1981 and fell to about 5% in 2020. Until 2000 it followed interest rates almost point for point. After that it fell far less than rates, because investors asked for a larger extra return on shares."
+description: "The cost of capital (WACC) of US companies from 1961 to 2025, tested against interest rates: it followed them closely until 2000 and far less after, as investors asked for more return on shares."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -16,8 +16,8 @@ series: ideas
 standfirst: "The cost of capital is the return a company's investments must earn to pay its lenders and shareholders. I built it for US companies as a whole for every year since 1961 and set it against interest rates."
 key_points:
   - "The cost of capital of US companies was about 16.5% at the end of 1981, when rates peaked, and about 5% in 2020, when they were close to zero."
-  - "Until 2000 it moved almost point for point with the yield on US government bonds. After that it fell far less than rates, because investors asked more extra return on shares when rates fell."
-  - "How much more they asked depends on whether buybacks count as a payout to shareholders, but the weaker link with rates after 2000 holds either way."
+  - "Until 2000 it moved almost point for point with the yield on US government bonds. After that it fell far less than rates, because investors asked for a larger extra return on shares when rates fell."
+  - "How much more they asked depends on whether buybacks (companies buying back their own shares) count as a payout to shareholders, but the weaker link with rates after 2000 holds either way."
 cover:
   image: /assets/images/articles/cost-of-capital-history/cover.jpg
   alt: "A colour photograph of two concrete stacks under construction at a steel mill in Utah, with workers, steel rods and timber formwork in front of snow-capped mountains."
@@ -28,13 +28,13 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-At the end of 1981, when the Federal Reserve under Paul Volcker had raised interest rates to a record to break inflation, US companies needed to earn about 16.5% a year on a new factory or machine to pay their lenders and shareholders what they asked. At the end of 2020, with rates close to zero in the pandemic, they needed about 5%.
+At the end of 1981, when the Federal Reserve under Paul Volcker had raised interest rates to a record to break inflation, US companies needed to earn about 16.5% a year on a new factory or machine to give their lenders and shareholders the return they asked for. At the end of 2020, with rates close to zero in the pandemic, they needed about 5%.
 
-Does the cost of capital follow interest rates? The textbook says it does: it is the rate on a safe bond plus a premium for risk, so it should rise and fall with rates. For four decades it did, almost point for point. From 2000 on it followed far less closely, because investors asked more extra return on shares just as rates fell. I built the cost of capital of US companies as a whole for every year from 1961 to 2025, from the equity risk premium of Aswath Damodaran, Moody's corporate bond yields, the national accounts and the Federal Reserve's financial accounts.
+Does the cost of capital follow interest rates? The textbook says it does. The cost of capital is the rate on a safe bond plus a premium for risk, so it should rise and fall with rates. For four decades it did: when rates rose or fell by a percentage point, the cost of capital moved by almost as much. From 2000 on it followed far less closely, because investors asked for a larger extra return on shares just as rates fell. I built the cost of capital of US companies as a whole for every year from 1961 to 2025, from Aswath Damodaran's estimate of the extra return investors expect on shares (the equity risk premium), Moody's corporate bond yields, the national accounts and the Federal Reserve's financial accounts.
 
 ## Rates Set the Cost of Capital for Four Decades
 
-Franco Modigliani and Merton Miller made the cost of capital the centre of corporate finance in 1958: it is the return a new investment has to earn to be worth making, however it is paid for.[^mm] Analysts measure it as the weighted average cost of capital, or WACC. That is the return shareholders ask and the interest lenders ask after tax, each weighted by its share of the company's value. For shareholders I took the yield on a 10-year US government bond, the Treasury yield, plus the extra return investors expected on shares, and for lenders the yield on medium-quality corporate bonds. Over the decades the result rose and fell with rates:
+Franco Modigliani and Merton Miller made the cost of capital the centre of corporate finance in 1958. It is the return a new investment has to earn to be worth making, however it is paid for.[^mm] Analysts measure it as the weighted average cost of capital, or WACC. It combines the return shareholders ask for and the interest lenders ask for after tax, each weighted by its share of the company's value. For shareholders I took the yield on a 10-year US government bond, the Treasury yield, plus the extra return investors expected on shares, and for lenders the yield on medium-quality corporate bonds. Over the decades the result rose and fell with rates:
 
 {% capture code_history %}
 ```python
@@ -76,11 +76,11 @@ treasury = erp["Treasury Bond Rate"].set_axis(cost_of_equity.index).loc[years]
 {% endcapture %}
 {% include ft-chart.html id="wacc-history" src="/assets/data/article-charts.json" label="Weighted average cost of capital of US nonfinancial companies with the cost of equity and the after-tax cost of debt, and against the 10-year Treasury yield, 1961 to 2025" code=code_history mcp="Build the weighted average cost of capital of US companies as a whole for every year from 1961 to 2025: the cost of equity is the 10-year Treasury yield plus Damodaran's implied equity risk premium at the end of the year, the cost of debt is the Moody's Baa corporate bond yield in December times one minus the effective tax rate of US corporations from the national accounts, and the weights are the debt and the market value of the shares of US nonfinancial corporations in the fourth quarter from the Federal Reserve's financial accounts." %}
 
-**Until the end of the 1990s the cost of capital moved almost point for point with the Treasury yield.** The 1970s pushed both up, as inflation and then the Fed's fight against it lifted every rate, and the fall of inflation from the 1980s brought both down. Most of the swings came from the shareholders' side, because shares make up most of the value of US companies. That is what the textbook predicts, as a higher safe rate raises the return every other investment has to beat. At the end of 2025 the cost of capital was about 7.9%.
+**Until the end of the 1990s the cost of capital moved almost point for point with the Treasury yield.** In the 1970s both went up, as inflation, and then the Fed's fight against it, lifted every rate. As inflation fell from the 1980s on, both came down. Most of the swings came from the shareholders' side, because shares make up most of the value of US companies. That is what the textbook predicts, as a higher safe rate raises the return every other investment has to beat. At the end of 2025 the cost of capital was about 7.9%.
 
 ## After 2000 the Premium Moved Against Rates
 
-The equity risk premium is the extra return investors expect from shares over government bonds, and over the long run US shares [did earn well above government bonds](/articles/equity-risk-premium-history). Damodaran reads it from share prices: it is the return at which the dividends and buybacks investors can expect add up to the price of the S&P 500. Before 2000 it mostly rose and fell with the Treasury yield, and after 2000 it went the other way:
+The equity risk premium is the extra return investors expect from shares over government bonds. Over the long run US shares [did earn well above government bonds](/articles/equity-risk-premium-history). Damodaran works it out from share prices: it is the extra return above the Treasury yield at which the dividends and buybacks investors can expect are together worth the current level of the S&P 500. Before 2000 it mostly rose and fell with the Treasury yield, and after 2000 it moved the opposite way:
 
 {% capture code_premium %}
 ```python
@@ -99,13 +99,13 @@ after = erp.loc["2000":"2025"].corr().iloc[0, 1]
 {% endcapture %}
 {% include ft-chart.html id="wacc-premium" src="/assets/data/article-charts.json" label="10-year Treasury yield and Damodaran's implied equity risk premium of the S&P 500, 1961 to 2025" code=code_premium mcp="Give Damodaran's implied equity risk premium of the S&P 500 and the 10-year Treasury bond rate at the end of every year from 1961 to 2025, and the correlation between the two from 1961 to 1999 and from 2000 to 2025." %}
 
-**After 2000 a one-point fall in the Treasury yield lowered the cost of capital by only about 0.6 points.** With 26 years of data that could partly be chance, but the years after the financial crisis of 2008 show it clearly. From 2008 to 2021, the years of the crisis, low rates and the pandemic, the Treasury yield was about half of what it was in the 1960s. Yet shareholders asked about the same return as then, close to 7.7%, because the premium on shares was so much higher. That leans on how buybacks are counted, which I come back to below.
+**After 2000 a one-point fall in the Treasury yield lowered the cost of capital by only about 0.6 points.** With 26 years of data that could partly be chance, but the years after the financial crisis of 2008 show it clearly. From 2008 to 2021, the years of the crisis, low rates and the pandemic, the Treasury yield was on average about half of what it was in the 1960s. Yet shareholders asked for about the same return as then, close to 7.7%, because the premium on shares was so much higher. That result depends on how buybacks are counted, which I come back to below.
 
-This still fits the textbook, which has the cost of capital as the safe rate plus a premium and lets the premium move. My reading is that the safe rate fell for reasons that also made investors more careful, such as slow growth and the memory of 2008. The data shows that the two moved apart, but it can't tell why.
+This still fits the textbook, which defines the cost of capital as the safe rate plus a premium and lets that premium move. My reading is that the safe rate fell for reasons that also made investors more careful, such as slow growth and the memory of 2008. The data shows that the two moved apart, but it can't tell why.
 
 ## A Fixed Premium Would Have Cut It Too Far
 
-Many valuations use one equity risk premium for every year, such as a long-run average, and let only the Treasury yield move. That choice decides how closely the cost of capital follows bonds, and in the years of near-zero rates it made a large difference:
+Many valuations use one equity risk premium for every year, such as a long-run average, and let only the Treasury yield move. That choice decides how closely the cost of capital follows bond yields, and in the years of near-zero rates it made a large difference:
 
 {% capture code_fixed %}
 ```python
@@ -147,11 +147,11 @@ fixed = (1 - weight) * (treasury + premium.mean()) + weight * cost_of_debt
 {% endcapture %}
 {% include ft-chart.html id="wacc-fixed" src="/assets/data/article-charts.json" label="Weighted average cost of capital of US nonfinancial companies with the implied equity risk premium of each year and with a fixed premium of 4.25%, 1961 to 2025" code=code_fixed mcp="Build the weighted average cost of capital of US companies as a whole for every year from 1961 to 2025, once with Damodaran's implied equity risk premium of each year and once with its average over 1961 to 2025: the cost of equity is the 10-year Treasury yield plus the premium, the cost of debt the Moody's Baa yield in December times one minus the effective tax rate of US corporations from the national accounts, and the weights the debt and the market value of the shares of US nonfinancial corporations in the fourth quarter from the Federal Reserve's financial accounts. Compare the two for 2012." %}
 
-**With a fixed premium, the cost of capital in 2012 comes out a full percentage point lower, at about 5.5% instead of 6.6%.** For a company whose cash flows grow at 3% a year forever, that one point makes it worth about 45% more. Before 2000 the two ways of counting are hard to tell apart, because the premium hardly moved on its own. A long-run average is a fair estimate when there is nothing better, but it assumes the cost of capital moves one for one with bonds, which is not how the market priced it from 2008 to 2021.
+**With a fixed premium, the cost of capital in 2012 comes out a full percentage point lower, at about 5.5% instead of 6.6%.** For a company whose cash flows grow at 3% a year forever, that lower rate makes the company worth about 45% more. Before 2000 the two ways of counting were mostly less than a point apart, and the widest gap came in the late 1990s. A long-run average is a fair estimate when there is nothing better, but it assumes the cost of capital moves one for one with bond yields, which is not how the market priced it from 2008 to 2021.
 
 ## After Inflation the 1970s Were Cheap
 
-The cost of capital looks highest in the 1970s and early 1980s, but that is before inflation. A company that could raise its prices with inflation paid far less once that is taken off:
+The cost of capital looks highest in the 1970s and early 1980s, but those figures include inflation. For a company that could raise its prices along with inflation, the cost was far lower once inflation was taken off:
 
 {% capture code_traps %}
 ```python
@@ -195,13 +195,13 @@ real_wacc = (1 + wacc) / (1 + inflation.loc[years]) - 1
 {% endcapture %}
 {% include ft-chart.html id="wacc-traps" src="/assets/data/article-charts.json" label="Weighted average cost of capital of US nonfinancial companies before and after consumer price inflation, and the debt share and effective tax rate behind it, 1961 to 2025" code=code_traps mcp="Give the US consumer price inflation from December to December for every year from 1961 to 2025, and the effective tax rate of US corporations from the national accounts, taxes on corporate income over profits before tax. Also give the debt and the market value of the shares of US nonfinancial corporations in the fourth quarter of each year from the Federal Reserve's financial accounts, and the debt as a share of both." %}
 
-**After inflation, the cost of capital from 1969 to 1981 was about half of what it was in the quarter century after.** In 1974, when the oil embargo had quadrupled the price of oil, inflation was even higher than the cost of capital. Rates were slow to catch up with inflation in the 1970s and slow to follow it down in the 1980s. A valuation that discounts cash flows before inflation has to grow them with the same inflation, or the 1970s look far dearer than they were.
+**After inflation, the cost of capital from 1969 to 1981 was about half of what it was in the quarter century after.** In 1974, when the oil embargo had quadrupled the price of oil, inflation was even higher than the cost of capital. Rates were slow to catch up with inflation in the 1970s and slow to follow it down in the 1980s. A valuation that uses a cost of capital with inflation in it also has to let its cash flows grow with that inflation, or the 1970s look far dearer than they were.
 
-Two other parts of the sum can mislead as well. The share of debt in the value of US companies fell from almost half in 1974 to about 15% at the end of 2025, mostly because share prices rose much faster than debt. And interest is paid before tax, so a lower tax rate makes debt dearer after tax. US corporations paid about 41% of their profits in tax in 1961 and about 15% in 2010, well below the official rate a textbook would use.
+Two other parts of the calculation can mislead as well. The share of debt in the value of US companies fell from almost half in 1974 to about 15% at the end of 2025, mostly because share prices rose much faster than debt. Tax matters too: interest comes out of profit before tax, so a lower tax rate makes debt dearer after tax. US corporations paid about 41% of their profits in tax in 1961 and about 15% in 2010, well below the official rate a textbook would use.
 
 ## Buybacks Decide How High the Premium Was
 
-The premium itself depends on what counts as a payout to shareholders. After 1982, when the Securities and Exchange Commission gave companies a safe harbour for buying back their own shares, buybacks took over much of the role of dividends. Damodaran counts them, and the rise in his premium after 2008 comes from them. On dividends alone it fell:
+The premium itself depends on what counts as a payout to shareholders. After 1982, when the Securities and Exchange Commission gave companies legal protection for buying back their own shares (a 'safe harbour'), buybacks took over much of the role of dividends. Damodaran counts them, and the rise in his premium after 2008 comes from them. Counted on dividends alone, the premium fell instead:
 
 {% capture code_buybacks %}
 ```python
@@ -219,13 +219,13 @@ cost_of_equity = premium.add(erp["Treasury Bond Rate"], axis=0).loc["2008":"2021
 {% endcapture %}
 {% include ft-chart.html id="wacc-buybacks" src="/assets/data/article-charts.json" label="Damodaran's implied equity risk premium of the S&P 500 with dividends and buybacks and with dividends alone, 1961 to 2025" code=code_buybacks mcp="Give Damodaran's implied equity risk premium of the S&P 500 at the end of every year from 1961 to 2025, once with dividends and buybacks and once with dividends alone, and the 10-year Treasury bond rate. What was the average of each premium plus the Treasury rate from 2008 to 2021?" %}
 
-**Counted with dividends alone, the premium from 2008 to 2021 averaged about 2.4%, less than half of the 5.4% with buybacks.** The truth lies between the two. Companies also sold new shares, and [on balance they paid out far less than their gross buybacks](/articles/buyback-yield-history), so the premium with buybacks is too high and the one without them too low. The weaker link with rates after 2000 holds on both counts.
+**Counted with dividends alone, the premium from 2008 to 2021 averaged about 2.4%, less than half of the 5.4% with buybacks.** The truth lies between those two figures. Companies also sold new shares, and [on balance they paid out far less than their gross buybacks](/articles/buyback-yield-history), so the premium with buybacks is too high and the one without them too low. The weaker link with rates after 2000 holds whichever of the two you use.
 
 ## What This Means for a Valuation
 
-The textbook claim holds. The cost of capital is the safe rate plus a premium for risk, and over the decades it rose and fell with rates. What the data adds is that the premium does not stand still. Until 2000 it moved with rates, and after 2000 it made up for a large part of their fall, so the cost of capital of the 2010s was far higher than the near-zero yields of those years suggested. How much higher depends on how buybacks are counted.
+The textbook claim holds. The cost of capital is the safe rate plus a premium for risk, and over the decades it rose and fell with rates. What the data adds is that the premium does not stand still. Until 2000 it moved with rates, and after 2000 it offset a large part of their fall, so the cost of capital of the 2010s was far higher than the near-zero yields of those years suggested. How much higher depends on how buybacks are counted.
 
-For an analyst, my reading is that the premium deserves as much attention as the safe rate. A cost of capital built from the Treasury yield and a fixed premium follows bonds one for one, which the market did not do from 2008 to 2021, and in those years it would have made long-dated cash flows look far more valuable. Next to that, inflation, the debt share and the tax rate companies actually pay belong in the same calculation.
+My reading for an analyst is that the premium deserves as much attention as the safe rate. A cost of capital built from the Treasury yield and a fixed premium follows bond yields one for one, which the market did not do from 2008 to 2021, and in those years it would have made cash flows far in the future look far more valuable. Next to that, inflation, the debt share and the tax rate companies actually pay belong in the same calculation.
 
 [^mm]: [Modigliani, F., and Miller, M. H. (1958). The Cost of Capital, Corporation Finance and the Theory of Investment. American Economic Review, 48(3), 261-297](https://www.aeaweb.org/aer/top20/48.3.261-297.pdf){:target="_blank"}
 

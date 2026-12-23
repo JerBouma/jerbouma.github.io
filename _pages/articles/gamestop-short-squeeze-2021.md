@@ -24,9 +24,9 @@ cover:
   license: "https://creativecommons.org/licenses/by/2.0/"
 ---
 
-On Wednesday 27 January 2021 a share of GameStop, a chain of shops that sold video games in American malls, closed at almost $350. A month earlier it had cost less than $19. The shops sold the same games as a month before. The buying came from a crowd of small investors, many of them reading the same forum on Reddit, who had piled into a company that professional investors had bet heavily against, and the professionals were losing billions trying to get out.
+On Wednesday 27 January 2021 a share of GameStop, a chain of shops that sold video games in American malls, closed at almost $350. At the end of 2020, less than a month earlier, it had cost less than $19. The shops were still selling the same games. The buying came from a crowd of small investors, many of them reading the same forum on Reddit. They had piled into a company that professional investors had bet heavily against, and the professionals were losing billions trying to get out.
 
-The story is usually told as a fight between a crowd and the hedge funds. What did it do to the company itself? GameStop's sales went on falling, but it used the high price twice to sell new shares, first in 2021 and again in 2024. It paid off its bonds with the money and turned a business that lost cash into one that earned most of its profit as interest. A company whose share price runs far ahead of its business can sell new shares at that price, and the money stays with the company after the price comes back down. The figures are GameStop's accounts for its financial years 2015 to 2025, which end in late January, its daily share price from 2020 to the end of 2025 and the short interest that brokers report to FINRA.
+The story is usually told as a fight between a crowd and the hedge funds. What did it do to the company itself? GameStop's business did not recover, but the company used the high price twice to sell new shares, first in 2021 and again in 2024. It paid off its bonds with the money and turned a business that lost cash into one that earned most of its profit as interest. A company whose share price runs far ahead of its business can sell new shares at that price, and the money stays with the company after the price comes back down. The figures are GameStop's accounts for its financial years 2015 to 2025, which end in late January, its daily share price from December 2020 to the end of 2025 and the short interest that brokers report to FINRA.
 
 ## Hedge Funds Bet on a Shrinking Shop Chain
 
@@ -53,7 +53,7 @@ Not everyone agreed. In 2020 Ryan Cohen, who had built the online pet food shop 
 
 ## More Shares Were Sold Short Than There Were
 
-Short selling on this scale is rare. The usual measure is short interest, the number of shares sold short and not yet bought back, which brokers report twice a month. For most companies it is a few percent of their shares. GameStop's went the other way:
+Short selling on this scale is rare. The usual measure is short interest, the number of shares sold short and not yet bought back, which brokers report twice a month. For most companies it is a few percent of their shares. GameStop's was far higher:
 
 {% capture code_short %}
 ```python
@@ -79,7 +79,7 @@ short_interest_pct = short_interest.values / shares[quarter].values * 100
 {% endcapture %}
 {% include ft-chart.html id="gsq-short" src="/assets/data/article-charts.json" label="Short interest in GameStop as a percentage of its shares in issue, June 2020 to December 2021" code=code_short mcp="What was the short interest in GameStop (GME) from June 2020 to December 2021 from FINRA, and its weighted average number of shares in each quarter from FinancialModelingPrep?" %}
 
-**At the end of 2020 the short sellers owed about 109 shares for every 100 that GameStop had issued.** That is possible because a share that is sold short can be bought by someone who lends it out again, so the same share is counted twice. The SEC found no other stock that month with short interest above its number of shares.[^sec] It meant that if the price rose and the short sellers all wanted out at once, they would need to buy more shares than existed in ordinary hands.
+**At the end of 2020 the short sellers owed about 109 shares for every 100 that GameStop had issued.** That is possible because a share that is sold short can be bought by someone who lends it out again, so the same share is counted twice. The SEC found no other stock that month with short interest above its number of shares.[^sec] It meant that if the price rose and the short sellers all wanted out at once, they would need to buy more shares than the company had issued.
 
 The investors on Reddit understood that too. They bought the shares and call options, contracts that pay off when the price rises, and the banks that sold them those options had to buy shares to cover themselves. Each rise in the price made it more expensive to stay short.
 
@@ -111,11 +111,13 @@ traded_pct = volume.loc["2020-12-15":"2021-02-26"] / 260.8e6 * 100
 
 **At its record close on 27 January GameStop's share price was about 18 times its level at the end of 2020.** Melvin Capital, one of the funds that was short, needed $2.75 billion from two other hedge funds to keep going.[^melvin] Some short sellers bought back at any price, but the SEC later found that their buying was a small part of the total. What kept the price up for weeks was the crowd that went on buying.[^sec]
 
-The next morning the run stopped. Several brokers that served small investors, Robinhood the best known of them, only let their customers sell GameStop and a few other stocks. The clearing house that settles trades had asked Robinhood for a deposit of $1.4 billion that day, most of it because of GameStop and AMC, and stopping new purchases was how Robinhood kept that deposit within reach.[^rh] The shares fell by more than 40% that day, and within three weeks they were back at about twice their price at the end of 2020. By then the short interest had fallen to about a quarter of the shares in issue.
+The next morning the run stopped. Several brokers that served small investors, Robinhood the best known of them, only let their customers sell GameStop and a few other stocks. The clearing house that settles trades had asked Robinhood for a deposit of $1.4 billion that day, most of it because of GameStop and the cinema chain AMC, and stopping new purchases was how Robinhood kept that deposit within reach.[^rh]
+
+The shares fell by more than 40% that day, and within three weeks they were back at about twice their price at the end of 2020. By then the short interest had fallen to about a quarter of the shares in issue.
 
 ## GameStop Sold Shares at the High Prices
 
-GameStop made use of the price. In April and June 2021 it sold new shares directly into the market, for about $1.7 billion, and used part of the money to pay off its bonds early.[^atm21] In June 2021 Cohen became its chairman, and he later became its chief executive as well. When Keith Gill started posting again in May 2024 the shares jumped once more, and GameStop sold shares again, for more than $3 billion:[^atm24]
+GameStop made use of the high price. In April and June 2021 it sold new shares directly into the market, for about $1.7 billion, and used part of the money to pay off its bonds early.[^atm21] In June 2021 Cohen became its chairman, and he later became its chief executive as well. When Keith Gill started posting again in May 2024 the shares jumped once more, and GameStop sold shares again, for more than $3 billion:[^atm24]
 
 {% capture code_cash %}
 ```python
@@ -132,7 +134,7 @@ debt = balance_sheet.loc["Total Debt"].astype(float) / 1e9
 {% endcapture %}
 {% include ft-chart.html id="gsq-cash" src="/assets/data/article-charts.json" label="Cash and debt of GameStop in billions of US dollars at the end of each financial year, 2015 to 2025" code=code_cash mcp="What were the cash and short-term investments and the total debt of GameStop (GME) at the end of each financial year from 2015 to 2025, from FinancialModelingPrep?" %}
 
-**GameStop went into the squeeze with about $0.5 billion in cash and $1 billion of debt, and came out of the second share sale with almost $5 billion in cash.** In 2025 it borrowed again, through bonds that can be turned into shares, and spent part of the money on bitcoin, which is why the debt rose that year. The shops were still shrinking. In the year to January 2026 GameStop sold for about $3.6 billion, less than in the year of the squeeze, but it made a profit of about $0.4 billion, about two thirds of it the interest on its cash.
+**GameStop went into the squeeze with about $0.5 billion in cash and $1 billion of debt, and came out of the second share sale with almost $5 billion in cash.** In 2025 it borrowed again, through bonds that can be turned into shares, and spent part of the money on bitcoin, which is why the debt rose that year. The shops were still shrinking. In the year to January 2026 GameStop sold for about $3.6 billion, less than in the year of the squeeze, but it made a profit of about $0.4 billion. About two thirds of that was interest on its cash.
 
 The shareholders who bought in late January 2021 did far worse than the company. On 31 December 2025 a GameStop share closed at $20.08, about four times its price at the end of 2020 and less than a quarter of its record close. My reading is that GameStop sold part of itself at a price the shops alone would never have fetched, although the data shows the timing of the sales and not what the buyers had in mind.
 
@@ -163,7 +165,7 @@ debt = balance_sheet.loc["Total Debt"].astype(float) / 1e9
 
 **At the end of 2021 AMC had about five times as much cash as a year earlier, and it still owed more than $10 billion.** The money from the shares kept the cinemas open through a slow return of their audiences, but it was small next to the debt and the rent of the cinemas, and AMC lost money in every year from 2019 to 2025. It kept selling shares to pay its way, until there were many times as many as in 2020, and each one was worth less. At the end of 2025 AMC's debt was still about $8 billion.
 
-Both companies sold shares into a price they could not explain. GameStop's debt was small, so the sales left it with a pile of cash. AMC's debt was many times larger, so the same sales only bought it time. When a company's shares rise for reasons that have nothing to do with its business, the numbers I would watch are the new shares it sells and what the cash is set against.
+Both companies sold shares at prices that their businesses could not explain. GameStop's debt was small, so the sales left it with a pile of cash. AMC's debt was many times larger, so the same sales only bought it time. When a company's shares rise for reasons that have nothing to do with its business, the numbers I would watch are the new shares it sells and how much debt stands against the cash.
 
 [^sec]: [U.S. Securities and Exchange Commission, Staff Report on Equity and Options Market Structure Conditions in Early 2021, 14 October 2021, pages 26 and 27](https://www.sec.gov/files/staff-report-equity-options-market-struction-conditions-early-2021.pdf){:target="_blank"}
 [^rc]: [GameStop, Current report on Form 8-K on the agreement with RC Ventures, 11 January 2021](https://www.sec.gov/Archives/edgar/data/1326380/000132638021000006/gme-20210111.htm){:target="_blank"}

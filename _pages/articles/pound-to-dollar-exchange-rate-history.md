@@ -60,7 +60,7 @@ last_year_above_2 = pound[pound > 2].index.max()
 {% endcapture %}
 {% include ft-chart.html id="gbp-long" src="/assets/data/article-charts.json" label="US dollars for one pound sterling per year, 1791 to 2024" code=code_long mcp="Using the Bank of England's millennium of macroeconomic data, how many US dollars did one pound buy in each year from 1791 to 2016, in which years was the rate highest and lowest, and what was the last year in which a pound bought more than 4 dollars?" %}
 
-**Twice a war made one of the two countries stop paying its notes in gold.**
+**Twice a war made one of the two countries stop paying out gold for its notes.**
 
 The first time it was Britain. In 1797, with the country at war with revolutionary France and a French landing in Wales setting off a run on the Bank of England's gold, the government told the Bank to stop paying out, and it took until 1821 to return to gold. That story is told in the article on [the Bank Restriction Act of 1797](/articles/bank-restriction-act-1797). The second time it was the United States. To pay for the Civil War the United States stopped paying gold for its notes at the end of 1861 and printed the 'greenbacks', paper dollars that were worth less than the gold they had stood for.[^gold] In 1864 a pound cost almost ten of those paper dollars, twice its usual price. It was the dollar that had fallen, and when the United States went back to gold in 1879 the rate returned to where it had been.
 
@@ -98,11 +98,11 @@ average_change = change.loc[1879:1913].mean()
 
 **From 1879 to the First World War the rate never even moved 1% away from the parity.**
 
-No government had to defend that level, because merchants and bankers did it for a profit. When a pound became much cheaper in dollars than the gold in it, it paid to buy pounds, change them into gold at the Bank of England and ship the gold to New York. The cost of shipping, insurance and the interest lost on the way was well under 1%, and that cost set how far the rate could stray. Before the Civil War the band was a little wider, in a time when the crossing took weeks and news from London reached New York only when a ship arrived. In 1866 the steamship Great Eastern laid the first lasting telegraph cable across the Atlantic, and traders call the rate between the pound and the dollar 'cable' after it.
+No government had to defend that level, because merchants and bankers did it for a profit. When a pound became much cheaper in dollars than the gold in it, it paid to buy pounds, change them into gold at the Bank of England and ship the gold to New York. The cost of shipping, insurance and the interest lost on the way was well under 1%, and that cost set how far the rate could stray. Before the Civil War the band was a little wider, at a time when the crossing took weeks and news from London reached New York only when a ship arrived. In 1866 the steamship Great Eastern laid the first lasting telegraph cable across the Atlantic, and traders call the rate between the pound and the dollar 'cable' after it.
 
 ## Three Devaluations Cut the Pound in Half
 
-The First World War ended that world. Britain kept the rate close to its old level during the war with borrowed dollars, let it fall once the support stopped, and brought it back to the old parity in 1925. It did not last. In September 1931, in the middle of the Great Depression and after weeks in which foreign money was pulled out of London, the Chancellor Philip Snowden told Parliament that "we had no alternative but to suspend the gold convertibility of the currency".[^1931] Over the next forty years the pound went down in steps:
+The First World War ended that world. Britain kept the rate close to its old level during the war with borrowed dollars, let it fall once the support stopped, and brought it back to the old parity in 1925. The return did not last. In September 1931, in the middle of the Great Depression and after weeks in which foreign money was pulled out of London, the Chancellor Philip Snowden told Parliament that "we had no alternative but to suspend the gold convertibility of the currency".[^1931] Over the next forty years the pound went down in steps:
 
 {% capture code_steps %}
 ```python
@@ -169,7 +169,7 @@ average_change = per_year.pct_change().abs().loc[1973:2024].mean()
 
 **Without a promise to hold it, the pound moved more in an ordinary year than it had in decades under gold.**
 
-The swings were large in both directions. In the early 1980s the pound lost more than half of its dollar value in less than five years, as the dollar soared, and in February 1985 a pound bought barely more than a dollar. During the financial crisis of 2008 it lost about a third in little over a year. Over the half century of floating the pound halved once more, with most of the days below $2.
+The swings were large in both directions. In the early 1980s the pound lost more than half of its dollar value in less than five years, as the dollar soared, and in February 1985 a pound bought barely more than a dollar. During the financial crisis of 2008 it lost about a third in little over a year. Over half a century of floating the pound halved once more, and on most days it bought less than $2.
 
 ## Prices Explain Most of the Fall
 
@@ -225,7 +225,7 @@ half_life_in_years = np.log(0.5) / np.log(persistence)
 
 Since 1913 prices in Britain rose more than three times as much as prices in the United States, and nearly all of the pound's fall against the dollar in those years is that difference.
 
-The link is loose, though. The rate after prices can stay well above or below its average for years, as it did in 1980, when the pound bought far more in America than usual, and five years later, when it bought far less. The devaluations look different in this light as well. After eighteen years at $2.80, British prices had risen enough to make the pound dear again, and the step of 1967 brought the rate after prices back to about where it had been in the gold standard years. The float did the same in the 1980s, only without anyone deciding it.
+The link is loose, though. The rate after prices can stay well above or below its average for years, as it did in 1980, when the pound bought far more in America than usual, and five years later, when it bought less than usual. The devaluations look different in this light as well. After eighteen years at $2.80, British prices had risen enough to make the pound dear again, and the step of 1967 brought the rate after prices back to about where it had been in the gold standard years. The float did the same in the 1980s, only without anyone deciding it.
 
 ## Then and Now: A Referendum Instead of a Devaluation
 
@@ -267,13 +267,13 @@ december_2025 = daily.loc["2025-12-01":"2025-12-31"].mean()
 {% endcapture %}
 {% include ft-chart.html id="gbp-then-now" src="/assets/data/article-charts.json" label="US dollars per pound in the 390 trading days after 17 November 1967 and after 23 June 2016, last quote before the fall = 100, and from 23 June 2016 to 31 December 2025" code=code_then_now mcp="Using the daily exchange rates of the Bank for International Settlements, how many US dollars did one pound buy on each trading day from 23 June 2016 to 31 December 2025, by how much did the rate fall on 24 June 2016, on which day was it lowest, and what was the average in December 2025?" %}
 
-**In 1967 the government picked the new level overnight, while in 2016 the market took more than half a year to find it.**
+**In 1967 the government picked the new level over a weekend, while in 2016 the market took more than half a year to find it.**
 
-Once the new rate of 1967 was in place, the pound stayed close to it. After the referendum it kept falling for months, as investors tried to work out what leaving would mean for trade and for the City of London, and it hit its low early in 2017. After prices it was cheap by the measure of two centuries, though not cheaper than it had been in 1985.
+Once the new rate of 1967 was in place, the pound stayed close to it. After the referendum it kept falling for months, as investors tried to work out what leaving would mean for trade and for the City of London, and its low in the first year and a half came early in 2017. Adjusted for prices it was cheap by the standard of two centuries, though no cheaper than in 1985.
 
-The pound never got back to where it had been on the day of the vote. Its lowest point came in September 2022, after a budget of large unfunded tax cuts made investors sell British government bonds and the Bank of England had to step in, a story told in the article on [the gilt crisis of 2022](/articles/uk-gilt-crisis-2022).[^boe] In December 2025 a pound bought about $1.34 on average, around a tenth less than on the day of the referendum.
+Up to the end of 2025 the pound never got back to where it had been on the day of the vote. Its lowest point came in September 2022, after a budget of large unfunded tax cuts made investors sell British government bonds and the Bank of England had to step in, a story told in the article on [the gilt crisis of 2022](/articles/uk-gilt-crisis-2022).[^boe] In December 2025 a pound bought about $1.34 on average, around a tenth less than on the day of the referendum.
 
-What I would watch is the rate after consumer prices against its own long average, and how far and how long it has been away from it. That rests on the two countries staying alike. If one of them became much more productive than the other for a long time, the average itself would move, and two centuries of data would say little about the level to expect.
+What I would watch is the rate after consumer prices against its own long average, and how far and how long it has been away from it. Using that average as a guide rests on the two countries staying alike. If one of them became much more productive than the other for a long time, the average itself would move, and two centuries of data would say little about the level to expect.
 
 [^gold]: [Lawrence H. Officer, "Gold Standard", EH.net Encyclopedia of Economic and Business History](https://eh.net/encyclopedia/gold-standard/){:target="_blank"}
 [^1931]: [Hansard, House of Commons, "Gold Standard (Amendment) Bill", 21 September 1931](https://api.parliament.uk/historic-hansard/commons/1931/sep/21/gold-standard-amendment-bill){:target="_blank"}

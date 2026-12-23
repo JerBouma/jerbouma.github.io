@@ -102,7 +102,7 @@ Each example below starts with the question you want answered and the call that 
 
 <div class="ca-q"><span class="ca-q__avatar"><i class="fas fa-user" aria-hidden="true"></i></span><p>What were the US Treasury yields for every maturity from one month to 30 years at the end of December 2021, June 2023 and December 2025?<span class="ca-q__tool">Finance Toolkit · rates · get_government_bond_yield_curve</span></p></div>
 
-The yield curve puts the yield of each maturity next to the next one, from the shortest bill to the longest bond. Short yields follow the central bank's rate closely, while long yields also carry what investors expect for rates over the years ahead. To pick three month-ends from the curve:
+The yield curve puts the yields of all maturities side by side, from the shortest bill to the longest bond. Short yields follow the central bank's rate closely, while long yields also carry what investors expect for rates over the years ahead. To pick three month-ends from the curve:
 
 ```python
 us_curve = curve["United States"].loc[["2021-12", "2023-06", "2025-12"]]
@@ -125,7 +125,7 @@ us_curve = curve["United States"].loc[["2021-12", "2023-06", "2025-12"], maturit
 {% endcapture %}
 {% include ft-chart.html id="ychow-shape" src="/assets/data/article-charts.json" label="US Treasury yield curve" code=code_shape mcp="What were the US Treasury par yields for every maturity from one month to 30 years on the last trading day of December 2021, June 2023 and December 2025?" %}
 
-At the end of 2021 a three-month bill paid almost nothing and the ten-year Treasury 1.5%, the usual upward slope. By June 2023 the Federal Reserve had raised its rate by five percentage points to bring inflation down. Bills paid 5.4% and the ten-year 3.8%, and from four months to ten years every maturity paid less than the one before it.
+At the end of 2021 a three-month bill paid almost nothing and the ten-year Treasury 1.5%, the usual upward slope. By June 2023 the Federal Reserve had raised its rate by five percentage points to bring inflation down. Bills paid 5.4% and the ten-year 3.8%, and from six months to ten years every maturity paid less than the one before it.
 
 The curve of December 2025 is less simple. It dips from 3.7% for three months to 3.5% for one and two years, and then rises to 4.8% for thirty years. The dip shows that markets expected the Fed, which had cut its rate three times that autumn, to keep cutting.
 
@@ -163,9 +163,9 @@ inverted = {name: spread[spread < 0].index for name, spread in spreads.items()}
 {% endcapture %}
 {% include ft-chart.html id="ychow-spreads" src="/assets/data/article-charts.json" label="Two measures of the US yield curve slope" code=code_spreads mcp="What were the 10-year minus 2-year and the 10-year minus 3-month US Treasury yield spreads on the last trading day of every month from January 2019 to December 2025, and in which months was each below zero?" %}
 
-The ten-year minus two-year spread went below zero in the summer of 2022, a few months after the Fed began raising rates, and stayed there for two years. It turned positive again around the Fed's first rate cut, in September 2024. The three-month spread inverted later, in the autumn of 2022, went deeper, to about 1.9 points, and kept slipping back below zero until the summer of 2025.
+The ten-year minus two-year spread went below zero in the summer of 2022, a few months after the Fed began raising rates, and stayed there for two years. It turned positive again around the Fed's first rate cut, in September 2024. The three-month spread inverted later, in the autumn of 2022, went deeper, to about 1.9 percentage points below zero, and kept slipping back below zero until the summer of 2025.
 
-In 2019 only the three-month spread inverted, for a few months before the pandemic.
+At month-ends in 2019, only the three-month spread was below zero, for a few months before the pandemic.
 
 <div class="ca-take"><p>Name the spread you use: the 10-year minus 2-year and the 10-year minus 3-month did not invert at the same time.</p></div>
 
@@ -173,7 +173,7 @@ In 2019 only the three-month spread inverted, for a few months before the pandem
 
 <div class="ca-q"><span class="ca-q__avatar"><i class="fas fa-user" aria-hidden="true"></i></span><p>What was the yield curve slope, the 10-year government bond yield minus the 3-month rate, of the United States, the euro area, the United Kingdom and Japan in every month from 2019 to 2025, and how deep was each inversion?<span class="ca-q__tool">Finance Toolkit · rates · get_yield_curve_slope</span></p></div>
 
-For other countries the Toolkit gives the slope in one number, the ten-year government bond yield minus the three-month interbank rate, from the OECD. To create an `Economics` object and get it for four economies:
+For other countries the Toolkit gives the slope in one number, the ten-year government bond yield minus the three-month interbank rate (the rate at which banks lend to each other), from the OECD. To create an `Economics` object and get it for four economies:
 
 ```python
 from financetoolkit import Economics
@@ -182,7 +182,7 @@ economics = Economics(start_date="2019-01-01", end_date="2025-12-31")
 slope = economics.get_yield_curve_slope(countries=["United States", "Euro Area", "United Kingdom", "Japan"], period="monthly")
 ```
 
-Three of the four curves inverted after 2022, and Japan's never did:
+From late 2022 three of the four curves inverted, and Japan's did not:
 
 {% capture code_countries %}
 ```python
@@ -202,7 +202,7 @@ months_inverted_since_2022 = (slope.loc["2022":] < 0).sum()
 {% endcapture %}
 {% include ft-chart.html id="ychow-countries" src="/assets/data/article-charts.json" label="Yield curve slope by country" code=code_countries mcp="What was the yield curve slope, the 10-year government bond yield minus the 3-month interbank rate, of the United States, the Euro Area, the United Kingdom and Japan in every month from January 2019 to December 2025, and in which month was each lowest?" %}
 
-The US curve inverted furthest, to 1.6 points below zero in May 2023, and stayed inverted until the spring of 2025. The UK and the euro area followed the same path less deeply, with their lowest point at the end of 2023. Japan's slope dipped just below zero in 2019 and stayed above it after that, as the Bank of Japan held its short rate near zero and only ended negative rates in March 2024.
+The US curve inverted furthest, to 1.6 points below zero in May 2023, and was last below zero in the spring of 2025. The UK and the euro area followed the same path less deeply, with their lowest point at the end of 2023. Japan's slope dipped just below zero in 2019 and early 2020 and stayed above it after that, as the Bank of Japan held its short rate near zero and only ended negative rates in March 2024.
 
 At the end of 2025 the order had turned around. The euro area had the steepest curve of the four, at 1.2 points, and the US the flattest, at 0.4 points. Next to that, Japan's curve, at 1 point, was the steepest it had been since 2007.
 
@@ -212,14 +212,14 @@ At the end of 2025 the order had turned around. The euro area had the steepest c
 
 <div class="ca-q"><span class="ca-q__avatar"><i class="fas fa-user" aria-hidden="true"></i></span><p>What was the New York Fed's probability of a US recession twelve months ahead, from the 10-year minus 3-month Treasury spread, in every month from 2000 to 2025, and when was it highest?<span class="ca-q__tool">Finance Toolkit · rates · get_yield_curve_recession_probability</span></p></div>
 
-The textbook reading is that an inverted curve warns of a recession about a year ahead, and the Federal Reserve Bank of New York turns that into a number. Its model gives the probability of a US recession twelve months from now from the ten-year minus three-month spread, using monthly averages. An inverted curve gives a probability above 30%. To get it with the NBER's recession dates:
+The textbook reading is that an inverted curve warns of a recession about a year ahead, and the Federal Reserve Bank of New York turns that into a number. Its model gives the probability of a US recession twelve months ahead from the ten-year minus three-month spread, using monthly averages. An inverted curve gives a probability above 30%. To get it with the NBER's recession dates:
 
 ```python
 probability = economics.get_yield_curve_recession_probability()
 recessions = economics.get_recession_indicator()
 ```
 
-The model warned ahead of all three recessions since 2000, and its strongest warning came after them:
+The model warned ahead of all three recessions since 2000, and its strongest warning came after all three:
 
 {% capture code_probability %}
 ```python
@@ -249,7 +249,7 @@ The probability is the slope written in different units, so it carries the same 
 
 The slope looks like one number, but the short rate behind it can be a Treasury bill, an interbank rate or the central bank's own rate. They usually move together. In a banking scare they do not, because an interbank rate also carries the risk of lending to a bank.
 
-The UK in late 2007 shows how large that gap can be. After the run on Northern Rock that September, banks charged each other far more than Bank Rate, and the OECD slope fell to 1.7 points below zero by December. Measured against Bank Rate itself, the ten-year gilt was only 0.8 points below. **About half of that UK inversion was the price of bank credit, and not a forecast of lower rates.** A year later, in October 2008, a month after Lehman Brothers collapsed, the interbank slope was still 1.6 points below zero, while against Bank Rate the curve was already slightly positive.
+The UK in late 2007 shows how large that gap can be. After the run on the British bank Northern Rock that September, banks charged each other far more than Bank Rate, the Bank of England's own rate, and the OECD slope fell to 1.7 points below zero by December. Measured against Bank Rate itself, the ten-year gilt, a British government bond, was only 0.8 points below. **About half of that UK inversion was the price of bank credit, and not a forecast of lower rates.** A year later, in October 2008, a month after Lehman Brothers collapsed, the interbank slope was still 1.6 points below zero, while against Bank Rate the curve was already slightly positive.
 
 The same choice moves the US figures too. At the deepest point, in May 2023, the ten-year yield was 1.6 points below the interbank rate, 1.7 points below the bill on a monthly average, and 1.9 points below the bill on the last day of the month. The sign is the same in all three, but a threshold such as "an inversion of more than one point" only works if you keep to one measure.
 

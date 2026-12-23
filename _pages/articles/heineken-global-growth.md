@@ -24,13 +24,13 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-On 25 January 2008 the board of Scottish & Newcastle, the brewer of Newcastle Brown Ale and John Smith's, agreed to be bought for 800 pence a share by two of its rivals, Heineken and Carlsberg. The two split the company between them. Carlsberg took Baltika, the largest brewer in Russia, and Kronenbourg in France. Heineken took the business in Britain, with Strongbow cider and the European rights to Foster's, along with breweries in Ireland, Portugal, Finland, Belgium, the United States and India.[^sn]
+On 25 January 2008 the board of Scottish & Newcastle, the brewer of Newcastle Brown Ale and John Smith's, agreed to be bought for 800 pence a share by two of its rivals, Heineken and Carlsberg, which split the company between them. Carlsberg took Baltika, the largest brewer in Russia, and Kronenbourg in France. Heineken took the business in Britain, with Strongbow cider and the European rights to Foster's, along with breweries in Ireland, Portugal, Finland, Belgium, the United States and India.[^sn]
 
 It was the first of a series of large purchases that turned Heineken from a mostly European brewer into one that sells beer from Mexico to Vietnam and South Africa. What did all that buying do for the company? Its sales more than doubled between 2007 and 2025. Its operating margin, the share of each euro of sales that is left as profit from running the business, ended close to where it started, at about 12%. That matters because a brewer buys its rivals partly to earn more on every bottle it sells. The figures are Heineken's accounts from 2004 to 2025 and its share price in Amsterdam from 2007 to the end of 2025.
 
 ## A Family Brewer Goes Shopping
 
-Heineken is a public company with a controlling family. Heineken Holding, which the Heineken family controls, owns half of the brewing company. Freddy Heineken, who ran it for decades, had made Heineken a beer sold around the world, and after his death in 2002 his daughter inherited the family's stake. By then the brand was everywhere, but most of the breweries were in Europe, where people were drinking less beer each year. The growth was in Africa, Latin America and Asia, where incomes were rising and a bottle of beer was becoming an everyday purchase. Brewing there meant owning the local brewers, and those were for sale only now and then. Sales jumped in the years Heineken bought one:
+Heineken is a listed company that one family controls. The Heineken family controls Heineken Holding, which in turn owns half of the brewing company. Freddy Heineken, who ran the brewer for decades, had made its beer known around the world, and after his death in 2002 his daughter inherited the family's stake. By then the brand was everywhere, but most of the breweries were in Europe, where people were drinking less beer each year. The growth was in Africa, Latin America and Asia, where incomes were rising and a bottle of beer was becoming an everyday purchase. Brewing there often meant owning a local brewer, and those came up for sale only now and then. Sales jumped in the years Heineken bought one:
 
 {% capture code_revenue %}
 ```python
@@ -48,13 +48,13 @@ revenue = revenue.loc["2004":"2025"]
 {% endcapture %}
 {% include ft-chart.html id="hgg-revenue" src="/assets/data/article-charts.json" label="Revenue of Heineken in billions of euros, 2004 to 2025" code=code_revenue mcp="What was the yearly revenue of Heineken (HEIA.AS) from 2004 to 2025, in euros, from FinancialModelingPrep?" %}
 
-**Heineken's revenue went from about €12.6 billion in 2007 to €24 billion in 2019, almost twice as much in twelve years.** Part of that came from selling more beer, and dearer beer, in the countries where Heineken already brewed. The jumps in 2008, 2010 and 2012, though, are the purchases: each added a whole country, or several, to the accounts in one go. Revenue is counted here after the excise duties that Heineken collects on its beer and passes on to governments.
+**Heineken's revenue went from about €12.6 billion in 2007 to €24 billion in 2019, almost twice as much in twelve years.** Part of that came from selling more beer, and more expensive beer, in the countries where Heineken already brewed. The jumps in 2008 and 2010, though, come from the purchases, and so does part of the rise around 2012: each added a whole country, or several, to the accounts in one go. Revenue is counted here after the excise duties that Heineken collects on its beer and passes on to governments.
 
 ## Loans for Britain and Asia, Shares for Mexico
 
 Heineken paid for Scottish & Newcastle mostly with borrowed money, and it ended 2008 with far more debt than it had ever carried. Two years later it paid for the next one in a different way. On 11 January 2010 it agreed to buy the beer business of FEMSA, the Mexican group behind Tecate, Dos Equis and Sol, entirely in its own shares. FEMSA received a fifth of the Heineken group, and the number of Heineken shares rose by about the same amount.[^femsa] Paying in shares kept the debt down, and because the family held its majority through Heineken Holding, it kept control.
 
-The third purchase was a contest. In the summer of 2012 Heineken, which already owned part of Asia Pacific Breweries, the Singapore brewer of Tiger beer, bid for the rest against Thai Beverage, a Thai brewer and distiller. It won with a raised offer of 53 Singapore dollars a share in August.[^apb] That one was paid in cash again:
+The third purchase was a contest. In the summer of 2012 Heineken, which already owned part of Asia Pacific Breweries, the Singapore brewer of Tiger beer, bid for the rest against Thai Beverage, a Thai brewer and distiller. It won with a raised offer of 53 Singapore dollars a share in August.[^apb] This one was paid for in cash again:
 
 {% capture code_debt %}
 ```python
@@ -76,7 +76,7 @@ net_debt = net_debt.loc["2004":"2025"]
 
 ## The Margin Came Back to Where It Started
 
-The question for any company that grows by buying is whether the larger business earns more on each euro of sales than the smaller one did. Brewers expect it to: one company can buy barley, cans and advertising for many countries at once, and spread its head office over far more beer. For Heineken that showed up slowly:
+The question for any company that grows by buying is whether the larger business earns more on each euro of sales than the smaller one did. Brewers expect it to, because one company can buy barley, cans and advertising for many countries at once, and spread the cost of its head office over far more beer. For Heineken that showed up slowly:
 
 {% capture code_margin %}
 ```python
@@ -94,13 +94,13 @@ operating_margin = operating_margin.loc["2004":"2025"]
 {% endcapture %}
 {% include ft-chart.html id="hgg-margin" src="/assets/data/article-charts.json" label="Operating margin of Heineken, 2004 to 2025" code=code_margin mcp="What was the operating profit margin of Heineken (HEIA.AS) for each year from 2004 to 2025, from FinancialModelingPrep?" %}
 
-**The operating margin rose from 12% in 2007 to about 15% in 2019, and in 2025 it was 11.8%.** The spike in 2012 is a one-off: when Heineken bought the rest of Asia Pacific Breweries, the stake it already held was valued at the price it paid, and that gain was booked as profit. Without it, the rise to 2019 was gradual, a few tenths of a percentage point a year.
+**The operating margin rose from 12% in 2007 to about 15% in 2019, and in 2025 it was 11.8%.** The spike in 2012 is a one-off: when Heineken bought the rest of Asia Pacific Breweries, the stake it already held was valued at the price it paid, and that gain was booked as profit. From 2013 to 2019 the margin crept up.
 
-Then the pandemic closed bars and restaurants. In 2020 sales fell by about a sixth, Heineken wrote down several of the businesses it had bought and made a net loss of about €200 million.[^loss2020] Sales recovered quickly, helped by price rises when the cost of energy, barley and glass went up in 2022. The margin did not follow. In 2025 Heineken's revenue was €28.8 billion and its operating profit about €3.4 billion, which gives the same margin as in 2007 on more than twice the sales. My reading is that the higher prices only covered the higher costs, and that more of the sales now came from countries where beer is sold at lower margins. The data shows the outcome, not which of the two weighed more.
+Then the pandemic closed bars and restaurants. In 2020 sales fell by about a sixth, Heineken wrote down several of the businesses it had bought and made a net loss of about €200 million.[^loss2020] Sales and the margin both recovered quickly, and when the cost of energy, barley and glass went up in 2022, Heineken raised its prices. The higher margin did not last. In 2025 the margin was back at about its level of 2007, on more than twice the sales. My reading is that the higher prices did no more than cover the higher costs, and that more of the sales now came from countries where beer earns a lower margin. The data shows the outcome, not which of the two weighed more.
 
 ## Investors Paid for Growth, Then Took Some Back
 
-For more than a decade the shares told a better story than the margin. Investors paid more and more for each euro of Heineken's profit, because a brewer with a stable brand and a growing share of its sales in emerging markets looked like a safe way to own growth:
+For more than a decade the shares did better than the margin. Investors paid more and more for each euro of Heineken's profit, because a brewer with a well-known brand and a growing share of its sales in emerging markets looked like a safe way to invest in growth:
 
 {% capture code_price %}
 ```python
@@ -119,13 +119,13 @@ rebased = rebased / rebased.iloc[0] * 100
 {% endcapture %}
 {% include ft-chart.html id="hgg-price" src="/assets/data/article-charts.json" label="Share price of Heineken against the AEX, 31 December 2007 = 100, 2007 to 2025" code=code_price mcp="What were the daily closing prices of Heineken (HEIA.AS) and the AEX (^AEX) from 31 December 2007 to 31 December 2025?" %}
 
-**By the end of 2019 Heineken's shares were worth a little more than twice what they had been at the end of 2007, while the AEX had risen by less than a fifth.** They reached a record of about €105 in May 2023. After that, beer sales in Europe and Asia stalled, and in July 2024 Heineken wrote down its stake in China Resources Beer, its partner in China, by about €870 million.[^crb] On 31 December 2025 the shares closed at about €70, a third below the record, and Heineken was worth about €39 billion on the stock market. Over the eighteen years from the end of 2007 the shares had then risen less than the AEX.
+**By the end of 2019 Heineken's shares were worth a little more than twice what they had been at the end of 2007, while the AEX had risen by less than a fifth.** They reached a record of about €105 in May 2023. After that, beer sales in Europe and Asia stalled, and in July 2024 Heineken wrote down its stake in China Resources Beer, its partner in China, by about €870 million.[^crb] On 31 December 2025 the shares closed at about €70, a third below the record, and Heineken was worth about €39 billion on the stock market. Over the eighteen years from the end of 2007, the shares had by then risen less than the AEX.
 
-Part of the earlier rise was the market paying a higher price for the same profit, and that part can go as quickly as it came. Prices here are without dividends, which Heineken paid every year, so a shareholder did better than the chart shows, and so did a holder of the AEX.
+Part of the earlier rise came from the market paying a higher price for the same profit, and that part can go as quickly as it came. The chart leaves out dividends, which Heineken paid every year, so a shareholder did better than it shows. The same goes for someone who invested in the AEX.
 
 ## Then and Now: Asahi Bought Europe and Australia
 
-Asahi, the Japanese brewer of Super Dry, did the same a few years later. When AB InBev had to sell businesses to get its purchase of SABMiller approved, Asahi bought Peroni and Grolsch in 2016 and the brewers of Pilsner Urquell and Tyskie in Central and Eastern Europe in 2017. In June 2020 it added Carlton & United Breweries, the largest brewer in Australia, also from AB InBev.[^cub] Most of it was paid for with loans:
+Asahi, the Japanese brewer of Super Dry, also went shopping a few years later. When AB InBev had to sell businesses to get its purchase of SABMiller approved, Asahi bought Peroni and Grolsch in 2016 and the brewers of Pilsner Urquell and Tyskie in Central and Eastern Europe in 2017. In June 2020 it added Carlton & United Breweries, the largest brewer in Australia, also from AB InBev.[^cub] Asahi paid for most of this with loans:
 
 {% capture code_then_now %}
 ```python
@@ -145,9 +145,9 @@ asahi = {"Revenue": revenue.loc["2015":"2024"], "Net debt": net_debt.loc["2015":
 {% endcapture %}
 {% include ft-chart.html id="hgg-then-now" src="/assets/data/article-charts.json" label="Revenue and net debt of Asahi Group in trillions of yen, 2015 to 2024" code=code_then_now mcp="What were the revenue and the net debt of Asahi Group (2502.T) for each year from 2015 to 2024, in yen, from FinancialModelingPrep?" %}
 
-**Asahi's revenue rose by about three quarters between 2015 and 2024, to ¥2.9 trillion, while its net debt more than tripled, to ¥1.3 trillion.** Its operating margin went from about 8% to just under 10% over the same years, a step up, but a small one next to the change in size.
+**Asahi's revenue rose by about three quarters between 2015 and 2024, to ¥2.9 trillion, while its net debt more than tripled, to ¥1.3 trillion.** Its operating margin went from about 8% to just under 10% over the same years. That is a step up, but a small one next to the change in size.
 
-Both brewers bought the growth they could not get from beer drinkers at home, and both ended up with far larger sales and more debt. For a company that grows by buying, I would watch the operating margin of the whole group a few years after each deal, the debt against what the business earns, and how much of the share price rests on investors paying more for the same profit.
+Both brewers bought the growth they could not get from beer drinkers at home, and both ended up with far larger sales and more debt. For a company that grows by buying, I would watch the operating margin of the whole group a few years after each deal. Next to that, I would compare the debt with what the business earns, and check how much of the share price rests on investors paying more for the same profit.
 
 [^sn]: [Drinks International, "Carlsberg and Heineken get their S&N prize", 2008](https://drinksint.com/news/archivestory.php/aid/258/.html){:target="_blank"}
 [^femsa]: [FoodIngredientsFirst, "Heineken to Acquire FEMSA Beer Business in $7.6 Billion Deal", 11 January 2010](https://www.foodingredientsfirst.com/news/heineken-to-acquire-femsa-beer-business-in-76-billion-deal.html){:target="_blank"}

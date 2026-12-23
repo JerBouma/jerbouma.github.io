@@ -29,6 +29,8 @@ cover:
 updates:
   - date: 2026-11-19
     note: "Corrected the maximum drawdowns of Berkshire Hathaway, Visa, Costco and the S&P 500, which covered a shorter window than the VaR and CVaR, to January 2020 onwards; Berkshire now has the smallest fall and Visa the deepest. Also said that alpha here is the return above the S&P 500, not adjusted for beta, and recalculated the ROIC of Apple and Microsoft with the Finance Toolkit's current definition: 62.0% and 25.8% in 2025, instead of 70.38% and 30.64%."
+  - date: 2026-12-23
+    note: "Corrected the inflation and rates chart. The policy rates are year-end values, not annual averages, and the euro area line now shows the ECB deposit rate. Inflation for 2024 and 2025 was updated and the incomplete year 2026 removed. The US real rate for 2025 is now about 1.0% instead of 2.4%, and the ECB's, measured against German inflation, is slightly below zero instead of 0.9%."
 ---
 Ask Claude *"what is Apple's operating margin this year?"* and it either explains politely that it has no access to live data, or it gives a confident number from its training data that may be a year or more out of date. Language models are quite good at reasoning about numbers, but they don't have the data themselves. A return on invested capital produced from memory, for example, tends to be a plausible-sounding mistake.
 
@@ -184,15 +186,15 @@ US unemployment fell from 9.6% in 2010 to 3.7% in 2019, jumped to 8.1% in 2020 a
 
 <div class="ca-q"><span class="ca-q__avatar"><i class="fas fa-user" aria-hidden="true"></i></span><p>Compare inflation and central bank interest rates in the Eurozone and the United States over the last few years.<span class="ca-q__tool">Finance Toolkit MCP · macroeconomics, rates</span></p></div>
 
-<div class="ca-nums"><span><b>8.0%</b>US inflation 2022</span><span><b>6.9%</b>Germany 2022</span><span><b>5.38%</b>Fed rate 2023 avg</span></div>
+<div class="ca-nums"><span><b>8.0%</b>US inflation 2022</span><span><b>6.9%</b>Germany 2022</span><span><b>5.38%</b>Fed rate, end of 2023</span></div>
 
 The Federal Reserve raised rates earlier and further, which shows best in the third tab, the real policy rate (the central bank's rate minus inflation):
 
 {% include ft-chart.html id="claude-rates" src="/assets/data/article-charts.json" label="Inflation, policy rates and real policy rates in the US and the Eurozone" %}
 
-For the euro area, German inflation stands in and is set against the ECB's rate. The policy rates are annual averages.
+For the euro area, German inflation stands in and is set against the ECB's rate. The policy rates are those in force at the end of each year.
 
-<div class="ca-take"><p>The US real rate turned positive in 2023. The ECB's, measured against German inflation, only did so in 2024, after −2.3% in 2023.</p></div>
+<div class="ca-take"><p>The US real rate turned positive in 2023. The ECB's, measured against German inflation, only did so in 2024, after about −2% in 2023, and was slightly below zero again in 2025.</p></div>
 
 Every answer maps to a documented Finance Toolkit method, so you can look up exactly how a number was calculated in the [documentation](/projects/financetoolkit/docs). The [Playground](/projects/mcp-chat?server=ft) has the full conversations for many more questions.
 

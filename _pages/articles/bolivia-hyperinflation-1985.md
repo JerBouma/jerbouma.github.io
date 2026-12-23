@@ -26,11 +26,11 @@ cover:
 
 In the first half of 1985 money in Bolivia lost its value so fast that people spent their pay the day they got it, or changed it into dollars on the street. Wages, rents and taxes had to be set again every few weeks. The government collected almost no taxes and paid its bills with pesos that the central bank printed for it.
 
-In August a new president signed one decree that ended the printing. How does inflation of this size stop so quickly? The answer says a lot about how a hyperinflation runs. What the cure cost took years to show, and part of that bill came from the market for tin, far outside Bolivia. I follow prices, money, the budget and output in the Global Macro Database from 1970 onwards, and the price of tin in the World Bank's commodity price data.
+In August a new president signed one decree that ended the printing. How does inflation of this size stop so quickly? The cost of the cure took years to show, and part of it came from the market for tin, far outside Bolivia. I follow prices, money, the budget and output in the Global Macro Database from 1970 onwards, and the price of tin in the World Bank's commodity price data.
 
 ## The Foreign Loans Stopped and the Printing Began
 
-For most of the 1970s Bolivia had ordinary inflation. Military governments ruled for most of that decade, and the country borrowed heavily abroad. At the start of the 1980s the loans dried up, as they did across Latin America once Mexico could no longer pay its debts in 1982. In the same year the military stepped down, and the new civilian government of Hernán Siles Zuazo was left with the same bills, far less money and unions that staged hundreds of strikes for pay that kept up with prices.[^loc] Each year after that was worse than the one before:
+For most of the 1970s Bolivia had ordinary inflation. Military governments ruled for most of the decade, and the country borrowed heavily abroad. At the start of the 1980s the loans dried up, as they did across Latin America once Mexico could no longer pay its debts in 1982. In the same year the military stepped down, and the new civilian government of Hernán Siles Zuazo was left with the same bills, far less money and unions that staged hundreds of strikes to make pay keep up with prices.[^loc] Each year after that was worse than the one before:
 
 {% capture code_inflation %}
 ```python
@@ -62,13 +62,13 @@ last_higher = since_1975.loc[:"2024"][since_1975.loc[:"2024"] > in_2025].index[-
 {% endcapture %}
 {% include ft-chart.html id="bol-inflation" src="/assets/data/article-charts.json" label="Consumer price inflation in Bolivia per year and the consumer price level with 1980 at 100, both on a log scale, 1975 to 1995, and inflation per year from 1975 to 2025" code=code_inflation mcp="What was the yearly inflation rate of Bolivia in each year from 1975 to 2025 according to the Global Macro Database, in which year after 1987 was it below 10 percent for the first time, and what was it in 2025?" %}
 
-**By 1985 prices rose by close to half every month, the point at which economists speak of hyperinflation.**
+**By 1985 prices rose by close to half every month, which is what economists call hyperinflation.**
 
-Over the year as a whole the average price was more than a hundred times that of 1984. The peso never recovered from it, and on the first day of 1987 the government replaced it with a new currency, the boliviano, worth a million old pesos.
+The average price level of 1985 was more than a hundred times that of 1984. The peso never recovered from it, and on the first day of 1987 the government replaced it with a new currency, the boliviano, worth a million old pesos.
 
 ## The Central Bank Paid the Bills
 
-The pesos came from the central bank. It created base money, the notes and coins plus what banks hold with it, and lent it to the government to cover whatever the budget lacked. The more it printed, the faster prices rose:
+The pesos came from the central bank. It created base money (notes and coins, plus what banks keep on deposit at the central bank) and lent it to the government to cover whatever the budget lacked. The more it printed, the faster prices rose:
 
 {% capture code_money %}
 ```python
@@ -94,11 +94,11 @@ times_as_much = index.loc["1985"] / 100
 {% endcapture %}
 {% include ft-chart.html id="bol-money" src="/assets/data/article-charts.json" label="Base money and consumer prices in Bolivia with 1980 at 100 and the change of both per year, on a log scale, 1980 to 1990" code=code_money mcp="What was the M0 money supply of Bolivia at the end of each year from 1980 to 1990 according to the Global Macro Database, and how much did it grow in each of those years?" %}
 
-**Prices ran ahead of the money, because nobody wanted to hold pesos any longer.**
+**In 1985 prices ran ahead of the money, because nobody wanted to hold pesos any longer.**
 
 Someone who expects money to lose half its value within a month spends it at once, and that pushes prices up even faster than the printing alone would. In 1985 base money grew about sixtyfold, and prices rose further still.
 
-The same thing worked the other way once prices held still. From 1987 base money kept growing far faster than prices, because people were willing to keep pesos in their pockets again. Money growth in the first years after a stabilisation therefore says less about the inflation to come than it did before.
+Once prices held still, the same thing worked the other way round. From 1987 base money kept growing faster than prices, because people were willing to keep their money in their pockets again. So in the first years after inflation is stopped, fast money growth is less of a warning about inflation than it was before.
 
 ## One Decree Closed the Budget
 
@@ -131,7 +131,7 @@ The less the taxes brought in, the more the central bank had to print, and the m
 
 **By 1986 the deficit was down from more than a fifth of GDP to a few percent.**
 
-Jeffrey Sachs, an economist who advised the government, wrote that prices stopped rising within weeks of the decree.[^sachs] His explanation is that by 1985 most prices in Bolivia were in effect set in dollars and converted at the street rate of the day, so prices stopped when the peso stopped falling. The yearly figures can't show those weeks, but they show what came after: prices that had risen by close to half a month now rose by about a sixth a year, and by 1993 inflation was below 10%.
+Jeffrey Sachs, an economist who advised the government, wrote that prices stopped rising within weeks of the decree.[^sachs] His explanation is that by 1985 most prices in Bolivia were in effect set in dollars and converted into pesos at the street rate of the day. So when the peso stopped falling, prices stopped rising. The yearly figures can't show those weeks, but they show what came after. Prices that had risen by almost half every month now rose by about a sixth a year, and by 1993 inflation was below 10%.
 
 ## Two Months Later the Price of Tin Collapsed
 
@@ -166,13 +166,13 @@ tin_fall = tin.loc["1986-06"] / tin.loc["1985-10"] - 1
 
 **Income per person fell nine years in a row, and in 1986 it was about a quarter below its level of 1977.**
 
-Tin was Bolivia's main export next to natural gas, and its price had been held up by the International Tin Council, a group of producing and consuming countries that bought tin whenever the price sagged. In October 1985 the council announced that it could no longer pay its debts to banks and metal brokers.[^tin] By the middle of 1986 tin sold for less than half its old price. The state mining company cut its workforce from about 27,000 to under 7,000 within a year and shut its mines for months to decide which were worth keeping, and some never reopened.[^mining] The year after the decree was one of the worst for income in the whole series, and growth after that was slow. Income per person got back to the level of 1977 only in 2006.
+Next to natural gas, tin was Bolivia's main export. Its price had been held up by the International Tin Council, a group of producing and consuming countries that bought tin whenever the price sagged. In October 1985 the council announced that it could no longer pay its debts to banks and metal brokers.[^tin] By the middle of 1986 tin sold for less than half its old price. The state mining company cut its workforce from about 27,000 to under 7,000 within a year and shut its mines for months to decide which were worth keeping, and some never reopened.[^mining] The year after the decree was one of the worst for income in the whole series, and growth after that was slow. Income per person got back to the level of 1977 only in 2006.
 
-My reading is that the fall of 1986 belongs to tin at least as much as to the budget cuts, and the data can't split the two. It does show that the stabilisation held through a shock that would have been an easy reason to start printing again.
+My reading is that the fall of 1986 belongs to tin at least as much as to the budget cuts, and the data can't split the two. The data does show that prices stayed under control through a shock that could easily have been a reason to start printing again.
 
 ## Then and Now: Peru Took Longer, and Bolivia Slipped Back
 
-Peru went down the same road five years later. Its inflation was in the thousands of percent in 1990, when the new government of Alberto Fujimori freed prices and cut subsidies in one day, in what Peruvians call the Fujishock. Both countries cut their deficits, and the price of the cure looked very different:
+Peru went down the same road five years later. Its inflation was in the thousands of percent in 1990, when the new government of Alberto Fujimori freed prices and cut subsidies in one day, in what Peruvians call the Fujishock. Both countries cut their deficits, but the price of the cure was very different:
 
 {% capture code_then_now %}
 ```python
@@ -219,11 +219,11 @@ peru_deficit = -economics.get_government_deficit_to_gdp_ratio()["Peru"].astype(f
 
 **Two years after its programme Bolivia had inflation of about 14%, and Peru still had more than 70%.**
 
-Why prices took longer to settle in Peru, the data doesn't say. My reading is that Bolivia had the dollar as an anchor that every shopkeeper already used, and Peru had to bring inflation down with tight money alone, month after month. In output the picture is the reverse. Peru had lost almost a third of its income per person in the three years before its programme, and it grew faster than Bolivia in the ten years after it.
+Why prices took longer to settle in Peru, the data doesn't say. My reading is that Bolivia had the dollar as an anchor that every shopkeeper already used, and Peru had to bring inflation down with tight money alone, month after month. For income it was the other way round: after its programme Peru did better. It had lost almost a third of its income per person in the three years before, but in the ten years after it grew faster than Bolivia.
 
 Bolivia kept its inflation mostly in single figures for three decades after that, and from 2011 it fixed the boliviano to the dollar. When the money from natural gas exports fell away, the government again covered its deficits by borrowing from the central bank, drew down its dollar reserves, and by 2025 the country was short of dollars and of fuel.[^obs] In 2025 prices rose 19.5%, the most since 1991.
 
-For anyone who looks at a country with very high inflation, the price index is the last place where a change shows. The series to watch are the deficit and who pays for it, the growth of base money, and tax revenue as a share of GDP, because that share falls on the way in and comes back first on the way out. A fixed exchange rate only holds as long as the budget behind it does. Bolivia's decree worked because the budget and the peso stopped at the same time, and it kept working because the government didn't go back to the central bank when tin fell.
+For anyone who follows a country with very high inflation, the price index is the last place where a change shows. The things to watch are the deficit and who pays for it, the growth of base money, and tax revenue as a share of GDP, because that share falls as inflation takes off and is quick to recover once it stops. A fixed exchange rate only holds as long as the budget behind it does. Bolivia's decree worked because the deficit shrank and the peso stopped falling at the same time, and it kept working because the government didn't go back to the central bank when tin fell.
 
 [^loc]: [Library of Congress, Bolivia: A Country Study (1989), Organized Labor](http://countrystudies.us/bolivia/84.htm){:target="_blank"}
 [^decree]: [Supreme Decree 21060 of 29 August 1985, full text (Lexivox)](https://www.lexivox.org/norms/BO-DS-21060.html){:target="_blank"}

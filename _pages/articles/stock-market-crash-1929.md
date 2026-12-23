@@ -23,11 +23,11 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In the summer of 1929 the American stock market had been rising for most of a decade. The Dow Jones index had gone up six-fold since 1921, and new brokerage houses, investment trusts and margin accounts had brought ordinary people into the market, often with money they borrowed against the shares they bought.[^fed29] Within a few weeks that autumn the mood turned to panic. This is the story of how that happened, and of why the worst of it came long after the days that gave the crash its name.
+In the summer of 1929 the American stock market had been rising for most of a decade. The Dow Jones index had gone up six-fold since 1921, and ordinary people had come into the market through new brokerage houses, investment trusts (funds that hold shares for their investors) and margin accounts, which let them buy shares largely with borrowed money.[^fed29] Within a few weeks that autumn the mood turned to panic. This is the story of how that happened, and of why the worst of it came long after the days that gave the crash its name.
 
 ## Shares Bought With Borrowed Money
 
-A buyer on margin typically put down a tenth of the price and borrowed the rest from a broker, with the shares as collateral. The broker in turn borrowed on the call money market, where banks, companies and other lenders put growing sums to work.[^fed29] How much investors were willing to pay for a dollar of profit shows how far the optimism had gone. Robert Shiller's measure divides the price of the index by its average profits of the ten years before, both adjusted for inflation, which looks through good and bad years. That ratio from 1881 to 1940, and the price and profits of the late 1920s:
+A buyer on margin typically put down a tenth of the price and borrowed the rest from a broker, with the shares as collateral. The broker in turn borrowed on the call money market, a market for loans that the lender could ask back at any time, where banks, companies and other lenders put growing sums to work.[^fed29] How much investors were willing to pay for a dollar of profit shows how far the optimism had gone. Robert Shiller's measure divides the price of the index by its average profits of the ten years before, both adjusted for inflation, so that one good or bad year does not distort it. By 1929 that ratio stood higher than at any time since the figures begin in 1881:
 
 {% capture code_cape %}
 ```python
@@ -61,11 +61,11 @@ long_rate = shiller["Long Interest Rate"].loc["1929-09"]
 
 **By September 1929 shares cost more than twice what investors had paid, on average, for the same profits over the half century before.** The price had run far ahead of what the companies earned, and the ratio would not be that high again until the internet boom of the late 1990s.
 
-The Federal Reserve saw the danger, but its leaders disagreed about what to do. The Board in Washington wanted to stop banks from lending to speculators by pressing them directly. George Harrison of the Federal Reserve Bank of New York wanted to raise the interest rate instead, and the Board turned down his requests several times before it agreed in August 1929.[^fed29] By then brokers paid more than 8% for call money, while the shares bought with it earned about 5% of their price. Holding shares on borrowed money only paid as long as prices kept going up.
+The Federal Reserve saw the danger, but its leaders disagreed about what to do. The Board in Washington wanted to stop banks from lending to speculators by putting direct pressure on them. George Harrison of the Federal Reserve Bank of New York wanted to raise the interest rate instead, and the Board turned down his requests several times before it agreed in August 1929.[^fed29] By then brokers paid more than 8% a year for call money, while the companies whose shares were bought with it earned only about 5% of the share price a year. Holding shares on borrowed money only paid as long as prices kept going up.
 
 ## The Bankers Could Not Stop the Selling
 
-The record came in the middle of September, and for five weeks prices drifted lower without much alarm. In October the selling grew. A group of leading New York bankers, among them Charles Mitchell of National City Bank, publicly bought large blocks of shares at high prices to calm the market. It did not work, and investors began to sell in a rush.[^fed29] The daily closes of the autumn of 1929, with the largest daily falls since 1928 and the number of large moves per year in the other tabs:
+The market reached its record in the middle of September, and for five weeks prices drifted lower without much alarm. In October the selling grew. A group of leading New York bankers, among them Charles Mitchell of National City Bank, publicly bought large blocks of shares at high prices to calm the market. It did not work, and investors began to sell in a rush.[^fed29] At the end of October the selling turned into a crash:
 
 {% capture code_crash %}
 ```python
@@ -109,13 +109,13 @@ large_days = pd.DataFrame({
 
 **On Monday 28 and Tuesday 29 October the index lost a fifth of its value.** Of all the days since 1928, only Black Monday of 19 October 1987, a crash I come back to at the end, was worse than that Monday. By the middle of November prices were almost half below the record.
 
-Borrowed money is the usual explanation for the speed. When prices fall, a broker asks a margin buyer for more collateral, and whoever can't deliver it is sold out at whatever price the market gives, which pushes prices down for the next buyer on margin. That is my reading, taken from the accounts of the time; the closes show how fast it went and not who sold.
+Borrowed money is the usual explanation for the speed. When prices fall, a broker asks a margin buyer for more collateral. If the buyer can't deliver it, the broker sells the shares at whatever price the market offers, which pushes prices down further and puts the next margin buyer in trouble. That is my reading, taken from the accounts of the time. The daily prices show how fast it went, but not who sold.
 
-The New York Fed acted largely on its own. It bought government securities, made it easier for banks to borrow from it, lowered its rate and told banks it would supply the money they needed. The Board and several other reserve banks complained that New York had gone beyond its authority, but the measures helped to contain the crisis in the short run.[^fed29]
+When the crash came, the New York Fed acted largely on its own. It bought government securities, made it easier for banks to borrow from it, lowered its rate and told banks it would supply the money they needed. The Board and several other reserve banks complained that New York had gone beyond its authority, but the measures helped to contain the crisis in the short run.[^fed29]
 
 ## A Calm Winter, Then the Profits Went
 
-At the end of 1929 the damage looked limited. Prices recovered over the winter, and by the spring of 1930 the index was less than a fifth below its record. Ford slowed production and sent workers home, and people put off buying cars and other goods on credit, but as late as the autumn of 1930 a recovery seemed near.[^fed29] The index from 1928 to 1932, with its distance to the record and the earnings and dividends of its companies in the other tabs:
+At the end of 1929 the damage looked limited. Prices recovered over the winter, and by the spring of 1930 the index was less than a fifth below its record. Ford did slow production and send workers home, and people put off buying cars and other goods on credit, but as late as the autumn of 1930 a recovery seemed near.[^fed29] The hope of a recovery did not last:
 
 {% capture code_fall %}
 ```python
@@ -163,13 +163,13 @@ consumer_prices = shiller["Consumer Price Index"].loc["1933-03"] / shiller["Cons
 
 **From that spring the index fell for more than two years, until it stood 86% below its record of 1929.** It did not go in a straight line. Three more times prices rallied by a fifth or more, and each rally ended lower than the one before.
 
-This second fall had a different cause from the first. In the autumn of 1929 company profits were at a record, and prices fell because investors were no longer willing to pay as much for them. After 1930 the profits themselves went, and by the end of 1932 they were about three quarters lower. The banking panics of the early 1930s closed thousands of banks and prices in the shops fell, so companies sold less at lower prices while their debts stayed the same.
+This second fall had a different cause from the first. In the autumn of 1929 company profits were at a record, and prices fell because investors were no longer willing to pay as much for them. From 1930 the profits themselves collapsed, and by the end of 1932 they were about three quarters lower. The banking panics of the early 1930s closed thousands of banks, and prices in the shops fell. Companies sold less, and at lower prices, while their debts stayed the same.
 
-How much of the Depression the crash itself caused is still debated among economic historians, and some see it as a symptom of a downturn that had already begun in the summer of 1929.[^fed29] Share prices can't settle that. What they do show is the order: first the valuation fell, and then the profits.
+How much of the Great Depression, the long slump of the 1930s, the crash itself caused is still debated among economic historians, and some see it as a symptom of a downturn that had already begun in the summer of 1929.[^fed29] Share prices can't settle that. What they do show is the order: first the valuation fell, and then the profits.
 
 ## A Quarter of a Century Back to the Record
 
-A fall that deep needs the price to rise more than sevenfold before it is made good. Shares against their level of September 1929, in dollars, after consumer prices and after consumer prices with dividends reinvested, up to 1958 and up to 2025:
+A fall that deep needs the price to rise more than sevenfold before it is made good. How long that took depends on whether you count the change in shop prices and the dividends:
 
 {% capture code_recovery %}
 ```python
@@ -225,13 +225,13 @@ falls = pd.DataFrame(falls)
 
 **The index did not close above its record of 1929 until September 1954, 25 years later.** That is how the crash is usually remembered, but it overstates what a patient investor went through. Prices in the shops fell along with shares, so the loss in purchasing power was smaller than the loss in dollars. Next to that, companies kept paying dividends, which bought many more shares at the low prices of 1932.
 
-With both counted, someone who had bought at the top and reinvested every dividend was back where they started late in 1936. It did not last. A new recession in 1937 sent shares down again, and during the Second World War the same investor fell far behind once more, before getting back above the start in 1945. After the war it went the other way, as prices in the shops rose quickly, and the price alone, adjusted for them, was back only in 1958.
+With both counted, someone who had bought at the top and reinvested every dividend was back where they started late in 1936. That did not last. A new recession in 1937 sent shares down again, and during the Second World War the same investor fell far behind once more, before getting back above the start in 1945. After the war shop prices worked against shareholders. They rose quickly, so the share price alone, adjusted for them, was back only in 1958.
 
-Over the long run the record of 1929 became a footnote. In December 2025 the index stood about 219 times its level of September 1929 in dollars, and about 12 times after consumer prices. With dividends reinvested, the investor who had bought at the top in 1929 had about 370 times their purchasing power.
+Over the long run the record of 1929 became a footnote. In December 2025 the index stood at about 219 times its level of September 1929 in dollars, and about 12 times after inflation. With dividends reinvested, the investor who had bought at the top in 1929 had about 370 times the purchasing power they started with.
 
 ## Then and Now: 1987 Fell Harder and Came Back Faster
 
-Almost sixty years later, on Black Monday in October 1987, the index lost a fifth of its value in a single day, and for a few weeks it looked like 1929 all over again. Both falls over the 500 trading days after the record, with the earnings and the valuation in the other tabs:
+Almost sixty years later, on Black Monday in October 1987, the index lost a fifth of its value in a single day, and for a few weeks it looked like 1929 all over again. What happened next was very different:
 
 {% capture code_then_now %}
 ```python
@@ -276,11 +276,11 @@ after = pd.DataFrame(after)
 {% endcapture %}
 {% include ft-chart.html id="c29-then-now" src="/assets/data/article-charts.json" label="The S&P 500 after its record closes of 16 September 1929 and 25 August 1987, with its earnings and valuation after each" code=code_then_now mcp="How far did the S&P 500 (^GSPC) fall from its record close of 25 August 1987 to its low of 4 December 1987, on which date did it first close above that record again, and how does that compare with its fall from 16 September 1929 to 1 June 1932?" %}
 
-**After 1987 the index was at a new record in less than two years, and at the same point after 1929 it was more than half below its record.** Two things were different at the start. In August 1987 shares cost a little over half as much for their ten years of profits as in September 1929. And the Federal Reserve spoke on the first morning after the crash, saying it was ready "to serve as a source of liquidity to support the economic and financial system".[^fed87]
+**After 1987 the index was at a new record in less than two years, and at the same point after 1929 it was more than half below its record.** Two things set 1987 apart. In August 1987, measured against ten years of profits, shares cost only a little over half as much as in September 1929. And the Federal Reserve spoke on the first morning after the crash, saying it was ready "to serve as a source of liquidity to support the economic and financial system".[^fed87]
 
-After that the profits went the other way. A year after the record of 1987 the earnings of the index were almost half higher, while a year after the record of 1929 they were more than a quarter lower.
+Profits also went in opposite directions. A year after the record of 1987 the earnings of the index were almost half higher, while a year after the record of 1929 they were more than a quarter lower.
 
-So the size of a crash says little about what follows it. The worst day in the series was made good in under two years, and the second worst opened a fall that took 25. That is my reading of two episodes, and two is a small sample. What I would watch after a crash is the starting valuation and then the profits: the ten-year ratio shows how much of the price rests on optimism, and the profits of the following year show whether the economy underneath is giving way. Next to that, the cost of borrowing against shares compared with what they earn shows how many holders can be forced to sell. In 1929 the first and the last of these were visible before October.
+So the size of a crash says little about what follows it. The worst day in the series was made good in under two years, and the second worst opened a fall that took 25 years to make good. That is my reading of two episodes, and two is a small sample. What I would watch after a crash is the starting valuation and then the profits: the ten-year ratio shows how much of the price rests on optimism, and the profits of the following year show whether the economy underneath is giving way. Next to that, the cost of borrowing against shares compared with what they earn shows how many holders can be forced to sell. In 1929 both the high valuation and the costly borrowing were visible before October.
 
 [^fed29]: [Federal Reserve History, "Stock Market Crash of 1929"](https://www.federalreservehistory.org/essays/stock-market-crash-of-1929){:target="_blank"}
 [^fed87]: [Federal Reserve History, "Stock Market Crash of 1987"](https://www.federalreservehistory.org/essays/stock-market-crash-of-1987){:target="_blank"}

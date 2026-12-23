@@ -4,7 +4,7 @@ seo_title: "Compare ETFs in Python: Holdings, Costs and Overlap"
 date: 2028-01-04 15:00:00 +0100
 last_modified_at: 2028-01-04
 permalink: /articles/compare-etfs-holdings-costs-and-overlap
-excerpt: "VOO and VTI share 89% of their holdings, and a total market fund of 3,449 companies is as concentrated as about 59 equally weighted ones. Four worked examples in Python with the costs, holdings, sector weights and overlap of US stock ETFs."
+excerpt: "VOO and VTI share 89% of their holdings, and a total market fund of about 3,400 companies is as concentrated as about 59 equally weighted ones. Four worked examples in Python with the costs, holdings, sector weights and overlap of US stock ETFs."
 description: "Compare ETFs in Python: expense ratio and tracking difference, the largest holdings, sector weights and the overlap between two funds, for VOO, VTI, QQQ, SPY and SCHD."
 layout: single
 classes: wide-sidebar article-document
@@ -16,7 +16,7 @@ share: true
 standfirst: "Two ETFs with different names can hold mostly the same companies, and two that follow the same index can cost different amounts. In Python, what a fund costs, what it holds and how much it shares with another fund are each one method call."
 key_points:
   - "Over 2016 to 2025, SPY returned about 0.10% a year less than the S&P 500 with dividends, against 0.03% for IVV and VOO. That gap is close to what each fund charges."
-  - "VTI holds 3,449 companies, but its ten largest make up a third of it, and by weight it is as concentrated as about 59 equally weighted companies."
+  - "VTI holds about 3,400 companies, but its ten largest make up a third of it, and by weight it is as concentrated as about 59 equally weighted companies."
   - "VOO and VTI share 89% of their holdings, so owning both adds little. SCHD shares less than a tenth with either."
 image: /assets/images/articles/compare-etfs-holdings-costs-and-overlap/cover.jpg
 cover:
@@ -28,9 +28,9 @@ cover:
   creator: "Caravaggio"
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
-Vanguard's S&P 500 fund (VOO) and its total US stock market fund (VTI) look like two different choices. One holds about 500 companies and the other almost 3,500. Yet 89% of the two portfolios is the same, because the largest companies weigh so much in both that the extra 3,000 small ones hardly change the mix.
+Vanguard's S&P 500 fund (VOO) and its total US stock market fund (VTI) look like two different choices. One holds about 500 companies and the other about 3,400. Yet 89% of the two portfolios is the same, because the largest companies weigh so much in both that the extra 3,000 small ones hardly change the mix.
 
-How do you compare ETFs before you buy one, or before you add a second? The fund's name and its index say little about what you actually own. With the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, the cost, the holdings, the sector weights and the overlap between funds are each one method call for as many funds as you like. Below are four worked examples for US stock ETFs, with the holdings as they were published in December 2026 and the returns up to 31 December 2025, and a section on where holdings data can give the wrong picture.
+How do you compare ETFs before you buy one, or before you add a second? The fund's name and its index say little about what you actually own. With the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, the cost, the holdings, the sector weights and the overlap between funds are each one method call for as many funds as you like. Below are four worked examples for US stock ETFs, followed by a section on where holdings data can give the wrong picture. The holdings are as published in December 2026, and the returns run to 31 December 2025.
 
 <div class="ca-strip">
   <div><strong>7 ETFs</strong><span>SPY, IVV, VOO, VTI, QQQ, VUG and SCHD</span></div>
@@ -86,7 +86,7 @@ Which returns, among other rows:
 | Holdings Count | 504 | 506 | 506 |
 | NAV Date | 2026-12-18 | 2026-12-18 | 2026-12-18 |
 
-The expense ratio is what a fund charges every year as a fraction of what you hold in it, so 0.0003 is 0.03%, or $3 a year on $10,000. SPY's is about 0.09%. The profile also gives the issuer, the inception date, the net asset value and the premium or discount of the price to it.
+The expense ratio is what a fund charges every year as a fraction of what you hold in it, so 0.0003 is 0.03%, or $3 a year on $10,000. SPY's is about 0.09%. The profile also gives the issuer, the inception date, the net asset value (what the holdings are worth per share) and how far the market price sits above or below it.
 
 ## What You Can Compare
 
@@ -103,7 +103,7 @@ Each example below starts with the question you want answered and the call that 
 
 <div class="ca-q"><span class="ca-q__avatar"><i class="fas fa-user" aria-hidden="true"></i></span><p>How much did SPY, IVV and VOO return below the S&P 500 with dividends in every year from 2016 to 2025, and over the ten years together?<span class="ca-q__tool">Finance Toolkit · etf · get_tracking</span></p></div>
 
-The expense ratio is the fee, and the tracking difference is what you actually got: the fund's return minus the return of the index it follows, a year at a time. Trading costs, cash held for dividends and income from lending shares all end up in it too. To measure it against the S&P 500 with dividends reinvested, the total return index:
+The expense ratio is the fee, and the tracking difference shows how the fund actually did: the fund's return minus the return of the index it follows, a year at a time. Trading costs, cash held for dividends and income from lending shares all show up in it too. To measure it against the total return index, which is the S&P 500 with dividends reinvested:
 
 ```python
 toolkit = Toolkit(["SPY", "IVV", "VOO"], api_key="FINANCIAL_MODELING_PREP_KEY", benchmark_ticker="^SP500TR", start_date="2016-01-01", end_date="2025-12-31")
@@ -140,7 +140,7 @@ expense_ratios = toolkit.etf.get_profile().loc["Expense Ratio"]
 {% endcapture %}
 {% include ft-chart.html id="etfhow-costs" src="/assets/data/article-charts.json" label="Return against the index, three S&P 500 ETFs" code=code_costs mcp="How much did SPY, IVV and VOO return below the S&P 500 Total Return index (^SP500TR) in every calendar year from 2016 to 2025, and what was their tracking difference over the ten years together on monthly returns? Give their expense ratios as well." %}
 
-Over the ten years together SPY returned about 0.10% a year less than the index, and IVV and VOO about 0.03%. Those gaps sit close to what each fund charges. SPY is also organised as a unit investment trust, an older structure that keeps the dividends of its holdings in cash until it pays them out, which costs a little more in a rising market.
+Over the ten years together SPY returned about 0.10% a year less than the index, and IVV and VOO about 0.03%. Those gaps sit close to what each fund charges. SPY is also organised as a unit investment trust, an older structure that keeps the dividends of its holdings in cash until it pays them out, which costs it a little return when the market is rising.
 
 On $10,000 the difference between SPY and VOO is about $7 a year. For a fund you trade every day that hardly matters, while over decades in a retirement account it adds up. SPY trades far more than the other two, which is why traders and option desks still use it.
 
@@ -177,7 +177,7 @@ concentration = toolkit.etf.get_concentration(merge_share_classes=True)
 {% endcapture %}
 {% include ft-chart.html id="etfhow-holdings" src="/assets/data/article-charts.json" label="The ten largest holdings" code=code_holdings mcp="What are the ten largest holdings of VOO, VTI and SCHD by weight, with the share classes of one company (such as GOOGL and GOOG) merged, and what are the number of holdings, the weight of the ten largest and the effective number of holdings of each fund?" %}
 
-VTI holds 3,449 companies and VOO 510, yet the ten largest make up a third or more of both. Apple alone is 7 to 8% of each fund. SCHD holds 99 companies of more even size, led by Procter & Gamble at 4.8%.
+VTI holds about 3,400 companies and VOO 500, yet the ten largest make up a third or more of both. Apple alone is 7 to 8% of both. SCHD holds 99 companies in more even weights, led by Procter & Gamble at 4.8%.
 
 The concentration call measures the same thing with one number, the effective number of holdings: how many equally weighted companies would give the same concentration. For VTI it is about 59 and for VOO about 46. A fund of thousands of stocks weighted by market value is in practice a fund of its few dozen largest.
 
@@ -211,9 +211,9 @@ difference_from_voo = sector_weights.sub(sector_weights["VOO"], axis=0)
 {% endcapture %}
 {% include ft-chart.html id="etfhow-sectors" src="/assets/data/article-charts.json" label="Sector weights of three US stock ETFs" code=code_sectors mcp="How are VOO, QQQ and SCHD split across sectors, as a share of each fund, and which sectors does each hold far more or far less of than the others?" %}
 
-QQQ has 54% in technology against 36% for VOO, and almost nothing in financials or energy. SCHD has only 16% in technology. Consumer defensive companies such as food and household goods lead it at 21%, followed by healthcare at 18%, and energy is 14% of the fund against 4% of VOO. Those are the kind of companies that pay steady dividends.
+QQQ has 54% in technology against 36% for VOO, and almost nothing in financials or energy. SCHD has only 16% in technology. The consumer defensive sector, which includes makers of food and household goods, leads it at 21%, followed by healthcare at 18%, and energy is 14% of the fund against 4% of VOO. Those are the kind of companies that pay steady dividends.
 
-So a dividend fund is also a bet on sectors. Next to an S&P 500 fund it adds energy and consumer defensive companies and takes away technology, whether or not you meant to make that choice.
+So a dividend fund is also a bet on sectors. Compared with an S&P 500 fund it has more energy and consumer defensive companies and less technology, whether or not you meant to make that choice.
 
 <div class="ca-take"><p>A fund built on one rule, such as dividends or a stock exchange, can end up with sector weights very different from the market.</p></div>
 
@@ -245,7 +245,7 @@ active_share = toolkit.etf.get_active_share()
 {% endcapture %}
 {% include ft-chart.html id="etfhow-overlap" src="/assets/data/article-charts.json" label="How much two ETFs hold of the same" code=code_overlap mcp="What is the overlap of the holdings of VOO, VTI, QQQ, VUG and SCHD, for every pair of funds, as the sum over the holdings they share of the smaller of the two weights?" %}
 
-VOO and VTI share 89%. The growth funds share about half with the S&P 500 fund, since the same large technology companies lead all of them, and QQQ and VUG share 57% with each other. SCHD shares less than a tenth with any of the others, and almost nothing with the growth fund.
+VOO and VTI share 89%. The growth funds share about half with the S&P 500 fund, since the same large technology companies lead all of them, and QQQ and VUG share 57% with each other. SCHD shares less than a tenth with any of the others, and almost nothing with VUG.
 
 That makes overlap the quickest check before adding a fund. A portfolio of VOO, VTI and QQQ looks spread over three funds, but most of it is the same few dozen companies.
 
@@ -253,22 +253,22 @@ That makes overlap the quickest check before adding a fund. A portfolio of VOO, 
 
 ## Where Holdings Data Can Mislead
 
-A table of holdings looks exact, and three things in how it is made can change what it tells you.
+A table of holdings looks exact, but how the numbers are made can change what they tell you. There are three things to watch.
 
-The holdings are a snapshot. They are the latest positions each issuer published, and the data provider can update them weeks after the positions date, on different days for different funds. In this article the holdings of SCHD were updated on 19 December 2026 and those of VOO and VTI a day later. Rerun the code on another day and every weight in the last three sections moves a little.
+The holdings are a snapshot. They are the latest positions each issuer published, and the data provider can update them weeks after the positions date, on different days for different funds. In this article the holdings of SCHD were updated on 19 December 2026 and those of VOO and VTI a day later. Rerun the code on another day and every weight in the last three examples moves a little.
 
-One company can be two holdings. Alphabet has two listed share classes, GOOGL and GOOG, and a fund holds both. Counted separately, VOO's ten largest holdings make up 36.8% of the fund, while merged into one company they are 38.5%, because Alphabet moves up and another company drops out of the top ten. **The concentration of a fund depends on whether you count securities or companies, so use `merge_share_classes=True` when the question is about companies.**
+One company can be two holdings. Alphabet has two listed share classes, GOOGL and GOOG, and a fund holds both. Counted separately, VOO's ten largest holdings make up 36.8% of the fund, while merged into one company they are 38.5%, because Alphabet moves up and another company enters the top ten. **The concentration of a fund depends on whether you count securities or companies, so use `merge_share_classes=True` when the question is about companies.**
 
-Next to that, the tracking error, how far a fund strays from its index from one period to the next, depends on how often you measure it. On daily returns SPY's was about 1.0% a year over 2016 to 2025, on monthly returns 0.3%. The fund closes at a slightly different moment than the index, and that noise mostly cancels out within a month. The tracking difference in the first example, the gap in return over a whole year, hardly changes with it.
+Next to that, there is the tracking error, which is how far a fund strays from its index from one period to the next. It depends on how often you measure it. On daily returns SPY's was about 1.0% a year over 2016 to 2025, on monthly returns 0.3%. The fund closes at a slightly different moment than the index, and that noise mostly cancels out within a month. The tracking difference in the first example, the gap in return over a whole year, hardly depends on how often you measure.
 
 ## Tips for Comparing ETFs
 
 <div class="ca-cards ca-cards--3">
   <div><i class="ca-icon fas fa-globe" aria-hidden="true"></i><p class="ca-card-title">Countries</p><p><code>get_country_weightings</code> splits a fund by country, which matters most for international and world funds.</p></div>
-  <div><i class="ca-icon fas fa-scale-unbalanced" aria-hidden="true"></i><p class="ca-card-title">Active share</p><p><code>get_active_share</code> gives how much of a fund differs from another, the measure used to tell active funds from index funds.</p></div>
+  <div><i class="ca-icon fas fa-scale-unbalanced" aria-hidden="true"></i><p class="ca-card-title">Active share</p><p><code>get_active_share</code> gives the share of a fund that differs from another, the measure used to tell active funds from index funds.</p></div>
   <div><i class="ca-icon fas fa-tags" aria-hidden="true"></i><p class="ca-card-title">Valuation</p><p><code>get_look_through_valuation</code> gives a fund's price-to-earnings and other ratios from the companies it holds.</p></div>
   <div><i class="ca-icon fas fa-arrow-right-arrow-left" aria-hidden="true"></i><p class="ca-card-title">Liquidity</p><p><code>get_liquidity</code> shows how easily a fund trades, from its volume and the spread between buyers and sellers.</p></div>
-  <div><i class="ca-icon fas fa-magnifying-glass" aria-hidden="true"></i><p class="ca-card-title">Who holds a stock</p><p><code>get_holders</code> turns the question around: which ETFs hold a given company, the most shares first.</p></div>
+  <div><i class="ca-icon fas fa-magnifying-glass" aria-hidden="true"></i><p class="ca-card-title">Who holds a stock</p><p><code>get_holders</code> turns the question around: which ETFs hold a given company, starting with the one holding the most shares.</p></div>
   <div><i class="ca-icon fas fa-money-bill-transfer" aria-hidden="true"></i><p class="ca-card-title">Other currencies</p><p><code>currency="EUR"</code> on the Toolkit converts prices and assets, for comparing funds listed in Europe and the US.</p></div>
 </div>
 
@@ -289,7 +289,7 @@ To find which ETFs exist in a category or from an issuer before comparing them, 
 
 **Source:** fund holdings, profiles and sector weightings via Financial Modeling Prep (sector weightings and profiles with Yahoo Finance as a fallback), as published on 19 and 20 December 2026; daily prices of SPY, IVV and VOO and of the S&P 500 Total Return index via Financial Modeling Prep, January 2016 to December 2025, retrieved on 20 December 2026.
 
-**How the series is built:** the tracking difference is the annualized return of each fund, with its distributions, minus that of the S&P 500 Total Return index, over 2016 to 2025 on monthly returns and per calendar year. The tracking error is the annualized standard deviation of the difference in return. The concentration measures and the ten largest holdings merge the share classes of one company on the issuer code of their CUSIP. The effective number of holdings is one over the sum of the squared weights. The overlap of two funds is the sum, over the holdings they share, of the smaller of the two weights, matched on ISIN, with the weights as listed.
+**How the series is built:** the tracking difference is the annualized return of each fund, with its distributions, minus that of the S&P 500 Total Return index, over 2016 to 2025 on monthly returns and per calendar year. The tracking error is the annualized standard deviation of the difference in return. The concentration measures and the ten largest holdings merge the share classes of one company using the issuer code in their CUSIP, a US security identifier. The effective number of holdings is one over the sum of the squared weights. The overlap of two funds is the sum, over the holdings they share, of the smaller of the two weights, matched on ISIN, with the weights as listed.
 
 **What I did to it:** nothing beyond the Toolkit's own calculations, other than shortening company names for the chart labels and leaving the cash line out of the sector chart.
 

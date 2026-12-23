@@ -117,7 +117,7 @@ def charts() -> tuple[dict, dict]:
     out["nai-margin"] = {
         "type": "tabs",
         "title": "Nvidia's margins and operating expenses",
-        "subtitle": "Share of revenue per quarter, quarters to April 2022 to January 2026",
+        "subtitle": "Share of revenue per quarter, quarters ending April 2022 to January 2026",
         "note": [
             "The gross margin is what is left of revenue after the cost of the chips. The operating margin also takes off research, marketing and administration.",
             "The quarter to April 2022 has a write-off of $1.35 billion in operating expenses for the cancelled purchase of Arm. The quarter to July 2022 has about $1.32 billion of charges, mostly for unsold stock, and the quarter to April 2025 has $4.5 billion of such charges for the H20 chip after the export rules for China changed.",

@@ -28,7 +28,7 @@ cover:
   creator: "Elisabeth Geertruida Wassenbergh"
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
-In 2014 the accounts of Spirit Airlines scored like those of a company with a AA credit rating. Ten years later they scored like a CCC credit, and in November 2024 the airline filed for bankruptcy, after its merger with JetBlue had been called off earlier that year. The same score put Delta and United in the distress zone in every one of those years, and neither of them went bankrupt.
+In 2014 the accounts of Spirit Airlines scored like those of a company with a AA credit rating, close to the best there is. Ten years later they scored like a CCC credit, near the bottom of the scale, and in November 2024 the airline filed for bankruptcy, after its merger with JetBlue had been called off earlier that year. The same score put Delta and United in the distress zone in every one of those years, and neither of them went bankrupt.
 
 How do you check a company's financial health from its accounts? The best-known way is the Altman Z-Score, which weighs five ratios from the balance sheet and income statement into one number and reads it against two cut-offs: below the first the company looks like the ones that failed, above the second like the ones that survived. With the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, the score, its parts and its zone are one method call for as many companies as you like. Below are five worked examples with fiscal years up to 2025, retrieved on 20 December 2026.
 
@@ -89,7 +89,7 @@ Which returns, for Intel and the last five years:
 | Altman Z-Score | 3.3641 | 1.8796 | 2.4415 | 1.0647 | 1.8786 |
 | Zone | Safe | Grey | Grey | Distress | Grey |
 
-Every company gets the five ratios, the score and the zone, with a column per fiscal year. The score is the five ratios times their weights: 1.2 for working capital, 1.4 for retained earnings, 3.3 for operating profit (EBIT), 0.6 for the market value of the shares and 1.0 for sales. Below 1.81 a company is in the distress zone and from 2.99 in the safe zone, with the grey zone in between.
+Every company gets the five ratios, the score and the zone, with a column per fiscal year. The score adds up the five ratios, each times its weight: 1.2 for working capital (short-term assets minus short-term debts), 1.4 for retained earnings (the profits kept in the company over the years), 3.3 for operating profit (EBIT), 0.6 for the market value of the shares and 1.0 for sales. Below 1.81 a company is in the distress zone and from 2.99 in the safe zone, with the grey zone in between.
 
 ## What You Can Check
 
@@ -171,7 +171,7 @@ parts = altman_z_score.loc[list(weights)].mul(list(weights.values()), axis=0)
 
 Intel's score fell from 4.4 in 2019 to 1.1 in 2024. About two thirds of that fall came from one part, the market value of its shares against its debts, which shrank as the share price fell. The operating profit part went from adding about half a point to taking a little away, and the other three together lost less than half a point. In 2025 the shares recovered and the score went back into the grey zone, while operating profit was still below zero.
 
-That is how the original score is built: the market value of the shares is often its largest part, so a falling share price lowers the score before the accounts show much distress, and a rising one lifts it without anything in the business changing. The last section comes back to this with Apple.
+That follows from how the original score is built: the market value of the shares is often its largest part, so a falling share price lowers the score before the accounts show much distress, and a rising one lifts it without anything in the business changing. The last section comes back to this with Apple.
 
 <div class="ca-take"><p>Before you act on a change in the score, check which part moved: the share price or the business.</p></div>
 
@@ -179,7 +179,7 @@ That is how the original score is built: the market value of the shares is often
 
 <div class="ca-q"><span class="ca-q__avatar"><i class="fas fa-user" aria-hidden="true"></i></span><p>Give the non-manufacturing Altman Z-Score, its zone and its rating equivalent for Spirit Airlines, Delta and United for each fiscal year from 2014 to 2024.<span class="ca-q__tool">Finance Toolkit · distress_models · get_altman_z_score</span></p></div>
 
-Airlines don't make things, so the original score is the wrong version for them. Altman and two co-authors built the Z''-Score for companies outside manufacturing in 1995: it leaves out sales, which differ too much between industries, and uses the book value of equity instead of the share price. It has its own cut-offs, 1.1 and 2.6, and the Toolkit can translate it into the credit rating whose companies scored about the same. To get all three:
+Airlines don't make things, so the original score is the wrong version for them. Altman and two co-authors built the Z''-Score for companies outside manufacturing in 1995: it leaves out sales, which differ too much between industries, and replaces the market value of the shares with the book value of equity, which is what the balance sheet says belongs to shareholders. It has its own cut-offs, 1.1 and 2.6, and the Toolkit can translate it into the credit rating whose companies scored about the same. To get all three:
 
 ```python
 airlines = Toolkit(["SAVE", "DAL", "UAL"], api_key="FINANCIAL_MODELING_PREP_KEY", start_date="2014-01-01", end_date="2024-12-31")
@@ -204,9 +204,9 @@ rating_equivalent = altman_z_score.xs("Rating Equivalent", level=1)
 {% endcapture %}
 {% include ft-chart.html id="azhow-airlines" src="/assets/data/article-charts.json" label="Altman Z''-Score of Spirit Airlines, Delta and United" code=code_airlines mcp="Give the non-manufacturing Altman Z-Score with its zone and rating equivalent for Spirit Airlines (SAVE), Delta (DAL) and United (UAL) for each fiscal year from 2014 to 2024." %}
 
-Spirit's score went down in almost every year. It was in the safe zone until 2018, grey from 2019 and in the distress zone from 2022, two years before it filed. In rating terms it went from AA to CCC over the decade. Most of the slide came from losses: Spirit lost money in every year from 2020, which ate into its retained earnings and its equity until there was hardly any left.
+Spirit's score went down in every year. It was in the safe zone until 2018, grey from 2019 and in the distress zone from 2022, two years before it filed. In rating terms it went from AA to CCC over the decade. Most of the slide came from losses: Spirit lost money in every year from 2020, which ate into its retained earnings and its equity until there was hardly any left.
 
-Delta and United were in the distress zone in every year as well, scoring like a B or CCC credit, and neither of them went bankrupt. By the end of 2024 all three large rating agencies rated Delta investment grade again, after S&P [became the last of them to upgrade it](https://news.delta.com/sp-upgrades-deltas-credit-rating-strong-financial-performance-air-travel-demand){:target="_blank"}. Airlines own expensive planes, owe a lot on them and sell tickets before they fly, so their working capital and equity are small by nature. For them the zone says little on its own, and the gap with the rest of the industry says far more: Spirit went from far above both of them in 2014 to below both of them in 2024.
+Delta and United were in the distress zone in every year as well, scoring like a B or CCC credit, and neither of them went bankrupt. By the end of 2024 all three large rating agencies rated Delta investment grade (the upper part of the rating scale) again, after S&P [became the last of them to upgrade it](https://news.delta.com/sp-upgrades-deltas-credit-rating-strong-financial-performance-air-travel-demand){:target="_blank"}. Airlines own expensive planes, owe a lot on them and sell tickets before they fly, so their working capital and equity are small by nature. For them the zone says little on its own, and the gap with the rest of the industry says far more: Spirit went from far above both of them in 2014 to below both of them in 2024.
 
 <div class="ca-take"><p>Use the Z''-Score for companies that don't make things, and compare a company with its own industry before you read its zone.</p></div>
 
@@ -214,7 +214,7 @@ Delta and United were in the distress zone in every year as well, scoring like a
 
 <div class="ca-q"><span class="ca-q__avatar"><i class="fas fa-user" aria-hidden="true"></i></span><p>Give the Ohlson O-Score and the Zmijewski score, each as a probability of bankruptcy, for Spirit Airlines, Delta and United for each fiscal year from 2014 to 2024.<span class="ca-q__tool">Finance Toolkit · distress_models · get_ohlson_o_score, get_zmijewski_score</span></p></div>
 
-The Z-Score isn't the only model of its kind. James Ohlson's O-Score of 1980 uses nine measures of size, leverage, liquidity and profit, and Mark Zmijewski's score of 1984 only three. Both turn the result into a probability of bankruptcy, which makes them easier to compare than a score with cut-offs. They are on the same `models` module:
+The Z-Score isn't the only model of its kind. James Ohlson's O-Score of 1980 uses nine measures of size, debt, profit and the ability to pay short-term bills, and Mark Zmijewski's score of 1984 only three. Both turn the result into a probability of bankruptcy, which makes them easier to compare than a score with cut-offs. They are in the same `models` module:
 
 ```python
 airlines.models.get_ohlson_o_score()
@@ -239,7 +239,7 @@ zmijewski_probability = zmijewski_score.xs("Zmijewski Bankruptcy Probability", l
 {% endcapture %}
 {% include ft-chart.html id="azhow-other-scores" src="/assets/data/article-charts.json" label="Ohlson and Zmijewski probabilities of bankruptcy for Spirit Airlines, Delta and United" code=code_other_scores mcp="Give the Ohlson O-Score and the Zmijewski score with their bankruptcy probabilities for Spirit Airlines (SAVE), Delta (DAL) and United (UAL) for each fiscal year from 2014 to 2024." %}
 
-Both models put Spirit last among the three by 2023, a year before the Z''-Score did. Ohlson's model gave Spirit a probability of bankruptcy of about 10% in 2023, against about 2% for Delta and United, which is a far clearer split than the zones gave. Zmijewski's model is much harsher on the whole industry: it put Delta and United at about 50% to 60% in 2024 and Spirit close to certain.
+Both models ranked Spirit the weakest of the three by 2023, a year before the Z''-Score did. Ohlson's model gave Spirit a probability of bankruptcy of about 10% in 2023, against about 2% for Delta and United, which is a far clearer split than the zones gave. Zmijewski's model is much harsher on the whole industry: it put Delta and United at about 50% to 60% in 2024 and Spirit close to certain.
 
 The two models agree on which airline is weakest and disagree a lot on how likely a bankruptcy is. The probabilities come from the samples each model was estimated on, decades ago, so read them as a ranking and a trend. They don't give the chance that a company fails next year.
 
@@ -247,7 +247,7 @@ The two models agree on which airline is weakest and disagree a lot on how likel
 
 ## Apple's Score Is Mostly Its Share Price
 
-The original Z-Score uses the market value of the shares, and for a company with a high valuation that part can swamp the other four. Apple's score was 10.3 in 2025, far above the safe cut-off, and about 8 of those points came from the market value of its shares against its debts. Its retained earnings part was below zero from 2022, because Apple has spent more on buying back its own shares than it kept as profit. Without the share price, Apple's score would look much more ordinary.
+The original Z-Score uses the market value of the shares, and for a company whose shares are highly valued that one part can be far bigger than the other four. Apple's score was 10.3 in 2025, far above the safe cut-off, and about 8 of those points came from the market value of its shares against its debts. Its retained earnings part has been below zero since 2022, because Apple has spent more on buying back its own shares than it kept as profit. Without the share price, Apple's score would look much more ordinary.
 
 The private-company version of the score, the Z'-Score of 1983, uses the book value of equity instead of the market value and has its own cut-offs. Switching to it takes one argument:
 
@@ -264,9 +264,9 @@ book_value = apple.models.get_altman_z_score(method="private", zone=True)
 {% endcapture %}
 {% include ft-chart.html id="azhow-apple" src="/assets/data/article-charts.json" label="Apple's Altman Z-Score with market and book value" code=code_apple mcp="Give Apple's (AAPL) Altman Z-Score for each fiscal year from 2015 to 2025, once with the original method and once with the private method, each with its zone." %}
 
-With book equity, Apple's score in 2025 is 2.3, in the grey zone, and it has been grey in every year since 2015. **The same company lands far in the safe zone or in the grey zone, depending on one input.** Neither says Apple is in trouble, as it earns a large profit on its assets every year. It does show that the safe zone of the original score says as much about how the market values a company as about its accounts. Coca-Cola shows the same thing: safe in every year with its share price, grey in every year with its book equity.
+With the book value of its equity, Apple's score in 2025 is 2.3, in the grey zone, and it has been grey in every year since 2015. **The same company lands far in the safe zone or in the grey zone, depending on one input.** Neither says Apple is in trouble, as it earns a large profit on its assets every year. It does show that the safe zone of the original score says as much about how the market values a company as about its accounts. Coca-Cola shows the same thing: safe in every year with its share price, grey in every year with its book equity.
 
-Next to that, none of the versions works for banks and insurers. Their debts are what they sell, and working capital and sales mean something else on their balance sheets, so the Toolkit warns when one of the tickers is a bank, insurer or lender.
+Next to that, none of the versions works for banks and insurers. Taking on debt is part of their business, and working capital and sales mean something else on their balance sheets, so the Toolkit warns when one of the tickers is a bank, insurer or lender.
 
 ## Tips for Checking Financial Health
 

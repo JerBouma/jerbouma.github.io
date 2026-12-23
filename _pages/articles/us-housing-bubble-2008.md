@@ -24,7 +24,7 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In the late 1990s the United States was in a long boom, with internet shares at the centre of attention. Homes were the quiet part of people's wealth, and a bank that lent against a house rarely had to ask what would happen if prices fell across the whole country. Over the next ten years prices climbed faster than at any time in those decades, fastest of all in Nevada, Arizona, Florida and California, and lenders found ever easier ways to keep the buying going. Then the climb stopped. This is the story of how a market that was not supposed to fall did, and of why it brought the banks down with it.
+In the late 1990s the United States was in a long boom, with internet shares at the centre of attention. Homes were the quiet part of people's wealth, and a bank that lent against a house rarely had to ask what would happen if prices fell across the whole country. Over the next ten years prices after inflation climbed faster than at any time in the two decades before, and fastest of all in Nevada, Arizona, Florida and California, and lenders found ever easier ways to keep the buying going. Then the climb stopped. This is the story of how a market that was not supposed to fall did fall, and why it brought the banks down with it.
 
 ## A Home Was Not Supposed to Lose Value
 
@@ -71,9 +71,9 @@ to_2025 = to_2025 / to_2025.loc[peak_quarter] * 100
 
 **Prices nearly doubled in ten years, and then fell for four.**
 
-The fall was the new part. Not once between the mid-1970s and 2006 had the national index been lower than a year before. Lenders, the agencies that rated mortgage bonds and buyers had all lived through thirty years in which a home, on average across the country, did not lose value, and much of the lending of the next years assumed it would stay that way. After inflation, the fall took prices back to where they had been in 2000.
+The fall was the new part. Not once between the mid-1970s and 2006 had the national index been lower than a year before. Lenders, buyers and the agencies that rated mortgage bonds had all lived through thirty years in which a home, on average across the country, did not lose value, and much of the lending of the next years assumed it would stay that way. After inflation, the fall took prices back to where they had been in 2000.
 
-Getting back took a long time. In money, prices passed their old high in 2016. After inflation it took until early 2020, just before the pandemic set off the next rise, which comes at the end of this story. In the fourth quarter of 2025 a home cost almost twice as much in money as at the peak of 2007, and after inflation close to 30% more than at the high of 2006.
+Getting back took a long time. In money, prices passed their old high in 2016. After inflation it took until early 2020, just before the pandemic set off the next rise, which I come back to at the end. In the fourth quarter of 2025 a home cost almost twice as much in money as at the peak of 2007. After inflation it cost close to 30% more than at the high of 2006.
 
 ## Buyers Paid More Years of Rent
 
@@ -114,7 +114,7 @@ ratio_rise = ratios["Price to rent"].loc["2006Q1"] / ratios["Price to rent"].loc
 
 **Rents went up at their usual pace, so almost all of the boom was buyers paying more years of rent for the same home.**
 
-At its height in early 2006 the ratio of prices to rents was about a third above its average of the last quarter of the century, well above its earlier high in 1979, at the end of a decade of high inflation. Against incomes the boom looked milder and only matched that 1979 high. However, in 1979 a new mortgage cost almost twice as much in interest as in 2005, so the same income carried a far larger loan.
+At its height in early 2006 the ratio of prices to rents was about a third above its average of 1975 to 1999. That was well above its earlier high of 1979, which came at the end of a decade of high inflation. Against incomes the boom looked milder and only matched the 1979 high. However, in 1979 a new mortgage cost almost twice as much in interest as in 2005, so the same income carried a far larger loan.
 
 ## The Fed Cut Rates and Mortgages Followed
 
@@ -157,7 +157,7 @@ average_before_2000 = since_1975.loc[:"1999-12"].mean()
 
 A lower rate means a larger loan for the same monthly payment, which is how cheaper money turned into higher prices. The Fed then raised its rate at every meeting for two years, by more than 4 percentage points in all, and to its own surprise the mortgage rate barely went up. Alan Greenspan, the Fed's chairman, told Congress in early 2005 that this behaviour of the bond market "remains a conundrum".[^greenspan]
 
-Why long-term rates stayed low is something these series can't settle. The usual explanation is the savings of Asia and the oil exporters, which were invested in American government and mortgage bonds and kept their yields down.
+These figures can't settle why long-term rates stayed low. The usual explanation is that Asia and the oil exporters had large savings, which were invested in American government and mortgage bonds and kept their yields down.
 
 ## Loans for People Who Had Been Turned Away
 
@@ -190,7 +190,7 @@ service = service.loc["1999Q1":"2019Q4"]
 
 **In ten years households added more debt, measured against the size of the economy, than in the twenty years before.**
 
-Even at those low rates, interest and repayments took a growing share of household income. Much of the new lending went to people who could not have had a mortgage before. In 2006 almost a quarter of all new mortgages were subprime loans, made to borrowers with a weak credit record, and most of them were sold on to investors as mortgage bonds.[^fcic] The lender who approved the loan was then no longer the one who lost money when it went wrong, and the report of the commission that later investigated the crisis describes how that changed the care with which loans were made.
+Even at those low rates, interest and repayments took a growing share of household income. Much of the new lending went to people who could not have had a mortgage before. In 2006 almost a quarter of all new mortgages were subprime loans, made to borrowers with a weak credit record, and most of them were sold on to investors as mortgage bonds.[^fcic] The lender who approved the loan was then no longer the one who lost money when it went wrong. The report of the commission that later investigated the crisis describes how this made lenders less careful.
 
 Many of these loans also had a low 'teaser' rate for the first two or three years and a higher one after that. They worked as long as the borrower could refinance or sell at a higher price before the rate went up. In that sense the loans were themselves a bet that prices would keep rising.
 
@@ -273,13 +273,13 @@ debt = debt.loc["2015Q1":"2024Q4"]
 service = economics.get_debt_service_ratio(countries="United States", borrowers="households")["United States"]
 ```
 {% endcapture %}
-{% include ft-chart.html id="hb-then-now" src="/assets/data/article-charts.json" label="House prices in the United States from 2015 to 2024 in nominal terms and after inflation, the rate on a new mortgage against the average rate on existing mortgages, and household debt as a percentage of GDP" code=code_then_now mcp="How did the quarterly OECD house price index of the United States move from the first quarter of 2015 to the fourth quarter of 2024, in nominal terms and after inflation, what were the market rate on a new 30-year mortgage and the average rate on outstanding mortgages in each quarter according to the National Mortgage Database, and what was total credit to households as a share of GDP over the same quarters?" %}
+{% include ft-chart.html id="hb-then-now" src="/assets/data/article-charts.json" label="House prices in the United States from 2015 to 2024 in nominal terms and after inflation, the rate on a new mortgage against the average rate on existing mortgages, and household debt as a percentage of GDP" code=code_then_now mcp="How did the quarterly OECD house price index of the United States move from the first quarter of 2015 to the fourth quarter of 2024, in nominal terms and after inflation, what were the market rate on a new 30-year mortgage and the average rate on outstanding mortgages in each quarter according to the National Mortgage Database, what was total credit to households as a share of GDP over the same quarters, and where did the OECD price-to-rent ratio stand in the first quarter of 2006 and the second quarter of 2022 with its average of 1975 to 1999 at 100?" %}
 
 **This time prices barely fell, because few owners were forced to sell.**
 
-On paper 2022 looked worse than 2006. Prices against rents went higher than at the peak of the bubble, and when [inflation took off in 2021 and 2022 and the central banks answered it](/articles/macroeconomic-indicators-finance-toolkit), the mortgage rate went from under 3% to almost 8%. Yet prices dipped for one quarter only.
+On paper 2022 looked worse than 2006. Prices against rents went higher than at the peak of the bubble, and when [inflation took off in 2021 and 2022 and the central banks answered it](/articles/macroeconomic-indicators-finance-toolkit), the mortgage rate went from under 3% to more than 7%. Yet prices in money dipped for one quarter only.
 
-The difference was the debt. Households owed far less against the size of the economy than in 2007, and the loans were of another kind. Most American mortgages have a rate fixed for 30 years, and in early 2022 about two thirds of them cost less than 4%. Nobody's payment went up, so few had to sell, and an owner who moved would give up a cheap loan. My reading is that this kept homes off the market and prices up, but the series only show the rates and the prices.
+The difference was the debt. Households owed far less against the size of the economy than in 2007, and the loans were of another kind. Most American mortgages have a rate fixed for 30 years, and in early 2022 about two thirds of them cost less than 4%. For these owners the payment didn't go up, so few had to sell, and an owner who moved would give up a cheap loan. My reading is that this kept homes off the market and prices up, but these figures only show the rates and the prices.
 
 For anyone judging a housing market, a high price against rents is a poor warning by itself, since it was higher in 2022 than in 2006 and nothing like 2008 followed. A fall in house prices becomes a banking problem when owners are forced to sell and lenders lose money on what is left, and the debt figures showed years ahead that this could happen.
 

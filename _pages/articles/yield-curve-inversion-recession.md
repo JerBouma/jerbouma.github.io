@@ -4,7 +4,7 @@ seo_title: "Yield Curve Inversion and Recession: Every US Signal Since 1962"
 date: 2028-02-15 15:00:00 +0100
 last_modified_at: 2027-04-01
 permalink: /articles/yield-curve-inversion-recession
-excerpt: "Every US recession since 1962 came after long-term Treasury yields fell below short-term ones, usually about a year earlier. But two of the nine warnings were false alarms, and in four other large economies fewer than half came true."
+excerpt: "Every US recession since 1962 came after long-term Treasury yields fell below short-term ones, usually about a year earlier. But two of the nine warnings were false alarms, and in four other large economies, taken together, fewer than half came true."
 description: "Yield curve inversion and recession tested from 1962 to 2025: every US recession followed an inversion, but two of nine warnings were false alarms."
 layout: single
 classes: wide-sidebar article-document
@@ -16,8 +16,8 @@ series: ideas
 standfirst: "When short-term interest rates rise above long-term ones, economists start counting the months to the next recession. I checked how good that habit is with US Treasury yields since 1962, four other economies and the stock market."
 key_points:
   - "All eight US recessions from 1962 to 2025 came after the 10-year Treasury yield fell below the 3-month bill, usually about a year earlier."
-  - "Seven of the nine US inversions were followed by a recession within two years. One of the two that were not began in 2022, when the New York Fed's model gave the highest recession odds in more than 40 years."
-  - "In Canada, the United Kingdom, Germany and France fewer than half of the inversions were followed by a recession, and US stocks rose in the year after most US inversions."
+  - "Seven of the nine US inversions were followed by a recession within two years. One of the two false alarms began in 2022, and during it the New York Fed's model gave the highest recession odds in more than 40 years."
+  - "In Canada, the United Kingdom, Germany and France, taken together, fewer than half of the inversions were followed by a recession, and US stocks rose in the year after most US inversions."
 cover:
   image: /assets/images/articles/yield-curve-inversion-recession/cover.jpg
   alt: "Two red flags with a black square in the middle, the warning flags for a hurricane, flying from a white pole against a blue sky with low white clouds."
@@ -28,13 +28,13 @@ cover:
   license: "https://creativecommons.org/licenses/by/2.5/"
 ---
 
-In August 2006 the 10-year US Treasury yield fell below the yield on the 3-month Treasury bill, on a monthly average. Seventeen months later, in January 2008, the United States was in a recession, which the National Bureau of Economic Research (NBER) later dated from a peak in December 2007. Every one of the eight US recessions between 1962 and 2025 came after the same inversion.
+In August 2006 the 10-year US Treasury yield fell below the yield on the 3-month Treasury bill, on a monthly average. Seventeen months later, in January 2008, the United States was in a recession, which the National Bureau of Economic Research (NBER) later dated from a peak in December 2007. Every one of the eight US recessions between 1962 and 2025 came after an inversion like this one.
 
-How reliable is the yield curve as a recession signal? In the United States it warned before every recession since 1962, usually about a year ahead. However, not every warning came true, it worked far less well in four other large economies, and it was a poor signal to sell stocks. This matters because the inversion is the recession signal that strategists, central banks and risk managers quote most. I use the monthly 10-year Treasury yield and 3-month bill rate with the NBER's recession dates from 1962, the OECD's interest rates and real GDP for Canada, the United Kingdom, Germany and France, and Robert Shiller's US stock market data, all to December 2025.
+How reliable is the yield curve as a recession signal? In the United States it warned before every recession since 1962, usually about a year ahead. However, not every warning came true, it worked far less well in four other large economies, and it was a poor signal to sell stocks. This matters because the inversion is the recession signal that strategists, central banks and risk managers quote most. I use the monthly 10-year Treasury yield and 3-month bill rate with the NBER's recession dates from 1962. Next to those I use the OECD's interest rates and real GDP for Canada, the United Kingdom, Germany and France, and Robert Shiller's US stock market data. All series run to December 2025.
 
 ## All Eight US Recessions Came After an Inversion
 
-The idea goes back to the late 1980s. [Arturo Estrella and Gikas Hardouvelis](https://doi.org/10.1111/j.1540-6261.1991.tb02674.x){:target="_blank"} showed in the Journal of Finance in 1991 that the spread between long and short Treasury yields predicted US output growth and recessions, and [Estrella and Frederic Mishkin](https://www.newyorkfed.org/research/current_issues/ci2-7.html){:target="_blank"} wrote in 1996 that the spread of the 10-year note over the 3-month bill beat other financial and macroeconomic indicators at predicting recessions two to six quarters ahead. The spread is simply the 10-year yield minus the 3-month yield, and it is normally positive because lenders want more for tying up money longer. When it turns negative, the curve is called inverted. The usual reading is that monetary policy is then tight compared with what the bond market expects for later years. How the spread moved since 1962, around each recession:
+The idea goes back to the late 1980s. [Arturo Estrella and Gikas Hardouvelis](https://doi.org/10.1111/j.1540-6261.1991.tb02674.x){:target="_blank"} showed in the Journal of Finance in 1991 that the spread between long and short Treasury yields predicted US output growth and recessions, and [Estrella and Frederic Mishkin](https://www.newyorkfed.org/research/current_issues/ci2-7.html){:target="_blank"} wrote in 1996 that the spread of the 10-year note over the 3-month bill beat other financial and macroeconomic indicators at predicting recessions two to six quarters ahead. The spread is simply the 10-year yield minus the 3-month yield, and it is normally positive because lenders want more for tying up money longer. When it turns negative, the curve is called inverted. The usual reading is that monetary policy is then tight compared with what the bond market expects for later years. How the spread has moved since 1962, around each recession:
 
 {% capture code_spread %}
 ```python
@@ -64,7 +64,7 @@ for month in inverted:
 
 **Every one of the eight US recessions since 1962 started within two years of the curve inverting.** An inversion is also rare: the spread was below zero in only about one month in six.
 
-Counted from the other side, the record is weaker. Treating inverted months less than a year apart as one warning, the curve gave nine warnings, and seven of them were followed by a recession within two years. The two false alarms were the inversion of 1966 and 1967, when growth slowed in a credit crunch but the next recession came only in 1970, and the one that began in November 2022. That last one was the longest of all, at about two years, and there was still no recession by December 2025.
+Counted from the other side, the record is weaker. Treating inverted months less than a year apart as one warning, the curve gave nine warnings, and seven of them were followed by a recession within two years. Seven warnings cover all eight recessions because the inversion that began in 1978 came before both the recession of 1980 and that of 1981. The two false alarms were the inversion of 1966 and 1967, when growth slowed in a credit crunch but the next recession came only in 1970, and the one that began in November 2022. That last one was the longest of all, at about two years, and there was still no recession by December 2025.
 
 ## The Warning Came About a Year Ahead, but Never at the Same Time
 
@@ -96,9 +96,9 @@ lead = pd.Series({str(first): next(((start - first).n for start in starts if sta
 {% endcapture %}
 {% include ft-chart.html id="yci-lead" src="/assets/data/article-charts.json" label="Months from the first month with an inverted US yield curve to the start of the next recession, 1962 to 2025" code=code_lead mcp="What was the US yield curve recession probability and term spread every month from 2018 to 2020, and in which month did the spread first fall below zero before the 2020 recession?" %}
 
-**The recession typically came about a year after the curve inverted, but the wait was anything from six months to almost a year and a half.** That is long enough to change a portfolio or a budget, and too uncertain to time anything by. Someone who saw the curve invert in August 2006 and expected a recession within a year would have waited until early 2008.
+**The recession typically came about a year after the curve inverted, but the wait was anything from six months to almost a year and a half.** That leaves enough time to change a portfolio or a budget, but the wait is too uncertain to time anything by. Someone who saw the curve invert in August 2006 and expected a recession within a year would have waited until early 2008.
 
-The signal also kept working after the 1991 paper made it famous. Patterns in market data often fade once everybody knows them, and this one did not visibly do so, although the few inversions since then are not enough to be sure.
+The signal also kept working after the 1991 paper made it famous. Patterns in market data often fade once everybody knows them, and this one has not visibly done so, although the few inversions since then are not enough to be sure.
 
 ## The Model's Strongest Warning in Decades Was a False Alarm
 
@@ -123,7 +123,7 @@ months_above = (probability.loc["2022":"2025"] > 0.3).sum()
 
 **In May 2023 the model put the chance of a recession a year later at 71%, the highest in more than 40 years, and no recession followed.** That reading was higher than any the model gave before the recessions of 2001, 2008 and 2020, which all did happen.
 
-So the size of the number says little about whether a warning is real. Before 2008 the model peaked at about the same level as in 1966 and 1967, ahead of a false alarm. My reading is that it can tell a risky period from a calm one, but not a real warning from a false one.
+So the size of the number says little about whether a warning is real. The peak before the 2008 recession was about the same as the one in 1966 and 1967, which turned out to be a false alarm. My reading is that it can tell a risky period from a calm one, but not a real warning from a false one.
 
 ## Outside the US Fewer Than Half the Signals Came True
 
@@ -149,15 +149,15 @@ recession_quarter = falling & (falling.shift(1, fill_value=False) | falling.shif
 {% endcapture %}
 {% include ft-chart.html id="yci-markets" src="/assets/data/article-charts.json" label="Yield curve slope and quarters of falling real GDP in Canada, the United Kingdom, Germany and France" code=code_markets mcp="What was the yield curve slope of Canada, the United Kingdom, Germany and France every month from July 2022 to December 2025, and in which month did each first turn negative?" %}
 
-**In the four economies together, only about four in ten inversions were followed by a recession within two years.** Canada, with the longest history, had the most false alarms: its curve was inverted on and off for most of the late 1960s without a fall in GDP. The UK and Germany did better, on shorter histories.
+**In the four economies together, only about four in ten inversions were followed by a recession within two years.** Canada, with the longest history, had the most false alarms: its curve was inverted on and off for most of the late 1960s without a fall in GDP. The UK and Germany did better, though their histories are shorter.
 
-All four curves inverted again between the summer of 2022 and the spring of 2023, and only the UK had a recession after that, a shallow one in the second half of 2023.
+All four curves inverted again between the summer of 2022 and the spring of 2023, and only the UK had a recession that started after that, a shallow one in the second half of 2023.
 
 The recessions the curve missed were mostly ones that started with a shock elsewhere, such as Canada's contraction in 2015 after the oil price fell. My reading is that the curve picks up recessions that follow tight money better than those that start with a shock. The data shows the order of events, not the cause.
 
 ## Stocks Rose After Most Inversions
 
-The first trap is to treat the inversion as a signal to sell shares. What US stocks did in the year after each inversion began, and until the recession arrived:
+There are three traps in reading this signal. The first is to treat the inversion as a signal to sell shares. What US stocks did in the year after each inversion began, and until the recession arrived:
 
 {% capture code_stocks %}
 ```python
@@ -183,17 +183,17 @@ every_window = (total.shift(-12) / total - 1).loc["1962-01":"2024-12"].mean()
 
 **US stocks rose in the year after five of the nine inversions.** On average they still did worse than in a normal year, but with only nine cases that gap could simply be chance. In three cases shares kept climbing right up to the recession, by almost 30% after the curve inverted in late 1978.
 
-The second trap is the 2020 recession. The curve inverted in June 2019, and the recession came after the pandemic shut down large parts of the economy, which no bond market could have seen coming nine months earlier. Count it as luck and six of the nine warnings came true, still a majority, but well short of the perfect record that "every recession" suggests.
+The second trap is to count the 2020 recession as a success. The curve inverted in June 2019, and the recession came after the pandemic shut down large parts of the economy, which no bond market could have seen coming nine months earlier. If you count it as luck, six of the nine warnings came true, still a majority, but well short of the perfect record that "every recession" suggests.
 
-The third is timing. The NBER announces a recession long after it starts, so someone watching the curve does not know for months whether one has begun. A false alarm such as the one from 2022 can only be called that after two years without a recession.
+The third trap is timing. The NBER announces a recession long after it starts, so someone watching the curve does not know for months whether one has begun. A false alarm such as the one from 2022 can only be called that after two years without a recession.
 
 ## What This Means for a Recession Call
 
-From 1962 to 2025 every US recession came after the 10-year Treasury yield fell below the 3-month bill, usually about a year earlier. Seven of the nine warnings came true, and the two false alarms include the longest inversion of all, from 2022. In four other large economies fewer than half of the warnings came true.
+From 1962 to 2025 every US recession came after the 10-year Treasury yield fell below the 3-month bill, usually about a year earlier. Seven of the nine warnings came true, and one of the two false alarms is the longest inversion of all, which began in 2022. In four other large economies, taken together, fewer than half of the warnings came true.
 
 For a professional the inversion is a good reason to raise the recession odds in a scenario set or a credit model, and a poor tool for timing. The wait varied by about a year, stocks rose after most inversions, and the model's strongest warning in decades turned out to be a false alarm. A risk team that lifts its recession weight when the curve inverts should keep it there for up to two years and expect to be early. The record also rests on few cases, so one more false alarm would weaken it quite a lot.
 
-Next to that, I would look at the same spread in Canada, the UK, Germany and France, without expecting it to settle the question. All four inverted along with the US curve in 2006 and 2007, and a recession followed. They did so again from 2022, and this time only the UK had a recession.
+Next to that, I would look at the same spread in Canada, the UK, Germany and France, without expecting it to settle the question. All four inverted along with the US curve in 2006 and 2007, and a recession followed. They did so again from 2022, and this time only the UK had a recession that started afterwards.
 
 ### Data and method
 

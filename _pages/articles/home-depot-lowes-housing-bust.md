@@ -4,7 +4,7 @@ seo_title: "Home Depot vs Lowe's: The Housing Boom and the 2008 Bust"
 date: 2029-09-18 15:00:00 +0200
 last_modified_at: 2028-07-11
 permalink: /articles/home-depot-lowes-housing-bust
-excerpt: "From December 2000 to January 2007 Home Depot's share price rose 1% while that of Lowe's more than tripled. Home Depot had raised its margins by cutting costs in its stores, and in the housing bust that followed the two traded places again."
+excerpt: "From December 2000 to January 2007 Home Depot's share price rose 1% while that of Lowe's more than tripled. Home Depot had raised its margins by cutting costs in its stores, and in the housing bust that followed, its margin overtook that of Lowe's again."
 description: "Home Depot and Lowe's from 1985 to 2010: revenue, operating margins, capital spending and share prices through the Nardelli years and the housing bust."
 layout: single
 classes: wide-sidebar article-document
@@ -24,9 +24,9 @@ cover:
   license: "https://creativecommons.org/licenses/by/2.0/"
 ---
 
-On 3 January 2007 Home Depot said that Robert Nardelli, its chief executive for six years, was leaving, with a severance package worth about $210 million.[^nbc] Shareholders had been angry with him for a long time. In his six years their shares had gone nowhere, while those of Lowe's, the smaller rival from North Carolina that sold the same things to the same people, had more than tripled.
+On 3 January 2007 Home Depot said that Robert Nardelli, its chief executive for six years, was leaving, with a severance package worth about $210 million.[^nbc] Shareholders had been angry with him for a long time. In his six years Home Depot's shares had gone nowhere, while those of Lowe's, the smaller rival from North Carolina that sold the same things to the same people, had more than tripled.
 
-How could two retailers in the same housing boom end up so far apart? Home Depot spent those years raising its margins by cutting costs in its stores, while Lowe's grew faster and caught up on profitability anyway. When the boom turned to bust, Home Depot cut its spending first and came out of it earning far more on its capital. The figures here are the accounts of both companies from the year to January 1986 and their share prices from 1990.
+How could two retailers in the same housing boom end up so far apart? Home Depot spent those years raising its margins by cutting costs in its stores, while Lowe's grew faster and caught up on profit margins anyway. When the boom turned to bust, Home Depot cut its spending first and came out of it earning far more on the money invested in the business. The figures here are the accounts of both companies from the year to January 1986 and their share prices from 1990.
 
 ## The Warehouse Store That Passed Lowe's
 
@@ -78,13 +78,13 @@ margin = margin.loc["1990":"2010"]
 {% endcapture %}
 {% include ft-chart.html id="hdl-margin" src="/assets/data/article-charts.json" label="Operating profit as a share of sales of Home Depot and Lowe's per fiscal year, 1990 to 2010" code=code_margin mcp="What was the operating margin of Home Depot (HD) and Lowe's (LOW) in each fiscal year from 1990 to 2010?" %}
 
-Customers noticed the emptier aisles. In 2005 Home Depot scored 67 out of 100 in the American Customer Satisfaction Index, a yearly survey of shoppers, against 78 for Lowe's.[^acsi] Lowe's had spent those years opening large, bright stores aimed as much at homeowners as at contractors, and its sales more than doubled between 2000 and 2005.
+Customers noticed that there were fewer experienced staff to help them. In 2005 Home Depot scored 67 out of 100 in the American Customer Satisfaction Index, a yearly survey of shoppers, against 78 for Lowe's.[^acsi] Lowe's had spent those years opening large, bright stores aimed as much at homeowners as at contractors, and its sales more than doubled between 2000 and 2005.
 
-**Home Depot's operating margin rose to 11.5% in 2005, but by then Lowe's was almost as profitable, and it was growing about twice as fast.** Home Depot's own growth also leaned on HD Supply. That made it a bigger company, but it did little for the stores that most of its customers visited.
+**Home Depot's operating margin rose to 11.5% in 2005, but by then Lowe's was almost as profitable, and it was growing much faster.** Home Depot's own growth also leaned on HD Supply. That made it a bigger company, but it did little for the stores that most of its customers visited.
 
 ## The Shares Went Nowhere Under Nardelli
 
-Home Depot's shares had peaked on the last trading day of 1999, at the height of the dot-com years, when investors paid almost any price for growth. Nardelli arrived after a large part of that fall had already happened, and the shares never got going again under him:
+Home Depot's shares had peaked on the last trading day of 1999, at the height of the dot-com years, when investors paid almost any price for growth. By the time Nardelli arrived, they had already fallen a long way from that peak, and they never got going again under him:
 
 {% capture code_price %}
 ```python
@@ -110,7 +110,7 @@ price = close / close.loc["1990-01-02"] * 100
 
 **From the day before Nardelli was named to the day he left, Home Depot's share price rose 1% and that of Lowe's more than tripled.** The S&P 500 rose about 7% over the same years, so Home Depot did not even keep up with the market. It took until March 2013 before its shares closed above their peak of 1999.
 
-Frank Blake, another former GE executive, who had joined Home Depot in 2002, took over just as the housing market turned. American house prices had peaked in 2006, and from the end of that year to the low of the stock market in March 2009, in the worst of the financial crisis, both shares lost more than half their value, a little more than the S&P 500.
+Frank Blake, another former GE executive, who had joined Home Depot in 2002, took over just as the housing market turned. American house prices had peaked in 2006. From the end of that year to March 2009, when the stock market hit its low in the worst of the financial crisis, both shares lost more than half their value. That was a little more than the S&P 500 lost.
 
 ## In the Bust, Home Depot Spent Less
 
@@ -171,7 +171,7 @@ price = close / close.iloc[0] * 100
 {% endcapture %}
 {% include ft-chart.html id="hdl-then-now" src="/assets/data/article-charts.json" label="Operating profit as a share of sales of RH and Williams-Sonoma per fiscal year, 2017 to 2025, and their share prices against the S&P 500 from 31 December 2019 to 31 December 2025" code=code_then_now mcp="What were the operating margins of RH and Williams-Sonoma (WSM) in each fiscal year from 2017 to 2025, and their closing prices on 31 December 2019 and 31 December 2025?" %}
 
-RH spent about $2.3 billion on its own shares in fiscal 2022 and 2023, partly with borrowed money.[^rh] Its operating margin fell from about a quarter of sales to about a ninth. Williams-Sonoma, which also bought back shares but kept its debt low, held its margin above 16% through the whole slump.
+RH spent about $2.3 billion on its own shares in its 2022 and 2023 financial years, partly with borrowed money.[^rh] Its operating margin fell from about a quarter of sales to about a ninth. Williams-Sonoma, which also bought back shares but kept its debt low, held its margin above 16% through the whole slump.
 
 **From the end of 2019 to the end of 2025 Williams-Sonoma's share price rose almost fivefold, while that of RH ended 16% lower.** As with Home Depot and Lowe's, the two companies sold to the same customers in the same housing market, and in my reading the difference came from what each of them did with its money at the top. In a retailer that lives off housing, I would watch the return on capital and the spending on new stores next to the margin, because a margin earned at the top of a boom says little about how a company will come through the bust.
 

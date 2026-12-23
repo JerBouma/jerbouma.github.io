@@ -30,9 +30,9 @@ cover:
 
 On Wednesday, August 8, 2007, the US stock market rose 1.5%. On the same day four of the best-known ways to pick shares lost 0.8% on average, about seven times as much as they moved on a usual day.
 
-Do factors earn less once everyone knows them? Over the long run they did, as five of them earned about a third as much after the papers about them appeared as before. Timing a crowd is much harder. Momentum did poorly after the months in which its shares moved together most, but with only the data an investor had at that moment the signal was weak.
+Do factors, as these ways of picking shares are called, earn less once everyone knows them? Over the long run they did, as five of them earned about a third as much after the papers about them appeared as before. Timing a crowd is much harder. Momentum, which buys recent winners and sells recent losers, did poorly after the months in which its shares moved together most, but with only the data an investor had at that moment the signal was weak.
 
-None of this argues against spreading your money. Holding several different factors took more of the risk away after 2008 than in the years before it. What crowding can spoil is holding the same factor in several places. I use Kenneth French's data on US shares since 1963 and on three other regions since 1990.
+None of this argues against spreading your money. Mixing several different factors lowered risk more after 2008 than in the years before it. What crowding can spoil is the benefit of holding the same factor in several markets. I use Kenneth French's data on US shares since 1963 and on three other regions since 1990.
 
 ## In August 2007 Four Factors Fell Together
 
@@ -64,15 +64,15 @@ usual_move = average.loc["2006-08-07":"2007-08-06"].std()
 {% endcapture %}
 {% include ft-chart.html id="crw-august" src="/assets/data/article-charts.json" label="Cumulative return of the average of four US factors and of the US stock market in August 2007, and the return of each factor from 7 to 9 August and on 10 August" code=code_august mcp="Using the daily US factor returns of Kenneth French, what did value (HML), momentum, profitability (RMW) and investment (CMA) return from 7 to 9 August 2007 and on 10 August 2007, and what did the market return?" %}
 
-**Between Tuesday and Thursday the four factors lost about 2% on average, and on Friday they won back about half of that in one day.** That looks small, but these funds borrow a lot to make small gains worthwhile. Amir Khandani and Andrew Lo mention losses of 5% to 30% for some of the most consistent quant funds in [What Happened to the Quants in August 2007?](https://web.mit.edu/Alo/www/Papers/august07.pdf){:target="_blank"} (2007).
+**Between Tuesday and Thursday the four factors lost about 2% on average, and on Friday they won back about half of that in one day.** That looks small, but these funds borrow a lot to make small gains worthwhile. Amir Khandani and Andrew Lo mention losses of 5% to 30% for some of the most consistent quant funds, which pick shares with computer models, in [What Happened to the Quants in August 2007?](https://web.mit.edu/Alo/www/Papers/august07.pdf){:target="_blank"} (2007).
 
-Their explanation is that one or more large funds had to sell in a hurry, possibly after losses on credit while the US subprime mortgage market was falling apart. Those sales pushed down the shares that other funds owned as well, which then cut their positions too. The authors couldn't see anyone's trades, but the quick rebound fits, because bad news about the companies themselves wouldn't have been gone by Friday.
+Their explanation is that one or more large funds had to sell in a hurry, possibly after losses on credit while the US subprime mortgage market was falling apart. Those sales pushed down the shares that other funds owned as well, and those funds then sold too. The authors couldn't see anyone's trades, but the quick rebound fits, because bad news about the companies themselves wouldn't have been gone by Friday.
 
 ## Factors Earned Less After They Were Published
 
 A crowd that has to leave at once does its damage in days. A crowd that stays costs something too, only more slowly: when more money follows the same idea, the shares it buys become more expensive and there is less left to earn. David McLean and Jeffrey Pontiff tested this on 97 patterns in [Does Academic Research Destroy Stock Return Predictability?](https://doi.org/10.1111/jofi.12365){:target="_blank"} (2016), and found that returns were more than halved once the paper was out.
 
-The five factors that most models use went the same way:
+The five factors that most models use are size (small against large companies), value (cheap against expensive), momentum, investment (slow against fast growers) and profitability (more against less profitable). They went the same way:
 
 {% capture code_published %}
 ```python
@@ -171,7 +171,7 @@ About half of the rise for momentum comes from one year. In 2009 share prices re
 
 Crowding is one explanation. The markets also went through the same shocks, such as the financial crisis of 2008 and the rise in interest rates in 2022, and the data can't show who owned the factors.
 
-Mixing different factors worked better. After 2008 an equal mix of the four US factors swung about half as much as a single factor, a bigger gain than before. So I would look for the spread between ideas first and between markets second.
+Mixing different factors worked better. After 2008 an equal mix of the four US factors swung about half as much as a single factor, a bigger gain than before. So I would spread across ideas first and across markets second.
 
 ## Momentum Did Worst After Its Shares Moved Together Most
 
@@ -223,7 +223,7 @@ july_2007 = since_1963[pd.Period("2007-07", "M")]
 
 The highest readings came in 1983, when the US economy was recovering from a deep recession, in the spring of 2010, a year after the stock market hit its low in the financial crisis, and in late 2022, when central banks were raising interest rates quickly. Since 2000 the readings have been higher on average than in the 1990s.
 
-Lou and Polk reason that crowding hurts some strategies more than others. Momentum has no anchor. A share that rises because people buy it looks even better to the next buyer, so the price can go too far. Value corrects itself, because a cheap share that gets bought isn't cheap for long. So I split the months since 1963 into five equal groups by this reading and looked at what both factors earned in the year after:
+Lou and Polk reason that crowding hurts some strategies more than others. Momentum has no anchor, nothing that tells buyers when a price is high enough. A share that rises because people buy it looks even better to the next buyer, so the price can go too far. Value corrects itself, because a cheap share that gets bought isn't cheap for long. So I split the months since 1963 into five equal groups by this reading and looked at what both factors earned in the year after:
 
 {% capture code_after %}
 ```python
@@ -288,23 +288,23 @@ for name, (measure, factor) in tests.items():
 {% endcapture %}
 {% include ft-chart.html id="crw-after" src="/assets/data/article-charts.json" label="Average return of US momentum and US value over the twelve months after five groups of readings of co-movement, from the lowest to the highest, and in the month after a high reading judged on earlier data only" code=code_after mcp="What was the average return per year of the US momentum factor of Kenneth French over the next twelve months when the 52-week co-movement of the 25 size and prior return portfolios was in its highest fifth since July 1963, and when it was in its lowest fifth?" %}
 
-**After the most crowded fifth of months momentum lost about 2% a year, and after the least crowded fifth it gained about 12%.** That gap is too large to be chance, and Lou and Polk found one of a similar size. For value I see no pattern, but Lou and Polk did find one with their finer measure, so I wouldn't read much into that.
+**After the most crowded fifth of months momentum lost about 2% a year, and after the least crowded fifth it gained about 12%.** That gap is too large to be chance, and Lou and Polk found one of a similar size. For value I see no pattern, but Lou and Polk did find one with their finer measure, so I wouldn't read much into my result for value.
 
 ## Much of the Warning Is Just a Nervous Market
 
 The first trap is hindsight. To know that a reading belongs to the most crowded fifth since 1963, you need all the readings that came after it. Judged only against earlier readings, as an investor at the time would have done, the gap after a high reading was about half as large, and it is on the edge of what chance can produce.
 
-The second trap is that the measure is high when markets are nervous, and momentum is known to [crash when the market turns up after a long fall](/articles/momentum-crash-2009), crowded or not. Once the market's own swings and its past return are taken into account, what the measure adds could simply be chance. So the warning looks strong with hindsight, and most of it goes away with the data of the moment or with an eye on how nervous the market is.
+The second trap is that the measure is high when markets are nervous, and momentum is known to [crash when the market turns up after a long fall](/articles/momentum-crash-2009), crowded or not. Once the market's own swings and its past return are taken into account, what the measure adds could simply be chance. So the warning looks strong with hindsight, and much of it goes away when you use only the data of the time, or allow for how nervous the market is.
 
 The third trap is August 2007 itself. At the end of July the measure stood just below its long-run average, so the best-known case of crowding wouldn't have raised an alarm. Pedro Barroso, Roger Edelen and Paul Karehnke looked at the holdings of institutions in [Crowding and Tail Risk in Momentum Returns](https://doi.org/10.1017/S0022109021000624){:target="_blank"} (2022), and their results cast doubt on crowding "as a stand-alone source of tail risk".
 
 ## What This Means for a Factor Allocation
 
-For a return assumption I would start from the returns after publication. The earlier ones belong to a time in which few people knew about these factors, and the later ones are still before the costs of trading and of selling shares short. Any factor in a new paper deserves the same cut before it goes into a model.
+For a return assumption I would start from the returns after publication. The earlier ones belong to a time in which few people knew about these factors, and the later ones are still before the costs of trading and of selling shares short (selling borrowed shares to bet on a fall). Any factor in a new paper deserves the same cut before it goes into a model.
 
-For risk, August 2007 is the useful part. Usual daily moves say very little about a week in which others have to sell, so a factor portfolio with borrowed money needs a stress test for that, and enough cash to sit it out until the Friday. The funds that cut their positions on the way down missed part of the rebound.
+For risk, August 2007 is the useful part. Usual daily moves say very little about a week in which others have to sell, so a factor portfolio with borrowed money needs a stress test for such a week, and enough cash to hold on until prices recover. In August 2007 funds that cut their positions on the way down missed part of the rebound on the Friday.
 
-How closely momentum shares move together is a weak reason to change a weight, given how little of it was left with the data of the moment. I find it more useful in a risk model, next to the volatility of the market. In the same model I would treat momentum in four markets as closer to one position than to four, at least in the stress scenarios. In 2009 all four lost between a third and a half.
+How closely momentum shares move together is a weak reason to change the weight of a factor in a portfolio, given how little of the warning was left with only the data of the time. I find it more useful in a risk model, next to the volatility of the market. In the same model I would treat momentum in four markets as closer to one position than to four, at least in the stress scenarios. In 2009 all four lost between a third and a half.
 
 ### Data and method
 

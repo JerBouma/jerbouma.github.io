@@ -24,7 +24,7 @@ cover:
   license: "https://creativecommons.org/publicdomain/zero/1.0/"
 ---
 
-In the middle of the 2000s Ireland was one of the success stories of Europe. The 'Celtic Tiger', as its fast-growing economy had been called since the 1990s, had grown quickly for more than a decade, and the government ran a budget surplus in most years. In the last years of the boom much of that growth came from building and selling homes. This is the story of how it ended, and of how a fall in house prices brought down a state that had hardly any debt of its own.
+In the middle of the 2000s Ireland was one of the success stories of Europe. The 'Celtic Tiger', as the Irish economy had been called since the 1990s, had grown quickly for more than a decade, and the government ran a budget surplus in most years. In the last years of the boom much of that growth came from building and selling homes. This is the story of how it ended, and of how a fall in house prices brought down a state that had hardly any debt of its own.
 
 ## Twelve Years in Which Prices Only Rose
 
@@ -72,9 +72,9 @@ countries = countries / countries.loc["1995Q1"] * 100
 
 **By the spring of 2007 a home cost almost five times what it had cost in 1995, and over the next six years it lost more than half of that price.**
 
-Incomes had not kept up with this. Measured against what people earned, homes had become far more expensive than usual, and buyers closed the gap with larger mortgages. What a family could pay for a house therefore came to depend on how much a bank was willing to lend, and when the banks stopped lending, prices fell back to where they had been in 2000.
+Incomes had not kept up with these prices. Measured against what people earned, homes had become far more expensive than usual, and buyers closed the gap with larger mortgages. What a family could pay for a house therefore came to depend on how much a bank was willing to lend, and when the banks stopped lending, prices fell back to where they had been in 2000.
 
-The recovery took a long time. Prices started to climb again after 2013 and passed their old peak in 2022. In the last quarter of 2025 they were about a quarter above the level of 2007, although after inflation they were still about 5% below it.
+The recovery took a long time. Prices started to climb again in 2013 and passed their old peak in 2022. In the last quarter of 2025 they were about a quarter above their 2007 peak, although after inflation they were still about 5% below that peak.
 
 ## Ireland Became a Building Site
 
@@ -97,13 +97,13 @@ investment = investment.loc["1995":"2014"]
 
 **In 2006 almost a third of Irish GDP went into fixed investment, against about a fifth in Germany.**
 
-Much of it was homes, and the jobs followed. Patrick Honohan, governor of the central bank when he reviewed the crisis in 2010, found that construction went from about one in fourteen workers in the mid-1990s to more than one in eight by 2007.[^honohan]
+Much of it was homes, and the jobs followed. Patrick Honohan, governor of the central bank when he reviewed the crisis in 2010, found that construction employed about one in fourteen workers in the mid-1990s and more than one in eight by 2007.[^honohan]
 
-A large part of the economy therefore depended on buyers who kept coming. When they stopped, half-finished estates like the one in the photo above stayed that way, and the builder's job, the tax on each sale and the developer's loan were lost at the same time.
+A large part of the economy therefore depended on buyers who kept coming. When they stopped, half-finished estates like the one in the photo above stayed that way, and at the same time the builders lost their jobs, the government lost the tax on each sale and the banks' loans to developers went bad.
 
 ## The Banks Borrowed Abroad to Lend at Home
 
-The money for all of this was borrowed, by families for their homes and by developers for their projects. The Bank for International Settlements counts every loan and debt security that households owe, whoever the lender is. Household debt as a share of GDP in Ireland, Spain and the United States:
+The money for all of this was borrowed, by families for their homes and by developers for their projects. The Bank for International Settlements counts everything households owe, whoever the lender is. Household debt as a share of GDP in Ireland, Spain and the United States:
 
 {% capture code_credit %}
 ```python
@@ -127,13 +127,13 @@ private = private.loc["1995Q1":"2014Q4"]
 current_account = economics.get_current_account_balance_to_gdp_ratio(countries="Ireland")
 ```
 {% endcapture %}
-{% include ft-chart.html id="ie-credit" src="/assets/data/article-charts.json" label="Household debt as a percentage of GDP in Ireland, Spain and the United States from 2002 to 2014, and the debt of households and non-financial companies together from 1995 to 2014" code=code_credit mcp="What was total credit to households as a share of GDP in Ireland, Spain and the United States in each quarter from the first quarter of 2002 to the fourth quarter of 2014 according to the BIS, and what was total credit to the private non-financial sector in the same countries from the first quarter of 1995?" %}
+{% include ft-chart.html id="ie-credit" src="/assets/data/article-charts.json" label="Household debt as a percentage of GDP in Ireland, Spain and the United States from 2002 to 2014, and the debt of households and non-financial companies together from 1995 to 2014" code=code_credit mcp="What was total credit to households as a share of GDP in Ireland, Spain and the United States in each quarter from the first quarter of 2002 to the fourth quarter of 2014 according to the BIS, and what was total credit to the private non-financial sector in the same countries from the first quarter of 1995, and what was the current account balance of Ireland as a share of GDP in each year from 2005 to 2007 according to the Global Macro Database?" %}
 
 **In five years Irish households went from owing about half of a year's GDP to owing almost all of it.**
 
 Irish savers did not have that kind of money, so the banks raised it abroad, from other banks and from investors who bought their bonds. In his report Honohan wrote that by early 2008 the banks' net borrowing from the rest of the world, "mainly for property, had jumped to over 60 per cent of GDP".[^honohan]
 
-That made the banks depend on lenders who could leave at short notice. [Mexico had the same weakness in 1994](/articles/tequila-crisis-1994), when foreign investors stopped renewing the government's short-term debt. In Ireland the borrowers were private banks, but a lender who stops lending has the same effect on both.
+That made the banks depend on lenders who could leave at short notice. [Mexico had the same weakness in 1994](/articles/tequila-crisis-1994), when foreign investors stopped renewing the government's short-term debt. In Ireland the borrowers were private banks, but when lenders stop lending, a bank is in the same trouble as a government.
 
 ## The Builders Lost Their Jobs First
 
@@ -164,7 +164,7 @@ growth = growth.loc["2000Q1":"2014Q4"]
 
 From the start of 2008 the economy shrank for more than two years without a break. Many people left the country to find work elsewhere, which the unemployment rate doesn't show, since it only counts those who stayed and were looking.
 
-For the government this was the first bill. Fewer people in work meant less income tax and more benefits, and the taxes on property sales disappeared with the sales. In 2008, before the state had put any capital into a bank, the surplus of the boom years had already turned into a deficit.
+For the government this was the first bill. Fewer people in work meant less income tax and more spending on benefits, and the taxes on property sales disappeared with the sales. In 2008, before the state had put any capital into a bank, the surplus of the boom years had already turned into a deficit.
 
 ## One Night in September 2008
 
@@ -172,9 +172,9 @@ The second bill came from the banks. In the middle of September 2008 Lehman Brot
 
 **Two weeks after Lehman, on the night of 29 September, the Irish government decided to guarantee what its banks owed.**
 
-The guarantee covered the deposits and most other debts of six banks. The commission of investigation under Peter Nyberg later put the sum at €375 billion, "well over twice GNP".[^nyberg] It kept the banks funded. It also meant that whatever the banks lost on their property loans, the state would have to make good.
+The guarantee covered the deposits and most other debts of six banks. The commission of investigation under Peter Nyberg later put the sum at €375 billion, "well over twice GNP".[^nyberg] GNP measures a country's income much as GDP does, but leaves out the profits that foreign companies take out of it. The guarantee kept the banks funded. It also meant that whatever the banks lost on their property loans, the state would have to make good.
 
-How much that was became clear over the next two years. In 2009 the government set up NAMA, an agency that took the largest property loans off the banks, and it paid less than half of what they were worth on paper.[^nama] The rest of the loss stayed with the banks, which needed new capital, and most of it came from the state.
+How much that was became clear over the next two years. In 2009 the government set up NAMA, an agency that took the largest property loans off the banks, and it paid less than half of what they were worth on paper.[^nama] The banks had to take that loss themselves. To absorb it they needed new capital, and most of that came from the state.
 
 ## The Banks' Losses Became the State's Debt
 
@@ -209,13 +209,13 @@ gap = yields["Ireland"] - yields["Germany"]
 
 **Government debt went from less than a quarter of GDP in 2006 to more than the whole of GDP in 2012.**
 
-The deficit was largest in 2010, the year the most money went into the banks. A shrinking economy made the ratio worse on its own, since the same debt weighs more against a smaller GDP.
+The deficit was largest in 2010, the year the most money went into the banks. A shrinking economy made the debt ratio worse on its own, since the same debt weighs more against a smaller GDP.
 
-Bond investors had been relaxed about Ireland for a long time, and in 2007 it borrowed at almost the same rate as Germany. By the autumn of 2010 they asked far more, and in November of that year Ireland agreed a rescue loan with the European Union and the IMF.[^imf] Part of it was Ireland's own cash and pension reserves, and a large part was meant for the banks. When the programme ended, in December 2013, Ireland paid less to borrow for ten years than it had in 2007.
+Bond investors had been relaxed about Ireland for a long time, and in 2007 it borrowed at almost the same rate as Germany. By the autumn of 2010 they asked for a far higher rate, and in November of that year Ireland agreed a rescue loan with the European Union and the IMF.[^imf] Part of the rescue money was Ireland's own cash and pension reserves, and a large part was meant for the banks. When the programme ended, in December 2013, Ireland paid less to borrow for ten years than it had in 2007.
 
 ## Then and Now: China Built Even More, With Its Own Savings
 
-About fourteen years after the Irish peak, house prices turned in a far larger economy that had built even more. In 2020 the Chinese authorities limited how much property developers could borrow, with rules known as the 'three red lines'. Late in 2021 China Evergrande, one of the largest developers, warned investors that it might not be able to pay what it owed.[^evergrande] In early 2024 a court in Hong Kong ordered it to be wound up. By then the IMF estimated that property and the activity around it made up about a fifth of the Chinese economy.[^imfchina] Chinese house prices from 2015, with the highest quarter at 100:
+About fourteen years after the Irish peak, house prices started to fall in China, a far larger economy that had built even more. In 2020 the Chinese authorities limited how much property developers could borrow, with rules known as the 'three red lines'. Late in 2021 China Evergrande, one of the largest developers, warned investors that it might not be able to pay what it owed.[^evergrande] In early 2024 a court in Hong Kong ordered it to be wound up, which means closed down and its assets sold. By then the IMF estimated that property and the activity around it made up about a fifth of the Chinese economy.[^imfchina] Chinese house prices from 2015, with the highest quarter at 100:
 
 {% capture code_then_now %}
 ```python
@@ -248,7 +248,7 @@ debt = debt.loc["2008Q1":"2024Q4"]
 current_account = economics.get_current_account_balance_to_gdp_ratio(countries="China")["China"]
 ```
 {% endcapture %}
-{% include ft-chart.html id="ie-then-now" src="/assets/data/article-charts.json" label="Prices of newly built homes in China from 2015 to 2024, fixed investment as a percentage of GDP from 2000 to 2024 and debt of households and companies as a percentage of GDP from 2008 to 2024" code=code_then_now mcp="How did the BIS residential property price index of China move from the first quarter of 2015 to the fourth quarter of 2024, in nominal terms and after inflation, in which quarter did it peak, what was gross fixed capital formation as a share of GDP in China from 2000 to 2024, and what was total credit to households and to the private non-financial sector as a share of GDP from the first quarter of 2008 to the fourth quarter of 2024?" %}
+{% include ft-chart.html id="ie-then-now" src="/assets/data/article-charts.json" label="Prices of newly built homes in China from 2015 to 2024, fixed investment as a percentage of GDP from 2000 to 2024 and debt of households and companies as a percentage of GDP from 2008 to 2024" code=code_then_now mcp="How did the BIS residential property price index of China move from the first quarter of 2015 to the fourth quarter of 2024, in nominal terms and after inflation, in which quarter did it peak, what was gross fixed capital formation as a share of GDP in China from 2000 to 2024, and what was total credit to households and to the private non-financial sector as a share of GDP from the first quarter of 2008 to the fourth quarter of 2024, and what was the current account balance of China as a share of GDP in each year from 2015 to 2024 according to the Global Macro Database?" %}
 
 **Three years after their peak, Chinese prices had fallen about a sixth, less than half as far as Irish prices in the same time.**
 
@@ -256,7 +256,7 @@ The build-up looks familiar. China invested an even larger share of its GDP than
 
 My reading is that this is why the Chinese downturn was slow where the Irish one was sudden, but the data can't prove it, and three years is short for a property cycle. The cost did show up in the debt of the Chinese government, which grew by close to a fifth of GDP from 2021 to 2024.
 
-For a country in a property boom I would therefore look past the government's own debt. In Ireland the warnings were in the share of the economy that went into building, in what households owed and in how much the country borrowed from abroad, and all of them had moved years before the peak. The government's debt gave no warning at all, because it was at its lowest in the last full year of the boom.
+For a country in a property boom I would therefore look past the government's own debt. In Ireland the warnings were in the share of the economy that went into building, in what households owed and in how much the country borrowed from abroad, and all of them had started to rise years before the peak. The government's debt gave no warning at all, because it was at its lowest in the last full year of the boom.
 
 [^honohan]: [Patrick Honohan, The Irish Banking Crisis: Regulatory and Financial Stability Policy 2003-2008, May 2010](https://assets.gov.ie/static/documents/the-irish-banking-crisis-regulatory-and-financial-stability-policy-2003-2008-honohan-r.pdf){:target="_blank"}
 [^nyberg]: [Commission of Investigation into the Banking Sector in Ireland, Misjudging Risk, March 2011](https://assets.gov.ie/static/documents/misjudging-risk-causes-of-the-systemic-banking-crisis-in-ireland-nyberg-report.pdf){:target="_blank"}

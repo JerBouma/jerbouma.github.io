@@ -237,7 +237,7 @@
    "source": "S&P Dow Jones Indices, S&P 500 price index, daily closes via Yahoo Finance; data to 31 December 2025",
    "note": [
     "1,396 record days from 1928 to 2024 have a full year after them. The index rose 8.0% in the average year after a record and 8.1% in the average year after any other day, and it was higher a year later after 70% of the records and 70% of the other days.",
-    "Records come in runs, so the days are far from independent. With standard errors grouped by calendar year, the gap in the next year's return has a t-value of -0.0. Over the next month the index rose 0.4% after a record and 0.7% after other days (t-value -1.1)."
+    "Records come in runs, so the days are far from independent. With standard errors grouped by calendar year, the gap in the next year's return has a t-value of 0.0. Over the next month the index rose 0.4% after a record and 0.7% after other days (t-value -1.1)."
    ],
    "tabs": [
     {

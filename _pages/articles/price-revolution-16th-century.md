@@ -5,7 +5,7 @@ date: 2027-06-01 15:00:00 +0200
 last_modified_at: 2027-03-02
 permalink: /articles/price-revolution-16th-century
 excerpt: "In the sixteenth century everything in England became dearer, decade after decade. People blamed landlords, merchants and the king's mint, and labourers paid for it."
-description: "The price revolution of the 16th century in England: prices rose 5.4 times between 1500 and 1650, the coin stock 14 times, and the real wage of a labourer halved."
+description: "The price revolution of the 16th century in England: from the late 1400s to the 1640s prices rose 5.4 times, the coin stock 14 times, and a labourer's real wage halved."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -73,11 +73,11 @@ purchasing_power = economics.get_purchasing_power(countries="United Kingdom", pe
 
 **Over a century and a half the cost of living in England rose about fivefold.**
 
-In an average year that came to only about 1%, which is less than most central banks aim for. It did not come evenly, however. There were quiet decades and there were bad ones, such as the 1520s, the 1550s and the 1590s, and after each of them prices stayed at their new level.
+In an average year that came to only about 1%, which is less than most central banks aim for. It did not come evenly, however. There were quiet decades and there were bad ones, such as the 1520s, the 1550s and the 1590s, and after each of them prices stayed at the higher level.
 
 By the summer of 1549 tempers had run high. In Norfolk thousands of people pulled down the hedges and fences with which landowners had closed off common land, and under the farmer Robert Kett they camped outside Norwich until an army defeated them.[^kett] That same summer somebody, most likely the scholar and statesman Sir Thomas Smith, wrote "A Discourse of the Common Weal of this Realm of England". In it a knight, a merchant, a farmer, a cap maker and a doctor discuss the high prices, and each of them has a good explanation for why he had to charge more.
 
-The rise ended around 1650, and prices then moved rather little until the First World War. The large increase came after that. In 2025 the same basket cost more than 900 times as much as in the second half of the fifteenth century.
+The steady rise ended around 1650. Prices jumped again around 1800 and then partly fell back, but the really large increase came from the First World War onwards. In 2025 the same basket cost more than 900 times as much as in the second half of the fifteenth century.
 
 ## More Hands, Dearer Bread
 
@@ -116,13 +116,13 @@ Pay did go up, only far too slowly. The low point came in 1597, when a run of ex
 
 Why did pay stay behind for so long? My reading is that there were simply many more workers. The population more than doubled between 1500 and 1650, and the economy grew about as fast, so there was no more to go round per person than before. With more hands on the same land, food became expensive and labour cheap. The law pushed in the same direction, because the Statute of Artificers of 1563 had the justices of the peace set wages, and what they set was a maximum.
 
-The loss lasted much longer than the price revolution itself. It took until 1865, when there were railways all over the country, before a day of work bought more again than it had in the fifteenth century.
+The loss lasted much longer than the price revolution itself. It was not until 1865, when railways ran all over the country, that a day of work again bought more than it had in the fifteenth century.
 
 ## A Mountain of Silver in the Andes
 
 In France the same argument was going on. A royal official, the lord of Malestroit, held that prices only seemed higher because the coins contained less gold and silver than before. In 1568 the jurist Jean Bodin answered him that the main cause was the abundance of gold and silver itself. When there is more money and not more to buy, money becomes worth less. Economists would repeat that for centuries.
 
-Much of the new silver came from the Americas. In 1545 the Spanish had come upon the silver of Potosí, high in the Andes, and for some decades from the 1570s about half of the world's silver came out of that one mountain.[^potosi] The ore was refined with mercury from another mine in Peru, Huancavelica, where men drafted from their villages were poisoned by it. The silver was shipped to Seville and spent all over Europe, and England earned its share through trade, mostly by selling cloth abroad. The coin in England next to what the economy produced and what it cost:
+Much of the new silver came from the Americas. In 1545 the Spanish had come upon the silver of Potosí, high in the Andes, and for some decades from the 1570s about half of the world's silver came out of that one mountain.[^potosi] The ore was refined with mercury from another mine in Peru, Huancavelica, where men drafted from their villages were poisoned by it. The silver was shipped to Seville and spent all over Europe, and England earned its share through trade, mostly by selling cloth abroad. The coin in England, next to how much the economy produced and what that output cost:
 
 {% capture code_money %}
 ```python
@@ -159,13 +159,13 @@ index = index.loc["1450":"1700"]
 
 **The coin in circulation grew about fourteenfold, and the economy to two and a half times its size.**
 
-That is more than enough new money to account for the whole rise in prices, so on the totals Bodin was right. The estimate is a rough one, though, and it leans on the 1640s, when the mint was very busy. If I stop a decade earlier, the coin explains most of the rise and leaves some of it for other causes.
+That is more than enough new money to account for the whole rise in prices, so on the totals Bodin was right. The figure for the coin is only a rough estimate, though, and it leans on the 1640s, when the mint was very busy. If I stop a decade earlier, the coin explains most of the rise and leaves some of it for other causes.
 
-The dates fit less well. Prices in England were already going up in the 1520s, a generation before the Spanish found Potosí. Part of the answer lies closer to home, in the Tyrol, Saxony and Bohemia, where new silver mines had been producing more and more silver since the 1470s. And the worst decade of all, the 1550s, had a cause that was entirely English.
+The timing fits less well. Prices in England were already going up in the 1520s, a generation before the Spanish found Potosí. Part of the answer lies closer to home, in the Tyrol, Saxony and Bohemia, where new silver mines had been producing more and more silver since the 1470s. And the worst decade of all, the 1550s, had a cause that was entirely English.
 
 ## Old Coppernose Waters Down the Coin
 
-Henry VIII was short of money for his wars. In 1544 his mint began to replace part of the silver in the coins with copper, so that the same silver made more shillings and the Crown kept the difference.[^debasement] The thin layer of silver wore off first on the highest part of the portrait, and the king became known as 'Old Coppernose'. The government of his young son Edward VI carried on with it, until the worst coins were only a quarter silver. The coin in circulation, counted at face value, and consumer prices around those years:
+Henry VIII was short of money for his wars. In 1544 his mint began to replace part of the silver in the coins with copper, so that the same silver made more shillings and the Crown kept the difference.[^debasement] The silver surface of the new coins was thin and wore off first on the highest part of the portrait, so the king became known as 'Old Coppernose'. The government of his young son Edward VI carried on with it, until the worst coins were only a quarter silver. The coin in circulation, counted at face value, and consumer prices around those years:
 
 {% capture code_debasement %}
 ```python
@@ -196,7 +196,7 @@ The old prices did not come back with the old coins. When Smith went through his
 
 ## Then and Now: In the 1970s Pay Kept Up
 
-Four centuries later the British went through another fivefold rise in prices, and it took them less than twenty years. Much of it fell in the 1970s, the decade in which the price of oil [jumped twice](/articles/oil-crisis-1979). Pay and prices between 1963 and 1982, with the real wage on the second tab:
+Four centuries later the British went through another fivefold rise in prices, this time in less than twenty years. Much of it fell in the 1970s, the decade in which the price of oil [jumped twice](/articles/oil-crisis-1979). Wage earners came through it in much better shape:
 
 {% capture code_then_now %}
 ```python
@@ -229,11 +229,9 @@ yearly_rate_later = (data["Consumer price index"].loc["1982"] / 100) ** (1 / 19)
 
 **This time pay rose faster than prices, and a day of work bought over three quarters more at the end than at the start.**
 
-High inflation did a great deal less harm to somebody who lived off a wage than the slow rise under the Tudors had done.
+High inflation did a great deal less harm to somebody who lived off a wage than the slow rise under the Tudors had done. The difference lies in what there was to share. Between 1963 and 1982 the British economy produced far more per person, while the population grew very little, and wage earners, many of them organised in unions, could claim their part. The labourers of the sixteenth century had nothing extra to claim and little to bargain with. That is my reading of the two periods, as the data only shows the outcome.
 
-The difference lies in what there was to share. Between 1963 and 1982 the British economy produced far more per person, while the population grew very little, and wage earners, many of them organised in unions, could claim their part. The labourers of the sixteenth century had nothing extra to claim and little to bargain with. That is my reading of the two periods, as the data only shows the outcome.
-
-So when prices rise, the rate of inflation says rather little about who pays for it. I would put pay next to it, and then the number of people looking for work and what each of them produces. Had pay in England kept up, the price revolution would have cost its labourers very little.
+So when prices rise, the rate of inflation says rather little about who pays for it. I would put pay next to it, and then look at how many people want work and how much each worker produces. Had pay in England kept up, the price revolution would have cost its labourers very little.
 
 [^dearth]: [Cambridge, Commons and Commonweal: "A Discourse of the Common Weal of this Realm of England" (1549)](https://www.cai.cam.ac.uk/library/featured-books/commons-and-commonweal){:target="_blank"}
 [^kett]: [Newcastle University, Kett's Rebellion of 1549](https://research.ncl.ac.uk/wastesandstrays/wastesandstraysblog/ketts-rebellion){:target="_blank"}

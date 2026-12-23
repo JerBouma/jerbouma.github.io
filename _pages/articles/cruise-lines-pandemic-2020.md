@@ -4,7 +4,7 @@ seo_title: "Cruise Lines in the Pandemic: Carnival and Royal Caribbean"
 date: 2031-09-02 15:00:00 +0200
 last_modified_at: 2032-04-27
 permalink: /articles/cruise-lines-pandemic-2020
-excerpt: "Carnival and Royal Caribbean sailed almost no passengers for more than a year after March 2020. Carnival's debt tripled to $36 billion and its share count nearly doubled, and at the end of 2025 its shares were still about 40% below their level of before the pandemic."
+excerpt: "Carnival and Royal Caribbean sailed almost no passengers for more than a year after March 2020. Carnival's debt tripled to $36 billion and its share count nearly doubled, and at the end of 2025 its shares were still about 40% below their level before the pandemic."
 description: "Carnival and Royal Caribbean in the Covid-19 pandemic: revenue, debt, new shares and share prices from 2019 to 2025, and Melco's Macau shutdown of 2022."
 layout: single
 classes: wide-sidebar article-document
@@ -24,9 +24,9 @@ cover:
   license: "https://creativecommons.org/licenses/by/2.0/"
 ---
 
-On 3 February 2020 the Diamond Princess, a ship of Carnival's Princess Cruises, was held in quarantine in the port of Yokohama after a passenger who had left the ship in Hong Kong tested positive for the new coronavirus. Over the following weeks 712 of the 3,711 people on board were infected.[^mmwr] By the middle of March outbreaks had been found on other ships, the industry had stopped sailing from American ports, and on 14 March the Centers for Disease Control and Prevention ordered them not to take on any more passengers.[^nosail]
+On 3 February 2020 the Diamond Princess, a ship of Carnival's Princess Cruises, was held in quarantine in the port of Yokohama after a passenger who had left the ship in Hong Kong tested positive for the new coronavirus. Over the following weeks 712 of the 3,711 people on board were infected.[^mmwr] By the middle of March outbreaks had been found on other ships and the industry had stopped sailing from American ports. On 14 March the Centers for Disease Control and Prevention (CDC) ordered cruise ships not to take on any more passengers.[^nosail]
 
-How did the two largest listed cruise companies, Carnival and Royal Caribbean, get through more than a year with almost no passengers? They borrowed, at high interest and against their ships, and they sold new shares. The two came out of it in very different shape. At the end of 2025 Royal Caribbean's shares had kept pace with the S&P 500, while Carnival's were still about 40% below their level of before the pandemic. A cruise ship costs money whether it sails or not, and how a company pays for the months it can't sail decides what is left for its shareholders afterwards. The figures are the accounts of Carnival Corporation & plc and Royal Caribbean Group from 2019 to 2025 and their share prices from the end of 2019 to the end of 2025.
+How did the two largest listed cruise companies, Carnival and Royal Caribbean, get through more than a year with almost no passengers? They borrowed, at high interest and against their ships, and they sold new shares. The two came out of it in very different shape. At the end of 2025 Royal Caribbean's shares had kept pace with the S&P 500 since the end of 2019, while Carnival's were still about 40% below their level before the pandemic. A cruise ship costs money whether it sails or not, and how a company pays for the months it can't sail decides what is left for its shareholders afterwards. I use the accounts of Carnival Corporation & plc and Royal Caribbean Group from 2019 to 2025 and their share prices from the end of 2019 to the end of 2025.
 
 ## For More Than a Year the Ships Earned Almost Nothing
 
@@ -54,11 +54,11 @@ operating_margin = income.xs("Operating Income", level=1).astype(float) / 1e9 / 
 {% endcapture %}
 {% include ft-chart.html id="crz-revenue" src="/assets/data/article-charts.json" label="Revenue of Carnival and Royal Caribbean in billions of US dollars, by quarter 2019 to 2022 and by year 2019 to 2025" code=code_revenue mcp="What was the quarterly revenue of Carnival (CCL) and Royal Caribbean (RCL) from 2019 to 2022, and their yearly revenue, operating income and net income from 2019 to 2025, from FinancialModelingPrep?" %}
 
-**In 2021 the two companies together took in about a tenth of what they had in 2019.** The ships started sailing from American ports again in the summer of 2021, under conditions the CDC had set for vaccination, testing and the number of passengers, and those conditions ended in January 2022.[^rcl] By the end of 2021 Royal Caribbean had most of its fleet back at sea, but with far fewer people on board, and the Omicron variant cancelled sailings again that winter. Over 2020, 2021 and 2022 the two lost about $39 billion between them, two thirds of it at Carnival.
+**In 2021 the two companies together took in about a tenth of their revenue of 2019.** The ships started sailing from American ports again in the summer of 2021, under conditions the CDC had set for vaccination, testing and the number of passengers. Those conditions ended in January 2022.[^rcl] By the end of 2021 Royal Caribbean had most of its fleet back at sea, but with far fewer people on board, and the Omicron variant cancelled sailings again that winter. Over 2020, 2021 and 2022 the two lost about $39 billion between them, two thirds of it at Carnival.
 
 ## They Borrowed Against the Ships
 
-Unlike the airlines, which [got payroll grants from Washington](/articles/airlines-pandemic-2020), the cruise lines had to find the money in the markets. On 1 April 2020, two weeks after the ships stopped, Carnival sold $4 billion of bonds secured on its ships at an interest rate of 11.5%, convertible bonds for another $1.75 billion and about $500 million of new shares at $8 each.[^ccl] A year earlier Carnival could borrow at a few percent, so the rate says quite clearly how close the lenders thought it was to running out of money. Royal Caribbean borrowed as well, and both kept borrowing for as long as the ships stayed in port:
+Unlike the airlines, which [got payroll grants from Washington](/articles/airlines-pandemic-2020), the cruise lines had to find the money in the markets. On 1 April 2020, two weeks after the ships stopped, Carnival sold $4 billion of bonds with its ships as security at an interest rate of 11.5%, convertible bonds (loans that can be turned into shares) for another $1.75 billion and about $500 million of new shares at $8 each.[^ccl] A year earlier Carnival could borrow at a few percent, so the rate says quite clearly how close the lenders thought it was to running out of money. Royal Caribbean borrowed as well, and both kept borrowing for as long as the ships stayed in port:
 
 {% capture code_debt %}
 ```python
@@ -78,7 +78,7 @@ interest = income.xs("Interest Expense", level=1).astype(float) / 1e9
 {% endcapture %}
 {% include ft-chart.html id="crz-debt" src="/assets/data/article-charts.json" label="Total debt of Carnival and Royal Caribbean in billions of US dollars, 2019 to 2025" code=code_debt mcp="What were the total debt, the cash and short-term investments and the interest expense of Carnival (CCL) and Royal Caribbean (RCL) in each financial year from 2019 to 2025, from FinancialModelingPrep?" %}
 
-**By the end of 2022 Carnival owed about three times as much as in 2019, and Royal Caribbean about twice as much.** The new debt was also expensive. Carnival's yearly interest bill rose from about $200 million before the pandemic to about $2 billion in 2023, which went to the lenders in the years the ships were full again. A rescue paid for with debt keeps costing money after the business has recovered, because the interest takes a large part of what it earns.
+**By the end of 2022 Carnival owed about three times as much as in 2019, and Royal Caribbean about twice as much.** The new debt was also expensive. Carnival's yearly interest bill rose from about $200 million before the pandemic to about $2 billion in 2023, and that money was still going to the lenders when the ships were full again. A rescue paid for with debt keeps costing money after the business has recovered, because the interest takes a large part of what it earns.
 
 ## Carnival Also Paid With New Shares
 
@@ -99,11 +99,11 @@ shares = shares.div(shares[shares.columns[0]], axis=0) * 100
 {% endcapture %}
 {% include ft-chart.html id="crz-shares" src="/assets/data/article-charts.json" label="Average number of shares of Carnival and Royal Caribbean, 2019 = 100, 2019 to 2025" code=code_shares mcp="What was the weighted average number of shares of Carnival (CCL) and Royal Caribbean (RCL) in each financial year from 2019 to 2025, from FinancialModelingPrep?" %}
 
-**By 2025 Carnival had almost twice as many shares as in 2019, and Royal Caribbean about 30% more.** For the owners who were there before the pandemic, that loss stays when the ships fill up again. Every dollar Carnival earns afterwards is split over almost twice as many shares, so its total profit has to be about twice as high as in 2019 before an old shareholder earns the same per share.
+**By 2025 Carnival had almost twice as many shares as in 2019, and Royal Caribbean about 30% more.** For anyone who already owned the shares before the pandemic, this is a loss that stays when the ships fill up again. Every dollar Carnival earns afterwards is split over almost twice as many shares, so its total profit has to be about twice as high as in 2019 before an old shareholder earns the same per share.
 
 ## The Passengers Came Back Before Carnival's Shares Did
 
-Both share prices fell by about four fifths in the first weeks of the pandemic, and recovered a good part of that by the middle of 2021, when vaccines arrived and the first ships sailed again. After that they went separate ways. In 2022 interest rates rose quickly, which made a large pile of debt more expensive to carry and to refinance, and Carnival's shares fell to a lower level than in 2020, while its ships were sailing again:
+Both share prices fell by about four fifths in the first weeks of the pandemic, and recovered a good part of that by the middle of 2021, when vaccines arrived and the first ships sailed again. After that they went separate ways. In 2022 interest rates rose quickly, which made a large pile of debt more expensive to carry and to replace with new loans. Although its ships were sailing again, Carnival's shares fell even lower than in 2020:
 
 {% capture code_price %}
 ```python
@@ -123,13 +123,15 @@ to_2022 = rebased.loc[:"2022-12-31"]
 {% endcapture %}
 {% include ft-chart.html id="crz-price" src="/assets/data/article-charts.json" label="Share prices of Carnival and Royal Caribbean against the S&P 500, 31 December 2019 = 100, 2020 to 2022 and 2020 to 2025" code=code_price mcp="What were the closing prices of Carnival (CCL), Royal Caribbean (RCL) and the S&P 500 (^GSPC) on 31 December 2019, 10 October 2022 and at the end of each year from 2020 to 2025, from FinancialModelingPrep?" %}
 
-**On 10 October 2022 Carnival's shares were worth about an eighth of their price at the end of 2019.** By then the ships had been sailing for more than a year, but the company still lost money, owed almost $36 billion and had to pay it back or roll it over at the new, higher rates. Royal Caribbean's low had come in March 2020, and by the end of 2023 its shares were almost back at their level of before the pandemic.
+**On 10 October 2022 Carnival's shares were worth about an eighth of their price at the end of 2019.** By then the ships had been sailing for more than a year, but the company still lost money, owed almost $36 billion and had to pay it back or replace it with new loans at the new, higher rates. Royal Caribbean's low had come in March 2020, and by the end of 2023 its shares were almost back at their level before the pandemic.
 
-In 2025 both companies took in more than ever before: about $27 billion at Carnival and $18 billion at Royal Caribbean. Royal Caribbean's operating margin, the part of revenue left after running the ships, was 27%, against 19% in 2019. At the end of 2025 its shares were about twice their level of the end of 2019, as was the S&P 500, while Carnival's were still about 40% below theirs, with almost twice as many shares and about two and a half times its debt of 2019. My reading is that the extra shares and the cost of the debt explain much of that gap, although the data shows the timing and not the cause. Royal Caribbean also turned more of each dollar of revenue into profit than before the pandemic, while Carnival's margin was about where it had been.
+In 2025 both companies took in more than ever before. At the end of that year Royal Caribbean's shares were about twice as high as at the end of 2019, in line with the S&P 500. Carnival's were still about 40% lower, with almost twice as many shares and about two and a half times the debt of 2019. My reading is that the extra shares and the cost of the debt explain much of that gap, although the data shows the timing and not the cause.
+
+Royal Caribbean also turned more of each dollar of revenue into profit than before the pandemic. Its operating margin, the part of revenue left after running the ships, was 27% in 2025, against 19% in 2019, while Carnival's margin was about where it had been.
 
 ## Then and Now: Macau's Casinos Waited Another Year
 
-When the cruise ships were sailing again, Macau's casinos were still almost empty. China kept its zero-Covid policy through 2022, and its quarantine rules kept most visitors from the mainland, who bring in most of Macau's business, at home. In July 2022 an outbreak led the Macau government to close almost every business in the city, the casinos included, for 12 days. Travel rules were only dropped at the start of 2023.[^melco] Melco Resorts, which earns most of its money in Macau, took in about a sixth as much in the third quarter of 2022 as in the same quarter of 2019, and by the end of 2022 it owed about 80% more than at the end of 2019. Its shares turned before its casinos did:
+When the cruise ships were sailing again, Macau's casinos were still almost empty. China kept its zero-Covid policy, which aimed to stamp out every outbreak, through 2022. Most of Macau's business comes from visitors from mainland China, and quarantine rules kept most of them at home. In July 2022 an outbreak led the Macau government to close almost every business in the city, the casinos included, for 12 days. Travel rules were only dropped at the start of 2023.[^melco] Melco Resorts, which earns most of its money in Macau, took in about a sixth as much in the third quarter of 2022 as in the same quarter of 2019. By the end of 2022 it owed about 80% more than at the end of 2019. Its shares turned before its casinos did:
 
 {% capture code_then_now %}
 ```python
@@ -148,7 +150,7 @@ rebased = rebased / rebased.iloc[0] * 100
 {% endcapture %}
 {% include ft-chart.html id="crz-then-now" src="/assets/data/article-charts.json" label="Share price of Melco Resorts against the S&P 500, 31 December 2021 = 100, 2022 to 2023" code=code_then_now mcp="What were the closing prices of Melco Resorts (MLCO) and the S&P 500 (^GSPC) on 31 December 2021, 11 July 2022, 31 October 2022, 30 December 2022 and 29 December 2023, and Melco's quarterly revenue from 2019 to 2023, from FinancialModelingPrep?" %}
 
-**Melco's shares doubled in the last two months of 2022, before the travel rules were dropped, and ended 2023 about 13% below their level at the end of 2021.** Investors bought the reopening early, and over 2023 the price came down again while the revenue was still recovering. Melco did not sell new shares, but by the end of 2023 it still owed more than half as much again as before the pandemic, and its revenue in 2023 was about two thirds of what it had been in 2019.
+**Melco's shares doubled in the last two months of 2022, before the travel rules were dropped, and ended 2023 about 13% below their level at the end of 2021.** Investors bought into the reopening early, and over 2023 the price came down again while the revenue was still recovering. Melco did not sell new shares, but by the end of 2023 it still owed more than half as much again as before the pandemic, and its revenue in 2023 was about two thirds of what it had been in 2019.
 
 When a business with large fixed costs loses its revenue overnight, what I would look at first is how many months its cash lasts, at what interest rate it can borrow, and how much of the gap it has to fill by selling shares at a low price. In each of these cases the revenue came back, and what the shareholders kept depended on how the months without it were paid for.
 

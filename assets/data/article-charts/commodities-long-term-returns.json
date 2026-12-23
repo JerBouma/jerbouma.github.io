@@ -5,7 +5,7 @@
    "title": "Commodity prices after inflation",
    "subtitle": "US dollars deflated with US consumer prices, January 1960 to December 2025",
    "note": [
-    "The 22 commodities are the ones with futures contracts that the World Bank prices in every month since 1960. Beef stands in for cattle and oranges for orange juice. The basket goes back to equal weights every December. The other one starts with equal weights and is never adjusted.",
+    "The 22 commodities are the ones with futures contracts that the World Bank prices in every month since 1960. Beef stands in for cattle and oranges for orange juice. The basket goes back to equal weights every December. The untouched basket starts with equal weights and is never adjusted.",
     "Commodity prices are prices only, with no storage costs taken off and no interest added. Shares include dividends. The official gold price was fixed until 1968."
    ],
    "source": "World Bank, Commodity Price Data (the Pink Sheet); Robert Shiller, US stock market data; data to December 2025",

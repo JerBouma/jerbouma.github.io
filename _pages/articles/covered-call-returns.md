@@ -16,8 +16,8 @@ series: ideas
 standfirst: "Selling a call on shares you own brings in cash every month, which is why covered calls are sold as income. Thirty-six years of traded S&P 500 options show what that cash cost."
 key_points:
   - "From 1990 to 2025, $1 in the S&P 500 with dividends grew to about $42, and with a call sold every month 2% above the index to about $28: about a point a year less, with smaller swings."
-  - "The calls brought in about 11% of the index a year in premiums but gave up about 13% in gains, and in the best months they kept the portfolio to about half the rise of the index."
-  - "A mix of about four fifths shares and a fifth Treasury bills with the same swings earned about as much, so selling calls did about as well as holding fewer shares, a difference that could simply be chance."
+  - "The calls brought in premiums of about 11% of the index's value a year but gave up about 13% in gains, and in the best months they kept the portfolio to little more than half the rise of the index."
+  - "A mix of about four fifths shares and a fifth Treasury bills swung as much as the covered calls and earned about the same. The small gap could simply be chance, so selling calls did about as well as holding fewer shares."
 cover:
   image: /assets/images/articles/covered-call-returns/cover.jpg
   alt: "A painting of workers on wooden ladders picking olives from two large olive trees on a dry, sunlit field, with a white farmhouse and the sea in the distance."
@@ -29,13 +29,13 @@ cover:
 ---
 One dollar put into the S&P 500 in January 1990 grew to about $42 by the end of 2025, with dividends reinvested. The same dollar with a call sold on it every month, a strategy called a covered call, grew to about $28. Selling the call brings in cash every month, but it also hands over whatever the index gains above a price about 2% higher than where it stood that day.
 
-Did that monthly cash make up for the gains it gave away? Over the 36 years it fell a little short, and the covered calls earned about one percentage point a year less than the index, with smaller ups and downs. That is what the textbook expects: whoever sells the upside of a share takes less risk and should expect less return, and the premium is what the buyer of the call pays for that upside. Holding fewer shares and more Treasury bills gave the same calmer ride for about the same return. The test uses the S&P 500 and Cboe's indices of covered calls at traded option prices from 1990 to 2025.
+Did that monthly cash make up for the gains it gave away? Over the 36 years it fell a little short, and the covered calls earned about one percentage point a year less than the index, with smaller ups and downs. That is what the textbook expects: whoever sells the upside of a share takes less risk and should expect less return, and the premium is what the buyer of the call pays for that upside. Holding fewer shares and more Treasury bills, which are short-term US government debt, gave the same calmer ride for about the same return. The test uses the S&P 500 from 1990 to 2025, and the covered call indices of the options exchange Cboe, which are based on the prices that options really traded at.
 
 ## Covered Calls Earned Less, With Smaller Swings
 
-A call on the S&P 500 is the right to buy the index at a set price, the strike, until the call expires. Holding the shares and selling a call on them is a covered call, also called a buy-write. The seller keeps the price of the call, the premium, and every gain above the strike goes to the buyer. The oldest story about an option, Aristotle's of Thales of Miletus, is about such a buyer: in winter Thales paid the owners of the olive presses small deposits for the use of their presses at harvest time, and when the large harvest came he rented them out at his own price.[^thales] The press owners had sold their upside for a small, certain sum. Robert Merton, Myron Scholes and Mathew Gladstein simulated strategies like this in 1978,[^msg] and in 2002 Cboe launched an index of covered calls on the S&P 500, with a paper by Robert Whaley on its return and risk.[^whaley]
+A call on the S&P 500 is the right to buy the index at a set price, the strike, until the call expires. Holding the shares and selling a call on them is a covered call, also called a buy-write. The seller keeps the price of the call, the premium, and every gain above the strike goes to the buyer. The oldest story about an option, Aristotle's of Thales of Miletus, is about such a buyer. In winter, Thales paid the owners of the olive presses small deposits for the use of their presses at harvest time, and when the large harvest came he rented them out at his own price.[^thales] The press owners had sold their upside for a small, certain sum. Robert Merton, Myron Scholes and Mathew Gladstein simulated strategies like this in 1978,[^msg] and in 2002 Cboe launched an index of covered calls on the S&P 500, with a paper by Robert Whaley on its return and risk.[^whaley]
 
-The version I follow here is Cboe's BXY index, which sells a one-month call about 2% above the index every month, at the prices the calls really traded at, and reinvests the premium. Over 36 years it fell well behind the index:
+The version I follow here is Cboe's BXY index. Every month it sells a one-month call with a strike about 2% above the index, at the price such calls really traded at, and reinvests the premium. Over 36 years it fell well behind the index:
 
 {% capture code_growth %}
 ```python
@@ -68,9 +68,9 @@ print(returns.std() * 12 ** 0.5)
 {% endcapture %}
 {% include ft-chart.html id="cvc-growth" src="/assets/data/article-charts.json" label="Growth of 1 dollar in the S&P 500 with dividends and in Cboe's covered call indices, 1990 to 2025" code=code_growth mcp="Using the S&P 500 total return index ^SP500TR and Cboe's S&P 500 2 percent OTM BuyWrite Index BXY from January 1990 to December 2025, measured on each monthly option expiry, what did 1 dollar grow to in each, what was the compounded return per year and how volatile were the monthly returns?" %}
 
-**With the calls $1 grew to about $28, against about $42 without them, about a point a year less.** The covered calls were also calmer. Their volatility, how widely the monthly return swings around its average, was about a quarter lower than that of the index.
+**With the calls, $1 grew to about $28, against about $42 without them, about a point a year less.** The covered calls were also calmer. Their volatility, how widely the monthly return swings around its average, was about a quarter lower than that of the index.
 
-The path there wasn't even. For most of the first 18 years the covered calls kept up with the index, and at the end of 2007 they were still a little ahead. The whole shortfall came from 2008 on, mostly in the long rise after the financial crisis, when the calls kept handing over the gains. Whether a point a year was a fair price for the calmer ride depends on what the same calm would have cost another way, which comes further on.
+The path there wasn't even. For most of the first 18 years the covered calls kept up with the index, and at the end of 2007 they were still a little ahead. The whole shortfall came from 2008 on, mostly in the long rise after the financial crisis, when the calls kept handing over the gains. Whether a point a year was a fair price for the calmer ride depends on what the same calm would have cost another way, which I come to further on.
 
 ## The Gains Given Up Were Larger Than the Premiums
 
@@ -113,9 +113,9 @@ print(flows.mean() * 12, flows["Premiums received"].median())
 {% endcapture %}
 {% include ft-chart.html id="cvc-income" src="/assets/data/article-charts.json" label="Premiums received and gains given up by covered calls 2 percent above the S&P 500, per year, 1990 to 2025" code=code_income mcp="Using the daily closes of the S&P 500 ^GSPC, the S&P 500 total return index ^SP500TR and Cboe's S&P 500 2 percent OTM BuyWrite Index BXY from January 1990 to December 2025, on each monthly option expiry, how much did the index end above 102 percent of its level a month earlier, and what premium does the return of BXY imply? Sum both per year as a share of the index." %}
 
-**The calls brought in about 11% of the index a year and gave up about 13%.** A typical month's premium was under 1% of the portfolio, which, paid every month, looks like a generous income. But the index rose past the strike in about two of every five months, and in most years the gains given up were the larger of the two.
+**The calls brought in about 11% of the index's value a year and gave up about 13%.** A typical month's premium was under 1% of the portfolio. Paid every month, that looks like a generous income. But the index rose past the strike in about two of every five months, and in most years the gains given up were the larger of the two.
 
-The year 2020 shows how this works. Options were expensive after the crash of March, when the pandemic reached the markets, so the premiums were high. The rebound that followed was faster still, and the calls handed over almost twice what they had brought in. That is what the word 'income' leaves out, since the cash paid for gains that would otherwise have stayed in the portfolio.
+The year 2020 shows how this works. Options were expensive after the crash of March, when the pandemic reached the markets, so the premiums were high. But the rebound that followed was so strong that the calls handed over almost twice what they had brought in. The word 'income' leaves that out, because the cash was a payment for gains that would otherwise have stayed in the portfolio.
 
 ## Good Months Were Cut, Bad Months Barely Cushioned
 
@@ -151,13 +151,13 @@ print(drawdown.min(), drawdown.loc["2020-02":"2020-04"].min())
 {% endcapture %}
 {% include ft-chart.html id="cvc-shape" src="/assets/data/article-charts.json" label="Average monthly return of the S&P 500 and of covered calls 2 percent above it, by fifth of the months, and the fall from the previous high, 1990 to 2025" code=code_shape mcp="Using the S&P 500 total return index ^SP500TR and Cboe's S&P 500 2 percent OTM BuyWrite Index BXY from January 1990 to December 2025, measured on each monthly option expiry, sort the months into fifths on the return of the S&P 500. What was the average return of each in every fifth, and what was the largest fall from a previous high of each?" %}
 
-**In the best fifth of all months the index rose about 7% on average and the covered calls about 4%, while in the worst fifth the premium saved only about a point.**
+**In the best fifth of all months, the index rose about 7% on average and the covered calls about 4%, while in the worst fifth the premium saved only about a point.**
 
-The falls from a previous high, the drawdowns, tell the same story. In the fast crash of early 2020 the covered calls fell almost as far as the index, because a month's premium did little against a fall that took a few weeks. In slower falls a premium came in every month of the slide. In the crisis of 2008, when Lehman Brothers failed, the covered calls lost about two fifths of their value against almost half for the index. That gap is about what holding a fifth less in shares gives, which is the comparison that matters next.
+The drawdowns, the falls from a previous high, tell the same story. In the fast crash of early 2020 the covered calls fell almost as far as the index, because a month's premium did little against a fall that took a few weeks. In slower falls a premium came in every month of the slide. In the crisis of 2008, when Lehman Brothers failed, the covered calls lost about two fifths of their value against almost half for the index. That gap is about what you would get by holding a fifth less in shares, which brings me to that comparison.
 
 ## Holding Fewer Shares Did About as Well
 
-Set against the index alone, any strategy with less risk looks like it costs money, because part of the lost return is simply the lower risk. The fair comparison is with a portfolio that has the same risk, bought another way. Holding about four fifths in the S&P 500 and the rest in Treasury bills gives returns that swing as widely as those of the covered calls:
+Compared with the index alone, any strategy with less risk looks like it costs money, because part of the return it gives up is simply the price of taking less risk. The fair comparison is with a portfolio that gets to the same risk in another way. Holding about four fifths in the S&P 500 and the rest in Treasury bills gives returns that swing as widely as those of the covered calls:
 
 {% capture code_check %}
 ```python
@@ -203,11 +203,11 @@ for start, end in [("1990", "2025"), ("1990", "2001"), ("2002", "2025")]:
 
 **The mix of shares and bills earned about as much as the covered calls, a difference that could simply be chance.** For the same swings, selling calls did about as well as holding fewer shares. The risk had a different shape, though. In the fast crash of early 2020 the mix fell about a quarter, against almost 30% for the covered calls.
 
-The answer also depends on the years tested. Until 2001 the covered calls were ahead of the mix, and since 2002 they have been a little behind, but neither gap is large enough to rule out chance. Those early years are calculated back, since Cboe only launched this index in 2009. Roni Israelov and Lars Nielsen point out that a covered call holds more of the market after prices fall and less after they rise, a shift they found adds risk without a reward.[^in15]
+The answer also depends on the years tested. Until 2001 the covered calls were ahead of the mix, and since 2002 they have been a little behind, but neither gap is large enough to rule out chance. The index values before 2009, when Cboe launched this index, are calculated back. Roni Israelov and Lars Nielsen point out that a covered call holds more of the market after prices fall and less after they rise. They found that this shift adds risk without a reward.[^in15]
 
 ## Priced at the VIX, the Backtest Beats the Market
 
-The first trap is the backtest itself. Traded option prices are hard to get, so many tests work them out with Black-Scholes, the standard formula for pricing an option. It needs an estimate of how much the index will swing, and the usual choice is the VIX, the swing that S&P 500 options price in for the coming month. Tested this way on calls sold right at the index, rather than 2% above it, covered calls look far better than they were:
+The first trap is the backtest itself, the test of a strategy on past data. Traded option prices are hard to get, so many tests work them out with Black-Scholes, the standard formula for pricing an option. It needs an estimate of how much the index will swing, and the usual choice is the VIX, the swing that S&P 500 options price in for the coming month. Tested this way, with calls sold right at the index instead of 2% above it, covered calls look far better than they were:
 
 {% capture code_model %}
 ```python
@@ -258,17 +258,17 @@ print((1 + returns).prod() ** (12 / len(returns)) - 1)
 {% endcapture %}
 {% include ft-chart.html id="cvc-model" src="/assets/data/article-charts.json" label="Growth of 1 dollar in the S&P 500 and in covered calls at the index, priced at the VIX and at traded prices, 2002 to 2025" code=code_model mcp="Using the daily closes of the S&P 500 ^GSPC, the S&P 500 total return index ^SP500TR, the VIX ^VIX and the 13-week Treasury bill rate ^IRX from April 2002 to December 2025, price a one-month call with a strike at the S&P 500 with Black-Scholes at the VIX on each monthly option expiry. What would 1 dollar have grown to holding the index with dividends and selling these calls, against Cboe's S&P 500 BuyWrite Index BXM over the same dates?" %}
 
-**Priced at the VIX, selling calls at the index beat the S&P 500 from 2002 to 2025, while Cboe's index of the same calls at traded prices fell far behind it.** The VIX includes the puts below the index that investors pay up for as crash insurance, while calls at and above the index are priced for smaller swings, so the formula overstates what the calls sold for. For puts below the index the same shortcut errs the other way and makes them look cheaper than they were, as in [the cost of protective puts](/articles/protective-put-cost).
+**Priced at the VIX, selling calls at the index beat the S&P 500 from 2002 to 2025, while Cboe's index of the same calls at traded prices fell far behind it.** The reason is that the VIX also reflects the prices of puts, options to sell at a set price, with strikes below the index. Investors pay up for those as insurance against a crash. Calls at and above the index are priced for smaller swings, so a formula that uses the VIX overstates what they sold for. For puts below the index the same shortcut errs the other way and makes them look cheaper than they were, as in [the cost of protective puts](/articles/protective-put-cost).
 
-The second trap is the word income. A fund that pays out its premiums every month shows a high payout, but the premiums were paid for gains the fund gave away. Israelov and Nielsen list this among the myths about covered calls: a covered call only earns more when it sells something that is overpriced or that carries a reward for risk.[^in14] For covered calls that is volatility, since options on the S&P 500 have mostly been priced for more volatility than followed, as in [the VIX and future volatility](/articles/variance-risk-premium). That gap is the part of the premium a seller really earns.
+The second trap is the word income. A fund that pays out its premiums every month shows a high payout, but the premiums were paid for gains the fund gave away. Israelov and Nielsen list the income story among the myths about covered calls. In their view, a covered call only earns more when it sells something that is overpriced or that carries a reward for risk.[^in14] For covered calls, that something is volatility, since options on the S&P 500 have mostly been priced for more volatility than followed, as in [the VIX and future volatility](/articles/variance-risk-premium). That gap is the part of the premium a seller really earns.
 
-The third trap is the measure of risk. Volatility counts a missed rally the same as a loss, so a strategy that removes the best months looks calmer than its falls are, as the crash of 2020 showed.
+The third trap is the measure of risk. Volatility counts a missed rally the same as a loss, so a strategy that removes the best months can look calmer on volatility than it turns out to be in a fall, as the crash of 2020 showed.
 
 ## What This Means for an Income Mandate
 
 The textbook holds up. Selling calls on the S&P 500 lowered the swings of the portfolio and its return with them, by about a point a year from 1990 to 2025. In effect it is a way to hold less equity risk, paid for by giving up the best months, and over the full 36 years it did about as well as simply holding a fifth less in shares.
 
-So a covered call mandate is best judged against a lower equity weight, with traded option prices rather than the VIX, and on its falls as well as its volatility. The premium is a payment for gains handed over, and only the part paid for overpriced volatility is a real reward for selling it.
+So I would judge a covered call mandate against a portfolio with a lower equity weight, test it with traded option prices rather than the VIX, and look at its falls as well as its volatility. The premium is a payment for gains handed over, and only the part paid for overpriced volatility is a real reward for selling it.
 
 [^thales]: [Aristotle, Politics, Book 1, 1259a, translated by H. Rackham (Perseus Digital Library)](https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0058%3Abook%3D1%3Asection%3D1259a){:target="_blank"}
 [^msg]: [Robert C. Merton, Myron S. Scholes and Mathew L. Gladstein, The Returns and Risk of Alternative Call Option Portfolio Investment Strategies, Journal of Business, 1978](https://doi.org/10.1086/295995){:target="_blank"}

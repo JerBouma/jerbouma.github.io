@@ -48,7 +48,7 @@ This can be solved by giving ChatGPT a tool that fetches the data and does the c
 
 <div class="ca-cards">
   <div><i class="ca-icon fas fa-comments" aria-hidden="true"></i><p class="ca-card-title">A ChatGPT account</p><p>The free plan is enough. You add the server on chatgpt.com, and it then shows up in the phone app as well.</p></div>
-  <div><i class="ca-icon fas fa-key" aria-hidden="true"></i><p class="ca-card-title">A Financial Modeling Prep key</p><p>Company data comes from <a href="/fmp" target="_blank">Financial Modeling Prep</a>. The free plan (250 requests a day, five years of US data) covers most of this article. Macro data needs no key.</p></div>
+  <div><i class="ca-icon fas fa-key" aria-hidden="true"></i><p class="ca-card-title">A Financial Modeling Prep key</p><p>Company data comes from <a href="/fmp" target="_blank">Financial Modeling Prep</a>. The free plan (250 requests a day, five years of US data) covers only part of this article, as several company questions below go back further than that. Macro data needs no key.</p></div>
 </div>
 
 You don't need to turn on Developer Mode first. If **Add custom MCP server** is missing from your Plugins page, the Codex route further down connects the same server.
@@ -261,7 +261,7 @@ Every answer maps to a documented Finance Toolkit method, so you can look up exa
   <div><i class="ca-icon fas fa-calendar-days" aria-hidden="true"></i><p class="ca-card-title">Name the period</p><p>Saying "since 2020" stops ChatGPT from picking a range for you. Company data follows fiscal years: January for Walmart and Home Depot, August for Costco.</p></div>
   <div><i class="ca-icon fas fa-book" aria-hidden="true"></i><p class="ca-card-title">Ask for the definition</p><p>P/E and WACC have several definitions. Ask "which formula was used?" and look it up, since every one is documented.</p></div>
   <div><i class="ca-icon fas fa-magnifying-glass" aria-hidden="true"></i><p class="ca-card-title">Check the source</p><p>Each answer from the server names its source: the Finance Toolkit for what it calculates, otherwise the publisher of the data. Ask to have it shown.</p></div>
-  <div><i class="ca-icon fas fa-gauge" aria-hidden="true"></i><p class="ca-card-title">Mind the free plan</p><p>FMP's free plan allows 250 requests a day and five years of history, so the ten-year questions here need a paid plan.</p></div>
+  <div><i class="ca-icon fas fa-gauge" aria-hidden="true"></i><p class="ca-card-title">Mind the free plan</p><p>FMP's free plan allows 250 requests a day and five years of history, so the company questions here that go back more than five years need a paid plan.</p></div>
   <div><i class="ca-icon fas fa-code" aria-hidden="true"></i><p class="ca-card-title">Build on it</p><p>In Codex, ask for the notebook or script around the answer. The numbers still come from the server.</p></div>
 </div>
 

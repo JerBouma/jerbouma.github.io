@@ -30,11 +30,11 @@ cover:
 
 In 2019 five economists, Òscar Jordà, Katharina Knoll, Dmitry Kuvshinov, Moritz Schularick and Alan Taylor, published the first long record of what housing earned, rents included, in 16 rich countries since 1870.[^jst] Housing and shares both returned about 7% in the average year after inflation, and the return on housing moved up and down far less from year to year.[^wp]
 
-Did a house really earn as much as a share with less risk? Over the whole period, yes: in the database, which runs to 2020, the two earned about the same and shares swung more than twice as much. That goes against the textbook rule that a higher return comes with higher risk, and the authors called it a puzzle themselves. The test covers national averages of all houses and all listed shares, before taxes and the costs of buying and selling. It does not cover a single house, and that is where most of the puzzle goes away. I use the yearly returns of the Jordà-Schularick-Taylor Macrohistory Database for 16 countries, 1870 to 2020.
+Did a house really earn as much as a share with less risk? Over the whole period, yes. In data that runs to 2020, the two earned about the same and shares swung more than twice as much. That goes against the textbook rule that taking more risk earns a higher return, and the authors called it a puzzle themselves. The test covers national averages of all houses and all listed shares, before taxes and the costs of buying and selling. It does not cover a single house, and that is where most of the puzzle goes away. I use the yearly returns of the Jordà-Schularick-Taylor Macrohistory Database for 16 countries, 1870 to 2020.
 
 ## Housing Kept Up With Shares Over 150 Years
 
-The return on housing here is the change in house prices plus the rent a house brings in, after maintenance, other running costs and depreciation.[^wp] For an owner who lives in the house, that rent is what they would otherwise pay a landlord. The return on shares includes their dividends, put back in. What counts for someone who holds on is how fast the money grew over the years, and country by country that tilts the result towards housing:
+The return on housing here is the change in house prices plus the rent a house brings in, after maintenance, other running costs and depreciation.[^wp] For an owner who lives in the house, that rent is what they would otherwise pay a landlord. The return on shares includes their dividends, put back in. For someone who holds on, what counts is how fast the money grew per year over the whole period. Measured that way, housing comes out ahead in most countries:
 
 {% capture code_returns %}
 ```python
@@ -69,7 +69,7 @@ return_per_year = return_per_year.sort_values("Housing minus shares", ascending=
 
 **In the typical country housing grew at about 6% a year after inflation and shares at about 5%.** Housing came out ahead in 14 of the 16 countries. In the two others, the United States and Australia, shares did slightly better.
 
-The gap comes from the swings. A year of minus 30% followed by one of plus 30% leaves you 9% poorer, so the asset that swings more keeps less of its average year, as with [the volatility drag of a leveraged fund](/articles/volatility-drag-leveraged-etf). Shares and housing had about the same average year, and shares lost more of it to their swings.
+The gap comes from the swings. A year of minus 30% followed by one of plus 30% leaves you 9% poorer, so the asset that swings more keeps less of its average year, as with [the volatility drag of a leveraged fund](/articles/volatility-drag-leveraged-etf). Shares and housing had about the same average year, but shares lost more of it to their swings.
 
 ## Shares Swung More Than Twice as Much
 
@@ -106,11 +106,11 @@ typical = pd.concat([volatility.median(), years_with_a_loss.median()], keys=["Vo
 {% endcapture %}
 {% include ft-chart.html id="hvs-swings" src="/assets/data/article-charts.json" label="Volatility of yearly real returns and share of years with a loss for housing and shares in 16 countries, 1871 to 2020" code=code_swings mcp="Using the long-run asset returns of the Jorda-Schularick-Taylor Macrohistory Database (accept the non-commercial licence), what was the standard deviation of the yearly real returns on housing and on equity of each of the sixteen countries from 1870 to 2020, and in what share of years was each return below zero?" %}
 
-**Shares lost money after inflation in about one year in three, housing in about one year in six.** The two also tended to fall in different years, especially after 1950. That fits the textbook idea of diversification: two assets that don't fall at the same time make a mix that swings less than the average of the two, and for a country as a whole the paper calls this a gain economists had not been able to measure before.
+**Shares lost money after inflation in about one year in three, housing in about one year in six.** The two also often fell in different years, and after 1950 their good and bad years had almost nothing to do with each other. That fits the textbook idea of diversification: two assets that don't move in step make a mix that swings less than the average of the two, and for a country as a whole the paper calls this a gain economists had not been able to measure before.
 
 ## After 1980 Shares Pulled Ahead
 
-The 150-year average hides two different eras. Shares had a bad first half of the twentieth century, with two world wars and the Great Depression, while rents kept coming in. After 1980, when inflation peaked and interest rates began four decades of decline, the order turned:
+The 150-year average hides two different eras. Shares had a bad first half of the twentieth century, with two world wars and the Great Depression, while rents kept coming in. Around 1980 inflation peaked and interest rates began four decades of decline, and over those four decades as a whole shares came out ahead in most countries:
 
 {% capture code_decades %}
 ```python
@@ -164,7 +164,7 @@ The first trap is in how the returns are measured. A house price index averages 
 
 The second is that nobody owns the index. It is spread over millions of homes, while a household owns one. The paper's authors found that in the United States the price of housing in a single postcode swung about twice as much as the national index, "which would about equalize risk-adjusted returns to equity and housing if investors owned one undiversified house".[^wp]
 
-The third is costs. The rents are already after running costs, and the authors estimate that buying and selling a house cost under a point a year, about what trading shares cost. Property taxes take under a point a year more, and that is the extra cost housing carries:[^wp]
+The third is costs. Running costs have already been taken out of the rents. By the authors' estimate, buying and selling a house costs under a percentage point a year, about the same as for shares. That leaves property taxes, again under a point a year, as the extra cost that housing carries:[^wp]
 
 {% capture code_checks %}
 ```python
@@ -213,7 +213,7 @@ housing_ahead = (after_costs > 0).sum()
 
 The textbook rule holds up better than the headline suggests. Housing as a national asset did earn about what shares earned over 150 years, and it did swing less, even after the correction. But that low risk belongs to an index of a whole country's homes, which no investor could hold, and for a single house the authors' own estimate brings the return for the risk taken down to about that of shares.
 
-For a long-run assumption I would put housing, after costs, at about the same real return as shares, and use the corrected volatility rather than the measured one. I would not count on housing and shares falling in different years either, because they moved together more before 1950 than after it. The era matters too. The decades after 1980 rank shares well ahead, and the first half of the twentieth century ranks housing ahead. As in the [Sharpe ratio comparison of shares, bonds and houses](/articles/sharpe-ratio-history), the thing to check before comparing housing with listed assets is how much of its low volatility is measurement.
+For a long-run assumption I would put housing, after costs, at about the same real return as shares, and use the corrected volatility rather than the measured one. I would not count on housing and shares staying that independent either, because before 1950 they moved together more. The era matters too. Shares were well ahead in the decades after 1980, and housing in the first half of the twentieth century. As in the [Sharpe ratio comparison of shares, bonds and houses](/articles/sharpe-ratio-history), the thing to check before comparing housing with listed assets is how much of its low volatility is measurement.
 
 [^jst]: [Òscar Jordà, Katharina Knoll, Dmitry Kuvshinov, Moritz Schularick and Alan M. Taylor, The Rate of Return on Everything, 1870–2015, Quarterly Journal of Economics 134(3), 2019](https://doi.org/10.1093/qje/qjz012){:target="_blank"}
 [^wp]: [Jordà, Knoll, Kuvshinov, Schularick and Taylor, The Rate of Return on Everything, 1870–2015, Federal Reserve Bank of San Francisco Working Paper 2017-25, pages 14 and 37 to 39](https://doi.org/10.24148/wp2017-25){:target="_blank"}

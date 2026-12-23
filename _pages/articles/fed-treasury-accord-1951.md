@@ -26,11 +26,11 @@ cover:
 
 In the winter of 1951 Washington was at war again. American troops had been fighting in Korea since the summer, prices in the shops were rising fast, and the Federal Reserve and the Treasury were arguing in public about what a government bond should pay. On 4 March the two announced in one sentence that they had "reached full accord" on debt management and monetary policy.[^statement]
 
-Behind that sentence was a promise the Fed had kept since 1942: it would buy any long government bond before its yield could rise above 2.5%. What did it cost to hold that price for nine years, who paid for it, and what happened when the Fed let go? I follow the story in Robert Shiller's monthly data for the United States, Moody's corporate bond yields and the daily policy rates of the Bank for International Settlements.
+Behind that sentence was a promise the Fed had kept since 1942: it would buy any long government bond before its yield, the interest a buyer earns at the market price, could rise above 2.5%. In other words, it would not let the price of those bonds fall. What did it cost to hold that price for nine years, who paid for it, and what happened when the Fed let go? I follow the story with Robert Shiller's monthly data for the United States, Moody's corporate bond yields and the daily policy rates of the Bank for International Settlements.
 
 ## A Wartime Promise That Outlived the War
 
-The cap came with the war. In April 1942, at the request of the Treasury, the Fed committed itself to a low rate on short Treasury bills, and in practice it also held the yield on long government bonds at 2.5%, so that the government could pay for the war at a known cost. The war ended, the rate on bills was let go in the summer of 1947, and the 2.5% on long bonds stayed, because the Treasury insisted on it. The long government yield and the yield on the best corporate bonds, rated Aaa by Moody's, from 1941 to 1955:
+The cap came with the war. In April 1942, at the request of the Treasury, the Fed committed itself to a low rate on short Treasury bills. In practice it also held the yield on long government bonds at 2.5%, so that the government could pay for the war at a known cost. After the war, in the summer of 1947, the Fed stopped holding down the rate on bills. The 2.5% on long bonds stayed, because the Treasury insisted on it. The long government yield and the yield on the best corporate bonds, rated Aaa by Moody's, from 1941 to 1955:
 
 {% capture code_yields %}
 ```python
@@ -67,7 +67,7 @@ before_the_cap = aaa.loc["1933-05":"1942-03"].agg(["min", "max"])
 
 The cap did not apply to corporate bonds. They are priced as a government bond plus a premium for the risk that the company fails, so a ceiling on the government yield held the rest of the market in place as well. A life insurer or a bank that wanted out of a long bond could sell it to the Fed at a known price, which made a 25-year government bond about as good as cash.
 
-To hold that price, the Fed bought whatever was offered and paid by crediting the selling bank with reserves, the money that banks hold at the central bank and lend against. It is the same bind as a fixed exchange rate, which ended for [the Mexican peso with the loss of half its value in 80 days after its band broke in December 1994](/articles/tequila-crisis-1994), with one difference. Under a yield cap the central bank never runs out of anything, because it can create its own money without limit. What it gives up is control over how much of that money there is.
+To hold that price, the Fed bought whatever was offered and paid by crediting the selling bank with reserves, the money that banks hold at the central bank and lend against. A central bank that fixes its exchange rate is in the same bind. That ended for [the Mexican peso with the loss of half its value in 80 days after its band broke in December 1994](/articles/tequila-crisis-1994). There is one difference: under a yield cap the central bank never runs out of anything, because it can create its own money without limit. What it gives up is control over how much of that money there is.
 
 ## Savers Paid for the Cheap Borrowing
 
@@ -122,7 +122,7 @@ A long war would also mean new government debt. If the market did not want that 
 
 ## A Quarrel in Public
 
-Truman had his own reasons. He had bought Liberty Bonds in the First World War and seen their value fall after it, and he felt the government owed the buyers of war bonds a stable price.[^liberty] In January 1951 he had also just frozen wages and prices, and raising the cost of borrowing, home mortgages above all, while telling workers their pay could not rise was hard to defend.
+Truman had his own reasons. He had bought Liberty Bonds in the First World War and seen their value fall after it, and he felt the government owed the buyers of war bonds a stable price.[^liberty] In January 1951 he had also just frozen wages and prices, and telling workers that their pay could not rise while letting the cost of borrowing rise, on home mortgages above all, was hard to defend.
 
 At the end of January Truman received the whole Federal Open Market Committee, the Fed's policy committee, at the White House. Afterwards the administration announced that the committee had pledged to keep the price of government bonds stable, which it had not done. Marriner Eccles, a governor of the Fed and a former chairman, told reporters of the Washington Post and the New York Times that no such promise had been made, and within days the committee's own account of the meeting was in the newspapers. The Fed then told the Treasury that from the middle of February it would no longer hold the market where it was.
 
@@ -166,7 +166,7 @@ last_month_at_3_40 = moodys["Aaa"].loc[:"1953-05"][moodys["Aaa"].loc[:"1953-05"]
 
 **Within four months bond yields rose by about a quarter of a percentage point, to their highest in more than ten years.**
 
-For the holder of a 25-year bond, a rise of that size meant a fall in price of about 5%. That hurt, but there was no run out of government debt of the kind Truman had feared. Yields kept rising slowly over the next two years, and the cap turned out to have hidden a move of well under one percentage point.
+For the holder of a 25-year bond, a rise of that size meant a fall in price of about 5%. That hurt, but there was no rush out of government debt of the kind Truman had feared. Yields kept rising slowly over the next two years, and the cap turned out to have hidden a move of less than one percentage point.
 
 ## Martin Kept the Freedom
 
@@ -213,9 +213,9 @@ yield_after_inflation_december_2025 = december_2025["Long-term government yield"
 
 **After the Accord, bonds paid more than inflation again.**
 
-For the rest of the 1950s the long yield was on average about one percentage point above inflation, where under the cap it had been about three points below it. Most of that swing came from lower inflation. The short rate now moved with the economy, rising in the boom of the mid-1950s and falling in the recession of 1958. Under the cap that would have been impossible, because a short rate above 2.5% makes no sense next to a long bond held at 2.5%.
+For the rest of the 1950s the long yield was on average about one percentage point above inflation, where under the cap it had been about three points below it. Most of that swing came from lower inflation. The short-term rate, here the federal funds rate, now moved with the economy, rising in the boom of the mid-1950s and falling in the recession of 1958. Under the cap that would have been impossible, because a short rate above 2.5% makes no sense next to a long bond held at 2.5%.
 
-How much of the lower inflation was the Accord? The data shows the timing and cannot settle it. The freeze on wages and prices began five weeks before the Accord, and the buying wave of 1950 ran out by itself once the shortages did not come. My reading is that the freeze and the end of the scare explain 1951 and 1952, and that the Accord explains why low inflation lasted through the 1950s, when the controls were long gone.
+How much of the lower inflation was the Accord? The data shows the timing but cannot answer that. The freeze on wages and prices began five weeks before the Accord, and the buying wave of 1950 ran out by itself once the shortages did not come. My reading is that the freeze and the end of the scare explain 1951 and 1952, and that the Accord explains why low inflation lasted through the 1950s, when the controls were long gone.
 
 The second tab also shows what a cap would have had to hold back later. In the inflation of the late 1970s and early 1980s the long yield went far above anything seen in 1951, and no central bank could have bought its way to 2.5% through that. In December 2025 the long government yield was about 4.1% and inflation about 2.7%, so a bondholder was paid about one and a half points more than the rise in prices.
 
@@ -259,9 +259,9 @@ months_above_2_percent = (chart["Inflation"].loc["2022-04":] > 0.02).sum()
 
 **For six years Japan's cap cost bondholders little, because prices hardly rose.**
 
-That changed in 2022, when dearer energy and a weaker yen pushed Japanese inflation above 2% and kept it there. Early in 2023 the gap between the 10-year yield and inflation was about four points, the same kind of gap the United States had in 1951. The way out was slower than in 1951. The Bank of Japan let go in steps, first widening the range around zero, then offering to buy only at a higher yield, and in March 2024 it ended the cap together with its negative policy rate.[^boj]
+That changed in 2022, when dearer energy and a weaker yen pushed Japanese inflation above 2% and kept it there. Early in 2023 the gap between the 10-year yield and inflation was about four points, wide, though smaller than the one in the United States in early 1951. The way out was slower than in 1951. The Bank of Japan let go in steps, first widening the range around zero, then offering to buy only at a higher yield, and in March 2024 it ended the cap together with its negative policy rate.[^boj]
 
-In both cases the cap ended once inflation stayed well above the capped yield. For a capped bond market the series to watch is therefore the yield minus inflation, next to the amount the central bank has to buy to hold the price. Japan's quiet years say little about how long a cap can last, because inflation never tested it. Once it did, in 1951 and in 2022, the central bank chose the price level over the bond price.
+In both cases the cap ended once inflation stayed well above the capped yield. For a capped bond market the series to watch is therefore the yield minus inflation, next to the amount the central bank has to buy to hold the price. Japan's quiet years say little about how long a cap can last, because inflation never tested it. When inflation did test a cap, in 1951 and in 2022, the central bank chose to fight rising prices rather than keep holding up bond prices.
 
 [^statement]: [Jessie Romero, "The Treasury-Fed Accord" (Federal Reserve History)](https://www.federalreservehistory.org/essays/treasury-fed-accord){:target="_blank"}
 [^mccabe]: [Hetzel and Leach, "The Treasury-Fed Accord: A New Narrative Account", p. 42, McCabe's memorandum of the meeting of 17 January 1951](https://www.richmondfed.org/-/media/RichmondFedOrg/publications/research/economic_quarterly/2001/winter/pdf/hetzel.pdf){:target="_blank"}

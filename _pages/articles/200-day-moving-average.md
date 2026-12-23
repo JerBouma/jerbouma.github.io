@@ -15,7 +15,7 @@ share: true
 series: ideas
 standfirst: "Sell when the index drops below its average of the past 200 days and buy when it is back above. The rule is simple and well known, and 97 years of data show what it can do for an investor and what it can't."
 key_points:
-  - "Over almost a century the rule earned about the same as holding US shares, a difference that could simply be chance, and since 1987 it earned less."
+  - "Over almost a century the rule earned about the same as holding US shares (the small difference could simply be chance), and since 1987 it earned less."
   - "It did lower the risk. Its worst fall was about half as deep, because the market swings far more when it trades below its average."
   - "Most of its lead over the whole period comes from a single exit during the Depression, from 1930 to 1932."
 cover:
@@ -28,15 +28,15 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In 2008, the year Lehman Brothers failed, the US stock market lost 36%. An investor who sold whenever the S&P 500 was below its 200-day moving average, the average of its past 200 closing prices, sat in Treasury bills all year and gained 2%. In the ten years after the crisis, though, the same investor earned only about half of what someone who simply held shares did.
+In 2008, the year Lehman Brothers failed, the US stock market lost 36%. An investor who sold whenever the S&P 500 was below its 200-day moving average, the average of its past 200 closing prices, sat in Treasury bills, which are short loans to the US government, all year and gained 2%. In the ten years after the crisis, though, the same investor earned only about half as much a year as someone who simply held shares.
 
-Does it pay to step out when the market drops below its average? For the return it hardly did. From 1928 to 2025 the rule earned about the same as holding shares after costs, a difference that could simply be chance, and since 1987 it earned less. That fits the textbook: less risk usually comes with less return, and timing the market rarely adds any. What the rule did change is the risk, as its worst fall was about half as deep.
+Has it paid to step out when the market drops below its average? For the return it hardly has. From 1928 to 2025 the rule earned about the same as holding shares after costs (the small difference could simply be chance), and since 1987 it earned less. That fits the textbook: less risk usually comes with less return, and timing the market rarely adds any. What the rule did change is the risk, as its worst fall was about half as deep.
 
 Many investors look at this average when they decide to cut risk, so it matters which of the two they get from it. The test holds the US stock market with dividends on days after the S&P 500 closed above its 200-day average, and one-month Treasury bills on the other days. Each switch costs 0.1%.
 
 ## The Rule Halved the Worst Fall but Added Little Return
 
-Jeremy Siegel tested the 200-day average in his book *Stocks for the Long Run*, on the Dow Jones Industrial Average from 1886. Mebane Faber, who calls it the most cited long-term measure of trend, [sums up the result](https://mebfaber.com/wp-content/uploads/2016/05/SSRN-id962461.pdf){:target="_blank"}: after all costs timing returned less than holding, but more for the risk it took. The risk I look at first is the worst fall: the largest drop from an earlier high to a later low, which is what an investor who bought at the top would have sat through. From 1928 the rule kept its investors out of the worst of the Depression:
+Jeremy Siegel tested the 200-day average in his book *Stocks for the Long Run*, on the Dow Jones Industrial Average from 1886. Mebane Faber, who calls it the most cited long-term measure of trend, [sums up the result](https://mebfaber.com/wp-content/uploads/2016/05/SSRN-id962461.pdf){:target="_blank"}: after all costs, timing returned less than holding, but more for the amount of risk it took. The risk I look at first is the worst fall: the largest drop from an earlier high to a later low, which is what an investor who bought at the top would have sat through. From 1928 the rule kept its investors out of the worst of the Depression:
 
 {% capture code_value %}
 ```python
@@ -93,7 +93,7 @@ summary = pd.DataFrame({
 {% endcapture %}
 {% include ft-chart.html id="dma-value" src="/assets/data/article-charts.json" label="Value of 100 dollars in the US stock market held all the time, with the 200-day moving average rule and in a fixed mix of shares and Treasury bills, and the fall of each from its previous peak, November 1928 to December 2025" code=code_value mcp="Using Kenneth French's daily US market return and Treasury bill rate, what were the compound return per year, the volatility and the largest fall of the US stock market from November 1928 to December 2025, and of holding it only on days after the S&P 500 closed above its 200-day moving average, with Treasury bills on the other days?" %}
 
-**The worst fall was 46% for the rule and 84% for holding.** The rule held shares on only two days in three, and holding fewer shares lowers the risk by itself, without any signal. A fairer comparison is therefore a fixed mix that always keeps two thirds in shares and a third in bills. That mix still lost more than two thirds of its value in the Depression, so over the whole period the signal did more than just hold fewer shares.
+**The worst fall was 46% for the rule and 84% for holding.** The rule held shares on only two days in three, and holding fewer shares lowers the risk by itself, without any signal. A fairer comparison is therefore a fixed mix that always keeps two thirds in shares and a third in bills. That mix still lost more than two thirds of its value in the Depression, so the rule's smaller fall also came from the signal, and not only from holding fewer shares.
 
 ## It Helped Most in Long Falls
 
@@ -160,7 +160,7 @@ In October 1987 the rule was lucky. The index closed below its average on the Th
 
 ## After 1986 the Signal Said Nothing About Returns
 
-Why would an average of old prices work at all? In 1992 William Brock, Josef Lakonishok and Blake LeBaron tested simple rules like this one in [the Journal of Finance](https://ideas.repec.org/a/bla/jfinan/v47y1992i5p1731-64.html){:target="_blank"}, on the Dow from 1897 to 1986, and found that returns after buy signals were higher and calmer than after sell signals. Their data ends in 1986, so the years since then are a fair test of what they found:
+Can an average of old prices say anything about what comes next? In 1992 William Brock, Josef Lakonishok and Blake LeBaron tested simple rules like this one in [the Journal of Finance](https://ideas.repec.org/a/bla/jfinan/v47y1992i5p1731-64.html){:target="_blank"}, on the Dow from 1897 to 1986, and found that returns after buy signals were higher, and swung less, than after sell signals. Their data ends in 1986, so the years since then are a fair test of what they found:
 
 {% capture code_states %}
 ```python
@@ -223,9 +223,9 @@ by_decade = pd.DataFrame({
 
 **Up to 1986 shares did far better on days above their average than below it, and since 1987 they have done equally well on both sides.** Before 1987 the gap was too large to be chance. Since then shares earned about 12% a year whether they were above or below the average, so an investor who stepped out missed as much return as on any other day.
 
-Ryan Sullivan, Allan Timmermann and Halbert White saw the same in [a paper from 1999](https://econpapers.repec.org/RePEc:bla:jfinan:v:54:y:1999:i:5:p:1647-1691){:target="_blank"}: the best of almost 8,000 trading rules beat the market up to 1986, but not in the ten years after. Whether investors had learned the rule or trading had become cheaper, the data can't say.
+Ryan Sullivan, Allan Timmermann and Halbert White saw the same in [a paper from 1999](https://econpapers.repec.org/RePEc:bla:jfinan:v:54:y:1999:i:5:p:1647-1691){:target="_blank"}: the best of almost 8,000 trading rules beat the market up to 1986, but not in the ten years after. The data can't say whether investors had learned the rule or trading had become cheaper.
 
-What didn't change is the volatility, which measures how much the market swings from day to day. Since 1987 the market swung about twice as much below its average as above it. [Volatility comes in clusters](/articles/volatility-clustering-garch) and falling markets are restless ones, so a rule that sells after a fall avoids many of the wildest days, the good ones included. That is why it kept lowering the risk after it had stopped adding return.
+What didn't change is that volatility, how much the market swings from day to day, was higher below the average. Since 1987 the market swung about twice as much below its average as above it. [Volatility comes in clusters](/articles/volatility-clustering-garch) and falling markets are restless ones, so a rule that sells after a fall avoids many of the wildest days, the good ones included. That is why it kept lowering the risk after it had stopped adding return.
 
 ## Seven in Ten Purchases Lost Money
 
@@ -294,13 +294,13 @@ share_with_a_loss = (trades < 0).mean()
 
 **Seven in ten of the rule's purchases ended in a loss.** Those losses were small, usually around 1%, and a few long rises paid for all of them. Someone who follows the rule has to accept being wrong most of the time, and in 2000, when the dot-com bubble burst, that meant a switch every two or three weeks.
 
-At a cost of about 0.2% per switch the lead over holding is gone. Charles Jones estimated in [A Century of Stock Market Liquidity and Trading Costs](https://business.columbia.edu/faculty/research/century-stock-market-liquidity-and-trading-costs){:target="_blank"} that buying or selling shares on the New York Stock Exchange cost 0.84% on average from 1925 to 2000, and at that cost the rule would have fallen far behind holding. Its result is therefore what the signal was worth on paper, and hardly anyone could have earned it before index funds and futures made trading cheap.
+At a cost of about 0.2% per switch the lead over holding is gone. Charles Jones estimated in [A Century of Stock Market Liquidity and Trading Costs](https://business.columbia.edu/faculty/research/century-stock-market-liquidity-and-trading-costs){:target="_blank"} that buying or selling shares on the New York Stock Exchange cost 0.84% on average from 1925 to 2000, and at that cost the rule would have fallen far behind holding. So the rule's results show what the signal was worth on paper, and hardly anyone could have earned it before index funds and futures made trading cheap.
 
 Checking the average only at the end of each month, as Faber does, cut the number of switches to about a quarter for almost the same return. Its worst fall was slightly deeper, since a month is a long wait when prices drop quickly.
 
 ## One Exit in 1930 Carries the Whole Lead
 
-The first trap is the starting year. In April 1930, half a year after the crash of 1929, the rule sold and stayed out until August 1932, while the market lost two thirds of its value. Had the rule stayed in shares that one time, it would have ended behind holding over the whole period. Measured from 1940 it is behind holding as well, but with a worst fall of less than half the size, so the lower risk doesn't depend on the Depression.
+The first trap is the starting year. In April 1930, half a year after the crash of 1929, the rule sold and stayed out until August 1932, while the market lost two thirds of its value. Had the rule stayed in shares that one time, it would have ended behind holding over the whole period. Measured from 1940 it is behind holding as well, but its worst fall was less than half as deep, so the lower risk doesn't depend on the Depression.
 
 The second trap is the choice of 200 days and of the US market, which could both have been picked because they worked:
 
@@ -378,17 +378,17 @@ without_that_exit = per_year(follow(stayed, market, bills))
 {% endcapture %}
 {% include ft-chart.html id="dma-checks" src="/assets/data/article-charts.json" label="Lead of the moving average rule over holding the US stock market for averages of 50 to 300 days, and the return and largest fall of the 200-day rule in the United States, Europe, Japan and Asia Pacific ex Japan, to December 2025" code=code_checks mcp="What were the daily closes of the Nikkei 225 ^N225 and its 200-day moving average from January 2015 to December 2016, and how often did the index cross that average?" %}
 
-**Since 1987 every average between 50 and 300 days earned less than holding, and before then every one of them earned more.** So the result doesn't depend on the choice of 200 days, and neither does its disappearance.
+**Since 1987 every average between 50 and 300 days earned less than holding, and before then every one of them earned more.** So neither the early gain nor its disappearance depends on the choice of 200 days.
 
 Outside the United States the record is mixed. From 1991 to 2025 the rule came out ahead in the Asian and Pacific markets outside Japan and slightly behind in Europe. In Japan, where shares moved sideways for decades after [the bubble of the 1980s](/articles/japan-bubble-economy-1989), it kept switching, earned less than holding and fell about as far at its worst. A market that goes nowhere with a lot of movement is the worst case for a moving average, and you only know afterwards that you were in one.
 
 ## What This Means for a Drawdown Limit
 
-I would treat the 200-day average as a way to limit losses and count on no extra return from it in a plan. Since 1987 it earned about two percentage points a year less than holding shares. Against the fixed mix with two thirds in shares, which needs no signal, the rule gave up a little return for a worst fall half the size. For a fund that gets into trouble at a loss of 30% or 40% that can be a fair price. Someone who can sit out a fall has much less use for it.
+I would treat the 200-day average as a way to limit losses and would not count on any extra return from it in a plan. Since 1987 it earned about two percentage points a year less than holding shares. It did about as well as the fixed mix with two thirds in shares, which needs no signal, and its worst fall was much smaller. For a fund that gets into trouble at a loss of 30% or 40%, giving up return for that protection can be a fair price. Someone who can sit out a fall has much less use for it.
 
-The protection is also not something to count on in a stress test. It depends on a fall that takes its time, and a drop like the one of October 1987 can come before the signal. Next to that it needs someone who keeps following it through a decade like the 2010s, when it earned about half of what holding did.
+The protection is also not something to count on in a stress test. It depends on a fall that takes its time, and a drop like the one of October 1987 can come before the signal. Next to that it needs someone who keeps following it through a decade like the 2010s, when it earned about half as much a year as holding did.
 
-What would change my mind is a gap in returns above and below the average that comes back in new data. The difference in how much the market swings has been there in both halves since 1928, and that is the part I would build on.
+What would change my mind is seeing the gap in returns above and below the average come back in new data. The difference in how much the market swings has been there both before and after 1987, and that is the part I would build on.
 
 ### Data and method
 

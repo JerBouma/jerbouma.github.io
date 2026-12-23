@@ -24,15 +24,15 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-On 10 August 2018 a jury in San Francisco awarded Dewayne Johnson $289 million. Johnson was a groundskeeper at a school district north of the city, he had sprayed Monsanto's weedkillers for years, and he was dying of non-Hodgkin lymphoma. The jury found that Roundup had contributed to his cancer and that Monsanto had failed to warn him.[^johnson] It was the first of thousands of such cases to reach a trial, and Monsanto had belonged to Bayer for just over two months.
+On 10 August 2018 a jury in San Francisco awarded Dewayne Johnson $289 million. Johnson was a groundskeeper at a school district north of the city, he had sprayed Monsanto's weedkillers for years, and he was dying of non-Hodgkin lymphoma. The jury found that Roundup had contributed to his cancer and that Monsanto had failed to warn him.[^johnson] It was the first of thousands of such cases to go to trial, and Monsanto had belonged to Bayer for just over two months.
 
 What happens to a buyer that pays a record price and gets the lawsuits along with the business? For Bayer the answer showed in its market value. By the end of 2020 investors valued the whole of Bayer, its medicines included, at less than it had paid for Monsanto alone, and by the end of 2024 at about a third of that price. The figures are Bayer's accounts from 2014 to 2025 and its share price from the day before the deal was agreed to the end of 2025.
 
 ## The Largest Purchase in Bayer's History
 
-In 2016 the companies that sell seeds and crop chemicals to farmers were merging into a few large groups. Dow and DuPont had agreed to combine, and ChemChina had made an offer for Syngenta. Bayer, the German maker of aspirin and many other medicines, also had a large crop chemicals business, and in September 2016 it agreed to buy Monsanto, the American company that sold the most seeds in the world. Monsanto also made Roundup, the best-selling weedkiller, and many of its seeds were bred to survive it.
+In 2016 the companies that sell seeds and crop chemicals to farmers were merging into a few large groups. Dow and DuPont had agreed to combine, and ChemChina had made an offer for Syngenta. Bayer, the German maker of aspirin and many other medicines, also had a large crop chemicals business, and in September 2016 it agreed to buy Monsanto, the American company that sold the most seeds in the world. Monsanto also made Roundup, the best-selling weedkiller, and many of its seeds were bred to survive being sprayed with it.
 
-Bayer offered $128 a share in cash. Competition authorities in Europe and the United States took until 2018 to approve the deal, and only after Bayer agreed to sell parts of its own crop business to BASF. On 7 June 2018 the purchase was completed at a total cost of about $63 billion, including Monsanto's debt.[^monsanto] Most of what Bayer bought was not factories or stock in a warehouse:
+Bayer offered $128 a share in cash. Competition authorities in Europe and the United States took until 2018 to approve the deal, and did so only after Bayer agreed to sell parts of its own crop business to BASF. On 7 June 2018 the purchase was completed at a total cost of about $63 billion, including Monsanto's debt.[^monsanto] Most of what Bayer bought was not factories or goods in a warehouse:
 
 {% capture code_goodwill %}
 ```python
@@ -50,13 +50,13 @@ intangibles = intangibles.loc[:, "2014":"2025"]
 {% endcapture %}
 {% include ft-chart.html id="bym-goodwill" src="/assets/data/article-charts.json" label="Goodwill and other intangible assets of Bayer in billions of euros, 2014 to 2025" code=code_goodwill mcp="What were the goodwill and the intangible assets of Bayer (BAYN.DE) at the end of each year from 2014 to 2025, in euros, from FinancialModelingPrep?" %}
 
-**Bayer's goodwill and other intangible assets almost tripled in 2018, from about €26 billion to €75 billion.** Goodwill is the part of a price that is paid above the value of everything that can be named and counted, such as land, plants, patents and seed varieties. It is what a buyer expects the business to earn on top of that. When the business later earns less than the price assumed, the buyer has to write part of it off.
+Intangible assets are things a company owns but cannot touch, such as patents, brands and seed varieties. Goodwill is the part of a price that is paid above the value of everything that can be named and counted. It stands for what the buyer expects the business to earn on top of that. **Bayer's goodwill and other intangible assets almost tripled in 2018, from about €26 billion to €75 billion.** When the business later earns less than the price assumed, the buyer has to write part of it off.
 
 Bayer paid for most of the deal with borrowed money and the rest with new shares. Its debt went from about €13 billion at the end of 2017 to about €41 billion a year later.
 
 ## A Groundskeeper's Verdict
 
-Roundup had been sold since the 1970s, and its active ingredient, glyphosate, was the most widely used weedkiller in the world. In 2015 the World Health Organization's cancer agency had called it probably carcinogenic to humans, while the US Environmental Protection Agency kept saying that it was not likely to cause cancer. Johnson's case was brought forward because he was not expected to live long, and its verdict showed what a jury might do with the others:
+Roundup had been sold since the 1970s, and its active ingredient, glyphosate, was the most widely used weedkiller in the world. In 2015 the World Health Organization's cancer agency had called glyphosate probably carcinogenic to humans, meaning it could probably cause cancer, while the US Environmental Protection Agency kept saying that it was not likely to do so. Johnson's case was heard early because he was not expected to live long, and its verdict showed what a jury might do with the others:
 
 {% capture code_verdicts %}
 ```python
@@ -77,13 +77,13 @@ rebased = rebased / rebased.iloc[0] * 100
 
 On the first trading day after the verdict, Bayer's shares fell about 10%, while the DAX barely moved. In March 2019 a federal jury, also in San Francisco, found that Roundup had caused the cancer of a second user, Edwin Hardeman, and the shares fell by almost the same amount again. A month later 55.5% of the votes at Bayer's annual meeting went against approving what its management board had done in 2018. Fortune called Werner Baumann, the chief executive who had led the deal, the first head of a DAX company to have a majority of investors vote against him.[^agm]
 
-**From the day before the first verdict to their low in June 2019, Bayer's shares lost about 44%, while the DAX was about 3% lower.** Nobody knew yet how much Bayer would pay in total. Investors had to price tens of thousands of claims, and each of them could end in front of a jury.
+**From the last close before the first verdict to their low in June 2019, Bayer's shares lost about 44%, while the DAX lost only about 3%.** Nobody knew yet how much Bayer would pay in total. Investors had to put a price on tens of thousands of claims, and each of them could end in front of a jury.
 
 ## A Settlement and a €10.5 Billion Loss
 
-In June 2020 Bayer agreed to pay $10.1 billion to $10.9 billion to end most of the Roundup cases. The deal covered about three quarters of roughly 125,000 claims that had been filed or were about to be, and it set money aside for claims that might come in the future. Bayer did not admit that Roundup causes cancer.[^roundup]
+In June 2020 Bayer agreed to pay $10.1 billion to $10.9 billion to end most of the Roundup cases. The deal covered about three quarters of roughly 125,000 claims that had been filed or were about to be filed, and it set money aside for claims that might come in the future. Bayer did not admit that Roundup causes cancer.[^roundup]
 
-The farm business was having a hard time as well. Prices for crops were low and the pandemic hit sales, and in the autumn of 2020 Bayer wrote down the value of its crop science division by about €9.3 billion.[^impairment] The two came in the same year:
+The farm business was having a hard time as well. Prices for crops were low and the pandemic hit sales, and in the autumn of 2020 Bayer wrote down the value of that business, its crop science division, by about €9.3 billion.[^impairment] Both costs landed in the same year:
 
 {% capture code_profit %}
 ```python
@@ -99,9 +99,9 @@ net_income = net_income.loc["2014":"2025"]
 {% endcapture %}
 {% include ft-chart.html id="bym-profit" src="/assets/data/article-charts.json" label="Net income of Bayer in billions of euros, 2014 to 2025" code=code_profit mcp="What was the yearly net income of Bayer (BAYN.DE) from 2014 to 2025, in euros, from FinancialModelingPrep?" %}
 
-**Bayer lost €10.5 billion in 2020, after a profit of about €4 billion the year before.** Most of the loss was the write-down and the money set aside for the lawsuits. A write-down costs no cash, but it is the company's own admission that a purchase is worth less than it paid.
+**Bayer lost €10.5 billion in 2020, after a profit of about €4 billion the year before.** Most of the loss was the write-down and the money set aside for the lawsuits. A write-down costs no cash, but it is the company's own admission that what it bought is worth less than it paid.
 
-The settlement did not end the story. New claims kept arriving, and juries in several states kept ruling against the company in some of the cases that went to trial. After two years of profit, Bayer reported a loss again in 2023, 2024 and 2025, mostly because it wrote down more of the crop business and set aside more for the lawsuits.
+The settlement did not end the story. New claims kept arriving, and juries in several states ruled against the company in some of the cases that went to trial. After two years of profit, Bayer reported a loss again in 2023, 2024 and 2025, mostly because it wrote down more of the crop business and set aside more for the lawsuits.
 
 ## The Whole of Bayer for Less Than Monsanto
 
@@ -126,7 +126,7 @@ rebased = rebased / rebased.iloc[0] * 100
 
 **At the end of 2024 the stock market valued all of Bayer at about €19 billion, roughly a third of the €53 billion it had paid for Monsanto.** Over the eight years from the agreement, Bayer's shares lost about four fifths of their value, while the DAX almost doubled.
 
-In 2025 the shares almost doubled from that low, and on 30 December 2025 they closed at about €37, which put Bayer's market value at about €36 billion. That was still about 60% below where the shares stood the day before the deal was agreed. Over the same years the DAX rose to about two and a third times its level. Bayer reported a net loss of about €3.6 billion for 2025. The data shows when the shares recovered, not why.
+In 2025 the shares almost doubled from that low. At the end of the year Bayer's market value was about €36 billion, and the shares were still about 60% below where they stood the day before the deal was agreed. Over the same years the DAX more than doubled. Bayer reported a net loss of about €3.6 billion for 2025. The data shows when the shares recovered, not why.
 
 ## Then and Now: Philips and Respironics
 
@@ -149,9 +149,9 @@ rebased = rebased / rebased.iloc[0] * 100
 {% endcapture %}
 {% include ft-chart.html id="bym-then-now" src="/assets/data/article-charts.json" label="Share price of Philips against the AEX, 23 April 2021 = 100, 2021 to 2024" code=code_then_now mcp="What were the daily closing prices of Philips (PHIA.AS) and the AEX (^AEX) from 23 April 2021 to 31 December 2024?" %}
 
-**By November 2022 Philips' shares had lost about three quarters of their value, while the AEX was close to where it had started.** In April 2024 Philips agreed to pay $1.1 billion to settle the personal injury claims in the United States, without admitting fault.[^cpap] Its shares rose about 29% that day. At the end of 2024 they were still at about half their level of April 2021.
+**By November 2022 Philips' shares had lost about three quarters of their value, while the AEX was only a little lower than at the start.** In April 2024 Philips agreed to pay $1.1 billion to settle the personal injury claims in the United States, without admitting fault.[^cpap] Its shares rose about 29% that day. At the end of 2024 they were still at about half their level of April 2021.
 
-Both companies bought a business for its products and found a liability inside it, years after it was made. In both cases the market priced a bill without a known ceiling, and the shares lost far more than the settlement later cost. For a company that has made a large purchase, I would watch the goodwill it carries for that business against its own market value, and the number of claims against the provisions it has set aside for them.
+Both companies bought a business for its products and later found that one of those products brought a large legal bill with it. In both cases the market priced that bill without knowing how high it could go, and the shares lost far more than the settlement later cost. For a company that has made a large purchase, I would compare the goodwill it carries for that business with the company's market value, and the number of claims with the money it has set aside for them.
 
 [^johnson]: [PBS NewsHour (AP), "Jury awards $289 million to man who blames Roundup for cancer", 10 August 2018](https://www.pbs.org/newshour/nation/jury-awards-289-million-to-man-who-blames-roundup-for-cancer){:target="_blank"}
 [^monsanto]: [BioPharm International, "Bayer Completes Monsanto Acquisition for $63 Billion", June 2018](https://www.biopharminternational.com/view/bayer-completes-monsanto-acquisition-63-billion){:target="_blank"}

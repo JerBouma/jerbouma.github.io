@@ -24,9 +24,9 @@ cover:
   license: "https://creativecommons.org/licenses/by/4.0/"
 ---
 
-By the beginning of 2014 the computer had moved into people's pockets. Phones and tablets had become everyday computers, almost none of them ran Windows, and the PC market that Microsoft had been built on had stopped growing. Its shares were still below their record of December 1999, and in the summer of 2013 Steve Ballmer, chief executive since 2000, had said he would retire once a successor was found.
+By the beginning of 2014 the computer had moved into people's pockets. Almost none of the phones and tablets that people now used ran Windows, and the PC market that Microsoft had been built on had stopped growing. Microsoft's shares were still below their record of December 1999, and in the summer of 2013 Steve Ballmer, chief executive since 2000, had said he would retire once a successor was found.
 
-Early in February 2014 the board chose Satya Nadella, an engineer who had joined Microsoft in 1992 and ran its Cloud and Enterprise group, the part of the company that sold server software to businesses and had built the data centres behind Bing, Xbox and Office. Bill Gates stepped down as chairman to advise him on technology.[^nadella] How does a company whose shares have stood still for 14 years get investors to pay for its growth again? I follow that question through Microsoft's share price from 2014 and its annual accounts for the fiscal years to June 2010 to 2024.
+Early in February 2014 the board chose Satya Nadella. He was an engineer who had joined Microsoft in 1992 and ran its Cloud and Enterprise group, the part of the company that sold server software to businesses and had built the data centres behind Bing, Xbox and Office. Bill Gates stepped down as chairman to advise him on technology.[^nadella] How does a company whose shares have stood still for 14 years get investors to pay for its growth again? I follow that question through Microsoft's share price from 2014 and its annual accounts for the fiscal years ending in June, from 2010 to 2024.
 
 ## The Market Took a While to Believe It
 
@@ -59,11 +59,11 @@ market_value = toolkit.ratios.get_market_cap().loc[:, :"2024"]
 
 For about a year and a half the two lines stayed close together. Most of the gap opened from the second half of 2015, in the years when the cloud grew into the largest part of Microsoft's business, which the next sections follow.
 
-The shares kept rising after June 2024, but for a while more slowly than the market. They set a record late in October 2025, and in December 2025 they ended the year at about 13 times their level of February 2014, against about 4 times for the S&P 500 (the third tab).
+The shares kept rising after June 2024, but more slowly than the market. They set a record late in October 2025, and in December 2025 they ended the year at about 13 times their level of February 2014, against about 4 times for the S&P 500 (the third tab).
 
 ## Renting Out Computers Instead of Selling Copies
 
-The old Microsoft sold licences: a copy of Windows with each new PC, a box of Office, a server program that a company installed in its own building. The business Nadella came from worked differently. Through Azure, its cloud platform, companies rented computing power and storage in Microsoft's data centres and paid for what they used, and Office moved the same way to subscriptions under the name Office 365. Microsoft's revenue per product line, as it has reported them since the fiscal year to June 2017, with servers and cloud as the bottom layer:
+The old Microsoft sold licences: a copy of Windows with each new PC, a box of Office, a server program that a company installed in its own building. The business Nadella came from worked differently. Through Azure, its cloud platform, companies rented computing power and storage in Microsoft's data centres and paid for what they used, and Office moved the same way to subscriptions under the name Office 365. Microsoft's revenue per product line, as the company has reported it since the fiscal year to June 2017, with servers and cloud as the bottom layer:
 
 {% capture code_mix %}
 ```python
@@ -83,11 +83,11 @@ share_of_revenue = products.div(revenue, axis=1).loc[:, "2017":"2024"]
 
 **Servers and cloud went from about a fifth of Microsoft's revenue to two fifths.**
 
-Windows went the other way. It still sold a quarter more than in 2017, but its share of revenue halved to less than a tenth, and the product that had defined Microsoft for three decades became one line among several. Next to that, Microsoft bought revenue. It paid $27 billion for LinkedIn, the professional network, at the end of 2016,[^linkedin] and in October 2023 it completed its purchase of the video game maker Activision Blizzard,[^activision] which explains most of the jump in everything else in the last year.
+Windows went the other way. It still brought in a quarter more money than in 2017, but its share of revenue halved to less than a tenth, and the product that had defined Microsoft for three decades became one line among several. Next to that, Microsoft bought revenue. It paid $27 billion for LinkedIn, the professional network, at the end of 2016,[^linkedin] and in October 2023 it completed its purchase of the video game maker Activision Blizzard,[^activision] which explains most of the jump in revenue outside cloud, Office and Windows in the last year.
 
 ## A Phone Written Off, Data Centres Built
 
-Nadella also inherited a bet that went the other way. Under Ballmer, Microsoft had agreed to buy Nokia's phone business to give Windows a place on phones, and the purchase was completed in April 2014, a few weeks after Nadella took over. In the summer of 2015 Microsoft wrote off most of it and announced a plan to cut up to 7,800 jobs, a retreat from making phones of its own.[^nokia]
+Nadella also inherited a bet on phones. Under Ballmer, Microsoft had agreed to buy Nokia's phone business to give Windows a place on phones, and the purchase was completed in April 2014, a few weeks after Nadella took over. In the summer of 2015 Microsoft wrote off most of it and announced a plan to cut up to 7,800 jobs, a retreat from making phones of its own.[^nokia]
 
 The cloud had a cost of its own. Gross margin is revenue minus the direct cost of delivering it, as a share of revenue, and the operating margin also takes off research, sales and administration. A licence costs almost nothing to copy, while a cloud runs on servers, buildings and electricity. Both margins, with the phone write-off as the deep dip in the operating margin:
 
@@ -110,11 +110,11 @@ capital_spending = -cash_flow.loc["Capital Expenditure", "2010":"2024"] / income
 
 **Over his first ten years the operating margin rose from about 32% of revenue to about 45%.**
 
-The gross margin fell first, as more of what Microsoft sold had to be delivered from its own data centres, and it came back only part of the way. The operating margin still rose, because research, sales and administration grew far more slowly than revenue: a cloud service, once it is built, can be sold to the next customer at little extra cost. What it took to build is in the second tab. Capital spending, most of it on data centres, roughly tripled as a share of revenue, to almost a fifth in the fiscal year to June 2024.
+The gross margin fell until 2016, as more of what Microsoft sold had to be delivered from its own data centres. By 2024 it was back at about its level of 2014, still well below that of 2010. The operating margin still rose, because research, sales and administration grew far more slowly than revenue: a cloud service, once it is built, can be sold to the next customer at little extra cost. What it took to build is in the second tab. Capital spending, most of it on data centres, roughly tripled as a share of revenue, to almost a fifth in the fiscal year to June 2024.
 
 ## Investors Changed Their Minds About Microsoft
 
-A share price can rise for two reasons: the company earns more per share, or investors pay more for each dollar of those earnings. The second is the price-to-earnings ratio, the share price divided by the earnings per share of the year, or the number of years of current earnings a buyer pays for. Under Ballmer that ratio had fallen by two thirds while earnings tripled, which is why the shares went nowhere in those years, as I described in [Microsoft's lost decade](/articles/microsoft-lost-decade). Microsoft's ratio at the end of each fiscal year, and the share price split into its two parts:
+A share price can rise for two reasons: the company earns more per share, or investors pay more for each dollar of those earnings. What investors pay for each dollar is measured by the price-to-earnings ratio: the share price divided by the earnings per share of the year. You can read it as the number of years of current earnings a buyer pays for. Under Ballmer that ratio had fallen by two thirds while earnings tripled, which is why the shares went nowhere in those years, as I described in [Microsoft's lost decade](/articles/microsoft-lost-decade). Microsoft's ratio at the end of each fiscal year, and the share price split into its two parts:
 
 {% capture code_pe %}
 ```python
@@ -140,13 +140,13 @@ split["share price"] = split["earnings per share"] * split["price-to-earnings"]
 
 **Earnings per share grew four and a half times in ten years, and the ratio more than doubled to almost 38.**
 
-Together the two make up the rise in the price, about two thirds of it from earnings and a third from the higher multiple. My reading is that investors came to value Microsoft as a company with recurring revenue, paid every month or year under contracts, where in 2014 they had priced it as a seller of PC software in a market that no longer grew. The data shows the ratio rising together with the share of cloud revenue, not which one drove the other.
+Together the two make up the rise in the price, about two thirds of it from earnings and a third from the higher ratio. My reading is that investors came to value Microsoft as a company with recurring revenue, paid every month or year under contracts, where in 2014 they had priced it as a seller of PC software in a market that no longer grew. The data shows the ratio rising together with the share of cloud revenue, not which one drove the other.
 
-A higher multiple also leaves more of the price exposed to a change of mind. Had the ratio gone back to its level of 2014 at the end of June 2024, the shares would have been worth less than half as much with the same earnings. I looked at Microsoft's whole history as a listed company, from the IPO onwards, in [how Microsoft has changed since its IPO](/articles/microsoft-financial-history-finance-toolkit).
+A higher ratio also means that more of the price depends on investors not changing their mind. Had the ratio at the end of June 2024 been back at its level of 2014, the shares would have been worth less than half as much with the same earnings. I looked at Microsoft's whole history as a listed company in [how Microsoft has changed since its IPO](/articles/microsoft-financial-history-finance-toolkit).
 
 ## Then and Now: SAP Warned That the Cloud Would Cost It Margin
 
-SAP, the German maker of the software large companies use for their accounts, purchasing and payroll, made the same move a few years later and said so out loud. On Sunday 25 October 2020, in the middle of the pandemic, it lowered its outlook for the year, dropped its targets for 2023 and said customers were moving to the cloud faster than planned, which would cost it several points of operating margin on the way.[^sap] SAP's shares against the DAX, the index of large German companies, from the autumn of 2020 to the end of 2024, and its margins:
+SAP, the German maker of the software large companies use for their accounts, purchasing and payroll, made the same move a few years later and said so out loud. On Sunday 25 October 2020, in the middle of the pandemic, it lowered its outlook for the year, and dropped its targets for 2023. Customers were moving to the cloud faster than planned, it said, which would cost SAP several points of operating margin along the way.[^sap] SAP's shares against the DAX, the index of large German companies, from the autumn of 2020 to the end of 2024, and its margins:
 
 {% capture code_then_now %}
 ```python
@@ -172,9 +172,9 @@ gross_margin = income.loc["Gross Profit"] / income.loc["Revenue"]
 
 **SAP's shares lost more than a fifth of their value the next day, and by the end of 2024 they stood almost 90% above their level before the warning.**
 
-The fall went on for almost two years, to a low in the autumn of 2022 about a third below that level, and from there the shares rose far faster than the DAX. SAP's operating margin was lower at the end than at the start, partly because of a restructuring it announced early in 2024,[^restructuring] so in its case investors paid more even though the reported margin had not come back.
+The fall went on for almost two years, to a low in the autumn of 2022 about a third below that level, and from there the shares rose far faster than the DAX. SAP's operating margin was lower at the end than at the start, partly because of a restructuring it announced early in 2024,[^restructuring] so in its case investors paid more for the shares even though the reported margin had not recovered.
 
-In both cases the move to the cloud cost margin first, at Microsoft through the cost of its data centres and at SAP through a warning that said so in advance, and the market paid more for the business once the revenue that recurs under contract was large enough to see. From these two cases, the series I would read together are the share of revenue that recurs under contract, the margin of the new business and the price-to-earnings ratio against its own history. None of them says what the shares are worth.
+In both cases the move to the cloud cost margin first. At Microsoft the cost of its data centres pulled down the gross margin, and SAP warned in advance that its operating margin would suffer. The market paid more for each business once the revenue that comes back every month or year under contract was large enough to see. Based on these two cases, I would read three series together: the share of revenue that recurs under contract, the margin of the new business and the price-to-earnings ratio against its own history. None of them says what the shares are worth.
 
 [^nadella]: [Microsoft, release of 4 February 2014](https://news.microsoft.com/2014/02/04/microsoft-board-names-satya-nadella-as-ceo/){:target="_blank"}
 [^linkedin]: [Microsoft, annual report on Form 10-K for the fiscal year to June 2017](https://www.sec.gov/Archives/edgar/data/789019/000156459017014900/msft-10k_20170630.htm){:target="_blank"}

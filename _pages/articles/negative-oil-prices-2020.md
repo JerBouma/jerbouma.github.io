@@ -60,7 +60,7 @@ low = low.loc["2020-03-02":"2020-05-29"]
 
 The contract stopped trading the next day, and anyone still holding it at that point had to collect real barrels in Cushing. On the Friday before, it had closed at about $18, already its lowest close in about eighteen years. According to the US Energy Information Administration it was the first negative price since the contract started trading in 1983.[^eia]
 
-The day after, the price was back above zero, and once the June contract took over as the nearest one the market slowly recovered over the following two months. For anyone who measures risk the day has a lesson of its own. A percentage change stops meaning anything once a price goes below zero, and a model that assumes a price can only fall towards zero, as the standard option formula does, has no answer for it. That is why I give the fall in dollars.
+The day after, the price was back above zero, and once the June contract took over as the nearest one the market slowly recovered over the following two months. For anyone who measures risk the day has a lesson of its own. A percentage change stops meaning anything once a price goes below zero, and a model that assumes a price can only fall towards zero, as the standard formula for pricing options does, has no answer for it. That is why I give the fall in dollars.
 
 ## Lockdowns Left the World With Too Much Oil
 
@@ -162,7 +162,7 @@ roll_day = close.loc["2020-04-22"] / close.loc["2020-04-21"] - 1
 
 **Over 2020 the price of the nearest contract lost about a fifth, and the fund about two thirds.**
 
-At the end of March the two were level, and the gap opened in April and never closed. That month the later contracts cost far more than the nearest one, because storing oil until June was worth a lot. A market like that is said to be in contango. A fund that moves from the cheap contract to the dear one buys fewer barrels with the same money, so when the price recovered later in the year, it owned less oil to benefit from it.
+At the end of March the two were level, and the gap opened in April and never closed. That month the later contracts cost far more than the nearest one, because storing oil until June was worth a lot. A market like that is said to be in contango. A fund that moves from the cheap contract to the expensive one can buy fewer barrels with the same money. So when the price recovered later in the year, the fund owned less oil to benefit from the rise.
 
 What I would keep from the episode is this split. The return on a futures position is the change in the price plus what the move from one contract to the next costs or earns, and in 2020 that second part was the larger one. I can't split the fund's shortfall exactly, because the fund could also choose which contracts it held and the prices don't show those choices.
 

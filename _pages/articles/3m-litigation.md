@@ -4,7 +4,7 @@ seo_title: "3M's Earplug and PFAS Lawsuits, 2018 to 2025"
 date: 2033-09-20 15:00:00 +0200
 last_modified_at: 2033-09-20
 permalink: /articles/3m-litigation
-excerpt: "Lawsuits over military earplugs and PFAS chemicals cost 3M more than $14 billion in charges in 2023 and its first yearly loss since at least 1985. Its shares lost two thirds from their high of January 2018."
+excerpt: "Lawsuits over military earplugs and PFAS chemicals cost 3M more than $14 billion in charges in 2023 and led to its first yearly loss since at least 1985. Its shares lost two thirds from their high of January 2018."
 description: "How the Combat Arms earplug and PFAS lawsuits hit 3M's profit, cash, balance sheet and share price from 2018 to 2025, and what changed once it settled."
 layout: single
 classes: wide-sidebar article-document
@@ -24,9 +24,9 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In July 2018 3M paid $9.1 million to settle a claim by the US government. A rival earplug maker had told the Justice Department that the Combat Arms earplug, which soldiers wore in Iraq and Afghanistan, was too short to sit tight in some ears and could loosen without the wearer noticing.[^doj] For a company that earned about $5 billion that year it was a rounding error. Within a few years, veterans who blamed the earplug for their hearing loss had filed more lawsuits against 3M than anyone had ever brought together in an American federal court.
+In July 2018 3M paid $9.1 million to settle a claim by the US government. A rival earplug maker had told the Justice Department that the Combat Arms earplug, which soldiers wore in Iraq and Afghanistan, was too short to sit tight in some ears and could loosen without the wearer noticing.[^doj] For a company that earned about $5 billion that year, it was a rounding error. Within a few years, veterans who blamed the earplug for their hearing loss had filed so many lawsuits against 3M that they became the largest set of cases ever brought together in an American federal court.
 
-At the same time 3M faced a second wave of claims over PFAS, the "forever chemicals" it had made for decades for stain-proof fabrics such as Scotchgard, for coatings and for the foam that firefighters and the navy sprayed on burning fuel. How much did the two cost a company that had made a profit in every year on record? In 2023 they turned 3M's profit into a loss of about $7 billion, and by then its shares had lost two thirds of their value. Yet the business kept bringing in cash, and once the bill had a limit, the shares won back a good part of the fall. The figures are 3M's accounts for 1985 to 2025 and its share price from 2018 to 2025.
+At the same time 3M faced a second wave of claims over PFAS, the "forever chemicals" it had made for decades for Scotchgard, which keeps stains off fabrics, for coatings and for the foam that firefighters and the navy sprayed on burning fuel. How much did the two cost a company that had made a profit in every year since at least 1985? In 2023 they turned 3M's profit into a loss of about $7 billion, and by then its shares had lost two thirds of their value. Yet the business kept bringing in cash, and once the bill had a limit, the shares won back a good part of the fall. The figures are 3M's accounts for 1985 to 2025 and its share price from 2018 to 2025.
 
 ## Two Old Products, Two Floods of Claims
 
@@ -52,11 +52,11 @@ to_2023 = rebased.loc[:"2023-12-29"]
 {% endcapture %}
 {% include ft-chart.html id="mmm-price" src="/assets/data/article-charts.json" label="Share price of 3M against the S&P 500, 2 January 2018 set to 100, 2018 to 2023 and 2018 to 2025" code=code_price mcp="What were the daily closing prices of 3M (MMM) and the S&P 500 (^GSPC) from 2 January 2018 to 31 December 2025, rebased to 100 on 2 January 2018?" %}
 
-**From its high of January 2018 to its low of October 2023, 3M's share price fell by two thirds, while the S&P 500 rose by almost half.** Not all of that was the lawsuits, as sales also slowed after the pandemic. But the court news kept getting worse for 3M. Juries in the first earplug trials awarded veterans large sums, and in July 2022 3M put Aearo into bankruptcy, where all earplug claims would have been settled at once. In June 2023 a judge threw the case out, and 3M was back to facing every claim on its own.
+**From its high of January 2018 to its low of October 2023, 3M's share price fell by two thirds, while the S&P 500 rose by almost half.** Not all of that was the lawsuits, as sales also slowed after the pandemic. But the court news kept getting worse for 3M. Juries in the first earplug trials awarded veterans large sums, and in July 2022 3M put Aearo into bankruptcy, a route that would have settled all earplug claims at once. In June 2023 a judge threw out the bankruptcy case, and 3M was back to facing every claim on its own.
 
 ## A $7 Billion Loss in One Year
 
-In the end 3M settled both cases within two months. On 22 June 2023 it agreed to pay US public water systems at least $10.5 billion, spread over thirteen years, to clean PFAS out of drinking water.[^pws] On 29 August 2023 it agreed to pay $6 billion for the earplug claims, most of it in cash and the rest in shares, between 2023 and 2029.[^cae] Half a year earlier it had already said it would stop making PFAS altogether by the end of 2025.[^exit]
+In the end 3M reached two large settlements in the summer of 2023. In June it agreed to pay US public water systems at least $10.5 billion, spread over thirteen years, to clean PFAS out of drinking water.[^pws] In August it agreed to pay $6 billion for the earplug claims, most of it in cash and the rest in shares.[^cae] It had already said in December 2022 that it would stop making PFAS altogether by the end of 2025.[^exit]
 
 Accounting rules make a company book an expected settlement as a cost on the day it becomes likely, even when the money goes out years later. So the whole bill landed in 2023:
 
@@ -76,11 +76,11 @@ cash_from_operations = cash_flow.loc["Cash Flow from Operations", "2015":"2025"]
 {% endcapture %}
 {% include ft-chart.html id="mmm-cash" src="/assets/data/article-charts.json" label="Net income and cash from operations of 3M, 2015 to 2025, and net income 1985 to 2025" code=code_cash mcp="What were the yearly net income of 3M (MMM) from 1985 to 2025 and its cash flow from operations from 2015 to 2025?" %}
 
-**It was 3M's first yearly loss since at least 1985, as far back as these accounts go.** The charges for the two settlements came to more than $14 billion before tax.[^tenk23] The business itself carried on much as before: cash from operations, the money it brought in before any investment, was close to $7 billion in 2023, about as much as in earlier years. The loss stood for payments that were still to come.
+**The 2023 loss was 3M's first yearly loss since at least 1985, as far back as these accounts go.** The charges for the two settlements came to more than $14 billion before tax.[^tenk23] The business itself carried on much as before: cash from operations, the money it brought in before any investment, was close to $7 billion in 2023, about as much as in earlier years. The loss came from payments that were still to be made.
 
 ## The Cash Left Later
 
-Those payments started in earnest in 2024. Until it is paid, a settlement sits on the balance sheet as a liability, in 3M's case among its other liabilities, which jumped in 2023 while the value of the company in its books, its shareholders' equity, fell by two thirds:
+Those payments started in earnest in 2024. Until it is paid, a settlement sits on the balance sheet as a liability, money the company still owes. 3M books it among its other liabilities, which jumped in 2023, while the value of the company in its books, its shareholders' equity, fell by two thirds:
 
 {% capture code_liabilities %}
 ```python
@@ -97,13 +97,15 @@ equity = balance.loc["Total Equity", "2015":"2025"]
 {% endcapture %}
 {% include ft-chart.html id="mmm-liab" src="/assets/data/article-charts.json" label="Other liabilities and shareholders' equity of 3M, 2015 to 2025" code=code_liabilities mcp="What were the other current liabilities, other non-current liabilities and total equity of 3M (MMM) at the end of each year from 2015 to 2025?" %}
 
-**By the end of 2025, 3M had paid $8.2 billion of the two settlements.**[^tenk25] Cash from operations fell from about $7 billion in 2023 to about $2 billion in 2024 and stayed close to that in 2025. The spin-off of Solventum, the health care business, in April 2024 took cash flow away as well, and 3M halved its dividend after it, which ended more than six decades of yearly increases. Next to that, the company that was left is smaller: its sales were about $25 billion in 2025, against $34 billion with health care in 2022.
+**By the end of 2025, 3M had paid $8.2 billion of the two settlements.**[^tenk25] Cash from operations fell from about $7 billion in 2023 to about $2 billion in 2024 and stayed close to that in 2025.
 
-What the settlements did do was put a ceiling on the bill. The payments are fixed in amount and spread over years, up to 2029 for the earplugs and 2036 for the water systems. In 2025 3M earned about $3.3 billion, and at the end of December 2025 its share price was more than twice its low of October 2023, though still about a quarter below its high of January 2018. My reading is that investors were more afraid of a bill with no limit than of a large one with a schedule, but the share price can't separate that from the rest of what changed at 3M.
+The spin-off of Solventum, the health care business, in April 2024 also took some of the cash flow with it. 3M halved its dividend after the spin-off, which ended more than six decades of yearly increases. The company that was left is smaller too, with sales of about $25 billion in 2025, against $34 billion in 2022, when health care was still part of it.
+
+What the settlements did do was put a ceiling on the bill. The payments are fixed in amount and spread over years, up to 2029 for the earplugs and 2036 for the water systems. In 2025 3M earned about $3.3 billion. At the end of December 2025 its share price was more than twice its low of October 2023, though still about a quarter below its high of January 2018. My reading is that investors were more afraid of a bill with no limit than of a large one with a payment schedule, but the share price can't separate that from the rest of what changed at 3M.
 
 ## Then and Now: Hawaiian Electric After the Maui Fires
 
-On 8 August 2023, three weeks before 3M settled the earplug claims, fires driven by hurricane winds burnt down the town of Lahaina on Maui and killed about 100 people. Power lines of Hawaiian Electric, the utility for most of the islands, were blamed for starting at least one of them, and lawsuits followed within days. A year later the utility, the landowners, the state and others agreed to pay about $4 billion to the victims, Hawaiian Electric's part being about $2 billion over four years.[^he] For a company that earned around $200 million a year, that was about ten years of profit, and the shares showed it:
+On 8 August 2023, three weeks before 3M settled the earplug claims, fires driven by hurricane winds burnt down the town of Lahaina on Maui and killed about 100 people. Power lines of Hawaiian Electric, the utility for most of the islands, were blamed for starting at least one of them, and lawsuits followed within days. A year later the utility, the landowners, the state and others agreed to pay about $4 billion to the victims. Hawaiian Electric's part was about $2 billion, spread over four years.[^he] For a company that earned around $200 million a year, that was about ten years of profit, and the shares showed it:
 
 {% capture code_then_now %}
 ```python
@@ -122,9 +124,9 @@ net_income = toolkit.get_income_statement().loc["Net Income", "2021":"2025"]
 {% endcapture %}
 {% include ft-chart.html id="mmm-then-now" src="/assets/data/article-charts.json" label="Share price of Hawaiian Electric against the S&P 500, 7 August 2023 set to 100, to 2025, and its net income 2021 to 2025" code=code_then_now mcp="What were the daily closing prices of Hawaiian Electric (HE) and the S&P 500 (^GSPC) from 7 August 2023 to 31 December 2025, rebased to 100 on 7 August 2023, and the yearly net income of Hawaiian Electric from 2021 to 2025?" %}
 
-**At the end of 2025 Hawaiian Electric's shares were still two thirds below their price on the day before the fires.** They fell further than 3M's, and unlike 3M's they did not come back after the settlement, mostly because of the size of the bill. 3M's bill came to about three years of its profit and could be paid from the cash its business made. Hawaiian Electric's could not, so it stopped its dividend, sold most of its bank and issued new shares to pay.
+**At the end of 2025 Hawaiian Electric's shares were still two thirds below their price on the day before the fires.** They fell further than 3M's, and unlike 3M's they did not come back after the settlement, mostly because of the size of the bill. 3M's bill came to about three years of its profit and could be paid from the cash its business made. Hawaiian Electric could not pay its bill that way, so it stopped its dividend, sold most of its bank and issued new shares to pay.
 
-For a company facing claims like these, I would look at the size of the possible bill against a year of cash from operations, whether the claims can still grow or have been capped by a settlement, and how many years the payments are spread over. At 3M the loss in the accounts came in 2023, while the cash went out in the years after it, which is why I would read the two statements side by side.
+For a company facing claims like these, I would compare the size of the possible bill with a year of cash from operations. Next to that, I would check whether the claims can still grow or a settlement has capped them, and over how many years the payments are spread. At 3M the loss in the accounts came in 2023, while the cash went out in the years after it, which is why I would read the income statement and the cash flow statement side by side.
 
 [^doj]: [US Department of Justice, "3M Company Agrees to Pay $9.1 Million to Resolve Allegations That it Supplied the United States With Defective Dual-Ended Combat Arms Earplugs", 26 July 2018](https://www.justice.gov/archives/opa/pr/3m-company-agrees-pay-91-million-resolve-allegations-it-supplied-united-states-defective-dual){:target="_blank"}
 [^mn]: [Minnesota Attorney General, the 3M lawsuit and the settlement of 20 February 2018](https://www.ag.state.mn.us/Office/Cases/3M/default.asp){:target="_blank"}

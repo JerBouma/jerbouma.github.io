@@ -67,13 +67,13 @@ changes = policy_rate[policy_rate.diff() != 0].loc["2008-01-01":"2008-12-31"]
 
 **A euro that cost about 83 kronur in the summer of 2007 cost about 185 two years later.**
 
-More than half of that fall came before any bank had failed. For years investors had borrowed in currencies with low interest rates to hold kronur at Iceland's far higher rates, and in 2008 they were leaving. The banks could no longer borrow abroad to replace that money. After the takeovers the central bank tried to fix the krona at a set rate and gave up a day later, saying there was "insufficient support for this exchange rate".[^cb] Trading all but stopped, and from late November capital controls kept kronur from leaving the country. Shareholders lost nearly everything, as the three banks made up most of the stock market.
+More than half of that fall came before any bank had failed. For years investors had borrowed in currencies with low interest rates to hold kronur at Iceland's far higher rates, and in 2008 they were leaving. The banks could no longer borrow abroad to replace that money. After the takeovers the central bank tried to fix the krona at a set rate and gave up a day later, saying there was "insufficient support for this exchange rate".[^cb] Trading in kronur all but stopped, and from late November capital controls kept money from leaving the country. Shareholders lost nearly everything, as the three banks made up most of the stock market.
 
 The krona never went back to where it had been. It was at its strongest after the crisis in the spring of 2017, just after the last capital controls were lifted, and in December 2025 a euro cost about 148 kronur on average.
 
 ## A Country That Lived on Borrowed Money
 
-The banks had grown that large on foreign money. They borrowed in the international bond markets and lent the money on at home and abroad, and when those markets became wary of them in 2006 they turned to savers in other countries, through internet accounts such as Landsbanki's Icesave in the United Kingdom and the Netherlands. What the country as a whole borrowed shows in the current account: what Iceland earned from the rest of the world, from exports and income, minus what it spent there. Iceland's current account and what it owed abroad, net of what it owned there:
+The banks had grown that large on foreign money. They borrowed in the international bond markets and lent the money on at home and abroad, and when those markets became wary of them in 2006 they turned to savers in other countries, through internet accounts such as Landsbanki's Icesave in the United Kingdom and the Netherlands. How much the country as a whole borrowed shows in its current account, which is what Iceland earned from the rest of the world, through exports and income, minus what it spent there. Iceland's current account and what it owed abroad, net of what it owned there:
 
 {% capture code_abroad %}
 ```python
@@ -94,7 +94,7 @@ net_position = net_position.loc["2003Q1":"2008Q3"]
 {% endcapture %}
 {% include ft-chart.html id="isl-abroad" src="/assets/data/article-charts.json" label="Current account balance of Iceland as a share of GDP, yearly, 2000 to 2012, and its net international investment position as a share of GDP, quarterly, 2003 to the third quarter of 2008" code=code_abroad mcp="What was the current account balance of Iceland as a share of GDP in each year from 2000 to 2012, and what was its net international investment position as a share of GDP in each quarter from 2003 to the third quarter of 2008?" %}
 
-**For four years in a row Iceland spent close to a fifth more than it earned, and borrowed the difference abroad.**
+**For four years in a row Iceland spent far more than it earned, on average by close to a fifth of its yearly output, and borrowed the difference abroad.**
 
 The debt grew every year, and then the falling krona did the rest. The debts were in euros, dollars and pounds while the economy earned in kronur, so each fall of the currency made the same debt larger against it. By the autumn of 2008 Iceland owed the rest of the world, net, almost twice its yearly output. I read most of that last step as a currency effect, although the series can't separate it from new borrowing.
 
@@ -127,9 +127,9 @@ real_rate = real_rate / real_rate.loc["2007"] * 100
 
 **By early 2009 prices were almost a fifth higher than a year before.**
 
-Higher prices at unchanged wages are how a devaluation works. The real exchange rate, the krona against the currencies of Iceland's trading partners after correcting for the difference in inflation, shows it. In 2009 Icelandic labour and goods were more than a third cheaper for the rest of the world than two years before, without anyone's wage being cut.
+A devaluation works through prices that rise while wages stay where they are. The result shows in the real exchange rate, which is the krona against the currencies of Iceland's trading partners after correcting for the difference in inflation. In 2009 Icelandic labour and goods were more than a third cheaper for the rest of the world than two years before, without anyone's wage being cut.
 
-The debts made it harder than that sounds. Most household debt was indexed to consumer prices, the IMF noted when it lent to Iceland, and some of it was in foreign currencies.[^imf2008] The amount owed on an indexed mortgage rose with prices while house prices fell, and a loan in foreign currency about doubled in kronur. Inflation was over by the end of 2010, but the higher debts remained and took years of write-downs and court rulings to settle.
+For households with debts it was harder than that sounds. When it lent to Iceland, the IMF noted that most household debt was indexed to consumer prices and that some of it was in foreign currencies.[^imf2008] The amount owed on an indexed mortgage rose with prices while house prices fell, and a loan in foreign currency about doubled in kronur. The worst of the inflation was over by the end of 2010, but the higher debts remained and took years of write-downs and court rulings to settle.
 
 ## The Foreign Creditors Took the Loss
 
@@ -160,7 +160,7 @@ Painful as that was, output per person fell by about a tenth between 2007 and 20
 
 The explanation is in who took the losses. The emergency law moved the domestic deposits and loans of each bank into a new, state-owned bank, which opened the next morning with the same branches and cash machines. The foreign assets and nearly all of the debts stayed behind in the old banks, to be wound up for their creditors. Payments in Iceland never stopped and no Icelandic depositor lost money. The creditors of the old banks bore the cost, which Benediktsdottir, Danielsson and Zoega put at around €47 billion.[^bdz]
 
-That choice had a price abroad. The British government froze Landsbanki's assets in the United Kingdom under an anti-terrorism law,[^uk] and the dispute over who should repay the Icesave savers lasted until the EFTA Court ruled in Iceland's favour early in 2013.
+That choice had a price abroad. The British government froze Landsbanki's assets in the United Kingdom under an anti-terrorism law,[^uk] and the dispute over who should repay the Icesave savers lasted until the court of the European Free Trade Association, the EFTA Court, ruled in Iceland's favour early in 2013.
 
 ## Fish, Aluminium and Tourists Paid the Way Back
 
@@ -184,13 +184,13 @@ debt = economics.get_government_debt_to_gdp_ratio(countries=["Iceland"])["Icelan
 
 **Within three years a large trade deficit had turned into a surplus.**
 
-Part of that is arithmetic, because exports are paid in foreign currency and their value in kronur rises with the exchange rate even when no extra fish is sold. The surplus itself was real, though, and it let Iceland pay on its remaining foreign debt without borrowing more.
+Part of that is arithmetic, because exports are paid in foreign currency and their value in kronur rises with the exchange rate even when no extra fish is sold. The surplus itself was real, though, and it let Iceland keep paying its remaining foreign debt without borrowing more.
 
-The state did not get away free. It put capital into the new banks and covered the losses of its central bank, which had lent to the old banks against their own paper, while tax revenue fell with the economy. Government debt about doubled as a share of output between 2007 and 2011, and loans from the IMF and the Nordic countries carried the first years.[^imfloan] The debt came down again in the years after, helped by the payments the creditors of the old banks made to the state in return for the release of their kronur. Output per person passed its level of 2007 in 2016, nine years after the peak.
+The state did not get away free. It put capital into the new banks and covered the losses of its central bank, which had lent to the old banks and taken their own debt as security, while tax revenue fell with the economy. Government debt about doubled as a share of output between 2007 and 2011, and loans from the IMF and the Nordic countries carried the first years.[^imfloan] The debt came down again in the years after, helped by the payments the creditors of the old banks made to the state to have their kronur released from the capital controls. Output per person passed its level of 2007 in 2016, nine years after the peak.
 
 ## Then and Now: Cyprus Kept the Euro and Paid in Jobs
 
-In March 2013 another small island with oversized banks ran out of options. The banks of Cyprus had lost heavily on Greek government bonds during the euro crisis, and by the European Commission's count their assets came to about seven times the country's output.[^ec] The other euro countries agreed to a loan, and the banks' large depositors shared the loss. Laiki Bank was wound up, and at Bank of Cyprus almost half of the deposits above €100,000 were converted into shares. Cyprus also had capital controls for two years, but as a member of the euro it had no currency of its own to let go. The two countries, each from the year in which its output per person peaked:
+In March 2013 another small island with oversized banks ran out of options. The banks of Cyprus had lost heavily on Greek government bonds during the euro crisis, and by the European Commission's count their assets came to about seven times the country's output.[^ec] The other euro countries agreed to a loan, and the banks' large depositors shared the loss. Laiki Bank was wound up, and at Bank of Cyprus almost half of the deposits above €100,000 were converted into shares. Cyprus also had capital controls for two years, but as a member of the euro it had no currency of its own to let go. Counted from the year in which output per person peaked, the two countries took very different paths:
 
 {% capture code_cyprus %}
 ```python
@@ -226,9 +226,9 @@ inflation_since = pd.DataFrame({c: since_peak(inflation[c], y) for c, y in peaks
 
 Prices show where the adjustment went. In Iceland they rose quickly for two years, which lowered real wages for everyone at once. In Cyprus prices fell four years in a row. Without an exchange rate to move, wages and prices had to come down one contract at a time, and until they had, the difference was made up in jobs. Unemployment in Cyprus rose far higher than it ever did in Iceland.
 
-The comparison is not clean, as the recession in Cyprus had started in 2009 and its government had lost access to the bond market two years before the banks failed. Two countries can't settle whether a currency of one's own is worth its cost. They do show that the loss doesn't go away with the choice of regime, because Iceland took it in prices and Cyprus in jobs.
+The comparison is not clean, as the recession in Cyprus had started in 2009 and its government had lost access to the bond market two years before the banks failed. Two countries can't settle whether a currency of one's own is worth its cost. They do show that the loss doesn't go away with either choice, because Iceland took it in prices and Cyprus in jobs.
 
-What I would watch for the Icelandic kind of failure is the foreign-currency debt of a country's banks that falls due within a year, set against the reserves of its central bank, because that gap is the part no lender of last resort can fill. A current account deficit above a tenth of output for several years, and a foreign debt that grows faster than those deficits explain, showed it early in Iceland. Both were public in 2006, two years before the banks failed, [much as Mexico's were before its devaluation of December 1994](/articles/tequila-crisis-1994).
+What I would watch for the Icelandic kind of failure is the foreign-currency debt of a country's banks that falls due within a year, set against the reserves of its central bank, because a central bank can't fill that gap with money of its own. Iceland showed two other warnings early: a current account deficit above a tenth of output for several years, and a foreign debt that grew faster than those deficits explain. Both were public in 2006, two years before the banks failed, [much as Mexico's were before its devaluation of December 1994](/articles/tequila-crisis-1994).
 
 [^imf2012]: [International Monetary Fund, Iceland: Ex Post Evaluation of Exceptional Access Under the 2008 Stand-by Arrangement, April 2012](https://www.imf.org/external/pubs/ft/scr/2012/cr1291.pdf){:target="_blank"}
 [^cb]: [Central Bank of Iceland, press release on the foreign exchange market, 8 October 2008](https://cb.is/news-and-publications/article/2008-10-08-Foreign-exchange-market--e4a4){:target="_blank"}

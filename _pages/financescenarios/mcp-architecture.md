@@ -153,7 +153,7 @@ The work itself carries on in its thread and stores its answer, so asking again 
 ## Errors and Corrections
 {: .heading-as-h3}
 
-No tool raises to the client. Invalid input comes back as `Invalid input for <tool>: ...` with the fix, such as the closest regime ids and the `search` call that lists them, and any other failure as one line with its type, the traceback only in the server's log. An API key a caller sent is replaced by `***` in every message.
+No tool raises to the client. Invalid input comes back as `Invalid input for <tool>: ...` with the fix, such as the closest regime ids and the `search` call that lists them, and any other failure as one line with its type, the traceback only in the server's log. Every failure, a timeout included, comes back with MCP's `isError` flag set, so a client can tell it from an answer without reading the text. An API key a caller sent is replaced by `***` in every message.
 
 Many near misses never become errors. `coercion_model.py` reads `8%`, `"0.08"` and `8` as the same level, weights as decimals or percents (`VWCE.DE:60%, AGG:40%`), holdings without weights as equal shares, and weights that do not sum to one as scaled. Countries such as `US`, `UK` or `euro area` and plain factor names such as `inflation`, `long rate`, `stocks` or `euro` resolve to the factor of that country. Each correction is one line in `_notes`, so the assistant can say what was assumed.
 

@@ -58,7 +58,7 @@ to_2022 = rebased.loc[:"2022-12-31"]
 {% endcapture %}
 {% include ft-chart.html id="tcr-price" src="/assets/data/article-charts.json" label="Share price of Tencent against the Hang Seng Index, 29 December 2017 set to 100, 2018 to 2022 and 2018 to 2025" code=code_price mcp="What were the closing prices of Tencent (0700.HK) and the Hang Seng Index (^HSI) on 29 December 2017, 23 January 2018, 30 October 2018, 25 January 2021, 3 August 2021, 28 October 2022 and 31 December 2025, from FinancialModelingPrep?" %}
 
-**From their high in January 2021 to their low in October 2022, Tencent's shares lost almost three quarters of their value.** That is far more than the rules on children alone can explain. Tencent itself said that players under 16 brought in only 2.6% of what it earned from games in China in the spring of 2021.[^minors] On the day after the three-hour rule its shares even rose, as investors had feared worse.
+**From their high in January 2021 to their low in October 2022, Tencent's shares lost almost three quarters of their value.** That is far more than the rules on children alone can explain. Tencent itself said that players under 16 brought in only 2.6% of what it earned from games in China in the spring of 2021.[^minors] On the day after the three-hour rule its shares even rose, because investors had feared worse.
 
 Other things weighed on the shares as well. The Hang Seng Index fell by half over the same months, pulled down by the same crackdown on technology companies, by China's lockdowns and by the troubles of its property developers, and Tencent is one of the largest companies in that index. The data shows when the shares fell, but it can't say how much of the fall each of these caused. My reading is that investors stopped believing the state would let China's largest private companies grow as they pleased, and the game rules were one sign of that.
 
@@ -83,13 +83,13 @@ growth = revenue.pct_change().loc["2015":]
 {% endcapture %}
 {% include ft-chart.html id="tcr-revenue" src="/assets/data/article-charts.json" label="Revenue of Tencent in billions of yuan and its growth on the year before, 2014 to 2022 and 2014 to 2025" code=code_revenue mcp="What was the revenue of Tencent (0700.HK) in Chinese yuan (currency CNY) and its growth on the year before, for each year from 2014 to 2025, from FinancialModelingPrep?" %}
 
-**In 2022 Tencent's revenue fell for the first time since 2004, the first year in the data, and only by 1%.** Fewer new games, weaker advertising during the lockdowns and a slower Chinese economy all played a part that year. Even so, a business that lost its licences for months at a time and part of its youngest players kept almost all of its sales.
+**In 2022 Tencent's revenue fell for the first time in the data, which starts in 2004, and only by 1%.** Fewer new games, weaker advertising during the lockdowns and a slower Chinese economy all played a part that year. Even so, a business that went months at a time without new game approvals, and lost part of its youngest players, kept almost all of its sales.
 
 The growth came back, if more slowly than before. In 2025 Tencent's revenue was about 750 billion yuan, its highest ever and 14% more than a year earlier.
 
 ## A Leaner Tencent That Paid Out
 
-What changed more was how Tencent was run. Gross margin is the share of every yuan of revenue that is left after the direct costs of what a company sells, such as the cut of game sales that goes to app stores, the content it buys and its servers. Tencent's had been falling for years as it moved into payments and cloud computing, which earn less per yuan than games, and it kept falling into the crackdown:
+What changed more than its sales was the way Tencent was run. Gross margin is the share of every yuan of revenue that is left after the direct costs of what a company sells, such as the cut of game sales that goes to app stores, the content it buys and its servers. Tencent's had been falling for years as it moved into payments and cloud computing, which earn less per yuan than games, and it kept falling into the crackdown:
 
 {% capture code_margin %}
 ```python
@@ -109,11 +109,11 @@ gross_margin = (income["Gross Profit"] / income["Revenue"]).loc["2014":"2025"]
 
 **Tencent's gross margin rose from 43% in 2022 to 56% in 2025, back close to where it was ten years earlier.** From 2022 Tencent closed or cut businesses that lost money and held down its costs, and more of its revenue came from advertising in WeChat, which costs little to add. A company that can no longer count on fast growth has a reason to care more about what each yuan of sales earns.
 
-The cash went back to shareholders as well. Tencent handed most of its shares in JD.com and Meituan, two other Chinese internet companies, to its own shareholders, and from 2022 to 2025 it spent about 250 billion yuan buying back its own shares. At the end of 2025 its shares were still below their high of January 2021, but well above where they stood at the end of 2017, while the Hang Seng Index was below that level.
+The cash went back to shareholders as well. Tencent handed most of its shares in JD.com and Meituan, two other Chinese internet companies, to its own shareholders, and from 2022 to 2025 it spent about 250 billion yuan buying back its own shares. At the end of 2025 its shares were still below their high of January 2021, but well above where they stood at the end of 2017. The Hang Seng Index was still lower than at the end of 2017.
 
 ## Then and Now: NetEase and the Rules That Were Pulled
 
-On 22 December 2023 the same regulator published draft rules that would have limited how much players could spend in a game and banned rewards for logging in every day or for a first purchase.[^draft] NetEase, China's second-largest games company, had just as much to lose as Tencent from such limits on spending, and its shares in Hong Kong fell by almost a quarter that day.
+On 22 December 2023 the same regulator published draft rules that would have limited how much players could spend in a game and banned rewards for logging in every day or for a first purchase.[^draft] NetEase, China's second-largest games company, had just as much to lose from such limits as Tencent. Its shares in Hong Kong fell by almost a quarter that day.
 
 The draft did not last:
 
@@ -134,7 +134,7 @@ rebased = close / close.loc["2023-12-21"] * 100
 {% endcapture %}
 {% include ft-chart.html id="tcr-then-now" src="/assets/data/article-charts.json" label="Share price of NetEase against the S&P 500, 21 December 2023 set to 100, 1 December 2023 to 29 February 2024" code=code_then_now mcp="What were the closing prices of NetEase (NTES) and the S&P 500 (^GSPC) on 21 and 22 December 2023, 27 December 2023, 22 and 23 January 2024, 6 February 2024 and 29 February 2024, from FinancialModelingPrep?" %}
 
-**NetEase's shares in New York fell by about 16% on the day the draft came out, and were back above their old level by early February 2024.** In January the regulator quietly took the draft off its website,[^pulled] and the shares rose as soon as it became known. In 2021 the state had followed through. This time it stepped back a month later.
+**NetEase's shares also trade in New York, where they fell by about 16% on the day the draft came out, and they were back above their old level by early February 2024.** In January the regulator quietly took the draft off its website,[^pulled] and NetEase's shares rose as soon as this became known. In 2021 the state had followed through. This time it stepped back a month later.
 
 For a company in Tencent's or NetEase's position, the figures I would watch are how much of its revenue depends on a licence or a rule the state can change, and how much of the business would keep earning if that part stopped growing. At Tencent the second number turned out to be large, yet it took the share price years to reflect it.
 

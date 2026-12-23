@@ -13,7 +13,7 @@ collection: article
 tags: [Macroeconomics, History]
 share: true
 series: history
-standfirst: "In 1990 Britain tied the pound to the German D-mark to bring its inflation down. Two years later the country was in a recession, and the market stopped believing in the promise."
+standfirst: "In 1990 Britain tied the pound to the German D-mark to bring its inflation down. Two years later the economy had still not recovered from a recession, and the market stopped believing in the promise."
 cover:
   image: /assets/images/articles/black-wednesday-1992/cover.jpg
   alt: "Colour photograph of Threadneedle Street in the City of London in July 1993, with the Bank of England on the left, the portico of the Royal Exchange on the right, a double-decker bus and office towers behind."
@@ -24,13 +24,13 @@ cover:
   license: "https://creativecommons.org/licenses/by-sa/4.0/"
 ---
 
-On the morning of Wednesday 16 September 1992 the Bank of England raised its lending rate from 10% to 12%. Traders kept selling pounds all the same, and later that day the Bank announced a second rise, to 15%, which made no difference either. Just after half past seven that evening the Chancellor of the Exchequer, Norman Lamont, announced that the pound was leaving the Exchange Rate Mechanism, the European system that had tied it to the German D-mark for almost two years, and the second rise was withdrawn before it ever took effect.
+On the morning of Wednesday 16 September 1992 the Bank of England raised its lending rate from 10% to 12%. Traders kept selling pounds all the same, and later that day the Bank announced a second rise, to 15%, which made no difference either. Just after half past seven that evening the Chancellor of the Exchequer, Norman Lamont, announced that the pound was leaving the Exchange Rate Mechanism, the European system that had tied it to the German D-mark for almost two years. The second rise was withdrawn before it ever took effect.
 
 The day became known as Black Wednesday. It was a hard defeat for the government of John Major, who as Chancellor had taken Britain into the mechanism in the first place. Why could a country that had staked its name on a fixed exchange rate not keep it, and what happened to the pound and to the British economy once it was free again?
 
 ## Britain Borrowed Germany's Reputation
 
-At the end of the 1980s prices in Britain were rising fast, and the government wanted an anchor to bring them under control. The obvious one was Germany, whose central bank, the Bundesbank, had the best record on inflation in Europe. In October 1990 the pound joined the mechanism at a central rate of 2.95 D-marks, with a band around it. If the pound sank to the bottom of that band, the Bank of England had to buy every pound that was offered.
+At the end of the 1980s prices in Britain were rising fast, and the government wanted an anchor to bring them under control. The obvious one was Germany, whose central bank, the Bundesbank, had the best record on inflation in Europe. In October 1990 the pound joined the mechanism at a central rate of 2.95 D-marks, with a band around it in which the pound could move. If the pound sank to the bottom of that band, the Bank of England had to buy every pound that was offered.
 
 A fixed exchange rate also ties two interest rates together. If the pound can't fall against the D-mark, nobody has a reason to keep money in pounds at a lower rate than in D-marks, so British rates could not stay below German ones for long. The rates of the two central banks moved towards each other:
 
@@ -57,13 +57,13 @@ cuts = british_rate[british_rate.diff() < 0]
 {% endcapture %}
 {% include ft-chart.html id="bw-rates" src="/assets/data/article-charts.json" label="Policy rates of the Bank of England and the Bundesbank, daily from 1989 to 1993, and the gap between them" code=code_rates mcp="What was the central bank policy rate of the United Kingdom and of Germany in the daily BIS data from 2 January 1989 to 31 December 1993, on which days did the British rate change, and what was the British rate minus the German rate on 5 October 1990 and on 15 September 1992?" %}
 
-**Britain came down towards German interest rates while German rates were going up.**
+**British interest rates came down towards German ones while German rates were going up.**
 
-When the pound joined, the British rate was almost seven percentage points above the German one. That left plenty of room, and the Bank of England cut nine times in the year and a half that followed. Germany went the other way. Reunification in 1990 had brought a building boom and a large budget deficit, and the Bundesbank raised its rate to keep prices in check. By the summer of 1992 the British rate was barely above the German one. From then on it could only follow it, and the German rate was rising.
+When the pound joined, the British rate was almost seven percentage points above the German one. That left plenty of room, and the Bank of England cut nine times in the year and a half that followed. Germany went the other way. Reunification in 1990 had brought a building boom and a large budget deficit, and the Bundesbank raised its rate to keep prices in check. By the summer of 1992 the British rate was barely above the German one. From then on the British rate could only follow the German one, which was rising.
 
 ## A Recession at German Interest Rates
 
-For prices, membership did what it was meant to do. Inflation in Britain more than halved in the two years after the pound joined. But when inflation falls and the interest rate can't follow, borrowing gets dearer in real terms, and the economy it fell on was already weak:
+For prices, membership did what it was meant to do. Inflation in Britain more than halved in the two years after the pound joined. But when inflation falls and the interest rate can't follow, borrowing gets more expensive after inflation. The economy this happened to was already weak:
 
 {% capture code_squeeze %}
 ```python
@@ -113,13 +113,13 @@ krona_on_20_november = krona.loc["1992-11-20"] / krona.loc["1992-11-19"] - 1
 {% endcapture %}
 {% include ft-chart.html id="bw-squeeze" src="/assets/data/article-charts.json" label="Policy rate, consumer price inflation, the policy rate after inflation and unemployment in the United Kingdom, monthly from January 1989 to September 1992" code=code_squeeze mcp="What was the central bank policy rate of the United Kingdom at the end of each month from January 1989 to September 1992 in the daily BIS data, what was the change on a year earlier of the OECD monthly consumer price index of the United Kingdom in those months, and what was the monthly unemployment rate of the United Kingdom?" %}
 
-**By the summer of 1992 money cost more after inflation than it had when Britain joined, in an economy that was shrinking.**
+**By the summer of 1992 money cost more after inflation than it had when Britain joined, in an economy that was barely growing.**
 
-After inflation the policy rate was above 6% in August 1992. Output fell in 1991 and hardly grew in 1992, and unemployment climbed towards one in ten of the labour force. Most British mortgages had a floating rate, so every month that rates stayed up came straight out of household budgets, and house prices were falling. A government that wanted lower rates for its own voters could only wait for the Bundesbank, which had its own problems to deal with.
+After inflation the policy rate, the rate set by the Bank of England, was above 6% in August 1992. Output fell in 1991 and hardly grew in 1992, and unemployment climbed towards one in ten of the labour force. Most British mortgages had a floating rate, so every month that rates stayed up came straight out of household budgets, and house prices were falling. A government that wanted lower rates for its own voters could only wait for the Bundesbank, which had its own problems to deal with.
 
 ## The Market Stopped Believing
 
-In the summer of 1992 the doubts spread to the whole arrangement. Danish voters rejected the Maastricht treaty in June, which put the plan for a single European currency in question, and France was to hold its own vote on 20 September. The Bank of England later described a market that expected new central rates right after the French vote, which made it cheap to sell the weaker currencies for a few weeks and wait.[^boe] Italy devalued the lira on the weekend before Black Wednesday, and a small cut by the Bundesbank on the Monday was "smaller than some market participants had expected".[^boe] The selling turned to the pound, which had been close to its floor since late August:
+In the summer of 1992 the doubts spread to the whole arrangement. Danish voters rejected the Maastricht treaty in June, which put the plan for a single European currency in question, and France was to hold its own vote on 20 September. According to the Bank of England's later account, the market expected new central rates right after the French vote. That made it cheap to sell the weaker currencies for a few weeks and wait.[^boe] Italy devalued the lira on the weekend before Black Wednesday, and the small cut the Bundesbank made on the Monday was "smaller than some market participants had expected".[^boe] The selling turned to the pound, which had been close to its floor since late August:
 
 {% capture code_pound %}
 ```python
@@ -170,15 +170,15 @@ currencies = currencies / currencies.loc["1992-09-11"] * 100
 
 **Once it was let go, the pound lost about a sixth of its value against the D-mark in five months.**
 
-The government had already announced that it would borrow billions in foreign currency to support the pound, and on the Wednesday the Bank's account speaks of "massive intervention".[^boe] That left the interest rate, and the market did not believe in it. Few in the money market thought a large rise likely, the Bank wrote, "because it would have been so contrary to domestic needs as to be unsustainable".[^boe] A country in recession was not going to live with rates of 15%, so the rises did not lift the pound from its floor, and the next morning the rate was back where it had started.
+The government had already announced that it would borrow billions in foreign currency to support the pound, and on the Wednesday the Bank's account speaks of "massive intervention".[^boe] The other defence was the interest rate, and the market did not believe in it. Few in the money market thought a large rise likely, the Bank wrote, "because it would have been so contrary to domestic needs as to be unsustainable".[^boe] A country that had not yet recovered from a recession was not going to live with rates of 15%, so the rises did not lift the pound from its floor, and the next morning the rate was back where it had started.
 
-Britain was not alone. The lira left the mechanism the same night and Spain devalued the peseta. Sweden, which was defending its own peg that week, raised its overnight rate to 500% and let the krona go two months later. The French franc came under attack as well, but held.
+Britain was not alone. The lira left the mechanism the next day and Spain devalued the peseta. Sweden, which was defending its own peg that week, raised its overnight rate to 500% and let the krona go two months later. The French franc came under attack as well, but held.
 
 The fall did not last. By the summer of 1997 the pound was back at its old central rate, and in the first years of the euro, which replaced the D-mark in 1999, it was worth more than that. It lost ground in the financial crisis of 2008 and again after the referendum of 2016, in which Britain voted to leave the European Union. In December 2025 a pound bought 1.15 euros, which at the conversion rate of 1999 is 2.24 D-marks, about a quarter below the rate Britain had tried to defend.
 
 ## Cheaper Money Without the Feared Inflation
 
-With the exchange rate gone, interest rates could be set for Britain alone, and the Bank of England cut quickly over the winter:
+With no exchange rate to defend, interest rates could be set for Britain alone, and the Bank of England cut quickly over the winter:
 
 {% capture code_after %}
 ```python
@@ -214,7 +214,7 @@ unemployment = unemployment["United Kingdom"].loc["1992-01":"1996-12"]
 {% endcapture %}
 {% include ft-chart.html id="bw-after" src="/assets/data/article-charts.json" label="Policy rate and consumer price inflation, real GDP growth and unemployment in the United Kingdom, 1992 to 1996" code=code_after mcp="On which days did the central bank policy rate of the United Kingdom change between September 1992 and December 1993 in the daily BIS data, what was the change on a year earlier of the OECD monthly consumer price index of the United Kingdom from January 1992 to December 1996, and what was real GDP growth of the United Kingdom in each year from 1988 to 1996 in the Bank of England's millennium of macroeconomic data?" %}
 
-**Within four months the policy rate was four percentage points lower, and inflation did not come back.**
+**About four months later the policy rate was four percentage points lower, and inflation did not come back.**
 
 A cheaper pound makes imported goods dearer, and the usual expectation after such a fall is a burst of inflation. In the four years that followed, inflation never rose above where it had been in September 1992. The economy grew again from 1993, and unemployment, which peaked early that year, came down steadily. My reading is that the slack in the economy explains the missing inflation. With so many people out of work, shops and employers could not pass on dearer imports. The data shows the order of events and can't prove the cause.
 
@@ -278,18 +278,18 @@ francs_per_mark = 6.55957 / 1.95583
 
 **France let the franc slip only a little and brought it back, and its unemployment stayed high.**
 
-The franc was back at its old level by December. The Banque de France kept its rate close to Germany's and came down only as fast as the Bundesbank did. In the summer of 1993 about one in ten people in the labour force were out of work in both countries. By the end of 1994 unemployment had fallen in Britain, whose rates had been below Germany's since its exit, and not in France. France did get what it held on for. Its inflation was lower than Germany's, and in 1999 the franc went into the euro at the central rate it had defended.
+The franc was back at its old level by December. The Banque de France kept its rate close to Germany's and came down only as fast as the Bundesbank did. In the summer of 1993 about one in ten people in the labour force were out of work in both countries. By the end of 1994 unemployment had fallen in Britain, whose rates had dropped below Germany's soon after its exit, but not in France. France did get what it held on for. Its inflation was lower than Germany's, and in 1999 the franc went into the euro at the central rate it had defended.
 
-What I take from the two episodes is that the pressure on a pegged currency is best read from the country's own economy. The series to watch are the policy rate after inflation and the unemployment rate, next to the rate of the country it is pegged to. When the real rate rises together with unemployment, holding the peg gets expensive, and the market can make that sum as well as the government, as [Mexico found with its peso in December 1994](/articles/tequila-crisis-1994). France shows the limit of that reading: its government accepted the cost and kept the central rate.
+What I take from the two episodes is that the pressure on a pegged currency is best read from the country's own economy. The series to watch are the policy rate after inflation and the unemployment rate, next to the interest rate of the country it is pegged to. When the rate after inflation rises together with unemployment, holding the peg gets expensive, and the market can make that sum as well as the government, as [Mexico found with its peso in December 1994](/articles/tequila-crisis-1994). France shows the limit of that reading: its government accepted the cost and kept the central rate.
 
 [^boe]: [Bank of England, Operation of monetary policy, Quarterly Bulletin, November 1992](https://www.bankofengland.co.uk/quarterly-bulletin/1992/q4/operation-of-monetary-policy){:target="_blank"}
 [^emi]: [European Monetary Institute, Annual Report 1994](https://www.ecb.europa.eu/pub/pdf/annrep/ar1994en.pdf){:target="_blank"}
 
 ### Data and method
 
-**Source:** the daily US dollar exchange rates and central bank policy rates of the [Bank for International Settlements](https://data.bis.org/){:target="_blank"}, 1989 to 1994, and the exchange rates up to 31 December 2025 for the second tab of the first chart; the OECD's monthly consumer price index and monthly unemployment rates, 1988 to 1996; the Bank of England's "[A millennium of macroeconomic data](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}" (version 3.1) for yearly growth, mortgage rates and house prices, 1988 to 1996; and the World Bank's total reserves, which come from the IMF's International Financial Statistics, for the end of 1991 and 1992.
+**Source:** the daily US dollar exchange rates and central bank policy rates of the [Bank for International Settlements](https://data.bis.org/){:target="_blank"}, 1989 to 1994, and the exchange rates up to 31 December 2025 for the second tab of the chart of the pound in D-marks; the OECD's monthly consumer price index and monthly unemployment rates, 1988 to 1996; the Bank of England's "[A millennium of macroeconomic data](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}" (version 3.1) for yearly growth, mortgage rates and house prices, 1988 to 1996; and the World Bank's total reserves, which come from the IMF's International Financial Statistics, for the end of 1991 and 1992.
 
-**How the series is built:** the exchange rate is one quote per trading day against the dollar, and the currencies that later joined the euro are given in euros at their fixed conversion rates. From 1999 the D-mark no longer existed, so the pound in D-marks is its euro rate times 1.95583, taken at the end of each month in the second tab of the first chart. The British policy rate is the rate at which the Bank of England dealt with the money market, 0.12 percentage points below the base rate of the banks, so 9.88% stands for the 10% of the newspapers. The German rate is the Bundesbank's rate on its repurchase operations, and the French one the lower of the Banque de France's two official rates. Unemployment follows the survey definition, seasonally adjusted.
+**How the series is built:** the exchange rate is one quote per trading day against the dollar, and the currencies that later joined the euro are given in euros at their fixed conversion rates. From 1999 the D-mark no longer existed, so the pound in D-marks is its euro rate times 1.95583, taken at the end of each month in the second tab of that chart. The British policy rate is the rate at which the Bank of England dealt with the money market, 0.12 percentage points below the base rate of the banks, so 9.88% stands for the 10% of the newspapers. The German rate is the Bundesbank's rate on its repurchase operations, and the French one the lower of the Banque de France's two official rates. Unemployment follows the survey definition, seasonally adjusted.
 
 **What I did to it:** I converted the German, French, Italian and Spanish series back to D-marks, francs, lire and pesetas (1.95583, 6.55957, 1936.27 and 166.386 per euro) and divided D-marks per dollar by each currency per dollar to get its price in D-marks. Inflation is the change of the consumer price index on the same month a year earlier, and the real policy rate is the policy rate at the end of the month minus that inflation. For the comparison with France each line is the currency divided by its quote on the last day of the old arrangement, 16 September 1992 for the pound and 30 July 1993 for the franc. Reserves are converted from millions of dollars.
 

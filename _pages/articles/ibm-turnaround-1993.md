@@ -30,7 +30,7 @@ Later that week a new chief executive started, who had never worked in the compu
 
 ## Customers Found a Cheaper Computer
 
-For decades a large organisation that wanted a computer went to IBM. Banks, insurers, airlines and governments ran on its mainframes, the large central machines that filled a room, and they paid IBM for the software and the maintenance as well. In the 1980s that started to change. Part of the same work could be done on personal computers and on smaller machines from other makers, with chips from Intel and software from Microsoft ([how Microsoft has changed since its listing](/articles/microsoft-financial-history-finance-toolkit)). IBM sold personal computers too, but it earned far less on them. Its revenue and profit per year, and in the fourth tab revenue up to 2025:
+For decades a large organisation that wanted a computer went to IBM. Banks, insurers, airlines and governments ran on its mainframes, the large central machines that filled a room, and they paid IBM for the software and the maintenance as well. In the 1980s that started to change. Some of that work could now be done on personal computers and on smaller machines from other makers, with chips from Intel and software from Microsoft ([how Microsoft has changed since its listing](/articles/microsoft-financial-history-finance-toolkit)). IBM sold personal computers too, but it earned far less on them. The squeeze showed in IBM's revenue and profit:
 
 {% capture code_profit %}
 ```python
@@ -61,11 +61,11 @@ pre_tax_margin_2025 = income.loc["Income Before Tax", "2025"] / income.loc["Reve
 
 **IBM kept nine tenths of its sales and lost all of its profit.**
 
-Customers did not walk away all at once. They could compare prices, though, and IBM had to lower those of its most profitable machines while its factories, laboratories and offices cost as much as before. A company in that position does not need to lose many sales to get into trouble. In 1993 it sold far more personal computers than the year before, which held up revenue and did little for the profit.
+Customers did not walk away all at once. They could compare prices, though, and IBM had to lower the prices of its most profitable machines while its factories, laboratories and offices cost as much as before. A company in that position does not need to lose many sales to get into trouble. In 1993 it sold far more personal computers than the year before, which held up revenue but did little for profit.
 
 ## A Job for Life Came to an End
 
-John Akers, the chief executive since 1985, saw the problem. He had joined IBM after serving as a navy pilot and had been promoted 16 times in 23 years. He wanted to split the company into more than a dozen independent businesses that could move faster. What he resisted was laying people off, so for years he offered older employees money to retire early. It brought the numbers down, but slowly, and every round had to be paid for first. Equity, debt and the dividend through those years:
+John Akers, the chief executive since 1985, saw the problem. He had joined IBM after serving as a navy pilot and had been promoted 16 times in 23 years. He wanted to split the company into more than a dozen independent businesses that could move faster. What he resisted was laying people off, so for years he offered older employees money to retire early. That reduced the number of employees, but slowly, and every round had to be paid for first. The cost showed in what shareholders owned, in the debt and in the dividend:
 
 {% capture code_equity %}
 ```python
@@ -92,15 +92,15 @@ share_of_equity = charges / equity["1990"]
 
 **Cutting costs was so expensive that it used up more than half of what shareholders owned.**
 
-These bills are called restructuring charges: the expected cost of redundancies, closed factories and written-off equipment, booked in the year of the decision. IBM took one in each of three years in a row, and each time it turned out that the one before had not been enough. Early in 1993 Akers announced that he would leave, and the dividend was cut twice within the year.
+These bills are called restructuring charges: the expected cost of redundancies, closed factories and written-off equipment, booked in the year of the decision. IBM booked one three years in a row, and each time it turned out that the one before had not been enough. Early in 1993 Akers announced that he would leave, and the dividend was cut twice within the year.
 
-The layoffs in the Hudson Valley came in the last days of his time. "There was a feeling it wasn't supposed to happen to this community," a local estate agent said that summer.[^estate] House prices were falling, the school districts worried about their tax income and the United Way, a charity that had received more than half of its donations in the county through IBM, let some of its own staff go. By the end of 1994 the whole company had more than a third fewer employees than three years earlier.
+The layoffs in the Hudson Valley came in his last days as chief executive. "There was a feeling it wasn't supposed to happen to this community," a local estate agent said that summer.[^estate] House prices were falling, the school districts worried about their tax income and the United Way, a charity that had received more than half of its donations in the county through IBM, let some of its own staff go. By the end of 1994 the whole company had more than a third fewer employees than three years earlier.
 
 ## An Outsider Kept the Company Whole
 
-Louis Gerstner came from RJR Nabisco, a maker of biscuits and cigarettes, and he turned the job down at first.[^gerstner] He did know IBM as a customer. When he worked at American Express, one of its divisions had bought computers from a competitor, and IBM had threatened to stop supporting its own machines there.
+Louis Gerstner came from RJR Nabisco, a maker of biscuits and cigarettes, and he turned the job down at first.[^gerstner] He did know IBM as a customer. When he worked at American Express, one of its divisions had bought computers from a competitor, and IBM had threatened to stop supporting the IBM machines there.
 
-Experts quoted in the press said he would have to carry out the break-up.[^breakup] He stopped it. The idea was that customers were better off with one company that could look after all of their systems than with a dozen that each sold a part. "Some of the media thought that I really lost my mind, but [thinking] as a customer, it was an easy decision," he said years later.[^crimson] He also lowered the price of the mainframe, the product IBM depended on, and cut costs once more, with a last charge and further job losses. The share of revenue that was left as profit before tax, and in the second tab what IBM spent on sales, administration and research:
+Experts quoted in the press said he would have to carry out the break-up.[^breakup] He stopped it. His idea was that customers were better off with one company that could look after all of their systems than with a dozen that each sold a part. "Some of the media thought that I really lost my mind, but [thinking] as a customer, it was an easy decision," he said years later.[^crimson] He also lowered the price of the mainframe, the product IBM depended on, and cut costs once more, with a last charge and further job losses. The cuts showed in how much of each dollar of revenue IBM kept as profit before tax, and in what it spent:
 
 {% capture code_margin %}
 ```python
@@ -129,13 +129,13 @@ share_of_revenue = running_costs / income.loc["Revenue", "1992":"2002"]
 
 **Between 1992 and 1994 IBM cut its running costs by about a fifth, and it made a profit again.**
 
-The price cuts did not sink the company this time, because new technology had also made the mainframes cheaper to build. The old margins never returned, since the prices that had paid for them were gone. Growth came from somewhere else: IBM installed, connected and ran computer systems for other companies, whoever had made them. These services went from about a quarter of revenue in 1993 to almost half in 2002.[^services] They earn less on each dollar than a mainframe did in its best days, but they bring in money for years and need people more than factories. By then IBM was hiring again.
+The lower mainframe prices did not sink the company, because new technology had also made the mainframes cheaper to build. The old margins never returned, since the prices that had paid for them were gone. Growth came from somewhere else: IBM installed, connected and ran computer systems for other companies, whoever had made them. These services went from about a quarter of revenue in 1993 to almost half in 2002.[^services] Services earn less on each dollar than a mainframe did in its best days, but they bring in money for years and need people more than factories. By then IBM was hiring again.
 
-It did not stay that way. Revenue reached its highest level in 2011 and then fell for years. In 2021 IBM split off Kyndryl, which manages computer systems for other companies and had been part of the services that carried the recovery. Without it, revenue was about $68 billion in 2025, close to what IBM had sold in 1990, before any of this started and before 35 years of inflation.
+The growth did not last. Revenue reached its highest level in 2011 and then fell for years. In 2021 IBM split off Kyndryl, which manages computer systems for other companies and had been part of the services that carried the recovery. Without it, revenue was about $68 billion in 2025, close to what IBM had sold in 1990, before any of this started, and that is before counting 35 years of inflation.
 
 ## The Profits Went Back to Shareholders
 
-By the middle of the 1990s IBM had a new question, which was what to do with the money. It could have rebuilt the reserves it had lost. Instead it started to buy back its own shares, and kept doing so year after year. Profit against what went back to shareholders, and the number of shares:
+By the middle of the 1990s IBM had a new question, which was what to do with the money. It could have rebuilt the reserves it had lost. Instead it started to buy back its own shares, and kept doing so year after year. The dividend came on top of that, and the number of shares kept falling:
 
 {% capture code_payout %}
 ```python
@@ -164,11 +164,11 @@ per_share_growth = (net_income["2000"] / shares["2000"]) / (net_income["1995"] /
 
 **In six good years IBM paid out slightly more than it earned.**
 
-With fewer shares, the same profit counts for more per share, so the recovery looked even stronger to shareholders than it was for the company as a whole. The other side is that the equity lost in the bad years did not come back and that debt went up. The accounts can't tell whether this was the best use of the money. They do show how different the company had become: it no longer needed to put as much into factories, and at the end of 2002 it sold its disk drive business to Hitachi.
+With fewer shares, the same profit counts for more per share, so the recovery looked even stronger to shareholders than it was for the company as a whole. The downside is that the equity lost in the bad years did not come back and that debt went up. The accounts can't tell whether this was the best use of the money. They do show how different the company had become: it no longer needed to put as much into factories, and at the end of 2002 it sold its disk drive business to Hitachi.
 
 ## Investors Gave Up Just Before the Turn
 
-In the summer of 1987, two months before the stock market crash of Black Monday, IBM shares had been at a record. In the years after the crash the market recovered and IBM did not. The share price against the S&P 500, the index of large American companies, first up to the arrival of Gerstner and then from there to the end of 2002, the year in which he handed over to Sam Palmisano:
+In the summer of 1987, two months before the stock market crash of Black Monday, IBM shares had been at a record. In the years after the crash the market recovered and IBM did not. Set against the S&P 500, the index of large American companies, the shares fell far behind before Gerstner arrived and then ran far ahead of it until the end of 2002, the year in which he handed over to Sam Palmisano:
 
 {% capture code_shares %}
 ```python
@@ -193,13 +193,13 @@ fall_to_the_low = prices.loc["1993-08-16"] / prices.loc["1987-08-20"] - 1
 
 **When IBM shares reached their low, the new management had already been at work for more than four months.**
 
-They had lost more than three quarters of their value by then. The second dividend cut and the last large charge had just been announced, and to anyone reading the news that August it looked like more of the same. With hindsight it was the moment the bill was finally complete. From the day before Gerstner started to the end of 2002 the shares rose about sixfold, and part of that was the technology boom of the late 1990s, which lifted almost every company in the sector.
+By then the shares had lost more than three quarters of their value. The second dividend cut and the last large charge had just been announced, and to anyone reading the news that August it looked like more of the same. With hindsight it was the moment the bill was finally complete. From the day before Gerstner started to the end of 2002 the share price rose to about six times its starting level, and part of that was the technology boom of the late 1990s, which lifted almost every company in the sector.
 
 Not everyone was made whole. Someone who had bought at the top in 1987 needed almost ten years to see the same price again, dividends aside, and had watched the rest of the market go up in the meantime.
 
 ## Then and Now: Hitachi Was a 'Sinking Battleship'
 
-The buyer of those disk drives went through something similar some years later. Hitachi made everything from refrigerators and televisions to nuclear power stations, and its employees used to think of it as an unsinkable battleship. Then the financial crisis of 2008 hit its customers, and the company reported the largest loss a Japanese manufacturer had ever made.[^hitachi] Its revenue and profit per fiscal year:
+Hitachi, the Japanese company that bought those disk drives, went through something similar some years later. It made everything from refrigerators and televisions to nuclear power stations, and its employees used to think of it as an unsinkable battleship. Then the financial crisis of 2008 hit its customers, and the company reported the largest loss a Japanese manufacturer had ever made.[^hitachi] Its revenue and profit per fiscal year:
 
 {% capture code_then_now %}
 ```python
@@ -228,7 +228,7 @@ losses_in_four_years = net_income["2006":"2009"].sum()
 
 The job went to Takashi Kawamura, who was 69 and the chairman of a subsidiary. He was no outsider like Gerstner, but he had been away from head office and was older than most of the managers he had to overrule. In his view the profitable divisions had been hiding the bad ones for years, and nobody had wanted to say so. Hitachi stopped making plasma screens, agreed to sell the disk drives it had bought from IBM and put its money into infrastructure, such as power and railways, and the computer systems that run it.
 
-In both companies the sales figures gave little warning. I would look at the margin on the product that earns the money and at the costs that stay when its price falls. Those can tell you that a company is in trouble, and later that the repair has been paid for. Whether customers want what it sells afterwards is something the accounts only show in hindsight. At IBM it came down to keeping the company together, which part of the press had called a mistake.
+In both companies the sales figures gave little warning. I would look at the margin on the product that earns the money and at the costs that stay when its price falls. Together they can tell you that a company is in trouble, and later that the repair has been paid for. Whether customers want what it sells afterwards is something the accounts only show in hindsight. At IBM it came down to keeping the company together, which part of the press had called a mistake.
 
 [^letter]: [The American Prospect, "System Crash", January 1994](https://prospect.org/1994/01/01/system-crash/){:target="_blank"}
 [^estate]: [Christian Science Monitor on the Hudson Valley layoffs, 22 July 1993](https://www.csmonitor.com/1993/0722/22081.html){:target="_blank"}

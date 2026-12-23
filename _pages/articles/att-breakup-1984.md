@@ -26,23 +26,23 @@ cover:
 
 At midnight on New Year's Eve 1983, Charles Brown, the chairman of AT&T, raised a glass at his holiday home in Florida to the men and women of the Bell System. At that moment it ceased to exist. The company Americans knew as Ma Bell had run most of the country's telephone service for over a century, from the cables between the cities to the telephones that people rented for their homes, and it was now eight separate companies. The telephones worked on New Year's Day as they had the day before.
 
-For every ten AT&T shares they owned, shareholders received one share in each of seven new regional telephone companies, soon called the Baby Bells. AT&T had been a share for widows and orphans, something to give to a new graduate or a newborn, and now its owners had to decide which pieces to keep. This is the story of how it came to that, and of two of those seven, Southwestern Bell and Bell Atlantic.
+For every ten AT&T shares they owned, shareholders received one share in each of seven new regional telephone companies, soon called the Baby Bells. AT&T had been a share for widows and orphans, safe enough to give to a new graduate or a newborn, and now its owners had to decide which pieces to keep. This is the story of how it came to that, and of two of those seven, Southwestern Bell and Bell Atlantic.
 
 ## A Call to a Ski Lodge Ended Ma Bell
 
 AT&T was the largest employer in the United States after the federal government, and for a long time Washington had accepted its monopoly in return for supervision. That changed when smaller companies such as MCI wanted to sell long-distance calls too. They needed AT&T's local lines to reach their customers, and they complained that AT&T kept them out. In 1974 the Department of Justice agreed and went to court.
 
-The trial started in 1981 before Harold Greene, a federal judge in Washington. Halfway through he wrote that the government's evidence showed violations of the antitrust laws over a long period, and AT&T's lawyers feared that they would lose. Brown also had a reason of his own to settle. An older agreement with the government kept AT&T out of the computer business, although the transistor had come from its own Bell Laboratories, and a settlement could set the company free.
+The trial started in 1981 before Harold Greene, a federal judge in Washington. Halfway through he wrote that the government's evidence showed violations of the antitrust laws over a long period, and AT&T's lawyers feared that they would lose. Brown also had a reason of his own to settle. An older agreement with the government kept AT&T out of the computer business, although the transistor had come from its own Bell Laboratories, and a settlement could free the company from that ban.
 
 Over the Christmas holidays his lawyers negotiated in secret with William Baxter, the law professor who ran the antitrust division. The talks got stuck and Baxter went skiing in Utah. On the evening after New Year's Day Brown called him at the lodge with a compromise.[^ski]
 
 **Six days later AT&T announced that it would give up all of its local telephone companies.**
 
-Judge Greene still had to approve it, and he had the local companies' customers in mind. He insisted that they could keep the Yellow Pages, because the advertising in those telephone books helped to pay for cheap local calls.[^opinion]
+Judge Greene still had to approve the deal, and he had the local companies' customers in mind. He insisted that they could keep the Yellow Pages, because the advertising in those telephone books helped to pay for cheap local calls.[^opinion]
 
 ## The Local Companies Looked Like the Leftovers
 
-For the public it was mostly confusing. In Chicago people queued to hand in their telephones in the last days of the old system, before the local company stopped supplying them, and in a building that AT&T had to share with one of the regional companies a wall went up in the cafeteria to separate the two. "Everybody is confused," an analyst told TIME magazine, himself included.[^time]
+For the public the change was mostly confusing. In Chicago people queued to hand in their telephones in the last days of the old system, before the local company stopped supplying them, and in a building that AT&T had to share with one of the regional companies a wall went up in the cafeteria to separate the two. "Everybody is confused," an analyst told TIME magazine, himself included.[^time]
 
 Wall Street thought it at least knew who had won. AT&T kept the long-distance network, the factories and the laboratories. The regional companies got the wires to people's homes, with state regulators watching their prices, and they were barred from long distance, from making equipment and from information services. One fund manager remembered the general opinion: AT&T had taken the best part, and the Baby Bells "were just junk".[^junk] Everyone already had a telephone, so where would the growth come from? The two regional shares and the S&P 500, the index of large American companies, up to the end of 1989:
 
@@ -75,7 +75,7 @@ change_on_19_october_1987 = prices.pct_change().loc["1987-10-19"]
 
 **In six years both shares more than tripled, while the index roughly doubled.**
 
-They were ahead from the start. In 1984, a year in which the index hardly moved, each of them gained more than a fifth. Next to that they held up better on [Black Monday in October 1987](/articles/black-monday-1987), the worst single day the American stock market has had. Southwestern Bell lost about half as much as the index that day.
+They got off to a strong start. In 1984, a year in which the index hardly moved, each of them gained more than a fifth. Next to that they held up better on [Black Monday in October 1987](/articles/black-monday-1987), the worst single day the American stock market has had. Southwestern Bell lost about half as much as the index that day.
 
 ## Investors Changed Their Mind About a Dull Business
 
@@ -115,7 +115,7 @@ ten_year_yield = treasury["Close"]["10 Year"].loc[["1985-12-31", "1989-12-29"]]
 
 Southwestern Bell earned only about 8% more per share in 1989 than four years earlier, and Bell Atlantic no more at all. The new companies surprised most observers in their first year: they cut costs and staff, earned more than analysts expected and started to buy other businesses, from computer maintenance to equipment leasing. One analyst complained in 1985 that they wanted to lose the widows and orphans and be growth shares instead. They bought so eagerly that Judge Greene put a limit on their revenue from new businesses.
 
-They had also been allowed into mobile telephones, at the time an expensive product that few people had. It grew faster than many on Wall Street had expected. Falling interest rates helped as well. They had come down from [the peak of 1981](/articles/highest-interest-rates-in-us-history), when the central bank was fighting inflation, and that makes a steady dividend more attractive. The fall in rates after 1985 was small next to the change in the ratio, though, so I think most of it was a change of mind. The figures show when it happened. They can't prove why.
+They had also been allowed into mobile telephones, at the time an expensive product that few people had. It grew faster than many on Wall Street had expected. Falling interest rates helped as well, because they make a steady dividend more attractive. Rates had come down from [the peak of 1981](/articles/highest-interest-rates-in-us-history), when the central bank was fighting inflation. After 1985, though, the fall in rates was small next to the rise in the ratio, so I think the higher ratio was mostly a change of mind. The figures show when that change happened, but they can't prove why.
 
 ## Underneath It Was Still a Telephone Company
 
@@ -176,9 +176,9 @@ after_1989 = prices.loc["1996-02-08"] / prices.loc["1989-12-29"] - 1
 
 **Southwestern Bell kept the lead it had built until 1996, and Bell Atlantic gave most of it back.**
 
-People who had simply left everything as it was still had little to complain about. A newspaper calculated in 1996 that somebody who kept the old AT&T share and all seven children had done a little better than the index, dividends included.[^spokesman] Hundreds of thousands of people had done so, deliberately or not, and one of them mostly complained about the pile of mail from all those companies.
+Shareholders who had simply kept everything still had little to complain about. A newspaper calculated in 1996 that somebody who kept the old AT&T share and all seven children had done a little better than the index, dividends included.[^spokesman] Hundreds of thousands of people had done so, deliberately or not, and one of them mostly complained about the pile of mail from all those companies.
 
-In February of that year Congress replaced the court's rules with a new law, which opened a way for the regional companies into long distance. They started to buy each other. Bell Atlantic became Verizon in 2000. Southwestern Bell had changed its name to SBC, and in 2005 it bought its former parent, by then the smaller of the two, and took over the famous name. So the company called AT&T since then is one of the leftovers of 1984. The long-distance network, the part that everybody had wanted, ended up as a part of it.
+In February of that year Congress replaced the court's rules with a new law, which opened a way for the regional companies into the long-distance business. They started to buy each other. Bell Atlantic became Verizon in 2000. Southwestern Bell had changed its name to SBC, and in 2005 it bought its former parent, by then the smaller of the two, and took over the famous name. So the company called AT&T since 2005 is one of the leftovers of 1984. The long-distance network, the part that everybody had wanted, ended up as a part of it.
 
 Verizon fell behind the index in 2001, after the internet bubble had burst, and AT&T in 2009, when the rest of the market started to recover from the financial crisis. Neither caught up again. In December 2025 AT&T stood at almost seven times its price on the eve of the breakup and the S&P 500 at more than forty times. Dividends are left out here, and they were a large part of what these two companies paid their owners, so the real gap is smaller.
 
@@ -217,7 +217,7 @@ price_to_earnings = year_end_prices / earnings_per_share
 
 In between lay the pandemic. People who were stuck at home bought online, millions of them opened a PayPal account, and by the summer of 2021 the share was worth eight times as much as on the day of the split. Early in 2022 the company gave up its target for new accounts, and the share lost a quarter of its value in a day.
 
-After a breakup I would therefore look at the profit per share next to the price. When only the price goes up, other investors have changed their opinion. At the Baby Bells the new opinion lasted for years, and at PayPal it was gone within two.
+After a breakup I would therefore look at the profit per share next to the price. When the price goes up and the profit doesn't, it is the opinion of investors that has changed. At the Baby Bells the new opinion lasted for years, and at PayPal the high ratio of 2020 was gone by the end of 2022.
 
 [^ski]: [Trudy Bell, "The Decision to Divest" (IEEE Spectrum)](https://memorial.bellsystem.com/decisiontodivest.html){:target="_blank"}
 [^opinion]: [United States v. AT&T, 552 F. Supp. 131 (D.D.C. 1982)](https://static.case.law/f-supp/552/html/0131-01.html){:target="_blank"}

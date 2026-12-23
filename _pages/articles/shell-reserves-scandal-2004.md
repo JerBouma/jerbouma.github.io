@@ -30,9 +30,9 @@ Why would a change of label cost a company its chairman, two fines and, in the e
 
 ## A Fifth of the Reserves Fell Out of One Word
 
-Proved reserves are the oil and gas a company is reasonably certain to produce from fields it already knows, at the prices and with the technology of the day. American rules, which Shell followed because its shares also traded in New York, set that bar high. Barrels that will probably be produced, or only once a project is approved, are called probable and do not count. Investors watch proved reserves closely, and the reserve replacement ratio, the new barrels booked each year against the barrels produced, is one of the first things an analyst checks.
+Proved reserves are the oil and gas a company is reasonably certain to produce from fields it already knows, at the prices and with the technology of the day. American rules, which Shell followed because its shares also traded in New York, set that bar high. Barrels that will probably be produced, or only once a project is approved, are called probable and do not count. Investors watch proved reserves closely, and the reserve replacement ratio, which compares the new barrels booked each year with the barrels produced, is one of the first things an analyst checks.
 
-The chairman, Sir Philip Watts, had run exploration and production himself before he became chairman in 2001, so many of the bookings had been made on his watch. The market took the news badly:
+Sir Philip Watts had run exploration and production himself before he became chairman in 2001, so many of the bookings had been made on his watch. The market took the news badly:
 
 {% capture code_price %}
 ```python
@@ -58,17 +58,17 @@ price = price / price.loc["2004-01-08"] * 100
 
 **Shell's shares fell 7.5% that day, while BP's fell 1.9%.** Both companies sold oil at the same price, so the gap between them is about as close as the data gets to the cost of the news itself. Within a month Shell's shares were 13% below where they had been the evening before.
 
-The fall was larger than the economics alone would explain. Shell itself estimated that the value of its reserves, measured by the discounted cash flows the rules ask for, would fall by about 10%, half the change in barrels, because most of the barrels involved lay in fields that had not been developed yet or earned little.[^jan] Next to the barrels, investors were pricing the chance that other figures in the accounts were too optimistic as well.
+The fall over that month was larger than the economics alone would explain. Shell itself estimated that the value of its reserves, measured as the rules ask, by the future cash from its fields valued in today's money, would fall by about 10%, half the change in barrels, because most of the barrels involved lay in fields that had not been developed yet or earned little.[^jan] Next to the missing barrels, investors were also pricing in the chance that other figures in the accounts were too optimistic.
 
 ## The Emails Were Worse Than the Numbers
 
-In early March Watts and Walter van de Vijver, who ran exploration and production, left the company. Jeroen van der Veer, a Dutch engineer and one of the other managing directors, took over as chairman of the committee of managing directors.[^watts] Shell cut its reserves twice more that spring, and the finance director left in April.
+In early March Watts and Walter van de Vijver, who ran exploration and production, left the company. Jeroen van der Veer, a Dutch engineer and one of the other managing directors, took over as chairman of the committee of managing directors, which ran the group.[^watts] Shell cut its reserves twice more that spring, and the finance director left in April.
 
 On 19 April Shell published a summary of the investigation it had ordered from the law firm Davis Polk & Wardwell. It showed that the problems in Nigeria, Oman, Brunei and Australia had been known inside the company long before January. In November 2003 van de Vijver had written to Watts: "I am becoming sick and tired about lying about the extent of our reserves issues and the downward revisions that need to be done because of far too aggressive/optimistic bookings."[^report] Once that sentence was public, the question became why the people at the top had not corrected the figures sooner.
 
 The regulators gave their answer in August 2004. Shell paid $120 million to the American Securities and Exchange Commission and £17 million to the British Financial Services Authority, without admitting or denying the charges.[^settle] By the SEC's count Shell had overstated its proved reserves by 4.47 billion barrels, about 23% of what it reported for 2002.[^sec] Shareholders outside the United States later received about $350 million in a settlement that a Dutch court declared binding in 2009.
 
-Through all of this Shell's shares lagged. At the end of 2004 they were about 11% above their level of 8 January, but BP's were 15% higher, with the oil price lifting both.
+Through all of this Shell's shares lagged. At the end of 2004 they were about 11% above their level of 8 January, while BP's were 15% above their own level of that day. The oil price lifted both.
 
 ## Profits Kept Rising, So Did the Bill for New Barrels
 
@@ -93,11 +93,11 @@ money = money.loc["2000":"2025"]
 {% endcapture %}
 {% include ft-chart.html id="srs-money" src="/assets/data/article-charts.json" label="Net income and capital expenditure of Shell in billions of dollars per year, 2000 to 2010 and 2000 to 2025" code=code_money mcp="What were the net income and capital expenditure of Shell (SHEL) in each year from 2000 to 2025?" %}
 
-The oil price kept rising through 2004 and 2005, and Shell's net income doubled, from about $12 billion in 2003 to $25 billion in 2005, so the cash kept coming in while the company's name took the damage.
+The oil price kept rising through 2004 and 2005, and Shell's net income doubled, from about $12 billion in 2003 to $25 billion in 2005, so the cash kept coming in while the company's reputation suffered.
 
-What did change was the cost of staying the same size. With fewer proved barrels on the books, Shell had to find, buy or develop more of them just to replace what it pumped each year. **Its capital spending went from about $14 billion in 2004 to $35 billion in 2008, more than twice as much in four years.** Part of that was the general rise in costs across the industry, when rigs, steel and engineers all became more expensive at once, but Shell also had large projects to finish, such as Sakhalin in the Russian Far East and its gas-to-liquids plant in Qatar. My reading is that the scandal made the company less willing to book a barrel before the money to produce it had been spent, and the investment came first.
+What did change was the cost of staying the same size, which shows in capital spending, the money a company puts into fields, plants and other assets. With fewer proved barrels on the books, Shell had to find, buy or develop more of them just to replace what it pumped each year. **Its capital spending went from about $14 billion in 2004 to $35 billion in 2008, more than twice as much in four years.** Part of that was the general rise in costs across the industry, when rigs, steel and engineers all became more expensive at once, but Shell also had large projects to finish, such as Sakhalin in the Russian Far East and its gas-to-liquids plant in Qatar. My reading is that the scandal made the company less willing to book a barrel before the money to produce it had been spent, so the investment came first.
 
-In 2025 Shell earned $17.8 billion on revenue of $267 billion and spent about $19 billion on new assets. At the end of December 2025 its share price in London was almost twice its level of 8 January 2004, behind the FTSE 100, which was more than twice as high, and well ahead of BP, which was slightly below it, all three without dividends.
+In 2025 Shell earned $17.8 billion and spent about $19 billion on new assets. At the end of December 2025 its share price in London was almost twice its level of 8 January 2004. That was behind the FTSE 100, which was more than twice as high, but well ahead of BP, which was slightly below its level of that day. None of the three includes dividends.
 
 ## Two Boards Became One
 
@@ -107,7 +107,7 @@ In October 2004 Shell proposed to put both companies under one new parent, Royal
 
 ## Then and Now: Rio Tinto's Coal in Mozambique
 
-The same thing happened at Rio Tinto, the mining group. In 2011 it bought Riversdale, a company with coal deposits in Mozambique, for $3.7 billion. The coal turned out to be harder to reach and to ship than Rio had assumed. On 17 January 2013 Rio announced a write-down of about $14 billion, of which about $3 billion was for Mozambique and most of the rest for the aluminium business it had bought in 2007, and its chief executive, Tom Albanese, left the same day.[^rio] The market's reaction was very different from Shell's:
+Something similar happened at Rio Tinto, the mining group. In 2011 it bought Riversdale, a company with coal deposits in Mozambique, for $3.7 billion. The coal turned out to be harder to reach and to ship than Rio had assumed. On 17 January 2013 Rio announced a write-down, a cut in the value of assets in its books, of about $14 billion. About $3 billion of that was for Mozambique and most of the rest for the aluminium business it had bought in 2007. Its chief executive, Tom Albanese, left the same day.[^rio] The market's reaction was very different from Shell's:
 
 {% capture code_then_now %}
 ```python
@@ -131,9 +131,9 @@ price = price / price.iloc[0] * 100
 {% endcapture %}
 {% include ft-chart.html id="srs-then-now" src="/assets/data/article-charts.json" label="Daily closing price of Rio Tinto and the FTSE 100 in London with 16 January 2013 set to 100, to 31 December 2017" code=code_then_now mcp="What were the closing prices of Rio Tinto (RIO.L) and the FTSE 100 (^FTSE) on 16 January 2013, 17 January 2013, 20 January 2016, 17 October 2017 and 29 December 2017?" %}
 
-**Rio Tinto's shares hardly moved on the day of the write-down, less than 1% down.** What happened to them over the next three years had far more to do with the prices of iron ore and copper, which fell until early 2016, than with the coal in Mozambique. The rest of the story did follow Shell's. In October 2017 the SEC charged Rio Tinto, Albanese and his former finance director with fraud for not writing the coal down sooner, and the British regulator fined Rio about £27 million on the same day. Rio settled with the SEC in 2023 for $28 million, without admitting the charges.[^riosec]
+**Rio Tinto's shares hardly moved on the day of the write-down, falling less than 1%.** What happened to them over the next three years had far more to do with the prices of iron ore and copper, which fell until early 2016, than with the coal in Mozambique. The rest of the story did follow Shell's. In October 2017 the SEC charged Rio Tinto, Albanese and his former finance director with fraud for not writing the coal down sooner, and the British regulator fined Rio about £27 million on the same day. Rio settled with the SEC in 2023 for $28 million, without admitting the charges.[^riosec]
 
-The two cases differ in what the market learned on the day. Rio wrote down money it had already spent, on a deal investors had long doubted, so the news mostly confirmed what the price already reflected. Shell changed a number investors had trusted without question, about the core of what it owned, which raised doubts about everything else it reported. In both cases the fines were small next to the company's size, and what mattered more was whether investors still believed the next set of figures. What I would watch at any resource company is the reserve replacement ratio next to capital spending: when reserves rise year after year while spending does not, the bookings deserve a second look.
+The two cases differ in what the market learned on the day. Rio wrote down money it had already spent, on a deal investors had long doubted, so the news mostly confirmed what the price already reflected. Shell changed a number investors had trusted without question, one about the core of what it owned, and the change raised doubts about everything else it reported. In both cases the fines were small next to the company's size, and what mattered more was whether investors still believed the next set of figures. What I would watch at any resource company is the reserve replacement ratio next to capital spending: when reserves rise year after year while spending does not, the bookings deserve a second look.
 
 [^jan]: [Shell, report on Form 6-K on the recategorisation of proved reserves, 9 January 2004 (SEC filing)](https://www.sec.gov/Archives/edgar/data/85486/000095015704000023/form_6k.htm){:target="_blank"}
 [^watts]: [Shell, report on Form 6-K on the changes in its management, 3 March 2004 (SEC filing)](https://www.sec.gov/Archives/edgar/data/0000085486/000116854804000025/ser030304.htm){:target="_blank"}

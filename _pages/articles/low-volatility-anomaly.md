@@ -4,8 +4,8 @@ seo_title: "Low-Volatility Anomaly: Calm US Shares Against Volatile Ones"
 date: 2028-08-08 15:00:00 +0200
 last_modified_at: 2027-05-20
 permalink: /articles/low-volatility-anomaly
-excerpt: "Since 1963 the calmest fifth of US shares kept up with the market with less risk, and the most volatile fifth earned about half as much. Most of the gap comes from the kind of company a calm share belongs to."
-description: "The low-volatility anomaly tested on US shares from 1963 to 2025: calm shares kept up with the market at less risk, volatile ones earned about half as much, and low-volatility funds trailed their index."
+excerpt: "Since 1963 the calmest fifth of US shares kept up with the market with less risk, while the most volatile fifth returned about half as much a year. Most of the gap between calm and volatile shares comes from the kind of company behind them."
+description: "The low-volatility anomaly tested on US shares from 1963 to 2025: calm shares kept up with the market at less risk, volatile ones returned about half as much a year, and low-volatility funds trailed their index."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -15,8 +15,8 @@ share: true
 series: ideas
 standfirst: "US shares earned far more than Treasury bills over 62 years, but the calmest ones kept up with the market and the wildest fell far behind. I tested where that gap comes from."
 key_points:
-  - "From 1963 to 2025 the calmest fifth of US shares kept up with the market with about four-fifths of its volatility, and the most volatile fifth earned about half as much."
-  - "Most of the gap comes from the kind of company: calm shares tend to be profitable companies that invest with caution. Once that is counted, what is left could simply be chance."
+  - "From 1963 to 2025 the calmest fifth of US shares kept up with the market with about four-fifths of its volatility, and the most volatile fifth returned about half as much a year as the market."
+  - "Most of the gap between calm and volatile shares comes from the kind of company behind them: calm shares tend to be profitable companies that invest with caution. Once that is counted, what is left could simply be chance."
   - "The calm shares lost less in every large fall since 1963, but trailed the market in the 1990s and the ten years to 2025, and the US low-volatility funds earned less than SPY."
 cover:
   image: /assets/images/articles/low-volatility-anomaly/cover.jpg
@@ -30,13 +30,13 @@ cover:
 
 From 1963 to 2025, one dollar in the fifth of US shares with the wildest swings grew to about $31. In the fifth with the calmest returns it grew to about $760, more than the $600 of the market as a whole.
 
-Do volatile shares earn more than calm ones? The textbook says that investors are paid for taking risk, and for shares as a whole that holds: over these 62 years the US market returned 10.8% a year and Treasury bills 4.4%. Between shares it went the other way. The calmest fifth kept up with the market with less risk, and the most volatile fifth earned about half as much.
+Do volatile shares earn more than calm ones? The textbook says that investors are paid for taking risk, and for shares as a whole that holds: over these 62 years the US market returned 10.8% a year and Treasury bills 4.4%. Between the calmest and the wildest shares it went the other way. The calmest fifth kept up with the market with less risk, and the most volatile fifth returned about half as much a year.
 
-Theory only promises a reward for the risk that can't be spread away, and much of what makes a single share swing disappears in a portfolio. But the most volatile shares also moved most with the market, and for that they should have been paid. This matters for anyone who measures a manager against the market, because a portfolio that only avoids the wildest shares looks skilled without doing anything clever. Most of the gap comes from the kind of company a calm share belongs to, and the funds that sell the idea earned less than their index. I use Kenneth French's US portfolios sorted on volatility, July 1963 to December 2025, and five low-volatility funds from 2012 to 2025.
+Theory only promises a reward for the risk that can't be spread away, and much of what makes a single share swing disappears in a portfolio. But the most volatile shares also moved most with the market, and for that they should have been paid. This matters for anyone who measures a manager against the market, because a portfolio that only avoids the wildest shares looks skilled without doing anything clever. Most of the gap between calm and volatile shares comes from the kind of company behind them, and the funds that sell the idea earned less than their index. I use Kenneth French's US portfolios sorted on volatility, July 1963 to December 2025, and five low-volatility funds from 2012 to 2025.
 
 ## Calm Shares Kept Up With the Market at Less Risk
 
-The doubt is older than the anomaly's name. Robert Haugen and James Heins looked at a large number of shares over long periods in [Risk and the Rate of Return on Financial Assets: Some Old Wine in New Bottles](https://doi.org/10.2307/2330270){:target="_blank"} (Journal of Financial and Quantitative Analysis, 1975) and found "little support for the notion that risk premiums have, in fact, manifested themselves in realized rates of return". David Blitz and Pim van Vliet gave the effect its modern form in [The Volatility Effect](https://doi.org/10.3905/jpm.2007.698039){:target="_blank"} (Journal of Portfolio Management, 2007), with global shares from 1986 to 2006.
+Doubts about whether risk is rewarded are older than the name of this anomaly. Robert Haugen and James Heins looked at a large number of shares over long periods in [Risk and the Rate of Return on Financial Assets: Some Old Wine in New Bottles](https://doi.org/10.2307/2330270){:target="_blank"} (Journal of Financial and Quantitative Analysis, 1975) and found "little support for the notion that risk premiums have, in fact, manifested themselves in realized rates of return". David Blitz and Pim van Vliet gave the effect its modern form in [The Volatility Effect](https://doi.org/10.3905/jpm.2007.698039){:target="_blank"} (Journal of Portfolio Management, 2007), with global shares from 1986 to 2006.
 
 Volatility measures how much a return swings up and down, here as a percentage per year. Every month French sorts all US shares into five groups by how much their price swung over the three months before, and holds each group for the next month. The calm shares did not pay for their calm with a lower return:
 
@@ -85,13 +85,13 @@ equal_return_per_year = (1 + equal).prod() ** (12 / len(equal)) - 1
 {% endcapture %}
 {% include ft-chart.html id="lv-fifths" src="/assets/data/article-charts.json" label="Compound return per year, volatility and Sharpe ratio of five groups of US shares sorted on volatility and of the market, July 1963 to December 2025" code=code_fifths mcp="Using Kenneth French's five US portfolios formed on variance (value-weighted, monthly), what were the compound return per year and the annualized volatility of each fifth, from the least to the most volatile, between July 1963 and December 2025?" %}
 
-**The calmest fifth returned 11.2% a year, a little more than the market, with about four-fifths of its volatility.** The most volatile fifth swung almost twice as much as the market and returned 5.6% a year, half as much. So for each unit of risk the calm shares earned the most and the wild ones by far the least.
+**The calmest fifth returned 11.2% a year, a little more than the market, with about four-fifths of its volatility.** The most volatile fifth swung almost twice as much as the market and returned 5.6% a year, about half the market's return. The drop is all at that end, as the three fifths in between did not return less than the calmest. So for each unit of risk the calm shares earned the most and the wild ones by far the least.
 
-The CAPM, the standard model of risk and return, says a share should earn more the more it moves with the market. The most volatile fifth moved more than one and a half times as much as the market, so by that model it should have earned the most. It earned the least. [The CAPM test on industries](/articles/capm-beta-test) found the same flat line between risk and return.
+The CAPM, the standard model of risk and return, says a share should earn more the more it moves with the market. The most volatile fifth moved more than one and a half times as much as the market, so by that model it should have earned the most. It earned the least. [The CAPM test on industries](/articles/capm-beta-test) also found that taking more of this risk paid far less than the model says.
 
 ## In Every Large Fall the Calm Shares Lost Less
 
-A calm share should lose less when the market falls, and the question is whether it gave up the gains when the market rose. Over six decades the calm shares grew money faster than the market, and the large falls show where that came from:
+A calm share should lose less when the market falls, and the question is whether it gave up the gains when the market rose. Over six decades the calm shares grew money a little faster than the market, and the large falls show where that came from:
 
 {% capture code_growth %}
 ```python
@@ -144,11 +144,11 @@ months_up = picked[~market_behind_bills].mean()
 
 **When the dot-com bubble burst, from 2000 to 2002, the calmest fifth lost less than a tenth of its value, the market almost half and the most volatile fifth more than four-fifths.** The calm shares lost less than the market in all six falls since 1963, from the oil crisis of 1973 to the rate rises of 2022.
 
-They did give up part of the gains. In the average month in which the market rose, the calmest fifth rose about four-fifths as much, and in a falling month it fell only about three-fifths as much. Over six decades that came out level with the market. A low-volatility portfolio needs the falls to keep up, because it trails in the rises.
+They did give up part of the gains. In the average month in which the market rose, the calmest fifth rose about four-fifths as much, and in a falling month it fell only about three-fifths as much. Over six decades the two roughly cancelled out, and the calm shares ended slightly ahead of the market. A low-volatility portfolio needs the falls in order to keep up, because it trails when the market rises.
 
 ## Profitable, Cautious Companies Explain Most of the Gap
 
-Andrew Ang, Robert Hodrick, Yuhang Xing and Xiaoyan Zhang showed in [The Cross-Section of Volatility and Expected Returns](https://doi.org/10.1111/j.1540-6261.2006.00836.x){:target="_blank"} (Journal of Finance, 2006) that shares with high volatility have "abysmally low average returns", and that the size of a company, its valuation and its recent price trend could not explain it. Eugene Fama and Kenneth French later added two more traits: profitability, which favours companies with high operating profits, and investment, which favours companies that grow their assets slowly. Alpha is the part of a return that such traits do not explain. Each model with more traits leaves less of the gap between calm and volatile shares unexplained:
+Andrew Ang, Robert Hodrick, Yuhang Xing and Xiaoyan Zhang showed in [The Cross-Section of Volatility and Expected Returns](https://doi.org/10.1111/j.1540-6261.2006.00836.x){:target="_blank"} (Journal of Finance, 2006) that shares with high volatility have "abysmally low average returns", and that the size of a company, its valuation and its recent price trend could not explain this. Eugene Fama and Kenneth French later added two more traits: profitability, which favours companies with high operating profits, and investment, which favours companies that grow their assets slowly. Alpha is the part of a return that such traits do not explain. The more of these traits a model takes into account, the less of the gap between calm and volatile shares it leaves unexplained:
 
 {% capture code_alpha %}
 ```python
@@ -199,9 +199,9 @@ parts["Alpha"] = five.params["const"] * 12
 {% endcapture %}
 {% include ft-chart.html id="lv-alpha" src="/assets/data/article-charts.json" label="Alpha per year of the calmest minus the most volatile fifth of US shares against five factor models, with its 95 percent interval, July 1963 to December 2025" code=code_alpha mcp="Using Kenneth French's five US portfolios formed on variance (value-weighted, monthly), what were the alpha per year and the factor loadings of the lowest minus the highest fifth against the CAPM and against the Fama and French five-factor model between July 1963 and December 2025?" %}
 
-**Against the CAPM, owning the calm shares and selling the volatile ones earned about 8 percentage points a year that the model can't explain, and with profitability and investment counted about 1 point is left, which could simply be chance.** Calm shares behave like profitable companies that invest with caution, and volatile shares like the opposite.
+**Owning the calm shares and betting against the volatile ones earned about 8 percentage points a year that the CAPM can't explain. Once profitability and investment are counted, about 1 point is left, which could simply be chance.** Calm shares behave like profitable companies that invest with caution, and volatile shares like the opposite.
 
-Fama and French wrote this up in [Dissecting Anomalies with a Five-Factor Model](https://doi.org/10.1093/rfs/hhv043){:target="_blank"} (Review of Financial Studies, 2016): positive exposures to the two new factors "capture the high average returns associated with ... low stock return volatility". In other words, a low-volatility portfolio is to a large extent a quality portfolio.
+Fama and French wrote this up in [Dissecting Anomalies with a Five-Factor Model](https://doi.org/10.1093/rfs/hhv043){:target="_blank"} (Review of Financial Studies, 2016): positive exposures to the two new factors "capture the high average returns associated with ... low stock return volatility". In other words, a low-volatility portfolio is to a large extent what investors call a 'quality' portfolio, full of profitable companies that invest with caution.
 
 ## The Gap Outlived Its Publication, With Long Dry Spells
 
@@ -262,13 +262,13 @@ last_years = (1 + last_years).groupby(last_years.index.year).prod() - 1
 {% endcapture %}
 {% include ft-chart.html id="lv-rolling" src="/assets/data/article-charts.json" label="Ten-year compound return gap of the calmest fifth of US shares against the market and against the most volatile fifth, 1973 to 2025" code=code_rolling mcp="Using Kenneth French's five US portfolios formed on variance (value-weighted, monthly), what was the compound return per year of the lowest and the highest fifth from 1976 to 2006, from 2007 to 2025 and from 2016 to 2025, next to that of the US market?" %}
 
-**From 2007 to 2025, after the main papers had been published, the calmest fifth still returned a little more than the market and far more than the most volatile fifth.** Over ten years at a time it was ahead of the market about three times in four.
+**From 2007 to 2025, after the main papers had been published, the calmest fifth still returned a little more than the market and far more than the most volatile fifth.** Looking at every ten-year stretch since 1963, it was ahead of the market about three times in four.
 
-The exceptions were long. In the ten years to 1999, the decade of the dot-com boom, it trailed the market by almost 3 points a year, so an investor in calm shares ended the 1990s well behind. The ten years to 2025 were weak as well, with the calmest fifth slightly behind the market, because the most volatile shares jumped by almost 80% in 2023 and kept rising in 2024 and 2025. One decade doesn't undo the 62 years, but it shows how quickly the gap can close.
+The exceptions were long. In the ten years to 1999, the decade of the dot-com boom, it trailed the market by almost 3 percentage points a year, so an investor in calm shares ended the 1990s well behind. The ten years to 2025 were weak as well, with the calmest fifth slightly behind the market. That is because the most volatile shares jumped by almost 80% in 2023 and kept rising in 2024 and 2025. One weak decade doesn't undo the 62 years, but it shows how quickly the gap can close.
 
 ## Low-Volatility Funds Were Calmer but Earned Less
 
-A fund does not deliver the sorted portfolio. From 2012 to 2025 French's calmest fifth returned just a little less than the market, and the funds that sell the idea fell further behind the index fund of the market they pick from, even with dividends counted and after their fees:
+A fund is not the same as French's sorted group. From 2012 to 2025 French's calmest fifth returned just a little less than the market, and the funds that sell the idea did worse. With dividends counted and after their fees, they fell further behind the index fund of the market they pick from:
 
 {% capture code_funds %}
 ```python
@@ -303,17 +303,17 @@ sharpe_ratio = returns.sub(bills, axis=0).mean() * 12 / volatility
 {% endcapture %}
 {% include ft-chart.html id="lv-funds" src="/assets/data/article-charts.json" label="Compound return, volatility and Sharpe ratio of five low-volatility funds and their parent index funds, 2012 to 2025" code=code_funds mcp="What were the compound annual growth rate and the annualized volatility of the monthly returns of USMV, SPLV, ACWV, EFAV and EEMV next to SPY, ACWI, EFA and EEM from the end of December 2011 to the end of December 2025?" %}
 
-**From 2012 to 2025 the iShares minimum volatility fund USMV returned 11.5% a year against 14.9% for the S&P 500 fund SPY.** All five funds were calmer than their index fund, and all five earned less. Outside the US the lower risk and the lower return roughly cancelled out. In the US the funds gave up more return than the lower risk was worth.
+**From 2012 to 2025 the iShares minimum volatility fund USMV returned 11.5% a year against 14.9% for the S&P 500 fund SPY.** All five funds were calmer than their index fund, and all five earned less. For the worldwide fund and the two that invest outside the US, the lower risk and the lower return roughly cancelled out. The two US funds gave up more return than the lower risk was worth.
 
-Two checks make the finding smaller than the gap in money suggests. About two-thirds of that gap is the [volatility drag](/articles/volatility-drag-leveraged-etf), the way large swings eat into compounded returns. On the simple average of monthly returns the calm shares were only slightly ahead, a difference that could be chance. The stronger finding is that the most volatile shares earned no more than the calm ones while carrying far more market risk.
+The gap between the calmest and the most volatile fifth looks larger in money than it is, and I checked two things. First, about two-thirds of the gap in yearly return is the [volatility drag](/articles/volatility-drag-leveraged-etf), the way large swings eat into compounded returns. On the simple average of monthly returns the calm shares were only slightly ahead, a difference that could be chance. The stronger finding is that the most volatile shares earned no more than the calm ones while carrying far more market risk.
 
-The second check is the weighting. The most volatile fifth holds many more and smaller companies, but with every share given the same weight the gap was about the same, so it is not about a few large companies. Those small, volatile shares are costly to sell short, however, so a portfolio betting on the gap could have collected only part of it.
+The second check is the weighting. The most volatile fifth holds many more companies, and smaller ones, but with every share given the same weight the gap was about the same, so it is not about a few large companies. Those small, volatile shares are costly to sell short, however (borrowing them to sell, in the hope of buying them back cheaper), so a portfolio betting on the gap could have collected only part of it.
 
 ## What This Means for a Low-Volatility Mandate
 
-Over 62 years of US shares, the calmest fifth matched the market with less risk and the most volatile fifth earned about half as much. Shares as a whole still earned far more than Treasury bills, so risk was paid, but picking the wildest shares was a poor way to collect it. Most of the pattern is a tilt towards profitable companies that invest with caution, and the US funds that package it earned less than SPY from 2012 to 2025.
+Over 62 years of US shares, the calmest fifth matched the market with less risk and the most volatile fifth returned about half as much a year. Shares as a whole still earned far more than Treasury bills, so risk was paid, but picking the wildest shares was a poor way to collect it. Most of the pattern comes from leaning towards profitable companies that invest with caution, and the US funds that package it earned less than SPY from 2012 to 2025.
 
-As a risk tool, low volatility worked: it lost less in each of the six large falls since 1963. Next to that, a lower volatility at the same long-run return lets a fund hold more shares for the same risk budget. As a source of alpha it is weaker than the CAPM says. A low-volatility mandate should be measured against a benchmark with the same market risk and the same tilt to profitable, cautious companies, and a portfolio that already holds a quality tilt partly holds this one twice. Malcolm Baker, Brendan Bradley and Jeffrey Wurgler argue that managers measured against an index have little reason to buy calm shares, which is one reason the gap could last.
+As a risk tool, low volatility worked: the calm shares lost less in each of the six large falls since 1963. Next to that, a lower volatility at the same long-run return lets a fund hold more in shares for the same amount of risk. As a source of alpha it is weaker than the CAPM suggests. A low-volatility mandate, an instruction to a manager to buy calm shares, should be measured against a benchmark with the same market risk and the same lean towards profitable, cautious companies. An investor who already leans towards quality partly makes the same bet twice. Malcolm Baker, Brendan Bradley and Jeffrey Wurgler argue that managers measured against an index have little reason to buy calm shares, which is one reason the gap could last.
 
 The series to watch is the ten-year return of the calmest fifth against the market. At the end of 2025 it was slightly negative, and the 1990s show that it can stay below zero for a full decade.
 

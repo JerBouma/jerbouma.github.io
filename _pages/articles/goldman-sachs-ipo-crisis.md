@@ -26,7 +26,7 @@ cover:
 
 On 4 May 1999 shares of Goldman Sachs traded on the New York Stock Exchange for the first time. The firm had started in 1869 as a small business in commercial paper and had been a partnership ever since, owned and run by a few hundred partners who kept their own money in it. The night before, they had sold part of it to the public at $53 a share. By the end of the first day the shares were worth about a third more.[^gs99]
 
-What did outside money do to Goldman, and what did it cost when the money got scared? With the capital of the listing Goldman grew its balance sheet more than fourfold in eight years, and it earned about 30 cents a year on each dollar of its shareholders' money at the peak. In the autumn of 2008 the same balance sheet nearly sank it, and it came out as a bank that earned far less on its equity than the old Goldman had. For anyone who reads a bank's accounts, it shows how much of a high return comes from borrowing. The figures are Goldman's yearly accounts from 1999 to 2025 and its share price against the S&P 500 from the listing.
+What did outside money do to Goldman, and what did it cost when the money got scared? With the capital from the listing Goldman grew its balance sheet more than fourfold in eight years, and at the peak it earned about 30 cents a year on each dollar of its shareholders' money. In the autumn of 2008 the same balance sheet nearly sank it, and it came out as a bank that earned far less on its equity than the old Goldman had. For anyone who reads a bank's accounts, it shows how much of a high return comes from borrowing. The figures are Goldman's yearly accounts from 1999 to 2025 and its share price against the S&P 500 from the listing.
 
 ## The Listing Let the Firm Grow
 
@@ -56,9 +56,9 @@ The borrowing made the business far more profitable. Goldman advised companies o
 
 ## The Shares Fell Back to Their Offering Price
 
-In September 2008 the model of a Wall Street firm that borrowed overnight stopped working. Lehman Brothers went bankrupt on 15 September, Merrill Lynch sold itself to Bank of America the same weekend, and hedge funds and other clients started to move their money away from the two investment banks that were left, Goldman and Morgan Stanley. On 21 September Goldman said it would become a bank holding company, supervised by the Federal Reserve and able to borrow from it like any other bank.[^gsbhc] Two days later Warren Buffett's Berkshire Hathaway agreed to put in $5 billion, for preferred shares with a high dividend and warrants, the right to buy more shares later at a fixed price. Goldman sold new shares to the public the next day, and a month later the government put in $10 billion more.[^brk]
+In September 2008 the model of a Wall Street firm that borrowed overnight stopped working. Lehman Brothers went bankrupt on 15 September, Merrill Lynch sold itself to Bank of America the same weekend, and hedge funds and other clients started to move their money away from the two investment banks that were left, Goldman and Morgan Stanley. On 21 September Goldman said it would become a bank holding company, supervised by the Federal Reserve and able to borrow from it like any other bank.[^gsbhc] Two days later Warren Buffett's Berkshire Hathaway agreed to put in $5 billion, in return for preferred shares with a high dividend and for warrants, which give the right to buy more shares later at a fixed price. Goldman sold new shares to the public the next day, and a month later the government put in $10 billion more.[^brk]
 
-From its record in October 2007 to the worst of the crisis, the shares gave back almost everything they had gained since the listing:
+From its record in October 2007 to the worst of the crisis, the shares gave back everything they had gained since the listing:
 
 {% capture code_price %}
 ```python
@@ -106,11 +106,11 @@ to_2009 = net_income.loc[:"2009"]
 
 **In 2009 Goldman earned about $12 billion for its shareholders, more than in any year before the crisis.** To many people outside Wall Street that looked wrong. A bank that had been saved with public money a year earlier set aside billions for bonuses. In April 2010 the Securities and Exchange Commission charged Goldman with fraud over a mortgage bond it had sold in 2007: buyers had not been told, the SEC said, that a hedge fund betting against the bond had helped pick the mortgage securities in it. Goldman settled in July 2010 for $550 million, without admitting or denying the charges, at the time the largest penalty the SEC had ever had a Wall Street firm pay.[^sec]
 
-After 2009 the profit settled at a lower level for most of a decade, and first went past the 2009 figure in 2021, when trading and deal-making boomed after the pandemic. In 2025 Goldman earned about $16 billion for its shareholders.
+After 2009 the profit settled at a lower level for most of a decade. It did not pass the 2009 figure until 2021, when trading and deal-making boomed after the pandemic. In 2025 Goldman earned about $16 billion for its shareholders.
 
 ## From 20 Cents to 8 on Each Dollar of Equity
 
-The clearest change shows up in the return on equity: the profit of a year divided by the money the shareholders have in the firm. It tells you how hard each dollar of the owners' money works. Before the crisis Goldman could make that dollar work very hard, because it carried so much borrowed money on top of it. As a bank holding company it had to hold far more capital against the same assets, under the Federal Reserve's stress tests and the new Basel rules:
+The clearest change shows up in the return on equity: the profit of a year divided by the money the shareholders have in the firm. It tells you how hard each dollar of the owners' money works. Before the crisis Goldman could make that dollar work very hard, because it carried so much borrowed money on top of it. As a bank holding company it had to hold far more capital against the same assets, under the Federal Reserve's stress tests and the new international Basel rules for banks:
 
 {% capture code_roe %}
 ```python
@@ -131,7 +131,7 @@ assets_per_dollar_of_equity = balance["Total Assets"] / balance["Total Equity"]
 
 **Before the crisis Goldman earned about 20 cents a year on each dollar of equity, and in the ten years after it about 8 cents.** The balance sheet hardly grew in those years, while the equity under it kept rising. Assets per dollar of equity fell from about 22 at the end of 2007 to around 10 by the middle of the 2010s, and the return followed.
 
-In 2025 Goldman's return on equity was about 13%, with almost 15 dollars of assets for each dollar of equity. That is better than most of the decade after the crisis, and still well below the Goldman of 2006 and 2007. It was the price of being able to borrow from the Federal Reserve when markets froze.
+In 2025 Goldman's return on equity was about 13%, with almost 15 dollars of assets for each dollar of equity. That is better than most of the decade after the crisis, and still well below the Goldman of 2006 and 2007. The lower return was the price of being able to borrow from the Federal Reserve when markets froze.
 
 ## Then and Now: Bank of America and Buffett's Money
 
@@ -155,7 +155,7 @@ rebased = close / close.loc["2011-08-24"] * 100
 
 **Bank of America's shares rose about 9% on the day of the deal, and by December 2011 they had fallen to $5 anyway.** Buffett's money gave the bank time, and the recovery came from the slow work of the years after: settling the mortgage cases and building up capital. On 30 June 2017 Berkshire said it would use its warrants, paying with the preferred shares, and by the end of that year Bank of America's shares were worth about four times their level before the deal, against a little over twice for the S&P 500.[^brk17]
 
-Both deals show what a firm pays for money in a panic: a high dividend, and warrants that hand part of the recovery to the investor. For a bank that needs one, the figures I would watch are the share price against the market in the weeks after, the price of the new shares or warrants against the share price, and how much equity the bank has to hold for each dollar of assets once the panic is over. At Goldman it was the last of these that shaped the years after 2008.
+Both deals show what a firm pays for money in a panic: a high dividend, and warrants that hand part of the recovery to the investor. When a bank needs money in a panic, the figures I would watch are the share price against the market in the weeks after, the price of the new shares or warrants against the share price, and how much equity the bank has to hold for each dollar of assets once the panic is over. At Goldman it was the last of these that shaped the years after 2008.
 
 [^gs99]: [The Goldman Sachs Group, Annual report on Form 10-K for the fiscal year ended 26 November 1999](https://www.sec.gov/Archives/edgar/data/886982/000095012300001143/0000950123-00-001143.txt){:target="_blank"}
 [^gsbhc]: [Goldman Sachs, "Goldman Sachs to Become the Fourth Largest Bank Holding Company", 21 September 2008](https://www.sec.gov/Archives/edgar/data/886982/000095012308011279/y71449exv99w1.htm){:target="_blank"}

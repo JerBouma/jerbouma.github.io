@@ -24,9 +24,9 @@ cover:
   license: "https://creativecommons.org/licenses/by-sa/2.0/"
 ---
 
-On 11 March 1999 Infosys became the first company from India to list its shares in the United States. It sold American depositary shares on Nasdaq at $34 each and raised about $61 million. Seven founders had started it in 1981, and by then it wrote and maintained software from offices in Bangalore for clients that were mostly in North America. Its prospectus put the business model in two lines: it did about 80% of its project work in India, where a software professional earned about 15% of the American wage.[^f1]
+On 11 March 1999 Infosys became the first company from India to list its shares in the United States. It sold American depositary shares, certificates that let Americans trade a foreign share in dollars, on Nasdaq at $34 each and raised about $61 million. Seven founders had started it in 1981, and by then it wrote and maintained software from offices in Bangalore for clients that were mostly in North America. Its prospectus put the business model in two lines: it did about 80% of its project work in India, where a software professional earned about 15% of the American wage.[^f1]
 
-What did that gap do for the business once Wall Street was paying attention? Infosys's revenue grew about seventyfold in sixteen years, and it kept close to 30 cents of every dollar as operating profit, more than twice as much as Accenture. A company that sells hours of skilled work earns the difference between what the client pays for an hour and what the engineer costs, so a wide wage gap meant high margins as long as the gap lasted. The figures are Infosys's yearly accounts for the years to March 1999 to 2025, and its share price in Mumbai from the day of the Nasdaq listing to the end of 2025.
+What did that gap do for the business once Wall Street was paying attention? Infosys's revenue grew about seventyfold in sixteen years, and it kept close to 30 cents of every dollar as operating profit, more than twice as much as Accenture. A company that sells hours of skilled work earns the difference between what the client pays for an hour and what the engineer costs, so a wide wage gap meant high margins as long as the gap lasted. The figures are Infosys's accounts for each year to March from 1999 to 2025, and its share price in Mumbai from the day of the Nasdaq listing to the end of 2025.
 
 ## A Third More Every Year, Until 2008
 
@@ -54,11 +54,11 @@ growth = income["Revenue"].pct_change().loc["2000":"2015"]
 
 **For a decade revenue grew by a third or more almost every year, from about $120 million in the year to March 1999 to $4.2 billion in the year to March 2008.** The first real stop came with the financial crisis of 2008, when banks and other large clients cut their technology budgets. In the year to March 2010 revenue grew by only 3%.
 
-It picked up again after that, to $8.7 billion in the year to March 2015, but never at the old pace. A company selling 8 billion dollars of work a year has to win far more new contracts to grow by a third than one selling half a billion, and by then it was competing for them with Tata Consultancy Services, Wipro, Cognizant and Accenture, which had all built large teams in India of their own.
+Growth picked up again after that, and revenue reached $8.7 billion in the year to March 2015, but it never grew at the old pace. A company selling 8 billion dollars of work a year has to win far more new contracts to grow by a third than one selling half a billion, and by then it was competing for them with Tata Consultancy Services, Wipro, Cognizant and Accenture, which had all built large teams in India of their own.
 
 ## Thirty Cents of Every Dollar
 
-The operating margin is operating profit, what is left of revenue after salaries and running costs but before interest and tax, as a share of revenue. For a company that sells the time of its people it shows how much more the client pays for an hour than that hour costs. Accenture, the largest of the Western firms selling the same kind of work, kept a much smaller share:
+The operating margin is operating profit, what is left of revenue after salaries and running costs but before interest and tax, as a share of revenue. For a company that sells the time of its people, it shows how much more the client pays for an hour than that hour costs. Accenture, the largest of the Western firms selling the same kind of work, kept a much smaller share:
 
 {% capture code_margins %}
 ```python
@@ -84,13 +84,13 @@ accenture = accenture.loc["2002":"2025"]
 
 **Until the year to March 2012 Infosys kept between 27 and 33 cents of every dollar as operating profit, while Accenture kept 10 to 13.** Infosys also grew far faster than Accenture, so the high margin wasn't bought by holding back on growth. My reading is that the wage gap paid for both. An engineer in Bangalore could be billed out well below the rate of an American one and still leave Infosys a larger share of the fee than Accenture kept on staff it paid Western salaries.
 
-The margin started to slip in the years to March 2013 and 2014, to about 24%. Salaries in Indian IT had risen quickly through the 2000s, and with so many firms selling the same offshore model, clients could push prices down. In June 2014 the board named Vishal Sikka, who came from the German software company SAP, as its first chief executive who wasn't one of the founders, after what Bloomberg called four years of tight margins.[^sikka]
+The margin started to slip after the year to March 2012, and by the year to March 2014 it was about 24%. Salaries in Indian IT had risen quickly through the 2000s, and with so many firms selling the same offshore model, clients could push prices down. In June 2014 Infosys named Vishal Sikka, who came from the German software company SAP, as its chief executive. He was the first one who wasn't a founder, and he arrived after what Bloomberg called four years of tight margins.[^sikka]
 
-The margin never went back to 30%. In the year to March 2025 Infosys sold $19.3 billion of work, more than twice as much as ten years earlier, and kept 21% of it as operating profit, against 15% at Accenture. The gap between the two had narrowed to about a third of what it was, which is what you would expect once a cost advantage is open to every competitor.
+The margin never went back to 30%. In the year to March 2025 Infosys sold more than twice as much work as ten years earlier, and kept 21% of it as operating profit, against 15% at Accenture. The gap between the two had narrowed to about a third of what it had been in the 2000s, which is what you would expect once a cost advantage is open to every competitor.
 
 ## The Shares Ran Eight Times Ahead, Then Lost 83%
 
-Investors in the American listing saw a company growing by more than half a year at a time when anything connected to computers and the internet was in demand. The shares in Mumbai, where Infosys had been listed since 1993, moved with them:
+Investors who bought the American shares saw a company that was growing by more than 50% a year, at a time when anything connected to computers and the internet was in demand. The share price in Mumbai, where Infosys had been listed since 1993, soon showed that enthusiasm:
 
 {% capture code_price %}
 ```python
@@ -110,9 +110,11 @@ to_2015 = rebased.loc[:"2015-12-31"]
 {% endcapture %}
 {% include ft-chart.html id="inf-price" src="/assets/data/article-charts.json" label="Share price of Infosys in Mumbai against the Sensex, 11 March 1999 set to 100, 1999 to 2015 and 1999 to 2025" code=code_price mcp="What were the closing prices of Infosys (INFY.NS) and the Sensex (^BSESN) on 11 March 1999, 7 March 2000, 3 October 2001, 31 December 2015 and 31 December 2025?" %}
 
-**In the twelve months after the listing the share price rose eightfold, and by October 2001 it had lost 83% of that peak.** The Sensex, the main index of the Bombay Stock Exchange, rose by about half over the same first year. Revenue kept growing through the crash, by about a third in the year to March 2002, so the business didn't shrink. What fell away was the price investors had been willing to pay for it in the spring of 2000.
+**In the twelve months after the listing the share price rose eightfold, and by October 2001 it had fallen 83% from its high.** The Sensex, the main index of the Bombay Stock Exchange, rose by about half over the same first year. Revenue kept growing through the crash, by about a third in the year to March 2002, so the business didn't shrink. What fell away was the price investors had been willing to pay for it in the spring of 2000.
 
-It took until April 2006 for the share price to pass its peak of March 2000, even though revenue had grown about tenfold in between. The crash of 2008, after the collapse of Lehman Brothers, took about a third off the shares in three months, and by the end of 2009 they were higher than before it. At the end of 2015 they stood at about 22 times their level of the listing day, against about 7 times for the Sensex, and at the end of 2025 at about 65 times, against 23 times.
+It took until April 2006 for the share price to pass its peak of March 2000, even though revenue had grown about tenfold in between. The crash of 2008, after the collapse of Lehman Brothers, took about a third off the shares in three months, and by the end of 2009 they were higher than before it.
+
+Over the whole period the shares still did far better than the market. At the end of 2015 they stood at about 22 times their level of the listing day, against about 7 times for the Sensex, and at the end of 2025 at about 65 times, against 23 times.
 
 ## Then and Now: EPAM and the War in Ukraine
 
@@ -137,9 +139,9 @@ rebased = close / close.iloc[0] * 100
 {% endcapture %}
 {% include ft-chart.html id="inf-then-now" src="/assets/data/article-charts.json" label="Share price of EPAM Systems against the S&P 500, 8 February 2012 set to 100, 2012 to 2022" code=code_then_now mcp="What were the closing prices of EPAM Systems (EPAM) and the S&P 500 (^GSPC) on 8 February 2012, 8 November 2021, 23 February 2022, 7 March 2022 and 30 December 2022?" %}
 
-**EPAM's share price fell by more than half in the eight trading days after the invasion.** Its 14,000 staff in Ukraine were suddenly in a war zone, and within days Western governments put sanctions on Russia, where thousands more of its engineers worked. On 4 March 2022 EPAM said it would stop serving customers in Russia and set aside $100 million to support its people in Ukraine and their families.[^epampr] Revenue still grew in 2022, but fell slightly in 2023, and the shares ended 2022 at less than half of their record of November 2021.
+**EPAM's share price fell by more than half in the eight trading days after the invasion.** Its 14,000 staff in Ukraine were suddenly in a war zone, and within days Western governments put sanctions on Russia, where thousands more of its engineers worked. On 4 March 2022 EPAM said it would stop serving customers in Russia and set aside $100 million to support its people in Ukraine and their families.[^epampr] Revenue still grew in 2022 and fell slightly in 2023. The shares, however, ended 2022 at less than half of their record of November 2021.
 
-EPAM never earned margins like those of Infosys, at around 12 to 15% of revenue, but it was built on the same idea. A company that sells skilled hours from a cheaper country earns its margin from where its people work, and that is also where its risk is. For Infosys it showed slowly, as Indian wages caught up and rivals copied the model. For EPAM it came in two weeks. With an outsourcer I would watch the operating margin as a measure of what is left of the wage gap, and how much of the staff works in one country.
+EPAM never earned margins like those of Infosys. Its operating margin was around 12 to 15%, but the company was built on the same idea. A company that sells skilled hours from a cheaper country earns its margin from where its people work, and that is also where its risk is. For Infosys that risk showed slowly, as Indian wages caught up and rivals copied the model. For EPAM it arrived within two weeks. If I were following an outsourcer, I would watch the operating margin, which shows what is left of the wage gap, and how much of the staff works in one country.
 
 [^f1]: [Infosys Technologies, prospectus for the American depositary shares (Form 424B4), March 1999](https://www.sec.gov/Archives/edgar/data/0001067491/000101287099000740/0001012870-99-000740.txt){:target="_blank"}
 [^sikka]: [Bloomberg, "Infosys Hires Ex-SAP Executive as CEO to Revive Margins", 12 June 2014](https://www.bloomberg.com/news/articles/2014-06-12/infosys-names-sikka-ceo-after-four-years-of-tight-margins){:target="_blank"}
@@ -148,7 +150,7 @@ EPAM never earned margins like those of Infosys, at around 12 to 15% of revenue,
 
 ### Data and method
 
-**Source:** the yearly accounts of Infosys (INFY) for the years to March 1999 to March 2025 and of Accenture (ACN) for the years to August 2002 to August 2025, and EPAM Systems' (EPAM) daily prices with the S&P 500 (^GSPC) from 8 February 2012 to 30 December 2022, all from FinancialModelingPrep; Infosys's daily share price in Mumbai (INFY.NS) and the Sensex (^BSESN) from 11 March 1999 to 31 December 2025 from Yahoo Finance. The listing, the founders, the share of work done in India and the wage comparison follow the 1999 prospectus; the change of chief executive and EPAM's staff and response to the war follow the sources above.
+**Source:** the yearly accounts of Infosys (INFY) for each year to March from 1999 to 2025 and of Accenture (ACN) for each year to August from 2002 to 2025, and EPAM Systems' (EPAM) daily prices with the S&P 500 (^GSPC) from 8 February 2012 to 30 December 2022, all from FinancialModelingPrep; Infosys's daily share price in Mumbai (INFY.NS) and the Sensex (^BSESN) from 11 March 1999 to 31 December 2025 from Yahoo Finance. The listing, the founders, the share of work done in India and the wage comparison follow the 1999 prospectus; the change of chief executive and EPAM's staff and response to the war follow the sources above.
 
 **How the series is built:** Infosys reports in US dollars to the SEC, for years that end on 31 March; the data labels each year by the year it starts in, and the charts and text move it to the year it ends in (2015 is the year to 31 March 2015). Accenture's years end on 31 August. Operating profit is revenue minus the cost of the services sold and the running costs, before interest and tax. Share prices are adjusted for splits and bonus shares and leave out cash dividends.
 

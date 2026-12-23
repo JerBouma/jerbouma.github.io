@@ -336,7 +336,7 @@
      "type": "line",
      "format": "percent",
      "area": true,
-     "subtitle": "Compounded return per year over the ten years to each month, percentage points, June 1936 to December 2025",
+     "subtitle": "Compounded return per year over the ten years to each month, percentage points, July 1936 to December 2025",
      "x": [
       "1936-07",
       "1936-08",
@@ -2730,14 +2730,14 @@
     }
    ],
    "note": [
-    "Equal weight was ahead in 63 of 99 calendar years and in 91% of the rolling ten-year windows (monthly, from June 1936). Equal-weighted large stocks: the average of Kenneth French's three big portfolios (companies above the NYSE median size, split into growth, neutral and value), each with equal weights and rebalanced every June; the market: French's cap-weighted return of all NYSE, AMEX and NASDAQ stocks."
+    "Equal weight was ahead in 63 of 99 calendar years and in 91% of the rolling ten-year windows (monthly, from July 1936). Equal-weighted large stocks: the average of Kenneth French's three big portfolios (companies above the NYSE median size, split into growth, neutral and value), each with equal weights and rebalanced every June; the market: French's cap-weighted return of all NYSE, AMEX and NASDAQ stocks."
    ]
   },
   "eqw-tilts": {
    "type": "bar",
    "title": "Where the lead of equal-weighted large US stocks came from",
    "subtitle": "Average yearly return over the cap-weighted market, percentage points, July 1963 to December 2025",
-   "source": "Kenneth French Data Library, portfolios formed on size and book-to-market; data to 31 December 2025 and Fama-French factors",
+   "source": "Kenneth French Data Library, portfolios formed on size and book-to-market, and Fama-French factors; data to 31 December 2025",
    "format": "percent",
    "x": [
     "More market risk",
@@ -3680,7 +3680,7 @@
    "type": "bar",
    "title": "Lead of equal weight over the cap-weighted market, by period and test",
    "subtitle": "Compounded return per year minus that of the cap-weighted market, percentage points",
-   "source": "Kenneth French Data Library, portfolios formed on size and book-to-market; data to 31 December 2025; Daily adjusted prices of RSP and SPY via FinancialModelingPrep; data to 31 December 2025",
+   "source": "Kenneth French Data Library, portfolios formed on size and book-to-market; daily adjusted prices of RSP and SPY via FinancialModelingPrep; data to 31 December 2025",
    "format": "percent",
    "x": [
     "1926 to 2002",

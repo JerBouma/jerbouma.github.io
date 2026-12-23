@@ -30,13 +30,17 @@ cover:
 
 From 1963 to 2025 a US portfolio with 60% of its money in shares and 40% in ten-year Treasury bonds took almost nine tenths of its risk from the shares. The bonds, with two fifths of the money, added only about a tenth of the ups and downs.
 
-Risk parity turns that around. It gives every asset the same share of the risk and borrows to get the return back up. Over the whole period that worked, but only just. Borrowed up to the same risk as the 60/40, risk parity returned 10.3% a year after costs against 9.1%, a gap that could simply be chance. The lead came from the commodity boom of the 1970s and the long fall in interest rates after 1981, and since 2013 the 60/40 has done better.
+Risk parity turns that around. It gives every asset the same share of the risk and borrows to get the return back up. Over the whole period that worked, but only just. With enough borrowing to carry the same risk as the 60/40, risk parity returned 10.3% a year after costs against 9.1%, a gap that could simply be chance. The lead came from the commodity boom of the 1970s and the long fall in interest rates after 1981, and since 2013 the 60/40 has done better.
 
-None of this goes against the textbook. Spreading the risk did lower it: without borrowing, risk parity swung about half as much as the 60/40. Shares also earned the most of the three assets, which is why risk parity has to borrow to keep up. The question is whether the safer assets, held with borrowed money, paid more for the risk they carried. I use Kenneth French's US stock market and Treasury bill returns, ten-year Treasury bonds priced from Robert Shiller's yields and 20 commodities from the World Bank, monthly from 1960 to 2025, and the yearly returns of shares and government bonds in 16 markets from 1900 to 2020. The test doesn't cover inflation-linked bonds, credit or the record of any risk parity fund.
+None of this goes against the textbook. Spreading the risk did lower it: without borrowing, risk parity swung about half as much as the 60/40. Shares also earned the most of the three assets, which is why risk parity has to borrow to keep up. The question is whether the safer assets, held with borrowed money, paid more for the risk they carried.
+
+I use Kenneth French's US stock market and Treasury bill returns, ten-year Treasury bonds priced from Robert Shiller's yields and 20 commodities from the World Bank, monthly from 1960 to 2025, and the yearly returns of shares and government bonds in 16 markets from 1900 to 2020. The test doesn't cover inflation-linked bonds, credit or the record of any risk parity fund.
 
 ## Shares Carry Almost All the Risk of a 60/40
 
-Bridgewater launched an early portfolio built on the idea, [All Weather](https://www.bridgewater.com/research-and-insights/the-all-weather-story){:target="_blank"}, in 1996, for the trust assets of its founder Ray Dalio. The name came later, from Edward Qian of PanAgora in [Risk Parity Portfolios: Efficient Portfolios Through True Diversification](https://www.panagora.com/assets/PanAgora-Risk-Parity-Portfolios-Efficient-Portfolios-Through-True-Diversification.pdf){:target="_blank"} (2005). If you were advised to place over 90% of your eggs in one basket, he asked, would you call that diversified? His point was that the money and the risk of a portfolio are split very differently. Risk here is volatility, how widely returns swing around their average, and an asset's share of it is how much of the portfolio's swings it causes. In a 60/40 portfolio the shares cause nearly all of them:
+Bridgewater launched [All Weather](https://www.bridgewater.com/research-and-insights/the-all-weather-story){:target="_blank"}, an early portfolio built on the idea, in 1996 for the trust assets of its founder Ray Dalio. The name 'risk parity' came later, from Edward Qian of PanAgora in [Risk Parity Portfolios: Efficient Portfolios Through True Diversification](https://www.panagora.com/assets/PanAgora-Risk-Parity-Portfolios-Efficient-Portfolios-Through-True-Diversification.pdf){:target="_blank"} (2005). If you were advised to place over 90% of your eggs in one basket, he asked, would you call that diversified? His point was that the money and the risk of a portfolio are split very differently.
+
+Risk here is volatility, how widely returns swing around their average, and an asset's share of it is how much of the portfolio's swings it causes. In a 60/40 portfolio the shares cause nearly all of them:
 
 {% capture code_risk %}
 ```python
@@ -140,11 +144,11 @@ fund_weights = funds.portfolio.get_risk_parity_weights(period="monthly")
 
 **From 1963 to 2025 shares carried almost nine tenths of the risk of the 60/40.** They moved more than twice as much as the bonds, so they set the course of the whole portfolio, as they did for most of the last century. The share was lowest in the early 1980s, when bond prices swung with the record interest rates of those years, and even then it was about seven tenths.
 
-Spreading the money evenly doesn't fix this. With a third in each of shares, bonds and commodities, shares still carried almost two thirds of the risk. To give each asset the same share of the risk, only about a sixth of the money could go into shares, half into bonds and a third into commodities.
+Spreading the money evenly doesn't fix this. With a third in each of shares, bonds and commodities, shares still carried almost two thirds of the risk. To give each asset the same share of the risk, only about a sixth of the money could go into shares, with half in bonds and a third in commodities.
 
 ## At the Same Risk, Risk Parity Returned a Little More
 
-A portfolio with that little in shares is safe, but it also earns less. Clifford Asness, Andrea Frazzini and Lasse Pedersen of AQR made the case for borrowing in [Leverage Aversion and Risk Parity](https://www.aqr.com/Insights/Research/Journal-Article/Leverage-Aversion-and-Risk-Parity){:target="_blank"} (Financial Analysts Journal, 2012). Many investors can't or won't borrow, they argued, so they buy riskier assets to reach their return, and those assets end up paying less for the risk than the safe ones. So I let risk parity borrow until it swung as much as the 60/40. It pulled ahead in the 1970s and stayed there:
+A portfolio with that little in shares is safer, but it also earns less. Clifford Asness, Andrea Frazzini and Lasse Pedersen of AQR made the case for borrowing in [Leverage Aversion and Risk Parity](https://www.aqr.com/Insights/Research/Journal-Article/Leverage-Aversion-and-Risk-Parity){:target="_blank"} (Financial Analysts Journal, 2012). Many investors can't or won't borrow, they argued, so they buy riskier assets to reach the return they want. Those riskier assets end up paying less for their risk than the safe ones. So I let risk parity borrow until it swung as much as the 60/40. It pulled ahead in the 1970s and stayed there:
 
 {% capture code_value %}
 ```python
@@ -243,13 +247,13 @@ money_per_dollar = held.sum(axis=1).mean()
 
 **At the same risk, risk parity returned 10.3% a year and the 60/40 9.1%.** To reach that risk it held on average about two dollars in assets for every dollar of its own, most of the extra in bonds and commodities, and paid a little more than the Treasury bill rate on what it borrowed.
 
-Even so, a gap of about a point a year could simply be chance, because the difference between the two portfolios swung a lot from one year to the next. Their worst falls were about as deep: for the 60/40 in 1973 and 1974, and for risk parity in 2008, the year Lehman Brothers failed, when commodities fell almost as far as shares.
+Still, a gap of about a point a year could simply be chance, because the difference between the two portfolios swung a lot from one year to the next. Their worst falls were about as deep: for the 60/40 in 1973 and 1974, and for risk parity in 2008, the year Lehman Brothers failed, when commodities fell almost as far as shares.
 
 Without borrowing, risk parity swung about half as much as the 60/40 and its worst fall was half as deep. That is the part of the idea that is simply diversification.
 
 ## After 2012 the 60/40 Pulled Ahead
 
-Over six decades the lead looks like one result, but it came in two stretches, and the years after 2012 went the other way:
+Over six decades the lead looks like a single result, but it was built in two stretches before 2013, and after that the 60/40 did better:
 
 {% capture code_periods %}
 ```python
@@ -353,13 +357,13 @@ portfolios_per_year = (1 + pd.DataFrame({"60/40": sixty, "Risk parity, same risk
 
 The early lead came from commodities. In 1973, the year of the OPEC oil embargo, commodity prices rose by more than three quarters and risk parity gained almost half, while shares fell.
 
-The second stretch belonged to bonds. In 1981, with Paul Volcker's Federal Reserve fighting inflation, the ten-year yield reached 15%, and over the next three decades it fell to a few percent. Risk parity held far more bonds than the 60/40, by 2012 about $1.40 for every dollar of its own, so every fall in yields helped it more.
+The second stretch belonged to bonds. In 1981, with Paul Volcker's Federal Reserve fighting inflation, the ten-year yield reached 15%, and over the next three decades it fell to a few percent. Risk parity held far more bonds than the 60/40, by 2012 about $1.40 for every dollar of its own, so every fall in yields helped it more than the 60/40.
 
 That large bond position is what hurt in 2022, when inflation reached its highest level in four decades and the Federal Reserve raised interest rates quickly. Shares and bonds fell together, and risk parity lost more than the 60/40.
 
 ## With Shares and Bonds Alone the Record Is Weak
 
-The AQR paper tested shares and bonds without commodities, and a century of data in 16 markets is a stricter test for that version. To compare portfolios that swing by different amounts, I use the return per unit of risk: the return above Treasury bills divided by the volatility. Before the 1980s the bonds that risk parity borrowed for were often the weak part of a portfolio:
+The AQR paper tested shares and bonds without commodities, and a century of data in 16 markets is a stricter test for that version. To compare portfolios that swing by different amounts, I use the return per unit of risk: the return above Treasury bills divided by the volatility. Before the 1980s the bonds that risk parity borrowed money to buy were often the weak part of a portfolio:
 
 {% capture code_countries %}
 ```python
@@ -527,13 +531,13 @@ per_calendar_year = (1 + pd.DataFrame({"60/40": sixty, "Risk parity, same risk":
 
 **With borrowing at about one and a half points above the bill rate, risk parity returned no more than the 60/40.** Every extra half point of cost took about half a point a year off its return.
 
-The commodities hold a second catch. The basket is an average of World Bank prices that no investor could buy as such, and the futures most funds use have often earned less than the price change. Leave the commodities out and the lead goes with them: risk parity of shares and bonds alone returned about 8% a year at the same risk, against about 9% for the 60/40. So the whole gain came from the commodities, and from a price index rather than from a fund anyone held.
+The commodities hold a second catch. The basket is an average of World Bank prices that no investor could buy as such, and the futures most funds use have often earned less than the price change. Leave the commodities out and the lead goes with them: risk parity of shares and bonds alone returned about 8% a year at the same risk, against about 9% for the 60/40. So over the whole period the gain depended on the commodities, and on a price index rather than a fund anyone held.
 
 ## What This Means for a Portfolio Allocation
 
 I would take two things from the record. The first is the measurement Qian started with: a portfolio's money and its risk are two different splits, and a 60/40 portfolio is mostly a bet on shares. That held in every period here, and it is worth showing next to the weights in any allocation report.
 
-The second is that the extra return of risk parity came from borrowed bonds and from commodities, and it depended on the period. Its lead over six decades could be chance, it fell behind the 60/40 after the idea was published, and without commodities it lost in nearly every market before 1982. A stress test for a risk parity portfolio should therefore include a year like 2022, when shares and bonds fell together as inflation rose, applied to the full borrowed bond position, and a rise in the cost of that borrowing.
+The second is that the extra return of risk parity came from borrowed bonds and from commodities, and it depended on the period. Its lead over six decades could be chance and it fell behind the 60/40 after the 2012 AQR paper. Without commodities it also trailed the 60/40 in nearly every market before 1982. A stress test for a risk parity portfolio should therefore include two things. One is a year like 2022, when shares and bonds fell together as inflation rose, applied to the full bond position, including the borrowed part. The other is a rise in the cost of that borrowing.
 
 What would change my mind is a clear lead per unit of risk at realistic borrowing costs after 2012, in more markets than the United States. Without that, I would use risk parity as a way to measure and spread risk, and leave the higher return out of the plan.
 

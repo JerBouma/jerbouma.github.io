@@ -26,7 +26,7 @@ cover:
 
 In 1907 Paul Warburg, a German-born banker in New York, wrote in the New York Times that the American financial system was at about the same point that Europe had reached in the time of the Medicis.[^warburg] It was quite a thing to say about one of the fastest growing economies in the world. But the country had thousands of banks and no central bank, so when people lost faith in those banks, nobody had the task of helping them.
 
-A few months later the panic of 1907 broke out in New York. This is the story of why a country that had let one national bank close decided to build another, and of what happened the first time it was really needed.
+A few months later the panic of 1907 broke out in New York. This is the story of why a country that had let its national bank close decided to build a new one, and of what happened the first time it was really needed.
 
 ## A President Who Did Not Trust Banks
 
@@ -58,15 +58,15 @@ crisis_years = {country: [str(year) for year in crises.index[crises[country] == 
 
 **By 1907 the United States had been through ten banking crises in less than a century.**
 
-Behind each of those steps is a story like that of 1873, when too many railroads had been built with borrowed money. Jay Cooke and Co., a bank that had put a lot into one of them, went under, and the New York Stock Exchange closed for the first time in its history. The panic spread to banks as far away as Illinois and was blamed for the depression that followed.
+Behind each of those crises is a story like that of 1873, when too many railroads had been built with borrowed money. Jay Cooke and Co., a bank that had put a lot into one of them, went under, and the New York Stock Exchange closed for the first time in its history. The panic spread to banks as far away as Illinois and was blamed for the depression that followed.
 
-Britain had known panics of its own, and in 1866 it was level with the United States in this count. That year Overend and Gurney, a London firm that everybody trusted, collapsed, and the Bank of England lent out almost everything it had. Walter Bagehot, the editor of The Economist, drew the lesson in 1873: a central bank should keep a large reserve and lend from it "very freely in periods of panic".[^bagehot] From then until the First World War Britain had half as many crisis years as the United States. The count can't prove that lending made the difference.
+Britain had known panics of its own, and in 1866 it had had as many crisis years since 1800 as the United States. That year Overend and Gurney, a London firm that everybody trusted, collapsed, and the Bank of England lent out almost everything it had. Walter Bagehot, the editor of The Economist, drew the lesson in 1873: a central bank should keep a large reserve and lend from it "very freely in periods of panic".[^bagehot] From then until the First World War Britain had half as many crisis years as the United States. These counts can't prove that the Bank of England's lending made the difference.
 
-The count did not stop at the founding of the Federal Reserve, although it has gone up more slowly since. In 2025 it stood at 14 for the United States, and the last step is the financial crisis that began in 2007.
+The crises did not stop when the Federal Reserve was founded, although they have come less often since. By 2025 the count for the United States stood at 14, and the latest crisis is the one that began in 2007.
 
 ## The Same Dollar Was Promised Several Times
 
-A bank promises to pay cash on demand and keeps only part of it in the vault. That works on any ordinary day. In the late nineteenth century Americans brought more and more of their money to the bank, and the cash did not keep up. The dollars of money, mostly deposits, for every dollar of cash:
+A bank promises to pay cash on demand but keeps only part of that cash in the vault. That works on any ordinary day. In the late nineteenth century Americans brought more and more of their money to the bank, and the cash did not keep up. The dollars of money, mostly deposits, for every dollar of cash:
 
 {% capture code_money %}
 ```python
@@ -95,7 +95,7 @@ A fixed exchange rate has the same weakness, as Mexico found out [with the peso 
 
 ## Every Autumn the Harvest Emptied New York's Vaults
 
-The strain came back every year. In the autumn farmers needed cash to bring their crops to market, so the country banks asked New York for their money. New York had lent much of it to stockbrokers, who used it to buy shares. With no way to make more notes, the only thing that could give was the price of borrowing. Short-term interest rates in the United States and in the United Kingdom:
+The strain came back every year. In the autumn farmers needed cash to bring their crops to market, so the country banks asked New York for their money. New York had lent much of it to stockbrokers, who used it to buy shares. With no way to make more notes quickly, the only thing that could give was the price of borrowing. Short-term interest rates in the United States and in the United Kingdom:
 
 {% capture code_rates %}
 ```python
@@ -117,11 +117,11 @@ swing_after = rates.diff().abs().loc["1916":"1929"].mean()
 
 **Until the First World War the American rate moved almost twice as much from one year to the next as the British one.**
 
-A loan could be cheap one year and very expensive the next. Higher rates also lowered the value of what the banks owned just when their depositors wanted cash, and anyone who doubted a bank had every reason to be at the counter before the others. It is why panics tended to come in the autumn.
+A loan could be cheap one year and very expensive the next. When rates jumped, what the banks owned also lost value, just when their depositors wanted cash. Anyone who doubted a bank then had every reason to be at the counter before the others. That is why panics tended to come in the autumn.
 
 ## Wall Street Turned to J.P. Morgan
 
-In October 1907 two speculators, F. Augustus Heinze and Charles Morse, tried to corner the shares of a copper company and lost a fortune.[^panic] Depositors ran from the banks connected to them, and then it came out that the president of the Knickerbocker Trust Company was an associate of Morse. Trust companies did much the same as banks, but kept far less cash. The run on the Knickerbocker came at a bad moment, because share prices had already been falling for a year:
+In October 1907 two speculators, F. Augustus Heinze and Charles Morse, tried to corner the shares of a copper company, which means buying up so many that others have to pay their price, and lost a fortune.[^panic] Depositors rushed to take their money out of the banks connected to them, and then it came out that the president of the Knickerbocker Trust Company was an associate of Morse. Trust companies did much the same as banks, but kept far less cash. The run on the Knickerbocker came at a bad moment, because share prices had already been falling for a year:
 
 {% capture code_panic %}
 ```python
@@ -201,9 +201,9 @@ unemployment = economics.get_unemployment_rate(countries=["United States"], peri
 
 There was even more cash than before. What vanished were deposits, because banks failed and people who still had money preferred to keep it at home. Prices fell along with it, which made every debt harder to pay back.
 
-The Federal Reserve had the tools to lend, but most American banks had never joined it, and the twelve Reserve Banks could not agree on whether those outsiders were their problem. Atlanta thought they were and rushed cash to the towns where people were queuing. St. Louis refused, and hundreds of banks in its district failed. The Federal Reserve's own history calls letting the money supply shrink its "most serious sin of omission".[^sin] It ended in March 1933, when President Roosevelt, in office for little more than a day, closed every bank in the country to stop the runs.
+The Federal Reserve had the tools to lend, but most American banks had never joined it, and the twelve Reserve Banks could not agree on whether those outsiders were their problem. The Reserve Bank in Atlanta thought they were and rushed cash to the towns where people were queuing. The one in St. Louis refused, and hundreds of banks in its district failed. The Federal Reserve's own history calls letting the money supply shrink its "most serious sin of omission".[^sin] The panic ended in March 1933, when President Roosevelt, in office for little more than a day, closed every bank in the country to stop the runs.
 
-When a banking system is under strain, I would look at the amount of money for every dollar of cash. It creeps up for decades as long as people trust their banks, and when it drops within a year or two, they are taking their deposits out.
+When a banking system is under strain, I would look at the amount of money for every dollar of cash. It creeps up for decades as long as people trust their banks. When it drops within a year or two, they are taking their deposits out.
 
 [^warburg]: [Federal Reserve History, the Jekyll Island conference](https://www.federalreservehistory.org/essays/jekyll-island-conference){:target="_blank"}
 [^bagehot]: [Walter Bagehot, Lombard Street (1873)](https://www.gutenberg.org/cache/epub/4359/pg4359.txt){:target="_blank"}

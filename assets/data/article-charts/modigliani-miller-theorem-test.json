@@ -84,7 +84,7 @@
   "mm-within": {
    "type": "bar",
    "title": "Change in the beta of a company's shares when its leverage changes",
-   "subtitle": "Beta against the company's own average by fifth on the company's leverage against its own average, from its years with the least to the most debt, measured and as Hamada's formula predicts, S&P 500 members outside financials and real estate, fiscal years 2000 to 2023",
+   "subtitle": "Change in beta from the company's own average, measured and as Hamada's formula predicts, by fifth from its years with the least debt to those with the most, S&P 500 members outside financials and real estate, fiscal years 2000 to 2023",
    "source": "S&P 500 members, financial statements and daily prices via FinancialModelingPrep; data to 31 December 2025",
    "format": "ratio",
    "x": [

@@ -13,7 +13,7 @@ collection: article
 tags: [Risk & Derivatives, Tested on Data]
 share: true
 series: ideas
-standfirst: "Black-Scholes gives every strike the same volatility. After the 1987 crash, S&P 500 options charged more for protection against a fall. Over 36 years of data, I tested whether the falls they priced in came."
+standfirst: "Black-Scholes assumes one volatility, or size of swings, for every option. After the 1987 crash, S&P 500 options started to charge more for protection against a fall. With 36 years of data, I tested whether the falls they priced in came."
 key_points:
   - "From 1990 to 2025, S&P 500 options priced a large fall over the next month as more than three times as likely as Black-Scholes, with its bell curve of returns, allows. They charged extra for that protection on every single day."
   - "Measured against the swings the market had just shown, such falls came about twice as often as the bell curve says and about half as often as options priced. Crash protection cost more than it paid out, as insurance does."
@@ -28,15 +28,15 @@ cover:
   license: "https://creativecommons.org/publicdomain/zero/1.0/"
 ---
 
-From January 1990 to December 2025, S&P 500 options priced the chance of a large fall over the next 30 days at 8.4% on an average day. A large fall here is one of more than two standard deviations, which traders call a 'two-sigma' fall. The standard deviation is the typical size of the market's swing over such a month, so this is a fall of about twice that. The Black-Scholes model, with its bell curve of returns, puts the chance at 2.3%.
+An option on the S&P 500 is the right to buy or sell the index at a fixed price, the strike, on a set date. A put, the right to sell, pays out when the market falls, so investors use it as insurance. The prices of these options show what chance the market puts on a large fall. From January 1990 to December 2025 the options priced a large fall over the next 30 days at 8.4% on an average day. The Black-Scholes model, the textbook formula for pricing options, assumes that returns follow a bell curve and puts that chance at 2.3%. A large fall here is one of more than two standard deviations, which traders call a 'two-sigma' fall: about twice the typical size of the market's swing over such a month.
 
 What do option prices say about crash fears, and were they right? The textbooks say that stock returns have more large falls than the bell curve allows, and protection against them costs more than it pays out on average, as insurance does. The data agrees with both. Measured against the swings the market had just shown, large falls came about twice as often as Black-Scholes expects, and about half as often as options priced.
 
-How often the falls came depends on that yardstick, which I come back to at the end. Measured against the VIX, the volatility priced in the options themselves, they came even less often than the bell curve says, because the VIX was usually higher than the swings that followed. I use the Cboe SKEW index, the VIX and the S&P 500 from 1990 to 2025. Whether crash protection is worth its price is a different question, since that also depends on how deep the falls go and what a portfolio can bear.
+How often the falls came depends on that yardstick, which I come back to at the end. Measured against the VIX, the size of the swings that option prices expect, they came even less often than the bell curve says, because the VIX was usually higher than the swings that followed. I use the S&P 500 and two indices of Cboe, the Chicago options exchange, from 1990 to 2025: the SKEW index and the VIX. Whether crash protection is worth its price is a different question, since that also depends on how deep the falls go and what a portfolio can bear.
 
 ## Options Always Charged Extra for Protection Against a Fall
 
-Fischer Black and Myron Scholes priced an option in [The Pricing of Options and Corporate Liabilities](https://doi.org/10.1086/260062){:target="_blank"} (Journal of Political Economy, 1973) by assuming that returns follow a bell curve with one constant volatility. Read back from market prices, that means every option on the S&P 500 should show the same implied volatility, whatever its strike. Before October 1987 the options came close to that. After the crash, puts that pay out in a fall became more expensive than calls that pay out in a rise of the same size, and the curve of implied volatilities tilted. Cboe's [SKEW white paper](https://cdn.cboe.com/resources/indices/documents/SKEWwhitepaperjan2011.pdf){:target="_blank"} describes it as a smile that "lost its symmetry". David Bates called it [post-'87 crash fears](https://doi.org/10.1016/S0304-4076%2899%2900021-4){:target="_blank"} (Journal of Econometrics, 2000) and found that the options priced in returns that leaned strongly towards falls.
+Fischer Black and Myron Scholes priced an option in [The Pricing of Options and Corporate Liabilities](https://doi.org/10.1086/260062){:target="_blank"} (Journal of Political Economy, 1973) by assuming that returns follow a bell curve with one constant volatility, meaning swings of the same typical size. Their formula can also be run backwards, from the market price of an option to the volatility that the price assumes, which is called the implied volatility. If the model were right, every option on the S&P 500 would show the same implied volatility, whatever its strike. Before the crash of October 1987 the options came close to that. After it, puts, which pay out in a fall, became more expensive than calls, the right to buy, which pay out in a rise of the same size. The implied volatilities now differed from strike to strike, in a tilted curve known as the volatility smile. Cboe's [SKEW white paper](https://cdn.cboe.com/resources/indices/documents/SKEWwhitepaperjan2011.pdf){:target="_blank"} describes it as a smile that "lost its symmetry". David Bates called it [post-'87 crash fears](https://doi.org/10.1016/S0304-4076%2899%2900021-4){:target="_blank"} (Journal of Econometrics, 2000) and found that the options priced in returns that leaned strongly towards falls.
 
 Cboe measures that tilt with the SKEW index. Skewness says whether returns lean to one side, and a negative skewness means large falls are more likely than rises of the same size. SKEW reads the skewness of the S&P 500's 30-day return from option prices, using the method of Gurdip Bakshi, Nikunj Kapadia and Dilip Madan. It is set at 100 for a bell curve, the Black-Scholes case, and rises the more the options lean towards falls. In 36 years the options never once priced that bell curve:
 
@@ -139,13 +139,13 @@ skewness = {
 {% endcapture %}
 {% include ft-chart.html id="vsm-skewness" src="/assets/data/article-charts.json" label="Skewness of the S&P 500's monthly return, priced in options against realised, seven periods, 1990 to 2025" code=code_skewness mcp="What was the skewness of the monthly returns of the S&P 500 ^GSPC from January 1990 to December 2025?" %}
 
-**Options priced about three times as much lean towards falls as the S&P 500's monthly returns went on to show.** Both were negative in every period, so returns did lean towards large falls, as the smile says. The gap did widen, though: the skewness priced in options more than doubled from the early 1990s to the years since 2020, while that of actual returns changed little, so the left tail got far more expensive and only a little fatter.
+**Options priced about three times as much lean towards falls as the S&P 500's monthly returns went on to show.** Both were negative in every period, so returns did lean towards large falls, as the smile says. The gap did widen, though. The skewness priced in options more than doubled from the early 1990s to the years since 2020, while that of actual returns jumped from one period to the next without a clear trend.
 
-My reading of the gap is a risk premium. Investors who own shares buy puts as insurance, and the sellers of that insurance, who carry the loss in a crash, want to be paid for it. Nicolas Bollen and Robert Whaley found that net buying of index puts changes the shape of the smile, and that selling those options earned unusually high returns. The data here shows the gap, not who pays it.
+I read the gap as a risk premium, an extra reward for carrying a risk. Investors who own shares buy puts as insurance, and the sellers of that insurance, who carry the loss in a crash, want to be paid for it. Nicolas Bollen and Robert Whaley found that when investors buy more index puts than they sell, the shape of the smile changes, and that selling those options earned unusually high returns. The data here shows the gap, not who pays it.
 
 ## A High SKEW Hardly Warned of a Fall
 
-If SKEW carries information, the days on which it was highest should be followed by more falls. So I sorted the days into five groups of equal size by SKEW and counted the falls after each:
+If SKEW warns of falls, the days on which it was highest should be followed by more falls. So I sorted the days into five groups of equal size by SKEW and counted the falls after each:
 
 {% capture code_fifths %}
 ```python
@@ -185,13 +185,13 @@ fifths = days.groupby("fifth").agg(
 
 **After the fifth of days with the highest SKEW a two-sigma fall came slightly more often than after the fifth with the lowest, a difference that could simply be chance.** On those high days options priced such a fall at more than 13%, and it came after about 2% of them.
 
-The two worst 30-day windows show why one reading says little. The fall of about a third that began in February 2020, as the pandemic spread to Europe and the United States, started with SKEW higher than on most days. The one that began in late September 2008, less than two weeks after Lehman Brothers failed, started with SKEW lower than on most days.
+The two worst 30-day stretches show why one reading says little. The fall of about a third that began in February 2020, as the pandemic spread to Europe and the United States, started with SKEW higher than on most days. The one that began in late September 2008, less than two weeks after Lehman Brothers failed, started with SKEW lower than on most days.
 
 A high SKEW also tends to come with a low VIX. In a calm market, a high SKEW says that options price a fall as unlikely but steep, which fits Cboe's own observation that SKEW comes down once the VIX rises sharply.
 
 ## The Yardstick Decides How Often the Falls Came
 
-The first trap is the yardstick. Whether a fall counts as two standard deviations depends on what the standard deviation is. So far that was the VIX, the volatility the options market charges, and it was higher than the volatility that followed on most days, so by that yardstick a fall had to be large to count. A risk model would more often use the swings of the past month. With that yardstick, the falls came closer to what options priced:
+There are three traps in reading these numbers. The first is the yardstick. Whether a fall counts as two standard deviations depends on what the standard deviation is. So far that was the VIX, the volatility the options market charges, and it was higher than the volatility that followed on most days, so by that yardstick a fall had to be large to count. A risk model would more often use the swings of the past month. With that yardstick, the falls came closer to what options priced:
 
 {% capture code_periods %}
 ```python
@@ -236,19 +236,19 @@ two_sigma = pd.DataFrame({
 {% endcapture %}
 {% include ft-chart.html id="vsm-periods" src="/assets/data/article-charts.json" label="Chance of a 30-day S&P 500 fall of two standard deviations, priced in by SKEW and realised with two yardsticks, 1990 to 2025 and two halves" code=code_periods mcp="What was the month-end close of the VIX ^VIX and the volatility of the S&P 500 ^GSPC within each month from January 2008 to December 2025?" %}
 
-**Against the past month's volatility, two-sigma falls came after about 4% of days, almost twice the 2.3% of the bell curve and about half the 8.4% that options priced.** So both textbook claims hold: returns have more large falls than Black-Scholes allows, and options still charged more for them than they paid out. For the very largest falls, of three standard deviations, the price and the frequency came close to each other, so the overpricing sat mostly in the ordinary large falls.
+**Against the past month's volatility, two-sigma falls came after about 4% of days, almost twice the 2.3% of the bell curve and about half the 8.4% that options priced.** So both textbook claims hold: returns have more large falls than Black-Scholes allows, and options still charged more for them than they paid out. With the same yardstick, the price and the frequency of the very largest falls, of three standard deviations, came close to each other, so the overpricing sat mostly in the less extreme ones.
 
 The second trap is the period. After 2008 options charged more for a fall than before, and the falls also came more often, with either yardstick. One average over 36 years hides that most of the falls came in the second half.
 
-The third trap is overlap. One fall counts on every day whose 30-day window contains it, so the falls rest on a small number of separate episodes. Many came in 2001, after the dotcom bubble burst, in the financial crisis of 2008 and in 2020, when the pandemic hit, and those years carry much of the result.
+The third trap is overlap. One fall counts on every day whose 30-day window contains it, so the many days followed by a fall come from a small number of separate episodes. Many came in 2001, after the dotcom bubble burst, in the financial crisis of 2008 and in 2020, when the pandemic hit, and those years carry much of the result.
 
 ## What This Means for Pricing Crash Protection
 
-From 1990 to 2025 the S&P 500 options market never priced the bell curve that Black-Scholes assumes. It priced large falls as far more likely than the bell curve allows. They did come more often than the bell curve says, but less often than options priced, so the volatility smile carried an insurance premium on top of the fatter left tail it described.
+From 1990 to 2025 the S&P 500 options market never priced the bell curve that Black-Scholes assumes. It priced large falls as far more likely than the bell curve allows. Measured against recent swings, they did come more often than the bell curve says, but less often than options priced. So the volatility smile carried an insurance premium on top of the extra risk of large falls that it described.
 
-Black-Scholes with one volatility understates what out-of-the-money puts cost, so a hedge budget or a risk model built on at-the-money volatility will be wrong on the downside. The odds read from SKEW, however, are a price with a premium in it and not a forecast of how often the market falls. Next to that, a single SKEW reading is a weak timing signal: the worst 30-day window of the period began at a high SKEW and the second worst at a low one.
+Black-Scholes with one volatility understates what out-of-the-money puts cost, those with a strike well below today's index. A hedge budget or a risk model built on at-the-money volatility, that of options with a strike near today's index, will therefore be wrong on the downside. The odds read from SKEW, however, are a price with a premium in it and not a forecast of how often the market falls. Next to that, a single SKEW reading is a weak timing signal: the worst 30-day window of the period began at a high SKEW and the second worst at a low one.
 
-The series to watch are SKEW next to the VIX, since a high SKEW with a low VIX prices a rare but steep fall, and how often large falls come measured against recent volatility. Those falls bunch together in a few episodes, so a decade without one says little about the next. What would change the conclusion is a long stretch in which the falls came as often as SKEW priced them. Single years such as 2001 and 2008 did reach that, but none of the periods of five or six years since 1990 did, with either yardstick.
+I would watch SKEW next to the VIX, since a high SKEW with a low VIX prices a rare but steep fall, and how often large falls come measured against recent volatility. Those falls bunch together in a few episodes, so a decade without one says little about the next. What would change the conclusion is a long stretch in which the falls came as often as SKEW priced them. Single years such as 2001 and 2008 did reach that, but none of the periods of five or six years since 1990 did, with either yardstick.
 
 ### Data and method
 

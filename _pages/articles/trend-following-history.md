@@ -36,7 +36,7 @@ Most investors learn that you can't predict a price from its own past, and this 
 
 ## Fifty-One Markets Together Beat Stocks With Less Risk
 
-Traders have followed trends for as long as there have been markets. Richard Donchian started one of the first public futures funds in the late 1940s, and the turtle traders made the idea famous in the 1980s. The academic version came in 2012. Tobias Moskowitz, Yao Hua Ooi and Lasse Heje Pedersen named it [time series momentum](https://ideas.repec.org/a/eee/jfinec/v104y2012i2p228-250.html){:target="_blank"} and found it in all 58 futures and forwards they tested, from 1985 to 2009. Each month you hold an asset long if it rose over the past twelve months and short if it fell, and you size each position so it swings about as much as the others.
+Traders have followed trends for as long as there have been markets. Richard Donchian started one of the first public futures funds in the late 1940s, and the turtle traders made the idea famous in the 1980s. The academic version came in 2012. Tobias Moskowitz, Yao Hua Ooi and Lasse Heje Pedersen named it [time series momentum](https://ideas.repec.org/a/eee/jfinec/v104y2012i2p228-250.html){:target="_blank"} and found it in all 58 futures and forwards they tested, from 1985 to 2009. Each month you buy an asset (go long) if it rose over the past twelve months, and bet on a further fall (go short) if it fell. You size each position so it swings about as much as the others.
 
 I rebuilt that rule on data that starts earlier and runs to 2025. Every return here is measured above what one-month Treasury bills paid, the return on cash, and the US stock market is the yardstick:
 
@@ -130,11 +130,11 @@ summary = pd.DataFrame({
 {% endcapture %}
 {% include ft-chart.html id="tf-value" src="/assets/data/article-charts.json" label="Value of 1 dollar in a trend-following portfolio of 51 stock, bond, currency and commodity markets and in the US stock market, both above Treasury bills, and the fall of each from its previous peak, January 1961 to December 2025" code=code_value mcp="Using the OECD share price indices of the United States, Japan and Germany, by how much did each market rise or fall in every year from 1970 to 1975?" %}
 
-**Before costs and fees, one dollar in the trend portfolio grew to $248 above cash, against $48 in US shares.** It also swung less from year to year than shares did, so it earned about one and a half times as much for the risk it took. And the two hardly moved together, which is what makes it interesting next to a portfolio of shares.
+**Before costs and fees, one dollar earning the trend portfolio's return above cash grew to $248, against $48 for US shares.** It also swung less from year to year than shares did, so it earned about one and a half times as much for the risk it took. And the two hardly moved together, which is what makes it interesting next to a portfolio of shares.
 
 The single markets show where this came from. Taken one at a time, the trend made money in 46 of the 51 markets, but in most of them only a little and with large swings. Combined, much of the noise cancelled out, for the same reason a mix of assets is calmer than any one of them.
 
-Its worst fall was also a long one. From its peak in February 2009 the portfolio lost about half its value, and by December 2025 it hadn't made that up. US shares had a fall of the same size from late 1968 to the oil crisis and recession of 1974, which took about half as long.
+Its worst fall was also a long one. From its peak in February 2009 the portfolio lost about half its value, and by December 2025 it hadn't made that up. US shares had a fall of the same size from late 1968 to the oil crisis and recession of 1974, but they hit bottom in about half the time.
 
 ## It Gained When Stocks Fell Hardest
 
@@ -227,15 +227,15 @@ bad_years = years[years["US stock market"] < -0.10]
 {% endcapture %}
 {% include ft-chart.html id="tf-crisis" src="/assets/data/article-charts.json" label="Return of the trend-following portfolio above Treasury bills against the return of the US stock market in each calendar year, 1961 to 2025" code=code_crisis mcp="What were the time series momentum positions of SPY, TLT, GLD and FXY at the end of each month from July to December 2008?" %}
 
-**In the nine years since 1961 in which US shares lost more than a tenth, the trend portfolio made money in eight, and gained about a fifth on average.** The one exception was 1962, when shares fell sharply in late spring. By the autumn of 2008 it was short every stock market and long gold and the yen. In 2022, when central banks raised rates faster than in decades, it was short every bond market and long the dollar.
+**In the nine years since 1961 in which US shares lost more than a tenth, the trend portfolio made money in eight, and gained about a fifth on average.** The one exception was 1962, when shares fell sharply in late spring. By the autumn of 2008 the portfolio was short every stock market and long gold and the yen. In 2022, when central banks raised rates faster than in decades, it was short every bond market and long the dollar.
 
 Its best year was 1973, the year of the Arab oil embargo, when metal and crop prices rose almost across the board and the portfolio earned 65%.
 
-It didn't work as well the other way round. In the years in which shares rose strongly, the trend portfolio made only a little, and its worst moments came at turning points. In 2009 shares turned up in March while the portfolio was still short, and in March 2020 the pandemic crash came so fast that it lost 22% in a single month, before the signal could change. Trend following helps in a fall that takes its time, and a sudden crash or a sharp recovery works against it.
+It didn't work as well the other way round. In the years in which shares rose strongly, the trend portfolio usually made far less than they did, and its worst moments came at turning points. In 2009 shares turned up in March while the portfolio was still short, and in March 2020 the pandemic crash came so fast that it lost 22% in a single month, before the signal could change. Trend following helps in a fall that takes its time, and a sudden crash or a sharp recovery works against it.
 
 ## The Returns Faded After 2009
 
-The paper's data ends in December 2009. What happened after is the fairest test, since nobody could have fitted the rule to it:
+The data in that 2012 paper ends in December 2009. What happened after is the fairest test, since nobody could have fitted the rule to it:
 
 {% capture code_periods %}
 ```python
@@ -340,9 +340,9 @@ fund_rule = (held[funds].clip(-5, 5).shift(1) * fund_excess).loc["2007-01":"2025
 
 Every decade before the 2010s earned well above cash, and the 2010s lost money, while US shares had one of their best decades. Trends in stock markets and currencies stopped paying altogether, and trends in bonds and commodities paid about half as much for the risk as before.
 
-Real funds tell the same story. The same rule on 24 exchange-traded funds, which hold the real assets and pay the real costs of rolling futures, made money in 2008 and 2022 and little in the years in between. From 2007 to 2025 it earned well under half of what US shares did.
+Real funds tell the same story. The same rule on 24 exchange-traded funds, which hold the real assets and pay the real costs of replacing futures contracts as they expire, made money in 2008 and 2022 and little in the years in between. From 2007 to 2025 it earned well under half of what US shares did.
 
-Why the trends faded, the data can't tell. Interest rates near zero and central banks that stepped in quickly cut many trends short, and from 2022, when rates and inflation moved again, the portfolio did well again. Next to that, many more investors followed trends by then. That is my reading, and four good years aren't enough to say the effect is back.
+The data can't tell why the trends faded. Interest rates near zero and central banks that stepped in quickly cut many trends short, and from 2022, when rates and inflation moved again, the portfolio did well again. Next to that, many more investors followed trends by then. That is my reading, and four years aren't enough to say the effect is back.
 
 ## Averaged Prices Flatter the Rule and Fees Take Most of It
 
@@ -440,17 +440,17 @@ costs = pd.DataFrame({
 {% endcapture %}
 {% include ft-chart.html id="tf-checks" src="/assets/data/article-charts.json" label="Sharpe ratio of the trend-following portfolio for lookbacks of one to twelve months, with and without a month between signal and holding, and its return per year above Treasury bills by the cost of trading, 1961 to 2025" code=code_checks mcp="What were the OECD long-term interest rates of the United States, Germany and Japan at the end of each year from 2019 to 2025?" %}
 
-**Taken straight from the monthly averages, the rule would have earned more than 14% a year instead of about 9%.** That is why all results here leave a month between the signal and the month held, except for exchange rates, which are closing prices. Any backtest of a trend rule on monthly averages deserves the same check.
+**Taken straight from the monthly averages, the rule would have earned more than 14% a year instead of about 9%.** That is why all results here leave a month between the signal and the month held, except for exchange rates, which are closing prices. Any test of a trend rule on past monthly averages deserves the same check.
 
-The second trap is cost. The portfolio traded a lot, about eight times the capital in each market every year, so a cost of 0.5% per trade takes away more than half of the return, and since 2010 it lost money at any cost. Then there are fees. Funds that follow trends have usually charged 2% a year and 20% of the profits, the fee Brian Hurst, Ooi and Pedersen assume in [A Century of Evidence on Trend-Following Investing](https://www.aqr.com/Insights/Research/Journal-Article/A-Century-of-Evidence-on-Trend-Following-Investing){:target="_blank"}. With those fees the portfolio earned about 5% a year since 1961, less than US shares, and lost money from 2010.
+The second trap is cost. The portfolio traded a lot, about eight times the capital in each market every year, so a cost of 0.5% per trade takes away more than half of the return. From 2010, even a cost of 0.1% per trade was enough to turn it into a loss. Then there are fees. Funds that follow trends have usually charged 2% of the money invested a year and 20% of the profits, the fee Brian Hurst, Ooi and Pedersen assume in [A Century of Evidence on Trend-Following Investing](https://www.aqr.com/Insights/Research/Journal-Article/A-Century-of-Evidence-on-Trend-Following-Investing){:target="_blank"}. With those fees the portfolio earned about 5% a year since 1961, less than US shares, and lost money from 2010.
 
-The third is a single episode. Without 1973 and 1974 the return falls to just under 8% a year, still above shares. Trends over fewer than twelve months were weaker, but all of them made money.
+The third trap is leaning on a single episode. Without 1973 and 1974 the return falls to just under 8% a year, still above shares. Trends measured over fewer than twelve months were weaker, but all of them made money.
 
 ## What This Means for a Portfolio Hedge
 
-I would treat trend following as a hedge that needs time, and plan on very little of its return. Over 65 years it earned more than shares for less risk and made money in eight of the nine worst years for shares. But after fees it lost money for the sixteen years from 2010, and in that time nobody could tell a broken strategy from a long dry spell.
+I would treat trend following as a hedge, something that makes money when the rest of a portfolio loses, but one that needs time. I wouldn't count on much return from it. Over 65 years it earned more than shares for less risk and made money in eight of the nine worst years for shares. But after fees it lost money for the sixteen years from 2010, and in that time nobody could tell a broken strategy from a long dry spell.
 
-As a hedge, it is the timing of its returns that counts. It paid in falls that took months, like the oil crisis, the end of the dot-com bubble, 2008 and the rate rises of 2022. It didn't pay in a crash of a few weeks, and it lost in the rebounds after. Someone who adds it to a portfolio of shares and bonds should model it that way, with a long stretch of small losses in the scenario set next to the crisis gains.
+As a hedge, it is the timing of its returns that counts. It paid in falls that took months, like the oil crisis, the end of the dot-com bubble, 2008 and the rate rises of 2022. It didn't pay in a crash of a few weeks, and it lost in the rebounds after. Someone who adds it to a portfolio of shares and bonds should plan for that, with scenarios that hold a long stretch of small losses next to the gains in a crisis.
 
 What I would watch is whether the gains of 2022 to 2025 hold up in a period without large moves in rates or inflation. If they do, the 2010s were a long dry spell. If they don't, I would assume the market has learned the rule.
 
