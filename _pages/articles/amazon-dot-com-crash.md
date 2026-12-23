@@ -4,7 +4,7 @@ seo_title: "Amazon After the Dot-Com Crash: Shares Down 94%, Sales Up"
 date: 2027-12-28 15:00:00 +0100
 last_modified_at: 2027-06-15
 permalink: /articles/amazon-dot-com-crash
-excerpt: "When the internet bubble burst, Amazon's shares lost almost all of their value while its sales kept growing. They turned once the business started to pay for itself."
+excerpt: "When the internet bubble burst, Amazon's shares lost almost all of their value while its sales kept growing. They recovered as the business started to pay for itself."
 description: "Amazon after the dot-com crash in numbers: the shares fell 94% from 1999 to 2001 while revenue nearly doubled, and free cash flow turned positive in 2002."
 layout: single
 classes: wide-sidebar article-document
@@ -121,7 +121,7 @@ interest = toolkit.get_income_statement().loc["Interest Expense", "1997":"2004"]
 
 Free cash flow is the cash from the business minus the money spent on buildings and equipment, a measure Amazon reported itself.[^fcf] Amazon spent far less on new buildings and equipment after 1999. As its sales grew, so did the money it owed its suppliers, and that cash stayed in the business until the bills were paid. In January 2002 Amazon reported a small net profit for the last quarter of 2001.[^q4] A year later it started paying back its debt.
 
-My reading is that this is what turned the shares. Once the cash came in, the market no longer had to wonder whether Amazon would run out of money and have to raise more on whatever terms it could get. The data shows the timing, not what was in investors' minds.
+The shares had reached their low in September 2001, months before the accounts showed a full year of positive free cash flow. My reading is that the cash is what kept the recovery going. Once it came in, the market no longer had to wonder whether Amazon would run out of money and have to raise more on whatever terms it could get. The data shows the timing, not what was in investors' minds.
 
 The shares had started to climb soon after their low, while the S&P 500 kept falling until the autumn of 2002. By the end of 2003 they were many times their low and still well below the record, and only in October 2009, almost ten years after they set it, did they close above it again. From there they went far higher, although they lost half their value in 2022, the year the Federal Reserve raised interest rates quickly to fight inflation. In December 2025 they stood at about 43 times their record close of 1999, against less than five times for the S&P 500.
 
@@ -152,7 +152,7 @@ free_cash_flow = toolkit.get_cash_flow_statement().loc["Free Cash Flow", "2019":
 
 **By the end of 2023 Zoom's shares had lost close to nine tenths of their value, while the S&P 500 had risen.**
 
-Over the three fiscal years to January 2024 Zoom's revenue still grew by about 70%, and its free cash flow stayed above a billion dollars a year. As with Amazon, the price paid for each dollar of sales collapsed, and growth could not make up for it. However, the story after that was quite different. Amazon's shares turned once its cash flow did, and its growth picked up again in 2002 and 2003. Zoom never had a cash problem to solve, and by its fiscal year to January 2024 its revenue was barely growing, so nothing in its accounts gave the market a reason to pay more. Based on these two cases, I would look at three things together: free cash flow, the growth of revenue and the price-to-sales ratio against its own history. None of them says what the shares are worth.
+Over the three fiscal years to January 2024 Zoom's revenue still grew by about 70%, and its free cash flow stayed above a billion dollars a year. As with Amazon, the price paid for each dollar of sales collapsed, and growth could not make up for it. However, the story after that was quite different. Amazon's shares recovered as its cash flow turned positive, and its growth picked up again in 2002 and 2003. Zoom never had a cash problem to solve, and by its fiscal year to January 2024 its revenue was barely growing, so nothing in its accounts gave the market a reason to pay more. Based on these two cases, I would look at three things together: free cash flow, the growth of revenue and the price-to-sales ratio against its own history. None of them says what the shares are worth.
 
 [^time]: [TIME, Person of the Year 1999: Jeffrey Preston Bezos, 27 December 1999](https://content.time.com/time/subscriber/article/0,33009,992927,00.html){:target="_blank"}
 [^restructuring]: [Amazon, annual report on Form 10-K for 2001](https://www.sec.gov/Archives/edgar/data/1018724/000103221002000059/d10k405.htm){:target="_blank"}
