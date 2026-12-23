@@ -4,8 +4,8 @@ seo_title: "Stock Market Correction Frequency: Every S&P 500 Fall of 10% Since 1
 date: 2034-02-07 15:00:00 +0100
 last_modified_at: 2034-02-07
 permalink: /articles/stock-market-correction-frequency
-excerpt: "From 1950 to 2025 the S&P 500 fell 10% or more 39 times, about once every two years, and two in three of those falls stopped before 20%. A random walk gives almost the same odds."
-description: "Stock market correction frequency: the S&P 500 fell 10% or more 39 times from 1950 to 2025, about once every two years, and two in three falls stopped before 20%."
+excerpt: "From 1950 to 2025 the S&P 500 fell 10% or more about once every two years, and about one in three of those falls went on to 20%, roughly what a market moving at random would give."
+description: "Stock market correction frequency: from 1950 to 2025 the S&P 500 fell 10% or more 39 times, about once every two years, and about one in three of those falls became a bear market."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "A fall of 10% gets called a correction, and each one brings the question whether it is the start of something worse. Three-quarters of a century of daily closes shows how often they came and how often they went on."
 key_points:
-  - "From 1950 to 2025 the S&P 500 fell 10% or more 39 times, about once every two years, and two in three of those falls stopped before 20%."
-  - "The chance that a fall went on to 20% was close to that of a random walk with the index's own rise and swings: about one in three from 10% down, and about six in ten from 15% down."
-  - "The count depends on which high a fall is measured from: counted only from record highs, there were 24 falls, and almost half went on to 20%."
+  - "From 1950 to 2025 the S&P 500 fell 10% or more 39 times, about once every two years, and most of those falls stopped before 20%."
+  - "About one in three went on to 20%, roughly what a market that rises on average and otherwise moves at random would give."
+  - "Counted only from record highs, falls of 10% were rarer and almost half went on, so the answer depends on how a fall is counted."
 cover:
   image: /assets/images/articles/stock-market-correction-frequency/cover.jpg
   alt: "Black and white photograph of a wooden roller coaster with several rises and dips running along a pier over Lake Pontchartrain, with a pavilion, a lighthouse and a wooden deck in front."
@@ -30,11 +30,11 @@ cover:
 
 On 8 April 2025 the S&P 500 closed about 19% below its record of February, six days after the United States announced sweeping new tariffs on its trading partners. By the end of June it was back at a record. It came close to the 20% that marks a bear market, but the fall stopped short, as most falls of 10% did.
 
-How often does a fall of 10% happen, and how often does it turn into a bear market? From 1950 to 2025 the S&P 500 fell 10% or more 39 times, about once every two years, and two in three of those falls stopped before 20%. The chance of going on was close to that of a random walk, a market that rises on average and moves at random from one day to the next. This matters for anyone who sets a risk budget or has to explain a fall to a client: a fall of 10% was a normal part of owning shares, and the index still ended 2025 about 400 times higher than at the end of 1949, before dividends. I use the daily closes of the S&P 500 from 1928 to 2025, with 1950 as the start of the main sample.
+How often does a fall of 10% happen, and how often does it turn into a bear market, a fall of 20% or more? From 1950 to 2025 the S&P 500 fell 10% or more 39 times, about once every two years, and about one in three of those falls went on to 20%. That is close to what a random walk gives, a market that rises on average and otherwise moves at random from one day to the next. This matters for anyone who has to plan for a fall or explain one to a client, because a fall of 10% was a normal part of owning shares. The index still ended 2025 about 400 times higher than at the end of 1949, before dividends. I use the daily closes of the S&P 500 from 1928 to 2025, with 1950 as the start of the main sample.
 
 ## A Fall of 10% Came About Every Two Years
 
-A correction has no official definition. The market convention calls a fall of 10% from a high a correction and a fall of 20% a bear market. For bear markets I use the same rule as in the article on [bear markets](/articles/bear-market-history): one starts at a high once the index has closed 20% below it, and it ends at its lowest close before a rise of 20% from there. Between two bear markets, a fall of 10% is measured from the highest close so far, and it is over once the index closes at that high again. Every bear market passed the 10% line on its way down, so each fall of 10% or more is counted once, either as one that stopped before 20% or as one that went on.
+A correction has no official definition. The market convention calls a fall of 10% from a high a correction and a fall of 20% a bear market, and I measure bear markets the same way as in the article on [bear markets](/articles/bear-market-history). Each fall of 10% or more is counted once, whether it stopped before 20% or went on to become a bear market.
 
 Most of them ended as a correction:
 
@@ -120,15 +120,15 @@ print(months_back.median(), (months_back <= 6).mean(), (months_back <= 12).mean(
 {% endcapture %}
 {% include ft-chart.html id="cfq-each" src="/assets/data/article-charts.json" label="Fall from the high to the low of every S&P 500 fall of 10% or more, stopped before 20% or went on, 1950 to 2025 and 1928 to 2025" code=code_each mcp="What were the daily closes of the S&P 500 index ^GSPC from 1928 to 2025, using Yahoo Finance data?" %}
 
-**From 1950 to 2025 the S&P 500 fell 10% or more about once every two years, and 26 of the 39 falls stopped before 20%.** The typical one of those took about 14% off the index. Most of them were also over within months. Counted from the day the index first closed 10% below its high, half of all 39, bear markets included, were back at the old high within about six months.
+**From 1950 to 2025 the S&P 500 fell 10% or more 39 times, about once every two years, and only about one in three of those falls went on to 20%.** Most of them were also over quickly. Counted from the day the index first closed 10% below its high, half were back at the old high within about six months.
 
-The years before 1950 were a different market. In the Depression and the war years, from 1928 to 1949, the index fell 10% or more 26 times, and more than half of those falls went on to 20%.
+Before 1950 it was a different market. In the Depression and the war years, from 1928 to 1949, falls of 10% came more often, and more than half of them went on to 20%.
 
-## A Random Walk Gives About the Same Odds
+## Random Moves Give About the Same Odds
 
-The idea to test against is the random walk. Eugene Fama described stock prices in 1965 as a series in which each change is independent of the ones before it, so that past moves say nothing about the next one.[^fama] Adrian Pagan and Kirill Sossounov later found that a random walk explains the bull and bear markets in share prices about as well as more complex models do.[^pagan] If prices move like that, a fall of 10% carries no message of its own. The chance that it goes on to 20% before the index is back at its high then depends only on how far the index has already fallen, how much it rises on average and how much it swings.
+The idea to test against is the random walk. Eugene Fama described stock prices in 1965 as a series in which each change is independent of the ones before it, so that past moves say nothing about the next one.[^fama] Adrian Pagan and Kirill Sossounov later found that a random walk explains the bull and bear markets in share prices about as well as more complex models do.[^pagan] If prices move like that, a fall of 10% carries no warning of its own. The chance that it goes on to 20% then depends only on how much the index rises on average and how much it swings from day to day.
 
-For a random walk with the S&P 500's own average rise and daily swings since 1950, that chance is about three in ten from 10% down. The index came close to it at almost every depth:
+So I compared the real falls with a random walk that has the S&P 500's own average rise and daily swings since 1950:
 
 {% capture code_odds %}
 ```python
@@ -219,13 +219,13 @@ for depth in [0.10, 0.11, 0.12, 0.13, 0.14, 0.15, 0.16, 0.17, 0.18, 0.19]:
 {% endcapture %}
 {% include ft-chart.html id="cfq-odds" src="/assets/data/article-charts.json" label="Share of S&P 500 falls that went on to 20% by how far the index had already fallen, against a random walk, 1950 to 2025" code=code_odds mcp="What were the daily closes of the S&P 500 index ^GSPC from January 1950 to December 2025, using Yahoo Finance data?" %}
 
-**From 10% down, one in three falls went on to 20%, and from 15% down about six in ten did, close to what a random walk gives.** A fall of 10% therefore said little about the next 10% beyond what the index's normal ups and downs already imply. The deeper a fall went, the likelier it was to go on, but that follows from the arithmetic, as the closer the index is to the 20% line, the shorter the way left.
+**About one in three falls of 10% went on to 20%, close to what the random walk gives.** A fall of 10% therefore said little about the next 10% beyond what the index's normal ups and downs already imply. Falls that had already gone deeper were more likely to go on, but that is simple arithmetic, as the closer the index is to the 20% line, the shorter the way left.
 
-The random walk only misses at the very end. Several falls turned within a point or so of 20%, such as those of 1990, 1998, 2011 and 2018, so from 19% down the index went on far less often than a random walk would. That gap is too large to be chance, and it is my reading that buyers, or central banks, stepped in at those levels. The data shows the turn, not its cause.
+The random walk only misses at the very end. Several falls turned just short of 20%, among them the one of 1990, after Iraq invaded Kuwait, and that happened far more often than chance would allow. My reading is that buyers, or central banks, stepped in near that level. The data shows the turn, not its cause.
 
 ## The Falls Came in Bunches
 
-Once every two years is an average, and the falls did not keep to it. After the summer of 1990, when Iraq invaded Kuwait, the index went seven years without a new fall of 10%, until the Asian financial crisis reached Wall Street in October 1997. Five more followed in the next five years, through the end of the dot-com bubble, and then came another quiet stretch that lasted until the financial crisis began in late 2007:
+Once every two years is an average, and the falls did not keep to it. After the summer of 1990 the index went seven years without a new fall of 10%, until the Asian financial crisis reached Wall Street in October 1997. Several more followed in the next five years, through the end of the dot-com bubble, and then came another quiet stretch that lasted until the financial crisis began in late 2007:
 
 {% capture code_dd %}
 ```python
@@ -251,29 +251,27 @@ print(below_high)
 {% endcapture %}
 {% include ft-chart.html id="cfq-dd" src="/assets/data/article-charts.json" label="How far the S&P 500 was below its highest close since 1950, lowest close of each week, 1950 to 2025" code=code_dd mcp="How far below its highest close since 1950 was the S&P 500 index ^GSPC each week from 1950 to 2025, using daily Yahoo Finance closes?" %}
 
-**The random walk got the odds right but not the timing: the index had fewer falls of 10% than a random walk, and much longer quiet stretches.** I ran a random walk with the same average rise and swings 300 times over the same 76 years. The typical run had about 50 falls of 10%, and only about one run in 40 had a quiet stretch as long as seven years.
+**The random walk got the odds right, but the real falls came in bunches with long quiet stretches in between.** I ran a random walk with the same average rise and swings 300 times over the same 76 years. The typical run had more falls of 10% than the index, and a quiet stretch of seven years hardly ever happened.
 
-The market's swings come in calm and turbulent spells, as the article on [volatility clustering](/articles/volatility-clustering-garch) shows. Falls of 10% came mostly in the turbulent spells, often several close together, and a calm spell could last for years without one.
+The reason is that the market's swings come in calm and turbulent spells, as the article on [volatility clustering](/articles/volatility-clustering-garch) shows. Falls of 10% came mostly in the turbulent spells, often several close together, and a calm spell could last for years without one.
 
 ## Where It Misleads
 
 ### Counted From Record Highs, Almost Half Went On
 
-Which high a fall is measured from changes both numbers. Counted only from record closes, the S&P 500 fell 10% or more 24 times from 1950 to 2025, about once every three years, and 11 of those falls went on to 20%, almost half. Against the same random walk, the index then went on more often than expected from 10% down, so the close fit holds for one way of counting and not for the other.
-
-The rule I use also counts falls that start from the high of a rebound inside a long decline. The fall from August to October 2002 is the clearest case. It counts as one that stopped before 20%, because it started from a rebound after the low of July 2002, yet measured from the record of March 2000 it was the last leg of the bear market after the dot-com bubble. What holds under both rules is that more than half of the falls of 10% stopped before 20%.
+Which high a fall is measured from changes the answer. My count also includes falls that start from the high of a rebound inside a longer decline. Counted only from record highs, the S&P 500 fell 10% or more 24 times from 1950 to 2025, about once every three years, and almost half of those falls went on to 20%. That is more often than the random walk gives, so the close match holds for one way of counting and not for the other. What holds under both is that most falls of 10% stopped before 20%.
 
 ### Monthly Averages Miss Half the Falls
 
-Robert Shiller's monthly stock prices, which many long-run studies use, are averages of the daily closes in each month. That smooths away the fastest falls: by the same rule they hold only 20 falls of 10% or more since 1950, against 39 in the daily closes. The fall of early 2020, from a record in February to a low a month later while the pandemic spread, shrinks to less than 20% in monthly averages. The share that went on, about a third, is about the same in both, so the monthly data changes how often a fall happens and not the odds once one has started.
+Robert Shiller's monthly stock prices, which many long-run studies use, are averages of the daily closes in each month. That smooths the fastest falls: the fall of early 2020, while the pandemic spread, stays below 20% in monthly averages, and since 1950 they hold only about half as many falls of 10% as the daily closes. The share that went on to 20%, about a third, is about the same in both, so monthly data changes how often a fall seems to happen and not the odds once one has started.
 
 ## What This Means for a Risk Budget
 
-Shares rose over the long run, and falls of 10% were part of the way up: from 1950 to 2025 the S&P 500 had one about every two years and still rose about 400 times, before dividends. Two in three of those falls stopped before 20%, and half were back at the old high within about six months of crossing the 10% line.
+Falls of 10% were part of the way up for shares. From 1950 to 2025 the S&P 500 had one about every two years, most of them stopped before 20%, and half were back at the old high within about six months.
 
-**A fall of 10% on its own said little about what came next: the chance that it went on to 20% was about that of a random walk with the index's own rise and swings.** For a stress test or a risk budget, that makes a fall of 10% an ordinary event, with one in three as a fair historical base rate for a bear market from there. It rests on 39 falls, a small sample, and it moves with the counting rule, to almost one in two when falls are measured only from record highs.
+**A fall of 10% on its own said little about what came next, because the chance that it went on to 20% was about the same as for a market moving at random.** For anyone who plans for losses, that makes a fall of 10% an ordinary event, with about one in three as a fair historical guide to the chance of a bear market from there. That guide rests on only 39 falls, and it rises to almost one in two when falls are counted only from record highs.
 
-The random walk does fail on the timing. Falls came in bunches in turbulent spells and were absent for years in calm ones. In my reading, a measure of how turbulent the market already is tells more about the chance of the next fall than the time since the last one. The base rate would change if falls went on to 20% far more often than one in three for a long stretch, as they did from 1928 to 1949, when the index barely rose and swung much more.
+The random walk does fail on the timing. Falls came in bunches in turbulent spells and were absent for years in calm ones. In my reading, how turbulent the market already is tells more about the chance of the next fall than the time since the last one. The guide would change if falls went on to 20% far more often for a long stretch, as they did from 1928 to 1949, when the index barely rose and swung much more.
 
 [^fama]: [Eugene F. Fama, Random Walks in Stock Market Prices, Financial Analysts Journal 21(5), 1965](https://doi.org/10.2469/faj.v21.n5.55){:target="_blank"}
 [^pagan]: [Adrian Pagan and Kirill Sossounov, A simple framework for analysing bull and bear markets, Journal of Applied Econometrics 18(1), 2003](https://ideas.repec.org/a/jae/japmet/v18y2003i1p23-46.html){:target="_blank"}
