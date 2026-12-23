@@ -4,7 +4,7 @@ seo_title: "Commodities: Long-Term Returns, Spot Prices and Roll Yield"
 date: 2029-03-27 15:00:00 +0200
 last_modified_at: 2027-08-05
 permalink: /articles/commodities-long-term-returns
-excerpt: "The futures prices in the S&P GSCI rose 26% from the end of 2006 to the end of 2025. The fund that follows the index lost 42%, because replacing expiring contracts cost more than the prices and the interest brought in."
+excerpt: "The futures prices in the S&P GSCI rose 26% from the end of 2006 to the end of 2025. The fund that follows the index lost 42%, because replacing expiring contracts cost more than the price rise and the interest brought in."
 description: "Long-term commodity returns tested: S&P GSCI futures prices rose 26% from 2006 to 2025 while the fund tracking it lost 42%, because rolling the futures cost money."
 layout: single
 classes: wide-sidebar article-document
@@ -13,11 +13,11 @@ collection: article
 tags: [Risk & Derivatives, Tested on Data]
 share: true
 series: ideas
-standfirst: "Commodities became an asset class on the strength of 45 years of futures returns. An investor who bought in after that research came out got the price rise and still lost money."
+standfirst: "Commodities became an asset class on the strength of research into 45 years of futures returns. An investor who bought in after that research came out got the price rise and still lost money."
 key_points:
   - "From the end of 2006 to the end of 2025 the futures prices in the S&P GSCI rose 26%, and the fund that follows the index lost 42%."
   - "The difference is the roll, the cost of replacing contracts before they expire. It added to the return in earlier decades and cost about 5% a year in these years."
-  - "Commodity prices beat inflation when it was high and rising, and lost when it was high and falling. In the 2008 crisis they fell as far as shares."
+  - "Commodity prices beat inflation when it was high and rising, and lost when it was high and falling. In the 2008 crisis the fund fell as far as US shares."
 cover:
   image: /assets/images/articles/commodities-long-term-returns/cover.jpg
   alt: "Painting of rows of workers carrying baskets of coal on their heads over narrow planks between barges and the bank of the Seine."
@@ -30,7 +30,7 @@ cover:
 
 The S&P GSCI, an index of commodity futures prices, stood 26% higher at the end of 2025 than at the end of 2006. The iShares fund that follows the index lost 42% over the same 19 years, even with the interest on its cash included.
 
-Do commodities pay a return of their own? Studies that go back a century or more say they do: over the long run, futures earned more than cash. Over these 19 years they didn't. Futures contracts expire and have to be replaced, and replacing them cost more than the prices and the interest brought in. That matters for anyone who buys commodities on a price forecast, since the forecast can be right and the position can still lose money.
+Do commodities pay a return of their own? Studies that go back a century or more say they do: over the long run, futures earned more than cash. Over these 19 years they didn't. A futures contract, which fixes today the price of a later delivery, expires and has to be replaced, and replacing contracts cost more than the price rise and the interest brought in. That matters for anyone who buys commodities on a price forecast, since the forecast can be right and the position can still lose money.
 
 I use the World Bank's prices of 22 commodities from 1960 to 2025, and the prices of commodity funds and futures from the end of 2006. The fund part covers one broad index and a few funds over one period, so it shows how much replacing contracts can cost and not what commodities will always earn.
 
@@ -85,7 +85,7 @@ per_year = wealth.iloc[-1] ** (1 / years) - 1
 
 **The typical commodity did slightly worse than inflation, and only 8 of the 22 beat it.** Gold and silver did best and most crops did worst, with cotton losing about 2% a year after inflation. My reading is that better seeds and machines made these crops cheaper to grow, which is good for buyers and bad for anyone who holds them.
 
-A basket of all 22 that goes back to equal weights every December did better, with almost 3% a year after inflation. Most of that came from selling what had gone up and buying what had gone down, which I come back to below. Shares made 6.6% a year with dividends.
+A basket of all 22 that goes back to equal weights every December did better than the typical commodity, with almost 3% a year after inflation. Most of that came from selling what had gone up and buying what had gone down, which I come back to below. Shares made 6.6% a year with dividends.
 
 Hardly any investor earned these returns, though. Storing wheat or copper costs money and takes a lot of space, so investors buy futures contracts instead, and those give a different result.
 
@@ -93,7 +93,7 @@ Hardly any investor earned these returns, though. Storing wheat or copper costs 
 
 A futures contract fixes a price for delivery in a certain month. An investor who doesn't want the oil sells the contract before that month and buys a later one, which is called the roll. When the later contract costs more than the one sold, the same money buys fewer barrels and the position loses. When it costs less, the position gains.
 
-The case for commodities as an asset class rests on research from the years just before 2006. Gary Gorton and Geert Rouwenhorst built an index of futures from 1959 to 2004 and found [a premium of about 5% a year over Treasury bills](https://www.nber.org/papers/w10595.pdf){:target="_blank"}, similar to that of US shares. Claude Erb and Campbell Harvey were less convinced. They found that [the average single commodity had returned about nothing over bills](https://people.duke.edu/~charvey/Research/Published_Papers/P91_The_strategic_and.pdf){:target="_blank"}, and that the roll decided which ones did well. What came after both papers, for an investor in the index:
+The case for commodities as an asset class rests on research from the years just before 2006. Gary Gorton and Geert Rouwenhorst built an index of futures from 1959 to 2004 and found [a premium of about 5% a year over Treasury bills](https://www.nber.org/papers/w10595.pdf){:target="_blank"}, which are short-term US government debt. That premium was similar to the one on US shares. Claude Erb and Campbell Harvey were less convinced. They found that [the average single commodity had returned about nothing over bills](https://people.duke.edu/~charvey/Research/Published_Papers/P91_The_strategic_and.pdf){:target="_blank"}, and that the roll decided which ones did well. What came after both papers, for an investor in the index:
 
 {% capture code_roll %}
 ```python
@@ -160,7 +160,7 @@ volatility = {"shares": monthly["SPY"].std() * 12**0.5, "with 10% fund": (0.9 * 
 
 Prices did about as well as in the decades Erb and Harvey studied. What changed was the roll. From 1982 to 2004 it added to the return, and from 2006 it cost money in most years.
 
-Why did it turn? It depends on how much of a commodity is in storage. When tanks and silos are full, the nearest contract is cheap compared with later ones, and the roll costs money. The worst years were 2009 and 2020, both with a recession and a lot of unsold oil. That fits this explanation, although prices alone can't prove it.
+Why did the roll turn? It depends on how much of a commodity is in storage. When tanks and silos are full, the nearest contract is cheap compared with later ones, and the roll costs money. The worst years were 2009 and 2020, both with a recession and a lot of unsold oil. That fits this explanation, although prices alone can't prove it.
 
 ## The Roll Decided Which Fund Did Well
 
@@ -208,9 +208,9 @@ oil_2009 = month.loc["2009-12", ["CL=F", "USO"]] / month.loc["2008-12", ["CL=F",
 {% endcapture %}
 {% include ft-chart.html id="cas-funds" src="/assets/data/article-charts.json" label="Yearly change of the futures price and of the fund for eight commodities, December 2011 to December 2025" code=code_funds mcp="Using Yahoo Finance as the source, what were the dividend-adjusted closing prices of the funds USO, UNG, WEAT and CPER and of the futures CL=F, NG=F, ZW=F and HG=F at the end of 2011 and at the end of 2025?" %}
 
-**Natural gas cost 23% more at the end of 2025 than at the end of 2011, and the fund that holds it lost 97%.** Only copper had a better price, and no fund did worse. The gasoline fund went the other way, as the price of gasoline fell and the fund still made money because its roll paid.
+**Natural gas cost 23% more at the end of 2025 than at the end of 2011, and the fund that holds it lost 97%.** Of the eight commodities only copper saw its price do better than that of gas, yet no fund did worse than the gas fund. The gasoline fund went the other way: the price of gasoline fell, and the fund still made money because its roll paid.
 
-Copper shows that the price can still win, since its fund kept most of the price rise. But anyone who picked one of these funds on an opinion about the price was mostly picking a futures curve. Oil in 2009 shows how quickly it goes. The nearest contract rose by more than three quarters that year, and the oil fund by about a fifth.
+Copper shows that the price can still count, since its fund kept most of the price rise. But anyone who picked one of these funds on an opinion about the price was mostly picking a futures curve, the line of prices for contracts further and further ahead. Oil in 2009 shows how quickly that can go wrong. The nearest contract rose by more than three quarters that year, and the oil fund by about a fifth.
 
 ## Rising Inflation Is Where Commodities Paid
 
@@ -277,17 +277,17 @@ by_direction_after_1980 = windows[late].groupby(direction[late]).mean()
 
 **When US inflation was above 4% and rising, commodity prices beat it by about 12% over 12 months on average.** Shares and government bonds lost money after inflation in those periods. When inflation was above 4% and falling, commodity prices lost about 7% after inflation.
 
-So the direction of inflation mattered far more than its level. Part of it is arithmetic, because energy and food are in the consumer price index themselves. [Gold](/articles/gold-inflation-hedge) lost this pattern after 1980, and the basket kept it.
+So the direction of inflation mattered far more than its level. Part of that is arithmetic, because energy and food are in the consumer price index themselves. After 1980 [gold](/articles/gold-inflation-hedge) no longer gained when inflation was high and rising, but the basket still did.
 
-It was no protection when shares fell in a recession. In the financial crisis of 2008 the fund lost about half its value, as much as US shares. In 2022, when inflation was the problem, it gained about a quarter while shares lost almost a fifth.
+Commodities were no protection when shares fell in a recession. In the financial crisis of 2008 the fund lost about half its value, as much as US shares. In 2022, when inflation was the problem, it gained about a quarter while shares lost almost a fifth.
 
 ## The Loss Depends on the Period and the Index
 
-The first choice is the period. The fund started when oil was already expensive and went through two large gluts. From the end of 2020 the roll paid in every year, and the fund almost kept up with US shares. **Without 2009 and 2020 the roll and the fee still cost about 3% a year, so the loss gets smaller but doesn't go away.** A study of futures [back to 1877](https://www.nber.org/system/files/working_papers/w22793/w22793.pdf){:target="_blank"} finds that a basket with equal weights earned close to 5% a year more than cash, so these 19 years are a bad stretch in a long record that is positive.
+The first thing that matters is the period. The fund started when oil was already expensive and went through two large gluts. From the end of 2020 the roll paid in every year, and the fund almost kept up with US shares. **Without 2009 and 2020 the roll and the fee still cost about 3% a year, so the loss gets smaller but doesn't go away.** A study of futures [back to 1877](https://www.nber.org/system/files/working_papers/w22793/w22793.pdf){:target="_blank"} finds that a basket with equal weights earned close to 5% a year more than cash, so these 19 years are a bad stretch in a long record that is positive.
 
-The second choice is the index. The S&P GSCI weighs commodities by how much of each is produced, which makes it mostly energy. Another broad fund, DBC, holds fewer commodities and picks contracts that keep the cost of the roll down. It gained 12% over the 19 years, which is far better than a loss of 42% and still less than Treasury bills.
+The second is the index. The S&P GSCI weighs commodities by how much of each is produced, which makes it mostly energy. Another broad fund, DBC, holds fewer commodities and picks contracts that keep the cost of the roll down. It gained 12% over the 19 years, which is far better than a loss of 42% and still less than Treasury bills.
 
-The gain from rebalancing the basket of prices deserves a warning as well. Gorton and Rouwenhorst found that it lifted the return on prices and did nothing for the return on futures, since a futures price already expects a price that is high because of the season or a bad harvest to fall back. I wouldn't put that gain in a return assumption.
+The gain from rebalancing the basket of prices, by going back to equal weights each year, deserves a warning as well. Gorton and Rouwenhorst found that it lifted the return on prices and did nothing for the return on futures. When a price is high because of the season or a bad harvest, the futures price already allows for it to fall back. I wouldn't put that gain in a return assumption.
 
 ## What This Means for a Commodity Allocation
 
@@ -295,7 +295,7 @@ A return assumption for commodities needs three separate numbers: the interest o
 
 In a risk model I would treat commodities as protection against rising inflation that comes at a cost, and test them in a year like 2009 as well as one like 2022. They also spread risk, as any asset does that doesn't move exactly with shares, but in this period the effect was small: with a tenth of a share portfolio in the fund, its ups and downs would have been only slightly calmer. A pension fund or insurer with obligations linked to inflation can still have use for the protection, as [shares and bonds both lose](/articles/stocks-during-inflation) in those years.
 
-What to watch is the gap between the price of the nearest contract and the one a year later, together with the level of oil stocks. When the later contract is more expensive, the price has to rise by that gap before the investor earns anything beyond interest. My conclusion would change if the roll of a broad index stayed positive through the next recession, because in the two of this period it was at its worst.
+What to watch is the gap between the price of the nearest contract and the one a year later, together with the amount of oil in storage. When the later contract is more expensive, the price has to rise by that gap before the investor earns anything beyond interest. My conclusion would change if the roll of a broad index stayed positive through the next recession, because it was at its worst in the two recessions of this period.
 
 ### Data and method
 
