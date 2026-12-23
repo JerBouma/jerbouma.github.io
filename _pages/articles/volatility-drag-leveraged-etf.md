@@ -30,7 +30,7 @@ cover:
 
 A fund that earned exactly twice the daily price change of the S&P 500 from January 1928 to December 2025 grew 8.9% a year. The index itself grew 6.3% a year, so twice that would have been 12.5%. A fund at three times the daily change did even worse than the one at two.
 
-The textbook view holds: twice the exposure doubles the average daily return, and the risk with it. A fund that resets every day also compounds its larger moves, though, and compounding takes away part of the growth, more so the more the index swings. That is called volatility drag, and it applies to leveraged index funds, to leverage in a portfolio and to any strategy that rebalances to a fixed exposure. I use the daily closes of the S&P 500 from 1928 to 2025, two real leveraged S&P 500 funds and the Nasdaq-100 as a second market. The long simulations leave out dividends, fees and the cost of borrowing. Those come in with the real funds and in the last check.
+The textbook view holds: twice the exposure doubles the average daily return, and the risk with it. A fund that resets every day also compounds its larger moves, though, and compounding takes away part of the growth. The more the index swings, the more it takes. That is called volatility drag, and it applies to leveraged index funds, to leverage in a portfolio and to any strategy that rebalances to a fixed exposure. I use the daily closes of the S&P 500 from 1928 to 2025, two real leveraged S&P 500 funds and the Nasdaq-100 as a second market. The long simulations leave out dividends, fees and the cost of borrowing. Those come in with the real funds and in the last check.
 
 ## Twice the Daily Move Grew Far Less Than Twice as Fast
 
