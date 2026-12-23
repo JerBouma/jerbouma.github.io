@@ -221,7 +221,7 @@ parts = pd.DataFrame(
 
 **By 1986 the misery index was less than half what it had been in 1980.**
 
-Between 1980 and 1983 inflation fell a long way, but the rise in unemployment took back part of that gain. More improvement came later, when people went back to work and prices kept rising slowly. After 1983 the funds rate still stayed well above inflation for years, so the shock lasted longer than the months above 20% suggest. Money stayed expensive long after inflation had come down.
+Between 1980 and 1983 inflation fell a long way, but the rise in unemployment took back part of that gain. The rest of the improvement came later, when people went back to work and prices kept rising slowly. After 1983 the funds rate still stayed well above inflation for years, so the shock lasted longer than the months above 20% suggest. Money stayed expensive long after inflation had come down.
 
 ## Then and Now: In 2022 Inflation Fell Without a Recession
 

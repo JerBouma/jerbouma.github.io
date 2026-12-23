@@ -36,7 +36,7 @@ Every scenario that goes from growth to jobs, and from jobs to defaults or house
 
 ## Okun's Equation Held for Two Decades After He Wrote It
 
-Okun worked for the Council of Economic Advisers and wanted to know how much the economy could produce with [unemployment at 4%](https://web.archive.org/web/20090816053208/http://cowles.econ.yale.edu/P/cp/p01b/p0190.pdf){:target="_blank"}. He compared growth and unemployment from 1947 to 1960 and found that without growth, unemployment rises, because more people come looking for work and each worker produces more every year. Every point of growth took 0.3 points off that rise, so at 4% growth a year unemployment stayed where it was. His line held up on years he had never seen:
+Okun worked for the Council of Economic Advisers and wanted to know how much the economy could produce with [unemployment at 4%](https://web.archive.org/web/20090816053208/http://cowles.econ.yale.edu/P/cp/p01b/p0190.pdf){:target="_blank"}. He compared growth and unemployment from 1947 to 1960 and found that without growth, unemployment rises, because more people come looking for work and each worker produces more every year. Every point of growth took 0.3 points off that rise, so at 4% growth a year unemployment stayed where it was. His line held up for two decades on years he had not seen:
 
 {% capture code_us %}
 ```python
@@ -108,7 +108,7 @@ nine_years = parts.loc[2011:2019].mean()
 {% endcapture %}
 {% include ft-chart.html id="okl-steady" src="/assets/data/article-charts.json" label="Growth that keeps US unemployment unchanged, 1980 to 2025" code=code_steady mcp="What does Okun's law give for the United States on yearly data from 1961 to 2025 with a rolling window of 20 years, with the coefficient and the potential growth for every year?" %}
 
-**The growth that keeps unemployment steady has fallen step by step since Okun's time, to little more than half of the 4% a year he found.** The fall is too large to be chance.
+**The growth that keeps unemployment steady has fallen step by step since Okun's time, to about half of the 4% a year he found.** The fall is too large to be chance.
 
 Growth comes from more jobs and from more output per job. In the twenty years to 1980 the number of jobs grew by 2.6% a year, and in the twenty years to 2025 by less than 1%, while output per job grew at roughly the same pace in both. With fewer new people looking for work, the economy needs to add fewer jobs, and so to grow less, to keep unemployment where it is.
 
