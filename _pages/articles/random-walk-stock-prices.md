@@ -149,7 +149,7 @@ print(ratios)
 
 The second trap is that a few weeks of panic carry a large part of the result. In the financial crisis of 2008 and 2009, and in the spring of 2020, when the pandemic closed down economies, the S&P 500 swung back and forth by several percent a day. Leave those periods out and the S&P 500 moves about two fifths of the way back to a random walk since 1988.
 
-The third trap is size. Since 1988 yesterday's move explained less than 1% of the next day's, and that is before any trading costs. The variance ratio is good at finding a pattern across many days, but it says little about whether the pattern was worth trading on.
+The third trap is size. Since 1988 yesterday's move has explained less than 1% of the next day's, and that is before any trading costs. The variance ratio is good at finding a pattern across many days, but it says little about whether the pattern was worth trading on.
 
 ## Over a Month the Square-Root Rule Missed by a Seventh
 
@@ -183,7 +183,7 @@ Most of that gap builds up within the first month. Measured on monthly returns i
 
 The textbook view holds for what most investors care about: the S&P 500's past moves told very little about its next ones, and over the century it came close to a random walk. Lo and MacKinlay were right that the strict random walk failed in their data, and it failed again after them, in the other direction. Neither pattern explained more than a few percent of a day's move, and a rejected random walk is not the same as a market that is easy to predict.
 
-For a professional the practical point is the scaling of risk. A daily volatility or value-at-risk turned into a monthly one with the square root of time assumes a random walk. Since 1988 the S&P 500's actual risk over a month has been about a seventh lower than that rule says. The safer route is to measure risk on returns over the horizon itself, such as weekly or monthly returns, and to check the conversion with a variance ratio on the portfolio's own data. The pattern flipped once in the past hundred years, so a ratio from one period says little about the next.
+For a professional the practical point is the scaling of risk. A daily volatility or value-at-risk turned into a monthly one with the square root of time assumes a random walk. Since 1988 the S&P 500's actual risk over a month has been about a seventh lower than that rule says. The safer route is to measure risk on returns over the horizon itself, such as weekly or monthly returns, and to check the conversion with a variance ratio on the portfolio's own data. The pattern has flipped within the past hundred years, so a ratio from one period says little about the next.
 
 [^lm]: [Andrew W. Lo and A. Craig MacKinlay, Stock Market Prices Do Not Follow Random Walks: Evidence from a Simple Specification Test, Review of Financial Studies, 1988](https://doi.org/10.1093/rfs/1.1.41){:target="_blank"}
 [^bachelier]: [Louis Bachelier, Théorie de la spéculation, Annales scientifiques de l'École Normale Supérieure, 1900](http://www.numdam.org/item/ASENS_1900_3_17__21_0/){:target="_blank"}

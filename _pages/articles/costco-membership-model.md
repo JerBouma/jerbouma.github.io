@@ -53,7 +53,7 @@ for ticker in ["COST", "WMT"]:
 {% endcapture %}
 {% include ft-chart.html id="cmm-margins" src="/assets/data/article-charts.json" label="Gross margin, running costs and operating margin of Costco and Walmart, fiscal years 1994 to 2025" code=code_margins mcp="What were the revenue, gross profit, selling, general and administrative expenses and operating income of Costco (COST) and Walmart (WMT) in each fiscal year from 1994 to 2025, and the gross margin, expenses and operating margin as a share of revenue?" %}
 
-**From 1996 to 2025 Costco kept about 13 cents of every dollar of sales after paying for its goods, while Walmart kept about 24.** That gap barely moved in thirty years. Costco's gross margin stayed between 12% and 13.5% in every year from the late 1990s.
+**From 1996 to 2025 Costco kept about 13 cents of every dollar of sales after paying for its goods, while Walmart kept about 24.** The gap even widened over those years, because Walmart's margin rose while Costco's stayed between 12% and 13.5% in every year from the late 1990s.
 
 What makes this possible is low costs. Costco's running costs, the wages, rent and other costs of keeping the warehouses open, took about a tenth of its sales, half the share at Walmart. It does not get there by paying its staff less. In 2004 BusinessWeek found that a full-time Costco worker earned about $16 an hour, against less than $12 at Walmart's own warehouse club, Sam's Club.[^bw] The savings came from the format: few products, big packs, plain buildings and fast-moving stock. Even so, after its running costs Costco kept only about 3 cents of every dollar of sales, against about 5 at Walmart.
 
@@ -134,7 +134,7 @@ rebased = close / close.iloc[0] * 100
 {% endcapture %}
 {% include ft-chart.html id="cmm-then-now" src="/assets/data/article-charts.json" label="BJ's Wholesale Club's membership fees and operating profit, fiscal years 2018 to 2025, and its share price against the S&P 500 from 28 June 2018 to 31 December 2025" code=code_then_now mcp="What were the membership fee revenue and operating income of BJ's Wholesale Club (BJ) in each fiscal year from 2018 to 2025, and its daily closing prices and those of the S&P 500 (^GSPC) from 28 June 2018 to 31 December 2025, rebased to 100 on 28 June 2018?" %}
 
-**In its first year as a listed company, the year to January 2019, BJ's membership fees were equal to more than nine tenths of its operating profit.** The rest of the business barely broke even. In the following years that share fell to about 60%, as the pandemic brought more shoppers and BJ's operating margin rose.
+**In its first year as a listed company, the year to January 2019, BJ's membership fees were equal to more than nine tenths of its operating profit.** The rest of the business barely broke even. When the pandemic brought more shoppers, BJ's operating margin rose and that share fell to about half. In the year to January 2026 it was about 60%.
 
 From its first day of trading to the end of December 2025 the shares rose about fourfold, against about two and a half times for the S&P 500.
 
