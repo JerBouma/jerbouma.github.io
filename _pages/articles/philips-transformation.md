@@ -4,7 +4,7 @@ seo_title: "Philips' Transformation: From TVs and Lighting to Health Technology"
 date: 2032-04-20 15:00:00 +0200
 last_modified_at: 2032-12-14
 permalink: /articles/philips-transformation
-excerpt: "From 2011 Philips sold its televisions, its lighting and its kitchen appliances to become a health technology company. Revenue fell by about a third and the gross margin rose, but at the end of 2025 the shares stood only about 14% above where they were in March 2011, while the AEX had risen 2.6 times."
+excerpt: "From 2011 Philips sold its televisions, its lighting and its kitchen appliances to become a health technology company. Revenue fell by about a third and the gross margin rose, but at the end of 2025 the shares stood only about 14% above where they were in March 2011, while the AEX had grown to about 2.6 times its level of March 2011."
 description: "Philips' transformation from 2011 to 2021: selling TVs, lighting and appliances, revenue, gross margin and the share price against the AEX to 2025."
 layout: single
 classes: wide-sidebar article-document
@@ -26,11 +26,11 @@ cover:
 
 On 1 April 2011 Frans van Houten became chief executive of Philips. He took over a company that made televisions, light bulbs, shavers, coffee machines and hospital scanners, and that was about to have a bad year. Sales in Europe were weak, the television business kept losing money, and over 2011 Philips made a net loss of about €1.3 billion. Healthcare brought in about two fifths of its sales, lighting about a third, and the consumer products the rest.[^sectors]
 
-What happens to a company that sells most of what it is known for? Over the next ten years Philips sold its televisions, its lighting and its kitchen appliances, and became a company of hospital equipment and personal care. Revenue shrank by about a third and the gross margin rose. The shares more than doubled by the spring of 2021, then a recall of breathing machines took all of that back. At the end of 2025 they stood only a little above where they had been in March 2011, while the Dutch stock market had risen about two and a half times. The figures are Philips' accounts from 2005 to 2025 and its share price in Amsterdam from March 2011 to the end of 2025.
+What happens to a company that sells most of what it is known for? Over the next ten years Philips sold its televisions, its lighting and its kitchen appliances, and became a company of hospital equipment and personal care. Revenue shrank by about a third and the gross margin rose. The shares more than doubled by the spring of 2021, then a recall of breathing machines took all of that back. At the end of 2025 they stood only a little above where they had been in March 2011, while the Dutch stock market had grown to about two and a half times its level then. The figures are Philips' accounts from 2005 to 2025 and its share price in Amsterdam from March 2011 to the end of 2025.
 
 ## Out of Televisions First
 
-Philips had made televisions for decades, but by 2011 Asian makers sold flat screens for less than it could make them. Van Houten did not wait for the business to recover. In April 2012 Philips moved its televisions into a joint venture with TPV Technology, a maker of screens listed in Hong Kong, which took 70% of it and ran it.[^tv] Its audio and video business followed: a sale to Funai of Japan fell through in 2013, and in 2014 it went to Gibson, the American guitar maker. Each of these sales made Philips smaller:
+Philips had made televisions for decades, but by 2011 Asian makers sold flat screens for less than Philips could make them. Van Houten did not wait for the business to recover. In April 2012 Philips moved its televisions into a joint venture with TPV Technology, a maker of screens listed in Hong Kong, and TPV took 70% of the venture and ran it.[^tv] The audio and video business followed. A sale to Funai of Japan fell through in 2013, and in 2014 the business went to Gibson, the American guitar maker. Each of these sales made Philips smaller:
 
 {% capture code_revenue %}
 ```python
@@ -48,13 +48,13 @@ revenue = revenue.loc["2005":"2025"]
 {% endcapture %}
 {% include ft-chart.html id="phx-revenue" src="/assets/data/article-charts.json" label="Revenue of Philips in billions of euros, 2005 to 2025" code=code_revenue mcp="What was the revenue of Philips (PHIA.AS) for each year from 2005 to 2025, in euros, from FinancialModelingPrep?" %}
 
-**Philips' revenue went from about €25 billion in 2010 to €17 billion in 2021, a third less.** Most of that drop came in steps, in the years a business left the accounts, while the businesses Philips kept went on growing. The question was whether what remained would earn more on each euro of sales.
+**Philips' revenue went from about €25 billion in 2010 to €17 billion in 2021, a third less.** Most of that drop came in steps, in the years when a sold business dropped out of the accounts, while the businesses Philips kept went on growing. The question was whether what remained would earn more on each euro of sales.
 
 ## The Light Bulb Maker Leaves Lighting
 
 On 23 September 2014 Philips said it would split itself in two: a health technology company with about €15 billion of sales, and a lighting company with about €7 billion.[^split] For a company that had started in 1891 as a maker of light bulbs, this was a large step. Lighting was changing quickly as well. LED lamps last for years, so a household that switched to them bought far fewer lamps afterwards.
 
-The lighting business was listed in Amsterdam as Philips Lighting on 27 May 2016, at €20 a share.[^ipo] It was renamed Signify in 2018, and in September 2019 Philips sold the last of its shares. Next to that, in 2021 it sold its kitchen appliances, from coffee machines to air fryers, to the investment firm Hillhouse for about €4.4 billion.[^da] What was left earned more on each sale:
+The lighting business was listed in Amsterdam as Philips Lighting on 27 May 2016, at €20 a share.[^ipo] It was renamed Signify in 2018, and in September 2019 Philips sold the last of its shares. Next to that, in 2021 Philips sold its kitchen appliances, from coffee machines to air fryers, to the investment firm Hillhouse for about €4.4 billion.[^da] What was left earned more on each sale:
 
 {% capture code_margin %}
 ```python
@@ -74,11 +74,11 @@ margins = margins.loc["2005":"2025"]
 {% endcapture %}
 {% include ft-chart.html id="phx-margin" src="/assets/data/article-charts.json" label="Gross margin and operating margin of Philips, 2005 to 2025" code=code_margin mcp="What were the gross margin and the operating margin of Philips (PHIA.AS) for each year from 2005 to 2025, from FinancialModelingPrep?" %}
 
-**The gross margin rose from about 38% in 2011 to 47% in 2018.** Gross margin is what is left of each euro of sales after the cost of making the product. Scanners, patient monitors and the software and service contracts that come with them earn far more on each sale than a television or a light bulb, so the new mix pushed the margin up. That is my reading of it: the accounts show the margin, not which business earned it. The operating margin, which also takes off the costs of research, sales and the head office, rose much less. Philips spent heavily on research and on buying smaller health companies, and every year had its share of restructuring costs.
+**The gross margin rose from about 38% in 2011 to 47% in 2018.** Gross margin is what is left of each euro of sales after the cost of making the product. Scanners, patient monitors and the software and service contracts that come with them earn far more on each sale than a television or a light bulb, so the new mix pushed the margin up. That is my reading of it: the accounts show the margin, not which business earned it. The operating margin, which also takes off the costs of research, sales and the head office, rose far less: in 2018 it was only a little above its level of 2010, the year before the loss. Philips spent heavily on research and on buying smaller health companies, and every year had its share of restructuring costs.
 
 ## The Shares Doubled, Then a Recall
 
-Investors took a while to believe in the plan. In the three years after van Houten arrived, Philips' shares did a little worse than the AEX, the index of the largest Dutch companies. From the split announcement onwards they did better, and in April 2021 they reached a record:
+Investors took a while to believe in the plan. Until the split was announced, Philips' shares roughly kept pace with the AEX, the index of the largest Dutch companies. From the split announcement onwards they did better, and in April 2021 they reached a record:
 
 {% capture code_price %}
 ```python
@@ -97,15 +97,15 @@ rebased = rebased / rebased.iloc[0] * 100
 {% endcapture %}
 {% include ft-chart.html id="phx-price" src="/assets/data/article-charts.json" label="Share price of Philips against the AEX, 31 March 2011 = 100, 2011 to 2025" code=code_price mcp="What were the daily closing prices of Philips (PHIA.AS) and the AEX (^AEX) from 31 March 2011 to 31 December 2025?" %}
 
-At that record the shares were worth more than twice what they had been ten years earlier. The AEX had almost doubled over the same years, so the lead was smaller than it looked. A little over two weeks later, on 26 April 2021, Philips said that a foam used to dampen the sound in some of its sleep apnea machines could break down. In June it recalled millions of them, because users could breathe in particles and gases from the foam.[^recall] The machines came from Respironics, an American company Philips had bought in 2008.
+At that record the shares were worth more than twice what they had been ten years earlier. The AEX had almost doubled over the same years, so the lead was smaller than it looked. A little over two weeks later, on 26 April 2021, Philips said that a foam used to dampen the sound in some of its machines for sleep apnea, a condition in which breathing stops during sleep, could break down. In June it recalled millions of them, because users could breathe in particles and gases from the foam.[^recall] The machines came from Respironics, an American company Philips had bought in 2008.
 
-**By November 2022 Philips' shares had lost about three quarters of their value from the record, and were back below where they had been when van Houten started.** A company that sells everything but its health business also loses what used to soften a blow to it. When the old Philips had a bad year in one business, the others carried it. The new one had nothing else to fall back on, and in 2022 it made an operating loss. Van Houten stepped down that autumn.
+**By November 2022 Philips' shares had lost about three quarters of their value from the record, and were back below where they had been when van Houten started.** A company that sells everything but its health business also gives up what used to soften a blow. When the old Philips had a bad year in one business, the others carried it. The new one had nothing else to fall back on, and in 2022 it made an operating loss. Van Houten stepped down that autumn.
 
-In 2025 Philips' revenue was about €18 billion and its operating margin about 9%, back to where it had been before the recall. On 31 December 2025 the shares closed at about €23, some 14% above their level of March 2011. Over the same years the AEX rose about two and a half times.
+In 2025 Philips' revenue was about €18 billion and its operating margin about 9%, about where it had been in 2018. At the end of the year the shares stood some 14% above their level of March 2011, while the AEX had grown to about two and a half times its level then.
 
 ## Then and Now: Johnson & Johnson Lets Go of Its Consumer Brands
 
-Johnson & Johnson took the same step ten years later. On 12 November 2021 it said it would separate its consumer health business, the brands from Band-Aid to Listerine and Tylenol with about $15 billion of yearly sales, and keep its medicines and medical devices. The consumer business was listed as Kenvue in May 2023, and in August 2023 Johnson & Johnson swapped most of its remaining Kenvue shares for its own, keeping a stake of about 9.5%.[^jnj] Investors were not quick to reward it:
+Johnson & Johnson took the same step ten years later. On 12 November 2021 it said it would separate its consumer health business and keep its medicines and medical devices. The consumer business held brands from Band-Aid to Listerine and Tylenol, with about $15 billion of yearly sales. It was listed as Kenvue in May 2023, and in August 2023 Johnson & Johnson exchanged most of its remaining Kenvue shares for Johnson & Johnson shares, keeping a stake of about 9.5%.[^jnj] Investors were not quick to reward it:
 
 {% capture code_then_now %}
 ```python
@@ -124,9 +124,9 @@ rebased = rebased / rebased.iloc[0] * 100
 {% endcapture %}
 {% include ft-chart.html id="phx-then-now" src="/assets/data/article-charts.json" label="Share price of Johnson & Johnson against the S&P 500, 11 November 2021 = 100, 2021 to 2025" code=code_then_now mcp="What were the daily closing prices of Johnson & Johnson (JNJ) and the S&P 500 (^GSPC) from 11 November 2021 to 31 December 2025?" %}
 
-**At the end of 2024 Johnson & Johnson's shares were about a tenth below where they had been before the announcement, while the S&P 500 had risen about a quarter.** They made up much of that in 2025, but at the end of that year they were still about 27% above their level of November 2021, against about 47% for the index.
+**At the end of 2024 Johnson & Johnson's shares were about a tenth below where they had been before the announcement, while the S&P 500 had risen about a quarter.** They made up that fall and more in 2025, but at the end of that year they were still behind the index: about 27% above their level of November 2021, against about 47%.
 
-Both companies gave up steady consumer businesses to put everything on health care, which earns more on each sale but leaves more of the profit resting on fewer products. For a company that sells its way to a narrower business, I would watch the gross margin of what is left, the operating margin after the costs of the change, and how much of the profit rests on one product line.
+Both companies gave up steady consumer businesses to put everything on health care, which earns more on each sale but leaves more of the profit resting on fewer products. For a company that becomes narrower by selling businesses, I would watch the gross margin of what is left, the operating margin after the costs of the change, and how much of the profit rests on one product line.
 
 [^sectors]: [Philips, Annual Report on Form 20-F for 2011, U.S. Securities and Exchange Commission, filed 21 February 2012](https://www.sec.gov/Archives/edgar/data/313216/000119312512078390/d304051d20f.htm){:target="_blank"}
 [^tv]: [Engadget, "Philips officially out of the TV business as sale to TPV Technology completes", 2 April 2012](https://www.engadget.com/2012-04-02-philips-officially-out-of-the-tv-business-as-sale-to-tpv-technol.html){:target="_blank"}
@@ -140,7 +140,7 @@ Both companies gave up steady consumer businesses to put everything on health ca
 
 **Source:** Philips' (PHIA.AS) yearly accounts for 2005 to 2025 and its daily closing prices in Amsterdam from 31 March 2011 to 31 December 2025, with the AEX (^AEX), are from FinancialModelingPrep, as are the daily closing prices of Johnson & Johnson (JNJ) and the S&P 500 (^GSPC) from 11 November 2021 to 31 December 2025. The sales, the split, the listing and the recall follow the sources above; the shares of sales by sector in 2011 come from Philips' annual report.
 
-**How the series is built:** Philips reports in euros and its financial year is the calendar year. A business that was sold leaves the revenue in the year Philips moved it to discontinued operations: televisions from 2011, lighting from 2017 and the kitchen appliances from 2021, so each of those years is lower than the one before partly for that reason alone. Gross margin is gross profit over revenue; operating margin is operating income over revenue, with restructuring, write-downs and the provisions for the recall included. Prices are without dividends and as adjusted by FinancialModelingPrep for changes in the number of shares.
+**How the series is built:** Philips reports in euros and its financial year is the calendar year. A business that was sold drops out of revenue in the year Philips moved it to discontinued operations: televisions from 2011, lighting from 2017 and the kitchen appliances from 2021, so each of those years is lower than the one before partly for that reason. Gross margin is gross profit over revenue; operating margin is operating income over revenue, with restructuring, write-downs and the provisions for the recall included. Prices are without dividends and as adjusted by FinancialModelingPrep for changes in the number of shares.
 
 **What I did to it:** the share prices are set to 100 at the close of 31 March 2011 (Philips and the AEX) and of 11 November 2021 (Johnson & Johnson and the S&P 500), each with its index on the same day; the price charts show the last close of each week. Revenue was €25.42 billion in 2010, €22.58 billion in 2011, €24.52 billion in 2016, €17.78 billion in 2017, €17.16 billion in 2021 and €17.83 billion in 2025. The gross margin was 37.6% in 2010, 38.3% in 2011, 47.2% in 2018 and 45.2% in 2025; the operating margin 8.1% in 2010, 9.5% in 2018, 3.2% in 2021, -8.6% in 2022 and 9.2% in 2025. Philips' record close was €47.05 on 9 April 2021 (230.0 against 195.1 for the AEX); its lowest close after the recall was €11.23 on 3 November 2022 (54.9 against 180.8), 76% below the record; on 31 December 2025 it closed at €23.24 (113.6 against 260.2). In 2011 Healthcare had sales of €8.85 billion, Lighting €7.64 billion and Consumer Lifestyle €5.82 billion, out of €22.58 billion. Johnson & Johnson stood at 88.7 against 126.5 for the S&P 500 on 31 December 2024 and at 126.9 against 147.2 on 31 December 2025 (11 November 2021 = 100).
 
