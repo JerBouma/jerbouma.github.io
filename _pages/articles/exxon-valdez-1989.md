@@ -30,11 +30,11 @@ About 11 million gallons of oil ran into Prince William Sound, a remote stretch 
 
 ## Nobody Was Ready for the Oil
 
-The first days went badly. A report to President Bush concluded two months later that getting equipment to the ship had been unreasonably slow, and that the equipment couldn't cope once it was there.[^report] It blamed more than one party: Exxon, the company that ran the pipeline terminal, the state of Alaska and the federal government had all been unprepared for a spill of this size. Meanwhile the slick spread along the coast, and an estimated 250,000 seabirds died, next to thousands of sea otters and the eggs of salmon and herring.[^birds]
+The first days went badly. A report to President Bush concluded two months later that getting equipment to the ship had been unreasonably slow, and that the equipment couldn't cope once it was there.[^report] It blamed more than one party: Exxon, the company that ran the pipeline terminal, the state of Alaska and the federal government had all been unprepared for a spill of this size. Meanwhile the slick spread along the coast, and an estimated 250,000 seabirds died, along with thousands of sea otters. The eggs of salmon and herring were hit as well.[^birds]
 
 **The anger at Exxon spread far beyond Alaska.**
 
-The captain, Joseph Hazelwood, had been treated for alcohol abuse, and his superiors knew it. Whether he was drunk that night was disputed, and a criminal court later acquitted him of that charge. Environmental groups called for a boycott, and thousands of customers sent back their Exxon credit cards. Some of the owners were angry as well. Large public pension funds, those of New York City among them, pressed the company until it agreed to appoint an environmentalist to its board. At the annual meeting in May a speaker said that shareholders would be willing to give something up for a better clean-up, and others in the room shouted "No! No!".
+The captain, Joseph Hazelwood, had been treated for alcohol abuse, and his superiors knew it. Whether he was drunk that night was disputed, and a criminal court later acquitted him of that charge. Environmental groups called for a boycott, and thousands of customers sent back their Exxon credit cards. Some of the shareholders were angry as well. Large public pension funds, those of New York City among them, pressed the company until it agreed to appoint an environmentalist to its board. At the annual meeting in May a speaker said that shareholders would be willing to give something up for a better clean-up, and others in the room shouted "No! No!".
 
 ## Investors Had a Long Weekend to Think
 
@@ -69,13 +69,13 @@ value_lost = (prices.loc["1989-03-23", "XOM"] - prices.loc["1989-04-11", "XOM"])
 
 **On the first day of trading the shares closed exactly where they had been before the spill.**
 
-What followed was a slow slide of a few weeks, without a rush for the exit, and it ended about 6% lower. By the third week of April the loss was made good. That flatters Exxon a little, because the rest of the market was rising and the shares lagged behind it well into the summer.
+There was no rush for the exit at first. The shares then slid for about two weeks, to about 6% below where they had started, and by the third week of April the loss was made good. That flatters Exxon a little, because the rest of the market was rising and the shares lagged behind it well into the summer.
 
-Why so calm? Patten and Nance (1998) found that the shares of other oil companies did better than the market in the weeks after the spill.[^patten] My reading is that investors saw an accident that would cost Exxon money once, and a worry about supply for the whole industry, which supports the price of the oil that Exxon sells. The share prices fit with that, but they can't prove it.
+Why so calm? Patten and Nance (1998) found that the shares of other oil companies did better than the market in the weeks after the spill.[^patten] My reading is that investors saw an accident that would cost Exxon money once. For the oil industry as a whole it raised a worry about supply, and such a worry supports the price of the oil that Exxon sells. The share prices fit with that, but they can't prove it.
 
 ## The Bill Arrived Over the Summer
 
-The clean-up of the beaches went on for months, and in July Exxon told its shareholders what that did to the accounts: most of the profit of the second quarter was gone.[^q2] Early the next year, in the same week that a grand jury charged the company with crimes over the spill, it set aside more. The profit of Exxon before and after:
+The clean-up of the beaches went on for months, and in July Exxon told its shareholders what that did to the accounts: most of the profit of the second quarter was gone.[^q2] Early the next year, in the same week that a grand jury charged the company with crimes over the spill, Exxon set aside more money for the spill. The profit of Exxon before and after:
 
 {% capture code_profit %}
 ```python
@@ -111,7 +111,7 @@ In Cordova, a fishing town on the sound, the herring had collapsed a few years a
 
 ## In the Shares the Spill Soon Faded
 
-How did investors do who simply kept their shares through all those years? Exxon against the S&P 500, with dividends reinvested and the day before the spill as the starting point:
+What happened to investors who simply held on to their shares through all those years? Exxon against the S&P 500, with dividends reinvested and the day before the spill as the starting point:
 
 {% capture code_years %}
 ```python
@@ -180,9 +180,9 @@ income = income.loc[["Revenue", "Operating Income", "Net Income"], "2016":"2020"
 
 **Vale's shares needed about a year to get back to where they had been, where Exxon's had needed a month.**
 
-The human loss was of another order, and so was the threat to the business. It was also the second time. Little more than three years earlier a dam of a company that Vale owned together with BHP had collapsed in the same state, and Vale's chief executive had taken the job with a vow that it would never happen again.[^vale] He left within weeks and was later charged with homicide. Where Exxon had still made a good profit in the year of the spill, Vale made a loss. And it took two years before the company signed a settlement with the state.
+The human loss was of another order, and so was the threat to the business. Nor was it the first time. Little more than three years earlier a dam of a company that Vale owned together with BHP had collapsed in the same state, and Vale's chief executive had taken the job with a vow that it would never happen again.[^vale] He left within weeks and was later charged with homicide. Where Exxon had still made a good profit in the year of the spill, Vale made a loss. And it took two years before the company signed a settlement with the state.
 
-After a disaster like this I would put the first estimate of the costs next to a normal year's profit, and look at what the board does with the dividend. In both cases that said a lot within a few months. The courts are another matter, as the fishermen of Cordova found out. A share price can tell you what investors think a disaster will cost the company. It says very little about what the same disaster costs the people who live next to it.
+After a disaster like this I would put the first estimate of the costs next to a normal year's profit, and look at what the board does with the dividend. For Exxon and for Vale, those two things said a lot within a few months. The courts are another matter, as the fishermen of Cordova found out. A share price can tell you what investors think a disaster will cost the company. It says very little about what the same disaster costs the people who live next to it.
 
 [^court]: [Supreme Court, Exxon Shipping Co. v. Baker, 25 June 2008](https://www.law.cornell.edu/supct/html/07-219.ZO.html){:target="_blank"}
 [^report]: [Report to President Bush on the Exxon Valdez oil spill, executive summary](https://www.epa.gov/archive/epa/aboutepa/exxon-valdez-oil-spill-report-president-executive-summary.html){:target="_blank"}
