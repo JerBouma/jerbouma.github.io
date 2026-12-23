@@ -277,7 +277,7 @@ by_direction_after_1980 = windows[late].groupby(direction[late]).mean()
 
 **When US inflation was above 4% and rising, commodity prices beat it by about 12% over 12 months on average.** Shares and government bonds lost money after inflation in those periods. When inflation was above 4% and falling, commodity prices lost about 7% after inflation.
 
-So the direction of inflation mattered far more than its level. Part of that is arithmetic, because energy and food are in the consumer price index themselves. [Gold](/articles/gold-inflation-hedge) no longer gained in such years after 1980, but the basket still did.
+So the direction of inflation mattered far more than its level. Part of that is arithmetic, because energy and food are in the consumer price index themselves. After 1980 [gold](/articles/gold-inflation-hedge) no longer gained when inflation was high and rising, but the basket still did.
 
 Commodities were no protection when shares fell in a recession. In the financial crisis of 2008 the fund lost about half its value, as much as US shares. In 2022, when inflation was the problem, it gained about a quarter while shares lost almost a fifth.
 

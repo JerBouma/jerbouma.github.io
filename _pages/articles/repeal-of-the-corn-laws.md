@@ -109,7 +109,7 @@ share_2025 = share.loc["2025"]
 
 In the same years the population grew by about six million, so imports per head more than doubled. Seen that way, a price that held still is a result in itself. Far more people now had to be fed from the same English fields. What the price would have been with the ports closed cannot be read from the data, but my reading is that it would have been a good deal higher.
 
-Exports grew even faster, which was the other half of the League's argument. A note of caution is due here, though. Trade was growing quickly before 1846 as well, and the railways and the steamship were at work in the same decades, so the repeal accounts for part of the tripling and the data cannot say which part. Trade responding to an opening long before prices do is a pattern that returned much later, when [China joined the WTO](/articles/china-wto-accession).
+Exports grew even faster, which was the other half of the League's argument. A note of caution is due here, though. Trade was growing quickly before 1846 as well, and the railways and the steamship were at work in the same decades, so the repeal accounts for part of the tripling and the data cannot say which part. Much later, trade again responded to an opening long before prices did, when [China joined the WTO](/articles/china-wto-accession).
 
 Britain stayed an open economy after that. Before repeal imports were worth about 15% of everything the country earned, and by the late 1860s almost twice that. The share dropped back in the 1930s, when the depression came and Britain gave up free trade, and in 2025 imports were 32% of GDP, not far from the level the Victorians reached within a generation of 1846.
 
