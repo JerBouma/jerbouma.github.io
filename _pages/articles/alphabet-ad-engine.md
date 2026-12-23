@@ -24,15 +24,15 @@ cover:
   license: "https://creativecommons.org/licenses/by/2.0/"
 ---
 
-On 19 August 2004 Google's shares started trading on the Nasdaq after an unusual listing. Instead of letting its banks hand out the shares to their best clients, Google sold them in an online auction open to anyone. Demand fell short of what the company had hoped for, and the day before trading began, it cut the price range from between $108 and $135 to between $85 and $95. The shares were sold at $85, the bottom of the new range, and closed their first day at about $100.[^ipo] What buyers got was a company that made almost all of its money from small text ads next to its search results.
+On 19 August 2004 Google's shares started trading on the Nasdaq after an unusual listing. Instead of letting its banks hand out the shares to their best clients, Google sold them in an online auction open to anyone. Demand fell short of what the company had hoped for, and the day before trading began, it cut the price it was asking from a range of $108 to $135 to one of $85 to $95. The shares were sold at $85, the bottom of the new range, and closed their first day at about $100.[^ipo] What buyers got was a company that made almost all of its money from small text ads next to its search results.
 
-How did that one kind of ad hold up over the next twenty years, and what did it pay for? Revenue grew more than a hundredfold, from about $3 billion in 2004 to more than $400 billion in 2025. The profit margin tells more. It fell for most of the 2010s while the ad money paid for phones, video, cloud computing and self-driving cars, and it came back once the company started cutting costs. The figures here are the accounts of Google, later Alphabet, from 2004 to 2025 and its share price from the listing, set against the S&P 500.
+How did that one kind of ad hold up over the next twenty years, and what did it pay for? Revenue grew more than a hundredfold, from about $3 billion in 2004 to more than $400 billion in 2025. The profit margin, the part of revenue that is left as profit, tells more. It fell for most of the 2010s while the ad money paid for phones, video, cloud computing and self-driving cars, and it has since come back. The figures here are the accounts of Google, later Alphabet, from 2004 to 2025 and its share price from the listing, set against the S&P 500.
 
 ## Ads Sold by Auction, Paid by the Click
 
 Google started selling ads in 2000, two years after it was founded, and from 2002 it sold them by auction, much as a smaller rival called Overture already did. An advertiser chose the search words it wanted to show up for, such as "running shoes", and bid how much it would pay each time someone clicked on its ad. Google ranked the ads on both the bid and how often people clicked on them, so an ad that nobody found useful could not just buy the top spot. The advertiser paid only when a visitor actually came to its website, which made it easy to see what the money had brought in.
 
-From 2003 Google also placed these ads on other people's websites and shared the income with them. In the first two years after the listing revenue nearly doubled each year:
+From 2003 Google also placed these ads on other people's websites and shared the income with them. In the first two years after the listing revenue more than tripled:
 
 {% capture code_revenue %}
 ```python
@@ -71,9 +71,9 @@ benchmark = close["Benchmark"] / close["Benchmark"].iloc[0] * 100
 {% endcapture %}
 {% include ft-chart.html id="gad-price" src="/assets/data/article-charts.json" label="Share price of Google (Alphabet) against the S&P 500, 19 August 2004 to 31 December 2009 and to 31 December 2025" code=code_price mcp="What were the closing prices of Alphabet (GOOGL) and the S&P 500 (^GSPC) on 19 August 2004, 6 November 2007, 24 November 2008 and 31 December 2025, from Yahoo Finance?" %}
 
-**From its peak in November 2007 to its low a year later, Google's share price fell by about two thirds, far more than the S&P 500.** The business hardly showed it. Revenue still grew by almost a third in 2008, and in 2009, the worst year of the recession, it grew by a little under a tenth. My reading is that search ads were among the last things an advertiser cut, because they reached people who were already looking for the product and were paid for only when they worked. The data shows only the timing.
+**From its peak in November 2007 to its low a year later, Google's share price fell by about two thirds, far more than the S&P 500.** The business itself hardly showed it. Revenue still grew by almost a third in 2008, and in 2009, the worst year of the recession, it grew by a little under a tenth. My reading is that search ads were among the last things an advertiser cut, because they reached people who were already looking for the product and were paid for only when they worked. The data shows only the timing.
 
-It still took the shares until September 2012 to get back to their 2007 peak. Over the whole stretch to the end of 2025 a share was worth about 125 times its first close, while the S&P 500 rose about sixfold, both without dividends.
+It still took the shares until September 2012 to get back to their 2007 peak. By the end of 2025 a share was worth about 125 times its first closing price, while the S&P 500 had risen about sixfold, both without dividends.
 
 ## The Margin Paid for Everything Else
 
@@ -96,11 +96,11 @@ margin = (income["Operating Income"] / income["Revenue"]).loc["2004":"2025"]
 
 **Google's operating margin fell from about 35% in 2010 to about 20% in 2018.** The money went to many places at once, such as data centres for YouTube and for cloud computing, its own phones and laptops, Motorola Mobility for two years, and projects far from advertising such as self-driving cars. Next to that, Google paid Apple and other partners a growing share of its search income to be the default search engine on their phones and browsers. A court later found that those payments came to more than $26 billion in 2021 alone.[^ruling] Large fines from the European Commission in 2017, 2018 and 2019 added to the costs.
 
-In August 2015 Larry Page put all of this under a new parent company, Alphabet. Google, with the ads, became one part of it, and the other projects were reported on their own as Other Bets, so investors could see how much they lost.[^alphabet] The margin still fell further until 2018. It jumped in 2021, when advertising boomed during the pandemic, and slipped again in 2022. In January 2023 Alphabet cut about 12,000 jobs, some 6% of its staff, after years of hiring for growth that had slowed.[^cuts] In 2025 Alphabet kept about 32 cents of every dollar of revenue as operating profit, close to where it had been before the long slide.
+In August 2015 Larry Page put all of this under a new parent company, Alphabet. Google, with the ads, became one part of it, and the other projects were reported separately as Other Bets, so investors could see how much they lost.[^alphabet] The margin still fell further until 2018. It jumped in 2021, when advertising boomed during the pandemic, and slipped again in 2022. In January 2023 Alphabet cut about 12,000 jobs, some 6% of its staff, after years of hiring for more growth than it was now getting.[^cuts] In 2025 Alphabet kept about 32 cents of every dollar of revenue as operating profit, close to where it had been before the long slide.
 
 ## The Chatbot Scare Did Not Show in Search
 
-In November 2022 OpenAI released ChatGPT, and many asked whether people would now put their questions to a chatbot instead of a search box, where Google sold its ads. When Google showed its own chatbot, Bard, in February 2023, its first advertisement gave a wrong answer about a space telescope, and Alphabet's shares fell by almost 8% that day.[^bard] The courts added to the worry. In August 2024 a federal judge ruled that Google had kept its search monopoly illegally, but in September 2025 he did not order it to sell its Chrome browser and did not ban the payments to Apple, and the shares rose by 9% the next day.[^remedies] The search business itself kept growing:
+In November 2022 OpenAI released ChatGPT, and many asked whether people would now put their questions to a chatbot instead of a search box, where Google sold its ads. When Google showed its own chatbot, Bard, in February 2023, the first advertisement for it gave a wrong answer about a space telescope, and Alphabet's shares fell by almost 8% that day.[^bard] The courts added to the worry. In August 2024 a federal judge ruled that Google had kept its search monopoly illegally. In September 2025, however, the judge neither ordered Google to sell its Chrome browser nor banned the payments to Apple, and the shares rose by 9% the next day.[^remedies] The search business itself kept growing:
 
 {% capture code_search %}
 ```python
@@ -124,7 +124,7 @@ rebased = close / close.iloc[0] * 100
 
 ## Then and Now: Snap Lost the Data Behind Its Ads
 
-Google's ads worked because it owned the place where people said what they wanted, and it could see for itself which ads were clicked. Snap, the company behind the Snapchat app, had neither to the same extent. Its ads ran in an app on other companies' phones, and to aim them and prove they worked it relied on an identifier that Apple's iPhones shared with apps. In April 2021 Apple changed that with iOS 14.5: every app now had to ask users whether it could track them, and most said no. Meta was hit by the same rules [in its 2022 slump](/articles/meta-metaverse-slump-2022). Snap was smaller and had no profit to absorb it:
+Google's ads worked because it owned the place where people said what they wanted, and it could see for itself which ads were clicked. Snap, the company behind the Snapchat app, had much less of both. Its ads ran in an app on other companies' phones. To aim them and to show that they worked, it relied on an identification code that Apple's iPhones shared with apps. In April 2021 Apple changed that with iOS 14.5: every app now had to ask users whether it could track them, and most said no. Meta was hit by the same rules [in its 2022 slump](/articles/meta-metaverse-slump-2022). Snap was smaller and had no profit to absorb the blow:
 
 {% capture code_then_now %}
 ```python
@@ -148,7 +148,7 @@ rebased = close / close.loc["2021-09-24"] * 100
 
 **At the end of 2025 Snap's shares were about 90% below their record of September 2021, while the S&P 500 had risen by about half.** The fall came in steps. In October 2021 Snap said Apple's changes had disrupted its ads, and the shares lost about a quarter the next day.[^snap] In May 2022 it warned that the advertising market had worsened faster than expected, and they fell by 43% in a day.[^snap-8k] Snap's revenue kept growing in most years after that, but it did not make an operating profit in any year up to 2025.
 
-Both companies sold ads to the same advertisers. The difference was who controlled what the ad was priced on: Google owned the search box and the click, while Snap depended on rules set by the company that made the phone. A professional looking at an ad business would ask that question first, and then follow the margin and the growth of ad revenue next to the share price.
+Both companies sold ads to the same advertisers. The difference was who controlled the information that made those ads worth paying for. Google owned the search box and the click, while Snap depended on rules set by the company that made the phone. A professional looking at an ad business would first ask who controls that information, and then follow the margin and the growth of ad revenue next to the share price.
 
 [^ipo]: [CNN Money, "Google slashes IPO", 18 August 2004](https://money.cnn.com/2004/08/18/technology/googleipo/index.htm){:target="_blank"}
 [^ruling]: [NPR, "Google loses massive antitrust case over its search dominance", 5 August 2024](https://www.npr.org/2024/08/05/nx-s1-5064624/google-justice-department-antitrust-search){:target="_blank"}
