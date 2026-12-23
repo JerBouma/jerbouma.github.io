@@ -74,7 +74,7 @@ By December 2025 the franc had gone further still. At the end of that month a eu
 
 ## Nobody Was Ready for That Morning
 
-A month before the exit there was no hint of it. In December 2014 the bank introduced a negative interest rate on the money banks kept with it, so that banks had to pay to leave it there, and in the same statement promised to enforce the minimum rate "with the utmost determination".[^snb2014] Investors took it at its word. Researchers who later studied the prices of options, contracts that investors use to bet on or insure against a move in the exchange rate, concluded that "the markets did not anticipate the discontinuation of the policy".[^options] On the day itself the franc made a move it had never come close to before:
+A month before the exit there was no hint of it. In December 2014 the bank introduced a negative interest rate on the money banks kept with it, so that banks would have to pay to leave part of it there, and in the same statement promised to enforce the minimum rate "with the utmost determination".[^snb2014] Investors took it at its word. Researchers who later studied the prices of options, contracts that investors use to bet on or insure against a move in the exchange rate, concluded that "the markets did not anticipate the discontinuation of the policy".[^options] On the day itself the franc made a move it had never come close to before:
 
 {% capture code_move %}
 ```python
@@ -123,7 +123,7 @@ against_the_dollar = against_the_dollar.loc["2015-01-15"]
 
 **Measured against the calm year before it, the move was so large that a risk model would have called it all but impossible.**
 
-Banks and funds judge how much a position can lose by its volatility, the usual size of a day's move. Under the floor the franc barely moved, so a model that looked back one year saw an almost riskless currency. The rise of that Thursday was about five times the largest daily rise of the franc since the euro began in 1999.
+Banks and funds use volatility, the usual size of a day's move, to judge how much a position can lose. Under the floor the franc barely moved, so a model that looked back one year saw an almost riskless currency. The rise of that Thursday was about five times the largest daily rise of the franc since the euro began in 1999.
 
 Before the floor the franc had been an ordinary, fairly lively currency, and measured against those livelier years the move looks far less extreme, although it was still far outside the franc's normal range.
 

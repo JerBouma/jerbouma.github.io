@@ -228,7 +228,7 @@ to_come_since_1900 = thirds(long_five_years.shift(-4), long_returns, 1900, 2011)
 {% endcapture %}
 {% include ft-chart.html id="emg-sorts" src="/assets/data/article-charts.json" label="Share returns after inflation of the slowest, middle and fastest growing third of countries, by growth of the past five years and of the five years to come" code=code_sorts mcp="Using the inflation-adjusted GDP and the yearly OECD share prices of China, India, Brazil, Poland, Mexico, Germany, Japan and the United States, which of them had the fastest growth from 2005 to 2010, and which had the largest rise in share prices from 2010 to 2015?" %}
 
-**Share prices of the countries that had grown fastest rose about 4% a year after inflation, and those of the slowest growers about 5%.** That difference could simply be chance, so growth that was already known didn't help. In the countries that were about to grow fastest, share prices did rise about 9% a year. In those about to grow slowest they fell, a gap far too large to be chance.
+**Share prices of the countries that had grown fastest rose about 4% a year after inflation, and those of the slowest growers about 5%.** That difference could simply be chance, so growth that was already known didn't help. In the countries that were about to grow fastest, share prices did rise about 9% a year after inflation. In those about to grow slowest they fell slightly on the same measure. That gap is far too large to be chance.
 
 The emerging markets on their own and sixteen developed countries since 1900 show the same pattern. That is in line with the work of Elroy Dimson, Paul Marsh and Mike Staunton, who also found that past growth doesn't predict returns.
 
