@@ -24,15 +24,15 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In February 1797 Britain had been at war with revolutionary France for four years, and there were constant rumours of an invasion. On a Wednesday late that month four French ships put some 1,400 men ashore near Fishguard in Wales. More than half of them came out of prison, and they surrendered two days later to a smaller force of local militia and volunteers.[^fishguard] The scare travelled faster than that. When the news reached London on Saturday, the ministers met at once, and on Sunday the King himself came in from Windsor, which nobody could remember happening before. By the end of that day it was decided that the Bank of England had to stop paying out gold.
+In February 1797 Britain had been at war with revolutionary France for four years, and there were constant rumours of an invasion. On a Wednesday late that month four French ships put some 1,400 men ashore near Fishguard in Wales. More than half of them came out of prison, and they surrendered two days later to a smaller force of local militia and volunteers.[^fishguard] The surrender did not stop the scare. When the news reached London on Saturday, the ministers met at once, and on Sunday the King himself came in from Windsor, which nobody could remember happening before. By the end of that day it was decided that the Bank of England had to stop paying out gold.
 
 Until then, anyone holding one of the Bank's notes could walk in and exchange it for gold coins. The notes were worth something because of that promise, and now the promise was set aside. It was meant to be a short emergency measure. What happens to a country's money when there is nothing behind it any more, and can you go back?
 
 ## Paper Money Reached Ordinary People
 
-The French landing was the last push. Gold had been flowing out of the country for a couple of years, to allies who were paid to fight and to France, which was going back to coins after its own paper money had collapsed. A bank in Newcastle had just stopped paying, and worried people all over the country wanted coins in their hands.
+The French landing was the last push. Gold had been leaving the country for a couple of years. Some went to allies who were paid to fight, and some to France, which was going back to coins after its own paper money had collapsed. A bank in Newcastle had just stopped paying, and worried people all over the country wanted coins in their hands.
 
-On the Monday after the decision, hundreds of London merchants publicly agreed to keep accepting the notes as if nothing had changed. Within days the Bank was allowed to issue notes for small amounts, and the first of £1 and £2 appeared. A pound was about what a labourer earned in a week, so many people now held a banknote for the first time. The cartoonist James Gillray drew the prime minister, William Pitt, courting an old lady in a dress of banknotes while he reached for her gold, and the Bank has been called the Old Lady of Threadneedle Street ever since.
+On the Monday after the decision, hundreds of London merchants publicly agreed to keep accepting the notes as if nothing had changed. Within days the Bank was allowed to issue notes for small amounts, and the first notes of £1 and £2 appeared. A pound was about what a labourer earned in a week, so many people now held a banknote for the first time. The cartoonist James Gillray drew the prime minister, William Pitt, courting an old lady in a dress of banknotes while he reached for her gold. The Bank has been called the Old Lady of Threadneedle Street ever since.
 
 The obvious fear was that a bank which no longer has to pay out gold will print and lend without end. Its balance sheet, which is everything it had lent to the government and to merchants plus its gold, shows how far it went:
 
@@ -122,11 +122,11 @@ The small notes brought misery of their own. They were easy to copy, and they en
 
 ## Parliament Quarrelled While Lenders Stayed Calm
 
-The emergency measure was extended again and again. The Bank itself had wanted to pay gold again before the first year was over, and Pitt did not allow it. Ten years later the Bank and much of the City had grown used to the situation and preferred to keep it.
+The emergency measure was extended again and again. The Bank itself had wanted to pay gold again before the first year was over, but Pitt did not allow it. Ten years later the Bank and much of the City had grown used to the situation and preferred to keep it.
 
 Others had lost their patience. The economist David Ricardo was among those who blamed the rising prices on too many banknotes, and in 1810 a committee of the House of Commons agreed with them. It wanted the Bank to pay gold again within two years, war or no war. With Napoleon in control of much of Europe, Parliament voted the idea down.[^bullion]
 
-You would expect the people who lent to the government to be the most worried of all. Many held consols, bonds that paid a fixed amount for ever and had no date on which the money came back, so inflation ate straight into what they received. The yield shows what return they asked for:
+You would expect the people who lent to the government to be the most worried of all. Many held consols, bonds that paid a fixed amount for ever and had no date on which the money came back, so inflation ate straight into what they received. The yield, the yearly payment as a share of the bond's price, shows what return they asked for:
 
 {% capture code_yields %}
 ```python
@@ -159,11 +159,11 @@ data = data.loc["1790":"1825"]
 
 **After the scare of the first two years, lenders were satisfied with a little under 5%, even while prices kept rising.**
 
-My reading is that they expected the old pound to come back. The law said so too: as it stood, the Bank had to pay gold again six months after a peace treaty. Next to that, the Bank had built up its good name over a century, which the historians Patrick O'Brien and Nuno Palma see as the reason the paper pound worked at all. The yields show that lenders were calm and can't prove why.
+My reading is that they expected the old pound to come back. The law said so too: as it stood, the Bank had to pay gold again six months after a peace treaty. Next to that, the Bank had built up its good name over a century, which the historians Patrick O'Brien and Nuno Palma see as the reason the paper pound worked at all. The yields show that lenders were calm, but they can't prove why.
 
 ## The Way Back Was Paid by Those in Debt
 
-Napoleon was beaten at Waterloo in 1815, and the old excuse was gone. It still took until 1819 before a committee led by the young Robert Peel, a later prime minister, got a date through Parliament. The return went in steps, at first only in bars of gold that no ordinary person would ever ask for. The coins were brought forward to the spring of 1821, because the Bank had collected enough gold and because fewer small notes meant less forgery. A pound was again worth the same weight of gold as before the landing at Fishguard. What that did to prices, pay and output, with the coins in circulation and the long run of prices on the other tabs:
+Napoleon was beaten at Waterloo in 1815, and the old excuse was gone. It still took until 1819 before a committee led by the young Robert Peel, a later prime minister, got a date through Parliament. The return went in steps, at first only in bars of gold that no ordinary person would ever ask for. The date for paying in coin was later brought forward to the spring of 1821, because the Bank had collected enough gold and because fewer small notes meant less forgery. A pound was again worth the same weight of gold as before the landing at Fishguard. What that did to prices, pay and output, with the coins in circulation and the long run of prices on the other tabs:
 
 {% capture code_return %}
 ```python
@@ -211,9 +211,9 @@ prices_to_2025 = prices_to_2025 / prices.loc["1797"] * 100
 
 **Between 1813 and 1822 the cost of living fell by more than a third.**
 
-A large part of that came before the law of 1819 was passed, in the years around the end of the war. Pay fell less than prices, so workers who kept their job could buy more than before, and the economy as a whole kept growing.
+A large part of that came before the law of 1819 was passed, in the years around the end of the war. Pay fell less than prices, so workers who kept their job could buy more than before, and the economy as a whole was larger in 1822 than in 1813.
 
-The pain was on the side of those who had borrowed or rented land when prices were high. They owed the same number of pounds and received far fewer for their crops. In 1822 more than a thousand landowners and farmers in Kent sent a petition to Parliament, in which they blamed their taxes and said that the change in the value of money had made these much heavier.[^kent] Charles Western, a member of the Commons, called the return to gold one of the most "impolitic, and mischievous measures" ever adopted.[^western] William Huskisson answered him with the case of someone who had lent money in 1796 and had been paid back in weaker pounds for years. Who had looked after him? Both had a point, I think. A change in the value of money always takes something from one side of a loan and gives it to the other.
+The pain fell on those who had borrowed or rented land when prices were high. They owed the same number of pounds and received far fewer for their crops. In 1822 more than a thousand landowners and farmers in Kent sent a petition to Parliament, in which they blamed their taxes and said that the change in the value of money had made these much heavier.[^kent] Charles Western, a member of the Commons, called the return to gold one of the most "impolitic, and mischievous measures" ever adopted.[^western] William Huskisson answered him with the case of someone who had lent money in 1796 and had been paid back in weaker pounds for years. Who had looked after him? Both had a point, I think. A change in the value of money always takes something from one side of a loan and gives it to the other.
 
 The old pound then lasted for most of a century, with prices that moved up and down without going anywhere. They only passed their level of 1813 in 1917, in the middle of another great war. After that the direction was up, and in 2025 the cost of living was about 130 times that of 1797.
 
@@ -252,9 +252,9 @@ later = data[["Dollars per pound", "Consol yield"]].loc["1914":"1931"]
 
 **In 1925 prices were still almost twice as high as before the war, where in 1822 they had come nearly all the way back.**
 
-The old rate against gold was possible again because prices in the United States had gone up as well. Officials knew that the pound might be somewhat too expensive and thought the rest would sort itself out. It lasted six years. In the crisis of 1931, with money leaving London, the government gave up gold, and according to his doctor Churchill later spoke of the return as the biggest blunder of his life.
+Going back to the old rate against gold was possible because prices in the United States had gone up as well. Officials knew that the pound might be somewhat too expensive and thought the rest would sort itself out. The return lasted six years. In the crisis of 1931, with money leaving London, the government gave up gold, and according to his doctor, Churchill later spoke of the return as the biggest blunder of his life.
 
-I would not say that the price level alone decided it, since the world of 1931 had many other problems. It is still the first thing I would look at when a country wants to return to an old promise about its money, whether that is gold or a fixed exchange rate. The further prices have moved away, the more they have to fall to make the old rate fit, and the more people with debts will have to pay for it.
+I would not say that the price level alone decided it, since the world of 1931 had many other problems. The price level is still the first thing I would look at when a country wants to return to an old promise about its money, whether that is gold or a fixed exchange rate. The further prices have moved away, the more they have to fall to make the old rate fit, and the more people with debts will have to pay for it.
 
 
 [^fishguard]: [Aberystwyth University, on the French landing at Fishguard in 1797](https://aber.ac.uk/en/news/archive/2023/02/title-262072-en.html){:target="_blank"}
@@ -271,7 +271,7 @@ I would not say that the price level alone decided it, since the world of 1931 h
 
 **How the series is built:** the balance sheet is the consolidated one, at the end of February, as a share of the nominal GDP of Great Britain and Northern Ireland. Consumer prices and earnings are the dataset's spliced long-run series, and GDP before 1870 is reconstructed from output per sector. After 2016 consumer prices follow the yearly changes in the Global Macro Database. The consol yield is the coupon of the 3% consol divided by its yearly average price.
 
-**What I did to it:** I multiplied the balance sheet share by the same nominal GDP series to get it back in millions of pounds. Prices, the deflator and earnings are rebased to 1797 = 100, the year of the suspension, and to 1813 = 100, the year consumer prices peaked. Real earnings are earnings per head divided by the consumer price index. The yearly rate of 3.5% is the compound rate between 1797 and 1813. For the comparison with 1914 both price series start at 100 in the year of the suspension.
+**What I did to it:** I multiplied the balance sheet share by the same nominal GDP series to get it back in millions of pounds. Prices, the deflator and earnings are rebased to 1797 = 100, the year of the suspension, and to 1813 = 100, the year consumer prices peaked. Real earnings are earnings per head divided by the consumer price index. Between 1797 and 1813 consumer prices rose at a compound rate of 3.5% a year. For the comparison with 1914 both price series start at 100 in the year of the suspension.
 
 **Limits:** consumer prices fell 10.0% in 1797, so the starting year matters: from 1796 the rise to 1813 is 56%. The balance sheet leaves out the notes of the country banks, which grew in number during these years. The yearly averages hide the days of the run in February 1797. The dates of the order in council, the Act, the Bullion Report, Peel's Act, the resumption and the return to gold of 1925 are from the historical literature and are not in the dataset.
 

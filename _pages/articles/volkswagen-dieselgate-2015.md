@@ -32,7 +32,7 @@ Volkswagen was one of the largest carmakers in the world, and for years its comm
 
 The researchers published their results in the spring of 2014 and the regulators in California started asking questions. Volkswagen spoke of technical issues and unexpected conditions on the road, and at the end of that year it recalled its American diesels for a repair. California tested the repaired cars itself and found that they were still too dirty. Only when the regulators threatened to keep the new 2016 models off the market did Volkswagen admit what was going on. Software in the engine recognised an official test and switched the emission controls fully on, and on the road the same cars gave off up to 40 times the permitted amount.[^epa]
 
-Why would a carmaker do this? Volkswagen's own account is that the decision was made in 2006 below the level of its management board, when the engine was being developed. The same account says that the directors who heard of it in the summer of 2015 expected a settlement like those of other carmakers before them, at a cost the company could carry. The US Environmental Protection Agency (EPA) made the case public instead, on Friday 18 September, when the stock exchange in Frankfurt had already closed for the weekend. The shares of Volkswagen and BMW and the German stock index, the DAX, in the months around that day:
+Why would a carmaker do this? Volkswagen's own account is that the decision to use this software was made in 2006 below the level of its management board, when the engine was being developed. According to the same account, the directors who heard of it in the summer of 2015 expected to settle the matter, as other carmakers had done before, at a cost the company could carry. The US Environmental Protection Agency (EPA) made the case public instead, on Friday 18 September, when the stock exchange in Frankfurt had already closed for the weekend. The shares of Volkswagen and BMW, next to the German stock index, the DAX, in the months around that day:
 
 {% capture code_days %}
 ```python
@@ -65,13 +65,13 @@ Germans were shocked. Volkswagen was the country's mightiest carmaker, and its c
 
 **A day after that apology Winterkorn resigned, saying that he was not aware of any wrongdoing on his part.**[^winterkorn]
 
-Before the scandal, the extension of his contract that same week had been seen as a formality. The board gave the job to Matthias Müller, the head of Porsche, which is part of the same group, and he called winning back trust his most urgent task.
+Before the scandal, it had been seen as a formality that his contract would be extended that same week. The board gave the job to Matthias Müller, the head of Porsche, which is part of the same group. Müller called winning back trust his most urgent task.
 
 There was also harm that no share price shows. Nitrogen oxides help to form smog and fine dust, which make people ill. Researchers estimated that the extra exhaust of the American cars alone would lead to about sixty early deaths, and far more of these cars were driving around in Europe.
 
 ## America Sent the Largest Part of the Bill
 
-Volkswagen's first estimate of the damage, made within days, was €6.5 billion. By the time it closed its books for 2015 it needed more than twice as much for that year alone. Its operating income, which is the profit from the business before interest and tax, and its net income:
+Volkswagen's first estimate of the damage, made within days, was €6.5 billion. By the time it closed its books for 2015 it had booked more than twice as much for that year alone. Its operating income, which is the profit from the business before interest and tax, and its net income, the profit left for shareholders:
 
 {% capture code_income %}
 ```python
@@ -91,9 +91,9 @@ operating_income_2015_to_2018 = income.loc["Operating Income", "2015":"2018"].su
 
 **The diesel charges came to about €29 billion over four years, close to everything Volkswagen reported as operating profit in those same years.**
 
-They turned 2015 into the largest loss in the company's history. Without them it would have been a year much like the one before.
+Because of them, 2015 brought the largest loss in the company's history. Without them it would have been a year much like the one before.
 
-More than half of that money went to the United States, which had fewer than one in twenty of the cars. In the summer of 2016 Volkswagen agreed to spend up to $14.7 billion there, to buy the cars back or repair them, compensate their owners and pay for cleaner transport.[^settlement] Half a year later it agreed to plead guilty to criminal charges, which also covered lying to the investigators, and paid billions more in penalties. A European owner was mostly offered a technical fix, and Volkswagen kept to the position that its software had only been illegal under American law.
+More than half of that money went to the United States, which had fewer than one in twenty of the cars. In the summer of 2016 Volkswagen agreed to spend up to $14.7 billion there, to buy the cars back or repair them, compensate their owners and pay for cleaner transport.[^settlement] Half a year later it agreed to plead guilty to criminal charges, which also covered lying to the investigators, and paid billions more in penalties. Owners in Europe were mostly offered a technical fix, and Volkswagen kept to the position that its software had only been illegal under American law.
 
 ## Customers Kept Buying the Cars
 
@@ -118,11 +118,11 @@ per_year = dividends[dividends > 0].groupby(dividends[dividends > 0].index.year)
 
 **The payment went from almost five euros to 17 cents.**
 
-Three years later it was back at the old amount. A board that expects another bill of the same size would probably not do that, so I take it that Volkswagen thought the worst was over. Trust took longer. In its report for 2018 the company still wrote that customers in Western Europe had not fully regained their confidence.
+Three years later it was back at the old amount. A board that expects another bill of the same size would probably not do that, so I take it that Volkswagen thought the worst was over. Winning back trust took longer. In its report for 2018 the company still wrote that customers in Western Europe had not fully regained their confidence.
 
 ## Investors Returned Before the Bill Was Settled
 
-Volkswagen, BMW and the DAX again, now from 2014 to 2019, with the years up to 2025 in the second tab:
+In the years that followed, Volkswagen's shares climbed back, though not for good:
 
 {% capture code_years %}
 ```python
@@ -151,15 +151,15 @@ in_2025 = income.loc[["Revenue", "Operating Income"], "2025"] / 1e9
 
 **Late in 2017 Volkswagen's shares were back where they had been before that Friday in September.**
 
-I read this as investors changing their minds about one thing. In the first weeks the bill had no upper limit, and once there were amounts on paper and the cars kept selling, it became a large cost that would end. Prices alone can't prove that. The index is not a fair comparison either, because the DAX counts dividends and the two share prices don't, so I look at BMW.
+I read this as investors changing their minds about one thing. In the first weeks there seemed to be no upper limit to the bill. Once there were amounts on paper and the cars kept selling, it became a large cost with an end to it. Share prices alone can't prove that. I compare Volkswagen with BMW, because the DAX counts dividends and the two share prices don't.
 
-By then diesel as a whole was under pressure. Early in 2018 a German court ruled that cities could ban older diesel cars from their most polluted streets, and later that year a stricter European emissions test held up deliveries. Both companies lost ground in that year. At the end of 2019 Volkswagen was somewhat above its old level and BMW below it, so the shares of the company that had cheated did better than those of the one that had no part in the EPA's case.
+Diesel as a whole then came under pressure. Early in 2018 a German court ruled that cities could ban older diesel cars from their most polluted streets, and later that year a stricter European emissions test held up deliveries. The shares of both companies lost ground in that year. At the end of 2019 Volkswagen was somewhat above its old level and BMW below it, so the shares of the company that had cheated did better than those of the one that had no part in the EPA's case.
 
 It did not stay that way. Volkswagen's shares were last at their old level early in 2022, and in December 2025 they were more than a third below it, while BMW was somewhat above. Volkswagen's operating profit for 2025 was less than half that of the year before, which it puts down to American import tariffs, a change of plans at Porsche, exchange rates and prices. The diesel scandal is not on that list.
 
 ## Then and Now: Mitsubishi Motors Needed a Rescuer
 
-Seven months after Volkswagen's confession, the president of Mitsubishi Motors bowed in apology at a news conference in Tokyo.[^mitsubishi] His company had made its small cars look more economical than they were. Most of them were built for Nissan, which had found the difference itself while it worked on the next model. Managers had raised the fuel economy targets for these cars, and within a week it turned out that the improper testing went back 25 years. Mitsubishi Motors' shares against the Japanese stock index, and its profit per financial year:
+Seven months after Volkswagen's confession, the president of Mitsubishi Motors bowed in apology at a news conference in Tokyo.[^mitsubishi] His company had made its small cars look more economical than they were. Most of them were built for Nissan, which had discovered the gap itself while working on the next model. Managers had raised the fuel economy targets for these cars. Within a week it turned out that the improper testing went back 25 years. Mitsubishi Motors' shares against the Japanese stock index, and its profit per financial year:
 
 {% capture code_then_now %}
 ```python
@@ -184,7 +184,7 @@ income = income.loc[["Revenue", "Operating Income", "Net Income"]] / 1e9
 
 **In one week the shares lost half their value.**
 
-This company had far less to fall back on. It had already been through a scandal over hidden defects in the early 2000s, after which other Mitsubishi companies had to bail it out, and its president said that this case could affect its existence. Three weeks after the apology Nissan, the customer that had been misled, agreed to buy a third of the company. It paid the average price of the weeks after the news, so it got its stake for little more than half of what the shares had cost before.[^nissan] Nissan's chief executive, Carlos Ghosn, was named chairman that autumn. The financial year ended in a net loss of almost three times the profit of the year before.
+Mitsubishi Motors had far less to fall back on. It had already been through a scandal over hidden defects in the early 2000s, after which other Mitsubishi companies had to bail it out. Its president said that this case could affect its existence. Three weeks after the apology Nissan, the customer that had been misled, agreed to buy a third of the company. It paid the average price of the weeks after the news, so it got its stake for little more than half of what the shares had cost before.[^nissan] Nissan's chief executive, Carlos Ghosn, was named chairman of Mitsubishi Motors that autumn. The financial year to March 2017 ended in a net loss of almost three times the profit of the year before.
 
 Both companies cheated on a test that buyers and regulators relied on. Volkswagen earned enough to pay for it over several years, while Mitsubishi Motors needed the money of a new largest shareholder. After a scandal like this at a carmaker, I would look at how many years of profit the bill adds up to and at whether people still buy the cars in the months after. Neither tells you what the shares are worth.
 

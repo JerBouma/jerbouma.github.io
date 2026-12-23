@@ -30,13 +30,13 @@ cover:
 
 From 1950 to 1989 the S&P 500 gained 0.27% on the average trading day before a market holiday. On an ordinary day it gained 0.02%, so the last session before Christmas, Thanksgiving or Labor Day earned about eleven times as much.
 
-Do stocks still rise before holidays? In American data they did for most of the 20th century, by a wide margin. After two papers made the pattern known around 1990, the gap shrank until it could simply be chance. Outside the US it lasted longer, but from about 2013 little of it was left there either.
+Do stocks still rise before holidays? In American data they did for most of the 20th century, by a wide margin. After two papers made the pattern known around 1990, the gap between those days and ordinary ones shrank until it could simply be chance. Outside the US it lasted longer, but from about 2013 little of it was left there either.
 
-In theory this pattern shouldn't exist. Holidays are known years in advance, so in an efficient market investors would buy a day earlier until the extra return was gone. The years up to 1989 go against that idea, and the years since fit it well. The test is about single days and says nothing against holding shares for the long run, which earned far more than any rule around holidays. I use the daily closing prices of the S&P 500 from 1950, Kenneth French's daily returns of the whole US market from 1926 and eleven other stock indices from 2000, all to December 2025.
+In theory this pattern shouldn't exist. Holidays are known years in advance, so in an efficient market, where prices already reflect what is known, investors would buy a day earlier until the extra return was gone. The years up to 1989 go against that idea, and the years since fit it well. The test is about single days and says nothing against holding shares for the long run, which earned far more than the holiday rule tested further down. I use the daily closing prices of the S&P 500 from 1950, Kenneth French's daily returns of the whole US market from 1926 and eleven other stock indices from 2000, all to December 2025.
 
 ## Before 1990 the Day Before a Holiday Earned Far More Than an Ordinary Day
 
-[Josef Lakonishok and Seymour Smidt](https://doi.org/10.1093/rfs/1.4.403){:target="_blank"} found the pattern in 90 years of the Dow Jones Industrial Average in 1988. Two years later [Robert Ariel](https://doi.org/10.1111/j.1540-6261.1990.tb03731.x){:target="_blank"} wrote that "over one third of the total return" of the market was earned on the eight or so trading days a year that came before a holiday closing. A pre-holiday day here is the last trading day before a weekday on which the exchange is shut. The S&P 500 on those days and on all others, before and after the two papers:
+[Josef Lakonishok and Seymour Smidt](https://doi.org/10.1093/rfs/1.4.403){:target="_blank"} found the pattern in 1988, in 90 years of the Dow Jones Industrial Average. Two years later [Robert Ariel](https://doi.org/10.1111/j.1540-6261.1990.tb03731.x){:target="_blank"} wrote that "over one third of the total return" of the market was earned on the eight or so trading days a year that came before a holiday closing. A pre-holiday day here is the last trading day before a weekday on which the exchange is shut. The S&P 500 on those days and on all others, before and after the two papers:
 
 {% capture code_periods %}
 ```python
@@ -91,7 +91,7 @@ From 1990 to 2025 the day before a holiday still did a little better, at 0.09% a
 
 ## The Gap Shrank Decade by Decade
 
-The S&P 500 series starts in 1950, because only from then on does its volume data show which rows are holidays. Kenneth French's daily returns of the whole US market go back to 1926, which shows how old the pattern is and when it faded:
+The S&P 500 series starts in 1950, because only from then on does its volume data show which dates in the file are holidays. Kenneth French's daily returns of the whole US market go back to 1926, which shows how old the pattern is and when it faded:
 
 {% capture code_decades %}
 ```python
@@ -120,7 +120,7 @@ calendar_effect = seasonality_model.get_calendar_effect(market[pre_holiday.notna
 
 {% include ft-chart.html id="ph-decades" src="/assets/data/article-charts.json" label="Average daily return of the US stock market on the day before a holiday and on other days per decade, 1926 to 2025" code=code_decades mcp="Using Kenneth French's daily US market return (the market factor plus the Treasury bill rate), what was the average return on the last trading day before an exchange holiday and on all other days in each decade between July 1926 and December 2025?" %}
 
-**In every decade from the 1920s to the 1980s the day before a holiday earned far more than an ordinary day, and by the 2010s the gap was gone.** The largest gaps came before 1950, so the pattern was much older than the papers that described it.
+**In every decade from the 1920s to the 1980s the day before a holiday earned far more than an ordinary day, and by the 2010s the gap was gone.** The largest gaps came in the 1920s and 1930s, so the pattern was much older than the papers that described it.
 
 It didn't stop the moment it was published. The 1980s, when the papers were written, were still strong, and the 1990s and 2000s much weaker. The years from 2020 were strong again, but on too few days to say much. The data shows when the gap narrowed, but not why. Traders may have bought a day earlier until it was gone, or the reasons behind it faded, such as short sellers closing their positions before a long weekend.
 
@@ -182,13 +182,13 @@ per_holiday = pd.DataFrame({
 
 {% include ft-chart.html id="ph-holidays" src="/assets/data/article-charts.json" label="Average return of the S&P 500 on the day before each US exchange holiday, 1950 to 1989 and 1990 to 2025" code=code_holidays mcp="What was the daily return of the S&P 500 index ^GSPC on the last trading day before Good Friday and before Labor Day in each year from 2015 to 2025?" %}
 
-**Before 1990 the day before almost every holiday did well, and after 1990 only Good Friday still stood out.** The long weekends led in the early years. The Friday before Labor Day gained about half a percent on average before 1990 and almost nothing after it. The Thursday before Good Friday went the other way and did even better after 1990. The day before New Year turned from a gain into a loss, which overlaps with year-end selling and the [January effect](/articles/january-effect).
+**Before 1990 the day before almost every holiday did well, and after 1990 only Good Friday still stood out.** The long weekends led in the early years. The Friday before Labor Day gained about half a percent on average before 1990 and almost nothing after it. The Thursday before Good Friday went the other way and did even better after 1990. The day before New Year turned from a gain into a loss. That day is also caught up in year-end selling and the [January effect](/articles/january-effect).
 
 Each bar averages one day a year, about 30 to 40 days in all, so a single crash or rally can move it a lot. The differences between holidays are mostly noise. The broad decline from one period to the next is the part that holds up.
 
 ## Outside the US the Pattern Faded Later
 
-If the pattern is real, it should also show up in other markets, which have their own holidays. [Chan-Wung Kim and Jin-Woo Park](https://doi.org/10.2307/2331196){:target="_blank"} found it in Britain and Japan in 1994, on their own holidays and not only the American ones. Twelve stock indices from 2000 to 2025, each on the day before a local exchange holiday and on other days:
+If the pattern is real, it should also show up in other markets, which have their own holidays. [Chan-Wung Kim and Jin-Woo Park](https://doi.org/10.2307/2331196){:target="_blank"} also found it in Britain and Japan, in a study from 1994, on their own holidays and not only the American ones. Twelve stock indices from 2000 to 2025, each on the day before a local exchange holiday and on other days:
 
 {% capture code_markets %}
 ```python
@@ -232,15 +232,15 @@ outside_us = {f"{start} to {end}": average_gap(start, end) for start, end in [("
 
 {% include ft-chart.html id="ph-markets" src="/assets/data/article-charts.json" label="Average daily return of twelve stock indices on the day before a local holiday and on other days, 2000 to 2025" code=code_markets mcp="Is there a pre-holiday effect in the DAX ^GDAXI, the CAC 40 ^FCHI and the IBEX 35 ^IBEX between January 2000 and December 2025, and how did the average return on the day before a holiday compare with the other days?" %}
 
-**From 2000 to 2025 the day before a holiday did better than an ordinary day in 11 of the 12 markets, with Japan the exception.** In Germany, Britain and Hong Kong the gap was too large to be chance. In the others, each on its own, it could be.
+**From 2000 to 2025 the day before a holiday did better than an ordinary day in 11 of the 12 markets, with Japan the exception.** In Germany, Britain and Hong Kong the gap was too large to be chance. In each of the others it could be chance.
 
 These markets move together, so eleven out of twelve is weaker evidence than it sounds, and the full period hides a change halfway. From 2000 to 2012 the day before a holiday earned about 0.2% more than an ordinary day in the eleven markets outside the US. From 2013 to 2025 the difference was close to zero.
 
-So the pattern faded there too, only later than in the US. A note of caution is due, though. The first half includes the large swings of 2008 and 2009, and Christmas and Easter close many exchanges at once. When each calendar day counts only once, the gap over the whole period could be chance.
+So the pattern faded there too, only later than in the US. A note of caution is due, though. The first half includes the large swings of 2008 and 2009, and Christmas and Easter close many exchanges at once. When each date counts only once, however many exchanges were closed on it, the gap over the whole period could be chance.
 
 ## A Few Days a Year Can't Replace the Rest
 
-With a gap this large, a simple rule would be to buy at the close two days before a holiday, sell at the close the day before and hold Treasury bills on all other days. One dollar in the US market held every day, with that rule and in bills, before costs:
+With a gap as large as the one before 1990, a simple rule would be to buy at the close two days before a holiday, sell at the close the day before and hold Treasury bills on all other days. What became of one dollar held in the US market every day, of one that followed this rule and of one left in bills, all before costs:
 
 {% capture code_rule %}
 ```python
@@ -305,19 +305,19 @@ sensitivity = without_largest("1950", "1989"), without_largest("1990", "2025")
 
 {% include ft-chart.html id="ph-rule" src="/assets/data/article-charts.json" label="Value of one dollar in the US stock market held every day, only on the day before a holiday, and in Treasury bills, 1926 to 2025" code=code_rule mcp="Using Kenneth French's daily US market return and one-month Treasury bill rate, what was the compound return per year from July 1926 to December 2025 of holding the market every day, of holding it only on the last trading day before an exchange holiday with Treasury bills on the other days, and of holding Treasury bills?" %}
 
-**From 1926 to 2025 the rule returned 5.9% a year before costs, against 10.2% for simply holding the market.** The handful of pre-holiday days left out the other 240 or so trading days a year, and over a century those earned most of what shares paid above bills.
+**From 1926 to 2025 the rule returned 5.9% a year before costs, against 10.2% for simply holding the market.** The rule was in shares on only a handful of days and missed the other 240 or so trading days a year, and over a century those days earned most of what shares paid above bills.
 
 The later American gap also rests on a few days. Without its five largest pre-holiday gains, two of them in the crisis of 2008 and 2009, the day before a holiday after 1990 did no better than an ordinary day. Before 1990 the same check hardly changes the result, so the early effect was broad.
 
-With dozens of calendar rules tested on the same data, a few will look significant by chance, as [Ryan Sullivan, Allan Timmermann and Halbert White](https://doi.org/10.1016/S0304-4076(01)00077-X){:target="_blank"} showed. That is why the years after publication and the other markets count for more than the original test.
+With dozens of calendar rules tested on the same data, a few will seem to work by chance, as [Ryan Sullivan, Allan Timmermann and Halbert White](https://doi.org/10.1016/S0304-4076(01)00077-X){:target="_blank"} showed. That is why the years after publication and the other markets count for more than the original test.
 
 ## What This Means for Execution Calendars
 
-For most of the 20th century the US stock market earned a large share of its price gain on the day before a holiday. After Lakonishok and Smidt and Ariel published it, the American gap shrank until it could simply be chance. In the other markets it lasted until about 2012 and faded after that.
+For most of the 20th century the US stock market earned a large share of its price gain on the day before a holiday. After Lakonishok, Smidt and Ariel published it, the American gap shrank until it could simply be chance. In the other markets it lasted until about 2012 and faded after that.
 
-Holding shares only on those days gave up more than four percentage points a year against holding the market, so for a professional the pattern is at most a question for the execution calendar. It can matter for a trade that has to happen anyway around a holiday, such as a rebalance or a cash flow that can go in before or after the closing. Even there the American gap after 1990 was about 0.05% a day, far less than the market moves on an ordinary day.
+Holding shares only on those days gave up more than four percentage points a year against holding the market, so for a professional the pattern is at most a question of when to place a trade. It can matter for a trade that has to happen anyway around a holiday, such as rebalancing a portfolio or investing new money, which can be done before or after the holiday. Even there the American gap after 1990 was about 0.05% a day, far less than the market moves on an ordinary day.
 
-The series to watch is the gap between the day before a holiday and other days over a rolling ten years, per market. The old effect would be back if it returned to about a quarter of a percent a day, as in the US before 1990, in several markets at once and without leaning on a few large days. Ten years hold only about 90 pre-holiday days per market, so a smaller gap says very little.
+The figure to watch is the gap between the day before a holiday and other days over a rolling ten years, per market. I would call the old effect back if the gap returned to about a quarter of a percent a day, as in the US before 1990, in several markets at once and without leaning on a few large days. Ten years hold only about 90 pre-holiday days per market, so a smaller gap says very little.
 
 ### Data and method
 
