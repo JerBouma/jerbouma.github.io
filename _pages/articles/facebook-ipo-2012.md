@@ -4,7 +4,7 @@ seo_title: "Facebook IPO 2012: Why the Shares Halved, and How They Recovered"
 date: 2030-03-05 15:00:00 +0100
 last_modified_at: 2028-10-31
 permalink: /articles/facebook-ipo-2012
-excerpt: "Facebook listed at $38 in May 2012 and was worth less than half of that by September, as its users moved to phones where it barely sold ads. Fifteen months after the listing phones brought in about two fifths of its advertising, and the shares were back above $38."
+excerpt: "Facebook listed at $38 in May 2012 and was worth less than half of that by September, as its users moved to phones where it barely sold ads. Fifteen months after the listing, phones brought in about two fifths of its advertising, and the shares were back above $38."
 description: "The Facebook IPO of 2012: the $38 listing, the Nasdaq glitch, a 53% fall by September and the move to mobile ads that brought the shares back above $38 in August 2013."
 layout: single
 classes: wide-sidebar article-document
@@ -13,7 +13,7 @@ collection: article
 tags: [Fundamental Analysis, Company History]
 share: true
 series: company
-standfirst: "Facebook's was the largest American technology listing yet, and it came just as its users were leaving the screen it knew how to sell ads on."
+standfirst: "Facebook's listing was the largest by an American technology company up to then, and it came just as the company's users were leaving the screen it knew how to sell ads on."
 cover:
   image: /assets/images/articles/facebook-ipo-2012/cover.jpg
   alt: "A hand holding a black smartphone with a blank, brightly lit white screen in front of a grey wall."

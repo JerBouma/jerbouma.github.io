@@ -100,7 +100,7 @@ In August 2015 Larry Page put all of this under a new parent company, Alphabet. 
 
 ## The Chatbot Scare Did Not Show in Search
 
-In November 2022 OpenAI released ChatGPT, and many asked whether people would now put their questions to a chatbot instead of a search box, where Google sold its ads. When Google showed its own chatbot, Bard, in February 2023, the first advertisement for it gave a wrong answer about a space telescope, and Alphabet's shares fell by almost 8% that day.[^bard] The courts added to the worry. In August 2024 a federal judge ruled that Google had kept its search monopoly illegally. In September 2025, however, the judge did not order Google to sell its Chrome browser or ban the payments to Apple, and the shares rose by 9% the next day.[^remedies] The search business itself kept growing:
+In November 2022 OpenAI released ChatGPT, and many asked whether people would now put their questions to a chatbot instead of a search box, where Google sold its ads. When Google showed its own chatbot, Bard, in February 2023, the first advertisement for it gave a wrong answer about a space telescope, and Alphabet's shares fell by almost 8% that day.[^bard] The courts added to the worry. In August 2024 a federal judge ruled that Google had kept its search monopoly illegally. In September 2025, however, the judge neither ordered Google to sell its Chrome browser nor banned the payments to Apple, and the shares rose by 9% the next day.[^remedies] The search business itself kept growing:
 
 {% capture code_search %}
 ```python

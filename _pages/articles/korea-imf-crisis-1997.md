@@ -65,7 +65,7 @@ neighbours = neighbours / neighbours.loc["1997-06-30"] * 100
 
 **Within two months a won bought only half as many dollars as before.**
 
-Korea came late, but it ended up in the same place. At the end of October the baht and the rupiah had already lost about a third of their dollar value, while the won had barely started to fall. By the turn of the year the won had fallen about as far as the baht. Foreign banks that had just lost money in Bangkok and Jakarta looked again at what Korean banks owed them, and they did not like what they saw.
+Korea came late, but it ended up in the same place. At the end of October the baht and the rupiah had already lost a third or more of their dollar value, while the won had barely started to fall. By the turn of the year the won had fallen about as far as the baht. Foreign banks that had just lost money in Bangkok and Jakarta looked again at what Korean banks owed them, and they did not like what they saw.
 
 The won never went back to where it had been before the crisis. At the end of 2025 a dollar cost about 1,440 won, where it had cost 890 in June 1997.
 

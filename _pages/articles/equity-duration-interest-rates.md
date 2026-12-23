@@ -319,7 +319,7 @@ returns_2022 = (1 + industries[names].loc["2022-01":"2022-12"]).prod() - 1
 
 **Since 2010 banks and oil companies have done better than the market in months in which the yield rose, and value portfolios hold many of them.** Software, the obvious growth industry, hardly trailed the market at all. The shares that really suffered were utilities. They are seldom called growth shares, but their steady dividends look a lot like the coupons of a long bond.
 
-The second trap is that these links don't stay put. Before 2000 banks did worse than the market when the yield rose, so someone who had measured the link over those three decades would have expected the opposite of what happened from 2010.
+The second trap is that these links don't stay put. Before 2000 banks did worse than the market when the yield rose, so someone who had measured the link over the three decades before 2000 would have expected the opposite of what happened from 2010.
 
 The third is which shares and years you pick. If you look at large companies only, the link over the whole period since 1971 is stronger and too large to be chance, but most of it again comes from the years after 2009. Leaving out 2022 changes little.
 
