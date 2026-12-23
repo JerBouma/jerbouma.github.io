@@ -5,7 +5,7 @@ date: 2028-05-30 15:00:00 +0200
 last_modified_at: 2027-08-31
 permalink: /articles/english-real-wages-800-years
 excerpt: "For six hundred years a day of work in England bought about the same food, fuel and clothing. Then, around 1800, pay slowly began to pull away from prices."
-description: "The history of real wages in England from 1209 to 2016: no gain between the thirteenth and seventeenth century, then 13.2 times higher after 1800, at 1.25% a year."
+description: "The history of real wages in England from 1209 to 2016: no gain between the thirteenth and seventeenth centuries, then 13.2 times higher after 1800, at 1.25% a year."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -13,7 +13,7 @@ collection: article
 tags: [Macroeconomics, History]
 share: true
 series: history
-standfirst: "For most of the last eight centuries a day of work in England bought about what it had bought for earlier generations. The change came late, and the first generations to see it worked longer days for it."
+standfirst: "For most of the last eight centuries a day of work in England bought about as much as it had for earlier generations. The change came late, and the first generations to see it worked longer days for it."
 cover:
   image: /assets/images/articles/english-real-wages-800-years/cover.jpg
   alt: "Labourers in shirtsleeves dig up a sunlit street in Victorian London with shovels, surrounded by passers-by, children, a flower seller and two gentlemen who stand watching."
@@ -26,11 +26,11 @@ cover:
 
 In 1315 and again in 1316 the summers were so wet that the harvests of northern Europe failed. Bread cost so much in England that a day of work bought about half of what it had bought in an ordinary year of the century before, the lowest point in eight centuries of wages that the Bank of England has put together.[^boe] Most people then lived off the land or off a day wage, and what that wage bought depended on the harvest and on how many other hands were looking for work.
 
-For five hundred years after that, little changed. A labourer of the seventeenth century could buy about what one in the thirteenth could, and when the wage did rise, it fell back again within a few generations. Then, some time around 1800, pay started to pull away from prices and kept doing so for two centuries. The same dataset also has prices, hours of work and output, and together they show why it took so long and what working people gave up before it happened.
+For five hundred years after that, little changed. A labourer of the seventeenth century could buy about what one in the thirteenth could, and when the wage did rise, it fell back again within a few generations. Then, some time around 1800, pay started to pull away from prices and kept doing so for two centuries. The Bank's data also has prices, hours of work and output, and together they show why it took so long and what working people gave up before it happened.
 
 ## The Plague Gave Workers Their Only Rise
 
-The real consumption wage is the pay of a worker divided by the price of a household's basket of food, fuel and clothing, so it says what the pay of a day could buy. For centuries it moved up and down with the harvests, and before 1800 it rose for any length of time only once:
+The real consumption wage is the pay of a worker divided by the price of a household's basket of food, fuel and clothing, so it says what the pay of a day could buy. For centuries it moved up and down with the harvests, and only once before 1800 did it rise for any length of time:
 
 {% capture code_wage %}
 ```python
@@ -63,7 +63,7 @@ passed_for_good = [year for year in wage.loc["1800":].index if (wage.loc[year:] 
 
 **The one large rise before 1800 came after the Black Death, when labour suddenly ran short.**
 
-The plague reached England in 1348 and killed somewhere between a third and half of its people within a few years. The workers who survived could ask for more, and [the Black Death made labour scarce and roughly doubled English real wages](/articles/black-death-economic-effects). For a labourer the fifteenth century was the best of the old world. Then the population came back, and over the sixteenth century the gain was lost again. The best years of the fifteenth century were only passed for good in the 1880s.
+The plague reached England in 1348 and killed somewhere between a third and half of its people within a few years. The workers who survived could ask for more, and [the Black Death made labour scarce and roughly doubled English real wages](/articles/black-death-economic-effects). For a labourer, the fifteenth century was the best time before the modern age. Then the population recovered, and over the sixteenth century the gain was lost again. The best years of the fifteenth century were only passed for good in the 1880s.
 
 ## Malthus Explained Why Every Gain Was Lost
 
@@ -121,11 +121,11 @@ above_60 = hours[hours > 60].index[[0, -1]]
 {% endcapture %}
 {% include ft-chart.html id="ew-hours" src="/assets/data/article-charts.json" label="Average weekly hours worked in England, 1260 to 2016" code=code_hours mcp="How many hours a week did people work on average in England from 1260 to 2016, according to the Bank of England's millennium of macroeconomic data?" %}
 
-**By 1800 the average week had more than twice the hours of work of the late fifteenth century.**
+**By 1800 the average working week was more than twice as long as in the late fifteenth century.**
 
-My reading of the short weeks after the plague is that labourers who earned twice as much for a day chose to work fewer days, and the many holy days of the church calendar gave them room for it, although the data only shows the hours. The Dutch historian Jan de Vries called what came later the industrious revolution. In his account households gave up free time and the work they did for their own use to earn money, because there was more to buy with it.[^devries] So the worker of 1800 earned about a third more for a day than one in the thirteenth century, and worked many more and longer days to get it.
+My reading of the short weeks after the plague is that labourers who earned twice as much for a day chose to work fewer days, and the many holy days of the church calendar gave them room for it, although the data only shows the hours. The Dutch historian Jan de Vries called what came later the industrious revolution. In his account households spent less time resting and making things for their own use, and more time earning money, because there was more to buy with it.[^devries] So the worker of 1800 earned about a third more for a day than one in the thirteenth century, and worked many more and longer days to get it.
 
-After 1830 the direction turned. Factory laws, first for children and women, and later the unions shortened the working day, and by the 2010s the average week was back near where it had been in the fifteenth century, with a day's pay that bought many times as much.
+After 1830 the direction turned. Factory laws, first for children and women, and later the unions, shortened the working day, and by the 2010s the average week was back near where it had been in the fifteenth century, with a day's pay that bought many times as much.
 
 ## The First Factories Paid Their Owners First
 
@@ -162,9 +162,9 @@ pause = index.loc["1840":"1849"].mean() / index.loc["1790":"1799"].mean()
 
 **Between the late fifteenth century and 1800 output per head doubled, and a day of work came to buy a quarter less.**
 
-That is about as much as the working week grew over the same years, so the extra output came from more hours of work. The first decades of industry did not change that at once. While the cotton mills of Lancashire grew, between the 1790s and the 1840s, output per head rose about twice as fast as the real wage. Friedrich Engels, the son of a German mill owner, worked in his father's firm in Manchester and described the crowded streets and cellars where its workers lived in 1845.[^engels] The economic historian Robert Allen later named the gap after him, Engels' pause. In Allen's account the gains of those decades went to profits, which paid for more factories and machines.[^allen]
+Over the same years the working week more than doubled, about as much as output per head, so the extra output came from more hours of work. The first decades of industry did not change this at once. While the cotton mills of Lancashire grew, between the 1790s and the 1840s, output per head rose about twice as fast as the real wage. Friedrich Engels, the son of a German mill owner, worked in his father's firm in Manchester, and in 1845 he described the crowded streets and cellars where its workers lived.[^engels] The economic historian Robert Allen later called this gap 'Engels' pause'. In Allen's account the gains of those decades went to profits, which paid for more factories and machines.[^allen]
 
-Only from the middle of the century did pay and output rise together, and over the two centuries after 1800 both grew about twelve to thirteen times while the working week was halved. What grew now was the output of an hour of work, where before 1800 it had mostly been the number of hours.
+Only from the middle of the century did pay and output rise together, and over the two centuries after 1800 both became about twelve to thirteen times as large, while the working week was halved. What grew now was the output of an hour of work, whereas before 1800 output had mostly grown because people worked more hours.
 
 ## Then and Now: Thirteen Years Below the High of 2007
 
@@ -210,9 +210,9 @@ wage_to_2025 = wage.loc["2000":] / wage.loc["2007"] * 100
 {% endcapture %}
 {% include ft-chart.html id="ew-then-now" src="/assets/data/article-charts.json" label="Earnings per head, consumer prices and real GDP per head in the United Kingdom, 2000 to 2016, and real wages from 2000 to 2025" code=code_then_now mcp="Using the Bank of England's millennium of macroeconomic data, how did earnings per head, the consumer price index and real consumption wages of the United Kingdom change from 2000 to 2016, as an index with 2007 at 100, and how did average weekly earnings divided by the consumer price index of the United Kingdom develop from 2016 to 2025?" %}
 
-**It took until 2021, thirteen years later, for the real wage to get back above its level of 2007, the longest wait since at least 1830.**
+**The real wage stayed below its level of 2007 for thirteen years, until 2021, the longest such wait since at least 1830.**
 
-Output per head was back at its old level years earlier, with the same working week, so for a while the gains of the economy did not reach pay, much as in Engels' pause. The recovery did not hold for long. In 2022, when energy prices rose sharply after Russia's invasion of Ukraine, prices ran ahead of pay again and the real wage dropped back below 2007. In 2025 it was about 3% above that level.
+Output per head was back at its old level years earlier, with the same working week, so for a while the gains of the economy did not reach pay, much as in Engels' pause. The recovery of the wage did not last long. In 2022, when energy prices rose sharply after Russia's invasion of Ukraine, prices ran ahead of pay again and the real wage dropped back below 2007. In 2025 it was about 3% above that level.
 
 Set against 800 years, thirteen years is short, and the dip was small next to the near halving between the fifteenth and the seventeenth century. The long series does show how unusual the two centuries after 1800 were: a real wage that grows about 1.25% a year doubles in a little over half a century, and nothing in the six centuries before comes near that. For anyone who has to assume real wage growth for decades ahead, in a pension or a valuation, I would look at output per hour and at the split between pay and profits, since both the 1840s and the years after 2007 show that output can grow for years without pay following.
 

@@ -7,7 +7,7 @@
    "note": [
     "A fund at 2 or 3 times is simulated as earning 2 or 3 times the daily price change of the S&P 500 every day, which is what a daily leveraged fund aims for. No fees, financing costs or dividends are included.",
     "The index is a price index, so the 6.3% a year of the S&P 500 leaves out dividends; the check further down adds them, with the cost of borrowing.",
-    "The value of $1 is on a log scale, so equal distances are equal percentage changes."
+    "The value of $100 is on a log scale, so equal distances are equal percentage changes."
    ],
    "source": "S&P Dow Jones Indices, S&P 500 (daily closing prices) via Yahoo Finance, data to 31 December 2025",
    "tabs": [

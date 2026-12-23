@@ -30,7 +30,7 @@ cover:
 
 A fund that earned exactly twice the daily price change of the S&P 500 from January 1928 to December 2025 grew 8.9% a year. The index itself grew 6.3% a year, so twice that would have been 12.5%. A fund at three times the daily change did even worse than the one at two.
 
-The textbook view holds: twice the exposure doubles the average daily return, and the risk with it. A fund that resets every day also compounds its larger moves, though, and compounding takes away a part that grows with how much the index swings. That is called volatility drag, and it applies to leveraged index funds, to leverage in a portfolio and to any strategy that rebalances to a fixed exposure. I use the daily closes of the S&P 500 from 1928 to 2025, two real leveraged S&P 500 funds and the Nasdaq-100 as a second market. The long simulations leave out dividends, fees and the cost of borrowing. Those come in with the real funds and in the last check.
+The textbook view holds: twice the exposure doubles the average daily return, and the risk with it. A fund that resets every day also compounds its larger moves, though, and compounding takes away part of the growth, more so the more the index swings. That is called volatility drag, and it applies to leveraged index funds, to leverage in a portfolio and to any strategy that rebalances to a fixed exposure. I use the daily closes of the S&P 500 from 1928 to 2025, two real leveraged S&P 500 funds and the Nasdaq-100 as a second market. The long simulations leave out dividends, fees and the cost of borrowing. Those come in with the real funds and in the last check.
 
 ## Twice the Daily Move Grew Far Less Than Twice as Fast
 
@@ -64,7 +64,7 @@ Both leveraged funds spent decades below their 1929 peak. The 3x fund was almost
 
 ## Each Year the Fund Lost What the Formula Predicts
 
-To see where the growth went, two measures help. Volatility says how far the index swings around its average in a year. Variance is that number squared, so a year with twice the swings counts four times as much. Marco Avellaneda and Stanley Zhang showed in [Path-Dependence of Leveraged ETF Returns](https://doi.org/10.1137/090760805){:target="_blank"} (SIAM Journal on Financial Mathematics, 2010) that a 2x fund falls short of twice the index by about the index's variance over the period, and a 3x fund by about three times the variance. The calmer the year, the smaller the gap, and the data follows that line closely:
+To see where the growth went, two measures help. Volatility says how far the index swings around its average in a year. Variance is that number squared, so a year with twice the swings counts four times as much. Marco Avellaneda and Stanley Zhang showed in [Path-Dependence of Leveraged ETF Returns](https://doi.org/10.1137/090760805){:target="_blank"} (SIAM Journal on Financial Mathematics, 2010) that a 2x fund falls short of twice the index by about the index's variance over the period, and a 3x fund by about three times the variance. The formula measures this with log returns, which add up over time, so in ordinary percentages a fund can still beat twice the index in a strong year. The calmer the year, the smaller the gap, and the data follows that line closely:
 
 {% capture code_drag %}
 ```python
@@ -95,9 +95,9 @@ for leverage in (2, 3):
 {% endcapture %}
 {% include ft-chart.html id="vd-drag" src="/assets/data/article-charts.json" label="Log return of funds earning 2 or 3 times the daily change of the S&P 500 less 2 or 3 times the log return of the index, against the index's volatility, per year from 1928 to 2025" code=code_drag mcp="What were the yearly return and the annualised variance of the S&P 500 ^GSPC in 2011, 1987 and 1954?" %}
 
-**Over 98 years the 2x fund fell short of twice the index by almost exactly the year's variance, as the formula says, and the 3x fund by three times it.** Few relations in finance fit this well, because this one follows from compounding alone, whatever investors do.
+**Year after year for 98 years, the 2x fund fell short of twice the index's log return by almost exactly that year's variance, as the formula says, and the 3x fund by three times it.** Few relations in finance fit this well, because this one follows from compounding alone, whatever investors do.
 
-Single years show it too. In 2011 the S&P 500 ended where it started but swung a lot on the way, and the 2x fund lost about 5% and the 3x fund about 15%. In a calm, rising year it works the other way: in 1954 the index gained 45% with little turbulence, and the 2x fund more than doubled that. In about half of the 98 years the 2x fund did better than twice the index, so 'a 2x fund always lags' is as wrong as 'a 2x fund doubles the return'. It lags when the index swings a lot compared with how much it rises.
+Single years show this too. In 2011 the S&P 500 ended where it started but swung a lot on the way, and the 2x fund lost about 5% and the 3x fund about 15%. In a calm, rising year it works the other way: in 1954 the index gained 45% with little turbulence, and the 2x fund more than doubled that. In about half of the 98 years the 2x fund did better than twice the index, so 'a 2x fund always lags' is as wrong as 'a 2x fund doubles the return'. It lags when the index swings a lot compared with how much it rises.
 
 ## Calm Decades Favoured 3x, Turbulent Ones Ruined It
 
@@ -133,7 +133,7 @@ volatility = pd.Series({label: sp500.loc[start:end].std() * (len(sp500.loc[start
 
 **In the calm 1950s the 3x fund grew about 40% a year against about 14% for the index, and in the turbulent years from 1928 to 1939 it lost about a third of its value each year.** It came out on top in the six periods in which the index itself grew more than 4% a year. In the three periods of high volatility or weak returns, 1928 to 1939, the 1970s and the 2000s, the index without leverage did best.
 
-This is the same trade-off that sets the Kelly criterion, the leverage with the highest growth, which I tested on the same market in [the Kelly criterion on US stocks](/articles/kelly-criterion-stocks). For the S&P 500 over the whole period it sits a little above two, which is why 2x came out ahead of both 1x and 3x. A daily leveraged fund holds one fixed multiple through every decade, so it sits above or below that best leverage as the market changes.
+This is the same trade-off behind the Kelly criterion, a rule for finding the leverage with the highest growth, which I tested on the same market in [the Kelly criterion on US stocks](/articles/kelly-criterion-stocks). For the S&P 500 over the whole period that leverage is a little above two, which is why 2x came out ahead of both 1x and 3x. A daily leveraged fund holds one fixed multiple through every decade, so it sits above or below that best leverage as the market changes.
 
 ## Real Funds Also Paid Interest on the Borrowed Part
 
@@ -169,13 +169,13 @@ gaps = pd.DataFrame(gaps)
 {% endcapture %}
 {% include ft-chart.html id="vd-funds" src="/assets/data/article-charts.json" label="Return per year of the SSO and UPRO leveraged S&P 500 funds relative to their daily target, and the Treasury bill yield, 2007 to 2025" code=code_funds mcp="What were the calendar-year returns of SSO, UPRO and SPY from 2010 to 2025?" %}
 
-**When bill rates were near zero, ProShares' 3x fund UPRO beat its target by about 4 to 6 points a year, and in 2024, with bills at about 5%, it fell short by about 8 points.** At low rates the dividends on three times the capital more than paid for the borrowing and the fee, and at 5% they no longer did. The 2x fund SSO followed the same pattern on a smaller scale.
+**From 2010 to 2016, with bill rates near zero, ProShares' 3x fund UPRO beat its target by about 4 to 6 points a year, and in 2024, with bills at about 5%, it fell short by about 8 points.** At low rates the dividends on three times the capital more than paid for the borrowing and the fee, and at 5% they no longer did. The 2x fund SSO followed the same pattern on a smaller scale.
 
 Over their whole histories to December 2025 both funds did a little better than their targets, helped by a long stretch of near-zero rates. On top of the interest they carry the same volatility drag as the simulations, and both came through falls of more than three quarters.
 
 ## Starting in 2009 Makes 3x Look Easy
 
-The first trap is the starting date. Begin a backtest of a 3x fund in July 2009, close to the bottom of a bear market and at the start of a long calm period, and it grew about 31% a year to 2025. Begin in 2000, just before the dot-com crash, and it grew barely more than the index and less than the 2x fund. How much the answer moves with the period, the market and the costs:
+The first trap is the starting date. Begin a backtest of a 3x fund in July 2009, close to the bottom of a bear market and at the start of a long calm period, and it grew about 31% a year to 2025. Begin in 2000, just before the dot-com crash, and it grew barely more than the index and less than the 2x fund. The answer moves a lot with the period, the market and the costs:
 
 {% capture code_check %}
 ```python
@@ -225,17 +225,17 @@ checks = pd.DataFrame(checks).T
 
 **From 1928 to 1949 the same 3x fund lost about a fifth of its value a year.** Leave out those first 22 years, with the crash of 1929 and the 1930s, and 3x came out on top from 1950 to 2025. The answer to "is 3x too much?" depends mostly on whether a turbulent period falls in the window.
 
-The second trap is the market. On the Nasdaq-100 from 1985, 3x looks fine as a long average, but on the way it lost almost everything between 2000 and 2009 and by December 2025 it was still below its peak of March 2000, a path very few investors would have held on through.
+The second trap is the market. On the Nasdaq-100 from 1985, 3x looks fine as a long average. On the way, however, it lost almost everything between 2000 and 2009, and by December 2025 it was still below its peak of March 2000. Very few investors would have held on through that.
 
 The third is dividends. The S&P 500 price index leaves them out, while a real fund earns them on its whole exposure. On Kenneth French's US market returns with dividends, and borrowing at the bill rate, 2x and 3x both grew about 14% a year from 1928 to 2025, against 10% for the market. Even then, 3x added nothing over 2x.
 
 ## What This Means for a Leveraged Position
 
-Over 98 years of the S&P 500 the volatility drag behaved as the formula says: every year the swings of the index took a predictable slice off a leveraged fund, three times as large at 3x as at 2x. That is why twice the daily change grew far less than twice as fast, and three times it grew less than two. Calm, rising years gave more than the multiple, choppy ones less, even when the index ended flat.
+Over 98 years of the S&P 500 the volatility drag behaved as the formula says: every year the swings of the index took a predictable slice off a leveraged fund, three times as large at 3x as at 2x. That is why twice the daily change grew far less than twice as fast, and three times it grew less than two. In calm, rising years the funds returned more than their multiple of the index, and in choppy years less, even when the index ended flat.
 
-For a professional the useful reading is that a daily leveraged fund is a bet on low volatility as much as on rising prices. For the S&P 500, history kept 2x on the right side of that bet and 3x on the wrong one, with whole decades in which either view was badly wrong. Real funds add the cost of borrowing on top, which turned from a gain into a clear loss once short rates reached 5%.
+For a professional the useful reading is that a daily leveraged fund is a bet on low volatility as much as on rising prices. For the S&P 500, history kept 2x on the right side of that bet and 3x on the wrong one, although whole decades went very differently. Real funds add the cost of borrowing on top, which turned from a gain into a clear loss once short rates reached 5%.
 
-The things to watch are how much the index swings next to how much it is expected to rise, and the short rate. Everything here uses daily closes, so moves within the day and trading and tax costs are not in it, and the real funds' own record covers mostly a period of very low rates.
+The things to watch are how much the index swings compared with how much it is expected to rise, and the short rate. Everything here uses daily closes, so moves within the day and trading and tax costs are not in it, and the real funds' own record covers mostly a period of very low rates.
 
 ### Data and method
 
