@@ -97,7 +97,7 @@ The two largest gains, about a third in 1980-82 and almost a fifth in 2022, came
 
 The two losses came when the dollar itself was the problem. In early 1973 it was devalued and then left to float. In 1987 it had been falling for two years, since the largest economies agreed in the Plaza Accord of 1985 to push it down, and it kept falling through the crash of October 1987. Smaller falls of US shares tell a less tidy story: in four falls of between 15% and 20%, the dollar went down in three. The last of those was in the spring of 2025, after the US announced broad new import tariffs.
 
-## Month by Month, the Dollar Has Moved Against Shares Only Since 2008
+## Month by Month, the Dollar Has Moved Against Shares Most Strongly Since 2008
 
 Seven bear markets are few, so a broader test looks at every month since 1971. One measure is the correlation, which shows how closely two series move together: 0 means no link at all and -1 means they always move in opposite directions. Measured over the five years before each date, the correlation of the dollar with US shares fell far below zero after the financial crisis:
 
@@ -132,7 +132,7 @@ for start, end in [("1971-09", "2007-12"), ("2008-01", "2025-12")]:
 
 **Since 2008, in the tenth of months in which US shares did worst, the dollar rose by about 2% on average, a gain too large to be chance.** Before 2008 it did nothing special in those months.
 
-Two caveats soften this. I chose the split at 2008 after looking at the data, so it makes the change look sharper than it was. And the link has come and gone before: from the late 1970s to the mid-1980s the correlation was also well below zero, and in the 1990s there was little or no link.
+Two caveats soften this. I chose the split at 2008 after looking at the data, so it makes the change look sharper than it was. And the link has come and gone before: from the late 1970s to the mid-1980s the correlation was also below zero, though less far than after 2008, and in the 1990s there was little or no link.
 
 My reading of the change is that after 2008 far more of the world borrowed in dollars, so a panic anywhere became a scramble for dollars to pay those debts. The data shows the change in behaviour, not its cause.
 
@@ -160,7 +160,7 @@ for start, end in [("2007-10-09", "2009-03-09"), ("2020-02-19", "2020-04-30"), (
 
 # the dollar's rise from its 2008 low to its high, after Lehman Brothers failed, and in March 2020
 dollar, spx = close["DX-Y.NYB"], close["^GSPC"]
-print(dollar.loc["2008-11-21"] / dollar.loc["2008-07-15"] - 1, dollar.loc["2008-11-20"] / dollar.loc["2008-09-12"] - 1, spx.loc["2008-11-20"] / spx.loc["2008-09-12"] - 1)
+print(dollar.loc["2008-11-21"] / dollar.loc["2008-04-22"] - 1, dollar.loc["2008-11-20"] / dollar.loc["2008-09-12"] - 1, spx.loc["2008-11-20"] / spx.loc["2008-09-12"] - 1)
 print(dollar.loc["2020-03-20"] / dollar.loc["2020-03-09"] - 1, spx.loc["2020-03-20"] / spx.loc["2020-03-09"] - 1)
 ```
 {% endcapture %}
