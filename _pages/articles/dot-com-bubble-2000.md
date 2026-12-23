@@ -25,7 +25,7 @@ cover:
 
 In the second half of the 1990s the internet went from something used at universities to something in millions of offices and homes. The American economy was in the longest expansion it had known,[^nber] inflation was low, and investors were eager to buy into almost any company with a plan for the internet. Most of those young companies were listed on the Nasdaq, an electronic stock market, and its index, the Nasdaq Composite, rose year after year until it reached a record in March 2000. How much of that rise rested on profits, and how long did it take investors to get their money back once it ended? I follow the episode with the daily closes of the Nasdaq Composite from 1971 to 2025, Robert Shiller's monthly data on the earnings and valuation of the S&P 500, and the policy rate of the Federal Reserve.
 
-## The Rise Got Steeper Every Year
+## The Rise Was Steepest at the End
 
 Many investors believed that computers and the internet would make companies far more productive for years to come, and they wanted to own the companies that would profit from it. The Nasdaq had started in 1971 and needed almost a quarter of a century to reach a thousand points. After that the thousands came much faster, and in the winter of 1999 to 2000 the index went from three thousand to five thousand points in a little over four months. The Nasdaq from 1995 to 2003, with the S&P 500, an index of large American companies, next to it in the second tab:
 

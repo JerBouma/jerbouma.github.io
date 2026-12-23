@@ -185,7 +185,7 @@ Pay did rise, but it came late. Employers raised wages only once prices had alre
 
 In the 1560s wage earners won back most of what they had lost, as pay caught up. Anybody with an income fixed in money did not. A landlord on a long lease or a lender who was repaid after the debasement got the agreed number of pounds, and each pound bought not much more than half of what it had. The Crown was the largest debtor and the largest buyer in the country, so it gained on both sides.
 
-## Then and Now: In 1696 England Took Coin Away and Prices Stayed
+## Then and Now: In 1696 England Took Coin Away and Prices Held at First
 
 A century and a half later England did the opposite. By 1695 the old hand-struck silver coins had been clipped at the edges for decades and held far less silver than their face value said. In 1696 Parliament called them in to be struck again at the full standard, with Isaac Newton newly arrived at the mint, and this time the state carried the loss.[^recoinage] Coin and consumer prices around the recoinage:
 
@@ -219,7 +219,7 @@ index = index.loc["1690":"1705"]
 
 **More than a quarter of the coin disappeared in two years, and prices were still a little higher at the end of them.**
 
-So putting more coin into the economy had raised prices, while taking a large part of it away did not bring them down. My reading is that the two operations differ in who held the money and what they did with it. Henry spent every new coin on soldiers, ships and supplies, so it arrived in the economy as extra spending. In 1696 people handed in their coin and had to wait for the mint, and in the meantime they paid each other with credit and paper. The Bank of England had opened two years earlier, and the government issued Exchequer bills that passed from hand to hand like money.[^bills] None of that credit or paper is in the coin stock. The data shows what happened in both periods, and the cause is my interpretation.
+So putting more coin into the economy had raised prices, while taking a large part of it away did not bring them down in the first years. Prices did fall from 1700, after part of the coin had come back, and from 1701 to 1705 they were well below their level of 1695. My reading is that the two operations differ in who held the money and what they did with it. Henry spent every new coin on soldiers, ships and supplies, so it arrived in the economy as extra spending. In 1696 people handed in their coin and had to wait for the mint, and in the meantime they paid each other with credit and paper. The Bank of England had opened two years earlier, and the government issued Exchequer bills that passed from hand to hand like money.[^bills] None of that credit or paper is in the coin stock. The data shows what happened in both periods, and the cause is my interpretation.
 
 For anyone who looks at a state that pays its bills with new money, the route the money takes says more than the amount created. The series to follow are the money stock at face value, the spending it pays for and velocity, because prices only move once the new money is spent. And what Henry's new money did to the price level was never undone, although the silver was back in the coin ten years after the last debased coins were struck.
 
