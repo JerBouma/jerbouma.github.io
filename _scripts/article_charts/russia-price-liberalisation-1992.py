@@ -152,7 +152,7 @@ def charts() -> dict:
         "title": "What 1,000 roubles of 1991 bought later",
         "subtitle": "What 1,000 roubles bought at the average prices of each year, in roubles of 1991, log scale, 1988 to 2000, and the consumer price level, 1991 = 1, log scale, 1988 to 2000",
         "note": [
-            "The price level is chained from the yearly inflation rates, so it uses the average prices of each year. 1,000 roubles of 1991 bought what 59 roubles had bought in 1991 in 1992, 6 in 1993 and half a rouble in 1995.",
+            "The price level is chained from the yearly inflation rates, so it uses the average prices of each year. At the prices of 1992, 1,000 roubles of 1991 bought as much as 59 roubles had bought in 1991. At the prices of 1993 it was 6 roubles, and at those of 1995 half a rouble.",
             "It is the value of cash, before interest. Savings accounts paid interest far below inflation in these years, so a deposit lost nearly as much. The rouble lost three zeros on 1 January 1998, which is not in these figures: they are in roubles of the time throughout.",
         ],
         "source": GMD,
