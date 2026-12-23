@@ -80,7 +80,7 @@ treasury = erp["Treasury Bond Rate"].set_axis(cost_of_equity.index).loc[years]
 
 ## After 2000 the Premium Moved Against Rates
 
-The equity risk premium is the extra return investors expect from shares over government bonds. Over the long run US shares [did earn well above government bonds](/articles/equity-risk-premium-history). Damodaran works it out from share prices: it is the return above the Treasury yield at which the dividends and buybacks investors can expect, counted in today's money, are worth the current level of the S&P 500. Before 2000 it mostly rose and fell with the Treasury yield, and after 2000 it moved the opposite way:
+The equity risk premium is the extra return investors expect from shares over government bonds. Over the long run US shares [did earn well above government bonds](/articles/equity-risk-premium-history). Damodaran works it out from share prices: it is the extra return above the Treasury yield at which the dividends and buybacks investors can expect are together worth the current level of the S&P 500. Before 2000 it mostly rose and fell with the Treasury yield, and after 2000 it moved the opposite way:
 
 {% capture code_premium %}
 ```python

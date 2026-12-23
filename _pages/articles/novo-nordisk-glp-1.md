@@ -138,7 +138,7 @@ rebased = close.loc["2017-12-29":] / close.loc["2017-12-29"] * 100
 
 **From the end of 2017 to its record on 25 June 2024 Novo Nordisk's share price rose about sixfold, while the main Danish share index rose by about three quarters.** At its peak the company was worth about $665 billion.
 
-It did not stay that high. Eli Lilly's rival drug won patients in the United States, a new obesity drug disappointed in a trial in December 2024, and in 2025 Novo Nordisk lowered its forecast and replaced its chief executive. On 30 December 2025 it was worth about $230 billion, about a third of what it had been worth at the peak and once again less than LVMH. I wrote about why a high valuation can come down while profits keep growing in the article on [Coca-Cola's 1998 peak](/articles/coca-cola-1998-peak). The business itself was still larger than ever. In 2025 Novo Nordisk kept about a third of its sales as net profit.
+It did not stay that high. Eli Lilly's rival drug won patients in the United States, a new obesity drug disappointed in a trial in December 2024, and in 2025 Novo Nordisk lowered its forecast and replaced its chief executive. On 30 December 2025 it was worth about $230 billion, about a third of what it had been worth at the peak and once again less than LVMH. I wrote about that fall, and why a high valuation can come down while profits keep growing, in the article on [Coca-Cola's 1998 peak](/articles/coca-cola-1998-peak). The business itself was still larger than ever. In 2025 Novo Nordisk kept about a third of its sales as net profit.
 
 ## Then and Now: Eli Lilly and Mounjaro
 

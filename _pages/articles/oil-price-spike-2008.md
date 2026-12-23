@@ -106,7 +106,7 @@ On the way down the exchange rate worked the other way. The dollar gained in the
 
 ## The Fall Started Before Lehman Brothers Failed
 
-The collapse of the oil price is usually told as part of the banking crisis. On 15 September 2008 Lehman Brothers, one of the large American investment banks, filed for bankruptcy, and in the weeks after it credit dried up around the world. Yet the price was already falling that summer, and still calmly, by about 2% on an ordinary day:
+The collapse of the oil price is usually told as part of the banking crisis. On 15 September 2008 Lehman Brothers, one of the large American investment banks, filed for bankruptcy, and in the weeks after it credit dried up around the world. Through that summer the oil price itself still moved calmly, by about 2% up or down on an ordinary day:
 
 {% capture code_daily %}
 ```python
