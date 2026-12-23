@@ -5,7 +5,7 @@
    "title": "Revenue of Halliburton and the capital spending of five US oil producers",
    "subtitle": "Billions of US dollars, years to 31 December",
    "note": [
-    "The five producers are ConocoPhillips, EOG Resources, Devon Energy, APA (Apache) and Occidental Petroleum, whose accounts run through the whole period. Their capital spending is the cash they put into wells, fields and equipment each year, as reported in their cash flow statements; it does not count the buying of other companies, and it covers their spending outside the United States as well.",
+    "The five producers are ConocoPhillips, EOG Resources, Devon Energy, APA (Apache) and Occidental Petroleum, whose accounts run through the whole period. Their capital spending is the cash they put into wells, fields and equipment each year, as reported in their cash flow statements, including what they spent outside the United States. Devon's figure for 2014 includes about $6 billion for the Eagle Ford fields it bought that year; without Devon the cut from 2014 to 2016 is about the same, 73% against 72%.",
     "They are a small sample of Halliburton's customers, which also include the national oil companies of the Middle East and Latin America, so the bars show the direction of spending rather than Halliburton's market."
    ],
    "source": "Company filings via FinancialModelingPrep",
@@ -213,7 +213,7 @@
    "markers": [
     {
      "x": "2014",
-     "label": "Baker Hughes deal"
+     "label": "Deal agreed"
     },
     {
      "x": "2016",
@@ -1037,7 +1037,7 @@
    "title": "Revenue of Schlumberger and the capital spending of five US oil producers",
    "subtitle": "Billions of US dollars, years to 31 December, 2017 to 2021",
    "note": [
-    "The five producers are the same as in the chart of Halliburton's revenue: ConocoPhillips, EOG Resources, Devon Energy, APA (Apache) and Occidental Petroleum. Their capital spending is the cash they put into wells, fields and equipment, not the buying of other companies. Occidental's figures include Anadarko from August 2019.",
+    "The five producers are the same as in the chart of Halliburton's revenue: ConocoPhillips, EOG Resources, Devon Energy, APA (Apache) and Occidental Petroleum. Their capital spending is the cash they put into wells, fields and equipment, as reported in their cash flow statements. Occidental's figures include Anadarko from August 2019.",
     "Schlumberger works for oil companies around the world, far more outside North America than Halliburton, so these five producers are only a small part of its customers."
    ],
    "source": "Company filings via FinancialModelingPrep",

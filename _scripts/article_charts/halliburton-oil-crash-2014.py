@@ -70,7 +70,7 @@ def charts() -> tuple[dict, dict]:
         "title": "Revenue of Halliburton and the capital spending of five US oil producers",
         "subtitle": "Billions of US dollars, years to 31 December",
         "note": [
-            "The five producers are ConocoPhillips, EOG Resources, Devon Energy, APA (Apache) and Occidental Petroleum, whose accounts run through the whole period. Their capital spending is the cash they put into wells, fields and equipment each year, as reported in their cash flow statements, including what they spent outside the United States.",
+            "The five producers are ConocoPhillips, EOG Resources, Devon Energy, APA (Apache) and Occidental Petroleum, whose accounts run through the whole period. Their capital spending is the cash they put into wells, fields and equipment each year, as reported in their cash flow statements, including what they spent outside the United States. Devon's figure for 2014 includes about $6 billion for the Eagle Ford fields it bought that year; without Devon the cut from 2014 to 2016 is about the same, 73% against 72%.",
             "They are a small sample of Halliburton's customers, which also include the national oil companies of the Middle East and Latin America, so the bars show the direction of spending rather than Halliburton's market.",
         ],
         "source": SOURCE,
@@ -100,7 +100,7 @@ def charts() -> tuple[dict, dict]:
             {"name": "Operating margin", "data": values(operating, 4)},
         ],
         "format": "percent",
-        "markers": [{"x": "2014", "label": "Baker Hughes deal"}, {"x": "2016", "label": "Deal dropped"}],
+        "markers": [{"x": "2014", "label": "Deal agreed"}, {"x": "2016", "label": "Deal dropped"}],
     }
     facts["gross margin %"] = (gross * 100).round(1).to_dict()
     facts["operating margin %"] = (operating * 100).round(1).to_dict()
