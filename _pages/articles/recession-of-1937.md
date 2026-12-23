@@ -70,9 +70,9 @@ per_person = (per_person / per_person.loc["1929"] * 100).loc["1929":"1941"]
 
 **Within a year factories, mines and utilities produced a third less than at the peak.**
 
-Most of the fall came in four months in the autumn of 1937. No year of 1929 to 1933 had seen a fall this steep, and in the whole history of the index only the end of war production after 1945 brought a larger one. Measured over the whole economy the recession looks milder, because farming, services and government swing less than factories, and a fall from the middle of one year to the middle of the next is spread over two yearly averages.
+Most of the fall came in four months in the autumn of 1937. Not even from 1929 to 1933 had output fallen this far in twelve months, and in the whole history of the index only the end of war production after 1945 brought a larger one. Measured over the whole economy, the recession looks milder. Farming, services and government swing less than factories, and a fall that runs from the middle of one year to the middle of the next is spread over two yearly averages.
 
-The fall was as short as it was steep. The index turned in the summer of 1938 and was above its peak of 1937 again by the autumn of 1939. Seen from far away, the recession is a sharp notch in a long climb. The index set its record in 2018, and in December 2025 it was about twelve times its level of May 1937.
+The fall was as short as it was steep. The index turned in the summer of 1938 and was above its peak of 1937 again by the autumn of 1939. Seen over the long run, the recession is a sharp notch in a long climb. The index set its record in 2018, and in December 2025 it was about twelve times its level of May 1937.
 
 ## Wall Street Turned First
 
@@ -111,9 +111,9 @@ dividend_fall = profits["Dividend"].loc["1938-12"] / profits["Dividend"].loc["19
 
 **Within a year shares lost more than half their value.**
 
-The worst day came in October 1937, when the index fell by almost a tenth. The photograph above this article was taken the next day, when the Board of Governors of the Federal Reserve met to talk about the market. The earnings tab shows that the companies' profits halved as well, and dividends were cut, so the fall in prices followed a real fall in profits. Investors valued shares much as before, on half the earnings.
+The worst day came in October 1937, when the index fell by almost a tenth. The photograph above this article was taken the next day, when the Board of Governors of the Federal Reserve met to talk about the market. The earnings tab shows that the companies' profits halved as well, and dividends were cut, so the fall in share prices went together with a real fall in profits.
 
-Output came back within two years, but shares did not. The index did not pass its high of 1937 until early 1946, after the Second World War.
+Output was back by the autumn of 1939, but shares were not. The S&P 500 did not pass its high of 1937 until early 1946, after the Second World War.
 
 ## Millions Lost Their Jobs Again
 
@@ -138,13 +138,13 @@ first_below_1937 = unemployment[(unemployment.index > "1937") & (unemployment < 
 
 **In a single year unemployment went back to almost one in five, undoing two years of progress.**
 
-As factories cut their output they laid off workers, and many of those who had only just found work lost it again. Jobs came back more slowly than output, as they had after 1933. It took until 1941, when the country was arming for war, before unemployment fell below its level of 1937.
+As factories cut their output they laid off workers, and many of those who had only just found work lost it again. Jobs came back more slowly than output, as they had after 1933. It took until 1941, when the country was arming for war, for unemployment to fall below its level of 1937.
 
 ## Washington Pulled Three Brakes
 
-Why did this happen in the middle of a recovery? In 1936 wholesale prices were rising, and some at the Federal Reserve still blamed the Depression on the speculation of the 1920s, which they felt the central bank had done too little to stop.[^velde] Next to that, the banks were sitting on large reserves they did not lend out. As long as that was the case, the Fed thought it had no grip on credit, or in the famous phrase of its chairman Marriner Eccles, it would be "pushing on a string".[^velde]
+Why did this happen in the middle of a recovery? In 1936 wholesale prices were rising, and some at the Federal Reserve still blamed the Depression on the speculation of the 1920s, which they felt the central bank had done too little to stop.[^velde] Next to that, the banks were sitting on large reserves, money that they did not lend out. As long as that was the case, the Fed thought it had no grip on credit, or in the famous phrase of its chairman Marriner Eccles, it would be "pushing on a string".[^velde]
 
-A banking law of 1935 had given the Fed's Board the power to change how much banks had to hold in reserve, "in order to prevent injurious credit expansion or contraction".[^velde] In three steps from the summer of 1936 to the spring of 1937 it doubled those requirements.[^velde] At the end of 1936 the Treasury began to pay for the gold that flowed into the country with borrowed money, so that the gold no longer added to the money in the banks.[^velde] The budget turned as well. The government had borrowed heavily in the first years of the New Deal and now set out to balance the budget again, after a deficit in 1936 that had been swollen by a bonus paid early to veterans of the First World War.[^velde] In 1937 the first Social Security payroll taxes were collected, on top of the higher income taxes of 1935.[^fedhist] How much money people held, how fast prices rose and what the federal government spent and collected:
+A banking law of 1935 had given the Fed's Board the power to change how much banks had to hold in reserve, "in order to prevent injurious credit expansion or contraction".[^velde] In three steps from the summer of 1936 to the spring of 1937 it doubled those requirements.[^velde] At the end of 1936 the Treasury began to use borrowed money to pay for the gold that flowed into the country, so that the gold no longer added to the money in the banks.[^velde] The budget turned as well. The government had borrowed heavily in the first years of the New Deal, Roosevelt's programme against the Depression, and now set out to balance the budget again. The deficit of 1936 had been swollen by a bonus paid early to veterans of the First World War.[^velde] In 1937 the first Social Security payroll taxes were collected, on top of the higher income taxes of 1935.[^fedhist] How much money people held, how fast prices rose and what the federal government spent and collected:
 
 {% capture code_policy %}
 ```python
@@ -192,15 +192,15 @@ The prices tab shows what worried policymakers. Consumer prices rose faster in t
 
 ## Washington Changed Course in 1938
 
-By early 1938 the depth of the fall forced a turn. The New York Fed had already lowered its discount rate in the autumn of 1937. Early in 1938 the Treasury stopped setting gold aside and released what it had held back, and in the middle of April the Fed lowered reserve requirements in the same week that Roosevelt announced a large new spending programme.[^velde] The recession ended that June.
+By early 1938 the depth of the fall forced a turn. In the autumn of 1937 the New York Fed had already lowered its discount rate, the interest it charged banks that borrowed from it. Early in 1938 the Treasury stopped setting gold aside and released what it had held back. In the middle of April, in the same week that Roosevelt announced a large new spending programme, the Fed lowered reserve requirements.[^velde] The recession ended that June.
 
 **The economy turned within weeks of the reversal, which fits the explanation without settling it.**
 
-Economists still divide the blame differently. Milton Friedman and Anna Schwartz saw tight money as what made the decline so severe. Others point at the rise in wages after the labour laws of 1935, when strikes and new unions pushed up pay in industry. François Velde, who weighs these explanations against each other, finds that money and the budget explain well how deep the fall was and most of the recovery, while wages explain little of it.[^velde]
+Economists still divide the blame differently. Milton Friedman and Anna Schwartz saw tight money as what made the decline so severe. Others point to the rise in wages after the labour laws of 1935, when strikes and new unions pushed up pay in industry. François Velde, who weighs these explanations against each other, finds that money and the budget account well for the depth of the fall and for most of the recovery, while wages explain little of it.[^velde]
 
 ## Then and Now: The Euro Area Raised Rates in 2011
 
-In 2011 the European Central Bank faced a similar choice. The euro area was coming out of the financial crisis, prices were rising faster than the bank's aim of just under 2%, mostly because of energy, and about one worker in ten had no job. In the spring and summer the bank raised its policy rate twice.[^ecb] The policy rate, unemployment, real GDP and consumer prices of the euro area from 2010 to 2014:
+In 2011 the European Central Bank faced a similar choice. The euro area was coming out of the financial crisis, prices were rising faster than the bank's aim of just under 2%, mostly because of energy, and about one worker in ten had no job. In the spring and summer the bank twice raised its policy rate, the interest rate it uses to steer borrowing costs.[^ecb] The policy rate, unemployment, real GDP and consumer prices of the euro area from 2010 to 2014:
 
 {% capture code_then_now %}
 ```python
@@ -235,11 +235,11 @@ real_gdp = (real_gdp / real_gdp.loc["2011Q3"] * 100).loc["2010Q1":"2014Q4"]
 
 **The bank took both rate rises back within the year, and unemployment kept climbing to more than 12%.**
 
-By the end of 2011 output was falling again, and the euro area went through a second recession of a year and a half. Prices went the way they had gone in 1938. Inflation faded, and by the end of 2014, when [the fall in the oil price](/articles/oil-price-crash-2014) came on top of a weak economy, prices were falling.
+By the end of 2011 output was falling again, and the euro area went through a second recession of a year and a half. In time, prices went the same way as in 1938. Inflation faded, and by the end of 2014, when [the fall in the oil price](/articles/oil-price-crash-2014) came on top of a weak economy, prices were falling.
 
 The two episodes differ a lot. A small rise in the policy rate is far less than a doubling of reserve requirements, and the euro area was in a government debt crisis in which several countries were cutting their budgets at the same time. So neither recession can be put down to the central bank alone. What they share is how the data was read beforehand: in both, rising prices after a deep fall were taken as a sign of an economy running hot, while unemployment said the opposite.
 
-My reading is that unemployment is the better guide of the two at such a moment. Prices can rise for a year because they are recovering from a fall or because oil got dearer, and neither says much about how much room the economy has left. When support is withdrawn after a deep downturn, I would look at how far jobs and output are from their level before it, whether the money held by the public keeps growing, and whether the central bank and the budget are tightening in the same year. In 1937 all three pointed the same way.
+My reading is that unemployment is a better guide than prices at such a moment. Prices can rise for a year because they are recovering from a fall or because oil got dearer, and neither says much about how much room the economy has left. When support is withdrawn after a deep downturn, I would look at how far jobs and output are from their level before it, whether the money held by the public keeps growing, and whether the central bank and the budget are tightening in the same year. In 1937 all three pointed the same way.
 
 [^velde]: [François Velde, "The Recession of 1937: A Cautionary Tale", Economic Perspectives, Federal Reserve Bank of Chicago, 2009](https://www.chicagofed.org/publications/economic-perspectives/2009/4qtr2009-part2-velde){:target="_blank"}
 [^fedhist]: [Patricia Waiwood, "Recession of 1937-38", Federal Reserve History, 2013](https://www.federalreservehistory.org/essays/recession-of-1937-38){:target="_blank"}
