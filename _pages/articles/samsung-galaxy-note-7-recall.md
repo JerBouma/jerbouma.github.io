@@ -54,7 +54,7 @@ to_2017 = rebased.loc[:"2017-12-31"]
 {% endcapture %}
 {% include ft-chart.html id="gn7-price" src="/assets/data/article-charts.json" label="Share price of Samsung Electronics against the KOSPI, 1 September 2016 set to 100, July 2016 to 2017 and July 2016 to 2025" code=code_price mcp="What were the closing prices of Samsung Electronics (005930.KS) and the KOSPI (^KS11) on 1 September 2016, 12 September 2016, 6 October 2016, 10 and 11 October 2016, 29 December 2016 and 30 December 2025, from FinancialModelingPrep?" %}
 
-On 11 October Samsung's shares fell 8%, the largest fall in a single day of that year. That was the moment investors saw the phone was gone for good, and it was about as far as the selling went. **By the end of 2016 Samsung's shares were 14% above where they stood the day before the first recall, while the KOSPI was back where it began.** My reading is that part of that gain came from Elliott's proposal, which raised hopes of higher payouts to shareholders, and most of it from the chip business, which had nothing to do with phones.
+On 11 October Samsung's shares fell 8%, the largest fall in a single day of that year. That was the moment investors saw the phone was gone for good, and it was about as far as the selling went. **By the end of 2016 Samsung's shares were 14% above where they stood the day before the first recall, while the KOSPI was back where it began.** My reading is that part of that gain came from Elliott's proposal, which raised hopes of higher payouts to shareholders, and most of it from Samsung's chip business.
 
 ## About Six Trillion Won of Lost Profit
 

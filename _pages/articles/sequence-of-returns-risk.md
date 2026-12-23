@@ -92,7 +92,7 @@ for start in ("1923-08", "1969-01"):
 
 Two retirements are an anecdote, so I ran the same plan from every starting month between 1871 and 1995, each for its full 30 years. Every plan gets a twin that earns exactly the same 30-year return, but evenly, the same percentage every year. Without withdrawals the two end at the same value, so any difference between them comes from the order of the years and nothing else.
 
-The more a retiree takes out each year, the more plans run out, in either case:
+The more a retiree takes out each year, the more plans run out, with real and with even returns:
 
 {% capture code_rates %}
 ```python
@@ -156,7 +156,7 @@ all_shares = ran_out(growth(1.0), 0.04).mean()
 {% endcapture %}
 {% include ft-chart.html id="sor-rates" src="/assets/data/article-charts.json" label="Share of 30-year US withdrawal plans that ran out of money, real order of returns against the same return every year, by withdrawal rate" code=code_rates mcp="Using Robert Shiller's US stock market data from 1871 to 2025, what were the real total return price of the S&P Composite and the long interest rate every December, and what compounded return per year after inflation did US shares earn over each 30-year period from one December to the December 30 years later?" %}
 
-**At 4% a year no plan with even returns ran out of money, and a small group in the real order did.** All of them started between 1964 and 1969 and met the inflation of the 1970s early on. So in US history the [4% rule](/articles/four-percent-rule) never failed because the average return was too low, only because the bad years came first. At 5% a year the order made a larger difference still, with about three plans in ten running out. A yearly fee works like a larger withdrawal, so at 4% costs make the order matter more.
+**At 4% a year no plan with even returns ran out of money, and a small group in the real order did.** All of them started between 1964 and 1969 and met the inflation of the 1970s early on. So in US history every failure of the [4% rule](/articles/four-percent-rule) came from bad years at the start, and none from an average return that was too low. At 5% a year the order made a larger difference still, with about three plans in ten running out. A yearly fee works like a larger withdrawal, so at 4% costs make the order matter more.
 
 The order cuts both ways, though. Close to half of all plans ended with less than their even twin and the rest with more, because a strong start helps a retiree in the same way that a weak one hurts.
 
