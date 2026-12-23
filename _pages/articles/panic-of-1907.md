@@ -28,7 +28,7 @@ In 1907 the United States had the largest economy in the world, and it had no ce
 
 ## A Failed Corner Started a Run
 
-In the middle of October two speculators, F. Augustus Heinze and Charles Morse, tried to corner the shares of United Copper: to buy up so much of them that those who had sold them short, betting on a fall with borrowed shares, would have to buy from them at any price. The attempt failed, and depositors grew nervous about every bank the two men were connected to. Charles Barney, the president of the Knickerbocker Trust Company, was known to do business with Morse. When that came out, depositors started to queue for their money, and the bank that cleared the Knickerbocker's cheques said it would stop doing so. On 22 October 1907, after depositors had taken out nearly $8 million, the trust closed.
+In the middle of October two speculators, F. Augustus Heinze and Charles Morse, tried to corner the shares of United Copper: to buy up so many of them that anyone who had sold the shares short, betting on a fall with borrowed shares, would have to buy from the two men at any price. The attempt failed, and depositors grew nervous about every bank the two men were connected to. Charles Barney, the president of the Knickerbocker Trust Company, was known to do business with Morse. When that came out, depositors started to queue for their money, and the bank that cleared the Knickerbocker's cheques said it would stop doing so. On 22 October 1907, after depositors had taken out nearly $8 million, the trust closed.
 
 The stock exchange felt it at once. Brokers borrowed from day to day to carry their shares, and within days the rate on those loans went as high as 100% a year. The S&P Composite, the index of the shares listed in New York, from 1905 to 1909:
 
@@ -143,7 +143,7 @@ After the Knickerbocker closed, the run moved on to the Trust Company of America
 
 ## Factories Paid the Bill in 1908
 
-By the end of the year the panic was over, but the cost was still to come. Real GDP per person is what a country produces in a year, adjusted for inflation and divided by its population. For four countries, against its level of 1907:
+By the end of the year the panic was over, but the cost was still to come. Real GDP per person is what a country produces in a year, adjusted for inflation and divided by its population. In four countries, with the level of 1907 set to 100:
 
 {% capture code_output %}
 ```python
@@ -235,7 +235,7 @@ American deposits kept growing in 1914, whereas they had shrunk in 1908. Margare
 
 The second tab is less comfortable. Output per person fell by almost a tenth in 1914, not far short of 1908, and unemployment rose to about where it had been then. Keeping the banks open did not keep the economy going. The outbreak of a war in Europe was a shock of its own, and emergency currency does nothing about that.
 
-So I would be careful with the lesson usually drawn from 1907, that a central bank lending to banks in a panic would have prevented the slump. The two episodes show that such lending protects deposits. Beyond that, I would watch what came before the panic: how far short-term rates had risen, and how much of the system's deposits sat with firms that had no claim on help. The comparison rests on two years of output estimated long afterwards, and a revision of a few percent in 1908 or 1914 would change how close the two falls are. It would not turn either year into growth.
+So I would be careful with the lesson usually drawn from 1907, that a lender of last resort, one that lends to banks when nobody else will, would have prevented the slump. The two episodes show that such a lender protects deposits. Beyond that, I would watch what came before the panic: how far short-term rates had risen, and how much of the system's deposits sat with firms that had no claim on help. The comparison rests on two years of output estimated long afterwards, and a revision of a few percent in 1908 or 1914 would change how close the two falls are. It would not turn either year into growth.
 
 [^fedessay]: [Jon Moen and Ellis Tallman, The Panic of 1907, Federal Reserve History](https://www.federalreservehistory.org/essays/panic-of-1907){:target="_blank"}
 [^odell]: [Kerry Odell and Marc Weidenmier, Real Shock, Monetary Aftershock, Journal of Economic History, 2004](https://doi.org/10.1017/S0022050704043062){:target="_blank"}

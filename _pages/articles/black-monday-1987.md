@@ -76,7 +76,7 @@ The selling began on a Wednesday in the middle of October. A committee of the Ho
 
 ## Selling That Fed on Itself
 
-The new computer trading was called portfolio insurance. A fund that bought it followed a model that cut the share of stocks in its portfolio as prices fell and raised it as they rose, mostly by selling or buying futures on the stock index in Chicago rather than the shares themselves. For a single investor this could work like a floor under the losses. The worry was about many investors doing it at once, and a week before the crash the Wall Street Journal had printed it: in a falling market, this strategy "could snowball into a stunning rout for stocks".[^carlson] The three days of losses had left the models with plenty still to sell when the market opened on Monday:
+The new computer trading was called portfolio insurance. A fund that bought it followed a model that cut the share of stocks in its portfolio as prices fell and raised it as they rose, mostly by selling or buying futures on the stock index in Chicago rather than the shares themselves. For a single investor this could work like a floor under the losses. But a week before the crash the Wall Street Journal had printed the worry that, in a falling market, this strategy "could snowball into a stunning rout for stocks".[^carlson] The three days of losses had left the models with plenty still to sell when the market opened on Monday:
 
 {% capture code_day %}
 ```python

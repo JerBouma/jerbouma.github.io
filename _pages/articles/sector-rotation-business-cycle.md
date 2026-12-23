@@ -75,7 +75,7 @@ print(gaps.mean().sort_values(ascending=False).round(3), (gaps > 0).sum().sort_v
 {% endcapture %}
 {% include ft-chart.html id="srb-recession" src="/assets/data/article-charts.json" label="Return of 12 US sectors minus the market in the average recession and the number of recessions each sector led, 1926 to 2020" code=code_recession mcp="Using Kenneth French's 12 US industry portfolios and the NBER recession indicator from 1926 to 2025, how much more or less than the whole US market did each industry return in each recession, and in how many recessions did each one beat the market?" %}
 
-**Consumer staples beat the market in 14 of the 16 recessions, and health care and retail in 13.** Retail did well even though the clock counts retailers as cyclical. Manufacturing, energy and the makers of cars and other durable goods did so in fewer than half. Sixteen recessions are not many, but a pattern that holds this often is too regular to be chance.
+**Consumer staples beat the market in 14 of the 16 recessions, and health care and retail in 13.** Retail did well even though the clock counts retailers as cyclical. Manufacturing, energy and the makers of cars and other durable goods beat the market in fewer than half. Sixteen recessions are not many, but a pattern that holds this often is too regular to be chance.
 
 ## Defensive Shares Lost Less in Recessions
 
