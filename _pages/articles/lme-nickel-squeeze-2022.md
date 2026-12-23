@@ -23,9 +23,9 @@ cover:
   license: "https://creativecommons.org/licenses/by/2.0/"
 ---
 
-In the first days of March 2022 the war in Ukraine was little more than a week old, and Western governments were putting sanctions on Russia, one of the largest producers of nickel. Nickel is the metal that goes into stainless steel and into the batteries of electric cars, and it had been getting scarce for a year already, with low stocks in the warehouses of the London Metal Exchange. That exchange is where producers and users of metals around the world agree on a price. Over one weekend and two nights of trading, nobody could hold the price of nickel.
+In the first days of March 2022 the war in Ukraine was little more than a week old, and Western governments were putting sanctions on Russia, one of the largest producers of nickel. Nickel is the metal that goes into stainless steel and into the batteries of electric cars, and it had been getting scarce for a year already, with low stocks in the warehouses of the London Metal Exchange. That exchange is where producers and users of metals around the world agree on a price. Between Friday 4 March and the morning of Tuesday 8 March, the price of nickel ran out of control.
 
-This is the story of that night, and of why the exchange decided afterwards that a whole morning of trading had not happened.
+This is the story of the night from Monday to Tuesday, and of why the exchange decided afterwards that a whole morning of trading had not happened.
 
 ## A Night When the Price Ran Away
 
@@ -96,15 +96,15 @@ margin_per_lot = (80000 - 48078) * 6
 
 **In the month that nickel rose by about 40%, aluminium and zinc rose by less than a tenth.**
 
-What nickel had and the others did not was a group of sellers with very large short positions. A short position is a sale of metal for delivery later, which a producer uses to fix the price of what it has yet to produce. When the price rises, the seller loses, and on an exchange that loss is paid in cash every day as margin to the clearing house, which stands behind every trade. A seller who can't pay has to buy the contract back. That buying lifts the price, and the higher price brings the next margin call. This is what is called a short squeeze.
+What nickel had and the others did not was a group of sellers with very large short positions. A short position is a sale of metal for delivery later, which a producer uses to fix the price of what it has yet to produce. When the price rises, the seller loses, and on an exchange that loss is paid in cash every day as margin to the clearing house, which stands behind every trade. A seller who can't pay has to buy the contract back. That buying lifts the price, and the higher price brings the next margin call. This is called a short squeeze.
 
-The court case that followed shows who was short. The claimants pointed at Tsingshan, a Chinese industrial group that uses nickel, and the independent review that the exchange ordered afterwards found several such holders.[^hc] Most of the ten largest short positions were held at least partly over the counter, in private contracts outside the exchange, which the exchange could not see. According to the regulator, the review found these positions, and the margin that was never called on them, to be a highly material cause of how fast and how far the price rose.
+The court case that followed shows who was short. Those who took the exchange to court pointed at Tsingshan, a Chinese industrial group that uses nickel, and the independent review that the exchange ordered afterwards found several holders of large short positions.[^hc] Most of the ten largest short positions were held at least partly over the counter, in private contracts outside the exchange, which the exchange could not see. According to the regulator, the review concluded that these hidden positions, and the margin that was never demanded on them, were a major cause of how fast and how far the price rose.
 
 ## The Exchange Cancelled the Morning
 
-By 7am the exchange could do the arithmetic. At a price of about $80,000, its clearing house would have had to ask its members for close to $20 billion of extra margin within two hours, and the calls of the Friday before had already been a record. Several members were expected to default and more were at risk. A clearing house is there to make sure a trade gets paid when one side of it fails, and here a number of them could fail at once.
+By 7am the exchange could do the arithmetic. At a price of about $80,000, its clearing house would have had to ask its members for close to $20 billion of extra margin within two hours, and the calls of the Friday before had already been a record. Several members were expected to default, which means they could not pay, and more were at risk. A clearing house is there to make sure a trade gets paid when one side of it fails, and here several could fail at the same time.
 
-At 8.15am the exchange suspended nickel. Shortly after noon it cancelled every trade made since midnight, about $13 billion of them, and set margin on the price at which the Monday had closed. Nickel did not trade in London again for a week, and when it did there was a limit on how far the price could move in a day. One small market for nickel stayed open in New York, where a note issued by Barclays, which pays the return of nickel futures, traded on the stock exchange:
+At 8.15am the exchange suspended nickel. Shortly after noon it cancelled every trade made since midnight, about $13 billion of them, and based the margin on the price at which nickel had closed on the Monday. Nickel did not trade in London again for a week, and when it did there was a limit on how far the price could move in a day. One small market for nickel stayed open in New York, where Barclays had issued a note, a kind of debt security that pays the return of nickel futures (contracts to buy or sell nickel at a later date). It traded on the stock exchange:
 
 {% capture code_days %}
 ```python
@@ -133,15 +133,15 @@ volume_against_february = volume.loc["2022-03-07"] / volume.loc["2022-02-01":"20
 
 **Traders in New York gave back the whole rise within a week, without a single trade in London.**
 
-The note rose about as much as the London contract on the Monday, and many times more notes than usual changed hands. Once London had cancelled the Tuesday, it fell back day after day, and by the following Monday it stood almost where it had been before the squeeze began. I read this as support for the exchange's view that the prices of that Tuesday morning said little about what nickel was worth. A note of caution is due here. This was a small security whose price can drift from the value of the futures behind it, and nobody could check that value on days without futures trading.
+The note rose about as much as the London contract on the Monday, and many times more notes than usual changed hands. Once London had cancelled the Tuesday's trades, it fell back over the next days, and by the following Monday it stood almost where it had been before the squeeze began. I read this as support for the exchange's view that the prices of that Tuesday morning said little about what nickel was worth. A note of caution is due here. This was a small security whose price can drift from the value of the futures behind it, and nobody could check that value on days without futures trading.
 
 ## The Courts Backed the Exchange and the Regulator Fined It
 
-None of this settles whether the cancellation was fair. Whoever sold at $80,000 or more that morning had taken a real risk and saw the profit taken away. The investment firm Elliott Associates and the trading firm Jane Street took the exchange to court, Elliott alone for $456 million. The High Court dismissed both claims in November 2023, and the Court of Appeal dismissed Elliott's appeal the year after.[^ca]
+None of this settles whether the cancellation was fair. Whoever sold at $80,000 or more that morning had taken a real risk and saw the profit taken away. The investment firm Elliott Associates and the trading firm Jane Street took the exchange to court, with Elliott alone claiming $456 million. The High Court dismissed both claims in November 2023, and the Court of Appeal dismissed Elliott's appeal the year after.[^ca]
 
 **The regulator found that the price had run with the exchange's safety limits switched off and nobody senior watching.**
 
-The exchange had automatic limits, called price bands, that reject trades too far from the last price. Its staff had widened them through the Monday and switched them off just before 5am on the Tuesday, while only a junior team in Hong Kong was on duty. That was the moment the steepest part of the rise began. In March 2025 the Financial Conduct Authority, the British regulator, fined the exchange a little over £9 million.[^fca] Trading in Asian hours had only come back two years before that.
+The exchange had automatic limits, called price bands, that reject trades too far from the last price. Its staff had widened them through the Monday and switched them off just before 5am on the Tuesday, while only a junior team in Hong Kong was on duty. That was the moment the steepest part of the rise began. In March 2025 the Financial Conduct Authority, the British regulator, fined the exchange a little over £9 million.[^fca] Nickel trading in Asian hours had only been restored two years before the fine.
 
 ## Then and Now: Tin Stopped Trading in 1985 and Did Not Come Back
 
@@ -177,7 +177,7 @@ first_month_above = prices["Tin"].loc["1985-11":][prices["Tin"].loc["1985-11":] 
 
 **Tin lost more than half its price within a year, and it took more than twenty years to get back to where it had been.**
 
-The two suspensions were each other's opposite. In 1985 a buyer who had held the price up ran out of money, so the price fell to where supply and demand put it without that buyer and stayed there. It is what happened to the oil price [when OPEC decided not to cut output in 2014](/articles/oil-price-crash-2014), except that tin's supporter had borrowed to do it. In 2022 sellers ran out of money, their forced buying pushed the price up, and it came down once that buying stopped. That is my reading of the two lines, since the data shows the prices and not the positions behind them.
+The two suspensions were each other's opposite. In 1985 a buyer who had held the price up ran out of money, so the price fell to where supply and demand put it without that buyer and stayed there. Something like it happened to the oil price [when OPEC decided not to cut output in 2014](/articles/oil-price-crash-2014), except that tin's supporter had borrowed money to hold the price up. In 2022 it was the sellers who ran out of money, their forced buying pushed the price up, and it came down once that buying stopped. That is my reading of the two lines, since the data shows the prices and not the positions behind them.
 
 For a professional, the first warning in 2022 came before the weekend, when nickel rose far faster than aluminium and zinc, which the same war affected. Next to that, the margin calls were a signal of their own, since the calls of the Friday and of the Monday morning were both records and several members paid late. What nobody outside could watch were the positions held over the counter. They moved the exchange's price without appearing in its books, and the exchange itself only saw them afterwards.
 
