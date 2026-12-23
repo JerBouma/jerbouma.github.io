@@ -181,9 +181,9 @@ index = index.loc["1530":"1570"]
 
 **A day of work bought almost a fifth less in the 1550s than before the debasement.**
 
-Pay did rise, but it came late. Employers raised wages only once prices had already climbed, and in the meantime a labourer's family paid more for bread with the same number of coins. The worst year was 1556, after two failed harvests on top of the higher prices, when a day of work bought less than at any time since 1370. That goes back to the decades in which [the Black Death made labour scarce and doubled English real wages](/articles/black-death-economic-effects). The data cannot separate the coin from the harvest in that year.
+Pay did rise, but it came late. Employers raised wages only once prices had already climbed, and in the meantime a labourer's family paid more for bread with the same number of coins. The worst year was 1556, after two failed harvests on top of the higher prices, when a day of work bought less than at any time since 1370, in the decades when [the Black Death made labour scarce and doubled English real wages](/articles/black-death-economic-effects). The data cannot separate the coin from the harvest in that year.
 
-Wage earners won back most of what they had lost in the 1560s, as pay caught up. Anybody with an income fixed in money did not. A landlord on a long lease or a lender who was repaid after the debasement got the agreed number of pounds, and each pound bought not much more than half of what it had. The Crown was the largest debtor and the largest buyer in the country, so it gained on both sides.
+In the 1560s wage earners won back most of what they had lost, as pay caught up. Anybody with an income fixed in money did not. A landlord on a long lease or a lender who was repaid after the debasement got the agreed number of pounds, and each pound bought not much more than half of what it had. The Crown was the largest debtor and the largest buyer in the country, so it gained on both sides.
 
 ## Then and Now: In 1696 England Took Coin Away and Prices Stayed
 
