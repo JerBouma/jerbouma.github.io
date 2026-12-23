@@ -299,7 +299,7 @@ level = liquidity["Level"].loc["1968":"2025"]
 
 **In the autumn of 2008 the least liquid fifth lost about 43% and the most liquid about 32%.** In early 2020 the gap was wider still, with the least liquid fifth losing almost twice as much.
 
-So the shares that are harder to trade lost more at the very moment an investor may have to sell, which is the risk a liquidity premium is meant to pay for. That extra loss came in the big crashes. In the tenth of months with the largest unexpected drops in liquidity, the two fifths fell by about the same on average.
+So the shares that are harder to trade lost more at the very moment an investor may have to sell, which is the risk a liquidity premium is meant to pay for. That extra loss came in the big crashes. In the tenth of months with the largest unexpected drops in liquidity, both groups fell by about the same on average.
 
 ## Missing Companies and One Year Shape the Early Record
 

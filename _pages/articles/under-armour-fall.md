@@ -137,7 +137,7 @@ rebased = close / close.iloc[0] * 100
 
 **From its record in March 2024 to the end of that year, Celsius lost almost three quarters of its value, while the S&P 500 kept rising.** Investors had seen the slowdown in the first half, and the fall of revenue confirmed it.
 
-In both cases revenue measured what the company shipped to the next link in the chain, and the timing of those shipments could differ from what shoppers bought. For a company that sells through wholesalers or distributors, I would read the growth in the accounts next to what the end customer buys: sales in shops where the company reports them, and the stock its customers hold.
+In both cases revenue measured what the company shipped to the next link in the chain, and those shipments could run ahead of or behind what shoppers bought. For a company that sells through wholesalers or distributors, I would read the growth in the accounts next to what the end customer buys: sales in shops where the company reports them, and the stock its customers hold.
 
 [^fortune]: [Fortune, "Under Armour Earnings: Share Plummet on Weak Sales, Growth Forecasts", 31 January 2017](https://fortune.com/2017/01/31/under-armour-sales-soften/){:target="_blank"}
 [^sec]: [SEC, "SEC Charges Under Armour Inc. With Disclosure Failures", press release 2021-78, 3 May 2021](https://www.sec.gov/news/press-release/2021-78){:target="_blank"}
