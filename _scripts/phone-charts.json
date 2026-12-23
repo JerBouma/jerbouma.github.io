@@ -67,5 +67,7 @@
     "panels": [
       { "x": ["1870–1913\n(6 years)", "1914–1949\n(8 years)", "1950–1989\n(8 years)", "1990–2020\n(3 years)"] }
     ]
-  }
+  },
+  "cvx-barbell": { "title": "A 2 and 30 year barbell against a 10 year bond" },
+  "nby-end": { "title": "Inflation and a German bond bought at its lowest yield" }
 }

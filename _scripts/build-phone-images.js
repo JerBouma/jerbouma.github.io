@@ -4,7 +4,7 @@
 // site; only sizes and labels change. Short titles and labels for the phone are in
 // _scripts/phone-charts.json. Fails when text is too small, overlaps or falls outside.
 //
-//   node _scripts/build-phone-images.js --out <dir> [--site <built site>] [chart id ...]
+//   node _scripts/build-phone-images.js [--cache] [--out <dir>] [--site <built site>] [chart id ...]
 //
 // Without ids every chart of manifest.json is drawn. report.json in the out folder
 // lists each image's panels, height, smallest text and problems.
@@ -12,11 +12,15 @@ const fs = require("fs");
 const path = require("path");
 const http = require("http");
 const { chromium } = require("playwright");
+const { Cache, hash, fileText } = require("./deploy-cache");
 
 const args = process.argv.slice(2);
 const flag = (name, fallback) => { const i = args.indexOf(name); return i < 0 ? fallback : args.splice(i, 2)[1]; };
 const site = path.resolve(flag("--site", path.join(__dirname, "..", "_site")));
-const out = path.resolve(flag("--out", path.join(site, "assets/images/medium/phone")));
+const out = path.resolve(flag("--out", path.join(site, caching ? "assets/images/medium" : "assets/images/medium/phone")));
+// --cache (the nightly job): draw into the Medium images folder, only what changed, and leave no
+// image where there is a problem, so build-medium-images.js draws that one the old way
+const caching = args.includes("--cache") && args.splice(args.indexOf("--cache"), 1).length > 0;
 const only = args;
 const words = JSON.parse(fs.readFileSync(flag("--words", path.join(__dirname, "phone-charts.json")), "utf8"));
 const data = JSON.parse(fs.readFileSync(path.join(site, "assets/data/article-charts.json"), "utf8")).charts;
@@ -41,11 +45,20 @@ const manifestFile = path.join(site, "assets/images/medium/manifest.json");
 const manifest = fs.existsSync(manifestFile) ? JSON.parse(fs.readFileSync(manifestFile, "utf8")) : [];
 const cells = Object.assign({}, ...manifest.map((m) => m.cells || {}));
 
+// comparison cards become one line chart per measure
+function asLines(chart) {
+  if (!chart || chart.type !== "compare") return chart;
+  const { metrics, names, ...rest } = chart;
+  return { ...rest, type: "tabs", tabs: metrics.map((m) => ({ type: "line", label: m.name, x: chart.x, format: m.format || chart.format,
+    series: m.series.map((s) => ({ ...s, name: (names && names[s.name]) || s.name })) })) };
+}
+
 function specOf(id) {
-  if (!id.endsWith("-grid")) return data[id];
-  const charts = (cells[id.slice(0, -5)] || []).map((c) => data[c]).filter(Boolean);
-  if (!charts.length) return null;
-  return { type: "tabs", tabs: charts.flatMap((c) => (c.type === "tabs"
+  if (!id.endsWith("-grid")) return asLines(data[id]);
+  const ids = cells[id.slice(0, -5)] || [];
+  const missing = ids.filter((c) => !data[c]);
+  if (!ids.length || missing.length) throw new Error(`dashboard ${id}: ${missing.join(", ") || "no cells in the manifest"}`);
+  return { type: "tabs", tabs: ids.map((c) => asLines(data[c])).flatMap((c) => (c.type === "tabs"
     ? c.tabs.map((t) => ({ source: c.source, ...t, label: `${c.title}: ${t.label}` }))
     : [{ ...c, label: c.title }])) };
 }
@@ -231,8 +244,8 @@ function adapt(cfg) {
         else if (cat.data.length <= 30) el.ftFlip = cat.data.length * Math.max(20, o.series.length * 11) + 50;
       }
       // quarters, decades and other runs of periods: every nth label, quarters on two lines
-      if (cat && cat.type === "category" && !cfg.labels[k] && !cfg.stagger && !named(cat.data) && cat.data.length > 6 && !cat.axisLabel.formatter) {
-        const show = (v) => String(v).replace(/^(\d{4})[- ]?(Q\d)$/, "$2\n$1").replace(/^(\d{4}) ?(?:-|–|to) ?(\d{4})$/, "$1\n–$2");
+      if (cat && cat.type === "category" && !cfg.labels[k] && !cfg.stagger && !named(cat.data) && cat.data.length > 3 && !cat.axisLabel.formatter) {
+        const show = (v) => String(v).replace(/^(\d{4})[- ]?(Q\d)$/, "$2\n$1").replace(/^(\d{4}) ?(?:-|–|to) ?(\d{4})$/, "$1\n–$2").replace(/^([\d.%+-]+) to ([\d.%+-]+)$/, "$1\nto $2");
         const wide = Math.max(...cat.data.map((v) => Math.max(...show(v).split("\n").map((l) => l.length)))) * 6.4 + 8;
         const step = Math.ceil(cat.data.length / Math.max(2, Math.floor(270 / wide)));
         cat.axisLabel.formatter = show;
@@ -267,12 +280,24 @@ function adapt(cfg) {
         o.grid.containLabel = true;
       }
       if (o.series.some((s) => s.type === "heatmap")) {
+        const columns = xs[0].data.length, rows = ys[0].data.length;
+        if (columns > 8 && columns > rows) {
+          [xs[0].data, ys[0].data] = [ys[0].data, xs[0].data];
+          ys[0].inverse = true;
+          for (const s of o.series) s.data = s.data.map((d) => [d[1], d[0], d[2]]);
+        }
+        el.ftMin = ys[0].data.length * 20 + 100;
         ys[0].axisLabel.formatter = (v) => String(v).split(" (")[0];
         delete ys[0].axisLabel.width;
         delete ys[0].axisLabel.overflow;
         delete xs[0].axisLabel.width;
         delete xs[0].axisLabel.overflow;
         if (xs[0].data.length > 5) xs[0].axisLabel.formatter = (v, i) => (i % 2 ? "\n" : "") + v;
+        const long = xs[0].data.some((v) => String(v).length * 6.4 > 420 / xs[0].data.length);
+        if (long && String(xs[0].data) === String(ys[0].data)) {
+          ys[0].axisLabel.formatter = (v, i) => `${i + 1}. ${v}`;
+          xs[0].axisLabel.formatter = (v, i) => String(i + 1);
+        }
         o.grid.left = 6;
         o.grid.bottom = 48;
       }
@@ -306,15 +331,16 @@ function adapt(cfg) {
         const events = s.markLine.data.filter((m) => m.xAxis !== undefined);
         if (!events.length) continue;
         const dates = xs[0].data || [];
-        let last = -Infinity, level = 0;
+        let last = -Infinity, level = 0, highest = 0;
         events.forEach((m, i) => {
           const at = dates.indexOf(m.xAxis);
           level = at - last < dates.length * 0.06 ? level + 1 : 0;
           last = at;
+          highest = Math.max(highest, level);
           m.label = { show: true, formatter: String(i + 1), position: "end", rotate: 0, distance: 2 + level * 16, align: "center", verticalAlign: "bottom",
             color: "#fff", fontSize: 11, fontWeight: 700, backgroundColor: "#334155", borderRadius: 7, padding: [2, 4, 1, 4] };
         });
-        o.grid.top = 36;
+        o.grid.top = 22 + 16 * highest;
       }
       for (const a of [].concat(o.xAxis || [])) if (a.type === "category" && a.name && !(cfg.flip || el.ftFlip)) { a.nameGap = 34; o.grid.bottom = (o.grid.bottom || 0) + 8; }
       for (const a of [].concat(o.yAxis || [])) if (a.type === "category" && a.name) {
@@ -357,7 +383,7 @@ function placeNames() {
     const update = series.map((s, si) => (s.type !== "scatter" ? {} : { labelLayout: null, data: s.data.map((d) => {
       if (!d.name || (d.label && d.label.show === false)) return d;
       const [x, y] = inst.convertToPixel({ seriesIndex: si }, d.value), w = measure.measureText(d.name).width + 2, h = 13, r = (s.symbolSize || 10) / 2 + 3;
-      for (const far of [0, 12, 24]) {
+      for (const far of [0, 12, 24, 36, 48]) {
         const spots = [["right", x + r + far, y - h / 2], ["left", x - r - far - w, y - h / 2], ["top", x - w / 2, y - r - far - h], ["bottom", x - w / 2, y + r + far]];
         for (const [position, left, top] of spots) {
           const box = { x: left, y: top, w, h };
@@ -387,7 +413,7 @@ function inspect(limits) {
     if (r.right > limits.width + 0.5 || el.scrollWidth > el.clientWidth + 1) problems.push(`text outside the image: ${el.textContent.slice(0, 40)}`);
   }
   const title = card.querySelector(".ph-title");
-  if (title && title.offsetHeight > 3 * 13 * 1.2 + 2) problems.push("title longer than three lines");
+  if (title && title.offsetHeight > 2 * 16 * 1.2 + 2) problems.push("title longer than two lines");
   [...card.querySelectorAll(".ft-chart")].forEach((box, k) => {
     const el = box.querySelector("[_echarts_instance_]");
     if (!el) { problems.push(`panel ${k + 1}: not drawn`); return; }
@@ -472,16 +498,29 @@ const server = http.createServer((req, res) => {
   let ids = only;
   if (!ids.length) {
     const manifest = JSON.parse(fs.readFileSync(path.join(site, "assets/images/medium/manifest.json"), "utf8"));
-    ids = [...new Set(manifest.flatMap((m) => m.charts.map((c) => c.id)))];
+    ids = [...new Set(manifest.flatMap((m) => [...m.charts.map((c) => c.id), ...m.grids.map((g) => `${g}-grid`)]))];
   }
   await new Promise((r) => server.listen(0, "127.0.0.1", r));
   const base = `http://127.0.0.1:${server.address().port}`;
-  const browser = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ["--no-sandbox", "--disable-dev-shm-usage"] });
-  const context = await browser.newContext({ viewport: { width: WIDTH, height: 2400 }, deviceScaleFactor: 6, colorScheme: "light" });
-  const report = [];
+  let browser, context;
+  // (re)starts Chrome: on a small machine it can go down halfway
+  const start = async () => {
+    if (browser && browser.isConnected()) return;
+    browser = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ["--no-sandbox", "--disable-dev-shm-usage"] });
+    context = await browser.newContext({ viewport: { width: WIDTH, height: 2400 }, deviceScaleFactor: 6, colorScheme: "light" });
+  };
+  const report = [], cache = caching ? new Cache("medium-phone") : null;
+  const version = hash(fileText(path.join(site, "assets/js/ft-charts.js")), fs.readFileSync(__filename));
   for (const id of ids) {
-    let page;
+    let page, key;
+    const file = path.join(out, `${id}.png`);
+    if (cache) {
+      key = hash(version, id, JSON.stringify(specOf(id) || null), JSON.stringify(words[id] || null));
+      if (cache.get(key, out, [`${id}.png`])) continue;
+      fs.rmSync(file, { force: true });
+    }
     try {
+      await start();
       const panels = panelsOf(id);
       if (panels.some((p) => !p.drawn)) throw new Error("has cards or a table: " + panels.map((p) => p.spec.type).join(", "));
       page = await context.newPage();
@@ -494,13 +533,13 @@ const server = http.createServer((req, res) => {
         await document.fonts.ready;
         // a title that needs a third line is set a little smaller
         const title = document.querySelector(".ph-title");
-        for (const size of [15, 14, 13]) if (title && title.offsetHeight > 2 * 16 * 1.2 + 2) title.style.fontSize = size + "px";
+        for (const size of [15, 14]) if (title && title.offsetHeight > 2 * 16 * 1.2 + 2) title.style.fontSize = size + "px";
         const card = document.getElementById("card"), boxes = [...card.querySelectorAll(".ft-chart__canvas")];
         const rest = card.getBoundingClientRect().height - boxes.reduce((a, b) => a + b.offsetHeight, 0);
         const share = Math.floor(Math.max(flip ? 200 : 130, Math.min(250, (max - rest) / boxes.length)));
         for (const b of boxes) {
           // horizontal bars take the room their rows need
-          const each = Math.max(share, b.ftFlip || 0);
+          const each = Math.max(share, b.ftFlip || 0, b.ftMin || 0);
           b.style.height = each + "px";
           const inst = window.echarts.getInstanceByDom(b);
           inst.resize();
@@ -549,12 +588,13 @@ const server = http.createServer((req, res) => {
       const plotted = await page.evaluate(() => [...document.querySelectorAll("#card [_echarts_instance_]")].map((el) =>
         window.echarts.getInstanceByDom(el).getOption().series.map((s) => ({ name: s.name, data: s.data.map((d) => (d && typeof d === "object" && "value" in d ? d.value : d)) }))));
       result.problems.push(...checkData(plotted, panels), ...errors);
-      const long = await page.evaluate(() => [...document.querySelectorAll(".ft-chart__canvas")].some((b) => b.ftFlip));
+      const long = await page.evaluate(() => [...document.querySelectorAll(".ft-chart__canvas")].some((b) => b.ftFlip || b.ftMin));
       // a little over the height limit is still readable: far over is a failure
       if (!long && panels.length <= 2 && result.height > MAX_HEIGHT[panels.length] * 1.3) result.problems.push(`${Math.round(result.height * 3)} px high, more than ${Math.round(MAX_HEIGHT[panels.length] * 3)}`);
-      const file = path.join(out, `${id}.png`);
       await (await page.$("#card")).screenshot({ path: file, timeout: 120000 });
-      report.push({ id, panels: panels.length, height: Math.round(result.height * 3), smallest: Math.round(result.smallest * 30) / 10, bytes: fs.statSync(file).size, problems: result.problems });
+      if (cache && result.problems.length) fs.rmSync(file);
+      else if (cache) cache.put(key, out, [`${id}.png`]);
+      report.push({ id, over: panels.length <= 2 && result.height > MAX_HEIGHT[panels.length] + 1, panels: panels.length, height: Math.round(result.height * 3), smallest: Math.round(result.smallest * 30) / 10, bytes: fs.existsSync(file) ? fs.statSync(file).size : 0, problems: result.problems });
     } catch (e) {
       report.push({ id, problems: [e.message.split("\n")[0]] });
     } finally {
@@ -562,11 +602,14 @@ const server = http.createServer((req, res) => {
     }
     fs.writeFileSync(path.join(out, "report.json"), JSON.stringify(report, null, 1));
   }
-  await browser.close();
+  if (cache) cache.prune();
+  if (browser) await browser.close();
   server.close();
   fs.writeFileSync(path.join(out, "report.json"), JSON.stringify(report, null, 1));
   const bad = report.filter((r) => r.problems.length);
   for (const r of bad) console.error(`Phone images: ${r.id}: ${r.problems.slice(0, 6).join("; ")}${r.problems.length > 6 ? ` (+${r.problems.length - 6})` : ""}`);
   console.log(`Phone images: ${report.length - bad.length} fine, ${bad.length} with problems`);
-  process.exit(bad.length ? 1 : 0);
+  if (cache) console.log(`Phone images: ${cache.hits} from the cache`);
+  // in the nightly job a chart with a problem is not a failed run: it gets the old layout
+  process.exit(bad.length && !cache ? 1 : 0);
 })();
