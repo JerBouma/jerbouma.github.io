@@ -38,7 +38,7 @@ I use Robert Shiller's monthly US data from January 1871 to December 2025 and th
 
 ## Bonds Took a Third Off the Risk
 
-Nobody knows who came up with 60/40. Steve Foerster of the Ivey Business School went looking for its origin, in [In Search of the 60/40 Stock/Bond Asset Allocation Origin](https://benefitscanada.com/wp-content/uploads/sites/7/2023/11/Steve-60-40-portfolio-IIC-2023-11-12.pdf){:target="_blank"} (a talk from 2023) and ended up with the managers of balanced funds in the early 1960s. The reasoning is easier to trace. Shares bring the return, and when the economy weakens, interest rates fall and bond prices go up, as a 'shock absorber' for the portfolio. Over the long run the shares pulled far ahead, and the mix gave up part of that for a calmer ride:
+Nobody knows who came up with 60/40. Steve Foerster of the Ivey Business School went looking for its origin for [In Search of the 60/40 Stock/Bond Asset Allocation Origin](https://benefitscanada.com/wp-content/uploads/sites/7/2023/11/Steve-60-40-portfolio-IIC-2023-11-12.pdf){:target="_blank"} (a talk from 2023) and ended up with the managers of balanced funds in the early 1960s. The reasoning is easier to trace. Shares bring the return, and when the economy weakens, interest rates fall and bond prices go up, as a 'shock absorber' for the portfolio. Over the long run the shares pulled far ahead, and the mix gave up part of that for a calmer ride:
 
 {% capture code_record %}
 ```python
@@ -100,7 +100,7 @@ after_costs = (real["60/40"].iloc[-1] * 0.99 ** ((len(real) - 1) / 12)) ** (12 /
 
 Volatility measures how far returns swing around their average, and it is the usual yardstick for risk. **The bonds took about a third off the volatility of shares and a bit less than a quarter off the return.** The mix returned 5.5% a year after inflation, against 7.1% for shares alone, and over 155 years that gap added up: $1 grew to more than ten times as much in shares as in the mix. The mix did about as well before 1960 as after it, so the idea also held up in the years after it was thought of.
 
-For someone who holds on for ten years, the bonds helped less. A decade that ended with a loss after inflation was about as common with the mix as with shares alone, in around one in ten starting months, even though the worst decade was milder with bonds.
+For someone who holds on for ten years, the bonds helped less. With the mix, a decade ended with a loss after inflation about as often as with shares alone, for around one starting month in ten, even though the worst decade was milder with bonds.
 
 ## When Both Fell, Prices Were Rising Fast
 
