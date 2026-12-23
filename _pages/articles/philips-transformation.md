@@ -4,7 +4,7 @@ seo_title: "Philips' Transformation: From TVs and Lighting to Health Technology"
 date: 2032-04-20 15:00:00 +0200
 last_modified_at: 2032-12-14
 permalink: /articles/philips-transformation
-excerpt: "From 2011 Philips sold its televisions, its lighting and its kitchen appliances to become a health technology company. Revenue fell by about a third and the gross margin rose, but at the end of 2025 the shares stood only about 14% above where they were in March 2011, while the AEX had grown to about 2.6 times its level."
+excerpt: "From 2011 Philips sold its televisions, its lighting and its kitchen appliances to become a health technology company. Revenue fell by about a third and the gross margin rose, but at the end of 2025 the shares stood only about 14% above where they were in March 2011, while the AEX had grown to about 2.6 times its level of March 2011."
 description: "Philips' transformation from 2011 to 2021: selling TVs, lighting and appliances, revenue, gross margin and the share price against the AEX to 2025."
 layout: single
 classes: wide-sidebar article-document
@@ -26,7 +26,7 @@ cover:
 
 On 1 April 2011 Frans van Houten became chief executive of Philips. He took over a company that made televisions, light bulbs, shavers, coffee machines and hospital scanners, and that was about to have a bad year. Sales in Europe were weak, the television business kept losing money, and over 2011 Philips made a net loss of about €1.3 billion. Healthcare brought in about two fifths of its sales, lighting about a third, and the consumer products the rest.[^sectors]
 
-What happens to a company that sells most of what it is known for? Over the next ten years Philips sold its televisions, its lighting and its kitchen appliances, and became a company of hospital equipment and personal care. Revenue shrank by about a third and the gross margin rose. The shares more than doubled by the spring of 2021, then a recall of breathing machines took all of that back. At the end of 2025 they stood only a little above where they had been in March 2011, while the Dutch stock market had grown to about two and a half times its level. The figures are Philips' accounts from 2005 to 2025 and its share price in Amsterdam from March 2011 to the end of 2025.
+What happens to a company that sells most of what it is known for? Over the next ten years Philips sold its televisions, its lighting and its kitchen appliances, and became a company of hospital equipment and personal care. Revenue shrank by about a third and the gross margin rose. The shares more than doubled by the spring of 2021, then a recall of breathing machines took all of that back. At the end of 2025 they stood only a little above where they had been in March 2011, while the Dutch stock market had grown to about two and a half times its level then. The figures are Philips' accounts from 2005 to 2025 and its share price in Amsterdam from March 2011 to the end of 2025.
 
 ## Out of Televisions First
 
@@ -74,7 +74,7 @@ margins = margins.loc["2005":"2025"]
 {% endcapture %}
 {% include ft-chart.html id="phx-margin" src="/assets/data/article-charts.json" label="Gross margin and operating margin of Philips, 2005 to 2025" code=code_margin mcp="What were the gross margin and the operating margin of Philips (PHIA.AS) for each year from 2005 to 2025, from FinancialModelingPrep?" %}
 
-**The gross margin rose from about 38% in 2011 to 47% in 2018.** Gross margin is what is left of each euro of sales after the cost of making the product. Scanners, patient monitors and the software and service contracts that come with them earn far more on each sale than a television or a light bulb, so the new mix pushed the margin up. That is my reading of it: the accounts show the margin, not which business earned it. The operating margin, which also takes off the costs of research, sales and the head office, did much less: in 2018 it was only a little above its level of 2010, the year before the loss. Philips spent heavily on research and on buying smaller health companies, and every year had its share of restructuring costs.
+**The gross margin rose from about 38% in 2011 to 47% in 2018.** Gross margin is what is left of each euro of sales after the cost of making the product. Scanners, patient monitors and the software and service contracts that come with them earn far more on each sale than a television or a light bulb, so the new mix pushed the margin up. That is my reading of it: the accounts show the margin, not which business earned it. The operating margin, which also takes off the costs of research, sales and the head office, rose far less: in 2018 it was only a little above its level of 2010, the year before the loss. Philips spent heavily on research and on buying smaller health companies, and every year had its share of restructuring costs.
 
 ## The Shares Doubled, Then a Recall
 
@@ -101,7 +101,7 @@ At that record the shares were worth more than twice what they had been ten year
 
 **By November 2022 Philips' shares had lost about three quarters of their value from the record, and were back below where they had been when van Houten started.** A company that sells everything but its health business also gives up what used to soften a blow. When the old Philips had a bad year in one business, the others carried it. The new one had nothing else to fall back on, and in 2022 it made an operating loss. Van Houten stepped down that autumn.
 
-In 2025 Philips' revenue was about €18 billion and its operating margin about 9%, about where it had been in 2018. At the end of the year the shares stood some 14% above their level of March 2011, while the AEX had grown to about two and a half times its level.
+In 2025 Philips' revenue was about €18 billion and its operating margin about 9%, about where it had been in 2018. At the end of the year the shares stood some 14% above their level of March 2011, while the AEX had grown to about two and a half times its level then.
 
 ## Then and Now: Johnson & Johnson Lets Go of Its Consumer Brands
 

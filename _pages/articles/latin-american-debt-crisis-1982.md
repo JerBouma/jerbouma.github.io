@@ -111,7 +111,7 @@ peso = (exchange_rates["Mexico"].dropna() * 1000).loc["1981-01-01":"1983-12-31"]
 
 ## Paying Meant Doing Without
 
-Nobody was lending any more, and yet the debts of these governments grew heavier through the 1980s. Set against GDP, the size of the economy, those debts kept climbing until 1987, also in the median country, the middle one of the 18:
+Nobody was lending any more, and yet the debts of these governments grew heavier through the 1980s. Set against GDP, the size of the economy, the debt of the median country, the middle one of the 18, peaked in 1987:
 
 {% capture code_debt %}
 ```python
@@ -147,7 +147,7 @@ To pay the interest, a country had to earn more abroad than it spent there, and 
 
 ## A Lost Decade
 
-In Latin America the 1980s are remembered as the lost decade. It shows in real GDP per person, the output of an economy after inflation divided by its population. With 1980 set to 100, the median country fell back and needed more than a decade to recover:
+In Latin America the 1980s are remembered as the lost decade. It shows in real GDP per person, the output of an economy after inflation divided by its population. With 1980 set to 100, the median country fell back from 1982:
 
 {% capture code_income %}
 ```python

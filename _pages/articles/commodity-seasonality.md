@@ -91,7 +91,7 @@ united_states = np.exp(gap["Natural gas US"].groupby(gap.index.month).mean()) - 
 {% endcapture %}
 {% include ft-chart.html id="cms-gas" src="/assets/data/article-charts.json" label="Average natural gas price in each calendar month, in Europe and the United States" code=code_gas mcp="Using the World Bank's monthly commodity prices, what were the prices of natural gas in Europe and in the United States in each month of 2024 and 2025?" %}
 
-**Once it traded on the hub, European gas was about a third dearer in the autumn than in the spring.** Under the oil-linked contracts there was hardly a season, which makes sense: a price tied to oil had no reason to follow the weather. Nor is the hub season only the work of the energy crisis of 2021 and 2022, when Russia cut its supply: without those two years it stays close to a third.
+**Once it traded on the hub, European gas was about a third dearer in the autumn than in the spring.** Under the oil-linked contracts there was hardly a season, which makes sense: a price tied to oil had no reason to follow the weather. The hub season is not only the work of the energy crisis of 2021 and 2022, when Russia cut its supply: without those two years it stays close to a third.
 
 The US price at Henry Hub was also dearer in winter, by about 13%, but it often moved that much in a single month, so this season could simply be chance. A cold or warm winter and the shale boom after 2008 moved the price far more than the calendar did.
 
