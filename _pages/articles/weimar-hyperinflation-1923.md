@@ -24,11 +24,11 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In the autumn of 1923 Germans spent a banknote on the day they got it, because by the next morning it would buy less. Germany had lost the war five years earlier, it had a new republic named after the town of Weimar where its constitution was written, and it owed the winners a sum it could not pay. Its government covered the gap with money from the central bank. This is the story of how a large, industrial country printed its money into worthlessness, and of how it stopped within a few weeks.
+In the autumn of 1923 Germans spent a banknote on the day they got it, because by the next morning it would buy less. Germany had lost the war five years earlier. It had a new republic, named after the town of Weimar where its constitution was written, and it owed the winners a sum it could not pay. Its government spent more than it raised in taxes and covered the gap with money from the central bank. This is the story of how a large, industrial country printed its money into worthlessness, and of how it stopped within a few weeks.
 
 ## A War Paid For on Credit
 
-When the war broke out in August 1914, Germany left the gold standard, which meant that a mark no longer had to be exchanged for a fixed amount of gold. The war was paid for with loans from its own citizens, on the assumption that the loser would repay them. By the end of the war prices in Germany had roughly tripled, while in France and Britain they had about doubled. That was a lot, but not out of the ordinary for a country at war. After the war prices did not settle down:
+When the war broke out in August 1914, Germany left the gold standard, which meant that a mark no longer had to be exchanged for a fixed amount of gold. The war was paid for with loans from its own citizens, on the assumption that whoever lost the war would pay the money back. By the end of the war prices in Germany had roughly tripled, while in France and Britain they had about doubled. That was a lot, but not out of the ordinary for a country at war. After the war prices did not settle down:
 
 {% capture code_prices %}
 ```python
@@ -66,7 +66,7 @@ Prices kept rising after the war, and in 1922 they began to run away. In 1923 th
 
 ## The Central Bank Paid the Government's Bills
 
-Germany was a republic with many debts and few ways to raise money. In May 1921 the Allies set the reparations it owed at 132 billion gold marks, to be paid in gold or foreign currency rather than in paper marks.[^bresciani] Taxes covered neither that bill nor the ordinary budget. The government issued short-term Treasury bills that hardly anyone wanted to buy, and the Reichsbank, the German central bank, bought them by printing new notes. Those who could get out of the mark did so early:
+Germany was a republic with many debts and few ways to raise money. In May 1921 the Allies set the reparations it owed, the compensation for war damage, at 132 billion gold marks, to be paid in gold or foreign currency rather than in paper marks.[^bresciani] Taxes covered neither that bill nor the ordinary budget. The government issued short-term IOUs, known as Treasury bills, that hardly anyone wanted to buy, and the Reichsbank, the German central bank, bought them by printing new notes. Those who could get out of the mark did so early:
 
 {% capture code_money %}
 ```python
@@ -102,9 +102,9 @@ short_rate = economics.get_short_term_interest_rate(period="yearly", gmdb_source
 {% endcapture %}
 {% include ft-chart.html id="wm-money" src="/assets/data/article-charts.json" label="Money issued by the Reichsbank, consumer prices and the price of a US dollar in marks with 1913 at 1 on a log scale, 1913 to 1922 and 1913 to 1923, and marks per US dollar on a log scale, 1913 to 1923" code=code_money mcp="What were the M0 money supply and the consumer price index of Germany in each year from 1913 to 1923 according to the Global Macro Database, and by what factor did each rise between 1922 and 1923?" %}
 
-Up to 1922 the price of a dollar ran well ahead of both the money supply and prices in the shops. Merchants and banks that dealt abroad saw the mark lose its value long before a baker did.
+From 1920 to 1922 the price of a dollar ran ahead of both the money supply and prices in the shops. Merchants and banks that dealt abroad saw the mark lose its value long before a baker did.
 
-In January 1923 French and Belgian troops occupied the Ruhr, Germany's coal and steel region, because Germany had fallen behind on its deliveries. The government called on the workers there to stop working and paid their wages with new notes for most of the year. **In 1923 prices rose almost three times as much as the money supply itself.** Nobody wanted to hold a mark for long, and the faster people spent, the more notes the government needed to pay the same bills. Anyone who could borrow marks did so and bought goods or dollars, since the debt would be worth nothing by the time it had to be repaid. The yearly figures can't settle which came first, the fall of the mark abroad or the printing at home. Economists of the time argued about that, and Costantino Bresciani-Turroni, who saw it from Berlin for the Reparation Commission, put the budget first.[^bresciani]
+In January 1923 French and Belgian troops occupied the Ruhr, Germany's coal and steel region, because Germany had fallen behind on its deliveries. The government called on the workers there to stop working and paid their wages with new notes for most of the year. **In 1923 prices rose almost three times as much as the money supply itself.** Nobody wanted to hold a mark for long, and the faster people spent, the more notes the government needed to pay the same bills. Anyone who could borrow marks did so and bought goods or dollars, since the debt would be worth nothing by the time it had to be repaid. The yearly figures can't settle which came first, the fall of the mark abroad or the printing at home. Economists of the time argued about that, and Costantino Bresciani-Turroni, who saw it from Berlin for the Reparation Commission, argued that the budget deficit came first.[^bresciani]
 
 ## Good Years for Industry, Until the Collapse
 
@@ -136,11 +136,13 @@ unemployment.index = unemployment.index.astype(str)
 
 **In 1923 output per person fell by about a seventh, and unemployment went from almost nothing to about one worker in ten.**
 
-When prices change by the hour, a firm can't set a wage or sign a contract, and farmers stopped selling their food for notes that would be worthless by the time they spent them. The occupation of the Ruhr took away the largest industrial region in the same months, and the data can't separate the two. It took until 1927 before output per person was back above its level of 1913. France, on the winning side, was there in 1924.
+When prices changed by the hour, firms couldn't set a wage or sign a contract, and farmers stopped selling their food for notes that would be worthless by the time they spent them. The occupation of the Ruhr took away the largest industrial region in the same months, and the data can't separate its damage from that of the inflation. It took until 1927 before output per person was back above its level of 1913. France, on the winning side, was there in 1924.
 
 ## A New Note With a Limit
 
-On 15 November 1923 a new bank, the Rentenbank, issued a new currency, the Rentenmark. It was said to be backed by a mortgage on German land and industry, which nobody could ever have collected. What counted was that the law set a fixed limit on what it could lend the government, and that from the same day the Reichsbank stopped buying the government's Treasury bills.[^sargent] A few days later the paper mark was fixed at a trillion to the Rentenmark, which put the dollar back at its rate of before the war. In December the government asked the Rentenbank for more credit, and the bank refused. With no printing press left to turn to, the budget had to close: taxes were set in terms of gold, many civil servants lost their jobs, and the Dawes Plan of 1924 spread the reparations over a longer period and came with a foreign loan. In the summer of 1924 the Reichsmark, tied to gold, took over from the Rentenmark at one for one. Prices calmed down almost at once:
+On 15 November 1923 a new bank, the Rentenbank, issued a new currency, the Rentenmark. It was said to be backed by a mortgage on German land and industry, which nobody could ever have collected. What counted was that the law set a fixed limit on what the Rentenbank could lend the government, and that from the same day the Reichsbank stopped buying the government's Treasury bills.[^sargent] A few days later the paper mark was fixed at a trillion to the Rentenmark, which put a dollar back at the same number of marks as before the war.
+
+In December the government asked the Rentenbank for more credit, and the bank refused. With no printing press left to turn to, the government had to close the gap in its budget: taxes were set in terms of gold, many civil servants lost their jobs, and the Dawes Plan of 1924 spread the reparations over a longer period and came with a foreign loan. In the summer of 1924 the Reichsmark, tied to gold, took over from the Rentenmark at one for one. Prices calmed down almost at once:
 
 {% capture code_after %}
 ```python
@@ -175,11 +177,11 @@ since_1924 = after[["Money (M0)", "Consumer prices"]].loc["1924":] / after[["Mon
 {% endcapture %}
 {% include ft-chart.html id="wm-after" src="/assets/data/article-charts.json" label="Consumer price inflation in Germany per year, 1925 to 1929 and 1925 to 2025, short-term and long-term interest rates in Germany, 1924 to 1929, and money issued by the central bank and consumer prices with 1924 at 100, 1924 to 1929" code=code_after mcp="What was the yearly inflation rate of Germany in each year from 1925 to 2025, and what were its short-term and long-term interest rates in each year from 1924 to 1929, according to the Global Macro Database?" %}
 
-**Within two years inflation was back to about 2% a year.**
+**From 1926 to 1929 inflation averaged about 2% a year.**
 
-The central bank kept issuing money after 1924, and its money grew far faster than prices did. That is the point Thomas Sargent made about the four great inflations that ended in Central Europe in those years: the printing did not stop.[^sargent] What had changed was what stood behind the new notes, gold, foreign currency and loans to business where it used to be government debt. Germans trusted the money again and wanted to hold it, so there was room for more of it. Lenders were slower to forget, and interest rates stayed high for a few years after prices had settled.
+The central bank kept issuing money after 1924, and that money grew far faster than prices did. That is the point Thomas Sargent made about the four great inflations that ended in Central Europe in those years: the printing did not stop.[^sargent] What had changed was the backing of the new notes: gold, foreign currency and loans to business, where before it had been government debt. Germans trusted the money again and wanted to hold it, so there was room for more of it. Lenders were slower to forget, and interest rates stayed high for a few years after prices had settled.
 
-The yearly figures never came near 1923 again in the century that followed, although the years after the Second World War brought another currency reform in 1948. The highest year after 1950 was 2022, when energy prices jumped after Russia invaded Ukraine. In 2025 consumer prices in Germany rose 2.3%.
+Yearly inflation never came near that of 1923 again in the century that followed, although the years after the Second World War brought another currency reform in 1948. The highest year after 1950 was 2022, when energy prices jumped after Russia invaded Ukraine. In 2025 consumer prices in Germany rose 2.3%.
 
 ## Savers Paid the Bill
 
@@ -210,7 +212,7 @@ The other side of that gain is the saver. A war bond, a mortgage loan, a life in
 
 ## Then and Now: Bulgaria Shut the Same Door in 1997
 
-Some seventy years later Bulgaria went through its own version. In late 1996 about a third of its banking system had been shut down, and the central bank had kept the rest going with fresh money while it also paid for the government's deficit.[^gulde] Early in 1997 the lev collapsed and prices more than tripled in a single month:
+Some seventy years later Bulgaria went through its own hyperinflation. In late 1996 about a third of its banking system had been shut down, and the central bank had kept the rest going with fresh money while it also paid for the government's deficit.[^gulde] Early in 1997 the lev collapsed and prices more than tripled in a single month:
 
 {% capture code_then_now %}
 ```python
@@ -244,11 +246,11 @@ after = balance.loc["1997":"2003"].mean()
 {% endcapture %}
 {% include ft-chart.html id="wm-then-now" src="/assets/data/article-charts.json" label="Consumer prices in Bulgaria with December 1996 at 100, monthly to December 1998, leva per US dollar, daily, 2 January 1996 to 30 December 1998, and the government balance of Bulgaria as a share of GDP, 1991 to 2003" code=code_then_now mcp="What was the government deficit of Bulgaria as a share of GDP in each year from 1991 to 2003, and what was its yearly inflation rate in each year from 1996 to 2003, according to the Global Macro Database?" %}
 
-On 1 July 1997 Bulgaria started a currency board. The lev was fixed at 1,000 to the Deutsche Mark, every lev in circulation had to be covered by foreign reserves, and the central bank's financing of the budget was brought to an end.[^gulde] **Through 1998 prices hardly rose at all.** The budget closed in the same year, with a small surplus where there had been deficits every year since 1991.
+On 1 July 1997 Bulgaria started a currency board. The lev was fixed at 1,000 to the Deutsche Mark, every lev in circulation had to be covered by foreign reserves, and the central bank's financing of the budget was brought to an end.[^gulde] **Through 1998 prices hardly rose at all.** The gap in the budget closed as well: 1997 brought a small surplus, where there had been deficits every year since 1991.
 
-The two countries used different anchors. Germany put a ceiling on a new note and went back to gold a year later, and Bulgaria tied its money to that of another country. What they share is that the government lost the central bank as a lender on a known date, and that the budget was closed in the same months. A fixed exchange rate alone doesn't do that, which [Mexico found out in December 1994](/articles/tequila-crisis-1994), when its reserves ran out behind a rate it had promised to hold.
+The two countries anchored their money differently. Germany put a ceiling on what its new bank could lend the government and went back to gold a year later, and Bulgaria tied its money to that of another country. What they share is that the government lost the central bank as a lender on a known date, and that the budget was closed in the same months. A fixed exchange rate alone doesn't do that, which [Mexico found out in December 1994](/articles/tequila-crisis-1994), when its reserves ran out behind a rate it had promised to hold.
 
-For anyone who looks at a country with very high inflation, the German story points first to who buys the government's debt, because an inflation of this kind needs a central bank that pays the deficit. Next to that, it is worth watching money against prices: once prices rise faster than the money stock, as in Germany in 1923, people are running from the currency and printing more brings in less. A new currency then holds for as long as the lending stays shut, and the Rentenmark would have gone the way of the mark if the Rentenbank had said yes in December 1923.
+For anyone who looks at a country with very high inflation, the first question the German story raises is who buys the government's debt, because an inflation of this kind needs a central bank that pays the deficit. Next to that, it is worth watching money against prices: once prices rise faster than the money stock, as in Germany in 1923, people are running from the currency and printing more brings in less. A new currency then holds for as long as the central bank refuses to lend to the government, and the Rentenmark would have gone the way of the mark if the Rentenbank had said yes in December 1923.
 
 [^hanke]: [Steve Hanke and Nicholas Krus, World Hyperinflations, Cato Working Paper 8, 2012](https://www.cato.org/working-paper/world-hyperinflations){:target="_blank"}
 [^bresciani]: [Costantino Bresciani-Turroni, The Economics of Inflation, 1937](https://archive.org/details/economicsofinfla0000bres){:target="_blank"}

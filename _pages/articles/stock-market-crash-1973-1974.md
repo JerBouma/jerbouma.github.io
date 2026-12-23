@@ -31,7 +31,7 @@ Less than two years later a large part of that value was gone, in a period in wh
 
 The favourites of the early 1970s were known as the Nifty Fifty: about 50 large growth companies such as IBM, Xerox, Polaroid, Coca-Cola, McDonald's and Walt Disney. Institutional investors held them as 'one-decision' stocks: you bought them and never had to think about selling.[^siegel] Their profits had grown year after year, and the reasoning was that for a company like that the price you pay hardly matters.
 
-The market as a whole was not nearly as dear. A common way to judge that is the price of the index against the average profits of the previous ten years, after inflation, which evens out good and bad years. On that measure shares were dear in January 1973, though not at their dearest:
+The market as a whole was not nearly as dear. A common way to judge that is to divide the price of the index by its average profits over the previous ten years, adjusted for inflation. Using ten years evens out good and bad ones. On that measure shares were dear in January 1973, though not at their dearest:
 
 {% capture code_valuation %}
 ```python
@@ -61,7 +61,7 @@ rise = sp500.loc["1973-01-11"] / sp500.loc["1970-05-26"] - 1
 {% endcapture %}
 {% include ft-chart.html id="nf-valuation" src="/assets/data/article-charts.json" label="Cyclically adjusted price-to-earnings ratio and price-to-earnings ratio of US shares, 1950 to 1985" code=code_valuation mcp="According to Robert Shiller's US stock market data, what was the cyclically adjusted price-to-earnings ratio (CAPE) of the S&P Composite in January 1966, January 1973 and December 1974, and what was its average from 1881 to 1972?" %}
 
-**The optimism sat in a short list of companies, far more than in the market as a whole.** Jeremy Siegel, who later went through the list kept by Morgan Guaranty Trust, found that at the end of 1972 these shares cost about 42 times their earnings, more than twice the multiple of the index. Polaroid cost more than 90 times.
+**The optimism sat in a short list of companies, far more than in the market as a whole.** Jeremy Siegel, who later went through the list kept by Morgan Guaranty Trust, found that at the end of 1972 these shares cost about 42 times their yearly earnings, more than twice as much for each dollar of profit as the index. Polaroid cost more than 90 times.
 
 The favourites paid small dividends, so nearly all of what an investor hoped to earn had to come from growth that was still to happen, and from other investors who would go on paying for it.
 
@@ -117,13 +117,13 @@ falls = pd.DataFrame(falls)
 
 **There was no single day of panic, only month after month of lower prices for almost two years.** By late November the index was a fifth below its record, and it kept falling through 1974. That August Nixon resigned over Watergate. The low came in early October 1974, almost half below the record, after which prices rose quickly for a few months.
 
-The way back took far longer than the way down. The index did not close above its record of January 1973 until July 1980, seven and a half years later. A drawdown, how far a price stands below its highest earlier level, measures exactly that wait, and it is [what volatility leaves out of a fall that runs over years](/articles/risk-exposure-major-indices).
+The way back took far longer than the way down. The index did not close above its record of January 1973 until July 1980, seven and a half years later. The drawdown, how far a price stands below its highest earlier level, shows exactly that wait, and it is [what volatility leaves out of a fall that runs over years](/articles/risk-exposure-major-indices).
 
-It did get there in the end. In December 2025 the index closed the year at about 57 times its record of January 1973. Prices in the shops had risen more than sevenfold over the same years, so after inflation it stood about seven and a half times higher.
+The index did climb far past that level in the end. It closed 2025 at about 57 times its record of January 1973. Prices in the shops had risen more than sevenfold over the same years, so after inflation it stood about seven and a half times higher.
 
 ## The Favourites Fell With Everyone Else
 
-The idea behind the one-decision stocks was that quality would protect you. The bear market tested that on 21 of them, the ones that still trade under the same name:
+The idea behind the one-decision stocks was that quality would protect you. The long fall, a bear market in the jargon, put that to the test. These are the 21 shares that kept the same stock market listing:
 
 {% capture code_shares %}
 ```python
@@ -159,13 +159,13 @@ below_start_in_1982 = (shares.loc["1982-12-31"] < shares.loc["1973-01-11"]).sum(
 {% endcapture %}
 {% include ft-chart.html id="nf-shares" src="/assets/data/article-charts.json" label="Change in the price of 21 Nifty Fifty shares and the S&P 500 between 11 January 1973 and 3 October 1974, and the shares held in equal amounts until the end of 1982" code=code_shares mcp="How much did the share prices of Walt Disney (DIS), Coca-Cola (KO), McDonald's (MCD), IBM and Xerox (XRX) and the S&P 500 (^GSPC) change between their closes of 11 January 1973 and 3 October 1974?" %}
 
-**Owning some of the best companies in America did not protect anyone from the fall.** Walt Disney lost about four fifths of its value. American Express, Coca-Cola, McDonald's and PepsiCo each lost between two thirds and three quarters. On average the 21 fell slightly further than the index. The two that held up best were the oil service companies Schlumberger and Halliburton, which is easy to understand with oil at its new price.
+**Owning some of the best companies in America did not protect anyone from the fall.** Walt Disney lost about four fifths of its value. American Express, Coca-Cola, McDonald's and PepsiCo each lost about two thirds to three quarters. On average the 21 fell slightly further than the index. The one that held up best was the oil service company Schlumberger, which is easy to understand with oil at its new price.
 
-Holders who simply sat on their shares were back where they started in the summer of 1980, in the same month as the index. Some names never did make it back in that decade: at the end of 1982 Xerox was still three quarters below its price of January 1973. Siegel followed the whole list to 1998 and found that it had nearly matched the S&P 500 over those 26 years.[^siegel] The group as a whole was worth roughly what had been paid for it, even if many of the single names were not.
+Someone who held equal amounts of all 21 and did nothing was back where they started in the summer of 1980, in the same month as the index. Some names never did make it back in that decade: at the end of 1982 Xerox was still three quarters below its price of January 1973. Siegel followed the whole list to 1998 and found that it had nearly matched the S&P 500 over those 26 years.[^siegel] In hindsight, the group as a whole was worth roughly what had been paid for it, even if many of the single names were not.
 
 ## Profits Grew, but Investors Paid Less for Them
 
-The unusual part of this fall is that the companies were doing well. A share price is the profit per share times the multiple investors are willing to pay for it, so a fall can be split into those two parts. In the year and a half after the record the two parts went opposite ways:
+The unusual part of this fall is that the companies were doing well. A share price is the profit per share times the number of times that profit investors are willing to pay, known as the multiple or price-to-earnings ratio. A fall can therefore be split into those two parts. Between the record and the autumn of 1974 the two went opposite ways:
 
 {% capture code_split %}
 ```python
@@ -203,7 +203,7 @@ rates = pd.DataFrame({
 
 Inflation is the usual explanation. The wage and price controls had slowed the rise in prices only for a while, and with oil on top of it, consumer prices were rising by more than 12% a year by late 1974.[^inflation] Bonds paid more to keep up, and investors wanted a far higher return on shares as well, which means a lower price for the same profits. Gerald Ford, who took over from Nixon, called inflation public enemy number one and launched a campaign called Whip Inflation Now, which asked Americans to spend less and save more. The Federal Reserve's own history calls it a failure.[^inflation]
 
-Why investors demanded that much more is still argued about. Franco Modigliani and Richard Cohn argued in 1979 that it was a mistake: investors valued profits that grow with inflation at interest rates that already included inflation.[^mc] Others see the low multiples as fair payment for the risks of that decade. The data shows the timing, with the multiple falling as inflation rose, and it can't tell those two explanations apart. The profits did give way in the end, when the recession reached the accounts in the year after the low, but by then share prices were already well on their way up.
+Why investors demanded that much more is still argued about. Franco Modigliani and Richard Cohn argued in 1979 that it was a mistake: profits tend to grow along with inflation, but investors judged them against interest rates that already had inflation built in, and so priced shares too low.[^mc] Others see the low multiples as fair payment for the risks of that decade. The data shows the timing, with the multiple falling as inflation rose, and it can't tell those two explanations apart. The profits did give way in the end, when the recession reached the accounts in the year after the low, but by then share prices were already well on their way up.
 
 ## Inflation Took the Rest
 
@@ -232,9 +232,9 @@ consumer_prices = shiller["Consumer Price Index"] / shiller["Consumer Price Inde
 {% endcapture %}
 {% include ft-chart.html id="nf-real" src="/assets/data/article-charts.json" label="US shares as a percentage above or below their level of January 1973, in dollars, adjusted for consumer prices, and adjusted with dividends reinvested, 1973 to 1992" code=code_real mcp="According to Robert Shiller's US stock market data, how far did the real price of the S&P Composite fall between January 1973 and December 1974 and between January 1973 and July 1982, and in which month was it first above its level of January 1973 again?" %}
 
-**In 1980 the index was back in dollars, while its buying power was still about half of what it had been.** After consumer prices it kept falling after the bear market was over, to about three fifths below the start in the summer of 1982, when prices in the shops were more than twice as high as in 1973. By then the Federal Reserve under Paul Volcker had pushed interest rates high enough to bring inflation down, at the cost of two recessions, and that August the long rise of the 1980s began.
+**In 1980 the index was back at its old level in dollars, while its buying power was still about half of what it had been.** Measured after inflation, it kept falling long after the bear market was over, until it stood about three fifths below the start in the summer of 1982, when prices in the shops were more than twice as high as in 1973. By then the Federal Reserve under Paul Volcker had pushed interest rates high enough to bring inflation down, at the cost of two recessions, and that August the long rise of the 1980s began.
 
-Dividends softened it. An investor who reinvested every dividend was back at the buying power of the start in 1985, twelve years after the record. On the price alone it took until 1987, and the crash of that October pushed it back under once more for a few years.
+Dividends softened it. An investor who reinvested every dividend was back at the buying power of the start in 1985, twelve years after the record. On the price alone, without dividends, it took until 1987, and the crash of that October pushed it below that level once more for a few years.
 
 ## Then and Now: After 2000 the Loss Came From Profits
 
@@ -283,9 +283,9 @@ consumer_prices = shiller["Consumer Price Index"].loc["2003-02"] / shiller["Cons
 {% endcapture %}
 {% include ft-chart.html id="nf-then-now" src="/assets/data/article-charts.json" label="The S&P 500 after its record closes of 11 January 1973 and 24 March 2000, with its price after inflation and its earnings after each" code=code_then_now mcp="How far did the S&P 500 (^GSPC) fall from its record close of 24 March 2000 to its low of 9 October 2002, and how does that compare with its fall from 11 January 1973 to 3 October 1974?" %}
 
-**The fall of 2000 came from the profits, where the fall of 1973 came from the price paid for them.** After 2000 the profits per share of the index fell by almost half, and investors paid about the same multiple for what was left. Inflation hardly played a part this time. The valuations had also been far higher at the start, and spread across the technology part of the whole market where in 1972 they sat in one short list.
+**The fall of 2000 came from the profits, where the fall of 1973 came from the price paid for them.** In the two and a half years after August 2000 the profits per share of the index fell by almost half, and investors paid about the same multiple for what was left. Inflation hardly played a part this time. Shares had also been far more expensive at the start. In 2000 the high prices were spread across the technology part of the market, while in 1972 they had sat in one short list.
 
-After inflation the two took about equally long. Both needed about fourteen years before the index was back at its buying power of the old high, and after 2000 the financial crisis of 2008 came in between. Two episodes are a small sample, so I would not call it a rule. What I would take from it is to look at which route a fall is taking: the price-to-earnings ratio next to inflation and bond yields shows whether the multiple carries the loss, as in 1974, and the profits per share show whether the companies do, as in 2002. Next to that, a fall that runs over years is best read after inflation.
+After inflation the two took about equally long. Both needed about fourteen years before the index was back to the buying power it had at the old high, and after 2000 the financial crisis of 2008 came in between. Two episodes are a small sample, so I would not call it a rule. What I would take from it is to look at which route a fall is taking. The price-to-earnings ratio, read next to inflation and bond yields, shows whether investors are paying less for the same profits, as in 1974. The profits per share show whether the companies are earning less, as in 2002. Next to that, a fall that runs over years is best read after inflation.
 
 [^gold]: [Federal Reserve History, Nixon ends convertibility of US dollars to gold and announces wage/price controls](https://www.federalreservehistory.org/essays/gold-convertibility-ends){:target="_blank"}
 [^siegel]: [Jeremy Siegel, Valuing Growth Stocks: Revisiting the Nifty Fifty, AAII Journal, October 1998](https://www.aaii.com/journal/article/valuing-growth-stocks-revisiting-the-nifty-fifty){:target="_blank"}
