@@ -30,7 +30,7 @@ By December the won was in free fall and the government had asked the Internatio
 
 ## Korea Came Late to Asia's Crisis
 
-Thailand let the baht float on 2 July 1997, and within weeks the Indonesian rupiah was falling as well. The won hardly moved. Before 1997 it was a managed currency that the Bank of Korea kept within a narrow range against the dollar. In the autumn it began to slide, and in December the slide turned into a rout:
+Thailand let the baht float on 2 July 1997, and within weeks the Indonesian rupiah was falling as well. The won hardly moved at first. It was a managed currency, which means that the Bank of Korea kept it within a narrow range against the dollar. In the autumn it began to slide, and in December the slide turned into a collapse:
 
 {% capture code_won %}
 ```python
@@ -71,7 +71,7 @@ The won never went back to where it had been before the crisis. At the end of 20
 
 ## Banks Borrowed for Months and Lent for Years
 
-By the usual measures Korea did not look like a country in trouble. The deficit with the rest of the world had grown in 1996, but it was smaller than Mexico's before [the peso lost half its value in 1994](/articles/tequila-crisis-1994). The current account, the country's balance with the rest of the world on trade and income, was back near its old level in 1997, and the central bank held more dollars than ever at the end of 1996:
+By the usual measures Korea did not look like a country in trouble. The current account, the country's balance with the rest of the world on trade and income, was in deficit, and that deficit had grown in 1996. It was still smaller than Mexico's before [the peso lost half its value in 1994](/articles/tequila-crisis-1994), and in 1997 it was back near its old level. The central bank's reserves, its stock of foreign currency and gold, were also larger than ever at the end of 1996:
 
 {% capture code_reserves %}
 ```python
@@ -107,13 +107,13 @@ government_debt_1996 = government_debt.loc["1996"]
 {% endcapture %}
 {% include ft-chart.html id="kr-reserves" src="/assets/data/article-charts.json" label="Current account of South Korea as a share of GDP, total reserves at the end of each year and reserves in months of imports, 1990 to 1997" code=code_reserves mcp="What were the current account balance of South Korea as a share of GDP, its total foreign exchange reserves at the end of the year and its reserves in months of imports in each year from 1990 to 1997?" %}
 
-**The foreign debt that fell due within a year was about three times the reserves.**
+**The foreign debt that fell due within a year was about three times the reserves Korea had at the end of 1996.**
 
-That number was not in the official statistics. In its letter to the IMF in early December the government put the short-term foreign debt at about $100 billion, counting what Korean banks had borrowed through their branches abroad.[^loi] Most of it was owed by banks. They had borrowed dollars for a few months at a time and lent them on for years to the chaebol, the large family-run groups that had built Korea's industry with borrowed money. Such a balance sheet works as long as every loan is renewed when it falls due. During 1997 an unusual number of chaebol went bankrupt, and the lenders who had been burnt elsewhere in Asia started to ask for their money back. Reserves that paid for little more than two months of imports could not cover that.
+The official statistics did not show how large that debt was. In its letter to the IMF in early December the government put the short-term foreign debt at about $100 billion, counting what Korean banks had borrowed through their branches abroad.[^loi] Most of it was owed by banks. They had borrowed dollars for a few months at a time and lent them on for years to the chaebol, the large family-run groups that had built Korea's industry with borrowed money. That only works as long as every loan is renewed when it falls due. During 1997 an unusual number of chaebol went bankrupt, and the lenders who had been burnt elsewhere in Asia started to ask for their money back. Reserves that paid for little more than two months of imports could not cover that.
 
 ## The Rescue Came With Very High Interest Rates
 
-On 4 December 1997 the IMF approved a loan of about $21 billion, with more promised by the World Bank, the Asian Development Bank and a group of governments.[^imf] In return Korea promised to close the banks that could not survive, to open its financial markets to foreigners and to let interest rates rise far enough to make holding won worthwhile again. Over the winter money in won became very expensive:
+On 4 December 1997 the IMF approved a loan of about $21 billion, with more promised by the World Bank, the Asian Development Bank and a group of governments.[^imf] In return Korea promised to close the banks that could not survive, to open its financial markets to foreigners and to let interest rates rise far enough to make holding won worthwhile again. Over the winter borrowing in won became very expensive:
 
 {% capture code_rates %}
 ```python
@@ -143,7 +143,7 @@ inflation = index.pct_change(12).loc["1996-01":"1999-12"]
 
 **From January to April 1998, borrowing for three months cost more than 20% a year.**
 
-The loan alone did not stop the won. For most of December it kept falling, because foreign banks went on calling in their loans. On Christmas Eve the IMF brought forward part of the money,[^nb] and at a meeting at the Federal Reserve Bank of New York the American banks with the largest loans to Korean banks agreed to roll them over instead of asking for repayment.[^fedhist] Within a week the won was far above its low. My reading is that the rollover did what the loan alone could not, since it took away the reason to sell. The timing fits, but the data can't prove it.
+The loan alone did not stop the won from falling. It kept sliding for most of December, because foreign banks went on calling in their loans. On Christmas Eve the IMF brought forward part of the money,[^nb] and at a meeting at the Federal Reserve Bank of New York the American banks with the largest loans to Korean banks agreed to roll them over instead of asking for repayment.[^fedhist] Within a week the won was far above its low. My reading is that the rollover did what the loan alone could not, since it took away the reason to sell. The timing fits, but the data can't prove it.
 
 For a lender in won, the high interest rates were a reason to stay. For Korean companies, which had grown on borrowed money, they were a bill that many could not pay, on top of dollar loans that now cost twice as much in won. Share prices lost more than half of their value by the autumn of 1998. Prices in the shops rose faster for a few months, though far less than the fall of the won would suggest.
 
@@ -219,13 +219,13 @@ reserves = reserves.loc["1993":"2001"]
 
 **Imports fell by a third in 1998, and the dollars began to come back.**
 
-Exports did not do it. They earned fewer dollars in 1998 than the year before, because a cheaper won also meant lower dollar prices for the same goods. The surplus came from a country that had stopped buying. Companies cut investment, households cut spending, and whatever was imported cost far more in won. That surplus rebuilt the reserves, which by the end of 2001 were three times what they had been before the crisis.
+Exports did not bring those dollars back. They earned fewer dollars in 1998 than the year before, because a cheaper won also meant lower dollar prices for the same goods. The current account swung to a large surplus because the country had stopped buying. Companies cut investment, households cut spending, and whatever was imported cost far more in won. That surplus rebuilt the reserves, which by the end of 2001 were three times what they had been before the crisis.
 
 By the middle of 1999 the economy was larger than before the crisis, and in the summer of 2001 Korea repaid the last of its IMF loans ahead of schedule.[^repay] Jobs took longer. At the end of 2000 the unemployment rate was almost twice what it had been before the crisis.
 
 ## Then and Now: In 2008 Korea Had the Dollars
 
-Eleven years later foreign banks pulled dollars out of Korea again. After Lehman Brothers went bankrupt in September 2008, in the worst weeks of the [financial crisis](/articles/lehman-brothers-2008-financial-crisis), Korean banks that had borrowed short-term dollars abroad could not renew those loans, the same weak spot as in 1997. The won fell again, but more slowly and not as far:
+Eleven years later foreign banks pulled dollars out of Korea again. After Lehman Brothers went bankrupt in September 2008, in the worst weeks of the [financial crisis](/articles/lehman-brothers-2008-financial-crisis), Korean banks that had borrowed short-term dollars abroad could not renew those loans. It was the same weak spot as in 1997. The won fell again, but more slowly and not as far:
 
 {% capture code_then_now %}
 ```python
@@ -294,7 +294,7 @@ changes = policy_rate[policy_rate.diff() != 0]
 
 **This time the won lost less than a third of its value, and far fewer people lost their jobs.**
 
-The difference was the reserves. At the end of 2007 Korea held almost eight times as many dollars as before the crisis of 1997, and it used a good part of them in the months after Lehman. In late October the Federal Reserve also opened a line of dollars to the Bank of Korea, and the next day the won had its best day since the end of 1997.[^swap] With dollars at hand, the Bank of Korea could do the opposite of 1997 with its interest rate, and it cut it sharply over the winter.
+The difference was the reserves. At the end of 2007 Korea held almost eight times as many dollars as before the crisis of 1997, and it used a good part of them in the months after Lehman. In late October the Federal Reserve also opened a line of dollars to the Bank of Korea, and the next day the won had its best day since the end of 1997.[^swap] With dollars at hand, the Bank of Korea could do the opposite of 1997 and cut its interest rate sharply over the winter.
 
 The comparison is not clean, because in 2008 world trade collapsed, while in 1997 Korea's customers outside Asia kept buying. But the weak point was the same both times, and it is the one I would watch in any country whose banks borrow abroad: the foreign debt that falls due within a year, set against the reserves. A deficit says how much a country needs to borrow each year. That ratio says what happens when the lenders want their money back.
 
