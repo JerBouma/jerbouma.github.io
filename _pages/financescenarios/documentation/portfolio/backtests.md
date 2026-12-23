@@ -95,15 +95,17 @@ The 60/40 carries a market beta of 0.54, close to its 60% in stocks and more tha
 
 ## Benchmarks
 
-Against a benchmark, another mix or an index, `benchmark` measures how far a portfolio strays and what it earns for it. With $$r_{p,t}$$ and $$r_{b,t}$$ the portfolio's and the benchmark's returns over each period and $$P$$ periods a year:
+Against a benchmark, another mix or an index, `benchmark` measures how far a portfolio strays and what it earns for it. Each measure is taken on the portfolio's and the benchmark's returns over the same periods:
 
-| Measure | Formula |
+| Measure | Counted on |
 |:--|:--|
-| Tracking error | $$\operatorname{sd}(r_{p,t} - r_{b,t})\,\sqrt{P}$$ |
-| Beta | $$\operatorname{cov}(r_{p,t}, r_{b,t}) / \operatorname{var}(r_{b,t})$$ |
+| Tracking error | The difference of the two returns each period, annualized by the periods per year |
+| Beta | The portfolio's returns against the benchmark's |
 | Relative CAGR | The portfolio's CAGR less the benchmark's |
-| Relative Sharpe ratio | The difference of $$\overline{r}/\operatorname{sd}(r)\,\sqrt{P}$$, the return per unit of risk of [Sharpe (1966)](https://doi.org/10.1086/294846){:target="_blank"}, here without subtracting a risk-free rate |
-| Active share | $$\tfrac{1}{2}\sum_k \lvert w_{p,k} - w_{b,k}\rvert$$, half the sum of the absolute weight differences ([Cremers and Petajisto, 2009](https://doi.org/10.1093/rfs/hhp057){:target="_blank"}), for mixes with constant weights |
+| Relative Sharpe ratio | The difference of the two return-per-risk ratios, here without subtracting a risk-free rate |
+| Active share | For mixes with constant weights only, on their weights |
+
+The general definitions of tracking error, beta and the Sharpe ratio are in the Finance Toolkit's [performance docs](/projects/financetoolkit/docs/performance#get_tracking_error), with [active share](/projects/financetoolkit/docs/etf#get_active_share) in its ETF docs.
 
 On a backtest every measure reads the one realized path. On simulated runs that share their scenarios and seed, every measure is taken within each scenario, the way an investor lives through it, and the median is reported, with the tracking error's spread across scenarios; averaging the scenarios first would cancel most of the deviations. Two different runs compare their mean paths. Deposits and withdrawals are taken out of each period's return, $$r_t = (V_t - C_t)/V_{t-1} - 1$$, and the CAGR is the time-weighted one, as in `risk_metrics`, so a saver's deposits don't read as outperformance.
 
@@ -128,14 +130,12 @@ Each mix gave up about 1.5 percentage points a year of return against stocks alo
 ## References
 
 <details class="ft-details" markdown="1">
-<summary><i class="fas fa-book"></i> <b>Papers and sources cited on this page</b> <span class="ft-details__meta">6</span></summary>
+<summary><i class="fas fa-book"></i> <b>Papers and sources cited on this page</b> <span class="ft-details__meta">4</span></summary>
 
-- Cremers, K.J.M., Petajisto, A. (2009). "How Active Is Your Fund Manager? A New Measure That Predicts Performance." Review of Financial Studies, 22(9), 3329-3365. [https://doi.org/10.1093/rfs/hhp057](https://doi.org/10.1093/rfs/hhp057){:target="_blank"}
 - Fama, E.F., French, K.R. (1993). "Common Risk Factors in the Returns on Stocks and Bonds." Journal of Financial Economics, 33(1), 3-56. [doi.org](https://doi.org/10.1016/0304-405X(93)90023-5){:target="_blank"}
 - Fama, E.F., French, K.R. (2015). "A five-factor asset pricing model." Journal of Financial Economics, 116(1), 1-22. [https://doi.org/10.1016/j.jfineco.2014.10.010](https://doi.org/10.1016/j.jfineco.2014.10.010){:target="_blank"}
 - Kenneth R. French. Data Library. [mba.tuck.dartmouth.edu](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html){:target="_blank"}
 - Kenneth R. French. Description of Fama/French 5 Factors (2x3). [mba.tuck.dartmouth.edu](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/f-f_5_factors_2x3.html){:target="_blank"}
-- Sharpe, W.F. (1966). "Mutual Fund Performance." The Journal of Business, 39(S1), 119-138. [https://doi.org/10.1086/294846](https://doi.org/10.1086/294846){:target="_blank"}
 
 </details>
 
