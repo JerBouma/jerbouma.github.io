@@ -30,13 +30,13 @@ cover:
 
 In the average January from 1990 to 2025, US consumer prices rose about twice as much as in an ordinary month. In the euro area and in the UK, January was the month in which prices fell the most.
 
-Do January inflation prints really run high? In the raw figures they do in the US, and in Europe they run low, and both come from the calendar of the shops and the bills. Statistics offices take that calendar out with seasonal adjustment. Once they have, US core prices, which leave out food and energy, still rose a little faster in January than in the rest of the year. The lead was small, but it showed up in about seven years out of ten.
+Do January inflation prints, as each month's published figures are often called, really run high? In the raw figures they do in the US, while in Europe they run low. Both patterns come from the calendar of the shops and the bills, and statistics offices take that calendar out with seasonal adjustment. After that adjustment, US core prices, which leave out food and energy, still rose a little faster in January than in the rest of the year. The lead was small, but it showed up in about seven years out of ten.
 
-That matters because markets and central banks react to a single monthly figure, and a January surprise is read as news about inflation. The yearly rate that central banks target compares each month with the same month a year earlier, so the seasons drop out of it. This test is about the one-month figures in between. I use the US consumer price index of the Bureau of Labor Statistics from 1990 to 2025, with the euro area from 1996 and the UK as a check.
+That matters because markets and central banks react to a single monthly figure, and a January surprise is read as news about inflation. The yearly rate that central banks target compares each month with the same month a year earlier, so the seasons drop out of it. My test is about the change from one month to the next. I use the US consumer price index of the Bureau of Labor Statistics from 1990 to 2025, with the euro area from 1996 and the UK as a check.
 
 ## US Prices Rise Most in the First Months of the Year
 
-Consumer prices have a calendar. Petrol gets dearer in the spring, shops cut prices before the holidays, and many prices are reset once a year at the turn of it. Seasonal adjustment estimates from past years how much each month normally differs and takes that out. The Bureau of Labor Statistics updates its estimates every February, with the January figures.[^bls] Before that step, the calendar is easy to see in all items as well as in core prices:
+Consumer prices have a calendar. Petrol gets dearer in the spring, shops cut prices before the holidays, and many prices are reset once a year, around New Year. Seasonal adjustment uses past years to estimate how much each month normally differs, and takes that difference out. The Bureau of Labor Statistics updates its estimates every February, with the January figures.[^bls] Before that step, the calendar is easy to see in all items as well as in core prices:
 
 {% capture code_us %}
 ```python
@@ -60,7 +60,7 @@ for name, index in {"All items": all_items, "Core": core}.items():
 
 **Before adjustment, US prices rose about twice as much as in an average month in January, February and March, and fell slightly in November and December.** Core prices kept much the same calendar. January isn't even the top month in the raw data, as March rose a little more.
 
-So a raw January figure says little on its own. A rise of about 0.4% is what an ordinary January looked like in these years, while the same rise in November would have been very unusual.
+So a raw January figure says little on its own. A monthly rise of about 0.4% is what an ordinary January looked like in these years, while the same rise in November would have been very unusual.
 
 ## Petrol Sets the Spring, Services the New Year
 
@@ -83,13 +83,13 @@ for measure in ["energy", "goods", "services"]:
 {% endcapture %}
 {% include ft-chart.html id="ise-parts" src="/assets/data/article-charts.json" label="US consumer prices by calendar month for energy, goods and services, 1990 to 2025" code=code_parts mcp="What was the monthly change in the US consumer price index for energy, goods and services in each month of 2024 and 2025, before seasonal adjustment?" %}
 
-**Petrol drives the swings in the spring and the autumn, and services drive the January rise.** Energy prices rose about 2% a month in the spring and fell by about as much towards the end of the year, as petrol gets dearer before the summer driving season and cheaper after it. Goods prices also fell in November and December, the months of the holiday discounts.
+**Petrol drives the swings in the spring and the autumn, and services do much of the work in January.** Energy prices rose about 2% a month in the spring and fell by about as much towards the end of the year, because petrol gets dearer before the summer driving season and cheaper after it. Goods prices also fell in November and December, the months of the holiday discounts.
 
-Services are where January stands out. They rose about 0.5% in the average January, against about 0.1% in the last months of the year. My reading is that many service prices are set once a year, at the turn of it, but the data only shows the timing, not who changed which price.
+Services rose about 0.5% in the average January, against about 0.1% in the last months of the year. My reading is that many service prices are set once a year, around New Year, but the data only shows the timing, not who changed which price.
 
 ## In Europe, January Is the Cheapest Month
 
-In the euro area and the UK, the calendar starts the year the other way round:
+In the euro area and the UK, the year starts the other way round:
 
 {% capture code_europe %}
 ```python
@@ -112,13 +112,13 @@ goods_calendar = goods_change.groupby(goods_change.index.month).mean()
 {% endcapture %}
 {% include ft-chart.html id="ise-europe" src="/assets/data/article-charts.json" label="Consumer prices by calendar month in the US, the euro area and the UK" code=code_europe mcp="What was the monthly change in consumer prices in the United States, the Euro Area and the United Kingdom in each month of 2024 and 2025?" %}
 
-**In the average January, prices fell about 0.5% in both the euro area and the UK, the month of the winter sales.** The sales show most in goods prices, which in the euro area fell about 0.8% in the average January. Prices picked up again in the spring, in the UK most of all in April, the start of the UK tax year, when many household bills go up. July, the month of the summer sales, was the other month in which European prices fell.
+**January, the month of the winter sales, saw prices fall about 0.5% on average in both the euro area and the UK.** The sales show most in goods prices, which in the euro area fell about 0.8% in the average January. Prices picked up again in the spring, in the UK most of all in April, the start of the UK tax year, when many household bills go up. Prices in both also fell in July, the month of the summer sales.
 
-The US index counts sales too, but there the discounts come in November and December, and in January energy and services push prices up. So a European January figure that looks like falling inflation is mostly the sales, and a US one that looks like rising inflation is mostly the new year.
+The US index counts sales too, but in the US the discounts come in November and December, and in January energy and services push prices up. So when a European January figure looks like falling inflation, it is mostly the sales. When a US one looks like rising inflation, it is mostly the new year.
 
 ## After Adjustment, January Keeps a Small Lead
 
-If seasonal adjustment works, no month should stand out once it is done, and in the figures as the BLS revised them in February 2026 hardly any did:
+If seasonal adjustment works, no month should stand out once it is done. In the figures as the BLS revised them in February 2026, hardly any did:
 
 {% capture code_sa %}
 ```python
@@ -148,7 +148,7 @@ for start, end in [("1990", "2007"), ("2008", "2025")]:
 
 **After adjustment, US core prices rose only about a fifth faster in the average January than in the other months.** On average over these years, a lead that small could simply be chance, and the rest of the year looks the way it should, with no month far from the others.
 
-The lead also got smaller. Before 2008, the year the financial crisis broke, it was about twice as large as after. My reading is that the seasonal factors, which are estimated from the data itself, slowly take in a lead that comes back every year, although it didn't go away, as the next section shows.
+The lead also got smaller. Before 2008, the year the financial crisis broke, it was about twice as large as after. My reading is that the seasonal factors, the monthly corrections that are estimated from the data itself, slowly absorb a lead that comes back every year. It didn't go away, though, as the next section shows.
 
 ## January Came Out Ahead in Most Years
 
@@ -175,13 +175,13 @@ for year in range(1990, 2026):
 {% endcapture %}
 {% include ft-chart.html id="ise-jan" src="/assets/data/article-charts.json" label="US core prices in January against the rest of the year, seasonally adjusted, 1990 to 2025" code=code_jan mcp="What was the seasonally adjusted monthly change in US core consumer prices in each month of 2023, 2024 and 2025?" %}
 
-**January came out ahead of the rest of its year in about seven years out of ten, and in each of the last four.** A coin would only rarely land on one side that often, so this regularity is unlikely to be chance, even though the size of the lead could be. The average is pulled down by a few years such as 2021, when prices took off through the rest of the year as the economy reopened after the pandemic.
+**January came out ahead of the rest of its year in about seven years out of ten, and in each of the last four.** A fair coin would only rarely land on one side that often, so this regularity is unlikely to be chance, even though the size of the lead could be. The average lead is pulled down by a few years such as 2021, when the economy reopened after the pandemic and prices took off later in the year.
 
 ## The First Prints Showed More of the Lead Than the Revised Data
 
-All of the adjusted figures above are revised ones. The BLS re-estimates its seasonal factors every year, which can change five years of adjusted figures, while markets react to the number as it was first published. Economists at the Federal Reserve found that in the first published data, core inflation was higher in the first half of the year in about seven years out of ten from 2003 to 2019. In the revised data, either half was as likely to come out higher.[^fed] So the first prints showed more of an early-year lead than this test does, and the revisions took most of it out afterwards.
+All of the adjusted figures above are revised ones. The BLS re-estimates its seasonal factors every year, which can change five years of adjusted figures, while markets react to the number as it was first published. Economists at the Federal Reserve looked at those first figures from 2003 to 2019. In about seven years out of ten, core inflation was higher in the first half of the year than in the second. In the revised data, either half was as likely to come out higher.[^fed] So the first prints showed more of an early-year lead than this test does, and the revisions took most of it out afterwards.
 
-There is also a gap in the data. The BLS could not publish most of its October 2025 figures because of the lapse in federal funding that autumn, so October and November 2025 are missing here.[^shutdown] That changes nothing in the averages, but anyone who rebuilds the series should leave those months out rather than fill them.
+There is also a gap in the data. The BLS could not publish most of its October 2025 figures because of the lapse in federal funding that autumn, so October and November 2025 are missing here.[^shutdown] That doesn't change the picture in the averages, but anyone who rebuilds the series should leave those months out rather than fill them.
 
 ## What This Means for Reading an Inflation Print
 
