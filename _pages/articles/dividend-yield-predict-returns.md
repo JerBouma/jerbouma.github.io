@@ -62,13 +62,13 @@ highest, lowest = dividend_yield.idxmax(), dividend_yield.idxmin()
 {% endcapture %}
 {% include ft-chart.html id="dy-yield" src="/assets/data/article-charts.json" label="Dividend yield of the S&P Composite index from 1871 to 2025 and dividends as a share of earnings over the past ten years" code=code_yield mcp="Using Robert Shiller's US stock market data, what were the price and the dividend of the S&P Composite index in June 1932, December 1982, August 2000 and December 2025?" %}
 
-**The yield averaged about 5% before 1950 and about 2% since 1990.** Since the mid-1990s it only rose above 3% briefly, around the low of the financial crisis in 2009.
+**The yield averaged about 5% before 1950 and about 2% since 1990.** Since the mid-1990s it has risen above 3% only briefly, around the low of the financial crisis in 2009.
 
 Part of the reason is that companies paid out less of their earnings as dividends. Until the early 1980s they paid out close to two thirds, and since then less than half. A yield that falls for that reason says nothing about returns, a point I come back to below.
 
 ## High Yields Came Before Much Better Decades
 
-The test sets the yield in each month against what shares returned over the next ten years, with dividends reinvested and after inflation. I sorted every month from 1871 to 2015 into five groups of equal size, from the lowest yields to the highest. The higher the yield at the start, the better the decade that followed:
+The test compares the yield in each month with what shares returned over the next ten years, with dividends reinvested and after inflation. I sorted every month from 1871 to 2015 into five groups of equal size, from the lowest yields to the highest. The higher the yield at the start, the better the decade that followed:
 
 {% capture code_fifths %}
 ```python
@@ -109,7 +109,7 @@ The theory allowed for a second outcome, in which a low yield is followed by fas
 
 ## Returns Adjusted, Dividend Growth Barely Did
 
-A measure called R-squared puts a number on that. It is the share of the ups and downs in later returns, or in later dividend growth, that the yield accounts for: 100% would mean the yield told you everything, 0% nothing. Over a year the yield told you very little, and over a decade a lot more:
+A measure called R-squared puts a number on how much the yield could tell. It is the share of the ups and downs in later returns, or in later dividend growth, that the yield accounts for: 100% would mean the yield told you everything, 0% nothing. Over a year the yield told you very little, and over a decade a lot more:
 
 {% capture code_horizon %}
 ```python
@@ -156,13 +156,13 @@ separate_decades = sm.OLS(apart.iloc[:, 1], sm.add_constant(apart.iloc[:, 0])).f
 {% endcapture %}
 {% include ft-chart.html id="dy-horizon" src="/assets/data/article-charts.json" label="Share of the variation in the return after inflation of the next year, five years and ten years, and in the growth of real dividends over ten years, explained by the dividend yield, 1871 to 2015" code=code_horizon mcp="Using Robert Shiller's US stock market data, what were the dividend, the real dividend and the real total return price of the S&P Composite index in December 1949, December 1959, December 1999 and December 2009?" %}
 
-**The yield accounted for about an eighth of the ups and downs in the return of the next ten years, and for less than half as much in dividend growth.** Over a single year it accounted for almost nothing, which is why the yield is close to useless for timing the market and still informative about a decade.
+**The yield accounted for about an eighth of the ups and downs in the return of the next ten years, and for less than half as much of those in dividend growth.** Over a single year it accounted for almost nothing, which is why the yield is close to useless for timing the market and still informative about a decade.
 
 The yield moves a lot, and if dividend growth doesn't explain those moves, returns have to. John Cochrane made that the centre of [The Dog That Did Not Bark](https://doi.org/10.1093/rfs/hhm046){:target="_blank"} (Review of Financial Studies, 2008). A note of caution is due, though: 155 years of data hold only 15 decades that don't overlap, and on those alone even the link with returns could simply be chance.
 
 ## After 1988 the Forecast Lost to the Plain Average
 
-Everything so far looks back over the whole history, including decades nobody had seen yet. A fair test gives each month only what was known then: a forecast from the yield based on the decades that had already ended, against simply expecting the average return of those decades. I split the test at 1988, when Fama and French published. After that, the forecast kept coming in far too low:
+Everything so far was fitted on the whole history at once, which no investor at the time could have done. A fair test gives each month only what was known then. It compares a forecast from the yield, based on the decades that had already ended, with simply expecting the average return of those decades. I split the test at 1988, when Fama and French published. After that, the forecast kept coming in far too low:
 
 {% capture code_oos %}
 ```python
@@ -211,7 +211,7 @@ January 1990 shows what went wrong. The yield was low by the standard of the cen
 
 ## Buybacks Moved the Average Yield
 
-The first trap is the change in how companies pay. From the 1980s American companies returned more cash through buybacks and less through dividends, with money that would otherwise have raised dividends, as Gustavo Grullon and Roni Michaely showed in [Dividends, Share Repurchases, and the Substitution Hypothesis](https://doi.org/10.1111/1540-6261.00474){:target="_blank"} (Journal of Finance, 2002). In their words, "before 1983, regulatory constraints inhibited firms from aggressively repurchasing shares". The dividend yield then sits lower for the same valuation, and a forecast built on the old average reads that as expensive shares.
+The first trap in using the yield is that companies changed how they pay. From the 1980s American companies returned more of their cash through buybacks and less through dividends. Gustavo Grullon and Roni Michaely showed in [Dividends, Share Repurchases, and the Substitution Hypothesis](https://doi.org/10.1111/1540-6261.00474){:target="_blank"} (Journal of Finance, 2002) that this was money that would otherwise have raised dividends. In their words, "before 1983, regulatory constraints inhibited firms from aggressively repurchasing shares". The dividend yield then sits lower for the same valuation, and a forecast built on the old average reads that as expensive shares.
 
 There are two ways around it. One is to compare the yield with its own average over the past 30 years, so a slow shift in that average drops out. The other is to use a measure that doesn't depend on payout, such as CAPE, the price against ten years of earnings. Both did better than the raw yield over the whole history, but since 1988 neither clearly beat the plain average:
 
@@ -264,19 +264,19 @@ recent_r_squared = recent.corr().iloc[0, 1] ** 2
 {% endcapture %}
 {% include ft-chart.html id="dy-check" src="/assets/data/article-charts.json" label="Share of the variation in the return of the next ten years explained by the dividend yield, the yield against its past 30 years and the CAPE earnings yield, 1871 to 2015, and how far their forecasts with the data of the time missed from 1988" code=code_check mcp="Using Robert Shiller's US stock market data, what were the dividend, the price and the CAPE of the S&P Composite index in December of every year from 1960 to 2025?" %}
 
-**Measured against its own past 30 years, the yield missed by about 4 percentage points a year since 1988, against about 7 for the raw yield.** That is only just better than the plain average, and I chose this measure knowing that the average yield had moved. Jacob Boudoukh, Roni Michaely, Matthew Richardson and Michael Roberts went the direct way in [On the Importance of Measuring Payout Yield](https://doi.org/10.1111/j.1540-6261.2007.01226.x){:target="_blank"} (Journal of Finance, 2007): with buybacks added to dividends, the forecasting power came back. Shiller's data has no buybacks, so I can't repeat their test here.
+**Measured against its own past 30 years, the yield missed by about 4 percentage points a year since 1988, against about 7 for the raw yield.** That is only just better than the plain average, and I chose this measure knowing that the average yield had moved. Jacob Boudoukh, Roni Michaely, Matthew Richardson and Michael Roberts took a more direct route in [On the Importance of Measuring Payout Yield](https://doi.org/10.1111/j.1540-6261.2007.01226.x){:target="_blank"} (Journal of Finance, 2007): with buybacks added to dividends, the forecasting power came back. Shiller's data has no buybacks, so I can't repeat their test here.
 
-The second trap is that, looking back, the yield fitted the returns after 1988 better than ever, in the same years in which its forecasts failed. Low yields still came before lower returns, only around an average that had moved. Martin Lettau and Stijn Van Nieuwerburgh describe this in [Reconciling the Return Predictability Evidence](https://doi.org/10.1093/rfs/hhm074){:target="_blank"} (Review of Financial Studies, 2008): when the long-run level of a ratio shifts, its forecasts are hard to use in real time.
+The second trap is that, looking back, the yield fitted the returns after 1988 better than ever, although these are the very years in which its forecasts failed. Low yields still came before lower returns, only around an average that had moved. Martin Lettau and Stijn Van Nieuwerburgh describe this in [Reconciling the Return Predictability Evidence](https://doi.org/10.1093/rfs/hhm074){:target="_blank"} (Review of Financial Studies, 2008): when the long-run level of a ratio shifts, its forecasts are hard to use in real time.
 
 ## What This Means for an Expected Return
 
 Over a century and a half, the dividend yield sorted good decades from poor ones. A high yield came before about twice the return of a low one, and dividend growth did little of the adjusting. That supports the idea behind the measure: a high price against the cash paid out is followed by lower returns, and hardly at all by faster growth of that cash.
 
-As a forecast it needs a stable average, and companies changed how they pay. Since 1988 the forecast came in below the actual return almost every time, and lost to the plain average.
+To work as a forecast the yield needs a stable average, and companies changed how they pay. Since 1988 the forecast came in below the actual return almost every time, and lost to the plain average.
 
-In December 2025, where this data ends, the yield was 1.1%, the lowest since the dot-com bubble of 2000. A line over the full history gives under 2% a year after inflation for the next ten years. The same line gave about 4% in December 2015, and shares returned 11% a year, so I would read it as a sign that returns may be lower than average and not as a number to plan with.
+In December 2025, where this data ends, the yield was 1.1%, the lowest since the dot-com bubble of 2000. A straight line fitted over the full history of yields and later returns gives under 2% a year after inflation for the next ten years. The same line gave about 4% in December 2015, and shares then returned 11% a year, so I would read it as a sign that returns may be lower than average and not as a number to plan with.
 
-What I would watch is the yield against its own recent history, total payout with buybacks, and dividend growth after inflation, which would have to pick up if a low yield is to end in decent returns. All of it is one country, without costs or taxes.
+What I would watch is the yield against its own recent history, total payout with buybacks, and dividend growth after inflation, which would have to pick up if a low yield is to end in decent returns. All of this covers one country, before costs and taxes.
 
 ### Data and method
 

@@ -13,11 +13,11 @@ collection: article
 series: howto
 tags: [Risk & Derivatives, Finance How-to]
 share: true
-standfirst: "Owning more holdings does not by itself spread your risk. In Python, how much your holdings move together, how much risk the mix removes and which holding carries most of it are each one method call. The harder part is that the answer changes when markets fall."
+standfirst: "Owning more holdings does not by itself spread your risk. With one method call each in Python, you can check how much your holdings move together, how much risk the mix removes and which holding carries most of it. The harder part is that the answer changes when markets fall."
 key_points:
-  - "Six stocks from six sectors were a third calmer together than on their own from 2016 to 2025. Five tech stocks were only a fifth calmer, because they moved together far more."
-  - "In a portfolio of 60% shares and 40% bonds, the shares carried close to 90% of the risk. Spread evenly over shares, bonds and gold, bonds carried about a seventh."
-  - "In the crash of early 2020 the six stocks moved together more than twice as closely as in the three calm years before, and the mix removed almost none of their risk."
+  - "Six stocks from five sectors were a third calmer together than on their own from 2016 to 2025. Five tech stocks were only a fifth calmer, because they moved together far more."
+  - "In a portfolio of 60% shares and 40% bonds, the shares carried close to 90% of the risk. In an even mix of shares, bonds and gold, bonds carried about a seventh."
+  - "In the crash of early 2020 the six stocks moved together more than twice as closely as in the three calm years before, and the mix took less than a tenth off their risk."
 image: /assets/images/articles/check-portfolio-diversification/cover.jpg
 cover:
   image: /assets/images/articles/check-portfolio-diversification/cover.jpg
@@ -30,7 +30,7 @@ cover:
 ---
 From 2016 to 2025 a portfolio of 60% US shares and 40% US bonds took close to 90% of its risk from the shares. The money was split 60/40, but the shares swung about three times as much as the bonds, so the risk ended up close to 90/10.
 
-How diversified is a portfolio, and how do you check it? Counting the holdings says little about it, since what matters is how much they move together, which decides how much calmer the portfolio is than the holdings on their own. With the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, the correlation of every pair of holdings, the risk the mix removes and each holding's share of the risk are each one method call. Below are four worked examples on US stocks, bonds and gold, with prices up to 31 December 2025, retrieved on 21 December 2026, and a section on why a portfolio that looks well spread in calm years can be far less so in a crash.
+How diversified is a portfolio, and how do you check it? Counting the holdings says little about it, since what matters is how much they move together. That decides how much calmer the portfolio is than the holdings on their own. With the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, the correlation of every pair of holdings, the risk the mix removes and each holding's share of the risk are each one method call. Below are four worked examples on US stocks, bonds and gold, with prices up to 31 December 2025, retrieved on 21 December 2026, and a section on why a portfolio that looks well spread in calm years can be far less so in a crash.
 
 <div class="ca-strip">
   <div><strong>12 tickers</strong><span>nine US stocks and three ETFs</span></div>
@@ -63,7 +63,7 @@ The steps are the same for any list of stocks, ETFs or other assets:
 3. Call `get_correlation_matrix` from `toolkit.performance`, and `get_diversification_metrics` and `get_risk_contributions` from `toolkit.portfolio`.
 {: .ca-steps}
 
-The main example is a portfolio of six large US companies from six different sectors: Apple and Microsoft from technology, JPMorgan Chase from banking, Exxon Mobil from energy, Johnson & Johnson from health care and Walmart from retail. To create a Toolkit for them from 2016 to the end of 2025:
+The main example is a portfolio of six large US companies from five different sectors: Apple and Microsoft from technology, JPMorgan Chase from banking, Exxon Mobil from energy, Johnson & Johnson from health care and Walmart from retail. To create a Toolkit for them from 2016 to the end of 2025:
 
 ```python
 from financetoolkit import Toolkit
@@ -86,7 +86,7 @@ Which returns:
 | Diversification Ratio | 1.5336 |
 | Effective Number of Bets | 1.1219 |
 
-The first two only look at the weights: six equal weights count as six holdings. The diversification ratio also looks at how the holdings moved, and it is the one I use most below. It is the average volatility of the holdings, with volatility the usual measure of how much a return swings, divided by the volatility of the portfolio. A ratio of 1.53 means the six stocks swung about one and a half times as much on their own as the portfolio did. The last measure counts how many independent sources the risk comes from, which the tips at the end come back to. Without `period="monthly"` the method uses daily returns.
+The first two only look at the weights: six equal weights count as six holdings. The diversification ratio also looks at how the holdings moved, and it is the one I use most below. Volatility is the usual measure of how much a return swings, and the ratio is the average volatility of the holdings divided by the volatility of the portfolio. A ratio of 1.53 means the six stocks swung about one and a half times as much on their own as the portfolio did. The last measure counts how many independent sources the risk comes from, which the tips at the end come back to. Without `period="monthly"` the method uses daily returns.
 
 ## What You Can Check
 
@@ -103,7 +103,7 @@ Each example below starts with the question you want answered and the call that 
 
 <div class="ca-q"><span class="ca-q__avatar"><i class="fas fa-user" aria-hidden="true"></i></span><p>What was the correlation of the monthly returns of AAPL, MSFT, JPM, XOM, JNJ and WMT with each other and with the S&amp;P 500 from 2016 to 2025?<span class="ca-q__tool">Finance Toolkit · performance · get_correlation_matrix</span></p></div>
 
-A correlation says how closely two returns move together: 1 when they always move the same way, 0 when their moves are unrelated and below 0 when one tends to rise as the other falls. The correlation matrix holds it for every pair of holdings at once. Here the S&amp;P 500 stays in as the benchmark, so you can also see how much each stock followed the market. To get it from monthly returns:
+A correlation says how closely two returns move together: 1 when they always move the same way, 0 when their moves are unrelated and below 0 when one tends to rise as the other falls. The correlation matrix holds this number for every pair of holdings at once. Here the S&amp;P 500 stays in as the benchmark, so you can also see how much each stock followed the market. To get it from monthly returns:
 
 ```python
 stocks = Toolkit(["AAPL", "MSFT", "JPM", "XOM", "JNJ", "WMT"], api_key="FINANCIAL_MODELING_PREP_KEY", start_date="2016-01-01", end_date="2025-12-31")
@@ -142,7 +142,7 @@ tech.portfolio.get_risk_contributions(period="monthly")
 tech.portfolio.get_diversification_metrics(period="monthly")
 ```
 
-The six sectors gained far more from being combined than the five tech stocks did:
+The six stocks gained far more from being combined than the five tech stocks did:
 
 {% capture code_calmer %}
 ```python
@@ -166,9 +166,9 @@ sectors_ratio = sectors.portfolio.get_diversification_metrics(period="monthly")[
 {% endcapture %}
 {% include ft-chart.html id="diverhow-calmer" src="/assets/data/article-charts.json" label="Volatility of the holdings and of the portfolio" code=code_calmer mcp="For an equal-weighted portfolio of AAPL, MSFT, NVDA, GOOGL and AMZN and one of AAPL, MSFT, JPM, XOM, JNJ and WMT, what were the volatility of each stock, the volatility of the portfolio and the diversification ratio, from monthly returns from January 2016 to December 2025?" %}
 
-On their own, the six stocks had an average volatility of 22% a year, and together 15%, about a third less. The five tech stocks swung 30% on their own and 24% together, only a fifth less. That gives a diversification ratio of 1.53 for the six sectors against 1.24 for the tech stocks.
+On their own, the six stocks had an average volatility of 22% a year, and together 15%, about a third less. The five tech stocks swung 30% on their own and 24% together, only a fifth less. That gives a diversification ratio of 1.53 for the six stocks against 1.24 for the tech stocks.
 
-The difference comes from the correlations. The average pair of tech stocks had a correlation of about 0.56, close to twice that of the six sectors. Next to that, five holdings of a fifth each look about as spread as six of a sixth each, yet the tech portfolio behaved much more like one large holding.
+The difference comes from the correlations. The average pair of tech stocks had a correlation of about 0.56, close to twice that of the six stocks. On paper, five holdings of a fifth each look about as spread out as six of a sixth each, yet the tech portfolio behaved much more like one large holding.
 
 <div class="ca-take"><p>Compare the portfolio's volatility with that of its holdings. The bigger the gap, the more the mix is doing for you.</p></div>
 
@@ -201,7 +201,7 @@ tech_share = tech_risk[["Weight", "Percentage Contribution"]]
 {% endcapture %}
 {% include ft-chart.html id="diverhow-risk" src="/assets/data/article-charts.json" label="Share of the money and share of the risk" code=code_hotspots mcp="What share of the volatility of an equal-weighted portfolio came from each stock, for AAPL, MSFT, JPM, XOM, JNJ and WMT and for AAPL, MSFT, NVDA, GOOGL and AMZN, from monthly returns from January 2016 to December 2025?" %}
 
-In the six-sector portfolio Apple held a sixth of the money and carried 22% of the risk, the most of the six, as the most volatile stock that also moved most with the others. Johnson &amp; Johnson and Walmart, the two calmest, carried about 12% each. In the tech portfolio Nvidia stood out: a fifth of the money and a third of the risk, as its shares swung more than half again as much as the next most volatile of the five.
+In the portfolio of six stocks Apple held a sixth of the money and carried 22% of the risk, the most of the six, as it was also the most volatile of them. Johnson &amp; Johnson and Walmart, the two calmest, carried about 12% each. In the tech portfolio Nvidia stood out: a fifth of the money and a third of the risk, as its shares swung more than half again as much as the next most volatile of the five.
 
 A holding like that is where a risk manager would look first. Cutting it back lowers the portfolio's risk more than cutting any other holding by the same amount.
 
@@ -236,15 +236,15 @@ thirds_share = thirds_risk[["Weight", "Percentage Contribution"]]
 {% endcapture %}
 {% include ft-chart.html id="diverhow-mix" src="/assets/data/article-charts.json" label="Share of the money and share of the risk" code=code_mix mcp="What share of the volatility came from each ETF in a portfolio of 60 percent SPY and 40 percent AGG, and in one with a third each in SPY, AGG and GLD, from monthly returns from January 2016 to December 2025?" %}
 
-The 60/40 portfolio swung about 10% a year, against 15% for shares alone, so the bonds did their job. Yet 88% of what risk was left came from the shares. Bonds swung about a third as much as shares, so their 40% of the money added only about an eighth of the risk.
+The 60/40 portfolio swung about 10% a year, against 15% for shares alone, so the bonds did their job. Yet 88% of the risk that was left came from the shares. Bonds swung about a third as much as shares, so their 40% of the money added only about an eighth of the risk.
 
-Adding gold changed the picture. With a third each in shares, bonds and gold, the portfolio swung about 8% a year, and gold carried almost as much of the risk as shares, about 40% against 45%. Bonds, a third of the money, carried a seventh of the risk. A portfolio's risk follows its most volatile holdings, whatever the weights say, and that goes for gold as much as for Nvidia above.
+Adding gold changed the picture. With a third each in shares, bonds and gold, the portfolio swung about 8% a year, and gold carried almost as much of the risk as shares, about 40% against 45%. Bonds, a third of the money, carried a seventh of the risk. A portfolio's risk leans towards its most volatile holdings, more than the weights suggest, and that goes for gold as much as for Nvidia above.
 
 <div class="ca-take"><p>Read the weights and the shares of the risk side by side. The mix you hold in money is rarely the mix you hold in risk.</p></div>
 
 ## Correlations Rise When Markets Fall
 
-Each number above comes from ten years of returns, and most of those years were calm. Correlations are not fixed, and research has long found that they rise when markets fall, as Longin and Solnik showed for stock markets around the world. A simple check is to measure the same portfolio over calm years and over a crash, here the five weeks of early 2020 in which the pandemic spread and the S&amp;P 500 lost a third:
+All the numbers above come from ten years of returns, and most of those years were calm. Correlations are not fixed, and research has long found that they rise when markets fall, as Longin and Solnik showed for stock markets around the world. A simple check is to measure the same portfolio over calm years and over a crash. Here the crash is the five weeks of early 2020 in which the pandemic spread and the S&amp;P 500 lost a third:
 
 {% capture code_crash %}
 ```python
@@ -269,20 +269,20 @@ for year in range(2016, 2026):
 {% endcapture %}
 {% include ft-chart.html id="diverhow-crash" src="/assets/data/article-charts.json" label="Correlation in calm years and in a crash" code=code_crash mcp="What was the correlation of the daily returns of AAPL, MSFT, JPM, XOM, JNJ and WMT from 2017 to 2019 and from 19 February to 23 March 2020, and what was the diversification ratio of an equal-weighted portfolio of them in each period? Also give the correlation of the weekly returns of SPY and AGG in each year from 2016 to 2025." %}
 
-From 2017 to 2019 the average pair of the six stocks had a correlation of 0.36. In the crash it was 0.79, and Apple and Microsoft moved almost as one. **When it mattered most, the six sectors behaved like one stock.** Their diversification ratio fell from 1.46 in the calm years to 1.09 in the crash, so the mix that had made the portfolio a third calmer took less than a tenth off its risk while prices fell. Five weeks is a short sample, but the same happened to [whole stock markets in the worst months of the past decades](/articles/diversification-in-a-crash).
+From 2017 to 2019 the average pair of the six stocks had a correlation of 0.36. In the crash it was 0.79, and Apple and Microsoft moved almost as one. **When it mattered most, the six stocks behaved almost like one.** Their diversification ratio fell from 1.46 in the calm years to 1.09 in the crash, so the mix that had made the portfolio a third calmer took less than a tenth off its risk while prices fell. Five weeks is a short sample, but the same happened to [whole stock markets in the worst months of the past decades](/articles/diversification-in-a-crash).
 
-The link between shares and bonds moves too. In most years from 2016 to 2025 the weekly returns of shares and bonds had a small negative correlation, so bonds tended to rise when shares fell. In 2020 that turned positive, as investors in the March sell-off sold even bonds to raise cash, and it was positive again from 2022 to 2024, as inflation pushed interest rates up and shares and bonds moved together. A 60/40 portfolio counted on bonds in exactly the years in which they moved with shares.
+The link between shares and bonds moves too. In most years from 2016 to 2025 the weekly returns of shares and bonds had a small negative correlation, so bonds tended to rise when shares fell. In 2020 that turned positive, as investors in the March sell-off sold even bonds to raise cash, and it was positive again from 2022 to 2024, as inflation pushed interest rates up and shares and bonds moved together. So in those years a 60/40 portfolio could count less on its bonds to soften a fall in shares.
 
-Over the ten years as a whole, diversification still did its work. The six sectors were a third calmer than their holdings, and the 60/40 portfolio swung far less than shares alone. A correlation measured over calm years is the best case, though. To see the worst case, rerun the same calls over the worst stretch your data holds.
+Over the ten years as a whole, diversification still did its work. The six stocks together were a third calmer than on their own, and the 60/40 portfolio swung far less than shares alone. A correlation measured over calm years is the best case, though. To see the worst case, rerun the same calls over the worst stretch your data holds.
 
 ## Tips for Checking Diversification
 
 <div class="ca-cards ca-cards--3">
-  <div><i class="ca-icon fas fa-calendar-week" aria-hidden="true"></i><p class="ca-card-title">Pick the frequency</p><p><code>period="weekly"</code> or <code>"monthly"</code> gives more stable correlations than daily returns, and <code>"yearly"</code> too few returns to trust.</p></div>
+  <div><i class="ca-icon fas fa-calendar-week" aria-hidden="true"></i><p class="ca-card-title">Pick the frequency</p><p><code>period="weekly"</code> or <code>"monthly"</code> gives more stable correlations than daily returns, and <code>"yearly"</code> gives too few returns to trust.</p></div>
   <div><i class="ca-icon fas fa-weight-hanging" aria-hidden="true"></i><p class="ca-card-title">Use your own weights</p><p><code>weights={"AAPL": 0.3, "MSFT": 0.7}</code> sets the weights, and without it every holding gets the same weight.</p></div>
   <div><i class="ca-icon fas fa-dice" aria-hidden="true"></i><p class="ca-card-title">Count the bets</p><p>The Effective Number of Bets says how many independent sources the risk comes from. Six stocks that all follow the market give about one.</p></div>
   <div><i class="ca-icon fas fa-arrow-trend-down" aria-hidden="true"></i><p class="ca-card-title">Only the falls</p><p><code>method="lower_tail"</code> in <code>get_codependence_matrix</code> measures how often two holdings have their worst days together.</p></div>
-  <div><i class="ca-icon fas fa-compress" aria-hidden="true"></i><p class="ca-card-title">Steadier estimates</p><p><code>covariance="ledoit_wolf"</code> shrinks the estimate, which helps when you have many holdings and few years.</p></div>
+  <div><i class="ca-icon fas fa-compress" aria-hidden="true"></i><p class="ca-card-title">Steadier estimates</p><p><code>covariance="ledoit_wolf"</code> pulls extreme estimates towards a simpler average, which helps when you have many holdings and few years.</p></div>
   <div><i class="ca-icon fas fa-scissors" aria-hidden="true"></i><p class="ca-card-title">Split the period</p><p>Run the same call over a calm stretch and a crash, with two sets of <code>start_date</code> and <code>end_date</code>.</p></div>
 </div>
 
@@ -307,7 +307,7 @@ For how much a single stock moves with the market, see [how to calculate a stock
 
 **What I did to it:** nothing beyond the Toolkit's own calculations, other than averaging the correlations of the 15 pairs of the six stocks, averaging the volatility of the holdings with the portfolio weights, and repeating the calls for the calm years 2017 to 2019, the crash of early 2020 and each calendar year for shares and bonds.
 
-**Limits:** the stocks were picked as examples of one sector each and of large technology companies, all of which survived and grew over the period, not as a sample of the market. Ten years of monthly returns give stable averages but say little about the next crash, and the crash sample is short. Volatility treats gains and losses alike, and no trading costs or taxes are included.
+**Limits:** the stocks were picked as examples of their sectors and of large technology companies, all of which survived and grew over the period, not as a sample of the market. Ten years of monthly returns give stable averages but say little about the next crash, and the crash sample is short. Volatility treats gains and losses alike, and no trading costs or taxes are included.
 
 **Reproduce it:** every chart is made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library ([portfolio docs](/projects/financetoolkit/docs/portfolio-optimization)). The Python button on each chart shows the code, and the MCP button has a question that returns the same data.
 
