@@ -5,7 +5,7 @@ date: 2027-09-07 15:00:00 +0200
 last_modified_at: 2027-04-20
 permalink: /articles/boeing-737-max-grounding
 excerpt: "Two new Boeing planes crashed within five months, and the company's best-selling model was kept on the ground for twenty months. When it was allowed to fly again, Boeing was deep in debt and still losing money."
-description: "The 737 MAX grounding in numbers: Boeing went from a $12.0 billion operating profit in 2018 to five years of losses, and its debt rose from $13.9 billion to $63.9 billion."
+description: "The 737 MAX grounding in numbers: Boeing went from a $12.0 billion operating profit in 2018 to six years of operating losses, and its debt rose from $13.9 billion to $63.9 billion."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -26,11 +26,11 @@ cover:
 
 In the summer of 2011 American Airlines placed what it called the largest aircraft order in history, and more than half of it went to Airbus.[^order] The European plane maker was putting new, more economical engines on its A320, and airlines wanted them. Boeing was still debating whether to answer with a completely new aircraft or with new engines on the 737, a design from the 1960s. The order settled it, and a few weeks later the board approved the plane that became the 737 MAX.
 
-It entered service in 2017 and sold very well. This is the story of how that plane came to be grounded all over the world, and of why a company as large as Boeing had so little to fall back on when it happened.
+The MAX entered service in 2017 and sold very well. This is the story of how that plane came to be grounded all over the world, and of why a company as large as Boeing had so little to fall back on when it happened.
 
 ## The System Pilots Had Not Been Told About
 
-The MAX had a piece of software called MCAS, which could push the nose of the plane down by itself when a sensor said it was pointing too high. A committee of the US House of Representatives later spent a year and a half on how the plane was made. It described a company under great pressure to keep up with Airbus, which cut costs and guarded the schedule.[^house] Boeing counted on pilots to step in if the software went wrong, while most of them did not know it was there.
+The MAX had a piece of software called MCAS, which could push the nose of the plane down by itself when a sensor said it was pointing too high. A committee of the US House of Representatives later spent a year and a half on how the plane was made. Its report described a company under great pressure to keep up with Airbus, one that cut costs and guarded its schedule.[^house] Boeing counted on pilots to step in if the software went wrong, yet most of them did not know the software existed.
 
 In late October 2018 a MAX of the Indonesian airline Lion Air crashed into the Java Sea shortly after leaving Jakarta, and all 189 people on board died. Boeing sent out a bulletin reminding pilots what to do in such a situation and started work on a software fix. The planes kept flying. In March 2019 a MAX of Ethiopian Airlines went down minutes after take-off from Addis Ababa, with 157 people on board, and again nobody survived. Boeing's share price around the two crashes, next to the S&P 500, the index of the large American companies:
 
@@ -57,11 +57,11 @@ lowest_in_2019 = rebased["BA"].loc["2019-03-08":].agg(["min", "idxmin"])
 
 **Between the two crashes Boeing's shares had climbed to a record.**
 
-Investors seem to have treated the first crash as a problem that would be repaired. The second one, less than five months later, pointed at the plane itself, and on both flights MCAS turned out to have acted on wrong readings from a faulty sensor. China told its airlines to stop flying the MAX the next day and other countries followed. The American regulator, the Federal Aviation Administration (FAA), waited until wreckage and satellite data showed similarities between the two flights, and then grounded it as well.
+Investors seem to have treated the first crash as a problem that would be repaired. The second one, less than five months later, pointed at the plane itself, and on both flights MCAS turned out to have acted on wrong readings from a faulty sensor. China told its airlines to stop flying the MAX the next day and other countries followed. The American regulator, the Federal Aviation Administration (FAA), waited until wreckage and satellite data showed similarities between the two flights, and then grounded the MAX as well.
 
 ## Boeing Kept Building a Plane Nobody Could Fly
 
-In July 2019, four months into the grounding, Boeing still expected regulators to let the MAX fly again that same autumn, so it kept the production line running and parked the finished planes. That is expensive, because airlines pay most of the price of a plane when it is delivered, and these could not be delivered. Meanwhile the airlines that had to cancel flights wanted to be compensated.
+In July 2019, four months into the grounding, Boeing still expected regulators to let the MAX fly again that same autumn, so it kept the production line running and parked the finished planes. Building planes that cannot be delivered is expensive, because airlines pay most of the price of a plane when it is delivered. Meanwhile the airlines that had to cancel flights wanted to be compensated.
 
 When Boeing's chief executive, Dennis Muilenburg, appeared before the Senate in the autumn, relatives of the people who had died sat in the room and held up large photographs of them. Asked whether the safety assumptions behind the plane had been wrong, the chief engineer of Boeing's passenger plane business answered: "In hindsight, yes."[^cnbc] In December, with hundreds of finished planes in storage, Boeing announced that it would stop production. A week later Muilenburg was gone, as the board wanted a new leader to restore confidence. What those years did to Boeing's revenue and to the profit from its operations:
 
@@ -85,13 +85,13 @@ net_income_2019_to_2023 = income.loc["Net Income", "2019":"2023"].sum()
 
 **Within two years more than 40% of Boeing's yearly revenue was gone.**
 
-By then the MAX was no longer the only reason. The Covid-19 pandemic emptied the airports in the spring of 2020, and airlines that were fighting to survive had little use for new planes of any kind. Next to that, Boeing had expensive delays with the 777X, its new large jet, and quality problems that held up deliveries of the 787. The accounts don't separate the grounding from all of this, which makes it hard to say what it cost on its own.
+By then the MAX was no longer the only reason for the fall. The Covid-19 pandemic emptied the airports in the spring of 2020, and airlines that were fighting to survive had little use for new planes of any kind. Next to that, Boeing had expensive delays with the 777X, its new large jet, and quality problems that held up deliveries of the 787. The accounts don't separate the grounding from all of this, which makes it hard to say what it cost on its own.
 
 The losses also lasted much longer than the grounding did. In January 2024 a panel came off a MAX of Alaska Airlines during a flight, and investigators found that Boeing had not made sure that bolts removed in the factory were put back. In 2025 Boeing reported an operating profit of $4.3 billion, its first since 2018. However, that year included an even larger one-off gain from selling part of its digital business, so without the sale it would have been another loss.[^sale]
 
 ## The Good Years Had Gone to Shareholders
 
-Why did this hurt such a large company so badly? In the years before the crashes Boeing was doing very well, and it passed the money on. It bought back its own shares, which leaves fewer shares to divide the profit over, and it paid a generous dividend. As long as planes left the factory, there was always new cash coming in. Boeing's debt, cash and own capital, and where its cash went:
+Why did this hurt such a large company so badly? In the years before the crashes Boeing was doing very well, and it passed the money on. It bought back its own shares, which leaves fewer shares to divide the profit over, and it paid a generous dividend. As long as planes left the factory, there was always new cash coming in. Boeing's debt, cash and shareholders' equity (what it owns minus what it owes), and where its cash went:
 
 {% capture code_debt %}
 ```python
@@ -114,9 +114,9 @@ dividends_2013_to_2019 = -cash_flow.loc["Dividends Paid", "2013":"2019"].sum()
 
 **From 2013 to 2019 Boeing spent more on buying its own shares than it made in profit.**
 
-When the cash stopped, there was little in reserve and Boeing had to borrow. It paused the buybacks a few weeks after the second crash and kept paying the dividend until the pandemic arrived. Then, in the spring of 2020, it sold $25 billion of bonds in one go, after which it said it did not plan to ask the government for money. That kept the company running, and it also meant that at the end of 2020, with the MAX only just allowed to fly again, Boeing had more than four times the debt it had before the grounding and the interest to pay on it.
+When the cash stopped coming in, there was little in reserve and Boeing had to borrow. It paused the buybacks a few weeks after the second crash and kept paying the dividend until the pandemic arrived. Then, in the spring of 2020, it sold $25 billion of bonds in one go, after which it said it did not plan to ask the government for money. That kept the company running. It also meant that at the end of 2020, with the MAX only just allowed to fly again, Boeing had more than four times the debt it had before the grounding, and the interest to pay on it.
 
-I think a company that depends this much on one product takes quite a risk when it gives away everything that product earns, and in the good years there is little in the profit figures that shows it.
+I think a company that depends this much on one product takes quite a risk when it hands out everything that product earns, and in the good years there is little in the profit figures that shows that risk.
 
 ## The Plane Came Back Before the Trust Did
 
@@ -143,7 +143,7 @@ end_of_2023 = rebased.loc["2023-12-29"]
 
 **At the end of 2023 Airbus shares stood a quarter higher than before the second crash, and those of Boeing more than a third lower.**
 
-Both fell hard when the pandemic began, and only Airbus made up for it in these years. My reading is that much of the gap comes from the grounding and what it brought with it, such as the debt and the doubts of airlines and regulators. Share prices can't prove that, and Boeing's troubles with its other planes are in there too.
+Both shares fell hard when the pandemic began, and only those of Airbus had recovered by the end of 2023. My reading is that much of the gap comes from the grounding and what it brought with it, such as the debt and the doubts of airlines and regulators. Share prices can't prove that, and Boeing's troubles with its other planes are in there too.
 
 The courts needed even longer. In January 2021 Boeing agreed to pay billions of dollars, most of it to airlines, to settle a charge that it had deceived the FAA about MCAS.[^doj] Prosecutors later said that Boeing had not kept to that agreement, and the case came back. It ended in November 2025, when a judge dismissed the charge as part of a new deal, although he doubted that it served the public and many of the families had opposed it.[^pbs]
 
@@ -172,11 +172,11 @@ income = income.loc[["Revenue", "Operating Income", "Net Income"], "2021":"2024"
 {% endcapture %}
 {% include ft-chart.html id="max-then-now" src="/assets/data/article-charts.json" label="Share price of RTX and the S&P 500, daily closing prices with 24 July 2023 set to 100, July 2023 to December 2024, and operating income and net income of RTX per year in billions of US dollars, 2021 to 2024" code=code_then_now mcp="What were the daily closing prices of RTX (RTX) and the S&P 500 (^GSPC) from 3 July 2023 to 31 December 2024, how far below its close of 24 July 2023 did RTX close at its lowest, and what were its revenue, operating income and net income in each year from 2021 to 2024?" %}
 
-**RTX's shares lost more than a quarter of their value, and needed about eight months to make that up.**
+**RTX's shares lost more than a quarter of their value, and were back at their old level about eight months after the news.**
 
-The difference, I think, is that this bill could be counted. Within seven weeks RTX told investors how many engines were involved, until when the work would last and what it would cost, which was about half a year of its operating profit.[^rtx] In the meantime it kept selling engines and parts. Boeing could give no such answer, since the date on which the MAX would return was up to the regulators and kept moving.
+The difference, I think, is that this bill could be counted. Within seven weeks RTX told investors how many engines were involved, how long the work would last and what it would cost, which was about half a year of its operating profit.[^rtx] In the meantime it kept selling engines and parts. Boeing could give no such answer, since the date on which the MAX would return was up to the regulators and kept moving.
 
-So after a recall like these I would first look at whether the company can put a number and an end date on the problem, and then at how much debt it can carry until it is solved. These are only two cases, and neither says what the shares are worth. BP faced another bill without an upper limit, which I wrote about in [the story of Deepwater Horizon](/articles/bp-deepwater-horizon-2010).
+So after a recall like this I would first look at whether the company can put a number and an end date on the problem, and then at how much debt it can carry until it is solved. These are only two cases, and neither says what the shares are worth. BP also faced a bill without an upper limit, which I wrote about in [the story of Deepwater Horizon](/articles/bp-deepwater-horizon-2010).
 
 [^order]: [IndustryWeek on the American Airlines order, July 2011](https://www.industryweek.com/global-economy/american-airlines-upgrade-fleet-boeing-and-airbus-jets){:target="_blank"}
 [^house]: [House Transportation Committee, final report on the 737 MAX, September 2020](https://democrats-transportation.house.gov/news/press-releases/after-18-month-investigation-chairs-defazio-and-larsen-release-final-committee-report-on-boeing-737-max){:target="_blank"}
