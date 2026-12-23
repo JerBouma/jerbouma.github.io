@@ -211,7 +211,7 @@ Single years swing with the monsoon and the harvest, which is why I compare aver
 
 So what did 1991 change? The growth of the 1980s was paid for with government borrowing and foreign loans, and it ended with two weeks of reserves. The growth of the 1990s ran at about the same speed with a much smaller deficit with the rest of the world and with reserves that grew almost every year. My reading is that the reforms made India's growth something the country could pay for. The data shows when growth changed and how it was financed, but it can't prove what caused it.
 
-## Then and Now: In 2013 the Rupee Fell Again and India Borrowed Nothing
+## Then and Now: In 2013 the Rupee Fell Again and India Did Not Go to the IMF
 
 Twenty-two years later the rupee came under pressure once more. In May 2013 Ben Bernanke, the chairman of the Federal Reserve, told Congress that the American central bank could slow its bond purchases.[^bernanke] Money left the countries that relied on foreign capital, and India was one of them. What a rupee was worth in dollars after the last day before the 1991 devaluation, and again after Bernanke spoke:
 
@@ -263,7 +263,7 @@ growth = real_gdp.pct_change()
 
 **The rupee lost about as much as in 1991, but over three months instead of three days.**
 
-On paper India looked more exposed than in 1990, with a larger deficit with the rest of the world as a share of its economy. Yet it did not go to the IMF, did not pledge gold and did not hold back imports by rule. The Reserve Bank raised its interest rate and offered banks a swap: the banks handed over the new dollars they collected from Indians abroad, got rupees in return and could swap them back later. This raised more than $30 billion within a few months.[^swap] By the end of 2014 the rupee had won back part of its loss.
+On paper India looked more exposed than in 1990, with a larger deficit with the rest of the world as a share of its economy. Yet it did not go to the IMF or pledge gold. It did not squeeze imports across the board either, though it did make gold more expensive and harder to import. The Reserve Bank raised its interest rate and offered banks a swap: the banks handed over new dollars that they had collected from Indians abroad or borrowed abroad themselves, got rupees in return and could swap them back later. This raised more than $30 billion within a few months.[^swap] By the end of 2014 the rupee had won back part of its loss.
 
 Two things had changed since 1991. The rupee now floated, which means the market set its price. It could fall a little each day without anyone having to defend a fixed level, as Mexico had tried to do until [the peso gave way in December 1994](/articles/tequila-crisis-1994). And the reserves, the buffer against such a shock, were far larger: at the end of 2012 the reserves paid for about three times as many months of imports as in 1990.
 

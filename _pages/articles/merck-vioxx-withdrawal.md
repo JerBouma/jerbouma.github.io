@@ -32,7 +32,7 @@ What does a company lose when one of its best-known medicines turns out to harm 
 
 Vioxx was approved in the United States in May 1999. It belonged to a new group of painkillers, the COX-2 inhibitors, that were designed to ease the pain and swelling of arthritis without the stomach bleeding that older pills such as naproxen and ibuprofen can cause. For people who take a painkiller every day for years, that mattered a lot, and doctors prescribed it widely.
 
-A large study of about 8,000 patients, published in November 2000, gave Merck what it wanted: fewer serious stomach problems on Vioxx than on naproxen. The same study also counted more heart attacks among the patients on Vioxx.[^vigor] Merck explained the gap by saying that naproxen protected the heart, and the drug kept selling. The shares had other troubles too. By the time of the withdrawal they had already halved from their record of November 2000, for reasons that had little to do with Vioxx.
+A large study of about 8,000 patients, published in November 2000, gave Merck what it wanted: fewer serious stomach problems on Vioxx than on naproxen. The same study also counted more heart attacks among the patients on Vioxx.[^vigor] Merck explained the gap by saying that naproxen protected the heart, and the drug kept selling. The shares had other troubles too. By the time of the withdrawal they had already halved from their record of November 2000. Merck had, for instance, told investors to expect no growth in earnings per share for 2002, mainly because patents on older medicines were running out, above all on the stomach drug Prilosec.[^annual]
 
 ## A Quarter of the Value Gone in One Day
 
@@ -80,7 +80,7 @@ net_income = toolkit.get_income_statement().loc["Net Income"].astype(float) / 1e
 {% endcapture %}
 {% include ft-chart.html id="vio-profit" src="/assets/data/article-charts.json" label="Net income of Merck in billions of US dollars, 1999 to 2007" code=code_profit mcp="What was the yearly net income of Merck (MRK) from 1999 to 2007, from FinancialModelingPrep?" %}
 
-**Merck's net income fell by more than half, from about $7 billion in 2003 to $3.3 billion in 2007.** The lost Vioxx sales explain part of it. The legal costs, and in 2007 the settlement itself, explain the rest.
+**Merck's net income fell by more than half, from about $7 billion in 2003 to $3.3 billion in 2007.** The lost Vioxx sales explain part of it, and so does Zocor, a large cholesterol drug on which Merck lost its exclusive rights in the United States in June 2006. The last drop, in 2007, came from one-off items, above all the settlement. Merck's annual report says that the settlement and a few other special items took $1.71 a share off that year's earnings, which came to $1.49 a share.[^annual]
 
 That settlement came on 9 November 2007. Merck agreed to pay $4.85 billion to settle the US claims over heart attacks and strokes, about 26,600 lawsuits in all, without admitting that Vioxx had caused them.[^settle] It was a large sum, close to two years of Vioxx sales at their peak. Even so, Merck's shares rose by about 2% that day, while the S&P 500 fell by more than 1%.
 
@@ -134,6 +134,7 @@ Both companies show the same mechanism. A wave of product liability cases with n
 
 [^withdraw]: [Merck, "Merck Announces Voluntary Worldwide Withdrawal of VIOXX", 30 September 2004 (exhibit 99, filed with the SEC)](https://www.sec.gov/Archives/edgar/data/0000064978/000129993304000969/exhibit1.htm){:target="_blank"}
 [^vigor]: [Claire Bombardier and others, "Comparison of Upper Gastrointestinal Toxicity of Rofecoxib and Naproxen in Patients with Rheumatoid Arthritis", New England Journal of Medicine, 23 November 2000](https://doi.org/10.1056/NEJM200011233432103){:target="_blank"}
+[^annual]: [Merck, annual report for 2001, outlook for 2002 (filed with the SEC)](https://www.sec.gov/Archives/edgar/data/64978/000095013002001788/dex13.txt){:target="_blank"} and [annual report for 2007](https://www.sec.gov/Archives/edgar/data/64978/000095012308002272/y44547e10vk.htm){:target="_blank"}
 [^emails]: [NBC News and Reuters, "Report: Merck tried to bury Vioxx concerns", 1 November 2004](https://www.nbcnews.com/id/wbna6380014){:target="_blank"}
 [^ernst]: [ABA Journal, "From $253M to $0: Reduced $26M Vioxx Verdict Overturned by Texas Appeals Court", May 2008](https://www.abajournal.com/news/article/from_253m_to_0_reduced_26m_vioxx_verdict_overturned_by_texas_appeals_court){:target="_blank"}
 [^settle]: [Merck, "Merck Agreement to Resolve U.S. VIOXX Product Liability Lawsuits", 9 November 2007 (exhibit 99.1, filed with the SEC)](https://www.sec.gov/Archives/edgar/data/64978/000095012307015538/y42609exv99w1.htm){:target="_blank"}
