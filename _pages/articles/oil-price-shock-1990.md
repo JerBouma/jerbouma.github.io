@@ -69,7 +69,7 @@ Oil did not stay that cheap for good. In the summer of 2008, when demand from fa
 
 ## Wall Street Waited for a War
 
-Investors had no idea whether the crisis would end in a deal, a short war or a long one that set the oil fields of the Gulf on fire. On Wall Street, the S&P 500, the index of the largest American companies, slid through the summer:
+Investors had no idea whether the crisis would end in a deal, a short war or a long one that set the oil fields of the Gulf on fire. On Wall Street, the S&P 500, the index of the largest American companies, slid from the middle of July into October:
 
 {% capture code_shares %}
 ```python
@@ -104,7 +104,7 @@ The next day shares had their best day of those two years, and the price of Amer
 
 ## The Economy Had Started to Slow Before the Invasion
 
-The oil shock is often given as the cause of the American recession of 1990 and 1991, and the timing only partly supports that. The National Bureau of Economic Research, which dates the American business cycle, puts the peak, after which the economy started to shrink, in July 1990, the month before the invasion. It puts the end of the recession in the spring of 1991.[^nber] Jobs, unemployment and the growth of GDP, the economy's total output, show how the downturn unfolded:
+The oil shock is often given as the cause of the American recession of 1990 and 1991, and the timing only partly supports that. The National Bureau of Economic Research, which dates the American business cycle, puts the peak, after which the recession began, in July 1990, the month before the invasion. It puts the end of the recession in the spring of 1991.[^nber] Jobs, unemployment and the growth of GDP, the economy's total output, show how the downturn unfolded:
 
 {% capture code_economy %}
 ```python
@@ -146,7 +146,7 @@ For the people who lost their jobs, the recession lasted far longer than its off
 
 ## The Fed Looked Through the Price of Petrol
 
-More expensive oil reaches shoppers within weeks, through petrol and heating oil. Inflation, the rise in consumer prices over a year, soon picked up, and interest rates reacted:
+More expensive oil reaches shoppers within weeks, through petrol and heating oil. Inflation, the rise in consumer prices over a year, soon picked up:
 
 {% capture code_inflation %}
 ```python
@@ -180,11 +180,11 @@ ten_year.index = ten_year.index.astype(str)
 
 That left the Federal Reserve, the American central bank, in an awkward spot, with prices rising and jobs falling at the same time. Raising its rate would have fought the inflation and deepened the downturn. It had just made a small cut in July and then left its rate alone while the oil price climbed. Once the price had peaked in October it started to cut again, step by step through 1991.
 
-Bond investors were more worried in the first weeks. The yield on 10-year US government bonds, the interest rate investors earn on them, rose by about 0.7 percentage points within a month of the invasion, at the same time as shares fell, because the same shock that hurt companies also raised the inflation investors expected. By the end of the year the yield was below where it had been before the invasion.
+Bond investors were more worried in the first weeks. The yield on 10-year US government bonds, the interest rate investors earn on them, rose by about three quarters of a percentage point within a month of the invasion, at the same time as shares fell, because the same shock that hurt companies also raised the inflation investors expected. By the end of the year the yield was below where it had been before the invasion.
 
 ## Then and Now: In 2003 the Market Saw the War Coming
 
-Twelve years later the United States went to war with Iraq again, this time after months of open preparation. Once again the oil price climbed before the war, while the stock market waited:
+Twelve years later the United States went to war with Iraq again, this time after months of open preparation. Once again the oil price climbed before the war, and shares fell:
 
 {% capture code_then_now %}
 ```python

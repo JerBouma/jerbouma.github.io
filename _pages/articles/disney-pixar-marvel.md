@@ -115,7 +115,7 @@ margin = income["Operating Income"] / income["Revenue"]
 
 **In fiscal 2018 Disney kept a quarter of its revenue as operating income, and in fiscal 2025 it kept less than 15%.** That share is called the operating margin. The pandemic explains the worst years but not the years after it, when the parks were full again. The data can't separate Fox from the cost of building Disney+, because the two came at the same time and for the same reason: Disney bought Fox to fill the service. My reading is that Fox was as much a bet on streaming as the purchase of a studio, and that the lower margin is part of what it cost.
 
-The shares tell the same story. They reached a record in March 2021 and lost about 60% in the two and a half years after it. At the end of 2025 they were still below where they had ended 2019, and they had fallen behind the S&P 500 since Iger's first day.
+The shares tell the same story. They reached a record in March 2021 and lost about 60% in the two and a half years after it. At the end of 2025 they were below where they had ended 2019, and they had fallen behind the S&P 500 since Iger's first day.
 
 ## Then and Now: AT&T Bought Time Warner and Gave It Away
 
@@ -152,7 +152,7 @@ goodwill_and_debt = balance.loc["2014":"2022", ["Goodwill", "Total Debt"]] / 1e9
 
 **By the time it gave Time Warner away, AT&T's shares had lost about a third of their value, while the S&P 500 had doubled.** AT&T had no theme parks or toy business to put Warner's stories into, and it was already carrying the debt of its earlier purchase of DirecTV. With Time Warner its goodwill rose by more than $40 billion, and by the end of 2021 its debt was close to $200 billion.
 
-Pixar, Marvel and Lucasfilm were each small next to Disney, and Disney had more uses for them than their sellers did. Fox and Time Warner each cost more than $70 billion and were bought to win a race in streaming. When I look at purchases like these, I would start with two figures: the goodwill it adds against the buyer's equity, and the operating margin in the years after it. The first says how much is riding on the deal, the second whether it is paying off.
+Pixar, Marvel and Lucasfilm were each small next to Disney, and Disney had more uses for them than their sellers did. Fox and Time Warner each cost more than $70 billion and were bought to win a race in streaming. When I look at a purchase like this, I would start with two figures: the goodwill it adds against the buyer's equity, and the operating margin in the years after it. The first says how much is riding on the deal, the second whether it is paying off.
 
 [^pixar]: [The Walt Disney Company and Pixar, "Disney to Acquire Pixar", 24 January 2006 (SEC filing)](https://www.sec.gov/Archives/edgar/data/1001039/000119312506010897/dex991.htm){:target="_blank"}
 [^marvel]: [The Walt Disney Company, press release on the agreement to acquire Marvel Entertainment, 31 August 2009 (SEC filing)](https://www.sec.gov/Archives/edgar/data/1001039/000119312509184500/dex991.htm){:target="_blank"}
