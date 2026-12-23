@@ -112,7 +112,7 @@ At the end of December 2025 its shares were less than twice as high as on the da
 
 ## Then and Now: Walmart Leaves Brazil
 
-Three years after Target's exit, Walmart made a similar decision about Brazil, where it had been since 1995. On 4 June 2018 it agreed to sell 80% of Walmart Brazil to the private equity firm Advent International and to keep the rest. Walmart warned that the sale would cost it about $4.5 billion. Much of that came from the fall of the Brazilian real, an exchange loss that had built up in its accounts over the years and would now be booked.[^brazil] The loss showed up in the next quarter:
+Three years after Target's exit, Walmart made a similar decision about Brazil, where it had been since 1995. On 4 June 2018 it agreed to sell 80% of Walmart Brazil to the private equity firm Advent International and to keep the rest. Walmart warned that the sale would cost it about $4.5 billion. Much of that was an exchange loss on the Brazilian real that had built up in its accounts over the years and would now be booked.[^brazil] The loss showed up in the next quarter:
 
 {% capture code_then_now %}
 ```python

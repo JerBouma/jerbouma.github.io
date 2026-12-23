@@ -102,7 +102,7 @@ The court case that followed shows who was short. Those who took the exchange to
 
 ## The Exchange Cancelled the Morning
 
-By 7am the exchange could do the arithmetic. At a price of about $80,000, its clearing house would have had to ask its members for close to $20 billion of extra margin within two hours, and the calls of the Friday before had already been a record. Several members were expected to default, which means they could not pay, and more were at risk. A clearing house is there to make sure a trade gets paid when one side of it fails, and here many could fail at the same time.
+By 7am the exchange could do the arithmetic. At a price of about $80,000, its clearing house would have had to ask its members for close to $20 billion of extra margin within two hours, and the calls of the Friday before had already been a record. Several members were expected to default, which means they could not pay, and more were at risk. A clearing house is there to make sure a trade gets paid when one side of it fails, and here several could fail at the same time.
 
 At 8.15am the exchange suspended nickel. Shortly after noon it cancelled every trade made since midnight, about $13 billion of them, and based the margin on the price at which nickel had closed on the Monday. Nickel did not trade in London again for a week, and when it did there was a limit on how far the price could move in a day. One small market for nickel stayed open in New York, where Barclays had issued a note, a kind of debt security that pays the return of nickel futures (contracts to buy or sell nickel at a later date). It traded on the stock exchange:
 
