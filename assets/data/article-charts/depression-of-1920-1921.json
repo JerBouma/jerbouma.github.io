@@ -404,7 +404,7 @@
    "subtitle": "Change in the average price level on the year before, 1913 to 1925 and 1913 to 2025",
    "note": [
     "Each year compares the average price level of that year with the year before, so a fall that started in the middle of 1920 shows mostly in 1921.",
-    "The worst year of the Great Depression was 1932 in the United States, when prices fell 10.3%, against 10.9% in 1921. In Britain the worst was 1931, at 4.3%, against 14.0% in 1922. Over the whole of the 1930s prices fell further than in the two years after 1920.",
+    "The worst year of the Great Depression was 1932 in the United States, when prices fell 10.3%, against 10.9% in 1921. In Britain the worst was 1931, at 4.3%, against 14.0% in 1922. Over the whole of the 1930s American prices fell further than in the two years after 1920.",
     "In 2025 inflation was 2.7% in the United States and 3.4% in the United Kingdom."
    ],
    "source": "Global Macro Database",
@@ -992,7 +992,7 @@
    "subtitle": "Unemployment as a share of the labour force, yearly, 1913 to 1929, and real output, 1913 = 100: GDP per person for the United States, GDP for the United Kingdom",
    "note": [
     "Unemployment of these years is an estimate made long afterwards, and estimates differ: Christina Romer's work makes the American slump of 1921 somewhat milder than the older figures used here.",
-    "British output is real GDP within the borders of after 1922, so the departure of most of Ireland does not show as a fall. It includes the coal lockout from April to June 1921."
+    "British output is real GDP within the borders after 1922, so the departure of most of Ireland does not show as a fall. It includes the coal lockout from April to June 1921."
    ],
    "source": "Global Macro Database; Bank of England, A millennium of macroeconomic data (v3.1)",
    "tabs": [
@@ -1361,7 +1361,7 @@
     }
    ],
    "note": [
-    "Month 0 is the month in which consumer prices were highest: June 1920 after the First World War and August 1948 after the Second. The chart runs from two years before to three years after each peak, to June 1923 and to the same month of 1951."
+    "Month 0 is the month in which consumer prices were highest: June 1920 after the First World War and August 1948 after the Second. The chart runs from two years before to three years after each peak, to June 1923 and to August 1951."
    ],
    "source": "Robert Shiller, US stock market data"
   }
