@@ -24,9 +24,9 @@ cover:
   license: "https://creativecommons.org/licenses/by/4.0/"
 ---
 
-In November 1997 a confidential report on a shoe factory near Ho Chi Minh City reached the press. The factory was run by a Korean contractor and made shoes for Nike, and the auditors of Ernst & Young, hired by Nike itself, had found toluene, a solvent in the glue, in the air at 6 to 177 times the level Vietnamese rules allowed, and workers who were made to work 65 hours a week.[^audit] Six months later, on 12 May 1998, Nike's founder Phil Knight stood up at the National Press Club in Washington and repeated what his critics said: that Nike's products had become "synonymous with slave wages, forced overtime, and arbitrary abuse".[^knight]
+In November 1997 a confidential report on a shoe factory near Ho Chi Minh City reached the press. A Korean contractor ran the factory, which made shoes for Nike. Auditors of Ernst & Young, hired by Nike itself, had found toluene, a solvent in the glue, in the air at 6 to 177 times the level Vietnamese rules allowed. They also found that workers were made to work 65 hours a week.[^audit] Six months later, on 12 May 1998, Nike's founder Phil Knight stood up at the National Press Club in Washington and repeated what his critics said: that Nike's products had become "synonymous with slave wages, forced overtime, and arbitrary abuse".[^knight]
 
-Did the outcry cost Nike its customers? The accounts hardly show it. Sales nearly doubled while the criticism was building, and when they did fall, Nike lost a third of its sales in Asia, in the middle of its financial crisis, and less than a tenth in the United States. The shares fell by almost two thirds from their record, but they hardly moved on the days the factories were in the news. The campaign did change how Nike ran the factories it didn't own, which an analyst could not read from the income statement. The figures are Nike's yearly accounts from fiscal 1993 to fiscal 2025 and its share price against the S&P 500 from the end of 1995.
+Did the outcry cost Nike its customers? The accounts hardly show it. Sales nearly doubled while the criticism was building. When they did fall, Nike lost a third of its sales in Asia, which was in the middle of a financial crisis, and less than a tenth in the United States. The shares fell by almost two thirds from their record, but on the two big days for the factory story, the audit and Knight's speech, they did no worse than the market. The campaign did change how Nike ran the factories it didn't own, which an analyst could not read from the income statement. The figures are Nike's yearly accounts from fiscal 1993 to fiscal 2025 and its share price against the S&P 500 from the end of 1995.
 
 ## The Outcry Grew With the Sales
 
@@ -80,11 +80,11 @@ net_income = net_income.loc[1993:2006]
 
 **Nike's net income halved in fiscal 1998, to about $400 million.** Shops had ordered too many shoes and sold them off at a discount, and Nike cut jobs and closed offices. In fiscal 1999, the first full year after Knight's speech, revenue fell by about 8%.
 
-If shoppers had turned away because of the factories, I would expect it to show most in the United States, where the campaign was. In fiscal 1999 Nike's American sales fell by about as many dollars as its sales in Asia Pacific, but in America that was less than a tenth of the total and in Asia a third.[^tenk99] The American slowdown fits the change in fashion as well as it fits a boycott. The data can't separate the two, and it can't say how many people quietly bought another brand because of the factories.
+If shoppers had turned away because of the factories, I would expect it to show most in the United States, where the campaign was. In fiscal 1999 Nike's sales fell by about as many dollars in the United States as in Asia Pacific. In the United States that was less than a tenth of its sales there, and in Asia Pacific it was a third.[^tenk99] The American slowdown fits the change in fashion as well as it fits a boycott. The data can't separate the two, and it can't say how many people quietly bought another brand because of the factories.
 
 ## The Shares Barely Moved on the Headlines
 
-By the day of his speech, Nike's shares had been falling for more than a year. In Washington he announced that Nike would raise the minimum age of workers to 18 in its shoe factories and to 16 for clothing, that every shoe factory would have to meet the American standards for indoor air, with glues based on water in place of the solvent, that outside groups would take part in checking the factories, and that it would pay for school classes for the workers in its shoe factories and lend to more small businesses in Indonesia, Pakistan, Vietnam and Thailand.[^knight] On the day the shares rose about 4%, against 1% for the market.
+By the day of his speech, Nike's shares had been falling for more than a year. In Washington he announced that Nike would raise the minimum age of workers to 18 in its shoe factories and to 16 for clothing. Every shoe factory would have to meet the American standards for indoor air, with glues based on water in place of the solvent. Outside groups would take part in checking the factories. Nike would also pay for school classes for the workers in its shoe factories and lend to more small businesses in Indonesia, Pakistan, Vietnam and Thailand.[^knight] On the day the shares rose about 4%, against 1% for the market.
 
 The fall went on after the speech:
 
@@ -114,7 +114,7 @@ The criticism also went to court. In 1998 a Californian activist, Marc Kasky, su
 
 The bigger change was in how Nike watched its suppliers. In April 2005 it published the list of the more than 700 factories that made its Nike-brand products. A study of Nike's own audits of more than 800 suppliers from 1998 to 2005 found that the checks alone had improved conditions only a little, and that conditions improved considerably where the checks came with help on the causes, such as how the work in the factory was planned.[^locke]
 
-The accounts have no separate line for what the reforms cost. By fiscal 2005 Nike's operating margin, what is left of revenue after the cost of the shoes, advertising, staff and offices, was back at about 14%, close to its level before the slump. In fiscal 2025, a year of falling sales, it was about 8%.
+The accounts have no separate line for what the reforms cost. Nike's operating margin is the share of revenue left after paying for the shoes, advertising, staff and offices. By fiscal 2005 it was back at about 14%, close to its level before the slump. In fiscal 2025, a year of falling sales, it was about 8%.
 
 ## Then and Now: boohoo's Leicester Suppliers
 
@@ -137,7 +137,7 @@ rebased = close / close.loc["2020-07-03"] * 100
 
 **boohoo's shares lost about 42% in the three trading days after the report.** The company asked a barrister, Alison Levitt, to review its supply chain. Her report in September 2020 found that boohoo "did not deliberately allow poor conditions and low pay to exist within its supply chain", but also that it "has not felt any real sense of responsibility for the factory workers in Leicester".[^levitt] The shares rose on the day it came out, and in the year to February 2021 boohoo's revenue still grew by about two fifths.
 
-boohoo's shares took the news at once, where Nike's hardly moved on the day, but at neither company do the sales show many shoppers walking away. For a brand that has its goods made by others, I would read the company's own reports on its suppliers next to the accounts: which factories it uses, what its audits found and what it changed after them.
+boohoo's shares took the news at once, while Nike's did not fall more than the market on the day. Yet at neither company do the sales show many shoppers walking away. For a brand that has its goods made by others, I would read the company's own reports on its suppliers next to the accounts: which factories it uses, what its audits found and what it changed after them.
 
 [^ballinger]: [ProPublica, "How Cicih Sukaesih Crusaded for Nike Factory Workers' Rights in Indonesia", 30 January 2026](https://www.propublica.org/article/nike-factory-workers-rights-indonesia-advocate){:target="_blank"}
 [^audit]: [Steven Greenhouse, "Nike Shoe Plant in Vietnam Is Called Unsafe for Workers", The New York Times, 8 November 1997 (reprint, MIT)](https://web.mit.edu/dorourke/www/media/nyt-97.html){:target="_blank"}

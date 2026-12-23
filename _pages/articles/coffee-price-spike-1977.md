@@ -26,7 +26,7 @@ cover:
 
 On the morning of 18 July 1975 a young farmer in Cambé, in the north of the Brazilian state of Paraná, found a bull in his pasture shaking ice off its back.[^cna] People in Paraná came to call that night the *geada negra*, the black frost, after the colour of the coffee leaves the next morning. Paraná was the largest coffee state in Brazil at the time, and Brazil was the largest coffee grower in the world.
 
-How far can one night of bad weather in one region move the price of something the whole world drinks? The frost met a market that had little coffee to spare, and by the spring of 1977 arabica cost more, after inflation, than in any other month from 1960 to 2025. A year later it had lost more than half of that again. I follow the price through the World Bank's monthly commodity prices, from 1960 to 2025.
+How far can one night of bad weather in one region move the price of something the whole world drinks? The frost met a market that had little coffee to spare, and by the spring of 1977 arabica cost more, after inflation, than in any other month from 1960 to 2025. By the summer of 1978 it had lost more than half of that price. I follow the price through the World Bank's monthly commodity prices, from 1960 to 2025.
 
 ## One Night Took Away a Whole Harvest
 
@@ -58,7 +58,9 @@ The frost hit arabica, the coffee of Brazil and the rest of Latin America. Robus
 
 ## Shoppers Were Asked to Stop Buying
 
-By early 1977 a pound of coffee in North American shops cost more than three dollars. Boycott campaigns sprang up across the United States, supermarket chains told their customers not to buy, and in February the US Congress held hearings where one congressman spoke of "one of the most Machiavellian market manipulations in modern memory".[^pendergrast] In Canada a grocery store hung a sign in its window: "We urge our customers not to buy coffee until the price drops to a more reasonable level." Not every shopper went along. "When we need it, I buy it," one woman told a reporter.[^cbc] The roasters found their own ways around the price. Folgers sold a flaked coffee in a can of thirteen ounces that it said made as many cups as a pound, and Nestlé brought out an instant coffee mixed with chicory. Canada's consumers' association suggested switching to tea, and tea did get dearer in the same months, though far less:
+By early 1977 a pound of coffee in North American shops cost more than three dollars. Boycott campaigns sprang up across the United States, supermarket chains told their customers not to buy, and in February the US Congress held hearings where one congressman spoke of "one of the most Machiavellian market manipulations in modern memory".[^pendergrast] In Canada a grocery store hung a sign in its window: "We urge our customers not to buy coffee until the price drops to a more reasonable level." Not every shopper went along. "When we need it, I buy it," one woman told a reporter.[^cbc]
+
+The roasters found their own ways around the price. Folgers sold a flaked coffee in a can of thirteen ounces that it said made as many cups as a pound, and Nestlé brought out an instant coffee mixed with chicory. Canada's consumers' association suggested switching to tea, and tea did get dearer in the same months, though far less:
 
 {% capture code_tea %}
 ```python
@@ -86,7 +88,7 @@ The boycotts and the hearings did not bring the price down, and it kept climbing
 
 ## Brazil Held Out, Then the Price Halved
 
-In August 1977 Brazil brought in a harvest without a new frost, and the price fell sharply. Brazil tried to stop it. It refused to sell below $3.20 a pound, bought coffee from other countries to keep it off the market, and watched Colombia sell freely in the meantime. In November it gave in and sold at a large discount.[^pendergrast] By the summer of 1978 arabica had lost more than half of its price. In 1979 it rose again, by more than two thirds, while eight Latin American producers, known as the Bogotá Group, used a fund of their own to buy coffee futures and support the price.[^pendergrast] Corrected for inflation, the whole period stands far above anything before or after it:
+By August 1977 Brazil had brought in a harvest without a new frost, and the price had fallen sharply. Brazil tried to stop the fall. It refused to sell below $3.20 a pound, bought coffee from other countries to keep it off the market, and watched Colombia sell freely in the meantime. In November it gave in and sold at a large discount.[^pendergrast] By the summer of 1978 arabica had lost more than half of its price. In 1979 it rose again, by more than two thirds, while eight Latin American producers, known as the Bogotá Group, used a fund of their own to buy coffee futures and support the price.[^pendergrast] Corrected for inflation, the high of 1977 stands far above anything before or after it:
 
 {% capture code_real %}
 ```python
@@ -113,11 +115,13 @@ june_1975, april_1977, october_1980 = real.loc[["1975-06", "1977-04", "1980-10"]
 
 Coffee in Paraná never came back to its old size. Its farmers turned to soybeans, which give a crop in the first year and were spreading fast across the state.[^cna]
 
-The International Coffee Agreement, between the countries that grow coffee and those that buy it, could not do much either. It had held the price within a range with export quotas since the 1960s, but its members could not agree on them in the early 1970s and suspended them from October 1972. The agreement of 1976 kept them suspended while the price was high and brought them back in October 1980, once it had fallen.[^ico] They were suspended once more in 1986, when a drought in Brazil sent the price up again, and they ended for good in July 1989, [much as the tin agreement had failed a few years before](/articles/tin-crisis-1985). By the end of 1989 the real price of arabica was about a tenth of its high of 1977.
+The International Coffee Agreement, between the countries that grow coffee and those that buy it, could not do much either. Since the 1960s it had held the price within a range with export quotas, which limit how much each country may sell abroad. In the early 1970s its members could not agree on the quotas, and they suspended them from October 1972. The agreement of 1976 kept the quotas suspended while the price was high. They came back in October 1980, once the price had fallen.[^ico]
+
+They were suspended once more in 1986, when a drought in Brazil sent the price up again, and they ended for good in July 1989, [much as the tin agreement had failed a few years before](/articles/tin-crisis-1985). By the end of 1989 the real price of arabica was about a tenth of its high of 1977.
 
 ## Then and Now: The Frost of 2021 Did Not Repeat 1977
 
-On 20 July 2021 frost struck again, this time in the south of Minas Gerais, which had by then become Brazil's largest coffee region. One estimate put the loss at 3.45 million bags in that region alone, and arabica futures rose by more than 30% in a week.[^fortune] Two years later the weather went wrong in several places at once: dry weather cut the harvests of Vietnam, the largest grower of robusta, and of Brazil, while too much rain hurt the crop in Indonesia. In 2024 world coffee prices rose by almost two fifths.[^fao] Counted from the month before each frost, after inflation:
+On 20 July 2021 frost struck again, this time in the south of Minas Gerais, which had by then become Brazil's largest coffee region. One estimate put the loss at 3.45 million bags in that region alone, and arabica futures rose by more than 30% in a week.[^fortune] Two years later the weather went wrong in several places at once: dry weather cut the harvests of Vietnam, the largest grower of robusta, and of Brazil, while too much rain hurt the crop in Indonesia. In 2024 world coffee prices rose by almost two fifths.[^fao] The two rises look very different when each is counted from the month before its frost and corrected for inflation:
 
 {% capture code_2021 %}
 ```python
