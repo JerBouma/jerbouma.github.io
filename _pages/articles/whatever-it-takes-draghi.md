@@ -30,7 +30,7 @@ On 26 July 2012 Mario Draghi, who had been president of the European Central Ban
 
 ## The Crisis Reached Spain and Italy
 
-Within the euro area the clearest sign of that worry is the price a government pays to borrow. The measure used here is the gap with Germany: a country's ten-year government bond yield minus the German yield in the same month. Before the crisis the gap was a fraction of a percentage point. The yields of Spain, Italy and Germany, and the gaps between them, from 2008 to 2015:
+Within the euro area the clearest sign of that worry is the price a government pays to borrow, which is the yield on its government bonds. The measure used here is the gap with Germany: a country's ten-year yield minus the German yield in the same month. Before the crisis the gap was a fraction of a percentage point. The yields of Spain, Italy and Germany, and the gaps between them, from 2008 to 2015:
 
 {% capture code_yields %}
 ```python
@@ -49,13 +49,13 @@ highest_gap = gap.max()
 {% endcapture %}
 {% include ft-chart.html id="wit-yields" src="/assets/data/article-charts.json" label="Ten-year government bond yields of Italy, Spain and Germany, monthly, 2008 to 2015, and the gap with Germany" code=code_yields mcp="What was the monthly ten-year government bond yield of Germany, Italy and Spain from January 2008 to December 2015, and in which month was the gap of Italy and of Spain with the German yield the largest?" %}
 
-The selling reached Italy in the second half of 2011. Spain followed in the spring of 2012, when the losses of its banks on property loans turned into a cost for the government that had to stand behind them.
+Investors started selling Italy's bonds in the second half of 2011. Spain followed in the spring of 2012, when its banks' losses on property loans became a cost for the government, which had to stand behind them.
 
 **By July 2012 Spain paid more than five percentage points above Germany to borrow for ten years, and Italy almost as much.**
 
-That same month the ECB cut its main interest rate to the lowest level since the euro started. The cut reached Germany and did not reach Madrid or Rome. One central bank set one rate for the whole currency, and the companies and governments of the south paid far more for their money than those of the north.
+That same month the ECB cut its main interest rate to the lowest level since the euro started. The cut reached Germany, but it did not reach Spain or Italy. One central bank set one rate for the whole currency, yet companies and governments in the south paid far more for their money than those in the north.
 
-Investors asked for that gap to cover two risks. The first was that a government would not pay in full, as had just happened in Greece. The second was that a country would leave the euro and repay in a new and weaker currency of its own. Both risks grew with the yield itself, since a government that has to renew its debt at 7% gets into trouble that the same government at 3% does not. In 1994 [Mexico's peg broke](/articles/tequila-crisis-1994) when its central bank ran out of dollars. Spain and Italy borrowed in euros but could not print them, so in the bond market they looked rather like a country with a fixed exchange rate and no reserves of its own.
+Investors asked for that gap to cover two risks. The first was that a government would not pay in full, as had just happened in Greece. The second was that a country would leave the euro and repay in a new and weaker currency of its own. Both risks grew with the yield itself, since a government that has to renew its debt at 7% can get into trouble that it would avoid at 3%. In 1994 [Mexico's peg broke](/articles/tequila-crisis-1994) when its central bank ran out of dollars. Spain and Italy borrowed in euros but could not print them, so in the bond market they looked rather like a country with a fixed exchange rate and no reserves of its own.
 
 ## A Few Sentences in London
 
@@ -85,13 +85,13 @@ dollars_per_euro = 1 / euro
 {% endcapture %}
 {% include ft-chart.html id="wit-speech" src="/assets/data/article-charts.json" label="Share indices of Spain, Italy and Germany and US dollars per euro, daily, June to September 2012" code=code_speech mcp="What were the daily closes of the IBEX 35, the FTSE MIB and the DAX from 16 July to 10 August 2012, on which day of 2012 did each index close lowest, and how many US dollars did a euro cost on those days according to the BIS?" %}
 
-The occasion was an investment conference at Lancaster House, and the ECB published his remarks word for word. Two sentences from them were quoted everywhere: 'Within our mandate, the ECB is ready to do whatever it takes to preserve the euro. And believe me, it will be enough.' The explanation came at the end. The extra interest that some governments paid, he said, had 'more and more' to do with convertibility, the fear that a euro in one country would stop being worth a euro in another, and in so far as that kept the bank's interest rate from reaching those countries, it came 'within our mandate'.[^speech]
+The occasion was an investment conference at Lancaster House, and the ECB published his remarks word for word. Two sentences from them were quoted everywhere: 'Within our mandate, the ECB is ready to do whatever it takes to preserve the euro. And believe me, it will be enough.' The explanation came at the end. The extra interest that some governments paid, he said, had 'more and more' to do with convertibility, the fear that a euro in one country would stop being worth a euro in another. In so far as that fear kept the bank's interest rate from reaching those countries, dealing with it came 'within our mandate'.[^speech]
 
 **Spanish shares had their best day of the year, and the euro rose with them.**
 
-So the meaning of 'whatever it takes' was in the argument around it. A central bank in the euro area is not allowed to finance governments, but it is responsible for its interest rate reaching the whole currency area. Draghi placed the fear of a break-up of the euro under that second task, which gave the bank a reason to act that stayed within its rules.
+So the meaning of 'whatever it takes' lay in the argument around it. A central bank in the euro area is not allowed to finance governments, but it is responsible for its interest rate reaching the whole currency area. Draghi placed the fear of a break-up of the euro under that second task, which gave the bank a reason to act that stayed within its rules.
 
-At that moment there was nothing behind the words. When the bank met a week later it only said it might buy bonds, and the markets fell back. The instrument came at the start of September as Outright Monetary Transactions (OMT): the bank could buy the shorter bonds of a country under pressure, with 'no ex ante quantitative limits', as long as that country had first agreed a programme with the euro area's rescue fund.[^omt]
+At that moment there was nothing behind the words. When the bank met a week later it only said it might buy bonds, and the markets fell back. The tool came at the start of September and was called Outright Monetary Transactions (OMT). The bank could buy the shorter-term bonds of a country under pressure, with 'no ex ante quantitative limits' (no limit set in advance), as long as that country had first agreed a programme with the euro area's rescue fund.[^omt]
 
 ## A Promise Nobody Had to Test
 
@@ -120,7 +120,7 @@ share_from_gap = fall_in_gap / fall[["Italy", "Spain"]]
 
 Italy's yield followed the same path. Much of the fall came in the first months, before the German yield had moved at all, and no bond was bought to get there. No country ever asked for the programme, and ten years later Isabel Schnabel of the ECB's Executive Board described it as an instrument 'which was never used'.[^schnabel] Carlo Altavilla, Domenico Giannone and Michele Lenza looked at the hours around the announcements and estimate that they lowered the two-year yields of Italy and Spain by about two percentage points, while those of Germany and France did not move.[^altavilla]
 
-A promise can do that when what it insures against is a run. An investor who expects others to sell Spanish bonds sells first, and the higher yield that follows makes the debt harder to carry, which proves the sellers right. A buyer without a limit breaks that circle, because nobody can expect to sell at a lower price than the one the central bank defends. What was left of the gap after 2012 paid for the other risk, that of a government that cannot pay. The data does not label the two parts, so how the gap of 2012 divided between them is my reading and that of the studies cited.
+A promise can do that when it protects against a run, in which investors sell because they expect others to sell. An investor who expects others to sell Spanish bonds sells first, and the higher yield that follows makes the debt harder to carry, which proves the sellers right. A buyer without a limit breaks that circle, because nobody can expect prices to fall below the level the central bank defends. What was left of the gap after 2012 paid for the other risk, that of a government that cannot pay. The data does not label the two parts, so how the gap of 2012 was divided between them is my reading and that of the studies cited.
 
 ## The Debt Kept Rising
 
@@ -147,7 +147,7 @@ rate_minus_growth = dynamics.xs("Interest-Growth Differential", axis=1, level=1)
 
 In Spain the debt went from about 90% of the economy to about 105% in two years. Paul De Grauwe and Yuemei Ji found the same for the way up: much of the rise in the gaps of 2010 and 2011 could not be explained by debt or deficits, and countries with similar figures and a central bank of their own did not see it.[^degrauwe]
 
-What did change was the arithmetic of carrying the debt. A debt ratio rises on its own when the average interest rate on the debt is above the growth of the economy in euros. In 2012 the Spanish economy shrank and that rate was far above growth. By 2015 growth had overtaken it. The lower yields reached the budget slowly, since only the part of the debt that is renewed in a year gets the new rate. The speech made the debt easier to carry through the interest rate, while the debt itself kept rising.
+What did change was the arithmetic of carrying the debt. The debt ratio, debt as a share of the economy, tends to rise on its own when the average interest rate on the debt is higher than the growth of the economy in euros. In 2012 the Spanish economy shrank, and the interest rate was far above growth. By 2015 growth had overtaken it. The lower yields reached the budget slowly, since only the part of the debt that is renewed in a year gets the new rate. The speech made the debt easier to carry through the interest rate, while the debt itself kept rising.
 
 ## Then and Now: A New Promise in 2022
 
@@ -182,7 +182,7 @@ Italy's yield went up by more than three points between early 2022 and the autum
 
 After 2023 the gaps kept narrowing. In December 2025 Italy paid about three quarters of a percentage point more than Germany to borrow for ten years and Spain less than half a point, for both the smallest gap since the late summer of 2008, just before the collapse of Lehman Brothers turned the financial crisis into a global one.
 
-For a country that borrows in a currency it cannot print, the thing to watch is the two halves of its yield. A rise in the German half is monetary policy and comes back down with it. A rise in the gap is a judgement on the country or on the currency, and in 2012 it took a central bank to say which of the two it would not accept. The promise of 2012 worked because investors believed the bank could and would buy, even though the Court of Justice of the European Union only ruled in 2015 that the programme was within its powers.[^court]
+For a country that borrows in a currency it cannot print, the thing to watch is the two halves of its yield. A rise in the German half comes from monetary policy and comes back down with it. A rise in the gap is a judgement on the country or on the currency, and in 2012 it took a central bank to say which of the two it would not accept. The promise of 2012 worked because investors believed the bank could and would buy, even though the Court of Justice of the European Union only ruled in 2015 that the programme was within its powers.[^court]
 
 [^speech]: [Mario Draghi, speech at the Global Investment Conference in London, 26 July 2012](https://www.ecb.europa.eu/press/key/date/2012/html/sp120726.en.html){:target="_blank"}
 [^omt]: [European Central Bank, technical features of Outright Monetary Transactions, 6 September 2012](https://www.ecb.europa.eu/press/pr/date/2012/html/pr120906_1.en.html){:target="_blank"}
