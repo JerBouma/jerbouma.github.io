@@ -4,7 +4,7 @@ seo_title: "The Savings and Loan Crisis Explained: 1,043 Failures"
 date: 2031-09-09 15:00:00 +0200
 last_modified_at: 2029-11-06
 permalink: /articles/savings-and-loan-crisis
-excerpt: "In 1981 short-term money cost the savings and loans more than their old home loans earned. The real bill came years later, after the government kept them open to try to grow out of it."
+excerpt: "In 1981 short-term money cost the savings and loans more than their old home loans earned. The real bill came years later, after the government let them stay open to try to grow out of the problem."
 description: "The savings and loan crisis explained with data: old mortgages paid 8.6% while short money cost 16.4% in 1981, and 1,043 thrifts failed at a cost of $153 billion."
 layout: single
 classes: wide-sidebar article-document
@@ -32,7 +32,7 @@ The collapse took most of a decade. By 1995 more than a thousand of these lender
 
 Savings and loans, also called thrifts, existed to finance houses. Neighbours put their savings in, and the association lent the money to members who wanted to buy a home. By 1980 there were almost 4,000 of them, and they held about half of all home mortgages in the country.[^fed] The business worked as long as rates were steady. Deposits could be taken out at short notice, the loans ran for thirty years, and for decades the federal government also capped what a thrift could pay its savers under a rule known as Regulation Q, which kept its costs low.
 
-What such a lender earns in a given year depends on the years in which its loans were made. I take the average rate on new 30-year mortgages over the previous eight years as a stand-in for that, and the federal funds rate, the rate at which banks lend to each other overnight, as the price of short money. Inflation pushed short-term rates up long before the old loans could catch up:
+What such a lender earns in a given year depends on the years in which its loans were made. I take the average rate on new 30-year mortgages over the previous eight years as a stand-in for that, and the federal funds rate, the rate at which banks lend to each other overnight, as the price of short money, meaning money borrowed for a short time. Inflation pushed short-term rates up long before the income from the old loans could catch up:
 
 {% capture code_rates %}
 ```python
@@ -77,11 +77,11 @@ margin_1983_1989 = chart["Margin"].loc["1983-01":"1989-12"].mean()
 
 **From late 1978 until the summer of 1982 short money cost more than the old home loans paid in almost every month.** At the worst point, in January 1981, the gap was about nine percentage points.
 
-The thrifts could not get out of it. New mortgages paid far more by then, but a lender whose money was tied up in loans of the mid-1970s had little left to lend at the new rate. Their savers did not wait either. With the rate on deposits capped, they moved their money to places that paid the market rate. In 1980 Congress started to phase out the ceilings, which kept the deposits in but meant that from then on the thrifts paid what everyone else paid.
+The thrifts could not get out of it. New mortgages paid far more by then, but a lender whose money was tied up in loans of the mid-1970s had little left to lend at the new rate. The savers did not wait either. With the rate on deposits capped, they moved their money to places that paid the market rate. In 1980 Congress started to phase out the ceilings. That kept the deposits in, but from then on the thrifts had to pay what everyone else paid.
 
 ## A Loss That Never Showed in the Books
 
-A year in which the old loans earn less than the deposits cost is a loss for that year. The larger damage was to what the loans were worth, because the low rate was fixed for the rest of their life. Someone who buys a loan pays for its remaining payments, valued at the rate a new loan would earn. A loan made in early 1977, when new mortgages paid under 9%, shows what that did as rates rose:
+In a year in which the old loans earn less than the deposits cost, the lender makes a loss. The larger damage was to what the loans were worth, because the low rate was fixed for the rest of their life. Someone who buys a loan pays for its remaining payments, valued at the rate a new loan would earn, so an old low-rate loan is worth less when rates are higher. A loan made in early 1977, when new mortgages paid under 9%, shows what that did as rates rose:
 
 {% capture code_value %}
 ```python
@@ -121,13 +121,13 @@ at_the_end_of_1986 = value.loc["1986-12"]
 
 **By the autumn of 1981 the remaining payments on that loan were worth only about half of what the borrower still owed.**
 
-None of this showed in the accounts, where a loan stays on the books at the amount owed on it. Valued at what a buyer would pay, the industry's mortgages were worth far less than its books said, and according to the Federal Reserve's history of the episode the fall in value essentially wiped out the industry's net worth. This kind of loss can heal, though. When rates come down the old loans regain their value, and borrowers who sell their house repay in full. A lender that is insolvent only on paper has to be kept open long enough for that to happen.
+None of this showed in the accounts, where a loan stays on the books at the amount owed on it. Valued at what a buyer would pay, the industry's mortgages were worth far less than its books said, and according to the Federal Reserve's history of the episode the fall in value essentially wiped out the industry's net worth, which is what is left after subtracting its debts. This kind of loss can heal, though. When rates come down the old loans regain their value, and borrowers who sell their house repay in full. A lender that owes more than it owns only on paper has to be kept open long enough for that to happen.
 
 ## Washington Chose to Wait
 
-Rates did come down. By the late summer of 1982 the old loans paid more than short money again, and in the years after that the thrifts earned a healthy margin on their old book. But their capital was gone, and closing them was not an option the government could pay for. In 1983 paying out the insured savers of the failed thrifts would have cost about four times what their insurance fund, the Federal Savings and Loan Insurance Corporation, had in reserve.[^fed]
+Rates did come down. By the late summer of 1982 the old loans paid more than short money again, and in the years after that the thrifts earned a healthy margin on their old loans. But their capital, the money of their own that absorbs losses, was gone, and the government could not afford to close them. In 1983 paying out the insured savers of the failed thrifts would have cost about four times what their insurance fund, the Federal Savings and Loan Insurance Corporation, had in reserve.[^fed]
 
-So the thrifts stayed open, and they were given room to grow out of the hole. The limit on insured deposits had already been raised well above its old level, which let even an insolvent thrift attract money by paying a little more. Congress allowed federally chartered thrifts to make loans other than home mortgages, and on 15 October 1982 President Reagan signed the Garn-St Germain Act in the Rose Garden, the second of the two laws that widened what they could do. Capital rules were loosened as well, by law and by the regulators.
+So the thrifts stayed open, and they were given room to grow out of the hole. The limit on insured deposits had already been raised well above its old level, which let even an insolvent thrift attract money by paying a little more. Congress also allowed federally chartered thrifts to make loans other than home mortgages. It did so in two laws, and on 15 October 1982 President Reagan signed the second, the Garn-St Germain Act, in the Rose Garden. Capital rules were loosened as well, by law and by the regulators.
 
 **Between 1982 and 1985 the thrifts grew more than twice as fast as the banks, with deposits the government had insured.** The Federal Reserve's history calls the strategy "go for broke".[^fed] A thrift with nothing left to lose had every reason to take large risks, since a win would save it and a loss would land on the insurance fund. These open but insolvent lenders became known as zombies.
 
@@ -163,9 +163,9 @@ real_fall_1989_1993 = houses.loc["1993Q1", "After inflation"] / houses.loc["1989
 
 **A lender with ordinary home loans spread over the country did not lose its capital on them.** The losses were where the growth had been. Texas was the centre of the collapse: in 1988, the year with the most failures under the insurance fund, more than four in ten of the thrifts that failed were Texan. In 1987 the fund found it cheaper to burn down unfinished condominiums a failed Texas thrift had financed than to sell them.[^fed]
 
-By then the insurance fund was itself out of money. In August 1989 Congress abolished it and set up the Resolution Trust Corporation, paid for by taxpayers, to close or sell the thrifts that were left. It closed its doors at the end of 1995. Over those ten years the closures cost about $153 billion, and taxpayers paid most of it.[^fdic]
+By then the insurance fund was itself out of money. In August 1989 Congress abolished it and set up the Resolution Trust Corporation, paid for by taxpayers, to close or sell the thrifts that were left. It closed its doors at the end of 1995. Over the ten years to the end of 1995 the closures cost about $153 billion, and taxpayers paid most of it.[^fdic]
 
-These series can't tell how much of that bill goes back to the rates of 1981 and how much to the lending that came after. They do show the order. The rate loss came first. The losses on new lending came later, at lenders that had none of their own money left to lose. That the second followed from the first is my reading; the data shows the timing, not the cause.
+The data can't tell how much of that bill goes back to the rates of 1981 and how much to the lending that came after. They do show the order. The rate loss came first. The losses on new lending came later, at lenders that had none of their own money left to lose. That the second followed from the first is my reading; the data shows the timing, not the cause.
 
 ## Then and Now: Old Mortgages Paid Less Than Short Money Again in 2023
 
@@ -210,9 +210,9 @@ end_of_2025 = since_2013.loc["2025Q4"]
 
 **At its widest the gap was a little over one percentage point, about a seventh of the gap of 1981.**
 
-Even that was enough to close banks. Silicon Valley Bank had put much of its deposits into mortgage securities and government bonds at low fixed rates, and when its depositors ran in March 2023 it failed within days.[^svb] That there were only a few such cases has to do with who held the loans. In 1980 half of all home mortgages sat with lenders that owned little else and paid for them with deposits. By 2023 most mortgages had been packaged into securities and spread over banks, funds, foreign investors and the Federal Reserve itself, so no single industry carried them the way the thrifts had. The gap closed again as the Federal Reserve lowered its rate. In the fourth quarter of 2025 the average outstanding mortgage paid 4.4% and the policy rate averaged 3.9%.
+Even that was enough to close banks. Silicon Valley Bank had put much of its deposits into mortgage securities and government bonds at low fixed rates, and when its depositors rushed to take their money out in March 2023 it failed within days.[^svb] There were only a few such cases, and the reason lies in who held the loans. In 1980 half of all home mortgages sat with lenders that owned little else and paid for them with deposits. By 2023 most mortgages had been packaged into securities and spread over banks, funds, foreign investors and the Federal Reserve itself, so no single industry carried them the way the thrifts had. The gap closed again as the Federal Reserve lowered its rate. In the fourth quarter of 2025 the average outstanding mortgage paid 4.4% and the policy rate averaged 3.9%.
 
-For a lender with long fixed-rate loans I would watch two things side by side: what its existing book pays and what its funding costs, both as averages over the whole book, because the rate on new business says little about either. Next to that I would look at what happens to a lender once that margin is below zero.
+For a lender with long fixed-rate loans I would watch two things side by side: what all its existing loans pay on average and what its funding costs on average, because the rate on new business says little about either. Next to that I would look at what happens to a lender once its loans pay less than its funding costs.
 
 [^fed]: [Kenneth J. Robinson, Savings and Loan Crisis, Federal Reserve History (2013)](https://www.federalreservehistory.org/essays/savings-and-loan-crisis){:target="_blank"}
 [^fdic]: [Timothy Curry and Lynn Shibut, The Cost of the Savings and Loan Crisis, FDIC Banking Review (2000)](https://www.fdic.gov/analysis/archived-research/banking-review/br2000v13n2.pdf){:target="_blank"}
