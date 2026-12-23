@@ -145,7 +145,7 @@ largest_monthly_rises = assets.diff().sort_values().tail(3)
 {% endcapture %}
 {% include ft-chart.html id="ycc-balance" src="/assets/data/article-charts.json" label="Total assets of the Bank of Japan and their change over twelve months, end of month, January 2012 to December 2024, trillions of yen" code=code_balance mcp="What were the total assets of the Bank of Japan at the end of each year from 2013 to 2024, from the central bank balance sheet data, and by how much did they change in each year?" %}
 
-**In its first three years the yield target needed less than half the bond buying of the three years before.**
+**In the first three years of the yield target, the Bank's balance sheet grew by less than half as much a year as in the three years before.**
 
 The Bank's statement of 2016 kept its old yearly amount as a guide, but it no longer had to reach it. Its balance sheet kept growing all the same, because it never sold what it had bought. By the end of 2023 the Bank's assets were worth more than a full year of Japan's economic output, against about four fifths when the target began. A yield target makes each year cheaper for as long as it is believed, but the pile of bonds at the central bank goes on rising for as long as it lasts.
 

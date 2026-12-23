@@ -17,7 +17,7 @@ standfirst: "Boards hate cutting the dividend, so when they do, investors read i
 key_points:
   - "Members of the S&P 500 rarely cut their dividend, and more than a third of the cuts since 1996 came in the financial crisis of 2008 and 2009."
   - "By the time the board cut, the typical company had already fallen about a third behind the average member of the index. The cut itself cost about 3% more in the days around the news."
-  - "In the year after the cut, the shares did about as well as other stocks that had fallen as far, so there was no further slide to trade on."
+  - "In the year after the cut, the shares did about as well as other stocks that had fallen as far, so taken together there was no further slide to trade on."
 cover:
   image: /assets/images/articles/dividend-cut-returns/cover.jpg
   alt: "A painting of a sandy road curving past a row of willow trees that have been cut back to thick stumps with short new shoots, green grass on the left and a brick wall on the right."
@@ -389,7 +389,7 @@ after = pd.DataFrame({"Average cut": against_peers.mean(), "Median cut": against
 {% endcapture %}
 {% include ft-chart.html id="dvc-after" src="/assets/data/article-charts.json" label="Cumulative return of S&P 500 companies in the year after a dividend cut minus that of companies with a similar fall, 1996 to 2024" code=code_after mcp="For the S&P 500 members at each month-end from 1996 to 2025, including companies that left the index later, find the dividend cuts of 10 percent or more declared while the company was a member, one per company in twelve months. For each cut from 1996 to 2024, give the cumulative return with dividends over the 250 trading days starting two days after the declaration minus that of the members in the same fifth of returns over the year before, and the average and the median of that difference for every day." %}
 
-**In the year after the cut, cutting companies did about as well as other stocks that had fallen as far.** On average they trailed them by about 3 points, a gap that could simply be chance. There was none of the steady year-long decline that Michaely, Thaler and Womack found after dividends were stopped.
+**In the year after the cut, cutting companies did about as well as other stocks that had fallen as far.** On average they trailed them by about 3 points, a gap that could simply be chance. There was none of the steady year-long decline that Michaely, Thaler and Womack found after dividends were stopped. On average, companies that cut by less than half trailed similar stocks by about 9 points, while those that cut by half or more kept pace. The middle company did about the same in both groups, though, so I see this as weak evidence that the size of the cut matters.
 
 A portfolio that held every member that had cut in the past year, rebuilt each month, gives the same answer once the usual differences between stocks, such as their size, are allowed for.
 

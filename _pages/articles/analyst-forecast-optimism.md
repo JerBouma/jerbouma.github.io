@@ -245,7 +245,7 @@ Whether analysts are too optimistic depends on when you read their forecast. A y
 
 For a professional, a beat is the base case. A company that only matches the consensus has in effect disappointed, and a one-cent beat carries little news. The forecast to scale back is the one made a year ahead. And in a downturn the cushion at the report disappears as well, so a stress test should start from a lower number than the consensus.
 
-The number to watch is the share of misses. It stayed near a fifth in ordinary quarters and rose to about a third in a recession. A clear rise above a quarter of reports would be a sign that earnings are falling faster than analysts can walk their forecasts down.
+The number to watch is the share of misses. It stayed near a fifth in ordinary quarters and rose to about a third in the crash of 2008 and 2009. A reading a little above a quarter says little, since that also happened outside recessions, for example in early 2023. A rise towards 30%, as in late 2008 and the spring of 2020, would be a sign that earnings are falling faster than analysts can walk their forecasts down.
 
 [^richardson]: [Richardson, Teoh and Wysocki (2004), The Walk-down to Beatable Analyst Forecasts: The Role of Equity Issuance and Insider Trading Incentives, Contemporary Accounting Research 21(4)](https://doi.org/10.1506/KHNW-PJYL-ADUB-0RP6){:target="_blank"}
 [^degeorge]: [Degeorge, Patel and Zeckhauser (1999), Earnings Management to Exceed Thresholds, Journal of Business 72(1)](https://doi.org/10.1086/209601){:target="_blank"}
