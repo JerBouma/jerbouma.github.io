@@ -28,7 +28,7 @@ In its 1986 financial year, which ended around 31 October, Deere & Company, the 
 
 Thirty years later the same thing seemed to happen again. After a boom driven by ethanol and a drought, corn prices halved between 2012 and 2016, and Deere's revenue fell by almost a third. Yet this time Deere stayed well in profit, and its shares fell far less. What made the second bust so much milder than the first? As far as I can tell, it was mostly the state the farmers were in when prices turned. The figures are Deere's accounts for fiscal 1985 to 2025, its share price from 1980 and the World Bank's prices of corn and soybeans.
 
-## Crop Prices Halved, Twice
+## Corn Prices Halved, Twice
 
 What a farm earns depends mostly on the price of its crops, and in the American Midwest those are corn and soybeans. In the late 1970s those prices were high, and farmers expanded with borrowed money. Then the Federal Reserve raised interest rates to break inflation, in what became known as [the Volcker shock](/articles/volcker-shock-1979). The dollar also rose so much that American grain became expensive abroad. Exports fell, and crop prices fell with them:
 
@@ -101,7 +101,7 @@ The data shows the difference but can't say why. My reading is that the second b
 
 The cycle did not end there. Crop prices rose again in 2021, and once more in 2022 after Russia invaded Ukraine, and Deere had its best year ever in fiscal 2023, with revenue of about $60 billion. By fiscal 2025 revenue was down a quarter, to about $45 billion, and net income had halved to about $5 billion. That is still about 11 cents on every dollar of revenue, more than at the top of the boom of 2013.
 
-## The Shares Fell Only the First Time
+## The Shares Fell by More Than Half Only the First Time
 
 Investors read the two busts the same way the accounts did. In the 1980s Deere's shares lost more than half their value, while the S&P 500 went up:
 

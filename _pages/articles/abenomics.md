@@ -128,7 +128,7 @@ inflation_to_2025 = inflation.loc["2008":"2025"]
 
 Most of the new money never left the banks. They sold their bonds to the Bank of Japan and kept the payment in their accounts there, since companies and households did not want to borrow much more. Money that sits in a bank's account at the central bank does not buy anything in the shops. My reading is that the larger base mattered mainly as a signal to markets about the future, which moved the yen and share prices, and very little through more spending. The data shows money and prices side by side, not why one grew so much and the other hardly did.
 
-## Inflation Touched 2% Only in the Year of a Tax Rise
+## Until 2022, Inflation Touched 2% Only in the Year of a Tax Rise
 
 In 2014 inflation did go above 2%, for the only time between 2013 and 2019. On 1 April 2014 the government raised the consumption tax, Japan's sales tax, from 5% to 8%, to pay for the pensions and health care of an ageing population and to narrow the budget deficit. The Bank of Japan's own estimate was that the tax alone would add 2 percentage points to inflation over the following twelve months.[^outlook] The tax was in force for nine months of 2014, so without it prices that year would have risen by a little over 1%.
 
@@ -164,7 +164,7 @@ average_growth_2013_2019 = jobs["Growth per person"].loc["2013":"2019"].mean()
 
 Part of the reason is that Japan's working-age population shrank every year, so fewer people were looking for work. Output per person, the amount the economy produces for each inhabitant after taking out the rise in prices, grew a little over 1% a year from 2013 to 2019. That is respectable for an ageing country, though far from a boom.
 
-The other two arrows were weaker than the first. Government spending was raised in 2013, but the tax rise of 2014 partly undid that boost, and output per person grew by less than 1% that year. The reforms came slowly. The data can't separate what the Bank of Japan did from what a cheaper yen and a growing world economy would have done anyway.
+The other two arrows were weaker than the first. Government spending was raised in 2013, but the tax rise of 2014 partly undid that boost, and output per person grew by less than 1% that year. The reforms came slowly. The data can't separate what the Bank of Japan did from what a growing world economy would have done anyway.
 
 ## Then and Now: The Euro Fell by a Quarter and Prices Stayed Low
 
