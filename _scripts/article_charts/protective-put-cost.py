@@ -188,9 +188,9 @@ def main():
         "area": True,
         "x": [d.strftime("%Y-%m") for d in bought.index],
         "series": [{"name": "Price of the put", "data": [r(v) for v in bought["cost"]]}],
-        "markers": [{"x": "2008-11", "label": "Autumn 2008"}, {"x": "2020-03", "label": "March 2020"}],
+        "markers": [{"x": "2008-10", "label": "Autumn 2008"}, {"x": "2020-03", "label": "March 2020"}],
         "note": [
-            f"The median put cost {stats['cost_median']:.2%} of the index, and {stats['cost_calm']:.2%} in months when the VIX was below 15. The highest price was {stats['cost_bought_max'][1]:.1%}, on {stats['cost_bought_max'][0]}.",
+            f"The median put cost {stats['cost_median']:.2%} of the index, and {stats['cost_calm']:.2%} in months when the VIX was below 15. The highest price was {stats['cost_bought_max'][1]:.1%}, on {pd.Timestamp(stats['cost_bought_max'][0]).strftime('%-d %B %Y')}.",
             "The VIX measures what S&P 500 options expect of volatility over the next 30 days. A put whose strike is 5% below the index usually trades at a higher implied volatility than the VIX, so traded prices were somewhat higher.",
         ],
     }
@@ -208,6 +208,7 @@ def main():
     charts["ppt-drawdown"] = {
         "type": "line",
         "title": "Fall from the previous high, with and without a monthly put",
+        "directLabels": False,
         "subtitle": "Drawdown of the value of $1 at each monthly expiry, dividends reinvested, 1990 to 2025",
         "source": SOURCE,
         "format": "percent",
@@ -216,7 +217,7 @@ def main():
             {"name": "S&P 500", "data": [r(v, 3) for v in dd["shares"]]},
             {"name": "S&P 500 with puts", "data": [r(v, 3) for v in dd["with_puts"]]},
         ],
-        "markers": [{"x": "2002-09", "label": "Dot-com bust"}, {"x": "2008-10", "label": "Lehman"}, {"x": "2020-03", "label": "Pandemic"}, {"x": "2022-09", "label": "2022"}],
+        "markers": [{"x": "2002-09", "label": "Dot-com bust"}, {"x": "2008-09", "label": "Lehman"}, {"x": "2020-03", "label": "Pandemic"}, {"x": "2022-09", "label": "2022"}],
         "note": [
             "Measured at each monthly expiry, so a fall and recovery within one month doesn't show. The largest falls: " + "; ".join(f"{k} {-v['shares']:.0%} without and {-v['with_puts']:.0%} with puts" for k, v in stats["episodes"].items()) + ".",
         ],
@@ -266,6 +267,7 @@ def main():
     charts["ppt-check"] = {
         "type": "line",
         "title": "Growth of $1 with puts, with traded puts and in shares and bills",
+        "directLabels": False,
         "subtitle": f"Value of $1 invested January 1990, at each monthly expiry, log scale; mix of {weight:.0%} S&P 500 and {1 - weight:.0%} Treasury bills",
         "source": "Cboe, S&P 500 5% Put Protection Index (PPUT); " + SOURCE,
         "format": "number",
@@ -273,14 +275,14 @@ def main():
         "min": 0.5,
         "x": x,
         "series": [
-            {"name": "With puts at the VIX", "data": [r(v, 3) for v in checks["with_puts"]]},
-            {"name": "Cboe index of traded puts", "data": [r(v, 3) for v in checks["pput"]]},
+            {"name": "Puts at the VIX", "data": [r(v, 3) for v in checks["with_puts"]]},
+            {"name": "Traded puts (Cboe)", "data": [r(v, 3) for v in checks["pput"]]},
             {"name": "Shares and bills", "data": [r(v, 3) for v in checks["mix"]]},
         ],
         "note": [
             f"The mix holds {weight:.0%} in the S&P 500 with dividends and the rest in 13-week Treasury bills, rebalanced each month, so that its monthly returns swing as widely as those of the portfolio with puts. It returned {stats['mix']['yearly']:.1%} a year, with a largest fall of {-stats['mix']['max_drawdown']:.0%}.",
-            f"Cboe's S&P 500 5% Put Protection Index holds the S&P 500 and buys monthly puts 5% below the index at traded prices. It returned {stats['pput']['yearly']:.1%} a year over the same dates, against {stats['yearly']['with_puts']:.1%} for the puts priced at the VIX. Priced at the VIX plus 2 points the backtest returns {stats['volatility_check'][0.02]:.1%} a year, at the VIX minus 2 points {stats['volatility_check'][-0.02]:.1%}.",
-            f"The same puts bought on the last trading day of each month instead of at the monthly expiry return {stats['month_end']['with_puts']:.1%} a year, mostly because the fall of March 2020 then spread over two puts.",
+            f"Cboe's S&P 500 5% Put Protection Index holds the S&P 500 with dividends and buys the monthly S&P 500 put 5% below the index at expiry, at the average traded price of late morning. Its monthly returns move almost one for one with the backtest (a correlation of 0.99). It returned {stats['pput']['yearly']:.1%} a year over the same dates, against {stats['yearly']['with_puts']:.1%} for the puts priced at the VIX. Priced at the VIX plus 2 points the backtest returns {stats['volatility_check'][0.02]:.1%} a year, at the VIX minus 2 points {stats['volatility_check'][-0.02]:.1%}.",
+            f"The same puts bought on the last trading day of each month instead of at the monthly expiry return {stats['month_end']['with_puts']:.1%} a year, because several crashes, among them those of October 2008 and March 2020, were then split over two puts that each covered only part of the fall.",
         ],
     }
 
