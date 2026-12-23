@@ -263,7 +263,7 @@ growth = real_gdp.pct_change()
 
 **The rupee lost about as much as in 1991, but over three months instead of three days.**
 
-On paper India looked more exposed than in 1990, with a larger deficit with the rest of the world as a share of its economy. Yet it did not go to the IMF, did not pledge gold and did not hold back imports by rule. The Reserve Bank raised its interest rate and offered banks a swap: it took the new dollar deposits they collected from Indians abroad, gave them rupees and returned the dollars later. This raised more than $30 billion within a few months.[^swap] By the end of 2014 the rupee had won back part of its loss.
+On paper India looked more exposed than in 1990, with a larger deficit with the rest of the world as a share of its economy. Yet it did not go to the IMF, did not pledge gold and did not hold back imports by rule. The Reserve Bank raised its interest rate and offered banks a swap: the banks handed over the new dollars they collected from Indians abroad, got rupees in return and could swap them back later. This raised more than $30 billion within a few months.[^swap] By the end of 2014 the rupee had won back part of its loss.
 
 Two things had changed since 1991. The rupee now floated, which means the market set its price. It could fall a little each day without anyone having to defend a fixed level, as Mexico had tried to do until [the peso gave way in December 1994](/articles/tequila-crisis-1994). And the reserves, the buffer against such a shock, were far larger: at the end of 2012 the reserves paid for about three times as many months of imports as in 1990.
 
