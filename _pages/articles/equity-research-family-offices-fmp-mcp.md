@@ -2,7 +2,7 @@
 title: "Equity Research for Family Offices with the FMP MCP Server"
 seo_title: "Equity Research for Family Offices with AI"
 date: 2026-07-23
-last_modified_at: 2026-12-22
+last_modified_at: 2026-12-23
 permalink: /articles/equity-research-family-offices-fmp-mcp
 excerpt: "On July 17, 2026, Axon closed at $510.28, the average analyst price target was $658.56 and a DCF said $94.30. A full diligence pass for a concentrated portfolio, from returns to insider sales and 13F flows, run question by question through the FMP MCP server."
 description: "How family offices can run equity research diligence, from financial health to insider activity and ownership, with the FMP MCP server in Claude Desktop."
@@ -15,7 +15,7 @@ share: true
 standfirst: "A concentrated portfolio needs a full diligence file on every name, often without a research desk. I ran Axon through one, question by question, to see how much of it an MCP server can build."
 key_points:
   - "Six questions to the FMP MCP server cover returns, analyst estimates, a DCF, the latest earnings call, insider transactions and 13F flows, with nothing to install and a free tier of 250 requests a day."
-  - "Adding the Finance Toolkit MCP server on the same API key turns those raw pulls into computed ratios, with one question running eight tools across seven areas of Axon's health."
+  - "Adding the Finance Toolkit MCP server on the same API key turns those raw pulls into computed ratios, with one question running nine tools across seven areas of Axon's health."
   - "The answers are snapshots, and the template DCF put Axon at $94.30 against a share price of $510.28 on July 17, 2026, so it can't price the growth on its own."
 cover:
   image: /assets/images/articles/equity-research-family-offices-fmp-mcp/cover.jpg
@@ -179,7 +179,7 @@ The [Finance Toolkit MCP](/projects/financetoolkit/mcp) extends FMP's endpoints 
 
 <div class="mcp-show">
 <div class="ca-q"><span class="ca-q__avatar"><i class="fas fa-user" aria-hidden="true"></i></span><p>Explore the areas of efficiency, liquidity, profitability, solvency, valuation, performance and risk for AXON. How healthy is the company?</p></div>
-<div class="mcp-show__meta"><span><b>8</b> tools</span><span><b>5</b> fiscal years</span><span>prices up to <b>July 17</b> 2026</span></div>
+<div class="mcp-show__meta"><span><b>9</b> tools</span><span><b>5</b> fiscal years</span><span>prices up to <b>July 17</b> 2026</span></div>
 <details class="mcp-show__trace"><summary><i class="fas fa-list-check" aria-hidden="true"></i> The steps behind the answer</summary><ol><li><code>liquidity</code><span>Current ratio and quick ratio, fiscal 2021 to 2025</span></li><li><code>solvency</code><span>Debt to equity</span></li><li><code>efficiency</code><span>Asset turnover and cash conversion cycle</span></li><li><code>profitability</code><span>Gross margin, operating margin, return on equity and return on invested capital</span></li><li><code>valuation</code><span>EV/sales, price-to-book and free cash flow yield</span></li><li><code>performance</code><span>Total return and beta per year against the S&amp;P 500 (SPY)</span></li><li><code>volatility_models</code><span>Volatility per year since January 2021</span></li><li><code>risk</code><span>Maximum drawdown since January 2021</span></li><li><code>market_data</code><span>Cash flow statement: stock-based compensation</span></li></ol></details>
 <div class="mcp-show__grid">
 <div class="mcp-show__cell">{% include ft-chart.html id="axon-ft-profit" src="/assets/data/article-charts.json" label="Axon's margins, return on equity and ROIC, fiscal 2021 to 2025" %}</div>

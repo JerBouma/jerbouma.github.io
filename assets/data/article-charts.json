@@ -17524,6 +17524,7 @@
   "axon-ft-profit": {
    "type": "line",
    "title": "Gross and operating margin, ROE and ROIC, 2021 to 2025",
+   "note": ["ROE here divides by the average equity of the year, and ROIC by the average equity plus debt. FMP's ROE uses equity at the end of the year and FMP calculates ROIC its own way, so its 2025 figures in the key metrics chart (3.9% and −1.1%) differ."],
    "x": [
     "2021",
     "2022",
