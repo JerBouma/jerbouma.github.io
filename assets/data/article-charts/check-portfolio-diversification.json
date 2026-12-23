@@ -111,7 +111,7 @@
      "title": "Volatility of the holdings and of the portfolio",
      "x": [
       "Five tech stocks",
-      "Six stocks"
+      "Six sectors"
      ],
      "format": "percent",
      "series": [
@@ -137,7 +137,7 @@
      "title": "Diversification ratio",
      "x": [
       "Five tech stocks",
-      "Six stocks"
+      "Six sectors"
      ],
      "format": "ratio",
      "series": [
