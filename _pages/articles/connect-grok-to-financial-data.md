@@ -48,7 +48,7 @@ You can solve this by giving Grok a tool that fetches the data and does the calc
 
 <div class="ca-cards">
   <div><i class="ca-icon fas fa-comments" aria-hidden="true"></i><p class="ca-card-title">A Grok account</p><p>Connectors work on every Grok account. On Grok Business and Enterprise, a team admin has to add the connector before members can use it.</p></div>
-  <div><i class="ca-icon fas fa-key" aria-hidden="true"></i><p class="ca-card-title">A Financial Modeling Prep key</p><p>Company data comes from <a href="/fmp" target="_blank">Financial Modeling Prep</a>. The free plan (250 requests a day, five years of US data) covers most of this article. Macro data needs no key.</p></div>
+  <div><i class="ca-icon fas fa-key" aria-hidden="true"></i><p class="ca-card-title">A Financial Modeling Prep key</p><p>Company data comes from <a href="/fmp" target="_blank">Financial Modeling Prep</a>. The free plan allows 250 requests a day and five years of US data, and several questions below go back further than that. Macro data needs no key.</p></div>
 </div>
 
 Connectors are set up on grok.com. The server has to be reachable over the internet, which the hosted Finance Toolkit server is, so there is no tunnel or local setup involved.
