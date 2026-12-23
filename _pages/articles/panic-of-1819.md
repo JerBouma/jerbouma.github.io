@@ -25,11 +25,11 @@ cover:
 
 In the summer of 1818 the United States had been at peace with Britain for three years. The crops it sold abroad fetched high prices, new banks opened every month and settlers in the West bought land from the government on credit, counting on the next harvests to pay for it. In July the directors of the Second Bank of the United States, the country's new national bank, ordered four of their branches to cut their loans. Within a year merchants were failing from Boston to Richmond, many banks had stopped paying out coin and the crops the country sold abroad were worth far less.[^haulman]
 
-This was the Panic of 1819, the first financial crisis the young country went through in peacetime. What did it do to the American economy? The letters of those years describe a country in ruins, and the estimates of what it produced tell a quieter story, in which the dollars shrank far more than the harvests. That difference decides who gets hurt, because a debt is fixed in dollars. A farmer who grows as much cotton as before and sells it for half the price can no longer pay for land he bought on credit. I follow the story in the yearly series of the Global Macro Database from 1810 to 1830, and to 1928 for a comparison with the years after the First World War.
+This was the Panic of 1819, the first financial crisis the young country went through in peacetime. What did it do to the American economy? The letters of those years describe a country in ruins, but the estimates of what it produced tell a quieter story, in which the dollars shrank far more than the harvests. That difference decides who gets hurt, because a debt is fixed in dollars. A farmer who grows as much cotton as before and sells it for half the price can no longer pay for land he bought on credit. I follow the story in the yearly series of the Global Macro Database from 1810 to 1830, and to 1928 for a comparison with the years after the First World War.
 
 ## A National Bank Built to Bring Back Coin
 
-The Bank was two years old when it gave that order. During the War of 1812 most American banks had stopped exchanging their notes for gold and silver, and Congress created the Bank in 1816 to bring back a currency people could trust. It opened in Philadelphia early in 1817.[^fedhistory] Under its first president, William Jones, it did little to hold anyone back. It lent freely itself, and the number of banks in the country grew by more than half in two years. By the summer of 1818 the Bank had lent about sixteen times the gold and silver it held.[^rothbard]
+The Bank was two years old when it gave that order. During the War of 1812 most American banks had stopped exchanging their notes for gold and silver, and Congress created the Bank in 1816 to bring back a currency people could trust. It opened in Philadelphia early in 1817.[^fedhistory] Under its first president, William Jones, it did little to hold back the boom. It lent freely itself, and the number of banks in the country grew by more than half in two years. By the summer of 1818 the Bank had lent about sixteen times the gold and silver it held.[^rothbard]
 
 Then the coin ran out. Notes of the Bank's branches in the West and the South were brought to the East and handed in for silver, and in the autumn the government repaid the bonds that had paid for the Louisiana Purchase, most of it to owners abroad. Langdon Cheves, who took over from Jones in 1819, kept calling in loans and sent the notes of state banks back to them for payment in coin. Within little more than a year the Bank's notes and deposits had fallen by more than half.
 
@@ -70,9 +70,9 @@ falling_years_1950_2025 = (inflation.loc["1950":"2025", "United States"] < 0).su
 
 **American prices had been falling for four years when the Bank called in its loans.** The war had pushed prices up by a third in three years, and they came down in almost every year after it. Of the whole fall up to 1821, about three quarters came before the panic.
 
-Britain went the same way, which makes it hard to blame one bank in Philadelphia for all of it. There most of the fall came after 1818, in the years in which the Bank of England prepared to pay gold for its notes again, as it did from 1821. Both countries were returning from wartime paper money to coin at the same moment and needed the same gold and silver to do it. My reading is that the Second Bank chose the moment of the panic and that the fall in prices would have come without it. The data shows the timing and not the cause.
+Britain went the same way, which makes it hard to blame one bank in Philadelphia for all of it. There most of the fall came after 1818, when the Bank of England was preparing to pay gold for its notes again, which it did from 1821. Both countries were returning from wartime paper money to coin at the same moment and needed the same gold and silver to do it. My reading is that the Second Bank chose the moment of the panic and that the fall in prices would have come without it. The data shows the timing and not the cause.
 
-Prices kept drifting down for most of the century that followed, falling in one year and rising in the next, and they did not pass their level of 1814 until 1920, at the end of another great war. After that the direction was up. In 2025 American consumer prices rose 2.7%, and they were about 18 times as high as in 1814.
+Prices kept drifting down for most of the century that followed, with some years up and many down, and they did not pass their level of 1814 until 1920, at the end of another great war. From the middle of the 1930s the direction was mostly up. In 2025 American consumer prices rose 2.7%, and they were about 18 times as high as in 1814.
 
 ## What America Sold Lost Half Its Price
 
@@ -111,7 +111,7 @@ data = data.loc["1810":"1830"]
 
 **Exports lost more than a third of their value in three years, while the quantities shipped kept growing.** The whole fall was a fall in price, and exports were not worth more than in 1818 again until 1833. A country that lives off one or two commodities has little defence against this, as the exporters of crude found out in [the oil price crash of 2014](/articles/oil-price-crash-2014).
 
-Next to that, imports fell even further. Since the peace of 1815 Americans had bought far more abroad than they sold, much of it British cloth on credit, and that credit ended with the price of cotton.
+Next to that, imports fell even further. Since the peace of 1815 Americans had bought far more abroad than they sold, much of it British cloth on credit, and that credit ended when the price of cotton fell.
 
 The debts that had been made at the old prices stayed. The government sold its western land on credit, with a quarter paid at purchase, and by 1819 the buyers owed the Treasury about as much as the whole federal government took in that year.[^rothbard] New sales almost stopped. Congress gave way early in 1821 and let the buyers hand back the land they had not paid for and keep the rest.[^haulman]
 
@@ -157,11 +157,11 @@ marked_in_1819 = crises.columns[crises.loc["1819"] == 1]
 
 GDP in dollars was about a third lower in 1820 than in 1814, while the volume of what the country produced kept growing, if a little more slowly than its population. The database doesn't count 1819 as a banking crisis year in the United States at all.
 
-A note of caution is due here. Before the war the cities held 7% of the population, so an estimate of output for these years is mostly an estimate of what the farms grew. A farm grows the same crop when the price halves, and the estimate hardly moves, while the people who lived off money, the merchants, the craftsmen and anyone with a mortgage, could lose everything. Both are true of 1819. The figure for the country is the right one for what it produced and the wrong one for how the panic felt in Philadelphia.
+A note of caution is due here. Before the war the cities held 7% of the population, so an estimate of output for these years is mostly an estimate of what the farms grew. A farm grows the same crop when the price halves, so the estimate hardly moves. The people who lived off money, such as merchants, craftsmen and anyone with a mortgage, could still lose everything. Both are true of 1819. The figure for the country is the right one for what it produced and the wrong one for how the panic felt in Philadelphia.
 
 ## Then and Now: After 1920 the Same Fall Took Two Years
 
-A century later the United States went through the same sequence after another war. Prices rose by more than four fifths during the First World War, and in 1920 the Federal Reserve made credit dearer to bring them down, with the discount rate in New York at 7% from early June.[^fraser] Both falls, each from the year prices were highest:
+A century later the United States went through the same sequence after another war. Prices rose by more than four fifths from 1916 to 1920, during and just after the First World War, and in 1920 the Federal Reserve made credit dearer to bring them down, with the discount rate in New York at 7% from early June.[^fraser] Both falls, each from the year prices were highest:
 
 {% capture code_then_now %}
 ```python
@@ -200,9 +200,11 @@ years_below_year_0 = output.loc[1:].lt(100).sum()
 {% endcapture %}
 {% include ft-chart.html id="p19-1920" src="/assets/data/article-charts.json" label="Consumer prices, real GDP per person and exports as a share of GDP in the United States, by years from 1814 and from 1920" code=code_then_now mcp="What were the yearly inflation rate, real GDP per capita, exports and gross domestic product of the United States in each year from 1810 to 1822 and from 1916 to 1928 according to the Global Macro Database?" %}
 
-**After 1920 prices fell for two years and then stopped, where after 1814 they kept falling for seven.** Output dropped harder at first, by about 4% per person in 1921, and two years later it was well above its level of 1920. After 1814 it stayed below the level of that year for nine years. Exports are where the two episodes look most alike: after 1920 they lost about half their value in two years.
+**After 1920 prices fell for two years and then stopped, where after 1814 they kept falling for seven.** Output dropped harder at first, by about 4% per person in 1921, and two years later it was well above its level of 1920. After 1814 it stayed below the level of that year for nine years. Exports are where the two episodes look most alike. As a share of GDP they fell from about a tenth to about 6% both times, between 1818 and 1821 and again between 1920 and 1922.
 
-I would not conclude from this that a slow fall is the kinder one, because the debtor of 1819 already had four years of falling prices behind him when the Bank called in its loans. For a professional the two episodes point to the same three series: the price of what a country exports next to its consumer prices, the debts that were made while that price was high, and the reserve of the bank that has to defend the currency. In the summer of 1818 the crop prices were near their top, the land debts were large and the Bank's coin was running low. The finding that output hardly fell rests on estimates made long afterwards, and better figures for the towns would deepen the fall of 1819 without changing that most of it was a price.
+I would not conclude from this that a slow fall is the kinder one, because the debtor of 1819 already had four years of falling prices behind him when the Bank called in its loans.
+
+For a professional the two episodes point to the same three series: the price of what a country exports next to its consumer prices, the debts that were made while that price was high, and the reserve of the bank that has to defend the currency. In the summer of 1818 the crop prices were near their top, the land debts were large and the Bank's coin was running low. The finding that output hardly fell rests on estimates made long afterwards, and better figures for the towns would show a deeper fall in 1819. Even so, most of that fall would still be a fall in prices.
 
 [^fedhistory]: [Federal Reserve History, The Second Bank of the United States](https://www.federalreservehistory.org/essays/second-bank-of-the-us){:target="_blank"}
 [^rothbard]: [Murray Rothbard, The Panic of 1819: Reactions and Policies (1962), chapter 1](https://cdn.mises.org/The%20Panic%20of%201819%20Reactions%20and%20Policies_2.pdf){:target="_blank"}

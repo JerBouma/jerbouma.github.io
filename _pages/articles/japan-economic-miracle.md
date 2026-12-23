@@ -23,13 +23,13 @@ cover:
   license: "https://creativecommons.org/licenses/by/2.0/"
 ---
 
-In the summer of 1960 Tokyo had just seen the largest street protests since the war, against the renewed security treaty with the United States, and the prime minister who had pushed the treaty through resigned. His successor, Hayato Ikeda, put a very different goal in front of the country. At the end of that year his cabinet adopted the National Income Doubling Plan, which set out to double Japan's national product within ten years.[^ikeda]
+In the summer of 1960 Tokyo had just seen the largest street protests since the war, against the renewed security treaty with the United States. The prime minister who had pushed the treaty through had resigned. His successor, Hayato Ikeda, put a very different goal in front of the country. At the end of that year his cabinet adopted the National Income Doubling Plan, which set out to double Japan's national product within ten years.[^ikeda]
 
-Doubling in a decade takes growth of about 7% a year, and Japan was still far poorer than the United States, with a large part of its people working on farms. This is the story of how Japan beat that goal, where the money for it came from, and why the fast years ended in 1973 and did not come back. The figures are the yearly series of the Global Macro Database, with the Nikkei 225 for the stock market and China for a comparison at the end.
+Doubling in a decade takes growth of about 7% a year. Japan was still far poorer than the United States, with a large part of its people working on farms. This is the story of how Japan beat that goal, where the money for it came from, and why the fast years ended in 1973 and did not come back. The figures are the yearly series of the Global Macro Database, with the Nikkei 225 for the stock market and China for a comparison at the end.
 
 ## The Postwar Years Were Over
 
-By the middle of the 1950s the rebuilding after the war was done. The government's Economic White Paper of 1956 said so in a sentence that became famous, "it is no longer the postwar period", and meant it as a warning. The easy growth of repairing what had been destroyed was used up, and growth from then on would have to come from something new.[^whitepaper] Real GDP is output with the rise in prices taken out, and what followed was faster than the repair years:
+By the middle of the 1950s the rebuilding after the war was done. The government's Economic White Paper of 1956 said so in a sentence that became famous, "it is no longer the postwar period", and meant it as a warning. The easy growth of repairing what had been destroyed was used up, and growth from then on would have to come from something new.[^whitepaper] Real GDP is output with the rise in prices taken out. Measured that way, growth did not slow down:
 
 {% capture code_growth %}
 ```python
@@ -111,11 +111,11 @@ investment_per_point_of_growth = pd.DataFrame(
 
 A country can only invest what it does not consume or borrow abroad, and Japan borrowed little. Much of the money came from households, which saved a growing part of their income and kept it in the banks, and the banks lent it on to the factories.[^horioka] Exports stayed small next to that, smaller as a share of the economy than West Germany's. They mattered all the same. A country without oil, iron ore or much farmland has to pay for what it imports, and with the yen fixed against the dollar, exports had to keep pace with the economy. They did that and little more, so most of what the new factories made was bought in Japan itself.
 
-The money was also used well. Each point of growth took less investment in Japan than in West Germany or the United States, and my reading is that this was the advantage of being behind. The machines and methods already existed elsewhere and could be bought or licensed, and every worker who left a rice field for a factory produced several times as much as before. In the twenty years to 1975 the share of working people in farming, forestry and fishing fell by two thirds.[^census] The data shows how much was invested and how fast output grew, and the reasons come from the literature at the end of this article.
+The money was also used well. Each percentage point of growth took less investment in Japan than in West Germany or the United States, and my reading is that this was the advantage of being behind. The machines and methods already existed elsewhere and could be bought or licensed, and every worker who left a rice field for a factory produced several times as much as before. In the twenty years to 1975 the share of working people in farming, forestry and fishing fell by two thirds.[^census] The data shows how much was invested and how fast output grew, and the reasons come from the literature at the end of this article.
 
 ## Within Two Years the Old Conditions Were Gone
 
-The miracle had rested on a fixed yen, stable prices and cheap oil. In the summer of 1971 the United States stopped exchanging dollars for gold, the yen was revalued from its rate of 360 to the dollar at the end of that year, and early in 1973 it was left to float.[^yen] In 1973 money was easy and land prices boomed, and consumer prices were already rising fast. Then came the oil. Japan imported nearly all of its oil,[^imports] and in October 1973, during the war between Israel and its Arab neighbours, the Arab producers cut their supplies and the price of oil quadrupled.[^oil] The Bank of Japan raised its discount rate five times that year.[^boj] Within a year the shocks reached the shops:
+The miracle had rested on a fixed yen, stable prices and cheap oil. In the summer of 1971 the United States stopped exchanging dollars for gold. At the end of that year the yen was revalued from its rate of 360 to the dollar, and early in 1973 it was left to float.[^yen] In 1973 money was easy and land prices boomed, and consumer prices were already rising fast. Then came the oil. Japan imported nearly all of its oil,[^imports] and in October 1973, during the war between Israel and its Arab neighbours, the Arab producers cut their supplies and the price of oil quadrupled.[^oil] The Bank of Japan raised its discount rate five times that year.[^boj] Within a year the shocks reached the shops:
 
 {% capture code_after %}
 ```python
@@ -166,7 +166,7 @@ Share prices had seen the end of something before the oil crisis began. The Nikk
 
 ## Japan Kept Building After 1973
 
-Every rich economy slowed after 1973, which is the argument for blaming oil. Japan slowed the most of the three, even though it stayed the fastest of them. **Investment hardly fell, yet each new factory, road or office now added about half as much output as it used to.**
+Every rich economy slowed after 1973, which is the argument for blaming oil. Japan slowed the most of the three, even though it stayed the fastest of them. **Investment fell far less than growth did, so each new factory, road or office now added about half as much output as it used to.**
 
 I read the oil crisis as the event that set the date, and I think the slowdown would have come without it. Measured in dollars, output per person in Japan went from about a tenth of the American level in 1955 to about three fifths in 1973. There was far less left to copy, and far fewer farmers left to move into factories. A note of caution is due here, because the stronger yen flatters that last comparison, and the data shows the timing of the break and not its cause.
 
@@ -219,7 +219,9 @@ china_investment_per_point_of_growth = (
 
 The two slowdowns do not look alike, though. Japan's growth broke in a single year, from a boom in 1973 to a fall in 1974. China's declined a little almost every year after 2011, without a recession. Exports are the other difference. Japan sold only a small part of its output abroad in its fast years, while China sold a far larger part, above all in the years after it [entered the World Trade Organization](/articles/china-wto-accession).
 
-China's slowdown makes it hard to keep oil as the whole explanation for Japan's. Barry Eichengreen, Donghyun Park and Kwanho Shin studied fast-growing economies that slowed down and found that the slowdown typically comes once income per person reaches a certain level. In Japan the oil crisis came on top of that. For a professional, the series to watch is the investment share next to the growth rate. When the same growth takes more and more investment, it is being bought at a higher price, and in both countries the growth rate gave way while the investment share stayed high. It is a rough measure, since it counts houses and roads the same as machines, and for China it rests on growth figures that are smoother than those of any other large economy.
+China's slowdown makes it hard to keep oil as the whole explanation for Japan's. Barry Eichengreen, Donghyun Park and Kwanho Shin studied fast-growing economies that slowed down and found that the slowdown typically comes once income per person reaches a certain level. In Japan the oil crisis came on top of that.
+
+For a professional, the series to watch is the investment share next to the growth rate. When the same growth takes more and more investment, it is being bought at a higher price, and in both countries the growth rate gave way while the investment share stayed high. It is a rough measure, since it counts houses and roads the same as machines, and for China it rests on growth figures that are smoother than those of any other large economy.
 
 [^ikeda]: [National Archives of Japan, the National Income Doubling Plan of 1960](https://www.archives.go.jp/exhibition/permanent_exhibition/pdf/doc191.pdf){:target="_blank"}
 [^whitepaper]: [Economic Planning Agency, Economic White Paper of 1956](https://www5.cao.go.jp/keizai3/keizaiwp/wp-je56/wp-je56-010501.html){:target="_blank"}
