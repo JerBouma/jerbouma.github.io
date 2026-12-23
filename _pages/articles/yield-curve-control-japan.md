@@ -24,7 +24,7 @@ cover:
   license: "https://creativecommons.org/publicdomain/zero/1.0/"
 ---
 
-For most of the years since its bubble burst in the early 1990s, Japan lived with low growth and prices that hardly rose or even fell. In 2013 the Bank of Japan set out to change that by buying government bonds on a large scale, and in early 2016 it went a step further and started to charge banks for part of the money they kept with it. Neither brought inflation to the 2% the Bank was aiming for.[^assessment] In September 2016 it tried something new. It named the yield it wanted on the 10-year government bond.[^framework] A bond's yield is the yearly return an investor earns by buying it and holding it, and the more investors pay for the bond, the lower that yield is.
+For most of the years since its bubble burst in the early 1990s, Japan lived with low growth and prices that hardly rose or even fell. In 2013 the Bank of Japan set out to change that by buying government bonds on a large scale, and in early 2016 it went a step further and started to charge banks for part of the money they kept with it. Neither brought inflation to the 2% the Bank was aiming for.[^assessment] In September 2016 it tried something new. A bond's yield is the yearly return an investor earns by buying it and holding it, and the more investors pay for the bond, the lower that yield is. The Bank named the yield it wanted on the 10-year government bond.[^framework]
 
 That raises two questions. How does a central bank hold a price in one of the largest bond markets in the world, and what does it cost to do so? This is the story of the six years in which that promise held with surprisingly little effort, and of the year in which the bill arrived.
 

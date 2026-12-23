@@ -113,7 +113,7 @@ The bank came back slowly, and in a different shape. From 2012 it cut back its i
 
 First Republic Bank in San Francisco also lived on rich clients. It lent them mortgages on their homes and held their deposits, and at the end of 2022 about two thirds of those deposits were above the $250,000 that American deposit insurance covers. When [Silicon Valley Bank failed](/articles/silicon-valley-bank-collapse-2023) on 10 March 2023, First Republic's clients feared the same would happen to their bank and moved their money. A week later eleven large American banks put $30 billion of deposits into First Republic to calm things down. It held out for a few weeks, but its results of 24 April showed how much it had lost, and a second run followed.[^oig]
 
-The share price tells how it ended:
+Within two months almost nothing was left of its shares:
 
 {% capture code_then_now %}
 ```python
