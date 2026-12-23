@@ -29,7 +29,7 @@ This is where they come in during a single task:
 
 {% include mf-lanes.html %}
 
-Let the agent explain its design choices in the pull request, and keep merging and releasing to yourself. The same discipline applies to the project around the code: a lock file for the packages, the same checks on your machine and on every pull request, and as few core dependencies as you can manage. On the way to production a change goes through fixed stages: check, build, development, acceptance, approval and production. Build the package once and promote exactly that one, so what was tested is what runs. Going back means releasing an earlier version again.
+Let the agent explain its design choices in the pull request, and keep merging and releasing to yourself. The same discipline applies to the project around the code: a lock file for the packages, the same checks on your machine and on every pull request, and as few core dependencies as you can manage.
 
 ## Instruction Files
 
@@ -118,11 +118,11 @@ A hook is a command the tool runs by itself at a fixed moment, whether or not th
 }
 ```
 
-The script reads the command from standard input. Exit code 2 blocks it and sends the message back to the agent, which then tries `uv add` instead. It is `.claude/hooks/block-pip.sh`, it needs [jq](https://jqlang.org/){: target="_blank"} to read that input and it has to be executable (`chmod +x`):
+The script reads the command from standard input. Exit code 2 blocks it and sends the message back to the agent, which then tries `uv add` instead. It is `.claude/hooks/block-pip.sh`, it uses Python to read that input and it has to be executable (`chmod +x`):
 
 ```bash
 #!/bin/bash
-COMMAND=$(jq -er '.tool_input.command // ""') || exit 2
+COMMAND=$(python3 -c 'import json, sys; print(json.load(sys.stdin)["tool_input"]["command"])') || exit 2
 if echo "$COMMAND" | grep -qE '(^|[;&|[:space:]])pip3?[[:space:]]+install'; then
   echo "Blocked: use 'uv add <package>' instead of pip install." >&2
   exit 2
@@ -163,6 +163,6 @@ It is one of many. There are hosted servers for documents, databases, project to
 
 Keys never go in this file, because it is committed with the project. Where a server needs one, the tool asks you to sign in or reads it from an environment variable. Only connect servers you trust, and be careful with servers that can change data as well as read it, because an agent that can write to a data source can also write the wrong figure into it.
 
-After each change, review the diff with the [checklist](/modelling/structure-your-model#reviewing-ai-written-code). The next chapter takes the same project into three models, built end to end.
+After each change, review the diff with the [checklist](/modelling/structure-your-model#reviewing-ai-written-code). The next chapter [takes the project into production](/modelling/production).
 
 {% include tips-script.html %}

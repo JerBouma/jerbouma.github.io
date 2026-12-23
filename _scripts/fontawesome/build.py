@@ -34,7 +34,12 @@ if THEME:
 used = set()
 for path in sources:
     if os.path.isfile(path):
-        used |= set(re.findall(r"\bfa-([a-z0-9-]+)", open(path, encoding="utf-8", errors="ignore").read()))
+        text = open(path, encoding="utf-8", errors="ignore").read()
+        used |= set(re.findall(r"\bfa-([a-z0-9-]+)", text))
+        # includes that take the icon as data: items="name~Title~...|name~..." and icon="name"
+        for value in re.findall(r'\b(?:items|stages)="([^"]*)"', text):
+            used |= {entry.split("~")[0].strip() for entry in value.split("|")}
+        used |= set(re.findall(r'\bicon[=:] *"?([a-z0-9-]+)', text))
 
 css = open(os.path.join(FA, "css", "all.css"), encoding="utf-8").read()
 # split into top-level rules (all.css has no nested blocks except @keyframes/@media,

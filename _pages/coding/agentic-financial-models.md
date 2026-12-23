@@ -18,17 +18,13 @@ sidebar:
 
 This chapter first asks what a model has to achieve to be worth building, and then works through three of them: a factor model that explains where a return comes from, a hedging model that removes a risk, and an ALM scenario analysis that shows what happens to a balance sheet. Each of the three is plain code for the numbers, with an agent on top that calls the code and explains the result. The agent never calculates.
 
+A model in one of these forms is only a production model when everything around it is in place. Until then it is a prototype, however good its answers look. These are the five gates from [Getting Started](/modelling/getting-started#ai-or-logic), with where the guide settles each:
+
+{% include mf-gates.html items="Data~~Is the data there, clean and allowed to be used?~Data engineering~/modelling/production#data-engineering|Technical~~Can the model be built and run reliably?~Structure, setup and releases~/modelling/production#releases-and-containers|Operational~~Does it fit how the team works?~Jobs and the app~/modelling/production#scheduled-jobs|Regulatory~~Is it allowed, and can it be explained?~Governance~/modelling/governance|Strategic~~Does it serve what the firm wants to be good at?~The business case below~#is-a-model-worth-building" %}
+
 An answer from any of them is judged on three properties:
 
 {% include mf-cards.html cols="3" tone="agent" items="check~Correct~The number matches theory or a reported figure.|fingerprint~Consistent~The same question gives the same numbers, because they come from code and not from a fresh guess.|shield-halved~Reliable~The system flags what does not fit and asks, instead of filling the gap with a plausible value." %}
-
-## How a Language Model Reads Text {#how-a-language-model-works}
-
-A language model works on text that has been turned into {% include tip.html t="embedding" label="embeddings" %}, and it writes its answer one likely word at a time. Its context window has a size limit and a cost. It writes the most plausible text, not a verified one, so an agent can sound certain and be wrong, which is why the numbers in this chapter come from code. Reading text has four layers. Start with the first and stop as early as the question allows, because each layer costs more and is harder to check:
-
-{% include mf-ladder.html items="magnifying-glass~Word search~Counts how often words occur~Easiest to check|list-check~Topic modelling~Groups documents by the words they share|sliders~Embeddings~Compares meaning, not words|comments~Generation~Writes an answer in prose~Hardest to check" %}
-
-Models also read charts and tables, but a table is still text to them, so check its figures against the source.
 
 ## Is a Model Worth Building? {#is-a-model-worth-building}
 
@@ -90,13 +86,11 @@ Step three, the note, is where a language model writes freely. I gave Claude Son
 
 > BRK-B daily excess returns, 2005 to 2025, on the Fama and French five factors: market 0.70 (95% range 0.67 to 0.72), size -0.18 (-0.22 to -0.14), value 0.44 (0.41 to 0.48), profitability -0.22 (-0.28 to -0.16). The shares leaned towards large and value companies and away from highly profitable ones. Investment, 0.04 (-0.03 to 0.11), is indistinguishable from zero. Alpha was 4.2% a year, but its range of -2.0% to 10.4% includes zero. R squared: 0.53.
 
-On Azure and Databricks the tables sit in Delta Lake, the regression runs as a scheduled job and MLflow keeps every run. On GitHub the same script runs in GitHub Actions.
-
 ## Interest Rate Hedging: How Much Should We Hedge?
 
 A hedging model sizes a position that removes a risk without leaving a new one behind. The portfolio here is a book of EUR 500 million in twelve government and corporate bonds with 2 to 30 years to run. Rising rates lower its value, and a swap on which you pay a fixed rate gains when that happens:
 
-{% include mf-steps.html items="you~What I ask~The request names the risk, the instruments I allow and every move of the curve I want to see.~Hedge the interest rate risk of our EUR 500 million bond book. Compare one 10-year swap with four swaps of 2, 5, 10 and 30 years. Show me parallel moves of up to 2 points, a steeper and a flatter curve, moves at only the short end, only the long end and around 7 years, and wider credit spreads. Tell me which risks stay open.|logic~The code reads the book and the curve~It loads the twelve bonds and takes the euro area curve of the European Central Bank at 31 December 2025 from the Finance Toolkit. Each payment is discounted at its own point on the curve plus the spread of its bond.~~The book is worth EUR 498.5 million here, which has to match the report, with all twelve bonds in it.|logic~The code sizes the swaps~The book loses EUR 342,000 when the whole curve rises by one basis point, its DV01. One 10-year swap needs a notional of EUR 407 million to offset that. With four swaps each covers its own part of the curve, with EUR 113, 186, 191 and 43 million.~~After the hedge the DV01 adds up to zero, and with four swaps it is zero at every maturity too.|agent~The agent explains what is left~It says in words a treasurer can use where each hedge fails.~Which risks are still open after each hedge, and what would it take to close them?" %}
+{% include mf-steps.html items="you~What I ask~The request names the risk, the instruments I allow and every move of the curve I want to see.~Hedge the interest rate risk of our EUR 500 million bond book. Compare one 10-year swap with four swaps of 2, 5, 10 and 30 years. Show me parallel moves of up to 2 points, a steeper and a flatter curve, moves at only the short end, only the long end and around 7 years, and wider credit spreads. Tell me which risks stay open.|logic~The code reads the book and the curve~It loads the twelve bonds and takes the euro area curve of the European Central Bank at 31 December 2025 from the Finance Toolkit. Each payment is discounted at its own point on the curve plus the spread of its bond.~~The book is worth EUR 498.5 million here, which has to match the report, with all twelve bonds in it.|logic~The code sizes the swaps~The book loses EUR 342,000 when the whole curve rises by one basis point, its DV01. One 10-year swap needs a notional of EUR 407 million to offset that. With four swaps each covers its own part of the curve, with EUR 113, 186, 191 and 43 million.~~After the hedge the DV01 adds up to zero, and with four swaps it is also zero for each of the four key-rate moves, though not for every single point of the curve.|agent~The agent explains what is left~It says in words a treasurer can use where each hedge fails.~Which risks are still open after each hedge, and what would it take to close them?" %}
 
 Full repricing gives the result of every scenario. One swap deals with parallel moves and little else, while four swaps follow the shape of the curve:
 
@@ -286,15 +280,7 @@ The reason for all of this is in the payments, since the bonds mature a little e
 
 {% include ft-chart.html id="model-alm-cash" src="/assets/data/modelling-charts.json" label="Pensions and bond payments per year" %}
 
-**The weakest case is falling rates together with falling markets, and a rate hedge only removes the first.** The last step is yours: hedge more, hold fewer equities or accept the risk. A platform helps most here, because the data comes from several systems, every team needs the same scenarios and others check the report. The [Azure and Databricks building blocks](#azure-and-databricks-as-building-blocks) below cover each stage.
-
-## Azure and Databricks as Building Blocks
-
-In an institution the data sits in a governed platform, the code runs in a controlled environment and the language model sits behind the company's access rules. For many asset managers, insurers and banks those platforms are {% include tip.html t="azure" label="Microsoft Azure" %} and {% include tip.html t="databricks" %}, so an agentic model is designed around them. On your own, GitHub covers much of the same ground, so each stage sets the building blocks next to what you would use without them:
-
-{% include mf-platform.html stages="code~Code and release~Azure DevOps or GitHub Actions run the tests and linters on every change~Git folders linked to Azure DevOps or GitHub~GitHub, with GitHub Actions running the tests and linters on every pull request|database~Data~Azure Data Lake Storage holds the raw, cleaned and ready layers~Delta Lake tables governed in Unity Catalog, with a version history~Files in the repository or a local database, kept apart from the calculations|bolt~Running the logic~Azure Functions or Container Apps~Lakeflow Jobs on a schedule~A scheduled GitHub Actions workflow, or a script on your own machine|robot~Language models and agents~Microsoft Foundry, behind your own tenant~Agent Bricks, with your own data rules~Claude Code, Codex or GitHub Copilot, with their own subscription or API|key~Secrets and access~Azure Key Vault and Microsoft Entra ID~Access to data set in Unity Catalog~GitHub secrets and environment variables, never in the code|gauge~Evaluation and monitoring~Azure Monitor logs the calls the agent sends it~MLflow tracks the evaluation set on every change~The evaluation set in the repository, run by GitHub Actions, with MLflow if you want to track runs" loop="Every change goes around again: the tests, the data, the run, the agent, the access and the evaluation are checked before the next release." %}
-
-The data itself has three layers: raw, cleaned and ready for use. Raw data never changes, so everything after it can be rebuilt. Columns, types and limits are checked on the way in and on the way out, and a manual correction is a row of data with a reason and an owner. For the share-picking model the raw statements stay as they arrived, whatever is later corrected in them.
+**The weakest case is falling rates together with falling markets, and a rate hedge only removes the first.** The last step is yours: hedge more, hold fewer equities or accept the risk. A platform helps most here, because the data comes from several systems, every team needs the same scenarios and others check the report. [From Project to Production](/modelling/production) covers each part of that.
 
 ## What Comes Next
 

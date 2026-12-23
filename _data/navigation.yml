@@ -26,6 +26,8 @@ main:
         url: /modelling/structure-your-model
       - title: Setting up your Project
         url: /modelling/setting-up-your-project
+      - title: From Project to Production
+        url: /modelling/production
       - title: Agentic Financial Models
         url: /modelling/agentic-financial-models
       - title: Governance
@@ -4265,11 +4267,28 @@ modelling:
         url: /modelling/setting-up-your-project#hooks
       - title: "MCP Servers"
         url: /modelling/setting-up-your-project#mcp-servers
+  - title: "From Project to Production"
+    url: /modelling/production
+    children:
+      - title: "Data Engineering"
+        url: /modelling/production#data-engineering
+      - title: "Releases and Containers"
+        url: /modelling/production#releases-and-containers
+      - title: "Scheduled Jobs"
+        url: /modelling/production#scheduled-jobs
+      - title: "Where the Agent Lives"
+        url: /modelling/production#where-the-agent-lives
+      - title: "Authorization"
+        url: /modelling/production#authorization
+      - title: "Evaluation and Monitoring"
+        url: /modelling/production#evaluation-and-monitoring
+      - title: "The App"
+        url: /modelling/production#the-app
+      - title: "A Hobby Project"
+        url: /modelling/production#the-same-for-a-hobby-project
   - title: "Agentic Financial Models"
     url: /modelling/agentic-financial-models
     children:
-      - title: "How a Language Model Works"
-        url: /modelling/agentic-financial-models#how-a-language-model-works
       - title: "Is a Model Worth Building?"
         url: /modelling/agentic-financial-models#is-a-model-worth-building
       - title: "A Factor Model"
@@ -4278,8 +4297,6 @@ modelling:
         url: /modelling/agentic-financial-models#interest-rate-hedging-how-much-should-we-hedge
       - title: "ALM Scenario Analysis"
         url: /modelling/agentic-financial-models#alm-scenario-analysis-can-we-meet-the-liabilities
-      - title: "Azure and Databricks as Building Blocks"
-        url: /modelling/agentic-financial-models#azure-and-databricks-as-building-blocks
       - title: "What Comes Next"
         url: /modelling/agentic-financial-models#what-comes-next
   - title: "Governance"

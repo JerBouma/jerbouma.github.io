@@ -242,3 +242,8 @@ finance-toolkit:
   text: My open-source package with 1400+ financial metrics, such as ratios, valuation and risk measures, each with its formula written out.
   url: /projects/financetoolkit
   link: Finance Toolkit
+container:
+  name: Container
+  text: A package that holds an application together with Python, its libraries and settings, so it runs the same on every machine.
+  url: https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/
+  link: docs.docker.com

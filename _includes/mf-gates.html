@@ -3,6 +3,6 @@ items: "Gate~Owner~Question|..." {%- endcomment -%}
 <ol class="mf-gates">
   {%- assign items = include.items | split: "|" -%}
   {%- for it in items %}{% assign f = it | split: "~" %}
-  <li><b>{{ f[0] }}</b><span>{{ f[2] }}</span><em><i class="fas fa-user" aria-hidden="true"></i> {{ f[1] }}</em></li>
+  <li><b>{{ f[0] }}</b><span>{{ f[2] }}</span>{%- if f[3] %}<em><a href="{{ f[4] }}">{{ f[3] }}</a></em>{% else %}<em><i class="fas fa-user" aria-hidden="true"></i> {{ f[1] }}</em>{% endif %}</li>
   {%- endfor %}
 </ol>
