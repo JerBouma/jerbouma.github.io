@@ -107,7 +107,7 @@ in_2025 = share.loc["2025"]
 
 **By 1932 trade was a smaller part of the American economy than in any year since at least 1900.**
 
-Had trade only followed the economy down, its share would have stayed where it was. Instead exports went from almost 6% of GDP to just over 3%, and that part did not come back when the economy recovered. In 1934 Congress gave the president the power to lower duties in agreements with other countries one by one,[^cfr] which slowly began to undo the act. Even so, apart from the years of aid to Europe after the war, exports stayed below their share of 1929 until the early 1970s. The tariff of 1930 stands at the start of those forty years, next to the depression and the war.
+Had trade only followed the economy down, its share would have stayed where it was. Instead exports went from almost 6% of GDP to just over 3%, and that part did not come back when the economy recovered. In 1934 Congress gave the president the power to lower duties in agreements with other countries one by one,[^cfr] which slowly began to undo the act. Even so, apart from the years of aid to Europe after the war, exports stayed below their share of 1929 until the early 1970s. The tariff of 1930 stands at the start of that period of about forty years, next to the depression and the war.
 
 After that, trade became a far larger part of the American economy. In 2025 exports were about 11% of GDP, almost twice their share of 1929, and imports about 14%.
 
