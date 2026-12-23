@@ -26,7 +26,17 @@
   // A very long formula would shrink until it can't be read, so before it is drawn its sums go
   // one term per line, also inside a fraction. A phone does that much sooner than a wide screen.
   function narrowFormula(tex, inStep, limit) {
-    function seen(s) { return s.replace(/\\(?:cdot|times)/g, "*").replace(/\\(?:text|frac|quad)|[{}\\_^]/g, "").length; }
+    // about how many characters wide a formula is drawn; on a wide screen a fraction counts as its
+    // longer half and the bars and sizing commands count as what they show, so "Name = fraction" stays one line
+    function wide(s) {
+      var k = s.indexOf("\\frac{"), top = k > -1 && group(s, k + 5), low = top && s[top[1]] === "{" && group(s, top[1]);
+      if (low) return wide(s.slice(0, k) + (seen(top[0]) > seen(low[0]) ? top[0] : low[0]) + s.slice(low[1]));
+      return s.replace(/\\(?:left|right)(?![a-z])/g, "").replace(/\\[lr]vert/g, "|");
+    }
+    function seen(s) {
+      if (limit > 34) s = wide(s);
+      return s.replace(/\\(?:cdot|times)/g, "*").replace(/\\(?:text|frac|quad)|[{}\\_^]/g, "").length;
+    }
     // at the plus and minus signs; a term is cut at its multiplications only when it is still too long
     function split(s, long) {
       return cut(s, false).reduce(function (out, term) { return out.concat(seen(term) > long ? cut(term, true) : term); }, []);
@@ -86,7 +96,7 @@
     startup: {
       ready: function () {
         MathJax.startup.defaultReady();
-        var limit = window.matchMedia("(max-width: 600px)").matches ? 34 : 90;
+        var limit = window.matchMedia("(max-width: 600px)").matches ? 34 : 100;
         MathJax.startup.document.inputJax[0].preFilters.add(function (data) {
           var math = data.math, node = math.start && math.start.node;
           if (math.display) math.math = narrowFormula(math.math, !!(node && node.parentElement && node.parentElement.closest(".docs-formula__step")), limit);
