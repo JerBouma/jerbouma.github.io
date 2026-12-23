@@ -4,7 +4,7 @@ seo_title: "1994 Bond Market Crash: How a Quarter-Point Hike Cost 16%"
 date: 2027-06-29 15:00:00 +0200
 last_modified_at: 2027-03-16
 permalink: /articles/bond-market-crash-1994
-excerpt: "Early in 1994 the Federal Reserve raised its interest rate by the smallest step it uses. Many owners of bonds had bought them with borrowed money, and it became one of the worst years bonds had known."
+excerpt: "Early in 1994 the Federal Reserve raised its interest rate by the smallest step it uses. Many owners of bonds had bought them with borrowed money, and 1994 became one of the worst years bonds had known."
 description: "The 1994 bond market crash explained with daily Treasury yields: a quarter-point hike, a 10-year yield up 2.24 points to 8.05% and a 15.9% loss on 30-year bonds."
 layout: single
 classes: wide-sidebar article-document
@@ -24,7 +24,7 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-At the start of 1994 the American economy was doing well again. The recession of 1990 and 1991 was over, unemployment was coming down and prices were rising slowly. Owners of bonds had even more reason to be content, since interest rates had been falling for years, and a bond that pays a fixed interest becomes worth more when new bonds pay less.
+At the start of 1994 the American economy was doing well again. The recession of 1990 and 1991 was over, unemployment was coming down and prices were rising slowly. Owners of bonds had even more reason to be content, since interest rates had been falling for years, and a bond that pays a fixed interest becomes worth more when new bonds pay less. The reverse holds as well: when rates rise, the bonds that people already own lose value.
 
 On a Friday early in February the Federal Reserve, the American central bank, raised its interest rate by a quarter of a percentage point. By the autumn Fortune magazine was writing about the great bond massacre.[^fortune] How could such a small step do so much damage? A large part of the answer lies in what investors had been doing in the years before.
 
@@ -32,13 +32,13 @@ On a Friday early in February the Federal Reserve, the American central bank, ra
 
 To help the economy out of the recession, the Fed had cut its rate time and again, until it stood at 3% in the autumn of 1992. It then left it there for more than a year. Long-term bonds paid quite a bit more than that, and this gap was an invitation. An investor could borrow for a short period at the low rate, buy long-term bonds with the money and keep the difference. This is referred to as the carry trade.
 
-**It worked for as long as interest rates stayed low, and almost everyone seemed to be doing it.** Hedge funds, banks and securities firms all took part, and some of them put up only one or two cents of their own for every dollar of bonds.[^fortune] Their buying pushed bond prices up further, which made the trade look even better. When American bonds no longer paid enough, they went looking in Europe and Latin America.
+**It worked for as long as interest rates stayed low, and almost everyone seemed to be doing it.** Hedge funds, banks and securities firms all took part, and some of them put up only one or two cents of their own for every dollar of bonds.[^fortune] Their buying pushed bond prices up further, which made the trade look even better. When American bonds no longer paid enough, investors went looking in Europe and Latin America.
 
 The weak spot was the borrowed money. Someone who owns a bond outright can sit out a fall in its price. Someone who borrowed nearly all of it gets a call from the lender, who wants more cash straight away.
 
 ## Greenspan Chose the Smallest Step
 
-By the winter the economy was growing fast, and the Fed worried that inflation would follow. Nothing in the price figures showed it yet, so it would be acting before there was a problem to point at.[^richmond] Alan Greenspan, its chairman, had told Congress in January that rates were abnormally low and would have to go up at some point.
+By the winter the economy was growing fast, and the Fed worried that inflation would follow. Nothing in the price figures showed it yet, so by raising its rate the Fed would be acting before there was a problem to point at.[^richmond] Alan Greenspan, its chairman, had told Congress in January that rates were abnormally low and would have to go up at some point.
 
 At the meeting itself several members wanted to start with half a point. Greenspan talked them out of it. "I've been around a long time watching markets behave," he said, and half a point had "a very high probability of cracking these markets".[^greenspan] They settled on a quarter, and for the first time the committee announced its decision straight after the meeting, in a statement of a few lines that spoke of a "small increase" in short-term interest rates.[^statement] The daily changes in the yield on 10-year government bonds, the interest an investor earns by buying them at that day's price:
 
@@ -70,11 +70,11 @@ beyond_two = {year: (multiple.loc[f"{year}-01-01":f"{year}-12-31"].abs() > 2).su
 
 **The first day was a bad one for bondholders, though they had seen days like it before.**
 
-What made 1994 different was how often such days came back. Days with a large rise in yields were about three times as common as in 1993. The worst one came around Easter, when a strong report on new jobs came out on Good Friday and the yield had jumped by the Monday after it.
+What made 1994 different was how often such days came back. Days with a large rise in yields were about three times as common as in 1993. The worst one came around Easter, when a strong report on new jobs came out on Good Friday. By the Monday after it, the yield had jumped.
 
 ## The Selling Fed on Itself
 
-When yields rise, the prices of existing bonds fall, and the lenders behind the carry trade started to ask for their cash. Many investors did not have it, so they sold bonds, which pushed prices down again and brought the next call. Yields on government bonds with 2, 10 and 30 years to run:
+As yields rose and bond prices fell, the lenders behind the carry trade started to ask for their cash. Many investors did not have it, so they sold bonds, which pushed prices down again and brought the next call. Yields on government bonds with 2, 10 and 30 years to run:
 
 {% capture code_yields %}
 ```python
@@ -111,13 +111,13 @@ Homeowners played a part in this without knowing it. In the good years they had 
 
 The trouble showed up in places far from Washington. In March Askin Capital Management, a firm that had bet on complicated mortgage investments with borrowed money, could not meet its calls and went under.[^fortune] Steinhardt Partners, one of the big hedge funds, had bet on falling interest rates in Europe and lost about a third of its money by May. Insurers, who were simply large owners of bonds, saw the value of what they held shrink as well. The economist Merton Miller, who had won the Nobel prize, told Fortune: "I'll never understand why they call bonds 'fixed' income."[^fortune]
 
-I can't measure in the yields how much of the rise came from forced selling. The economy also grew faster than expected that year, and the Bank for International Settlements, the bank of the central banks, thought afterwards that bonds had partly been catching up with that and partly correcting an excess of the year before.[^bis]
+The yields can't tell me how much of the rise came from forced selling. The economy also grew faster than expected that year, and the Bank for International Settlements, the bank of the central banks, thought afterwards that bonds had partly been catching up with that faster growth and partly correcting an excess of the year before.[^bis]
 
 The yields of that autumn turned out to be a high point. In the three decades that followed the 10-year yield did not get back to them, and it fell below 1% when the pandemic of 2020 closed much of the economy. In December 2025 it was 4.18%.
 
 ## Nobody Knew Where the Fed Would Stop
 
-Before the first step, investors had expected about one percentage point of increases over the coming year.[^feds] The Fed ended up doing three, and it went faster as the year went on, with half a point in May and again in August, and three quarters in November. Not everyone agreed with that. Senator Paul Sarbanes accused the Fed in the summer of slowing the economy down "despite the absence of an inflation problem".[^richmond]
+Before the first step, investors had expected about one percentage point of increases over the coming year.[^feds] The Fed ended up raising its rate by three points, and it went faster as the year went on, with half a point in May and again in August, and three quarters in November. Not everyone agreed with that. Senator Paul Sarbanes accused the Fed in the summer of slowing the economy down "despite the absence of an inflation problem".[^richmond]
 
 The yield on a 2-year government bond gives an idea of what investors were thinking, because it roughly follows the rate they expect from the Fed over those two years. This yield next to the Fed's own rate:
 
@@ -153,7 +153,7 @@ rates = rates.loc["1993-01-01":"1995-12-31"]
 
 **Investors went from expecting too little to expecting too much.**
 
-By May the 2-year yield was far above the Fed's rate, and it kept running ahead for the rest of the year. Near Christmas it was close to 8%, as if the Fed would keep going for a long time. In fact there was one more increase to come, early in 1995, which took the rate to 6%. That summer the Fed was already cutting. Part of the gap may have been a reward for risk after such a bad year, and the yield alone can't tell the two apart.
+By May the 2-year yield was far above the Fed's rate, and it stayed far above it for the rest of the year. Near Christmas it was close to 8%, as if the Fed would keep going for a long time. In fact there was one more increase to come, early in 1995, which took the rate to 6%. That summer the Fed was already cutting. Part of the gap may have been extra interest that investors asked for taking a risk after such a bad year. The yield alone can't show how much was that and how much was the increases they expected.
 
 The economy came through it rather well. Growth slowed in 1995, inflation stayed low and unemployment kept falling, which is why the episode is remembered as a 'soft landing'.
 
@@ -205,15 +205,15 @@ largest_loss = returns.agg(["min", "idxmin"])
 
 **The 30-year bond had lost almost 16% by early November, and half a year later the loss was gone.**
 
-The longer a bond runs, the longer its owner is stuck with the old, lower interest, so the 2-year note hardly suffered. For the others the rescue came from falling yields in 1995, and all their owners had to do was wait.
+The longer a bond runs, the longer its owner is stuck with the old, lower interest, so the 2-year bond hardly suffered. For the 10-year and 30-year bonds the rescue came from falling yields in 1995, and all their owners had to do was wait.
 
-Orange County in California could not. Its treasurer, Robert Citron, managed one pool of money for the county and its cities, school districts and other local bodies. He had borrowed more than they had put in, betting that interest rates would keep going down, and for years it earned them more than other funds did. In 1994 he did not change course. By December the pool had lost $1.64 billion and the county filed for what was then the largest municipal bankruptcy in American history.[^orange] The bill ended up with people who had never made a bet on interest rates, as the cities and schools cut back their services.
+Orange County in California could not. Its treasurer, Robert Citron, managed one pool of money for the county and its cities, school districts and other local bodies. He had borrowed more money than they had put in, betting that interest rates would keep going down, and for years that bet earned them more than other funds did. In 1994 he did not change course. By December the pool had lost $1.64 billion and the county filed for what was then the largest municipal bankruptcy in American history.[^orange] The bill ended up with people who had never made a bet on interest rates, as the cities and schools cut back their services.
 
-In the same month Mexico ran into [a crisis of its own](/articles/tequila-crisis-1994). It had a lot of short-term debt to renew, and higher American rates had made that harder.
+In the same month Mexico ran into [a crisis of its own](/articles/tequila-crisis-1994). Mexico had a lot of short-term debt to renew, and higher American rates had made that harder.
 
 ## Then and Now: In 2022 There Was Less Interest to Soften the Fall
 
-In March 2022 the Fed started again with a quarter of a point. This time inflation was already there, the highest in forty years, after the pandemic and with a war in Ukraine driving up the price of energy. The Fed went much further within the year than it had in 1994. Both episodes from the day before the first increase:
+In March 2022 the Fed started again with a quarter of a point. This time inflation was already there. It was the highest in forty years, after the pandemic and with a war in Ukraine driving up the price of energy. The Fed went much further within the year than it had in 1994. Both episodes from the day before the first increase:
 
 {% capture code_then_now %}
 ```python
@@ -275,7 +275,7 @@ duration = {start: bond_model.get_modified_duration(100, yields.loc[start, "10 Y
 
 The difference is in where the two started. The bond of 1994 paid almost 6% a year, which made up for part of the fall in its price. The one of 2022 paid about 2%, after more than a decade of very low interest rates, so there was little to soften the blow. A bond with a low interest also reacts more strongly when yields move, because more of what the owner gets back comes at the very end.
 
-So when a central bank starts raising its rate, the size of the first step tells me very little. I would look at how much interest bonds pay at that moment and at how far the 2-year yield is above the central bank's rate, which are both published every day. I would also want to know how many bonds are held with borrowed money. That is the one that did the most harm to those caught out in 1994, and it is the hardest to see in advance.
+So when a central bank starts raising its rate, the size of the first step tells me very little. I would look at how much interest bonds pay at that moment and at how far the 2-year yield is above the central bank's rate, which are both published every day. I would also want to know how many bonds are held with borrowed money. The borrowed money is what did the most harm to those caught out in 1994, and it is also the hardest to see in advance.
 
 [^fortune]: ["The Great Bond Massacre", Fortune, 1994](https://fortune.com/article/the-great-bond-massacre-fortune-1994){:target="_blank"}
 [^richmond]: [Federal Reserve Bank of Richmond, Econ Focus on the Fed's 1994 tightening](https://www.richmondfed.org/publications/research/econ_focus/2015/q2/federal_reserve){:target="_blank"}

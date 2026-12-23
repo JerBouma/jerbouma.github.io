@@ -28,15 +28,15 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-At the end of 1999 Philip Morris had the highest dividend yield in the Dow Jones Industrial Average, about 8%, after a year in which its shares had lost more than half their value. In 2000, with dividends, they roughly doubled. Picks like that made the Dogs of the Dow famous: at the end of each year, buy the ten Dow members with the highest dividend yields, hold them at equal weights for a year, and repeat.
+At the end of 1999 Philip Morris had the highest dividend yield in the Dow Jones Industrial Average, an index of thirty large American companies. The yield is the yearly dividend divided by the share price, and for Philip Morris it was about 8%, after a year in which its shares had lost more than half their value. In 2000, with dividends, they roughly doubled. Picks like that made the Dogs of the Dow famous: at the end of each year, put the same amount in each of the ten Dow members with the highest dividend yields, hold them for a year, and repeat.
 
-Did the rule beat the Dow? Not in the years for which the data is close to complete. From 2010 to 2025 the ten highest yields returned about 11.8% a year, a little more than half a point less than all thirty members held at equal weights. Before 2010 the dogs were well ahead, but the data for that decade misses three members of the Dow, so that lead can't be relied on.
+Did the rule beat the Dow? Not in the years for which the data is close to complete. From 2010 to 2025 the ten highest yields returned about 11.8% a year, a little more than half a point less than all thirty members with the same amount in each. Before 2010 the dogs were well ahead, but the data for that decade misses three members of the Dow, so that lead can't be relied on.
 
-The question matters because the rule is the simplest form of buying high-yield, out-of-favour shares, which many income funds do in one way or another. I use the members of the Dow at the end of every year from 1999 and their prices and dividends to 2025. The test covers one rule on thirty large companies. It does not question that dividends are a large part of what shares return, or that cheap shares have earned more than expensive ones across thousands of companies over the long run.
+The question matters because this rule is the simplest way to buy high-yield shares that have fallen out of favour, something many income funds do in one way or another. I use the members of the Dow at the end of every year from 1999 and their prices and dividends to 2025. The test covers one rule on thirty large companies. It does not question that dividends are a large part of what shares return, or that cheap shares have earned more than expensive ones across thousands of companies over the long run.
 
 ## A Well-Known Rule Fell Slightly Behind the Dow
 
-Michael O'Higgins made the rule popular in Beating the Dow, written with John Downes and published in 1991.[^ohiggins] The thinking is that the Dow holds large, established companies that rarely go under. A high yield then usually means a price that has fallen for reasons that pass, and buying the ten highest yields means buying the blue chips that are out of favour and waiting for them to recover.
+Michael O'Higgins made the rule popular in Beating the Dow, written with John Downes and published in 1991.[^ohiggins] The thinking is that the Dow holds large, established companies that rarely go under. A high yield then usually means a price that has fallen for reasons that pass, and buying the ten highest yields means buying the blue chips (large, well-known companies) that are out of favour and waiting for them to recover.
 
 The academic tests came soon after. Grant McQueen, Kay Shields and Steven Thorley found that the ten highest yields did earn more than all thirty Dow stocks from 1946 to 1995, but that the lead was gone once their higher risk, the extra trading and the tax on their larger dividends were counted.[^mst] Mark Hirschey reached the same verdict for 1961 to 1998.[^hirschey] The textbook reason to doubt the rule is older still. Merton Miller and Franco Modigliani showed in 1961 that, in a market without taxes and trading costs, how a company splits its profit between dividends and reinvestment does not change what its shares are worth.[^mm] A high yield on its own is then no reason to expect a higher return.
 
@@ -117,11 +117,11 @@ print(growth.iloc[-1].round(2), per_year.round(4))
 {% endcapture %}
 {% include ft-chart.html id="dot-growth" src="/assets/data/article-charts.json" label="Growth of 1 dollar in the ten highest-yielding Dow stocks, all Dow members and the Dow fund, 2009 to 2025" code=code_growth mcp="Which ten members of the Dow Jones Industrial Average had the highest dividend yield on 31 December 2024, and what was the 2025 total return of each of them, of all thirty members and of DIA?" %}
 
-**A dollar in the ten highest yields at the end of 2009 grew to about $6.00 by the end of 2025, against about $6.50 in all members.** The gap between the two swung far more from one year to the next than its small average, so the shortfall could simply be chance. The rule did not buy a calmer ride either, as the dogs rose and fell about as much as the whole Dow.
+**A dollar in the ten highest yields at the end of 2009 grew to about $6.00 by the end of 2025, against about $6.50 in all members.** From one year to the next, the gap between the two swung far more widely than its small average, so the shortfall could simply be chance. The rule did not buy a calmer ride either, as the dogs rose and fell about as much as the whole Dow.
 
 ## The Lead Belonged to the 2000s
 
-The rule's best years came right after the dot-com bubble burst in 2000, when technology shares fell for almost three years:
+The dogs stayed ahead all through the dot-com bust that began in 2000, when technology shares fell for almost three years:
 
 {% capture code_gap %}
 ```python
@@ -198,15 +198,15 @@ print(gap.round(4), (gap.loc[2010:] > 0).sum(), round(t_value, 2))
 {% endcapture %}
 {% include ft-chart.html id="dot-gap" src="/assets/data/article-charts.json" label="Return of the ten highest-yielding Dow stocks minus all Dow members, each year from 2000 to 2025" code=code_gap mcp="For each year from 2009 to 2024, which ten members of the Dow Jones Industrial Average had the highest dividend yield on the last trading day, and how much more or less did they return at equal weights in the next year than all members?" %}
 
-**From 2000 to 2009 the dogs returned about three percentage points a year more than all members.** In the bust the old-economy companies with high yields, such as a tobacco company, oil companies, industrials and banks, held up far better than the technology shares the Dow had added in 1999.
+**From 2000 to 2009 the dogs returned about three percentage points a year more than all members.** In the bust, old-economy companies with high yields, such as a tobacco company, oil companies, industrials and banks, held up far better than the technology shares the Dow had added in 1999.
 
 That decade is also where the data is weakest. Three members of those years have no prices in it: General Motors, which went bankrupt in 2009, Kodak and the old AT&T. Leaving them out could push the result of the 2000s either way, depending on whether they would have been among the dogs or among the rest. With three of thirty companies missing, the lead of that decade can't be relied on.
 
-After 2010 it went the other way, most clearly from 2018, when the dogs fell behind by about two points a year. The rule kept holding telecoms, oil companies and drugmakers, while much of the Dow's gain came from companies that pay small dividends or none, such as Apple, Microsoft and, from 2024, Nvidia and Amazon. That is my reading of the picks, as the data shows the gap but not its cause. In 2020, when oil prices collapsed in the pandemic, Exxon Mobil was among the dogs and lost about a third of its value.
+The lead did not last. From 2018 the dogs fell behind by about two points a year. The rule kept holding telecoms, oil companies and drugmakers, while much of the Dow's gain came from companies that pay small dividends or none, such as Apple, Microsoft and, from 2024, Nvidia and Amazon. That is my reading of the picks, as the data shows the gap but not its cause. In 2020, when oil prices collapsed in the pandemic, Exxon Mobil was among the dogs and lost about a third of its value.
 
 ## The Dogs Were Last Year's Laggards
 
-A yield is the dividend divided by the price, so it rises when the price falls. In most years the ten picks had done worse than the rest of the Dow in the year before:
+Because the yield is the dividend divided by the price, it rises when the price falls. In most years the ten picks had done worse than the rest of the Dow in the year before:
 
 {% capture code_before %}
 ```python
@@ -283,13 +283,13 @@ print(lag.round(4), (lag < 0).sum(), results[["Dogs, year before", "All members,
 {% endcapture %}
 {% include ft-chart.html id="dot-before" src="/assets/data/article-charts.json" label="Return of the ten highest-yielding Dow stocks minus all Dow members in the year before they were picked, 1999 to 2024" code=code_before mcp="For each year from 2009 to 2024, which ten members of the Dow Jones Industrial Average had the highest dividend yield on the last trading day, and what was their total return in that same year against that of all members?" %}
 
-**Of the 26 sets of ten picked from 1999 to 2024, 20 had done worse than the rest of the Dow in the year before.** The rule is mostly a bet that last year's laggards among large companies catch up. Dale Domian, David Louton and Charles Mossman found that this was how it worked before the stock market crash of 1987, and that after it the high yields had often done well in the year before, so the rule was no longer picking real dogs.[^dlm] From 2000 the picks were laggards again, but the catch-up came in some years and not in others.
+**In 20 of the 26 years from 1999 to 2024, the ten picks had done worse than the rest of the Dow in the year before they were chosen.** The rule is mostly a bet that last year's laggards among large companies catch up. Dale Domian, David Louton and Charles Mossman found that the rule worked like this before the stock market crash of 1987. After the crash, the high-yield shares had often done well in the year before, so the rule was no longer picking real dogs.[^dlm] From 2000 the picks were laggards again, but the catch-up came in some years and not in others.
 
-A high yield is one way to spot a cheap share, next to a low price against earnings. Across thousands of companies, cheap shares did earn more than expensive ones over the long run, as a reward for risks of their own. Ten large companies a year are too few to show that reliably.
+A high yield is one way to spot a cheap share, and a low price compared with earnings is another. Across thousands of companies, cheap shares did earn more than expensive ones over the long run, as a reward for risks of their own. Ten large companies a year are too few to show that reliably.
 
 ## Where It Misleads: A High Yield Can Be a Falling Price
 
-The yield on a screen uses the dividend of the past year, which the company may be about to cut. At the end of 2008, in the depth of the financial crisis, the ten highest yields averaged close to 7%:
+The yield on a stock screener uses the dividend of the past year, which the company may be about to cut. At the end of 2008, in the depth of the financial crisis, the ten highest yields averaged close to 7%:
 
 {% capture code_yield %}
 ```python
@@ -368,15 +368,15 @@ print(yields.round(4))
 
 **The picks for 2009 included Citigroup, Bank of America and General Electric, which all cut their dividends early that year.** Their yields were high because their prices had collapsed, and the payments behind those yields were about to shrink. In 2009 the dogs returned about 15 percentage points less than all members.
 
-Small choices in how the rule is built also move the result. Price histories book some one-off payments as dividends, such as Altria's spin-off of Kraft Foods in 2007, which I leave out. Counting them, or holding the five highest yields instead of ten, changes the return since 2010 by about half a point to a point a year, which is as much as the gap the rule is meant to win.
+Small choices in how the rule is built also move the result. Price histories book some one-off payments as dividends, such as Altria's spin-off of Kraft Foods in 2007, when Kraft became a separate company and its shares went to Altria's shareholders. I leave these out. Counting them, or holding the five highest yields instead of ten, changes the yearly return since 2010 by about half a point to a point, which is as much as the lead the rule is meant to deliver.
 
-Taxes work against the rule as well. The dogs pay larger dividends than the average member, and the tax on that extra income costs a few tenths of a point a year. Next to that, the rule replaced about two of its ten shares each year, with the trading costs and taxed gains that come with it. All returns here are before both.
+Taxes work against the rule as well. The dogs pay larger dividends than the average member, and the tax on that extra income costs a few tenths of a point a year. Next to that, the rule replaced about two of its ten shares each year, with the trading costs and taxed gains that come with it. All returns here are before tax and trading costs.
 
 ## What This Means for a Dividend Screen
 
 In the years for which the data is close to complete, the Dogs of the Dow earned about what the Dow earned, with about the same swings. That is what the textbook predicts for a rule built on the dividend yield alone, and what the earlier tests found once risk, costs and taxes were counted. The rule did well in the early 2000s, when out-of-favour old-economy shares held up while technology fell, but that decade rests on data that misses three of the thirty members.
 
-For a professional, a high-yield screen of large companies is best read as a list of shares the market has marked down. Each of them needs a check of whether earnings and cash flow cover the dividend, as the banks at the end of 2008 showed. A backtest of such a rule needs every member that was ever in the index, yields cleaned of special dividends and spin-offs, and returns after tax, because each of those can move the result by as much as the gap the rule is meant to win.
+For a professional, a high-yield screen of large companies is best read as a list of shares the market has marked down. For each of them you need to check whether earnings and cash flow cover the dividend, and the banks at the end of 2008 showed why. A backtest of such a rule needs every member that was ever in the index, yields cleaned of special dividends and spin-offs, and returns after tax, because each of those can move the result by as much as the lead the rule is meant to deliver.
 
 [^ohiggins]: [Michael O'Higgins with John Downes, Beating the Dow, HarperCollins, 1991](https://openlibrary.org/books/OL2219327M){:target="_blank"}
 [^mst]: [Grant McQueen, Kay Shields and Steven R. Thorley, Does the "Dow-10 Investment Strategy" Beat the Dow Statistically and Economically?, Financial Analysts Journal, 1997](https://doi.org/10.2469/faj.v53.n4.2101){:target="_blank"}
