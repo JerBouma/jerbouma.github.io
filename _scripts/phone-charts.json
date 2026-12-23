@@ -26,7 +26,7 @@
   },
   "je-days": {
     "title": "Small minus large shares at the turn of the year",
-    "subtitle": "Sum of average daily returns, smallest minus largest tenth of US shares, late December to late January"
+    "subtitle": "Smallest minus largest tenth of US shares, daily returns added up. Days are trading days: Dec -1 is the last of the year, Jan 1 the first"
   },
   "dv-risk": {
     "title": "Risk of six stock markets",
@@ -58,7 +58,7 @@
     "subtitle": "16 countries, 1870 to 2020, years with a loss over 10% after inflation",
     "panels": [
       { "title": "Share of those years with a gain", "x": ["1870\n–1913", "1914\n–1949", "1950\n–1989", "1990\n–2020", "All\nyears"] },
-      { "title": "Correlation with shares (1 = in step)", "x": ["1870\n–1913", "1914\n–1949", "1950\n–1989", "1990\n–2020", "All\nyears"] }
+      { "title": "Correlation with shares, all years (1 = in step)", "x": ["1870\n–1913", "1914\n–1949", "1950\n–1989", "1990\n–2020", "All\nyears"] }
     ]
   },
   "dv-long": {

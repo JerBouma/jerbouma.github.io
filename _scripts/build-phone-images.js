@@ -18,7 +18,7 @@ const flag = (name, fallback) => { const i = args.indexOf(name); return i < 0 ? 
 const site = path.resolve(flag("--site", path.join(__dirname, "..", "_site")));
 const out = path.resolve(flag("--out", path.join(site, "assets/images/medium/phone")));
 const only = args;
-const words = JSON.parse(fs.readFileSync(path.join(__dirname, "phone-charts.json"), "utf8"));
+const words = JSON.parse(fs.readFileSync(flag("--words", path.join(__dirname, "phone-charts.json")), "utf8"));
 const data = JSON.parse(fs.readFileSync(path.join(site, "assets/data/article-charts.json"), "utf8")).charts;
 
 const WIDTH = 360;
@@ -41,6 +41,14 @@ function panelsOf(id) {
   if (!spec) throw new Error("no chart " + id);
   const list = spec.type === "tabs" ? spec.tabs : [spec];
   const w = words[id] || {};
+  if (w.rows && list.length === 1) {
+    const p = list[0], size = Math.ceil(p.x.length / w.rows), all = p.series.flatMap((s) => s.data).filter((v) => v !== null);
+    return Array.from({ length: w.rows }, (_, i) => ({
+      spec: { ...p, x: p.x.slice(i * size, (i + 1) * size), series: p.series.map((s) => ({ ...s, data: s.data.slice(i * size, (i + 1) * size) })),
+        min: Math.floor(Math.min(0, ...all) * 5) / 5, max: Math.ceil(Math.max(0, ...all) * 5) / 5 },
+      title: "", stagger: true, drawn: true,
+    }));
+  }
   return list.map((p, i) => ({
     spec: p,
     title: ((w.panels || [])[i] || {}).title || (spec.type === "tabs" ? p.label : ""),
@@ -98,12 +106,12 @@ function pageFor(id) {
 ${subtitle ? `<p class="ph-sub">${esc(subtitle)}</p>` : ""}
 ${shared ? legends[0] : ""}
 ${panels.map((p, i) => `${p.title ? `<p class="ph-panel">${esc(p.title)}</p>` : ""}${shared ? "" : legends[i]}${levelsOf(p.spec)}
-<div class="ft-chart" data-chart="${id}__${i}" data-src="/__phone/data.json"></div>`).join("\n")}
+<div class="ft-chart" data-chart="${id}__${i}" data-src="/__phone/data/${id}.json"></div>`).join("\n")}
 ${source ? `<p class="ph-source">Source: ${esc(source)}</p>` : ""}
 </div>
 <script src="/assets/js/lib/echarts-5.5.1-site.min.js"></script>
 <script>(${adapt})(${JSON.stringify({
-    labels: panels.map((p) => p.x || null), max: panels.map((p) => p.max), flip: !!w.flip, every: w.labelEvery || 0,
+    labels: panels.map((p) => p.x || null), stagger: !!panels[0].stagger, max: panels.map((p) => p.max), flip: !!w.flip, every: w.labelEvery || 0,
   })});</script>
 <script>
   // the font first: ECharts measures labels once and keeps the widths
@@ -168,6 +176,7 @@ function adapt(cfg) {
           a.axisLabel.hideOverlap = true;
           a.axisLabel.interval = (i) => i === 0 || (a.data[i].slice(0, 4) !== a.data[i - 1].slice(0, 4) && (a.data[i].slice(0, 4) - years[0]) % step === 0);
         }
+        if (cfg.stagger) { a.axisLabel.interval = 0; a.axisLabel.hideOverlap = false; a.axisLabel.formatter = (v, i) => (i % 2 ? "\n" : "") + v; }
         if (cfg.every) { a.axisLabel.interval = cfg.every - 1; a.axisLabel.hideOverlap = false; }
       }
       // long amounts on the value axis: $10,000,000 reads as $10M
@@ -266,9 +275,9 @@ function inspect(limits) {
     for (const dim of ["xAxis", "yAxis"]) {
       model.eachComponent(dim, (axis) => {
         const scale = axis.axis.scale;
-        if (axis.get("type") === "value") {
+        if (axis.get("type") !== "category") {
           const steps = scale.getTicks().length - 1;
-          if (steps < 2 || steps > 5) problems.push(`panel ${k + 1}: ${steps} steps on the value axis`);
+          if (steps < 3 || steps > 5) problems.push(`panel ${k + 1}: ${steps} steps on the value axis`);
         } else if (axis.get("type") === "category") {
           const all = option[dim][0].data.length, shown = axis.axis.getViewLabels().length;
           // a run of years or dates may label only some; names may not
@@ -299,9 +308,9 @@ const server = http.createServer((req, res) => {
   const url = decodeURIComponent(req.url.split("?")[0]);
   const send = (type, body) => { res.writeHead(200, { "Content-Type": type }); res.end(body); };
   if (url.startsWith("/__phone/page/")) return send("text/html; charset=utf-8", pageFor(url.split("/").pop()));
-  if (url === "/__phone/data.json") {
-    const charts = {};
-    for (const id of Object.keys(data)) panelsOf(id).forEach((p, i) => {
+  if (url.startsWith("/__phone/data/")) {
+    const charts = {}, id = url.split("/").pop().replace(/\.json$/, "");
+    panelsOf(id).forEach((p, i) => {
       const { title, subtitle, source, note, label, height, ...spec } = p.spec;
       // notes, titles and sources are the card's; the panel holds only the plot
       // small bar charts are cards on the site: in an image they stay bars
@@ -349,8 +358,12 @@ const server = http.createServer((req, res) => {
           b.style.height = each + "px";
           const inst = window.echarts.getInstanceByDom(b);
           inst.resize();
-          inst.getModel().eachComponent("yAxis", (axis) => {
-            if (axis.get("type") === "value" && axis.axis.scale.getTicks().length > 6) inst.setOption({ yAxis: { splitNumber: 2 } });
+          for (const dim of ["xAxis", "yAxis"]) inst.getModel().eachComponent(dim, (axis) => {
+            const type = axis.get("type"), steps = () => inst.getModel().getComponent(dim, axis.componentIndex).axis.scale.getTicks().length - 1;
+            if (type === "category") return;
+            for (const splitNumber of [2, 4, 5]) if (steps() < 3 || steps() > 5) inst.setOption({ [dim]: { splitNumber } });
+            // a log axis ignores that and takes its interval in powers of ten
+            if (type === "log" && steps() > 5) inst.setOption({ [dim]: { interval: Math.ceil(steps() / 5) } });
           });
         }
         return each;
@@ -372,6 +385,7 @@ const server = http.createServer((req, res) => {
     } finally {
       if (page) await page.close().catch(() => {});
     }
+    fs.writeFileSync(path.join(out, "report.json"), JSON.stringify(report, null, 1));
   }
   await browser.close();
   server.close();
