@@ -27,7 +27,7 @@ In the second half of the 1990s the internet went from something used at univers
 
 ## The Rise Got Steeper Every Year
 
-Many investors believed that computers and the internet would make companies far more productive for years to come, and they wanted to own the companies that would profit from it. The Nasdaq had started in 1971 and needed almost a quarter of a century to reach a thousand points. After that the steps got shorter, and in the winter of 1999 it went from three thousand to five thousand points in a little over four months. The Nasdaq from 1995 to 2003, with the S&P 500 of the large American companies next to it in the second tab:
+Many investors believed that computers and the internet would make companies far more productive for years to come, and they wanted to own the companies that would profit from it. The Nasdaq had started in 1971 and needed almost a quarter of a century to reach a thousand points. After that each new thousand came faster, and in the winter of 1999 to 2000 the index went from three thousand to five thousand points in a little over four months. The Nasdaq from 1995 to 2003, with the S&P 500, an index of large American companies, next to it in the second tab:
 
 {% capture code_index %}
 ```python
@@ -59,9 +59,9 @@ from_1998_low = nasdaq.loc["2000-03-10"] / nasdaq.loc["1998-10-08"] - 1
 {% endcapture %}
 {% include ft-chart.html id="dc-index" src="/assets/data/article-charts.json" label="Daily close of the Nasdaq Composite, 1995 to 2003, and the Nasdaq Composite next to the S&P 500" code=code_index mcp="What was the daily close of the Nasdaq Composite (^IXIC) and of the S&P 500 (^GSPC) on 10 March 1995, 10 March 2000 and 9 October 2002, and by how much did each index change between those dates?" %}
 
-**In five years the Nasdaq rose more than six times, while the broad market did not quite triple.** In more than fifty years of Nasdaq data no other five years come close.
+**In five years the Nasdaq grew to more than six times its level, while the broad market did not quite triple.** In more than fifty years of Nasdaq data no other five years come close.
 
-Most of the rise came at the very end. In the autumn of 1998 Russia defaulted on its debt, and a large American hedge fund, Long-Term Capital Management, lost so much that the Federal Reserve Bank of New York brought its creditors together to take it over, out of fear that a forced sale of its positions would disrupt markets far beyond the fund itself.[^ltcm] Share prices fell sharply that autumn. From that low the Nasdaq more than tripled in the year and a half up to its record, and since the index is weighted by market value, its largest companies set most of that course.
+Most of the rise came at the very end. In the autumn of 1998 Russia defaulted on its debt, and a large American hedge fund, Long-Term Capital Management, lost so much that the Federal Reserve Bank of New York brought its creditors together to take it over. It feared that a forced sale of the fund's positions would disrupt markets far beyond the fund itself.[^ltcm] Share prices fell sharply that autumn. From that low the Nasdaq more than tripled in the year and a half up to its record, and since the index is weighted by market value, its largest companies largely decided where it went.
 
 ## Prices Ran Far Ahead of Profits
 
@@ -102,11 +102,11 @@ Profits did grow. Between the end of 1994 and the end of 1999 the earnings per s
 
 Some of the warnings came early. In December 1996 Alan Greenspan, the chairman of the Federal Reserve, asked in a speech how a central bank could know "when irrational exuberance has unduly escalated asset values".[^greenspan] In the summer of 1997 the ratio passed its record of 1929, and from there the Nasdaq still more than tripled. An investor who sold on valuation was right in the end, but looked wrong for almost three years.
 
-Bonds made shares look expensive as well. A long-term government bond paid more than twice as much a year as the profits of the S&P 500 came to against its price. Shares at that price only made sense if profits would grow much faster than before.
+Bonds made shares look expensive as well. For each dollar invested, a long-term government bond paid more than twice as much a year as the companies of the S&P 500 earned, taking their average earnings of the previous ten years. Shares at that price only made sense if profits would grow much faster than before.
 
 ## A Slow Fall With Sharp Rallies
 
-There was no single event that ended the boom. The Federal Reserve had been raising its rate since the summer of 1999, worried that demand was growing faster than the economy could supply, and took its last and largest step in May 2000.[^may2000] Eli Ofek and Matthew Richardson, in a paper under Further reading, point to another pressure: early in 2000 the lock-up periods of many young internet companies ran out, which freed their insiders to sell shares they had been barred from selling since the listing. In the middle of April the Nasdaq lost a quarter of its value in a single week, which ended with its worst day since Black Monday, the crash of October 1987. The way down from the record, with the days of large moves and the rate of the Federal Reserve in the other tabs:
+There was no single event that ended the boom. The Federal Reserve had been raising its rate since the summer of 1999, worried that demand was growing faster than the economy could supply, and took its last and largest step in May 2000.[^may2000] Eli Ofek and Matthew Richardson, in a paper under Further reading, point to another pressure: early in 2000 the lock-up periods of many young internet companies ran out, which freed their insiders to sell shares they had been barred from selling since the listing. In the middle of April 2000 the Nasdaq lost a quarter of its value in a single week, which ended with its worst day since Black Monday, the crash of October 1987. The way down from the record, with the days of large moves and the rate of the Federal Reserve in the other tabs:
 
 {% capture code_fall %}
 ```python
@@ -161,15 +161,15 @@ policy = policy.reindex(nasdaq.index).ffill().loc["1999-01-04":"2002-12-31"]
 
 **By the autumn of 2002 the Nasdaq had lost close to four-fifths of its value, and the broad market about half.**
 
-The fall did not go in a straight line, which made it hard to sit through. Four times the index rallied by a fifth or more, and each rally peaked lower than the one before. Large daily moves, which had been rare in the calm of 1995, came on almost one trading day in three in 2000.
+The fall did not go in a straight line, which made it hard to sit through. Four times the index rallied by a fifth or more, and each rally peaked lower than the one before. Daily moves of 3% or more, which had been rare in the calm of 1995, came on almost one trading day in three in 2000.
 
-Lower interest rates did not stop it. In January 2001 the Federal Reserve cut its rate between two of its scheduled meetings, and the Nasdaq had its best day in the whole series.[^jan2001] By then the economy itself was turning, and a recession started in March 2001. The attacks of 11 September closed the American stock markets for several days, and on the day they reopened the Federal Reserve cut once more.[^sept2001] By the end of that year its rate had come down to below 2%, and the index still went on falling for another nine months.
+Lower interest rates did not stop it. In January 2001 the Federal Reserve cut its rate between two of its scheduled meetings, and the Nasdaq had its best day in the whole series.[^jan2001] By then the economy itself was turning, and a recession started in March 2001. The attacks of 11 September closed the American stock markets for several days, and on the day they reopened the Federal Reserve cut once more.[^sept2001] By the end of that year the Fed's rate had come down to below 2%, and the index still went on falling for another nine months.
 
-Profits had now started to fall as well. So the fall began with investors paying less for the same profits and was then confirmed by the profits themselves. Even at its lowest, the ten-year ratio of the broad market was still well above its long-run average.
+Profits had now started to fall as well. So at first investors paid less for the same profits, and later the profits fell as well. Even at the bottom, the ten-year ratio of the broad market was still well above its long-run average.
 
 ## The Long Way Back
 
-A fall of close to four-fifths needs the index to grow to four and a half times its low before it is back where it started. A drawdown, the distance of a price to its highest earlier level, shows how long that takes, which is [what volatility leaves out of a fall that runs over months](/articles/risk-exposure-major-indices). The Nasdaq against its record of March 2000, in dollars and after consumer prices:
+A fall of close to four-fifths needs the index to grow to four and a half times its low before it is back where it started. A drawdown, the distance of a price to its highest earlier level, shows how long that takes. That is [what volatility leaves out of a fall that runs over months](/articles/risk-exposure-major-indices), because volatility only measures how much prices swing. The Nasdaq against its record of March 2000, in dollars and adjusted for consumer prices:
 
 {% capture code_recovery %}
 ```python
@@ -227,13 +227,13 @@ falls = pd.DataFrame(falls)
 
 The first recovery did not get far. By the autumn of 2007 the index had made up only part of the loss, and in the financial crisis that followed, when Lehman Brothers went bankrupt and banks around the world had to be rescued, it fell back almost to its low of 2002.
 
-Prices in the shops had risen by more than a third over those fifteen years, so the record of 2015 was a record in dollars only. After consumer prices the index first closed above its level of March 2000 early in 2018, almost eighteen years after the peak.
+Prices in the shops had risen by more than a third over those fifteen years, so the record of 2015 was a record in dollars only. Adjusted for consumer prices, the index first closed above its level of March 2000 early in 2018, almost eighteen years after the peak.
 
-From there it went much further. In December 2025 the Nasdaq closed at more than four and a half times its record of March 2000, or almost two and a half times after consumer prices.
+From there it went much further. In December 2025 the Nasdaq closed at more than four and a half times its record of March 2000, or almost two and a half times once adjusted for consumer prices.
 
 ## Then and Now: The Fall After 2021 Was Over Quickly
 
-Two decades later the Nasdaq had a run that looked much like it. Technology shares led the market through the pandemic years, and in November 2021 the index set a record at about three times its level of five years before, while the ten-year ratio of the broad market was at its highest since 2000. Then the Federal Reserve began to raise its rate to fight inflation, and the index lost more than a third over the following year. Both falls day by day from their record, with the profits and the valuation of the S&P 500 in the other tabs:
+Two decades later the Nasdaq had a run that looked much like the one of the late 1990s. Technology shares led the market through the pandemic years, and in November 2021 the index set a record at about three times its level of five years before, while the ten-year ratio of the broad market was at its highest since 2000. Then the Federal Reserve began to raise its rate to fight inflation, and the index lost more than a third over the following year. Both falls day by day from their record, with the profits and the valuation of the S&P 500 in the other tabs:
 
 {% capture code_then_now %}
 ```python
@@ -280,11 +280,11 @@ long_rates = shiller["Long Interest Rate"].loc[["2000-03", "2021-11"]]
 {% endcapture %}
 {% include ft-chart.html id="dc-then-now" src="/assets/data/article-charts.json" label="The Nasdaq Composite after its record closes of 10 March 2000 and 19 November 2021, with the earnings and valuation of the S&P 500 after each" code=code_then_now mcp="How far did the Nasdaq Composite (^IXIC) fall from its record close of 19 November 2021 to its low of 28 December 2022, on which date did it first close above that record again, and how does that compare with its fall from 10 March 2000 to 9 October 2002?" %}
 
-**This time the index was back at a record after a little over two years.** Its low came about a year after the record, at a point where the index of 2000 still had more than a year of falling ahead of it.
+**This time the index was back at a record after a little over two years.** Its low came about a year after the record, when the index of 2000 still had more than a year of falling ahead of it.
 
-The largest difference was in the profits. Within two years of the record of 2000 the earnings of the S&P 500 had roughly halved. After the record of 2021 they barely dipped, and three years on they were higher than at the record. The valuation followed: after 2000 the ten-year ratio fell by half, while after 2021 it dipped and then came back close to where it had been.
+The largest difference was in the profits. Within two years of the record of 2000 the earnings of the S&P 500 had roughly halved. After the record of 2021 they fell by less than a tenth, then recovered, and three years on they were higher than at the record. The valuation followed: after 2000 the ten-year ratio fell by half, while after 2021 it fell for a while and then came back close to where it had been.
 
-My reading of these two episodes is that a high valuation says how far prices can fall, and little about when or whether they will, although two episodes are a small sample. What I would watch next to a high ratio is the profits underneath it. In 2000 a large part of the price rested on profits that had yet to be made, and when they did not come, the way back took most of a generation. In 2021 the profits were there and kept growing. The ten-year ratio, the twelve-month earnings and the long-term interest rate show which of the two a market is in, though only the profits of the years after can settle it.
+My reading of these two episodes is that a high valuation says how far prices can fall, and little about when or whether they will. Two episodes are a small sample, though. What I would watch next to a high ratio is the profits underneath it. In 2000 a large part of the price rested on profits that had yet to be made, and when they did not come, the way back took most of a generation. In 2021 the profits were there, and after a small dip they grew again. The ten-year ratio, the twelve-month earnings and the long-term interest rate show which of these two situations a market is in, though only the profits of the years after can settle it.
 
 [^nber]: [National Bureau of Economic Research, US business cycle expansions and contractions](https://www.nber.org/research/data/us-business-cycle-expansions-and-contractions){:target="_blank"}
 [^ltcm]: [Alan Greenspan, testimony on Long-Term Capital Management, 1 October 1998](https://www.federalreserve.gov/boarddocs/testimony/1998/19981001.htm){:target="_blank"}
