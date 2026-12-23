@@ -85,7 +85,7 @@ money = pd.DataFrame({
 
 Revenue was about 72 billion francs in 1998 and 85 billion in 2020. Over the same years Nestlé kept a growing part of each franc it sold as operating profit, the profit from the business itself before interest and tax: about a tenth in 1998, about a sixth in 2020. Part of that came from selling or closing slow businesses, part from cutting costs across factories and countries, and part from moving towards coffee capsules, pet food and specialised nutrition, which earn more than soup or frozen meals.
 
-**With sales flat, a wider margin was the first source of Nestlé's growth in profit.** That only goes so far, because a margin can't keep doubling. It also dipped in years when Nestlé wrote down businesses it had bought or paid for restructuring, as in 2014 and 2017.
+**With sales flat, a wider margin was the first source of Nestlé's growth in profit.** That only goes so far, because a margin can't keep doubling. It also dipped in years when Nestlé paid for restructuring or wrote down businesses it had bought, as in 2014 and 2017.
 
 ## Every Year a Higher Dividend
 
@@ -124,7 +124,7 @@ per_share = dividends[dividends > 0].groupby(lambda day: day[:4]).sum()
 {% endcapture %}
 {% include ft-chart.html id="nes-cash" src="/assets/data/article-charts.json" label="Dividend per share of Nestlé from 2002 to 2025, dividends and buybacks, free cash flow and total debt in billions of Swiss francs, 1998 to 2025" code=code_cash mcp="What were the dividends paid, the common stock purchased, the free cash flow and the total debt of Nestlé (NESN.SW) in each year from 1998 to 2025?" %}
 
-The dividend per share rose more than four times, from 0.64 francs in 2002 to 2.70 in 2020, adjusted for the ten-for-one share split of 2008. Buybacks cut the number of shares by about a third between 2005 and 2025, so each remaining share owns a larger slice of the same company. At Nestlé the buybacks were larger than the dividends in several years. My earlier piece on [what the dividend yield leaves out](/articles/buyback-yield-history) looks at buybacks across the whole American market.
+The dividend per share more than quadrupled, from 0.64 francs in 2002 to 2.70 in 2020, adjusted for the ten-for-one share split of 2008. Buybacks cut the number of shares by about a third between 2005 and 2025, so each remaining share owns a larger slice of the same company. At Nestlé the buybacks were larger than the dividends in several years. My earlier piece on [what the dividend yield leaves out](/articles/buyback-yield-history) looks at buybacks across the whole American market.
 
 **With the dividends put back into the shares, an investor turned one franc at the end of 2001 into five by the end of 2020.** On the price alone it was three. The data has no dividends before 2002, so this part of the story starts there. Even so, it shows that for a company like Nestlé the cash it paid out mattered as much as the rise in its price.
 

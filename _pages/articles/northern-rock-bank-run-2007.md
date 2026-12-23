@@ -30,7 +30,7 @@ Why would a growing mortgage bank need the central bank at all, in a year when B
 
 ## Lenders Stopped Lending in August
 
-Banks lend to each other all the time, often for a few months and without any collateral. The rate they charge, the interbank rate, normally sits just above Bank Rate, the rate the Bank of England sets, because a loan to another bank is nearly safe. In August 2007 that changed within days:
+Banks lend to each other all the time, often for a few months and without any collateral. The rate they charge, the interbank rate, normally sits just above Bank Rate, the rate the Bank of England sets, because a loan to another bank carries almost no risk. In August 2007 that changed within days:
 
 {% capture code_funding %}
 ```python
@@ -166,7 +166,7 @@ balance_sheet = balance_sheet.loc["1990":"2016"]
 
 **The authorities treated it as the trouble of one bank, and for three months they kept Bank Rate unchanged.**
 
-The loan kept growing in the meantime. By the end of 2007 it had grown to £27 billion, and when the attempts to find a private buyer failed, the government took the bank into public ownership in February 2008.[^plenderleith] A year later, with the whole banking system in trouble, Bank Rate was at its lowest in the Bank of England's history, and the Bank's balance sheet had about doubled against the size of the economy.
+The loan kept growing in the meantime. By the end of 2007 it had reached £27 billion, and when the attempts to find a private buyer failed, the government took the bank into public ownership in February 2008.[^plenderleith] A year later, with the whole banking system in trouble, Bank Rate was at its lowest in the Bank of England's history, and the Bank's balance sheet had about doubled against the size of the economy.
 
 ## Britain Had Forgotten What a Bank Run Looked Like
 
