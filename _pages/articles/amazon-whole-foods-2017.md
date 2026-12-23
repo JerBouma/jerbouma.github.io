@@ -63,7 +63,7 @@ moved = shares * (close.loc["2017-06-16"] - close.loc["2017-06-15"]).reindex(sha
 
 The second blow came in August. On the 24th Amazon said the deal would close the following Monday and that Whole Foods would cut its prices on bananas, eggs, salmon and other staples from that day. Prime, Amazon's paid membership, was to become the stores' loyalty scheme.[^close] Kroger fell 8% and Costco 5%. By the end of September Kroger's shares were a third below their level before its own warning.
 
-The fear faded slowly. Only in early 2020 did Kroger's shares get back, for good, to where they stood before its own warning. By December 2025 they had about doubled from that level. Over the same years the S&P 500 had almost tripled, and Costco had done as well as Amazon.
+The fear faded slowly. Only in the spring of 2020 did Kroger's shares get back, for good, to where they stood before its own warning. By December 2025 they had about doubled from that level. Over the same years the S&P 500 had almost tripled, and Costco had done as well as Amazon.
 
 ## Kroger Kept Selling, at a Thinner Margin
 

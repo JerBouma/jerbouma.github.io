@@ -27,7 +27,7 @@ In the spring of 1772 Britain was doing well out of its colonies. Ships left Gla
 
 ## A Bank for the Landowners of the South-West
 
-After the Seven Years' War ended in 1763, trade with the American colonies grew quickly, and Glasgow became the main port for their tobacco. Merchants paid each other with bills of exchange, which are promises to pay a sum at a later date and which a bank would buy at a discount. Just before the crisis, that trade was booming:
+After the Seven Years' War ended in 1763, trade with the American colonies grew quickly, and Glasgow became the main port for their tobacco. Merchants paid each other with bills of exchange, which are promises to pay a sum at a later date and which a bank would buy at a discount. Just before the crisis, Britain's overseas trade was booming:
 
 {% capture code_trade %}
 ```python
