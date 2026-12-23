@@ -30,7 +30,7 @@ Historians have called this century, roughly from the 1760s to the 1860s, the In
 
 ## A Revolution That Moved Slowly
 
-The new industries were impressive, but they were a small corner of an economy in which most people still worked on farms, in building, in shops and in service. How fast the whole economy grew, measured as real GDP, the output of all those trades together with the change in prices taken out:
+The new industries were impressive, but they were a small corner of an economy in which most people still worked on farms, in building, in shops and in service. To see how fast the whole economy grew, take real GDP, which is the output of all those trades added up, with price changes taken out:
 
 {% capture code_output %}
 ```python
@@ -65,7 +65,7 @@ century = growth(data, 1760, 1860)
 {% endcapture %}
 {% include ft-chart.html id="ir-output" src="/assets/data/article-charts.json" label="Real GDP of the United Kingdom from 1700 to 1900 and its growth a year per period" code=code_output mcp="Using the Bank of England's millennium of macroeconomic data, how did the real GDP of the United Kingdom at market prices change from 1700 to 1900, and what was its yearly growth between the average of 1760 to 1769 and the average of 1860 to 1869?" %}
 
-**The economy grew a little faster in every period, but nowhere does the line jump.**
+**The economy grew a little faster in every period up to the 1860s, but nowhere does the line jump.**
 
 Before 1760 output grew about half a percent a year, and it passed 2% a year only after the 1830s, when James Watt's steam engine was already sixty years old. For a long time the textbooks told it differently. In the 1950s Walt Rostow described a 'take-off' in the last decades of the eighteenth century, when Britain was supposed to have gone from slow growth to fast growth in about twenty years.[^rostow] The first estimates of national output for the period seemed to show that as well.
 
@@ -73,7 +73,7 @@ In the 1980s Nick Crafts and Knick Harley went back to those estimates and found
 
 ## More People, and for Once They Were Better Off
 
-The century stands out for what happened to the number of people. Over those hundred years the population of Britain roughly tripled. Population and real GDP per head of the United Kingdom, of England in the two centuries before, and of the United Kingdom up to 2025:
+The century stands out for what happened to the number of people. From the 1760s to the 1860s the population of Britain roughly tripled. To see whether people were also better off, compare their number with real GDP per head, or output per person, in the United Kingdom, in England before and in the years since:
 
 {% capture code_per_head %}
 ```python
@@ -127,15 +127,15 @@ by_2025 = longer.loc["2025"] / 100
 
 **This time a fast-growing population did not make the average person poorer.**
 
-Output per head grew about 0.6% a year, which left three quarters more after a century. Most of that came late. Someone who lived from 1760 to 1830 saw the towns, the canals and the mills appear, and an income per head that had risen by only about a quarter in seventy years.
+Output per head grew about 0.6% a year, which added up to about three quarters more after a century. Most of that came late. Someone who lived from 1760 to 1830 saw the towns, the canals and the mills appear, while income per head rose by only about a quarter in those seventy years.
 
 The second tab shows why that still mattered. In the sixteenth and early seventeenth century the population of England grew fast as well, and output per head ended slightly lower than it started. The economy could feed more people but could not make them richer, which is the world Thomas Malthus described in 1798: more mouths meant dearer food and cheaper labour.[^malthus] The same rule had worked the other way after 1348, when [the Black Death made labour scarce and pushed English wages up](/articles/black-death-economic-effects).
 
-The third tab follows both lines up to 2025, with the years after 2016 carried forward from another dataset. Income per head kept rising through the nineteenth and twentieth centuries with setbacks such as the financial crisis of 2008 and the pandemic of 2020, when much of the economy was closed. In 2025 real GDP per head was about 16 times its level of the 1760s, in a country of about 70 million people.
+The third tab follows both lines up to 2025, with the years after 2016 carried forward from another dataset. Income per head kept rising after that century, with setbacks such as the financial crisis of 2008 and the pandemic of 2020, when much of the economy was closed. In 2025 real GDP per head was about 16 times its level of the 1760s, in a country of about 70 million people.
 
 ## Longer Days Before Better Machines
 
-Output can grow because more hours are worked or because each hour produces more, and only the second makes people richer for the same effort. Total factor productivity is the part of growth that more work and more machines do not explain. How hours, capital and productivity moved:
+Output can grow because more hours are worked or because each hour produces more, and only the second makes people richer for the same effort. Total factor productivity is the part of growth that more work and more machines do not explain. Here is how hours, capital and productivity moved:
 
 {% capture code_productivity %}
 ```python
@@ -186,11 +186,11 @@ per_period = {f"{start}s to {end}s": growth(sources, start, end) for start, end 
 
 Between the 1760s and the 1800s employment grew by about a third and the average working week by more than a dozen hours. Output per hour did not rise at all.
 
-After 1800 that slowly changed. Output per hour began to grow, a little faster in each period, while the working week grew shorter again. Capital grew fastest in the middle of the century, in the decades in which Britain built its railways. That order fits the work of Crafts on steam power, who estimated that it added little to growth before 1830 and had its largest effect about a hundred years after Watt's invention, once high-pressure engines drove railways, ships and factories in every industry.[^crafts] A new technology first has to be built, paid for and learned, and until then it shows up in a few places and not in the national total.
+After 1800 that slowly changed. Output per hour began to grow, a little faster in each period, while the working week grew shorter again. Capital grew fastest from the 1830s to the 1860s, the decades in which Britain built its railways. That order fits Crafts's work on steam power, which estimated that steam added little to growth before 1830 and had its largest effect about a hundred years after Watt's invention, once high-pressure engines drove railways, ships and factories in every industry.[^crafts] A new technology first has to be built, paid for and learned, and until then it shows up in a few places and not in the national total.
 
 ## Cotton and Iron Found Their Buyers Abroad
 
-The fast-growing part of the economy is easier to see in trade. Much of the cotton cloth and iron the new industries made was sold abroad, so the volume of exports follows them more closely than GDP does. Both on a logarithmic scale:
+The fast-growing part of the economy is easier to see in trade. Much of the cotton cloth and iron the new industries made was sold abroad, so the volume of exports follows those industries more closely than GDP does. Set the two side by side and the difference is clear:
 
 {% capture code_exports %}
 ```python
@@ -219,9 +219,9 @@ later = (data.loc["1860":"1869"].mean() / data.loc["1830":"1839"].mean()) ** (1 
 
 **Exports grew almost twice as fast as the economy as a whole.**
 
-Over the century the volume of goods sold abroad grew more than twentyfold. The gap with the rest of the economy was widest from the 1830s to the 1860s. By then the modern industries had become large enough to move the total, and that is also when income per head picked up.
+Over the century the volume of goods sold abroad grew more than twentyfold. The gap with the economy as a whole was widest from the 1830s to the 1860s. By then the modern industries had become large enough to move the total, and that is also when income per head picked up.
 
-This is my reading of the two lines, and the dataset has no output per industry to test it with. What it does show is that the name Industrial Revolution fits the export trade of the period far better than it fits the economy as a whole.
+That link with the new industries is my reading of the two lines, and the dataset has no output per industry to test it with. What it does show is that the name Industrial Revolution fits the export trade of the period far better than it fits the economy as a whole.
 
 ## Then and Now: The Computer Age Was Slow to Show Up Too
 
@@ -257,9 +257,9 @@ per_period = {
 
 **Output per hour grew more slowly in the decades of the computer than in the years after the war.**
 
-From 1950 to 1973, the year of the first oil crisis, output per hour grew about 3% a year. In the decades after, when computers went from the first microprocessor to every desk and then onto the internet, it was below 2% a year, and the years after 1995 were no faster than the years before.
+From 1950 to 1973, the year of the first oil crisis, output per hour grew about 3% a year. In the decades after, when computers went from the first microprocessor to every desk and then onto the internet, growth was below 2% a year, and the years after 1995 were no faster than the years before.
 
-Productivity might have grown even less without computers, and the years up to 1973 had the rebuilding after the war behind them, so the comparison is a rough one and does not prove the same cause. The pattern is still the one of 1760 to 1830: a technology that everyone can see, next to an ordinary growth rate for decades, because the parts of the economy that use it well start small.
+Productivity might have grown even less without computers, and the years up to 1973 benefited from rebuilding after the war, so the comparison is a rough one and does not prove that the same thing was at work. Still, the pattern looks like that of 1760 to 1830: a technology that everyone can see, next to an ordinary growth rate for decades, because the parts of the economy that use it well start small.
 
 For anyone who has to put a number on what a new technology does to growth, in a forecast or a valuation, the series to follow are output per hour and total factor productivity, measured over decades. In both episodes the hours worked and the capital invested moved first, and productivity came later.
 
@@ -277,7 +277,7 @@ For anyone who has to put a number on what a new technology does to growth, in a
 
 **What I did to it:** I divided real GDP by the population for output per head, and by employment times the weekly hours for output per hour. Every series is an index with the average of 1760 to 1769 at 100. Growth rates compare the average of ten years with the average of ten years, because single years move with harvests and wars, and 'the 1760s' in the text stands for 1760 to 1769. I turned the dataset's yearly growth of total factor productivity into a level before comparing decades. For 1950 to 2007 I used the dataset's own labour productivity series and growth from year to year. For the years after 2016, where the dataset ends, I carried real GDP per head and the population forward with the yearly change in the Global Macro Database's series.
 
-**Limits:** these are reconstructions, and estimates of growth in this period have been revised more than once. The choice of decades matters too. From the 1750s to the 1850s output per head grew 0.5% a year and from the 1770s to the 1870s 0.7%. The working week is the weakest series, and with it the fall in output per hour before 1800. Output per worker rose 0.5% a year over those forty years. The comparison with 1973 to 2007 shows the same pattern in the growth rates and does not prove the same cause.
+**Limits:** these are reconstructions, and estimates of growth in this period have been revised more than once. The choice of decades matters too. From the 1750s to the 1850s output per head grew 0.5% a year and from the 1770s to the 1870s 0.7%. The working week is the weakest series, so the fall in output per hour before 1800 is uncertain too. Output per worker, which leaves the hours out, rose 0.5% a year over the forty years from the 1760s to the 1800s. The comparison with 1973 to 2007 shows the same pattern in the growth rates and does not prove the same cause.
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which reads this dataset directly ([Economics docs](/projects/financetoolkit/docs/economics)). The Python button on each chart shows the code and the MCP button a question that returns the same data.
 
