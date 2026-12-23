@@ -89,8 +89,6 @@ index.index = index.index.astype(str)
 index = index / index.loc["1913"]
 
 from_1918_to_1922 = index.loc["1922"] / index.loc["1918"]
-from_1922_to_1923 = index.loc["1923"] / index.loc["1922"]
-prices_against_money = from_1922_to_1923["Consumer prices"] / from_1922_to_1923["Money (M0)"]
 
 # the money stock at the prices of 1913
 real_money = index["Money (M0)"] / index["Consumer prices"]
@@ -100,11 +98,11 @@ fall_in_1923 = real_money.loc["1923"] / real_money.loc["1922"] - 1
 short_rate = economics.get_short_term_interest_rate(period="yearly", gmdb_source=True)["Germany"]
 ```
 {% endcapture %}
-{% include ft-chart.html id="wm-money" src="/assets/data/article-charts.json" label="Money issued by the Reichsbank, consumer prices and the price of a US dollar in marks with 1913 at 1 on a log scale, 1913 to 1922 and 1913 to 1923, and marks per US dollar on a log scale, 1913 to 1923" code=code_money mcp="What were the M0 money supply and the consumer price index of Germany in each year from 1913 to 1923 according to the Global Macro Database, and by what factor did each rise between 1922 and 1923?" %}
+{% include ft-chart.html id="wm-money" src="/assets/data/article-charts.json" label="Money issued by the Reichsbank, consumer prices and the price of a US dollar in marks with 1913 at 1 on a log scale, 1913 to 1922 and 1913 to 1923, and marks per US dollar on a log scale, 1913 to 1923" code=code_money mcp="What were the M0 money supply and the consumer price index of Germany in each year from 1913 to 1923 according to the Global Macro Database?" %}
 
 From 1920 to 1922 the price of a dollar ran ahead of both the money supply and prices in the shops. Merchants and banks that dealt abroad saw the mark lose its value long before a baker did.
 
-In January 1923 French and Belgian troops occupied the Ruhr, Germany's coal and steel region, because Germany had fallen behind on its deliveries. The government called on the workers there to stop working and paid their wages with new notes for most of the year. **In 1923 prices rose almost three times as much as the money supply itself.** Nobody wanted to hold a mark for long, and the faster people spent, the more notes the government needed to pay the same bills. Anyone who could borrow marks did so and bought goods or dollars, since the debt would be worth nothing by the time it had to be repaid. The yearly figures can't settle which came first, the fall of the mark abroad or the printing at home. Economists of the time argued about that, and Costantino Bresciani-Turroni, who saw it from Berlin for the Reparation Commission, argued that the budget deficit came first.[^bresciani]
+In January 1923 French and Belgian troops occupied the Ruhr, Germany's coal and steel region, because Germany had fallen behind on its deliveries. The government called on the workers there to stop working and paid their wages with new notes for most of the year. **From the summer of 1922 prices rose faster than the quantity of paper money.**[^bresciani] Nobody wanted to hold a mark for long, and the faster people spent, the more notes the government needed to pay the same bills. Anyone who could borrow marks did so and bought goods or dollars, since the debt would be worth nothing by the time it had to be repaid. The yearly figures can't settle which came first, the fall of the mark abroad or the printing at home. Economists of the time argued about that, and Costantino Bresciani-Turroni, who saw it from Berlin for the Reparation Commission, argued that the budget deficit came first.[^bresciani]
 
 ## Good Years for Industry, Until the Collapse
 
@@ -206,9 +204,9 @@ before_and_after = debt_to_gdp.loc[["1913", "1925"]]
 
 **Germany came out of the inflation owing a third of what it had owed before the war, measured against the size of its economy.**
 
-France and Britain, on the winning side, were carrying debts far larger than a whole year's output and would be paying off their war for decades. In Germany the war loans had been converted at a trillion to one, like every other claim in marks.
+France and Britain, on the winning side, were carrying debts far larger than a whole year's output and would be paying off their war for decades. In Germany the inflation had all but wiped out the war loans, and a law of 1925 gave their holders back only a small part.
 
-The other side of that gain is the saver. A war bond, a mortgage loan, a life insurance policy and a savings account all promised a number of marks, and each of them was worth nothing by November 1923. Whoever owed marks, or owned a house, a farm, a factory or shares, came through with most of what they had. Stable prices after 1924 gave the savers nothing back, and the reparations, which were owed in gold, were not touched by the inflation at all.
+The other side of that gain is the saver. A war bond, a mortgage loan, a life insurance policy and a savings account all promised a number of marks, and each of them was worth nothing by November 1923. Whoever owed marks, or owned a house, a farm, a factory or shares, came through with most of what they had. Stable prices after 1924 did not restore that value, and new rules in 1924 and 1925 gave back only part of it. Mortgages were as a rule revalued at 25% of their old gold value, payable from 1932, and savings deposits at a rate that differed by region, from 17% to 29% in Prussia. Government loans, the war loans among them, were exchanged at 2.5% of their face value, and those who had bought before July 1920 could get 12.5%, paid as their new bonds were drawn by lot over thirty years.[^bresciani] The reparations, which were owed in gold, were not touched by the inflation at all.
 
 ## Then and Now: Bulgaria Shut the Same Door in 1997
 
@@ -265,7 +263,7 @@ For anyone who looks at a country with very high inflation, the first question t
 
 **What I did to it:** the price level, the money stock and the dollar are set to 1 in 1913 and output per person to 100 in 1913. The database expresses German and Bulgarian money in euros, so I converted the dollar rate back to paper marks at 1.95583 marks per euro and a trillion paper marks per Reichsmark, and the lev at 1,955.83 old leva per euro. The monthly rate for 1923 is the twelfth root of the yearly rise. The money stock at the prices of 1913 is the money index divided by the price index. The inflation of 1924 is left out of the bar chart of the years after the Rentenmark, and money and prices are set to 100 in 1924 there. The German figures are read with 25 decimals, because a price index that ends near 15 starts at a hundred-billionth of a unit.
 
-**Limits:** the figures for 1914 to 1924 are reconstructions, and a yearly average hides the months in which everything happened: the peak month, the dates and the terms of the Rentenmark, the reparations and the Ruhr come from the literature. The database has no German debt figure from 1914 to 1924 and no bond yield for 1922 and 1923. It does not say on which day of the year the money stock is measured, so the gap between money and prices in a single year is an order of size. The German debt of 1925 leaves out the reparations.
+**Limits:** the figures for 1914 to 1924 are reconstructions, and a yearly average hides the months in which everything happened: the peak month, the dates and the terms of the Rentenmark, the reparations, the Ruhr, the revaluation of old debts and the comparison of prices with money from the summer of 1922 come from the literature. The database has no German debt figure from 1914 to 1924 and no bond yield for 1922 and 1923. It does not say on which day of the year the money stock is measured, so the gap between money and prices in a single year is an order of size. The German debt of 1925 leaves out the reparations.
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which reads these sources directly ([Economics docs](/projects/financetoolkit/docs/economics)). The Python button on each chart shows the code and the MCP button a question that returns the same data.
 
