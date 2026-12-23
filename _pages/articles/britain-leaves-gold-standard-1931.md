@@ -32,7 +32,7 @@ Why did the country at the centre of the gold standard give it up, and what did 
 
 Under the gold standard the Bank of England sold gold at a fixed price in pounds and the United States did the same in dollars, which held the pound at $4.86. Anyone who doubted the pound could swap it for gold, and the Bank's main tool to stop them was Bank Rate, the rate at which it lent to the London money market. A higher rate paid foreigners to keep their money in London.
 
-In May 1931 the largest bank in Austria collapsed, and in July the crisis spread to Germany, where foreign money was frozen in place. With funds tied up in Berlin, the pressure moved straight to London, and abroad there was open criticism of Britain's budget, its spending on the unemployed and its trade deficit.[^snowden] The Bank raised Bank Rate twice at the end of July and then went no further.[^bankrate] At home the economy was in no state for dearer money:
+In May 1931 the largest bank in Austria collapsed, and in July the crisis spread to Germany, where foreign money was frozen in place. With money stuck in Germany, the pressure moved straight to London. Abroad there was also open criticism of Britain's budget, its spending on the unemployed and its trade deficit.[^snowden] The Bank raised Bank Rate twice at the end of July and then went no further.[^bankrate] At home the economy was in no state for dearer money:
 
 {% capture code_strain %}
 ```python
@@ -72,9 +72,9 @@ Trade made it worse. Britain's exports shrank badly as the slump spread around t
 
 ## The Bank Asked to Be Released From Gold
 
-So the Bank borrowed what it could. Early in August it raised credits from the American and French central banks, and the government borrowed more in New York and Paris. In the same month the Labour government split over the spending cuts that were meant to win back confidence, and a National Government took over under the same prime minister, Ramsay MacDonald. In mid-September came unrest in the Navy over pay cuts, news that, in the words of the Chancellor, Philip Snowden, "was recorded in scare headlines in every foreign newspaper".
+The Bank borrowed what it could. Early in August it raised credits from the American and French central banks, and the government borrowed more in New York and Paris. In the same month the Labour government split over the spending cuts that were meant to win back confidence, and a National Government took over under the same prime minister, Ramsay MacDonald. In mid-September there was unrest in the Navy over pay cuts. In the words of the Chancellor, Philip Snowden, the news "was recorded in scare headlines in every foreign newspaper".
 
-On Saturday 19 September the Bank wrote to the prime minister and the Chancellor that it was "expedient in the national interest that they should be relieved of their obligation to sell gold". On the Monday Snowden told the House of Commons where the money had gone: "Altogether, during the last two months, we have lost in gold and foreign exchanges a sum of more than £200,000,000."[^snowden] Parliament passed the Gold Standard (Amendment) Act the same day. Reserves that run out faster than credit can be raised came back in later crises, for example when [Mexico spent its reserves on the peso in 1994](/articles/tequila-crisis-1994). From that Monday the market set the price of the pound, and it fell fast:
+On Saturday 19 September the Bank wrote to the prime minister and the Chancellor that it was "expedient in the national interest that they should be relieved of their obligation to sell gold". On the Monday Snowden told the House of Commons where the money had gone: "Altogether, during the last two months, we have lost in gold and foreign exchanges a sum of more than £200,000,000."[^snowden] Reserves running out faster than new loans can be raised is a pattern that came back in later crises, for example when [Mexico spent its reserves on the peso in 1994](/articles/tequila-crisis-1994). Parliament passed the Gold Standard (Amendment) Act the same day. From that Monday the market set the price of the pound, and it fell fast:
 
 {% capture code_pound %}
 ```python
@@ -109,13 +109,13 @@ since_1925 = 1 / rates["United Kingdom"].loc["1925":"2025"]
 
 **In its first full year off gold the pound bought more than a quarter fewer dollars than in its last full year on it.**
 
-The dollar soon stops being a fair yardstick, because the United States left gold as well, in 1933, and a year later the pound was back at its old dollar rate. Against the French franc, which stayed tied to gold until 1936, the fall kept going until France gave up gold too. Against Britain's trading partners as a group the pound stayed below its old level for the rest of the decade, by less as more of them followed Britain off gold.
+The dollar soon stops being a fair yardstick, because the United States left gold as well, in 1933, and a year later the pound was back at its old dollar rate. Against the French franc, which stayed tied to gold until 1936, the fall kept going until France gave up gold too. Against Britain's trading partners as a group the pound stayed below its old level for the rest of the decade, though the gap narrowed in the later years, as the last countries on gold let go.
 
 The pound never went back to gold. It was devalued twice more under the fixed rates of the years after the Second World War, in 1949 and 1967, and has floated since the early 1970s. In 2025 it averaged about $1.32, a little more than a quarter of what it bought in 1930.
 
 ## The Feared Rise in Prices Never Came
 
-A cheaper pound should make everything bought abroad dearer, and Britain bought much of its food and raw materials abroad. Prices went the other way:
+A cheaper pound should make everything bought abroad dearer, and Britain bought much of its food and raw materials abroad. Yet prices went the other way:
 
 {% capture code_prices %}
 ```python
@@ -148,7 +148,7 @@ That is also the limit of this episode as a guide. It happened while prices abro
 
 ## Cheap Money for the Rest of the Decade
 
-With no gold price to defend, the Bank could set its rate for the economy at home. Bank Rate went to 6% on the day gold was given up, came down step by step in the first half of 1932, and stayed at 2% until August 1939, on the eve of the Second World War.[^bankrate] Borrowing became cheaper at every length, and investment followed:
+With no gold price to defend, the Bank could set its rate for the economy at home. Bank Rate went to 6% on the day gold was given up, came down step by step in the first half of 1932, and stayed at 2% until August 1939, on the eve of the Second World War.[^bankrate] Borrowing became cheaper, for short and long loans alike, and investment followed:
 
 {% capture code_money %}
 ```python
@@ -181,7 +181,7 @@ investment_1932_to_1938 = millennium.loc["1938", "Real investment"] / millennium
 
 **Investment rose by about half between 1932 and 1938.**
 
-The larger change was in what borrowing really cost. Measured after inflation, the rate fell by about six percentage points between 1931 and 1934, and two thirds of that came from prices that stopped falling, the rest from the cuts in Bank Rate. A firm or a family that borrowed in 1934 no longer had to repay in pounds that grew dearer every year, and the government paid less on its own borrowing as the yield on its bonds came down.
+The larger change was in what borrowing really cost. Measured after inflation, Bank Rate fell by about six percentage points between 1931 and 1934, and two thirds of that came from prices that stopped falling, the rest from the cuts in Bank Rate. A firm or a family that borrowed in 1934 no longer had to repay in pounds that grew dearer every year, and the government paid less on its own borrowing as the yield on its bonds came down.
 
 ## The Countries That Left First Recovered First
 
@@ -230,7 +230,7 @@ A note of caution is due here. Britain's depression was shallower to begin with,
 
 ## Then and Now: Italy Let the Lira Go in 1992
 
-Sixty-one years later Italy faced the same choice. The lira was tied to the D-mark in Europe's Exchange Rate Mechanism, a system of fixed rates meant to lead to a single currency, and when money started to leave, the Banca d'Italia raised its rate to 15% early in September 1992. It held for less than two weeks. The lira left the mechanism the day after Britain did on [Black Wednesday](/articles/black-wednesday-1992), and what followed looked a lot like 1931:
+Sixty-one years later Italy faced the same choice. The lira was tied to the D-mark in Europe's Exchange Rate Mechanism, a system of fixed rates meant to lead to a single currency, and when money started to leave, the Banca d'Italia raised its rate to 15% early in September 1992. That defence lasted less than two weeks. The lira left the mechanism the day after Britain did on [Black Wednesday](/articles/black-wednesday-1992), and what followed looked a lot like 1931:
 
 {% capture code_lira %}
 ```python
@@ -270,9 +270,9 @@ current_account = current_account.loc["1988":"1996"]
 
 **Within two years the lira bought about a quarter fewer D-marks, and inflation stayed below 5%.**
 
-As in 1931 the rate could come down once there was nothing left to defend, and by the spring of 1994 it had been more than halved. The current account, in deficit for years, turned into a surplus. The years after were uneven. Output shrank in 1993, the lira hit its low in the spring of 1995, and inflation briefly rose above 5% before it came down again. Late in 1996 Italy rejoined the mechanism at a far lower rate, on its way into the euro.
+As in 1931 the policy rate could come down once there was nothing left to defend, and by the spring of 1994 it had been more than halved. The current account, the balance of what a country earns abroad and what it pays there, went from years of deficit into surplus. The years after were uneven. Output shrank in 1993, the lira hit its low in the spring of 1995, and inflation rose above 5% for a while before it came down again. Late in 1996 Italy rejoined the mechanism at a far lower rate, on its way into the euro.
 
-For a currency held at a fixed rate, the series to watch are those of 1931. One is the policy rate after inflation next to unemployment, which shows how much more a country can bear. The other is the reserves next to the credit lines, which shows how long it can hold out. When the first leaves no room and the second is running down, the peg rests on borrowed money. What happens after it breaks depends on prices abroad and on spare capacity at home, and in 1931 and in 1992 both worked in favour of the country that let go.
+For a currency held at a fixed rate, the figures to watch are those of 1931. One is the policy rate after inflation next to unemployment, which shows how much more a country can bear. The other is the reserves next to the credit lines, which shows how long it can hold out. When the first leaves no room and the second is running down, the peg rests on borrowed money. What happens after it breaks depends on prices abroad and on spare capacity at home, and in 1931 and in 1992 both worked in favour of the country that let go.
 
 [^snowden]: [Hansard, Philip Snowden on the Gold Standard (Amendment) Bill, 21 September 1931](https://api.parliament.uk/historic-hansard/commons/1931/sep/21/gold-standard-amendment-bill){:target="_blank"}
 [^bankrate]: [Bank of England, Bank Rate history](https://www.bankofengland.co.uk/boeapps/database/Bank-Rate.asp){:target="_blank"}
