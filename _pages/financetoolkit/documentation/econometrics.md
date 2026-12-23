@@ -1448,7 +1448,7 @@ $$
 The heteroskedasticity-robust statistic z*(q), written $$z_{\text{het}}(q)$$, estimates the variance of each autocorrelation at the lags k below q from the products of squared deviations, $$\delta(k)$$, and weighs them into $$\theta(q)$$, so that it stays valid when volatility clusters:
 
 $$
-\delta(k) = \frac{n \cdot \sum_{t=k + 1}^{n} (r_{t} - \mu)^{2} \cdot (r_{t-k} - \mu)^{2}}{\sum_{t=1}^{n} (r_{t} - \mu)^{2}^{2}}
+\delta(k) = \frac{n \cdot \sum_{t=k + 1}^{n} (r_{t} - \mu)^{2} \cdot (r_{t-k} - \mu)^{2}}{\left(\sum_{t=1}^{n} (r_{t} - \mu)^{2}\right)^{2}}
 $$
 
 $$
@@ -7138,11 +7138,11 @@ $$
 Where $$x(T)$$ is the latest value of a series, $$x(0)$$ its first observation and s runs over its earlier observations. N is the number of earlier observations $$s < T$$, and $$N_{\text{below}}$$, $$N_{\text{equal}}$$ and $$N_{\text{above}}$$ are those below, equal to and above $$x(T)$$. The Rank is $$1 + N_{\text{above}}$$, so it is 1 for the highest of the history. The Change From Highest and the Change From Lowest are the Change Since Start with $$\max\left(x\right)$$ and $$\min\left(x\right)$$ in place of $$x(0)$$, and the Multiple Since Start is $$\frac{x(T)}{x(0)}$$. Years are the years between the first and the latest date, $$\text{Peak}_{t}$$ is the highest value up to t ($$s \leq t$$) and the Largest Drawdown is the lowest over every t. The dates and counts are defined as follows:
 
 $$
-\text{Highest Since:}\;\; \text{the last date}\; \text{$$s} < \text{T$$} \;\text{with} \;x(s) \geq x(T)
+\text{Highest Since:}\;\; \text{the last date}\; s < T \;\text{with} \;x(s) \geq x(T)
 $$
 
 $$
-\text{Lowest Since:}\;\; \text{the last date}\; \text{$$s} < \text{T$$} \;\text{with} \;x(s) \leq x(T)
+\text{Lowest Since:}\;\; \text{the last date}\; s < T \;\text{with} \;x(s) \leq x(T)
 $$
 
 $$
@@ -7156,15 +7156,15 @@ $$
 - Last Above Level: the last date $$s < T$$ with x(s) > level.
 
 $$
-\text{Last At Or Below Level:}\;\; \text{the last date}\; \text{$$s} < \text{T$$} \;\text{with} \;x(s) \leq \text{level}
+\text{Last At Or Below Level:}\;\; \text{the last date}\; s < T \;\text{with} \;x(s) \leq \text{level}
 $$
 
 $$
-\text{Observations Above Level:}\;\; \text{the number of}\; \text{$$s} \leq \text{T$$} \;\text{with} \;x(s) > \text{level}
+\text{Observations Above Level:}\;\; \text{the number of}\; s \leq T \;\text{with} \;x(s) > \text{level}
 $$
 
 $$
-\text{Observations At Or Below Level:}\;\; \text{the number of}\; \text{$$s} \leq \text{T$$} \;\text{with} \;x(s) \leq \text{level}
+\text{Observations At Or Below Level:}\;\; \text{the number of}\; s \leq T \;\text{with} \;x(s) \leq \text{level}
 $$
 
 An earlier value equal to the latest one counts as half (the percentile rank), so a policy rate that has not changed for years sits in the middle of its own ties. Highest Since is NaN when no earlier value was as high, which makes the latest value the highest of the history; Lowest Since likewise.
