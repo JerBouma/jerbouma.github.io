@@ -191,7 +191,7 @@ A note of caution is due here. The figures for output in the 1870s are estimates
 
 ## Then and Now: The Shorter Depression of 1893 Went Deeper
 
-Twenty years later it happened again, with some of the same names. The Philadelphia and Reading Railroad failed early in 1893, a panic on Wall Street followed, and the Northern Pacific, which Cooke's failure had left unfinished, went bankrupt for the second time. The Federal Reserve's history counts the crisis of 1893 among the most severe financial crises the United States has had, and by later estimates close to a fifth of workers lost their jobs.[^fed] The chart compares what happened on the stock exchange:
+Twenty years later it happened again, with some of the same names. The Philadelphia and Reading Railroad failed early in 1893, a panic on Wall Street followed, and the Northern Pacific, which Cooke's failure had left unfinished, went bankrupt for the second time. The Federal Reserve's history counts the crisis of 1893 among the most severe financial crises the United States has had, and by later estimates close to a fifth of workers were out of work.[^fed] The chart compares what happened on the stock exchange:
 
 {% capture code_then_now %}
 ```python

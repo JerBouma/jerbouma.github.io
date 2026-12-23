@@ -90,7 +90,7 @@ price_to_sales = price_to_sales.loc[:, "2015":"2025"]
 {% endcapture %}
 {% include ft-chart.html id="tvt-sales" src="/assets/data/article-charts.json" label="Price-to-sales ratio of Tesla and Toyota, 2015 to 2025" code=code_sales mcp="What was the yearly price-to-sales ratio of Tesla (TSLA) and Toyota (TM) from 2015 to 2025?" %}
 
-**At the end of 2020 investors paid about 24 dollars for each dollar of Tesla's yearly sales, against less than 1 dollar for Toyota's.** Tesla's market value rose about nine times that year, while its sales grew by about a quarter. Almost all of the rise was investors paying more for the same sales, which only makes sense if they expected those sales, and the profits on them, to be many times larger in the future.
+**At the end of 2020 investors paid about 24 dollars for each dollar of Tesla's yearly sales, against less than 1 dollar for Toyota's.** By the end of that year Tesla's market value was about nine times what it had been at the start, while its sales had grown by about a quarter. Almost all of the rise was investors paying more for the same sales, which only makes sense if they expected those sales, and the profits on them, to be many times larger in the future.
 
 The ratio is also why Tesla's value could swing so much. The value of a carmaker priced at one times its sales moves with what it earns from one year to the next. The value of one priced at 24 times its sales depends on what investors believe about the next ten years. A change in that belief, or in interest rates, moves the price far more than any single year's results. At the end of 2025 Tesla's ratio was back at about 17.
 
