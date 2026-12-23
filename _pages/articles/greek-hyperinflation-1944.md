@@ -60,7 +60,7 @@ At the worst point, in October 1944, prices doubled about every four days.[^hank
 
 ## A Country That Lost Most of What It Made
 
-Printing money alone does not explain how far prices went. At the same time there was less and less to buy. Greece had always imported much of its grain, and with the country cut into three zones under three occupiers, that grain no longer came in. Economists measure how much a country makes with real GDP per person, the output of the economy after inflation divided by the number of people. How far it fell in Greece, and in two other occupied countries:
+Printing money alone does not explain how far prices went. At the same time there was less and less to buy. Greece had always imported much of its grain, and with the country cut into three zones under three occupiers, that grain no longer came in. The usual measure of how much a country makes is real GDP per person, the output of the economy after inflation divided by the number of people. How far it fell in Greece, and in two other occupied countries:
 
 {% capture code_output %}
 ```python
@@ -158,7 +158,7 @@ in_2022_and_2025 = to_2025.loc[["2022", "2025"]]
 
 The government debt shows who paid for the war in the end. The government owed about seven tenths of a year's GDP before the war, and a small fraction of that after it. A debt in drachmas does not survive a price level that is trillions of times higher, and neither does a bank deposit, an insurance policy or a pension. The state came out of the hyperinflation almost without domestic debt, and the people who had saved in drachmas came out without their savings. That loss is never made good once prices settle down.
 
-That calm lasted until the early 1970s. After 1973, when the Arab oil embargo quadrupled the price of oil, Greek inflation went above a quarter in a year and stayed in double digits for about twenty years. It came down in the 1990s as Greece prepared to join the euro, which it did in 2001. Prices even fell for a few years during the [debt crisis that began in 2010](/articles/greek-debt-crisis-2010). The jump in energy prices after Russia invaded Ukraine pushed it above 9% in 2022, and in 2025 prices in Greece rose 2.9%.
+Prices stayed calm until the early 1970s. After 1973, when the Arab oil embargo quadrupled the price of oil, Greek inflation went above a quarter in a year and stayed in double digits for about twenty years. It came down in the 1990s as Greece prepared to join the euro, which it did in 2001. Prices even fell for a few years during the [debt crisis that began in 2010](/articles/greek-debt-crisis-2010). The jump in energy prices after Russia invaded Ukraine pushed it above 9% in 2022, and in 2025 prices in Greece rose 2.9%.
 
 ## Then and Now: Venezuela Got There Without a War
 

@@ -174,7 +174,7 @@ In 2022 there was no such jump. The dollar climbed steadily from March, when the
 
 ## The Dollar Was Safe Against Some Currencies Only
 
-The dollar index is mostly a measure against Europe's currencies and the yen. Currency by currency, the dollar was a refuge from some of them and not from others:
+The dollar index is mostly a measure against Europe's currencies and the yen. Currency by currency, the dollar was a refuge from some currencies and not from others:
 
 {% capture code_fx %}
 ```python

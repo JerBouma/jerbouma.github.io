@@ -173,7 +173,7 @@ print((close.loc["2008-11-13"] / close.loc["2008-09-22"] - 1).round(3))
 
 In 2020 gold fell by about 12% in the three weeks after its February high, as the pandemic spread and investors sold whatever they could to raise dollars. It had made that back by early April, but anyone who had to sell it in those weeks to pay for losses elsewhere did so near the low. In 2022 it lost a fifth between March, when the Fed began to raise rates, and September.
 
-Single days show the same. On the worst 1% of days for the S&P 500 since 2006, gold rose on fewer than half of them. In a panic investors sell what is easy to sell, and gold is one of those things.
+Single days show the same. Of the worst 1% of days for the S&P 500 since 2006, gold rose on fewer than half. In a panic investors sell what is easy to sell, and gold is one of those things.
 
 ## Where It Misleads: The Best Result Came Under Old Rules
 

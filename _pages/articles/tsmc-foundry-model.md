@@ -54,7 +54,7 @@ revenue = income["Revenue"].loc["1997":"2025"] / 1e9
 
 ## The 2001 Slump Showed What a Factory Costs
 
-In this model, TSMC carried the risk. When the dot-com boom ended in 2001, orders for chips dried up, and TSMC's revenue fell by about a fifth. It still had to keep the factories it had paid for running, full or not, and write off their cost year by year.
+In this model, TSMC carried the risk. When the dot-com boom ended in 2001, orders for chips dried up, and TSMC's revenue fell by about a fifth. The company still had to run the factories it had paid for, full or not, and write off their cost year by year.
 
 The margins showed the cost within the year:
 
@@ -156,7 +156,7 @@ to_2024 = rebased.loc[:"2024-12-31"]
 
 GlobalFoundries has the same business model as TSMC, on a much smaller scale. It began in 2009 with the factories AMD sold off, owned by Mubadala, an investment fund of the government of Abu Dhabi, and it grew into one of the larger foundries. In August 2018 it stopped work on its 7 nanometer process, the next generation of the most advanced chips, saying that too few customers needed it to make it pay.[^gf] AMD moved its newest chips to TSMC. GlobalFoundries went on with older, more specialised processes, for cars, radios and power chips, and in October 2021 it listed its shares in New York at $47.[^ipo]
 
-After it stepped back from the newest chips, it slowly began to sell its chips for more than they cost to make:
+A few years after it stepped back from the newest chips, it began to sell its chips for more than they cost to make:
 
 {% capture code_then_now %}
 ```python
