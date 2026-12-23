@@ -4,7 +4,7 @@ seo_title: "The Greek Debt Crisis Explained: The 2010 Bailout in Numbers"
 date: 2031-06-17 15:00:00 +0200
 last_modified_at: 2029-09-11
 permalink: /articles/greek-debt-crisis-2010
-excerpt: "In 2010 Europe and the IMF lent Greece €110 billion when investors would no longer lend to it, and the debt the loan was meant to bring down kept growing for years."
+excerpt: "In 2010 Europe and the IMF lent Greece €110 billion when investors would no longer lend to it, and the debt the loan was meant to bring down kept growing for years compared with the economy."
 description: "The Greek debt crisis explained: a deficit of 15.4% of GDP, a €110 billion loan on 2 May 2010, output down 27.0% and debt up to 180.4% of GDP by 2013."
 layout: single
 classes: wide-sidebar article-document
@@ -24,13 +24,13 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In the autumn of 2009 the world was climbing out of the financial crisis that had followed the collapse of Lehman Brothers a year earlier. Greece had just held an election, and in October the new government told Eurostat, the EU's statistics office, that the budget for that year was in far worse shape than anyone had been told. Half a year later investors would no longer lend to it, and the countries of the euro area and the International Monetary Fund agreed to lend Greece €110 billion over three years, about half of what the country produced in a year.
+In the autumn of 2009 the world was climbing out of the financial crisis that had followed the collapse of Lehman Brothers a year earlier. Greece had just held an election, and in October the new government told Eurostat, the EU's statistics office, that the budget for that year was in far worse shape than anyone had been told. Half a year later investors would no longer lend to Greece, and the countries of the euro area and the International Monetary Fund agreed to lend Greece €110 billion over three years, about half of what the country produced in a year.
 
-The loan came with a programme of cuts that was meant to bring the deficit and the debt under control. This is the story of what that programme did to Greece, and of why the debt it was meant to shrink kept growing for years.
+The loan came with a programme of cuts that was meant to bring the deficit and the debt under control. This is the story of what that programme did to Greece, and of why the debt it was meant to shrink kept growing for years compared with the economy.
 
 ## The New Government Opened the Books
 
-Under the rules of the euro a government should not run a deficit of more than 3% of GDP, the gap between what it collects and what it spends. How the Greek budget compared with those of Portugal and Germany in the years before the crisis, and how much the country borrowed abroad:
+Under the rules of the euro a government's deficit, the gap between what it spends and what it collects, should not be more than 3% of GDP. How the Greek budget compared with those of Portugal and Germany in the years before the crisis, and how much the country borrowed abroad:
 
 {% capture code_deficit %}
 ```python
@@ -56,9 +56,9 @@ current_account = current_account.loc["2000":"2010"]
 
 **The deficit for 2009 turned out to be about four times what Athens had reported in the spring.**
 
-The Commission's report on the revision put it down to the economic crisis, slippages in the budget in an election year and accounting decisions, and called the figures an illustration of the poor quality of Greek statistics.[^ec] Greek deficit figures had been revised upwards before, in 2004, and later counts raised the one for 2009 further still.
+The European Commission's report on the revision put it down to the economic crisis, slippages in the budget in an election year and accounting decisions, and called the figures an illustration of the poor quality of Greek statistics.[^ec] Greek deficit figures had been revised upwards before, in 2004, and later counts raised the figure for 2009 further still.
 
-The chart shows that 2009 was the end of a long run. Greece ran deficits above the ceiling all through the boom years, when a growing economy should have made the budget easy to balance. The second tab shows what made that dangerous. The country as a whole spent far more abroad than it earned there, so the money that paid for the deficits came from foreign lenders, and they could stop.
+The deficit of 2009 came at the end of a long run. Greece ran deficits above the ceiling all through the boom years, when a growing economy should have made the budget easy to balance. What made that dangerous was that the country as a whole spent far more abroad than it earned there, so the money that paid for the deficits came from foreign lenders, and they could stop.
 
 ## Investors Stopped Lending
 
@@ -86,9 +86,9 @@ gap = gap.loc["2008-01":"2012-02"]
 
 **By April 2010 Greece had to pay almost 5 percentage points more than Germany to borrow for ten years, where for years the two had borrowed at almost the same rate.**
 
-The selling started right after the revision. Fitch cut its rating of Greece, and markets that were already nervous after the debt troubles of Dubai sold off further. At first Athens wanted a European answer. In December 2009 it ruled out asking the IMF for help, and euro area officials let it be known that the fund's money was not "appropriate or welcome".[^imf13] Greece froze public sector pay and promised to cut the deficit year by year, and in March 2010 it still managed to borrow twice, but by the second time far fewer foreign buyers showed up. With large bonds coming due in May, the euro area decided in April that the IMF should take part after all. The fund, the Commission and the European Central Bank, soon known as the Troika, agreed the programme early in May. Measured against Greece's quota, its share in the fund, it was the largest loan the IMF had ever granted.[^imf10]
+Investors started selling Greek bonds right after the revision. Fitch, a credit rating agency, cut its rating of Greece, and markets that were already nervous after the debt troubles of Dubai sold off further. At first Athens wanted a European answer. In December 2009 it ruled out asking the IMF for help, and euro area officials let it be known that the fund's money was not "appropriate or welcome".[^imf13] Greece froze public sector pay and promised to cut the deficit year by year, and in March 2010 it still managed to borrow twice, but by the second time far fewer foreign buyers showed up. With large bonds coming due in May, the euro area decided in April that the IMF should take part after all. The fund, the Commission and the European Central Bank, soon known as the Troika, agreed the programme early in May. Measured against Greece's quota, the size of its stake in the fund, the IMF's part was the largest loan it had ever granted.[^imf10]
 
-Why lend more to a country with too much debt, instead of writing part of it off? The IMF's evaluation says that a restructuring was considered and ruled out by the euro area: some partners feared it would reward bad behaviour, Greek banks held the bonds, and banks across Europe held Greek bonds and those of other weak countries, at a time when there was no rescue fund yet to stop the damage spreading. The loan bought time to build one.
+Why lend more to a country with too much debt, instead of writing part of it off? The IMF's evaluation says that a restructuring was considered and ruled out by the euro area. Some partners feared it would reward bad behaviour. Greek banks held the bonds, and banks across Europe held Greek bonds and those of other weak countries, at a time when there was no rescue fund yet to stop the damage spreading. The loan bought time to build one.
 
 It did not bring the investors back. The gap kept widening, and by early 2012 it was more than 25 points, just before private bondholders swapped their bonds for new ones worth less. The IMF's own verdict a year later was that "market confidence was not restored".
 
@@ -134,13 +134,13 @@ real_gdp = (real_gdp / real_gdp.loc["2008"] * 100).loc["2005":"2018"]
 
 **Greece cut its government spending in euros by almost a third, and over much the same years the economy shrank by about a quarter.**
 
-The balance before interest, which leaves out the interest on old debt, went from a deep deficit to a small surplus, so the government did what it had signed for. Against the size of the economy the cuts are hard to see, because the economy shrank nearly as fast as the budget.
+The balance before interest, which leaves out the interest on old debt, went from a deep deficit to a small surplus, so the government did cut deeply. Against the size of the economy the cuts are hard to see, because the economy shrank nearly as fast as the budget.
 
 The programme had not expected a fall this deep. It had assumed that every euro of cuts would cost only half a euro of output, and the IMF later admitted that this had been too low. A caution is due here. Foreign credit to Greek banks and companies dried up in the same years, and the banks lost almost a third of their deposits, so the cuts are not the only cause of the fall.[^imf13] The data shows the two moving together and cannot split them.
 
 ## A Ratio With Two Halves
 
-The point of all this was a lower debt ratio: the debt at the end of a year divided by the GDP of that year, so it can move through either half. Greek debt against the size of the economy, from the early years of the euro to 2025:
+The point of all this was a lower debt ratio: the debt at the end of a year divided by the GDP of that year. The ratio can therefore change because the debt changes or because GDP does. Greek debt against the size of the economy, from the early years of the euro to 2025:
 
 {% capture code_debt %}
 ```python
@@ -193,9 +193,9 @@ needed_2010_to_2013 = dynamics["Greece"]["Debt-Stabilizing Primary Balance"].loc
 
 So the ratio rose to about 180% of GDP. The debt itself was held down by the bond swap of 2012, the very restructuring the euro area had ruled out two years earlier. By then many private investors had been repaid, and much of the debt had moved to official lenders, which is why the IMF concluded that the delay left taxpayers on the hook.
 
-The third tab shows the arithmetic behind it. A debt ratio stays where it is without any surplus as long as the economy grows as fast as the interest rate on the debt. Before the crisis the Greek economy grew faster in euros than the interest it paid, which is how deficits above the ceiling left the ratio roughly flat. In the crisis years it shrank, and no surplus Greece could realistically run would have held the ratio.
+The arithmetic behind it works like this. Even without a surplus before interest, a debt ratio stays where it is as long as the economy grows as fast as the interest rate on the debt. Before the crisis the Greek economy grew faster in euros than the interest rate on the debt, which is how deficits above the ceiling left the ratio roughly flat. In the crisis years the economy shrank, and no surplus Greece could realistically run would have held the ratio.
 
-The same arithmetic later worked the other way. The ratio rose above 200% once more in 2020, the year the pandemic closed much of the economy, and then fell every year. In 2025 it was 146% of GDP: the debt was only a little larger than in 2019, while GDP in euros had grown by about a third.
+The same arithmetic later worked the other way. In 2020, the year the pandemic closed much of the economy, the ratio rose again, to above 200%, and then it fell every year. In 2025 it was 146% of GDP: the debt was only a little larger than in 2019, while GDP in euros had grown by about a third.
 
 ## A Quarter of the Workforce Without a Job
 
@@ -230,7 +230,7 @@ current_account = current_account.loc["2005":"2018"]
 
 **In the summer of 2013 more than a quarter of Greeks who wanted a job could not find one.**
 
-Germany, with the same currency and the same central bank, had about one in twenty out of work at the time. Inside the euro Greece could not make its goods cheaper by letting a currency fall, as [Mexico's peso did in 1994](/articles/tequila-crisis-1994). The IMF had expected falling wages to close a gap in competitiveness it put at 20% to 30%. The second tab shows that labour costs per unit of output kept rising until 2012 and only then came down. The third shows the part that did adjust: the deficit with the rest of the world almost disappeared. My reading is that this came more from a country that could afford fewer imports than from one that sold more abroad, and the balance alone cannot show which.
+Germany, with the same currency and the same central bank, had about one in twenty out of work at the time. Inside the euro Greece could not make its goods cheaper by letting a currency fall, as [Mexico's peso did in 1994](/articles/tequila-crisis-1994). The IMF had put Greece's gap in competitiveness, how much too expensive it was compared with other countries, at 20% to 30%, and expected falling wages to close it. Yet labour costs per unit of output kept rising until 2012 and only then came down. What did adjust was the deficit with the rest of the world, which almost disappeared. My reading is that this came more from a country that could afford fewer imports than from one that sold more abroad, and the balance alone cannot show which.
 
 ## Then and Now: Portugal Took the Same Medicine and Recovered
 
@@ -267,7 +267,7 @@ yields = yields.loc["2008-01":"2019-12"]
 
 The debt ratios followed output. Portugal's programme also raised its ratio at first, and it started to fall once the economy grew again. The bond market came back as well, and by 2019 Portugal borrowed for ten years at almost nothing.
 
-Why did the same design give two outcomes? Portugal started with a much smaller debt than Greece, and its output fell a third as far, so the bottom half of the ratio held. That is my reading of two cases. The data shows two paths and does not prove what separated them. For a country in a programme of this kind I would watch the interest rate on its debt next to the growth of its economy in the currency of the debt, because the gap between the two decides whether a given surplus lowers the ratio, and unemployment, because it shows what the surplus costs. The finding would not hold for a country that can let its currency fall, where part of the adjustment comes through prices abroad instead of output at home.
+Why did the same design give two outcomes? Portugal started with a much smaller debt than Greece, and its output fell a third as far, so the bottom half of its ratio, GDP, held up. That is my reading of two cases. The data shows two paths and does not prove what separated them. For a country in a programme of this kind I would watch the interest rate on its debt next to the growth of its economy in the currency of the debt, because the gap between the two decides whether a given surplus lowers the ratio. I would also watch unemployment, because it shows what the surplus costs. The finding would not hold for a country that can let its currency fall, where part of the adjustment comes through prices abroad instead of output at home.
 
 
 [^ec]: [European Commission, report on Greek government deficit and debt statistics, January 2010](https://ec.europa.eu/eurostat/documents/4187653/6404656/COM_2010_report_greek/c8523cfa-d3c1-4954-8ea1-64bb11e59b3a){:target="_blank"}
