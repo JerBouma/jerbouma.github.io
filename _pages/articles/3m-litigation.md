@@ -56,7 +56,7 @@ to_2023 = rebased.loc[:"2023-12-29"]
 
 ## A $7 Billion Loss in One Year
 
-In the end 3M settled both sets of claims in the summer of 2023. In June it agreed to pay US public water systems at least $10.5 billion, spread over thirteen years, to clean PFAS out of drinking water.[^pws] In August it agreed to pay $6 billion for the earplug claims, most of it in cash and the rest in shares.[^cae] It had already said in December 2022 that it would stop making PFAS altogether by the end of 2025.[^exit]
+In the end 3M reached two large settlements in the summer of 2023. In June it agreed to pay US public water systems at least $10.5 billion, spread over thirteen years, to clean PFAS out of drinking water.[^pws] In August it agreed to pay $6 billion for the earplug claims, most of it in cash and the rest in shares.[^cae] It had already said in December 2022 that it would stop making PFAS altogether by the end of 2025.[^exit]
 
 Accounting rules make a company book an expected settlement as a cost on the day it becomes likely, even when the money goes out years later. So the whole bill landed in 2023:
 
@@ -124,7 +124,7 @@ net_income = toolkit.get_income_statement().loc["Net Income", "2021":"2025"]
 {% endcapture %}
 {% include ft-chart.html id="mmm-then-now" src="/assets/data/article-charts.json" label="Share price of Hawaiian Electric against the S&P 500, 7 August 2023 set to 100, to 2025, and its net income 2021 to 2025" code=code_then_now mcp="What were the daily closing prices of Hawaiian Electric (HE) and the S&P 500 (^GSPC) from 7 August 2023 to 31 December 2025, rebased to 100 on 7 August 2023, and the yearly net income of Hawaiian Electric from 2021 to 2025?" %}
 
-**At the end of 2025 Hawaiian Electric's shares were still two thirds below their price on the day before the fires.** They fell further than 3M's, and unlike 3M's they did not come back after the settlement, mostly because of the size of the bill. 3M's bill came to about three years of its profit and could be paid from the cash its business made. Hawaiian Electric could not pay its share that way, so it stopped its dividend, sold most of its bank and issued new shares to pay.
+**At the end of 2025 Hawaiian Electric's shares were still two thirds below their price on the day before the fires.** They fell further than 3M's, and unlike 3M's they did not come back after the settlement, mostly because of the size of the bill. 3M's bill came to about three years of its profit and could be paid from the cash its business made. Hawaiian Electric could not pay its bill that way, so it stopped its dividend, sold most of its bank and issued new shares to pay.
 
 For a company facing claims like these, I would compare the size of the possible bill with a year of cash from operations. Next to that, I would check whether the claims can still grow or a settlement has capped them, and over how many years the payments are spread. At 3M the loss in the accounts came in 2023, while the cash went out in the years after it, which is why I would read the income statement and the cash flow statement side by side.
 
