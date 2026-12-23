@@ -2737,7 +2737,7 @@
    "type": "bar",
    "title": "Where the lead of equal-weighted large US stocks came from",
    "subtitle": "Average yearly return over the cap-weighted market, percentage points, July 1963 to December 2025",
-   "source": "Kenneth French Data Library, portfolios formed on size and book-to-market; and Fama-French factors; data to 31 December 2025",
+   "source": "Kenneth French Data Library, portfolios formed on size and book-to-market, and Fama-French factors; data to 31 December 2025",
    "format": "percent",
    "x": [
     "More market risk",

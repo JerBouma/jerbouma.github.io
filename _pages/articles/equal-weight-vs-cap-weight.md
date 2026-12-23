@@ -28,7 +28,7 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In 2023 the fund that holds every S&P 500 company at the same weight, RSP, returned about 12 percentage points less than SPY, the fund that weights each company by its market value. In 2024 it fell behind by about 12 points again. Those were the two worst years for equal weight against cap weight since the fund started in 2003.
+In 2023 the fund that holds every S&P 500 company at the same weight, RSP, returned about 12 percentage points less than SPY, the fund that weights each company by its market value. In 2024 it fell behind by about 12 points again. Those were the two worst years for the equal-weight fund against the ordinary one since it started in 2003.
 
 Does giving every company the same weight beat weighting them by market value, known as 'cap weight' (short for market capitalisation)? Over a century it did. Large US stocks held at equal weights returned about 3.5 percentage points a year more than the market from 1926 to 2025. Since 1963 most of that lead came from holding more of the smaller and cheaper companies, which comes with more risk. Since 2003, when equal weight became something you could buy in one fund, the lead has almost disappeared. The choice matters because every index fund makes it, and an index weighted by market value puts most of the money in its largest companies. I use Kenneth French's portfolios of US stocks from 1926 to 2025 and the prices of the two funds from 2003. None of this calls into question that the cap-weighted market is the portfolio all investors can hold together, or that more return comes with more risk.
 
