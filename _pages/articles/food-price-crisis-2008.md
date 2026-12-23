@@ -30,7 +30,7 @@ Half a year later rice cost more than it had ever cost in dollars, and in a numb
 
 ## Rice Was the Last Grain to Move
 
-For years rice had been the quiet one of the three grains that feed most of the world. While wheat and maize climbed through 2007, a tonne of Thai rice stayed within a narrow band, and few people outside the trade paid it any attention. That changed in the last months of the year:
+For years rice had been the quiet one of the three grains that feed most of the world. While wheat and maize became much dearer, a tonne of Thai rice stayed within a narrow band, and few people outside the trade paid it any attention. That changed in the last months of the year:
 
 {% capture code_grains %}
 ```python
@@ -85,11 +85,11 @@ oil = inputs.loc["2008-07", "Crude oil average"] / inputs.loc["2007-01", "Crude 
 
 **The phosphate fertilizer DAP rose more than any of the grains, to more than four times its price at the start of 2007.**
 
-Oil reaches the price of food in two ways. It raises the cost of diesel, transport and fertilizer, and the dearer oil is, the more it pays to turn maize into fuel. How much each of these mattered is still argued over. Donald Mitchell of the World Bank gave energy, fertilizer and the weak dollar 25% to 30% of the rise in food prices and put most of the rest down to biofuels and what followed from them.[^mitchell] Derek Headey and Shenggen Fan gave more weight to oil and the dollar. The prices went up and came down together, which fits both views and can't settle the argument. When the financial crisis broke in the autumn of 2008, oil and fertilizer fell in the same months, and the next long fall of oil is the subject of [the 2014 oil price crash](/articles/oil-price-crash-2014).
+Oil reaches the price of food in two ways. It raises the cost of diesel, transport and fertilizer, and the dearer oil is, the more it pays to turn maize into fuel. How much each of these mattered is still argued over. Donald Mitchell of the World Bank estimated that energy, fertilizer and the weak dollar caused 25% to 30% of the rise in food prices, and that most of the rest came from biofuels and what followed from them.[^mitchell] Derek Headey and Shenggen Fan gave more weight to oil and the dollar. Oil, fertilizer and grain prices all went up and then came down, which fits both views and can't settle the argument. When the financial crisis broke in the autumn of 2008, oil, DAP and urea fell in the same months, and the next long fall of oil is the subject of [the 2014 oil price crash](/articles/oil-price-crash-2014).
 
 ## Rice Rose When the Exporters Stopped Selling
 
-Rice had none of these problems. The harvest of 2007 was a record and stocks were not falling.[^harvest] What sets rice apart is how little of it is traded. Most countries eat the rice they grow, only a small share of the world's crop crosses a border, and a handful of countries sell most of that. Against its own price of 2006, rice only began to climb once wheat had already run far ahead:
+Rice had no such shortage. The harvest of 2007 was a record and stocks were not falling.[^harvest] What sets rice apart is how little of it is traded. Most countries eat the rice they grow, only a small share of the world's crop crosses a border, and a handful of countries sell most of that. Against its own price of 2006, rice only began to climb once wheat had already run far ahead:
 
 {% capture code_sequence %}
 ```python
@@ -108,7 +108,7 @@ indexed = indexed.loc["2007-01":"2008-12"]
 {% endcapture %}
 {% include ft-chart.html id="fp-sequence" src="/assets/data/article-charts.json" label="Rice, wheat and maize prices against their average of 2006, 2007 to 2008" code=code_sequence mcp="Using the World Bank commodity price data, what were the monthly prices of Thai 5 percent rice, US hard red winter wheat and maize from January 2007 to December 2008 when the average price of each in 2006 is set to 100?" %}
 
-**In the months between, one exporter after another stopped selling.**
+**Around the time rice began to climb, one exporter after another stopped selling.**
 
 India, one of the largest sellers, banned exports of ordinary rice in October 2007 to keep the price down at home. It replaced the ban with a minimum export price a few weeks later and banned exports again in the spring. Vietnam stopped new sales and Egypt banned its exports as well. Tom Slayton has set out the whole sequence day by day.[^slayton] Each government acted for its own consumers, and every ban left the importers fewer sellers to buy from. The Philippines, the largest buyer in the world, kept holding tenders and in April paid more than $1,000 a tonne.
 
@@ -147,11 +147,11 @@ average_2000_2006 = real.loc["2000-01":"2006-12", "Rice Thai 5%"].mean()
 
 **Corrected for inflation, rice in 2008 cost a third of what it had cost in 1974.**
 
-It was still the highest real price in more than a quarter of a century, and wheat tells the same story. For the people who had to buy it, the comparison with 1974 meant little. They compare the price of rice with what they paid a year or two before, and rice had been cheap for a long time. Against its average of the early 2000s, the price of April 2008 was about three and a half times what buyers were used to.
+It was still the highest real price in more than a quarter of a century, and wheat tells the same story. For the people who had to buy it, the comparison with 1974 meant little. People compare the price of rice with what they paid a year or two before, and rice had been cheap for a long time. Against its average of the early 2000s, the price of April 2008 was about three and a half times what buyers were used to.
 
 ## Families That Import Their Food Paid the Most
 
-A world price in dollars only matters to a household once it reaches the shop, and it got there fastest in countries that import their staple food and where food takes a large part of the budget. Egypt was the largest buyer of wheat in the world at the time, and the Philippines of rice. Inflation in both, with the United States for comparison:
+A world price in dollars only matters to a household once it reaches the shop, and it got there fastest in countries that import their staple food and where food takes a large part of the budget. Egypt was the largest buyer of wheat in the world at the time, and the Philippines of rice. Consumer prices in these two countries behaved very differently from those in the United States:
 
 {% capture code_inflation %}
 ```python
@@ -169,9 +169,9 @@ inflation = inflation.loc["2003":"2012"]
 
 **In Egypt inflation nearly doubled in 2008, to about 18%.**
 
-In the Philippines it rose even more steeply from a lower level, while in the United States it went up by about one point. The gap is mostly a matter of what people spend their money on. A family that spends half its income on food feels a doubling of grain prices in a way that a family spending a tenth of it hardly does.
+In the Philippines it rose from a much lower level and nearly tripled, while in the United States it went up by about one point. The gap is mostly a matter of what people spend their money on. A family that spends half its income on food feels a doubling of grain prices in a way that a family spending a tenth of it hardly does.
 
-These rates cover everything a household buys, fuel included, so they overstate what the grains alone did, and they say nothing about who within a country paid. The United Nations counted protests and riots over food prices in countries as different as Egypt, Haiti, Indonesia and Senegal.[^un] A year later inflation had eased in both countries, although in Egypt it stayed high.
+These rates cover everything a household buys, fuel included, so they overstate what the grains alone did, and they say nothing about who within a country paid. The United Nations counted protests and riots over food prices in countries as different as Egypt, Haiti, Indonesia and Senegal.[^un] A year later inflation had eased in Egypt and the Philippines, although in Egypt it stayed high.
 
 ## Then and Now: Russia Banned Wheat and Rice Stayed Calm
 
@@ -205,11 +205,11 @@ paths = pd.DataFrame({
 {% endcapture %}
 {% include ft-chart.html id="fp-then-now" src="/assets/data/article-charts.json" label="Rice, wheat and maize prices from 2010 to 2012, and their path after October 2007 and June 2010" code=code_then_now mcp="Using the World Bank commodity price data, how did the monthly prices of US hard red winter wheat, maize and Thai 5 percent rice move from June 2010 to February 2011, and how does the path of rice in the 24 months after June 2010 compare with the 24 months after October 2007 when both starting months are set to 100?" %}
 
-**Wheat more than doubled again, while rice rose by only about a fifth.**
+**In the eight months after June 2010 wheat more than doubled again, while rice rose by only about a fifth.**
 
 No round of rice bans followed. The Food and Agriculture Organization wrote that large supplies in the main exporting countries had shielded rice from the rise in wheat and maize,[^fao] and importers had no reason to buy ahead.
 
-For a grain that is traded thinly, the harvest says less about the price than what the few countries that sell it decide to do. For a shock of this kind I would watch the export policy of the largest sellers before the crop reports, then how much of the crop is traded at all, the price in real terms and inflation in the countries that import their staple food. Two episodes are a small sample, so I would not call it a rule.
+For a grain that is traded thinly, the harvest says less about the price than what the few countries that sell it decide to do. For a shock of this kind I would look at the export policy of the largest sellers first and only then at the crop reports. Next to that I would watch how much of the crop is traded at all, the price in real terms and inflation in the countries that import their staple food. Two episodes are a small sample, so I would not call it a rule.
 
 [^drought]: [Australian Bureau of Statistics, the 2006-07 wheat harvest](https://www.abs.gov.au/ausstats/abs@.nsf/mediareleasesbyCatalogue/955B20C5CA2041D9CA2576FF0018693C){:target="_blank"}
 [^ethanol]: [USDA Economic Research Service, ethanol and maize use](https://www.ers.usda.gov/publications/pub-details?pubid=40464){:target="_blank"}
@@ -222,7 +222,7 @@ For a grain that is traded thinly, the harvest says less about the price than wh
 
 ### Data and method
 
-**Source:** the World Bank's monthly "[Commodity Price Data](https://www.worldbank.org/en/research/commodity-markets){:target="_blank"}" (the Pink Sheet), 1960 to 2012, and to December 2025 for the second tab of the first chart; yearly inflation from the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} (Müller, Xu, Lehbib and Chen, 2025), 2003 to 2012; and the monthly US consumer price index of the Bank for International Settlements, 1962 to 2012.
+**Source:** the World Bank's monthly "[Commodity Price Data](https://www.worldbank.org/en/research/commodity-markets){:target="_blank"}" (the Pink Sheet), 1960 to 2012, and to December 2025 for the first chart; yearly inflation from the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} (Müller, Xu, Lehbib and Chen, 2025), 2003 to 2012; and the monthly US consumer price index of the Bank for International Settlements, 1962 to 2012.
 
 **How the series is built:** every price is the average of a month in US dollars per tonne, and for crude oil per barrel. Rice is Thai white rice with 5% broken grains, wheat is US hard red winter wheat and maize is US No. 2 yellow. The oil price is the World Bank's average of Brent, Dubai and West Texas Intermediate crude. Inflation is the change in the yearly average of consumer prices.
 

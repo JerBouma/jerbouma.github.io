@@ -90,7 +90,7 @@
    "subtitle": "Correlation of the monthly returns, January 2016 to December 2025",
    "source": "Prices adjusted for dividends via FinancialModelingPrep, data to 31 December 2025",
    "note": [
-    "The six stocks come from six different sectors: technology (Apple and Microsoft), banking (JPMorgan Chase), energy (Exxon Mobil), health care (Johnson & Johnson) and retail (Walmart). SPY is the ETF that tracks the S&P 500.",
+    "The six stocks come from five different sectors: technology (Apple and Microsoft), banking (JPMorgan Chase), energy (Exxon Mobil), health care (Johnson & Johnson) and retail (Walmart). SPY is the ETF that tracks the S&P 500.",
     "A correlation of 1 means two stocks always moved in the same direction by the same relative amount, 0 that their moves were unrelated. Each value uses the 120 monthly returns of 2016 to 2025."
    ]
   },
@@ -100,7 +100,7 @@
    "subtitle": "Annualised volatility of the monthly returns, equal weights, 2016 to 2025",
    "source": "Prices adjusted for dividends via FinancialModelingPrep, data to 31 December 2025",
    "note": [
-    "The five tech stocks are Apple, Microsoft, Nvidia, Alphabet and Amazon. The six stocks come from six different sectors: technology (Apple and Microsoft), banking (JPMorgan Chase), energy (Exxon Mobil), health care (Johnson & Johnson) and retail (Walmart).",
+    "The five tech stocks are Apple, Microsoft, Nvidia, Alphabet and Amazon. The six stocks come from five different sectors: technology (Apple and Microsoft), banking (JPMorgan Chase), energy (Exxon Mobil), health care (Johnson & Johnson) and retail (Walmart).",
     "Volatility is the standard deviation of the monthly returns, annualised. The portfolio holds equal weights, rebalanced every month, unless a weight is given. The average of the holdings is the volatility each stock had on its own, averaged with the portfolio weights.",
     "The diversification ratio is that average over the portfolio's volatility (Choueifaty and Coignard, 2008): 1 when the holdings move as one, higher as they move less together."
    ],
@@ -111,7 +111,7 @@
      "title": "Volatility of the holdings and of the portfolio",
      "x": [
       "Five tech stocks",
-      "Six sectors"
+      "Six stocks"
      ],
      "format": "percent",
      "series": [
@@ -137,7 +137,7 @@
      "title": "Diversification ratio",
      "x": [
       "Five tech stocks",
-      "Six sectors"
+      "Six stocks"
      ],
      "format": "ratio",
      "series": [
@@ -165,7 +165,7 @@
     {
      "type": "bar",
      "label": "Six sectors",
-     "title": "Share of the money and of the risk, six sectors",
+     "title": "Share of the money and of the risk, six stocks",
      "x": [
       "Apple",
       "Microsoft",
@@ -310,7 +310,7 @@
    "subtitle": "Correlation of the daily returns of six stocks, and of weekly returns of shares and bonds",
    "source": "Prices adjusted for dividends via FinancialModelingPrep, data to 31 December 2025",
    "note": [
-    "The six stocks come from six different sectors: technology (Apple and Microsoft), banking (JPMorgan Chase), energy (Exxon Mobil), health care (Johnson & Johnson) and retail (Walmart).",
+    "The six stocks come from five different sectors: technology (Apple and Microsoft), banking (JPMorgan Chase), energy (Exxon Mobil), health care (Johnson & Johnson) and retail (Walmart).",
     "The calm years are January 2017 to December 2019. The crash runs from the S&P 500's high of 19 February 2020 to its low of 23 March 2020, 23 trading days, a short sample for a correlation.",
     "Shares and bonds are SPY and AGG, with the correlation of their weekly returns within each calendar year."
    ],
