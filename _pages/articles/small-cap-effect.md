@@ -17,7 +17,7 @@ standfirst: "In 1981 Rolf Banz showed that small companies had earned more than 
 key_points:
   - "Before the size effect was published in March 1981, small US companies beat large ones by about 3.5% a year. In the almost 45 years since, their lead was close to zero, small enough to be chance."
   - "Much of the early record came from the five years just before the article and from the month of January."
-  - "Outside the United States small companies have trailed large ones since 1990 as well. Small companies still earned close to 10% a year after 1981, but large ones earned more."
+  - "Outside the United States small companies have trailed large ones since 1990 as well. The smallest tenth of US shares still earned close to 10% a year after 1981, but the largest earned more."
 cover:
   image: /assets/images/articles/small-cap-effect/cover.jpg
   alt: "Black-and-white photograph of the wooden shelves of a small general store, stacked with paraffin lanterns, boxes of shotgun shells, bins of nails and bolts, folded paper bags and tin cans."
@@ -30,13 +30,13 @@ cover:
 
 Between 1926 and early 1981, a portfolio that bought small US companies and sold large ones returned about 3.5% a year. In March 1981 Rolf Banz published the pattern in the Journal of Financial Economics, and in the almost 45 years that followed the same portfolio returned close to nothing.
 
-Did the size effect disappear after it was discovered? Small companies are riskier than large ones, so finance expects them to earn more, and over the full century they did, if only by a thin margin. Hardly any of that came after the article. Most of the early record came from the five years just before it and from the month of January, and outside the United States small companies have trailed large ones as well. Size is one of the standard factors in risk models, cost-of-equity estimates and fund benchmarks, so it matters whether it still comes with a higher return.
+Did the size effect disappear after it was discovered? Small companies are riskier than large ones, so finance expects them to earn more, and over the full century they did, if only by a thin margin. Hardly any of that came after the article. Much of the early record came from the five years just before it and from the month of January, and outside the United States small companies have trailed large ones as well. Size is one of the standard factors, which are traits used to explain returns. Risk models, cost-of-equity estimates and fund benchmarks all use it, so it matters whether it still comes with a higher return.
 
-The test covers the lead of small companies over large ones, with size measured by market value and before costs. It doesn't say that small companies were a poor investment, because even the smallest tenth of US shares returned close to 10% a year after 1981, only less than the largest. I use Kenneth French's portfolios of US shares sorted on size from 1926 to 2025, and his size factors for the developed markets outside the United States from 1990.
+The test covers the lead of small companies over large ones, with size measured by market value and before costs. It doesn't say that small companies were a poor investment, because even the smallest tenth of US shares returned close to 10% a year after 1981. It just earned less than the largest tenth. I use Kenneth French's portfolios of US shares sorted on size from 1926 to 2025, and his size factors for the developed markets outside the United States from 1990.
 
 ## Over a Century, Small Shares Beat Large Ones by a Thin Margin
 
-[Rolf Banz](https://doi.org/10.1016/0304-405X(81)90018-0){:target="_blank"} looked at companies on the New York Stock Exchange and found that the smallest ones had earned more than the capital asset pricing model allows. In that model a share earns more only for taking more market risk. [Marc Reinganum](https://doi.org/10.1016/0304-405X(81)90019-2){:target="_blank"} found the same in the same issue of the journal. It was one of the first cracks in the model, and Eugene Fama and Kenneth French later turned it into a factor called SMB, for small minus big, in [Common Risk Factors in the Returns on Stocks and Bonds](https://doi.org/10.1016/0304-405X(93)90023-5){:target="_blank"} (1993).
+[Rolf Banz](https://doi.org/10.1016/0304-405X(81)90018-0){:target="_blank"} looked at companies on the New York Stock Exchange and found that the smallest ones had earned more than they should have under the capital asset pricing model, the textbook model of risk and return. In that model a share is expected to earn more only if it carries more market risk, which means that it swings more with the market as a whole. [Marc Reinganum](https://doi.org/10.1016/0304-405X(81)90019-2){:target="_blank"} found the same in the same issue of the journal. It was one of the first cracks in the model, and Eugene Fama and Kenneth French later turned it into a factor called SMB, for small minus big, in [Common Risk Factors in the Returns on Stocks and Bonds](https://doi.org/10.1016/0304-405X(93)90023-5){:target="_blank"} (1993).
 
 The factor is a paper portfolio. Every June all US shares are split into a small and a large half by market value, and the portfolio buys the small half and sells the large half. Followed from 1926, it made money in long stretches and gave much of it back in others:
 
@@ -77,7 +77,7 @@ per_decade = premium.groupby(premium.index.year // 10 * 10).mean() * 12
 
 ## The Smallest Companies Led Before 1981 and Trailed After It
 
-The premium above splits the market in two halves. Banz's point was about the smallest companies, so it helps to sort the market into ten groups by size, from the smallest tenth to the largest, and compare them before and after his article:
+The premium above comes from splitting the market into two halves. Banz's point was about the smallest companies, so it helps to sort the market into ten groups by size, from the smallest tenth to the largest, and compare them before and after his article:
 
 {% capture code_deciles %}
 ```python
@@ -110,11 +110,11 @@ by_decile = pd.DataFrame({
 {% endcapture %}
 {% include ft-chart.html id="sz-deciles" src="/assets/data/article-charts.json" label="Compound return per year of ten portfolios of US shares sorted on market value, July 1926 to February 1981 and March 1981 to December 2025" code=code_deciles mcp="Using Kenneth French's ten US portfolios formed on size (value-weighted, daily), what was the compound return per year of each tenth, from the smallest to the largest, between July 1926 and February 1981 and between March 1981 and December 2025?" %}
 
-**Before 1981 the smaller the companies, the higher their return, and after it the smallest tenth earned the least of all ten.** Before the article the smallest tenth returned about 14% a year against about 8.5% for the largest, which is the pattern Banz described. After it the order mostly turned around, and that turn is too large to be chance. Small companies still did well after 1981, but large ones did better.
+**Before 1981 smaller companies broadly earned more, and after it the smallest tenth earned the least of all ten.** Before the article the smallest tenth returned about 14% a year against about 8.5% for the largest, which is the pattern Banz described. After it the order mostly reversed, and that change is too large to be chance. Small companies still did well after 1981, but large ones did better.
 
 ## After the Article the Premium Almost Vanished
 
-The usual explanation for a pattern that fades is that it was published and traded away. David McLean and Jeffrey Pontiff found in [Does Academic Research Destroy Stock Return Predictability?](https://doi.org/10.1111/jofi.12365){:target="_blank"} (2016) that published anomalies earned 58% less after publication. For size, the record splits at March 1981, and the five years just before it stand out:
+The usual explanation for a pattern that fades is that it was published and traded away. David McLean and Jeffrey Pontiff found in [Does Academic Research Destroy Stock Return Predictability?](https://doi.org/10.1111/jofi.12365){:target="_blank"} (2016) that published anomalies, patterns in returns that the models don't explain, earned 58% less after publication. For size, the record splits at March 1981, and the five years just before it stand out:
 
 {% capture code_periods %}
 ```python
@@ -175,7 +175,7 @@ for returns in [premium, spread]:
 
 The record before publication leaned on a short stretch. From 1926 to 1975 the premium was about 2% a year, which could simply be chance. Then, in the five years to February 1981, it was about 14% a year, enough to double the dollar of 1926 in that time alone. Anyone who tested the idea at the end of the 1970s therefore saw it at its very best.
 
-Small companies also move more with the market as a whole, and Banz's claim was that this extra market risk, which finance calls beta, did not explain their higher return. In French's version of the premium it explains a good part of it, because once the extra market risk is taken into account, the premium before 1981 is too small to tell apart from chance.
+Small companies also move more with the market as a whole, and Banz's claim was that this extra market risk, which finance calls beta, did not explain their higher return. In French's version of the premium, beta does explain a good part of it. Once the extra market risk is taken into account, the premium before 1981 is too small to tell apart from chance.
 
 ## Small Shares Trailed in Other Markets Too
 
@@ -220,7 +220,7 @@ All of these years come after Banz's article, so the result fits the US record a
 
 ## Most of the Early Premium Came in January
 
-The first trap is the calendar, because [Donald Keim](https://doi.org/10.1016/0304-405X(83)90025-9){:target="_blank"} showed in 1983 that much of the size effect came in January. French's data shows how much of the early record rests on that one month:
+There are two traps in the early record. The first is the calendar, because [Donald Keim](https://doi.org/10.1016/0304-405X(83)90025-9){:target="_blank"} showed in 1983 that much of the size effect came in January. French's data shows how much of the early record rests on that one month:
 
 {% capture code_january %}
 ```python
@@ -266,17 +266,17 @@ smallest_tenth = {"Value-weighted": compound(value_weighted), "Equal-weighted": 
 
 **Before March 1981, about nine tenths of the size premium came in January.** In the average January small companies beat large ones by about 3%, far too much to be chance, and over the other eleven months together they hardly did. After 1981 most of the January lead was gone as well.
 
-The second trap is how the return is measured. If every company in the smallest tenth gets the same weight, instead of a weight by its market value, and the return is compounded from daily prices, that tenth shows more than five times the return before 1981. [Marshall Blume and Robert Stambaugh](https://doi.org/10.1016/0304-405X(83)90056-9){:target="_blank"} showed in 1983 that tiny shares trading between the bid and the ask price inflate such computed returns, and any backtest of small caps built on daily equal-weighted returns carries this bias.
+The second trap is how the return is measured. If every company in the smallest tenth gets the same weight, instead of a weight by its market value, and the return is compounded from daily prices, that tenth shows more than five times the return before 1981. [Marshall Blume and Robert Stambaugh](https://doi.org/10.1016/0304-405X(83)90056-9){:target="_blank"} showed in 1983 why. The price of a tiny share bounces between what buyers bid and the higher price sellers ask, and that bouncing inflates returns computed this way. Any backtest of small caps built on daily equal-weighted returns carries this bias.
 
-Next to that, the portfolio can't be held as drawn. It sells large companies short, trades once a year and pays no costs, and costs are highest in the smallest shares, where the effect was strongest. A small-cap fund holds only the small companies, so it takes the market's swings and adds the lead of small companies over large ones, which after 1981 was close to zero before costs.
+Next to that, nobody can hold the portfolio the way it is drawn up on paper. It sells large companies short (it sells borrowed shares, to buy them back later), trades once a year and pays no costs, and costs are highest in the smallest shares, where the effect was strongest. A small-cap fund holds only the small companies, so it moves with the market and gets the lead of small companies over large ones on top, and after 1981 that lead was close to zero before costs.
 
 ## What This Means for a Size Allocation
 
 Small companies are expected to earn more than large ones because they are riskier, and over the full century US small companies did, by a thin margin. Almost all of that came before March 1981, much of it in January and in the five years just before the article. Since then their lead has been close to zero in the United States and below zero outside it.
 
-For a cost-of-equity estimate, that argues against adding a size premium by default. A premium taken from the full US history mostly reflects the 1930s and the late 1970s, and the data after 1981 can't tell it apart from zero. That is not proof that the premium is gone, because it would take many more years to rule out a small one. In a factor model SMB is still useful as a measure of exposure, because small companies move together, but it doesn't come with a reliable return.
+When estimating a company's cost of equity, the return its shareholders expect, that argues against adding a size premium by default. A premium taken from the full US history mostly reflects the 1930s and the late 1970s, and the data after 1981 can't tell it apart from zero. That is not proof that the premium is gone, because it would take many more years to rule out a small one. In a factor model SMB is still useful for measuring how much a portfolio moves with small companies, because they move together, but it doesn't come with a reliable return.
 
-The series to watch is the premium among profitable small companies against the rest. [Clifford Asness and co-authors](https://doi.org/10.1016/j.jfineco.2018.05.006){:target="_blank"} (2018) found that size pays again once the weakest, least profitable small companies are taken out, which is a different claim from the one tested here. The test covers one way of measuring size, market value, and Kenneth French's portfolios before costs. It can't say whether size works inside other factors, or whether a premium that is hard to see in the data will come back.
+What I would watch next is the size premium among profitable companies only. [Clifford Asness and co-authors](https://doi.org/10.1016/j.jfineco.2018.05.006){:target="_blank"} (2018) found that size pays again once the weakest, least profitable small companies are taken out, which is a different claim from the one tested here. The test covers one way of measuring size, market value, and Kenneth French's portfolios before costs. It can't say whether size works inside other factors, or whether a premium that is hard to see in the data will come back.
 
 ### Data and method
 
