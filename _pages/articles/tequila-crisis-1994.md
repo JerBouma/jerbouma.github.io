@@ -58,7 +58,7 @@ policy_rate = policy_rate.loc["1994-01-01":"1994-12-31"].dropna()
 
 **By 1994 Mexico was borrowing from abroad, each year, about 5% of the value of everything it produced.**
 
-Next to that, American interest rates were going up, which gave foreign investors a good reason to take their money home. To keep them in, the government replaced its ordinary short-term peso debt with tesobonos, which were paid out in pesos but followed the value of the dollar. Anyone who held them was protected if the peso fell, and the government carried that risk instead. By November they made up half of the debt outstanding, up from a very small part in February.
+Next to that, American interest rates were going up, which gave foreign investors a good reason to take their money home. To keep them in, the government replaced its ordinary short-term peso debt with tesobonos, which were paid out in pesos but followed the value of the dollar. Anyone who held them was protected if the peso fell, and the government carried that risk instead. At the start of 1994 they were about 4% of the government's debt raised at home, and by the end of the year they made up most of it.[^bis]
 
 Some economists said openly that the peso was too expensive. Rudiger Dornbusch of MIT warned that spring of "great damage" if it was not devalued. In November the outgoing and incoming presidents, Carlos Salinas and Ernesto Zedillo, discussed it for hours at Salinas's home, but Aspe was firmly against it and nothing was done. Outsiders could not see how little foreign currency the central bank had left, and that included the IMF.
 
@@ -190,6 +190,7 @@ For a country that fixes its currency I would look first at how much foreign cur
 
 [^imf]: [IMF, history of the Mexican crisis (chapter 10)](https://www.imf.org/external/pubs/ft/history/2012/pdf/c10.pdf){:target="_blank"}
 [^harvard]: [Harvard Dash, study of the Mexican crisis](https://dash.harvard.edu/server/api/core/bitstreams/7312037c-a566-6bd4-e053-0100007fdf3b/content){:target="_blank"}
+[^bis]: [BIS Quarterly Review, on Mexico's government bond market, 2005](https://www.bis.org/publications/reducing-financial-vulnerability-development-domestic-government-bond-market-mexico.pdf){:target="_blank"}
 [^sachs]: [Sachs, Tornell and Velasco, The Mexican Peso Crisis: Sudden Death or Death Foretold? (NBER)](https://www.nber.org/papers/w5563){:target="_blank"}
 [^loan]: [IMF, press release on the loan to Mexico, 1995](https://www.imf.org/external/np/sec/pr/1995/pr9510.htm){:target="_blank"}
 [^repay]: [White House, fact sheet on Mexico's repayment, January 1997](https://clintonwhitehouse6.archives.gov/1997/01/1997-01-15-fact-sheet-on-mexico-debt-repayment.html){:target="_blank"}
