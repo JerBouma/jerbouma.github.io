@@ -103,7 +103,7 @@ A large part of the economy therefore depended on buyers who kept coming. When t
 
 ## The Banks Borrowed Abroad to Lend at Home
 
-The money for all of this was borrowed, by families for their homes and by developers for their projects. The Bank for International Settlements counts everything households have borrowed, whoever the lender is. Household debt as a share of GDP in Ireland, Spain and the United States:
+The money for all of this was borrowed, by families for their homes and by developers for their projects. The Bank for International Settlements counts everything households owe, whoever the lender is. Household debt as a share of GDP in Ireland, Spain and the United States:
 
 {% capture code_credit %}
 ```python
@@ -256,7 +256,7 @@ The build-up looks familiar. China invested an even larger share of its GDP than
 
 My reading is that this is why the Chinese downturn was slow where the Irish one was sudden, but the data can't prove it, and three years is short for a property cycle. The cost did show up in the debt of the Chinese government, which grew by close to a fifth of GDP from 2021 to 2024.
 
-For a country in a property boom I would therefore look past the government's own debt. In Ireland the warnings were in the share of the economy that went into building, in what households owed and in how much the country borrowed from abroad, and all of them had been climbing for years before the peak. The government's debt gave no warning at all, because it was at its lowest in the last full year of the boom.
+For a country in a property boom I would therefore look past the government's own debt. In Ireland the warnings were in the share of the economy that went into building, in what households owed and in how much the country borrowed from abroad, and all of them had started to rise years before the peak. The government's debt gave no warning at all, because it was at its lowest in the last full year of the boom.
 
 [^honohan]: [Patrick Honohan, The Irish Banking Crisis: Regulatory and Financial Stability Policy 2003-2008, May 2010](https://assets.gov.ie/static/documents/the-irish-banking-crisis-regulatory-and-financial-stability-policy-2003-2008-honohan-r.pdf){:target="_blank"}
 [^nyberg]: [Commission of Investigation into the Banking Sector in Ireland, Misjudging Risk, March 2011](https://assets.gov.ie/static/documents/misjudging-risk-causes-of-the-systemic-banking-crisis-in-ireland-nyberg-report.pdf){:target="_blank"}
