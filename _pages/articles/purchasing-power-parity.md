@@ -28,9 +28,9 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In 1950 a pound bought $2.80, and in 2025 it bought $1.32. Prices rose much faster in the United Kingdom than in the United States over those 75 years, and that difference alone would have taken the pound to $1.17.
+In 1950 a pound bought $2.80, and in 2025 it bought $1.32. Over those 75 years prices rose much faster in the United Kingdom than in the United States. That difference alone would have taken the pound to $1.17.
 
-So do exchange rates follow prices? Over decades they do. For 19 rich countries, differences in inflation explain about two thirds of how their exchange rates against the dollar changed over 20 years, and only a tenth of how they changed over one year. Anyone who values a currency, sets a long-term return assumption for foreign assets or decides on a hedge needs to know where between those two the theory starts to work. I use the yearly exchange rates and consumer prices of the Global Macro Database, for 68 currencies from 1950 to 2025 and in more detail from 1973, when the major currencies started to float.
+So do exchange rates follow prices? Over decades they do. For 19 rich countries, differences in inflation explain about two thirds of how their exchange rates against the dollar changed over 20 years, and only a tenth of how they changed over one year. Anyone who values a currency, estimates what foreign investments will return over the long run, or decides whether to hedge (protect against) currency moves needs to know how long it takes before the theory starts to work. I use the yearly exchange rates and consumer prices of the Global Macro Database, for 68 currencies from 1950 to 2025 and in more detail from 1973, when the major currencies started to float.
 
 ## Over 75 Years Inflation Set the Exchange Rate
 
@@ -72,13 +72,13 @@ r_squared = {"All": inflation.corr(change) ** 2, "Close to US inflation": inflat
 {% endcapture %}
 {% include ft-chart.html id="ppp-long" src="/assets/data/article-charts.json" label="Inflation above US inflation and rise in the price of a dollar per year, 68 currencies, 1950 to 2025" code=code_long mcp="What were the consumer price index and the exchange rate against the US dollar of the United Kingdom, Mexico, South Africa and Switzerland in 1950 and in 2025, with US consumer prices next to them?" %}
 
-**Almost every currency ended close to where its inflation would have put it.** Inflation explains nearly all of the differences between them, which means that knowing a country's inflation since 1950 tells you almost exactly what happened to its currency. Argentina and Brazil had inflation of more than 55% a year above that of the United States, and the dollar rose against their currencies by almost as much.
+**Almost every currency ended close to where its inflation would have put it.** Inflation explains nearly all of the differences between them, which means that knowing a country's inflation since 1950 tells you almost exactly what happened to its currency. Argentina and Brazil had inflation of more than 55% a year above that of the United States, and the dollar rose against their currencies by about as much.
 
 Countries with very high inflation make the fit look better than it is, though. For the currencies whose inflation stayed close to the American rate, inflation still explains about four fifths of the differences, and some went their own way. The Swiss franc gained more against the dollar than prices account for, and after 75 years it bought about twice as much in the United States as it would have at parity.
 
 ## Over One Year Inflation Explained Little
 
-Few investors have 75 years. So for the 19 rich countries I compared inflation and the exchange rate over every period from one year to 30 since 1973. The longer the period, the more the exchange rate followed prices:
+Few investors have 75 years. So for the 19 rich countries I compared inflation and the exchange rate over every period from one year to 30 since 1973. Over longer periods the exchange rate followed prices much more closely:
 
 {% capture code_horizon %}
 ```python
@@ -131,13 +131,13 @@ since_1999 = by_horizon(major, start=1999, horizons=(1, 5, 10))
 {% endcapture %}
 {% include ft-chart.html id="ppp-horizon" src="/assets/data/article-charts.json" label="Share of exchange rate changes explained by inflation differences, and the gap to parity, by length of the period, 1973 to 2025" code=code_horizon mcp="How did the yearly consumer price index and the exchange rate against the US dollar of Italy, Spain, Germany and Japan change over the 20 years from 1973 to 1993?" %}
 
-**Inflation explained a tenth of exchange rate changes over one year and about two thirds over twenty.** Over one year the typical difference in inflation between two rich countries was about 1%, while the exchange rate easily ended 5% away from where that inflation would have put it. The difference in prices keeps building up year after year, while that distance stays within limits, so prices weigh more as the period gets longer.
+**Inflation explained a tenth of exchange rate changes over one year and about two thirds over twenty.** Over one year, inflation in one of these countries typically differed from American inflation by about 1%, while the exchange rate easily ended 5% away from where that difference would have put it. The difference in prices keeps building up year after year, but the distance between the exchange rate and prices stays within limits. So the longer the period, the more prices matter.
 
 It also makes the theory a weak forecast. Richard Meese and Kenneth Rogoff showed in 1983 that [none of the models they tested beat a guess of no change](https://users.ssc.wisc.edu/~behansen/390/MeeseRogoff.pdf){:target="_blank"} for periods up to a year. In my data, even a forecast that knew the next year's inflation in advance was hardly better than assuming the exchange rate stays where it is.
 
 ## Currencies Stayed Far From Parity for Years
 
-How far can an exchange rate drift from prices? Corrected for prices in both countries, a currency's value in dollars would be a flat line if the theory held every year. The yen was far from flat:
+How far can an exchange rate drift from prices? Take a currency's value in dollars and correct it for price rises in both countries. If the theory held every year, the result would be a flat line. For the yen it was far from flat:
 
 {% capture code_real %}
 ```python
@@ -182,11 +182,11 @@ yen = np.exp(rate["Japan"] + prices.loc[2025, "Japan"] - prices["Japan"])[[1950,
 
 In 1995 the yen was more than half above its average of these 53 years, and in 2025 it was almost half below it, close to its low of the year before.
 
-**It took about six years for half of such a gap to disappear.** For all 19 countries it's four to five years, within the [range of three to five years](https://users.ssc.wisc.edu/~mchinn/taylor&taylor_PPP_JEP.pdf){:target="_blank"} that Rogoff found in the research in 1996. He called it a puzzle, because wages and prices adjust much faster than that. For the yen it took so long that it is hard to tell from no return at all. Over two centuries the pound shows [the same picture](/articles/pound-to-dollar-exchange-rate-history), with long stretches on either side of parity.
+**For nine major currencies, the yen among them, it took about six years for half of such a gap to disappear.** For all 19 countries it's four to five years, within the [range of three to five years](https://users.ssc.wisc.edu/~mchinn/taylor&taylor_PPP_JEP.pdf){:target="_blank"} that Rogoff reported in 1996 after reviewing earlier studies. He called it a puzzle, because wages and prices adjust much faster than that. The yen came back so slowly that it is hard to say whether it came back at all. Over two centuries the pound shows [the same picture](/articles/pound-to-dollar-exchange-rate-history), with long stretches on either side of parity.
 
 ## Cheap Currencies Rose, but Not in the First Year
 
-The average in that chart includes years that nobody knew at the time. A fair test compares each currency with its own average over the 20 years before, which an investor could have known, and then looks at what followed. Cheap currencies did tend to rise and expensive ones to fall, but slowly:
+The average in that chart includes years that nobody knew at the time. A fair test compares each currency with its own average over the 20 years before, which an investor could have known, and then looks at what followed. A currency counts as cheap here when it is below that average, and expensive when it is above it. Cheap currencies did tend to rise and expensive ones to fall, but slowly:
 
 {% capture code_after %}
 ```python
@@ -263,31 +263,31 @@ among_ten = pd.DataFrame(among_ten)
 {% endcapture %}
 {% include ft-chart.html id="ppp-after" src="/assets/data/article-charts.json" label="Change of cheap and expensive currencies over the next year and the next five years, 1973 to 2025" code=code_after mcp="What were the yearly exchange rates against the US dollar and the consumer price indices of Germany, Sweden, Australia and the United States from 1980 to 1990?" %}
 
-**Currencies more than a tenth below their average gained about 10% after inflation in the next five years, and almost nothing in the next one.** After one year a currency moved back toward its average only about half the time, close to a coin toss.
+**Currencies more than a tenth below their average gained about 10% after inflation over the next five years, but almost nothing in the first year.** After one year a currency had moved back toward its average only about half the time, no better than a coin toss.
 
-Most of that move back came from the exchange rate itself rather than from prices, so the valuation also says something about an investor's return. It says little about a single currency, though: a forecast that each currency makes up half of its gap within five years was hardly better than a forecast of no change.
+Most of that move back came from the exchange rate itself rather than from prices, so knowing that a currency is cheap also says something about what an investor will earn. It says little about a single currency, though: a forecast that each currency makes up half of its gap within five years was hardly better than a forecast of no change.
 
 ## Most of the Signal Came From the Dollar
 
-Most of the cases of a cheap currency fall in three periods: the mid-1980s, around 2000 and 2015 to 2020. In those years it was the dollar that was expensive, against nearly everything at once. With hundreds of observations this looks like a large test, but it is closer to a test with three.
+Most of the times a currency looked cheap fall in three periods: the mid-1980s, around 2000 and 2015 to 2020. In those years it was the dollar that was expensive, against nearly everything at once. With hundreds of observations this looks like a large test, but it is closer to a test with three.
 
-**Two of the three worked, and the last one failed.** The cheap currencies of the 1980s gained about a third in the next five years, and those around 2000 about a quarter. The ones that were cheap between 2015 and 2020 lost another 12%, and those that were already cheap in 2015 were still lower ten years later.
+**In two of the three periods the cheap currencies recovered, but in the last one they did not.** Over the following five years the cheap currencies of the 1980s gained about a third, and those around 2000 about a quarter. The ones that were cheap between 2015 and 2020 instead lost another 12%, and those already cheap in 2015 were still lower ten years later.
 
-Without the dollar there was little left of the signal. When the ten currencies, the dollar included, are compared with each other instead of with the dollar, the cheapest did only slightly better than the rest, and the most expensive ones gained too. So the valuation said something about the dollar, and very little about the Swedish krona against the Australian dollar.
+Without the dollar there was little left of the signal. I also compared ten currencies, the nine and the dollar, with each other instead of with the dollar. The cheapest then did only slightly better than the rest, and the most expensive ones gained too. So being cheap or expensive said something about the dollar, and very little about, say, the Swedish krona against the Australian dollar.
 
-The long-run result also needs countries with different inflation, as Italy, Spain and Portugal had in the 1970s and 1980s. Since 1999, with inflation close to the American rate nearly everywhere, inflation explains less than a tenth of how the nine major currencies moved, even over ten years.
+The long-run result also depends on countries having different inflation, as Italy, Spain and Portugal did in the 1970s and 1980s. Since 1999, with inflation close to the American rate nearly everywhere, inflation explains less than a tenth of how the nine major currencies moved, even over ten years.
 
-The starting year matters as well, because parity needs a year in which the exchange rate is assumed to have been right. The yen traded at 150 per dollar in 2025. Counted from 1950, prices would put it at 255, which makes the yen expensive, and counted from 1995 at 52, which makes it very cheap.
+The starting year matters as well, because to use the theory you have to assume that in some year the exchange rate was right. In 2025 a dollar cost 150 yen. Starting from 1950, prices alone would have put it at 255 yen, which makes the yen look expensive. Starting from 1995 they would have put it at 52, which makes the yen look very cheap.
 
-Next to that, some currencies have a trend. Since 1950 the currency of the typical rich country gained about 40% against the dollar after prices. Bela Balassa and Paul Samuelson explained why: in countries that get richer quickly, wages rise in services such as haircuts too, and prices with them. A long-run average then calls such a currency expensive when it is only following its trend.
+Next to that, some currencies have a trend. Since 1950 the currency of the typical rich country gained about 40% against the dollar after prices. The economists Bela Balassa and Paul Samuelson explained why. In countries that get richer quickly, wages also rise in services such as haircuts, and the prices of those services rise with them. A comparison with a long-run average then calls such a currency expensive when it is only following its trend.
 
 ## What This Means for a Currency Assumption
 
-For a horizon of 15 years or more, the difference in expected inflation is a reasonable starting point for an exchange rate. A high yield in a country with high inflation is then mostly compensation for a currency that falls. For a horizon of five years I would count on a small part of a valuation gap, and for one year on nothing.
+If you look 15 years or more ahead, the difference in expected inflation is a reasonable starting point for forecasting an exchange rate. A high interest rate in a country with high inflation is then mostly compensation for a currency that falls. Over five years I would count on only a small part of the gap between a currency's value and its average closing, and over one year on none of it.
 
-A risk model needs the other half of the result. Being 20% away from parity is normal, and half of that distance can remain for five or six years. A hedging policy that waits for a currency to return to fair value has to survive that wait and pay the interest on the hedge in the meantime. That interest is the subject of [the carry trade](/articles/currency-carry-trade-returns), and over a few years it can be larger than the correction.
+A model of currency risk needs the other half of the result. Being 20% away from parity is normal, and half of that distance can still be there five or six years later. Someone who hedges while waiting for a currency to return to fair value has to sit out that wait and pay the interest on the hedge in the meantime. That interest is the subject of [the carry trade](/articles/currency-carry-trade-returns), and over a few years it can be larger than the correction.
 
-I would watch the dollar against the other major currencies before any single pair, as that is where the signal came from, and the difference in inflation with the United States. If that grows to several percentage points a year, as it did for several of these countries in the 1970s, prices take over sooner. And if the currencies that were cheap from 2016 to 2020 don't recover within ten years, as those of 2015 did not, I would leave the valuation out altogether, as there are only three such periods to learn from.
+I would watch the dollar against the other major currencies before any single pair of currencies, as that is where the signal came from. I would also watch the difference in inflation with the United States. If that difference grows to several percentage points a year, as it did for several of these countries in the 1970s, prices take over sooner. And if the currencies that were cheap from 2016 to 2020 don't recover within ten years, as those of 2015 did not, I would leave the valuation out altogether, as there are only three such periods to learn from.
 
 ### Data and method
 
