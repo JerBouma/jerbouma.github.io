@@ -4,7 +4,7 @@ seo_title: "Takahashi Korekiyo's Reflation of 1932: Japan's Recovery in Data"
 date: 2033-07-26 15:00:00 +0200
 last_modified_at: 2031-04-22
 permalink: /articles/takahashi-korekiyo-reflation
-excerpt: "In 1931 a finance minister of 77 took Japan off gold and out of the Depression before any other large economy, with a central bank that lent to the government for as long as he was there to limit it."
+excerpt: "In 1931 a finance minister of 77 took Japan off gold and out of the Depression before any other large economy, with a central bank that lent to the government and only Takahashi himself to limit how much."
 description: "Takahashi Korekiyo's reflation in data: the yen lost 42.1% against the dollar in 1932, output per person passed its 1929 level in 1933 and debt grew 60.7% in five years."
 layout: single
 classes: wide-sidebar article-document
@@ -24,13 +24,13 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-At the end of 1931 Japan was two years into a deep slump. Prices had fallen for two years and farmers could not pay back what they had borrowed. Since the autumn, money had also been leaving the country by the week. On 13 December the government fell, and Takahashi Korekiyo, a man of 77 who had held the post four times before, became finance minister again. On his first day he stopped the export of gold.
+At the end of 1931 Japan was two years into a deep slump. Prices had fallen for two years and farmers could not pay back what they had borrowed. Since the autumn, money had also been leaving the country week after week. On 13 December the government fell, and Takahashi Korekiyo, a man of 77 who had held the post four times before, became finance minister again. On his first day he stopped the export of gold.
 
 What followed is one of the few stories of the Great Depression in which a country got out early, and also one with a dark ending. Takahashi let the currency fall, cut interest rates and had the central bank lend to the government, all within his first year. What did each of those steps do, and what happened when the man who controlled them was gone? I follow prices, the yen, output, debt and money in Japan from 1925 to 1940 with the yearly series of the Global Macro Database.
 
 ## A Return to Gold at the Old Rate
 
-Japan went back to the gold standard late, years after the United States and Britain. Finance minister Inoue Junnosuke cut government spending first and then, in January 1930, tied the yen to gold again at the rate it had before the First World War. That rate was higher than the yen had been worth in the years before, so Japanese goods became dearer abroad just when world trade started to shrink. Britain [had made the same choice in 1925](/articles/churchill-gold-standard-1925), with the same effect on its exports. Prices in the shops answered within the year:
+Japan went back to the gold standard, under which a currency can be swapped for a fixed amount of gold, years after the United States and Britain. Finance minister Inoue Junnosuke cut government spending first and then, in January 1930, tied the yen to gold again at the rate it had before the First World War. That rate was higher than the yen had been worth in the years before, so Japanese goods became dearer abroad just when world trade started to shrink. Britain [had made the same choice in 1925](/articles/churchill-gold-standard-1925), with the same effect on its exports. Prices in the shops answered within the year:
 
 {% capture code_prices %}
 ```python
@@ -55,7 +55,7 @@ fall_on_gold = prices.loc["1931"] / prices.loc["1929"] - 1
 
 Japanese historians call this the Showa Depression, after the reign of the emperor. A fall in prices like that moves wealth from the people who owe money to the people who are owed it. A farmer who had borrowed against his land in 1929 still owed the same number of yen two years later, but his rice and his silk now fetched far fewer of them.
 
-The end came from outside. In September 1931 [Britain left the gold standard](/articles/britain-leaves-gold-standard-1931), and investors started to sell yen for dollars, since they expected Japan to follow and the yen to lose value. Inoue said Japan would stay on gold, and the Bank of Japan raised its interest rate twice that autumn to keep the money in the country. It kept leaving until the government fell.
+The end came from outside. In September 1931 [Britain left the gold standard](/articles/britain-leaves-gold-standard-1931), and investors started to sell yen for dollars, since they expected Japan to follow and the yen to lose value. Inoue said Japan would stay on gold, and the Bank of Japan raised its interest rate twice that autumn to keep the money in the country. The money kept leaving until the government fell.
 
 ## Takahashi Let the Yen Fall
 
@@ -86,7 +86,7 @@ export_index = (exports / exports.loc["1929"] * 100).loc["1925":"1936"]
 
 **Within a year the yen lost about two fifths of its value against the dollar.**
 
-At its low, late in 1932, a yen bought about 20 American cents, where the gold parity had been worth almost 50. The government then decided that the yen had fallen far enough. From the spring of 1933 the official exchange bank, the Yokohama Specie Bank, quoted the yen in pounds, which in effect tied it to sterling at the new and much lower rate.
+At its low, late in 1932, a yen bought about 20 American cents. At the old gold rate it had been worth almost 50. The government then decided that the yen had fallen far enough. From the spring of 1933 the official exchange bank, the Yokohama Specie Bank, quoted the yen in pounds, which in effect tied it to sterling at the new and much lower rate.
 
 For exporters this was a gift. Japanese cotton cloth and other goods became cheap abroad, and exports in yen passed their level of 1929 within three years. Part of that rise is simply the exchange rate, since the same bale of cloth sold abroad now brought home more yen, and the data can't tell how much was more goods and how much a better price.
 
@@ -116,9 +116,9 @@ unemployment = unemployment.loc["1930":"1938"]
 {% endcapture %}
 {% include ft-chart.html id="tkr-output" src="/assets/data/article-charts.json" label="Real GDP per person with 1929 at 100 in Japan, the United States, the United Kingdom, Germany and France, 1929 to 1936, and unemployment in Japan as a share of the labour force, 1930 to 1938" code=code_output mcp="What was the real GDP per capita of Japan, the United States, the United Kingdom, Germany and France in each year from 1929 to 1936 according to the Global Macro Database, with 1929 set to 100?" %}
 
-**By 1933 Japanese output per person was back above its level of 1929, while the American one was still more than a quarter below it.**
+**By 1933 Japanese output per person was back above its level of 1929, while American output per person was still more than a quarter below its own.**
 
-Britain needed a year longer and Germany three. The order is the same as the order in which they gave up gold. Britain left in 1931, three months before Japan, and the United States in 1933. France held on to gold until 1936 and had the worst decade of them all. What happens when a recovery like this is cut short too early showed later in [the American recession of 1937](/articles/recession-of-1937).
+Britain needed a year longer and Germany three. Broadly, the countries that gave up gold early recovered sooner. Britain left in 1931, three months before Japan, and the United States in 1933. France held on to gold until 1936 and had the worst decade of them all. What happens when a recovery like this is cut short too early showed later in [the American recession of 1937](/articles/recession-of-1937).
 
 Economists still disagree about which of Takahashi's measures did the most. Some put the weight on the cheap yen, others on the government spending that came next.[^cha] Masato Shizume, an economist at the Bank of Japan, finds that markets stopped expecting prices to fall when Japan left gold, and that the news of the central bank's lending later changed those expectations little.[^shizume] My reading is that the exchange rate came first and the spending kept the recovery going, but the yearly data only shows the timing and can't separate the measures.
 
@@ -153,9 +153,9 @@ long_rate = long_rate.loc["1925":"1936"]
 {% endcapture %}
 {% include ft-chart.html id="tkr-debt" src="/assets/data/article-charts.json" label="Government debt, GDP in yen and the monetary base of Japan with 1931 at 100, 1931 to 1936, government debt as a share of GDP, 1925 to 1936, and the long-term interest rate in Japan and the United Kingdom, 1925 to 1936" code=code_debt mcp="What were the government debt, the gross domestic product, the M0 money supply, the government debt to GDP ratio and the long-term interest rate of Japan in each year from 1931 to 1936 according to the Global Macro Database?" %}
 
-**Government debt rose by about three fifths in five years, but the economy measured in yen grew by about two fifths, so the debt rose only a little against it.**
+**Government debt rose by about three fifths in five years, but the economy measured in yen grew by about two fifths, so compared with the size of the economy the debt rose only a little.**
 
-The economy in yen holds both more output and higher prices, and both rose again after 1931. Under gold it had gone the other way. The government borrowed far less, but falling prices shrank the economy the debt is measured against, so the debt ratio rose faster.
+The economy measured in yen grows with more output and with higher prices, and after 1931 both went up. On gold it had been the other way round. The government borrowed far less, but falling prices shrank the economy that the debt is measured against, so compared with the economy the debt grew faster.
 
 The central bank's lending did not flood the country with money either. The monetary base, the notes and coins in circulation plus the money banks keep at the central bank, grew more slowly than the economy in yen while Takahashi was minister. Prices rose, but slowly enough that in 1936 they were still a little below their level of 1929. Long-term interest rates fell over the same years, much as they did in Britain, as you would expect with a yen tied to the pound.
 
@@ -189,7 +189,7 @@ since_1931 = since_1931.loc["1931":"1940"] / since_1931.loc["1931"] * 100
 
 **In the four years after his death prices rose by more than half.**
 
-In the five years before, they had risen by about a fifth. In the summer of 1937 Japan went to war with China, and from then on the Bank of Japan went on buying government bonds with nobody in the cabinet left to limit them. Debt and money both more than doubled by 1940.
+In the five years before, they had risen by about a fifth. In the summer of 1937 Japan went to war with China, and from then on the Bank of Japan went on buying government bonds with nobody in the cabinet left to limit the borrowing. Debt and money both more than doubled by 1940.
 
 Shizume's verdict is that discipline under Takahashi rested on "his own capabilities and will", with no rule behind it.[^shizume-will] After the war Japan wrote that rule down. Its Finance Law of 1947 forbids the central bank to buy bonds straight from the government.
 
@@ -248,11 +248,11 @@ monetary_base = pd.DataFrame(
 {% endcapture %}
 {% include ft-chart.html id="tkr-then-now" src="/assets/data/article-charts.json" label="Yen per US dollar, average of the year, 2010 to 2019, change in consumer prices in Japan on the year before, 2010 to 2019 and 2010 to 2025, and GDP in yen and the monetary base of Japan by years after 1931 and after 2012 with the start year at 100" code=code_then_now mcp="What were the yearly exchange rate against the US dollar, the gross domestic product and the M0 money supply of Japan in each year from 2012 to 2019, and the inflation rate of Japan in each year from 2010 to 2025, according to the Global Macro Database?" %}
 
-**The yen lost about a third of its value against the dollar, close to its fall of 1932.**
+**Between 2012 and 2015 the yen lost about a third of its value against the dollar, close to its fall of 1932.**
 
-This time prices did far less with it. Inflation peaked in 2014, the year the consumption tax was raised, and was back at half a percent by 2019. The central bank also created far more money for it. Five years after 2012 the monetary base was three and a half times as large, where under Takahashi it had grown by a little more than a third.
+This time the fall in the yen moved prices far less. Inflation peaked in 2014, the year the consumption tax was raised, and was back at half a percent by 2019. The central bank also created far more money than in the 1930s. Five years after 2012 the monetary base was three and a half times as large. Under Takahashi it had grown by a little more than a third in five years.
 
-My reading is that the starting point explains most of the difference. In 1931 the fall in prices was two years old and had one clear cause, a gold rate that was too high, and taking it away let prices recover. In 2012 prices had been sliding slowly for some fourteen years and the yen already floated, so there was no single mistake to undo. The Bank of Japan went on to [cap the ten-year yield in September 2016](/articles/yield-curve-control-japan). The data puts the two outcomes next to each other and doesn't prove why they differ.
+My reading is that the starting point explains most of the difference. In 1931 the steep fall in prices was about two years old and had one clear cause, a gold rate that was too high. Taking that rate away let prices recover. In 2012 prices had been sliding slowly for some fourteen years and the yen already floated, so there was no single mistake to undo. The Bank of Japan went on to [cap the ten-year yield in September 2016](/articles/yield-curve-control-japan). The data puts the two outcomes next to each other and doesn't prove why they differ.
 
 Inflation came back only when prices rose around the world. In 2022, the year energy and food became dearer after Russia's invasion of Ukraine, inflation in Japan went above 2% for the first time since the tax rise of 2014, and it stayed above it for four years. In 2025 it was 3.2%.
 

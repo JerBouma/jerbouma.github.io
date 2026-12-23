@@ -32,7 +32,7 @@ The question Balcerowicz faced was whether to fix such an economy step by step o
 
 Poland had borrowed heavily in the West in the 1970s to build new factories, and by the 1980s it could no longer pay the interest. In the summer of 1989 the last communist government freed the prices of food, while wages rose automatically with prices and the central bank simply printed the money the budget was short of. Each price rise caused a wage rise, which caused the next price rise. Over 1989 a dollar came to cost about ten times as many zloty at the official rate.
 
-The new government's advisers, David Lipton and Jeffrey Sachs, described the plan a few months later.[^lipton] The budget would be balanced by cutting subsidies. Credit would be made dear. The zloty would be devalued, made convertible and then held fixed. A heavy tax would stop state firms from raising wages above a set norm, and almost every price would be freed on the same day. The reasoning was that the parts needed each other: free prices only work with money that keeps its value, and money only keeps its value once the central bank stops paying for the budget. On New Year's Day all of it happened at once:
+The new government's advisers, David Lipton and Jeffrey Sachs, described the plan a few months later.[^lipton] The budget would be balanced by cutting subsidies. Borrowing would be made expensive. The zloty would be devalued, made freely exchangeable for foreign money and then held at a fixed rate. A heavy tax would stop state firms from raising wages above a set limit, and almost every price would be freed on the same day. The reasoning was that the parts needed each other: free prices only work with money that keeps its value, and money only keeps its value once the central bank stops paying for the budget. On New Year's Day all of it happened at once:
 
 {% capture code_prices %}
 ```python
@@ -59,7 +59,7 @@ level = (yearly / yearly.loc["1988"] * 100).loc["1985":"1996"]
 
 **In January 1990 prices rose by close to 80%, and by March the rise had slowed to about 4% a month.**
 
-The jump was meant to happen. Lipton and Sachs called it "a one-time corrective inflation".[^lipton] People held far more zloty than there were goods to buy at the old prices, and one large price rise made that money worth less. West Germany had solved the same problem in 1948 by [replacing the Reichsmark and cancelling most of the savings](/articles/german-currency-reform-1948), and Poland let prices do that work instead. Within weeks the shops filled up. Wages could not follow because of the tax, so on paper people lost a large part of their pay. Lipton and Sachs warned against reading that as an equal fall in living standards. In an economy of shortages a wage is partly a claim on goods that are not in the shop, and a lower real wage can partly mean that the queues are gone.
+The jump was meant to happen. Lipton and Sachs called it "a one-time corrective inflation".[^lipton] People held far more zloty than there were goods to buy at the old prices, and one large price rise made that money worth less. West Germany had solved the same problem in 1948 by [replacing the Reichsmark and cancelling most of the savings](/articles/german-currency-reform-1948), and Poland let prices do that work instead. Within weeks the shops filled up. Wages could not follow because of the tax, so on paper people's pay now bought far less. Lipton and Sachs warned against reading that as an equal fall in living standards. In an economy of shortages, part of your pay is money you cannot spend, because the goods are not in the shops. A lower real wage can then partly mean that the queues are gone.
 
 Stopping a hyperinflation and getting back to ordinary price rises turned out to be two different jobs. The first took three months, and the second took the rest of the decade: prices were still more than a tenth higher at the end of 1997 than a year before. After that, inflation in Poland mostly stayed low, until the energy prices that followed Russia's invasion of Ukraine pushed it to almost a fifth early in 2023. In December 2025 it was 2.4%.
 
@@ -95,7 +95,7 @@ real_rise_1991 = yearly.loc["1991", "Real exchange rate"] / yearly.loc["1990", "
 
 **The zloty stayed at 9,500 to the dollar for almost a year and a half.**
 
-The peg worked because it had started at a very cheap rate. Polish goods suddenly sold well abroad, and firms that had lost their customers at home found new ones in the West. That advantage wore off as Polish prices kept rising while the rate stood still, and by 1991 Polish goods had become more than half as dear again for foreigners. In the spring of 1991 the government devalued the zloty, and after that it moved the rate in small steps. A fixed rate can stop a hyperinflation quickly, [as it did in Bolivia in 1985](/articles/bolivia-hyperinflation-1985), and it has to be given up in time when prices keep rising faster than abroad.
+The fixed rate worked because it had started at a very cheap level. Polish goods suddenly sold well abroad, and firms that had lost their customers at home found new ones in the West. That advantage wore off as Polish prices kept rising while the rate stood still, and by 1991 Polish goods had become more than 50% more expensive for foreigners. In the spring of 1991 the government devalued the zloty, and after that it moved the rate in small steps. A fixed rate can stop a hyperinflation quickly, [as it did in Bolivia in 1985](/articles/bolivia-hyperinflation-1985), and it has to be given up in time when prices keep rising faster than abroad.
 
 ## The Factories Paid for the Full Shops
 
@@ -126,7 +126,7 @@ first_year_above_1989 = level.loc["1990":].gt(100).idxmax()
 
 Hungary was the comparison people made at the time. It reformed step by step, and its output per person only returned to the level of 1989 in 2000. Russia and Ukraine, which went through the break-up of the Soviet Union as well, were still far below it in that year.
 
-That comparison is no proof that speed did it. Poland had kept its private farms under communism, it had part of its debt cancelled, and it did not have to build a new state. My reading is that doing the painful part in one year gave new private firms stable money and free prices to work with early, and they carried the growth after 1992. The data shows that the fast reformer had the shortest fall, and it can't show the cause. How deep the fall was is also uncertain. Andrew Berg and Jeffrey Sachs argued in 1992 that the official figures of the time overstated it, since they counted the state factories and missed most of the new shops and traders.[^berg]
+That comparison is no proof that speed made the difference. Poland had kept its private farms under communism, it had part of its debt cancelled, and it did not have to build a new state. My reading is that doing the painful part in one year gave new private firms stable money and free prices to work with early, and they carried the growth after 1992. The data shows that the fast reformer had the shortest fall, and it can't show the cause. How deep the fall was is also uncertain. Andrew Berg and Jeffrey Sachs argued in 1992 that the official figures of the time overstated it, since they counted the state factories and missed most of the new shops and traders.[^berg]
 
 ## Work Disappeared, and So Did the Reformers
 
@@ -148,7 +148,7 @@ unemployment = unemployment.loc["1990":"2000"]
 
 **By 1993 about one in six Poles who wanted a job had none.**
 
-Next to that, the growth that came later brought few of those jobs back, and at the end of the decade unemployment was almost as high as it had been at its worst. Balcerowicz left the government at the end of 1991. In the election of September 1993 voters handed power to the Democratic Left Alliance, the successor of the communist party, together with the Polish People's Party. The new government did not bring the price controls back, which says something about how far the change had gone in four years.
+Next to that, the growth that came later did not bring those jobs back for good. Unemployment eased for some years, but by 2000 it was almost as high as it had been at its worst. Balcerowicz left the government at the end of 1991. In the election of September 1993 voters handed power to the Democratic Left Alliance, the successor of the communist party, together with the Polish People's Party. The new government did not bring the price controls back, which says something about how far the change had gone in four years.
 
 ## Creditors Cut the Bill in Half
 
@@ -170,11 +170,11 @@ debt_to_gdp = debt_to_gdp.loc["1986":"2000"]
 
 **Government debt went from close to nine tenths of GDP in 1990 to about a third in 2000.**
 
-In April 1991 the creditor governments, which deal with such debts together in the Paris Club, agreed to cancel half of their claims in stages.[^paris] It was an exception they made in that year for Poland and Egypt, and an agreement with the commercial banks followed in 1994. Anyone who holds Poland up as the model should count this in. A government that has to pay interest in dollars on most of its national income has far less room to keep its budget tight than one that owes half of that.
+In April 1991 the creditor governments, which deal with such debts together in the Paris Club, agreed to cancel half of their claims in stages.[^paris] It was an exception they made in that year for Poland and Egypt, and an agreement with the commercial banks followed in 1994. Anyone who holds Poland up as the model should count this in. A government paying interest in dollars on a debt worth most of a year's national income has far less room to keep its budget tight than one that owes half as much.
 
 ## Then and Now: Czechoslovakia Started From Calm
 
-A year after Poland, on the first day of 1991, Czechoslovakia freed most of its prices in one step, with Václav Klaus as finance minister and a devalued, fixed koruna. The starting point was very different. Czechoslovak prices had been stable under communism, and there was no hyperinflation to stop. Freed prices made one big step there too, and then stayed close to it:
+A year after Poland, on the first day of 1991, Czechoslovakia freed most of its prices in one step, with Václav Klaus as finance minister and a devalued, fixed koruna. The starting point was very different. Czechoslovak prices had been stable under communism, and there was no hyperinflation to stop. Freed prices made one big jump there too, and then rose far more slowly:
 
 {% capture code_then_now %}
 ```python
@@ -201,11 +201,11 @@ unemployment = unemployment.loc["1990":"1996"]
 
 **Czech prices rose by more than half in 1991 and by about a tenth in 1992.**
 
-In Poland prices were still rising by more than 40% a year at the end of 1992. My reading is that a country with no hyperinflation behind it has no habit of expecting the next price rise, so one step could stay one step. The rise of 1993 came from a new value added tax.
+In Poland prices were still rising by more than 40% a year at the end of 1992. My reading is that people in a country with no hyperinflation behind it are not used to expecting the next price rise, so a single jump could stay a single jump. The faster rise of 1993 came from a new value added tax.
 
 The Czech lands made a different trade-off on jobs. Their output took two years longer than Poland's to get back to the level of 1989, and unemployment did not go much above 4% in those years. Firms that would have closed in Poland were kept going, which saved jobs and held growth back. That is how I read the two facts together, and the data shows them side by side without proving the link.
 
-Balcerowicz later explained why he had chosen speed: a new government has a short period in which people will accept hardship, and he wanted to use it before it closed.[^balcerowicz] Poland's voters did turn against the reformers within four years, and what they had built stayed in place after them.
+Balcerowicz later explained why he had chosen speed: a new government has a short period in which people will accept hardship, and he wanted to use it before it was over.[^balcerowicz] Poland's voters did turn against the reformers within four years, and what they had built stayed in place after them.
 
 [^lipton]: [David Lipton and Jeffrey Sachs, "Creating a Market Economy in Eastern Europe: The Case of Poland", Brookings Papers on Economic Activity, 1990](https://www.brookings.edu/articles/creating-a-market-economy-in-eastern-europe-the-case-of-poland/){:target="_blank"}
 [^berg]: [Andrew Berg and Jeffrey Sachs, "Structural Adjustment and International Trade in Eastern Europe: The Case of Poland", Economic Policy, 1992](https://doi.org/10.2307/1344514){:target="_blank"}
