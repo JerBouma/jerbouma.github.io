@@ -71,7 +71,7 @@ Revenue nearly doubled in 2022, but not all of that was new business. From March
 
 ## The First Operating Profit Came in the Spring of 2023
 
-The market turned against loss-making technology companies early in 2022, as interest rates went up. In May 2022, after a quarter in which Uber's bottom line showed a loss of almost $6 billion, Khosrowshahi wrote to his staff that the company would treat hiring as "a privilege" and pull back its least efficient spending on marketing and incentives. From then on it would judge itself on free cash flow, the cash the business actually brings in, instead of the adjusted profit figure it had used until then.[^memo] Over the following year the losses narrowed:
+The market turned against loss-making technology companies early in 2022, as interest rates went up. In May 2022, after a quarter in which Uber reported a net loss of almost $6 billion, Khosrowshahi wrote to his staff that the company would treat hiring as "a privilege" and pull back its least efficient spending on marketing and incentives. From then on it would judge itself on free cash flow, the cash the business actually brings in, instead of the adjusted profit figure it had used until then.[^memo] Over the following year the losses narrowed:
 
 {% capture code_quarters %}
 ```python
@@ -108,7 +108,7 @@ free_cash_flow = toolkit.get_cash_flow_statement().loc["Free Cash Flow"].astype(
 
 **Free cash flow turned positive in 2022, a year before the operating profit, even though the net loss that year was still about $9 billion.** Most of that loss came from the fall in value of the stakes.[^q422] Cash came first because share-based pay, close to $2 billion a year, counts as a cost in the accounts but is not paid out in cash.
 
-In 2024 net income jumped to almost $10 billion, but about $6 billion of that was a one-off tax benefit: once Uber was clearly profitable, it could count on using its old losses to lower its future tax bills, and it booked the whole value at once.[^q424] In February 2024 it announced its first share buyback, of up to $7 billion.[^buy]
+In 2024 net income jumped to almost $10 billion, but about $6 billion of that was a tax benefit: once Uber was clearly profitable, it could count on using its old losses to lower its future tax bills, and it booked much of that value in one go.[^q424] In February 2024 it announced its first share buyback, of up to $7 billion.[^buy]
 
 In 2025 Uber made an operating profit of about 11 cents on every dollar of revenue. Its free cash flow was close to $10 billion that year, and it spent about two thirds of that on buying back its own shares.
 

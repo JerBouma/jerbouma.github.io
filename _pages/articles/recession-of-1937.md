@@ -111,7 +111,7 @@ dividend_fall = profits["Dividend"].loc["1938-12"] / profits["Dividend"].loc["19
 
 **Within a year shares lost more than half their value.**
 
-The worst day came in October 1937, when the index fell by almost a tenth. The photograph above this article was taken the next day, when the Board of Governors of the Federal Reserve met to talk about the market. The earnings tab shows that the companies' profits halved as well, and dividends were cut, so the fall in share prices went together with a real fall in profits. Investors valued shares much as before, on half the earnings.
+The worst day came in October 1937, when the index fell by almost a tenth. The photograph above this article was taken the next day, when the Board of Governors of the Federal Reserve met to talk about the market. The earnings tab shows that the companies' profits halved as well, and dividends were cut, so the fall in share prices went together with a real fall in profits.
 
 Output was back by the autumn of 1939, but shares were not. The S&P 500 did not pass its high of 1937 until early 1946, after the Second World War.
 
@@ -196,7 +196,7 @@ By early 1938 the depth of the fall forced a turn. In the autumn of 1937 the New
 
 **The economy turned within weeks of the reversal, which fits the explanation without settling it.**
 
-Economists still divide the blame differently. Milton Friedman and Anna Schwartz saw tight money as what made the decline so severe. Others point to the rise in wages after the labour laws of 1935, when strikes and new unions pushed up pay in industry. François Velde, who weighs these explanations against each other, finds that money and the budget go a long way in explaining how deep the fall was and most of the recovery, while wages explain little of it.[^velde]
+Economists still divide the blame differently. Milton Friedman and Anna Schwartz saw tight money as what made the decline so severe. Others point to the rise in wages after the labour laws of 1935, when strikes and new unions pushed up pay in industry. François Velde, who weighs these explanations against each other, finds that money and the budget account well for the depth of the fall and for most of the recovery, while wages explain little of it.[^velde]
 
 ## Then and Now: The Euro Area Raised Rates in 2011
 
