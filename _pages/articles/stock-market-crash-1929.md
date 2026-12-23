@@ -227,7 +227,7 @@ falls = pd.DataFrame(falls)
 
 With both counted, someone who had bought at the top and reinvested every dividend was back where they started late in 1936. That did not last. A new recession in 1937 sent shares down again, and during the Second World War the same investor fell far behind once more, before getting back above the start in 1945. After the war shop prices worked against shareholders. They rose quickly, so the share price alone, adjusted for them, was back only in 1958.
 
-Over the long run the record of 1929 became a footnote. In December 2025 the index stood at about 219 times its level of September 1929 in dollars, and about 12 times after consumer prices. With dividends reinvested, the investor who had bought at the top in 1929 had about 370 times the purchasing power they started with.
+Over the long run the record of 1929 became a footnote. In December 2025 the index stood at about 219 times its level of September 1929 in dollars, and about 12 times after inflation. With dividends reinvested, the investor who had bought at the top in 1929 had about 370 times the purchasing power they started with.
 
 ## Then and Now: 1987 Fell Harder and Came Back Faster
 

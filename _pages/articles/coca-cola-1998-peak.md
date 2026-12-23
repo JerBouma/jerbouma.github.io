@@ -63,7 +63,7 @@ That willingness is measured by the price-to-earnings ratio: the share price div
 
 ## Everything Went Wrong at Once
 
-The profit stopped growing almost as soon as Ivester took over. The Asian financial crisis had begun in the summer of 1997, and in 1998 trouble reached Russia and Brazil. People in the countries hit bought fewer drinks. A strong dollar also made what Coca-Cola earned abroad worth less once it was turned back into dollars, and the company later put that loss at about 9% of its operating income in 1998.[^1999] Profits fell for the first time in years:
+The profit stopped growing almost as soon as Ivester took over. The Asian financial crisis had begun in the summer of 1997, and in 1998 trouble reached Russia and Brazil. People in the affected countries bought fewer drinks. A strong dollar also made what Coca-Cola earned abroad worth less once it was turned back into dollars, and the company later put that loss at about 9% of its operating income in 1998.[^1999] Profits fell for the first time in years:
 
 {% capture code_profit %}
 ```python
@@ -81,9 +81,9 @@ profit = income[["Revenue", "Net Income"]].loc["1990":"2005"] / 1e9
 {% endcapture %}
 {% include ft-chart.html id="kop-profit" src="/assets/data/article-charts.json" label="Net income and revenue of Coca-Cola, 1990 to 2005" code=code_profit mcp="What were the revenue and net income of Coca-Cola (KO) in each year from 1990 to 2005?" %}
 
-Then came June 1999. About a hundred schoolchildren in Belgium fell ill after drinking Coke, and Belgium and France stopped the sale of drinks from several of its plants. Some 14 million cases were taken back across five countries.[^belgium] At the end of the year the company cut the value of bottling plants and other assets in its books by $813 million, most of them at bottlers in Russia, the Caribbean and the Middle and Far East, where it no longer expected the sales it had planned for.[^1999]
+Then came June 1999. About a hundred schoolchildren in Belgium fell ill after drinking Coke, and Belgium and France stopped the sale of drinks from several of its plants. Some 14 million cases of drinks were taken back.[^belgium] At the end of the year the company cut the value of bottling plants and other assets in its books by $813 million, most of them at bottlers in Russia, the Caribbean and the Middle and Far East, where it no longer expected the sales it had planned for.[^1999]
 
-In December 1999 Ivester told the board he would step down, a few days after Buffett and Herbert Allen, two of its most powerful directors, had told him they had lost confidence in him.[^ivester] His successor, Douglas Daft, announced in January 2000 that about 6,000 jobs would go, 2,500 of them at the head office in Atlanta.[^jobs] **Net income fell from about $4.1 billion in 1997 to $2.2 billion in 2000, while revenue barely moved.** Much of the drop in 1999 and 2000 came from such write-downs and the cost of the job cuts. The business underneath still sold more drinks each year, just not as fast as the share price had assumed.
+In December 1999 Ivester told the board he would step down, a few days after Buffett and Herbert Allen, two of its most powerful directors, had told him they had lost confidence in him.[^ivester] His successor, Douglas Daft, announced in January 2000 that about 6,000 jobs would go.[^jobs] **Net income fell from about $4.1 billion in 1997 to $2.2 billion in 2000, while revenue barely moved.** Much of the drop in 1999 and 2000 came from such write-downs and the cost of the job cuts. The business underneath still sold more drinks each year, just not as fast as the share price had assumed.
 
 ## Sixteen Years Back to the Record
 
