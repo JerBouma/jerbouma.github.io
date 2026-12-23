@@ -48,7 +48,7 @@ revenue = revenue.loc["2005":"2025"]
 {% endcapture %}
 {% include ft-chart.html id="phx-revenue" src="/assets/data/article-charts.json" label="Revenue of Philips in billions of euros, 2005 to 2025" code=code_revenue mcp="What was the revenue of Philips (PHIA.AS) for each year from 2005 to 2025, in euros, from FinancialModelingPrep?" %}
 
-**Philips' revenue went from about €25 billion in 2010 to €17 billion in 2021, a third less.** Most of that drop came in steps, in the years when a sold business dropped out of the accounts, while the businesses Philips kept went on growing. The question was whether what remained would earn more on each euro of sales.
+**Philips' revenue went from about €25 billion in 2010 to €17 billion in 2021, a third less.** Most of that drop came in steps, in the years when a sold business dropped out of the accounts. The health business Philips kept grew its sales over the same years, partly through acquisitions, but its segments changed along the way, so that growth is between the segments reported in each year. In 2021 Connected Care fell sharply after the Respironics recall.[^connected] The question was whether what remained would earn more on each euro of sales.
 
 ## The Light Bulb Maker Leaves Lighting
 
@@ -132,6 +132,8 @@ Both companies gave up consumer businesses to put everything on health care, whi
 [^tv]: [Engadget, "Philips officially out of the TV business as sale to TPV Technology completes", 2 April 2012](https://www.engadget.com/2012-04-02-philips-officially-out-of-the-tv-business-as-sale-to-tpv-technol.html){:target="_blank"}
 [^split]: [Philips, "Philips to split company in two", 23 September 2014 (statement as published by domain-b)](https://domain-b.com/companies/companies_p/philips/20140923_lighting.html){:target="_blank"}
 [^ipo]: [Philips, "Philips Lighting IPO priced at €20.00 per ordinary share", press release, 26 May 2016](https://www.philips.com/a-w/about/news/archive/standard/news/press/2016/20160526-philips-lighting-ipo-priced-at-eur-20-per-ordinary-share.html){:target="_blank"}
+[^connected]: [Philips, "Philips fourth quarter results 2021", press release, 24 January 2022](https://www.philips.com/about/news-and-insights/results-press-release/philips-fourth-quarter-results-2021){:target="_blank"}, which reports the 23% fall in Connected Care's comparable sales in 2021 and the effect of the recall.
+
 [^da]: [Philips, "Philips to sell its Domestic Appliances business to global investment firm Hillhouse Capital", press release, 25 March 2021](https://www.philips.com/about/news-and-insights/press-release/philips-to-sell-its-domestic-appliances-business-to-global-investment-firm-hillhouse-capital){:target="_blank"}
 [^recall]: [Philips, "Philips issues recall notification to mitigate potential health risks related to the sound abatement foam component in certain sleep and respiratory care devices", press release, 14 June 2021](https://www.philips.com/a-w/about/news/archive/standard/news/press/2021/20210614-philips-issues-recall-notification-to-mitigate-potential-health-risks-related-to-the-sound-abatement-foam-component-in-certain-sleep-and-respiratory-care-devices.html){:target="_blank"}
 [^jnj]: [Johnson & Johnson, "Johnson & Johnson Announces Final Results of Exchange Offer and Finalizes Separation of Kenvue Inc.", press release, 23 August 2023](https://www.jnj.com/johnson-johnson-announces-final-results-of-exchange-offer-and-finalizes-separation-of-kenvue-inc){:target="_blank"}

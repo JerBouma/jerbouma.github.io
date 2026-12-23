@@ -43,13 +43,18 @@ toolkit = Toolkit(["AAPL"], api_key="FINANCIAL_MODELING_PREP_KEY", start_date="1
 
 income = toolkit.get_income_statement().T.astype(float)
 
+# Apple restated fiscal 2007 to 2009 in its 10-K/A of 25 January 2010: revenue, gross profit and operating income
+restated = {"2007": (24.578, 8.152, 4.407), "2008": (37.491, 13.197, 8.327), "2009": (42.905, 17.222, 11.740)}
+for year, (sales, gross, operating) in restated.items():
+    income.loc[year, ["Revenue", "Gross Profit", "Operating Income"]] = [sales * 1e9, gross * 1e9, operating * 1e9]
+
 # revenue in billions of dollars per fiscal year (to the end of September)
 revenue = income["Revenue"].loc["2000":"2025"] / 1e9
 ```
 {% endcapture %}
 {% include ft-chart.html id="iph-revenue" src="/assets/data/article-charts.json" label="Revenue of Apple in billions of dollars per fiscal year, 2000 to 2015 and 2000 to 2025" code=code_revenue mcp="What was the yearly revenue of Apple (AAPL) in each fiscal year from 2000 to 2025?" %}
 
-**Apple's revenue grew to about four and a half times its size in four years, from $24 billion in the year to September 2007 to $108 billion in the year to September 2011.** Sales of the Mac more than doubled in those years, while those of the iPod ended a little lower than they began.[^products] The iPad was added in 2010, but the phone grew fastest. By 2011 it was already the largest thing Apple sold. Next to that, the phone made the other products easier to sell, because they all ran through the same iTunes account and later the same apps.
+**Apple's revenue grew to more than four times its size in four years, from $24.6 billion in the year to September 2007 to $108 billion in the year to September 2011.** Sales of the Mac more than doubled in those years, while those of the iPod ended a little lower than they began.[^products] The iPad was added in 2010, but the phone grew fastest. By 2011 it was already the largest thing Apple sold. Next to that, the phone made the other products easier to sell, because they all ran through the same iTunes account and later the same apps.
 
 ## Two Thirds of the Company by 2015
 
@@ -89,6 +94,11 @@ from financetoolkit import Toolkit
 toolkit = Toolkit(["AAPL"], api_key="FINANCIAL_MODELING_PREP_KEY", start_date="1999-01-01", end_date="2025-12-31", convert_currency=False, enforce_source="FinancialModelingPrep")
 
 income = toolkit.get_income_statement().T.astype(float)
+
+# Apple restated fiscal 2007 to 2009 in its 10-K/A of 25 January 2010: revenue, gross profit and operating income
+restated = {"2007": (24.578, 8.152, 4.407), "2008": (37.491, 13.197, 8.327), "2009": (42.905, 17.222, 11.740)}
+for year, (sales, gross, operating) in restated.items():
+    income.loc[year, ["Revenue", "Gross Profit", "Operating Income"]] = [sales * 1e9, gross * 1e9, operating * 1e9]
 
 # gross and operating profit as a share of revenue
 gross_margin = (income["Gross Profit"] / income["Revenue"]).loc["2000":"2025"]
@@ -160,11 +170,11 @@ Both companies came to depend on one product for about two thirds of their sales
 
 ### Data and method
 
-**Source:** the yearly accounts of Apple (ticker AAPL) for fiscal 2000 to 2025, its revenue by product for fiscal 2011 to 2025, and the yearly accounts and revenue by product of AbbVie (ABBV) for 2014 to 2025 are from FinancialModelingPrep. Daily closing prices of Apple from 8 January 2007 and of AbbVie from 2 January 2013, both to 31 December 2025, and of the S&P 500 (^GSPC) over the same periods, are from Yahoo Finance. The events follow Apple's press releases.
+**Source:** the yearly accounts of Apple (ticker AAPL) for fiscal 2000 to 2025, with fiscal 2007 to 2009 taken from Apple's restated 10-K/A of January 2010 on EDGAR, its revenue by product for fiscal 2011 to 2025, and the yearly accounts and revenue by product of AbbVie (ABBV) for 2014 to 2025 are from FinancialModelingPrep. Daily closing prices of Apple from 8 January 2007 and of AbbVie from 2 January 2013, both to 31 December 2025, and of the S&P 500 (^GSPC) over the same periods, are from Yahoo Finance. The events follow Apple's press releases.
 
-**How the series is built:** Apple's fiscal year ends on the last Saturday of September, so fiscal 2007 holds only the first three months of iPhone sales; AbbVie's year is the calendar year. Until 2009 Apple spread the revenue of each iPhone over two years, and it restated 2007 to 2009 when it changed that. The figures here for 2007 and 2008 are still the ones first reported; restated, revenue was $24.6 billion and $37.5 billion. For 2009 this data has $42.6 billion, against a restated $42.9 billion. The split by product starts in fiscal 2011 in this data, so the share of the iPhone before then is not shown. Operating income is revenue minus the costs of running the business, before interest and tax. Prices are closing prices adjusted for splits and without dividends.
+**How the series is built:** Apple's fiscal year ends on the last Saturday of September, so fiscal 2007 holds only the first three months of iPhone sales; AbbVie's year is the calendar year. Until 2009 Apple spread the revenue of each iPhone over two years, and it restated fiscal 2007 to 2009 in its 10-K/A filed on 25 January 2010. The figures for those three years are the restated ones, for revenue, gross profit and operating income alike, so the 2007 and 2008 figures are $24.6 billion and $37.5 billion rather than the $24.0 billion and $32.5 billion first reported, and 2009 is $42.9 billion rather than $36.5 billion first reported. The other years are as the annual reports give them. The split by product starts in fiscal 2011 in this data, so the share of the iPhone before then is not shown. Operating income is revenue minus the costs of running the business, before interest and tax. Prices are closing prices adjusted for splits and without dividends.
 
-**What I did to it:** the share prices are set to 100 at the close of 8 January 2007 (Apple) and 30 December 2022 (AbbVie), each with the S&P 500 on the same day. "Everything else" at Apple and "all other" at AbbVie are total revenue minus the products named. Apple's revenue was $19.32 billion in fiscal 2006, $24.01 billion in 2007, $108.25 billion in 2011, $233.72 billion in 2015 (12.1 times 2006) and $416.16 billion in 2025; it fell 7.7% in 2016. iPhone revenue was $47.06 billion in 2011 (43.5% of revenue), $155.04 billion in 2015 (66.3%) and $209.59 billion in 2025 (50.4%); services were 26.2% in 2025. The operating margin was 12.7% in 2006 and 35.3% in 2012, the gross margin 29.0% in 2006, 43.9% in 2012 and 46.9% in 2025. Cash, short-term and long-term investments came to $121.2 billion at the end of fiscal 2012. The shares rose 8.3% on 9 January 2007, closed at 2.3 times the start at the end of 2007, fell 60.9% from 28 December 2007 to 20 January 2009 (S&P 500 45.5%), peaked at 8.2 times the start on 19 September 2012 (S&P 500 1.03 times), fell 44.4% to 19 April 2013 and 32.1% from 23 February 2015 to 12 May 2016, and ended 2025 at 89.1 times the start (S&P 500 4.8 times). Humira was 65.3% of AbbVie's revenue in 2017, $21.24 billion in 2022 and $4.54 billion in 2025 (-78.6%, 7.4% of revenue); Skyrizi and Rinvoq were $25.87 billion in 2025; revenue was $58.05 billion in 2022 and $61.16 billion in 2025; the shares rose 41.4% from 30 December 2022 to 31 December 2025, against 78.3% for the S&P 500.
+**What I did to it:** the share prices are set to 100 at the close of 8 January 2007 (Apple) and 30 December 2022 (AbbVie), each with the S&P 500 on the same day. "Everything else" at Apple and "all other" at AbbVie are total revenue minus the products named. Apple's revenue was $19.32 billion in fiscal 2006, $24.58 billion in 2007 (restated), $108.25 billion in 2011, $233.72 billion in 2015 (12.1 times 2006) and $416.16 billion in 2025; it fell 7.7% in 2016. iPhone revenue was $47.06 billion in 2011 (43.5% of revenue), $155.04 billion in 2015 (66.3%) and $209.59 billion in 2025 (50.4%); services were 26.2% in 2025. The operating margin was 12.7% in 2006 and 35.3% in 2012, the gross margin 29.0% in 2006, 43.9% in 2012 and 46.9% in 2025. Cash, short-term and long-term investments came to $121.2 billion at the end of fiscal 2012. The shares rose 8.3% on 9 January 2007, closed at 2.3 times the start at the end of 2007, fell 60.9% from 28 December 2007 to 20 January 2009 (S&P 500 45.5%), peaked at 8.2 times the start on 19 September 2012 (S&P 500 1.03 times), fell 44.4% to 19 April 2013 and 32.1% from 23 February 2015 to 12 May 2016, and ended 2025 at 89.1 times the start (S&P 500 4.8 times). Humira was 65.3% of AbbVie's revenue in 2017, $21.24 billion in 2022 and $4.54 billion in 2025 (-78.6%, 7.4% of revenue); Skyrizi and Rinvoq were $25.87 billion in 2025; revenue was $58.05 billion in 2022 and $61.16 billion in 2025; the shares rose 41.4% from 30 December 2022 to 31 December 2025, against 78.3% for the S&P 500.
 
 **Limits:** FinancialModelingPrep's figures can differ a little from the companies' own presentation, and Apple has moved some items between its product lines over the years. The figures cover revenue by product, not profit by product: Apple does not report the margin of the iPhone on its own, so its part in the higher margin is my reading of the timing. Prices without dividends understate the return of both companies.
 

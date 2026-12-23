@@ -26,6 +26,10 @@ logging.disable(logging.CRITICAL)
 SLUG = "apple-iphone-2007"
 OUTPUT = Path(__file__).resolve().parent.parent.parent / "assets" / "data" / "article-charts" / f"{SLUG}.json"
 END = "2025-12-31"
+# Apple's restated figures for fiscal 2007 to 2009 (US$ billions), from its 10-K/A filed on 25 January 2010,
+# which moved the revenue of the iPhone and Apple TV over the years in which they were sold. Other years are as
+# FinancialModelingPrep reports them, which match the annual reports.
+RESTATED = {"2007": (24.578, 8.152, 4.407), "2008": (37.491, 13.197, 8.327), "2009": (42.905, 17.222, 11.740)}
 SOURCE = "Company filings via FinancialModelingPrep"
 
 
@@ -80,6 +84,8 @@ def charts() -> tuple[dict, dict]:
 
     # 1. yearly revenue, fiscal 2000 to 2015 and 2000 to 2025
     yearly = statements("AAPL", key, "1999-01-01")
+    for year, (revenue_bn, gross_bn, operating_bn) in RESTATED.items():
+        yearly.loc[year, ["revenue", "gross", "operating"]] = [revenue_bn * 1e9, gross_bn * 1e9, operating_bn * 1e9]
     revenue = yearly[["revenue"]].loc["2000":"2025"] / 1e9
     out["iph-revenue"] = {
         "type": "tabs",
@@ -87,7 +93,7 @@ def charts() -> tuple[dict, dict]:
         "subtitle": "Billions of dollars per fiscal year (to the end of September), 2000 to 2015 and 2000 to 2025",
         "note": [
             "Apple's fiscal year ends on the last Saturday of September, so fiscal 2007 runs from October 2006 to September 2007 and holds only the first three months of iPhone sales.",
-            "Until 2009 Apple booked the money from each iPhone over the two years in which it promised free software updates. It changed this in late 2009, when the accounting rules allowed it, and restated the earlier years. The figures here are the restated ones.",
+            "Until 2009 Apple booked the money from each iPhone over the two years in which it promised free software updates. It changed this in late 2009, when the accounting rules allowed it, and restated fiscal 2007 to 2009 in its 10-K/A filed on 25 January 2010. Those restated figures are used here, for revenue, gross profit and operating income alike; the other years are as the annual reports give them.",
         ],
         "source": SOURCE,
         "tabs": [
@@ -248,5 +254,5 @@ def charts() -> tuple[dict, dict]:
 if __name__ == "__main__":
     data, facts = charts()
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT.write_text(json.dumps({"charts": data}, indent=1) + "\n")
+    OUTPUT.write_text(json.dumps({"charts": data}, indent=1, ensure_ascii=False) + "\n")
     print(json.dumps(facts, indent=1, default=str))
