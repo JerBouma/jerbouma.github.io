@@ -26,7 +26,7 @@ cover:
 
 On Wednesday 15 November 2006 about 200 police officers and prosecutors searched some 30 offices of Siemens and homes of its managers in and around Munich. They were looking into money that had gone missing from the telephone-equipment division. The prosecutors suspected that it had ended up with officials abroad who handed out contracts. Siemens was Europe's largest engineering group at the time, with some 475,000 employees in 190 countries.[^siemens]
 
-What does a bribery scandal of this kind cost a company, and did its investors see it coming? Over the next two years the fines in Germany and the United States reached $1.6 billion, the most any company had paid for corruption, and almost the whole top of the company was replaced. The shares, however, rose on the day of the raids and kept rising for months. The figures here are Siemens' share price in Frankfurt and the DAX, Germany's main share index, from 2005, and Siemens' annual accounts from fiscal 2003.
+What does a bribery scandal of this kind cost a company, and did its investors see it coming? Over the next two years the fines in Germany and the United States reached $1.6 billion, the most any company had paid for corruption, and almost the whole top of the company was replaced. The shares, however, rose on the day of the raids and were far higher by the next summer. The figures here are Siemens' share price in Frankfurt and the DAX, Germany's main share index, from 2005, and Siemens' annual accounts from fiscal 2003.
 
 ## The Shares Rose on the Day of the Raids
 
@@ -64,7 +64,7 @@ In April 2007 Heinrich von Pierer, who had been chief executive from 1992 to 200
 
 ## The Bill Came Two Years Later
 
-The first fine came in October 2007, when a Munich court ordered Siemens to pay €201 million over the bribes paid by its telecoms division. The rest was settled on 15 December 2008 with the American authorities and the prosecutors in Munich. Siemens pleaded guilty to breaking the American rules on bookkeeping and internal controls.[^lit] The US Securities and Exchange Commission (SEC) found thousands of payments between 2001 and 2007, together about $1.4 billion, made to bribe officials in countries from Argentina to China.[^sec] On top of the fines came more than half a billion euros for the lawyers and accountants of the investigation, and the cost of the compliance department that was built afterwards.
+The first fine came in October 2007, when a Munich court ordered Siemens to pay €201 million over the bribes paid by its telecoms division. The rest was settled on 15 December 2008 with the American authorities and the prosecutors in Munich, which brought the fines to $1.6 billion in all. Siemens pleaded guilty to breaking the American rules on bookkeeping and internal controls.[^lit] The US Securities and Exchange Commission (SEC) found thousands of payments between 2001 and 2007, together about $1.4 billion, made to bribe officials in countries from Argentina to China.[^sec] On top of the fines came more than half a billion euros for the lawyers and accountants of the investigation, and the cost of the compliance department that was built afterwards.
 
 Siemens had set aside about €1 billion for the fines in its fiscal year to September 2008, the same year in which it also booked the cost of cutting thousands of jobs:[^20f]
 

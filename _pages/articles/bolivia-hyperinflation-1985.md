@@ -102,7 +102,7 @@ Once prices held still, the same thing worked the other way round. From 1987 bas
 
 ## One Decree Closed the Budget
 
-Why did the government need so much new money? Partly because inflation ate its taxes. A tax that is assessed in one month and paid a few months later is worth a fraction of its value by the time it arrives, known as the Olivera-Tanzi effect after the economists Julio Olivera and Vito Tanzi. In 1984 the government took in barely an eighth of what it spent:
+Why did the government need so much new money? Partly because inflation ate its taxes. A tax that is assessed in one month and paid a few months later is worth a fraction of its value by the time it arrives, an effect named after the economists Julio Olivera and Vito Tanzi. In 1984 the government took in barely an eighth of what it spent:
 
 {% capture code_budget %}
 ```python

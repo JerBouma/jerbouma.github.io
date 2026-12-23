@@ -16,7 +16,7 @@ series: ideas
 standfirst: "One of the oldest theories of exchange rates says they follow prices. They do, but so slowly that a currency can stay cheap or expensive for most of a decade."
 key_points:
   - "Over a single year, differences in inflation explain a tenth of how exchange rates move. Over twenty years they explain about two thirds."
-  - "A currency can stay far from where prices would put it for years: it took about six years for half of such a gap to close."
+  - "A currency can stay far from where prices would put it for years: for the major currencies it took about six years for half of such a gap to close."
   - "Currencies that looked cheap tended to rise over the next five years, but most of that came from three periods of an expensive dollar, and the last one, after 2015, did not work."
 cover:
   image: /assets/images/articles/purchasing-power-parity/cover.jpg
@@ -131,7 +131,7 @@ since_1999 = by_horizon(major, start=1999, horizons=(1, 5, 10))
 {% endcapture %}
 {% include ft-chart.html id="ppp-horizon" src="/assets/data/article-charts.json" label="Share of exchange rate changes explained by inflation differences, and the gap to parity, by length of the period, 1973 to 2025" code=code_horizon mcp="How did the yearly consumer price index and the exchange rate against the US dollar of Italy, Spain, Germany and Japan change over the 20 years from 1973 to 1993?" %}
 
-**Inflation explained a tenth of exchange rate changes over one year and about two thirds over twenty.** Over one year, inflation in one of these countries typically differed from American inflation by about 1%, while the exchange rate easily ended 5% away from where that difference would have put it. The difference in prices keeps building up year after year, but the distance between the exchange rate and prices stays within limits. So the longer the period, the more prices matter.
+**Inflation explained a tenth of exchange rate changes over one year and about two thirds over twenty.** Over one year, inflation in one of these countries typically differed from American inflation by about 1%, while the exchange rate easily ended 5% away from where that difference would have put it. The difference in prices keeps building up year after year, but the distance between the exchange rate and prices stays within limits. So over longer periods prices matter more.
 
 It also makes the theory a weak forecast. Richard Meese and Kenneth Rogoff showed in 1983 that [none of the models they tested beat a guess of no change](https://users.ssc.wisc.edu/~behansen/390/MeeseRogoff.pdf){:target="_blank"} for periods up to a year. In my data, even a forecast that knew the next year's inflation in advance was hardly better than assuming the exchange rate stays where it is.
 
@@ -263,13 +263,13 @@ among_ten = pd.DataFrame(among_ten)
 {% endcapture %}
 {% include ft-chart.html id="ppp-after" src="/assets/data/article-charts.json" label="Change of cheap and expensive currencies over the next year and the next five years, 1973 to 2025" code=code_after mcp="What were the yearly exchange rates against the US dollar and the consumer price indices of Germany, Sweden, Australia and the United States from 1980 to 1990?" %}
 
-**Currencies more than a tenth below their average gained about 10% after inflation over the next five years, but almost nothing in the first year.** After one year a currency had moved back toward its average only about half the time, no better than a coin toss.
+**Currencies more than a tenth below their average gained about 10% after inflation over the next five years, but almost nothing in the first year.** After one year a currency had moved back toward its average only about half the time, close to a coin toss.
 
 Most of that move back came from the exchange rate itself rather than from prices, so knowing that a currency is cheap also says something about what an investor will earn. It says little about a single currency, though: a forecast that each currency makes up half of its gap within five years was hardly better than a forecast of no change.
 
 ## Most of the Signal Came From the Dollar
 
-Most of the times a currency looked cheap fall in three periods: the mid-1980s, around 2000 and 2015 to 2020. In those years it was the dollar that was expensive, against nearly everything at once. With hundreds of observations this looks like a large test, but it is closer to a test with three.
+Most of the times a currency was more than a tenth below its average fall in three periods: the mid-1980s, around 2000 and 2015 to 2020. In those years it was the dollar that was expensive, against nearly everything at once. With hundreds of observations this looks like a large test, but it is closer to a test with three.
 
 **In two of the three periods the cheap currencies recovered, but in the last one they did not.** Over the following five years the cheap currencies of the 1980s gained about a third, and those around 2000 about a quarter. The ones that were cheap between 2015 and 2020 instead lost another 12%, and those already cheap in 2015 were still lower ten years later.
 
