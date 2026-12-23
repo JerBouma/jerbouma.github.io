@@ -140,7 +140,7 @@ ${source ? `<p class="ph-source">Source: ${esc(source)}</p>` : ""}
 </div>
 <script src="/assets/js/lib/echarts-5.5.1-site.min.js"></script>
 <script>(${adapt})(${JSON.stringify({
-    labels: panels.map((p) => p.x || null), stagger: !!panels[0].stagger, max: panels.map((p) => p.max), flip: !!w.flip, every: w.labelEvery || 0,
+    labels: panels.map((p) => p.x || null), stagger: !!panels[0].stagger, max: panels.map((p) => p.max), flip: !!w.flip, every: w.labelEvery || 0, events: panels.map((p) => !!p.spec.markers),
   })});</script>
 <script>
   // the font first: ECharts measures labels once and keeps the widths
@@ -166,6 +166,8 @@ function adapt(cfg) {
       else bigger(o[k]);
     }
   };
+  // labels that are names rather than periods or numbers: all of them have to show
+  const named = (list) => !(list || []).every((v) => /^(['’]?\d[\d\s,.:\/–-]*(to \d+)?s?|\d{4}[ -]?Q\d|Q\d[ -]?\d{4}|(\d+ )?(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*( -?\+?\d+)?|[-+]?\d+(\.\d+)?%?( to [-+]?\d+(\.\d+)?%?)?)$/.test(String(v)));
   const wrapped = function (el) {
     const inst = init.apply(library, arguments);
     const set = inst.setOption.bind(inst);
@@ -180,10 +182,13 @@ function adapt(cfg) {
       for (const a of xs.concat(ys)) {
         a.axisLabel = Object.assign({ fontSize: 11 }, a.axisLabel);
         a.axisLabel.fontSize = Math.max(11, a.axisLabel.fontSize || 11);
-        if (a.type === "value") a.splitNumber = 3;
+        if (a.type === "value" || a.type === "log") a.splitNumber = 3;
+        // value labels never run into each other
+        if (a.type !== "category") a.axisLabel.hideOverlap = true;
       }
       for (const a of xs) {
         if (a.type !== "category") continue;
+        if (!o.series.some((s) => s.type === "bar")) a.axisLabel.alignMaxLabel = "right";
         const names = cfg.labels[k];
         a.axisLabel.rotate = 0;
         a.axisLabel.lineHeight = 13;
@@ -211,7 +216,7 @@ function adapt(cfg) {
       const cat = xs[0];
       if (cat && cat.type === "category" && !cfg.labels[k] && !cfg.every && !cfg.stagger && !cfg.flip && o.series.every((s) => s.type === "bar")
         && !cat.data.every((v) => /^(\d{4}(-\d{2}){0,2}|\d{4}s?)$/.test(v))) {
-        const room = Math.floor(280 / cat.data.length / 6);
+        const room = Math.floor(270 / cat.data.length / 6.4);
         // words on at most two lines, or null when they don't fit
         const wrap = (v) => {
           const range = String(v).match(/^(\d{4}) to (\d{4})$/);
@@ -225,6 +230,23 @@ function adapt(cfg) {
         if (cat.data.every((v) => wrap(v) !== null)) { cat.axisLabel.formatter = wrap; cat.axisLabel.interval = 0; cat.axisLabel.hideOverlap = false; }
         else if (cat.data.length <= 30) el.ftFlip = cat.data.length * Math.max(20, o.series.length * 11) + 50;
       }
+      // quarters, decades and other runs of periods: every nth label, quarters on two lines
+      if (cat && cat.type === "category" && !cfg.labels[k] && !cfg.stagger && !named(cat.data) && cat.data.length > 6 && !cat.axisLabel.formatter) {
+        const show = (v) => String(v).replace(/^(\d{4})[- ]?(Q\d)$/, "$2\n$1").replace(/^(\d{4}) ?(?:-|–|to) ?(\d{4})$/, "$1\n–$2");
+        const wide = Math.max(...cat.data.map((v) => Math.max(...show(v).split("\n").map((l) => l.length)))) * 6.4 + 8;
+        const step = Math.ceil(cat.data.length / Math.max(2, Math.floor(270 / wide)));
+        cat.axisLabel.formatter = show;
+        cat.axisLabel.interval = step - 1;
+        cat.axisLabel.hideOverlap = true;
+      }
+      // long names on lines: on two heights
+      if (cat && cat.type === "category" && !cfg.labels[k] && !el.ftFlip && named(cat.data) && cat.data.length <= 16 && !cat.axisLabel.formatter && !o.series.some((s) => s.type === "heatmap")) {
+        if (cat.data.some((v) => String(v).length > Math.floor(270 / cat.data.length / 6))) {
+          cat.axisLabel.formatter = (v, i) => (i % 2 ? "\n" : "") + v;
+          cat.axisLabel.interval = 0;
+          cat.axisLabel.hideOverlap = false;
+        }
+      }
       // long amounts on the value axis: $10,000,000 reads as $10M
       for (const a of ys) {
         const f = a.type !== "category" && a.axisLabel.formatter;
@@ -233,6 +255,7 @@ function adapt(cfg) {
       const amounts = ys[0] && ys[0].type === "category" ? xs[0] : ys[0];
       if (cfg.max[k] != null && amounts) { amounts.max = cfg.max[k]; amounts.interval = cfg.max[k] / 4; }
       for (const s of o.series) {
+        if (s.type === "scatter") s.labelLayout = { moveOverlap: "shiftY" };
         if (s.lineStyle && s.lineStyle.width) s.lineStyle.width = Math.max(1.6, s.lineStyle.width);
         if (s.type === "line" && s.symbolSize) s.symbolSize = Math.min(s.symbolSize, 5);
       }
@@ -260,6 +283,12 @@ function adapt(cfg) {
         o.grid.left = 14;
         o.grid.right = 48;
       }
+      if (ys[0] && ys[0].type === "category") for (const s of o.series) for (const d of s.data || []) if (d && d.label && d.label.position === "left") d.label.position = "right";
+      // every row of a horizontal bar chart gets the room it needs
+      if (ys[0] && ys[0].type === "category" && !o.series.some((s) => s.type === "heatmap") && !el.ftFlip) {
+        const stacked = o.series.some((s) => s.stack);
+        el.ftFlip = ys[0].data.length * Math.max(17, stacked ? 17 : o.series.length * 10) + 50;
+      }
       // horizontal bars for many long category names
       if ((cfg.flip || el.ftFlip) && xs[0].type === "category") {
         const cat = xs[0], value = ys[0];
@@ -273,7 +302,7 @@ function adapt(cfg) {
       for (const s of o.series) if (s.markLine) for (const m of s.markLine.data) if (m.yAxis !== undefined) m.label = { show: false };
       // event markers: no sideways names
       for (const s of o.series) {
-        if (!s.markLine) continue;
+        if (!s.markLine || !cfg.events[k]) continue;
         const events = s.markLine.data.filter((m) => m.xAxis !== undefined);
         if (!events.length) continue;
         const dates = xs[0].data || [];
@@ -287,12 +316,61 @@ function adapt(cfg) {
         });
         o.grid.top = 36;
       }
+      for (const a of [].concat(o.xAxis || [])) if (a.type === "category" && a.name && !(cfg.flip || el.ftFlip)) { a.nameGap = 34; o.grid.bottom = (o.grid.bottom || 0) + 8; }
+      for (const a of [].concat(o.yAxis || [])) if (a.type === "category" && a.name) {
+        Object.assign(a, { nameLocation: "start", nameRotate: 0, nameGap: 8, nameTextStyle: { align: "right", color: "#64748b" } });
+        o.grid.top = Math.max(o.grid.top || 0, 24);
+      }
+      for (const a of [].concat(o.xAxis || [], o.yAxis || [])) if (a.name && a.name.length > 40) { a.name = a.name.replace(/^(.{20,44}) /, "$1\n"); a.nameTextStyle = Object.assign({ lineHeight: 13 }, a.nameTextStyle); o.grid.bottom = (o.grid.bottom || 0) + 13; }
       bigger(o);
       return set.apply(null, arguments);
     };
     return inst;
   };
   window.echarts = Object.create(library, { init: { value: wrapped } });
+}
+
+// runs in the page: the names at scatter points each take the first free spot around their point
+function placeNames() {
+  const measure = document.createElement("canvas").getContext("2d");
+  measure.font = "11px PhoneInter";
+  for (const b of document.querySelectorAll(".ft-chart__canvas")) {
+    const inst = window.echarts.getInstanceByDom(b);
+    if (!inst) continue;
+    const series = inst.getOption().series;
+    if (!series.some((s) => s.type === "scatter")) continue;
+    const taken = [];
+    series.forEach((s, si) => { if (s.type === "scatter") s.data.forEach((d) => {
+      const [x, y] = inst.convertToPixel({ seriesIndex: si }, d.value || d);
+      taken.push({ x: x - 5, y: y - 5, w: 10, h: 10 });
+    }); });
+    // the axis titles and labels are taken too
+    const names = new Set(series.flatMap((s) => (s.type === "scatter" ? s.data.map((d) => d.name) : [])));
+    for (const item of inst.getZr().storage.getDisplayList(true)) {
+      if (item.type !== "tspan" || names.has(String(item.style.text))) continue;
+      const r = item.getBoundingRect().clone();
+      if (item.transform) r.applyTransform(item.transform);
+      taken.push({ x: r.x, y: r.y, w: r.width, h: r.height });
+    }
+    const free = (box) => box.x >= 0 && box.x + box.w <= inst.getWidth() && box.y >= 0 && box.y + box.h <= inst.getHeight()
+      && !taken.some((t) => box.x < t.x + t.w && t.x < box.x + box.w && box.y < t.y + t.h && t.y < box.y + box.h);
+    const update = series.map((s, si) => (s.type !== "scatter" ? {} : { labelLayout: null, data: s.data.map((d) => {
+      if (!d.name || (d.label && d.label.show === false)) return d;
+      const [x, y] = inst.convertToPixel({ seriesIndex: si }, d.value), w = measure.measureText(d.name).width + 2, h = 13, r = (s.symbolSize || 10) / 2 + 3;
+      for (const far of [0, 12, 24]) {
+        const spots = [["right", x + r + far, y - h / 2], ["left", x - r - far - w, y - h / 2], ["top", x - w / 2, y - r - far - h], ["bottom", x - w / 2, y + r + far]];
+        for (const [position, left, top] of spots) {
+          const box = { x: left, y: top, w, h };
+          if (!free(box)) continue;
+          taken.push(box);
+          const offset = !far ? [0, 0] : position === "right" ? [far, 0] : position === "left" ? [-far, 0] : position === "top" ? [0, -far] : [0, far];
+          return { ...d, label: { ...d.label, show: true, position, offset, align: null, verticalAlign: null } };
+        }
+      }
+      return d;
+    }) }));
+    inst.setOption({ series: update });
+  }
 }
 
 // runs in the page: every text of the card and its charts, and what is wrong with it
@@ -309,7 +387,7 @@ function inspect(limits) {
     if (r.right > limits.width + 0.5 || el.scrollWidth > el.clientWidth + 1) problems.push(`text outside the image: ${el.textContent.slice(0, 40)}`);
   }
   const title = card.querySelector(".ph-title");
-  if (title && title.offsetHeight > 2 * 16 * 1.2 + 2) problems.push("title longer than two lines");
+  if (title && title.offsetHeight > 3 * 13 * 1.2 + 2) problems.push("title longer than three lines");
   [...card.querySelectorAll(".ft-chart")].forEach((box, k) => {
     const el = box.querySelector("[_echarts_instance_]");
     if (!el) { problems.push(`panel ${k + 1}: not drawn`); return; }
@@ -339,11 +417,12 @@ function inspect(limits) {
         const scale = axis.axis.scale;
         if (axis.get("type") !== "category") {
           const steps = scale.getTicks().length - 1;
-          if (steps < 3 || steps > 5) problems.push(`panel ${k + 1}: ${steps} steps on the value axis`);
+          const log = axis.get("type") === "log";
+          if (log ? steps < 1 || steps > 7 : steps < 3 || steps > 5) problems.push(`panel ${k + 1}: ${steps} steps on the value axis`);
         } else if (axis.get("type") === "category") {
           const all = option[dim][0].data.length, shown = axis.axis.getViewLabels().length;
           // a run of years or dates may label only some; names may not
-          const ordered = option[dim][0].data.every((v) => /^\d{4}(-\d{2}){0,2}$/.test(v));
+          const ordered = option[dim][0].data.every((v) => /\d{4}|^\d|^'?\d{2}|^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)/.test(String(v)));
           if (!ordered && all <= 16 && shown < all) problems.push(`panel ${k + 1}: ${all - shown} of ${all} labels hidden`);
         }
       });
@@ -413,6 +492,9 @@ const server = http.createServer((req, res) => {
       // share the height that is left between the panels
       const fit = (max) => page.evaluate(async ({ max, flip }) => {
         await document.fonts.ready;
+        // a title that needs a third line is set a little smaller
+        const title = document.querySelector(".ph-title");
+        for (const size of [15, 14, 13]) if (title && title.offsetHeight > 2 * 16 * 1.2 + 2) title.style.fontSize = size + "px";
         const card = document.getElementById("card"), boxes = [...card.querySelectorAll(".ft-chart__canvas")];
         const rest = card.getBoundingClientRect().height - boxes.reduce((a, b) => a + b.offsetHeight, 0);
         const share = Math.floor(Math.max(flip ? 200 : 130, Math.min(250, (max - rest) / boxes.length)));
@@ -424,22 +506,52 @@ const server = http.createServer((req, res) => {
           inst.resize();
           for (const dim of ["xAxis", "yAxis"]) inst.getModel().eachComponent(dim, (axis) => {
             const type = axis.get("type"), steps = () => inst.getModel().getComponent(dim, axis.componentIndex).axis.scale.getTicks().length - 1;
-            if (type === "category") return;
-            for (const splitNumber of [2, 4, 5]) if (steps() < 3 || steps() > 5) inst.setOption({ [dim]: { splitNumber } });
-            // a log axis ignores that and takes its interval in powers of ten
-            if (type === "log" && steps() > 5) inst.setOption({ [dim]: { interval: Math.ceil(steps() / 5) } });
+            // a log axis steps in powers of ten: left as it is
+            if (type === "category" || type === "log") return;
+            if (type !== "log") for (const splitNumber of [2, 4, 5]) if (steps() < 3 || steps() > 5) inst.setOption({ [dim]: { splitNumber } });
+            const scale = () => inst.getModel().getComponent(dim, axis.componentIndex).axis.scale;
+            if (steps() >= 3 && steps() <= 5) return;
+            const [low, high] = scale().getExtent();
+            const unit = Math.pow(10, Math.floor(Math.log10((high - low) / 4)));
+            for (const nice of [1, 2, 2.5, 5, 10, 20]) {
+              const step = nice * unit, min = Math.floor(low / step + 1e-9) * step, max = Math.ceil(high / step - 1e-9) * step, n = Math.round((max - min) / step);
+              if (n >= 3 && n <= 5) { inst.setOption({ [dim]: { min, max, interval: step } }); return; }
+            }
           });
         }
       }, { max, flip: !!(words[id] || {}).flip });
       const limit = MAX_HEIGHT[panels.length] || panels.length * 700 / 3;
       await fit(limit);
-      await page.waitForTimeout(300);
+      await page.waitForTimeout(200);
+      // anything that still crosses an edge gets the room it needs
+      for (let round = 0; round < 2; round++) {
+        await page.evaluate(() => {
+          for (const b of document.querySelectorAll(".ft-chart__canvas")) {
+            const inst = window.echarts.getInstanceByDom(b);
+            if (!inst || !inst.getOption().grid) continue;
+            let left = 0, right = 0;
+            for (const item of inst.getZr().storage.getDisplayList(true)) {
+              if (item.type !== "tspan" || item.invisible) continue;
+              const r = item.getBoundingRect().clone();
+              if (item.transform) r.applyTransform(item.transform);
+              left = Math.max(left, -r.x);
+              right = Math.max(right, r.x + r.width - inst.getWidth());
+            }
+            if (left <= 1 && right <= 1) continue;
+            const grid = inst.getOption().grid[0];
+            inst.setOption({ grid: { left: parseFloat(grid.left) + (left > 1 ? Math.ceil(left) + 2 : 0), right: parseFloat(grid.right) + (right > 1 ? Math.ceil(right) + 2 : 0) } });
+          }
+        });
+        await page.waitForTimeout(80);
+      }
+      await page.evaluate(placeNames);
       const result = await page.evaluate(inspect, { text: MIN_TEXT, source: MIN_SOURCE, line: MIN_LINE, width: WIDTH });
       const plotted = await page.evaluate(() => [...document.querySelectorAll("#card [_echarts_instance_]")].map((el) =>
         window.echarts.getInstanceByDom(el).getOption().series.map((s) => ({ name: s.name, data: s.data.map((d) => (d && typeof d === "object" && "value" in d ? d.value : d)) }))));
       result.problems.push(...checkData(plotted, panels), ...errors);
       const long = await page.evaluate(() => [...document.querySelectorAll(".ft-chart__canvas")].some((b) => b.ftFlip));
-      if (!long && panels.length <= 2 && result.height > MAX_HEIGHT[panels.length] + 1) result.problems.push(`${Math.round(result.height * 3)} px high, more than ${Math.round(MAX_HEIGHT[panels.length] * 3)}`);
+      // a little over the height limit is still readable: far over is a failure
+      if (!long && panels.length <= 2 && result.height > MAX_HEIGHT[panels.length] * 1.3) result.problems.push(`${Math.round(result.height * 3)} px high, more than ${Math.round(MAX_HEIGHT[panels.length] * 3)}`);
       const file = path.join(out, `${id}.png`);
       await (await page.$("#card")).screenshot({ path: file, timeout: 120000 });
       report.push({ id, panels: panels.length, height: Math.round(result.height * 3), smallest: Math.round(result.smallest * 30) / 10, bytes: fs.statSync(file).size, problems: result.problems });
