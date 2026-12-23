@@ -24,13 +24,13 @@ cover:
   license: "https://creativecommons.org/licenses/by-sa/4.0/"
 ---
 
-In the first half of the 1980s the dollar only seemed to go up. The Federal Reserve under Paul Volcker had raised interest rates very high to break the inflation of the 1970s, and the government of Ronald Reagan borrowed heavily, so money from all over the world flowed into dollars. That is the usual explanation, at least, and one the exchange rates themselves can't prove. Whatever the cause, the strong dollar made American goods expensive abroad and imports cheap at home.
+In the first half of the 1980s the dollar only seemed to go up. The Federal Reserve under Paul Volcker had raised interest rates very high to break the inflation of the 1970s, and the government of Ronald Reagan borrowed heavily, so money from all over the world flowed into dollars. At least that is the usual explanation, which the exchange rates themselves can't prove. Whatever the cause, the strong dollar made American goods expensive abroad and imports cheap at home.
 
 On Sunday 22 September 1985 the finance ministers and central bank governors of the United States, Japan, West Germany, France and the United Kingdom met at the Plaza Hotel in New York to do something about it. This is the story of what they agreed, why the dollar then fell much further than they wanted, and how the strong yen that followed changed Japan. I follow it from 1980 to 1992 with the daily exchange rates and policy rates of the Bank for International Settlements, the yearly figures of the Global Macro Database and the daily closes of the Nikkei 225.
 
 ## American Factories Paid for the Strong Dollar
 
-A useful way to see how expensive a currency has become is the real effective exchange rate. It measures a currency against those of the country's trading partners, after the difference in inflation, so a higher value means the country's goods have become dearer abroad. For the United States it rose by about two-fifths between 1980 and 1985, and most of that rise was against Europe. Early in 1985 a dollar bought twice as many D-marks as it had five years before:
+A useful way to see how expensive a currency has become is the real effective exchange rate. It measures a currency against those of the country's trading partners, after allowing for differences in inflation, so a higher value means the country's goods have become dearer abroad. For the United States it rose by about two-fifths between 1980 and 1985, and most of that rise was against Europe. Early in 1985 a dollar bought twice as many D-marks as it had five years before:
 
 {% capture code_rise %}
 ```python
@@ -59,13 +59,13 @@ already_lost = before.iloc[-1] / before.max() - 1
 {% endcapture %}
 {% include ft-chart.html id="plz-rise" src="/assets/data/article-charts.json" label="Real effective exchange rate of the United States, Japan and Germany from 1980 to 1990, and yen and D-marks per US dollar from 1980 to September 1985" code=code_rise mcp="What was the real effective exchange rate of the United States, Japan and Germany in each year from 1980 to 1990, and what were the daily BIS exchange rates of Japan and Germany against the US dollar from 2 January 1980 to 20 September 1985, with the German series, which the BIS gives in euros before 1999, multiplied by 1.95583 to get D-marks?" %}
 
-**By 1985 the United States was buying far more from the rest of the world than it sold to it.** Its current account, the balance of a country's trade and income with the rest of the world, had been in small surplus in 1980 and was in a deficit close to 3% of GDP five years later. Japan and West Germany ran large surpluses on the other side. American manufacturers lost sales to imports and asked Congress for tariffs on Japanese goods. James Baker, who became Treasury Secretary early in 1985, offered a cheaper dollar as the alternative.
+**By 1985 the United States was buying far more from the rest of the world than it sold to it.** Its current account, the balance of a country's trade and income with the rest of the world, had been in small surplus in 1980 and was in a deficit close to 3% of GDP five years later. Japan and West Germany ran large surpluses on the other side. American manufacturers lost sales to imports and asked Congress for tariffs on Japanese goods. James Baker, who became Treasury Secretary early in 1985, offered a cheaper dollar as an alternative to tariffs.
 
-The dollar had in fact already turned by the time the ministers met. From its high in February it had lost about a sixth of its value in D-marks. Jeffrey Frankel reads the accord as shorthand for a change in American policy that began when Baker took over at the Treasury, with the meeting in September as its most visible moment.[^frankel]
+The dollar had in fact already started to fall by the time the ministers met. From its high in February it had lost about a sixth of its value in D-marks. The economist Jeffrey Frankel reads the accord as shorthand for a change in American policy that began when Baker took over at the Treasury, with the meeting in September as its most visible moment.[^frankel]
 
 ## One Careful Sentence Sent the Dollar Down
 
-Most of the statement the five released that Sunday was about the economic policies each of them would follow. One sentence mattered for the markets: "some further orderly appreciation of the main non-dollar currencies against the dollar is desirable". The five would "stand ready to cooperate more closely to encourage this when to do so would be helpful", which in practice meant that their central banks would sell dollars together.[^plaza] The markets took the hint at once, and on the Monday the dollar had its worst day against the yen in at least ten years:
+Most of the statement the five released that Sunday was about the economic policies each of them would follow. One sentence mattered for the markets: "some further orderly appreciation of the main non-dollar currencies against the dollar is desirable". In plain words, they wanted the dollar to fall. The five would also "stand ready to cooperate more closely to encourage this when to do so would be helpful", which in practice meant that their central banks would sell dollars together.[^plaza] The markets took the hint at once, and on the Monday the dollar had its worst day against the yen in at least ten years:
 
 {% capture code_dollar %}
 ```python
@@ -129,13 +129,13 @@ exports = exports.loc["1980":"1991"]
 {% endcapture %}
 {% include ft-chart.html id="plz-current" src="/assets/data/article-charts.json" label="Current account balance and exports as a share of GDP of the United States, Japan and Germany, 1980 to 1991" code=code_current mcp="What was the current account balance as a share of GDP and the ratio of exports to GDP of the United States, Japan and Germany in each year from 1980 to 1991?" %}
 
-**For two years the weaker dollar made the deficit larger.** Economists call this the J-curve. Many imports are priced in foreign currency and ordered months ahead, so at first a weaker dollar simply makes the same goods more expensive, and people and companies only buy less of them a year or two later. By 1990 the deficit was less than half its size of 1987.
+**For two years the weaker dollar made the deficit larger.** Economists call this the J-curve. Many imports are priced in foreign currency and ordered months ahead. At first a weaker dollar simply makes the same goods more expensive, and people and companies only buy less of them a year or two later. By 1990 the deficit was less than half the size it had been in 1987.
 
-In Japan the other side showed up much sooner. Its exporters received far fewer yen for every car or television they sold abroad, and within three years exports shrank by almost a third as a share of Japan's economy. Germany, whose currency had risen almost as much, kept adding to its surplus until the end of the decade, which shows that the exchange rate was only one of the forces at work. The same argument about a surplus country and its currency came back two decades later, after [China joined the World Trade Organization](/articles/china-wto-accession).
+Japan felt the other side of this much sooner. Its exporters received far fewer yen for every car or television they sold abroad, and within three years exports shrank by almost a third as a share of Japan's economy. Germany, whose currency had risen almost as much, kept adding to its surplus until the end of the decade, which shows that the exchange rate was only one of the forces at work. The same argument about a surplus country and its currency came back two decades later, after [China joined the World Trade Organization](/articles/china-wto-accession).
 
 ## Japan Answered the Strong Yen With Cheap Money
 
-In Japan the strong yen got a name of its own, *endaka*, and the companies that lived from exports felt it within months. Growth slowed sharply in 1986, and in one quarter of that year the economy shrank:
+In Japan the strong yen got a name of its own, *endaka*, and the companies that lived off exports felt it within months. Growth slowed sharply in 1986, and in one quarter of that year the economy shrank:
 
 {% capture code_rate %}
 ```python
@@ -174,7 +174,7 @@ Raising it earlier would have pushed the yen up further, which was the one thing
 
 ## Cheap Money Found Its Way Into Tokyo's Shares
 
-Money that cost little, in an economy that was growing again, went into shares and land. Most of the rise in share prices came in the years the rate stayed at its low:
+With the economy growing again and borrowing cheap, money went into shares and land. Most of the rise in share prices came in the years the rate stayed at its low:
 
 {% capture code_nikkei %}
 ```python
@@ -198,11 +198,11 @@ largest_fall = below_high.min()
 
 **On the last trading day of 1989 the Nikkei 225 stood about three times as high as on the Friday before the Plaza meeting.** From the spring of 1989 the Bank of Japan raised its rate again, several times in little more than a year, and the market turned. In less than three years the index lost more than 60% of its value and gave back nearly all of its gain since the Plaza meeting.
 
-Whether the accord caused the bubble is disputed, and these series can't settle it. They show a sequence: the yen rose, growth stalled, the rate was halved and held, and share prices soared. Maurice Obstfeld, who studied the yen over these years, puts the weight on monetary policy and on the long-run forces behind the real exchange rate.[^obstfeld] Germany supports that reading. The D-mark rose almost as much as the yen, but the German central bank started to raise its rate in the summer of 1988, almost a year before the Bank of Japan did. The strong yen put the pressure on Japan, and keeping money that cheap for that long was its own choice.
+Whether the accord caused the bubble is disputed, and these series can't settle it. They show a sequence: the yen rose, growth stalled, the rate was halved and held, and share prices soared. Maurice Obstfeld, who studied the yen over these years, puts the weight on monetary policy and on the long-run forces behind the real exchange rate.[^obstfeld] Germany's case supports that view. The D-mark rose almost as much as the yen, but the German central bank started to raise its rate in the summer of 1988, almost a year before the Bank of Japan did. The strong yen put the pressure on Japan, but keeping money that cheap for that long was Japan's own choice.
 
 ## Then and Now: In 2000 the Same Tool Moved the Euro for a Month
 
-Fifteen years later to the day, central banks tried the same thing the other way around. The euro had been launched at the start of 1999 and had lost more than a quarter of its value against the dollar since then. On 22 September 2000 the European Central Bank announced that the monetary authorities of the United States and Japan had joined it "in concerted intervention in exchange markets" to support the euro.[^ecb] It worked for a day:
+Fifteen years later to the day, central banks tried the same thing the other way around. The euro had been launched at the start of 1999 and had lost more than a quarter of its value against the dollar since then. On 22 September 2000 the European Central Bank announced that the monetary authorities of the United States and Japan had joined it "in concerted intervention in exchange markets" to support the euro.[^ecb] The euro jumped that day, but within weeks the gain was gone:
 
 {% capture code_then_now %}
 ```python
@@ -240,9 +240,9 @@ euro = euro.loc["1999-01-04":"2002-12-31"]
 {% endcapture %}
 {% include ft-chart.html id="plz-then-now" src="/assets/data/article-charts.json" label="US dollars per euro from 1999 to 2002, and the dollar in yen around September 1985 next to the euro in dollars around September 2000" code=code_then_now mcp="What was the daily BIS exchange rate of the euro against the US dollar from 4 January 1999 to 31 December 2002 expressed as dollars per euro, by how much did the euro change on 22 September 2000 against 21 September 2000, and what was its lowest level in October 2000?" %}
 
-**Five weeks later the euro was cheaper than before the central banks stepped in.** On the day itself the euro rose by about as much as the dollar had fallen on the Monday after the Plaza meeting, so the buying and selling itself was not what made the difference. In 1985 the dollar had been falling for seven months, American policy had changed and the Bank of Japan and the Bundesbank were willing to let their currencies rise. In 2000 the central banks bought a currency that the market was selling, and nothing else changed that week. The euro did recover, but it first fell to a new low in the summer of 2001 and only passed one dollar again a year after that.
+**Five weeks later the euro was cheaper than before the central banks stepped in.** On the day itself the euro rose by about as much as the dollar had fallen on the Monday after the Plaza meeting, so the buying and selling itself was not what made the difference. In 1985 the dollar had been falling for seven months, American policy had changed and the Bank of Japan and the Bundesbank, West Germany's central bank, were willing to let their currencies rise. In 2000 the central banks bought a currency that the market was selling, and nothing else changed that week. The euro did recover, but in the summer of 2001 it was back close to its low of 2000, and it only passed one dollar again a year after that.
 
-So when governments step into a currency market, I would look at two things besides the first day. One is where the currency stands against its high or low of the months before, which shows whether they push with the market or against it. The other is the interest rate of the country whose currency has to rise, because that is where the cost of a successful intervention ends up, as Japan found out after 1985.
+So when governments step into a currency market, I would look at two things besides the first day. One is where the currency stands compared with its high or low of the months before, which shows whether they push with the market or against it. The other is the interest rate of the country whose currency has to rise, because that is where the cost of a successful intervention ends up, as Japan found out after 1985.
 
 [^frankel]: [Jeffrey Frankel, The Plaza Accord, 30 Years Later, NBER Working Paper 21813, 2015](https://ideas.repec.org/p/nbr/nberwo/21813.html){:target="_blank"}
 [^plaza]: [Announcement of the G5 ministers and governors, 22 September 1985](https://www.g7.utoronto.ca/finance/fm850922.htm){:target="_blank"}

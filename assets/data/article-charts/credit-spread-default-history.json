@@ -5886,7 +5886,7 @@
     }
    ],
    "note": [
-    "The loss is for companies that start the ten years with a BBB rating and are followed through every later up- and downgrade. The yearly rating changes and default rates are chained together, which assumes that a company's next change depends only on its rating at that moment. Of every company that defaults 40% of the face value is recovered.",
+    "The loss is for companies that start the ten years with a BBB rating and are followed through every later up- and downgrade. The yearly rating changes and default rates are chained together, which assumes that a company's next change depends only on its rating at that moment. For every company that defaults, 40% of the face value is recovered.",
     "With nothing recovered the average loss goes from 0.17 to 0.28 percentage points a year. Counting only the defaults of companies that are still BBB at the start of the year gives 0.07.",
     "The spreads are Moody's Baa and the defaults S&P's BBB, which is the same step on the two scales. The seventeen periods overlap."
    ],
