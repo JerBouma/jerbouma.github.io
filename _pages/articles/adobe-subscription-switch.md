@@ -4,7 +4,7 @@ seo_title: "Adobe Subscription Transition: Revenue, Margins and Shares"
 date: 2030-01-22 15:00:00 +0100
 last_modified_at: 2028-10-03
 permalink: /articles/adobe-subscription-switch
-excerpt: "When Adobe stopped selling Creative Suite and rented its software by the month instead, revenue fell for two years and the operating margin dropped from about 27% to 10%. By fiscal 2018 revenue had doubled."
+excerpt: "When Adobe stopped selling Creative Suite and rented its software by the month instead, revenue stayed below its old level for two years and the operating margin dropped from about 27% to 10%. By fiscal 2018 revenue had doubled."
 description: "Adobe's move from Creative Suite licences to Creative Cloud subscriptions: two years of lower revenue and margins, deferred revenue, the share price and Autodesk's later switch."
 layout: single
 classes: wide-sidebar article-document
@@ -24,15 +24,15 @@ cover:
   license: "https://creativecommons.org/licenses/by/2.5/"
 ---
 
-On 6 May 2013 Adobe told the designers, photographers and video editors who used its software that there would be no new version of Creative Suite. Photoshop, Illustrator and InDesign would from then on only be developed inside Creative Cloud, a subscription of about $50 a month for all of them.[^suite] Many customers were furious. Within four days a photographer in Pennsylvania had collected more than 4,400 signatures on a petition asking Adobe to keep selling the software the old way.[^petition]
+On 6 May 2013 Adobe told the designers, photographers and video editors who used its software that there would be no new version of Creative Suite. Photoshop, Illustrator and InDesign would from then on be developed only inside Creative Cloud, a subscription of about $50 a month for all of them.[^suite] Many customers were furious. Within four days a photographer in Pennsylvania had collected more than 4,400 signatures on a petition asking Adobe to keep selling the software the old way.[^petition]
 
-What happens to a company's accounts when it stops selling its product once and starts renting it out instead? For Adobe, revenue fell for two years and its operating margin dropped from about a quarter of sales to a tenth, while the money that customers paid in advance piled up on the balance sheet. By fiscal 2018 revenue had doubled from where it stood before the switch. The figures here are Adobe's accounts from fiscal 2008 and its share price from November 2011, set against the S&P 500.
+What happens to a company's accounts when it stops selling its product once and starts renting it out instead? For Adobe, revenue stayed below its old level for two years and its operating margin dropped from about a quarter of sales to a tenth, while the money that customers paid in advance piled up on the balance sheet. By fiscal 2018, the year to November 2018, revenue had doubled from where it stood before the switch. I use Adobe's accounts from fiscal 2008 and its share price from November 2011, set against the S&P 500.
 
 ## A Box Every Two Years
 
 Creative Suite was sold like most software of its time: a customer paid once for a licence and could use that version for as long as they wanted. The full set of programs cost up to about $2,600, and an upgrade about $1,400.[^fortune] Adobe brought out a new version every year or two and then had to persuade its customers to buy it again. Many skipped a version, and in a recession many skipped several. In fiscal 2009, during the financial crisis, Adobe's revenue fell by almost a fifth.
 
-In November 2011 Adobe told investors in New York that it would move its customers to subscriptions. It also cut 750 jobs, stopped developing Flash for mobile browsers and said it would put more money into software for marketing departments.[^fortune] Its shares fell 8% that day, a day the S&P 500 also lost almost 4%. Creative Cloud went on sale in May 2012, and a year later Adobe dropped Creative Suite altogether:
+In November 2011 Adobe told investors in New York that it would move its customers to subscriptions. It also cut 750 jobs, stopped developing Flash for mobile browsers and said it would put more money into software for marketing departments.[^fortune] Its shares fell 8% that day, on a day when the S&P 500 also lost almost 4%. Creative Cloud went on sale in May 2012, and a year later Adobe dropped Creative Suite altogether:
 
 {% capture code_revenue %}
 ```python
@@ -49,13 +49,13 @@ revenue = income["Revenue"].loc["2008":"2025"] / 1e9
 {% endcapture %}
 {% include ft-chart.html id="adb-revenue" src="/assets/data/article-charts.json" label="Revenue of Adobe, fiscal 2008 to 2018 and 2008 to 2025" code=code_revenue mcp="What was the revenue of Adobe (ADBE) in each fiscal year from 2008 to 2025?" %}
 
-**Adobe's revenue fell 8% in fiscal 2013 and was still below its 2012 level a year later.** Most of that is the way the revenue is counted. A licence brings in all of its revenue on the day it is sold, while a subscription brings in a twelfth of a year's fee every month, so every customer who moved from a box to Creative Cloud paid Adobe less in the first year and more over the years after. In fiscal 2013 subscriptions made up about a quarter of Adobe's revenue, and by fiscal 2015 about two thirds.[^10k]
+**Adobe's revenue fell 8% in fiscal 2013 and was still below its 2012 level a year later.** Most of that comes from the way revenue is counted. A licence brings in all of its revenue on the day it is sold. A subscription brings in a twelfth of a year's fee every month, so every customer who moved from a box to Creative Cloud paid Adobe less in the first year and more over the years after. In fiscal 2013 subscriptions made up about a quarter of Adobe's revenue, and by fiscal 2015 about two thirds.[^10k]
 
 ## The Money Came in Ahead of the Revenue
 
 Most subscribers paid for a year at a time. Adobe could only count a month of that as revenue once the month had passed, so the rest sat on its balance sheet as deferred revenue: money customers had paid or been billed for, for software Adobe still owed them. On paper it is a debt to customers, which a software company pays off by keeping the software running and updated.
 
-That pile grew fastest in the years when revenue fell:
+That pile kept growing while revenue dipped:
 
 {% capture code_deferred %}
 ```python
@@ -79,7 +79,7 @@ years = pd.DataFrame({
 {% endcapture %}
 {% include ft-chart.html id="adb-deferred" src="/assets/data/article-charts.json" label="Deferred revenue, revenue and cash from operations of Adobe, fiscal 2008 to 2018" code=code_deferred mcp="What were the deferred revenue, revenue and operating cash flow of Adobe (ADBE) in each fiscal year from 2008 to 2018?" %}
 
-**Adobe's deferred revenue almost doubled in the two years to fiscal 2014, and by fiscal 2018 it was five times the level of 2012.** Net income fell by about two thirds in fiscal 2013, while the cash the business brought in fell by only about a quarter, because subscribers paid up front for revenue that Adobe would book later. From fiscal 2015 cash from operations rose every year, and by fiscal 2018 it was more than twice its level before the switch.
+**Adobe's deferred revenue almost doubled in the two years to fiscal 2014, and by fiscal 2018 it was five times the level of 2012.** Net income fell by about two thirds in fiscal 2013, while the cash the business brought in fell by only about a quarter, because subscribers paid up front for revenue that Adobe would book later. From fiscal 2015 to 2018 cash from operations rose every year, and by the end it was more than twice its level before the switch.
 
 ## The Margin Fell to a Tenth, Then Passed Its Old Level
 
@@ -107,7 +107,7 @@ In fiscal 2025, the year to November 2025, Adobe's revenue was about $24 billion
 
 ## Investors Paid Before the Profits Came
 
-Shareholders bought in long before the accounts recovered. From the day before the meeting in New York to the end of 2014, when profits were at their lowest, Adobe's shares rose about two and a half times, against about one and a half times for the S&P 500:
+Shareholders bought in long before the accounts recovered. From the day before the meeting in New York to the end of 2014, when profits were at their lowest, Adobe's shares climbed to almost two and a half times their starting level, against about one and a half times for the S&P 500:
 
 {% capture code_price %}
 ```python
@@ -130,7 +130,7 @@ record = close["ADBE"].idxmax()
 
 **By the end of 2018 Adobe's share price was more than seven times its level of November 2011, while the S&P 500 had about doubled.** Investors were paying for revenue that customers were already committed to, and for the higher margin they expected once the dip was over. Next to that, a subscription business is easier to forecast: most of next year's revenue is already in the customer base at the start of the year.
 
-The rise carried on until November 2021, when the shares closed at a record of about $688. On 31 December 2025 they were at $350, about half below that record and still more than eleven times their level of November 2011, against a little over five times for the S&P 500. Adobe's market value was then about $150 billion.
+The rise carried on until November 2021, when the shares closed at a record of about $688. On 31 December 2025 they were at $350, about half that record and still more than eleven times their level of November 2011, against a little over five times for the S&P 500. Adobe's market value was then about $150 billion.
 
 ## Then and Now: Autodesk Took the Same Dip
 
@@ -160,9 +160,9 @@ price = close / close.iloc[0] * 100
 {% endcapture %}
 {% include ft-chart.html id="adb-then-now" src="/assets/data/article-charts.json" label="Revenue and free cash flow of Autodesk, fiscal 2014 to 2021, and its share price against the S&P 500, January 2015 to January 2020" code=code_then_now mcp="What were the revenue and free cash flow of Autodesk (ADSK) in each fiscal year from the year to January 2014 to the year to January 2021, and its closing price and that of the S&P 500 (^GSPC) on 30 January 2015 and 31 January 2020?" %}
 
-**In the year to January 2018 Autodesk's free cash flow was below zero, and two years later it was about $1.4 billion, more than twice its level before the switch.** Its revenue passed the old peak in the year to January 2019. The shares went the same way as Adobe's. They more than doubled in the two years to January 2018, when Autodesk was losing money, and from the end of January 2015 to the end of January 2020 they rose more than three and a half times, against about one and a half times for the S&P 500.
+**In the year to January 2018 Autodesk's free cash flow was below zero, and two years later it was about $1.4 billion, more than twice its level before the switch.** Its revenue passed the old peak in the year to January 2019. The shares went the same way as Adobe's. They more than doubled in the two years to January 2018, when Autodesk was losing money, and by the end of January 2020 they stood at more than three and a half times their level of five years earlier, against about one and a half times for the S&P 500.
 
-Both companies gave up revenue and profit for two years in exchange for customers who paid every month, and in both cases the market paid for that before the accounts showed it. A professional looking at a company in the middle of such a switch would watch deferred revenue and the cash from operations rather than the profit, since those show whether customers are coming along. The other figure is how long the dip lasts. For Adobe and Autodesk it was about two years, and a margin that is still falling after that points to customers who did not come along.
+Both companies gave up revenue and profit for two years in exchange for customers who paid for a subscription, and in both cases the market paid for that before the accounts showed it. A professional looking at a company in the middle of such a switch would watch deferred revenue and the cash from operations rather than the profit, since those show whether customers are coming along. The other thing to watch is how long the dip lasts. For Adobe and Autodesk it was about two years, and a margin that is still falling after that points to customers who are not following.
 
 [^suite]: [Megan Lavey-Heaton, "Adobe to go subscription-only with Creative Cloud software", Engadget, 6 May 2013](https://www.engadget.com/2013/05/06/adobe-to-go-subscription-only-with-creative-cloud-software/){:target="_blank"}
 [^petition]: [Gregg Keizer, "Backlash begins against Adobe's subscription-only plan", Computerworld, 10 May 2013](https://www.computerworld.com/article/2497273/backlash-begins-against-adobe-s-subscription-only-plan.html){:target="_blank"}

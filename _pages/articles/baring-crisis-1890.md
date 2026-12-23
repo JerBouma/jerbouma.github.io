@@ -26,11 +26,11 @@ cover:
 
 On a Saturday in November 1890 the City of London heard that Baring Brothers could not pay its debts. Barings was one of the oldest names in the City. It had financed trade and brought the bonds of governments to market for over a century, and its name on a bill was as good as cash to most of the people who held one. The same news said that the Bank of England and the other large banks would stand behind those debts.
 
-How did a firm like that end up unable to pay, and why did London take it so calmly? The answer starts in Buenos Aires, with a country that borrowed in a hurry and a bank that could not sell what it had underwritten. It ends with a governor of the Bank of England who had a week to decide, and who remembered what had happened the last time the Bank said no. I follow it with the Bank of England's millennium dataset for Britain and the Global Macro Database for Argentina.
+How did a firm like that end up unable to pay, and why did London take it so calmly? The answer starts in Buenos Aires, with a country that borrowed in a hurry and a bank that could not sell what it had underwritten. It ends with a governor of the Bank of England who had a week to decide, and who remembered what had happened the last time the Bank said no. I trace the story in the Bank of England's millennium dataset for Britain and the Global Macro Database for Argentina.
 
 ## Britain Had Savings to Spare and Argentina Wanted Them
 
-In the 1880s Britain earned more abroad than it spent there, from its exports, its shipping and the interest on what it had lent before, and it lent the difference out again. At home its government bonds, the consols, paid well under 3%, so a foreign government or railway that offered 5% or 6% found buyers easily. Year after year a large part of the country's savings went abroad:
+In the 1880s Britain's exports, its shipping and the interest on earlier loans earned it more abroad than it spent there, and it lent the difference out again. At home its government bonds, the consols, paid well under 3%, so a foreign government or railway that offered 5% or 6% found buyers easily. Year after year a large part of the country's savings went abroad:
 
 {% capture code_boom %}
 ```python
@@ -59,7 +59,7 @@ trade = trade.loc["1880":"1900"]
 
 **By 1890 Britain was lending about 7% of everything it produced to the rest of the world, more than in almost twenty years.**
 
-A large share of that money went to Argentina. Kris James Mitchener and Marc Weidenmier estimate that the country took between 40% and 50% of all British lending abroad in 1889.[^mw] It was building railways, a port and new water works for its capital, and it paid for them, and for the goods it bought in Europe, with new loans. In the late 1880s Argentina imported far more than it exported, which works for as long as the next loan arrives. Barings had a long history there. It had brought the first bond of Buenos Aires to London in 1824, and in the 1880s it underwrote Argentine loans again, buying the bonds and shares first and selling them on to investors.
+A large share of that money went to Argentina. Kris James Mitchener and Marc Weidenmier estimate that the country took between 40% and 50% of all British lending abroad in 1889.[^mw] It was building railways, a port and new water works for its capital, and it paid for them, and for the goods it bought in Europe, with new loans. By 1889 Argentina was importing far more than it exported, which works only for as long as the next loan arrives. Barings had a long history there. It had brought the first bond of Buenos Aires to London in 1824, and in the 1880s it underwrote Argentine loans again, buying the bonds and shares first and selling them on to investors.
 
 ## The Money Stopped and the Peso Fell
 
@@ -98,7 +98,7 @@ New borrowing explains only part of that rise. Most of the debt was owed in poun
 
 Barings told the Bank of England on Saturday 8 November 1890 that it could not go on. It owed about £21 million, and most of that was bills it had accepted. A bill was a promise to pay in a few months, and a bill accepted by Barings was something other City houses kept as a safe asset they could always sell. If Barings failed, those bills would go unpaid, and the houses that held them would have to sell whatever else they had.
 
-The governor, William Lidderdale, knew how that could end. In 1866 the Bank had refused to help Overend, Gurney and Company, and in the panic that followed Bank Rate went to 10%. This time he had the books of Barings examined first, and the examiners found that its assets were worth more than its debts if they could be sold slowly. He borrowed gold from the Banque de France and bought more from Russia, so that the Bank could lend freely if a run started. Then he asked the City to share the risk. The government agreed to carry part of any loss for a day, the Bank put the first million into a guarantee fund, and the large banks followed until the fund covered most of the debts.[^white] The test came in the markets over the following years:
+The governor, William Lidderdale, knew how that could end. In 1866 the Bank had refused to help Overend, Gurney and Company, and in the panic that followed Bank Rate went to 10%. This time he had the books of Barings examined first, and the examiners found that its assets were worth more than its debts if they could be sold slowly. He borrowed gold from the Banque de France and bought more from Russia, so that the Bank could lend freely if a run started. Then he asked the City to share the risk. The government agreed to carry part of any loss for one day. The Bank put the first £1 million into a guarantee fund, and the large banks followed until the fund covered most of the debts.[^white] The test came in the markets over the following years:
 
 {% capture code_city %}
 ```python
@@ -133,13 +133,13 @@ liabilities_to_gdp = 21 / millennium["Nominal UK GDP at market prices (£mn)"].l
 
 **London's share prices lost less than a tenth over the next three years, and by 1895 they were higher than before the crisis.**
 
-Lenders did not ask more for British risk either, and the yields on government and company bonds hardly moved. The strain showed at the Bank itself, which kept its rate high through November, took in gold and lent it on. The real cost came later and more slowly. British investors lent far less abroad in the years after, and the economy shrank in 1892.
+Lenders did not ask for more to take British risk either, as the yields on government and company bonds hardly moved. The strain showed at the Bank itself, which kept its rate high through November, took in gold and lent it on. The real cost came later and more slowly. British investors lent far less abroad in the years after, and the economy shrank in 1892.
 
-The guarantors lost nothing. A new company, Baring Brothers and Co. Limited, took over the business within weeks, the old partnership was wound up over four years, and the partners made up the rest from their own wealth.
+The guarantors lost nothing. A new company, Baring Brothers and Co. Limited, took over the business within weeks, the old partnership was wound up over four years, and the partners paid what was still missing from their own wealth.
 
 ## Argentina Kept Paying, More Slowly
 
-For the borrower the story was less unusual. Argentina did not walk away from its debt. In January 1891 its government agreed a Funding Loan with a committee of London bankers under Lord Rothschild, and for three years it paid the interest on its foreign bonds in new bonds instead of cash. A second agreement in 1893, the Arreglo Romero, lowered the payments for five more years. Bondholders received less than they had been promised and received it later, and that is why the database counts 1890 as a debt crisis. Seen over two centuries:
+For the borrower the story was a more familiar one. Argentina did not walk away from its debt. In January 1891 its government agreed a Funding Loan with a committee of London bankers under Lord Rothschild, and for three years it paid the interest on its foreign bonds in new bonds instead of cash. A second agreement in 1893, the Arreglo Romero, lowered the payments for five more years. Bondholders received less than they had been promised and received it later, and that is why the database counts 1890 as a debt crisis. Seen over two centuries:
 
 {% capture code_defaults %}
 ```python
@@ -159,11 +159,11 @@ running_count = crises["Argentina"].cumsum()
 
 **Argentina has had eleven sovereign debt crises since 1800, and 1890 was only the second.**
 
-The first came in 1828, a few years after the loan that Barings had brought to London. After 1890 the country went sixty years without a new one, through the First World War and the Depression of the 1930s, and the other nine all started after 1950. In 1897 Argentina went back to paying its full interest, a year earlier than the Arreglo Romero required. A count like this one leaves out how each crisis was settled. In 1890 it settled within a few years, and my reading is that this happened because the creditors needed both Argentina and Barings to survive.
+The first came in 1828, a few years after the loan that Barings had brought to London. After 1890 the country went sixty years without a new one, through the First World War and the Depression of the 1930s, and the other nine all started after 1950. In 1897 Argentina went back to paying its full interest, a year earlier than the Arreglo Romero required. A count like this one leaves out how each crisis was settled. The crisis of 1890 was settled within a few years, and my reading is that this happened because the creditors needed both Argentina and Barings to survive.
 
 ## Then and Now: In 1995 Nobody Saved Barings
 
-Barings came back to the Bank of England 104 years later. In February 1995 it found that Nick Leeson, a trader in its Singapore office, had hidden losses on futures on the Japanese stock market that were larger than the capital of the whole group. The Bank called the other banks together over the weekend, as Lidderdale had done. They were willing to put in new capital but not to take over the open futures positions, and on Sunday 26 February Barings was placed in administration.[^bbs] The markets opened the next day without it:
+Barings came back to the Bank of England 104 years later. In February 1995 the firm found that Nick Leeson, a trader in its Singapore office, had hidden losses on futures on the Japanese stock market that were larger than the capital of the whole group. The Bank called the other banks together over the weekend, as Lidderdale had done. They were willing to put in new capital but not to take over the open futures positions, and on Sunday 26 February Barings was placed in administration.[^bbs] The markets opened the next day without it:
 
 {% capture code_1995 %}
 ```python
@@ -210,9 +210,9 @@ end_of_2025 = monthly.loc["2025-12"]
 
 **The FTSE 100 lost less than half a percent on that Monday, and by the summer it was higher than before.**
 
-Tokyo, where the losses were made, fell further, but Japanese shares had been falling since the Kobe earthquake in January, so the collapse is only one of several reasons. The Dutch bank ING bought what was left of Barings for £1. In December 2025 the FTSE 100 ended the year at a little over three times its level on the Friday before the collapse, counting the price alone and not the dividends.
+Tokyo, the market behind the losses, fell further, but Japanese shares had been falling since the Kobe earthquake in January, so the collapse is only one of several reasons. The Dutch bank ING bought what was left of Barings for £1. In December 2025 the FTSE 100 ended the year at a little over three times its level on the Friday before the collapse, counting the price alone and not the dividends.
 
-The two decisions look opposite, and both follow from the same two questions. In 1890 the loss had a ceiling, because the assets were worth more than the debts when given time, and the debts were bills that the rest of the City held as its reserve. In 1995 the futures were still open, so nobody could say what the final loss would be, and the Bank judged that the problem stayed inside Barings.
+The two decisions look opposite, but both follow from the same two questions. In 1890 the loss had a ceiling, because the assets were worth more than the debts when given time, and the debts were bills that the rest of the City held as its reserve. In 1995 the futures were still open, so nobody could say what the final loss would be, and the Bank judged that the problem stayed inside Barings.
 
 That is why I would look at two things when a bank or a borrower is in trouble: whether its loss has a ceiling, and who holds its short-term debt. Where other lenders can see the ceiling, they tend to share the risk, as the City did in 1890 and as the United States and the IMF did when [their loans kept Mexico paying in the Tequila crisis of 1994](/articles/tequila-crisis-1994). Where they cannot, the firm fails. The share prices of 1891 and of 1995 both suggest that a market can take either outcome when it is settled within days. A note of caution is due here, because these are two cases around one bank, and a failure that leaves other banks unpaid would look different.
 
@@ -226,7 +226,7 @@ That is why I would look at two things when a bank or a borrower is in trouble: 
 
 **How the series is built:** the millennium dataset gives one value per year. Its Bank Rate series used here is the average over the calendar year, and its share price index joins several historical indices of shares in London. The Global Macro Database combines historical sources into one series per country. Its crisis variable takes the dates of Laeven and Valencia from 1970 and those of Reinhart and Rogoff before that, and marks only the first year of a crisis.
 
-**What I did to it:** I set share prices to 100 in 1890 and Argentina's real GDP per person to 100 in 1889, and added up the crisis years into a running count. The two indices of 1995 are set to 100 on 24 February 1995, the last close before the collapse, and a day on which one market was closed keeps the previous close. The second tab of that chart shows the last close of each month up to December 2025, and the FTSE 100 ended 2025 at 9,931, against 3,038 on 24 February 1995. The 1.4% of GDP is £21 million against the nominal GDP of 1890 in the millennium dataset, £1,530 million.
+**What I did to it:** I set share prices to 100 in 1890 and Argentina's real GDP per person to 100 in 1889, and added up the crisis years into a running count. The two indices of 1995 are set to 100 on 24 February 1995, the last close before the collapse, and a day on which one market was closed keeps the previous close. The second tab of that chart shows the last close of each month up to December 2025, and the FTSE 100 ended 2025 at 9,931, against 3,038 on 24 February 1995. Barings' liabilities of £21 million come to about 1.4% of the nominal GDP of 1890, which is £1,530 million in the millennium dataset.
 
 **Limits:** yearly data cannot show the days of November 1890. The dates, the balance sheet of Barings, the guarantee fund, the gold from Paris and Russia, Argentina's share of British lending, its loans and the figures of 1995 are from the literature below and are not in the datasets. Sources differ on details: the liabilities are £21.0 million in the balance sheet of 31 October 1890 and £22.0 million after a correction in December, and the loss of 1995 was £827 million on 27 February and £927 million after the positions were closed. Argentina's GDP for the 19th century is a reconstruction, and the debt ratio has a break in 1888. The crisis years of the database differ from those of other authors, and some of the later ones are restructurings and not new defaults.
 

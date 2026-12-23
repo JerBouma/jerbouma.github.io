@@ -76,7 +76,7 @@ The new fixed rate lasted less than five years. In the summer of 1972 the pound 
 
 ## Prices Had Undone the Devaluation of 1949
 
-A fixed exchange rate says nothing about what happens to prices on either side of it. If British prices rise faster than American ones at the same rate, British goods slowly become dearer for Americans, and American goods cheaper for the British. The real exchange rate measures that: it is the dollar rate of the pound adjusted for the difference in consumer prices, and it rises when British goods get dearer. The pound before and after that adjustment, from the years just before the cut of 1949:
+A fixed exchange rate says nothing about what happens to prices on either side of it. If British prices rise faster than American ones while the exchange rate stays the same, British goods slowly become dearer for Americans, and American goods cheaper for the British. The real exchange rate measures that: it is the dollar rate of the pound adjusted for the difference in consumer prices, and it rises when British goods get dearer. The pound before and after that adjustment, from the years just before the cut of 1949:
 
 {% capture code_real %}
 ```python
@@ -110,7 +110,7 @@ price_levels = price_levels.sort_index()
 
 **By the middle of the 1960s British goods were again as dear in dollars as they had been before the cut of 1949.** The nominal rate had not moved in all those years, so the change came from prices. In the seventeen years before the devaluation British consumer prices rose about twice as fast as American ones.
 
-The devaluation of 1967 gave back roughly half of what had been lost since 1950. A note of caution is due here, as the real rate compares Britain with one country only, and Britain traded more with Europe than with the United States.
+The devaluation of 1967 undid roughly half of the rise in the real rate since 1950. A note of caution is due here, as the real rate compares Britain with one country only, and Britain traded more with Europe than with the United States.
 
 ## Small Deficits, Thin Reserves
 
@@ -147,9 +147,9 @@ reserves = reserves.loc["1960":"1972"]
 
 **In its worst years of the 1960s Britain spent about one per cent of its income more abroad than it earned there, and that was enough.**
 
-The second tab shows why. A fixed rate holds as long as the central bank can buy every pound that is offered at that price, and the Bank of England had less than $3 billion in reserves at the end of 1967, part of it borrowed. Next to that, the pound was a reserve currency. Many countries, most of them in the Commonwealth, kept their own savings in London, and those balances were several times larger than what the Bank held against them. Every bad month for trade made those holders wonder whether their pounds would keep their value, and selling by some of them made it more likely that they would not.
+The reason lies in the reserves. A fixed rate holds as long as the central bank can buy every pound that is offered at that price, and the Bank of England had less than $3 billion in reserves at the end of 1967, part of it borrowed. Next to that, the pound was a reserve currency. Many countries, most of them in the Commonwealth, kept their own savings in London, and those balances were several times larger than what the Bank held against them. Every bad month for trade made those holders wonder whether their pounds would keep their value, and selling by some of them made it more likely that they would not.
 
-Wilson's government met four such runs on the pound between the autumn of 1964 and 1967, and each time it borrowed from other central banks to get through it.[^bordo] In 1967 the bad news came together. In June came the Six-Day War between Israel and its neighbours, after which the Suez Canal stayed closed, and in the autumn dock strikes held up exports. Wilson named all three in his broadcast.[^bbc]
+Wilson's government met four runs on the pound, or waves of selling, between the autumn of 1964 and 1967, and each time it borrowed from other central banks to get through it.[^bordo] In 1967 the bad news piled up. In June came the Six-Day War between Israel and its neighbours, after which the Suez Canal stayed closed, and in the autumn dock strikes held up exports. Wilson named all three in his broadcast.[^bbc]
 
 ## Each Run Was Met With a Higher Bank Rate
 
@@ -176,9 +176,9 @@ bank_rate = bank_rate.loc["1957-01-01":"1972-06-30"]
 {% endcapture %}
 {% include ft-chart.html id="p67-rate" src="/assets/data/article-charts.json" label="Bank Rate of the Bank of England, daily from 1957 to 1972" code=code_rate mcp="What was the central bank policy rate of the United Kingdom in the daily BIS data from 1 January 1957 to 30 June 1972, on which days did it change, and what was its highest level before 20 November 1967?" %}
 
-**With the devaluation Bank Rate went to 8%, higher than at any time since the war.** The chart reads as a record of the pound's troubles: the rate jumps when the currency is sold and comes down in small steps once the selling stops. In the weeks before the devaluation it was raised twice, and that did not stop the selling.
+**With the devaluation Bank Rate went to 8%, higher than at any time since the war.** The history of the rate is a record of the pound's troubles: it jumps when the currency is sold and comes down in small steps once the selling stops. In the weeks before the devaluation it was raised twice, and that did not stop the selling.
 
-Raising the rate after giving up the old price looks odd at first. A devaluation only works if people believe the new rate will hold, and the measures Callaghan announced were meant to convince them. Next to the higher rate came limits on bank lending, larger deposits for cars bought on hire purchase and less growth in public spending, defence included. The government also applied to the IMF for a standby loan, and with the credits of other central banks it had around $3 billion to defend the new rate, more than its own reserves.[^hansard] The rate stayed at 8% until the spring of 1968.
+Raising the rate after giving up the old price looks odd at first. A devaluation only works if people believe the new rate will hold, and the measures Callaghan announced were meant to convince them. Next to the higher rate came limits on bank lending, larger deposits for cars bought on hire purchase and slower growth in public spending, including on defence. The government also applied to the IMF for a standby loan, and with the credits of other central banks it had around $3 billion to defend the new rate, more than its own reserves.[^hansard] The rate stayed at 8% until the spring of 1968.
 
 ## The Pound in Your Pocket Bought Less
 
@@ -214,7 +214,7 @@ inflation = index["United Kingdom"].pct_change(12).loc["1966-01":"1972-12"]
 
 **Within a year prices in the shops were rising about three times as fast as before the devaluation.** Britain imported much of its food and raw materials, and those now cost more pounds. Callaghan had been plainer than Wilson in the House of Commons, where he warned of "a small but noticeable rise in prices".[^hansard]
 
-Trade improved, but slowly. In the first year exports grew strongly, but imports cost more, and the deficit was about as large as before. Economists call this pattern the J-curve: the balance gets worse or stays the same before the volumes catch up. The turn came in 1969, and by 1971 Britain earned more abroad than it spent there.
+Trade improved, but slowly. In the first year exports grew strongly, but imports cost more, and the deficit was about as large as before. Economists call this pattern the J-curve: the balance gets worse or stays the same before the volumes catch up. The turn came in 1969, when Britain again earned more abroad than it spent there, and the surplus grew until 1971.
 
 The gain did not last, and my reading is that prices are the reason again. Inflation kept rising into the early 1970s, and by 1972 the real rate was almost back where it had been in 1966. Wages, the budget and world prices all moved in those years as well, so the data shows the order of events and can't prove the cause.
 
@@ -294,9 +294,9 @@ import_prices_1993 = millennium.loc["1993", "Import prices"] / millennium.loc["1
 
 **Over the following months the pound lost about a sixth against the D-mark, a little more than the cut of 1967, and this time inflation kept falling.**
 
-The Bank of England did the opposite of 1967 as well. Instead of raising its rate to defend the new price, it cut it several times over the following months, and import prices rose less than they had after 1967.
+The Bank of England also did the opposite of what it had done in 1967. Instead of raising its rate to defend the new price, it cut it several times over the following months, and import prices rose less than they had after 1967.
 
-The yearly data points to one difference between the two. In 1967 about one in thirty people in the British workforce was out of work, and in 1992, after a long recession, about one in ten was. In an economy with little spare labour, dearer imports end up in wages and then in all other prices, and the advantage of a lower rate is gone within a few years. With so many people out of work that did not happen. That is my reading of two episodes, and two cases don't prove it. A peg held with borrowed reserves fails in the same way each time, as [Mexico's peso did in 1994](/articles/tequila-crisis-1994). For what a devaluation does afterwards I would watch the real exchange rate, which shows how much of the cut is left, and the import price index, which moves first. Next to that comes the unemployment rate, as a measure of how easily higher import prices pass into wages.
+The yearly data points to one difference between the two. In 1967 about one in thirty people in the British workforce was out of work, and in 1992, after a long recession, about one in ten was. In an economy with little spare labour, dearer imports end up in wages and then in all other prices, and the advantage of a lower rate is gone within a few years. In 1992, with so many people out of work, that did not happen. That is my reading of two episodes, and two cases don't prove it. A fixed rate, or peg, that is held with borrowed reserves fails in the same way each time, as [Mexico's peso did in 1994](/articles/tequila-crisis-1994). To follow what a devaluation does afterwards, I would watch the real exchange rate, which shows how much of the cut is left, and the import price index, which moves first. Next to that, I would watch the unemployment rate, as a sign of how easily higher import prices pass into wages.
 
 [^hansard]: [James Callaghan, statement on the exchange rate, House of Commons, 20 November 1967](https://api.parliament.uk/historic-hansard/commons/1967/nov/20/lbexchange-rate){:target="_blank"}
 [^bbc]: [BBC On This Day, 19 November 1967: Wilson defends 'pound in your pocket'](http://news.bbc.co.uk/onthisday/hi/dates/stories/november/19/newsid_3208000/3208396.stm){:target="_blank"}
