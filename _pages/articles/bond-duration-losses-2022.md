@@ -32,11 +32,11 @@ In 2022 a 10-year US government bond lost almost 15% with its coupons included, 
 
 Why did 2022 cost bondholders so much? Yields went up a lot, but they had gone up even more in 1980, when the same bond lost only about 2%. The difference lies in the yield at the start of the year. A low yield pays little income and makes the price more sensitive to a rise in yields, and the measure for that sensitivity is called duration.
 
-Government bonds are known as the safe part of a portfolio, and in the sense that they pay what they promise, that is right. Duration is about the other risk, that the price moves on the way to repayment. I test it on Robert Shiller's US data from 1871 to 2025, on seven Treasuries in 2022, and on the government bonds of twelve countries. Whether bonds protect a portfolio when shares fall is a different question, with [its own answer per period](/articles/stock-bond-correlation).
+Government bonds are known as the safe part of a portfolio, and that is right in the sense that they pay what they promise. Duration is about the other risk: the price can move before the bond is repaid. I test it on Robert Shiller's US data from 1871 to 2025, on seven Treasuries in 2022, and on the government bonds of twelve countries. Whether bonds protect a portfolio when shares fall is a different question, with [its own answer per period](/articles/stock-bond-correlation).
 
 ## 2022 Was the Worst Year for Bonds Since 1872
 
-The return of a bond over a year is its coupon plus the change in its price. For a 10-year bond bought every December and sold a year later, a losing year used to be rare:
+The return of a bond over a year is its coupon, the yearly interest it pays, plus the change in its price. For a 10-year bond bought every December and sold a year later, a losing year used to be rare:
 
 {% capture code_years %}
 ```python
@@ -81,13 +81,13 @@ shares_worse = (shares < years["Return"]["2022"]).sum()
 
 **The loss of almost 15% in 2022 was about twice that of the next worst year, 2013.** Since 1872 the bond lost money in about one year in nine, and after inflation 2022 was the worst year as well.
 
-Shares remain the riskier of the two. Since 1872 the US stock market lost more than this in twelve calendar years, so the bond had a year in 2022 that shares have about once in thirteen.
+Shares remain the riskier of the two. Since 1872 the US stock market lost more than this in twelve calendar years. In 2022, then, the bond had the kind of year that shares have about once in thirteen.
 
 ## Duration Explains Most of the Loss
 
-Frederick Macaulay wanted to compare the length of bonds with different coupons. The date of the last payment wasn't enough for that, as a high coupon returns a lot of the money early. "'Duration' is a reality of which 'maturity' is only one factor", he wrote [in 1938](https://www.nber.org/chapters/c6342.pdf){:target="_blank"}, and he proposed the average time until the payments arrive, each weighted by its present value.
+The economist Frederick Macaulay wanted to compare the length of bonds with different coupons. The date of the last payment, the maturity, wasn't enough for that, as a high coupon returns a lot of the money early. "'Duration' is a reality of which 'maturity' is only one factor", he wrote [in 1938](https://www.nber.org/chapters/c6342.pdf){:target="_blank"}, and he proposed the average time until the payments arrive. Each payment counts in proportion to its present value, which is what it is worth today.
 
-A small correction to that average gives the measure I use in the rest of this article. Duration then says how many percent the price falls when the yield rises by one percentage point. In 2022 that rule was put to the test on every Treasury at once:
+A small correction to that average gives the measure I use in the rest of this article, called modified duration. It says roughly how many percent the price falls when the yield rises by one percentage point. In 2022 that rule was put to the test on seven US government bonds, or Treasuries, from short to long:
 
 {% capture code_bonds %}
 ```python
@@ -135,7 +135,7 @@ single = min((one_year(half / 2) for half in range(4, 61)), key=lambda bond: abs
 
 **The longer the duration, the larger the loss, from about 4% for the note repaid in 2023 to 36% for the bond repaid in 2051.** The short note lost the least even though its yield rose about twice as much.
 
-For the longest bonds duration alone overstates the loss, because a bond becomes less sensitive as its price falls. That effect is called convexity, and with it added the estimate for the bond of 2051 comes close to what happened.
+For the longest bonds, duration alone overstates the loss, because a bond becomes less sensitive as its price falls. That effect is called convexity, and with it added the estimate for the bond of 2051 comes close to what happened.
 
 ## Yields Rose More in 1980 and the Bond Lost Little
 
@@ -192,13 +192,13 @@ swapped = {
 
 Most of that difference is income. A buyer in December 1979 received a yield of about 10%, and a buyer in December 2021 hardly anything. The rest comes from the price, as a bond with a low yield has a longer duration, because more of its value sits in the last payment.
 
-Swapping the two years shows the same thing. The rise of 2022, starting from the yield of 1979, would have cost the bond less than 1%. The rise of 1980, starting from the yield of 2021, would have cost it about 17%. The yield at the start mattered far more than the size of the rise.
+Swapping the two years shows the same thing. The rise of 2022, starting from the yield at the end of 1979, would have cost the bond less than 1%. The rise of 1980, starting from the yield at the end of 2021, would have cost it about 17%. The yield at the start mattered far more than the size of the rise.
 
 1994 is known as [a crash in the bond market](/articles/bond-market-crash-1994), when the Federal Reserve raised rates faster than investors expected. Even then, a yield of almost 6% at the start covered almost half of the fall in price.
 
 ## At the End of 2021 a Tiny Rise Was Enough for a Loss
 
-Divide the yield by the duration and you have the rise in yields that takes away a year of income. It is a simple way to see how much room a bondholder has before the year ends with a loss:
+Divide the yield by the duration and you have roughly the rise in yields that takes away a year of income. It is a simple way to see how much room a bondholder has before the year ends with a loss:
 
 {% capture code_room %}
 ```python
@@ -238,13 +238,13 @@ repeat = one_year(level["2025"], level["2025"] + level["2022"] - level["2021"])
 
 **In December 2021 a rise in yields of less than a fifth of a percentage point was enough to wipe out the income of the next year.** In a typical year since 1871 it took about three times as much, and only at the end of 2020 was the room smaller.
 
-Both parts of the division moved the wrong way during four decades of falling yields. The income went down and the duration went up, so an investor who bought the same 10-year bond every year ended up with more interest rate risk and less pay for it, without having changed anything.
+Both the yield and the duration moved the wrong way during four decades of falling yields. The income went down and the duration went up, so an investor who bought the same 10-year bond every year ended up with more interest rate risk and less pay for it, without having changed anything.
 
-This doesn't say that a loss was coming. The room was also small in 1940, and the bond had only one losing year in the ten years after.
+This doesn't mean that a loss was bound to come. The room was also small in 1940, and the bond had only one losing year in the ten years after.
 
 ## The Starting Yield Also Separates One Country From Another
 
-One country with one extreme year is thin evidence. The OECD has long histories of bond yields for twelve countries, so the same question can be asked of each of them, whether 2022 was also their worst year:
+One country with one extreme year is thin evidence. The OECD has long histories of bond yields for twelve countries, so for each of them I can ask whether 2022 was also the worst year:
 
 {% capture code_countries %}
 ```python
@@ -289,13 +289,13 @@ countries = pd.DataFrame(rows).T.sort_values("2022")
 
 South Africa and Canada come close to an experiment, as yields rose by about the same amount in both. Canada started from a low yield and its bond lost about a tenth, while South Africa started from a yield of almost 10% and its bond gained 2%.
 
-The largest losses were in the euro area, where several yields were around zero at the start. The twelve don't count as twelve separate tests, since inflation and central banks moved the same way almost everywhere in 2022, but they point in the same direction as the United States.
+The largest losses were in the euro area, where several yields were around zero at the start. The twelve countries don't count as twelve separate tests, since inflation and central banks moved the same way almost everywhere in 2022, but they point in the same direction as the United States.
 
 ## Time Repairs Most of the Damage
 
-A rise in yields hurts the price on the day and helps afterwards, because each coupon is reinvested at a higher yield. In 1952 the British actuary Frank Redington [used this to protect life insurers](https://www.actuaries.org.uk/system/files/documents/pdf/0286-0340.pdf){:target="_blank"}. When the average term of the investments matches that of the payments to come, the two effects cancel out for a small change in interest rates. He called it immunization.
+A rise in yields hurts the price on the day and helps afterwards, because each coupon is reinvested at a higher yield. In 1952 the British actuary Frank Redington [used this idea to protect life insurers](https://www.actuaries.org.uk/system/files/documents/pdf/0286-0340.pdf){:target="_blank"}. When the average term of an insurer's investments matches that of the payments it has to make, the two effects cancel out for a small change in interest rates. He called this immunization.
 
-The test is to buy a 10-year Treasury every month, put its coupons into more of the same bond and sell it after one to ten years. A buyer who held on long enough should then have earned about the yield the bond had when it was bought:
+To test this, I buy a 10-year Treasury every month, put its coupons into more of the same bond and sell it after one to ten years. A buyer who held on long enough should then have earned about the yield the bond had when it was bought:
 
 {% capture code_hold %}
 ```python
@@ -360,7 +360,7 @@ real = (1 + nominal) / (1 + inflation) - 1
 {% endcapture %}
 {% include ft-chart.html id="dur-hold" src="/assets/data/article-charts.json" label="Average difference between the yield at purchase and the return earned on a 10-year Treasury by years held" code=code_hold mcp="What was the 10-year US Treasury zero-coupon yield on the Federal Reserve Board curve at the end of every year from 1971 to 2025?" %}
 
-**Sold after one year, the bond missed the yield at purchase by about 6 percentage points on average, and held for nine years it came within a third of a point.** Theory puts the best moment a little earlier, at the average term of the payments, which was about seven and a half years. My reading is that the bond itself causes the delay. Its average term shortens more slowly than the calendar moves, and Redington already wrote that keeping the two equal takes continual changes to the portfolio.
+**Sold after one year, the bond missed the yield at purchase by about 6 percentage points a year on average, and held for nine years it came within a third of a point.** Theory says the return should be closest to that yield a little earlier, at the average term of the payments, which was about seven and a half years. My reading is that the bond itself causes the delay. Its average term shortens more slowly than the calendar moves, and Redington already wrote that keeping the term of the investments equal to that of the payments takes continual changes to the portfolio.
 
 For the bond of December 2021 the repair is slow, since its coupons are so small. With all of them reinvested it was still worth about 95% of its price at the end of 2025, four years in.
 
@@ -368,17 +368,17 @@ For the bond of December 2021 the repair is slow, since its coupons are so small
 
 The first trap is to use one change in yield for a whole portfolio. In 2022 short yields rose far more than long ones, so a mix of 2-year notes and 30-year bonds lost about 3 points less than a single bond with the same duration.
 
-The second is to think that waiting solves everything. A holder who waits for repayment gets every dollar that was promised, and inflation decides what those dollars buy. The buyer of the 10-year bond of December 1971 earned less than inflation over the ten years, and lost about 2% a year in what the money could buy. Duration has nothing to say about that.
+The second is to think that waiting solves everything. A holder who waits for repayment gets every dollar that was promised, and inflation decides what those dollars buy. The buyer of the 10-year bond of December 1971 earned less than inflation over the ten years that followed, and lost about 2% a year in what the money could buy. Duration has nothing to say about that.
 
 The third is to read a long duration as a mistake. For a pension fund that has to pay a fixed amount in twenty years, the long bond is the safe choice, as the present value of its payments falls together with the bond. The fund that held short bonds in 2022 had the better return, but it had also carried the risk that yields would go down.
 
 ## What This Means for a Bond Portfolio
 
-Next to the duration of a portfolio I would always put its yield, and divide the two. The duration by itself gives the loss per point of rise. The division says how large a rise the income can absorb, and that is what separated 1980 from 2022.
+Next to the duration of a portfolio I would always put its yield, and divide the two. The duration by itself gives the loss for each point that the yield rises. The division says how large a rise a year of income can absorb, and that is what separated 1980 from 2022.
 
-In December 2025 the yield was about 4%, which left room for a rise of about half a point, slightly more than in a typical year. A rise as large as that of 2022 would cost the bond about 10% from there, a smaller loss than in 2022 and larger than in any other year since 1872. The higher income softens a rise of two points and doesn't undo it.
+In December 2025 the yield was about 4%, which left room for a rise of about half a point, slightly more than in a typical year. From there, a rise as large as that of 2022 would cost the bond about 10%, a smaller loss than in 2022 and larger than in any other year since 1872. The higher income softens a rise of two points and doesn't undo it.
 
-For a risk model the lesson is to let the sensitivity move with the level of yields. A loss measured over the 1980s, when bonds paid far more and had a shorter duration, says little about a bond with a yield of 1.5%. The horizon belongs in the model as well, as the same price fall matters a lot to somebody who has to sell next year and little to somebody whose payments are due when the bond is repaid.
+For a risk model, the lesson is to let the sensitivity to interest rates change with the level of yields. A loss measured over the 1980s, when bonds paid far more and had a shorter duration, says little about a bond with a yield of 1.5%. The horizon belongs in the model as well, as the same price fall matters a lot to somebody who has to sell next year and little to somebody whose payments are due when the bond is repaid.
 
 ### Data and method
 
