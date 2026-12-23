@@ -4,8 +4,8 @@ seo_title: "Random Walk Test of Stock Prices: S&P 500, 1928 to 2025"
 date: 2033-04-05 15:00:00 +0200
 last_modified_at: 2034-01-10
 permalink: /articles/random-walk-stock-prices
-excerpt: "Over a century the S&P 500 came close to a random walk, but not in every period: until the 1970s a day's move tended to carry on, and since 1988 it has tended to partly reverse."
-description: "Are stock prices a random walk? Variance ratio tests on the S&P 500, 1928 to 2025: close over the century, but daily moves carried on until the 1970s and partly reversed from 1988."
+excerpt: "Over a century the S&P 500 came close to a random walk, but not in every period: from the 1940s to the 1970s a day's move tended to carry on, and since 1988 it has tended to partly reverse."
+description: "Are stock prices a random walk? Variance ratio tests on the S&P 500, 1928 to 2025: close over the century, but daily moves carried on from the 1940s to the 1970s and partly reversed from 1988."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -16,8 +16,8 @@ series: ideas
 standfirst: "If prices follow a random walk, yesterday's move says nothing about the next one, and risk grows with the square root of time. A century of daily S&P 500 closes shows when that held."
 key_points:
   - "Over the century from 1928 to 2025, the S&P 500's past moves said very little about its next ones, about as a random walk predicts."
-  - "Inside that century are two opposite periods: until the 1970s a day's move tended to carry on into the next days, and since 1988 part of it has tended to be taken back."
-  - "Both patterns are real but small, and they matter most for risk: since 1988 the usual rule for turning daily risk into monthly risk has overstated it by about a seventh."
+  - "Inside that century are two opposite periods: from the 1940s to the 1970s a day's move tended to carry on into the next days, and since 1988 part of it has tended to be taken back."
+  - "Both patterns are real but small, and they matter most for risk: since 1988 the actual risk over a month has been about a seventh lower than the usual rule for turning daily risk into monthly risk says."
 cover:
   image: /assets/images/articles/random-walk-stock-prices/cover.jpg
   alt: "A colour photograph from above of the New York Stock Exchange trading floor, with brokers blurred in motion between trading posts, screens and paper slips on the wooden floor."
@@ -36,7 +36,7 @@ Were they right? Over the century from 1928 to 2025 as a whole, the S&P 500 came
 
 The idea is older than the stock indices it is tested on. In 1900 Louis Bachelier, a French mathematician, modelled prices on the Paris exchange as a sequence of independent moves, in which the past says nothing about the next step.[^bachelier] Eugene Fama later tied it to market efficiency: if prices already hold all public information, only news moves them, and news comes at random.[^fama]
 
-Lo and MacKinlay turned that into a test. If each day's move is independent of the one before, the variance of a week's return, a measure of how widely it swings, is exactly five times that of a single day. Their variance ratio divides the one by the other, so a random walk gives 1. Above 1, moves tend to carry on, and below 1 they tend to partly reverse. Over the full century, the S&P 500 stayed close to 1 for every holding period from two days to a year:
+Lo and MacKinlay turned that into a test. If each day's move is independent of the one before, the variance of a week's return, a measure of how widely it swings, is exactly five times that of a single day's return. Their variance ratio divides the week's variance by five times the day's, so a random walk gives 1. Above 1, moves tend to carry on, and below 1 they tend to partly reverse. Over the full century, the S&P 500 stayed close to 1 for every holding period from two days to a year:
 
 {% capture code_horizon %}
 ```python
@@ -82,7 +82,7 @@ print(ratios)
 
 **From the 1940s to the 1970s a day's move tended to carry on, and since 1988 part of it has tended to be taken back.** Over Lo and MacKinlay's own years, 1962 to 1985, the ratio was about 1.3: a rise on one day made a rise on the following days a little more likely. From 1988 to 2025 it was about 0.85. The ratio was above 1 in almost every year of the first period and below it in most years of the second, so neither result is chance.
 
-Both patterns are small, though. Yesterday's return explained at most a few percent of the next day's, and since 1988 less than 1%. A single day still looks like a random walk, and the variance ratio picks up a small link that only shows when days are added up into weeks.
+Both patterns are small, though. Yesterday's return explained at most a few percent of the next day's, and since 1988 less than 1%. A single day still looks like a random walk, but the variance ratio picks up a small link that only shows when days are added up into weeks.
 
 ## Small Companies Carried the Old Pattern
 
@@ -124,7 +124,7 @@ The likely reason is how often shares traded. Many small companies didn't trade 
 
 ## Old Prices and Crisis Weeks Shape the Ratio
 
-The first trap is that an index is not always a price anyone could trade. A ratio above 1 built from old prices of small companies is not a move a buyer could have caught. Four more indices show that the recent reversal is not only American:
+The first trap is that an index is not always a price anyone could trade. When an index is built from old prices, as those of small companies often were, a ratio above 1 is not a move a buyer could have caught. The recent reversal is not only American, and four more indices show it:
 
 {% capture code_markets %}
 ```python
@@ -149,7 +149,7 @@ print(ratios)
 
 The second trap is that a few weeks of panic carry a large part of the result. In the financial crisis of 2008 and 2009, and in the spring of 2020, when the pandemic closed down economies, the S&P 500 swung back and forth by several percent a day. Leave those periods out and the S&P 500 moves about two fifths of the way back to a random walk since 1988.
 
-The third trap is size. Yesterday's move explained less than 1% of the next day's from 1988, before any trading costs. The variance ratio is good at finding a pattern across many days, but it says little about whether the pattern was worth trading on.
+The third trap is size. Since 1988 yesterday's move explained less than 1% of the next day's, and that is before any trading costs. The variance ratio is good at finding a pattern across many days, but it says little about whether the pattern was worth trading on.
 
 ## Over a Month the Square-Root Rule Missed by a Seventh
 
@@ -175,7 +175,7 @@ print(gaps)
 {% endcapture %}
 {% include ft-chart.html id="rwk-scaling" src="/assets/data/article-charts.json" label="S&P 500 volatility over holding periods from a week to a year against the square-root rule, 1962 to 1985 and 1988 to 2025" code=code_scaling mcp="For the S&P 500 (^GSPC), what was the Lo-MacKinlay variance ratio over 5 and 10 trading days on daily closes, once from July 1962 to December 1985 and once from January 1988 to December 2025, with data to 31 December 2025? How much higher or lower than the square-root rule does that make the volatility over a week and over two weeks?" %}
 
-**Since 1988 the square-root rule has overstated the S&P 500's risk over a month by about a seventh, and from 1962 to 1985 it understated it by about as much.** Over three months the gap since 1988 grew to about a fifth, and no further after that.
+**Since 1988 the S&P 500's risk over a month has been about a seventh lower than the square-root rule says, and from 1962 to 1985 it was higher than the rule by about as much.** Over three months the gap since 1988 grew to about a fifth, and it grew no further after that.
 
 Most of that gap builds up within the first month. Measured on monthly returns instead of daily ones, the S&P 500 looked like a random walk in both periods. Whether bad decades are followed by better ones is a separate question, which I tested in [whether stock returns revert to the mean](/articles/stock-returns-mean-reversion).
 
@@ -183,7 +183,7 @@ Most of that gap builds up within the first month. Measured on monthly returns i
 
 The textbook view holds for what most investors care about: the S&P 500's past moves told very little about its next ones, and over the century it came close to a random walk. Lo and MacKinlay were right that the strict random walk failed in their data, and it failed again after them, in the other direction. Neither pattern explained more than a few percent of a day's move, and a rejected random walk is not the same as a market that is easy to predict.
 
-For a professional the practical point is the scaling of risk. A daily volatility or value-at-risk turned into a monthly one with the square root of time assumes a random walk, and since 1988 that has made the S&P 500 look about a seventh riskier over a month than it was. The safer route is to measure risk on returns over the horizon itself, such as weekly or monthly returns, and to check the conversion with a variance ratio on the portfolio's own data. The pattern flipped once in the past hundred years, so a ratio from one period says little about the next.
+For a professional the practical point is the scaling of risk. A daily volatility or value-at-risk turned into a monthly one with the square root of time assumes a random walk. Since 1988 the S&P 500's actual risk over a month has been about a seventh lower than that rule says. The safer route is to measure risk on returns over the horizon itself, such as weekly or monthly returns, and to check the conversion with a variance ratio on the portfolio's own data. The pattern flipped once in the past hundred years, so a ratio from one period says little about the next.
 
 [^lm]: [Andrew W. Lo and A. Craig MacKinlay, Stock Market Prices Do Not Follow Random Walks: Evidence from a Simple Specification Test, Review of Financial Studies, 1988](https://doi.org/10.1093/rfs/1.1.41){:target="_blank"}
 [^bachelier]: [Louis Bachelier, Théorie de la spéculation, Annales scientifiques de l'École Normale Supérieure, 1900](http://www.numdam.org/item/ASENS_1900_3_17__21_0/){:target="_blank"}
