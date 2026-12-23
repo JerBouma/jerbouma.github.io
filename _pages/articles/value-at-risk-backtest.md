@@ -122,7 +122,7 @@ The faster model is not the one banks were allowed to use for capital, though. T
 
 The EWMA model's speed works in both directions. After a quiet stretch its estimate shrinks to match, so a sudden fall finds it at its lowest. On 21 February 2020, two days after a record close and just before the virus reached Italy and markets started to fall, it put the worst day in a hundred at a loss of only 1.6%. Historical simulation said 2.5%, because its year still held the falls of August 2019, when the trade war between the US and China escalated.
 
-**Over 2020 as a whole the EWMA model was breached 12 times and historical simulation eight.** Half of them came in the crash of February and March. The others came in the quiet of late January and in the swings of June, September and October, after its estimate had come down. Supervisors would have seen each model fail at a different moment:
+**Over 2020 as a whole the EWMA model was breached 12 times and historical simulation eight.** Half of the EWMA model's breaches came in the crash of February and March. The others came in the quiet of late January and in the swings of June, September and October, after its estimate had come down. Supervisors would have seen each model fail at a different moment:
 
 {% capture code_basel %}
 ```python
@@ -204,7 +204,7 @@ The test also looks only one day ahead, while capital was set for ten days. The 
 
 Value at Risk does what the textbook says for the ordinary bad day: at 95%, even a model based on the normal distribution was breached about as often as it should be, as the [fat tails test](/articles/fat-tails-stock-returns) showed. At 99% no model passed, and each went wrong in its own way. A one-year window adapts too slowly to a crisis that builds, and a model with a short memory is at its lowest when a quiet market turns.
 
-For a risk limit I would not rely on one Value at Risk alone. If you take the larger of the historical and EWMA estimates each day, it was breached only slightly more often than it should have been from 1990 to 2025, and it never reached the red zone. The price was a somewhat higher estimate, on an average day a little above that of historical simulation. Next to that, a Value at Risk calculated on a known bad year and a measure of the loss beyond the threshold cover what the count leaves out. The number to watch is the count of breaches over the past 250 days, together with how close together they come: three breaches in a week say more about a model than three in a year.
+For a risk limit I would not rely on one Value at Risk alone. The larger of the historical and EWMA estimates on each day was breached only slightly more often than it should have been from 1990 to 2025, and it never reached the red zone. The price was a somewhat higher estimate, on an average day a little above that of historical simulation. Next to that, a Value at Risk calculated on a known bad year and a measure of the loss beyond the threshold cover what the count leaves out. The number to watch is the count of breaches over the past 250 days, together with how close together they come: three breaches in a week say more about a model than three in a year.
 
 [^rm]: [J.P. Morgan and Reuters, RiskMetrics Technical Document, fourth edition, 1996](https://www.msci.com/documents/10199/5915b101-4206-4ba0-aee2-3449d5c7e95a){:target="_blank"}
 [^amend]: [Basel Committee on Banking Supervision, Amendment to the capital accord to incorporate market risks, January 1996](https://www.bis.org/publ/bcbs24.htm){:target="_blank"}
