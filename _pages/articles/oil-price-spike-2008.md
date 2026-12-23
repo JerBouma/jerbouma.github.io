@@ -4,7 +4,7 @@ date: 2032-01-13 15:00:00 +0100
 last_modified_at: 2030-01-29
 permalink: /articles/oil-price-spike-2008
 excerpt: "Oil took almost ten years to reach its record in the summer of 2008 and five months to lose three quarters of it, and inflation followed it both ways."
-description: "Why oil prices spiked in 2008: WTI rose from $11.30 in 1998 to $147.27 on 11 July 2008, then fell 76.7% in 118 trading days. What that did to inflation."
+description: "Why oil prices spiked in 2008: WTI rose from $11.30 in 1998 to $147.27 on 11 July 2008. From its highest close it fell 76.7% in 118 trading days. What that did to inflation."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -29,7 +29,7 @@ Within half a year the same barrel cost less than a quarter of that, and the wor
 
 ## Ten Years of Rising Demand
 
-The story starts in a very different market. In 1998 the Asian financial crisis had cut demand in the fastest-growing part of the world, and by the end of that year a barrel of WTI cost little more than $11. Over the next ten years the world used more oil every year, and much of the extra demand came from Asia, where [China's factories and exports had grown quickly since it joined the World Trade Organization](/articles/china-wto-accession). The price followed it up:
+The story starts in a very different market. In 1998 the Asian financial crisis had cut demand in the fastest-growing part of the world, and by the end of that year a barrel of WTI cost little more than $11. Over the next ten years the world used more oil every year, and much of the extra demand came from Asia, where [China's factories and exports had grown quickly since it joined the World Trade Organization](/articles/china-wto-accession). The price climbed with it:
 
 {% capture code_decade %}
 ```python
@@ -62,11 +62,11 @@ december_2025 = wti_to_2025.loc["2025-12"]
 
 **By the summer of 2008 the barrel cost about twelve times as much as in 1998, and it had doubled in the last year alone.**
 
-James Hamilton, an economist at the University of California, San Diego, who studied the episode for the Brookings Institution, put the rise down to strong demand that ran into world production that had stopped growing.[^hamilton] Oil is something people and firms keep buying when it gets dearer, at least for a year or two, and a new oil field takes many years to bring into production. When both sides respond that slowly, a small shortfall needs a large change in price before buyers and sellers meet.
+James Hamilton, an economist at the University of California, San Diego, who studied the episode for the Brookings Institution, put the rise down to strong demand running into world oil production that had stopped growing.[^hamilton] Oil is something people and firms keep buying when it gets dearer, at least for a year or two, and a new oil field takes many years to bring into production. When both sides respond that slowly, a small shortfall needs a large change in price before supply and demand match again.
 
 Many people blamed speculators at the time. A task force of US agencies, led by the Commodity Futures Trading Commission, which oversees the futures markets, went through the trading data that July and found that supply and demand gave the best explanation for the rise.[^cftc] The prices themselves can't settle that argument, since they say nothing about who was buying.
 
-The barrel never got back to that summer. It went above $100 again in the years before the [oil price crash of 2014](/articles/oil-price-crash-2014) and once more after Russia invaded Ukraine in 2022, but no month since has averaged as much as June 2008. In December 2025 the monthly average was $57.90, less than half of that peak in dollars of the day.
+The barrel never got back to the prices of that summer. It went above $100 again in the years before the [oil price crash of 2014](/articles/oil-price-crash-2014) and once more after Russia invaded Ukraine in 2022, but no month since has averaged as much as June 2008. In December 2025 the monthly average was $57.90, less than half of that peak, without adjusting for inflation.
 
 ## Outside America the Rise Looked Smaller
 
@@ -100,13 +100,13 @@ fall = prices.loc["2008-12"] / prices.loc["2008-06"] - 1
 
 **From the start of 2002 to the summer of 2008 the barrel rose almost seven times in dollars and about four times in euros.**
 
-The gap between the two is what happened to the exchange rate over those years. Four times is still a large rise, so the dollar is a smaller part of the story than demand and supply. It does explain why the record felt different in Frankfurt than in Houston. For any commodity I would make this split first, between the move of the good itself and the move of the currency it is priced in.
+The gap between the two comes from the change in the exchange rate over those years. Four times is still a large rise, so the dollar is a smaller part of the story than demand and supply. It does explain why the record felt different in Frankfurt than in Houston. For any commodity I would make this split first, between the move of the good itself and the move of the currency it is priced in.
 
-On the way down the two worked against each other. The dollar gained in the autumn of 2008, so for buyers in Europe the barrel fell a little less than it did in dollars.
+On the way down the exchange rate worked the other way. The dollar gained in the autumn of 2008, so for buyers in Europe the barrel fell a little less than it did in dollars.
 
 ## The Fall Started Before Lehman Brothers Failed
 
-The collapse of the oil price is usually told as part of the banking crisis. On 15 September 2008 Lehman Brothers, one of the large American investment banks, filed for bankruptcy, and in the weeks after it credit dried up around the world. In the summer the oil price itself still moved calmly, about 2% on an ordinary day:
+The collapse of the oil price is usually told as part of the banking crisis. On 15 September 2008 Lehman Brothers, one of the large American investment banks, filed for bankruptcy, and in the weeks after it credit dried up around the world. Yet the price was already falling that summer, and still calmly, by about 2% on an ordinary day:
 
 {% capture code_daily %}
 ```python
@@ -149,7 +149,7 @@ change = change.loc["2008-01-02":"2009-06-30"]
 
 Hamilton's reading is that the high price had started to hurt on its own. Americans cut their spending, and in particular their purchases of cars made at home, and a weaker economy needs less oil.[^hamilton]
 
-What Lehman changed was the way the price moved. Before it, days on which the barrel moved more than 5% were rare. In the three months after it they came on more than two trading days in five, in both directions, as traders tried to work out how deep the recession would be. A risk model that sizes positions on recent swings would still have been at full size in early September, with the price already far down, and would only have cut them once the wild days started.
+What Lehman changed was the way the price moved. Before it, days on which the barrel moved more than 5% were rare. In the three months after it they came on more than two trading days in five, in both directions, as traders tried to work out how deep the recession would be. Take a risk model that sets the size of a position by how much the price has swung lately. In early September, with the price already far down, it would still have allowed a full position, and it would only have cut back once the wild days started.
 
 The low came just before Christmas, and by the summer of 2009 the price had doubled from it.
 
@@ -184,13 +184,13 @@ changes = rates[(rates.diff().abs() > 0).any(axis=1)]
 {% endcapture %}
 {% include ft-chart.html id="o08-inflation" src="/assets/data/article-charts.json" label="Consumer price inflation in the United States and the euro area, all items and without food and energy, January 2007 to December 2009" code=code_inflation mcp="What was the year-over-year consumer price inflation of the United States and the euro area in July 2008 and July 2009, for all items, for the core measure without food and energy and for energy alone?" %}
 
-**US inflation went from more than 5% in the summer of 2008 to below zero a year later, while core inflation hardly moved.**
+**US inflation went from more than 5% in the summer of 2008 to below zero a year later, while core inflation moved far less.**
 
-So nearly all of the swing came from energy. The euro area went through the same thing on a smaller scale, which fits the smaller rise of the barrel in euros, although the data here can't show how much of the difference that explains.
+So most of the swing came from energy. The euro area went through the same thing on a smaller scale, which fits the smaller rise of the barrel in euros, although the data here can't show how much of the difference that explains.
 
-The two central banks read that summer differently. The Federal Reserve had been cutting its interest rate since the banking trouble began and stopped at the end of April.[^fed] The European Central Bank was more worried about inflation and raised its rate on 3 July 2008, the very day of the barrel's highest close.[^ecb] Three months later it started cutting.
+The two central banks read that summer differently. The Federal Reserve had been cutting its interest rate since the banking trouble began, and it stopped at the end of April.[^fed] The European Central Bank was more worried about inflation and raised its rate on 3 July 2008, the very day of the barrel's highest close.[^ecb] Three months later it started cutting.
 
-Nobody knew in July that the barrel would lose three quarters of its price by Christmas, so I don't see the rise as a mistake that was visible at the time. The episode does show what it can cost to react to the full index when one volatile part drives it. Hamilton also concluded that without the oil shock the year up to the autumn of 2008 would probably not have counted as a recession in the United States, which means the high price was already working against the inflation it had caused.
+Nobody knew in July that the barrel would lose three quarters of its price by Christmas, so I don't see the ECB's rate rise as a mistake anyone could have seen at the time. The episode does show what it can cost to react to the full inflation rate when energy, one volatile part of it, is driving the rate. Hamilton also concluded that without the oil shock the year up to the autumn of 2008 would probably not have counted as a recession in the United States. If that is right, the high price was already slowing the economy and so working against the inflation it had caused.
 
 ## Then and Now: In 2022 Inflation Did Not Follow the Barrel Down
 
@@ -229,11 +229,11 @@ core = economics.get_inflation_rate(countries=["United States"], measure="core")
 {% endcapture %}
 {% include ft-chart.html id="o08-then-now" src="/assets/data/article-charts.json" label="WTI crude oil over the 250 trading days after its highest close of 2008 and of 2022, and US inflation from January 2021 to June 2023" code=code_then_now mcp="What were the daily closes of WTI crude oil futures (CLUSD) on 8 March 2022, 9 December 2022 and 7 March 2023, and what was US consumer price inflation for all items and for the core measure in June 2022 and June 2023?" %}
 
-**This time prices outside energy were already rising fast, and they held the full index up.**
+**This time prices outside energy were already rising fast, and they kept the full index up.**
 
-In the summer of 2008 core inflation was modest, so when energy turned, the full index went below zero. In 2022 the prices of almost everything had been rising for a year, after the economy reopened from the pandemic, and core inflation was still close to 5% in the summer of 2023, although the barrel had lost about two fifths of its price by the end of 2022.
+In the summer of 2008 core inflation was modest, so when energy turned, the full index went below zero. In 2022 the prices of almost everything had been rising for a year, after the economy reopened from the pandemic. Core inflation was still close to 5% in the summer of 2023, although the barrel had lost more than a third of its price by the end of 2022.
 
-For a jump in the oil price I would watch core inflation next to the barrel itself, since it says what is left once energy turns, and in both episodes it barely reacted to oil within the year. The number of days with a move above 5% says whether the market is repricing in an orderly way or being forced to. Two episodes don't make a rule, though. In 2008 a deep recession arrived together with the fall, and I can't separate what the oil price did to inflation from what the recession did.
+When oil jumps, I would watch core inflation next to the oil price, since it shows what is left of inflation once energy prices turn. In both episodes it moved far less than the full index within the year. For the oil market itself, the number of days with a move above 5% says whether prices are adjusting in an orderly way or being forced to. Two episodes don't make a rule, though. In 2008 a deep recession arrived together with the fall, and I can't separate what the oil price did to inflation from what the recession did.
 
 [^hamilton]: [James D. Hamilton, Causes and Consequences of the Oil Shock of 2007-08, Brookings Papers on Economic Activity, Spring 2009](https://www.brookings.edu/articles/causes-and-consequences-of-the-oil-shock-of-2007-08/){:target="_blank"}
 [^cftc]: [Commodity Futures Trading Commission, interim report of the Interagency Task Force on crude oil, 22 July 2008](https://www.cftc.gov/PressRoom/PressReleases/5520-08){:target="_blank"}
