@@ -4,8 +4,8 @@ seo_title: "First Globalization 1870-1914: Trade Before the War in Data"
 date: 2034-05-02 15:00:00 +0200
 last_modified_at: 2034-05-02
 permalink: /articles/first-globalisation-1870-1914
-excerpt: "In 1913 Britain sold a third of what it made abroad. Two world wars and the Depression cut exports to less than a twentieth of output, and it took until 1995 to stay above the level of 1913 again."
-description: "The first globalisation, 1870 to 1914, in data: exports reached a third of British GDP, fell below 5% of output across 21 economies by 1943, and regained 1913 only in 1995."
+excerpt: "In 1913 Britain sold a third of what it made abroad. Across 21 economies, two world wars and the Depression cut exports to less than a twentieth of output, and only from 1995 did they stay above the level of 1913 again."
+description: "The first globalisation in data: exports reached a third of British GDP by 1913, fell below 5% of output in 21 economies by 1943 and beat 1913 for good in 1995."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -13,7 +13,7 @@ collection: article
 tags: [Macroeconomics, History]
 share: true
 series: history
-standfirst: "Before 1914 a Londoner could buy goods and shares from every continent without leaving his bed. Then the world closed its borders for most of a century."
+standfirst: "Before 1914 a Londoner could buy goods and shares from every continent without leaving his bed. Then two wars and a depression closed the borders, and reopening them took most of a century."
 cover:
   image: /assets/images/articles/first-globalisation-1870-1914/cover.jpg
   alt: "Painting of the inauguration ceremony of the Suez Canal at Port Said in 1869, with crowds in white robes on the beach, three decorated pavilions, flags and a line of sailing ships and steamers on the horizon."
@@ -57,11 +57,11 @@ growth = exports_usd.loc["1913", four.columns] / exports_usd.loc["1872", four.co
 
 **In 1913 Britain sold a third of its output abroad, and Germany almost a quarter.**
 
-For Britain that was a record. Its share had sagged to a quarter around 1900, in years of tariffs abroad and falling prices, and it rose by more than a third in the decade before the war. The United States sold only 7% of its output abroad, because its home market was so large, yet its exports were worth five times as much in 1913 as in 1872. Of the 21 economies with records for the whole period, 13 sold a larger share of their output abroad in 1913 than in 1870.
+For Britain that was a record. Its share had sagged to a quarter around 1900, in years of tariffs abroad and falling prices, and it rose by about a third in the decade before the war. The United States sold only 7% of its output abroad, because its home market was so large, yet its exports were worth five times as much in 1913 as in 1872. Of the 21 economies with records for the whole period, 13 sold a larger share of their output abroad in 1913 than in 1870. Taken together the group did not, but only because the United States, which sold so little abroad, grew to more than two fifths of its output.
 
 ## Britain Lent Abroad What It Earned Abroad
 
-Goods were only half of it. London was the place where the world borrowed, and British savers bought the bonds of American railways, Argentine ports, Canadian provinces and, as Keynes put it, "any substantial municipality in any continent". It did not always go well. In 1890 Barings, one of the oldest banks in the City, nearly failed on its Argentine loans, and the Bank of England had to organise a rescue ([the Baring crisis of 1890](/articles/baring-crisis-1890)). The lending went on regardless:
+Goods were only half of it. London was the place where the world borrowed, and British savers bought the bonds of American railways, Argentine ports, Canadian provinces and, as Keynes put it, "any substantial municipality in any continent". It did not always go well. In 1890 Barings, one of the oldest banks in the City, nearly failed on its Argentine loans, and the Bank of England had to organise a rescue ([the Baring crisis of 1890](/articles/baring-crisis-1890)). British lending abroad dwindled for a decade after that, and then came back larger than before:
 
 {% capture code_lend %}
 ```python
@@ -89,7 +89,7 @@ The surplus on the current account is what a country has left to lend or invest 
 
 ## Two Wars and a Depression Undid It
 
-In the summer of 1914 it all stopped within days. The stock exchanges of London and New York closed ([for months](/articles/stock-market-closed-1914)), ships were taken for the war, and the warring countries blockaded each other. Trade picked up after the peace, and by 1920 the share was back above its level of 1913. Then came the Depression. The United States raised its duties with the [Smoot-Hawley tariff of 1930](/articles/smoot-hawley-tariff-act), other countries answered with their own, and Britain [left the gold standard in 1931](/articles/britain-leaves-gold-standard-1931), followed by most others. Trade shrank much faster than output:
+In the summer of 1914 the system behind this trade stopped within days. The stock exchanges of London and New York closed ([for months](/articles/stock-market-closed-1914)), ships were taken for the war, and the warring countries blockaded each other. The United States and other countries far from the fighting sold more to the warring ones, so across the 21 economies the share even rose during the war, and by 1920 it was still above its level of 1913. Then came the Depression. The United States raised its duties with the [Smoot-Hawley tariff of 1930](/articles/smoot-hawley-tariff-act), other countries answered with their own, and Britain [left the gold standard in 1931](/articles/britain-leaves-gold-standard-1931), followed by most others. Trade shrank much faster than output:
 
 {% capture code_world %}
 ```python
@@ -118,7 +118,7 @@ above_for_good = int(world.loc["1946":][world.loc["1946":] < level_1913].index[-
 
 **The 21 economies sold 15% of their output abroad in 1913, and less than 5% in 1943.**
 
-After the Second World War governments rebuilt trade on purpose, with fixed exchange rates against the dollar and, from 1947, the General Agreement on Tariffs and Trade, which cut duties round by round. It took decades. In 1950 the share was still below a tenth. It first passed its level of 1913 in 1979, when oil and other raw materials were expensive, slipped back below it in the 1980s and has stayed above it since 1995, more than 80 years after the war began.
+After the Second World War governments rebuilt trade on purpose, with fixed exchange rates against the dollar and, from 1947, the General Agreement on Tariffs and Trade, which cut duties round by round. It took decades. In 1950 the share was still below a tenth. It passed its level of 1913 again in 1979, when oil and other raw materials were expensive, slipped back below it in the 1980s and stayed above it from 1995 to 2025. That was more than 80 years after the war began.
 
 ## Britain Never Got Back
 
@@ -189,7 +189,7 @@ Exports reached the level of 2008 again only in 2022, a year of very high energy
 
 **Limits:** values at current prices rise and fall with prices, so years of expensive commodities lift the ratio. Before 1914 exports and GDP are reconstructions by historians, and the dollar values depend on the exchange rates the database uses. Germany changes borders several times. The group of 21 leaves out Germany, the Netherlands, Belgium and India, which miss years during the wars.
 
-**Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which reads the Global Macro Database directly ([Economics docs](/projects/financetoolkit/docs/economics)). The Python button on each chart shows the code and the MCP button a question that returns the same data.
+**Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which reads the Global Macro Database directly ([Economics docs](/projects/financetoolkit/docs/economics)). The Python button on each chart shows the code and the MCP button a question that returns the data behind it.
 
 **Further reading:** Kevin O'Rourke and Jeffrey Williamson, "[When did globalisation begin?](https://doi.org/10.1017/S1361491602000023){:target="_blank"}" (European Review of Economic History, 2002), on why the integration of markets after 1820 counts as the start. Antoni Estevadeordal, Brian Frantz and Alan Taylor, "[The Rise and Fall of World Trade, 1870-1939](https://academic.oup.com/qje/article-abstract/118/2/359/1899490){:target="_blank"}" (Quarterly Journal of Economics, 2003), on how much of the rise came from the gold standard and cheaper transport, and of the fall from their end.
 
