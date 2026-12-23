@@ -30,7 +30,7 @@ cover:
 
 Volatility measures how widely the returns of a market swing, here over a year. In the year to March 1933, at the bottom of the Great Depression, US shares had a volatility of 46%, and in the year to November 1964 only 5%. Someone who held the same amount of shares in both years carried about nine times as much risk in the first, without ever deciding to.
 
-Does it pay to hold fewer shares when markets are restless and more when they are calm? Over the whole century it did. From 1926 to 2025 volatility targeting, here with a target of 15% a year, returned 11.3% a year after costs, against 9.8% for a fixed mix of shares and Treasury bills with the same risk. That gap is too large to be chance, but nearly all of it came from the restless decades, and from 1950 to 1999 the rule added nothing.
+Does it pay to hold fewer shares when markets are restless and more when they are calm? Over the whole century it did. From 1926 to 2025 volatility targeting, here a portfolio that aimed for a volatility of 15%, returned 11.3% a year after costs, against 9.8% for a fixed mix of shares and Treasury bills with the same risk. That gap is too large to be chance, but nearly all of it came from the restless decades, and from 1950 to 1999 the rule added nothing.
 
 This doesn't go against the textbook rule that more risk brings more return. Shares still beat bills, and restless months still earned somewhat more than calm ones on average. They just didn't earn enough more to pay for the extra risk, and the rule takes advantage of that shortfall. The test uses Kenneth French's daily returns of the US stock market with dividends. At the start of each month the rule sets its money in shares by how restless the month before was: after a month with a volatility of 30% it holds half its money in shares, and after a calm one it can hold up to one and a half times its money, borrowing the rest. It pays for trading and for borrowing, and Data and method has the details.
 
@@ -203,7 +203,7 @@ Across more than 60 assets, Harvey and his co-authors found that volatility targ
 
 ## The Gain Came From the Restless Decades
 
-A century of data hides that the extra return came in a few periods. Split into periods, and tested in three other markets, the result looks much weaker:
+A century of data hides that the extra return came in a few periods. Split into periods, and tested in three other markets, the result is far less even:
 
 {% capture code_periods %}
 ```python

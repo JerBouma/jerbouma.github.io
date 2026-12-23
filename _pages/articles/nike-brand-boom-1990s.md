@@ -32,7 +32,7 @@ How did a company that made almost none of its own shoes win that lead back and 
 
 Phil Knight, a runner, and Bill Bowerman, his coach at the University of Oregon, started the business in 1964 by importing running shoes from Japan. They began selling shoes under the Nike name in 1972 and listed the company on the stock market in December 1980. The running boom of the 1970s carried it to the top of the American market. Then the aerobics boom passed it by, and in fiscal 1987 its sales fell by almost a fifth.
 
-Two decisions changed that. In 1984 Nike signed Michael Jordan, a rookie with the Chicago Bulls, and in the spring of 1985 it put a shoe with his name on sale. In 1988 its advertising agency, Wieden+Kennedy in Portland, came up with "Just Do It".[^jdi] The adverts sold the idea of being an athlete as much as the shoes, to people who would never play a game in them. Sales soon turned around and kept climbing:
+Two decisions changed that. In 1984 Nike signed Michael Jordan, a rookie with the Chicago Bulls, and in the spring of 1985 it put a shoe with his name on sale. In 1988 its advertising agency, Wieden+Kennedy in Portland, came up with "Just Do It".[^jdi] The adverts sold the idea of being an athlete as much as the shoes, to people who would never play a game in them. Within a few years the sales had turned around:
 
 {% capture code_revenue %}
 ```python

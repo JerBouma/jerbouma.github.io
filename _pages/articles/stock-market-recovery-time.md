@@ -113,7 +113,7 @@ Two waits stand apart, at 12 to 13 years: after 1973, the year the OPEC oil emba
 
 ## Dividends and Falling Prices Shortened the Wait After 1929
 
-Mark Hulbert made the case in the New York Times in April 2009, in [25 Years to Bounce Back? Try 4½](https://www.nytimes.com/2009/04/26/your-money/stocks-and-bonds/26stra.html){:target="_blank"}, a month after the low of the financial crisis. On his numbers an investor who bought at the 1929 peak was back to break-even by late 1936, because prices fell in the Depression and the dividends were large. What you count decides the answer, for 1929 and for the two long waits after it:
+Mark Hulbert made the case in the New York Times in April 2009, in [25 Years to Bounce Back? Try 4½](https://www.nytimes.com/2009/04/26/your-money/stocks-and-bonds/26stra.html){:target="_blank"}, a month after the low of the financial crisis. On his numbers an investor who bought at the 1929 peak was back to break-even by late 1936, because consumer prices fell in the Depression and the dividends were large. What you count decides the answer, for 1929 and for the two long waits after it:
 
 {% capture code_ways %}
 ```python
@@ -206,7 +206,7 @@ Spreading the money helped a lot. A mix with an equal share in each of the 16 ma
 
 The first trap is that a market can be back once and then fall below the old high again. The 1929 buyer was back at break-even in November 1936, and then the recession of 1937 pushed the index under the level of 1929 again. That buyer was back for good only in the summer of 1949, almost 20 years after the peak.
 
-The second trap is assuming that all the money goes in at once. Waits measured from a peak assume all the money went in on the worst possible day. A saver who put the same amount in every month from the peak had an account worth more than they had paid in much sooner:
+The second trap is the lump sum, which means putting all the money in at once. Waits measured from a peak assume that this happened on the worst possible day. A saver who put the same amount in every month from the peak much sooner had an account worth more than they had paid in:
 
 {% capture code_traps %}
 ```python
