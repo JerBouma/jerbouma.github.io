@@ -4,7 +4,7 @@ seo_title: "Compare Inflation, Rates and GDP Growth by Country in Python"
 date: 2027-12-07 15:00:00 +0100
 last_modified_at: 2027-12-07
 permalink: /articles/compare-inflation-rates-and-growth
-excerpt: "From the end of 2019 to the end of 2025 the US economy grew about 15%, against 5 to 7% for the euro area, the UK and Japan, and Japan was the only one of the four whose policy rate stayed below inflation. Four worked examples in Python with inflation, policy rates, real rates and GDP growth for any country."
+excerpt: "From the end of 2019 to the end of 2025 the US economy grew about 15%, against 5 to 7% for the euro area, the UK and Japan, and Japan was the only one of the four whose policy rate was still clearly below inflation at the end of 2025. Four worked examples in Python with inflation, policy rates, real rates and GDP growth for any country."
 description: "Compare inflation, central bank policy rates, real interest rates and GDP growth across countries in Python, with the same call for the US, euro area, UK and Japan."
 layout: single
 classes: wide-sidebar article-document
@@ -30,7 +30,7 @@ cover:
 ---
 At the end of 2025 the US economy was about 15% larger after inflation than at the end of 2019, just before the pandemic. The euro area, the United Kingdom and Japan grew by 5 to 7% over the same six years. The UK also had the furthest to climb back: in the spring of 2020, when lockdowns closed shops and offices, its output fell more than a fifth below where it had been.
 
-How do you put the inflation, interest rates and growth of different countries side by side? Each comes from a different statistics office or central bank, in its own format, so most of the work of a comparison usually goes into collecting the data. With the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, each series is one method call that returns the same table for any country, and the macro data needs no key. Below are four worked examples for the United States, the euro area, the United Kingdom and Japan with data up to December 2025, retrieved on 20 December 2026, and a section on where a series with the same name is built in different ways.
+How do you put the inflation, interest rates and growth of different countries side by side? The figures come from different statistics offices and central banks, each with its own format, so most of the work of a comparison usually goes into collecting the data. With the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, each series is one method call that returns the same table for any country, and the macro data needs no key. Below are four worked examples for the United States, the euro area, the United Kingdom and Japan with data up to December 2025, retrieved on 20 December 2026, and a section on where a series with the same name is built in different ways.
 
 <div class="ca-strip">
   <div><strong>4 economies</strong><span>the US, the euro area, the UK and Japan</span></div>
@@ -52,7 +52,7 @@ How do you put the inflation, interest rates and growth of different countries s
   <div><i class="ca-icon fas fa-lock-open" aria-hidden="true"></i><p class="ca-card-title">No API key</p><p>The data comes from public sources such as the Bank for International Settlements, Eurostat, the OECD and national statistics offices. The Toolkit fetches it for you, so there is nothing to sign up for.</p></div>
 </div>
 
-The company data elsewhere in the Toolkit needs a key from Financial Modeling Prep, but none of the examples in this article do. Every series comes back as a table with a column per country and a row per month or quarter, so the countries line up without any extra work.
+The company data elsewhere in the Toolkit needs a key from Financial Modeling Prep, but none of the examples in this article needs one. Every series comes back as a table with a column per country and a row per month or quarter, so the countries line up without any extra work.
 
 ## Getting the Data
 
@@ -63,7 +63,7 @@ The steps are the same for every country:
 3. Call the method for the series, such as `get_inflation_rate`, with a list of countries.
 {: .ca-steps}
 
-The four economies are among the largest with a central bank of their own: the United States, the euro area, which shares one central bank, the United Kingdom and Japan. To create an `Economics` object for 2019 to 2025:
+I compare four large economies that each have one central bank: the United States, the euro area, the United Kingdom and Japan. To create an `Economics` object for 2019 to 2025:
 
 ```python
 from financetoolkit import Economics
@@ -85,7 +85,7 @@ Which returns, for the last three months of 2025:
 | November 2025 | 0.0274 | 0.0210 | 0.0320 | 0.0283 |
 | December 2025 | 0.0268 | 0.0200 | 0.0340 | 0.0204 |
 
-Each number is the rise in consumer prices over the twelve months before, as a fraction, so 0.0268 is 2.7%. The US has no figure for October, for a reason the last section explains. Countries go in by name, and the same list works for every method below.
+Each number is the rise in consumer prices over the twelve months before, as a fraction, so 0.0268 is 2.7%. The US has no figure for October, shown as NaN, for a reason explained further down. Countries go in by name, and the same list works for every method below.
 
 ## What You Can Compare
 
@@ -128,9 +128,9 @@ peak_month = inflation.idxmax()
 {% endcapture %}
 {% include ft-chart.html id="macrohow-inflation" src="/assets/data/article-charts.json" label="Consumer price inflation" code=code_inflation mcp="What was the yearly inflation rate of the United States, the Euro Area, the United Kingdom and Japan in every month from January 2019 to December 2025, and in which month did each peak?" %}
 
-US inflation peaked at 9.1% in June 2022. The euro area and the UK, which depended more on the gas whose price soared after Russia invaded Ukraine in February 2022, peaked four months later, at 10.6% and 11.1%. Japan's inflation came last and stayed lowest, at 4.3% in early 2023.
+US inflation peaked at 9.1% in June 2022. The euro area and the UK depended more on gas, whose price soared after Russia invaded Ukraine in February 2022. Their inflation peaked four months later, at 10.6% and 11.1%. Japan's inflation came last and stayed lowest, at 4.3% in early 2023.
 
-By the end of 2025 all four were back close to the 2% that their central banks aim for, with the UK still the highest at 3.4%. Looking at the peaks alone would hide that the same shock reached each economy at a different time, and that the central banks responded at different times as well.
+By the end of 2025 inflation had come down a long way in all four. The euro area and Japan were at about the 2% that their central banks aim for, while the US was still at 2.7% and the UK at 3.4%. Looking at the peaks alone would hide that the same shock reached each economy at a different time, and that the central banks responded at different times as well.
 
 <div class="ca-take"><p>Compare the timing as well as the peak.</p></div>
 
@@ -144,7 +144,7 @@ The policy rate is the interest rate a central bank sets to steer what banks, co
 policy_rates = economics.get_central_bank_policy_rate(countries=["United States", "Euro Area", "United Kingdom", "Japan"], period="monthly")
 ```
 
-Without `period` it comes back for every day. The Bank of England moved first, and the Bank of Japan more than two years after the rest:
+Without `period` it comes back for every day. The Bank of England moved first, and the Bank of Japan more than two years after that:
 
 {% capture code_rates %}
 ```python
@@ -164,9 +164,9 @@ peak = policy_rates.max()
 {% endcapture %}
 {% include ft-chart.html id="macrohow-rates" src="/assets/data/article-charts.json" label="Central bank policy rates" code=code_rates mcp="Give the central bank policy rate of the United States, the Euro Area, the United Kingdom and Japan at the end of every month from January 2019 to December 2025, and the month in which each first raised it after the pandemic." %}
 
-The Bank of England raised its rate in December 2021, the Federal Reserve in March 2022 and the European Central Bank in July 2022. The Fed went furthest, to a range of 5.25% to 5.5% by the summer of 2023, and the Bank of England stopped at 5.25%. The Bank of Japan only raised its rate in March 2024, which ended eight years of negative rates, and by the end of 2025 it was at 0.75%.
+The Bank of England raised its rate in December 2021, the Federal Reserve in March 2022 and the European Central Bank in July 2022. The Fed went furthest, to a range of 5.25% to 5.5% by the summer of 2023, and the Bank of England stopped at 5.25%. The Bank of Japan did not raise its rate until March 2024, which ended eight years of negative rates, and by the end of 2025 it was at 0.75%.
 
-The order follows the inflation of the first example only in part. The UK and the euro area had the highest inflation, yet the ECB moved last of the three.
+The order in which they moved matches the inflation of the first example only in part. The UK and the euro area had the highest inflation, yet the ECB moved after both the Bank of England and the Federal Reserve.
 
 <div class="ca-take"><p>Read a policy rate next to the inflation it is meant to bring down.</p></div>
 
@@ -174,7 +174,7 @@ The order follows the inflation of the first example only in part. The UK and th
 
 <div class="ca-q"><span class="ca-q__avatar"><i class="fas fa-user" aria-hidden="true"></i></span><p>What was the real policy rate, the policy rate minus inflation, of the United States, the euro area, the United Kingdom and Japan in every month from 2019 to 2025, and when did each turn positive after 2022?<span class="ca-q__tool">Finance Toolkit · macroeconomics · get_real_interest_rate</span></p></div>
 
-The real policy rate is the policy rate minus inflation. Above zero, borrowing costs more than prices rise, which holds spending back. Below zero, money stays cheap even after a rate rise. To get it with the policy rate as the interest rate:
+The real policy rate is the policy rate minus inflation. Above zero, borrowing costs more than prices rise, which holds spending back. Below zero, money stays cheap even after a rate rise. To get it, using the policy rate as the interest rate:
 
 ```python
 real_rates = economics.get_real_interest_rate(countries=["United States", "Euro Area", "United Kingdom", "Japan"], rate_type="policy", period="monthly")
@@ -217,7 +217,7 @@ This is the real rate measured against inflation that has already happened. Cent
 
 <div class="ca-q"><span class="ca-q__avatar"><i class="fas fa-user" aria-hidden="true"></i></span><p>How much did the real GDP of the United States, the euro area, the United Kingdom and Japan grow from the end of 2019 to the end of 2025, and how far did each fall in 2020?<span class="ca-q__tool">Finance Toolkit · macroeconomics · get_gross_domestic_product_growth</span></p></div>
 
-Real GDP growth measures the change in everything an economy produces, after inflation and seasonal patterns. The Toolkit gives the growth on the quarter before, and chaining those quarters together shows how large each economy is against a starting point. To get the growth and turn it into an index with the end of 2019 at 100:
+Real GDP growth measures the change in everything an economy produces, after removing inflation and seasonal patterns. The Toolkit gives the growth on the quarter before, and chaining those quarters together shows how large each economy is against a starting point. To get the growth and turn it into an index with the end of 2019 at 100:
 
 ```python
 gdp_growth = economics.get_gross_domestic_product_growth(countries=["United States", "Euro Area", "United Kingdom", "Japan"])
@@ -246,9 +246,9 @@ gdp_growth_on_a_year_earlier = economics.get_gross_domestic_product_growth(count
 {% endcapture %}
 {% include ft-chart.html id="macrohow-growth" src="/assets/data/article-charts.json" label="Real GDP" code=code_growth mcp="How much did the real GDP of the United States, the Euro Area, the United Kingdom and Japan grow from the fourth quarter of 2019 to the fourth quarter of 2025, chaining the growth of each quarter, and how far below the end of 2019 was each at its lowest in 2020?" %}
 
-At the end of 2025 the US economy was about 15% larger than six years earlier, against 5 to 7% for the euro area, the UK and Japan. The UK fell furthest in the lockdowns, to 22% below its 2019 size, and was the last of the four back above it.
+At the end of 2025 the US economy was about 15% larger than six years earlier, against 5 to 7% for the euro area, the UK and Japan. The UK fell furthest in the lockdowns, to 22% below its size at the end of 2019, and was the last of the four back above it.
 
-Measured against a year earlier, US growth stayed above 2% in every quarter from 2023, while the other three were mostly between 0 and 2%. Real GDP also grows with the number of people, so part of any gap can come from a faster growing population, which output per person leaves out.
+Measured against a year earlier, US growth stayed above 2% in every quarter from 2023, while the other three were mostly between 0 and 2%. Real GDP also grows with the number of people, so part of any gap can come from a faster-growing population. Output per person takes that out.
 
 <div class="ca-take"><p>Chain the quarters into an index to see how much each economy has grown since a starting point.</p></div>
 
@@ -256,11 +256,11 @@ Measured against a year earlier, US growth stayed above 2% in every quarter from
 
 A table with a column per country makes it tempting to compare the columns directly. Three of the series in this article are built differently from one country to the next, or from one year to the next, and each of them changes a number.
 
-US growth in the news is four times as large. The Toolkit gives the growth of a quarter on the quarter before, as Eurostat and the Office for National Statistics report it, while the Bureau of Economic Analysis headlines the US figure annualized, compounded over four quarters. The US economy grew 1.0% in the third quarter of 2025 by the first measure, which is about 3.9% annualized. Put a US headline next to a euro area one without converting it, and the US looks four times as fast as it was.
+The US growth figure in the news is about four times as large. The Toolkit gives the growth of a quarter on the quarter before, as Eurostat and the Office for National Statistics report it, while the Bureau of Economic Analysis headlines the US figure annualized, which means as a yearly rate, compounded over four quarters. The US economy grew 1.0% in the third quarter of 2025 by the first measure, which is about 3.9% annualized. Put a US headline next to a euro area one without converting it, and it looks as if the US grew four times as fast as it did.
 
-The US has no inflation figure for October 2025. The federal government was shut down from the start of October to the middle of November, the Bureau of Labor Statistics could not collect prices, and it [never published that month](https://www.bls.gov/cpi/additional-resources/2025-federal-government-shutdown-impact-cpi-faq.htm){:target="_blank"}. An average over 2025 then quietly uses eleven months instead of twelve, and the real rate for that month is empty as well.
+The US has no inflation figure for October 2025. The federal government was shut down from the start of October to the middle of November, so the Bureau of Labor Statistics could not collect prices, and it [never published that month](https://www.bls.gov/cpi/additional-resources/2025-federal-government-shutdown-impact-cpi-faq.htm){:target="_blank"}. An average over 2025 then uses eleven months instead of twelve without telling you, and the real rate for that month is empty as well.
 
-Next to that, the euro area rate changes instrument along the way. Up to September 2024 the series is the ECB's main refinancing rate, and from then on the deposit facility rate, which the ECB now uses to steer money markets and which was half a point lower before. With the deposit rate throughout, the euro area's real rate turns positive a month later, in October 2023, and averages 1.3% in 2024 instead of 1.7%. **The order of the four stays the same, while a yearly average for the euro area moves by a third of a percentage point.**
+Next to that, the euro area series switches from one ECB rate to another along the way. Up to September 2024 the series is the ECB's main refinancing rate, and from then on the deposit facility rate, which the ECB now uses to steer money markets and which had been half a percentage point lower than the main refinancing rate. With the deposit rate throughout, the euro area's real rate turns positive a month later, in October 2023, and averages 1.3% in 2024 instead of 1.7%. **The order of the four stays the same, while a yearly average for the euro area moves by a third of a percentage point.**
 
 ## Tips for Comparing Countries
 
@@ -294,7 +294,7 @@ For the same comparison over whole years, with Brazil next to the US, the UK, Ge
 
 **What I did to it:** nothing beyond the Toolkit's own calculations, other than chaining the quarterly growth from the first quarter of 2020 into an index with the fourth quarter of 2019 at 100, annualizing one US quarter for comparison, and subtracting euro area inflation from the ECB deposit rate for the sensitivity check.
 
-**Limits:** the inflation measures differ in what they include, most of all in how they treat the cost of owner-occupied housing. The real rate uses past inflation, not expected inflation. GDP figures are revised for years after their first release, so the growth of a quarter can change between vintages. Four economies and six years show how to make the comparison, and they do not explain why the economies grew at different speeds.
+**Limits:** the inflation measures differ in what they include, most of all in how they treat the cost of owner-occupied housing. The real rate uses past inflation, not expected inflation. GDP figures are revised for years after their first release, so the growth of a quarter can change between vintages. Four economies and six years show how to make the comparison, but they do not explain why the economies grew at different speeds.
 
 **Reproduce it:** every chart is made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library ([Economics docs](/projects/financetoolkit/docs/economics)). The Python button on each chart shows the code, and the MCP button has a question that returns the same data.
 
