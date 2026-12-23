@@ -231,7 +231,7 @@ print(pd.DataFrame(rows).T.round(3))
 
 **Before the cuts of 2001 and 2007 unemployment had hardly risen, while the cuts of 1971 and 2024 came after a clear rise and no recession followed.** Claudia Sahm proposed reading a rise in unemployment of half a point from its low of the year before as a sign of recession. Only one of the seven cuts that led into a recession, in February 1981, came after a rise that large.[^sahm]
 
-Two cases sit on the border between the groups. The cut of June 1989 counts as one without a recession, but a recession began 14 months later, when Iraq invaded Kuwait and the price of oil jumped. The cut of August 2019, made amid worries about the trade war with China, counts as one before a recession only because the pandemic shut the economy down in the spring of 2020, which nobody could have seen coming.
+Two cases sit on the border between the groups. The cut of June 1989 counts as one without a recession, but a recession began 14 months later, when Iraq invaded Kuwait and the price of oil jumped. The cut that took effect in August 2019, made amid worries about the trade war with China, counts as one before a recession only because the pandemic shut the economy down in the spring of 2020, which nobody could have seen coming.
 
 Moving June 1989 to the other group or leaving out August 2019 gives the same split, and so does leaving out the oil shock of 1973, so no single case carries the result. Counting only the cuts from 1986, or adding dividends and taking off inflation, doesn't change it either.
 

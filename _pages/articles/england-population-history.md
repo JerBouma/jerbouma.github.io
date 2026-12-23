@@ -122,7 +122,7 @@ The recovery started in the second half of the fifteenth century and gathered pa
 
 ## Fewer People, Richer People
 
-What did all this mean for the people who lived through it? The usual reading of these centuries goes back to Thomas Malthus, who argued in 1798 that population tends to grow faster than the food to feed it.[^malthus] With the land fixed, more people means less for each and fewer people means more. Real GDP per person, the output of a year at constant prices divided by the population, puts that to the test. Here is what happened to both after the plague:
+What did all this mean for the people who lived through it? The usual reading of these centuries goes back to Thomas Malthus, who argued in 1798 that population tends to grow faster than the food to feed it.[^malthus] With the land fixed, more people means less for each and fewer people means more. Real GDP per person, the output of a year at constant prices divided by the population, puts that to the test. After the plague, population and output per person went in opposite directions:
 
 {% capture code_output %}
 ```python

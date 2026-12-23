@@ -68,7 +68,7 @@ china_yearly = yearly.get_revenue_geographic_segmentation().loc["Greater China"]
 
 Cook also gave other reasons. Fewer people replaced their iPhone, as the new models cost more, subsidies from phone companies had fallen away and Apple had cut the price of a new battery for older phones the year before. A strong dollar made iPhones dearer abroad. Those reasons applied everywhere, yet revenue outside China, taken together, still grew. My reading is that the economy there and local rivals such as Huawei did most of the damage, but the accounts only show where sales fell.
 
-China came back. After the iPhone 12 came out in the autumn of 2020, sales there climbed to a record $74 billion in the financial year to September 2022. It fell again after that, and in the year to September 2025 it was $64 billion, about a sixth of Apple's revenue, against a fifth in 2018.
+China came back. After the iPhone 12 came out in the autumn of 2020, sales there climbed to a record $74 billion in fiscal 2022. It fell again after that, and in the year to September 2025 it was $64 billion, about a sixth of Apple's revenue, against a fifth in 2018.
 
 ## A Tenth of the Company Gone in a Day
 
