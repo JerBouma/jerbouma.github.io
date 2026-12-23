@@ -27,7 +27,7 @@ In the second half of the 1990s the internet went from something used at univers
 
 ## The Rise Got Steeper Every Year
 
-Many investors believed that computers and the internet would make companies far more productive for years to come, and they wanted to own the companies that would profit from it. The Nasdaq had started in 1971 and needed almost a quarter of a century to reach a thousand points. After that each new thousand came faster, and in the winter of 1999 to 2000 the index went from three thousand to five thousand points in a little over four months. The Nasdaq from 1995 to 2003, with the S&P 500, an index of large American companies, next to it in the second tab:
+Many investors believed that computers and the internet would make companies far more productive for years to come, and they wanted to own the companies that would profit from it. The Nasdaq had started in 1971 and needed almost a quarter of a century to reach a thousand points. After that the thousands came much faster, and in the winter of 1999 to 2000 the index went from three thousand to five thousand points in a little over four months. The Nasdaq from 1995 to 2003, with the S&P 500, an index of large American companies, next to it in the second tab:
 
 {% capture code_index %}
 ```python

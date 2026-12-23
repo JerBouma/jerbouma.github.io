@@ -24,7 +24,7 @@ cover:
   license: "https://creativecommons.org/licenses/by/4.0/"
 ---
 
-By the beginning of 2014 the computer had moved into people's pockets. Almost none of those phones and tablets ran Windows, and the PC market that Microsoft had been built on had stopped growing. Microsoft's shares were still below their record of December 1999, and in the summer of 2013 Steve Ballmer, chief executive since 2000, had said he would retire once a successor was found.
+By the beginning of 2014 the computer had moved into people's pockets. Almost none of the phones and tablets that people now used ran Windows, and the PC market that Microsoft had been built on had stopped growing. Microsoft's shares were still below their record of December 1999, and in the summer of 2013 Steve Ballmer, chief executive since 2000, had said he would retire once a successor was found.
 
 Early in February 2014 the board chose Satya Nadella. He was an engineer who had joined Microsoft in 1992 and ran its Cloud and Enterprise group, the part of the company that sold server software to businesses and had built the data centres behind Bing, Xbox and Office. Bill Gates stepped down as chairman to advise him on technology.[^nadella] How does a company whose shares have stood still for 14 years get investors to pay for its growth again? I follow that question through Microsoft's share price from 2014 and its annual accounts for the fiscal years ending in June, from 2010 to 2024.
 
@@ -83,7 +83,7 @@ share_of_revenue = products.div(revenue, axis=1).loc[:, "2017":"2024"]
 
 **Servers and cloud went from about a fifth of Microsoft's revenue to two fifths.**
 
-Windows went the other way. It still brought in a quarter more money than in 2017, but its share of revenue halved to less than a tenth, and the product that had defined Microsoft for three decades became one line among several. Next to that, Microsoft bought revenue. It paid $27 billion for LinkedIn, the professional network, at the end of 2016,[^linkedin] and in October 2023 it completed its purchase of the video game maker Activision Blizzard,[^activision] which explains most of the jump in revenue outside those three lines in the last year.
+Windows went the other way. It still brought in a quarter more money than in 2017, but its share of revenue halved to less than a tenth, and the product that had defined Microsoft for three decades became one line among several. Next to that, Microsoft bought revenue. It paid $27 billion for LinkedIn, the professional network, at the end of 2016,[^linkedin] and in October 2023 it completed its purchase of the video game maker Activision Blizzard,[^activision] which explains most of the jump in revenue outside cloud, Office and Windows in the last year.
 
 ## A Phone Written Off, Data Centres Built
 

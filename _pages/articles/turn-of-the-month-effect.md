@@ -125,7 +125,7 @@ per_day = pd.DataFrame({
 
 **Up to 1987 the last trading day of the month was one of the best days of all. From 1988 it earned almost nothing, while the first day of the new month became the best day.** Part of the gain also moved a few days earlier, to the days before the window the papers had drawn.
 
-A note of caution is due here. Each of these averages rests on about 450 days, so a single day with a large move, such as the sharp fall of 26 October 1987 a week after Black Monday, can change it noticeably. What holds up is that from 1988 the gain still came near the turn of the month, but spread over more days.
+A note of caution is due here. Each of these averages rests on about 450 days, so a single day with a large move, such as the sharp fall of 26 October 1987, a week after Black Monday, can change it noticeably. What holds up is that from 1988 the gain still came near the turn of the month, but spread over more days.
 
 ## In the US the Gap Faded After 2000
 
