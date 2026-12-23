@@ -26,7 +26,7 @@ cover:
 
 On 26 September 1921 businessmen, union leaders and economists met in Washington for the President's Conference on Unemployment. Herbert Hoover, the Secretary of Commerce, had proposed it to President Harding six weeks earlier, in a year when more than one American worker in ten had no job.[^hoover] Two years before, hardly anyone had been out of work. In between, the boom that followed the First World War had turned into a slump.
 
-How hard did the slump of 1920 and 1921 hit, and why did it end so fast in one country and not in the other? American consumer prices fell by about a fifth in two years, and in 1921 they fell faster than in any year of the Great Depression. Unemployment more than doubled. By 1923 the United States was back to full employment, while Britain, which went through a similar fall in prices, kept about one worker in thirteen out of work for the rest of the decade. This is the story of that slump in prices, pay and jobs, with Robert Shiller's monthly American data, the Global Macro Database and the Bank of England's millennium of macroeconomic data, from 1913 to 1929.
+How hard did the slump of 1920 and 1921 hit, and why did it end so fast in one country and not in the other? In two years American consumer prices fell by about a fifth and unemployment more than doubled, yet by 1923 the United States was back at work. Britain went through a similar fall in prices and kept far more of its workers idle for the rest of the decade. This is the story of that slump in prices, pay and jobs, with Robert Shiller's monthly American data, the Global Macro Database and the Bank of England's millennium of macroeconomic data, from 1913 to 1929.
 
 ## A Boom on Cheap Credit, Then a Turn in June 1920
 
@@ -80,15 +80,15 @@ worst_1930s = inflation.loc["1929":"1939"].min()
 {% endcapture %}
 {% include ft-chart.html id="d21-inflation" src="/assets/data/article-charts.json" label="Consumer price inflation per year in the United States and the United Kingdom, 1913 to 1925 and 1913 to 2025" code=code_inflation mcp="What was the yearly inflation rate of the United States and the United Kingdom from 1913 to 2025 according to the Global Macro Database, and which year between 1920 and 1925 and between 1929 and 1939 had the largest fall in prices?" %}
 
-**In 1921 American prices fell by 11%, more than in 1932, the worst year of the Great Depression.**
+**In 1921 American prices fell by 11%, and in 1922 British prices fell by 14%.**
 
-In Britain the gap is wider still. Prices there fell by 14% in 1922, more than three times the worst year of the 1930s. What made 1920 and 1921 different was the speed: the [Great Depression](/articles/great-depression-statistics) took American prices down further over four years, while this slump did most of its work in two. It was also a fall that the central banks had wanted. Both countries set out to undo the inflation of the war, and Britain's government had committed itself to bringing the pound back to its pre-war value in gold, which meant British prices had to come down.
+Both are more than in any single year of the 1930s, and for Britain by a wide margin: its worst year then, 1931, brought a fall of about 4%. What made 1920 and 1921 different was the speed: the [Great Depression](/articles/great-depression-statistics) took American prices down further over four years, while this slump did most of its work in two. It was also a fall that the central banks had wanted. Both countries set out to undo the inflation of the war. In Britain a committee under Lord Cunliffe, who had led the Bank of England through the war, advised in 1918 that the gold standard be restored without delay, and getting the pound back to its pre-war value in gold meant British prices had to come down.
 
 After 1923 prices stayed roughly flat for the rest of the 1920s, in both countries, at a level far above that of 1914. So the slump took back only part of the war's inflation. For comparison, consumer prices rose by 2.7% in the United States and by 3.4% in the United Kingdom in 2025.
 
 ## British Pay Fell With Prices
 
-A fall in prices hurts employers less when pay falls with it, and in 1921 and 1922 British pay did. Wages had been raised during the war in step with the cost of living, and when the cost of living came down, employers cut them again. The coal mines were handed back to their private owners at the end of March 1921, and when the owners cut wages, the miners who refused the new terms were locked out. On 15 April, a day the unions came to call Black Friday, the leaders of the rail and transport unions decided not to strike with them, and by the summer the miners had to accept the cuts. Over those years earnings came down together with prices:
+A fall in prices hurts employers less when pay falls with it, and in 1921 and 1922 British pay did. Pay had risen with prices during the war, and as prices came down, employers cut it again. The coal mines were handed back to their private owners at the end of March 1921, and when the owners cut wages, the miners who refused the new terms were locked out. On 15 April, a day the unions came to call Black Friday, the leaders of the rail and transport unions decided not to strike with them, and the miners were left to fight the cuts alone. Over those years earnings came down together with prices:
 
 {% capture code_pay %}
 ```python
@@ -156,7 +156,7 @@ Why the difference? Part of it was down to industry. Britain's coal, cotton and 
 
 ## Then and Now: After 1948 Prices Fell by Only 4%
 
-A generation later the United States came out of another world war with the same problem. Prices had been held down by controls during the war, and when most of the controls ended in the summer of 1946, the inflation that had built up came out.[^accord] Prices rose by about a seventh in 1947. This time the Federal Reserve did not raise its rates to bring them down. It was still holding down the yields on government bonds, the interest they paid investors, for the Treasury, as it had done through the war, and only stopped in 1951.[^accord] When prices peaked again, they hardly came down:
+A generation later the United States came out of another world war with the same problem. Prices had been held down by controls during the war, and when most of the controls ended in the summer of 1946, the inflation that had built up came out.[^accord] Prices rose by about a seventh in 1947. This time the Federal Reserve raised its rate only a little. It was still holding down the yields on government bonds, the interest they paid investors, for the Treasury, as it had done through the war, and only stopped in 1951.[^accord] When prices peaked again, they hardly came down:
 
 {% capture code_then_now %}
 ```python
@@ -187,9 +187,9 @@ then_and_now = pd.DataFrame({"June 1920": around("1920-06"), peak_1948: around(p
 
 **After their peak of August 1948, American prices fell by about 4%, against a fifth after June 1920.**
 
-Prices had also risen far less in the two years before the peak, by about a fifth against more than two fifths in the run-up to 1920. The recession that followed, from the end of 1948 to the autumn of 1949, was a mild one.[^nber] By the end of 1950 prices were above their old peak again, pushed up by the Korean War. After the First World War the central banks chose to bring prices back down, and the slump came with it. After the Second the Federal Reserve chose to live with the higher level.
+Prices had also risen far less in the two years before the peak, by about a fifth against more than two fifths in the run-up to 1920. The recession that followed, from the end of 1948 to the autumn of 1949, was a mild one.[^nber] By the end of 1950 prices were above their old peak again, pushed up by the Korean War. My reading is that the difference lies in that choice: after the First World War the central banks set out to bring prices back down, and after the Second the Federal Reserve lived with the higher level.
 
-For a professional, there are two things to watch in such an episode: the price of raw materials next to the prices in the shops, and how much firms have borrowed against stock bought at the high. In Britain after 1920 wholesale prices fell much faster than consumer prices, and the firms holding that stock on credit were hit first. When a central bank raises its rate while firms are stretched like this, the fall can be as fast as in 1921.
+For a professional, there are two things to watch in such an episode: the price of raw materials next to the prices in the shops, and how much firms have borrowed against stock bought at the high. When a central bank raises its rate while firms are stretched like that, as in 1920, the fall in prices can be as fast as in 1921.
 
 [^hoover]: [National Archives, Hoover Heads, "The President's Conference on Unemployment, 1921", 2016](https://hoover.blogs.archives.gov/2016/09/28/the-presidents-conference-on-unemployment-1921/){:target="_blank"}
 [^fedrep]: [US House of Representatives, Federal Reserve Structure and the Development of Monetary Policy: 1915-1935 (1971)](https://fraser.stlouisfed.org/files/docs/historical/monetary_policy/FR_structure/HR_92_1_121971.pdf){:target="_blank"}
@@ -205,10 +205,10 @@ For a professional, there are two things to watch in such an episode: the price 
 
 **What I did to it:** the monthly series are set to 100 in June 1920, and for the comparison with the Second World War to 100 in the month prices peaked, found in the data as August 1948. British pay and prices are set to 100 in 1920, real wages and output to 100 in 1913.
 
-**Limits:** unemployment and output of the early 1920s are estimates made decades later, and they differ: Christina Romer's estimates make the American slump of 1921 milder than the older figures used here. The yearly averages hide the timing within a year, so a fall that began in the summer of 1920 shows mostly in 1921. The interest rates, the conference, the wage disputes and the price controls come from the sources and not from the data.
+**Limits:** unemployment and output of the early 1920s are estimates made decades later, and different estimates give a deeper or a milder slump. The yearly averages hide the timing within a year, so a fall that began in the summer of 1920 shows mostly in 1921. The interest rates, the conference, the Cunliffe Committee, the coal dispute and the price controls come from the sources and not from the data.
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which reads these sources directly ([Economics docs](/projects/financetoolkit/docs/economics)). The Python button on each chart shows the code and the MCP button a question that returns the same data.
 
-**Further reading:** Christina Romer, "[World War I and the Postwar Depression: A Reinterpretation Based on Alternative Estimates of GNP](https://ideas.repec.org/a/eee/moneco/v22y1988i1p91-115.html){:target="_blank"}" (Journal of Monetary Economics, 1988), on how deep the slump really was. Milton Friedman and Anna Schwartz, *A Monetary History of the United States, 1867-1960* (Princeton University Press, 1963), chapter 5, on the Federal Reserve's rate rises of 1920. J.R. Vernon, "[The 1920-21 Deflation: The Role of Aggregate Supply](https://ideas.repec.org/a/oup/ecinqu/v29y1991i3p572-80.html){:target="_blank"}" (Economic Inquiry, 1991), on why prices fell so fast.
+**Further reading:** Christina Romer, "[World War I and the Postwar Depression: A Reinterpretation Based on Alternative Estimates of GNP](https://ideas.repec.org/a/eee/moneco/v22y1988i1p91-115.html){:target="_blank"}" (Journal of Monetary Economics, 1988), on how deep the slump really was. J.R. Vernon, "[The 1920-21 Deflation: The Role of Aggregate Supply](https://ideas.repec.org/a/oup/ecinqu/v29y1991i3p572-80.html){:target="_blank"}" (Economic Inquiry, 1991), on why prices fell so fast.
 
 {% include ft-charts-script.html %}
