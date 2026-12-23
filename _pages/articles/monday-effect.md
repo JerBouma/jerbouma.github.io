@@ -67,7 +67,7 @@ calendar_effects_after = toolkit_after.technicals.get_calendar_effects(effect="d
 
 **In the years up to French's article, the S&P 500 lost money on the average Monday and made money on the other days, by far too much to be chance.** There were more than 1,300 Mondays in those years, and the loss didn't come from a few bad weekends either: the typical Monday, the one in the middle, also lost money.
 
-Over 1980 to 2025 as a whole the picture is different. The average Monday made a small gain, and the differences between the five weekdays became so small that they could simply be chance.
+Over 1980 to 2025 as a whole the picture was different. The average Monday made a small gain, and the differences between the five weekdays were so small that they could simply be chance.
 
 ## The Loss Ran From the 1920s to the 1980s
 

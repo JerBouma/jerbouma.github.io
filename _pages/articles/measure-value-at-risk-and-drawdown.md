@@ -134,7 +134,7 @@ Read it as a threshold. A Value at Risk of 2% says that a loss beyond 2% happens
 
 <div class="ca-q"><span class="ca-q__avatar"><i class="fas fa-user" aria-hidden="true"></i></span><p>For Nvidia, Johnson & Johnson, TLT and the S&P 500, give the 95 percent Value at Risk and the Conditional Value at Risk of the daily returns within each calendar year from 2015 to 2025.<span class="ca-q__tool">Finance Toolkit · risk · get_conditional_value_at_risk</span></p></div>
 
-The Conditional Value at Risk, also called the Expected Shortfall, answers the follow-up question: once a day is among the worst one in twenty, how much do you lose on average? The international Basel rules for banks now use it to measure market risk, in place of the Value at Risk. To get it:
+The Conditional Value at Risk, also called the Expected Shortfall, answers the follow-up question: on the days that are among the worst one in twenty, how much do you lose on average? The international Basel rules for banks now use it to measure market risk, in place of the Value at Risk. To get it:
 
 ```python
 assets.risk.get_conditional_value_at_risk(period="yearly", within_period=True)

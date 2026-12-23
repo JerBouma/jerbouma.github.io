@@ -172,7 +172,7 @@ income = income.loc[["Revenue", "Operating Income", "Net Income"], "2021":"2024"
 {% endcapture %}
 {% include ft-chart.html id="max-then-now" src="/assets/data/article-charts.json" label="Share price of RTX and the S&P 500, daily closing prices with 24 July 2023 set to 100, July 2023 to December 2024, and operating income and net income of RTX per year in billions of US dollars, 2021 to 2024" code=code_then_now mcp="What were the daily closing prices of RTX (RTX) and the S&P 500 (^GSPC) from 3 July 2023 to 31 December 2024, how far below its close of 24 July 2023 did RTX close at its lowest, and what were its revenue, operating income and net income in each year from 2021 to 2024?" %}
 
-**RTX's shares lost more than a quarter of their value, and it was about eight months after the news before they were back where they had been.**
+**RTX's shares lost more than a quarter of their value, and were back at their old level about eight months after the news.**
 
 The difference, I think, is that this bill could be counted. Within seven weeks RTX told investors how many engines were involved, how long the work would last and what it would cost, which was about half a year of its operating profit.[^rtx] In the meantime it kept selling engines and parts. Boeing could give no such answer, since the date on which the MAX would return was up to the regulators and kept moving.
 
