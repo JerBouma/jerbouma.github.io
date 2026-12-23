@@ -4,7 +4,7 @@ seo_title: "Motorola's 2011 Split: Revenue, Margins and Share Price"
 date: 2030-07-30 15:00:00 +0200
 last_modified_at: 2031-04-15
 permalink: /articles/motorola-split-2011
-excerpt: "Motorola split in two on 4 January 2011. Google bought the phone half for $12.5 billion and agreed to sell it on less than two years after the deal closed, while the half that made police radios had an operating margin of about 26% by 2025."
+excerpt: "Motorola split in two on 4 January 2011. Google bought the phone half for $12.5 billion and agreed to sell most of it on less than two years after the deal closed, while the half that made police radios had an operating margin of about 26% by 2025."
 description: "Motorola's 2011 split into Motorola Mobility and Motorola Solutions: revenue, operating margin and share price before and after, and DowDuPont's 2019 split as a later case."
 layout: single
 classes: wide-sidebar article-document
@@ -24,15 +24,15 @@ cover:
   license: "https://creativecommons.org/licenses/by-sa/4.0/"
 ---
 
-On the morning of 4 January 2011, Motorola stopped being one company. Shareholders received one share of a new company, Motorola Mobility, for every eight Motorola shares they held. Mobility took the phones and the cable television boxes. What was left took the name Motorola Solutions and kept the radios that police officers, firefighters and warehouse staff carry, and it carried on the old company's listing and accounts.[^split]
+On the morning of 4 January 2011, Motorola stopped being one company. Shareholders received one share of a new company, Motorola Mobility, for every eight Motorola shares they held. Mobility took the phones and the cable television boxes. What was left was renamed Motorola Solutions. It kept the radios that police officers, firefighters and warehouse staff carry, as well as the old company's stock market listing and accounting history.[^split]
 
-Why would a company split off the business it is best known for? Motorola's phones had swung from a record year to heavy losses, and they took the whole company's profits and share price with them. Seven months after the split Google offered $12.5 billion for the phone half, and less than two years after the deal closed it agreed to sell most of it on for less than a quarter of that. The half that stayed grew slowly and earned far more on each dollar of sales. For anyone reading company accounts, it shows how one volatile business can hide the quality of the rest. The figures are Motorola's yearly accounts from 1985 to 2008, those of Motorola Solutions from 2010 to 2025, and the share price from 2004 to the end of 2025.
+Why would a company split off the business it is best known for? Motorola's phones had swung from a record year to heavy losses, and they dragged the whole company's profits and share price down with them. Seven months after the split Google offered $12.5 billion for the phone half. Less than two years after that deal closed, Google agreed to sell most of the business on for less than a quarter of that price. The half that stayed grew slowly and came to earn far more on each dollar of sales. For anyone reading company accounts, the story shows how one volatile business can hide the quality of the rest. The figures come from Motorola's yearly accounts from 1985 to 2008, those of Motorola Solutions from 2010 to 2025, and the share price from 2004 to the end of 2025.
 
 ## From Car Radios to the RAZR
 
 Motorola started in Chicago in 1928 and took its name from the car radios it made in the 1930s. After the war it built two-way radios for the police and the army, then chips and pagers. In 1983 the American regulator approved its DynaTAC 8000X, the first handheld mobile phone sold to the public, and by the 1990s Motorola was one of the largest phone makers in the world.
 
-The phones made it a much larger company. In the 1990s sales grew more than three times over, as mobile phones went from a business tool to something almost everyone owned:
+The phones made it a much larger company. In the 1990s sales more than tripled, as mobile phones went from a business tool to something almost everyone owned:
 
 {% capture code_revenue %}
 ```python
@@ -80,11 +80,11 @@ Investors started to push for a change. Carl Icahn, the activist investor who ow
 
 ## Google Paid $12.5 Billion for the Phones
 
-Motorola Mobility's time as a listed company was short. On 15 August 2011 Google offered $40 a share in cash, about $12.5 billion, more than one and a half times what the shares had closed at the Friday before.[^google] Google wanted the patents as much as the phones: Android phone makers were being sued over patents by Apple and Microsoft, and Motorola Mobility owned thousands of them, built up over decades of radio and phone research. For the shareholders who had held on, the cash offer was a good outcome for the half of Motorola that had been losing money.
+Motorola Mobility's time as a listed company was short. On 15 August 2011 Google offered $40 a share in cash, about $12.5 billion in total. That was more than one and a half times the price at which the shares had closed the Friday before.[^google] Google wanted the patents as much as the phones: Android phone makers were being sued over patents by Apple and Microsoft, and Motorola Mobility owned thousands of them, built up over decades of radio and phone research. For the shareholders who had held on, the cash offer was a good outcome for the half of Motorola that had been losing money.
 
-For Google it went less well. The deal closed in May 2012, Motorola's phones kept losing money, and in January 2014 Google agreed to sell the business to Lenovo, the Chinese computer maker, for less than $3 billion. It kept most of the patents.[^lenovo] Motorola Solutions had slimmed down in the meantime too: it sold its mobile network equipment to Nokia Siemens Networks in April 2011, and in October 2014 it sold its enterprise business, the scanners and handheld computers used in warehouses and shops, to Zebra Technologies.[^zebra]
+For Google it went less well. The deal closed in May 2012, Motorola's phones kept losing money, and in January 2014 Google agreed to sell the business to Lenovo, the Chinese computer maker, for less than $3 billion. Google kept most of the patents.[^lenovo] Motorola Solutions had slimmed down in the meantime too: it sold its mobile network equipment to Nokia Siemens Networks in April 2011, and in October 2014 it sold its enterprise business, the scanners and handheld computers used in warehouses and shops, to Zebra Technologies.[^zebra]
 
-What was left was a company that made two-way radios, the networks behind them, and later the software and video cameras used by police forces and emergency services. Its customers were mostly governments, which bought on long contracts and paid for years of service after the sale. The operating margin, operating income as a share of revenue, shows what that business earns:
+What was left was a company that made two-way radios, the networks behind them, and later the software and video cameras used by police forces and emergency services. Its customers were mostly governments, which bought on long contracts and paid for years of service after the sale. The operating margin, the share of revenue left as profit before interest and taxes, shows what that business earns:
 
 {% capture code_margin %}
 ```python
@@ -103,13 +103,13 @@ operating_margin.loc["2009"] = None
 {% endcapture %}
 {% include ft-chart.html id="mot-margin" src="/assets/data/article-charts.json" label="Operating margin of Motorola, 1985 to 2008, and of Motorola Solutions, 2010 to 2025" code=code_margin mcp="What was the operating margin of Motorola Solutions (MSI), operating income divided by revenue, in each year from 1985 to 2025?" %}
 
-**In 2025 Motorola Solutions kept about 26% of its revenue as operating income, twice the best year of the old Motorola from 1985 to 2008.** With the phones, the margin moved between losses and about 13%, the level of 2005. Without them it was about 10% in the first year after the split, and it rose from there as the company sold more software and services and bought makers of police cameras and control-room software. The one deep dip, in 2014, came from a one-off charge for settling a large part of its pension plan with an insurer and lump-sum payments.
+**In 2025 Motorola Solutions kept about 26% of its revenue as operating income, about twice as much as the old Motorola did in its best year from 1985 to 2008.** With the phones, the margin moved between losses and about 13%, the level of 2005. Without them it was about 10% in the first year after the split, and it rose over the following years as the company sold more software and services and bought makers of police cameras and control-room software. The one deep dip, in 2014, came from a one-off charge for moving a large part of its pension plan to an insurer and paying lump sums to former employees.
 
-The company was much smaller than the old Motorola. In 2025 Motorola Solutions had revenue of about $11.7 billion, a little more than a quarter of Motorola's sales in 2006, and a net income of $2.2 billion.
+The company was much smaller than the old Motorola. In 2025 Motorola Solutions had revenue of about $11.7 billion, a little more than a quarter of Motorola's sales in 2006, and net income of $2.2 billion.
 
 ## The Half That Stayed Outgrew the Market
 
-The radio business had always been the dull part of Motorola, sold to city councils and police forces on budgets that grow slowly. Over the fifteen years after the split, its shares did far better than the market:
+The radio business had always been the dull part of Motorola. Its customers were city councils and police forces, whose budgets grow slowly. Over the fifteen years after the split, its shares did far better than the market:
 
 {% capture code_after %}
 ```python
@@ -126,13 +126,13 @@ rebased = close / close.iloc[0] * 100
 {% endcapture %}
 {% include ft-chart.html id="mot-after" src="/assets/data/article-charts.json" label="Share price of Motorola Solutions against the S&P 500, 4 January 2011 to 31 December 2025" code=code_after mcp="What were the closing prices of Motorola Solutions (MSI) and the S&P 500 (^GSPC) at the end of each year from 2011 to 2025, set to 100 on 4 January 2011, from Yahoo Finance?" %}
 
-**From its first day on its own to the end of 2025, the share price of Motorola Solutions rose almost tenfold, against a little over five times for the S&P 500.** It closed at about $40 on 4 January 2011 and at about $383 at the end of 2025, after a fall of about a sixth during 2025 itself. Part of the rise came from buybacks: the company bought back about half of its shares over those years, so each remaining share owned a larger part of the profit.
+**From its first day on its own to the end of 2025, the share price of Motorola Solutions rose almost tenfold, against a little over five times for the S&P 500.** That is even after a fall of about a sixth during 2025 itself. Part of the rise came from buybacks: over those years the company bought back about half of its own shares, so each remaining share had a claim on a larger part of the profit.
 
-This line is only half of what a Motorola shareholder of 2010 ended up with. The other half was the Mobility shares, which Google bought for $40 each in 2012. The radio business had earned good margins inside Motorola as well, but the losses of the phones hid them. After the split its results could be read on their own, and each half could be owned by investors who wanted that kind of business.
+For someone who held Motorola shares in 2010, Motorola Solutions is only half of the outcome. The other half was the Mobility shares, which Google bought for $40 each in 2012. The radio business had earned good margins inside Motorola as well, but the losses of the phones hid them. After the split its results could be read on their own, and each half could be owned by investors who wanted that kind of business.
 
 ## Then and Now: DowDuPont in Three
 
-Dow Chemical and DuPont, two of the oldest American chemical companies, merged in August 2017 with the plan to split the combined company into three. In 2019 it did: Dow, the bulk chemicals and plastics business, was spun off on 1 April, and Corteva, the seeds and crop protection business, on 1 June. The company that stayed, with the specialty materials, took the DuPont name.[^corteva] The three parts went very different ways:
+Dow Chemical and DuPont, two of the oldest American chemical companies, merged in August 2017 with a plan to split the combined company into three. It did so in 2019: Dow, the bulk chemicals and plastics business, was spun off (handed to shareholders as a separate company) on 1 April, and Corteva, the seeds and crop protection business, on 1 June. The company that stayed, with the specialty materials, took the DuPont name.[^corteva] The three parts went very different ways:
 
 {% capture code_dowdupont %}
 ```python
@@ -149,9 +149,9 @@ rebased = close / close.iloc[0] * 100
 {% endcapture %}
 {% include ft-chart.html id="mot-dowdupont" src="/assets/data/article-charts.json" label="Share prices of Corteva, Dow and DuPont against the S&P 500, 3 June 2019 to 31 December 2024" code=code_dowdupont mcp="What were the closing prices of Corteva (CTVA), Dow (DOW), DuPont (DD) and the S&P 500 (^GSPC) at the end of each year from 2019 to 2024, set to 100 on 3 June 2019, from Yahoo Finance?" %}
 
-**By the end of 2024 Corteva's shares had risen by about 130% since June 2019, while Dow's had lost about a sixth.** DuPont ended about where it started, and the S&P 500 had more than doubled. Inside one company the seed business and the plastics business, which rises and falls with the economy, were priced together. Apart, investors could price each on its own results.
+**By the end of 2024 Corteva's shares had risen by about 130% since June 2019, while Dow's had lost about a sixth.** DuPont ended about where it started, and the S&P 500 had more than doubled. Inside one company the seed business and the plastics business, which rises and falls with the economy, were priced together. Once they were apart, investors could price each on its own results.
 
-Motorola and DowDuPont show the same thing: a group can hold a business with steady, high margins next to one that swings, and the accounts of the whole show mostly the swings. For a company that plans a split, a professional would look at what each segment earns and how much it varies from year to year, at how much of the group's value the market gives each part before the split, and at the debt and pension obligations that each half takes with it.
+Motorola and DowDuPont show the same thing: a group can hold a business with steady, high margins next to one that swings, and the accounts of the whole show mostly the swings. For a company that plans a split, a professional would look at what each segment earns and how much it varies from year to year, at how much value the market puts on each part before the split, and at the debt and pension obligations that each half takes with it.
 
 [^split]: [Motorola Solutions, "Motorola Solutions Completes Separation, Begins Trading as MSI on NYSE", 4 January 2011](https://www.motorolasolutions.com/newsroom/press-releases/motorola-solutions-completes-separation-begins-trading-as-msi-on-nyse.html){:target="_blank"}
 [^razr]: [GSMArena, "Flashback: Motorola RAZR V3 - the little clamshell that could", 24 November 2019](https://m.gsmarena.com/flashback_motorola_razr_v3-news-40230.php){:target="_blank"}
