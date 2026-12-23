@@ -13,7 +13,7 @@ collection: article
 tags: [Risk & Derivatives, Tested on Data]
 share: true
 series: ideas
-standfirst: "Gold is often called the place to hide when share prices fall. Half a century of US bear markets shows what it really did when shares fell, and why it was useful in a portfolio all the same."
+standfirst: "Gold is often called the place to hide when share prices fall. Half a century of US bear markets shows what it really did in those falls, and why it was useful in a portfolio all the same."
 key_points:
   - "Gold rose in four of the seven falls of 20% or more in the S&P 500 since 1971, was flat in 2020 and lost value in 1980-82 and 2022."
   - "In the worst months for US shares, gold did about what it did in any other month. It moves on its own, which is why it lowers the risk of a share portfolio."
@@ -30,13 +30,13 @@ cover:
 
 Between October 2007 and March 2009, while the global financial crisis unfolded, the S&P 500 lost 57% of its value. Over the same months the price of gold rose by about a fifth.
 
-Does gold hold up when share prices crash? Most of the time it did. Since 1971 the S&P 500 fell by 20% or more seven times, and gold rose in four of those falls, ended flat in one and lost value in two, in 1980-82 and in 2022. It was less of a shelter than its reputation, though. In the worst months for shares gold did about what it did in any other month, and in the panic weeks of 2008 and 2020 investors sold it along with everything else. What gold did do is move on its own, and the textbooks are right that such an asset lowers the risk of a share portfolio, even when it doesn't pay out in every crash. I use the World Bank's monthly gold price, Robert Shiller's S&P 500 data and daily closes from August 1971, when [the dollar's link to gold ended](https://www.federalreservehistory.org/essays/gold-convertibility-ends){:target="_blank"}, to December 2025.
+Does gold hold up when share prices crash? In most crashes it did. Since 1971 the S&P 500 fell by 20% or more seven times, and gold rose in four of those falls, ended flat in one and lost value in two, in 1980-82 and in 2022. It was less of a shelter than its reputation, though. In the worst months for shares gold did about what it did in any other month, and in the panic weeks of 2008 and 2020 investors sold it along with everything else. What gold did do is move on its own. The textbooks are right that such an asset lowers the risk of a share portfolio, even when it doesn't pay out in every crash. I use the World Bank's monthly gold price, Robert Shiller's S&P 500 data and daily closes from August 1971, when [the dollar's link to gold ended](https://www.federalreservehistory.org/essays/gold-convertibility-ends){:target="_blank"}, to December 2025.
 
 ## Gold Rose in Four of the Seven Bear Markets
 
-Dirk Baur and Brian Lucey gave the idea its standard form in 2010.[^bl] They call an asset a safe haven when it doesn't fall with shares in a crash. It doesn't have to rise, it only has to hold its value. Studying US, British and German markets, they found that gold did this, but only for a short time.
+Dirk Baur and Brian Lucey gave the idea its standard form in 2010.[^bl] They call an asset a safe haven when it doesn't fall with shares in a crash. It doesn't have to rise. It only has to hold its value. Studying US, British and German markets, they found that gold did this, but only for a short time.
 
-A bear market here is a fall of the S&P 500 of at least 20% from a record close to the lowest close before the next record. There were seven since 1971, and gold went its own way in most of them:
+Here, a bear market is a fall of at least 20% in the S&P 500, measured from a record close to the lowest close before the next record. There were seven since 1971, and gold went its own way in most of them:
 
 {% capture code_bears %}
 ```python
@@ -137,15 +137,15 @@ for start, end in [("1971-09", "1999-12"), ("2000-01", "2025-12")]:
 {% endcapture %}
 {% include ft-chart.html id="gcr-months" src="/assets/data/article-charts.json" label="Average monthly change of the gold price by tenth of months for the S&P 500, September 1971 to December 2025" code=code_months mcp="Using the World Bank gold price and Shiller's S&P 500 total return from September 1971 to December 2025, what was the average monthly change of the gold price in the worst tenth of months for the S&P 500, and in all months?" %}
 
-**In the worst tenth of months for US shares, gold rose 1.3% on average, against 0.8% in an ordinary month, a gap that could simply be chance.** Gold's good and bad months were spread over good and bad months for shares alike.
+**In the worst tenth of months for US shares, gold rose 1.3% on average, against 0.8% in the average month, a gap that could simply be chance.** Gold had its good and bad months whether shares did well or badly.
 
-Baur and Lucey call that a hedge: an asset that, on average, doesn't move with shares. It is why gold lowers the risk of a share portfolio. What the months don't show is that gold reliably rises when shares fall.
+Baur and Lucey call that a hedge: an asset that, on average, doesn't move with shares. That is why gold lowers the risk of a share portfolio. The monthly figures don't show that gold reliably rises when shares fall.
 
-Since 2000 gold has done better in the worst months for shares than before, when it was about flat in them. Those years hold gold's long rise from 2001 and two crashes in which it did well, and 26 years are too few to call that a lasting change.
+Since 2000 gold has done better in the worst months for shares. Before 2000 it was about flat in those months. The years since then include gold's long rise from 2001 and two crashes in which it did well, and 26 years are too few to call that a lasting change.
 
 ## In the Panic Weeks Gold Was Sold Too
 
-A month is long enough to hide the worst days of a crash. Daily gold prices exist from 2006, which covers the three most recent bear markets, and in the sharpest weeks of each, gold fell as well:
+Monthly figures can hide the worst days of a crash. My daily gold prices start in 2006, which covers the three most recent bear markets, and in the sharpest weeks of each, gold fell as well:
 
 {% capture code_daily %}
 ```python
@@ -171,13 +171,13 @@ print((close.loc["2008-11-13"] / close.loc["2008-09-22"] - 1).round(3))
 
 **After Lehman Brothers failed in September 2008, gold first jumped and then lost more than a fifth by mid-November, almost as much as the S&P 500 in those weeks.** Its gain over the whole bear market came in the months after.
 
-In 2020 gold fell by about 12% in the three weeks after its February high, as the pandemic spread and investors sold whatever they could to raise dollars. It had made that back by early April, but anyone who held gold to pay for losses elsewhere had to sell it at the low as well. In 2022 it lost a fifth between March, when the Fed began to raise rates, and September.
+In 2020 gold fell by about 12% in the three weeks after its February high, as the pandemic spread and investors sold whatever they could to raise dollars. It had made that back by early April, but anyone who had to sell it in those weeks to pay for losses elsewhere did so near the low. In 2022 it lost a fifth between March, when the Fed began to raise rates, and September.
 
-The same goes for single days. On the worst one in a hundred days for the S&P 500 since 2006, gold rose on fewer than half. In a panic investors sell what is easy to sell, and gold is one of those things.
+Single days show the same. On the worst 1% of days for the S&P 500 since 2006, gold rose on fewer than half of them. In a panic investors sell what is easy to sell, and gold is one of those things.
 
 ## Where It Misleads: The Best Result Came Under Old Rules
 
-The strongest result is also the least typical. In 1973-74, during the oil embargo and the first years after the dollar's link to gold ended, the gold price more than doubled while the S&P 500 lost almost half. But private US citizens could not legally own gold bullion until the last day of 1974.[^law] The price had only just been freed after decades at an official level, and my reading is that much of the gain was gold catching up, more than a flight from shares. Leave that episode out and gold rose in three of the six bear markets that remain.
+The strongest result is also the least typical. In 1973-74, during the oil embargo and the first years after the dollar's link to gold ended, the gold price more than doubled while the S&P 500 lost almost half. But private US citizens could not legally own gold bullion until the last day of 1974.[^law] The price had only just been freed after decades at an official level, and my reading is that much of the gain came from gold catching up rather than from a flight from shares. Leave that episode out and gold rose in three of the six bear markets that remain.
 
 Where the line for a bear market is drawn matters less. Counting falls of 15% or more adds four smaller ones, and gold rose in three of them, so it rose in about the same share of falls. The month-by-month test from 1975, after the ban ended, gives the same verdict: gold did slightly better in the worst months for shares, by a margin that could be chance.
 
@@ -219,7 +219,7 @@ print(pd.DataFrame({first: levels.loc[last] / levels.loc[first] - 1 for first, l
 
 **With a tenth in gold, the worst fall was 44% instead of 49%, and the return stayed at about 11% a year.** The only bear market in which the mix did worse than shares alone was 1980-82, when gold fell further than shares.
 
-For a professional, the data supports gold as a diversifier far more than as crash insurance. It moved on its own for half a century, which is what lowers the risk of a portfolio, and it held up in the long, slow bear markets of 2000-02 and 2007-09. It fell when rising rates drove the crash, though, and it was sold in the panic weeks when cash was needed, so a portfolio that has to pay out in the first weeks of a crash can't count on it. [Gold's record against inflation](/articles/gold-inflation-hedge) points the same way: it kept its value over the long run, and was unreliable in any one episode.
+For a professional, the data supports gold as a diversifier far more than as crash insurance. It moved on its own for half a century, which is what lowers the risk of a portfolio, and it held up in the long, slow bear markets of 2000-02 and 2007-09. It fell when rising rates drove the crash, though, and it was sold in the panic weeks when cash was needed. A portfolio that has to pay out in the first weeks of a crash therefore can't count on it. [Gold's record against inflation](/articles/gold-inflation-hedge) points the same way: it kept its value over the long run but was unreliable in any one episode.
 
 [^bl]: [Dirk G. Baur and Brian M. Lucey, Is Gold a Hedge or a Safe Haven? An Analysis of Stocks, Bonds and Gold, The Financial Review, 2010](https://doi.org/10.1111/j.1540-6288.2010.00244.x){:target="_blank"}
 [^law]: [Public Law 93-373, 14 August 1974, which allowed US citizens to own gold from 31 December 1974](https://www.govinfo.gov/content/pkg/STATUTE-88/pdf/STATUTE-88-Pg445.pdf){:target="_blank"}
