@@ -30,7 +30,7 @@ cover:
 
 In the worst fifth of months for US shares between 2000 and 2021, ten-year government bonds gained 1.4% on average. From the mid-1960s to 1999, and again since 2022, they lost money in such months.
 
-Why did bonds protect shares in some decades and not in others? Inflation is part of the answer. When prices had risen by less than 2% over the past year, shares and bonds tended to move in opposite directions, and when they had risen by more than about 3% they moved together. But low inflation did not turn bonds into a hedge before 1914, when most large economies were on the gold standard.
+Why did bonds protect shares in some decades and not in others? Inflation is part of the answer. When prices had risen by less than 2% over the past year, shares and bonds tended to move in opposite directions, and when they had risen by more than about 3% they moved together. But low inflation did not turn bonds into a hedge, something that gains when shares fall, before 1914, when most large economies were on the gold standard.
 
 Adding bonds made a portfolio of shares calmer in all of these periods, because bonds move far less than shares do. My question is whether bonds also gained when shares fell, which is what a balanced portfolio and the risk models behind it count on. I use Robert Shiller's US data from 1871 to 2025, OECD data for eleven markets from 1971 and the yearly returns of 16 markets from 1871 to 2020.
 
@@ -103,7 +103,7 @@ The yearly returns go back to 1872, and for most of that record shares and bonds
 
 ## The Bond Rose in Bad Months From 2000 to 2021 and Fell Since
 
-A hedge is something that gains when the rest of a portfolio loses, so it has to work in the bad months, while a correlation covers all months. So I took the fifth of months with the lowest return on shares in each period, and the bond did very different things in them:
+A correlation covers all months, and a hedge has to work in the bad ones. So I took the fifth of months with the lowest return on shares in each period, and the bond did very different things in them:
 
 {% capture code_falls %}
 ```python
@@ -339,9 +339,9 @@ The third trap is the size of the sample. Four years of monthly returns are enou
 
 ## What This Means for a Bond Allocation
 
-Take a portfolio of 60% shares and 40% bonds, with both moving as much as they did from 2000 to 2021. With the correlation of 1966 to 1999 instead of their own, and nothing else changed, its risk, measured as how much its value swings, would have been about a fifth higher. A stress test of a balanced portfolio should include that, because a model that estimates the correlation on five or ten years of data only picks up the change after the losses.
+Take a portfolio of 60% shares and 40% bonds, with both moving as much as they did from 2000 to 2021. With the correlation of 1966 to 1999 instead of that of 2000 to 2021, and nothing else changed, the portfolio's risk, measured as how much its value swings, would have been about a fifth higher. A stress test of a balanced portfolio should include that, because a model that estimates the correlation on five or ten years of data only picks up the change after the losses.
 
-The recent past is a reasonable guide most of the time. In four out of five months since 1958, the sign over the past five years was also the sign over the next five. The misses came in the years before the sign changed, in the early 1960s, around 2000 and at the end of the 2010s, which is when a warning would have been worth something. Holding bonds is easier to defend if the case doesn't depend on a negative correlation. Bonds lowered the risk of a portfolio from 1966 to 1999 too, only by less, and paid high coupons while doing so.
+The recent past is a reasonable guide most of the time. In four out of five months since 1958, the sign over the past five years was also the sign over the next five. The misses came in the years before the sign changed, in the early 1960s, around 2000 and at the end of the 2010s, which is when a warning would have been worth something. Holding bonds is easier to defend if the case doesn't depend on a negative correlation. Bonds lowered the risk of a portfolio from 1966 to 1999 too, only by less, and their coupons made up for a large part of that.
 
 I would watch two things. One is inflation, with 2% to 3% as the range in which the sign has changed in the United States. The other is how shares respond to the real yield, because the change of 2022 came from there. In 2024 and 2025 inflation was inside that range and shares hardly moved with the real yield. Together they fit the weak correlation of those two years, but neither tells you when it will change next. A long period of low inflation in which shares and bonds still move together, as they did before 1914, would show that the years from 2000 to 2021 were an exception.
 

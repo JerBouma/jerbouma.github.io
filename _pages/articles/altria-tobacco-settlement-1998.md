@@ -48,9 +48,9 @@ The deal also protected the companies that signed it. A new, small cigarette mak
 
 The settlement had two large holes. It ended the claims of the states, but not those of the smokers themselves, and not those of the federal government. Claims from both came quickly.
 
-In September 1999 the Justice Department sued the industry to recover what the federal government had spent on sick smokers through Medicare, its health insurance for older Americans, and other programmes, and it charged the companies with racketeering.[^doj] In Florida a class action, a single lawsuit for a whole group of people, on behalf of every smoker in the state who had fallen ill was already in court. Next to that, money was pouring into technology shares in those months, and a company that sold cigarettes, cheese and beer looked dull and dangerous at the same time.
+In September 1999 the Justice Department sued the industry to recover what the federal government had spent on sick smokers through Medicare, its health insurance for older Americans, and other programmes, and it charged the companies with racketeering.[^doj] In Florida a class action, a single lawsuit for a whole group of people, was already in court on behalf of every smoker in the state who had fallen ill. Next to that, money was pouring into technology shares in those months, and a company that sold cigarettes, cheese and beer looked dull and dangerous at the same time.
 
-The share price shows how the years around the settlement went:
+The shares started to slide within weeks of the deal:
 
 {% capture code_price %}
 ```python

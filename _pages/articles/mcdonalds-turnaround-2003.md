@@ -34,7 +34,7 @@ Through the 1990s McDonald's opened thousands of restaurants, many of them outsi
 
 Investors saw it before the accounts did. The shares had peaked in November 1999, and they kept falling after the rest of the market had stopped. In December 2002 the chief executive, Jack Greenberg, announced he would retire at the end of the year. The board brought back Cantalupo, who had joined McDonald's as a controller in 1974 and built up its business outside the United States.
 
-The share price shows how far investors lost faith, and how quickly they came back:
+The shares kept falling until the spring of 2003, and then turned:
 
 {% capture code_price %}
 ```python
@@ -85,7 +85,7 @@ The shares fell a few percent on the day and kept sliding for another seven week
 
 ## The Money Went to the Restaurants It Had
 
-In April 2003 Cantalupo explained the new plan to investors in New York. "Growth comes from being better, not just expanding to have more restaurants," he said, and he set out what that meant in money: capital spending, the money that goes into new and rebuilt restaurants, would in 2003 be about $800 million lower than in 2002, and the company would open about a third as many restaurants, net of closings, as the year before.[^plan] The cash freed up would pay down debt and go back to shareholders. Later that year the company gave the strategy a name, the Plan to Win.[^letter]
+In April 2003 Cantalupo explained the new plan to investors in New York. "Growth comes from being better, not just expanding to have more restaurants," he said, and he set out what that meant in money: capital spending in 2003, the money that goes into new and rebuilt restaurants, would be about $800 million lower than in 2002, and the company would open about a third as many restaurants, net of closings, as the year before.[^plan] The cash freed up would pay down debt and go back to shareholders. Later that year the company gave the strategy a name, the Plan to Win.[^letter]
 
 The rest of the plan was about the restaurant itself: faster service, cleaner kitchens and a menu with salads for people who had stopped coming. Next to that, in September 2003 the company replaced its advertising around the world with one campaign, "i'm lovin' it". By the end of that year sales in the American restaurants that had been open for more than a year had risen more than in any year since 1987.[^tenk]
 
@@ -116,9 +116,9 @@ flows = pd.DataFrame({
 
 ## The Plan Outlived Two Chief Executives
 
-The turnaround was barely a year old when Cantalupo died of a heart attack at the company's franchisee convention in Orlando, in April 2004. The board named Charlie Bell, his second in command, chief executive the same day.[^death] Seven months later Bell stepped down to fight cancer, and Jim Skinner took over. Losing two chief executives in a year could easily have stopped the turnaround. The shares hardly moved, though: by then the whole company knew what the plan was, and Skinner kept to it.
+The turnaround was barely a year old when Cantalupo died of a heart attack at the company's convention for franchisees, the people who run restaurants under its name, in Orlando, in April 2004. The board named Charlie Bell, his second in command, chief executive the same day.[^death] Seven months later Bell stepped down to fight cancer, and Jim Skinner took over. Losing two chief executives in a year could easily have stopped the turnaround. The shares hardly moved, though: by then the whole company knew what the plan was, and Skinner kept to it.
 
-He also took it further. McDonald's sold the businesses that had nothing to do with hamburgers: it took the burrito chain Chipotle to the stock market in 2006 and later that year swapped the rest of its stake for McDonald's shares held by its own shareholders, and it sold Boston Market in 2007. In 2007 it also sold its restaurants in Latin America to a licensee. More and more, McDonald's owned the land and the buildings and collected rent and royalties from its franchisees, the people who ran the kitchens.
+He also took it further. McDonald's sold the businesses that had nothing to do with hamburgers: it took the burrito chain Chipotle to the stock market in 2006 and later that year swapped the rest of its stake for McDonald's shares held by its own shareholders, and it sold Boston Market in 2007. In 2007 it also sold its restaurants in Latin America to a licensee. More and more, McDonald's owned the land and the buildings and collected rent and royalties from the people who ran the kitchens.
 
 In the long run that changed how much of each dollar McDonald's kept:
 
