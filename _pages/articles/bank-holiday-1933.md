@@ -32,7 +32,7 @@ A day and a half later Roosevelt closed every bank that was left. That sounds li
 
 A bank lends out most of the money it is given, which works well as long as only a few customers come for their savings on the same day. Once people start to doubt a bank, each of them has a reason to be there before the others, and that can bring down a bank that had little wrong with it.
 
-The first wave came in the autumn of 1930. Caldwell and Company, a financial group from Nashville that had lost a lot of money on shares, collapsed and within a few weeks hundreds of banks had stopped paying out.[^panics] A year later Britain gave up the gold standard, the promise to exchange its notes for a fixed amount of gold, and people wondered whether the United States would be next. Foreigners swapped their dollars for gold, Americans took out cash, and a problem of certain regions became one of the whole country.
+The first wave came in the autumn of 1930. Caldwell and Company, a financial group from Nashville that had lost a lot of money on shares, collapsed. Within a few weeks hundreds of banks had stopped paying out.[^panics] A year later Britain gave up the gold standard, the promise to exchange its notes for a fixed amount of gold, and people wondered whether the United States would be next. Foreigners swapped their dollars for gold, Americans took out cash, and a problem in some regions became a problem for the whole country.
 
 Broad money is what people and companies hold: their notes and coin plus what is in their bank accounts. Base money is what the central bank makes: notes and coin plus the reserves of the banks. Both with 1929 at 100:
 
@@ -69,15 +69,15 @@ Base money went up in the same years, as people kept notes at home and banks hel
 
 ## A Quarrel in Detroit Spread to the Whole Country
 
-Early in 1933 two banking groups in Detroit were losing deposits after bad loans on property. One of them asked Washington for a large loan, and the officials wanted Henry Ford, the carmaker, who had millions in the bank, to agree that he would be paid back after the government. Ford refused and threatened to withdraw his money. The talks broke down, and on 14 February the governor of Michigan closed every bank in the state.[^fdic]
+Early in 1933 two banking groups in Detroit were losing deposits after bad loans on property. One of them asked Washington for a large loan. Henry Ford, the carmaker, had millions in the bank, and the officials wanted him to agree that he would only be paid back after the government. Ford refused and threatened to withdraw his money. The talks broke down, and on 14 February the governor of Michigan closed every bank in the state.[^fdic]
 
-Depositors elsewhere could now expect the same in their own state. **Each state that closed its banks to stop the panic gave people in the neighbouring states a reason to hurry.** New York felt it most, and holders of dollars asked for gold, partly out of fear that the new president would make the dollar worth less.
+Depositors elsewhere could now expect the same in their own state. **Each state that closed its banks to stop the panic gave people in the neighbouring states a reason to hurry.** New York felt the strain most, and holders of dollars asked for gold, partly out of fear that the new president would make the dollar worth less.
 
-On 1 March the head of the New York Fed, George Harrison, warned Washington that his gold had fallen below the legal minimum. He wanted all banks closed so that the country could calm down. Only the president could order that, and Herbert Hoover, in his last days in office, refused to see the two officials who wanted to discuss it. Roosevelt did not seem willing to take the step before he was in charge either. The proclamation he signed in the end was based on drafts made for Hoover.[^holiday]
+On 1 March the head of the New York Fed, George Harrison, warned Washington that his bank's gold had fallen below the legal minimum. He wanted all banks closed so that the country could calm down. Only the president could order that, and Herbert Hoover, in his last days in office, refused to see the two officials who wanted to discuss it. Roosevelt did not seem willing to take the step before he was in charge either. The proclamation Roosevelt signed in the end was based on drafts made for Hoover.[^holiday]
 
 ## A Week of I.O.U.s Ended With a Talk on the Radio
 
-For a week nobody could cash a cheque, pay in money or take it out. There was surprisingly little panic. Shops gave credit, a church in El Paso accepted I.O.U.s in the collection, and in the Bronx people who had been fined for a traffic offence chose a day in jail over parting with their cash.[^holiday]
+For a week nobody could cash a cheque, pay money in or take it out. There was surprisingly little panic. Shops gave credit, a church in El Paso accepted I.O.U.s in the collection, and in the Bronx people who had been fined for a traffic offence chose a day in jail over parting with their cash.[^holiday]
 
 On Thursday Congress passed the Emergency Banking Act. Few members had read it. In the House Henry Steagall waved what was reportedly the only copy above his head and shouted: "Here's the bill. Let's pass it."[^fdic] The law let the government decide which banks were sound enough to reopen, and let the Federal Reserve print notes against the loans and bonds those banks owned, so that they could pay out whatever was asked.
 
@@ -129,7 +129,7 @@ price = price.loc["1929-01":"1937-12"]
 
 **By July share prices were 80% higher than in March, and no other four months since 1871 come close.**
 
-That looks more impressive than it was for most shareholders. A price that has lost four fifths of its value can almost double and still be far below where it came from. Someone who had bought at the top in September 1929 had to wait 25 years to see that price again. In December 2025 the index stood at about 220 times its level of September 1929, or about 12 times after consumer prices.
+That looks more impressive than it was for most shareholders. A price that has lost four fifths of its value can almost double and still be far below where it came from. Someone who had bought at the top in September 1929 had to wait 25 years to see that price again. In December 2025 the index stood at about 220 times its level of September 1929, or about 12 times after allowing for the rise in consumer prices.
 
 ## The Dollar Let Go of Gold and Prices Stopped Falling
 
@@ -169,9 +169,9 @@ yearly_change = yearly_change.loc["1929-01":"1937-12"]
 
 **Consumer prices had dropped by more than a quarter since 1929, and in the spring of 1933 the fall ended.**
 
-The banks were only part of the reason. Six weeks after the bank holiday Roosevelt suspended the gold standard, and later that year the government started buying gold at ever higher prices to push the dollar down, with the aim of getting the price of wheat and cotton up again. Critics called it immoral, while many economic historians have since concluded that it sped up the recovery.[^gold]
+Reopening the banks was only part of the reason the fall ended. Six weeks after the bank holiday Roosevelt suspended the gold standard, and later that year the government started buying gold at ever higher prices to push the dollar down, with the aim of getting the prices of wheat and cotton up again. Critics called it immoral, while many economic historians have since concluded that it sped up the recovery.[^gold]
 
-My reading is that the two steps belong together. The banks stopped losing deposits, and the central bank no longer had to defend a fixed amount of gold per dollar. Since they came so shortly after each other, the prices can't tell how much each one did.
+My reading is that the two steps belong together. The banks stopped losing deposits, and the central bank no longer had to defend a fixed amount of gold per dollar. Since the two came so close together, the price figures can't show how much each of them did.
 
 ## The Jobs Did Not Come Back With the Deposits
 
@@ -220,7 +220,7 @@ unemployment = unemployment.loc["1925":"1941"]
 
 In 1936 the country produced as much as it had in 1929, and millions were still looking for work. A year later the economy went into recession again. The central bank had doubled the reserves that banks had to hold, the government had raised taxes, and economists still argue about which of these did the most damage.[^recession] Full employment only returned during the Second World War.
 
-The banks that came out of the holiday were a smaller group as well, because some 4,000 of them never reopened. The trust that Roosevelt had asked for on the radio got a law behind it that June, when Congress set up the Federal Deposit Insurance Corporation. From the start of 1934 it guaranteed savings up to $2,500.[^fdic]
+There were also fewer banks after the holiday, as some 4,000 never reopened. The trust that Roosevelt had asked for on the radio got a law behind it that June, when Congress set up the Federal Deposit Insurance Corporation. From the start of 1934 it guaranteed savings up to $2,500.[^fdic]
 
 ## Then and Now: In 2008 the Run Was Somewhere Else
 
@@ -276,7 +276,7 @@ unemployment_after_2007 = unemployment.loc["2007":"2013"].reset_index(drop=True)
 
 The crisis was severe, with share prices cut in half and some of the best-known names on Wall Street gone. A few banks did lose deposits in a hurry, such as Washington Mutual, the largest American bank ever to fail. Most savers, however, were insured and had little reason to queue, and in October 2008 Congress raised the insured amount.
 
-The run came where the insurance did not reach. When the investment bank Lehman Brothers failed, a money market fund that held its debt could no longer pay back every dollar in full. Investors had treated such funds as if they were savings accounts, and they pulled out hundreds of billions within days, until the government guaranteed those as well.[^fdic2008] Any money that can be asked back at any moment and isn't insured can leave like that, as [Mexico found out](/articles/tequila-crisis-1994) in 1994 when holders of its short-term debt lost faith in the peso.
+The run came where the insurance did not reach. When the investment bank Lehman Brothers failed, a money market fund that held its debt could no longer pay back every dollar in full. Investors had treated such funds as if they were savings accounts, and they pulled out hundreds of billions within days, until the government guaranteed these funds as well.[^fdic2008] Any money that can be asked back at any moment and isn't insured can leave like that, as [Mexico found out](/articles/tequila-crisis-1994) in 1994 when holders of its short-term debt lost faith in the peso.
 
 If I had to follow a banking system under strain, I would look at whether broad money is still growing, because a long fall can mean that depositors are leaving. Next to that, I would look at how much of the money that can be withdrawn at once is covered by a guarantee people believe in. In 1933 it took a week with every bank closed to create that belief.
 

@@ -4,7 +4,7 @@ seo_title: "Microsoft's Lost Decade: Why the Stock Went Nowhere"
 date: 2027-11-02 15:00:00 +0100
 last_modified_at: 2027-05-18
 permalink: /articles/microsoft-lost-decade
-excerpt: "Under Steve Ballmer, Microsoft earned more every year, and its shareholders waited almost 17 years for the share price to pass its 1999 record."
+excerpt: "Under Steve Ballmer, Microsoft's earnings per share tripled, and its shareholders waited almost 17 years for the share price to pass its 1999 record."
 description: "Microsoft's lost decade in numbers: earnings per share tripled from 2000 to 2014, the P/E fell from 47 to 16 and the share price took until 2016 to pass its 1999 high."
 layout: single
 classes: wide-sidebar article-document
@@ -24,9 +24,9 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-At the end of the 1990s Microsoft was the company of the personal computer. Windows started up almost every office and home computer in the world, Office was the software people used on it, and the shares had risen year after year as more of those computers were sold. On 27 December 1999 they closed at a record, adjusted for later splits. A few weeks later, in January 2000, Bill Gates handed the job of chief executive to Steve Ballmer, his friend from Harvard, who had joined Microsoft in 1980 as one of its first managers.
+At the end of the 1990s Microsoft was the company of the personal computer. Windows started up almost every office and home computer in the world, Office was the software people used on it, and the shares had risen year after year as more of those computers were sold. On 27 December 1999 they closed at a record price (adjusted for later share splits). A few weeks later, in January 2000, Bill Gates handed the job of chief executive to Steve Ballmer, his friend from Harvard, who had joined Microsoft in 1980 as one of its first managers.
 
-What followed is one of the odder stretches in the history of a large company. Under Ballmer Microsoft kept selling more software and earning more on each share, and the people who owned those shares had almost nothing to show for it. How can a business keep growing while its share price goes nowhere for so long? I follow that question through Microsoft's share price from 1998 and its annual accounts up to 2014, the year Ballmer left.
+What followed is one of the odder stretches in the history of a large company. Under Ballmer Microsoft kept selling more software and in the end earned far more on each share, yet the people who owned those shares had almost nothing to show for it. How can a business keep growing while its share price goes nowhere for so long? To answer that, I follow Microsoft's share price from 1998 and its annual accounts up to 2014, the year Ballmer left.
 
 ## A Courtroom and a Bursting Bubble
 
@@ -117,7 +117,7 @@ split["share price"] = split["earnings per share"] * split["price-to-earnings"]
 
 **In the summer of 2000 a Microsoft share cost 47 times its yearly earnings, and by 2014 it cost 16 times.**
 
-The two movements cancelled each other almost exactly, which left the share price 4% higher after 14 years. My reading is that the market of 1999 had priced Microsoft as if the growth of the 1990s would carry on for another decade or two. In the second half of the 1990s its net income grew more than sixfold, as the PC spread from offices into homes. From 2000 its profit grew at about 6% a year, which is a good rate for a mature company and far below what a ratio of 47 assumes.
+The two movements cancelled each other almost exactly, which left the share price in the summer of 2014 only 4% higher than 14 years earlier. My reading is that the market of 1999 had priced Microsoft as if the growth of the 1990s would carry on for another decade or two. In the second half of the 1990s its net income grew more than sixfold, as the PC spread from offices into homes. From 2000 its profit grew at about 6% a year, which is a good rate for a mature company and far below what a ratio of 47 assumes.
 
 Next to that, the market changed its mind about what Microsoft was. In the late 1990s it was priced as the platform the internet would run on. Then Google took search, Apple's iPhone of 2007 and iPad of 2010 put computing in people's pockets, and those devices did not run Windows. By the time the ratio reached its low in 2011, investors seemed to see Microsoft as a seller of licences to a PC market that had stopped growing. The numbers show that the ratio fell, but they can't show which of those reasons weighed most.
 
@@ -147,7 +147,7 @@ free_cash_flow_2001_to_2014 = cash_flow.loc["Free Cash Flow", "2001":"2014"].sum
 
 For most of its history Microsoft had paid no dividend at all, as a growing company that kept its cash. That changed in January 2003, when it declared its first dividend on its common shares. In the summer of 2004 the board went much further, with a one-off special dividend of $3 a share and a plan to buy back up to $30 billion of shares over four years.[^special] The special dividend, paid that December, came to more than $32 billion and took a large bite out of the cash pile Microsoft had built up in the 1990s. Buybacks then became a fixed part of the years under Ballmer, which is where the shrinking number of shares in the earnings chart came from.
 
-That cash is missing from the share price alone. With every dividend put back into the shares, an investor from December 1999 was back at the old record in the summer of 2014, more than two years before the share price got there (the second tab of the first chart). Over 14 and a half years that is a return of about nothing, dividends included, for someone who held on through all of it.
+The share price alone leaves that cash out. With every dividend put back into the shares, an investor from December 1999 was back at the old record in the summer of 2014, more than two years before the share price got there (the second tab of the first chart). Over 14 and a half years that is a return of about nothing, dividends included, for someone who held on through all of it.
 
 ## Then and Now: Disney and the Cable Bundle
 
@@ -178,7 +178,7 @@ price_to_earnings = toolkit.ratios.get_price_to_earnings_ratio()
 
 The ratio investors paid for its earnings fell by a third in those years, while the market around it rose. Part of the jump in 2018 came from the lower American corporate tax rate, but Disney's operating profit before tax kept growing as well. The two cases differ in size and in where the ratio started. Microsoft began at 47 times earnings and needed 14 years of growth to make up for the fall, while Disney began at 21 times and almost made it up in three.
 
-In both, the market stopped paying for the growth of the old business, the PC for Microsoft and the cable bundle for Disney, before the accounts showed any sign of trouble. Based on these two cases, I would read a company's price-to-earnings ratio against its own history, together with the growth of the part of the business that investors worry about, here Windows licences and cable subscribers. However, none of these says what the shares are worth.
+In both, the market stopped paying for the growth of the old business, the PC for Microsoft and the cable bundle for Disney, before the accounts showed any sign of trouble. Based on these two cases, I would read a company's price-to-earnings ratio against its own history, together with the growth of the part of the business that investors worry about, here Windows licences and cable subscribers. However, neither of these says what the shares are worth.
 
 I wrote about Microsoft's whole history as a listed company, including the years under Nadella, in [how Microsoft has changed since its IPO](/articles/microsoft-financial-history-finance-toolkit).
 
@@ -193,7 +193,7 @@ I wrote about Microsoft's whole history as a listed company, including the years
 
 **How the series is built:** the share prices are in dollars, adjusted for splits and without dividends, except the second tab of the first chart, which reinvests Microsoft's dividends. The S&P 500 is a price index. Microsoft's fiscal year ends on 30 June and Disney's on the Saturday nearest 30 September. Earnings per share are diluted.
 
-**What I did to it:** the share prices are set to 100 on 27 December 1999 for Microsoft and on 4 August 2015 for Disney, and the charts show the last close of each week. The price-to-earnings ratio divides the share price on the last trading day of the fiscal year by the diluted earnings per share of that year. In the split of the share price, price, earnings per share and ratio are each set to 100 in the fiscal year to June 2000, so the price line is the product of the other two. Buybacks are the cash paid for Microsoft's own shares in the cash flow statement, and the $227.6 billion adds them to the dividends paid for the fiscal years 2001 to 2014, the first full fiscal year under Ballmer to his last.
+**What I did to it:** the share prices are set to 100 on 27 December 1999 for Microsoft and on 4 August 2015 for Disney, and the charts show the last close of each week. The price-to-earnings ratio divides the share price on the last trading day of the fiscal year by the diluted earnings per share of that year. In the split of the share price, price, earnings per share and ratio are each set to 100 in the fiscal year to June 2000, so the price line is the product of the other two. Buybacks are the cash paid for Microsoft's own shares in the cash flow statement, and the total of close to $230 billion ($227.6 billion, to be precise) is these buybacks plus the dividends paid for the fiscal years 2001 to 2014, the first full fiscal year under Ballmer to his last.
 
 **Limits:** the daily prices of Microsoft in the source start in February 1998, so the share price chart and the price-to-earnings ratio start in 1998. The price-to-earnings ratio uses the earnings of the year just ended, so one-off charges such as the write-down of 2012 lift it for a year. Microsoft's statements for the early 2000s are as restated later, including the expense for employee stock options, so they can differ from the figures first published. The reasons I give for the fall in the ratio are readings that these numbers can't test.
 
