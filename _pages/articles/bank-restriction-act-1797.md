@@ -24,7 +24,7 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In February 1797 Britain had been at war with revolutionary France for four years, and there were constant rumours of an invasion. On a Wednesday late that month four French ships put some 1,400 men ashore near Fishguard in Wales. More than half of them came out of prison, and they surrendered two days later to a smaller force of local militia and volunteers.[^fishguard] The surrender did not stop the scare. When the news reached London on Saturday, the ministers met at once, and on Sunday the King himself came in from Windsor, which nobody could remember happening before. By the end of that day it was decided that the Bank of England had to stop paying out gold.
+In February 1797 Britain had been at war with revolutionary France for four years, and there were constant rumours of an invasion. On a Wednesday late that month four French ships put some 1,400 men ashore near Fishguard in Wales. More than half of them came out of prison, and they surrendered two days later to a smaller force of local militia and volunteers.[^fishguard] By then the scare had already spread. When news of the landing reached London on Saturday, the ministers met at once, and on Sunday the King himself came in from Windsor, which nobody could remember happening before. By the end of that day it was decided that the Bank of England had to stop paying out gold.
 
 Until then, anyone holding one of the Bank's notes could walk in and exchange it for gold coins. The notes were worth something because of that promise, and now the promise was set aside. It was meant to be a short emergency measure. What happens to a country's money when there is nothing behind it any more, and can you go back?
 
@@ -116,7 +116,7 @@ inflation = data["Inflation"].loc["1790":"1825"]
 
 **By 1813 the cost of living was almost three quarters higher than in 1797, and pay had risen by far less.**
 
-It went up and down with the harvests and the war, so paper money alone can't be the explanation. When better harvests and a short peace came, prices dropped sharply, although they never fell all the way back. The people who lived on wages paid for most of it. Farmers and merchants could sell at the new prices, and anyone with a debt repaid it in pounds that bought less.
+The cost of living went up and down with the harvests and the war, so paper money alone can't be the explanation. When better harvests and a short peace came, prices dropped sharply, although they never fell all the way back. The people who lived on wages paid for most of it. Farmers and merchants could sell at the new prices, and anyone with a debt repaid it in pounds that bought less.
 
 The small notes brought misery of their own. They were easy to copy, and they ended up with people who had never used paper money and often could not read. Passing on a false one could cost you your life. More than 300 people were hanged for forgery in these years, and in 1819 the artist George Cruikshank made a mock banknote signed by a hangman to show what he thought of it.
 
