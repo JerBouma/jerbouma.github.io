@@ -24,13 +24,13 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-On 20 April 2010 the crew of the Deepwater Horizon, a drilling rig some 40 miles off the coast of Louisiana, was nearly done with a difficult job. The Macondo well was weeks behind schedule and far over budget, and some of the men had started to call it "the well from hell". Two managers of BP, which had hired the rig, had flown in that day, one of them partly to learn what made its crew so good. It had gone seven years without an accident serious enough to keep anyone from work. Just before ten in the evening gas shot up from the well and exploded. Eleven men died, and two days later the rig sank.[^commission]
+On 20 April 2010 the crew of the Deepwater Horizon, a drilling rig some 40 miles off the coast of Louisiana, was nearly done with a difficult job. The Macondo well was weeks behind schedule and far over budget, and some of the men had started to call it "the well from hell". Two managers of BP, which had hired the rig, had flown in that day, one of them partly to learn what made its crew so good. The rig had gone seven years without an accident serious enough to keep anyone from work. Just before ten in the evening gas shot up from the well and exploded. Eleven men died, and two days later the rig sank.[^commission]
 
-BP was one of the largest companies in the world, and a tenth of its oil came from the Gulf of Mexico. It had money, engineers and lawyers, and no quick, tested way to close a broken well a mile below the surface. This is the story of what happens to a company when everybody can see that it will have to pay, and nobody can say how much.
+BP was one of the largest companies in the world, and a tenth of its oil came from the Gulf of Mexico. It had money, engineers and lawyers, but no quick, tested way to close a broken well a mile below the surface. This is the story of what happens to a company when everybody can see that it will have to pay, and nobody can say how much.
 
 ## A Quiet First Week
 
-The papers had other news in those days. The New York Times filled part of its front page with travellers in Europe who were stuck without clean socks after a volcano in Iceland had grounded their flights. Investors were calm as well. Then the well turned out to be leaking, and far more than BP had first said. BP's share price next to the FTSE 100, the index of the largest companies in London:
+The papers had other news in those days. The New York Times filled part of its front page with travellers in Europe who were stuck without clean socks after a volcano in Iceland had grounded their flights. Investors were calm as well. Then the well turned out to be leaking, far more heavily than BP had first said. BP's share price next to the FTSE 100, the index of the largest companies in London:
 
 {% capture code_spill %}
 ```python
@@ -52,13 +52,13 @@ largest_falls = prices["BP.L"].pct_change().sort_values().head(5)
 {% endcapture %}
 {% include ft-chart.html id="bp-spill" src="/assets/data/article-charts.json" label="Share price of BP and the FTSE 100, daily closing prices in London with 20 April 2010 set to 100, 1 April to 31 December 2010, and BP divided by the index" code=code_spill mcp="What were the daily closing prices of BP in London (BP.L) in pence and of the FTSE 100 (^FTSE) from 1 April to 31 December 2010, how far below its close of 20 April 2010 did BP close at its lowest, and on which days did it fall most?" %}
 
-**The longer the oil kept flowing, the further the shares fell.**
+**Through May and June, as the oil kept flowing, the shares fell further and further.**
 
-Late in May BP tried a 'top kill', which means pumping heavy mud into the well until the oil can't push back any more. Tony Hayward, the chief executive, put the chance of success at 60 to 70 percent. It failed over a weekend, and the first day of trading after it was the worst of the whole episode. By the end of June the shares had lost more than half of their value, and only a small part of that can be explained by a weak stock market. BP had to deny talk that it was looking for protection against bankruptcy.
+Late in May BP tried a 'top kill', which means pumping heavy mud into the well until the oil can't push back any more. Tony Hayward, the chief executive, put the chance of success at 60 to 70 percent. It failed over a weekend, and the first day of trading after that weekend was the worst of the whole episode. By the end of June the shares had lost more than half of their value, and only a small part of that can be explained by a weak stock market. BP had to deny talk that it was looking for protection against bankruptcy.
 
 ## A Summer Without Shrimp or Brides
 
-On the coast the damage had arrived weeks earlier. Dean Blanchard ran the biggest shrimp business of Louisiana on Grand Isle, and after a cold winter he was counting on a very good catch. The season was cancelled just as it was about to start. "I don't know what to do with myself," he told the commission that investigated the spill for the president. At the worst point more than a third of the American waters in the Gulf was closed to fishing.
+On the coast the damage had arrived weeks earlier. Dean Blanchard ran the biggest shrimp business in Louisiana, on Grand Isle, and after a cold winter he was counting on a very good catch. The season was cancelled just as it was about to start. "I don't know what to do with myself," he told the commission that investigated the spill for the president. At the worst point more than a third of the American waters in the Gulf were closed to fishing.
 
 The fear of oil kept visitors away too. In Orange Beach, Alabama, Sheryl Lindsay organised weddings on the sand, and one bride after the other called to cancel. The beach was dirty for about three weeks, she said, and people stayed away for the rest of the summer.
 
@@ -91,13 +91,13 @@ cash_flow = cash_flow.loc[["Cash Flow from Operations", "Capital Expenditure", "
 
 **Shareholders, many of them British savers, gave up their income so that BP could pay the Gulf.**
 
-That was felt far from Louisiana. BP paid about 12% of all dividends of British companies, and most pension funds in the country owned the shares. When the dividend came back early the next year it was half of what it had been, and in the years up to 2015 it never returned to its old level.
+That was felt far from Louisiana. BP paid about 12% of all dividends from British companies, and most pension funds in the country owned the shares. When the dividend came back early the next year it was half of what it had been, and in the years up to 2015 it never returned to its old level.
 
 Even so, the shares went up on the day after the meeting. My reading is that a fixed amount, even a very large one, was easier to live with than an open one, though the prices only show the timing. A month later a new cap finally closed the well, 87 days after the explosion.
 
 ## The Oil Business Kept Earning
 
-At the end of July BP showed for the first time what the spill did to its accounts, together with a plan to sell oil fields and other assets to raise cash. By the end of the year it had set aside about $40 billion, roughly two years of its usual profit.[^results] BP's profit before and after the spill:
+At the end of July BP showed for the first time what the spill had done to its accounts, together with a plan to sell oil fields and other assets to raise cash. By the end of the year it had set aside about $40 billion, roughly two years of its usual profit.[^results] BP's profit before and after the spill:
 
 {% capture code_profit %}
 ```python
@@ -117,15 +117,15 @@ pretax_without_spill_charge_2010 = income.loc["Income Before Tax", "2010"] + 40.
 
 **The year of the spill ended in a loss, and the year after it was the best of the eleven in the chart.**
 
-The Macondo well was one of many. Everywhere else BP went on pumping and selling oil, and the oil price had recovered from the financial crisis. Without the spill, 2010 would have been an excellent year.
+The Macondo well was only one of BP's many wells. Everywhere else BP went on pumping and selling oil, and the oil price had recovered from the financial crisis. Without the spill, 2010 would have been an excellent year.
 
 I would not say that investors had simply panicked in June. An amount set aside in the accounts covers what a company can estimate at that moment, and the fines and most of the claims still had to go through the courts. The shareholders had to put a price on that part as well.
 
 ## Five Years of Judges
 
-The president's commission concluded that the disaster could have been prevented. It found mistakes by BP, by Transocean, the owner of the rig, and by Halliburton, which had done the cement work in the well. It also pointed to an explosion at BP's refinery in Texas City, where fifteen people had been killed five years earlier and investigators had already been critical of how the company dealt with safety.
+The president's commission concluded that the disaster could have been prevented. It found mistakes by BP, by Transocean, the owner of the rig, and by Halliburton, which had done the cement work in the well. It also pointed to an explosion five years earlier at BP's refinery in Texas City. Fifteen people had been killed there, and investigators had already been critical of how the company dealt with safety.
 
-In 2012 BP agreed to plead guilty to crimes over the deaths and the spill. Two years later Judge Carl Barbier in New Orleans blamed the blowout on BP's "profit-driven decisions" and found the company grossly negligent, which opened the way to a far higher fine.[^ruling] BP disagreed and said it would appeal. In the summer of 2015 it settled with the American government and the five states on the Gulf for up to $18.7 billion, spread over many years.[^settle] Bob Dudley, who had taken over from Hayward, spoke of "clarity and certainty for all parties". The shares over those years, and in the third tab up to December 2025:
+In 2012 BP agreed to plead guilty to crimes over the deaths and the spill. Two years later Judge Carl Barbier in New Orleans blamed the blowout, the sudden escape of oil and gas from the well, on BP's "profit-driven decisions" and found the company grossly negligent, which opened the way to a far higher fine.[^ruling] BP disagreed and said it would appeal. In the summer of 2015 it settled with the American government and the five states on the Gulf for up to $18.7 billion, spread over many years.[^settle] Bob Dudley, who had taken over from Hayward, spoke of "clarity and certainty for all parties". The shares over those years, and in the third tab up to December 2025:
 
 {% capture code_years %}
 ```python
@@ -154,9 +154,9 @@ end_of_2025 = rebased.loc["2025-12-31"]
 
 **The shares never got back to where they had been on the day of the explosion.**
 
-For a few years they settled well below the rest of the London market, which fits with a company that had a smaller dividend and a court case without an end date. Then, in the summer of 2014, [the oil price collapsed](/articles/oil-price-crash-2014), and that hurt every oil company. From there on the chart is about much more than the spill.
+For a few years they settled well below the rest of the London market, which fits with a company that had a smaller dividend and a court case without an end date. Then, in the summer of 2014, [the oil price collapsed](/articles/oil-price-crash-2014), and that hurt every oil company. From then on the share price reflects much more than the spill.
 
-By the end of 2015 BP had booked about $55 billion for the disaster in total. At the low point of June 2010 investors had taken off almost twice as much. They seem to have feared an even larger bill than the one BP had booked by then. In December 2025 the shares stood about a third below their level of before the explosion, while the index was more than 70% above its own. A lot happened to the oil price in those years, so I would not put that gap down to one well.
+By the end of 2015 BP had booked about $55 billion for the disaster in total. At the low point of June 2010 investors had wiped almost twice as much off BP's market value. They seem to have feared an even larger bill than the one BP had booked by the end of 2015. In December 2025 the shares stood about a third below their level of before the explosion, while the index was more than 70% above its own. A lot happened to the oil price in those years, so I would not put that gap down to one well.
 
 ## Then and Now: PG&E Could Not Pay for Its Fires
 
@@ -182,11 +182,11 @@ income = income.loc[["Revenue", "Operating Income", "Net Income", "Weighted Aver
 {% endcapture %}
 {% include ft-chart.html id="bp-then-now" src="/assets/data/article-charts.json" label="Share price of PG&E and the S&P 500, daily closing prices with 7 November 2018 set to 100, October 2018 to December 2020, and operating income and net income of PG&E per year in billions of US dollars, 2016 to 2020" code=code_then_now mcp="What were the daily closing prices of PG&E (PCG) and the S&P 500 (^GSPC) from 1 October 2018 to 31 December 2020, how far below its close of 7 November 2018 did PG&E close at its lowest, and what were its operating income, net income and weighted average shares in each year from 2016 to 2020?" %}
 
-**BP could pay from its profits and the sale of assets, and PG&E was bankrupt within three months.**
+**BP could pay from its profits and by selling assets, while PG&E was bankrupt within three months.**
 
-The claims for this fire and the ones before it were estimated at more than $30 billion, and a utility that earned less than $2 billion in a good year could never pay that. A bankruptcy court had to divide what there was. The victims were promised $13.5 billion, half of it in new PG&E shares, so people who had lost their house became part owners of the company that had caused the fire.[^pge] The old shareholders were left with a much smaller slice. Nearly four years after the fire, survivors were living in trailers and tents while they waited for the rest of their money.
+The claims for this fire and the ones before it were estimated at more than $30 billion, and a utility that earned less than $2 billion in a good year could never pay that. A bankruptcy court had to divide what there was. The victims were promised $13.5 billion, half of it in new PG&E shares, so people who had lost their homes became part owners of the company that had caused the fire.[^pge] The old shareholders were left with a much smaller slice of the company. Nearly four years after the fire, survivors were still living in trailers and tents while they waited for the rest of their money.
 
-After a disaster like this the first estimate of the bill says little, because it only holds what is known by then. I would look at how it compares with a normal year of profit, and at whether the company can agree on an amount before its cash runs out. BP was rich enough to buy itself that time. The people on the Gulf coast had some benefit from that as well, however angry they were, because a company that earns well can keep paying its claims.
+After a disaster like this the first estimate of the bill says little, because it only holds what is known by then. I would look at how the bill compares with a normal year of profit, and at whether the company can agree on an amount before its cash runs out. BP was rich enough to buy itself that time. The people on the Gulf coast had some benefit from that as well, however angry they were, because a company that earns well can keep paying its claims.
 
 [^commission]: [National Commission on the BP Deepwater Horizon Oil Spill and Offshore Drilling, report to the President, January 2011](https://www.govinfo.gov/app/details/GPO-OILCOMMISSION){:target="_blank"}
 [^bbc]: [BBC, Tony Hayward apologises for the disruption, 30 May 2010](https://www.bbc.com/news/10360084){:target="_blank"}
