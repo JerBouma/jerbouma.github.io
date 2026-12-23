@@ -30,13 +30,15 @@ cover:
 
 In 2022 US shares lost a fifth of their value after inflation, and ten-year government bonds lost a fifth as well. Every mix of the two, from all shares to all bonds, ended that year about 20% lower.
 
-Spreading money over shares and bonds lowers the risk, and a portfolio of 60% shares and 40% bonds shows it: from 1871 to 2025 its returns swung about a third less than those of shares alone. The bonds are there for the years in which shares fall, so the years in which bonds fall as well decide what the 40% is worth. In dollars, both lost money in only 5 of the 154 calendar years from 1872 to 2025. After inflation, so counting what the money could still buy, it happened in 18 of them, and in nearly all of those prices were rising fast.
+Spreading money over shares and bonds lowers the risk, and a portfolio of 60% shares and 40% bonds shows it: from 1871 to 2025 its returns swung about a third less than those of shares alone. The bonds are there for the years in which shares fall, so what the 40% is worth depends on the years in which bonds fall as well.
+
+In dollars, shares and bonds both lost money in only 5 of the 154 calendar years from 1872 to 2025. After inflation, which means counting what the money could still buy, it happened in 18 of them, and in nearly all of those prices were rising fast.
 
 I use Robert Shiller's monthly US data from January 1871 to December 2025 and the yearly returns of 16 markets from 1871 to 2020. The bonds are ordinary government bonds and every portfolio stays within one country, so the test says nothing about bonds linked to inflation or about spreading money over several countries.
 
 ## Bonds Took a Third Off the Risk
 
-Nobody knows who came up with 60/40. Steve Foerster of the Ivey Business School went looking in [In Search of the 60/40 Stock/Bond Asset Allocation Origin](https://benefitscanada.com/wp-content/uploads/sites/7/2023/11/Steve-60-40-portfolio-IIC-2023-11-12.pdf){:target="_blank"} (a talk from 2023) and ended up with the managers of balanced funds in the early 1960s. The reasoning is easier to trace. Shares bring the return, and when the economy weakens interest rates fall and the bonds go up, as a 'shock absorber' for the portfolio. Over the long run the shares pulled far ahead, and the mix gave up part of that for a calmer ride:
+Nobody knows who came up with 60/40. Steve Foerster of the Ivey Business School went looking for its origin, in [In Search of the 60/40 Stock/Bond Asset Allocation Origin](https://benefitscanada.com/wp-content/uploads/sites/7/2023/11/Steve-60-40-portfolio-IIC-2023-11-12.pdf){:target="_blank"} (a talk from 2023) and ended up with the managers of balanced funds in the early 1960s. The reasoning is easier to trace. Shares bring the return, and when the economy weakens, interest rates fall and bond prices go up, as a 'shock absorber' for the portfolio. Over the long run the shares pulled far ahead, and the mix gave up part of that for a calmer ride:
 
 {% capture code_record %}
 ```python
@@ -96,9 +98,9 @@ after_costs = (real["60/40"].iloc[-1] * 0.99 ** ((len(real) - 1) / 12)) ** (12 /
 {% endcapture %}
 {% include ft-chart.html id="sf-record" src="/assets/data/article-charts.json" label="Value after inflation of 1 dollar in US shares, ten-year bonds and a 60/40 portfolio, January 1871 to December 2025" code=code_record mcp="Using Robert Shiller's US stock market data, what were the real total return price, the long interest rate and the consumer price index in January 1871, December 1981 and December 2025?" %}
 
-Volatility measures how far returns swing around their average, and it is the usual yardstick for risk. **The bonds took about a third off the volatility of shares and a bit less than a quarter off the return.** The mix returned 5.5% a year after inflation, against 7.1% for shares alone, and over 155 years that gap added up: $1 grew to more than ten times as much in shares as in the mix. The mix did about as well before 1960 as after it, so the idea also worked on the years its inventors never looked at.
+Volatility measures how far returns swing around their average, and it is the usual yardstick for risk. **The bonds took about a third off the volatility of shares and a bit less than a quarter off the return.** The mix returned 5.5% a year after inflation, against 7.1% for shares alone, and over 155 years that gap added up: $1 grew to more than ten times as much in shares as in the mix. The mix did about as well before 1960 as after it, so the idea also held up in the years after it was thought of.
 
-For someone who holds on for ten years, the bonds did less. A decade that ended with a loss after inflation was about as common with the mix as with shares alone, around one start in ten, even though the worst decade was milder with bonds.
+For someone who holds on for ten years, the bonds helped less. A decade that ended with a loss after inflation was about as common with the mix as with shares alone, in around one in ten starting months, even though the worst decade was milder with bonds.
 
 ## When Both Fell, Prices Were Rising Fast
 
@@ -158,7 +160,7 @@ Measured in dollars, most of these losses disappear. In 1974, in the middle of t
 
 ## Inflation Hid the Second-Worst Fall
 
-Calendar years cut the long falls into pieces, and those are what a pension fund has to sit through. Measured as the distance below its earlier high, the 60/40 portfolio had its two deepest falls in very different periods:
+Calendar years cut the long falls into pieces, while a pension fund has to sit through the whole fall. Measured as the distance below its earlier high, the 60/40 portfolio had its two deepest falls in very different periods:
 
 {% capture code_falls %}
 ```python
@@ -200,11 +202,11 @@ before_inflation = pd.DataFrame({f"{high} to {low}": nominal.loc[low] / nominal.
 {% endcapture %}
 {% include ft-chart.html id="sf-falls" src="/assets/data/article-charts.json" label="Fall of a US 60/40 portfolio from its earlier high, after and before inflation, January 1871 to December 2025" code=code_falls mcp="Using Robert Shiller's US stock market data, what were the real total return price, the long interest rate and the consumer price index in December 1915, June 1920, January 1973 and December 1974?" %}
 
-**Between December 1915 and June 1920 the 60/40 portfolio lost 44% of its purchasing power, while its value in dollars went up.** Consumer prices doubled in those years, during and after the First World War. Shares and bonds lost about the same, so no mix of the two would have helped, and an investor who only looked at the account statement would not have seen the fall at all.
+**Between December 1915 and June 1920 the 60/40 portfolio lost 44% of its purchasing power, while its value in dollars went up.** Consumer prices doubled in those years, during and after the First World War. Shares and bonds lost about the same, so no mix of the two would have helped, and an investor who only looked at the account statement would have seen little of the fall.
 
-The worst fall was a different kind. From September 1929 to June 1932, in the Great Depression, shares lost about three quarters and the mix about half, because the bonds gained while prices fell. This is the crash a 60/40 investor has in mind, and the bonds did what was expected of them.
+The worst fall was of a different kind. From September 1929 to June 1932, in the Great Depression, shares lost about three quarters and the mix about half, because the bonds gained while prices fell. This is the crash a 60/40 investor has in mind, and the bonds did what was expected of them.
 
-Inflation was behind the third deep fall too, a loss of more than a third in 1973 and 1974, when the OPEC oil embargo quadrupled the price of oil, and it took until 1985 to make up for it.
+Inflation was also behind the third deep fall, a loss of more than a third in 1973 and 1974, when the OPEC oil embargo quadrupled the price of oil. It took until 1985 to make up for it.
 
 ## Abroad Both Fell More Often
 
@@ -245,7 +247,7 @@ The American return of 5.5% a year was also the highest of the 16, where the typ
 
 ## Forty Good Years Carry the Reputation
 
-Much of what is written about 60/40 rests on data from the 1980s on, and that period was exceptional. From December 1981 to December 2021 the ten-year yield fell from almost 14% to under 2%, and when yields fall, a bond that is already held goes up in price. The portfolio returned almost 8% a year after inflation in those 40 years, against less than 5% in the 111 years before. A yield that has already come down that far can't do it again.
+Much of what is written about 60/40 rests on data from the 1980s on, and that period was exceptional. From December 1981 to December 2021 the ten-year yield fell from almost 14% to under 2%, and when yields fall, a bond that is already held goes up in price. The portfolio returned almost 8% a year after inflation in those 40 years, against less than 5% in the 111 years before. A yield that has already come down that far can't fall by as much again.
 
 The second trap is in the name. The 60 and the 40 are shares of the money, and the risk is divided very differently. Edward Qian showed in [Risk Parity Portfolios](https://www.panagora.com/assets/PanAgora-Risk-Parity-Portfolios-Efficient-Portfolios-Through-True-Diversification.pdf){:target="_blank"} (PanAgora, 2005) that shares carried more than 90% of the risk of a 60/40 portfolio, and in Shiller's data it is about 95%. A balanced portfolio is mostly a smaller position in shares.
 
@@ -255,9 +257,9 @@ The third is costs, which are left out everywhere above. A cost of 1% a year tur
 
 The 60/40 portfolio did what it promises in a crash with falling prices, between 1929 and 1932 and again in the financial crisis of 2008. It failed when inflation was the problem, in the 1910s, the 1940s, the 1970s and in 2022. A strategic allocation that relies on ordinary government bonds as its only protection is therefore covered for one of the two ways in which shares have lost money.
 
-A stress test should have both. Falling shares with falling interest rates is the easy case for a balanced portfolio. The hard case has shares and bonds falling together, and the worst such years, 1917, 1974 and 2022, cost the portfolio between a fifth and more than a quarter. I would measure it after inflation, because the fall of 1915 to 1920 doesn't exist in dollars, and treat the 5.5% a year as a generous return assumption, as it comes from the best of the 16 markets.
+A stress test should include both cases. Falling shares with falling interest rates is the easy case for a balanced portfolio. The hard case has shares and bonds falling together. In the worst such years, 1917, 1974 and 2022, the portfolio lost between a fifth and more than a quarter. I would measure this after inflation, because the fall of 1915 to 1920 hardly shows in dollars. I would also treat the 5.5% a year as a generous return assumption, as it comes from the best of the 16 markets.
 
-The series to watch is inflation, with 4% as a rough line. In the years above it the 60/40 portfolio lost about 2% on average after inflation, and in the years below it the portfolio gained about 9%. That is a description of 154 years and says nothing about what inflation will do next. It would stop being useful if central banks answered higher inflation in a way that kept bond prices up, or if the bonds in the portfolio were linked to inflation. [The withdrawal plans that ran out of money](/articles/four-percent-rule) started in the years before the inflation of the 1970s, with the same two assets.
+The figure to watch is inflation, with 4% as a rough line. In the years above it the 60/40 portfolio lost about 2% on average after inflation, and in the years below it the portfolio gained about 9%. That is a description of 154 years and says nothing about what inflation will do next. It would stop being useful if central banks answered higher inflation in a way that kept bond prices up, or if the bonds in the portfolio were linked to inflation. [The withdrawal plans that ran out of money](/articles/four-percent-rule) started in the years before the inflation of the 1970s and held the same two assets.
 
 ### Data and method
 

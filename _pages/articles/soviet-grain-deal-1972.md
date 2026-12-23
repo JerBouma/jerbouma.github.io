@@ -28,9 +28,9 @@ In the summer of 1972 the American government held large stocks of wheat, and th
 
 ## A Bad Harvest and a Quiet Shopping Trip
 
-The Soviet grain harvest of 1972 came in well below that of the year before, and in early July the two governments announced that the Soviet Union could buy American grain on credit.[^gao] What the announcement did not show was how much it was going to buy. The Soviet team talked to each of the large private grain exporters on its own, and none of them knew what the others had sold. Within five weeks the Soviet Union had bought more wheat than the United States had sold abroad commercially in the whole year before, about half of the country's stock, at prices fixed in the contracts.
+The Soviet grain harvest of 1972 came in well below that of the year before, and in early July the two governments announced that the Soviet Union could buy American grain on credit.[^gao] What the announcement did not show was how much it was going to buy. The Soviet team talked to each of the large private grain exporters separately, and none of the exporters knew what the others had sold. Within five weeks the Soviet Union had bought about half of the country's stock of wheat, more than the United States had sold abroad commercially in the whole year before, at prices fixed in the contracts.
 
-Those prices were low because the government kept them low. The Department of Agriculture held an export price at the level of the years before and paid the exporters the difference with the price at home, so the more the price at home went up, the more it paid. What the sales did to the price of wheat, and to maize and soybeans:
+Those prices were low because the government kept them low. The Department of Agriculture kept the price for exports at the level of the years before. It paid the exporters the difference between that price and the price at home, so the more wheat cost at home, the more the department paid. This is what the sales did to the price of wheat, and to maize and soybeans:
 
 {% capture code_grains %}
 ```python
@@ -59,15 +59,13 @@ share_of_stock = 440 / 865
 {% endcapture %}
 {% include ft-chart.html id="ggr-grains" src="/assets/data/article-charts.json" label="Price of US hard red winter wheat in dollars per tonne, and prices of wheat, maize and soybeans with July 1972 at 100, monthly, 1970 to 1977" code=code_grains mcp="What were the monthly prices of US hard red winter wheat, maize and soybeans in the World Bank commodity price data from July 1972 to February 1974, and how many times its price of July 1972 did wheat cost in August 1973 and in February 1974?" %}
 
-**Wheat that had barely moved in price for twelve years cost three times as much a year later.**
-
-It went up in two steps. The first came in the winter after the sales, the second in the summer of 1973, when the last Soviet wheat was due to leave. Wheat is fed to animals as well as milled into flour, so maize and soybeans went the same way.
+**Wheat that had barely moved in price for twelve years cost three times as much just over a year later.** It went up in two steps. The first came in the autumn and winter after the sales, the second in the summer of 1973, when the last Soviet wheat was due to leave. Wheat is fed to animals as well as milled into flour, so maize and soybeans went the same way.
 
 The American press soon called it 'the great grain robbery'. American taxpayers had helped pay for the cheap wheat, until the department ended the subsidy in September. When the General Accounting Office looked into the sales afterwards, it found that the department had not known how much was being sold and had not tried to find out.[^gao] The traders in Chicago were caught out as well. In the middle of August wheat for delivery the next spring still traded at a price far below what farmers got when that spring came.[^luttrell]
 
 ## Bread and Meat Went Up First
 
-From the grain elevators it took only a few months to reach the shops: first bread and flour, then meat, poultry, eggs and milk. Food inflation here is the change in the food prices of the US consumer price index on the same month a year earlier. How fast food prices rose, against the rest of the shopping basket:
+From the grain elevators it took only a few months to reach the shops: first bread and flour, then meat, poultry, eggs and milk. Food inflation here is the change in the food prices of the US consumer price index on the same month a year earlier. This is how fast food prices rose, compared with the rest of the shopping basket:
 
 {% capture code_food %}
 ```python
@@ -101,15 +99,13 @@ august_alone = food_index.loc["1973-08"] / food_index.loc["1973-07"] - 1
 {% endcapture %}
 {% include ft-chart.html id="ggr-food" src="/assets/data/article-charts.json" label="Inflation of food, energy, all items and all items less food and energy in the United States, monthly, 1971 to 1976" code=code_food mcp="What was the inflation rate of food, of energy, of all items and of all items less food and energy in the consumer price index of the United States in each month from July 1972 to December 1974?" %}
 
-**In the summer of 1973 American families paid about a fifth more for their food than a year earlier.**
+**In the summer of 1973 American families paid about a fifth more for their food than a year earlier.** Prices without food and energy went up by only about 3% in that same year, so most of the rise in American inflation up to then came from the kitchen.
 
-Prices without food and energy went up by only about 3% in that same year, so most of the rise in American inflation up to then came from the kitchen.
-
-A note of caution is due on the cause. The Soviet purchases were the first thing to happen and the largest, but they were not the only one. In 1972 the world harvested less grain than the year before for the first time in a decade, with poor harvests in India, China and Australia as well. The catch of Peruvian anchovy, which is made into animal feed, fell sharply, and the dollar was devalued, which made American grain cheaper for foreign buyers.[^schnittker] The data shows the order of events and cannot split the rise among them.
+A note of caution is due on the cause. The Soviet purchases were the first thing to happen and the largest, but they were not the only cause. In 1972 the world harvested less grain than the year before for the first time in a decade, with poor harvests in India, China and Australia as well. The catch of Peruvian anchovy, which is made into animal feed, fell sharply, and the dollar was devalued, which made American grain cheaper for foreign buyers.[^schnittker] The data shows the order of events, but it can't say how much of the rise each of these caused.
 
 ## Grain Came Before Oil
 
-The inflation of the 1970s is usually told as a story about oil, and the moment it starts is October 1973, when Arab oil producers stopped selling to the United States during the war with Israel. How wheat and oil moved from the summer of the Soviet purchases:
+The inflation of the 1970s is usually told as a story about oil, and that story starts in October 1973, when Arab oil producers stopped selling to the United States during the war with Israel. This is how wheat and oil moved from the summer of the Soviet purchases:
 
 {% capture code_oil %}
 ```python
@@ -131,15 +127,13 @@ december_1977 = times.loc["1977-12"]
 {% endcapture %}
 {% include ft-chart.html id="ggr-oil" src="/assets/data/article-charts.json" label="Prices of US hard red winter wheat and crude oil with July 1972 at 100, monthly, 1970 to 1977, on a log scale" code=code_oil mcp="What were the monthly prices of US hard red winter wheat and of crude oil (average) in the World Bank commodity price data from July 1972 to December 1977, and how many times its price of July 1972 did each cost in September 1973, January 1974 and December 1977?" %}
 
-**Oil rose later than wheat, and it kept its gains where wheat gave most of them up.**
+**Oil rose later than wheat, and it kept its gains where wheat gave most of them up.** When the embargo began, wheat had been expensive for a year, while oil had risen by less than half. Oil caught up fast after that, and energy prices in the shops rose by a third within a year, so the United States was hit twice in a row. Inflation without food and energy followed later and peaked only in early 1975.
 
-When the embargo began, wheat had been expensive for a year, while oil had risen by less than half. Oil caught up fast after that, and energy prices in the shops rose by a third within a year, so the United States was hit twice in a row. Inflation without food and energy followed later and peaked only in early 1975.
-
-The difference in how the two ended lies in who supplies them. Farmers answer a high price by planting more within a season or two, and oil producers that act together don't have to. When OPEC chose not to cut its output in 2014, [the oil price halved](/articles/oil-price-crash-2014).
+The two ended differently because of who supplies them. Farmers answer a high price by planting more within a season or two, and oil producers that act together don't have to produce more. When OPEC chose not to cut its output in 2014, [the oil price halved](/articles/oil-price-crash-2014).
 
 ## The Farmers Planted Again
 
-The price had been so flat before 1972 because the government stood on both sides of it. It supported the price farmers got, paid them to keep a large part of their land idle and stored the surplus, which built up stocks that covered most of a year's use.[^luttrell] That stock is what the Soviet Union bought from, and once it was gone, nothing held the price down. How the wheat price fared before and after the deal, in dollars and after inflation:
+The wheat price had been so flat before 1972 because the government stood on both sides of it. It supported the price farmers got, paid them to keep a large part of their land idle and stored the surplus, which built up stocks that covered most of a year's use.[^luttrell] That stock is what the Soviet Union bought from, and once it was gone, nothing held the price down. This is how the wheat price fared before and after the deal, in dollars and after inflation:
 
 {% capture code_real %}
 ```python
@@ -174,15 +168,13 @@ december_2025 = wheat.loc["2025-12"] / wheat.loc["1972-07"]
 {% endcapture %}
 {% include ft-chart.html id="ggr-real" src="/assets/data/article-charts.json" label="Price of US hard red winter wheat in dollars and deflated with US consumer prices, average of 1960 to 1971 at 100, monthly, 1960 to 1977 and 1960 to 2025" code=code_real mcp="What was the monthly price of US hard red winter wheat in the World Bank commodity price data from January 1960 to December 2025, in US dollars and deflated with the consumer prices of the United States, and how much higher were both in June 1977 and in December 2025 than in July 1972?" %}
 
-**After inflation, the rise was gone within five years.**
+**After inflation, wheat was back below its old average within five years.** It took three years for the price to come down, and my reading is that it came down when the land came back. The farm bill of August 1973 dropped most of the limits on planting, and the Soviet harvest of 1973 was about back on target. The data shows the timing and can't prove the cause.
 
-It took three years for the price to come down, and my reading is that it came down when the land came back. The farm bill of August 1973 dropped most of the limits on planting, and the Soviet harvest of 1973 was about back on target. The data shows the timing and can't prove the cause.
-
-Over the longer run the deal looks like a short break in a long fall. After inflation, wheat was already getting cheaper in the 1960s, and apart from a few spikes that went on for the next fifty years. In December 2025 a tonne of American wheat cost about $240, four times its dollar price of July 1972. After inflation it cost about half as much as in the month the Soviet team started buying.
+Over the longer run the deal looks like a short break in a long fall. After inflation, wheat was already getting cheaper in the 1960s, and apart from a few spikes it kept getting cheaper for the next fifty years. In December 2025 a tonne of American wheat cost about $240, four times its dollar price of July 1972. After inflation it cost about half as much as in the month the Soviet team started buying.
 
 ## Then and Now: War Closed the Black Sea Ports in 2022
 
-Fifty years later Russia was on the other side of the wheat market. Russia and Ukraine were both large exporters when Russia invaded Ukraine in February 2022, and Ukraine's ports on the Black Sea closed. That summer an agreement signed in Istanbul, the Black Sea Grain Initiative, opened three of them again for grain.[^bsgi] How the wheat price and American food prices moved after each of the two shocks:
+Fifty years later Russia was on the other side of the wheat market. When Russia invaded Ukraine in February 2022, both countries were large exporters of wheat, and Ukraine's ports on the Black Sea closed. That summer an agreement signed in Istanbul, the Black Sea Grain Initiative, opened three of them again for grain.[^bsgi] This is how the wheat price and American food prices moved after each of the two shocks:
 
 {% capture code_then_now %}
 ```python
@@ -219,9 +211,7 @@ peak_2022 = food.loc["2022-01":"2023-12"].idxmax(), food.loc["2022-01":"2023-12"
 {% endcapture %}
 {% include ft-chart.html id="ggr-then-now" src="/assets/data/article-charts.json" label="Price of US hard red winter wheat by months since July 1972 and since January 2022, first month at 100, and US food inflation in the same months" code=code_then_now mcp="What was the monthly price of US hard red winter wheat in the World Bank commodity price data from July 1972 to June 1974 and from January 2022 to December 2023, and what was the food inflation rate of the United States in the same months?" %}
 
-**In 2022 the price rose by about two fifths and was back where it started within half a year.**
-
-Food prices in the United States rose quickly in 2022 as well, but they were already rising before the war, and the rise stayed well below that of 1973. My reading of the difference is that in 2022 the grain was there and could not sail, and everybody could see that, so the price fell back in the month the agreement was signed. In 1972 the grain left the country for good at the old price, and the people selling it found out the total afterwards. The two price lines can't show that by themselves.
+**In 2022 the price rose by about two fifths and was back where it started within half a year.** Food prices in the United States rose quickly in 2022 as well, but they were already rising before the war, and the rise stayed well below that of 1973. My reading of the difference is that in 2022 the grain was there and could not sail, and everybody could see that, so the price fell back in the month the agreement was signed. In 1972 the grain left the country for good at the old price, and the people selling it found out the total afterwards. The price lines alone can't show that.
 
 For anyone who follows a commodity that feeds into consumer prices, the price is the last place where a shortage shows. The things to watch are the stocks against a year of use, who holds them, and whether large export sales are reported when they are made. In consumer prices it helps to keep food and energy apart from the rest, because they can move a long way before the rest of the basket follows.
 
