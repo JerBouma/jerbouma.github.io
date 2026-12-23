@@ -3,8 +3,7 @@
 // _site/assets/images/medium/manifest.json becomes
 // _site/assets/images/medium/<chart id>.png in the light theme. A chart with tabs
 // is one image without the tab buttons: its tabs become panels, two side by side,
-// three as two side by side with the third full width below, four as a grid of
-// 2x2 (more: two columns, an odd last one full width). A dashboard of charts is one
+// an odd last one full width. A tab with cards takes a full row. A dashboard of charts is one
 // image (<first chart id>-grid.png). Runs on the website machine
 // (.claude/automation/medium-images.sh), which keeps the images on the
 // medium-images branch; the deploy copies them in and runs this script with
@@ -44,6 +43,13 @@ async function settle(page) {
   await page.waitForTimeout(1200);
 }
 
+// The canvas of the tab that is shown, or null when it shows cards or a table. Tabs of
+// different kinds each have their own canvas, so the first one may be a hidden tab's.
+async function shownCanvas(el) {
+  for (const canvas of await el.$$(".ft-chart__canvas")) if (await canvas.isVisible()) return canvas;
+  return null;
+}
+
 // All tabs of a chart in one image without tab buttons. Each tab is drawn at the
 // size of its panel (half the width, or the full width for an odd last one), then
 // the panels are laid out under the chart's title with the source line below.
@@ -51,8 +57,18 @@ async function composeTabs(p, el, id, tabs, context) {
   const full = 1000, half = 488;
   const shots = [];
   const buttons = await el.$$(".ft-chart__tab");
+  // cards are low and wide: beside a chart they leave half the image empty, so they get a
+  // row of their own, and an odd number of the other panels ends with a full-width one
+  const cards = [];
   for (let i = 0; i < tabs; i++) {
-    const wide = tabs % 2 === 1 && i === tabs - 1;
+    if (buttons[i]) await buttons[i].evaluate((b) => b.click());
+    await settle(p);
+    cards.push(!(await shownCanvas(el)));
+  }
+  const charts = cards.map((c, i) => (c ? -1 : i)).filter((i) => i >= 0);
+  const oddOne = charts.length % 2 === 1 ? charts[charts.length - 1] : -1;
+  for (let i = 0; i < tabs; i++) {
+    const wide = cards[i] || i === oddOne;
     await el.evaluate((e, w) => { e.style.width = w + "px"; e.style.maxWidth = "none"; }, wide ? full : half);
     if (buttons[i]) await buttons[i].evaluate((b) => b.click());
     await settle(p);
@@ -61,16 +77,15 @@ async function composeTabs(p, el, id, tabs, context) {
       subtitle: (e.querySelector(".ft-chart__subtitle") || {}).textContent || "",
     }), i);
     // a tab without a canvas (cards, a table) is shot as the chart without its head, subtitle and source
-    let target = await el.$(".ft-chart__canvas");
-    if (target && !(await target.isVisible())) target = null; // cards take the canvas' place
+    let target = await shownCanvas(el);
     let hidden = [];
     if (!target) {
-      // cards need more room than half a column, so they are drawn wider and shrunk into the panel
-      await el.evaluate((e) => { e.style.width = "760px"; });
       hidden = await el.$$(".ft-chart__head, .ft-chart__subtitle, .ft-chart__source, .ft-chart__title");
       for (const h of hidden) await h.evaluate((n) => { n.dataset.was = n.style.display; n.style.display = "none"; });
       await settle(p);
+      // the cards themselves, without the chart's frame around them
       target = el;
+      for (const grid of await el.$$(".ft-cards, .ft-kpis, .ft-compare, .ft-dupont")) if (await grid.isVisible()) { target = grid; break; }
     }
     // a clip of the page, not the element's own screenshot, which waits for the element to be stable and timed out
     const at = await target.boundingBox();
@@ -97,7 +112,7 @@ async function composeTabs(p, el, id, tabs, context) {
       #card{width:${full}px;box-sizing:border-box;padding:22px 24px 16px;background:#fff;border:1px solid #e2e8f0;border-radius:14px}
       h1{margin:0 0 6px;font-size:20px;font-weight:700}
       .top{margin:0 0 12px}
-      .g{display:grid;grid-template-columns:1fr 1fr;gap:18px 24px}
+      .g{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:dense;gap:18px 24px}
       .w{grid-column:1/-1}
       .c{margin:0;font-weight:600;font-size:15px;color:#334155}
       .s{margin:2px 0 6px;font-size:13px;color:#64748b}
