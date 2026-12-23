@@ -16,7 +16,7 @@ series: ideas
 standfirst: "If bad years are made up for later, shares are less risky over a decade than their yearly swings suggest. Over 155 years of US data, that case is weaker than it looks."
 key_points:
   - "Over ten-year holding periods, the yearly return on US shares after inflation varied about a sixth less than it would have if every year stood on its own."
-  - "All of that came before 1946, the years of the Great Depression. After the war, US ten-year returns varied slightly more than independent years would give."
+  - "All of that came before 1946, a period that includes the Great Depression. After the war, US ten-year returns varied slightly more than independent years would give."
   - "About one in eight random histories of the same 155 years looks just as mean-reverting, so the US result could simply be chance."
 cover:
   image: /assets/images/articles/stock-returns-mean-reversion/cover.jpg
@@ -28,11 +28,11 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-Shares swing a lot from one year to the next. From 1871 to 2025 the yearly return on US shares after inflation was typically about 18% above or below its average. Over a decade, good and bad years partly cancel out, so the average return per year is far less uncertain, and that holds even if every year is independent of the one before.
+Shares swing a lot from one year to the next. From 1871 to 2025 the yearly return on US shares after inflation was typically about 18 percentage points above or below its average. Over a decade, good and bad years partly cancel out, so the average return per year is far less uncertain, and that holds even if every year is independent of the one before.
 
-The question is whether more than that happens. Do stock returns revert to the mean, so that a bad stretch makes a good one more likely? In the US data it looks that way at first, as ten-year returns varied less than independent years would allow. But all of it sits in the years before 1946, just after the Second World War, and about one in eight random histories of the same length, in which no year has anything to do with the one before, looks just as mean-reverting.
+The question is whether more than that happens. Do stock returns revert to the mean, so that a bad stretch makes a good one more likely? In the US data it looks that way at first, as ten-year returns varied less than independent years would give. But all of that comes from the years before 1946, up to the end of the Second World War. Also, about one in eight random histories of the same length looks just as mean-reverting, although in those no year has anything to do with the one before.
 
-This matters because long-horizon risk models for pensions and insurance scale one-year risk to ten years with the square-root-of-time rule, which assumes independent years. I use Robert Shiller's monthly US stock market data from 1871 to 2025 and the yearly returns of 16 markets in the Jordà-Schularick-Taylor Macrohistory Database, 1870 to 2020.
+This matters because long-horizon risk models for pensions and insurance scale one-year risk to ten years with the square-root-of-time rule. It multiplies one-year risk by the square root of ten and assumes independent years. I use Robert Shiller's monthly US stock market data from 1871 to 2025 and the yearly returns of 16 markets in the Jordà-Schularick-Taylor Macrohistory Database, 1870 to 2020.
 
 ## Ten-Year Returns Varied Less Than Independent Years Allow
 
@@ -64,11 +64,11 @@ variance_ratio_ten_years = (spread[10] / random_walk[9]) ** 2
 {% endcapture %}
 {% include ft-chart.html id="mrv-spread" src="/assets/data/article-charts.json" label="Standard deviation of the return per year after inflation of US shares over holding periods of 1 to 30 years against a random walk, 1871 to 2025" code=code_spread mcp="Using Robert Shiller's US stock market data, what was the real total return price of the S&P Composite index in December of 1875, 1885, 1895, 1905, 1915, 1925, 1935, 1945, 1955, 1965, 1975, 1985, 1995, 2005, 2015 and 2025?" %}
 
-**Over ten years the return per year varied by about 4.8%, where independent years would give 5.7%, so about a sixth less.** The variance ratio, which the rest of this article uses, puts this in one number: it compares the variance of ten-year returns with what independent years would give. A ratio of 1 means no mean reversion and a ratio below 1 means some. For US shares over ten years it was 0.70.
+**Over ten years the return per year varied by about 4.8%, where independent years would give 5.7%, so about a sixth less.** The variance ratio, which the rest of this article uses, puts this in one number: variance is the spread squared, and the ratio divides the variance of ten-year returns by what independent years would give. A ratio of 1 means no mean reversion and a ratio below 1 points to some. For US shares over ten years it was 0.70.
 
 ## A Bad Decade Tended to Come Before a Better One
 
-Eugene Fama and Kenneth French came at it from the other side in [Permanent and Temporary Components of Stock Prices](https://doi.org/10.1086/261535){:target="_blank"} (Journal of Political Economy, 1988). They asked whether a poor few years were followed by a better few. Over 1871 to 2025 the answer depends on how far you look back:
+Eugene Fama and Kenneth French came at the question from the other side in [Permanent and Temporary Components of Stock Prices](https://doi.org/10.1086/261535){:target="_blank"} (Journal of Political Economy, 1988). They asked whether a poor few years were followed by a better few. Over 1871 to 2025 the answer depends on how far you look back:
 
 {% capture code_slope %}
 ```python
@@ -99,9 +99,9 @@ slopes = pd.DataFrame(slopes).T
 {% endcapture %}
 {% include ft-chart.html id="mrv-slope" src="/assets/data/article-charts.json" label="Slope of the return after inflation of US shares over the next 1 to 10 years on the return over the past 1 to 10 years, 1871 to 2025" code=code_slope mcp="Using Robert Shiller's US stock market data, what was the real total return price of the S&P Composite index in December of 1919, 1929, 1939, 1949, 1989, 1999, 2009 and 2019?" %}
 
-**Over ten years the link was clear: a decade 10 percentage points above average was followed by one about 3.6 points below it.** The past decade explained a little over an eighth of the next.
+**Over ten years the link was clear: a decade 10 percentage points above average was followed by one about 3.6 points below it.** The past decade explained a little over an eighth of the differences in the next decade's return.
 
-Over the three to five years Fama and French studied, the link was so weak that it could simply be chance. The longer data keeps the direction of their result and loses most of its size.
+Over the three to five years Fama and French studied, the link was so weak that it could simply be chance. The longer data points the same way as their result, but the effect is much smaller.
 
 ## The Pattern Ended After the Second World War
 
@@ -135,13 +135,13 @@ ratios = pd.DataFrame({label: variance_ratios(log_price.loc[start:end].to_numpy(
 {% endcapture %}
 {% include ft-chart.html id="mrv-split" src="/assets/data/article-charts.json" label="Variance ratio of US stock returns over 1 to 15 years, 1871 to 1945 and 1946 to 2025" code=code_split mcp="Using Robert Shiller's US stock market data, what was the real total return price of the S&P Composite index in December of 1925, 1928, 1932, 1935, 1937, 1942 and 1945?" %}
 
-**Before 1946 the ten-year variance ratio was 0.45, less than half of what independent years give, and from 1946 to 2025 it was 1.10, slightly above it.** After the war there was no mean reversion in US shares at all.
+**Before 1946 the ten-year variance ratio was 0.45, less than half of the 1 that independent years give, and from 1946 to 2025 it was 1.10, slightly above 1.** Over ten years there was no mean reversion in US shares after the war.
 
-The years before 1946 hold the Great Depression. With dividends and after inflation, US shares lost about three quarters of their value from their peak in September 1929 to the summer of 1932, and by late 1936 they were back above the 1929 peak. One fall and recovery of that size does a lot of the work in a 75-year sample. That is my reading: the data shows where the low ratio sits, not why.
+The years before 1946 include the Great Depression. With dividends and after inflation, US shares lost about three quarters of their value from their peak in September 1929 to the summer of 1932, and by late 1936 they were back above the 1929 peak. One fall and recovery of that size weighs heavily in 75 years of data. That is my reading, as the data shows where the low ratio sits but not why.
 
 ## Other Markets Did Not Follow the US Split
 
-The same ten-year test on 16 markets, with yearly returns after inflation in each market's own currency, split at the same year:
+To see whether this was only an American story, I ran the same ten-year test on 16 markets, with yearly returns after inflation in each market's own currency, split at the same year:
 
 {% capture code_markets %}
 ```python
@@ -172,15 +172,15 @@ markets = pd.DataFrame({
 {% endcapture %}
 {% include ft-chart.html id="mrv-markets" src="/assets/data/article-charts.json" label="Ten-year variance ratio of stock returns after inflation in 16 markets, 1870 to 1945 and 1946 to 2020" code=code_markets mcp="Using the long-run asset returns of the Jorda-Schularick-Taylor Macrohistory Database (accept the non-commercial licence), what was the real total return on equity of the United States, the United Kingdom, Germany, Denmark and Japan in each year from 2001 to 2020?" %}
 
-**After the war most markets did show some mean reversion, and the United States was one of the few that did not.** Twelve of the 16 had a ratio below 1 from 1946 to 2020, with Denmark and Germany lowest. Before the war the markets were split about evenly.
+**After the war most markets did show some mean reversion, and the United States was one of the few that did not.** Twelve of the 16 had a ratio below 1 from 1946 to 2020, with Denmark and Germany lowest. Before 1946 the markets were split about evenly between ratios below and above 1.
 
-The mean reversion elsewhere is modest, though: in only 75 years a ratio a little below 1 comes up by chance as well, and the markets move together, so 16 of them are not 16 separate tests.
+The evidence from elsewhere is weak, though. With only 75 years of data, a ratio below 1 comes up by chance as well, and the markets move together, so 16 of them are not 16 separate tests.
 
 ## Chance Alone Can Look Like Mean Reversion
 
-The first trap is in the measure itself: over a long horizon in a short sample, the variance ratio tends to fall below 1 even when every year is independent. Matthew Richardson showed in [Temporary Components of Stock Prices: A Skeptic's View](https://doi.org/10.1080/07350015.1993.10509948){:target="_blank"} (Journal of Business & Economic Statistics, 1993) that the patterns behind the 1988 papers "should be expected under the null hypothesis of serial independence", building on his work with James Stock in [Drawing Inferences From Statistics Based on Multiyear Asset Returns](https://doi.org/10.1016/0304-405X(89)90086-X){:target="_blank"} (Journal of Financial Economics, 1989).
+The first trap is in the measure itself: over long holding periods in a short sample, the variance ratio tends to fall below 1 even when every year is independent. Matthew Richardson showed in [Temporary Components of Stock Prices: A Skeptic's View](https://doi.org/10.1080/07350015.1993.10509948){:target="_blank"} (Journal of Business & Economic Statistics, 1993) that the patterns behind the 1988 papers "should be expected under the null hypothesis of serial independence". In other words, they are what you would expect to see when years are independent. The paper built on earlier work with James Stock in [Drawing Inferences From Statistics Based on Multiyear Asset Returns](https://doi.org/10.1016/0304-405X(89)90086-X){:target="_blank"} (Journal of Financial Economics, 1989).
 
-To see what chance does, I built 5,000 random histories by drawing the calendar years from 1872 to 2025 in random order. Each has the same ups and downs within a year, but no link from one year to the next. Chance alone already pushes the ratio below 1 over long horizons, and US shares went further:
+To see what chance does, I built 5,000 random histories by drawing calendar years from 1872 to 2025 at random, so a year can appear more than once. Each has the same ups and downs within a year, but no link from one year to the next. Chance alone already pushes the ratio below 1 over long holding periods, and US shares went lower still:
 
 {% capture code_null %}
 ```python
@@ -235,15 +235,15 @@ share_slope_as_low = (slopes <= ten_year_slope(log_price)).mean()
 
 Over 30 years the gap is harder to put down to chance, as only about one random history in a hundred came that low. But 155 years hold only five separate 30-year periods, so I wouldn't build much on it.
 
-The second trap is the overlap. A ten-year return starting in one month shares almost all of its years with the one starting a month later, so 155 years hold only about 15 separate decades. That makes the link between one decade and the next look surer than it is: about one in eleven random histories showed one at least as strong. The same goes for the low ratio before 1946.
+The second trap is the overlap. A ten-year return starting in one month shares almost all of its months with the one starting a month later, so 155 years hold only about 15 separate decades. That makes the link between one decade and the next look surer than it is: about one in eleven random histories showed one at least as strong. The same goes for the low ratio before 1946, which random histories of 75 years matched about as often.
 
 ## What This Means for a Long-Horizon Risk Model
 
-Over 155 years, US shares were less risky over a decade than the square-root rule says. If that held for the future, a model that scales one-year risk to ten years would put the swings of the return per year over a decade at 5.7% where US shares showed 4.8%, and a pension fund or insurer would hold more capital against shares than it needs.
+Over 155 years, US shares were less risky over a decade than the square-root rule says. If that held for the future, a model that scales one-year risk to ten years would expect the return per year over a decade to swing by 5.7%, where US shares showed 4.8%. A pension fund or insurer relying on it would then hold more capital against shares than it needs.
 
-**I don't think the data supports building that in.** About one in eight random histories shows as much, the whole effect sits before 1946, and after the war US ten-year returns varied slightly more than independent years would give. Other markets show a different split again. For US shares, independent years and the square-root rule are the defensible central case, and mean reversion is better kept as a scenario to test.
+**I don't think the data supports building that in.** About one in eight random histories shows as much, the whole effect sits before 1946, and after the war US ten-year returns varied slightly more than independent years would give. Other markets also split differently. For US shares, I would keep independent years and the square-root rule as the central case, and use mean reversion as a scenario to test.
 
-The things to watch are the variance ratio of your own market over long rolling windows and the valuation measures through which any mean reversion would have to work, such as CAPE and the dividend yield. All of it is after inflation and before costs and taxes.
+The things to watch are the variance ratio of your own market over long rolling windows and the valuation measures through which any mean reversion would have to work, such as CAPE (the price divided by ten years of average earnings) and the dividend yield. All figures here are after inflation and before costs and taxes.
 
 ### Data and method
 
