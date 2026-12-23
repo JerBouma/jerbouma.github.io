@@ -32,7 +32,7 @@ Neither of them would trade shares again that summer, or that autumn. This is th
 
 London's trouble was credit. Members of the Stock Exchange had bought securities for clients on the Continent with money borrowed from London banks. When the stock exchanges of Europe shut, those clients could neither sell nor send money. The banks then demanded their loans back, and the only way for the members to repay them was to sell securities in London at whatever price was offered. The committee of the Stock Exchange closed it that Friday morning, for the first time in its history, to stop its own members from failing.[^roberts]
 
-The Bank of England raised its main interest rate the same day and again on the Saturday, to 10%, to hold on to its gold. The government then answered with money and time. It added three days to the bank holiday of the first Monday in August and allowed debts to be paid later, a so-called moratorium that ran into the autumn. It also had the Treasury issue its own £1 notes, so that people who wanted cash could get it. All of this shows in the amount of money in the United Kingdom, counted as notes and coin plus the balances banks keep at the Bank of England:
+The Bank of England raised its main interest rate the same day and again on the Saturday, to 10%, to hold on to its gold. The government then answered with money and time. It added three days to the bank holiday of the first Monday in August and allowed debts to be paid later, a so-called moratorium that ran into the autumn. It also had the Treasury issue its own £1 notes, so that people who wanted cash could get it. The amount of money in the United Kingdom jumped that year, counted as notes and coin plus the balances banks keep at the Bank of England:
 
 {% capture code_london_money %}
 ```python
@@ -55,13 +55,13 @@ growth_before = (money.loc["1913", "Monetary base"] / money.loc["1908", "Monetar
 
 **In a single year that money grew by about two fifths, far faster than in the years before.**
 
-Most of that rise came from the rescue. The banks reopened without a run, a rush by savers to take their money out, and the Bank cut its rate again within days. The government also promised to carry any loss the Bank made on the bills of exchange it took over from the City, London's financial district. These bills were short-term promises to pay, used to finance trade, and by late November the Bank held about £120 million of them.[^bills] For the Stock Exchange this was not enough. The loans against securities were still outstanding, and the exchange stayed shut for the rest of 1914.
+Most of that rise came from the rescue. The banks reopened without savers rushing to take their money out, and the Bank cut its rate again within days. The government also promised to carry any loss the Bank made on the bills of exchange it took over from the City, London's financial district. These bills were short-term promises to pay, used to finance trade, and by late November the Bank held about £120 million of them.[^bills] For the Stock Exchange this was not enough. The loans against securities were still outstanding, and the exchange stayed shut for the rest of 1914.
 
 ## New York Closed to Keep Its Gold
 
 New York closed for a different reason. The United States owed money to the rest of the world in 1914, and foreigners held billions of dollars of American railway shares and bonds.[^silber] At the end of July those foreigners were selling, changing the dollars into gold and shipping it home. A country that owes abroad and has to pay in something it cannot print, such as gold, can run out of it, which is the same problem as [Mexico's reserves running out in the Tequila crisis of 1994](/articles/tequila-crisis-1994).
 
-By that Friday morning every other large exchange was shut. Opening would have made New York 'the only market in which a world panic could vent itself', as the president of the exchange, H. G. S. Noble, wrote a year later. Its governors therefore kept the doors closed.[^noble] Next to that, Treasury Secretary William McAdoo had emergency currency issued to the banks, and the Federal Reserve Banks, created by law the year before, opened for business in the middle of November.
+By that Friday morning every other large exchange was shut. Opening would have made New York 'the only market in which a world panic could vent itself', as the president of the exchange, H. G. S. Noble, wrote a year later. To avoid that, its governors kept the doors closed.[^noble] Next to that, Treasury Secretary William McAdoo had emergency currency issued to the banks, and the Federal Reserve Banks, created by law the year before, opened for business in the middle of November.
 
 Brokers did not stop dealing altogether. A market formed in New Street, just behind the exchange, where shares changed hands below their July prices.[^newstreet] The exchange itself came back in steps from late November, first for bonds and then for shares, with minimum prices below which nobody could deal. It kept those until the spring. Share prices in New York before and after the closure, with the months without trading left empty:
 
@@ -135,7 +135,7 @@ Nobody could have known that on 31 July. My reading is that the closure bought N
 
 ## London Reopened Into a Country Paying for a War
 
-London opened again in the first days of January 1915, in a country that had been at war for five months, and under rules agreed with the Treasury.[^rules] Deals had to be paid in cash, London's minimum prices could not be lowered without the Treasury's consent, and nobody could deal in newly issued securities the Treasury had not approved. The government needed the country's savings for itself. Share prices in London and New York at the end of each year, both set to 100 at the end of 1913:
+London opened again in the first days of January 1915, in a country that had been at war for five months, and under rules agreed with the Treasury.[^rules] Deals had to be settled at once, London's minimum prices could not be lowered without the Treasury's consent, and nobody could deal in newly issued securities the Treasury had not approved. The government needed the country's savings for itself. Share prices in London and New York at the end of each year, both set to 100 at the end of 1913:
 
 {% capture code_reopening %}
 ```python
