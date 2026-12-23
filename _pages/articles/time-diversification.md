@@ -16,7 +16,7 @@ series: ideas
 standfirst: "Holding more shares when the horizon is long rests on the idea that losses wash out over time. US history backs that up, but most other stock markets don't."
 key_points:
   - "In US data since 1871, shares lost money after inflation in about three of ten single years and in only one twenty-year period, while a government bond still lost in about a quarter of twenty-year periods."
-  - "A long horizon made a loss less likely but the end amount harder to predict, and insuring shares against falling short of a safe return got more expensive the longer the horizon."
+  - "A long horizon made a loss less likely but the end amount harder to predict. Insuring shares against earning less than a safe interest rate also got more expensive the longer the horizon."
   - "Across 16 markets, about one in eight twenty-year periods lost money after inflation, in France almost half of them, and a losing twenty years cost more than two fifths of the money on average."
 cover:
   image: /assets/images/articles/time-diversification/cover.jpg
@@ -30,9 +30,9 @@ cover:
 
 Between 1871 and 2025, US shares lost money after inflation in about three of every ten one-year holding periods. Over twenty years that happened only once, from June 1901 to June 1921, and by a fraction of a percent a year.
 
-Do stocks get safer the longer you hold them? In the US data the chance of a loss fell with every year added, and from 21 years on it was zero. That fits what any textbook says: over long periods shares earn more than bonds, and patience makes a loss less likely. Outside the United States it often went differently. Across 16 markets, about one in eight twenty-year periods still lost money after inflation, and the amount at stake grew with the horizon.
+Do stocks get safer the longer you hold them? In the US data the chance of a loss fell with almost every year added, and from 21 years on it was zero. That fits what any textbook says: over long periods shares earn more than bonds, and patience makes a loss less likely. Outside the United States it often went differently. Across 16 markets, about one in eight twenty-year periods still lost money after inflation, and the amount at stake grew with the horizon.
 
-This matters because the idea, called time diversification, is behind target-date funds, the glide paths of pension plans and the advice that young savers can carry more equity. The test here is only about time, with all the money in one country's stock market, so it says nothing against spreading money over countries or asset classes. I use Robert Shiller's monthly US stock market data from 1871 to 2025 and the yearly returns of 16 markets in the Jordà-Schularick-Taylor Macrohistory Database, 1871 to 2020.
+This matters because a lot of advice rests on the idea, called time diversification. Target-date funds hold fewer shares as your retirement gets closer, pension plans follow similar schedules (their glide paths), and young savers are told that they can hold more shares. The test here is only about time, with all the money in one country's stock market, so it says nothing against spreading money over countries or asset classes. I use Robert Shiller's monthly US stock market data from 1871 to 2025 and the yearly returns of 16 markets in the Jordà-Schularick-Taylor Macrohistory Database, 1871 to 2020.
 
 ## A Real Loss Over 20 Years Happened Once
 
@@ -150,9 +150,9 @@ put_cost = pd.Series({years: norm.cdf(volatility * np.sqrt(years) / 2) - norm.cd
 {% endcapture %}
 {% include ft-chart.html id="td-wealth" src="/assets/data/article-charts.json" label="Lowest and highest end value of one dollar in US shares after inflation over holding periods of 1 to 30 years, 1871 to 2025" code=code_wealth mcp="Using Robert Shiller's US stock market data, what was the real total return price of the S&P Composite index in June 1901, June 1921, September 1929 and September 1949?" %}
 
-**The longer the horizon, the wider the range of what a dollar in shares became after inflation.** After 30 years the worst period had turned it into less than $2 and the best into almost $24. Most of that widening sits on the side of the gains, but the worst case improved only slowly, and the worst ten years still cost almost half the money. An investor with a long horizon was far less likely to lose, and at the same time far less sure of the end amount.
+**Over longer horizons, the range of what a dollar in shares became after inflation got much wider.** After 30 years the worst period had turned it into less than $2 and the best into almost $24. Most of that widening sits on the side of the gains, but the worst case improved only slowly, and the worst ten years still cost almost half the money. An investor with a long horizon was far less likely to lose, and at the same time far less sure of the end amount.
 
-Bodie's insurance puts a price on that uncertainty. A put option, which here pays out when shares earn less than the safe interest rate, would have cost about 7% of the money for one year and close to 40% for 30 years, in the Black-Scholes model he used. A pension fund that holds shares and promises a minimum return pays more for that promise the longer it runs.
+Bodie's insurance puts a price on that uncertainty. The insurance is a put option, which here pays out when shares earn less than the safe interest rate. In the Black-Scholes model that Bodie used, the standard formula for pricing options, it would have cost about 7% of the money for one year and close to 40% for 30 years. A pension fund that holds shares and promises a minimum return pays more for that promise the longer it runs.
 
 ## Most Other Markets Had Losing Twenty-Year Periods
 
@@ -193,7 +193,7 @@ Those long losses were also large. A losing year cost about a seventh of the mon
 
 ## Dividends and a Few Long Swings Carry the US Result
 
-The first trap is the dividend. The US result holds only when every dividend is reinvested, and a price index on its own tells a different story:
+The first trap is the dividend. The US result holds only when every dividend is reinvested. A price index on its own, which leaves dividends out, tells a different story:
 
 {% capture code_rolling %}
 ```python
@@ -231,7 +231,7 @@ after_costs = {cost: (log_twenty - 20 * np.log1p(cost) < 0).mean() for cost in (
 
 **Without dividends, about a quarter of twenty-year periods lost money after inflation.** Next to that, costs eat into the result: after a yearly charge of 2%, about one in fifteen twenty-year periods lost money. An investor who took the dividends out, or paid an active fee, had a far less safe twenty years than the headline suggests.
 
-The second trap is the count itself. A twenty-year period that starts in one month shares almost all of its years with the one that starts a month later, so 155 years hold only seven separate twenty-year spans. Three of the slow swings came close to zero, the twenty years from 1912, from 1929 and from 1962, so "never lost over 20 years" rests on a few episodes that ended just above the line. Ľuboš Pástor and Robert Stambaugh make a wider point in [Are Stocks Really Less Volatile in the Long Run?](https://doi.org/10.1111/j.1540-6261.2012.01722.x){:target="_blank"} (Journal of Finance, 2012): once the uncertainty about the expected return itself is counted, "stocks are substantially more volatile over long horizons from an investor's perspective", even with two centuries of data.
+The second trap is the count itself. A twenty-year period that starts in one month shares almost all of its years with the one that starts a month later, so 155 years hold only seven separate twenty-year spans. Apart from the one loss, three more of those slow swings came close to zero: the twenty years from 1912, from 1929 and from 1962. So "almost never lost over 20 years" rests on a few episodes that ended just above the line. Ľuboš Pástor and Robert Stambaugh make a wider point in [Are Stocks Really Less Volatile in the Long Run?](https://doi.org/10.1111/j.1540-6261.2012.01722.x){:target="_blank"} (Journal of Finance, 2012): once the uncertainty about the expected return itself is counted, "stocks are substantially more volatile over long horizons from an investor's perspective", even with two centuries of data.
 
 ## What This Means for a Long-Horizon Allocation
 
@@ -239,7 +239,7 @@ Over 155 years of US data the chance of losing money after inflation fell from a
 
 I don't think that supports the stronger claim that shares become safe. The end amount got harder to predict, insurance against a shortfall got more expensive, and across 16 markets about one in eight twenty-year periods lost money. The US result also leans on reinvested dividends, low costs and a handful of separate twenty-year spans. For a pension fund, an insurer or a target-date glide path, my reading is that a long horizon does support holding shares, as long as the model also carries the smaller chance of a much larger loss.
 
-The numbers to watch are the share of losing periods in your own market, measured on total return after costs and inflation, the range of end amounts at the horizon you promise and what it costs to insure a minimum over it. All figures here are before taxes.
+I would watch three numbers. The first is the share of losing periods in your own market, measured on total return (price changes and dividends) after costs and inflation. The others are the range of end amounts at the horizon you promise, and what it costs to insure a minimum over that horizon. All figures here are before taxes.
 
 ### Data and method
 

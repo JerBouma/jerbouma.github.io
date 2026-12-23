@@ -31,7 +31,7 @@ Two and a half years later General Motors and Chrysler, the other two of Detroit
 
 Ford needed money for a plan that would make it smaller. It was closing factories and paying workers to leave, and its car business was spending far more cash than it brought in. Late in November, less than three months after Mulally arrived, Ford said it would borrow about $18 billion, for the restructuring and as protection against a recession or another unexpected event.[^announce]
 
-It ended up with more than $23 billion, in the form of a loan, a bond that could be swapped for shares and a credit line it could draw on later. To get it, Ford did something it had never done before. It gave the banks a claim on most of its American factories, on its shares in Ford Credit, its financing arm, and in Volvo, the Swedish carmaker it owned at the time, and on its trademarks, among them the Blue Oval, the logo on every Ford.[^pledge] "We weren't just pledging an asset, we were pledging our heritage," Bill Ford said about it later.[^billford]
+It ended up with more than $23 billion, in the form of a loan, a bond that could be swapped for shares and a credit line it could draw on later. To get it, Ford did something it had never done before. It gave the banks a claim on most of its American factories and on its trademarks, among them the Blue Oval, the logo on every Ford. It also pledged its shares in Ford Credit, its financing arm, and in Volvo, the Swedish carmaker it owned at the time.[^pledge] "We weren't just pledging an asset, we were pledging our heritage," Bill Ford said about it later.[^billford]
 
 With a credit rating as poor as Ford's, the company was in no position to choose its terms, but the timing was on its side. Lenders ask a company for a higher interest rate than they ask the government, and that extra, the credit spread, rises when they get nervous. At the end of 2006 they were hardly nervous at all:
 
@@ -49,7 +49,7 @@ baa = spreads["Baa"]
 {% endcapture %}
 {% include ft-chart.html id="f06-spread" src="/assets/data/article-charts.json" label="The yield on Moody's Baa corporate bonds minus the 10-year US Treasury yield, monthly, 2004 to 2010" code=code_spread mcp="What was the spread of Moody's Baa corporate bonds over the 10-year US Treasury every month from January 2004 to December 2010?" %}
 
-**Two years later lenders asked companies with a decent rating more than three times as much extra.**
+**Two years later, lenders asked companies with a decent rating for more than three times as much extra.**
 
 Ford's rating was far below theirs, so a loan like Ford's would have been very hard to get by the end of 2008. By then the debt of Ford's own car business traded at about a third of what Ford owed on it, a sign that many investors expected it to go the way of the other two. I wrote about what that extra yield has paid for over the years in [what credit spreads pay for](/articles/credit-spread-default-history).
 
@@ -80,11 +80,11 @@ total_debt = balance.loc["Total Debt"] / 1e9
 {% endcapture %}
 {% include ft-chart.html id="f06-cash" src="/assets/data/article-charts.json" label="Cash and debt of Ford's car business at the end of each year from 2005 to 2012, and its operating cash flow per year from 2004 to 2011, in billions of dollars" code=code_cash mcp="What was the total debt of Ford, including Ford Credit, at the end of each year from 2005 to 2012?" %}
 
-**By the end of 2008 Ford had little more cash than it had borrowed two years earlier.**
+**By the end of 2008 Ford had little more cash than the loan and the bond of 2006 had brought in.**
 
 Its operations alone used close to $20 billion that year. Without the loan and the bond of 2006, by simple arithmetic, only about $1.5 billion would have been left. That assumes Ford would have done everything else the same, and without the money it would probably have cut harder and sold Volvo sooner. Still, I don't see how it could have filled a gap of that size in 2008 without the government. Early in 2009 Ford also drew on its credit line, and every bank paid its part except one, a subsidiary of Lehman Brothers, which had gone bankrupt itself.
 
-In November and December 2008 the chief executives of the three companies went to Washington to ask Congress for help. Mulally asked for a credit line as a safety net, in case things got worse, which Ford never received and in the end never needed. He supported help for GM and Chrysler as well, because the three shared most of their suppliers, and if the other two went down, those suppliers could have taken Ford with them.[^senate] GM ended up with about $51 billion from the Treasury.[^gm] Ford's help from the government was far smaller and less direct: the Federal Reserve held part of the short-term debt of Ford Credit, and in 2009 the Department of Energy agreed to lend Ford money to build more efficient cars.
+In November and December 2008 the chief executives of the three companies went to Washington to ask Congress for help. Mulally asked for a credit line as a safety net, in case things got worse, which Ford never received and in the end never needed. He supported help for GM and Chrysler as well, because the three shared most of their suppliers. If the other two went down, their fall could have taken those suppliers, and then Ford, down with them.[^senate] GM ended up with about $51 billion from the Treasury.[^gm] Ford's help from the government was far smaller and less direct: the Federal Reserve held part of the short-term debt of Ford Credit, and in 2009 the Department of Energy agreed to lend Ford money to build more efficient cars.
 
 ## The First Profit Came From Its Own Debt
 
@@ -200,7 +200,7 @@ I think Ford was partly lucky. It needed cash for its restructuring anyway, and 
 
 **How the series is built:** both companies have fiscal years that end on 31 December. The figures of the car business are those that Ford first reported for each year, typed over from its annual reports, because the statements of data providers add Ford Credit to them. Share prices are adjusted for splits and leave out dividends.
 
-**What I did to it:** prices are set to 100 on a start date and shown per week or per month. The cash of 2008 without the borrowing is $13.4 billion minus the bond of $4.95 billion and the loan of $7 billion. The value of the company is the rise in the share price (1.97) times the rise in the average number of shares (1.84).
+**What I did to it:** prices are set to 100 on a start date and shown per week or per month. The cash of 2008 without the borrowing is $13.4 billion minus the bond of $4.95 billion and the loan of $7 billion. The rise in the value of the company is the rise in the share price (1.97) times the rise in the average number of shares (1.84).
 
 **Limits:** nobody knows what Ford would have done without the money, and the calculation leaves out the interest it paid on it. Old GM and Chrysler have no share prices in the data, so the comparison with them is in the text only.
 
