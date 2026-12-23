@@ -24,9 +24,9 @@ cover:
   license: "https://creativecommons.org/licenses/by-sa/4.0/"
 ---
 
-On 3 February 2022 shares in Meta Platforms fell by about a quarter in one day. The evening before, the company had said that Facebook had fewer daily users than in the quarter before, for the first time in its history, that Apple's new privacy rules would cost it about $10 billion of advertising in the coming year, and that the business building its headsets and the metaverse had lost more than $10 billion in 2021.[^q4-2021] More than $230 billion of market value was gone by the close, the largest loss for any listed company in a single day up to then.[^cbs]
+On 3 February 2022 shares in Meta Platforms fell by about a quarter in one day. The evening before, the company had said that Facebook had fewer daily users than in the quarter before, for the first time in its history. It also said that Apple's new privacy rules would cost it about $10 billion of advertising in the coming year, and that the business building its headsets and the metaverse had lost more than $10 billion in 2021.[^q4-2021] More than $230 billion of market value was gone by the close, the largest loss for any listed company in a single day up to then.[^cbs]
 
-What happens when a company that earns a fortune from one business decides to spend a good part of it on the next one, before anyone knows whether that next one will exist? For Meta, 2022 was the year its revenue stood still while its costs kept rising, and by November its shares had lost about three quarters of their value. Then the company cut its staff by a fifth, and in 2023 the shares almost tripled. The figures here are Meta's accounts from 2017 and its share price from the end of 2020, set against the S&P 500.
+What happens when a company that earns a fortune from one business decides to spend a good part of it on the next one, before anyone knows whether that next one will exist? For Meta, 2022 was the year its revenue stood still while its costs kept rising, and by November its shares had lost about three quarters of their value since the record of September 2021. Then the company cut its staff by a fifth, and in 2023 the shares almost tripled. The figures here are Meta's accounts from 2017 and its share price from the end of 2020, set against the S&P 500.
 
 ## A New Name for a Bet on Headsets
 
@@ -84,7 +84,7 @@ Meta was still very profitable through all of this, with more than $20 billion o
 
 ## Servers While Sales Stood Still
 
-The largest increase in spending had little to do with headsets. In 2022 Meta nearly doubled what it spent on buildings and equipment, mostly data centres and the servers in them. Part of that went to the artificial intelligence that chooses which posts and ads each user sees, which Meta needed to compete with TikTok's short videos and to win back some of what Apple's rules had cost. For an investor, it all came out of the same cash:
+The largest increase in spending had little to do with headsets. In 2022 Meta raised what it spent on buildings and equipment by more than two thirds, mostly data centres and the servers in them. Part of that went to the artificial intelligence that chooses which posts and ads each user sees, which Meta needed to compete with TikTok's short videos and to win back some of what Apple's rules had cost. For an investor, all of this spending came out of the same cash:
 
 {% capture code_capex %}
 ```python
@@ -106,7 +106,7 @@ years = pd.DataFrame({
 {% endcapture %}
 {% include ft-chart.html id="mvs-capex" src="/assets/data/article-charts.json" label="Capital spending, free cash flow and buybacks of Meta, 2017 to 2023 and 2017 to 2025" code=code_capex mcp="What were the capital expenditure, free cash flow and share buybacks of Meta Platforms (META) in each year from 2017 to 2025?" %}
 
-**Meta's free cash flow, the cash left after paying for buildings and equipment, halved in 2022, to about $19 billion.** Meta still spent more than that on buying back its own shares, so the buybacks were partly paid out of the cash it had saved up in earlier years. Next to that, the company had no debt to speak of until it sold its first bonds in August 2022. A company with this much cash coming in was in no danger, but the gap between what it spent and what it brought in had become very visible.
+**Meta's free cash flow, the cash left after paying for buildings and equipment, halved in 2022, to about $19 billion.** Meta spent even more than that on buying back its own shares, so the buybacks were partly paid for out of cash saved in earlier years. Until it sold its first bonds in August 2022, the company also had no debt to speak of. A company with this much cash coming in was in no danger, but the gap between what it spent and what it brought in had become very visible.
 
 ## The Year of Efficiency
 
@@ -132,15 +132,15 @@ years = pd.DataFrame({
 {% endcapture %}
 {% include ft-chart.html id="mvs-efficiency" src="/assets/data/article-charts.json" label="Employees and operating margin of Meta, 2017 to 2023 and 2017 to 2025" code=code_efficiency mcp="How many employees did Meta Platforms (META) have at the end of each year from 2017 to 2025, and what was its operating margin in each of those years?" %}
 
-**At the end of 2023 Meta had about a fifth fewer employees than a year earlier, and its operating margin was back from about 25% to 35%.** The operating margin is the share of every dollar of sales left after all the costs of running the business. Revenue grew again in 2023 as the advertising market recovered and the new ad tools started to work, and with costs held flat almost all of that extra revenue became profit. The shares almost tripled over the year and passed their old record in January 2024.
+**At the end of 2023 Meta had about a fifth fewer employees than a year earlier, and its operating margin had recovered from about 25% to 35%.** The operating margin is the share of every dollar of sales left after all the costs of running the business. Revenue grew again in 2023 as the advertising market recovered and the new ad tools started to work, and with costs held flat almost all of that extra revenue became profit. The shares almost tripled over the year and passed their old record in January 2024.
 
-Reality Labs was hardly touched by the cuts, and its loss grew every year after 2022.[^fy2025] The rest of the company grew fast enough to carry it. In 2025 Meta's revenue was about $201 billion, and at the end of that year the company was worth about $1.7 trillion. The spending came back too, this time mostly on data centres for artificial intelligence, and by 2025 it was more than twice what had frightened investors in 2022.
+Reality Labs was hardly touched by the cuts, and its loss grew every year after 2022.[^fy2025] The rest of the company grew fast enough to carry it. At the end of 2025 the company was worth about $1.7 trillion. The spending came back too, this time mostly on data centres for artificial intelligence, and in 2025 Meta spent more than twice as much on buildings and equipment as in 2022, the year that had frightened investors.
 
 ## Then and Now: Ford Showed the Cost, Then Pulled Back
 
-Ford, the carmaker, went through the same thing with electric cars. In March 2023 it began to report Model e, its electric car business, as a segment of its own, next to its petrol and hybrid cars and its vans and trucks for businesses. Model e had lost about $2 billion in 2022, and Ford expected it to lose more in 2023.[^ford-segments] It did: about $4.7 billion in 2023,[^ford-2023] and about $5.1 billion in 2024, while the rest of the company stayed profitable.
+Ford, the carmaker, went through the same thing with electric cars. In March 2023 it began to report the results of Model e, its electric car business, separately from those of its petrol and hybrid cars and of its vans and trucks for businesses. Model e had lost about $2 billion in 2022, and Ford expected it to lose more in 2023.[^ford-segments] It did, losing more than twice as much that year[^ford-2023] and more again in 2024, while the rest of the company stayed profitable.
 
-Ford's shares fell behind the market from the start, and stayed behind:
+Ford's shares kept up with the market for a few months, and then fell behind for good:
 
 {% capture code_then_now %}
 ```python
@@ -162,9 +162,9 @@ price = close / close.iloc[0] * 100
 {% endcapture %}
 {% include ft-chart.html id="mvs-then-now" src="/assets/data/article-charts.json" label="Share price of Ford against the S&P 500, 22 March 2023 to 31 December 2025, and its net income, 2021 to 2025" code=code_then_now mcp="What were the net income and operating income of Ford (F) in each year from 2021 to 2025, and its closing price and that of the S&P 500 (^GSPC) on 22 March 2023 and 31 December 2025?" %}
 
-**From the day before Ford first showed the losses of Model e to the end of 2025, its shares rose by about 14%, while the S&P 500 rose by about 74%.** There was no year of efficiency to follow. In December 2025 it gave up on most of its large electric cars, including the fully electric F-150 pickup, and said it would take about $19.5 billion of charges. A large part of them fell in the last quarter of 2025, which turned the year into a net loss of about $8 billion, the first since 2022.[^ford-charges]
+**From the day before Ford first showed the losses of Model e to the end of 2025, its shares rose by about 14%, while the S&P 500 rose by about 74%.** There was no year of efficiency to follow. In December 2025 Ford gave up on most of its large electric cars, including the fully electric F-150 pickup, and said it would take about $19.5 billion of one-off charges. A large part of them fell in the last quarter of 2025, which turned the year into Ford's first net loss since 2022.[^ford-charges]
 
-Both companies showed the cost of a bet on the future next to the business that paid for it, and from then on investors could see every quarter what the bet cost and what it brought in. Meta kept its bet and cut everything around it. Ford's revenue kept growing as well, but a carmaker keeps only a few cents of every dollar of sales, against more than a third at Meta, so the same kind of loss weighed far heavier, and in the end Ford gave up most of its bet. As I read it, the profit of the business that had to carry the loss mattered more than the size of the loss itself. The data shows how the shares moved, not why. A professional watching such a company would put the loss of the new segment next to the profit of the old one, year by year, and see which of the two grows faster.
+Both companies began to show what a bet on the future cost, next to the results of the business that paid for it, so investors could follow both every quarter. Meta kept its bet and cut everything around it. Ford's revenue kept growing too, but a carmaker keeps only a few cents of every dollar of sales, against more than a third at Meta. So the same kind of loss weighed far more heavily on Ford, and in the end it gave up most of its bet. As I read it, the profit of the business that had to carry the loss mattered more than the size of the loss itself. The data shows how the shares moved, not why. A professional watching such a company would put the loss of the new segment next to the profit of the old one, year by year, and see which of the two grows faster.
 
 [^q4-2021]: [The Register, "Grab some tissues: Meta's share price tanks after Facebook emits latest figures", 3 February 2022](https://www.theregister.com/2022/02/03/facebook_q4_2021/){:target="_blank"}
 [^cbs]: [CBS News, "Stocks tumble amid Facebook's record $237 billion rout", 3 February 2022](https://www.cbsnews.com/amp/news/stock-market-down-meta-facebook-earnings){:target="_blank"}
@@ -177,7 +177,7 @@ Both companies showed the cost of a bet on the future next to the business that 
 
 ### Data and method
 
-**Source:** the annual accounts of Meta Platforms (ticker META) for 2017 to 2025, its revenue by segment and its number of employees at the end of each year, and the annual accounts of Ford (F) for 2021 to 2025, are from FinancialModelingPrep. Daily closing prices of Meta and the S&P 500 (^GSPC) from 31 December 2020 to 31 December 2025, and of Ford from 22 March 2023 to 31 December 2025, are from Yahoo Finance. The operating losses of Reality Labs and of Ford's Model e are the companies' own segment figures, from their results releases; the events follow Meta, The Register, CBS News, CNBC, Ford and Electrek.
+**Source:** the annual accounts of Meta Platforms (ticker META) for 2017 to 2025, with its revenue by segment and its number of employees at the end of each year, are from FinancialModelingPrep, as are the annual accounts of Ford (F) for 2021 to 2025. Daily closing prices of Meta and the S&P 500 (^GSPC) from 31 December 2020 to 31 December 2025, and of Ford from 22 March 2023 to 31 December 2025, are from Yahoo Finance. The operating losses of Reality Labs and of Ford's Model e are the companies' own segment figures, from their results releases; the events follow Meta, The Register, CBS News, CNBC, Ford and Electrek.
 
 **How the series is built:** both companies' years are calendar years. Costs are revenue minus operating income, so they hold the cost of revenue, research and development, marketing and administration, Reality Labs included. Free cash flow is cash from operations minus capital spending, and buybacks are the cash paid for Meta's own shares in the year. Prices are closing prices adjusted for splits and without dividends; Meta paid its first dividend in March 2024.
 

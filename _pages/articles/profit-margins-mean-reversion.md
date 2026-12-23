@@ -32,7 +32,7 @@ In November 1999 Warren Buffett [argued in Fortune](https://fortune.com/1999/11/
 
 Do high profit margins come back down? For single companies they partly do, as the theory says. For the economy as a whole they did until 1999, but then profits settled at a higher level, and anyone who forecast a return to the old average was wrong for more than twenty years. Lower taxes are a large part of the reason.
 
-This matters because nearly every valuation contains a margin, and letting it fall back to its average gives a much lower value than keeping it where it is. I use the US national accounts from 1947 to 2025, in which profits as a share of the economy's income are the profit margin of the whole economy, and the statements of S&P 500 companies from 1995 to 2025. The test says nothing about what shares will return.
+This matters because nearly every valuation assumes a profit margin, and letting a high one fall back to its average gives a much lower value than keeping it where it is. I use two sources. The first is the US national accounts from 1947 to 2025, where profits as a share of the economy's income are the profit margin of the whole economy. The second is the financial statements of S&P 500 companies from 1995 to 2025. The test says nothing about what shares will return.
 
 ## Companies Give Up Part of a High Margin
 
@@ -87,11 +87,11 @@ average_gap_closed = sum(gap_closed.values()) / len(gap_closed)
 
 The companies with the highest margins in 2005 kept 22% of their revenue as profit, and ten years later about 12%, still above the middle group. Part of such a fall is simply that a very good year is rarely followed by another one.
 
-**On average, about two fifths of the gap between the highest and the lowest margins closed in ten years.** So margins do come back, but they stop well short of the middle. A company with a high margin usually still had a high one a decade later, probably because a brand, a patent or a network doesn't disappear that quickly. How much of the gap closed depended a lot on the starting year, from about half for the companies of 2005 to a sixth for those of 2010.
+**On average, about two fifths of the gap between the highest and the lowest margins closed in ten years.** So margins do come back, but they stop well short of the middle. A company with a high margin usually still had a relatively high one a decade later, probably because a brand, a patent or a network doesn't disappear that quickly. How much of the gap closed depended a lot on the starting year, from about half for the companies of 2005 to a sixth for those of 2010.
 
 ## The Whole Economy Reverted Too, Until 1999
 
-What holds for single companies doesn't have to hold for all of them together. When one company takes profit from another, the total stays the same. For the total to fall, the money has to go to employees, lenders, the government or customers.
+What holds for single companies doesn't have to hold for all of them together. When one company takes profit from another, the total stays the same. For total profits to fall, the money has to go to employees, lenders, the government or customers.
 
 Buffett gave two reasons why that would happen. Competition keeps the share down, and a share that keeps growing would 'justifiably raise political problems', because others have to settle for less. Up to that moment the data was on his side:
 
@@ -115,7 +115,7 @@ years_above = after_tax.index[after_tax > highest_to_1999]
 {% endcapture %}
 {% include ft-chart.html id="pmr-share" src="/assets/data/article-charts.json" label="US corporate profits after tax as a share of gross domestic income, 1947 to 2025" code=code_share mcp="What were US corporate profits after tax as a share of gross domestic income in every year from 1947 to 2025, what was the average of 1947 to 1999, and which years were above the highest value of that period?" %}
 
-For more than fifty years the share moved within a narrow band, between about 5% and 8% of the economy's income. Buffett's 6% came from older figures that put these years lower, so the fair test is the top of the band in mine: 8%, reached in 1965.
+For more than fifty years the share moved within a narrow band, between about 5% and 8% of the economy's income. Buffett's 6% came from older figures, which put these years lower than the figures used here do. So the fair test is the top of the band in today's figures, which was 8%, reached in 1965.
 
 **Since 2004 the share has stayed above that old top in every year but 2008.** Even the financial crisis only brought it down to what would have been a very good year before 1999. In 2025 it was 11%, close to its record of 2021.
 
@@ -166,7 +166,7 @@ Up to 1999 a forecast of a return to the average missed by less than one percent
 
 **From 2000 the average missed by about three points, three times as much as a forecast of no change.** A share above the average fell in only about one case in three. The average known at the time did rise, but far too slowly to catch up.
 
-A note of caution is due, because these forecasts overlap, and the years from 2000 hold little more than two separate decades. This isn't proof that margins have stopped reverting. The share may well be moving around a new average, between about 9% and 11% since 2010, but nobody could have known that level in 2000. The same thing happened to [the level the CAPE ratio returns to](/articles/cape-ratio-predictive-power).
+A note of caution is due, because these forecasts overlap. The years from 2000 hold little more than two separate decades. This isn't proof that margins have stopped reverting. The share may well be moving around a new average, between about 9% and 11% since 2010, but nobody could have known that level in 2000. The same thing happened to [the level the CAPE ratio returns to](/articles/cape-ratio-predictive-power).
 
 ## Since the 1950s It Was Tax, Since the 1980s Profits
 
@@ -246,9 +246,9 @@ for years in [5, 10]:
 
 **Even up to 1999, a forecast of no change beat the average before tax.** Profits before tax fell from the 1950s to the 1980s, but the tax rate fell as well. The two largely cancelled out, which is why the share after tax looked so stable.
 
-A second trap is to call any margin above its average too high. That average depends on the first year, the tax rate and which companies are counted, and a high share can fall without a single company doing worse, for example when a tax rate goes up.
+It is also a trap to call any margin above its average too high. That average depends on the first year, the tax rate and which companies are counted, and a high share can fall without a single company doing worse, for example when a tax rate goes up.
 
-The third one is to take profits as a share of GDP for the margin of an index. The S&P 500 has moved towards software and health care, which have high margins, so its margin can rise even when no company changes its own.
+Another one is to treat profits as a share of GDP as if they were the margin of a share index. The S&P 500 has moved towards software and health care, which have high margins, so its margin can rise even when no company changes its own.
 
 ## What This Means for a Margin Assumption
 
