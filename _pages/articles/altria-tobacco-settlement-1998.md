@@ -81,7 +81,7 @@ In July 2000 the Florida jury decided. It awarded the smokers $145 billion in pu
 
 The award never had to be paid. In 2003 a Florida appeals court threw it out, and in 2006 the Florida Supreme Court agreed that it was far too high and that the smokers' cases had to be tried one by one.[^engle] Many of those cases were brought and some were won, but one at a time they were a cost the company could carry. In the federal lawsuit a judge ruled in 2006 that the companies had misled the public for decades, but none of the billions the government had asked for were awarded.
 
-All that time Philip Morris kept paying and raising its dividend. For someone who bought near the low, the dividends alone came to about 10% of the price paid each year. Philip Morris took the name Altria in January 2003. Counting the dividends, a shareholder who held on through the low came out well ahead of the market:
+All that time Philip Morris kept paying and raising its dividend. For someone who bought near the low, the dividends alone came to more than 10% of the price paid each year. Philip Morris took the name Altria in January 2003. Counting the dividends, a shareholder who held on through the low came out well ahead of the market:
 
 {% capture code_return %}
 ```python
@@ -189,7 +189,7 @@ The lesson from Philip Morris is in who was left out. In 1998 a deal with the st
 
 **How the series is built:** prices are adjusted for share splits and leave out dividends, except on the total return chart. Revenue is net of excise taxes. Up to 2005 the accounts are those of the whole group with Kraft, Miller (sold in 2002) and the international tobacco business; from 2006 they are restated without Kraft and Philip Morris International.
 
-**What I did to it:** prices are set to 100 at the start of each chart. On the total return chart each dividend is reinvested on the day it was paid. From November 1998 to March 2007 that gives 11.3% a year for Altria and 4.1% for the S&P 500. The low was on 14 February 2000, 67.5% below the close on the day of the settlement. The dividend at the low is the dividend paid in 2000 against the price of 9 March 2000, 10.4%. The market value in July 2000 is the close of $24.50 on the day of the verdict times 2.27 billion shares, the average number in 2000, about $56 billion.
+**What I did to it:** prices are set to 100 at the start of each chart. On the total return chart each dividend is reinvested on the day it was paid. From November 1998 to March 2007 that gives 11.3% a year for Altria and 4.1% for the S&P 500. The low was on 14 February 2000, 67.5% below the close on the day of the settlement. The dividend yield at the low is the dividend paid in 2000 against the close on that day, 10.7%. The market value in July 2000 is the close of $24.50 on the day of the verdict times 2.27 billion shares, the average number in 2000, about $56 billion.
 
 **Limits:** the price data isn't adjusted for the spin-offs of Kraft in March 2007 and Philip Morris International in March 2008, so the total return stops before them. The accounts before and after 2006 cover different businesses and can't be compared with each other. Philip Morris's share of the Florida award is as reported by the press, and the award was in the name of Philip Morris Inc., the tobacco subsidiary. Taxes and trading costs are left out.
 

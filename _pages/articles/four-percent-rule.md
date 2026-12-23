@@ -4,8 +4,8 @@ seo_title: "4% Rule History: Withdrawal Rates, 1871 to 2025"
 date: 2028-12-12 15:00:00 +0100
 last_modified_at: 2027-07-01
 permalink: /articles/four-percent-rule
-excerpt: "Taking 4% a year, raised with inflation, lasted 30 years in almost every period of US history. Every plan that ran out of money started in the late 1960s, when inflation took off."
-description: "The 4% rule tested on US data from 1871 to 2025: it lasted 30 years in almost every start, failed only for retirements that began in the late 1960s, and failed more often abroad."
+excerpt: "Taking 4% a year, raised with inflation, lasted 30 years in almost every period of US history. Every plan that ran out of money started between 1964 and 1969, and high inflation did the damage."
+description: "The 4% rule tested on US data from 1871 to 2025: it lasted 30 years in almost every start, failed only for retirements that began between 1964 and 1969, and failed more often abroad."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -15,7 +15,7 @@ share: true
 series: ideas
 standfirst: "The best-known number in retirement planning rests on one country and, for its worst case, on one decade. Inflation did the damage, and a crash on its own didn't."
 key_points:
-  - "With half in US shares and half in bonds, taking 4% in the first year and raising it with inflation lasted 30 years in about 96 of every 100 starting months since 1871. Every failure started in the late 1960s."
+  - "With half in US shares and half in bonds, taking 4% in the first year and raising it with inflation lasted 30 years in about 96 of every 100 starting months since 1871. Every failure started between 1964 and 1969."
   - "Rising prices broke those plans, because they raised the withdrawals and hurt the bonds at the same time. What happens in the first ten years of a retirement decides most of the outcome."
   - "Across 16 markets the rule held in only about two of every three starting years. In the United States, costs of 1% a year made about one plan in seven fail."
 cover:
@@ -30,9 +30,9 @@ cover:
 
 A retiree who started in May 1965 and took 4% a year from a portfolio of US shares and bonds ran out of money after 24 years. Someone who did the same in September 1929, right before the crash, was still paid after 30 years and had a third of the money left.
 
-How much can be taken from a portfolio each year without running out? In the United States, taking 4% in the first year and raising that amount with inflation lasted 30 years in almost every period since 1871. The plans that failed all started in the late 1960s, and what broke them was a decade of rising prices. The number matters to anyone who pays an income out of invested money, because read the other way it says how much capital that income needs. I use Robert Shiller's monthly US data from January 1871 to December 2025 and the yearly returns of 16 markets from 1871 to 2020, where that database ends. The test shows what these plans would have paid in the past, before taxes and, except where I say so, before costs. It can't give the odds for the next 30 years.
+How much can be taken from a portfolio each year without running out? In the United States, taking 4% in the first year and raising that amount with inflation lasted 30 years in almost every period since 1871. The plans that failed all started between 1964 and 1969, and what broke them was a decade of rising prices. The number matters to anyone who pays an income out of invested money, because read the other way it says how much capital that income needs. I use Robert Shiller's monthly US data from January 1871 to December 2025 and the yearly returns of 16 markets from 1871 to 2020, where that database ends. The test shows what these plans would have paid in the past, before taxes and, except where I say so, before costs. It can't give the odds for the next 30 years.
 
-## Every Failure Started in the Late 1960s
+## Every Failure Started Between 1964 and 1969
 
 The rule comes from William Bengen, a financial planner, in [Determining Withdrawal Rates Using Historical Data](https://www.financialplanningassociation.org/sites/default/files/2021-04/MAR04%20Determining%20Withdrawal%20Rates%20Using%20Historical%20Data.pdf){:target="_blank"} (Journal of Financial Planning, 1994). He went through US returns from 1926 with half in shares and half in intermediate-term government bonds. A first withdrawal of 4%, followed by the same amount plus inflation, "should be safe", he wrote, because "in no past case has it caused a portfolio to be exhausted before 33 years". The 4% applies to the starting value only. After that the portfolio can double or halve and the withdrawal just follows prices.
 
