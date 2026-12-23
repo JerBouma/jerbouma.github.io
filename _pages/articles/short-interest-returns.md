@@ -17,7 +17,7 @@ standfirst: "Short sellers borrow shares, sell them and hope to buy them back ch
 key_points:
   - "Short sellers held about 2% of the shares of a typical S&P 500 company from 2018 to 2025, and about 6% in the most shorted fifth of the index."
   - "The most shorted fifth earned less than the least shorted, but the gap could simply be chance. After allowing for market risk, most of its shortfall came from the kind of company that gets shorted: smaller, less profitable and already falling."
-  - "The companies the short sellers would need the most days of trading to buy back earned about 7% a year, half as much as those they could leave in a day or two, with most of the gap from 2022 on."
+  - "The companies whose shares would take the short sellers the most days to buy back earned about 7% a year, half as much as those they could get out of in a day or two, with most of the gap from 2022 on."
 cover:
   image: /assets/images/articles/short-interest-returns/cover.jpg
   alt: "Two brown bears fight off a pack of hunting dogs in an open landscape under a cloudy sky, with dogs leaping at them, biting and lying wounded on the ground."
@@ -361,7 +361,7 @@ Next to that, the returns are before costs. An investor who only buys shares can
 
 ## What This Means for a Short Interest Screen
 
-In large US companies, the share of the shares sold short did not clearly separate returns from 2018 to 2025. The most shorted companies earned less, but the gap could be chance. After allowing for market risk, most of their shortfall came from the kind of company that gets shorted: smaller, less profitable and already falling. Days to cover did separate returns. The companies the short sellers would need the most days to buy back earned about half as much as those they could leave in a day or two, and that held after allowing for market risk and the known traits.
+In large US companies, the share of the shares sold short did not clearly separate returns from 2018 to 2025. The most shorted companies earned less, but the gap could be chance. After allowing for market risk, most of their shortfall came from the kind of company that gets shorted: smaller, less profitable and already falling. Days to cover did separate returns. The companies whose shares would take the short sellers the most days to buy back earned about half as much as those they could get out of in a day or two, and that held after allowing for market risk and the known traits.
 
 For a professional, that means looking at days to cover next to the share sold short. Many days to cover means that short sellers, who tend to be well informed, hold a position that is large compared with how much the stock trades, and in the S&P 500 that was a better warning than a large position alone. A high share sold short in a heavily traded stock mostly tells you what kind of company it is.
 
