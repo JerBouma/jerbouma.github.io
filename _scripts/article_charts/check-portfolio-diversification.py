@@ -140,7 +140,7 @@ async def main() -> None:
         "six": sum(six_risk[t]["Weight"] * six_risk[t]["Volatility"] for t in SIX),
     }
     portfolio_volatility = {"tech": tech_risk["Total"]["Volatility"], "six": six_risk["Total"]["Volatility"]}
-    groups = ["Five tech stocks", "Six sectors"]
+    groups = ["Five tech stocks", "Six stocks"]
     charts["diverhow-calmer"] = {
         "type": "tabs",
         "title": "Volatility of the holdings and of the portfolio",
@@ -196,7 +196,7 @@ async def main() -> None:
             VOL_NOTE,
         ],
         "tabs": [
-            weight_risk_tab("Six sectors", "Share of the money and of the risk, six stocks", six_risk, SIX),
+            weight_risk_tab("Six stocks", "Share of the money and of the risk, six stocks", six_risk, SIX),
             weight_risk_tab("Five tech stocks", "Share of the money and of the risk, five tech stocks", tech_risk,
                             TECH),
         ],

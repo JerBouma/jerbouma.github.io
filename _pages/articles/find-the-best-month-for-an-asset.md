@@ -223,7 +223,7 @@ For the S&P 500, Monday was an ordinary day. A weak Monday was one of the best-k
 
 <div class="ca-q"><span class="ca-q__avatar"><i class="fas fa-user" aria-hidden="true"></i></span><p>From 2005 to 2025, did SPY, GLD and TLT earn more on the last trading day of a month and the first three of the next, or on the trading day before a market holiday, than on other days, and is the difference more than chance?<span class="ca-q__tool">Finance Toolkit · momentum · get_calendar_effects</span></p></div>
 
-Two shorter windows have their own history. The turn of the month, the last trading day of one month and the first three of the next, once carried most of the US market's gain, as did the day before a holiday. The same method compares those days with all others. To get both:
+Two shorter windows have their own history. The turn of the month, the last trading day of one month and the first three of the next, once carried most of the US market's gain. The day before a holiday also did far more than its share: [Robert Ariel](https://doi.org/10.1111/j.1540-6261.1990.tb03731.x){:target="_blank"} found that over a third of the market's return from 1963 to 1982 came on the eight trading days a year before a holiday. The same method compares those days with all others. To get both:
 
 ```python
 assets.technicals.get_calendar_effects(effect="turn_of_month")
