@@ -4,7 +4,7 @@ seo_title: "Beta and Cost of Equity in Python: CAPM Step by Step"
 date: 2027-08-17 15:00:00 +0200
 last_modified_at: 2027-08-17
 permalink: /articles/calculate-beta-and-cost-of-equity
-excerpt: "Coca-Cola's beta fell to 0.05 in 2024, which put its cost of equity at 4.5%, barely above the 10-year Treasury. Four worked examples in Python with beta, the window it is measured over and the cost of equity it leads to."
+excerpt: "Coca-Cola's beta fell to 0.05 in 2024 and stayed there in 2025, which put its 2025 cost of equity at 4.5%, barely above the 10-year Treasury. Four worked examples in Python with beta, the window it is measured over and the cost of equity it leads to."
 description: "Calculate a stock's beta and its CAPM cost of equity in Python, pick the window and estimator, and see why a one-year beta can give a cost of equity that is far too low."
 layout: single
 classes: wide-sidebar article-document
@@ -15,7 +15,7 @@ tags: [Risk & Derivatives, Finance How-to]
 share: true
 standfirst: "Beta says how much a share moves with the market, and the capital asset pricing model turns it into the return shareholders should require. Both are one method call in Python, and the choices around them, which window and which premium, decide most of the answer."
 key_points:
-  - "Tesla's beta was above 2 in every year from 2023 to 2025, Amazon's about 1.5 and Coca-Cola's fell to 0.05, which gave a cost of equity of about 14% for Tesla and 4.5% for Coca-Cola in 2025."
+  - "Tesla's beta was above 2 in every year from 2023 to 2025, Amazon's about 1.5 and Coca-Cola's fell to 0.05. In 2025 that gave Tesla a cost of equity of about 14% and Coca-Cola one of 4.5%."
   - "Coca-Cola's beta was close to zero because the market explained almost none of its daily moves in 2024 and 2025, while the share itself kept moving."
   - "A beta from five years of monthly returns, pulled towards 1, puts Coca-Cola's cost of equity at 6.8% for 2025 instead of 4.5%."
 image: /assets/images/articles/calculate-beta-and-cost-of-equity/cover.jpg
@@ -30,7 +30,7 @@ cover:
 ---
 In 2025 the shares of Tesla tended to move more than twice as much as the S&P 500, and those of Coca-Cola hardly moved with it at all. Put into the textbook formula for what shareholders should require, that gave Tesla a cost of equity of about 14% and Coca-Cola one of 4.5%, barely more than a 10-year Treasury paid at the end of that year.
 
-How do you calculate a stock's beta and its cost of equity? Beta is the slope of a stock's returns on those of the market, and the capital asset pricing model (CAPM) of William Sharpe turns it into a required return: the risk-free rate plus beta times the extra return investors want for holding shares. With the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, both are one method call for as many companies as you like. Below are four worked examples with share prices up to 31 December 2025, retrieved on 20 December 2026, and a section on the trap that gave Coca-Cola its 4.5%.
+How do you calculate a stock's beta and its cost of equity? Beta measures how much a stock tends to move when the market moves (in statistical terms, the slope of its returns on those of the market). The capital asset pricing model (CAPM) of William Sharpe turns it into a required return: the risk-free rate plus beta times the extra return investors want for holding shares. With the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, both are one method call for as many companies as you like. Below are four worked examples with share prices up to 31 December 2025, retrieved on 20 December 2026, and a section on the trap that gave Coca-Cola its 4.5%.
 
 <div class="ca-strip">
   <div><strong>1 slope</strong><span>of the stock on the market</span></div>
@@ -160,9 +160,9 @@ five_years = five_years[five_years.index.month == 12]
 {% endcapture %}
 {% include ft-chart.html id="betahow-window" src="/assets/data/article-charts.json" label="Beta from one year and from five years of returns" code=code_window mcp="Give the beta of Coca-Cola (KO), Amazon (AMZN) and Tesla (TSLA) against the S&P 500 for each calendar year from 2015 to 2025, and the beta from the 60 monthly returns up to December of each of those years." %}
 
-The five-year beta moves far less. For Coca-Cola it stayed between about 0.4 and 0.7 over the whole decade, while the yearly one fell from 0.84 in 2020, the year the pandemic sent every share down at once, to almost zero four years later. Tesla's five-year beta jumped in 2020 and stayed near 2 from then on. In Amazon's tab the two windows mostly tell the same story.
+For Coca-Cola the five-year beta moves far less. It stayed between about 0.4 and 0.7 over the whole decade, while the yearly one fell from 0.84 in 2020, the year the pandemic sent every share down at once, to almost zero four years later. Tesla's five-year beta jumped in 2020 and stayed near 2 from then on. In Amazon's tab the two windows are often close, but in some years, such as 2020 and 2022 to 2024, they are far apart.
 
-On top of the window, there is the estimator. Marshall Blume found in 1971 that betas measured in one period drift towards 1 in the next, so many practitioners pull the measured beta a third of the way to 1. With `method="blume"` the Toolkit does that, and Coca-Cola's five-year beta of 0.39 at the end of 2025 becomes 0.59. Other estimators are available in the same argument, such as the Dimson beta for shares that react to the market a day late and the downside beta of the days the market fell.
+Next to the window, you also choose the estimator, the way the beta is calculated. Marshall Blume found in 1971 that betas measured in one period drift towards 1 in the next, so many practitioners pull the measured beta a third of the way to 1. With `method="blume"` the Toolkit does that, and Coca-Cola's five-year beta of 0.39 at the end of 2025 becomes 0.59. Other estimators are available in the same argument, such as the Dimson beta for shares that react to the market a day late and the downside beta, which only uses the days on which the market fell.
 
 <div class="ca-take"><p>For a cost of equity, use a beta of several years and say which window and estimator you used.</p></div>
 
@@ -222,7 +222,7 @@ cost_of_equity = wacc.xs("Cost of Equity", level=1)
 {% endcapture %}
 {% include ft-chart.html id="betahow-cost-of-equity" src="/assets/data/article-charts.json" label="Cost of equity of Coca-Cola, Amazon and Tesla" code=code_cost_of_equity mcp="Give the cost of equity of Coca-Cola (KO), Amazon (AMZN) and Tesla (TSLA) for each fiscal year from 2015 to 2025, from their weighted average cost of capital." %}
 
-All three rose from 2022, the year the Federal Reserve raised rates faster than at any time since the early 1980s to fight inflation, because a higher risk-free rate lifts every cost of equity by the same amount. Beta decides the gaps between them. In 2025 Tesla's cost of equity was about 14%, Amazon's about 10% and Coca-Cola's 4.5%, with the 10-year Treasury at 4.2% at the end of that year.
+All three rose in 2022, the year the Federal Reserve raised rates faster than at any time since the early 1980s to fight inflation, because a higher risk-free rate lifts every cost of equity by the same amount. Beta decides the gaps between them. In 2025 Tesla's cost of equity was about 14%, Amazon's about 10% and Coca-Cola's 4.5%, with the 10-year Treasury at 4.2% at the end of that year.
 
 The output also holds the cost of debt, the tax rate, the market values of equity and debt and the WACC itself. The premium is Damodaran's latest estimate, used for every year because the source keeps no history of it, so the earlier years show what today's premium would have given. To use your own premium, pass `market_risk_premium=0.05`, for example.
 
@@ -254,11 +254,11 @@ cost_of_equity = year_end_beta.mul(premium).add(risk_free_rate, axis=0)
 {% endcapture %}
 {% include ft-chart.html id="betahow-steadier" src="/assets/data/article-charts.json" label="Cost of equity with a one-year and a five-year beta" code=code_steadier mcp="For Coca-Cola (KO), Amazon (AMZN) and Tesla (TSLA), give the Blume-adjusted beta from the 60 monthly returns up to December of each year from 2015 to 2025, the 10-year Treasury yield at the end of each of those years and the total equity risk premium of the United States, and calculate the cost of equity as the yield plus beta times the premium." %}
 
-With the five-year Blume beta, Coca-Cola's cost of equity for 2025 is 6.8% instead of 4.5%, and in every year it stays more than two and a half percentage points above the Treasury yield. Tesla's comes down from about 14% to 11%, because its beta is pulled towards 1 as well. **The choice of window alone moved Coca-Cola's cost of equity by more than two percentage points.** In a valuation that discounts cash flows for decades, a gap of that size changes the value a lot.
+With the five-year Blume beta, Coca-Cola's cost of equity for 2025 is 6.8% instead of 4.5%, and in every year it stays more than two and a half percentage points above the Treasury yield. Tesla's comes down from about 14% to 11%, because its five-year beta is lower than its one-year beta and is pulled towards 1 as well. **A longer window and the pull towards 1 moved Coca-Cola's cost of equity by more than two percentage points.** In a valuation that discounts cash flows for decades, a gap of that size changes the value a lot.
 
-There are two more traps. The first is the method called `get_capital_asset_pricing_model`, which sounds like the cost of equity. It uses the return the market actually made in each year, so it gives the return a stock should have earned given what happened, the yardstick for Jensen's alpha. For 2022, a year in which the S&P 500 fell, it gives Coca-Cola a required return below zero. For a forward-looking cost of equity, use the WACC calculation or build it as above.
+There are two more traps. The first is the method called `get_capital_asset_pricing_model`, which sounds like the cost of equity. It uses the return the market actually made in each year, so it gives the return a stock should have earned given what happened, the yardstick for Jensen's alpha, which measures how far a stock beat or missed that return. For 2022, a year in which the S&P 500 fell, it gives Coca-Cola a required return below zero. For a forward-looking cost of equity, use the WACC calculation or build it as above.
 
-The second is the premium. Without a key, the Toolkit falls back to the S&P 500's own return above the risk-free rate over the years you asked for, and after a strong run that is far too high. Next to that, a higher beta asks for a much higher return, while the US industries that moved most with the market [earned only about a point a year more](/articles/capm-beta-test) over 94 years than the ones that moved least. The CAPM is the standard way to set a cost of equity, but its gaps between companies are wider than history has paid out.
+The second is the premium. Without a key, the Toolkit falls back to the S&P 500's own return above the risk-free rate over the years you asked for, and after a strong run that is far too high. Next to that, the CAPM asks a much higher return for a higher beta, while the US industries that moved most with the market [earned only about a point a year more](/articles/capm-beta-test) over 94 years than the ones that moved least. The CAPM is the standard way to set a cost of equity, but the gaps it puts between companies are wider than history has paid out.
 
 ## Tips for Calculating Beta and the Cost of Equity
 

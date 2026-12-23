@@ -30,13 +30,13 @@ cover:
 
 From 1950 to 2025 the S&P 500 rose 7.0% in the average half-year from November to April. In the average half-year from May to October it rose 2.1%, less than a third as much.
 
-Does it pay to sell in May and go away? No. The pattern is real in the US data since 1950, but staying invested still earned more, because the summer months beat cash. Before 1950 the pattern didn't exist, and since it was published in 2002 the winter half has led in almost every large stock market, by a margin that could simply be chance.
+Does it pay to sell in May and go away? No. The pattern is real in the US data since 1950, but staying invested still earned more, because the summer months beat cash. Before 1950 there was no such pattern. Since it was published in 2002, the winter half has led in almost every large stock market, but by a margin that could simply be chance.
 
-In theory stocks should earn more than cash in every part of the year, because investors want to be paid for the risk, and a pattern that everyone knows should fade once people trade on it. The test covers the two halves of the calendar year only, before taxes, and says nothing about other ways of timing the market. I use the month-end prices of the S&P 500 from 1950, Robert Shiller's monthly data from 1871, eleven other stock indices and Kenneth French's US market returns, all to December 2025.
+In theory stocks should earn more than cash in every part of the year, because investors want to be paid for the risk, and a pattern that everyone knows should fade once people trade on it. The test covers these two halves of the year only, before taxes, and says nothing about other ways of timing the market. I use the month-end prices of the S&P 500 from 1950, Robert Shiller's monthly data from 1871, eleven other stock indices and Kenneth French's US market returns, all to December 2025.
 
 ## Since 1950 the Winter Months Earned Far More
 
-The saying is old in London, and [Sven Bouman and Ben Jacobsen](https://doi.org/10.1257/000282802762024683){:target="_blank"} tested it in the American Economic Review of November 2002 under the name the Halloween indicator. They looked at 37 stock markets from 1970 to 1998, and in 36 of them November to April earned more than May to October. Since 1950 the US market has followed the saying month by month:
+The saying is old in London. [Sven Bouman and Ben Jacobsen](https://doi.org/10.1257/000282802762024683){:target="_blank"} tested it in the American Economic Review of November 2002, where they called it the Halloween indicator. They looked at 37 stock markets from 1970 to 1998, and in 36 of them November to April earned more than May to October. Since 1950 the US market has followed the saying, with most of its strongest months between November and April:
 
 {% capture code_halves %}
 ```python
@@ -76,11 +76,11 @@ summer_only = (1 + calendar.where((calendar.index.month >= 5) & (calendar.index.
 
 **From 1950 to 2025 the S&P 500 rose 7.0% in the average November to April and 2.1% in the average May to October.** That difference is too large to be chance, and the winter half beat the summer that followed it in about seven of every ten years. September is the only month with a clear average loss.
 
-It is an average, and single years can go the other way. The best summer half since 1950 was the one of 2025.
+These are averages, and single years can go the other way. The best summer half since 1950 was the one of 2025.
 
 ## Before 1950 the Winter Had No Edge
 
-A pattern found in data from 1970 should also show up in the years before it. Robert Shiller's data of the S&P Composite index goes back to 1871, which gives almost eight decades before 1950 to check:
+A pattern found in data from 1970 should also show up in the years before it. Robert Shiller's data on the S&P Composite index goes back to 1871, which gives almost eight decades before 1950 to check:
 
 {% capture code_decades %}
 ```python
@@ -113,11 +113,11 @@ after = winter_halves.loc[1950:].mean(), summer_halves.loc[1950:].mean()
 
 After 1950 the winter led in every full decade up to the 2010s. Since 2020 the summer has led again, because in 2020 and in 2025 stocks had fallen by April and recovered over the summer. Six years are too few to call the pattern over.
 
-Shiller's data gives nearly the same result after 1950 as the S&P 500's own prices, so the break doesn't come from the series. Bouman and Jacobsen saw the pattern in British data far back in time, but in the longest US data it starts around the middle of the 20th century. The data can't tell why it started then.
+Shiller's data gives nearly the same result after 1950 as the S&P 500's own prices, so the change around 1950 doesn't come from switching data. Bouman and Jacobsen saw the pattern in British data far back in time, but in the longest US data it starts around the middle of the 20th century. The data can't tell why it started then.
 
 ## After 2002 the Winter Still Led, by Too Little to Be Sure
 
-The cleanest test of a published pattern is the data that came after it. Bouman and Jacobsen's sample ended in 1998 and their article appeared in November 2002, so the years from 2003 to 2025 are new to it. Twelve stock markets, from New York to Mumbai, have had 23 years since then to show it:
+The cleanest test of a published pattern is how it did in the data that came after it. Bouman and Jacobsen's sample ended in 1998 and their article appeared in November 2002, so the years from 2003 to 2025 all came after it. Twelve stock markets, from New York to Mumbai, have had those 23 years to show whether it holds:
 
 {% capture code_markets %}
 ```python
@@ -149,9 +149,9 @@ table["Gap"] = table["November to April"] - table["May to October"]
 {% endcapture %}
 {% include ft-chart.html id="sim-markets" src="/assets/data/article-charts.json" label="Average return from November to April and from May to October of twelve stock indices, 2003 to 2025" code=code_markets mcp="What were the monthly returns of the FTSE 100 ^FTSE, the DAX ^GDAXI, the CAC 40 ^FCHI and the Nikkei 225 ^N225 between November 2002 and December 2025, and how did the average November to April compare with May to October?" %}
 
-**In 11 of the 12 markets the winter half beat the summer half, but in none of them by enough to rule out chance.** The typical lead was about 2.5 percentage points per half-year, and the S&P 500's was much smaller than in its long history. Only India's Sensex did better in the summer.
+**In 11 of the 12 markets the winter half beat the summer half, but in none of them by enough to rule out chance.** The typical lead was about 2.5 percentage points per half-year, and the S&P 500's was much smaller than over the whole period since 1950. Only India's Sensex did better in the summer.
 
-That nearly all markets point the same way counts for less than it seems, because they rise and fall together: all twelve fell in the summers of 2008, 2011 and 2015. Taken together as one average, the winter's lead is still small enough to be chance.
+That nearly all markets point the same way counts for less than it seems, because they rise and fall together: all twelve fell in the summers of 2008, 2011 and 2015. Even when the twelve are averaged together, the winter's lead is still small enough to be chance.
 
 ## The Summer Months Still Beat Cash
 
@@ -195,21 +195,21 @@ summary = pd.DataFrame(summary).T
 {% endcapture %}
 {% include ft-chart.html id="sim-strategy" src="/assets/data/article-charts.json" label="Value of one dollar in the US stock market held all year or held from November to April with Treasury bills from May to October, and the fall of each below its earlier high, January 1950 to December 2025" code=code_strategy mcp="Using Kenneth French's US market return and one-month Treasury bill rate (daily, compounded to months), what was the compound return per year, volatility, Sharpe ratio and maximum drawdown of the market between January 1950 and December 2025, and of holding it only from November to April with Treasury bills from May to October?" %}
 
-**Held all year the US market returned 11.6% a year from 1950 to 2025, and swapped for Treasury bills every May 10.6%.** That is because the summer half, with dividends, still earned about 3% on average, against about 2% for bills. Over 76 years that difference left the investor who went away every summer with about half as much money, before trading costs widened the gap a little more.
+**From 1950 to 2025 the US market returned 11.6% a year when held all year, and 10.6% a year when swapped for Treasury bills every May.** That is because the summer half, with dividends, still earned about 3% on average, against about 2% for bills. Over 76 years that difference left the investor who went away every summer with about half as much money, and trading costs widen the gap a little more.
 
-Next to that, selling in May did carry less risk, as you would expect from half a year in cash. Its ups and downs were about a third smaller, and its worst fall from an earlier high was about 29% against 50% for holding the market. Per unit of risk it even did a little better than the market, but an investor who can't borrow to scale it up still ends up with less money.
+However, selling in May did carry less risk, as you would expect from half a year in cash. Its ups and downs were about a third smaller, and its worst fall from an earlier high was about 29% against 50% for holding the market. Measured against the risk it took, it even did a little better than the market. An investor would have to borrow to turn that into more money, and without borrowing still ends up with less.
 
-Before 1950 the rule did even worse. From 1926 to 1949 it earned only about a third of what holding the market did, because in the 1930s the summers were the good half of the year.
+Before 1950 the rule did even worse. From 1926 to 1949 its return per year was only about a third of that from holding the market, because in the 1930s the summers were the good half of the year.
 
-[Edwin Maberly and Raylene Pierce](https://econjwatch.org/158){:target="_blank"} argued that two crashes carried the US result, the one of October 1987 and the fall of August 1998. With those two months set to zero the average summer half improves a little, but the winter's lead stays too large to be chance, so the pattern after 1950 doesn't rest on two crashes.
+[Edwin Maberly and Raylene Pierce](https://econjwatch.org/158){:target="_blank"} argued that the US result rested on two crashes, those of October 1987 and August 1998. With those two months set to zero the average summer half improves a little, but the winter's lead stays too large to be chance, so the pattern after 1950 doesn't rest on two crashes.
 
 ## What This Means for a Seasonal Allocation
 
 Since 1950 the S&P 500 made most of its price gain from November to April, but the summer months still paid more than cash. Before 1950 the pattern was absent in the US data, and the markets tested after 2002 don't settle whether it is still there.
 
-For an asset allocation the effect is mostly on risk. Moving to cash in the summer half cut the ups and downs by about a third and the worst fall by about two fifths, but it earned less than staying invested before and after 1950, and trading costs and taxes come on top.
+For how you split your money between shares and cash, the effect is mostly on risk. Moving to cash in the summer half cut the ups and downs by about a third and the worst fall by about two fifths, but it earned less than staying invested before and after 1950, and trading costs and taxes come on top.
 
-The series to watch is the average summer half of a broad index against the return on bills over a rolling ten years. As long as the summer beats cash, going away costs money, however large the winter's lead is.
+The figure to watch is the average summer half of a broad index over the past ten years, compared with the return on bills. As long as the summer beats cash, going away costs money, however large the winter's lead is.
 
 ### Data and method
 
