@@ -13,10 +13,10 @@ collection: article
 tags: [Risk & Derivatives, Tested on Data]
 share: true
 series: ideas
-standfirst: "The direction of the stock market is close to unpredictable from one day to the next, while the size of its moves is not. I tested on 98 years of the S&P 500 how far that goes and how much a risk model can use it."
+standfirst: "The direction of the stock market is close to unpredictable from one day to the next, while the size of its moves is not. I used 98 years of the S&P 500 to test how far that goes and how much a risk model can use it."
 key_points:
   - "Big moves come in runs. Since 1928 a day among the S&P 500's largest tenth of moves was followed by another such day 28% of the time, against 10% for any day. The direction of the next move stayed close to a coin flip."
-  - "A month ahead, last month's volatility forecast the market's risk almost as well as a GARCH model. A year ahead the GARCH model did worst, because the 1930s set the level it returns to."
+  - "A month ahead, last month's volatility forecast the market's risk almost as well as a GARCH model. A year ahead the GARCH model did worst. It drifts back to a long-run level, and the wild 1930s had set that level high."
   - "A portfolio that held fewer shares after rough months kept its risk much steadier than the market, but it still lost as much as the market in October 1987, because September had been calm."
 cover:
   image: /assets/images/articles/volatility-clustering-garch/cover.jpg
@@ -28,15 +28,15 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-From 1928 to 2025, a day on which the S&P 500 moved by more than 1.7%, up or down, was followed by another such day 28% of the time. Moves of that size were the largest tenth of all its days, so for any day picked at random the chance was 10%.
+From 1928 to 2025, a day on which the S&P 500 moved by more than 1.7%, up or down, was followed by another such day 28% of the time. Moves of that size made up the largest tenth of all days, so on a day picked at random the chance of one was only 10%.
 
-Does the size of a market's moves come in runs? It does, and quite strongly, while the direction of the next move stays close to a coin flip. That makes risk forecastable, and a simple forecast does most of the work. Last month's volatility forecast the next month almost as well as GARCH, the best-known model for it, and a portfolio that held fewer shares after rough months kept its own risk much steadier. Neither saw the first shock after a calm spell coming, as in October 1987.
+Does the size of a market's moves come in runs? It does, and quite strongly, while the direction of the next move stays close to a coin flip. That makes risk forecastable, and a simple forecast does most of the work. The usual measure of that risk is volatility, the typical size of a market's moves. Last month's volatility forecast the next month almost as well as GARCH, the best-known model for this kind of forecast, and a portfolio that held fewer shares after rough months kept its own risk much steadier. Neither of them saw the first shock after a calm spell coming, such as October 1987.
 
-This matters because value at risk, margin requirements and many portfolio rules are set from volatility, the typical size of a market's moves over a year. The test is about how large the next moves will be and says little about whether prices will rise or fall. I use the daily closes of the S&P 500 from 1928 to 2025, Kenneth French's US market returns for the portfolio test and ten other stock markets from 2000 to 2025.
+This matters because value at risk (the loss a portfolio should exceed only on rare days), margin requirements (the collateral traders must put up) and many portfolio rules are set from volatility. The test is about how large the next moves will be and says little about whether prices will rise or fall. I use the daily closes of the S&P 500 from 1928 to 2025, Kenneth French's US market returns for the portfolio test and ten other stock markets from 2000 to 2025.
 
 ## The Size of a Move Echoed for a Year, Its Direction Did Not
 
-Benoit Mandelbrot noticed the pattern in cotton prices in [The Variation of Certain Speculative Prices](https://doi.org/10.1086/294632){:target="_blank"} (Journal of Business, 1963): large price changes tended to be followed by large changes, of either sign, and small ones by small ones. The way to test it is a correlation, a number between -1 and 1 that says how closely two series move together, here each day's move and the move some days earlier. Near zero means one day says nothing about the next. How the direction and the size of the move echoed, for days up to a year apart:
+Benoit Mandelbrot noticed the pattern in cotton prices in [The Variation of Certain Speculative Prices](https://doi.org/10.1086/294632){:target="_blank"} (Journal of Business, 1963): large price changes tended to be followed by large changes, of either sign, and small ones by small ones. The way to test it is a correlation, a number between -1 and 1 that says how closely two series move together, here between each day's move and the move some days earlier. A correlation near zero means that one says nothing about the other. How strongly the direction and the size of a move echoed, for days up to a year apart:
 
 {% capture code_acf %}
 ```python
@@ -70,7 +70,7 @@ size_since_1950 = size.loc["1950-01-01":].autocorr(250)
 {% endcapture %}
 {% include ft-chart.html id="vc-acf" src="/assets/data/article-charts.json" label="Autocorrelation of the S&P 500's daily returns and of their absolute size at 1 to 250 trading days apart, 1928 to 2025" code=code_acf mcp="What was the autocorrelation of the daily returns of the S&P 500 ^GSPC at 1 to 10 trading days apart from January 1928 to December 2025, and what was its volatility in each of those years?" %}
 
-**The size of a day's move was clearly linked to the size of the day before, and the link could still be traced a year later, while its direction was not linked at all.** For the size the correlation was about 0.3 with the day before and 0.14 with the same day a year earlier, and for the direction it was close to zero. The market's direction stayed close to a coin flip, as an efficient market would have it.
+**The size of a day's move was clearly linked to the size of the day before, and the link could still be traced a year later, while its direction was not linked at all.** For the size the correlation was about 0.3 with the day before and 0.14 with the same day a year earlier, and for the direction it was close to zero. The market's direction stayed close to a coin flip, as you would expect in an efficient market.
 
 For a professional this splits the forecasting problem in two. Expected returns are hard to read from the recent past, while risk can be read from it quite well.
 
@@ -109,7 +109,7 @@ The model follows the market's actual volatility closely because it is built fro
 
 ## Last Month Forecast the Next Month Almost as Well as GARCH
 
-A model fitted to the whole period has seen the future. The fair test is a forecast made with only the data of the time: at every month end from 1938, a GARCH model fitted to the returns up to then, against two rules of thumb, last month's volatility and the past year's. The measure is the share of the later rises and falls in volatility that a forecast caught, where 100% is a perfect forecast and 0% one that does no better than a fixed guess. How the three did, from a month to a year ahead:
+A model fitted to the whole period has seen the future. The fair test is a forecast made with only the data of the time. So at every month end from 1938 I compared a GARCH model fitted to the returns up to then with two rules of thumb, which assume that the volatility of the last month or of the past year will carry on. To score them I measured what share of the later ups and downs in volatility each forecast caught. A perfect forecast would score 100%, and 0% means it does no better than always guessing the same number. How the three did, from a month to a year ahead:
 
 {% capture code_forecast %}
 ```python
@@ -162,13 +162,13 @@ explained = forecasts.groupby("horizon").apply(lambda g: g[["GARCH", "Last month
 {% endcapture %}
 {% include ft-chart.html id="vc-forecast" src="/assets/data/article-charts.json" label="Share of the S&P 500's realised volatility over the next one, three and twelve months explained by a GARCH forecast, last month's volatility and the past year's volatility, 1938 to 2025" code=code_forecast mcp="What was the GARCH variance forecast of the S&P 500 ^GSPC for the next 21 trading days, fitted on daily returns from January 1928 to December 2007?" %}
 
-**A month ahead, the GARCH forecast caught 40% of the swings in volatility and last month's volatility 38%.** The average since 1928, a forecast that ignores the clustering, caught almost nothing. Most of what can be forecast is already in the last few weeks of returns, which you can compute without a model.
+**A month ahead, the GARCH forecast caught 40% of the swings in volatility and last month's volatility 38%.** Always guessing the average since 1928, which ignores the clustering, caught almost nothing. Most of what can be forecast is already in the last few weeks of returns, and you can use those without a model.
 
-A year ahead the order turned, and the GARCH forecast did worst of the three. The further ahead it looks, the more the model leans on its long-run level, and here the 1930s had set that level high: its forecast for the next twelve months averaged about 24% against a realised 15%. I come back to that below.
+A year ahead the order flipped, and the GARCH forecast did worst of the three. The further ahead it looks, the more the model leans on its long-run level. The wild 1930s had set that level high, so its forecast for the next twelve months averaged about 24%, while the volatility that followed averaged 15%. I come back to that below.
 
 ## A Volatility Target Kept the Risk Much Steadier
 
-If volatility comes in runs, a portfolio can hold fewer shares when it is high and more when it is low, and so keep its own risk steadier. Alan Moreira and Tyler Muir tested this in [Volatility-Managed Portfolios](https://doi.org/10.1111/jofi.12513){:target="_blank"} (Journal of Finance, 2017) and found a better return for the risk taken, for the market and for most factors. A simple version aims for a volatility of 15% a year. After a calm month it holds more shares, up to one and a half times its capital with borrowed money, and after a rough month fewer, with the rest in Treasury bills. How it did against simply holding the market:
+If volatility comes in runs, a portfolio can hold fewer shares when it is high and more when it is low, and so keep its own risk steadier. Alan Moreira and Tyler Muir tested this in [Volatility-Managed Portfolios](https://doi.org/10.1111/jofi.12513){:target="_blank"} (Journal of Finance, 2017) and found a better return for the risk taken, for the market and for most factors, the styles of investing (such as buying small or cheap companies) that researchers use to explain returns. A simple version aims for a volatility of 15% a year. After a calm month it holds more shares, up to one and a half times its capital with borrowed money, and after a rough month fewer, with the rest in Treasury bills. How it did against simply holding the market:
 
 {% capture code_target %}
 ```python
@@ -204,13 +204,13 @@ sharpe_ratio = {name: (r - bills.loc["1927-01-01":]).mean() / (r - bills.loc["19
 {% endcapture %}
 {% include ft-chart.html id="vc-target" src="/assets/data/article-charts.json" label="Volatility per year and fall from the previous peak of the US stock market and of a portfolio targeting 15% volatility, 1927 to 2025" code=code_target mcp="Using Kenneth French's daily US market return (the market factor plus the Treasury bill rate), what was the volatility of US stocks in each year from 1927 to 2025, and what was their maximum drawdown over the whole period?" %}
 
-**The portfolio's risk stayed between 10% and 20% a year in more than nine of every ten years since 1927, and the market's in just over half of them.** Its deepest fall from a peak was smaller as well, about 63% against 84% for the market. It also earned somewhat more for the risk it took, but part of its higher return came from borrowing, as it held on average about 1.2 times its capital in shares.
+**The portfolio's risk stayed between 10% and 20% a year in more than nine of every ten years since 1927, and the market's in just over half of them.** Its deepest fall from a peak was smaller as well, just under 63% against 84% for the market. It also earned somewhat more for the risk it took, but part of its higher return came from borrowing, as it held on average about 1.2 times its capital in shares.
 
 Steadier risk is the dependable part of the result, since it follows from the clustering alone. The better return for the risk is a separate finding that depends on the period, as the next section shows. The rule also trades quite a lot, so trading costs matter for anything less liquid than index futures.
 
 ## The 1930s Set the Long-Run Level, and Calm Months Hid 1987
 
-The first trap is the period. A GARCH model assumes one long-run level of volatility, and when that level shifts, the model reads the shift as a very slow fade. Christopher Lamoureux and William Lastrapes showed this in [Persistence in Variance, Structural Change, and the GARCH Model](https://doi.org/10.1080/07350015.1990.10509794){:target="_blank"} (Journal of Business and Economic Statistics, 1990). Fitted to shorter periods and to other markets, the model's memory is shorter:
+The first trap is the period. A GARCH model assumes one long-run level of volatility, and if that level changes during the data, the model mistakes the change for a shock that fades very slowly. Christopher Lamoureux and William Lastrapes showed this in [Persistence in Variance, Structural Change, and the GARCH Model](https://doi.org/10.1080/07350015.1990.10509794){:target="_blank"} (Journal of Business and Economic Statistics, 1990). When the model is fitted to most shorter periods, or to other markets, its memory is shorter:
 
 {% capture code_check %}
 ```python
@@ -249,17 +249,17 @@ by_market = pd.Series({name: half_life(daily_returns(ticker).loc["2000-01-01":])
 {% endcapture %}
 {% include ft-chart.html id="vc-check" src="/assets/data/article-charts.json" label="Half-life of a volatility shock in trading days, GARCH fitted to each period of the S&P 500 and to 11 stock markets from 2000 to 2025" code=code_check mcp="What were the GARCH(1,1) parameters of the S&P 500 ^GSPC, the FTSE 100 ^FTSE and the DAX ^GDAXI fitted on daily returns from January 2000 to December 2025, with the half-life of a shock?" %}
 
-**Fitted to the years since 1987 alone, half of a shock faded in about two months instead of seven, and in most decades it was three months or less.** The move from the very rough markets of the 1930s to calmer ones later lengthens the model's memory and lifts the long-run level it returns to. The years before 1950 also explain much of the echo after a year. The clustering itself held everywhere, in all eleven markets from 2000 to 2025.
+**Fitted to the years since 1987 alone, half of a shock faded in about two months instead of seven, and in most decades it was three months or less.** The move from the very rough markets of the 1930s to calmer ones later lengthens the model's memory and lifts the long-run level it returns to. The years before 1950 also explain much of why the size of a day's move was still linked to the size a year earlier. The clustering itself held everywhere, in all eleven markets from 2000 to 2025.
 
 The second trap is the first shock. Clustering says that a storm, once it has started, tends to go on. It says nothing about when the first one comes. September 1987 was a calm month, so the volatility target held about its full weight in shares in October and lost 23% that month, about as much as the market. In March 2020 it worked as intended: February had already been rough, so it held fewer shares and lost a little over half as much as the market.
 
-The third trap is the version that was published. The original rule of Moreira and Muir has no limit on borrowing, and from 1950 it earned less for its risk than the market, also after the paper came out. Scott Cederburg, Michael O'Doherty, Feifei Wang and Xuemin Yan found much the same across 103 equity strategies in [On the Performance of Volatility-Managed Portfolios](https://doi.org/10.1016/j.jfineco.2020.04.015){:target="_blank"} (Journal of Financial Economics, 2020): versions that could be run in real time generally did worse than the strategies left alone. My capped version earned the same return for its risk as the market from 2017 to 2025. Its better return for the risk comes from the years before that, while the steadier risk held throughout.
+The third trap is relying on the version of the rule that was published. The original rule of Moreira and Muir has no limit on borrowing, and from 1950 it earned less for its risk than the market, including in the years after the paper came out. Scott Cederburg, Michael O'Doherty, Feifei Wang and Xuemin Yan found much the same across 103 equity strategies in [On the Performance of Volatility-Managed Portfolios](https://doi.org/10.1016/j.jfineco.2020.04.015){:target="_blank"} (Journal of Financial Economics, 2020): versions that an investor could actually have followed at the time generally did worse than the strategies left alone. My capped version earned the same return for its risk as the market from 2017 to 2025. Its better return for the risk comes from the years before that, while the steadier risk held throughout.
 
 ## What This Means for a Risk Model
 
 Over 98 years of the S&P 500, volatility came in runs, as Mandelbrot described and Engle and Bollerslev modelled it, while the direction of a move said next to nothing about the next one. Risk can be read from the recent past much better than returns can.
 
-For a professional the practical reading is that volatility forecasts are most useful a short time ahead, and that a simple one does most of the work. Further ahead the forecast depends on the long-run level a model returns to, and a level fitted over 98 years carries the 1930s into every forecast. A volatility target kept the yearly risk much steadier, which makes it a good tool for a risk budget. Its extra return depended on borrowing and on the period.
+For a professional the practical reading is that volatility forecasts are most useful a short time ahead, and that a simple one does most of the work. Further ahead the forecast depends on the long-run level a model returns to, and a level fitted over 98 years carries the 1930s into every forecast. A volatility target kept the yearly risk much steadier, which makes it a good tool for keeping to a risk budget, the amount of risk a portfolio is allowed to take. Its extra return depended on borrowing and on the period.
 
 The limit that no clustering model removes is the first shock after a calm stretch, such as October 1987: a risk model that scales with recent volatility is at its least prepared then.
 
