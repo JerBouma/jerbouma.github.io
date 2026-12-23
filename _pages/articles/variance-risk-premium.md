@@ -73,7 +73,7 @@ averages = days.mean()
 
 ## Selling Volatility Paid in Most Months, Until a Crash Came
 
-On the other side sits the seller of volatility, who is paid for the insurance and pays out when the market moves a lot. This can be done with variance swaps, which are contracts on how much the market moves, or by selling options, for example put options, which pay their buyer when prices fall. Someone who sold that insurance on the S&P 500 every month collected the gap most of the time:
+On the other side sits the seller of volatility, who is paid for the insurance and pays out when the market moves a lot. Volatility can be sold through variance swaps, which are contracts on how much the market moves, or by selling options, for example put options, which pay their buyer when prices fall. Someone who sold that insurance on the S&P 500 every month collected the gap most of the time:
 
 {% capture code_seller %}
 ```python
@@ -206,7 +206,7 @@ t_statistics = {
 
 The first trap is a single month. At the end of March 2020 the past month had been so wild that the premium fell far below zero, which pointed to poor returns. The S&P 500 then rose by almost a fifth in three months. April 2025 was a smaller version of the same. Without those two months, the link after 2008 is again too strong to be chance.
 
-Other crash months helped the signal. In the autumn of 2008 the premium was also far below zero, and this time the index did fall further. Leave out 2008 and 2020 altogether and what remains could simply be chance. Dropping months after seeing how they turned out is not a fair test anyway, so I would not count on the premium as a return signal after 2007.
+Other crash months helped the signal. In the autumn of 2008 the premium was also far below zero, and then the index did fall further. Leave out 2008 and 2020 altogether and what remains could simply be chance. Dropping months after seeing how they turned out is not a fair test anyway, so I would not count on the premium as a return signal after 2007.
 
 The second trap is the long average. The premium got smaller over time, and from 2020 to 2025 it was about a third of its size in the 1990s, so an average over 36 years leans on that first decade. My reading is that more sellers of volatility came into the market later, although the data can't show that.
 

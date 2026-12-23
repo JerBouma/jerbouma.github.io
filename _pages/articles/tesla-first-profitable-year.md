@@ -23,7 +23,7 @@ cover:
   license: "https://creativecommons.org/licenses/by/2.0/"
 ---
 
-In the summer of 2017 Tesla handed the first Model 3s to their buyers. It was meant to turn Tesla from a maker of expensive electric cars for a few into a carmaker for the general public, with a starting price of $35,000. Tesla had been founded in 2003 and had not made a profit over a full year since. The Model 3 had to change that, and for a while it looked as if it might take the company down with it.
+In the summer of 2017 Tesla handed the first Model 3s to their buyers. The car was meant to turn Tesla from a maker of expensive electric cars for a few into a carmaker for the general public, with a starting price of $35,000. Tesla had been founded in 2003 and had not made a profit over a full year since. The Model 3 had to change that, and for a while it looked as if it might take the company down with it.
 
 Three years later, in 2020, Tesla did report its first profitable year. Where did that money come from, and did that profit say anything about the business behind it? I follow that question through Tesla's statements from 2015 to 2025, the credits it sold to other carmakers, as reported in its own filings, and its share price, and end with a younger company that went through the same thing.
 

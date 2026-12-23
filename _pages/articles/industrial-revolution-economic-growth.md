@@ -73,7 +73,7 @@ In the 1980s Nick Crafts and Knick Harley went back to those estimates and found
 
 ## More People, and for Once They Were Better Off
 
-The century stands out for what happened to the number of people. From the 1760s to the 1860s the population of Britain roughly tripled. To see whether people were also better off, compare their number with real GDP per head, or output per person, in the United Kingdom, in England before and in the years since:
+The century stands out for what happened to the number of people. From the 1760s to the 1860s the population of Britain roughly tripled. To see whether people were also better off, put the population next to real GDP per head, which is output per person. The same comparison for England in the two centuries before, and for the United Kingdom up to 2025, shows how unusual that was:
 
 {% capture code_per_head %}
 ```python
@@ -131,7 +131,7 @@ Output per head grew about 0.6% a year, which added up to about three quarters m
 
 The second tab shows why that still mattered. In the sixteenth and early seventeenth century the population of England grew fast as well, and output per head ended slightly lower than it started. The economy could feed more people but could not make them richer, which is the world Thomas Malthus described in 1798: more mouths meant dearer food and cheaper labour.[^malthus] The same rule had worked the other way after 1348, when [the Black Death made labour scarce and pushed English wages up](/articles/black-death-economic-effects).
 
-The third tab follows both lines up to 2025, with the years after 2016 carried forward from another dataset. Income per head kept rising after that century, with setbacks such as the financial crisis of 2008 and the pandemic of 2020, when much of the economy was closed. In 2025 real GDP per head was about 16 times its level of the 1760s, in a country of about 70 million people.
+The third tab follows both lines up to 2025, with the years after 2016 carried forward from another dataset. Income per head kept rising through the nineteenth and twentieth centuries, with setbacks such as the financial crisis of 2008 and the pandemic of 2020, when much of the economy was closed. In 2025 real GDP per head was about 16 times its level of the 1760s, in a country of about 70 million people.
 
 ## Longer Days Before Better Machines
 

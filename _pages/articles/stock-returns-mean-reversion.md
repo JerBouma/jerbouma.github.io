@@ -241,7 +241,7 @@ The second trap is the overlap. A ten-year return starting in one month shares a
 
 Over 155 years, US shares were less risky over a decade than the square-root rule says. If that held for the future, a model that scales one-year risk to ten years would expect the return per year over a decade to swing by 5.7%, where US shares showed 4.8%. A pension fund or insurer relying on it would then hold more capital against shares than it needs.
 
-**I don't think the data supports building that in.** About one in eight random histories shows as much, the whole effect sits before 1946, and after the war US ten-year returns varied slightly more than independent years would give. Other markets also split differently. For US shares, I would keep independent years and the square-root rule as the central case, and mean reversion is better kept as a scenario to test.
+**I don't think the data supports building that in.** About one in eight random histories shows as much, the whole effect sits before 1946, and after the war US ten-year returns varied slightly more than independent years would give. Other markets also split differently. For US shares, I would keep independent years and the square-root rule as the central case, and use mean reversion as a scenario to test.
 
 The things to watch are the variance ratio of your own market over long rolling windows and the valuation measures through which any mean reversion would have to work, such as CAPE (the price divided by ten years of average earnings) and the dividend yield. All figures here are after inflation and before costs and taxes.
 
