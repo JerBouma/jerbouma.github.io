@@ -33,6 +33,7 @@ of rules.
 | `.claude/settings.json`, `.claude/hooks/` | Claude Code hooks: block `pip install`, format and lint every edit |
 | `.mcp.json` | Connects the Finance Toolkit MCP server |
 | `model/`, `tests/` | The folder structure with one example topic |
+| `run.py`, `.github/workflows/` | Runs the model on a schedule and tests every pull request |
 
 ## Skills
 

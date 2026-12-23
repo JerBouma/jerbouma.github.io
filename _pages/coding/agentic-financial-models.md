@@ -1,7 +1,7 @@
 ---
 title: Agentic Financial Models
 seo_title: "Building Financial Models with AI Agents"
-excerpt: "Whether a model is worth building, then three worked agentic models, a factor model, an interest rate hedge and an ALM scenario analysis: how to approach each one, what the agent does, what stays in code and where Azure, Databricks or GitHub come in."
+excerpt: "Whether a model is worth building, then three worked agentic models, a factor model, an interest rate hedge and an ALM scenario analysis: how to approach each one, what the agent does, what stays in code."
 description: "Building financial models with AI agents: a factor model, an interest rate hedge and an ALM scenario analysis, built in Python on top of tested logic."
 permalink: /modelling/agentic-financial-models
 redirect_from:
@@ -22,7 +22,7 @@ A model in one of these forms is only a production model when everything around 
 
 {% include mf-gates.html items="Data~~Is the data there, clean and allowed to be used?~Data engineering~/modelling/production#data-engineering|Technical~~Can the model be built and run reliably?~Structure, setup and releases~/modelling/production#releases-and-containers|Operational~~Does it fit how the team works?~Jobs and the app~/modelling/production#scheduled-jobs|Regulatory~~Is it allowed, and can it be explained?~Governance~/modelling/governance|Strategic~~Does it serve what the firm wants to be good at?~The business case below~#is-a-model-worth-building" %}
 
-An answer from any of them is judged on three properties:
+An answer from any of the three models is judged on three properties:
 
 {% include mf-cards.html cols="3" tone="agent" items="check~Correct~The number matches theory or a reported figure.|fingerprint~Consistent~The same question gives the same numbers, because they come from code and not from a fresh guess.|shield-halved~Reliable~The system flags what does not fit and asks, instead of filling the gap with a plausible value." %}
 

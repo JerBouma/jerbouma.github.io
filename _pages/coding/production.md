@@ -11,11 +11,11 @@ sidebar:
   nav: "modelling"
 ---
 
-A project on your own machine answers you, on the day you run it. In production it answers other people, on data that changes every day, while you are not watching. One rule keeps that manageable: the calculations live in one tested package, and everything else calls it. A scheduled job, an agent and an app must give the same number for the same input, so none of them calculates anything itself.
+This chapter takes the project to production on Azure, Databricks or GitHub. A project on your own machine answers you, on the day you run it. In production it answers other people, on data that changes every day, while you are not watching. One rule keeps that manageable: the calculations live in one tested package, and everything else calls it. A scheduled job, an agent and an app must give the same number for the same input, so none of them calculates anything itself.
 
 {% include mf-arch.html %}
 
-Below, each part comes with its product on {% include tip.html t="azure" label="Azure" %}, on {% include tip.html t="databricks" %} and on GitHub alone. The product is an example of the role, and the role is what you design for.
+Below, each part comes with its product on {% include tip.html t="azure" label="Azure" %}, on {% include tip.html t="databricks" %} and on GitHub alone. The product is an example of the role, and the role is what you design for. The first two combine: Azure Databricks signs people in with Microsoft Entra ID and reads Azure Data Lake Storage through Unity Catalog, so a firm often takes storage and identity from the first column and jobs and tables from the second.
 
 ## Data Engineering
 
@@ -37,7 +37,7 @@ Most financial models do not need a server that is always on. They need a job th
 
 ## Where the Agent Lives
 
-First ask whether you need one. Steps that are always the same belong in a job, and an agent earns its place when the next step depends on what it finds. It then has three parts: a {% include tip.html t="llm" label="language model" %} behind an endpoint, tools that call your package (through {% include tip.html t="mcp" label="MCP" %} or functions) and the code that decides which tool comes next. Start with one agent and good tools.
+First ask whether you need one. Steps that are always the same belong in a job, and you need an agent when the next step depends on what it finds. It then has three parts: a {% include tip.html t="llm" label="language model" %} behind an endpoint, tools that call your package (through {% include tip.html t="mcp" label="MCP" %} or functions) and the code that decides which tool comes next. Start with one agent and good tools.
 
 {% include mf-stack.html azure="Microsoft Foundry: the model catalog, and Foundry Agent Service to host the agent" databricks="Agent Bricks, with MCP servers as tools" github="Claude Code, Codex or GitHub Copilot on your machine, or a script that calls a model API" %}
 
@@ -47,19 +47,19 @@ It helps to know what that language model does. It works on text that has been t
 
 ## Authorization
 
-There are three identities: the person who asks, the job that runs at night and the agent. Give each the smallest set of rights that works. The agent reads and does not write unless someone approves it, and it never sees more than the person asking it. An instruction in a prompt is followed most of the time, a missing right always holds.
+There are four identities: the person who asks, and the job, the agent and the app that run for them. Give each the smallest set of rights that works. The agent reads and does not write unless someone approves it, and it never sees more than the person asking it. An agent follows an instruction in a prompt most of the time, but it can never use a right it does not have.
 
 {% include mf-stack.html azure="Microsoft Entra ID, managed identities and Entra Agent ID, with secrets in Azure Key Vault" databricks="Access to tables and functions granted in Unity Catalog" github="Repository secrets, read as environment variables and never committed" %}
 
 ## Evaluation and Monitoring
 
-Watch two things. Did it run: failures, duration and cost. And is it still right: inputs that drift, and a fixed set of questions with known answers that you run again at every change of model or prompt. A job that succeeds on yesterday's file is the quiet failure to look for. [Governance](/modelling/governance) covers what to judge and who signs off.
+Monitoring has to show that the model ran, with its failures, duration and cost, and that it is still right. For the second, watch for inputs that drift and keep a fixed set of questions with known answers that you run again at every change of model or prompt. A job can also succeed on yesterday's file, so check the date of the data too. [Governance](/modelling/governance) covers what to judge and who signs off.
 
 {% include mf-stack.html azure="Foundry evaluations and tracing, with Azure Monitor" databricks="MLflow tracing and evaluation" github="The evaluation set in the repository, run by a workflow" %}
 
 ## The App
 
-An app is one more caller. Its first screen shows the answer, the date of the data, the run it came from and what changed. For the share-picking model that is little more than this:
+An app is one more caller. Its first screen shows the answer, the date of the data, the run it came from and what changed. For the share-picking model that is little more than this, here with three made-up companies:
 
 <figure class="mf-app" aria-label="Mock app screen with the ranking of three made-up companies">
   <header><strong>Share-picking score</strong><span>data to 30 Dec · run 2026-12-31-a</span></header>
@@ -67,11 +67,39 @@ An app is one more caller. Its first screen shows the answer, the date of the da
   <p>Ranking unchanged since the previous run.</p>
 </figure>
 
+Three choices matter more than the styling. When the data is old or a run has failed, the screen says so next to the last good result. Changing a setting starts a new run with its own id, so two screens with different numbers can be told apart. The agent's explanation sits beside the figures and never replaces them.
+
 {% include mf-stack.html azure="A web app in Azure Container Apps, behind Entra ID sign-in" databricks="Databricks Apps, for example with Streamlit, Dash or Gradio" github="A static page on GitHub Pages that the job rewrites" %}
 
 ## The Same for a Hobby Project
 
-On your own the whole setup fits in one repository. A workflow runs the tests on every pull request, a second one runs the model on a schedule, saves the result as a file and publishes a page. The Finance Toolkit works this way: [unit_tests.yml](https://github.com/JerBouma/FinanceToolkit/blob/main/.github/workflows/unit_tests.yml){: target="_blank"} tests every change, and [live_sources.yml](https://github.com/JerBouma/FinanceToolkit/blob/main/.github/workflows/live_sources.yml){: target="_blank"} checks the data providers on a schedule.
+On your own the whole setup fits in one repository. The [project skeleton](/modelling/setting-up-your-project) comes with a workflow that runs the tests on every pull request, and a second one like this runs the model on a schedule and keeps each result:
+
+{% raw %}
+```yaml
+name: Run the model
+on:
+  schedule:
+    - cron: "0 6 * * 1-5" # weekdays, 06:00 UTC
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+      - run: uv sync
+      - run: uv run python run.py
+      - uses: actions/upload-artifact@v7
+        with:
+          name: results-${{ github.run_id }}
+          path: results/
+```
+{% endraw %}
+
+The Finance Toolkit uses the same two triggers: [unit_tests.yml](https://github.com/JerBouma/FinanceToolkit/blob/main/.github/workflows/unit_tests.yml){: target="_blank"} tests pull requests, and [live_sources.yml](https://github.com/JerBouma/FinanceToolkit/blob/main/.github/workflows/live_sources.yml){: target="_blank"} checks every Sunday that the data sources still answer.
 
 You can skip separate environments, a container registry and a data platform. Keep the tests, the pinned versions, the secrets outside the code and a record of every run. Know the limits: standard runners are [free for public repositories](https://docs.github.com/en/billing/concepts/product-billing/github-actions){: target="_blank"}, [scheduled runs](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule){: target="_blank"} can start late and stop after 60 days without activity in a public repository, and a [Pages site](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits){: target="_blank"} can be 1 GB at most. Data you pay for usually may not be republished, so check the licence before a public repository or page holds it.
 
