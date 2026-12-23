@@ -13,7 +13,7 @@ collection: article
 tags: [Macroeconomics, History]
 share: true
 series: history
-standfirst: "In the autumn of 1973 the Arab oil producers stopped selling oil to the United States and some of its allies. The embargo was over by the spring, and what it set off took far longer to wear off."
+standfirst: "In the autumn of 1973 the Arab oil producers stopped selling oil to the United States and some of its allies. The embargo was over by the spring, but its effects lasted far longer."
 cover:
   image: /assets/images/articles/oil-crisis-1973/cover.jpg
   alt: "A black-and-white photo of a group of young people having a picnic on the lanes of an empty Dutch motorway, with one car passing in the distance."
@@ -30,7 +30,7 @@ For a quarter of a century the rich economies had grown faster than ever before,
 
 ## A War Turned Oil Into a Weapon
 
-In October 1973 Egypt and Syria attacked Israel on Yom Kippur, the holiest day of the Jewish year. The Arab oil producers agreed to cut their output, and when President Nixon asked Congress for emergency military aid to Israel, they stopped their deliveries to the United States altogether.[^fed] The embargo was soon extended to other countries that supported Israel, the Netherlands among them.[^state] The producers around the Persian Gulf also raised the price they posted for their oil, once in October and again from New Year's Day:
+In October 1973 Egypt and Syria attacked Israel on Yom Kippur, the holiest day of the Jewish year. The Arab oil producers agreed to cut their output, and when President Nixon asked Congress for emergency military aid to Israel, they stopped their deliveries to the United States altogether.[^fed] The embargo was soon extended to other countries that supported Israel, the Netherlands among them.[^state] The producers around the Persian Gulf also raised their posted price, the official price of their oil, once in October and again from New Year's Day:
 
 {% capture code_price %}
 ```python
@@ -65,11 +65,11 @@ account = account.loc["1973":"1975"]
 
 **In four months a barrel of oil became almost five times as dear.**
 
-The embargo itself did not last. By March 1974 American diplomacy had brought Egypt and Israel to a first agreement, talks with Syria were under way, and the producers lifted it.[^state] The missing barrels came back within half a year, but the price stayed where it was. The producers had found out that they could set it. Next to that, the Federal Reserve's history of the episode points to a motive that had little to do with the war: oil was priced in dollars, and the dollar had lost value since its link to gold was cut in 1971, so every barrel bought the producers less than before.[^fed] The United States could not make up for the lost barrels either, because its own oil fields had little spare capacity left.
+The embargo itself did not last. By March 1974 American diplomacy had brought Egypt and Israel to a first agreement, talks with Syria were under way, and the producers lifted the embargo.[^state] The missing barrels came back within half a year, but the price stayed where it was. The producers had found out that they could set it, and the United States could not make up for the lost barrels, because its own oil fields had little spare capacity left. Next to that, the Federal Reserve's history of the episode points to a motive of the producers that had little to do with the war: oil was priced in dollars, and the dollar had lost value since its link to gold was cut in 1971, so every barrel bought the producers less than before.[^fed]
 
-A higher price for the same oil moves income from the countries that buy it to the countries that sell it. Saudi Arabia's surplus with the rest of the world went to about half of its whole economy in 1974, while importers such as Britain and Italy fell into deficit.
+A higher price for the same oil moves income from the countries that buy it to the countries that sell it. In 1974 Saudi Arabia earned so much more abroad than it spent that the difference came to about half the size of its whole economy, while importers such as Britain and Italy ran deficits.
 
-In December 2025 a barrel cost about $61 on average. Half a century of inflation sits in that figure, so the fair comparison is in money of the same value: in dollars of December 2025, the price before the embargo comes to about $19 and the price of January 1974 to about $90. Oil was far dearer than before the embargo, and cheaper than in that first winter after it.
+In December 2025 a barrel cost about $61 on average. Half a century of inflation sits in that figure, so a fair comparison puts every price in dollars of December 2025. The price before the embargo then comes to about $19 and that of January 1974 to about $90. Oil was far dearer than before the embargo, and cheaper than in that first winter after it.
 
 ## Prices Had Started Rising Before the Oil Did
 
@@ -97,13 +97,13 @@ before = inflation.loc["1965":"1972"].mean()
 
 **In 1974 inflation passed 10% in every one of these economies except West Germany.**
 
-The oil price did not land on calm prices, though. By the middle of 1973 the prices of industrial goods were already rising fast, factories were running at full capacity and materials were in short supply, as the chairman of the Federal Reserve, Arthur Burns, described it.[^fed] Food and other commodities had become dearer before oil did, and money had been easy in most of these countries since the fixed exchange rates of Bretton Woods broke down. Robert Barsky and Lutz Kilian go furthest with that argument: in their reading the inflation of the 1970s comes down to monetary policy, with the oil price as much a result as a cause. I can't settle that with a chart. What the data does show is the order of events, and inflation moved first.
+Prices were far from calm when oil went up, though. By the middle of 1973, as Arthur Burns, the chairman of the Federal Reserve, described it, the prices of industrial goods were already rising fast, factories were running at full capacity and materials were in short supply.[^fed] Food and other commodities had become dearer before oil did, and money had been easy in most of these countries since the system of fixed exchange rates agreed at Bretton Woods broke down. Robert Barsky and Lutz Kilian go furthest with that argument: in their reading the inflation of the 1970s comes down to monetary policy, with the oil price as much a result as a cause. I can't settle that with a chart. What the data does show is the order of events, and inflation moved first.
 
 Japan and West Germany are the two to compare. Japan imported nearly all of its oil and had the worst inflation of the seven in 1974, more than a fifth in a single year, yet four years later it was back to about 4%. West Germany kept its inflation far lower, while Britain and Italy still had high inflation five years after the shock. The same oil price left very different inflation behind, which says that the way wages and central banks responded counted for at least as much as the price of a barrel.
 
 ## Investors Paid Far Less for the Same Profits
 
-What the shares on Wall Street were worth to the people who held them depends on what the money would buy, so the index has to be set against consumer prices. The slide began early in 1973, months before the war:
+For people who held shares, what counts is what their money would buy, so I set the S&P 500, an index of large American companies, against consumer prices. The slide began early in 1973, months before the war:
 
 {% capture code_stocks %}
 ```python
@@ -173,7 +173,7 @@ unemployment = unemployment.loc["1973":"1976"]
 
 **Every one of the seven economies grew more slowly after 1973 than before, and Japan most of all.**
 
-The first two years were a recession, and unemployment rose sharply in the United States and West Germany. Prices and unemployment were going up together, which the economics of the 1960s had treated as a choice between one or the other, and the word stagflation came into common use for it.
+The first two years brought a recession, and unemployment rose sharply in the United States and West Germany. Prices and unemployment were going up at the same time. The economics of the 1960s had treated the two as a choice, more of one or more of the other, and the word stagflation (stagnation plus inflation) came into common use for having both.
 
 The recession ended in 1975, but growth never returned to its old pace. In Japan output per head had grown by about 8% a year before 1973 and grew by about 3% a year after it. A fivefold oil price can't explain that on its own. Japan, Germany, France and Italy had spent the 1950s and 1960s catching up with American technology, and that source of growth was running out anyway. The United States slowed down as well, though, and nobody was ahead of it to catch up with. My reading is that the oil price set the date of the break and decided how deep the first two years were, while the slower trend had more causes than one. The data shows the timing, not the cause.
 
@@ -213,9 +213,9 @@ inflation = inflation.loc["2021":"2023"]
 
 **The gas price came back down within a year and a half of its peak, which the oil price of 1974 never did.**
 
-Europe bought liquefied gas by ship from other suppliers and used less of it, so the lost Russian gas was replaced. Inflation in Germany and the Netherlands was well down within a year, where Britain and Italy had double-digit inflation for years in the 1970s. In 1973 nobody could replace the producers of the Gulf, and they had no wish to see the old price back.
+Europe replaced the lost Russian gas by shipping in liquefied gas from other suppliers and by using less gas. Inflation in Germany and the Netherlands was well down a year later, whereas Britain and Italy had double-digit inflation for years in the 1970s. In 1973 nobody could replace the producers of the Gulf, and those producers had no wish to see the old price back.
 
-The importers had learned from it as well. In November 1974 they founded the International Energy Agency to share their oil supplies in an emergency.[^iea] What happens to the price when the producers stop holding supply back I described in [the 2014 oil price crash](/articles/oil-price-crash-2014). So the first thing I would want to know about an energy shock is whether the price can come back, and that depends on who else can supply. After that I would watch inflation in the year before the shock, share prices after inflation instead of in money of the day, and output per head against its earlier trend.
+The importing countries drew a lesson too. In November 1974 they founded the International Energy Agency to share their oil supplies in an emergency.[^iea] In [the 2014 oil price crash](/articles/oil-price-crash-2014) I described what happens to the price when the producers stop holding supply back. So the first thing I would want to know about an energy shock is whether the price can come back, and that depends on who else can supply. After that I would watch inflation in the year before the shock, share prices after inflation instead of in money of the day, and output per head against its earlier trend.
 
 [^fed]: [Federal Reserve History, Oil Shock of 1973-74](https://www.federalreservehistory.org/essays/oil-shock-of-1973-74){:target="_blank"}
 [^state]: [US Department of State, Office of the Historian, Oil Embargo, 1973-1974](https://history.state.gov/milestones/1969-1976/oil-embargo){:target="_blank"}

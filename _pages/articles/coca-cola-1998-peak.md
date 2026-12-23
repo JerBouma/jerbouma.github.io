@@ -30,7 +30,7 @@ What happens to someone who buys a wonderful business at that price? Coca-Cola k
 
 ## Goizueta Made Shareholders Rich
 
-Goizueta, a chemical engineer who had left Cuba after Fidel Castro came to power, ran Coca-Cola with one aim: to make its shares worth more. In 1986 he put most of the company's American bottling plants into a separate company, Coca-Cola Enterprises, and sold the public a majority of it. Bottling needs factories, trucks and a lot of debt. Selling the syrup to the bottlers needs little of either. What stayed behind earned a high return on very little capital, and it grew fast as the company pushed into China, India and Eastern Europe after the fall of the Berlin Wall.
+Goizueta, a chemical engineer who had left Cuba after Fidel Castro came to power, ran Coca-Cola with one aim: to make its shares worth more. In 1986 he put most of the company's American bottling plants into a separate company, Coca-Cola Enterprises, and sold the public a majority of it. Bottling, which means filling and delivering the drinks, needs factories, trucks and a lot of debt. Selling the syrup to the bottlers needs little of either. What stayed with Coca-Cola earned a high return on very little capital, and it grew fast as the company pushed into China, India and Eastern Europe after the fall of the Berlin Wall.
 
 Investors loved it. Warren Buffett's Berkshire Hathaway started buying in 1988 and became its largest shareholder (more on that in [Berkshire Hathaway's long record](/articles/berkshire-hathaway-long-record)). Through the 1990s the shares rose much faster than the market:
 
@@ -63,7 +63,7 @@ That willingness is measured by the price-to-earnings ratio: the share price div
 
 ## Everything Went Wrong at Once
 
-It stopped growing almost the day Ivester took over. In the summer of 1997 the Asian financial crisis had begun, and in 1998 it reached Russia and Brazil. People in those countries bought fewer drinks, and the strong dollar shrank what Coca-Cola earned abroad when it was counted back in dollars: by about 9% of its operating income in 1998, the company said later.[^1999] Profits fell for the first time in years:
+The profit stopped growing almost as soon as Ivester took over. The Asian financial crisis had begun in the summer of 1997, and in 1998 trouble reached Russia and Brazil. People in the countries hit bought fewer drinks. A strong dollar also made what Coca-Cola earned abroad worth less once it was turned back into dollars, and the company later put that loss at about 9% of its operating income in 1998.[^1999] Profits fell for the first time in years:
 
 {% capture code_profit %}
 ```python
@@ -81,9 +81,9 @@ profit = income[["Revenue", "Net Income"]].loc["1990":"2005"] / 1e9
 {% endcapture %}
 {% include ft-chart.html id="kop-profit" src="/assets/data/article-charts.json" label="Net income and revenue of Coca-Cola, 1990 to 2005" code=code_profit mcp="What were the revenue and net income of Coca-Cola (KO) in each year from 1990 to 2005?" %}
 
-Then came June 1999. About a hundred schoolchildren in Belgium fell ill after drinking Coke, and Belgium and France stopped the sale of drinks from several of its plants. Some 14 million cases were taken back across five countries.[^belgium] At the end of the year the company wrote down $813 million of bottling plants and other assets, most of them at bottlers in Russia, the Caribbean and the Middle and Far East, where it no longer expected the sales it had planned for.[^1999]
+Then came June 1999. About a hundred schoolchildren in Belgium fell ill after drinking Coke, and Belgium and France stopped the sale of drinks from several of its plants. Some 14 million cases were taken back across five countries.[^belgium] At the end of the year the company cut the value of bottling plants and other assets in its books by $813 million, most of them at bottlers in Russia, the Caribbean and the Middle and Far East, where it no longer expected the sales it had planned for.[^1999]
 
-In December 1999 Ivester told the board he would step down, a few days after Buffett and Herbert Allen, two of its most powerful directors, had told him they had lost confidence in him.[^ivester] His successor, Douglas Daft, announced in January 2000 that about 6,000 jobs would go, 2,500 of them at the head office in Atlanta.[^jobs] **Net income fell from about $4.1 billion in 1997 to $2.2 billion in 2000, while revenue barely moved.** Much of the drop in those two years was write-downs and the cost of the job cuts. The business underneath still sold more drinks each year, only not at the pace the share price had assumed.
+In December 1999 Ivester told the board he would step down, a few days after Buffett and Herbert Allen, two of its most powerful directors, had told him they had lost confidence in him.[^ivester] His successor, Douglas Daft, announced in January 2000 that about 6,000 jobs would go, 2,500 of them at the head office in Atlanta.[^jobs] **Net income fell from about $4.1 billion in 1997 to $2.2 billion in 2000, while revenue barely moved.** Much of the drop in 1999 and 2000 came from such write-downs and the cost of the job cuts. The business underneath still sold more drinks each year, just not as fast as the share price had assumed.
 
 ## Sixteen Years Back to the Record
 
@@ -120,11 +120,11 @@ pe_2025 = year_end["2025"] / eps["2025"]
 {% endcapture %}
 {% include ft-chart.html id="kop-eps" src="/assets/data/article-charts.json" label="Earnings per share and year-end share price of Coca-Cola, 1997 = 100, 1990 to 2012 and 1990 to 2025" code=code_eps mcp="What were the net income, diluted weighted average shares and last closing price of each year of Coca-Cola (KO) from 1990 to 2025?" %}
 
-**By 2012 Coca-Cola earned about 2.4 times as much per share as in 1997, and its share price was about where it had been at the end of 1997.** All of that growth in profit was cancelled out by a falling price-to-earnings ratio, from about 53 at the record to about 18 at the end of 2012. In March 2003, at its lowest, the share was worth less than half of its 1998 price.
+**By 2012 Coca-Cola earned about 2.4 times as much per share as in 1997, and its share price was about where it had been at the end of 1997.** All of that growth in profit was cancelled out by a falling price-to-earnings ratio. At the record it had been about 53, and at the end of 2012 it was about 18. In March 2003, at its lowest, the share was worth less than half of its 1998 price.
 
-The price passed the record of July 1998 on 8 October 2014, more than sixteen years later. Coca-Cola paid a dividend all that time, and a shareholder who put it back into the shares got there in March 2011, three and a half years sooner. Over the same sixteen years the S&P 500, without its dividends, ended about a third higher than in July 1998. Microsoft went through the same thing in the same years, with earnings that tripled and a share price that stood still ([Microsoft's lost decade](/articles/microsoft-lost-decade)).
+The price passed the record of July 1998 on 8 October 2014, more than sixteen years later. Coca-Cola paid a dividend all that time, and a shareholder who put it back into the shares was back at the record value in March 2011, three and a half years sooner. Over the same sixteen years the S&P 500, without its dividends, ended about two thirds higher than in July 1998. Microsoft went through the same thing in the same years, with earnings that tripled and a share price that stood still ([Microsoft's lost decade](/articles/microsoft-lost-decade)).
 
-At the end of 2025 a Coca-Cola share cost about 23 times its earnings of that year, closer to where Goizueta started than where he ended. The company was worth about $300 billion. Its share price was about 60% above the record of 1998, while the S&P 500 was almost six times its level of that day.
+At the end of 2025 a Coca-Cola share cost about 23 times its earnings of that year, far closer to the ratio of 1990 than to that of the record. The company was worth about $300 billion. Its share price was about 60% above the record of 1998, while the S&P 500 was almost six times its level of that day.
 
 ## Then and Now: Novo Nordisk After 2024
 
@@ -154,7 +154,7 @@ eps = (income["Net Income"] / income["Weighted Average Shares Diluted"]).loc["20
 
 **From its record of June 2024 to the end of 2025 Novo Nordisk's share price fell by about two thirds, while its earnings per share rose by about a quarter from 2023 to 2025.** At the end of 2025 the shares cost about 14 times that year's earnings. The Danish market as a whole was less than a tenth lower over the same months.
 
-Neither company stopped making money. In both cases the price had been set for growth that lasted many more years than it did, and when the growth slowed the multiple came down, which no amount of new profit could make up for quickly. The number I would watch for this is the price-to-earnings ratio next to the growth that would justify it: at 50 times earnings, a company has to grow fast for a long time just to keep its share price where it is.
+Neither company stopped making money. In both cases the price assumed that fast growth would last many more years than it did. When growth slowed, the price-to-earnings ratio came down, and new profit could not quickly make up for that. The number I would watch for this is the price-to-earnings ratio next to the growth that would justify it: at 50 times earnings, a company has to grow fast for a long time just to keep its share price where it is.
 
 [^goizueta]: [Deseret News, "Coca-Cola chairman Goizueta dies at 65", 19 October 1997](https://www.deseret.com/1997/10/19/19340386/coca-cola-chairman-goizueta-dies-at-65/){:target="_blank"}
 [^1999]: [The Coca-Cola Company, 1999 annual report, financial review (exhibit 13.1 to the Form 10-K, filed with the SEC on 9 March 2000)](https://www.sec.gov/Archives/edgar/data/21344/000002134400000009/0000021344-00-000009-index.html){:target="_blank"}
