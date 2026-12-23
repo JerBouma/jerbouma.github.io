@@ -28,7 +28,7 @@ In the summer of 1859 Edwin Drake struck oil with a well of 69 feet near Titusvi
 
 ## The Civil War Made Oil Dear
 
-The glut did not last. Many of the first drillers gave up after the collapse of 1861, water flooded other wells, and from 1862 production fell. At the same time the Civil War raised the demand for almost everything, cut the North off from the turpentine of the South and brought a heavy tax on alcohol, which until then had competed with oil as a fuel for lamps.[^hamilton] Prices from so long ago only compare after inflation is taken out, so I put every year in dollars of 2024. What a barrel cost in the first years of the industry and in every year after:
+The glut did not last. Many of the first drillers gave up after the collapse of 1861, water flooded other wells, and from 1862 production fell. At the same time the Civil War raised the demand for almost everything, cut the North off from the turpentine of the South and brought a heavy tax on alcohol, which until then had competed with oil as a fuel for lamps.[^hamilton] Prices from so long ago can only be compared once inflation is taken out, so I put every year in dollars of 2024. Within a few years of the first well, the price of a barrel had shot up:
 
 {% capture code_long %}
 ```python
@@ -65,13 +65,13 @@ average, median = real_price.mean(), real_price.median()
 {% endcapture %}
 {% include ft-chart.html id="oh-long" src="/assets/data/article-charts.json" label="Price of a barrel of crude oil per year in dollars of 2024 and in dollars of the time, 1861 to 2024" code=code_long mcp="Using the Bank of England's millennium of macroeconomic data, what was the dollar oil price in each year from 1861 to 2016, in dollars of the time and deflated with the consumer prices of the United States, and in which years was the deflated price highest?" %}
 
-**After inflation, the barrel of 1864 cost more than in any year since, the peaks of 2008 and 2011 included.** In dollars of 2024 it came to about $160.
+**Taking yearly averages after inflation, the barrel of 1864 cost more than in any year since, the peaks of 2008 and 2011 included.** In dollars of 2024 it came to about $160.
 
-In dollars of the time the price rose many times over between 1861 and 2024, but most of that is the dollar losing value, and 1861 itself was one of the cheapest years in the data. A price above $100 in dollars of 2024 was rare. It came in a few of the first years of the industry, around the turn to the 1980s, in the decade before 2015 and once more in 2022.
+In dollars of the time the price rose many times over between 1861 and 2024, but most of that is the dollar losing value. And 1861 itself was one of the cheapest years in the data. A price above $100 in dollars of 2024 was rare. It came in a few of the first years of the industry, around the turn to the 1980s, in the decade before 2015 and once more in 2022.
 
 ## Standard Oil and the Texas Regulators
 
-After the war the boom and bust repeated a few times, until large new fields in Pennsylvania, and later in Texas, California and Oklahoma, made oil plentiful. By about 1880 Standard Oil refined most of the oil in the United States. Electric light replaced the oil lamp, and oil found new buyers in factories, railways and later cars. The average price per decade, after inflation:
+After the war the boom and bust repeated a few times, until large new fields in Pennsylvania, and later in Texas, California and Oklahoma, made oil plentiful. By about 1880 Standard Oil refined most of the oil in the United States. Electric light replaced the oil lamp, and oil found new buyers in factories, railways and later cars. With so much oil coming out of the ground, the barrel settled at a far lower price than in those first years:
 
 {% capture code_decades %}
 ```python
@@ -117,7 +117,7 @@ That is not what you would expect from a resource that cannot be replaced, which
 
 ## The Oil Companies Posted the Price
 
-After the Second World War the Texas Railroad Commission forecast the demand for oil each month and set the output of the wells to match it, so discounts and premiums rarely lasted long enough to change the price. The price of Middle Eastern oil was posted by a handful of large oil companies and changed only when they chose to. How much the price moved from one year to the next, with a rise and a fall of the same size counted alike, decade by decade:
+After the Second World War the Texas Railroad Commission forecast the demand for oil each month and set the output of the wells to match it, so any discount or extra charge rarely lasted long enough to change the price. The price of Middle Eastern oil was posted by a handful of large oil companies and changed only when they chose to. So in the 1950s and 1960s the price barely moved from one year to the next:
 
 {% capture code_moves %}
 ```python
@@ -155,11 +155,11 @@ size_per_period = {period: change.loc[period[0] : period[1]].abs().mean() for pe
 
 **From the late 1940s to 1970 the price was the same as the year before in two years out of three.**
 
-That calm was the exception. From the 1880s to the 1940s the price had moved by about a fifth in an ordinary year, and since the late 1980s, when oil came to be priced on the spot and futures markets, it has moved by about a quarter. Part of the stillness also comes from how the price was recorded, since a posted price moves less than a traded one.
+That calm was the exception. From the 1880s to the 1940s the price had moved by about a fifth in an ordinary year, and since the late 1980s, when oil came to be priced on markets for immediate delivery (spot) and later delivery (futures), it has moved by about a quarter. Part of the stillness also comes from how the price was recorded, since a posted price moves less than a traded one.
 
 ## OPEC Took Over
 
-The calm ended in the autumn of 1973. Egypt and Syria attacked Israel in October, and the Arab members of OPEC stopped oil exports to the United States and other countries that supported Israel and cut their output.[^embargo] From then on the producing countries set the price instead of the oil companies, the price of a barrel jumped and Americans queued at petrol stations. Five years later the revolution in Iran halted much of its oil output, the Shah fled, and the queues came back.[^iran] Brent, the North Sea crude that serves as the benchmark for most of the world's oil, month by month after inflation, through the shocks of the 1970s and everything that came after them:
+The calm ended in the autumn of 1973. Egypt and Syria attacked Israel in October, and the Arab members of OPEC stopped oil exports to the United States and other countries that supported Israel and cut their output.[^embargo] From then on the producing countries set the price instead of the oil companies, the price of a barrel jumped and Americans queued at petrol stations. Five years later the revolution in Iran halted much of its oil output, the Shah fled, and the queues came back.[^iran] Both shocks stand out in the monthly price, after inflation, of Brent, the North Sea crude that serves as the benchmark for most of the world's oil:
 
 {% capture code_monthly %}
 ```python
@@ -191,13 +191,13 @@ share_more_than_half_below = (below_the_high.loc["1979-11":] < -0.5).mean()
 
 **The high reached at the end of 1979 was not passed for almost 30 years.**
 
-High prices taught the world to use less oil. Demand fell in the early 1980s, and Saudi Arabia shut in most of its production to hold the price up, until it gave up in 1986 and pumped more again, and the price collapsed. When the Asian financial crisis of 1997 and 1998 hit demand, the barrel fell to its lowest level in decades. Then strong growth of the world economy, with oil output that no longer kept up, pushed it to a new high in the summer of 2008, just before the financial crisis brought it down again. That high had not been passed by the end of 2024, after [the fall of 2014 to 2016](/articles/oil-price-crash-2014) and the collapse in the pandemic of 2020.
+High prices taught the world to use less oil. Demand fell in the early 1980s, and Saudi Arabia stopped most of its production to hold the price up, until it gave up in 1986 and pumped more again, and the price collapsed. When the Asian financial crisis of 1997 and 1998 hit demand, the barrel fell to its lowest level in decades. Then strong growth of the world economy, with oil output that no longer kept up, pushed it to a new high in the summer of 2008, just before the financial crisis brought it down again. That high had not been passed by the end of 2024, after [the fall of 2014 to 2016](/articles/oil-price-crash-2014) and the collapse in the pandemic of 2020.
 
 After 1973 the barrel cost about three times as much on average as in the century before. The data shows that the level changed when control over supply changed hands. That one caused the other is my reading, and it is also the common one, but the prices alone can't prove it.
 
 ## Then and Now: The War in Ukraine Brought a Smaller High
 
-The latest jump came with Russia's invasion of Ukraine in February 2022. Russia was one of the largest exporters of oil, buyers in Europe turned away from it, and by June Brent was at its highest in years. How the price came down after that high, next to how it came down after the highs of 1979 and 2008:
+The latest jump came with Russia's invasion of Ukraine in February 2022. Russia was one of the largest exporters of oil, buyers in Europe turned away from it, and by June Brent was at its highest in years. The price soon started to come down again, as it had after the highs of 1979 and 2008:
 
 {% capture code_then_now %}
 ```python
@@ -243,7 +243,7 @@ against_july_2008 = december_2025 / real_brent.loc["2008-07"] - 1
 
 The second tab follows the price through 2025, when the fall went on. In December 2025 a barrel of Brent cost about $63, about half of its price in June 2022 after inflation and less than a third of the high of July 2008.
 
-The series I would watch are the price after inflation against the average of its own period and the size of the yearly change, and both say that 2022 was a large move inside a period that had seen larger ones. How long a period lasts is something these prices cannot tell, and each time the level changed, an average from the period before was of little use in the next.
+The two things I would watch are the price after inflation, compared with the average of its own period, and the size of the yearly change. Both say that 2022 was a large move inside a period that had seen larger ones. These prices cannot tell how long a period lasts, and each time the level changed, the average of the period before was of little use in the next.
 
 
 [^hamilton]: [James D. Hamilton, "Historical Oil Shocks" (2011), on the first wells in Pennsylvania and the oil shock of the Civil War](https://econweb.ucsd.edu/~jhamilton/oil_history.pdf){:target="_blank"}
