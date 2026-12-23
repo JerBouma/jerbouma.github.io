@@ -73,7 +73,7 @@ by_segment = segments.loc[:, "2011":"2025"]
 
 **After twenty years of selling businesses, revenue was about the same: around $13 billion in 2015 against $11 billion in 1995.** TI sold its car and industrial sensors to Bain Capital in 2006, and in 2011 it made its biggest move in the other direction: it bought National Semiconductor, an analog chipmaker, for $6.5 billion in cash.[^nsm] In 2012 it stopped making chips for smartphones and tablets, a market where large customers were starting to design their own.[^tenk12] Analog chips went from under half of TI's revenue in 2011 to about two thirds in 2015.
 
-## Analog Chips Doubled the Profit Margin
+## Analog Chips Nearly Doubled the Gross Margin
 
 An analog chip deals with the real world: it turns sound, heat, pressure or light into signals, and manages the power in anything from a car to a factory robot. TI sold more than 100,000 different chips, and its high-performance analog products often stay on the market for more than ten years.[^tenk13] A chip that a car maker designs into a model keeps selling for as long as that model is built. The margins show what that is worth:
 

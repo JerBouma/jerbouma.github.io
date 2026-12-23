@@ -109,7 +109,7 @@ data = data.loc["1810":"1830"]
 {% endcapture %}
 {% include ft-chart.html id="p19-trade" src="/assets/data/article-charts.json" label="Exports and imports of the United States, yearly, 1810 to 1830, in millions of dollars and as a share of GDP" code=code_trade mcp="What were the exports, the imports and the gross domestic product of the United States in each year from 1810 to 1830 according to the Global Macro Database?" %}
 
-**Exports lost more than a third of their value in three years, while the quantities shipped kept growing.** The whole fall was a fall in price, and exports were not worth more than in 1818 again until 1833. A country that lives off one or two commodities has little defence against this, as the exporters of crude found out in [the oil price crash of 2014](/articles/oil-price-crash-2014).
+**Exports lost more than a third of their value in three years, and falling prices did much of that.** Cotton, the largest export, shows it best. In 1821 the country shipped about a third more pounds of it than in 1818 and was paid about a third less for them, although tobacco shipments did shrink.[^census] Exports were not worth more than in 1818 again until 1833. A country that lives off one or two commodities has little defence against this, as the exporters of crude found out in [the oil price crash of 2014](/articles/oil-price-crash-2014).
 
 Next to that, imports fell even further. Since the peace of 1815 Americans had bought far more abroad than they sold, much of it British cloth on credit, and that credit ended when the price of cotton fell.
 
@@ -159,7 +159,7 @@ GDP in dollars was about a third lower in 1820 than in 1814, while the volume of
 
 A note of caution is due here. Before the war the cities held 7% of the population, so an estimate of output for these years is mostly an estimate of what the farms grew. A farm grows the same crop when the price halves, so the estimate hardly moves. The people who lived off money, such as merchants, craftsmen and anyone with a mortgage, could still lose everything. Both are true of 1819. The figure for the country is the right one for what it produced and the wrong one for how the panic felt in Philadelphia.
 
-## Then and Now: After 1920 the Same Fall Took Two Years
+## Then and Now: After 1920 Prices Stopped Falling After Two Years
 
 A century later the United States went through the same sequence after another war. Prices rose by more than four fifths from 1916 to 1920, during and just after the First World War, and in 1920 the Federal Reserve made credit dearer to bring them down, with the discount rate in New York at 7% from early June.[^fraser] Both falls, each from the year prices were highest:
 
@@ -209,6 +209,7 @@ For a professional the two episodes point to the same three series: the price of
 [^fedhistory]: [Federal Reserve History, The Second Bank of the United States](https://www.federalreservehistory.org/essays/second-bank-of-the-us){:target="_blank"}
 [^rothbard]: [Murray Rothbard, The Panic of 1819: Reactions and Policies (1962), chapter 1](https://cdn.mises.org/The%20Panic%20of%201819%20Reactions%20and%20Policies_2.pdf){:target="_blank"}
 [^haulman]: [Clyde Haulman, The Panic of 1819: America's First Great Depression (Financial History, 2010)](https://static.moaf.org/docs/Panic_of_1819.pdf){:target="_blank"}
+[^census]: [US Census Bureau, Historical Statistics of the United States, Colonial Times to 1957, chapter U](https://www2.census.gov/library/publications/1960/compendia/hist_stats_colonial-1957/hist_stats_colonial-1957-chU.pdf){:target="_blank"}, series U 73-77
 [^fraser]: [Federal Reserve discount rates, FRASER](https://fraser.stlouisfed.org/files/docs/historical/monetary_policy/FR_structure/HR_92_1_121971.pdf){:target="_blank"}
 
 ### Data and method
@@ -219,7 +220,7 @@ For a professional the two episodes point to the same three series: the price of
 
 **What I did to it:** I built a price level from the yearly inflation rates and set it to 100 in 1814, and in 1920 for the comparison. The long view of American prices runs the same price level to 2025 on a log scale. Real GDP per person is set to 100 in 1818, the year before the panic. Real GDP on the second tab of the output chart is GDP in dollars divided by the deflator. The shares of GDP are exports and imports divided by GDP in dollars. For the comparison I counted the years from 1814 and from 1920, the years with the highest price level.
 
-**Limits:** yearly figures can't show the months of the panic, and every series before 1830 is an estimate. The figures on the Second Bank's loans, notes, deposits and coin, the number of banks, the index of export staples at Charleston, the sales of public land and the debt of its buyers are from Rothbard's book below, and the loan reductions of July 1818, the repayment of the Louisiana bonds, the count of the Philadelphia committee and the relief act of 1821 from Haulman's article. They are not in the dataset. The dates of the Bank's charter and opening and its presidents are from the Federal Reserve's [history of the Second Bank](https://www.federalreservehistory.org/essays/second-bank-of-the-us){:target="_blank"}.
+**Limits:** yearly figures can't show the months of the panic, and every series before 1830 is an estimate. The figures on the Second Bank's loans, notes, deposits and coin, the number of banks, the index of export staples at Charleston, the sales of public land and the debt of its buyers are from Rothbard's book below, and the loan reductions of July 1818, the repayment of the Louisiana bonds, the count of the Philadelphia committee and the relief act of 1821 from Haulman's article. The quantities and values of cotton and tobacco exports, for years ending on 30 September, are from the Census Bureau's Historical Statistics. None of these are in the dataset. The dates of the Bank's charter and opening and its presidents are from the Federal Reserve's [history of the Second Bank](https://www.federalreservehistory.org/essays/second-bank-of-the-us){:target="_blank"}.
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which reads the Global Macro Database directly ([Economics docs](/projects/financetoolkit/docs/economics)). The Python button on each chart shows the code and the MCP button a question that returns the same data.
 
