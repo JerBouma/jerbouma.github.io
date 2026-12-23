@@ -28,7 +28,7 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-At the end of 2006 Ford's Altman Z-Score, a number that warns of financial trouble, was deep in what Altman called the distress zone. In the two years that followed, while the financial crisis took hold, its shares were at one point down 84%. General Motors and Chrysler went bankrupt in 2009, and Ford came through without the federal rescue loans its two rivals took.
+At the end of 2006 Ford's Altman Z-Score, a number that warns of financial trouble, was deep in what Altman called the distress zone. In the two years that followed, while the financial crisis took hold, its shares were at one point down more than 80%. General Motors and Chrysler went bankrupt in 2009, and Ford came through without the federal rescue loans its two rivals took.
 
 Did the Z-Score pick out the large companies that later collapsed? It put them in the right order: in the S&P 500 from 1990 to 2025, companies in the distress zone saw their shares collapse about four times as often as companies in the safe zone. But nearly all of the companies it warned about came through, and many collapses came from companies with a good score. For a credit analyst that makes it a useful first sort and a poor list of names to avoid.
 
@@ -218,7 +218,7 @@ by_tenth = tested.groupby(pd.qcut(tested["Z"], 10, labels=False))["Collapse"].me
 {% endcapture %}
 {% include ft-chart.html id="alz-collapse" src="/assets/data/article-charts.json" label="Share of S&P 500 companies whose shares fell 80 percent or more within two years, by Altman Z-Score zone and tenth, fiscal years 1990 to 2022" code=code_collapse mcp="For the S&P 500 members from 1990 to 2022, including companies that left the index later and leaving out financial companies, real estate and utilities, take the Altman Z-Score with zone=true on the yearly accounts. From 1 May of the next year, check whether the total return of each company fell 80 percent or more at any point in the next two years, and give the share of companies that did per zone and per tenth of the score." %}
 
-**In the distress zone about 4 in 100 companies lost 80% or more of their value within two years, against about 1 in 100 in the safe zone.** The grey zone sat in between, as Altman's cut-offs would predict. At the very top the pattern breaks: the highest scores collapsed more often than those just below them, because they include technology companies whose high share prices lifted their score just before the dot-com crash of 2000.
+**In the distress zone about 4 in 100 companies lost 80% or more of their value within two years, against about 1 in 100 in the safe zone.** The grey zone sat in between, as Altman's cut-offs would predict. At the very top the pattern breaks: companies with the highest scores collapsed more often than those just below them, because they include technology companies whose high share prices lifted their score just before the dot-com crash of 2000.
 
 ## Most Warnings Were False Alarms
 

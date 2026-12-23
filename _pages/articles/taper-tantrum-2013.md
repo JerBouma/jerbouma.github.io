@@ -253,7 +253,7 @@ change = parts.loc["2021-12-31"] - parts.loc["2021-08-26"]
 
 The rise also came from a different place. In 2021 the 2-year yield rose and the term premium fell. With prices rising fast, investors expected rate rises to come sooner, and they did not demand a higher return for holding a long bond.
 
-I take from the two episodes that a bond market can absorb the end of a purchase programme that is announced well ahead, and that it reacts sharply when it has to guess about that end. To tell the two apart while it happens, I would watch the term premium next to the 2-year yield, since a jump in the premium while the 2-year yield stays put is the pattern of 2013. The comparison has a limit, because in 2021 the Fed ended its purchases to fight inflation, while in 2013 the reason was the recovery. The two tapers did not meet the same market.
+I take from the two episodes that a bond market can absorb the end of a purchase programme that is announced well ahead, and that it reacts sharply when it has to guess about that end. To tell the two apart while it happens, I would watch the term premium next to the 2-year yield, since a jump in the premium while the 2-year yield moves much less is the pattern of 2013. The comparison has a limit, because in 2021 the Fed ended its purchases to fight inflation, while in 2013 the reason was the recovery. The two tapers did not meet the same market.
 
 [^testimony]: [Ben Bernanke, testimony to Congress, 22 May 2013](https://www.federalreserve.gov/newsevents/testimony/bernanke20130522a.htm){:target="_blank"}
 [^minutes]: [Federal Reserve, minutes of the meeting of 30 April and 1 May 2013](https://www.federalreserve.gov/monetarypolicy/fomcminutes20130501.htm){:target="_blank"}
