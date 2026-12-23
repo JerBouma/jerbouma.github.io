@@ -30,7 +30,7 @@ By then the company already faced thousands of lawsuits from women with ovarian 
 
 ## A Household Name in Front of Juries
 
-Johnson's Baby Powder dates from 1894, and for most of the 20th century it was a product few people thought about. That changed in the 2010s, when lawyers began to bring cases about talc, a soft mineral mined from the ground. They argued that it could be contaminated with asbestos and that using the powder for years raised the risk of cancer. Johnson & Johnson won many of the trials, but not all. In July 2018 a jury in St. Louis awarded $4.69 billion to 22 women with ovarian cancer and their families. An appeals court cut the award to about $2.1 billion in 2020, and the US Supreme Court declined to hear the company's appeal in June 2021.[^tenk20][^ca3]
+Johnson's Baby Powder dates from 1894, and for most of the 20th century it was a product few people thought about. That changed in the 2010s, when lawyers began to bring cases about talc, a soft mineral mined from the ground. They argued that it could be contaminated with asbestos and that using the powder for years raised the risk of cancer. Johnson & Johnson won many of the trials, but not all. In July 2018 a jury in St. Louis awarded $4.69 billion to 22 women with ovarian cancer and their families. An appeals court cut the award to about $2.1 billion in 2020,[^tenk20] and the US Supreme Court declined to hear the company's appeal in June 2021.[^ca3]
 
 The Reuters report came a few months after that verdict, and more news followed. In October 2019 the US Food and Drug Administration said it had found traces of asbestos in a sample from one bottle, and Johnson & Johnson recalled that batch, while saying its own tests showed no asbestos.[^fda] In May 2020 it stopped selling the talc powder in the United States and Canada, saying demand had fallen, and in 2023 it stopped selling it everywhere. On the stock market, the company fell behind the rest of its sector:
 
@@ -54,7 +54,7 @@ to_2023 = rebased.loc[:"2023-12-29"]
 
 ## The Texas Two-Step
 
-In October 2021 Johnson & Johnson tried to cap the bill. Using a Texas law that lets a company divide itself in two, it split its consumer business. All the talc claims went into a new subsidiary, LTL Management, together with a promise from Johnson & Johnson to pay what they would cost. Two days later LTL filed for bankruptcy in North Carolina. In bankruptcy every lawsuit stops, and the claims are settled through one plan and one trust. Johnson & Johnson set aside about $2 billion for that trust.[^ca3]
+In October 2021 Johnson & Johnson tried to cap the bill. Using a Texas law that lets a company divide itself in two, it split its consumer business. All the talc claims went into a new subsidiary, LTL Management, together with a promise from Johnson & Johnson to pay what they would cost. Two days later LTL filed for bankruptcy in North Carolina.[^ca3] In bankruptcy every lawsuit stops, and the claims are settled through one plan and one trust. Johnson & Johnson set aside about $2 billion for that trust.
 
 Lawyers called the move the Texas two-step, and the claimants fought it. In January 2023 an appeals court threw the case out: a company that could draw on the money of Johnson & Johnson was not in the financial distress that bankruptcy is meant for.[^ca3] In April 2023 LTL filed again with an offer of $8.9 billion, paid over 25 years, and the shares rose 4.5% the next day. In July 2023 a bankruptcy court dismissed that case too.[^tenk24] The cost of the offer stayed in the accounts all the same:
 
