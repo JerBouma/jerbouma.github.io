@@ -28,7 +28,7 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-From 2000 to 2025, about seven in ten earnings reports of S&P 500 companies came in above what analysts expected just before the report, and this from a group of forecasters that is known for being too optimistic.
+From 2000 to 2025, about seven in ten earnings reports of S&P 500 companies came in above what analysts expected just before the report. That is odd for a group of forecasters that is known for being too optimistic.
 
 Are analysts too optimistic, then? A year ahead, they were: their price targets promised about twice the return the shares delivered. By the time the earnings came out, they had lowered their forecasts far enough that most companies beat them. This matters for anyone who reads a beat as good news, or who uses the analyst forecast as the expected outcome in a valuation, because the forecast means something different a year ahead than just before the report.
 
@@ -36,9 +36,9 @@ So the textbook claim holds: forecasts made far ahead are too high on average. W
 
 ## Most Reports Beat the Last Forecast
 
-The idea has a name in the accounting research: the walk-down. Scott Richardson, Siew Hong Teoh and Peter Wysocki found in 2004 that "analysts first issue optimistic earnings forecasts and then 'walk down' their estimates to a level that firms can beat at the official earnings announcement".[^richardson] Both sides gain from it. The analyst keeps access to management, and the company gets to report a beat. Richardson and his co-authors found the walk-down strongest where companies or their insiders were about to sell shares after the report.
+The idea has a name in the accounting research: the walk-down. Scott Richardson, Siew Hong Teoh and Peter Wysocki found in 2004 that "analysts first issue optimistic earnings forecasts and then 'walk down' their estimates to a level that firms can beat at the official earnings announcement".[^richardson] Both sides gain from this. The analyst keeps access to management, and the company gets to report a beat. Richardson and his co-authors found the walk-down strongest where companies or their insiders were about to sell shares after the report.
 
-The consensus is the average forecast of earnings per share of the analysts who follow a company, and here it is the one taken just before the report. If the walk-down holds, it should end below the result more often than above it, and that is what happened in every year since 2000:
+The consensus is the average forecast of earnings per share of the analysts who follow a company, and here it is the one taken just before the report. If the walk-down holds, the consensus should end below the result more often than above it, and that is what happened in every year since 2000:
 
 {% capture code_beats %}
 ```python
@@ -84,13 +84,13 @@ beats = pd.DataFrame({
 
 **Over the 26 years, about seven in ten reports beat the consensus and only about a fifth missed it.** The beats also became more common over time.
 
-The misses hardly moved, apart from the sharp downturns. What changed is the reports that landed exactly on the consensus: in 2000 almost a quarter did, and by 2025 fewer than one in twenty. They turned into beats. My reading is that companies got better at guiding the consensus to a number just below what they expected to report, although the data shows the shift and not who made it.
+Apart from the sharp downturns, the share of misses hardly moved. What changed is the share of reports that landed exactly on the consensus: in 2000 almost a quarter did, and by 2025 fewer than one in twenty. They turned into beats. My reading is that companies got better at guiding the consensus to a number just below what they expected to report, although the data shows the shift and not who made it.
 
 ## Beaten by a Penny
 
 A forecast that is simply a little too low would leave about as many small misses as small beats. A forecast set to be beaten leaves very few small misses. François Degeorge, Jayendu Patel and Richard Zeckhauser found that companies manage their earnings to clear three marks: "report positive profits, sustain recent performance, and meet analysts' expectations".[^degeorge]
 
-Companies rarely fell just short of that third mark, measured as the gap between reported and forecast earnings in cents per share:
+The gap between reported and forecast earnings, in cents per share, shows how rarely companies fell just short of that third mark:
 
 {% capture code_cents %}
 ```python
@@ -130,13 +130,13 @@ share = cents.value_counts(normalize=True).reindex(range(-10, 11)).fillna(0)
 
 **A beat by one cent was almost three times as common as a miss by one cent.** One in ten reports beat the forecast by exactly a cent.
 
-That fits the walk-down, as the last forecast tends to sit a few cents under the result. For a reader of earnings news, it means a small beat is the normal outcome and says little about the quarter. A miss, even by a cent, is the rarer event and tells you more. The reaction itself is the subject of [the article on the post-earnings drift](/articles/post-earnings-announcement-drift).
+That fits the walk-down, as the last forecast tends to sit a few cents under the result. For a reader of earnings news, it means a small beat is the normal outcome and says little about the quarter. A miss, even by a cent, is the rarer event and tells you more. How share prices react is the subject of [the article on the post-earnings drift](/articles/post-earnings-announcement-drift).
 
 ## A Year Out, the Targets Were Too High
 
-The walk-down starts from a forecast that is too high. The data has no record of where the earnings consensus stood a year before each report, so I test the start with the other forecast analysts publish a year ahead: the price target, the price they expect the share to reach in twelve months.
+The walk-down starts from a forecast that is too high. The data has no record of where the earnings consensus stood a year before each report, so I test that starting point with the other forecast analysts publish a year ahead: the price target, the price they expect the share to reach in twelve months.
 
-Mark Bradshaw, Lawrence Brown and Kelly Huang followed US price targets from 2000 to 2009 and found that "only 38 % of target prices are met" at the end of the year.[^bradshaw] The targets for S&P 500 companies from 2021 to 2024 promised more than the shares delivered in most months, through the bear market of 2022 and the recovery after it:
+Mark Bradshaw, Lawrence Brown and Kelly Huang followed US price targets from 2000 to 2009 and found that "only 38 % of target prices are met" at the end of the year.[^bradshaw] The targets for S&P 500 companies run from 2021 to 2024, which takes in the bear market of 2022 and the recovery after it. In most months they promised more than the shares then delivered:
 
 {% capture code_targets %}
 ```python
@@ -186,11 +186,11 @@ reached = (targets["Return"] >= targets["Implied Upside"]).mean()
 
 **On average a target promised a rise of about 17%, and the shares returned about half of that in the year after.** Fewer than four in ten targets were reached, the same share Bradshaw and his co-authors found for 2000 to 2009.
 
-The targets hardly moved with the market, while the returns did. Targets set in 2021 were followed by a small loss, and only those set in 2023, before shares rallied, were beaten on average. It looks as if a target of roughly 15% above the price was the starting point, whatever the market did next. These were good years for shares overall, so in a period with more bad years the gap would likely have been wider.
+The targets moved far less than the returns did. Targets set in 2021 were followed by a small loss, and only those set in 2023, before shares rallied, were beaten on average. It looks as if analysts started from a rise well above zero, whatever the market did next. These were good years for shares overall, so in a period with more bad years the gap would likely have been wider.
 
 ## Where It Misleads: In a Downturn the Last Forecast Was Too High
 
-The walk-down needs time and a company that knows its own numbers. When the economy turns fast, neither holds, and after the investment bank Lehman Brothers collapsed in September 2008 many more companies missed even the last forecast:
+The walk-down needs time and a company that knows its own numbers. When the economy turns fast, both are missing, and after the investment bank Lehman Brothers collapsed in September 2008 many more companies missed even the last forecast:
 
 {% capture code_misses %}
 ```python
@@ -235,15 +235,15 @@ optimism = reports["Analyst Optimism"].clip(low, high).groupby(quarter).mean()
 
 **At the end of 2008 and the start of 2009, about a third of reports missed the consensus, against a fifth in an ordinary quarter.** A second, shorter jump came in the spring of 2020, when the pandemic closed much of the economy.
 
-So the consensus is a number companies can beat in normal quarters, and too high in the quarters when earnings fall fast. A valuation that takes it at face value gets a small, steady cushion in good years and loses it exactly when earnings fall.
+So in normal quarters companies can beat the consensus, but when earnings fall fast it is too high. A valuation that takes it at face value gets a small, steady cushion in good years and loses it exactly when earnings fall.
 
-Next to that, two limits of the data matter. The earnings here are the ones analysts forecast, which usually leave out costs the company calls one-off, so a company can beat that number and still report a loss. And the early years hold fewer companies, mostly the ones analysts followed longest. Splitting the period in half changes little: beats were common in both halves, and the misses stayed at about a fifth.
+Next to that, two limits of the data matter. The earnings here are the ones analysts forecast, which usually leave out costs the company calls one-off, so a company can beat that number and still report a loss. And the early years hold fewer companies, mostly the ones analysts followed longest. Splitting the period in half gives the same picture: most reports beat the forecast in both halves, more often in the second, and about a fifth missed it in each.
 
 ## What This Means for an Earnings Forecast
 
-Whether analysts are too optimistic depends on when you read their forecast. A year ahead, their price targets promised about twice the return the shares delivered. Just before the report, their earnings forecast was low enough that seven in ten companies beat it. Both hold for the same analysts and the same companies.
+Whether analysts are too optimistic depends on when you read their forecast. A year ahead, their price targets promised about twice the return the shares delivered. Just before the report, their earnings forecast was low enough that about seven in ten reports beat it. Both hold for the same analysts and the same companies.
 
-For a professional, a beat is the base case. A company that only matches the consensus has in effect disappointed, and a one-cent beat carries little news. The forecast a year ahead is the one to cut down. And in a downturn the cushion at the report disappears as well, so a stress test should start from a lower number than the consensus.
+For a professional, a beat is the base case. A company that only matches the consensus has in effect disappointed, and a one-cent beat carries little news. The forecast to scale back is the one made a year ahead. And in a downturn the cushion at the report disappears as well, so a stress test should start from a lower number than the consensus.
 
 The number to watch is the share of misses. It stayed near a fifth in ordinary quarters and rose to about a third in a recession. A clear rise above a quarter of reports would be a sign that earnings are falling faster than analysts can walk their forecasts down.
 
