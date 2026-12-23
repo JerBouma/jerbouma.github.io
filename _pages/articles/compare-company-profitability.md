@@ -30,7 +30,7 @@ cover:
 ---
 In 2025 Coca-Cola kept 29 cents of operating profit from every dollar of sales, and PepsiCo 12 cents. The two have been compared with each other since the [cola wars](/articles/new-coke-1985) of the 1980s, and on margins alone it isn't close. Yet in nine of the ten years from 2016 to 2025, PepsiCo earned the higher return on the money invested in its business.
 
-How do you compare the profitability of two companies? With three ratios that each answer a different question. The margin says how much of each sale is left as profit, the return on invested capital (ROIC) how much profit the business makes on all the money put into it, by lenders and shareholders alike, and the return on equity (ROE) how much it makes on the shareholders' part. With the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, each of them is one method call for as many companies as you like. Below are four worked examples with fiscal years 2016 to 2025, retrieved on 20 December 2026.
+How do you compare the profitability of two companies? With three ratios that each answer a different question. The margin says how much of each sale is left as profit. The return on invested capital (ROIC) says how much profit the business makes on all the money put into it, by lenders and shareholders alike. The return on equity (ROE) says how much it makes on the shareholders' part. With the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, each of them is one method call for as many companies as you like. Below are four worked examples with fiscal years 2016 to 2025, retrieved on 20 December 2026.
 
 <div class="ca-strip">
   <div><strong>3 ratios</strong><span>margin, return on invested capital, return on equity</span></div>
@@ -125,7 +125,7 @@ net_margin = companies.ratios.get_net_profit_margin()
 {% endcapture %}
 {% include ft-chart.html id="cprof-margins" src="/assets/data/article-charts.json" label="Gross, operating and net margin of Coca-Cola and PepsiCo" code=code_margins mcp="Give the gross margin, operating margin and net profit margin of Coca-Cola (KO) and PepsiCo (PEP) for each fiscal year from 2016 to 2025." %}
 
-Coca-Cola had the higher gross and operating margin in every one of the ten years, and the higher net margin in all but the two years with large tax items, which the last section comes back to. The gap is smallest at the top, a gross margin of 62% against 54% in 2025, and widest one line below, where Coca-Cola kept more than twice as much as operating profit. Most of Coca-Cola's drinks are bottled and delivered by separate bottling companies that buy its concentrate, while PepsiCo makes and delivers much of its snacks and drinks itself, which takes far more staff, trucks and factories per dollar of sales. That is my reading of the gap. The margins show how big it is, and they can't say why.
+Coca-Cola had the higher gross and operating margin in every one of the ten years, and the higher net margin in all but the two years with large tax items, which I come back to further down. The gap is smallest at the top, a gross margin of 62% against 54% in 2025, and much wider one line below, where Coca-Cola's operating margin was more than twice PepsiCo's. Most of Coca-Cola's drinks are bottled and delivered by separate bottling companies, which buy the concentrate from Coca-Cola. PepsiCo makes and delivers much of its snacks and drinks itself, which takes far more staff, trucks and factories per dollar of sales. That is my reading of the gap. The margins show how big it is, and they can't say why.
 
 <div class="ca-take"><p>Measured by margin, Coca-Cola is the more profitable company by a wide distance.</p></div>
 
@@ -133,7 +133,7 @@ Coca-Cola had the higher gross and operating margin in every one of the ten year
 
 <div class="ca-q"><span class="ca-q__avatar"><i class="fas fa-user" aria-hidden="true"></i></span><p>Compare the return on invested capital, return on equity and return on assets of Coca-Cola and PepsiCo from 2016 to 2025.<span class="ca-q__tool">Finance Toolkit · ratios · get_return_on_invested_capital, get_return_on_equity, get_return_on_assets</span></p></div>
 
-A margin leaves out what it cost to earn the profit. The return on invested capital sets the operating profit after tax against everything lenders and shareholders have put into the company, so it doesn't matter how the business is financed. The return on equity sets the net income against the shareholders' money only, and the return on assets against everything the company owns. To get all three:
+A margin leaves out how much money it took to earn the profit. The return on invested capital sets the operating profit after tax against everything lenders and shareholders have put into the company, so it doesn't matter how the business is financed. The return on equity sets the net income against the shareholders' money only, and the return on assets against everything the company owns. To get all three:
 
 ```python
 companies.ratios.get_return_on_invested_capital()
@@ -161,11 +161,11 @@ average_without_tax_years = return_on_invested_capital.drop(columns=["2017", "20
 {% endcapture %}
 {% include ft-chart.html id="cprof-returns" src="/assets/data/article-charts.json" label="Return on invested capital, return on equity and return on assets of Coca-Cola and PepsiCo" code=code_returns mcp="Give the return on invested capital, the return on equity and the return on assets of Coca-Cola (KO) and PepsiCo (PEP) for each fiscal year from 2016 to 2025." %}
 
-Here the order turns around. PepsiCo earned the higher return on invested capital in every year but the last, and over the ten years it averaged 15.8% against 11.2% for Coca-Cola. Only in 2025, when Coca-Cola's operating margin jumped, did it come out ahead, at 14.7% against 13.9%. **A margin more than twice as high did not give Coca-Cola the higher return on its capital.**
+Here the order turns around. PepsiCo earned the higher return on invested capital in every year but the last, and over the ten years it averaged 15.8% against 11.2% for Coca-Cola. Only in 2025, when Coca-Cola's operating margin jumped, did it come out ahead, at 14.7% against 13.9%. **A much higher margin still left Coca-Cola with the lower return on its capital in nine of the ten years.**
 
 Both companies show a return on equity of more than 40% in most years, far above their return on invested capital. That gap comes from debt: the less of the business the shareholders paid for themselves, the higher the return on their part, which is why the return on equity says more about how a company is financed than about how good the business is.
 
-The return on assets puts Coca-Cola ahead again from 2019, at 12.8% against 8.0% in 2025. Coca-Cola owns large stakes in bottling companies, and its share of their profit is part of its net income but comes below the operating income that the return on invested capital starts from. So the return on invested capital leaves out part of what Coca-Cola earns, while the stakes still count in the capital it is divided by. Which of the two returns you trust more depends on whether you see those stakes as part of the business.
+The return on assets puts Coca-Cola ahead again from 2019, at 12.8% against 8.0% in 2025. Coca-Cola owns large stakes in bottling companies. Its share of their profit is part of its net income, but it is booked below the operating income that the return on invested capital starts from. So the return on invested capital leaves out part of what Coca-Cola earns, although the money tied up in those stakes still counts as invested capital. Which of the two returns you trust more depends on whether you see those stakes as part of the business.
 
 <div class="ca-take"><p>Margin and return on capital can point in opposite directions, so compare both before you call one company the more profitable.</p></div>
 
@@ -195,7 +195,7 @@ dupont_analysis = companies.models.get_dupont_analysis()
 
 The two companies get to their return in different ways. Each dollar of PepsiCo's assets brought in about 91 cents of sales in 2025, against 47 cents at Coca-Cola, so PepsiCo makes up for its thin margin by selling almost twice as much from the same assets. Next to that, PepsiCo carries more debt for each dollar of equity, with an equity multiplier of 5.4 against 3.6, which lifts its return on equity further.
 
-Part of the reason, as I read it, is the stakes in bottling companies again. Their profit counts towards Coca-Cola's net income, but their sales don't count towards its revenue, so the stakes lower the turnover while they raise the net margin. Together with the higher turnover, that is how PepsiCo ends up with the higher return on invested capital despite its thinner margin.
+As I read it, the stakes in bottling companies play a part here too. Their profit counts towards Coca-Cola's net income, but their sales don't count towards its revenue, so the stakes lower Coca-Cola's turnover while they raise its net margin. Together with PepsiCo's higher turnover, that is how PepsiCo ends up with the higher return on invested capital despite its thinner margin.
 
 <div class="ca-take"><p>Coca-Cola earns its return with a high margin, PepsiCo with more sales per dollar of assets and more debt.</p></div>
 
@@ -232,7 +232,7 @@ return_on_equity = retailers.ratios.get_return_on_equity()
 
 With equity at Lowe's below zero since 2021, its return on equity is negative even though it made a profit every year: −55% for fiscal 2025, a year with $6.7 billion of net income. Home Depot's equity was close to zero for most of these years, so its return on equity jumped between thousands of percent above and below zero, which says nothing about how well its stores are run.
 
-The return on invested capital puts Lowe's ahead in each of the last three years, 25.7% against 21.6% in 2025, but that lead is partly the same effect. Invested capital is equity plus debt, so negative equity shrinks the base Lowe's profit is divided by. The return on assets doesn't depend on how the assets are financed, and it puts Home Depot ahead in every one of the ten years, as does the operating margin.
+The return on invested capital puts Lowe's ahead in each of the last three years, 25.7% against 21.6% in 2025, but that lead partly comes from the same negative equity. Invested capital is equity plus debt, so negative equity shrinks the base Lowe's profit is divided by. The return on assets doesn't depend on how the assets are financed, and it puts Home Depot ahead in every one of the ten years, as does the operating margin.
 
 <div class="ca-take"><p>When equity is close to zero or below it, compare the return on assets and the operating margin instead of the return on equity.</p></div>
 
@@ -274,7 +274,7 @@ Problems or ideas for the library are welcome as an issue on [GitHub](https://gi
 
 **How the series is built:** the gross, operating and net margin are gross profit, operating income and net income over revenue. The return on invested capital is operating income taxed at the effective tax rate, over the average of the opening and closing equity plus debt, without deducting cash. The return on equity is net income over average shareholders' equity, the return on assets net income over average total assets. The DuPont analysis multiplies net margin, asset turnover and equity multiplier into the return on equity. Fiscal years are shown as the calendar year they mostly fall in.
 
-**What I did to it:** nothing beyond the Toolkit's own calculations. The averages in the last section are plain averages of the ten yearly values, with and without 2017 and 2018. The return on equity of Home Depot and Lowe's is left out of the chart because negative or near-zero equity makes it meaningless.
+**What I did to it:** nothing beyond the Toolkit's own calculations. The averages in the section on the tax year are plain averages of the ten yearly values, with and without 2017 and 2018. The return on equity of Home Depot and Lowe's is left out of the chart because negative or near-zero equity makes it meaningless.
 
 **Limits:** the statements are mapped to one set of line names, which can put an unusual item under a different line than the annual report does, and companies restate earlier years, so the data shows the latest version. One-off items such as the tax effects of 2017 and 2018 are not removed.
 
