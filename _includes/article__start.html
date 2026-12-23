@@ -1,0 +1,25 @@
+{%- comment -%} Sidebar pointers for articles built on the Finance Toolkit or Finance Database, read from what the article links to and imports {%- endcomment -%}
+{%- assign uses_ft = false -%}{%- assign uses_fd = false -%}
+{%- if content contains "/projects/financetoolkit" or content contains ">financetoolkit<" -%}{%- assign uses_ft = true -%}{%- endif -%}
+{%- if content contains "/projects/financedatabase" or content contains ">financedatabase<" -%}{%- assign uses_fd = true -%}{%- endif -%}
+{%- if uses_ft or uses_fd %}
+<details class="article-side" open>
+  <summary class="article-sidebar__title">Get started <i class="fas fa-chevron-down" aria-hidden="true"></i></summary>
+  {%- if uses_ft %}
+  <p class="article-sidebar__tool">Finance Toolkit</p>
+  <nav class="article-sidebar__list" aria-label="Get started with the Finance Toolkit">
+    <a class="article-sidebar__item" href="{{ '/projects/financetoolkit' | relative_url }}">Use it in Python</a>
+    <a class="article-sidebar__item" href="{{ '/projects/financetoolkit/mcp' | relative_url }}">Connect your AI assistant</a>
+    <a class="article-sidebar__item" href="{{ '/projects/financetoolkit/docs' | relative_url }}">Read the documentation</a>
+  </nav>
+  {%- endif %}
+  {%- if uses_fd %}
+  <p class="article-sidebar__tool">Finance Database</p>
+  <nav class="article-sidebar__list" aria-label="Get started with the Finance Database">
+    <a class="article-sidebar__item" href="{{ '/projects/financedatabase' | relative_url }}">Use it in Python</a>
+    <a class="article-sidebar__item" href="{{ '/projects/financedatabase/mcp' | relative_url }}">Connect your AI assistant</a>
+    <a class="article-sidebar__item" href="{{ '/projects/financedatabase/explorer' | relative_url }}">Browse the database</a>
+  </nav>
+  {%- endif %}
+</details>
+{%- endif %}

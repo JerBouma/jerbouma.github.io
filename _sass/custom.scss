@@ -4612,7 +4612,14 @@ body.article-document {
   &:hover i { transform: translateX(3px); }
 }
 
-// the two sidebar sections are <details>: always open on desktop, collapsed
+.article-sidebar__tool {
+  margin: 6px 0 0 10px !important;
+  color: var(--text-muted);
+  font-size: 0.72rem !important;
+  font-weight: 600;
+}
+
+// the sidebar sections are <details>: always open on desktop, collapsed
 // by default on phones and tablets where the sidebar sits above the article
 .article-side + .article-side {
   margin-top: 24px;
