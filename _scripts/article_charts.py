@@ -99,7 +99,7 @@ def screen_charts() -> dict:
             "title": "P/E against EV/EBITDA",
             "subtitle": "14 large caps, fiscal 2025, in times; Intel left out (negative earnings); dashed lines at 20x and 18x",
             "source": f"{source}, data to {DATA_TO_ALL}",
-            "note": ["Every multiple uses the share price of 31 December 2025 over each company's fiscal 2025 figures, whose years end between June 2025 and January 2026.", "Negative multiples are left out of the screen, which is why Intel, with negative earnings, is not on the chart."],
+            "note": ["Every multiple uses the share price at the close of each company's fiscal year end, over its fiscal 2025 figures. Those years end between June 2025 and January 2026, so the prices fall between those dates.", "Negative multiples are left out of the screen, which is why Intel, with negative earnings, is not on the chart."],
             "legend": "Orange: below 20x earnings and 18x EBITDA",
             "xname": "P/E",
             "yname": "EV/EBITDA",
@@ -780,7 +780,7 @@ def main() -> None:
             raise SystemExit("Set FINANCIAL_MODELING_PREP_KEY first, or run only the history series with 'history'.")
         payload["charts"].update(screen_charts())
         payload["charts"].update(axon_charts())
-    OUTPUT.write_text(json.dumps(payload, indent=1) + "\n")
+    OUTPUT.write_text(json.dumps(payload, indent=1, ensure_ascii=False) + "\n")
 
 
 if __name__ == "__main__":

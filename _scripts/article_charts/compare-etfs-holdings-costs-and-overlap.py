@@ -14,8 +14,13 @@ Financial Modeling Prep publishes, so rerunning the script moves them to that da
 import asyncio
 import json
 import logging
+import os
+import re
 import warnings
 from pathlib import Path
+
+import pandas as pd
+from financetoolkit import Toolkit
 
 warnings.filterwarnings("ignore")
 logging.disable(logging.CRITICAL)
@@ -26,9 +31,11 @@ SLUG = "compare-etfs-holdings-costs-and-overlap"
 OUTPUT = Path(__file__).resolve().parent.parent.parent / "assets" / "data" / "article-charts" / f"{SLUG}.json"
 
 HOLDINGS_DATE = "December 2026"
-HOLDINGS_SOURCE = "Fund holdings via FinancialModelingPrep, as published on 19 and 20 December 2026"
-SECTOR_SOURCE = "Sector weightings via FinancialModelingPrep and Yahoo Finance, retrieved on 20 December 2026"
+HOLDINGS_SOURCE = "Fund holdings via FinancialModelingPrep, as published on 22 December 2026"
+SECTOR_SOURCE = "Sector weightings via FinancialModelingPrep and Yahoo Finance, retrieved on 23 December 2026"
 TRACKING_SOURCE = "Daily prices of SPY, IVV, VOO and the S&P 500 Total Return index via FinancialModelingPrep, data to 31 December 2025"
+
+API_KEY = os.environ.get("FINANCIAL_MODELING_PREP_API_KEY", "")
 
 NAMES = {"SPY": "SPY (SPDR)", "IVV": "IVV (iShares)", "VOO": "VOO (Vanguard)"}
 
@@ -100,24 +107,44 @@ async def costs() -> tuple[dict, dict]:
     return chart, check
 
 
+# Lines that are not companies: total return swaps (TRS:), futures, cash and collateral, and
+# contingent value rights. The provider lists them as holdings, so they are left out of the counts.
+NON_COMPANY = re.compile(r"^TRS:|Synthetic Cash|(?<=[\s-])CVR\b|CVR$|Dec26|MAR 27|FDec26|^SL[A-Z]{2,}\d{4}$|^MKTLIQ|US Dollar",
+                         re.IGNORECASE)
+
+
+def companies(toolkit: Toolkit, merged: bool) -> pd.DataFrame:
+    """The holdings of the funds without the lines that are not companies, indexed by ticker."""
+    holdings = toolkit.etf.get_holdings(merge_share_classes=merged).reset_index(level=1, drop=True)
+    not_company = ~holdings["Security"].astype(bool) | holdings["Name"].astype(str).str.contains(NON_COMPANY, regex=True)
+    return holdings[~not_company]
+
+
+def concentration(lines: pd.DataFrame, fund: str) -> dict:
+    """Number of companies, weight of the ten largest and effective number, from the weights as published."""
+    weights = lines.loc[fund, "Weight"]
+    return {
+        "companies": int(len(weights)),
+        "top 10": round(float(weights.nlargest(10).sum()), 4),
+        "effective": round(float(1 / (weights ** 2).sum()), 2),
+    }
+
+
 async def holdings() -> tuple[dict, dict]:
     """The ten largest holdings, with share classes merged, and the concentration measures."""
     funds = ("VOO", "VTI", "SCHD")
-    answer = await ask("etf", indicator="get_holdings", tickers=",".join(funds), benchmark_ticker="None",
-                       merge_share_classes=True, limit=10)
-    conc = await ask("etf", indicator="get_concentration", tickers=",".join(funds), benchmark_ticker="None",
-                     merge_share_classes=True)
-    plain = await ask("etf", indicator="get_concentration", tickers="VOO", benchmark_ticker="None")
-    cols = answer["columns"]
+    toolkit = Toolkit(list(funds), api_key=API_KEY, progress_bar=False)
+    merged = companies(toolkit, merged=True)
+    unmerged = companies(toolkit, merged=False)
     tabs = []
     for fund in funds:
-        rows = [r for r in answer["rows"] if r[cols.index("ticker")] == fund][:10]
+        rows = merged.loc[fund].nlargest(10, "Weight")
         tabs.append({
             "type": "hbar",
             "label": fund,
             "title": f"The ten largest holdings of {fund}",
-            "x": [short(r[cols.index("Name")]) for r in rows],
-            "series": [{"name": "Weight in the fund", "data": [r4(r[cols.index("Weight")]) for r in rows]}],
+            "x": [short(name) for name in rows["Name"]],
+            "series": [{"name": "Weight in the fund", "data": [r4(w) for w in rows["Weight"]]}],
             "format": "percent",
         })
     chart = {
@@ -128,21 +155,17 @@ async def holdings() -> tuple[dict, dict]:
         "note": [
             "Share classes of one company count as one holding: Alphabet is its A shares (GOOGL) and C shares (GOOG) "
             "together, matched on the issuer code of their CUSIP.",
+            "Futures, cash, collateral, total return swaps and contingent value rights (CVRs) are left out of the "
+            "holdings and the counts. The weights are the fund's own, so the companies of a fund can add up to less than 100%.",
             "VOO and VTI are Vanguard's S&P 500 and total US stock market funds, SCHD is Schwab's US Dividend "
             "Equity fund.",
         ],
         "tabs": tabs,
     }
-    crow = {row[0]: row[1:] for row in conc["rows"]}
-    prow = {row[0]: row[1:] for row in plain["rows"]}
     check = {
-        "funds": conc["columns"][1:],
-        "holdings": crow["Number of Holdings"],
-        "top 10": crow["Top 10 Weight"],
-        "effective": crow["Effective Number of Holdings"],
-        "VOO top 10 unmerged": prow["Top 10 Weight"],
-        "VOO holdings unmerged": prow["Number of Holdings"],
-        "updated": sorted({r[cols.index("Updated At")] for r in answer["rows"]}),
+        "companies": {f: concentration(merged, f) for f in funds},
+        "companies unmerged": {f: concentration(unmerged, f) for f in funds},
+        "updated": sorted(set(merged["Updated At"].astype(str))),
     }
     return chart, check
 
@@ -205,7 +228,7 @@ async def main() -> None:
     for key, job in (("etfhow-costs", costs), ("etfhow-holdings", holdings), ("etfhow-sectors", sectors),
                      ("etfhow-overlap", overlap)):
         charts[key], checks[key] = await job()
-    OUTPUT.write_text(json.dumps({"charts": charts}, indent=1) + "\n")
+    OUTPUT.write_text(json.dumps({"charts": charts}, indent=1, ensure_ascii=False) + "\n")
     print(json.dumps(checks, indent=1, default=str))
 
 

@@ -3533,7 +3533,7 @@
        ]
       },
       {
-       "name": "Germany",
+       "name": "Eurozone (German inflation)",
        "data": [
         -0.0185,
         -0.0101,
@@ -16991,7 +16991,7 @@
    "subtitle": "14 large caps, fiscal 2025, in times; Intel left out (negative earnings); dashed lines at 20x and 18x",
    "source": "Company filings and share prices via FinancialModelingPrep, data to 31 January 2026",
    "note": [
-    "Every multiple uses the share price of 31 December 2025 over each company's fiscal 2025 figures, whose years end between June 2025 and January 2026.",
+    "Every multiple uses the share price at the close of each company's fiscal year end, over its fiscal 2025 figures. Those years end between June 2025 and January 2026, so the prices fall between those dates.",
     "Negative multiples are left out of the screen, which is why Intel, with negative earnings, is not on the chart."
    ],
    "legend": "Orange: below 20x earnings and 18x EBITDA",
@@ -17047,8 +17047,8 @@
     },
     {
      "name": "JNJ",
-     "x": 18.76,
-     "y": 16.03
+     "x": 18.82,
+     "y": 16.08
     },
     {
      "name": "CVX",
@@ -17076,19 +17076,19 @@
      "y": 25.04
     },
     {
-     "name": "MSFT",
-     "x": 35.45,
-     "y": 22.3
+     "name": "AAPL",
+     "x": 34.22,
+     "y": 26.88
     },
     {
-     "name": "AAPL",
-     "x": 36.42,
-     "y": 28.58
+     "name": "MSFT",
+     "x": 36.46,
+     "y": 22.93
     },
     {
      "name": "WMT",
-     "x": 40.82,
-     "y": 21.73
+     "x": 43.66,
+     "y": 23.14
     }
    ]
   },
@@ -17117,10 +17117,10 @@
       {
        "name": "ROE",
        "data": [
-        0.3686,
+        0.3691,
         0.3503,
-        0.0887,
-        0.1074,
+        0.089,
+        0.1103,
         0.1575
        ]
       },
@@ -17234,7 +17234,7 @@
     {
      "name": "AAPL",
      "x": 0.6201,
-     "y": 28.58
+     "y": 26.88
     },
     {
      "name": "BAC",
@@ -17260,12 +17260,12 @@
     {
      "name": "INTC",
      "x": -0.0002,
-     "y": 19.85
+     "y": 19.51
     },
     {
      "name": "JNJ",
      "x": 0.1773,
-     "y": 16.03
+     "y": 16.08
     },
     {
      "name": "JPM",
@@ -17290,7 +17290,7 @@
     {
      "name": "MSFT",
      "x": 0.2576,
-     "y": 22.3
+     "y": 22.93
     },
     {
      "name": "PFE",
@@ -17300,7 +17300,7 @@
     {
      "name": "WMT",
      "x": 0.1362,
-     "y": 21.73
+     "y": 23.14
     },
     {
      "name": "XOM",

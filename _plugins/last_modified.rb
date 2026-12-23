@@ -36,26 +36,35 @@ module LastModified
     end
   end
 
+  def self.as_time(value)
+    return nil if value.nil?
+    value.respond_to?(:to_time) ? value.to_time : (Time.parse(value.to_s) rescue nil)
+  end
+
   def self.apply(item)
     return unless item.respond_to?(:relative_path)
     set = item.data["last_modified_at"]
-    unless set.nil?
+    git = dates(item.site)[item.relative_path]
+    if set.nil?
+      date = git
+      if date.nil?
+        file = File.join(item.site.source, item.relative_path)
+        date = File.mtime(file) if File.file?(file)
+      end
+      return unless date
+      item.data["last_modified_at"] = date
+      item.data["last_modified_at_from_git"] = true
+    elsif item.data["collection"] != "article"
       # a hand-set "Updated:" date on a page (not an article, whose date marks a content change
       # on purpose) follows the last commit when that is later, so it can't go stale
-      return if item.data["collection"] == "article"
-      git = dates(item.site)[item.relative_path]
-      was = set.respond_to?(:to_time) ? set.to_time : (Time.parse(set.to_s) rescue nil)
+      was = as_time(set)
       item.data["last_modified_at"] = git if git && was && git.to_date > was.to_date
-      return
     end
-    date = dates(item.site)[item.relative_path]
-    if date.nil?
-      file = File.join(item.site.source, item.relative_path)
-      date = File.mtime(file) if File.file?(file)
-    end
-    return unless date
-    item.data["last_modified_at"] = date
-    item.data["last_modified_at_from_git"] = true
+    # never earlier than the publication date: a scheduled article has a date in the future,
+    # so its git time or a hand-set value can fall before it
+    published = as_time(item.data["date"])
+    value = as_time(item.data["last_modified_at"])
+    item.data["last_modified_at"] = published if published && value && value.to_date < published.to_date
   end
 end
 

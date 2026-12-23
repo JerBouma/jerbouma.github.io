@@ -82,9 +82,9 @@ Which returns, among other rows:
 | | SPY | IVV | VOO |
 |:--|--:|--:|--:|
 | Expense Ratio | 0.0009 | 0.0003 | 0.0003 |
-| Assets Under Management | 741,447,580,000 | 855,252,703,751 | 1,100,000,000,000 |
+| Assets Under Management | 789,448,000,000 | 866,557,804,897 | 1,100,000,000,000 |
 | Holdings Count | 504 | 506 | 506 |
-| NAV Date | 2026-12-18 | 2026-12-18 | 2026-12-18 |
+| NAV Date | 2026-12-22 | 2026-12-22 | 2026-12-21 |
 
 The expense ratio is what a fund charges every year as a fraction of what you hold in it, so 0.0003 is 0.03%, or $3 a year on $10,000. SPY's is about 0.09%. The profile also gives the issuer, the inception date, the net asset value (what the holdings are worth per share) and how far the market price sits above or below it.
 
@@ -162,22 +162,34 @@ The two Vanguard funds have the same ten companies at the top, and the dividend 
 {% capture code_holdings %}
 ```python
 # pip install financetoolkit
+import pandas as pd
 from financetoolkit import Toolkit
 
 toolkit = Toolkit(["VOO", "VTI", "SCHD"], api_key="FINANCIAL_MODELING_PREP_KEY")
 
-holdings = toolkit.etf.get_holdings(merge_share_classes=True)
+holdings = toolkit.etf.get_holdings(merge_share_classes=True).reset_index(level=1, drop=True)
+
+# Leave out futures, cash, collateral, total return swaps and CVRs, which the provider lists as holdings
+non_company = ~holdings["Security"].astype(bool) | holdings["Name"].astype(str).str.contains(
+    r"^TRS:|Synthetic Cash|(?<=[\s-])CVR\b|CVR$|Dec26|MAR 27|FDec26|^SL[A-Z]{2,}\d{4}$|^MKTLIQ|US Dollar",
+    case=False, regex=True)
+companies = holdings[~non_company]
 
 # The ten largest holdings of each fund
-top_ten = holdings.groupby(level=0).head(10)
+top_ten = companies.groupby(level=0).apply(lambda fund: fund.nlargest(10, "Weight")).droplevel(0)
 
-# The number of holdings, the weight of the ten largest and the effective number of holdings
-concentration = toolkit.etf.get_concentration(merge_share_classes=True)
+# The number of companies, the weight of the ten largest and the effective number of holdings
+weights = companies.groupby(level=0)["Weight"]
+concentration = pd.DataFrame({
+    "Companies": weights.size(),
+    "Top 10 weight": weights.apply(lambda w: w.nlargest(10).sum()),
+    "Effective number": weights.apply(lambda w: 1 / (w ** 2).sum()),
+})
 ```
 {% endcapture %}
-{% include ft-chart.html id="etfhow-holdings" src="/assets/data/article-charts.json" label="The ten largest holdings" code=code_holdings mcp="What are the ten largest holdings of VOO, VTI and SCHD by weight, with the share classes of one company (such as GOOGL and GOOG) merged, and what are the number of holdings, the weight of the ten largest and the effective number of holdings of each fund?" %}
+{% include ft-chart.html id="etfhow-holdings" src="/assets/data/article-charts.json" label="The ten largest holdings" code=code_holdings mcp="What are the ten largest holdings of VOO, VTI and SCHD by weight, with the share classes of one company (such as GOOGL and GOOG) merged, and what are the number of companies, the weight of the ten largest and the effective number of holdings of each fund, leaving out futures, cash, collateral, total return swaps and CVRs?" %}
 
-VTI holds about 3,400 companies and VOO 500, yet the ten largest make up a third or more of both. Apple alone is 7 to 8% of both. SCHD holds 99 companies in more even weights, led by Procter & Gamble at 4.8%.
+VTI holds about 3,400 companies and VOO 500, yet the ten largest make up a third or more of both. Apple alone is 7 to 8% of both. SCHD holds 99 companies in more even weights, led by Texas Instruments and Verizon at 4.3% each.
 
 The concentration call measures the same thing with one number, the effective number of holdings: how many equally weighted companies would give the same concentration. For VTI it is about 59 and for VOO about 46. A fund of thousands of stocks weighted by market value is in practice a fund of its few dozen largest.
 
@@ -211,7 +223,7 @@ difference_from_voo = sector_weights.sub(sector_weights["VOO"], axis=0)
 {% endcapture %}
 {% include ft-chart.html id="etfhow-sectors" src="/assets/data/article-charts.json" label="Sector weights of three US stock ETFs" code=code_sectors mcp="How are VOO, QQQ and SCHD split across sectors, as a share of each fund, and which sectors does each hold far more or far less of than the others?" %}
 
-QQQ has 54% in technology against 36% for VOO, and almost nothing in financials or energy. SCHD has only 16% in technology. The consumer defensive sector, which includes makers of food and household goods, leads it at 21%, followed by healthcare at 18%, and energy is 14% of the fund against 4% of VOO. Those are the kind of companies that pay steady dividends.
+QQQ has 56% in technology against 36% for VOO, and almost nothing in financials or energy. SCHD has only 17% in technology. The consumer defensive sector, which includes makers of food and household goods, leads it at 21%, followed by healthcare at 18%, and energy is 14% of the fund against 4% of VOO. Those are the kind of companies that pay steady dividends.
 
 So a dividend fund is also a bet on sectors. Compared with an S&P 500 fund it has more energy and consumer defensive companies and less technology, whether or not you meant to make that choice.
 
@@ -255,7 +267,7 @@ That makes overlap the quickest check before adding a fund. A portfolio of VOO, 
 
 A table of holdings looks exact, but how the numbers are made can change what they tell you. There are three things to watch.
 
-The holdings are a snapshot. They are the latest positions each issuer published, and the data provider can update them weeks after the positions date, on different days for different funds. In this article the holdings of SCHD were updated on 19 December 2026 and those of VOO and VTI a day later. Rerun the code on another day and every weight in the last three examples moves a little.
+The holdings are a snapshot. They are the latest positions each issuer published, and the data provider can update them weeks after the positions date, on different days for different funds. In this article the holdings of all three funds were updated on 22 December 2026. Rerun the code on another day and every weight in the last three examples moves a little.
 
 One company can be two holdings. Alphabet has two listed share classes, GOOGL and GOOG, and a fund holds both. Counted separately, VOO's ten largest holdings make up 36.8% of the fund, while merged into one company they are 38.5%, because Alphabet moves up and another company enters the top ten. **The concentration of a fund depends on whether you count securities or companies, so use `merge_share_classes=True` when the question is about companies.**
 
@@ -287,11 +299,11 @@ To find which ETFs exist in a category or from an issuer before comparing them, 
 
 ### Data and method
 
-**Source:** fund holdings, profiles and sector weightings via Financial Modeling Prep (sector weightings and profiles with Yahoo Finance as a fallback), as published on 19 and 20 December 2026; daily prices of SPY, IVV and VOO and of the S&P 500 Total Return index via Financial Modeling Prep, January 2016 to December 2025, retrieved on 20 December 2026.
+**Source:** fund holdings, profiles and sector weightings via Financial Modeling Prep (sector weightings and profiles with Yahoo Finance as a fallback), as published on 22 December 2026; daily prices of SPY, IVV and VOO and of the S&P 500 Total Return index via Financial Modeling Prep, January 2016 to December 2025, retrieved on 23 December 2026.
 
 **How the series is built:** the tracking difference is the annualized return of each fund, with its distributions, minus that of the S&P 500 Total Return index, over 2016 to 2025 on monthly returns and per calendar year. The tracking error is the annualized standard deviation of the difference in return. The concentration measures and the ten largest holdings merge the share classes of one company using the issuer code in their CUSIP, a US security identifier. The effective number of holdings is one over the sum of the squared weights. The overlap of two funds is the sum, over the holdings they share, of the smaller of the two weights, matched on ISIN, with the weights as listed.
 
-**What I did to it:** nothing beyond the Toolkit's own calculations, other than shortening company names for the chart labels and leaving the cash line out of the sector chart.
+**What I did to it:** nothing beyond the Toolkit's own calculations, other than shortening company names for the chart labels, leaving the cash line out of the sector chart, and leaving futures, cash, collateral, total return swaps and CVRs out of the holdings, the ten largest and the company counts, since the provider lists them as holdings. The weights are the funds' own, not rescaled.
 
 **Limits:** holdings are a snapshot of one day and change as companies grow, shrink and enter or leave an index. Sector labels are the data provider's and can differ from the index provider's own classification. The tracking difference covers ten years of three funds and leaves out taxes and the spread you pay when you trade.
 
