@@ -28,13 +28,13 @@ In the late 1970s Mexico looked like a country on its way up. Its economy grew y
 
 ## The Banks Had Oil Money to Lend
 
-The story starts in 1973 and 1974, when the price of oil quadrupled. The oil exporters earned far more than they could spend at home, and much of it ended up as dollar deposits at Western banks. Those banks lent the money on to developing countries, which now had to pay more for their own oil and imports, and Latin America borrowed heavily. Governments in the West were in favour. William Seidman, an economic adviser to President Ford, later said that the administration had told the large banks that recycling these 'petrodollars' was beneficial, "and perhaps a patriotic duty".[^fdic]
+The story starts in 1973 and 1974, when the price of oil quadrupled. The oil exporters earned far more than they could spend at home, and much of it ended up as dollar deposits at Western banks. Those banks lent the money on to developing countries, which now had to pay more for oil and other imports. Latin America borrowed heavily. Governments in the West were in favour. William Seidman, an economic adviser to President Ford, later said that the administration had told the large banks that recycling these 'petrodollars' was beneficial, "and perhaps a patriotic duty".[^fdic]
 
 **The loans were in dollars, and their interest rate moved with the market.** It was reset about every six months to the rate at which banks lent each other dollars in London. About two-thirds of the debt of developing countries was priced that way. So when that rate went up, every loan went up with it, the old ones as well as the new. Next to that, the region kept borrowing, and its debt doubled in the four years before the crisis.
 
 ## The Price of Money Went Up
 
-At the end of the 1970s inflation in the United States was running high, and anyone who lent dollars was paid back in dollars that bought less every year. The Federal Reserve set out to stop that and pushed short-term interest rates up hard, and in 1981 the world economy went into recession. The US 3-month interest rate, which the London rate followed closely, before and after inflation, and the prices of three of the region's exports:
+At the end of the 1970s inflation in the United States was running high, and anyone who lent dollars was paid back in dollars that bought less every year. The Federal Reserve set out to stop that and pushed short-term interest rates up hard, and in 1981 the world economy went into recession. The London rate moved closely with the US 3-month interest rate, and that rate climbed while the region's main exports started to sell for less:
 
 {% capture code_rates %}
 ```python
@@ -63,13 +63,13 @@ exports = (exports / exports.loc["1980-01":"1980-12"].mean() * 100).loc["1975-01
 {% endcapture %}
 {% include ft-chart.html id="lad-rates" src="/assets/data/article-charts.json" label="US 3-month interest rate before and after inflation, monthly, 1975 to 1986, and the dollar prices of crude oil, copper and coffee, 1980 = 100" code=code_rates mcp="What was the short-term interest rate of the United States for each month from January 1975 to December 1986 according to the OECD, and what were the monthly World Bank prices of crude oil, copper and arabica coffee in those years?" %}
 
-**Within four years a dollar loan went from almost free to expensive.** In 1977 the rate was below American inflation, so in real terms a borrower paid nothing for the money. By 1981 it was more than five points above inflation. At the same time the dollars to pay with became harder to earn, because copper, coffee and later oil were selling for less. My reading is that either shock alone could have been refinanced. Together they meant a higher bill and a lower income in the same years.
+**Within four years a dollar loan went from almost free to expensive.** In 1977 the rate was below American inflation, so after inflation a borrower paid nothing for the money. By 1981 it was more than five points above inflation. At the same time the dollars to pay with became harder to earn, because copper, coffee and later oil were selling for less. My reading is that either of the two on its own could have been covered with new loans. Together they meant a higher bill and a lower income in the same years.
 
 ## Mexico Ran Out of Dollars
 
 Mexico depended on oil for its exports, and the oil price had started to slip. In February 1982 the peso lost about two-fifths of its value against the dollar in little more than a week, and over the summer the central bank's dollar reserves ran out. After Silva Herzog's message of 12 August the government closed the exchange market. On 20 August he met more than a hundred of the banks at the Federal Reserve Bank of New York and asked them for time on the repayments.[^imf]
 
-What the banks learned from Mexico, they applied to the whole region. If Mexico could not pay, they did not want to wait and find out who else could not. New lending to Latin America stopped almost at once. Many governments had been paying the interest on their old loans with new ones, and for them that was enough. A default is a missed or rescheduled payment on a government's debt. The number of governments among 18 Latin American countries that defaulted and that settled per year, and the Mexican peso:
+The banks took Mexico as a warning about the whole region. If Mexico could not pay, they did not want to wait and find out who else could not. New lending to Latin America stopped almost at once. Many governments had been paying the interest on their old loans with new ones, and for them that was enough to push them into default, which means missing or rescheduling a payment on their debt. Among 18 Latin American countries the defaults came quickly, while the Mexican peso kept falling:
 
 {% capture code_defaults %}
 ```python
@@ -107,11 +107,11 @@ peso = (exchange_rates["Mexico"].dropna() * 1000).loc["1981-01-01":"1983-12-31"]
 {% endcapture %}
 {% include ft-chart.html id="lad-defaults" src="/assets/data/article-charts.json" label="Number of governments among 18 Latin American countries that defaulted and that settled their debt per year, 1975 to 1996, and Mexican pesos per US dollar, daily, 1981 to 1983" code=code_defaults mcp="In which years between 1975 and 1996 does the Global Macro Database mark a sovereign debt crisis for Mexico, Brazil, Argentina, Chile, Peru, Venezuela, Colombia, Ecuador, Bolivia, Uruguay, Paraguay, Costa Rica, Honduras, Nicaragua, Panama, Guatemala, El Salvador and the Dominican Republic?" %}
 
-**By the end of 1983 fifteen of the eighteen governments had defaulted.** Peru had already stopped paying in 1978, and Bolivia and Nicaragua in 1980, but most came in 1982 and 1983, with Argentina, Brazil, Chile and Venezuela among them. Only Colombia, Guatemala and El Salvador kept paying.
+**By the end of 1983 fifteen of the eighteen governments had defaulted.** Peru had already stopped paying in 1978, and Bolivia and Nicaragua in 1980, but most of the defaults came in 1982 and 1983, with Argentina, Brazil, Chile and Venezuela among them. Only Colombia, Guatemala and El Salvador kept paying.
 
 ## Paying Meant Doing Without
 
-Nobody was lending any more, and yet the debts of these governments grew heavier through the 1980s. Government debt as a share of GDP, the size of the economy, for the median of the 18 countries and three of them, and the current account:
+Nobody was lending any more, and yet the debts of these governments grew heavier through the 1980s. Set against GDP, the size of the economy, those debts kept climbing until 1987, also in the median country, the middle one of the 18:
 
 {% capture code_debt %}
 ```python
@@ -141,13 +141,13 @@ current_account = current_account.loc["1979":"1990"]
 {% endcapture %}
 {% include ft-chart.html id="lad-debt" src="/assets/data/article-charts.json" label="Government debt as a share of GDP, yearly, 1975 to 1996, median of 18 Latin American countries and Mexico, Argentina and Chile, and the current account balance as a share of GDP, 1979 to 1990" code=code_debt mcp="What was the government debt to GDP ratio of Mexico, Argentina, Chile and Brazil for each year from 1975 to 1996 according to the Global Macro Database, and what was their current account balance as a share of GDP from 1979 to 1990?" %}
 
-**Measured against the size of their economies, the governments' debts roughly tripled by 1987.** Little of that was new borrowing. The debt was in dollars and the economy that had to carry it was measured in pesos and other local currencies, so every devaluation made the same debt a larger share of GDP. Output fell at the same time. In several countries the government also took over the foreign debts of private banks and companies that could no longer pay, and Chile, after its banking collapse, is the clearest case in the data.
+**Measured against the size of their economies, the governments' debts roughly tripled between 1980 and 1987.** Little of that was new borrowing. The debt was in dollars and the economy that had to carry it was measured in pesos and other local currencies, so every devaluation made the same debt a larger share of GDP. Output fell at the same time. In several countries the government also took over the foreign debts of private banks and companies that could no longer pay, and Chile, after its banking collapse, is the clearest case in the data.
 
-To pay the interest, a country had to earn more abroad than it spent there, and that balance is what the current account in the third tab measures. With export prices low, most of the turn came from buying less abroad, including the machines and parts that factories at home needed. Governments cut spending on infrastructure, health and education, froze wages and laid off state employees, often as the condition for IMF loans that covered the interest but not the principal.[^fed]
+To pay the interest, a country had to earn more abroad than it spent there, and that balance is what the current account in the third tab measures. With export prices low, most of the improvement came from buying less abroad, including the machines and parts that factories at home needed. Governments cut spending on infrastructure, health and education, froze wages and laid off state employees, often as the condition for IMF loans that covered the interest but not the principal, the amount borrowed.[^fed]
 
 ## A Lost Decade
 
-In Latin America the 1980s are remembered as the lost decade. Real GDP per person, which is the output of an economy after inflation divided by its population, with 1980 set to 100:
+In Latin America the 1980s are remembered as the lost decade. It shows in real GDP per person, the output of an economy after inflation divided by its population. With 1980 set to 100, the median country fell back and needed more than a decade to recover:
 
 {% capture code_income %}
 ```python
@@ -179,7 +179,7 @@ below_1980_in_1990 = [country for country in countries if indexed.loc["1990", co
 {% endcapture %}
 {% include ft-chart.html id="lad-income" src="/assets/data/article-charts.json" label="Real GDP per person, yearly, 1975 to 2000, 1980 = 100, median of 17 Latin American countries, Mexico, Brazil and Argentina, and Chile, Peru and Colombia, and the median and Mexico from 1975 to 2025" code=code_income mcp="What was the real GDP per capita of Mexico, Brazil, Argentina, Chile, Peru and Colombia for each year from 1975 to 2025 according to the Global Macro Database, and in which year was each of them back above its level of 1980?" %}
 
-**In the median country, income per person only passed its level of 1980 again in 1992.** Behind that median the countries differ a lot. Argentina and Peru were a fifth or more poorer per person in 1990 than in 1980, and Mexico took until 1997 to pass its peak of 1981. Colombia, the largest of the three countries that kept paying, hardly lost any ground. One country proves little on its own.
+**In the median country, income per person only passed its level of 1980 again in 1992.** Behind that median the countries differ a lot. Argentina and Peru were at least a fifth poorer per person in 1990 than in 1980, and Mexico took until 1997 to pass its peak of 1981. Colombia, the largest of the three countries that kept paying, hardly lost any ground. One country proves little on its own.
 
 The recovery was slow, but it did come, and most of it came after 2000. In 2025 income per person in the median country was about 70% above its level of 1980, as the second tab shows. Mexico, where the crisis started, grew far less. In 2025 its income per person was only about a quarter above 1980.
 
@@ -191,7 +191,7 @@ For most of the 1980s the debts were rescheduled year after year instead of redu
 
 ## Then and Now: In 2022 the Currencies Could Float
 
-Forty years later the dollar rate rose quickly again. To bring down the inflation that followed the pandemic, the Federal Reserve raised its policy rate from close to zero to more than 5% between early 2022 and the summer of 2023. Policy rates, currencies and income per person in Latin America through those years:
+Forty years later the dollar rate rose quickly again. To bring down the inflation that followed the pandemic, the Federal Reserve raised its policy rate from close to zero to more than 5% between early 2022 and the summer of 2023. Latin America came through this rise very differently:
 
 {% capture code_2022 %}
 ```python
@@ -225,9 +225,9 @@ median = indexed.median(axis=1)
 
 **This time no wave of defaults followed, and the Mexican peso and the Brazilian real ended 2023 stronger against the dollar than they started 2022.** The central banks of Brazil and Mexico started raising their own rates in 2021, months before the Federal Reserve did. Their currencies floated, so there was no fixed rate to defend until the reserves were gone, as Mexico had done in 1982. Income per person in the median country rose through 2022 and 2023, and the database marks only El Salvador for a default in those years.
 
-The other part is in how the money was borrowed, and that is my reading, because these series don't show it. After the Brady agreements governments borrowed mostly with bonds at a fixed rate, and more of it in their own currency. A higher dollar rate then reaches a government only when a bond has to be refinanced, where in 1981 it reached every loan within six months.
+The other part of the explanation is how the money was borrowed. That is my reading, because these series don't show it. After the Brady agreements governments borrowed mostly with bonds at a fixed rate, and more of it in their own currency. A higher dollar rate then reaches a government only when a bond has to be refinanced, whereas in 1981 it reached every loan within six months.
 
-For anyone who has to judge whether a rise in dollar rates will end in defaults, 1982 says to look past the level of the debt. What matters first is how much of it moves with the short-term rate and in which currency it is owed. Next to that, it matters who the lenders are. As long as the banks could not afford the loss, nothing was settled, and the people of the region paid for those years with their incomes. Two episodes forty years apart don't make a rule, and the second one ends in 2023, with the dollar rate at its high.
+For anyone who has to judge whether a rise in dollar rates will end in defaults, the lesson of 1982 is to look past the level of the debt. What matters first is how much of it moves with the short-term rate and in which currency it is owed. Next to that, it matters who the lenders are. As long as the banks could not afford the loss, nothing was settled, and the people of the region paid for those years with their incomes. Two episodes forty years apart don't make a rule, and the second one ends in 2023, with the dollar rate at its high.
 
 [^fdic]: [Federal Deposit Insurance Corporation, History of the Eighties, chapter 5: The LDC Debt Crisis](https://www.fdic.gov/bank/historical/history/191_210.pdf){:target="_blank"}
 [^imf]: [James Boughton, Silent Revolution: The International Monetary Fund 1979–1989, chapter 7](https://www.imf.org/external/pubs/ft/history/2001/ch07.pdf){:target="_blank"}
