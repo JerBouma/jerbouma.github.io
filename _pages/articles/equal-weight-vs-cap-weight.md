@@ -4,7 +4,7 @@ seo_title: "Equal Weight vs Market Cap Weight Tested Since 1926"
 date: 2027-10-26 15:00:00 +0200
 last_modified_at: 2027-10-26
 permalink: /articles/equal-weight-vs-cap-weight
-excerpt: "Over a century, large US stocks held at equal weights earned about 3.5 percentage points a year more than the market. Since 1963 most of that came from holding more of the smaller and cheaper companies, and the equal-weight S&P 500 fund ended a little behind the ordinary one from 2003."
+excerpt: "Over a century, large US stocks held at equal weights earned about 3.5 percentage points a year more than the market. Since 1963 most of that came from holding more of the smaller and cheaper companies, and from 2003 to 2025 the equal-weight S&P 500 fund ended a little behind the ordinary one."
 description: "Equal weight vs market cap weight tested on US stocks from 1926 to 2025 and the RSP and SPY funds since 2003: where the lead came from, and when it disappeared."
 layout: single
 classes: wide-sidebar article-document
@@ -17,7 +17,7 @@ standfirst: "An index fund weights each company by its market value, so a few gi
 key_points:
   - "Over a century of US data, giving every large company the same weight earned about 3.5 percentage points a year more than weighting them by market value, with bigger swings."
   - "Since 1963, most of that lead came from holding more of the smaller and cheaper companies, which carry risks of their own. What was left could simply be chance."
-  - "The equal-weight S&P 500 fund, which has existed since 2003, ended a little behind the ordinary S&P 500 fund: ahead until 2013, behind after that as the largest technology companies grew."
+  - "The equal-weight S&P 500 fund, which has existed since 2003, ended a little behind the ordinary S&P 500 fund: it built up a lead until 2015 and then lost all of it as the largest technology companies grew."
 cover:
   image: /assets/images/articles/equal-weight-vs-cap-weight/cover.jpg
   alt: "A nineteenth-century painting of the giant Gulliver lying tied down on a grassy shore while a crowd of tiny people in colourful robes and turbans gathers around his legs and climbs over his coat."
@@ -28,17 +28,17 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In 2023 the fund that holds every S&P 500 company at the same weight, RSP, returned about 12 percentage points less than SPY, the fund that holds them at their market value. In 2024 it fell behind by about 12 points again. Those were the two worst years for equal weight against cap weight since the fund started in 2003.
+In 2023 the fund that holds every S&P 500 company at the same weight, RSP, returned about 12 percentage points less than SPY, the fund that weights each company by its market value. In 2024 it fell behind by about 12 points again. Those were the two worst years for equal weight against cap weight since the fund started in 2003.
 
-Does giving every company the same weight beat weighting them by market value, ('cap weight', short for market capitalisation)? Over a century it did. Large US stocks held at equal weights returned about 3.5 percentage points a year more than the market from 1926 to 2025. Since 1963 most of that lead came from holding more of the smaller and cheaper companies, which comes with more risk, and since 2003, when equal weight became something you could buy in one fund, it has almost disappeared. The choice matters because every index fund makes it, and an index weighted by market value puts most of the money in its largest companies. I use Kenneth French's portfolios of US stocks from 1926 to 2025 and the prices of the two funds from 2003. The test does not question that the cap-weighted market is the portfolio all investors can hold together, or that more return comes with more risk.
+Does giving every company the same weight beat weighting them by market value, known as 'cap weight' (short for market capitalisation)? Over a century it did. Large US stocks held at equal weights returned about 3.5 percentage points a year more than the market from 1926 to 2025. Since 1963 most of that lead came from holding more of the smaller and cheaper companies, which comes with more risk. Since 2003, when equal weight became something you could buy in one fund, the lead has almost disappeared. The choice matters because every index fund makes it, and an index weighted by market value puts most of the money in its largest companies. I use Kenneth French's portfolios of US stocks from 1926 to 2025 and the prices of the two funds from 2003. None of this calls into question that the cap-weighted market is the portfolio all investors can hold together, or that more return comes with more risk.
 
 ## Cap Weight Is the Market, Equal Weight Is a Tilt
 
-The case for cap weight comes from William Sharpe's capital asset pricing model of 1964. If investors share the same views, the portfolio they hold together is the market itself, with each company at its market value.[^sharpe] It needs no trading when prices move, because the weights move with them, it is the cheapest to run, and every investor can hold it at the same time.
+The case for cap weight comes from William Sharpe's capital asset pricing model of 1964. If investors share the same views, the portfolio they hold together is the market itself, with each company at its market value.[^sharpe] Such a portfolio needs no trading when prices move, because the weights move with them. It is also the cheapest to run, and every investor can hold it at the same time.
 
-Equal weight, also called the 1/N rule, ignores size: the smallest company in the index counts as much as the largest. To keep it that way, the portfolio sells what has risen and buys what has fallen at every rebalance. Victor DeMiguel, Lorenzo Garlappi and Raman Uppal found that this simple rule was hard to beat for portfolios built on estimated returns and risks,[^demiguel] and Yuliya Plyakha, Raman Uppal and Grigory Vilkov found that it earned more than cap weight on the major US indices, with more risk.[^puv] That fits the textbook, where any extra return should come with extra risk.
+Equal weight, also called the 1/N rule, ignores size: the smallest company in the index counts as much as the largest. Compared with the market this is a tilt, a deliberate lean, towards smaller companies. To keep the weights equal, the portfolio is rebalanced: at set moments it sells what has risen and buys what has fallen. Victor DeMiguel, Lorenzo Garlappi and Raman Uppal found that portfolios built on estimates of returns and risks had a hard time beating this simple rule,[^demiguel] and Yuliya Plyakha, Raman Uppal and Grigory Vilkov found that it earned more than cap weight on the major US indices, with more risk.[^puv] That fits the textbook, where any extra return should come with extra risk.
 
-The longest record starts in 1926, with the large US companies, those above the median size on the New York Stock Exchange, held at equal weights against the market as a whole:
+The longest record starts in 1926. It compares large US companies held at equal weights, meaning those bigger than the middle company on the New York Stock Exchange, with the market as a whole:
 
 {% capture code_century %}
 ```python
@@ -108,7 +108,7 @@ The weak stretches had something in common: a few of the largest companies pulle
 
 ## Most of the Lead Was Smaller and Cheaper Companies
 
-Holding every company at the same weight means holding more of the smaller ones and less of the largest. The smaller companies of an index also tend to be the cheaper ones, priced low against the value in their books, because the largest are usually the most expensive. Eugene Fama and Kenneth French showed that both kinds of company earned more over the long run, which they call the size and value premiums. Since 1963, the period Fama and French studied when they introduced these premiums, most of the lead of equal weight traces back to them:
+Holding every company at the same weight means holding more of the smaller ones and less of the largest. The smaller companies of an index also tend to be the cheaper ones, priced low compared with the value of their assets in the accounts, because the largest are usually the most expensive. Eugene Fama and Kenneth French showed that both kinds of company earned more over the long run, which they call the size and value premiums. Since 1963, the period Fama and French studied when they introduced these premiums, most of the lead of equal weight traces back to them:
 
 {% capture code_tilts %}
 ```python
@@ -140,7 +140,7 @@ print({name: round(value, 4) for name, value in parts.items()}, round(data["Lead
 
 ## The Fund Ended a Little Behind the Cap-Weighted Index
 
-S&P launched an equal-weight version of the S&P 500 in January 2003, and the RSP fund started following it that spring. It holds the same 500 companies at equal weights and rebalances every quarter. Against SPY, the oldest fund that follows the ordinary S&P 500, it ran ahead for ten years and then fell behind:
+S&P launched an equal-weight version of the S&P 500 in January 2003, and the RSP fund started following it that spring. It holds the same 500 companies at equal weights and rebalances every quarter. Against SPY, the oldest fund that follows the ordinary S&P 500, it built up a lead for about twelve years and then lost it:
 
 {% capture code_fund %}
 ```python
@@ -163,13 +163,13 @@ print(per_year.round(4), (monthly.std() * 12 ** 0.5).round(4))
 {% endcapture %}
 {% include ft-chart.html id="eqw-fund" src="/assets/data/article-charts.json" label="Growth of 1 dollar in the equal-weight S&P 500 fund RSP and the cap-weighted fund SPY, 2003 to 2025" code=code_fund mcp="What was the total return of RSP and SPY each calendar year from 2004 to 2025, and their cumulative return from the end of May 2003 to the end of December 2025?" %}
 
-**From mid-2003 to the end of 2025 the equal-weight fund returned 10.8% a year and the cap-weighted fund 11.1%.** Until 2013 equal weight was ahead, helped by the recovery after the dot-com bust and by the rebound of 2009. From 2014 it fell behind, as the largest technology companies grew to a far larger share of the index.
+**From mid-2003 to the end of 2025 the equal-weight fund returned 10.8% a year and the cap-weighted fund 11.1%.** Equal weight built up its lead until early 2015, helped by the recovery after the dot-com bust and by the rebound of 2009. After that it lost the whole lead again, as the largest technology companies grew to a far larger share of the index.
 
-The extra risk showed in the falls. In the financial crisis of 2008 and the Covid crash of early 2020 the equal-weight fund lost more, and in 2022, when rising interest rates hit the largest technology companies hardest, it lost less.
+The extra risk showed in the falls. In the financial crisis of 2008 and the Covid crash of early 2020 the equal-weight fund lost more than the ordinary one, and in 2022, when rising interest rates hit the largest technology companies hardest, it lost less.
 
 ## Where It Misleads: Survivors and One Good Era
 
-**A backtest built only from companies whose prices are still available overstates equal weight by about a point a year.** I rebuilt the equal-weight S&P 500 from its members at every month-end since 1990, but the price data I used covers only about a third of the companies that were in the index in 1990, mostly the ones that survived. From 1990 to 2006 that rebuild beat French's equal-weighted large stocks, which keep every company that ever traded, by about a point a year. A quick test on a database of survivors will flatter any rule that holds many small companies.
+**A backtest built only from companies whose prices are still available overstates equal weight by about a point a year.** A backtest is a test of a rule on past prices. I rebuilt the equal-weight S&P 500 from its members at every month-end since 1990, but the price data I used covers only about a third of the companies that were in the index in 1990, mostly the ones that survived. From 1990 to 2006 that rebuild beat French's equal-weighted large stocks, which keep every company that ever traded, by about a point a year. A quick test on a database of survivors will flatter any rule that holds many small companies.
 
 The lead also depended on when it was measured:
 
@@ -222,7 +222,7 @@ The long record does not rest on one exceptional year either: without 1933, equa
 
 The cap-weighted index is the market, the one portfolio every investor can hold at once. Equal weight is a tilt away from it, towards smaller and cheaper companies, and since 1963 that tilt explains almost all of its lead, together with a little more market risk.
 
-For a professional, an equal-weight fund is best judged as such a tilt. Its lead over a cap-weighted benchmark mostly says how small and cheap companies did against the largest, and it can be negative for a decade, as it was in the ten years to mid-2024. The fair comparison is with a benchmark that leans the same way. A backtest of the rule needs every company that was ever in the index, including the ones that later disappeared, or it adds about a point a year that never existed.
+For a professional, an equal-weight fund is best judged as such a tilt. Its lead over a cap-weighted benchmark mostly says how small and cheap companies did against the largest, and it can be negative for a decade, as it was in the ten years to mid-2024. The fair comparison is with a benchmark that leans the same way. A backtest of the rule needs every company that was ever in the index, including the ones that later disappeared, or it can add about a point a year that never existed.
 
 [^sharpe]: [William F. Sharpe, Capital Asset Prices: A Theory of Market Equilibrium under Conditions of Risk, Journal of Finance, 1964](https://doi.org/10.1111/j.1540-6261.1964.tb02865.x){:target="_blank"}
 [^demiguel]: [Victor DeMiguel, Lorenzo Garlappi and Raman Uppal, Optimal Versus Naive Diversification: How Inefficient is the 1/N Portfolio Strategy?, Review of Financial Studies, 2009](https://doi.org/10.1093/rfs/hhm075){:target="_blank"}
@@ -234,12 +234,12 @@ For a professional, an equal-weight fund is best judged as such a tilt. Its lead
 
 **How the series is built:** French sorts all NYSE, AMEX and NASDAQ stocks every June by size at the NYSE median and by book-to-market at the 30th and 70th NYSE percentiles. The big portfolios hold the companies above the median size. The market return is the cap-weighted return of all those stocks. The S&P 500 Equal Weight Index rebalances every quarter. Adjusted closes include dividends, and fund prices are after fund costs.
 
-**What I did to it:** equal-weighted large stocks are the simple average of the three big portfolios (growth, neutral and value), each with equal weights; the market is Mkt-RF plus RF. Returns per year are compounded from monthly returns. The ten-year gap is the compounded return per year of each over ten years, monthly from June 1936. The split of the lead is a regression of the monthly gap on the market, SMB and HML factors from July 1963, with Newey-West standard errors over six lags; each part is a beta times the factor's average monthly return, times 12. The fund series starts in June 2003, RSP's first full month. The rebuilt equal-weight S&P 500 holds every member of the month before that has prices, equally weighted and rebalanced monthly, with the price errors of single listings removed.
+**What I did to it:** equal-weighted large stocks are the simple average of the three big portfolios (growth, neutral and value), each with equal weights; the market is Mkt-RF plus RF. Returns per year are compounded from monthly returns. The ten-year gap is the compounded return per year of each over ten years, monthly from July 1936. The split of the lead is a regression of the monthly gap on the market, SMB and HML factors from July 1963, with Newey-West standard errors over six lags; each part is a beta times the factor's average monthly return, times 12. The fund series starts in June 2003, RSP's first full month. The rebuilt equal-weight S&P 500 holds every member of the month before that has prices, equally weighted and rebalanced monthly, with the price errors of single listings removed.
 
 **Limits:** French's big portfolios include mid-sized companies that are not in the S&P 500, and averaging the three gives growth, neutral and value a third each, which is not quite an equal weight of all large stocks. The yearly lead of these portfolios over the market moved with that of RSP over SPY (a correlation of 0.97 from 2004 to 2025), but ran about a point a year higher, before costs. No taxes. The 23 years of the funds are one era, too short to separate a change in the idea from a change in the market.
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which reads Kenneth French's portfolios and factors directly ([Performance docs](/projects/financetoolkit/docs/performance)). The Python button on each chart shows the code and the MCP button a question that returns the data behind it.
 
-**Further reading:** Yuliya Plyakha, Raman Uppal and Grigory Vilkov, [Why Does an Equal-Weighted Portfolio Outperform Value- and Price-Weighted Portfolios?](https://doi.org/10.2139/ssrn.1787045){:target="_blank"} (working paper, 2012), on equal weighting of US index members over four decades. Victor DeMiguel, Lorenzo Garlappi and Raman Uppal, [Optimal Versus Naive Diversification](https://doi.org/10.1093/rfs/hhm075){:target="_blank"} (Review of Financial Studies, 2009). [The small-cap effect](/articles/small-cap-effect), on the size premium behind much of the lead.
+**Further reading:** Yuliya Plyakha, Raman Uppal and Grigory Vilkov, [Why Does an Equal-Weighted Portfolio Outperform Value- and Price-Weighted Portfolios?](https://doi.org/10.2139/ssrn.1787045){:target="_blank"} (working paper, 2012), on equal weighting of US index members over four decades. Victor DeMiguel, Lorenzo Garlappi and Raman Uppal, [Optimal Versus Naive Diversification](https://doi.org/10.1093/rfs/hhm075){:target="_blank"} (Review of Financial Studies, 2009). [The small-cap effect](/articles/small-cap-effect), on the size premium behind part of the lead.
 
 {% include ft-charts-script.html %}
