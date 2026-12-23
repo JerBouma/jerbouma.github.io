@@ -4,8 +4,8 @@ seo_title: "Earnings Recession: S&P 500 Profit Falls With and Without a Recessio
 date: 2034-03-07 15:00:00 +0100
 last_modified_at: 2034-03-07
 permalink: /articles/earnings-recession
-excerpt: "From 1946 to 2025 the earnings of the S&P 500 fell 10% or more 13 times. Nine of those falls came with a US recession, and the four without one stopped between 13% and 18%."
-description: "Earnings recession history: S&P 500 earnings fell 10% or more 13 times from 1946 to 2025, nine times with a recession; the four falls without one stayed under a fifth."
+excerpt: "Since 1946 the earnings of the S&P 500 fell by a tenth or more 13 times. Most of those falls came with a US recession, and the ones without a recession stayed smaller: none of them took a fifth off profits."
+description: "Earnings recession history: S&P 500 earnings fell 10% or more 13 times from 1946 to 2025, mostly in a US recession; the falls without one never reached a fifth."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -15,9 +15,10 @@ share: true
 series: ideas
 standfirst: "Falling profits are often read as a sign that a recession is coming. Eight decades of S&P 500 earnings show how often the two went together, and what set the falls without a recession apart."
 key_points:
-  - "From 1946 to 2025 the 12-month earnings of the S&P 500 fell 10% or more 13 times, about once every six years, and nine of those falls came with a US recession."
-  - "The four falls without a recession, from 1950, 1984, 2014 and 2022, stopped between 13% and 18%. Every fall of more than a fifth came with a recession."
-  - "The index exaggerates: in the financial crisis its earnings fell 92%, mostly through write-downs, while the profits of all US corporations fell about a quarter."
+  - "Since 1946 the earnings of the S&P 500 fell by a tenth or more 13 times, about once every six years, and nine of those falls came with a US recession."
+  - "The falls without a recession stayed smaller. Every fall of more than a fifth came with a recession."
+  - "Share prices fell far less than profits, and in most falls the index stood higher when profits hit bottom than when they started to fall."
+  - "The index exaggerates: in the financial crisis its earnings fell more than nine tenths, mostly through write-downs, while the profits of all US corporations fell about a quarter."
 cover:
   image: /assets/images/articles/earnings-recession/cover.jpg
   alt: "Engraving of a bare kitchen where thin people share a plate of mussels at a round table, a thin man stirs a pot over the fire and two thin women hold back a fat man who is leaving through the door."
@@ -28,15 +29,17 @@ cover:
   license: "https://creativecommons.org/publicdomain/zero/1.0/"
 ---
 
-In the twelve months to March 2016 the companies of the S&P 500 earned about 18% less per share than in the twelve months to September 2014, the year the price of oil started to collapse. The US economy kept growing through all of it, and no recession was ever dated in those years.
+In the twelve months to March 2016 the companies of the S&P 500 earned almost a fifth less per share than in the twelve months to September 2014, the year the price of oil started to collapse. The US economy kept growing through all of it, and no recession was ever dated in those years.
 
-Do profits only fall this far in a recession? From 1946 to 2025 the 12-month earnings of the S&P 500 fell 10% or more 13 times, about once every six years, and nine of those falls came with a recession. The four without one stopped between 13% and 18%, while every fall of more than a fifth came with a recession. That matters for anyone who builds an earnings forecast or a scenario: a fall in profits is a warning of a recession and not proof of one, and how deep it goes is what sets the two apart. I use Robert Shiller's monthly S&P 500 data from 1871 to 2025 and the recession dates of the National Bureau of Economic Research (NBER), with 1946 as the start of the main sample.
+Do profits only fall this far in a recession? Mostly they do. Since 1946 the earnings of the S&P 500 fell by a tenth or more 13 times, and nine of those falls came with a recession. The falls without one stayed smaller, and every fall of more than a fifth came with a recession.
+
+That matters for anyone who builds an earnings forecast or a stress scenario. A fall in profits warns that a recession may be coming, but it does not prove one, and how deep the fall goes is what sets the two cases apart. I use Robert Shiller's monthly S&P 500 data from 1871 to 2025 and the recession dates of the National Bureau of Economic Research (NBER), with 1946 as the start of the main test.
 
 ## Profits Were Meant to Fall With the Economy
 
-The link between profits and the business cycle is as old as the study of the cycle itself. Wesley Mitchell, who later helped found the NBER and its dating of recessions, wrote in 1913 that the hope of profit "is the motive power that drives our business world", and that share prices "depend primarily upon present and prospective profits".[^mitchell] Next to that, costs fall more slowly than sales in a recession, so profits fall much further than the economy does. John Burr Williams added the second half of the idea in 1938: a share is worth "the present worth of all the dividends to be paid upon it".[^williams] A year or two of lower profits is then only a small part of what a share is worth.
+Wesley Mitchell, who later helped found the NBER and its dating of recessions, wrote in 1913 that the hope of profit "is the motive power that drives our business world".[^mitchell] In a recession sales drop faster than costs can be cut, so profits fall much further than the economy as a whole. John Burr Williams added the other half of the idea in 1938: a share is worth "the present worth of all the dividends to be paid upon it".[^williams] A year or two of lower profits is then only a small part of what a share is worth.
 
-"Earnings recession" has no official definition. In market commentary it usually means earnings below their level of a year earlier for two quarters in a row. I use a rule closer to the one for bear markets: a fall starts at a high of the 12-month earnings per share once they are 10% below it, and it ends at the lowest point before they have risen 10% again. A fall comes with a recession when at least one month between its high and its low is a recession month in the NBER's dates.
+"Earnings recession" has no official definition. I use a rule like the one for bear markets, applied to the S&P 500's earnings per share over the past 12 months: a fall starts once they are a tenth below an earlier high, and it ends at the lowest point before they have risen a tenth again. A fall comes with a recession when at least one month between its high and its low is a recession month in the NBER's dates.
 
 Profits rose a long way and fell often on the way:
 
@@ -62,11 +65,11 @@ print(recession.loc["1946-01":"2025-12"].mean())  # share of months in recession
 {% endcapture %}
 {% include ft-chart.html id="ern-eps" src="/assets/data/article-charts.json" label="S&P 500 12-month earnings per share with US recessions, 1946 to 2025 and 1871 to 2025" code=code_eps mcp="What were the S&P 500 12-month earnings per share in Robert Shiller's data each month from 1946 to 2025, and which months does the NBER recession indicator mark as recession in those years?" %}
 
-**From 1946 to 2025 the S&P 500's earnings fell 10% or more 13 times, about once every six years.** A typical fall took almost a fifth off earnings and lasted about a year and a half from the high to the low. The deepest by far came in the financial crisis of 2007 to 2009, when the 12-month earnings fell 92%.
+**Since 1946 the S&P 500's earnings fell by a tenth or more 13 times, about once every six years.** A typical fall took almost a fifth off earnings and lasted about a year and a half. The deepest by far came in the financial crisis of 2007 to 2009, when earnings fell by more than nine tenths.
 
-## Nine of the Thirteen Falls Came With a Recession
+## Most Falls Came With a Recession, and the Deep Ones All Did
 
-Most falls lined up with a recession, as the idea predicts, and the deep ones all did:
+Most falls lined up with a recession, as Mitchell's idea predicts:
 
 {% capture code_falls %}
 ```python
@@ -117,15 +120,15 @@ print(len(since_1946), since_1946["Recession"].sum())
 {% endcapture %}
 {% include ft-chart.html id="ern-falls" src="/assets/data/article-charts.json" label="Every fall of 10% or more in S&P 500 earnings with or without a recession, 1946 to 2025" code=code_falls mcp="Using Robert Shiller's monthly S&P 500 earnings and the NBER recession indicator, which falls of 10% or more in 12-month earnings from 1946 to 2025 overlapped a US recession, and how deep was each fall?" %}
 
-**Every fall of more than a fifth came with a recession, and the four falls without one stopped between 13% and 18%.** Recessions took up about one month in eight from 1946 to 2025, so falls of these lengths would have overlapped one about five times by chance alone. Nine did, almost twice as many, and a gap that large is very unlikely to be chance.
+**Every fall of more than a fifth came with a recession, and the four falls without one all stayed below that.** Could that be chance? Since 1946 the US was in recession in about one month in eight, so falls as long as these, placed at random, would have overlapped a recession about five times. Nine did, almost twice as many, and a gap that large is very unlikely to be chance.
 
-The four falls without a recession came at very different times. The first ran from 1950 to 1952, during the Korean War, the second through the collapse of the oil price in 1986 and the third through its fall from 2014. The fourth came in 2022, a year in which inflation and interest rates rose fast. In each case the economy as a whole kept growing, and the fall in earnings stayed shallow.
+The four falls without a recession came at very different times: during the Korean War from 1950, with the collapse of the oil price in 1986 and again from 2014, and in 2022, when inflation and interest rates rose fast. Each time the economy as a whole kept growing.
 
-It works the other way round too. Of the 12 recessions from 1948 to 2020, nine brought a fall of 10% or more in earnings. The three that did not, in 1948 to 1949, 1953 to 1954 and 1980, were short ones, each lasting a year or less.
+It works the other way round too. Of the twelve recessions from 1948 to 2020, all but three brought a fall of a tenth or more in earnings, and those three were short, each lasting a year or less.
 
 ## Shares Fell Far Less Than Profits
 
-By Williams' rule shares should move less than a year's profits, and in 11 of the 13 falls the index did fall less than earnings:
+By Williams' rule a share should move less than a year's profits, and in most falls it did:
 
 {% capture code_px %}
 ```python
@@ -183,15 +186,15 @@ print(rows.groupby("Recession")["Largest fall"].median(), (rows["High to low"] >
 {% endcapture %}
 {% include ft-chart.html id="ern-px" src="/assets/data/article-charts.json" label="Largest fall and change in S&P 500 prices during each fall of 10% or more in earnings, 1946 to 2025" code=code_px mcp="For each fall of 10% or more in the S&P 500's 12-month earnings in Robert Shiller's data from 1946 to 2025, how far did the S&P 500 price fall at worst between the earnings high and low, and did that period include an NBER recession?" %}
 
-**While profits fell, the index was at worst about 17% below its earlier high in a typical fall with a recession, and about 7% in one without.** In 9 of the 13 falls the index even stood higher at the low of earnings than at their high. Shares look ahead, as Williams' rule predicts, and by the time the 12-month earnings hit bottom prices had usually moved on to the recovery.
+**While profits fell, the index was at worst about a sixth below its earlier high in a typical fall with a recession, and less than a tenth below it in one without.** In most falls the index even stood higher when earnings hit bottom than when they peaked. Shares look ahead, as Williams' rule predicts, and by the time profits reached their low, prices had usually moved on to the recovery.
 
-Falling profits still hurt shareholders when they went deep. The two largest losses came with the two deepest falls in earnings: the end of the dot-com bubble in 2000 to 2001 and the financial crisis of 2007 to 2009, when the index fell about half. And the high and the low of earnings are only known afterwards. Someone watching earnings fall in 2008 could not tell whether the fall would stop at 15% or go on to 92%.
+Deep falls in profits still hurt shareholders. The index's two largest losses came with the two deepest falls in earnings, after the dot-com bubble in 2000 to 2001 and in the financial crisis of 2007 to 2009, when it fell about half. And the high and the low of earnings are only known afterwards. Someone watching earnings fall in 2008 could not tell whether the fall would stop short of a fifth, like the falls without a recession, or wipe out almost all of the profits.
 
 ## Where It Misleads
 
 ### Most of the 2008 Fall Was Write-Downs
 
-The S&P 500's earnings are what the companies report, including large one-off losses. In the last three months of 2008 the index's companies together reported a loss of $202.1 billion, with AIG alone losing $61.7 billion, mostly through write-downs of assets.[^hodge] The profits of all US corporations in the national accounts, which leave such losses out, fell far less:
+The S&P 500's earnings are what the companies report, including large one-off losses. In the last three months of 2008 the companies of the index together reported a loss of about $200 billion, about $62 billion of it at AIG alone, mostly through write-downs of assets.[^hodge] The national accounts also measure the profits of all US corporations, listed or not, and leave such write-downs out. Those profits fell far less:
 
 {% capture code_nipa %}
 ```python
@@ -225,19 +228,19 @@ print(compare)
 {% endcapture %}
 {% include ft-chart.html id="ern-nipa" src="/assets/data/article-charts.json" label="S&P 500 earnings and national accounts profits of all US corporations, 2005 to 2012" code=code_nipa mcp="How did the S&P 500 12-month earnings in Robert Shiller's data compare with US corporate profits of the national accounts, averaged over four quarters, from 2005 to 2012?" %}
 
-**From their high to their low, the national accounts profits fell about a quarter in the financial crisis, against 92% for the S&P 500's earnings.** The same holds across the whole sample. Averaged over four quarters, the profits of all US corporations fell 10% or more only six times from 1947 to 2025, and each of those falls came with a recession. So the falls without a recession belong to the index, with its reported write-downs and the weight of single industries such as oil, more than to the profits of the economy as a whole.
+**In the financial crisis the profits of all US corporations fell about a quarter, while the S&P 500's earnings fell by more than nine tenths.** Measured this way, profits fell a tenth or more only in recessions from 1947 to 2025. So the falls without a recession belong to the index, with its reported write-downs and the weight of single industries such as oil, more than to the profits of the economy as a whole.
 
 ### Before 1946 Almost Every Fall Met a Recession
 
-Over the full sample from 1871 the S&P 500's earnings fell 10% or more 29 times. Of the 16 falls before 1946, 14 came with a recession, which looks like an even closer link, but in those years the US was in recession about four months in every ten, so almost any fall of a year or more overlapped one, and chance alone would give about 13 of the 16. Shiller's earnings before 1926 are also yearly figures, which smooth the timing. The years from 1946 are the only ones in which the link can really be tested.
+Before 1946 almost every fall in earnings came with a recession, which looks like an even closer link. In those years, however, the US was in recession about four months in every ten, so almost any long fall overlapped one by chance. Shiller's earnings before 1926 are also yearly figures, which blur the timing. That is why the test starts in 1946.
 
 ## What This Means for an Earnings Forecast
 
-Profits moved with the economy, as the theory says: from 1946 to 2025 most recessions brought a fall of 10% or more in the S&P 500's earnings, and most such falls came with a recession, far more often than chance would give. A recession was also what made a fall deep. Every fall of more than a fifth came with one.
+Profits moved with the economy, as the theory says. Since 1946 far more of the falls in the S&P 500's earnings came with a recession than chance would give, and a recession was what made a fall deep.
 
-**A fall of 10% in earnings on its own was not proof of a recession: one in three came without one, and those stopped short of a fifth.** For a scenario or a stress test, that makes for two separate cases. Without a recession, the history points to a fall of up to about 18%, with the index typically less than a tenth below its high along the way. With one, the typical fall was about a fifth and the worst far deeper, and in three of the nine the index fell a fifth or more.
+**A fall of 10% in earnings on its own was not proof of a recession: one in three came without one, and those stopped short of a fifth.** For a scenario or a stress test, that makes for two separate cases. Without a recession, profits fell by up to almost a fifth and the index usually stayed less than a tenth below its high. With a recession, more than half of the falls went deeper than a fifth, and the worst wiped out almost all of the profits.
 
-In my reading, what tells the two apart at the time is how broad the fall is, and the national accounts profits are the series to watch next to the index: they fell 10% only in recessions, while the index also fell with the oil price and with write-downs. The record rests on 13 falls, a small sample, and it would change if a deep fall in profits came without a recession, which did not happen from 1946 to 2025.
+In my reading, what tells the two apart at the time is how broad the fall is, and the national accounts profits are the series to watch next to the index: they fell a tenth or more only in recessions, while the index also fell with the oil price and with write-downs. The record rests on only 13 falls, and it would change if a deep fall in profits ever came without a recession.
 
 [^mitchell]: [Wesley Clair Mitchell, Business Cycles, Memoirs of the University of California, 1913](https://archive.org/details/cu31924003462680){:target="_blank"}
 [^williams]: [John Burr Williams, The Theory of Investment Value, Harvard University Press, 1938](https://archive.org/details/in.ernet.dli.2015.225177){:target="_blank"}
@@ -249,7 +252,7 @@ In my reading, what tells the two apart at the time is how broad the fall is, an
 
 **How the series are built:** Shiller's earnings are the reported earnings per share of the index over the last 12 months, spread over the months from quarterly figures from 1926 and from yearly figures before that. The earnings of the last months of 2025 rest on the estimates in his data. His price is the monthly average of the daily closes, without dividends. The national accounts profits include the inventory valuation and capital consumption adjustments and are averaged over four quarters to match the 12-month earnings.
 
-**What I did to it:** a fall starts at a high of the 12-month earnings once they are 10% below it, and ends at the lowest point before they have risen 10% from there. A fall comes with a recession when at least one month from its high to its low is an NBER recession month. The chance figure places windows of each fall's own length at every possible start from 1946 to 2025 and counts how often they overlap a recession: about 4.7 times for the 13 falls. With a threshold of 15% there are 8 falls since 1946, 6 with a recession; with 20% there are 5, all with a recession. After inflation the count stays at 13 falls, 9 with a recession. For each recession I take the largest fall in earnings from a year before its start to 18 months after its end.
+**What I did to it:** a fall starts at a high of the 12-month earnings once they are 10% below it, and ends at the lowest point before they have risen 10% from there. A fall comes with a recession when at least one month from its high to its low is an NBER recession month. The chance figure places windows of each fall's own length at every possible start from 1946 to 2025 and counts how often they overlap a recession: about 4.7 times for the 13 falls. With a threshold of 15% there are 8 falls since 1946, 6 with a recession; with 20% there are 5, all with a recession. After inflation the count stays at 13 falls, 9 with a recession. For each recession I take the largest fall in earnings from a year before its start to 18 months after its end. Over the full sample from 1871 there are 29 falls. Of the 16 before 1946, 14 came with a recession, where chance alone gives about 13, as the US was in recession about four months in ten. Of the 12 recessions from 1948 to 2020, nine brought a fall of 10% or more in earnings.
 
 **Limits:** 13 falls since 1946 are a small sample. The NBER dates are set afterwards, sometimes a year or more after a recession began, and the earnings highs and lows are known only in hindsight. Reported earnings include write-downs, which make the deepest falls look deeper than the fall in the companies' running profits.
 
