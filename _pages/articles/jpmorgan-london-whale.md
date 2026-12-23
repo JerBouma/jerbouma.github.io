@@ -81,9 +81,9 @@ net_income = income["Net Income"].loc["2011Q1":"2013Q2"] / 1e9
 {% endcapture %}
 {% include ft-chart.html id="jpw-quarters" src="/assets/data/article-charts.json" label="Quarterly net income of JPMorgan, 2011 to mid-2013" code=code_quarters mcp="What was the quarterly net income of JPMorgan (JPM) from the first quarter of 2011 to the second quarter of 2013, from FinancialModelingPrep?" %}
 
-**In the quarter with the largest loss, JPMorgan still earned about $4.6 billion for its shareholders.** The rest of the bank was simply too big and too profitable for one portfolio to sink it. Gains elsewhere also made up part of the loss: the Chief Investment Office sold bonds from its large investment portfolio at a profit, and the bank released money it had set aside for bad loans as American borrowers repaid more of their debt.
+**In the quarter with the largest loss, JPMorgan still earned about $4.6 billion for its shareholders.** The rest of the bank was simply too big and too profitable for one portfolio to sink it. Other gains made up part of the loss: the same Chief Investment Office sold bonds from its large investment portfolio at a profit, and the bank released money it had set aside for bad loans as American borrowers repaid more of their debt.
 
-A bank with a smaller cushion would have reported a loss for the quarter, and investors would have had to ask whether it had enough capital, rather than how good its controls were. At JPMorgan the trades cost a little more than one normal quarter's profit, and that was something the bank could carry.
+A bank with a smaller cushion would have reported a loss for the quarter, and investors would have had to ask whether it had enough capital, rather than how good its controls were. At JPMorgan the trades cost more than one normal quarter's profit, and that was something the bank could carry.
 
 ## The Regulators Sent Their Bill a Year Later
 
