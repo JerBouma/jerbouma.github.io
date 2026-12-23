@@ -126,7 +126,7 @@ rebased = rebased / rebased.iloc[0] * 100
 
 **At the end of 2024 Johnson & Johnson's shares were about a tenth below where they had been before the announcement, while the S&P 500 had risen about a quarter.** They made up that fall and more in 2025, but at the end of that year they were still behind the index: about 27% above their level of November 2021, against about 47%.
 
-Both companies gave up steady consumer businesses to put everything on health care, which earns more on each sale but leaves more of the profit resting on fewer products. For a company that becomes narrower by selling businesses, I would watch the gross margin of what is left, the operating margin after the costs of the change, and how much of the profit rests on one product line.
+Both companies gave up consumer businesses to put everything on health care, which earns more on each sale but leaves more of the profit resting on fewer products. For a company that becomes narrower by selling businesses, I would watch the gross margin of what is left, the operating margin after the costs of the change, and how much of the profit rests on one product line.
 
 [^sectors]: [Philips, Annual Report on Form 20-F for 2011, U.S. Securities and Exchange Commission, filed 21 February 2012](https://www.sec.gov/Archives/edgar/data/313216/000119312512078390/d304051d20f.htm){:target="_blank"}
 [^tv]: [Engadget, "Philips officially out of the TV business as sale to TPV Technology completes", 2 April 2012](https://www.engadget.com/2012-04-02-philips-officially-out-of-the-tv-business-as-sale-to-tpv-technol.html){:target="_blank"}
