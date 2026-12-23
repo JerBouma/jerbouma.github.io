@@ -3,7 +3,7 @@ title: "Nvidia's AI Boom: Profit Grew Faster Than the Share Price"
 date: 2028-07-25 15:00:00 +0200
 last_modified_at: 2027-10-05
 permalink: /articles/nvidia-ai-boom-2023
-excerpt: "In May 2023 the AI rush reached Nvidia's accounts, and over the years after it the profits grew even faster than the share price."
+excerpt: "In May 2023 the AI rush showed up in Nvidia's forecast, and in the years after it the profits grew even faster than the share price."
 description: "Nvidia's AI revenue growth in numbers: data centre sales went from $15.0 billion to $115.2 billion in two years, and profit grew faster than the share price."
 layout: single
 classes: wide-sidebar article-document
@@ -31,7 +31,7 @@ A jump like that often looks like enthusiasm running ahead of the business, and 
 
 Nvidia designs graphics chips. They were made to draw video games on a screen, but they turned out to be very good at the arithmetic behind AI models, so the company also sells them, with the networking equipment around them, to the owners of large data centres. For most of its history gamers were the bigger customers.
 
-In 2022 that business was not going well. After the pandemic, during which many people had bought a new computer, far fewer of them bought a graphics card. In August Nvidia warned that its quarter had come in well below its own forecast and that it had to write down chips it no longer expected to sell.[^warning] A few months later ChatGPT came out, and every company that wanted to keep up with it needed Nvidia's chips. It took until the summer of 2023 before that showed in the accounts, and then it showed all at once:
+In 2022 that business was not going well. After the pandemic, during which many people had bought a new computer, far fewer of them bought a graphics card. In August Nvidia warned that its quarter had come in well below its own forecast and that it had to lower the value of chips it no longer expected to sell.[^warning] A few months later ChatGPT came out, and every company that wanted to keep up with it needed Nvidia's chips. It took until the summer of 2023 before that showed in the accounts, and then it showed all at once:
 
 {% capture code_segments %}
 ```python
@@ -59,7 +59,7 @@ share = data_centre / segments.sum(axis=1)
 {% endcapture %}
 {% include ft-chart.html id="nai-segments" src="/assets/data/article-charts.json" label="Nvidia's revenue from data centres, gaming and other segments in billions of dollars per quarter, April 2022 to January 2026" code=code_segments mcp="What was the revenue of Nvidia (NVDA) from Data Center and Gaming in each quarter from 2022 to January 2026?" %}
 
-**In the quarter that the forecast of May 2023 was about, sales to data centres more than doubled.** They kept growing in every quarter after it, while gaming hardly moved, and by early 2025 data centres brought in about nine tenths of the company's revenue.
+**In the quarter that the forecast of May 2023 was about, sales to data centres more than doubled.** They kept growing in every quarter after it, while gaming grew far more slowly, and by early 2025 data centres brought in about nine tenths of the company's revenue.
 
 ## Sales Rose Far Faster Than the Costs
 
@@ -94,7 +94,7 @@ The model has a weak spot too. Nvidia orders its chips at TSMC long before it se
 
 ## Profits Rose Faster Than the Share Price
 
-From outside, the share price was what people noticed. Nvidia joined the small club of companies worth more than a trillion dollars within weeks of the forecast and kept climbing from there. Over the next two and a half years the shares rose almost sevenfold:
+From outside, the share price was what people noticed. Nvidia joined the small club of companies worth more than a trillion dollars within weeks of the forecast and kept climbing from there. From the end of April 2023, just before the forecast, to January 2026 the shares rose almost sevenfold:
 
 {% capture code_price %}
 ```python
@@ -128,7 +128,7 @@ Part of it comes from the starting point. The profits in that first ratio still 
 
 ## The Customers Found the Money Elsewhere First
 
-Nvidia's revenue is somebody else's investment. Large cloud companies, which rent out computing power to others, were slightly over half of its data centre revenue at the end of the period, and more than half two years earlier.[^cloud] Nvidia doesn't name them, but the four largest American ones are Amazon, Microsoft, Alphabet and Meta, and they all report what they spend on buildings and equipment. In the first year of the boom that spending did not go up with it:
+Nvidia's revenue is somebody else's investment. Large cloud companies, which rent out computing power to others, brought in more than half of its data centre revenue in the quarter to January 2024, and still slightly more than half two years later.[^cloud] Nvidia doesn't name them, but the four largest American ones are Amazon, Microsoft, Alphabet and Meta, and they all report what they spend on buildings and equipment. In the first year of the boom that spending did not go up with Nvidia's sales:
 
 {% capture code_capex %}
 ```python
@@ -153,7 +153,7 @@ data_centre = segments["Data Center"].loc["2022Q1":"2025Q4"]
 {% endcapture %}
 {% include ft-chart.html id="nai-capex" src="/assets/data/article-charts.json" label="Capital expenditure of Amazon, Microsoft, Alphabet and Meta in billions of dollars per year, 2021 to 2025, and per quarter next to Nvidia's data centre revenue" code=code_capex mcp="What was the capital expenditure of Amazon (AMZN), Microsoft (MSFT), Alphabet (GOOGL) and Meta (META) in each quarter from 2022 to 2025?" %}
 
-In 2023 the four together invested slightly less than in 2022, while Nvidia's sales to data centres more than tripled. **My reading is that the boom started with money that customers moved from other equipment to Nvidia's chips, and that the larger budgets only came a year later.** It fits with the research firm Dell'Oro, which counted fewer servers shipped in 2023.[^delloro] It gave another reason for that, namely that customers had bought too many in 2022, so the two can't be separated. Nvidia also sells to many other companies, so these four tell only part of it.
+In 2023 the four together invested slightly less than in 2022, while Nvidia's sales to data centres more than tripled. **My reading is that the boom started with money that customers moved from other equipment to Nvidia's chips, and that the larger budgets only came a year later.** My reading fits with the research firm Dell'Oro, which counted fewer servers shipped in 2023.[^delloro] Dell'Oro gave another reason for that drop, namely that customers had bought too many in 2022, so the two explanations can't be separated. Nvidia also sells to many other companies, so these four tell only part of it.
 
 From 2024 the budgets did go up, and in 2025 the four spent about two and a half times as much as in 2023. That changed the risk. Moving money around within a budget has a limit, and from then on Nvidia's growth depended on customers that were willing to invest more than the year before, and that had to earn it back from their own users.
 
@@ -186,7 +186,7 @@ daily_change = prices.pct_change().loc[["2023-05-25", "2024-08-07", "2024-10-30"
 
 **While Super Micro's revenue tripled in two years, its gross margin fell from about 18% to 11%.** The company explained it mainly with lower prices to win market share.[^smci] Other server makers build machines with the same Nvidia chips, so a customer can always ask somebody else for a better price, while there was no second Nvidia to turn to.
 
-The share price followed that margin for a large part. By the spring of 2024 the shares had risen far more than Nvidia's, and by the end of that year they had given most of it back. They fell sharply in the summer, when the company reported a thinner margin, and again in the autumn, when its auditor resigned and wrote that it could no longer rely on what management and the audit committee told it.[^auditor] A committee of the board reported a month later that it had found no evidence of fraud.[^review] At the end of December 2025 Nvidia's shares were about six times their price on the day of the forecast, and Super Micro's not even twice.
+The share price followed that margin to a large extent. By the spring of 2024 the shares had risen far more than Nvidia's, and by the end of that year they had given most of it back. They fell sharply in the summer, when the company reported a thinner margin, and again in the autumn, when its auditor resigned and wrote that it could no longer rely on what management and the audit committee told it.[^auditor] A committee of the board reported a month later that it had found no evidence of fraud.[^review] At the end of December 2025 Nvidia's shares were about six times their price on the day of the forecast, and Super Micro's not even twice.
 
 Both companies sold into the same boom, so fast growth of revenue doesn't tell you who keeps the money. For that I would look at the gross margin while sales are growing: at Nvidia it went up with every quarter of 2023, and at Super Micro it was already falling in the year that its revenue doubled. Next to that I would follow the capital expenditure of the large cloud companies, as it is reported every quarter and says a lot about how long such growth can last. These are only two companies though, and I picked them knowing how it went.
 
