@@ -13,10 +13,10 @@ collection: article
 tags: [Fundamental Analysis, Tested on Data]
 share: true
 series: ideas
-standfirst: "Short sellers borrow shares, sell them and hope to buy them back cheaper, so a stock many of them bet against is read as a warning. Studies of the whole US market found it worked best in small stocks that are hard to borrow. I tested it on the S&P 500 over the eight years of short interest that FINRA's records cover."
+standfirst: "Short sellers borrow shares, sell them and hope to buy them back cheaper, so a stock many of them bet against is read as a warning. Studies of the whole US market found the warning worked best in small stocks that are hard to borrow. I tested it on the S&P 500 over the eight years of short interest that FINRA's records cover."
 key_points:
   - "Short sellers held about 2% of the shares of a typical S&P 500 company from 2018 to 2025, and about 6% in the most shorted fifth of the index."
-  - "The most shorted fifth earned less than the least shorted, but the gap could simply be chance, and most of it came from the kind of company that gets shorted: smaller, less profitable and already falling."
+  - "The most shorted fifth earned less than the least shorted, but the gap could simply be chance. After allowing for market risk, most of its shortfall came from the kind of company that gets shorted: smaller, less profitable and already falling."
   - "The companies the short sellers would need the most days of trading to buy back earned about 7% a year, half as much as those they could leave in a day or two, with most of the gap from 2022 on."
 cover:
   image: /assets/images/articles/short-interest-returns/cover.jpg
@@ -28,17 +28,17 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In a typical month from 2018 to 2025, short sellers held about 2% of the shares of a typical S&P 500 company: shares they had borrowed, sold and still had to buy back. Those positions are reported to FINRA twice a month, and a heavily shorted stock is read as a sign that informed investors expect it to fall.
+In a typical month from 2018 to 2025, short sellers had borrowed and sold about 2% of the shares of a typical S&P 500 company, and still had to buy them back. Those positions are reported twice a month to FINRA, the regulator of US brokers, and a heavily shorted stock is read as a sign that informed investors expect it to fall.
 
-Does short interest predict returns? In the S&P 500 it depends on how you measure it. The usual measure is the share of a company's shares sold short, and the fifth of the index with the highest share earned a little less than the fifth with the lowest, a gap that could simply be chance. The other measure is days to cover, the number of days of normal trading the short sellers would need to buy their shares back. There the gap was clear: about 7% a year for the companies with the most days against 14% for those with the fewest. That matters for anyone who screens large companies on short interest, because the usual measure says less than the one next to it.
+Does short interest predict returns? In the S&P 500 it depends on how you measure it. The usual measure is the share of a company's shares sold short, and the fifth of the index with the highest share earned a little less than the fifth with the lowest, a gap that could simply be chance. The other measure is days to cover, the number of days of normal trading the short sellers would need to buy their shares back. There the gap was clear: about 7% a year for the companies with the most days against 14% for those with the fewest. That matters for anyone who screens large companies on short interest, because the usual measure says less than days to cover.
 
-The textbook claim is that heavily shorted stocks go on to earn less, because short sellers tend to be well informed and shorting is costly, so a lot of it signals a stock that is too expensive. Nothing here goes against that. The test covers only the largest US companies, where earlier studies found the effect hardest to see, and the eight years that FINRA's records reach, using what an outside investor could see in the middle of each month.
+The textbook claim is that heavily shorted stocks go on to earn less, because short sellers tend to be well informed and shorting is costly, so a lot of it signals a stock that is too expensive. Nothing here goes against that. The test covers only the largest US companies, where earlier studies found the effect hardest to see. It also covers only the eight years that FINRA's records reach, and uses only what an outside investor could see in the middle of each month.
 
 ## Short Sellers Bet on a Fall, and Pay to Do It
 
-A short seller borrows shares from an owner, sells them, and later buys them back to return them, gaining when the price has fallen. The idea that this tells you something goes back to Edward Miller. In 1977 he argued that when investors disagree and the pessimists can't easily sell short, the price reflects the optimists, so the stock is overpriced and earns less later.[^miller] Short selling costs a borrowing fee and carries the risk of a sharp rise, so the people who do it a lot usually have a reason.
+A short seller borrows shares from an owner, sells them, and later buys them back to return them, gaining when the price has fallen. The idea that short selling tells you something about a stock goes back to Edward Miller. In 1977 he argued that when investors disagree and the pessimists can't easily sell short, the price reflects only the views of the optimists, so the stock is overpriced and earns less later.[^miller] Short selling costs a borrowing fee and carries the risk of a sharp rise, so the people who do it a lot usually have a reason.
 
-Patricia Dechow, Amy Hutton, Lisa Meulbroek and Richard Sloan found what that reason often is: short sellers bet against companies that look expensive next to their earnings and book value, and close their positions as the price comes back down.[^dechow] Paul Asquith, Parag Pathak and Jay Ritter then found that heavily shorted stocks with few owners willing to lend their shares did clearly worse afterwards, but that these were mostly small companies. Once large companies counted for more, the gap became too small to tell from chance.[^asquith]
+Patricia Dechow, Amy Hutton, Lisa Meulbroek and Richard Sloan found what that reason often is: short sellers bet against companies that look expensive next to their earnings and their book value (what the accounts say the company is worth), and close their positions as the price comes back down.[^dechow] Paul Asquith, Parag Pathak and Jay Ritter then found that heavily shorted stocks with few owners willing to lend their shares did clearly worse afterwards, but that these were mostly small companies. When large companies were given more weight, the gap became too small to tell from chance.[^asquith]
 
 In large companies, short positions are a small part of the shares:
 
@@ -104,7 +104,7 @@ most_shorted = levels[levels["Fifth"] == 4].groupby(level="Month")["Ratio"].mean
 {% endcapture %}
 {% include ft-chart.html id="shi-level" src="/assets/data/article-charts.json" label="Short interest as a share of the shares of S&P 500 companies, typical member and most shorted fifth, 2018 to 2025" code=code_level mcp="For the S&P 500 members at each month-end from January 2018 to December 2025, including companies that left the index later, take the short interest from FINRA at the settlement date in the middle of each month, divide it by the weighted average shares of the quarter before last, and give per month the median across the members and the average of the most shorted fifth." %}
 
-**In a typical month the short sellers held about 2% of a typical member's shares, and about 6% in the most shorted fifth.** The share was lowest at the end of 2021, after two years of rising prices, and has climbed back since.
+**In a typical month short positions came to about 2% of the shares of a typical company in the index, and about 6% in the most shorted fifth.** That share was lowest at the end of 2021, after two years of rising prices, and has climbed back since.
 
 ## The Most Shorted Fifth Earned Less, but Not Clearly
 
@@ -181,11 +181,11 @@ per_year = growth.iloc[-1] ** (12 / len(returns)) - 1
 {% endcapture %}
 {% include ft-chart.html id="shi-growth" src="/assets/data/article-charts.json" label="Growth of 1 dollar in the most and least shorted fifths of the S&P 500, rebuilt every month, 2018 to 2025" code=code_growth mcp="For the S&P 500 members at each month-end from January 2018 to December 2025, including companies that left the index later, sort the companies each month into fifths on mid-month short interest as a share of their shares, hold each fifth with equal weights over the next month with dividends, and give the growth of 1 dollar and the return per year of every fifth and of all members." %}
 
-**The most shorted fifth returned about 9% a year and the least shorted about 12%, a gap that could simply be chance.** It could be chance because the most shorted companies swung far more. Volatility measures how much a return moves around its average, and theirs was about half as large again as that of the least shorted fifth. With swings like that, eight years are not enough to tell a gap of 3 points a year from luck.
+**The most shorted fifth returned about 9% a year and the least shorted about 12%, a gap that could simply be chance.** It could be chance because the most shorted companies swung far more. Volatility measures how much a return moves around its average, and theirs was about half as large again as that of the least shorted fifth. With swings like that, eight years are not enough to tell a gap of 3 percentage points a year from luck.
 
 ## Days to Cover Separated the Returns
 
-A short position of 5% of the shares means something else in a stock that trades heavily than in one that hardly trades. Harrison Hong, Frank Li, Sophie Ni, José Scheinkman and Philip Yan argued that the better measure is days to cover: the short interest divided by the average daily trading volume. In a heavily traded stock shorting is cheap and easy to undo, so a large position there can stand for a small doubt. In their tests it predicted poor returns better than the share sold short.[^hong]
+A short position of 5% of the shares means something else in a stock that trades heavily than in one that hardly trades. Harrison Hong, Frank Li, Sophie Ni, José Scheinkman and Philip Yan argued that the better measure is days to cover: the short interest divided by the average daily trading volume. In a heavily traded stock shorting is cheap and easy to undo, so a large position there can stand for only a small doubt. In their tests days to cover predicted poor returns better than the share sold short.[^hong]
 
 The more days the short sellers would need to get out, the less the shares went on to earn:
 
@@ -263,13 +263,13 @@ per_year_share = (1 + returns).prod() ** (12 / len(returns)) - 1
 {% endcapture %}
 {% include ft-chart.html id="shi-cover" src="/assets/data/article-charts.json" label="Return per year of S&P 500 companies in fifths by days to cover and by share of shares sold short, 2018 to 2025" code=code_cover mcp="For the S&P 500 members at each month-end from January 2018 to December 2025, including companies that left the index later, sort the companies each month into fifths on the days to cover of the short interest in the middle of the month, and separately on short interest as a share of their shares, and give the equal-weighted return per year of each fifth over the following months." %}
 
-**The companies the short sellers could leave in a day or two returned about 14% a year, and those that would take them the most days about 7%, a gap too large to be chance.** The first group has little short interest against a lot of trading. Ekkehart Boehmer, Zsuzsa Huszár and Bradford Jordan called that the good news in short interest: in their data such stocks earned clearly more afterwards.[^boehmer]
+**The companies the short sellers could get out of in a day or two returned about 14% a year, and those that would take them the most days about 7%, a gap too large to be chance.** The first group has little short interest against a lot of trading. Ekkehart Boehmer, Zsuzsa Huszár and Bradford Jordan called that the good news in short interest: in their data such stocks earned clearly more afterwards.[^boehmer]
 
-The gap was about as large among companies with a similar share of their shares sold short, and it was not a matter of the kind of company either. Much of the difference in returns between shares comes from a few known traits: size, how cheap a share is, profitability, how fast a company invests and how its shares did over the past year. After allowing for those traits and for market risk, about 5 points a year of the gap were left.
+The gap was about as large among companies with a similar share of their shares sold short, and it was not a matter of the kind of company either. Much of the difference in returns between shares comes from a few known traits: size, how cheap a share is, profitability, how fast a company invests and how its shares did over the past year. After allowing for those traits and for market risk (how strongly shares move with the market as a whole), about 5 percentage points a year of the gap were left.
 
 ## Where It Misleads: The Most Shorted Companies Swung With the Market
 
-The usual measure has a trap of its own. The most shorted companies moved more with the market than the rest of the index, so the years decided how the short sellers looked. They fell further when the pandemic hit and rose faster in the rebound, which made the short sellers look wrong, and in 2022, when the index fell, they made them look right:
+The usual measure has a trap of its own. The most shorted companies moved more with the market than the rest of the index, so whether the short sellers looked right depended on the year. The shorted companies fell further when the pandemic hit and rose faster in the rebound, which made the short sellers look wrong. In 2022, when the index fell, the same swings made them look right:
 
 {% capture code_years %}
 ```python
@@ -353,17 +353,17 @@ for columns in (["Mkt-RF"], ["Mkt-RF", "SMB", "HML", "RMW", "CMA", "MOM"]):
 {% endcapture %}
 {% include ft-chart.html id="shi-years" src="/assets/data/article-charts.json" label="Return of the most and least shorted fifths and all members of the S&P 500 by calendar year, 2018 to 2025" code=code_years mcp="For the S&P 500 members at each month-end from January 2018 to December 2025, including companies that left the index later, sort the companies each month into fifths on mid-month short interest as a share of their shares, give the equal-weighted return of the most and least shorted fifth in each calendar year, and how much of the gap is left after the market factor and after the Fama-French five factors and momentum." %}
 
-**The most shorted companies were mostly the smaller, less profitable members whose shares had already been falling, and those traits explain most of their shortfall.** A group that carried more market risk and earned less looks like it breaks the rule that more risk is paid with a higher return. It doesn't, because that rule is about long periods, eight years are far too short to test it, and the shortfall came from the kind of company being shorted rather than from its market risk.
+**The most shorted companies were mostly the smaller, less profitable members whose shares had already been falling, and once their higher market risk is taken into account, those traits explain most of their shortfall.** A group that carried more market risk and earned less looks like it breaks the rule that more risk is rewarded with a higher return. It doesn't, because that rule is about long periods, eight years are far too short to test it, and the shortfall came from the kind of company being shorted rather than from its market risk.
 
 The days-to-cover result leans on a few years. Split in two, most of the gap came from 2022 on, the years in which interest rates rose sharply and the index fell before recovering. In the four years before, it was small enough to be chance.
 
-Next to that, the returns are before costs. A long-only investor can only avoid the stocks with many days to cover. Selling them short means paying a borrowing fee, which is highest for the stocks that are hardest to borrow, and about a quarter of the group changed every month.
+Next to that, the returns are before costs. An investor who only buys shares can do no more than avoid the stocks with many days to cover. Selling them short means paying a borrowing fee, which is highest for the stocks that are hardest to borrow, and about a quarter of the companies in that group changed every month.
 
 ## What This Means for a Short Interest Screen
 
-In large US companies, the share of the shares sold short did not clearly separate returns from 2018 to 2025. The most shorted companies earned less, but the gap could be chance, and most of it came from the kind of company that gets shorted: smaller, less profitable and already falling. Days to cover did separate returns. The companies the short sellers would need the most days to buy back earned about half as much as those they could leave in a day or two, and that held after allowing for market risk and the known traits.
+In large US companies, the share of the shares sold short did not clearly separate returns from 2018 to 2025. The most shorted companies earned less, but the gap could be chance. After allowing for market risk, most of their shortfall came from the kind of company that gets shorted: smaller, less profitable and already falling. Days to cover did separate returns. The companies the short sellers would need the most days to buy back earned about half as much as those they could leave in a day or two, and that held after allowing for market risk and the known traits.
 
-For a professional, that means looking at days to cover next to the share sold short. Many days to cover means informed investors hold a large position for what trades in the stock, and in the S&P 500 that was a better warning than a large position alone. A high share sold short in a heavily traded stock says more about the kind of company it is.
+For a professional, that means looking at days to cover next to the share sold short. Many days to cover means that short sellers, who tend to be well informed, hold a position that is large compared with how much the stock trades, and in the S&P 500 that was a better warning than a large position alone. A high share sold short in a heavily traded stock mostly tells you what kind of company it is.
 
 Eight years is a short test, and most of the gap came in the four years from 2022. My reading is that a company in the top fifth on days to cover, about six days in the typical case, is a reason to look closer. On its own it says nothing about what the shares are worth.
 

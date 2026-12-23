@@ -4,7 +4,7 @@ seo_title: "Fiat, Chrysler and Stellantis: From Chapter 11 to the PSA Merger"
 date: 2031-06-10 15:00:00 +0200
 last_modified_at: 2032-02-03
 permalink: /articles/stellantis-fiat-chrysler
-excerpt: "Fiat took over a bankrupt Chrysler in 2009 without paying cash and more than doubled its sales within two years. Its operating margin stayed below 7% until the merger with Peugeot in 2021, and in 2025 Stellantis lost €22 billion."
+excerpt: "Fiat took over a bankrupt Chrysler in 2009 without paying cash and more than doubled its sales by 2012. Its operating margin stayed below 7% until the merger with Peugeot in 2021, and in 2025 Stellantis lost €22 billion."
 description: "Fiat, Chrysler and Stellantis from Chrysler's 2009 bankruptcy to the 2021 merger with PSA: revenue, operating margins, debt and the share price, to 2025."
 layout: single
 classes: wide-sidebar article-document
@@ -26,13 +26,13 @@ cover:
 
 On 30 April 2009 Chrysler filed for bankruptcy in New York, thirty years after Washington had first saved the smallest of Detroit's carmakers with loan guarantees. The plan that came with the filing gave a fifth of the new company to Fiat. Fiat put in no money. It brought small engines, small-car designs and a manager, Sergio Marchionne, who had pulled Fiat itself back from the edge a few years before.[^treasury]
 
-Did taking over Chrysler make Fiat a better business, or only a bigger one? It made it bigger first: within two years its sales had more than doubled. Its margin barely moved, and it took a second merger, with Peugeot's owner PSA in 2021, to lift it for a few years before it fell away again. For anyone who looks at a merger between two weak companies, it shows that scale can rescue a business without making it earn more on each sale. The figures are the yearly accounts of Fiat, Fiat Chrysler Automobiles and Stellantis from 2010 to 2025 and the share price in Milan from the day before Chrysler's filing to the end of 2025.
+Did taking over Chrysler make Fiat a better business, or only a bigger one? It made it bigger first: by 2012 its sales had more than doubled. The profit it made on each euro of sales barely moved, and it took a second merger, with Peugeot's owner PSA in 2021, to lift it for a few years before it fell away again. For anyone who looks at a merger between two weak companies, the story shows that scale can rescue a business without making it earn more on each sale. The figures are the yearly accounts of Fiat, Fiat Chrysler Automobiles and Stellantis from 2010 to 2025 and the share price in Milan from the day before Chrysler's filing to the end of 2025.
 
 ## A Bankrupt Rival That Doubled Fiat's Sales
 
-Chrysler went bankrupt the same spring as General Motors, in the worst year for American car sales in decades. Its owner, the private equity firm Cerberus, had bought it from Daimler only in 2007, and the US Treasury had kept it going since the end of 2008 with emergency loans. The Obama administration's car task force would only lend more if Chrysler found a partner, and Fiat was the one that wanted it.
+Chrysler went bankrupt the same spring as General Motors, in the worst year for American car sales in decades. Its owner, the private equity firm Cerberus, had bought it from Daimler only in 2007, and the US Treasury had kept it going since the end of 2008 with emergency loans. The Obama administration's car task force would only lend more if Chrysler found a partner, and Fiat was willing to be that partner.
 
-The bankruptcy took six weeks. On 10 June 2009 a new Chrysler bought the old one's factories and brands, owned for the most part by the healthcare trust of the United Auto Workers union, with smaller stakes for the US and Canadian governments and Fiat's 20%.[^close] Fiat could earn more shares by building a fuel-efficient Fiat engine in America and selling Chrysler cars abroad. In the spring of 2011 Chrysler repaid its government loans, which gave Fiat control of the company, and that summer Fiat bought out the US Treasury to own more than half. From June 2011 it counted Chrysler's sales as its own:
+The bankruptcy took six weeks. On 10 June 2009 a new Chrysler bought the old one's factories and brands, owned for the most part by the healthcare trust of the United Auto Workers union, with smaller stakes for the US and Canadian governments and Fiat's 20%.[^close] Fiat could earn a larger stake by building a fuel-efficient Fiat engine in America and selling Chrysler cars abroad. In the spring of 2011 Chrysler repaid its government loans, which opened the way for Fiat to take control of the company. That summer Fiat bought out the US Treasury and owned more than half. From June 2011 Fiat counted Chrysler's sales as its own:
 
 {% capture code_revenue %}
 ```python
@@ -71,15 +71,15 @@ operating_margin = toolkit.ratios.get_operating_margin()
 {% endcapture %}
 {% include ft-chart.html id="stl-margin" src="/assets/data/article-charts.json" label="Operating margin of Fiat, FCA and Stellantis, 2010 to 2020 and 2010 to 2025" code=code_margin mcp="What was the operating margin of Stellantis (STLAM.MI), formerly Fiat and Fiat Chrysler Automobiles, for each year from 2010 to 2025, from FinancialModelingPrep?" %}
 
-**From 2010 to 2020 the margin averaged about 4.5%, and in no year did it reach 7%.** Its costs had grown just as fast as its sales. Chrysler's profits in America were eaten up by losses in Europe, where Fiat had too many factories for the cars it sold, and by the cost of developing models for two sets of brands. Marchionne said as much himself. In the spring of 2015 he gave analysts a presentation called "Confessions of a Capital Junkie", which argued that carmakers spent billions developing the same parts side by side and earned less than their capital cost. He made no secret that he hoped for a merger with General Motors, and GM's chief executive Mary Barra turned the idea down.[^junkie]
+**From 2010 to 2020 the margin averaged about 4.5%, and in no year did it reach 7%.** Fiat's costs had grown just as fast as its sales. Chrysler's profits in America were eaten up by losses in Europe, where Fiat had too many factories for the cars it sold, and by the cost of developing models for two sets of brands. Marchionne said as much himself. In the spring of 2015 he gave analysts a presentation called "Confessions of a Capital Junkie", which argued that carmakers spent billions developing the same parts side by side and earned less on the money they invested than that money cost them. He made no secret that he hoped for a merger with General Motors, and GM's chief executive Mary Barra turned the idea down.[^junkie]
 
-The merger came after his death. In 2019 FCA tried Renault, then agreed terms with PSA, the owner of Peugeot, Citroën and Opel, and on 16 January 2021 the two became Stellantis, with PSA's chief executive Carlos Tavares in charge.[^merger] For three years the margin was above 10%. The data shows the timing, not the cause: those were also the years of the chip shortage, when carmakers could build fewer cars than buyers wanted and every carmaker charged more for each one.
+Marchionne died in 2018, and the merger came after that. In 2019 FCA tried Renault, then agreed terms with PSA, the owner of Peugeot, Citroën and Opel, and on 16 January 2021 the two became Stellantis, with PSA's chief executive Carlos Tavares in charge.[^merger] For three years the margin was above 10%. The data shows the timing, not the cause: those were also the years of the chip shortage, when carmakers could build fewer cars than buyers wanted and all of them charged more for each one.
 
 By 2024 that was over. Stellantis had too many unsold cars in America at prices buyers would not pay, and Tavares resigned that December. In 2025 Stellantis lost about €22 billion, its first loss as Stellantis, after writing off a large part of its plans for electric cars along with factories and other costs.[^fy2025] Without those charges it would have been close to breaking even.
 
 ## Paying Down the Debt Before the Next Deal
 
-Chrysler came with debts of its own, and Marchionne set himself a target: by the end of his plan in 2018 the group would hold more cash than it owed. Net debt is what a company owes after subtracting the cash it holds, and he got it down year after year:
+Chrysler came with debts of its own, and Marchionne set himself a target: by the end of his plan in 2018 the group would hold more cash than it owed. Net debt is what a company owes after subtracting the cash it holds, and from 2015 it came down year after year:
 
 {% capture code_debt %}
 ```python
@@ -97,7 +97,7 @@ net_debt = ((balance["Total Debt"] - balance["Cash and Cash Equivalents"]) / 1e9
 {% endcapture %}
 {% include ft-chart.html id="stl-debt" src="/assets/data/article-charts.json" label="Net debt of Fiat and FCA in billions of euros, 2011 to 2020" code=code_debt mcp="What were the total debt and the cash and cash equivalents of Stellantis (STLAM.MI), formerly Fiat and Fiat Chrysler Automobiles, at the end of each year from 2011 to 2020, in euros, from FinancialModelingPrep?" %}
 
-**Net debt fell from about €11 billion at the end of 2014 to below zero at the end of 2019.** The money came from Chrysler's profits on Jeeps and pickups and from selling what did not fit. Fiat had already split off its trucks and tractors as Fiat Industrial in 2011. In 2015 FCA sold a tenth of Ferrari on the stock market and in January 2016 handed the rest to its own shareholders. Next to that, it was known for spending less on new models than its rivals, which helped the cash but left its range older than theirs. A carmaker without net debt was a more attractive partner, and the merger with PSA came within a year of reaching it.
+**Net debt fell from about €11 billion at the end of 2014 to below zero at the end of 2019.** The money came from Chrysler's profits on Jeeps and pickups and from selling what did not fit. Fiat had already split off its trucks and tractors as Fiat Industrial in 2011. In 2015 FCA sold a tenth of Ferrari on the stock market and in January 2016 handed the rest to its own shareholders. Next to that, it was known for spending less on new models than its rivals, which helped the cash but left its range older than theirs. A carmaker without net debt was a more attractive partner, and the merger with PSA was completed about a year after it got there.
 
 ## Shares That Paid for the Deals
 
@@ -121,7 +121,7 @@ to_2021 = rebased.loc[:"2021-01-15"]
 {% endcapture %}
 {% include ft-chart.html id="stl-price" src="/assets/data/article-charts.json" label="Share price of Fiat, FCA and Stellantis in Milan against the FTSE MIB, 29 April 2009 = 100, 2009 to 2021 and 2009 to 2025" code=code_price mcp="What were the closing prices of Stellantis (STLAM.MI), formerly Fiat and Fiat Chrysler Automobiles, and the FTSE MIB (FTSEMIB.MI) on 29 April 2009, 1 June 2018, 15 January 2021, 25 March 2024 and at the end of each year from 2009 to 2025, from FinancialModelingPrep?" %}
 
-**By its last day of trading as FCA in January 2021 the share had risen about fivefold, while the FTSE MIB of the largest Italian companies had risen by a fifth.** For three years after the bankruptcy the shares went nowhere. They took off in 2013, as Fiat moved to take all of Chrysler, and peaked early in 2018 at more than eight times their level of 2009. On 25 July 2018 FCA announced that Marchionne had died, hours before it cut its profit forecast, and the shares fell by about a sixth that day.[^july2018]
+**By its last day of trading as FCA in January 2021 the share was worth more than five times as much, while the FTSE MIB index of the largest Italian companies had risen by a fifth.** Three years after the bankruptcy the shares were barely above where they had started. They took off in 2013, as Fiat moved to take all of Chrysler, and reached a high early in 2018 at more than eight times their level of 2009. On 25 July 2018 FCA announced that Marchionne had died, hours before it cut its profit forecast, and the shares fell by about a sixth that day.[^july2018]
 
 Stellantis went higher still, to a peak in March 2024, and then lost about two thirds of its value by the end of 2025. At that point it stood at about four times its level of April 2009, below where FCA had been on its last day, so the gains of the Stellantis years were all gone.
 
@@ -129,7 +129,7 @@ Stellantis went higher still, to a peak in March 2024, and then lost about two t
 
 The same idea came up in Japan at the end of 2024. Nissan's profits had collapsed, mostly in America, where it had too few hybrids to sell, and in November it had announced 9,000 job cuts. On 18 December reports came out that it was in merger talks with Honda, Japan's second largest carmaker. Five days later the two signed a memorandum to study a joint holding company. In February 2025 Honda proposed to make Nissan its subsidiary instead, Nissan refused, and on 13 February the talks were called off.[^honda]
 
-Investors had cheered the idea of a rescue, and that did not last:
+Investors had cheered the idea of a rescue, but that did not last:
 
 {% capture code_then_now %}
 ```python
@@ -148,7 +148,7 @@ rebased = rebased / rebased.iloc[0] * 100
 {% endcapture %}
 {% include ft-chart.html id="stl-then-now" src="/assets/data/article-charts.json" label="Share price of Nissan against the Nikkei 225, 17 December 2024 = 100, to 30 December 2025" code=code_then_now mcp="What were the closing prices of Nissan (7201.T) and the Nikkei 225 (^N225) on 17 and 18 December 2024, 13 February 2025 and 30 December 2025, from FinancialModelingPrep?" %}
 
-**Nissan's shares rose by about a quarter on the day the talks were reported, and by the end of 2025 they were up about a sixth, while the Nikkei 225 had risen by more than a quarter.** In its year to March 2025 Nissan lost about ¥670 billion, and it went on alone with factory closures and job cuts.
+**Nissan's shares rose by about a quarter on the day the talks were reported, and by the end of 2025 they were only about a sixth above their level before the reports, while the Nikkei 225 had risen by more than a quarter.** In its year to March 2025 Nissan lost about ¥670 billion, and it went on alone with factory closures and job cuts.
 
 A merger can save a carmaker that is too small to pay for its own new models, as it did for Chrysler in 2009, and it can fail on the question of who will be in charge, as it did for Nissan. Whether the bigger company then earns more on each car is a separate question. For that, the figure I would watch after any car merger is the operating margin over a full cycle, years with a shortage and years with a glut, rather than revenue, which grows on the day the deal closes.
 
