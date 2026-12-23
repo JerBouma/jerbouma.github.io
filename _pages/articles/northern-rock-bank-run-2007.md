@@ -24,13 +24,13 @@ cover:
   license: "https://creativecommons.org/licenses/by/2.0/"
 ---
 
-In the summer of 2007 Britain had gone a long time without a recession, house prices had risen almost every year for a decade and mortgage lending had grown year after year. One of the fastest growing lenders was Northern Rock, a former building society from Newcastle. On Friday 14 September 2007 the Bank of England announced that it would lend to the bank, and within hours there were queues outside its branches.
+By the summer of 2007 Britain had gone a long time without a recession, house prices had risen almost every year for a decade and mortgage lending had grown year after year. One of the fastest growing lenders was Northern Rock, a former building society from Newcastle. On Friday 14 September 2007 the Bank of England announced that it would lend to the bank, and within hours there were queues outside its branches.
 
 Why would a growing mortgage bank need the central bank at all, in a year when British homeowners were still paying their mortgages? The answer starts weeks before the queues, in a market most of those savers had never heard of. I follow the episode from the first signs of strain to the rescue, look at how rare such a run had become in Britain, and compare it with the run on Silicon Valley Bank in 2023.
 
 ## Lenders Stopped Lending in August
 
-Banks lend to each other all the time, often for a few months and without any collateral. The rate they charge, the interbank rate, normally sits just above Bank Rate, the rate the Bank of England sets, because a loan to another bank is close to safe. In August 2007 that changed within days:
+Banks lend to each other all the time, often for a few months and without any collateral. The rate they charge, the interbank rate, normally sits just above Bank Rate, the rate the Bank of England sets, because a loan to another bank is nearly safe. In August 2007 that changed within days:
 
 {% capture code_funding %}
 ```python
@@ -64,13 +64,13 @@ usual_gap = rates["Gap"].loc["2006-01":"2007-06"].mean()
 
 **Within weeks, banks were paying a real premium to borrow from each other.**
 
-The trigger came from America. Early in August money funds run by BNP Paribas and AXA said they could no longer put a value on their holdings of US mortgage securities, at a time when more and more American homeowners with weak credit were falling behind on their loans. Nobody knew which banks held how much of those securities, so banks became careful about lending to any of them. According to the Bank of England, funding costs "increased sharply and maturities shortened significantly".[^fsr] For most banks that meant paying more for a while. For Northern Rock it meant something far worse, because these lenders were the ones it lived on. By mid-September the longer-term markets were closed to it, and its short loans were only renewed "at shorter and shorter maturities".[^fsr]
+The trigger came from America. Early in August money funds run by BNP Paribas and AXA said they could no longer put a value on their holdings of US mortgage securities. At the same time more and more American homeowners with weak credit were falling behind on their loans. Nobody knew which banks held how much of those securities, so banks became careful about lending to any of them. According to the Bank of England, funding costs "increased sharply and maturities shortened significantly".[^fsr] In other words, money cost more and had to be paid back sooner. For most banks that meant paying more for a while. For Northern Rock it meant something far worse, because it lived on the money of these lenders. By mid-September the longer-term markets were closed to it, and its short loans were only renewed "at shorter and shorter maturities".[^fsr]
 
-The gap came and went over the next year and a half, and it was at its widest in the autumn of 2008, when the failure of the American bank Lehman Brothers made banks everywhere distrust each other. It was nearly as wide once more in the autumn of 2022, when the Bank of England was raising its rate quickly against inflation and a three-month loan priced in the rises that lenders expected over those months. In December 2025 banks lent each other three-month money at 3.75%, slightly below Bank Rate, which the Bank of England had cut to that same level in the middle of the month, a sign that lenders expected rates to keep falling.
+The gap came and went over the next year and a half. It was at its widest in the autumn of 2008, when the failure of the American bank Lehman Brothers made banks everywhere distrust each other. It widened sharply again in the autumn of 2022. The Bank of England was then raising its rate quickly against inflation, and the price of a three-month loan already included the rises that lenders expected over those months. In December 2025 banks lent each other three-month money at 3.75% on average. The Bank of England had cut its rate to that same level in the middle of the month, so the interbank rate was slightly below the month's average Bank Rate, a sign that lenders expected rates to keep falling.
 
 ## A Building Society Became a Bank Built on Borrowed Money
 
-Northern Rock had been a building society, owned by its savers and lending out what they deposited, until it became a bank listed on the stock exchange in October 1997. From then on it grew much faster than its savers could fund. In the first half of 2007 it made close to a tenth of all new mortgages in the United Kingdom, more than two and a half times its share of eight years before.[^fsr] It was growing in a market that was itself racing ahead of the economy:
+Northern Rock had been a building society, owned by its savers and lending out what they deposited, until it became a bank listed on the stock exchange in October 1997. From then on it grew much faster than its savers' deposits could pay for. In the first half of 2007 it made close to a tenth of all new mortgages in the United Kingdom, more than two and a half times its share of eight years before.[^fsr] It was growing in a market that was itself racing ahead of the economy:
 
 {% capture code_lending %}
 ```python
@@ -96,13 +96,13 @@ gdp_growth = gdp.loc["2007"] / gdp.loc["1997"] - 1
 {% endcapture %}
 {% include ft-chart.html id="nr-lending" src="/assets/data/article-charts.json" label="Lending secured on homes in the United Kingdom as a percentage of GDP and in billions of pounds, 1987 to 2012" code=code_lending mcp="How large was secured credit to households in the Bank of England millennium of macroeconomic data at the end of each year from 1987 to 2012, in pounds and as a share of nominal UK GDP, and how many times larger was it in 2007 than in 1997?" %}
 
-**In ten years what British households owed on their homes went from about two fifths of the economy's yearly output to three fifths.**
+**In the ten years to 2007, what British households owed on their homes went from about two fifths of the economy's yearly output to three fifths.**
 
-Next to that, deposits did not keep up. Somebody other than savers had to fund the difference, and Northern Rock did it by bundling its mortgages into notes sold to investors and by borrowing in the money markets. In the summer of 2007 over three quarters of its funding came from those markets.[^plenderleith] That worked well as long as investors kept buying and lenders kept renewing, and it was exactly the money that disappeared in August.
+Northern Rock's deposits did not keep up with its lending. Somebody other than savers had to fund the difference, and Northern Rock did it by bundling its mortgages into notes sold to investors and by borrowing in the money markets. In the summer of 2007 over three quarters of its funding came from those markets.[^plenderleith] That worked well as long as investors kept buying and lenders kept renewing. It was exactly this money that disappeared in August.
 
 ## The Loans Had Not Gone Bad Yet
 
-A bank run is usually told as a story about bad loans, but at Northern Rock the losses on loans came later. The regulator, the Financial Services Authority, judged the bank to be solvent, above its capital requirements and holding a good quality loan book.[^fsr] House prices were still rising when the queues formed:
+A bank run is usually told as a story about bad loans, but at Northern Rock the losses on loans came later. The regulator, the Financial Services Authority, judged the bank to be solvent (worth more than it owed), with more capital than the rules required and a good quality loan book.[^fsr] House prices were still rising when the queues formed:
 
 {% capture code_houses %}
 ```python
@@ -135,11 +135,11 @@ to_income = to_income / to_income.mean() * 100
 
 **British house prices only turned after the run, and then fell for a year and a half.**
 
-From their peak at the end of 2007 they lost about a sixth by the spring of 2009, and more after inflation. Lenders had reasons to worry all the same. Against incomes, homes had never been as expensive in the years shown, and prices had nearly tripled in a decade. A lender deciding that summer whether to renew a three-month loan to a mortgage bank did not need losses to have arrived. It was enough that nobody could say where they would land, and not renewing cost the lender nothing.
+From their peak at the end of 2007 they lost about a sixth by the spring of 2009, and more after inflation. Lenders had reasons to worry all the same. Against incomes, homes had not been as expensive at any time since 1995, and prices had nearly tripled in a decade. A lender deciding that summer whether to renew a three-month loan to a mortgage bank did not need losses to have arrived. It was enough that nobody could say where the losses would land, and not renewing cost the lender nothing.
 
 ## The Rescue Sent the Savers to the Branches
 
-Dealing with a failing bank was shared between the Treasury, the Bank of England and the Financial Services Authority, and none of them had clear powers to wind one up.[^cunliffe] They chose the textbook answer: a loan from the central bank "against appropriate collateral and at an interest rate premium",[^boe] the recipe Walter Bagehot had written down in the 1870s for a lender of last resort. Savers read the news differently. If the bank needed the central bank, it had to be in serious trouble, and the deposit insurance of the time covered only the first £2,000 of a deposit in full and part of the rest.[^cunliffe] Anyone with more had every reason to get their money out first. The Bank of England later wrote that once the queues started, "other depositors faced every incentive to join them".[^fsr] On the following Monday the Chancellor guaranteed all Northern Rock deposits.
+The Treasury, the Bank of England and the Financial Services Authority shared the job of dealing with a failing bank, and none of them had clear powers to wind one up.[^cunliffe] They chose the textbook answer: a loan from the central bank "against appropriate collateral and at an interest rate premium",[^boe] the recipe Walter Bagehot had written down in the 1870s for a central bank acting as lender of last resort. Savers read the news differently. If the bank needed the central bank, it had to be in serious trouble, and the deposit insurance of the time covered only the first £2,000 of a deposit in full and part of the rest.[^cunliffe] Anyone with more had every reason to get their money out first. The Bank of England later wrote that once the queues started, "other depositors faced every incentive to join them".[^fsr] On the following Monday the Chancellor guaranteed all Northern Rock deposits.
 
 The Bank of England kept its own rate where it was until December:
 
@@ -166,11 +166,11 @@ balance_sheet = balance_sheet.loc["1990":"2016"]
 
 **The authorities treated it as the trouble of one bank, and for three months they kept Bank Rate unchanged.**
 
-The loan did not stay small in the meantime. By the end of 2007 it had grown to £27 billion, and when the attempts to find a private buyer failed, the government took the bank into public ownership in February 2008.[^plenderleith] A year later, with the whole banking system in trouble, Bank Rate was at its lowest in the Bank of England's history, and the Bank's balance sheet had about doubled against the size of the economy.
+The loan kept growing in the meantime. By the end of 2007 it had grown to £27 billion, and when the attempts to find a private buyer failed, the government took the bank into public ownership in February 2008.[^plenderleith] A year later, with the whole banking system in trouble, Bank Rate was at its lowest in the Bank of England's history, and the Bank's balance sheet had about doubled against the size of the economy.
 
 ## Britain Had Forgotten What a Bank Run Looked Like
 
-Queues outside a British bank were something from the history books. In the nineteenth century a banking crisis came along about once a decade, among them 1866, when the London discount house Overend Gurney failed and set off a panic in the City. Then they almost stopped:
+Queues outside a British bank were something from the history books. In the nineteenth century a banking crisis came along about once a decade. One of them came in 1866, when the London discount house Overend Gurney failed and set off a panic in the City. Then they almost stopped:
 
 {% capture code_crises %}
 ```python
@@ -230,9 +230,9 @@ policy_rate = policy_rate.loc["2022-01-03":"2023-06-30"]
 
 **Shares of American regional banks lost more than a third of their value within two months, while the wider market hardly moved.**
 
-This was a run by depositors and Northern Rock's a run by markets, but they look alike. Almost all of Silicon Valley Bank's deposits were above the insured limit and belonged to technology companies and their investors, who behaved like the money market lenders of 2007. They were few and knew each other, and leaving cost them nothing.[^svb] This time the authorities moved within a weekend: all depositors of the failed bank were protected and the Federal Reserve opened a lending programme for other banks.[^fed]
+This was a run by depositors and Northern Rock's was a run by lenders in the markets, but they look alike. Almost all of Silicon Valley Bank's deposits were above the insured limit and belonged to technology companies and their investors, who behaved like the money market lenders of 2007. They were few and knew each other, and leaving cost them nothing.[^svb] This time the authorities moved within a weekend: all depositors of the failed bank were protected and the Federal Reserve opened a lending programme for other banks.[^fed]
 
-Both banks had grown far faster than the banks around them, on funding that could leave within days and that no guarantee covered. [Mexico had the same weakness as a government in 1994](/articles/tequila-crisis-1994), with short-term paper that investors stopped renewing. For a bank I would therefore look first at how much of its funding falls due within a few months without any insurance, and at who holds it. For the system as a whole, the price banks charge each other gave a warning in August 2007, five weeks before the first queue, while the capital ratios that regulators watched gave none.
+Both banks had grown far faster than the banks around them, on funding that could leave within days and that no guarantee covered. [Mexico had the same weakness as a government in 1994](/articles/tequila-crisis-1994), with short-term paper that investors stopped renewing. For a bank I would therefore look first at how much of its funding falls due within a few months without any insurance, and at who holds it. For the system as a whole, the price banks charge each other gave a warning in August 2007, five weeks before the first queue, while the capital ratios, the cushion against losses that regulators watched, gave none.
 
 [^fsr]: [Bank of England, Financial Stability Report, October 2007](https://www.bankofengland.co.uk/-/media/boe/files/financial-stability-report/2007/october-2007.pdf){:target="_blank"}
 [^plenderleith]: [Ian Plenderleith, The provision of Emergency Liquidity Assistance in 2008-09, Bank of England, 2012](https://www.bankofengland.co.uk/-/media/boe/files/news/2012/november/the-provision-of-emergency-liquidity-assistance-in-2008-9){:target="_blank"}
