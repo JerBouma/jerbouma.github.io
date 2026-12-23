@@ -13,7 +13,7 @@ collection: article
 tags: [Fundamental Analysis, Company History]
 share: true
 series: company
-standfirst: "Forty-six American states had sued the cigarette makers for the cost of treating sick smokers. In November 1998 they settled, and Philip Morris had to work out who would pay for it."
+standfirst: "American states had sued the cigarette makers for the cost of treating sick smokers. In November 1998 forty-six states settled with them, and Philip Morris had to work out who would pay."
 cover:
   image: /assets/images/articles/altria-tobacco-settlement-1998/cover.jpg
   alt: "A black wooden tobacco barn with an open door and bales of hay inside, behind a field of yellow wildflowers in Kentucky."
@@ -26,7 +26,7 @@ cover:
 
 On 23 November 1998 the attorneys general of 46 American states signed a deal with the four largest cigarette makers. The companies would pay the states about $206 billion over the next 25 years, and keep paying for as long as they sold cigarettes. They also gave up cartoon characters, billboards and most of the other ways they had used to sell their brands.[^msa] That same Monday Philip Morris raised the price of Marlboro and its other brands by a record 45 cents a pack, and its rivals followed.[^price]
 
-Who pays for the largest legal settlement in American history, and what does it do to the company that pays the biggest share? Smokers paid for most of it, through the price of a pack. The shareholders of Philip Morris still lost two thirds of their money in the fifteen months after the deal, because it settled with the states and not with everyone else who wanted to sue. Once the courts had dealt with those claims, the shares did far better than the market. The figures are Philip Morris's share prices, dividends and annual accounts from 1985 to 2025, against the S&P 500.
+Who pays for the largest legal settlement in American history, and what does it do to the company that pays the biggest share? Smokers paid for most of it, through the price of a pack. The shareholders of Philip Morris still lost two thirds of their money in the fifteen months after the deal, because it settled with the states and not with everyone else who wanted to sue. Over the following years, as the courts dealt with those claims, the shares did far better than the market. I use Philip Morris's share prices, dividends and annual accounts from 1985 to 2025, and compare the shares with the S&P 500.
 
 ## The States Sued for Their Medical Bills
 
@@ -42,15 +42,15 @@ The payments weren't a fixed bill for each company. They were worked out from th
 
 **Philip Morris sold fewer packs and earned more on each one.** Higher prices do make people smoke less, and that was part of what the states wanted, but smokers are rather loyal customers.
 
-The deal also protected the companies that signed it. A new, small cigarette maker could have sold cheaper packs without the settlement costs. To prevent that, the states passed laws that made every maker outside the deal put money aside for each cigarette it sold, and the advertising limits made it hard for a newcomer to build a brand. With nearly half the market and the best-known brand, Philip Morris had the most to gain from a market in which the order could hardly change.
+The deal also protected the companies that signed it. A new, small cigarette maker could have sold cheaper packs without the settlement costs. To prevent that, the states passed laws that made every maker outside the deal put money aside for each cigarette it sold, and the advertising limits made it hard for a newcomer to build a brand. With nearly half the market and the best-known brand, Philip Morris had the most to gain from a market in which the ranking of the brands could hardly change.
 
 ## Then Shareholders Lost Two Thirds
 
-The settlement had two large holes. It ended the claims of the states, but not those of the smokers themselves, and not those of the federal government. Both came quickly.
+The settlement had two large holes. It ended the claims of the states, but not those of the smokers themselves, and not those of the federal government. Claims from both came quickly.
 
-In September 1999 the Justice Department sued the industry to recover what the federal government had spent on sick smokers through Medicare and other programmes, and it charged the companies with racketeering.[^doj] In Florida a class action on behalf of every smoker in the state who had fallen ill was already in court. Next to that, money was pouring into technology shares in those months, and a company that sold cigarettes, cheese and beer looked dull and dangerous at the same time.
+In September 1999 the Justice Department sued the industry to recover what the federal government had spent on sick smokers through Medicare, its health insurance for older Americans, and other programmes, and it charged the companies with racketeering.[^doj] In Florida a class action, a single lawsuit for a whole group of people, was already in court on behalf of every smoker in the state who had fallen ill. Next to that, money was pouring into technology shares in those months, and a company that sold cigarettes, cheese and beer looked dull and dangerous at the same time.
 
-The share price from the start of 1997 to the end of 2001, with the national deal, the settlement, the federal lawsuit and the Florida verdict marked:
+The shares started to slide within weeks of the deal:
 
 {% capture code_price %}
 ```python
@@ -75,13 +75,13 @@ price = price / price.iloc[0] * 100
 
 **By February 2000 the shares had lost about two thirds of their value since the day the settlement was signed.** The S&P 500 was higher over the same months.
 
-In July 2000 the Florida jury decided. It awarded the smokers $145 billion in punitive damages, the largest award in American history, and Philip Morris's share of it was about $74 billion.[^verdict] That was more than the whole company was worth on the stock market that day, and yet the shares hardly moved.
+In July 2000 the Florida jury decided. It awarded the smokers $145 billion in punitive damages, money meant to punish the companies, the largest award in American history, and Philip Morris's share of it was about $74 billion.[^verdict] That was more than the whole company was worth on the stock market that day, and yet the shares hardly moved.
 
 ## The Courts Gave the Shares Back
 
 The award never had to be paid. In 2003 a Florida appeals court threw it out, and in 2006 the Florida Supreme Court agreed that it was far too high and that the smokers' cases had to be tried one by one.[^engle] Many of those cases were brought and some were won, but one at a time they were a cost the company could carry. In the federal lawsuit a judge ruled in 2006 that the companies had misled the public for decades, but none of the billions the government had asked for were awarded.
 
-All that time Philip Morris kept paying and raising its dividend. Bought near the low, the shares yielded about 10% a year in dividends alone. Philip Morris took the name Altria in January 2003. What a shareholder earned with the dividends reinvested, from the month of the settlement to the last month before Altria gave away its shares in Kraft, with the low and the change of name marked:
+All that time Philip Morris kept paying and raising its dividend. For someone who bought near the low, the dividends alone came to about 10% of the price paid each year. Philip Morris took the name Altria in January 2003. Counting the dividends, a shareholder who held on through the low came out well ahead of the market:
 
 {% capture code_return %}
 ```python
@@ -116,11 +116,11 @@ rebased = months.loc["1998-11":] / months.loc["1998-11"] * 100
 
 **From the settlement to March 2007 Altria returned about 11% a year with dividends, against 4% for the S&P 500.** When Jeremy Siegel went through the history of the S&P 500 a few years later, he found that Philip Morris had been the best stock of all, with about 17% a year from 1925 to 2003, dividends reinvested.[^siegel]
 
-That doesn't mean the return came for free. Finance teaches that a higher return is the reward for a risk, and here the risk was real: in 2000 one Florida jury had put a price on the company that was larger than the company. Shareholders who held on were paid for carrying that risk, and the chart only shows how it turned out. It doesn't show the outcome where the award stood.
+That doesn't mean the return came for free. Finance teaches that a higher return is the reward for a risk, and here the risk was real: in 2000 one Florida jury had put a price on the company that was larger than the company. Shareholders who held on were paid for carrying that risk. The chart only shows how things turned out, and not what would have happened if the award had stood.
 
 ## What Remained Kept Half of Every Dollar
 
-In 2007 Altria handed its shares in Kraft to its own shareholders, and in 2008 it did the same with Philip Morris International, the business outside the United States. What was left was mainly the American cigarette business, the part that paid the settlement. Its margins, and revenue in the second tab, with the settlement marked:
+In 2007 Altria handed its shares in Kraft to its own shareholders, and in 2008 it did the same with Philip Morris International, the business outside the United States. What was left was mainly the American cigarette business, the part that paid the settlement. After the split Altria's operating margin, the share of revenue left after the costs of running the business, climbed a long way:
 
 {% capture code_margin %}
 ```python
@@ -142,13 +142,13 @@ group, altria = margin.loc[:"2005"], margin.loc["2006":]
 {% endcapture %}
 {% include ft-chart.html id="mos-margin" src="/assets/data/article-charts.json" label="Operating margin and revenue of Philip Morris and Altria, 1985 to 2025" code=code_margin mcp="What were the revenue, operating income and operating margin of Altria (MO) in each year from 1985 to 2025?" %}
 
-**Altria's operating margin went from about 30% in 2006 to well over 50% in the early 2020s.** Americans smoked fewer and fewer cigarettes, and Altria kept raising the price of each pack by more than it lost in volume, so revenue hardly grew while profit did. In 2025 Altria's revenue was $20.1 billion and its operating margin 49%, and it was still making the payments it had agreed to in 1998.
+**Altria's operating margin went from about 30% in 2006 to well over 50% in the early 2020s.** Americans smoked fewer and fewer cigarettes, and Altria kept raising the price of each pack by more than it lost in volume, so revenue grew only slowly while profit grew much faster. In 2025 Altria's revenue was $20.1 billion and its operating margin 49%, and it was still making the payments it had agreed to in 1998.
 
 ## Then and Now: The Opioid Distributors Paid Over Eighteen Years
 
-More than twenty years later the states used the same playbook against another industry. Nearly every state and thousands of cities and counties had sued the companies that shipped prescription painkillers to pharmacies, for the cost of the opioid crisis. On 21 July 2021 the three largest distributors, McKesson, Cardinal Health and AmerisourceBergen, agreed with the attorneys general to pay up to $21 billion over 18 years, with Johnson & Johnson adding $5 billion.[^opioid] As with tobacco, the bill was spread over many years, and it only counted once enough states and local governments had signed on, which happened in February 2022.
+More than twenty years later the states took the same approach to another industry. Nearly every state and thousands of cities and counties had sued the companies that shipped prescription painkillers to pharmacies, to recover the cost of the opioid crisis. On 21 July 2021 the three largest distributors, McKesson, Cardinal Health and AmerisourceBergen, agreed with the attorneys general to pay up to $21 billion over 18 years, with Johnson & Johnson adding $5 billion.[^opioid] As with tobacco, the bill was spread over many years, and the deal only took effect once enough states and local governments had signed on, which happened in February 2022.
 
-McKesson, the largest of the three, from the day before the announcement, with the announcement and the final deal marked:
+McKesson, the largest of the three, did well in the years that followed:
 
 {% capture code_then_now %}
 ```python
