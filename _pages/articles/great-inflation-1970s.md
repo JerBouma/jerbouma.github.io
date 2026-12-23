@@ -24,7 +24,7 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In January 1965 Americans had not had to think about prices for years. Prices had been rising about one percent a year since 1960, the economy was growing and Washington was spending more, both on the war in Vietnam and on the Great Society programmes at home. Over the next seventeen years that calm disappeared, first in the United States and soon in every large economy, and in the early 1980s it took a deep recession to bring it back.
+In January 1965 Americans had not had to think about prices for years. Prices had been rising about one percent a year since 1960, the economy was growing and Washington was spending more, both on the war in Vietnam and on the Great Society programmes at home. Over the next seventeen years that calm disappeared, first in the United States and soon in every large economy. It took a deep recession in the early 1980s to bring it back.
 
 The usual story puts the blame on oil, and the two oil crises of 1973 and 1979 certainly made things worse. This is the longer story of how inflation got going before oil had anything to do with it, why central banks let it run and who ended up paying for it.
 
@@ -59,15 +59,15 @@ lows = [united_states.loc[first:last].min() for first, last in (("1969-12", "197
 {% endcapture %}
 {% include ft-chart.html id="gi-waves" src="/assets/data/article-charts.json" label="Consumer price inflation in the United States, monthly from 1960 to 1985, in the United Kingdom, Japan and Germany, and in the United States to December 2025" code=code_waves mcp="What was the change on a year earlier of the OECD monthly consumer price index of the United States, the United Kingdom, Japan and Germany in each month from January 1960 to December 1985, in which months did the United States reach its highest values, and what was US inflation in each month up to December 2025?" %}
 
-**Each wave came on top of the one before, and each pause ended higher.**
+**Each wave came on top of the one before, and each lull in between was higher than the last.**
 
-The first wave owed nothing to oil. It built up through the late 1960s and eased once the economy slowed, and in August 1971 President Nixon went further and froze wages and prices, the first time the government did so outside wartime.[^gold] The controls were loosened in steps, and the second wave was already building when the oil embargo of October 1973 made it far worse. That autumn Arab members of OPEC stopped selling oil to the United States and other countries that had supported Israel in its war with Egypt and Syria, and the price of a barrel ended up four times higher.[^embargo] The third followed the Iranian revolution of 1979, which set off a second oil shock.[^iran] Each time inflation fell back, it fell back to a higher level, so a worker or a company that set a wage or a price in 1977 had little reason to believe it would stay low.
+The first wave owed nothing to oil. It built up through the late 1960s and eased once the economy slowed. In August 1971 President Nixon also froze wages and prices, the first time the government had done so outside wartime.[^gold] The controls were loosened in steps, and the second wave was already building when the oil embargo of October 1973 made it far worse. That autumn Arab members of OPEC stopped selling oil to the United States and other countries that had supported Israel in its war with Egypt and Syria, and the price of a barrel ended up at four times the old level.[^embargo] The third wave followed the Iranian revolution of 1979, which set off a second oil shock.[^iran] Each time inflation fell back, it fell back to a higher level, so a worker or a company that set a wage or a price in 1977 had little reason to believe it would stay low.
 
-The same series up to the end of 2025 shows how unusual those years were. Inflation stayed far below those levels for most of the four decades after 1982, until the reopening after the pandemic and the war in Ukraine pushed it to 9.1% in the summer of 2022. In December 2025 it was 2.7%.
+Set against the decades since, those years stand out. Inflation stayed far below those levels for most of the four decades after 1982, until the reopening after the pandemic and the war in Ukraine pushed it to 9.1% in the summer of 2022. In December 2025 it was 2.7%.
 
 ## Every Large Economy Went Through It
 
-What sets these years apart is that it happened everywhere at once. The United Kingdom, Japan, Germany, France, Italy and Canada all had their own governments, unions and central banks, and they still went through the same years:
+What sets these years apart is that inflation rose everywhere at once. The United Kingdom, Japan, Germany, France, Italy and Canada all had their own governments, unions and central banks, and they still went through the same thing:
 
 {% capture code_prices %}
 ```python
@@ -107,11 +107,11 @@ periods = pd.DataFrame(
 
 **In all seven countries prices rose faster between 1965 and 1982 than in the ten years before or the thirteen years after.**
 
-American prices roughly tripled over those years, and in Britain and Italy they went up about six times. Germany, with a central bank that had made stable money its first task, did best and still more than doubled its price level. Much of this was underway before oil moved: by the autumn of 1973 American prices were almost half higher than in 1965. Robert Barsky and Lutz Kilian go furthest with this point, and in their account the oil price went up partly because of the inflation. The data can't settle how much weight oil deserves, but it does show prices rising fast everywhere before the embargo.
+American prices roughly tripled over those years, and in Britain and Italy they rose to about six times their old level. Germany, with a central bank that had made stable money its first task, did best, and yet prices there more than doubled. Much of this was underway before the oil price jumped: by the autumn of 1973 American prices were already almost 50% higher than in 1965. Robert Barsky and Lutz Kilian go furthest with this point, and in their account the oil price went up partly because of the inflation. The data can't settle how much weight oil deserves, but it does show prices rising fast everywhere before the embargo.
 
 ## Money Was Cheaper Than Inflation
 
-So what did these countries have in common? Until 1971 their currencies were tied to the dollar, and the dollar to gold. When Nixon closed the gold window in the same speech in which he froze wages, foreign governments could no longer swap their dollars for gold, and each central bank had more room to set its own course.[^gold] What money cost after inflation shows what they did with that freedom. It is the central bank's interest rate minus the rise in prices over the year before:
+So what did these countries have in common? Until 1971 their currencies were tied to the dollar, and the dollar to gold. When Nixon closed the gold window in the same speech in which he froze wages, foreign governments could no longer swap their dollars for gold, and each central bank had more room to set its own course.[^gold] The central bank's interest rate minus the rise in prices over the year before, known as the real rate, shows what they did with that freedom:
 
 {% capture code_real %}
 ```python
@@ -151,13 +151,13 @@ months_below_zero = (real_rate.loc["1973-01":"1979-09"] < 0).sum()
 
 **For most of the 1970s, borrowing at the central bank's rate cost less than the rise in prices.**
 
-Over the years from 1973 to the autumn of 1979 the policy rate was on average below inflation in all seven countries, and in Italy it was below inflation in every single month. The Federal Reserve did raise its rate when prices rose, but it cut again as soon as the economy weakened. Arthur Burns, who chaired it from 1970 to 1978, would later say that full employment was the first priority of the public and the government at the time.[^fedgi] Athanasios Orphanides has argued that policymakers also aimed for a level of output the economy could not reach, because the estimates they had of its capacity were too high. I can't test that with these series, but they do show the outcome: money was cheapest in the years when inflation was highest.
+Over the years from 1973 to the autumn of 1979 the policy rate was on average below inflation in all seven countries, and in Italy it was below inflation in every single month. The Federal Reserve did raise its rate when prices rose, but it cut again as soon as the economy weakened. Arthur Burns, who chaired it from 1970 to 1978, would later say that full employment was the first priority of the public and the government at the time.[^fedgi] Athanasios Orphanides has argued that policymakers also aimed for a level of output the economy could not reach, because the estimates they had of its capacity were too high. I can't test that with these series, but they do show the outcome: money was cheap while prices were rising fast.
 
-That ended with Paul Volcker. He became chairman of the Federal Reserve in August 1979, with inflation above 11%, and in October the Fed stopped steering the interest rate and started limiting the growth of the money banks could lend instead. Interest rates shot up, the economy fell into recession in 1980 and again from the summer of 1981, and unemployment rose to nearly 11%.[^fedgi] Inflation came down, and for the rest of the 1980s the seven central banks kept their rates well above it.
+The cheap money ended with Paul Volcker. He became chairman of the Federal Reserve in August 1979, with inflation above 11%, and in October the Fed stopped steering the interest rate. Instead it started limiting how fast the money that banks could lend was allowed to grow. Interest rates shot up, the economy fell into recession in 1980 and again from the summer of 1981, and unemployment rose to nearly 11%.[^fedgi] Inflation came down, and for the rest of the 1980s the seven central banks kept their rates well above it.
 
 ## The Trade That Stopped Working
 
-The idea behind cheap money was a trade. Economists of the 1960s read the Phillips curve, the link between low unemployment and higher inflation, as a menu: a country could have fewer people out of work if it accepted somewhat faster price rises. Unemployment and inflation in the United States, and the two added up for three countries:
+The idea behind cheap money was a trade-off. Economists of the 1960s read the Phillips curve, the link between low unemployment and higher inflation, as a menu: a country could have fewer people out of work if it accepted somewhat faster price rises. American unemployment and inflation show how long that menu held, and adding the two together gives a rough measure of how badly a country was doing:
 
 {% capture code_misery %}
 ```python
@@ -196,7 +196,7 @@ At the end of the 1960s unemployment was low and inflation only moderately high,
 
 ## Savers and Shareholders Paid for It
 
-For investors the damage was larger than the share index in dollars makes it look. The S&P Composite, the broad index of American shares, in dollars and after inflation, and what a buyer of a government bond was paid against the inflation that followed:
+For investors the damage was larger than the share index in dollars makes it look. Taking inflation out of the S&P Composite, a broad index of American shares, shows what shareholders lost, and bond buyers can be judged by what they were paid against the inflation that followed:
 
 {% capture code_investors %}
 ```python
@@ -226,7 +226,7 @@ months_below_zero = (bonds["Difference"] < 0).sum()
 {% endcapture %}
 {% include ft-chart.html id="gi-investors" src="/assets/data/article-charts.json" label="S&P Composite index in dollars and after inflation from 1965 to 1985 with December 1968 at 100, and the 10-year government bond yield at purchase next to inflation over the following ten years, 1955 to 1985" code=code_investors mcp="In Robert Shiller's US stock market data, what were the S&P Composite price, the real price and the real total return price in December 1968 and July 1982 and how much did each change between those months, and what were the long interest rate and the consumer price index in January 1965, November 1971, January 1975 and September 1981?" %}
 
-**From the end of 1968 to the summer of 1982 American shares lost almost two-thirds of their value after inflation.**
+**From the end of 1968 to the summer of 1982 American shares lost almost two-thirds of their value after inflation, not counting dividends.**
 
 In dollars the index went sideways for fourteen years, and over the same years prices nearly tripled. Company profits kept up with inflation reasonably well. What fell was the price investors were willing to pay for those profits, since a share has a hard time competing with savings accounts and bonds that pay double-digit rates.
 
@@ -234,7 +234,7 @@ Next to that, bonds were no shelter. Almost everyone who bought a 10-year govern
 
 ## Then and Now: Turkey Cut Rates While Prices Soared
 
-The mechanism of the 1970s, an interest rate held far under a rising inflation, came back in a pure form in Turkey. Inflation was already high when the central bank started to cut in September 2021, and it kept cutting for a year and a half:
+The mechanism of the 1970s, an interest rate held far below rising inflation, came back in a pure form in Turkey. Inflation was already high when the central bank started to cut in September 2021, and the bank kept cutting for a year and a half:
 
 {% capture code_then_now %}
 ```python
@@ -269,9 +269,9 @@ turkey = turkey.loc["2019-01":"2024-12"]
 
 **Turkey's central bank lowered its rate from 19% to 8.5% while inflation rose to more than 85%.**
 
-The lira lost most of its value against the dollar over those years. The way out was also the same one. From the middle of 2023 the central bank raised its rate step by step to 50%, and by the end of 2024 its rate was back above inflation. Central banks that answered a later inflation with very different rates are compared in [one inflation shock and five policy responses](/articles/macroeconomic-indicators-finance-toolkit).
+The lira lost most of its value against the dollar over those years. Turkey also took the same way out. From the middle of 2023 the central bank raised its rate step by step to 50%, and by the end of 2024 its rate was back above inflation. I compare central banks that answered a later inflation with very different rates in [one inflation shock and five policy responses](/articles/macroeconomic-indicators-finance-toolkit).
 
-If I had to pick one series to watch in any inflation, it would be the real policy rate more than the rate itself. A central bank that raises its rate by less than prices have risen is making money cheaper, whatever the announcement says, and both the 1970s and Turkey show how long that can go on. One caution belongs with this: the real rate here looks back at past inflation, so a central bank that expects prices to slow can defend a low rate for some months, but hardly for seven years.
+If I had to pick one series to watch in any inflation, it would be the real policy rate, more than the rate itself. A central bank that raises its rate by less than inflation has gone up is making money cheaper, whatever the announcement says, and both the 1970s and Turkey show how long that can go on. One caution belongs with this: the real rate here looks back at past inflation, so a central bank that expects prices to slow can defend a low rate for some months, but hardly for seven years.
 
 [^fedgi]: [Federal Reserve History, The Great Inflation](https://www.federalreservehistory.org/essays/great-inflation){:target="_blank"}
 [^gold]: [Federal Reserve History, Nixon ends convertibility of US dollars to gold](https://www.federalreservehistory.org/essays/gold-convertibility-ends){:target="_blank"}

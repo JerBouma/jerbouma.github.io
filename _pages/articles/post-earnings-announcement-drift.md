@@ -28,15 +28,15 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-When a company's earnings beat what analysts expected, its share price usually jumps, and when they fall short, it drops. From 2000 to 2025, the S&P 500 companies with the best surprises beat the market by about 2% in the three trading days around their report, and those with the worst trailed it by about as much. That is a gap of almost 5 percentage points.
+When a company's earnings beat what analysts expected, its share price usually jumps, and when they fall short, it drops. From 2000 to 2025, the S&P 500 companies with the best surprises beat the market by a little over 2% in the three trading days around their report, and those with the worst trailed it by about as much. That is a gap of almost 5 percentage points.
 
-The classic research says the move doesn't stop there: prices keep drifting in the direction of the surprise for weeks. Among the largest US companies from 2000 to 2025, they didn't. The gap that opened in those three days was about the same size three months later. That matters for anyone who trades on earnings, because a drift that is gone can't pay for the trading it takes.
+The classic research says the move doesn't stop there: prices keep drifting in the direction of the surprise for weeks. Among the largest US companies from 2000 to 2025, prices did not keep drifting. The gap that opened in those three days was about the same size three months later. That matters for anyone who trades on earnings, because a drift that is gone can't pay for the trading it takes.
 
-The textbook claim holds: prices react to earnings news, and the bigger the surprise, the bigger the move. This test asks something narrower: whether the price finishes that move within days or keeps going for months. I use 36,700 earnings reports of the companies that were in the S&P 500 at the time, including those that left the index later, so large companies only.
+The textbook claim holds: prices react to earnings news, and the bigger the surprise, the bigger the move. This test asks something narrower: whether the price finishes that move within days or keeps going for months. I use 36,700 earnings reports of the companies that were in the S&P 500 at the time, including those that left the index later. That means the test covers large companies only.
 
 ## The Drift Was the Best-Known Exception to Efficient Prices
 
-The idea goes back to 1968, when Ray Ball and Philip Brown showed that share prices move in the direction of a company's earnings news, some of it only after the report.[^ball] Victor Bernard and Jacob Thomas made that late part famous in 1989. The companies whose earnings beat a simple forecast by the most kept beating those that missed by the most for about three months after the report, and no measure of risk explained it.[^bernard] Prices that take months to absorb public news are hard to square with an efficient market, which is why the drift became so well known.
+The idea goes back to 1968, when Ray Ball and Philip Brown showed that share prices move in the direction of a company's earnings news, and that part of the move comes only after the report.[^ball] Victor Bernard and Jacob Thomas made that late part famous in 1989. For about three months after the report, the shares of companies that beat a simple forecast by the most kept doing better than the shares of those that missed it by the most, and no measure of risk explained it.[^bernard] Prices that take months to absorb public news are hard to square with an efficient market, which is why the drift became so well known.
 
 Joshua Livnat and Richard Mendenhall found the drift "significantly larger" when the surprise is measured against what analysts expected.[^livnat] That is the measure I use. It compares the reported earnings per share with the analysts' consensus, and scales the difference by how far the company usually lands from it: a beat of 5 cents is large for a company that always lands within a cent of the consensus, and small for one that often misses by a dollar. Researchers call this the standardized unexpected earnings, or SUE.
 
@@ -123,13 +123,13 @@ lines = {name: pd.DataFrame({label: average_path((mask & (events["Fifth"] == f))
 {% endcapture %}
 {% include ft-chart.html id="pead-path" src="/assets/data/article-charts.json" label="Cumulative return minus SPY of S&P 500 members by fifth of earnings surprise, from the day before the announcement to 61 trading days after, 2000 to 2025" code=code_path mcp="For every earnings announcement of the S&P 500 members from 2000 to 2025 (the members at each month-end, including companies that left the index later), sort the announcements into five groups on their standardized unexpected earnings, with the limits of the quarter before, and give the average daily return minus that of SPY, added up from the day before the announcement to 61 trading days after, for the highest, middle and lowest group." %}
 
-**The best and worst surprises stood almost 5 points apart three days after the report, and about the same three months later.**
+**The best and worst surprises stood almost 5 points apart at the end of the three days around the report, and about the same three months later.**
 
 All the groups rise a little after the report, and that part is not drift. The average member simply did better than SPY over these years, because each report counts equally here while SPY gives more weight to the largest companies. What tests the idea is the gap between the best and worst groups, and it stayed where the first three days left it.
 
 ## Before 2013 a Small Lead Lasted Two Weeks
 
-There was one trace of the old drift. In the years to 2012, the best surprises kept gaining on the worst for about two weeks after the report, by about half a point. That lead was too large to be chance, so it is the drift the research describes, only much smaller and shorter. From 2013 even that was hardly there:
+There was one trace of the old drift. In the years to 2012, the best surprises kept gaining on the worst for about two weeks after the report, by about half a percentage point. That lead was too large to be chance, so it is the drift the research describes, only much smaller and shorter. From 2013 there was hardly any lead in those first two weeks:
 
 {% capture code_gap %}
 ```python
@@ -212,13 +212,13 @@ gap = pd.DataFrame(gap)
 {% endcapture %}
 {% include ft-chart.html id="pead-gap" src="/assets/data/article-charts.json" label="Gap between the highest and lowest fifth of earnings surprise from day 2 to day 61 after the announcement, S&P 500 members, 2000 to 2012 and 2013 to 2025" code=code_gap mcp="Sort the earnings announcements of the S&P 500 members (the members at each month-end) into five groups on standardized unexpected earnings, with the limits of the quarter before, and give the gap between the highest and lowest group in daily return minus SPY, added up from day 2 to day 61 after the announcement, averaged per quarter, for 2000 to 2012 and for 2013 to 2025." %}
 
-**The early lead didn't last: three months after the report, what was left of the gap could simply be chance, before 2013 and after it.**
+**The early lead didn't last: three months after the report, whatever gap there was could simply be chance, both before 2013 and from 2013 on.**
 
 Charles Martineau found the same across US stocks, and wrote in 2022 that "for large stocks, PEAD have been non-existent since 2006", PEAD being the post-earnings announcement drift.[^martineau] My reading is that the short lead before 2013 is what was left of the drift in large companies, and that it faded as trading became faster and cheaper and more investors read the reports the moment they came out. The data shows when it faded, not why.
 
 ## Trading the Drift Was a Coin Flip
 
-Take a strategy that buys the best surprises and sells the worst once the three days around the report are over, and holds both for three months. In the 26 years from 2000 it made money in 14, about as often as a coin lands heads. Its worst years came when the market turned:
+Take a strategy that buys the best surprises and sells the worst once the three days around the report are over, and holds both positions for three months. In the 26 years from 2000 it made money in 14, about as often as a coin lands heads. Its worst years came when the market turned:
 
 {% capture code_years %}
 ```python
@@ -295,9 +295,9 @@ yearly = by_year[4.0] - by_year[0.0]
 {% endcapture %}
 {% include ft-chart.html id="pead-years" src="/assets/data/article-charts.json" label="Drift of the highest minus the lowest fifth of earnings surprise by year, S&P 500 members, 2000 to 2025" code=code_years mcp="For each year from 2000 to 2025, sort the earnings announcements of the S&P 500 members (the members at each month-end) into five groups on standardized unexpected earnings and give the return minus SPY from day 2 to day 61 after the announcement of the highest group minus the lowest." %}
 
-**The two deepest losses came in 2000, when the dot-com bubble burst, and in 2009, when the market rebounded from its low of March 2009 and the shares hit hardest rose most.** Many of the companies with the worst earnings were among those shares, so in 2009 the worst surprises beat the best by a wide margin.
+**The two deepest losses came in 2000, when the dot-com bubble burst, and in 2009, when the market rebounded from its low of March 2009 and the shares that had been hit hardest rose most.** Many of the companies with the worst earnings were among those shares, so in 2009 the worst surprises beat the best by a wide margin.
 
-Without those two years the strategy did a little better, but that could still be chance.
+Leaving those two years out, the strategy did a little better, but that could still be chance.
 
 ## Other Measures Agree, but Small Companies Are Left Out
 
@@ -393,17 +393,17 @@ checks = pd.Series({
 {% endcapture %}
 {% include ft-chart.html id="pead-checks" src="/assets/data/article-charts.json" label="Drift after the reaction by measure of the earnings surprise, S&P 500 members, 2000 to 2025" code=code_checks mcp="For the earnings announcements of the S&P 500 members from 2000 to 2025 (the members at each month-end), compare the gap in return minus SPY from day 2 to day 61 between the highest and lowest fifth when the announcements are sorted on standardized unexpected earnings, on the EPS surprise in percent, on the revenue surprise and on the three-day reaction against SPY." %}
 
-**Whatever the measure, the gap after the first three days was small enough to be chance.** The best of them picked the reports where a strong beat was also cheered by the market, and even that added under one point over three months before costs.
+**Whatever the measure, the gap after the first three days was small enough to be chance.** The best of these measures picked the reports where a strong beat was also cheered by the market, and even that added under one percentage point over three months before costs.
 
-Two things limit what the test can say. It covers large companies only, while Tarun Chordia and his co-authors found that the drift "occurs mainly in highly illiquid stocks", where trading costs "account for 70–100 percent of the paper profits".[^chordia] The S&P 500 holds none of those shares, so a drift among small companies is a separate question.
+Two things limit what the test can say. It covers large companies only. Tarun Chordia and his co-authors, however, found that the drift "occurs mainly in highly illiquid stocks", where trading costs "account for 70–100 percent of the paper profits".[^chordia] The S&P 500 holds none of those shares, so a drift among small companies is a separate question.
 
-The early years are also thin. The surprise needs an analyst consensus and two years of earlier reports, so before about 2010 the data covers only part of the index, mostly the companies analysts had followed longest. That leaves out many of the ones that failed or were taken over.
+The early years are also thin. The surprise needs an analyst consensus and two years of earlier reports, so before about 2010 the data covers only part of the index, mostly the companies analysts had followed longest. That leaves out many of the companies that later failed or were taken over.
 
 ## What This Means for an Earnings Strategy
 
 Earnings surprises move prices, and fast. Among the S&P 500 members from 2000 to 2025, the price finished its move in about three days, and the next three months added nothing reliable. Before 2013 a small lead lasted about two weeks, and from 2013 not even that.
 
-For a professional, I would read a large move after a report as the market's verdict on the news, and in a large company rarely as the start of a trend. A strategy built on drift in large US shares has to show that it beats costs after 2013, because the classic papers tested an earlier market. The number to watch is the gap between the best and worst surprises over the three months after the report, averaged over a year of reports. If it stays above about one point for several years, the drift has come back to large companies.
+I would read a large move after a report as the market's verdict on the news. In a large company it is rarely the start of a trend. A strategy built on drift in large US shares has to show that it beats costs after 2013, because the classic papers tested an earlier market. The number to watch is the gap between the best and worst surprises over the three months after the report, averaged over a year of reports. If it stays above about one point for several years, the drift has come back to large companies.
 
 [^ball]: [Ray Ball and Philip Brown, An Empirical Evaluation of Accounting Income Numbers, Journal of Accounting Research, 1968](https://doi.org/10.2307/2490232){:target="_blank"}
 [^bernard]: [Victor Bernard and Jacob Thomas, Post-Earnings-Announcement Drift: Delayed Price Response or Risk Premium?, Journal of Accounting Research, 1989](https://doi.org/10.2307/2491062){:target="_blank"}
