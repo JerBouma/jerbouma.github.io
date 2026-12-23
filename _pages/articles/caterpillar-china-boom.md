@@ -13,7 +13,7 @@ collection: article
 tags: [Fundamental Analysis, Company History]
 share: true
 series: company
-standfirst: "Caterpillar earned most from China's boom through the miners who dug up what China built with. It made the largest deal in its history to sell them more, close to the top."
+standfirst: "Caterpillar's biggest gain from China's boom came through the miners who dug up what China built with. It made the largest deal in its history to sell them more, close to the top."
 cover:
   image: /assets/images/articles/caterpillar-china-boom/cover.jpg
   alt: "Yellow haul trucks loaded with ore drive along a dusty road at the bottom of an open-pit copper mine, with a large excavator at work in the background."
@@ -53,7 +53,7 @@ That is the chain I would draw: Chinese building, then metal prices, then the mi
 
 ## Sales Nearly Tripled
 
-For Caterpillar this meant nine years of growth with one sharp break. Revenue went from about $23 billion in 2003 to $51 billion in 2008. The financial crisis cut it by more than a third in 2009, when builders in the United States and Europe stopped buying almost overnight. The miners came back within a year:
+For Caterpillar this meant nine years of growth with one sharp break. Revenue more than doubled from 2003 to 2008. The financial crisis cut it by more than a third in 2009, when builders in the United States and Europe stopped buying almost overnight. The miners came back within a year:
 
 {% capture code_revenue %}
 ```python
@@ -71,7 +71,7 @@ mining = segments.loc["Resource Industries", "2011":"2016"]
 {% endcapture %}
 {% include ft-chart.html id="cch-revenue" src="/assets/data/article-charts.json" label="Revenue of Caterpillar, 2000 to 2016 and 2000 to 2025, and sales of its mining segment, 2011 to 2016" code=code_revenue mcp="What was the yearly revenue of Caterpillar (CAT) from 2000 to 2025, and the revenue of its Resource Industries segment from 2011 to 2016?" %}
 
-**In 2012 Caterpillar's revenue reached about $66 billion, nearly three times its level of 2003.** Bucyrus, bought in the summer of 2011 for about $8.8 billion including its debt, added to it, and in 2012 the mining segment sold about $21 billion of machines, a third of the company's revenue.
+**In 2012 Caterpillar's revenue reached about $66 billion, nearly three times its level of 2003.** Bucyrus, bought in the summer of 2011, added to it, and in 2012 the mining segment alone sold about $21 billion of machines, a third of the company's revenue.
 
 Then the miners stopped. Metal prices turned down after early 2011, and by 2013 mining customers in every region were cutting their capital spending, while Caterpillar's dealers sold machines from their own stock instead of ordering new ones.[^tenk13] By 2016 the mining segment sold less than $6 billion, more than two thirds less than in 2012, and Caterpillar's revenue had fallen four years in a row, to about $39 billion.
 
@@ -102,7 +102,7 @@ net_income = income.loc["Net Income", "2000":"2025"]
 
 There was also a costly mistake in China itself. In mid-2012 Caterpillar bought ERA Mining Machinery, whose Siwei business made roof supports for underground coal mines in China. Within months it found what it called "deliberate, multi-year, coordinated accounting misconduct" at Siwei, and in January 2013 it wrote off about $580 million.[^siwei] In September 2015 it announced the cuts that the falling sales made necessary: 4,000 to 5,000 office and management jobs by the end of 2016, possibly more than 10,000 jobs in all, and the closing of factories through 2018.[^cuts]
 
-In 2025 Caterpillar had revenue of about $68 billion, just above its record of 2023, and an operating margin of about 16%, higher than in any year of the boom. From 2020 to 2024 all three of its businesses grew, and the one that makes engines and turbines grew the most, and mining machines the least.
+In 2025 Caterpillar's revenue was just above its record of 2023, and its operating margin, about 16%, was higher than in any year of the boom. From 2020 to 2024 all three of its businesses grew, the one that makes engines and turbines the most and mining machines the least.
 
 ## The Shares Turned First
 
@@ -124,13 +124,13 @@ to_2016 = rebased.loc[:"2016-12-30"]
 {% endcapture %}
 {% include ft-chart.html id="cch-price" src="/assets/data/article-charts.json" label="Share price of Caterpillar against the S&P 500, 31 December 2002 set to 100, 2003 to 2016 and 2003 to 2025" code=code_price mcp="What were the daily closing prices of Caterpillar (CAT) and the S&P 500 (^GSPC) from 31 December 2002 to 31 December 2025, rebased to 100 on 31 December 2002?" %}
 
-**From the end of 2002 to its peak in February 2012, Caterpillar's share price rose about five times, while the S&P 500 rose by about half.** The peak came a year after metal prices turned, with revenue still on its way to the record of 2012. From there the shares lost half their value by January 2016, the month copper reached its low and a month after iron ore did.
+**From the end of 2002 to its peak in February 2012, Caterpillar's share price climbed to about five times its starting level, while the S&P 500 rose by about half.** The peak came a year after metal prices turned, with revenue still on its way to the record of 2012. From there the shares lost half their value by January 2016, the month copper reached its low and a month after iron ore did.
 
-By the end of 2016, with the company about to report its loss, the shares had already risen by more than half from that low, and metal prices were rising again. My reading is that investors looked past the worst year in the accounts to the moment the miners would have to replace their worn-out trucks. At the end of December 2025 a Caterpillar share cost about $573, about six times its price at the end of 2016, while the S&P 500 roughly tripled, both without dividends.
+By the end of 2016, with the company about to report its loss, the shares had already risen by more than half from that low, and metal prices were rising again. My reading is that investors looked past the worst year in the accounts to the moment the miners would have to replace their worn-out trucks. At the end of December 2025 a Caterpillar share cost about six times its price at the end of 2016, while the S&P 500 roughly tripled, both without dividends.
 
 ## Then and Now: Sany and China's Property Slump
 
-China's own machine makers went through the same cycle a decade later, closer to home. Sany Heavy Industry, from Changsha, makes excavators, cranes and concrete pumps, and led the Chinese market in many of them as the country built new cities, roads and railways in the late 2010s.[^sany] In 2021 the property boom broke: developers ran out of money, and Evergrande, the most indebted of them, defaulted at the end of that year. Building sites went quiet, and by 2022 the demand for construction machines had dried up.[^caixin] The orders went first, and the profits followed:
+China's own machine makers went through the same cycle a decade later, closer to home. Sany Heavy Industry, from Changsha, makes excavators, cranes and concrete pumps, and led the Chinese market in many of them as the country built new cities, roads and railways in the late 2010s.[^sany] In 2021 the property boom broke: developers ran out of money, and Evergrande, the most indebted of them, defaulted at the end of that year. Building sites went quiet, and by 2022 the demand for construction machines had dried up.[^caixin] Sany's profit started to fall before its revenue did:
 
 {% capture code_then_now %}
 ```python
@@ -149,9 +149,11 @@ close = toolkit.get_historical_data()["Close"].loc["2016-01-04":"2025-12-31"]
 {% endcapture %}
 {% include ft-chart.html id="cch-then-now" src="/assets/data/article-charts.json" label="Revenue and net income of Sany Heavy Industry, 2015 to 2025, and its share price, 2016 to 2025" code=code_then_now mcp="What were the yearly revenue and net income of Sany Heavy Industry (600031.SS) from 2015 to 2025 in yuan, and its daily closing prices from January 2016 to 31 December 2025?" %}
 
-**Sany's net income fell by more than two thirds from 2020 to 2022, and its shares lost about three quarters of their value from their peak in February 2021 to the end of 2023.** Revenue had grown more than four times from 2016 to 2021 and fell by about 30% in two years. As with Caterpillar, the costs stayed when the sales went, so profit fell much faster than revenue. Sany turned abroad, and by 2022 overseas sales were close to half of its revenue. In 2025 revenue was back to about 90 billion yuan, still below its peak, and net income a little more than half of what it was in 2020.
+**Sany's net income fell by more than two thirds from 2020 to 2022, and its shares lost about three quarters of their value from their peak in February 2021 to the end of 2023.** Revenue, which in 2021 was more than four times that of 2016, then fell by about 30% in two years. As with Caterpillar, the costs stayed when the sales went, so profit fell much faster than revenue.
 
-Both companies sold machines that customers buy only when they expect years of demand, and stop buying the moment they don't. For a machine maker like this I would watch the capital spending plans of its customers, the prices of what they dig or build, and the stock its dealers hold. Those turn first, and the machine maker's sales follow a year or two later.
+Sany turned abroad, and by 2022 overseas sales were close to half of its revenue. In 2025 revenue was still below its peak, and net income a little more than half of what it was in 2020.
+
+Both companies sold machines that customers buy only when they expect years of demand, and stop buying as soon as they no longer do. For a machine maker like this I would watch the capital spending plans of its customers, the prices of what they dig or build, and the stock its dealers hold. Those turn first, and the machine maker's sales follow a year or two later.
 
 [^bucyrus]: [Caterpillar, "Caterpillar to Acquire Bucyrus", press release of 15 November 2010 (Form 8-K, exhibit 99.1)](https://www.sec.gov/Archives/edgar/data/18230/000001823010000534/ex99-1.htm){:target="_blank"}
 [^stimulus]: [Australian Treasury, "Chinese macroeconomic management through the crisis and beyond", chapter 4: China's stimulus package](https://treasury.gov.au/publication/chinese-macroeconomic-management-through-the-crisis-and-beyond/2011-01-chinese-macroeconomic-management-through-the-crisis-and-beyond/4-chinas-stimulus-package){:target="_blank"}

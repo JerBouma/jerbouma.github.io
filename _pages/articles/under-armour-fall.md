@@ -4,7 +4,7 @@ seo_title: "Under Armour's Fall: Revenue Growth, Margins and Shares, 2015 to 202
 date: 2033-12-13 15:00:00 +0100
 last_modified_at: 2033-12-13
 permalink: /articles/under-armour-fall
-excerpt: "Under Armour's revenue grew by more than 20% a year in 26 quarters in a row. The SEC later found that $408 million of orders had been shipped early to meet analysts' forecasts, and the shares fell by a quarter on the day it ended."
+excerpt: "Under Armour's revenue grew by more than 20% a year in 26 quarters in a row. The SEC later found that $408 million of orders had been shipped early to meet analysts' forecasts, and the shares fell by a quarter on the day the company reported that the streak was over."
 description: "How Under Armour's streak of 20% revenue growth ended in 2017, what pulled-forward orders, margins and the SEC case did to the company and its shares, and Celsius in 2024."
 layout: single
 classes: wide-sidebar article-document
@@ -50,7 +50,7 @@ growth = revenue.pct_change(4).loc["2010Q1":"2019Q4"]
 {% endcapture %}
 {% include ft-chart.html id="uaf-growth" src="/assets/data/article-charts.json" label="Revenue growth of Under Armour by quarter, 2010 to 2019, and revenue by year, 2005 to the year to March 2025" code=code_growth mcp="What was the quarterly revenue of Under Armour (UAA) from 2008 to 2019 and its growth on the same quarter a year earlier, from the income statements of FinancialModelingPrep?" %}
 
-**After six years above 20%, Under Armour's growth halved in a single quarter at the end of 2016, and it only got back there in the rebound after the lockdowns of 2020.** In 2017 sales rose by 3%.
+**After six years above 20%, Under Armour's growth halved in a single quarter at the end of 2016, and it only got back above 20% in the rebound after the lockdowns of 2020.** In 2017 sales rose by 3%.
 
 Sales hardly grew after that. In the year to March 2025 its revenue was about $5.2 billion, a tenth lower than the year before and about where it had been in 2018.
 
@@ -60,11 +60,11 @@ By the middle of 2015 the company's own forecasts showed that sales in North Ame
 
 Without those early shipments, the SEC found, the streak would already have broken at the end of 2015. In the autumn of 2016 a senior executive said of one large order that the customer "doesn't want any of that product in December but we are shipping it", adding: "If we were a privately held company, we would not ship that product to them in December." In December 2016 the top executives decided to stop, because the company had "been living in this bubble for a while".[^order]
 
-Each order moved forward was a sale missing from the next quarter, so the habit got more expensive the longer it ran. That is why the end came so suddenly. The SEC did not find that the sales were booked against the accounting rules. Its case was that investors were told the growth came from strong demand, without being told how much of it was borrowed from the next quarter.
+Each order moved forward was a sale missing from the next quarter, so the habit got more expensive the longer it ran. That is why the end came so suddenly. The SEC did not find that booking these sales broke the accounting rules. Its case was that investors were told the growth came from strong demand, without being told how much of it was borrowed from the next quarter.
 
 ## Too Much Stock, Then a First Loss
 
-Once the early shipments stopped, the shops had enough Under Armour clothes, and the company was left with them instead. Its stock of unsold goods rose by about a quarter in 2017 while sales rose by 3%, and more of it went out at a discount. The margins showed it:
+Once the early shipments stopped, the shops had enough Under Armour clothes, and the company was left holding the goods itself. Its stock of unsold goods rose by about a quarter in 2017 while sales rose by 3%, and more of it went out at a discount. The margins showed it:
 
 {% capture code_margins %}
 ```python
@@ -81,13 +81,13 @@ operating_margin = income.loc["Operating Income"] / income.loc["Revenue"]
 {% endcapture %}
 {% include ft-chart.html id="uaf-margins" src="/assets/data/article-charts.json" label="Gross and operating margin of Under Armour, 2008 to 2021" code=code_margins mcp="What were the yearly gross margin and operating margin of Under Armour (UAA) from 2008 to 2021, from the income statements of FinancialModelingPrep?" %}
 
-**Under Armour's operating margin fell from about 11% of revenue in 2014 to about 3% in 2017, and the company made its first loss since it listed.** The gross margin, what is left of each dollar of sales after the cost of the goods, slipped by almost four points. The rest came from costs that had been set for a company still growing by a fifth a year: shops of its own, sponsorship deals and staff. A restructuring plan to cut them added its own charges.
+**Under Armour's operating margin fell from about 11% of revenue in 2014 to about 3% in 2017, and the company made its first loss since it listed.** The operating margin is the share of revenue left after all the costs of running the business. The gross margin, what is left of each dollar of sales after the cost of the goods, slipped by almost four percentage points. The rest of the fall came from costs that had been set for a company still growing by a fifth a year: shops of its own, sponsorship deals and staff. A restructuring plan to cut them added its own charges.
 
-The margin stayed low for three years, and in 2020 the pandemic closed shops and pushed the company to a loss of about $550 million. It recovered in 2021, as shops reopened, but it did not stay there.
+The margin stayed low for three years, and in 2020 the pandemic closed shops and pushed the company to a loss of about $550 million. It recovered in 2021, as shops reopened, but the recovery did not last.
 
 ## The Shares Fell Twice
 
-The market had paid for the streak, and the shares reached their record on 17 September 2015, in the quarter the early shipments began. They first fell when growth slowed, in October 2016:
+The market had paid for the streak, and the shares reached their record on 17 September 2015, in the quarter the early shipments began. They had already slipped well below it when the first sharp fall came, in October 2016, as growth slowed:
 
 {% capture code_price %}
 ```python
@@ -110,11 +110,13 @@ rebased_full = close / close.iloc[0] * 100
 
 **By the end of January 2017 Under Armour's shares were almost 60% below their record, while the S&P 500 had risen.** The second fall came on 4 November 2019, when The Wall Street Journal reported that the SEC and the Justice Department were looking into whether Under Armour had moved sales between quarters, and the company also lowered its forecast for the year. The shares fell by almost a fifth that day.[^wsj] Plank had already said he would hand the chief executive's job to Patrik Frisk at the start of 2020.
 
-The SEC settled with the company in May 2021: Under Armour paid $9 million without admitting or denying the findings.[^sec] The shareholders who had sued over the same years cost far more. In 2024 the company agreed to pay $434 million to settle their class action, which helped make the year to March 2025 a loss of about $200 million.[^settle] On 31 December 2025 the shares closed at about $5, a tenth of the 2015 record. A shareholder from the first day of trading still had about half as much again as they started with, while the S&P 500 had grown more than five times over in the same twenty years.
+The SEC settled with the company in May 2021: Under Armour paid $9 million without admitting or denying the findings.[^sec] Settling with shareholders who had sued over the same years cost far more. In 2024 the company agreed to pay $434 million to end their class action, which helped push it to a loss in the year to March 2025.[^settle]
+
+On 31 December 2025 the shares closed at a tenth of their 2015 record. A shareholder from the first day of trading still had about half as much again as they started with, while the S&P 500 had grown more than five times over in the same twenty years.
 
 ## Then and Now: Celsius and Its Distributor
 
-Celsius, an American energy drink company, had a growth story of its own. In 2022 it signed a distribution deal with PepsiCo, and in 2023 its revenue roughly doubled in every quarter. Celsius booked a sale when PepsiCo bought its drinks, and PepsiCo decided how many of them it wanted to hold. In the third quarter of 2024 PepsiCo decided to keep less Celsius in its warehouses, and Celsius's revenue fell by almost a third, even though, the company said, sales in shops had grown.[^celsius]
+Celsius, an American energy drink company, had a growth story of its own. In 2022 it signed a distribution deal with PepsiCo, and in every quarter of 2023 its revenue was roughly double that of a year earlier. Celsius booked a sale when PepsiCo bought its drinks, and PepsiCo decided how many of them it wanted to hold. In the third quarter of 2024 PepsiCo decided to keep less Celsius in its warehouses, and Celsius's revenue fell by almost a third, even though, the company said, sales in shops had grown.[^celsius]
 
 The shares had already turned before the numbers did:
 
@@ -133,9 +135,9 @@ rebased = close / close.iloc[0] * 100
 {% endcapture %}
 {% include ft-chart.html id="uaf-then-now" src="/assets/data/article-charts.json" label="Share price of Celsius against the S&P 500, 29 December 2023 = 100, 2024" code=code_then_now mcp="What were the daily closing prices of Celsius (CELH) and the S&P 500 (^GSPC) from 29 December 2023 to 31 December 2024, from Yahoo Finance, rebased to 100 on 29 December 2023?" %}
 
-**From its record in March 2024 to the end of that year, Celsius lost almost three quarters of its value, while the S&P 500 rose by almost a quarter over the year.** Investors had seen the slowdown in the first half, and the fall of revenue confirmed it.
+**From its record in March 2024 to the end of that year, Celsius lost almost three quarters of its value, while the S&P 500 kept rising.** Investors had seen the slowdown in the first half, and the fall of revenue confirmed it.
 
-In both cases revenue measured what the company shipped to the next link in the chain, and in both that link decided the timing. For a company that sells through wholesalers or distributors, I would read the growth in the accounts next to what the end customer buys: sales in shops where the company reports them, and the stock its customers hold.
+In both cases revenue measured what the company shipped to the next link in the chain, and the timing of those shipments could differ from what shoppers bought. For a company that sells through wholesalers or distributors, I would read the growth in the accounts next to what the end customer buys: sales in shops where the company reports them, and the stock its customers hold.
 
 [^fortune]: [Fortune, "Under Armour Earnings: Share Plummet on Weak Sales, Growth Forecasts", 31 January 2017](https://fortune.com/2017/01/31/under-armour-sales-soften/){:target="_blank"}
 [^sec]: [SEC, "SEC Charges Under Armour Inc. With Disclosure Failures", press release 2021-78, 3 May 2021](https://www.sec.gov/news/press-release/2021-78){:target="_blank"}

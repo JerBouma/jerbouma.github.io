@@ -16,7 +16,7 @@ series: ideas
 standfirst: "Finance theory says investors want a higher return for shares that are hard to sell. I looked at whether the largest US companies paid that reward, and whether it lasted."
 key_points:
   - "From 1990 to 2025, the fifth of the S&P 500 that was hardest to trade earned about one point a year more than the easiest fifth. Those shares also moved more with the market, which explains most of that gap."
-  - "Shares that do worst when market liquidity falls earned about 4% a year more than the least exposed shares from 1968 to 2002, and about 0.5% a year more from 2003. The factor kept rising until 2007 and lost ground from the 2008 crisis on."
+  - "Shares that do worst when market liquidity falls earned about 4% a year more than the least exposed shares from 1968 to 2002, and about 0.5% a year more from 2003. A portfolio that bought the most exposed and sold the least exposed kept rising until 2007 and lost ground from the 2008 crisis on."
   - "The risk did show up: in the autumn of 2008 the hardest-to-trade fifth lost about 43% and the easiest about 32%. The test covers large US companies only, which are all easy to trade by the standards of the wider market."
 cover:
   image: /assets/images/articles/liquidity-premium-stocks/cover.jpg
@@ -30,9 +30,9 @@ cover:
 
 From 1990 to 2025, a dollar spread over the S&P 500 members that were hardest to trade grew to about $71. The same dollar in the members that were easiest to trade grew to about $52. Hard to trade here means that a small amount of trading moved the price a lot, a measure Yakov Amihud proposed in 2002.
 
-Do illiquid stocks earn more? Theory says they should, because an investor who may have to sell at a poor price wants to be paid for it, and the first studies found that they did. Among the 500 largest US companies the extra return was small, could simply be chance and was about what the extra market risk of those shares explains. A second kind of reward, for shares that do worst when trading dries up across the whole market, paid well for decades and lost ground after the 2008 financial crisis. That matters for anyone who counts on being paid for holding what is harder to sell.
+Do illiquid stocks earn more? Theory says they should, because an investor who may have to sell at a poor price wants to be paid for it, and the first studies found that they did. Among the large companies of the S&P 500 the extra return was small and could simply be chance. It was also about what the extra market risk of those shares explains. A second kind of reward, for shares that do worst when trading dries up across the whole market, paid well for decades and lost ground after the 2008 financial crisis. That matters for anyone who counts on being paid for holding what is harder to sell.
 
-The test covers large US companies only, where even the least liquid shares trade every day in large amounts, so it says nothing directly about small stocks, corporate bonds or private assets. I use the members of the S&P 500 of every December from 1989 to 2024, including the companies that later left the index, and the liquidity factor of Lubos Pastor and Robert Stambaugh from 1968, all to December 2025.
+The test covers large US companies only, where even the least liquid shares trade every day in large amounts, so it says nothing directly about small stocks, corporate bonds or private assets. I use the members of the S&P 500 of every December from 1989 to 2024, including the companies that later left the index, and, for the second reward, the 'liquidity factor' of Lubos Pastor and Robert Stambaugh from 1968, all to December 2025.
 
 ## The Hardest-to-Trade Shares Earned a Little More
 
@@ -112,7 +112,7 @@ print(pd.DataFrame({"Return a year": return_a_year, "Volatility": volatility, "D
 
 **From 1990 to 2025 the least liquid fifth returned about 12.6% a year and the most liquid fifth about 11.6%.** That gap of one point could simply be chance, and the return did not rise step by step from the easiest to the hardest fifth to trade.
 
-Illiquid is a relative word here. In 2024 the members in the least liquid fifth still traded a median of about $95 million of shares a day. For shares that trade that much, buying or selling costs little, so theory would only expect a small reward for it.
+Illiquid is a relative word here. In 2024 a typical (median) member of the least liquid fifth still traded about $95 million of shares a day. For shares that trade that much, buying or selling costs little, so theory would only expect a small reward for it.
 
 ## The Gap Matched the Extra Market Risk
 
@@ -192,7 +192,7 @@ for start in ["1990", "2010"]:
 {% endcapture %}
 {% include ft-chart.html id="liq-size" src="/assets/data/article-charts.json" label="Return of the least minus the most liquid fifth of the S&P 500, before and after market risk and the size, value and momentum factors, 1990 to 2025 and 2010 to 2025" code=code_size mcp="Sort the S&P 500 members each December from 1989 to 2024 into five groups on Amihud illiquidity and hold them with equal weights for a year. Regress the monthly return of the least minus the most liquid group on the Fama-French market, size, value and momentum factors. What is the alpha a year from 1990 to 2025, and from 2010 to 2025?" %}
 
-**After market risk, only about 0.4 points a year are left from 1990 to 2025, and from 2010 the least liquid fifth earned less than its market risk would explain.** The least liquid fifth also behaved like a portfolio of smaller and cheaper companies. Taking the size, value and momentum factors of Kenneth French into account as well leaves the same small amount from 1990 to 2025. That fits the record of smaller US companies in general, which earned little extra after the size effect was published in 1981, as the [test of small companies before and after Banz](/articles/small-cap-effect) shows.
+**After market risk, only about 0.4 points a year are left from 1990 to 2025, and from 2010 the least liquid fifth earned less than its market risk would explain.** The least liquid fifth also behaved like a portfolio of smaller and cheaper companies. Taking the size, value and momentum factors of Kenneth French into account as well leaves the same small amount from 1990 to 2025. That fits the record of smaller US companies in general, which earned little extra after the finding that small companies earn more, the size effect, was published in 1981, as the [test of small companies before and after Banz](/articles/small-cap-effect) shows.
 
 So within large companies the extra return was the pay for extra market risk, and being hard to trade did not earn a reward of its own. This is in line with what Azi Ben-Rephael, Ohad Kadan and Avi Wohl found across all US stocks: this premium shrank over four decades and was left only among the smallest stocks.[^brkw]
 
@@ -219,13 +219,13 @@ print("2003 to 2025", (1 + after).prod() ** (12 / len(after)) - 1)
 {% endcapture %}
 {% include ft-chart.html id="liq-ps" src="/assets/data/article-charts.json" label="Value of one dollar in Pastor and Stambaugh's traded liquidity factor, 1968 to 2025, and its return a year before and after 2003" code=code_ps mcp="What did the traded liquidity factor of Pastor and Stambaugh return a year from January 1968 to December 2002, and from January 2003 to December 2025?" %}
 
-**From 1968 to 2002 the factor earned about 4.3% a year, and from 2003 to 2025 about 0.5%.** The first is too large to be chance. The second could simply be chance, and so could the difference between the two. The turn did not come with the paper, though. A dollar put in in 1968 kept growing until 2007, to about $10, gave back half from the 2008 financial crisis on and ended 2025 at about $5.
+**From 1968 to 2002 the factor earned about 4.3% a year, and from 2003 to 2025 about 0.5%.** The first is too large to be chance. The second could simply be chance, and so could the difference between the two. The turn did not come with the paper, though. A dollar put in in 1968 had grown to about $10 by 2007, gave back half from the 2008 financial crisis on and ended 2025 at about $5.
 
-Why it faded the data can't say. Trading became much cheaper and faster over these years, which could have lowered what investors charge for liquidity risk, and the factor was widely known after 2003. That is my reading. The data shows the timing, not the cause.
+The data can't say why it faded. Trading became much cheaper and faster over these years, which could have lowered what investors charge for liquidity risk, and the factor was widely known after 2003. That is my reading. The data shows the timing, not the cause.
 
 ## The Least Liquid Fifth Fell Further When Trading Dried Up
 
-The risk itself did not go away. Market-wide liquidity, how easily shares can be traded without moving the price, fell sharply in a handful of months: the crash of October 1987, the late summer of 1998 when Russia defaulted and the hedge fund Long-Term Capital Management nearly failed, the autumn of 2008 after Lehman Brothers collapsed, and March 2020, when the pandemic closed much of the world. In the last three, the least liquid fifth of the S&P 500 lost more:
+The risk itself did not go away. Market-wide liquidity, how easily shares can be traded without moving the price, fell sharply in a handful of months: the crash of October 1987, the late summer of 1998 when Russia defaulted and the hedge fund Long-Term Capital Management nearly failed, the autumn of 2008 after Lehman Brothers collapsed, and March 2020, when the pandemic closed much of the world. In the three since 1990, the least liquid fifth of the S&P 500 lost more:
 
 {% capture code_stress %}
 ```python
@@ -299,7 +299,7 @@ level = liquidity["Level"].loc["1968":"2025"]
 
 **In the autumn of 2008 the least liquid fifth lost about 43% and the most liquid about 32%.** In early 2020 the gap was wider still, with the least liquid fifth losing almost twice as much.
 
-So the shares that are harder to trade lost more at the very moment an investor may have to sell, which is the risk a liquidity premium is meant to pay for. That extra loss came in the big crashes. In an ordinary bad month for liquidity the two fifths fell by about the same.
+So the shares that are harder to trade lost more at the very moment an investor may have to sell, which is the risk a liquidity premium is meant to pay for. That extra loss came in the big crashes. In the tenth of months with the largest unexpected drops in liquidity, the two fifths fell by about the same on average.
 
 ## Missing Companies and One Year Shape the Early Record
 
@@ -384,9 +384,9 @@ print(coverage)
 {% endcapture %}
 {% include ft-chart.html id="liq-checks" src="/assets/data/article-charts.json" label="Return gap of the least minus the most liquid fifth of the S&P 500 by period and without its best year, and the share of members with enough data to be sorted, 1989 to 2024" code=code_checks mcp="Sort the S&P 500 members each December from 1989 to 2024 into five groups on Amihud illiquidity and hold them for a year with equal weights. What was the average return a year of the least minus the most liquid group from 1990 to 2025, from 1990 to 2002, from 2003 to 2025 and from 2010 to 2025?" %}
 
-**From 2010 on, when most members are in the data, the least liquid fifth earned slightly less than the most liquid.** Leaving out companies that failed makes the early returns look better, and leaving out takeovers makes them look worse, so which way the early numbers lean is unclear. Either way, the longer record is the less reliable one.
+**From 2010 on, when most members are in the data, the least liquid fifth earned slightly less than the most liquid.** Leaving out companies that failed makes the early returns look better, and leaving out takeovers makes them look worse, so which way the early numbers lean is unclear. Either way, the numbers from the early years are less reliable than those from 2010 on.
 
-The second trap is a single year. In 2001, the year after the dot-com bubble burst, when large and heavily traded technology shares kept falling, the least liquid fifth was about 35 points ahead. Without that one year the gap over the whole period roughly halves.
+The second trap is a single year. In 2001, the year after the dot-com bubble burst, when large and heavily traded technology shares kept falling, the least liquid fifth was about 35 percentage points ahead. Without that one year the gap over the whole period roughly halves.
 
 The third trap is timing. Amihud's paper came out in 2002, and the gap was larger after it than before, but neither period's gap can be told apart from chance.
 
@@ -394,7 +394,7 @@ The third trap is timing. Amihud's paper came out in 2002, and the gap was large
 
 Theory is right that investors want a higher return for assets that are costly to trade or that lose most when trading dries up, and the early research on US stocks found that reward. Within the S&P 500 from 1990 to 2025, the hardest-to-trade fifth earned about one point a year more, which could have been chance and was about what its extra market risk explains. The reward for liquidity risk paid well until the 2008 crisis and lost ground after it.
 
-For a professional, that means a liquidity premium is no reason to expect a higher return from the less traded part of a large-company portfolio, while the cost of holding it was real in 1998, 2008 and 2020. Next to that, a premium for small stocks, corporate bonds or private assets needs its own evidence, measured after costs and after the extra market risk that comes with it, and with a liquidity crunch in the stress test. A factor whose record comes mostly from its first decades, as Pastor and Stambaugh's does, deserves a lower expected return than its paper shows.
+For a professional, that means a liquidity premium is no reason to expect a higher return from the less traded part of a large-company portfolio, while the cost of holding it was real in 1998, 2008 and 2020. Next to that, a premium for small stocks, corporate bonds or private assets needs its own evidence, measured after costs and after the extra market risk that comes with it. The stress test for those assets should include a liquidity crunch. A factor whose record comes mostly from its first decades, as Pastor and Stambaugh's does, deserves a lower expected return than its paper shows.
 
 [^am]: [Yakov Amihud and Haim Mendelson, Asset pricing and the bid-ask spread, Journal of Financial Economics, 1986](https://doi.org/10.1016/0304-405X(86)90065-6){:target="_blank"}
 [^amihud]: [Yakov Amihud, Illiquidity and stock returns: cross-section and time-series effects, Journal of Financial Markets, 2002](https://doi.org/10.1016/S1386-4181(01)00024-6){:target="_blank"}
