@@ -4,7 +4,7 @@ seo_title: "The Panic of 1857 Explained"
 date: 2033-09-27 15:00:00 +0200
 last_modified_at: 2033-09-27
 permalink: /articles/panic-of-1857
-excerpt: "A failed firm in New York set off a run on American banks in the summer of 1857. Within three months the Bank of England had raised its rate to 10%, and banking crises had started in four countries."
+excerpt: "A failed firm in New York set off a panic among American banks in the summer of 1857. By November the Bank of England had raised its rate to 10%, and banking crises had started in four countries."
 description: "The Panic of 1857 in data: from the Ohio Life failure in New York to Bank Rate at 10% in London and banking crises in four countries, the first worldwide crisis."
 layout: single
 classes: wide-sidebar article-document
@@ -24,21 +24,21 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-On 24 August 1857 the New York office of the Ohio Life Insurance and Trust Company closed its doors. The firm was based in Cincinnati and had a good name, and its New York office had lent against railway shares and bonds, which had been falling all summer. A writer of the time said the news "struck on the public mind like a cannon shot".[^nyfed] Brokers sold what they could, banks called in their loans, and within weeks the trouble had spread along the telegraph lines to the rest of the country.
+On 24 August 1857 the New York office of the Ohio Life Insurance and Trust Company closed its doors. The firm was based in Cincinnati and had a good name, and its New York office had lent money with railway shares and bonds as security. Those had been falling in price all summer. A writer of the time said the news "struck on the public mind like a cannon shot".[^nyfed] Brokers sold what they could, banks called in their loans, and within weeks the trouble had spread along the telegraph lines to the rest of the country.
 
-What made this panic different from the many American ones before it was how far it went. By November the Bank of England was charging 10% for its loans, banks had failed in Liverpool and Glasgow, and the merchant houses of Hamburg were going under one after another. So how did the failure of one firm in New York become what is often called the first worldwide financial crisis? Trade between America and Europe ran on credit, and when American buyers could not pay, the losses landed with the merchants and banks that had lent to them on the other side of the ocean. The data I use is the Global Macro Database and the Bank of England's millennium dataset, by year from 1800 to 1900, with Bank Rate up to 2025.
+What made this panic different from the many American ones before it was how far it went. By November the Bank of England was charging 10% for its loans, banks had failed in Liverpool and Glasgow, and the merchant houses of Hamburg were going under one after another. So how did the failure of one firm in New York become what is often called the first worldwide financial crisis? Trade between America and Europe ran on credit, and when American buyers could not pay, the losses landed with the merchants and banks that had lent to them on the other side of the ocean. The data comes from the Global Macro Database and the Bank of England's millennium dataset, by year from 1800 to 1900, and the Bank of England's interest rate runs up to 2025.
 
 ## A Run on the Banks of New York
 
-The boom before the panic had been long. Gold from California had poured in since 1849, railways were being built across the Midwest, and land in the West was bought on credit in the hope that a railway would come past it. The Crimean War of 1853 to 1856 had kept Russian wheat out of Europe and wheat prices high for American farmers. When the war ended, Russian grain came back, and the land and railway shares bought on the hope of rising farm incomes began to fall. Charles Calomiris and Larry Schweikart put the fall in western land and railway investments at the root of the panic, with the brokers and banks in the eastern cities that had lent against them as the first to feel it.[^cs]
+The boom before the panic had been long. Gold from California had poured in since 1849, railways were being built across the Midwest, and land in the West was bought on credit in the hope that a railway would come past it. The Crimean War of 1853 to 1856 had kept Russian wheat out of Europe and wheat prices high for American farmers. When the war ended, Russian grain came back, and the land and railway shares bought on the hope of rising farm incomes began to fall. Charles Calomiris and Larry Schweikart put the fall in western land and railway investments at the root of the panic. The first to feel it were the brokers and banks in the eastern cities that had lent against those investments.[^cs]
 
-Ohio Life was one of those lenders, and its failure made every bank suspect. Banks tried to hold on to their gold by calling in their loans to brokers and merchants, which forced those to sell at any price and pushed more of them into bankruptcy. In September the steamship Central America sank off the coast of South Carolina in a hurricane, with some 15 tons of gold from California on board that New York's banks had been waiting for.[^natgeo] On 13 October a run on the banks of New York became so large that all but one of them stopped paying out gold and silver.[^nyfed]
+Ohio Life was one of those lenders, and its failure made every bank suspect. Banks tried to hold on to their gold by calling in their loans to brokers and merchants. Those then had to sell at any price, and more of them went bankrupt. In September the steamship Central America sank off the coast of South Carolina in a hurricane. It carried some 15 tons of gold from California that New York's banks had been waiting for.[^natgeo] On 13 October a run on the banks of New York became so large that all but one of them stopped paying out gold and silver.[^nyfed]
 
-That stop, a suspension of payments, sounds worse than it was. The banks stayed open and kept lending, but for two months nobody could turn a banknote or a deposit into coin. Most banks in the rest of the country did the same, and few of them failed. Merchants who owed money abroad, though, still had to pay in gold or in bills that London would accept.
+This was called a suspension of payments, and it sounds worse than it was. The banks stayed open and kept lending, but for two months nobody could turn a banknote or a deposit into coin. Most banks in the rest of the country did the same, and few of them failed. Merchants who owed money abroad, though, still had to pay in gold or in promises to pay that London would accept.
 
 ## British Goods Had Been Sold on Credit
 
-Much of what America bought abroad came from Britain, and much of it was paid for with bills of exchange: promises to pay in London a few months later, which British banks and discount houses bought and held. When American merchants could not pay, those bills went bad, and America stopped buying:
+Much of what America bought abroad came from Britain, and much of it was paid for with bills of exchange: promises to pay in London a few months later, which British banks and discount houses (firms that traded in these bills) bought and held. When American merchants could not pay, those bills went bad, and America bought less:
 
 {% capture code_trade %}
 ```python
@@ -59,7 +59,7 @@ The banks that had lent most freely against American trade went first. The Borou
 
 ## London Raised Its Rate to 10%
 
-The Bank of England's rate for discounting bills, Bank Rate, was the price at which the rest of the City could turn its bills into cash. The Bank raised it to keep its gold: a high rate made it worth bringing gold to London and expensive to take it out. In 1857 it moved quickly:
+The Bank of England bought bills for cash before they fell due, for a little less than their full value. The rate it charged for this, Bank Rate, was the price at which the rest of the City, London's financial district, could turn its bills into cash. The Bank raised it to keep its gold: a high rate made it worth bringing gold to London and expensive to take gold out. In 1857 it moved quickly:
 
 {% capture code_rate %}
 ```python
@@ -74,15 +74,15 @@ bank_rate = economics.get_central_bank_policy_rate(countries=["United Kingdom"],
 {% endcapture %}
 {% include ft-chart.html id="p57-rate" src="/assets/data/article-charts.json" label="Bank Rate of the Bank of England at the end of each year, 1850 to 1860 and 1850 to 2025" code=code_rate mcp="What was the yearly central bank policy rate of the United Kingdom at the end of each year from 1850 to 2025?" %}
 
-**Within five weeks of the run in New York, Bank Rate went from 6% to 10%, the highest it had ever been.**[^bankrate] Even that was not enough. The law of 1844 that governed the Bank, the Bank Charter Act, allowed it to print only a fixed amount of notes beyond its gold, and by the middle of November it was close to that limit. On 12 November Prime Minister Palmerston and his Chancellor of the Exchequer wrote to the Bank that the government would ask Parliament to forgive it for going over the limit. The government had written such a letter in the crisis of 1847 too, but this time the Bank actually issued the notes, and Parliament approved it afterwards in December.[^bu] Nine years later the Bank was back at 10%, in the [Overend Gurney crisis](/articles/overend-gurney-crisis-1866).
+**In about five weeks from early October, Bank Rate went from 6% to 10%, the highest it had ever been.**[^bankrate] Even that was not enough. The law of 1844 that governed the Bank, the Bank Charter Act, allowed it to print only a fixed amount of notes beyond its gold, and by the middle of November it was close to that limit. On 12 November Prime Minister Palmerston and his Chancellor of the Exchequer wrote to the Bank that the government would ask Parliament to forgive it for going over the limit. The government had written such a letter in the crisis of 1847 too, but this time the Bank actually issued the notes, and Parliament approved it afterwards in December.[^bu] Nine years later the Bank was back at 10%, in the [Overend Gurney crisis](/articles/overend-gurney-crisis-1866).
 
-On 24 December the Bank cut the rate back to 8%, and by February 1858 it was at 3%. Bank Rate would not end a year as high as at the end of 1857 again until 1967. In December 2025 it was 3.75%.
+On 24 December the Bank cut the rate back to 8%, and by February 1858 it was at 3%. Bank Rate ended 1857 at 8%, and no later year ended that high until 1967. In December 2025 it was 3.75%.
 
 ## The Crisis Reached Hamburg and Scandinavia
 
 From London the strain went on to the continent. Hamburg, then a free city and the main port and money market of northern Germany, financed much of the trade of Scandinavia, and its merchant houses had bought bills drawn on American and British firms that now could not pay. In November and December many of them failed. Norway's exporters depended on credit from Hamburg, and the Norwegian central bank decided to send part of its silver there by ship so that the city could keep lending.[^norges] In a speech in the House of Commons on 4 December, Benjamin Disraeli listed where it was felt: "in Germany, in Austria, in Prussia, in Denmark, [and] in Sweden".[^bu]
 
-How unusual that was shows in the record of banking crises. The Global Macro Database marks for each country the years in which a banking crisis started, back to 1800:
+The record of banking crises shows how unusual that was. The Global Macro Database marks for each country the years in which a banking crisis started, back to 1800:
 
 {% capture code_crises %}
 ```python
@@ -98,13 +98,13 @@ countries_per_year = (banking_crisis == 1).sum(axis=1)
 {% endcapture %}
 {% include ft-chart.html id="p57-crises" src="/assets/data/article-charts.json" label="Number of countries in which a banking crisis started, per year, 1800 to 1900" code=code_crises mcp="According to the banking crisis series of the Global Macro Database, in which years between 1800 and 1900 did a banking crisis start in the United States, the United Kingdom, Germany, Denmark, France, Sweden, Norway, the Netherlands and Austria?" %}
 
-**In 1857 a banking crisis started in four countries at once, the United States, Britain, Germany and Denmark, more than in any year since 1800.** That number looks small next to what came later, and the database misses places where merchants failed without a full banking crisis. But it was the first time a crisis that began in one country started others on two continents within months, and it only happened again on a larger scale in 1873, when five countries were hit, as I describe in [the Panic of 1873](/articles/panic-of-1873).
+**In 1857 a banking crisis started in four countries at once, the United States, Britain, Germany and Denmark, more than in any earlier year since 1800.** That number looks small next to what came later, and the database misses places where merchants failed without a full banking crisis. But it was the first time a crisis that began in one country started others on two continents within months, and the next time it happened on a larger scale was in 1873, when five countries were hit, as I describe in [the Panic of 1873](/articles/panic-of-1873).
 
 Telegraph lines carried the news across America within hours, and steamships carried it across the Atlantic in under two weeks. The bills that financed trade had already tied the balance sheets of New York, Liverpool and Hamburg to each other, so the losses travelled with the news.
 
 ## Prices Fell Hard, Output Hardly Did
 
-The crisis was short. American banks paid out gold again from December, and by the spring of 1858 money in London was cheap again. What it did leave behind was falling prices, as merchants sold stock at any price to pay their debts:
+The crisis was short. American banks paid out gold again from December, and by the spring of 1858 money in London was cheap again. What the crisis did leave behind was falling prices, as merchants sold stock at any price to pay their debts:
 
 {% capture code_after %}
 ```python
@@ -125,11 +125,11 @@ real_gdp_per_person = real_gdp_per_person / real_gdp_per_person.loc["1856"] * 10
 
 **In 1858 consumer prices fell by about a tenth in Britain and by about 6% in the United States.** Money in Britain, mostly bank deposits and notes, shrank by a tenth in the same year, as banks lent less and people held on to coin.
 
-Output tells a milder story. American output per person, the value of what the country produced in a year after inflation, divided by its population, fell by about 2% in 1857 and was above its level of 1856 again by 1859. In Britain it dipped slightly in 1857 and again in 1858. For the people who lost their jobs in the mills and docks that winter it was a hard time, and British unemployment went up in 1858. Still, as far as yearly figures for the 1850s can tell, it was a sharp panic in money and trade, and a short one.
+Output tells a milder story. Output per person is the value of what a country produced in a year, after inflation, divided by its population. In America it fell by about 2% in 1857 and was above its level of 1856 again by 1859. In Britain it dipped slightly in 1857 and again in 1858. For the people who lost their jobs in the mills and docks that winter it was a hard time, and British unemployment went up in 1858. Still, as far as yearly figures for the 1850s can tell, it was a sharp panic in money and trade, and a short one.
 
 ## Then and Now: 1907 Ran the Same Way and Hit Harder
 
-Fifty years later another New York panic took the same road. In October 1907 a run on the Knickerbocker Trust Company spread to the other trust companies of New York, banks again stopped paying out cash, and the demand for gold reached London, as I describe in [the Panic of 1907](/articles/panic-of-1907). On 7 November 1907 the Bank of England raised Bank Rate to 7%.[^bankrate] This time the database marks a banking crisis in eight countries in 1907. American output per person after both panics:
+Fifty years later another New York panic took the same road. In October 1907 a run on the Knickerbocker Trust Company spread to the other trust companies of New York, banks again stopped paying out cash, and the demand for gold reached London, as I describe in [the Panic of 1907](/articles/panic-of-1907). On 7 November 1907 the Bank of England raised Bank Rate to 7%.[^bankrate] This time the database marks a banking crisis in eight countries. American output per person took a very different path after the two panics:
 
 {% capture code_then_now %}
 ```python
