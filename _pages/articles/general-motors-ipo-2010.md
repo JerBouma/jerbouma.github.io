@@ -26,13 +26,13 @@ cover:
 
 On the evening of 17 November 2010 General Motors priced its new shares at $33, at the top of a range it had raised the day before. Together with a block of preferred shares, the sale brought in more than $20 billion, one of the largest stock market listings in American history.[^ipoprice] Seventeen months earlier the same company had filed for bankruptcy.
 
-What did the bankruptcy change, and did the investors who bought in 2010 get their money's worth? The bankruptcy wiped out the old shareholders and left most of the debts behind, so the new GM started out with a clean balance sheet and made money almost every year. The shares did far less well than the company: from the listing to the end of 2025 they rose by about 150%, while the S&P 500 rose by almost 500%. For anyone who looks at a company coming out of bankruptcy, it shows that a clean balance sheet changes the risk of a business more than its value. The figures are GM's yearly accounts from 2008 to 2025 and its share price against the S&P 500 from the listing to the end of 2025.
+What did the bankruptcy change, and did the investors who bought in 2010 get their money's worth? The bankruptcy wiped out the old shareholders and left most of the debts behind, so the new GM started out with a clean balance sheet and made money almost every year. The shares did far less well than the company: from the listing to the end of 2025 they rose by about 150%, while the S&P 500 rose by almost 500%. For anyone who looks at a company coming out of bankruptcy, GM shows that a clean balance sheet changes the risk of a business more than its value. The figures are GM's yearly accounts from 2008 to 2025 and its share price against the S&P 500 from the listing to the end of 2025.
 
 ## Forty Days That Wiped Out the Debts
 
 By the end of 2008 General Motors was running out of cash. Car sales in the United States had collapsed in the financial crisis, and GM carried decades of pension and healthcare promises to its workers and retirees on top of its debts. In December 2008 the Bush administration lent it money from the bank rescue fund, and in the spring of 2009 the Obama administration's car task force pushed out its chief executive, Rick Wagoner, and asked for a deeper restructuring. Ford, which had borrowed heavily in 2006 while it still could, [came through without a bailout](/articles/ford-2006-loan).
 
-On 1 June 2009 GM filed for Chapter 11. The bankruptcy was a sale: a new company bought the brands, factories and contracts worth keeping, and the old one, renamed Motors Liquidation Company, kept most of the debts and the plants that were to close. The new General Motors left bankruptcy on 10 July 2009, forty days later. The US Treasury owned most of it, and the rest went to the trust that pays the healthcare of retired union workers, the Canadian and Ontario governments and the bondholders of the old GM. The old shareholders got nothing.
+On 1 June 2009 GM filed for Chapter 11, the part of American bankruptcy law that lets a company keep running while its debts are sorted out. GM's bankruptcy was a sale: a new company bought the brands, factories and contracts worth keeping, and the old one, renamed Motors Liquidation Company, kept most of the debts and the plants that were to close. The new General Motors left bankruptcy on 10 July 2009, forty days later. The US Treasury owned most of it, and the rest went to the trust that pays the healthcare of retired union workers, the Canadian and Ontario governments and the bondholders of the old GM. The old shareholders got nothing.
 
 The old company went in owing far more than it owned, and the new one came out with money of its own:
 
@@ -58,7 +58,7 @@ equity_and_debt = (balance[["Total Equity", "Total Debt"]] / 1e9).loc["2008":"20
 
 The listing was the government's way out. With the shares it sold in the offering, the Treasury's stake fell from about three fifths of GM to about a third.[^ipo] The day after, the shares closed at $34.19, a little above the offer price.
 
-That was as good as it got for a while:
+The good start lasted only a few months:
 
 {% capture code_price %}
 ```python
@@ -78,7 +78,9 @@ to_2013 = gm.loc[:"2013-12-31"], sp500.loc[:"2013-12-31"]
 {% endcapture %}
 {% include ft-chart.html id="gmi-price" src="/assets/data/article-charts.json" label="Share price of General Motors against the S&P 500 with the offer price of $33 and the S&P 500 of 17 November 2010 set to 100, 2010 to 2013 and 2010 to 2025" code=code_price mcp="What were the closing prices of General Motors (GM) and the S&P 500 (^GSPC) on 17 November 2010, 25 July 2012, 9 December 2013 and at the end of each year from 2010 to 2025, from FinancialModelingPrep?" %}
 
-**On 25 July 2012 GM closed at $18.80, 43% below the price at which it had listed.** Investors worried about Europe, where GM lost money with Opel every year, and about how many shares the Treasury still had to sell. The shares only got back above $33 in May 2013. The Treasury kept selling all the same, and it sold its last shares on 9 December 2013, about $10 billion short of what it had put in.[^exit][^cnbc] On that day the investors who had bought in the listing were about a quarter up, while the S&P 500 had risen by more than half.
+**On 25 July 2012 GM closed at $18.80, 43% below the price at which it had listed.** Investors worried about Europe, where GM lost money with Opel every year, and about how many shares the Treasury still had to sell. The shares only got back above $33 in May 2013.
+
+The Treasury kept selling all the same, and it sold its last shares on 9 December 2013, about $10 billion short of what it had put in.[^exit][^cnbc] On that day the investors who had bought in the listing were about a quarter up, while the S&P 500 had risen by more than half.
 
 ## Profits That Investors Paid Little For
 
