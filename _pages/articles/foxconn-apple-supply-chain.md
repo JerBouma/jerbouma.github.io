@@ -30,7 +30,7 @@ Both companies grew enormously on the back of that phone. Which of them kept the
 
 ## Sales Tripled, Operating Profit Did Not
 
-Foxconn won its customers on cost and on speed, with campuses in China that housed hundreds of thousands of workers. The iPhone added a product that sold more every year, and one analyst in Taipei estimated that in 2012 work for Apple made up around 40% of Foxconn's business.[^share]
+Foxconn won its customers on cost and on speed, with campuses in China that housed hundreds of thousands of workers. The iPhone added a product whose sales grew to more than 200 million phones a year by 2015,[^iphone] and one analyst in Taipei estimated that in 2012 work for Apple made up around 40% of Foxconn's business.[^share]
 
 Revenue climbed almost every year, while operating profit moved far less:
 
@@ -135,6 +135,7 @@ operating_margin = operating_margin.loc[:, "2019":"2024"].T
 
 **In the year to January 2025 Nvidia kept 62% of its revenue as operating profit, and Quanta kept 4.4% in 2024.** The relationship isn't quite the same as the one between Apple and Foxconn. Quanta sells its servers to the cloud companies and buys the chips from Nvidia, so Nvidia is its supplier rather than its customer. Quanta's margin also rose during the boom, from less than 2% in 2019, and in 2025 its revenue grew by another half. Even so, the split looks much like the one with the iPhone, as the company that owns the part nobody else can make keeps most of the profit, and the one that assembles it earns a few percent on a far larger flow of money. For an assembler I would watch the gross margin more than the revenue, how much of its sales go to one customer, and whether that customer could move its orders to a rival.
 
+[^iphone]: [Apple, annual report on Form 10-K for the year to September 2016](https://www.sec.gov/Archives/edgar/data/320193/000162828016020309/a201610-k9242016.htm){:target="_blank"}
 [^share]: [International Business Times, "Analyst Suggests Foxconn Sales Dip Could Reflect Badly on iPhone Sales", 10 April 2013](https://www.ibtimes.co.uk/foxconn-sales-drop-reflect-badly-apple-iphone-455689){:target="_blank"}
 [^fy25]: [Hon Hai Technology Group (Foxconn), results for 2025 and the fourth quarter of 2025, 16 March 2026](https://www.foxconn.com/en-us/press-center/press-releases/latest-news/1978){:target="_blank"}
 [^pay]: [ITPro, "Foxconn announces two pay rises after factory suicides", 7 June 2010](https://www.itpro.com/624058/foxconn-announces-two-pay-rises-after-factory-suicides){:target="_blank"}
@@ -143,7 +144,7 @@ operating_margin = operating_margin.loc[:, "2019":"2024"].T
 
 ### Data and method
 
-**Source:** the yearly accounts of Hon Hai Precision Industry (2317.TW) and Apple (AAPL) for 2003 to 2025 and of Quanta Computer (2382.TW) and Nvidia (NVDA) for 2019 to 2024, and the daily closing prices of Hon Hai, Apple and the TAIEX (^TWII) from 29 June 2007 to 31 December 2025, all from FinancialModelingPrep. The analyst's estimate of Apple's share of Foxconn's business, the pay rises of 2010, Foxconn's revenue by product in 2025 and Quanta's customers and shipments follow the sources above.
+**Source:** the yearly accounts of Hon Hai Precision Industry (2317.TW) and Apple (AAPL) for 2003 to 2025 and of Quanta Computer (2382.TW) and Nvidia (NVDA) for 2019 to 2024, and the daily closing prices of Hon Hai, Apple and the TAIEX (^TWII) from 29 June 2007 to 31 December 2025, all from FinancialModelingPrep. Apple's iPhone unit sales, the analyst's estimate of Apple's share of Foxconn's business, the pay rises of 2010, Foxconn's revenue by product in 2025 and Quanta's customers and shipments follow the sources above.
 
 **How the series is built:** Hon Hai reports in Taiwan dollars for years to 31 December, and its accounts include the companies it controls, such as Sharp from August 2016. Apple reports in US dollars for years that end in late September, Nvidia for years that end in late January, and Quanta in Taiwan dollars for years to 31 December. Operating profit is revenue minus the cost of the goods sold and the running costs; the margins divide it, or the gross profit, by revenue. Taiwanese companies have booked employee bonuses as a cost since 2008, so Foxconn's operating profit before 2008 is not fully comparable with the years after it. Share prices are adjusted for splits, Hon Hai's dividends paid in shares and its capital reduction of 2018, and leave out cash dividends.
 
