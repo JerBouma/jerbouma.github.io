@@ -26,13 +26,13 @@ cover:
 
 In the spring of 2013 the American economy was still climbing out of the financial crisis of 2008. The Federal Reserve had kept its policy rate close to zero for more than four years, and since the turn of the year it had been buying $85 billion of Treasury bonds and mortgage bonds every month, with no end date. The purchases were meant to keep long-term interest rates low, so that companies would invest and families could afford a mortgage.
 
-That spring its chairman, Ben Bernanke, started to talk about when the buying might slow down. He did not stop it, and he did not touch the policy rate. What followed became known as the taper tantrum. How can a central bank move the bond market without doing anything at all? I follow it with the daily yields of the U.S. Department of the Treasury, the term premium estimates of the Federal Reserve Bank of New York and the exchange rates and policy rates of the Bank for International Settlements, and set it against the taper of 2021.
+That spring its chairman, Ben Bernanke, started to talk about when the buying might slow down. He did not stop it, and he did not touch the policy rate. What followed became known as the taper tantrum, after the word for winding the purchases down step by step. How can a central bank move the bond market without doing anything at all? I follow it with daily data from the U.S. Department of the Treasury, the Federal Reserve Bank of New York and the Bank for International Settlements, and compare it with 2021, when the Fed slowed its bond buying again.
 
 ## A Few Words From Washington Moved the Bond Market
 
 The first signals were mixed. In May Bernanke told Congress that "a premature tightening of monetary policy could lead interest rates to rise temporarily but would also carry a substantial risk of slowing or ending the economic recovery".[^testimony] The minutes of the Fed's spring meeting came out the same afternoon and pointed the other way, because "a number of participants expressed willingness to adjust the flow of purchases downward as early as the June meeting".[^minutes] Investors now had to guess which of the two to believe.
 
-In June Bernanke gave a clearer signal. At his press conference he said the committee expected to slow the purchases later in 2013 and to end them around the middle of 2014, once unemployment had come down to about 7%. Until then the purchases had no end date, and now the market had a rough timetable. Yields had already started to climb in May, and over the summer they kept going:
+In June Bernanke gave a clearer signal. At his press conference he said the committee expected to slow the purchases later in 2013 and to end them around the middle of 2014, once unemployment had come down to about 7%. Before that press conference the purchases had no end date, and now the market had a rough timetable. A bond's yield is the return it gives someone who buys it today, and it rises when the price of the bond falls. Yields had already started to climb in May, and over the summer they kept going:
 
 {% capture code_yields %}
 ```python
@@ -59,7 +59,7 @@ mortgage = economics.get_mortgage_rate_30_year()["United States"]
 
 **By early September the 10-year yield had risen from about 1.7% to almost 3%, higher than at any time in the two years before.**
 
-Short-term yields barely moved, since Bernanke had said the policy rate would stay where it was. The move sat in the longer bonds, the very ones the Fed was buying, and households felt it within weeks because American mortgage rates are priced off them. A central bank that was buying mortgage bonds to make home loans cheaper saw the rate on a 30-year mortgage rise by more than a point in a single summer.
+Short-term yields moved far less, since Bernanke had said the policy rate would stay where it was. Most of the move was in the longer bonds, the kind the Fed was buying, and households felt it within weeks because American mortgage rates are priced off them. A central bank that was buying mortgage bonds to make home loans cheaper saw the rate on a 30-year mortgage rise by more than a point in a single summer.
 
 ## Investors Wanted More for Holding a Long Bond
 
@@ -101,7 +101,7 @@ change_model = model.loc["2013-09-05"] - model.loc["2013-05-02"]
 
 Two of its economists, Tobias Adrian and Michael Fleming, wrote in August that "nearly all of the recent increase in yields can be explained by a rising term premium".[^lse] Inflation-protected Treasuries point the same way. Their yield rose even more than that of ordinary bonds, which means the return investors asked for after inflation went up, while the inflation they expected came down a little.
 
-That was what the Fed had tried to prevent. Bernanke had said that slowing the purchases would be "akin to letting up a bit on the gas pedal as the car picks up speed, not to beginning to apply the brakes".[^presser] My reading is that the premium rose because the purchases had pushed it down in the first place, to below zero in 2012, and once the largest buyer had named a date for leaving, investors wanted to be paid again for the risk. The model shows where the rise sits and can't prove why it happened.
+A jump like this was what the Fed had tried to prevent. Bernanke had said that slowing the purchases would be "akin to letting up a bit on the gas pedal as the car picks up speed, not to beginning to apply the brakes".[^presser] My reading is that the premium rose because the purchases had pushed it down in the first place, to below zero in 2012, and once the largest buyer had named a date for leaving, investors wanted to be paid again for the risk. The model shows where the rise sits and can't prove why it happened.
 
 ## The Jobs Report Became the Day to Watch
 
@@ -137,7 +137,7 @@ over_87_days = ten_year.diff(87).dropna()
 
 **The biggest day of the summer came in early July, on a Friday when the Fed said nothing and the monthly jobs report came out.**
 
-Other large days were the ones on which Bernanke spoke. Because he had tied the end of the purchases to the labour market, every strong jobs report brought that end closer, and the bond market traded it that way.
+Some of the other large days were ones on which Bernanke spoke. Because he had tied the end of the purchases to the labour market, every strong jobs report brought that end closer, and the bond market traded on that.
 
 Rises of this size over four months are rare. Since 1990 only three were larger, in 1994, 1996 and 2022. In 1994, when a [surprise rate rise set off a bond market crash](/articles/bond-market-crash-1994), and again in 2022, the Fed was raising its policy rate quickly.
 
@@ -175,11 +175,11 @@ policy = economics.get_central_bank_policy_rate(period="daily")[["Brazil", "Indo
 
 Brazil, Indonesia and India raised their interest rates to keep money in the country, even though growth was already slowing. It is the pattern [Mexico went through in 1994](/articles/tequila-crisis-1994), when higher rates in the United States met a country that needed foreign money, though this time no currency peg broke.
 
-Why these countries and not others is still disputed. Barry Eichengreen and Poonam Gupta found that the hardest hit were those that had let their currency rise and their current account deficit widen during the years of purchases, and those with large and liquid financial markets, where investors could sell most easily. In their data lower debt or higher reserves "did not provide insulation".[^eg] An IMF staff note of 2014 concluded that the pressure was "more subdued in countries with stronger fundamentals, deeper financial markets, and better growth prospects".[^imf] The exchange rates show who fell and when, and can't settle which of the two is right.
+Why these countries and not others is still disputed. Barry Eichengreen and Poonam Gupta found that the hardest hit were those that had let their currency rise and their current account deficit (roughly, the shortfall they had to finance from abroad) widen during the years of purchases, and those with large and liquid financial markets, where investors could sell most easily. In their data lower debt or higher reserves "did not provide insulation".[^eg] An IMF staff note of 2014 concluded that the pressure was "more subdued in countries with stronger fundamentals, deeper financial markets, and better growth prospects".[^imf] The exchange rates show who fell and when, but can't settle which of the two views is right.
 
 ## When the Cuts Came, Nobody Panicked
 
-By September the market expected the first cut, and it did not come. The committee decided "to await more evidence that progress will be sustained before adjusting the pace of its purchases", and named the tightening of financial conditions of recent months as a risk to the economy.[^sept] The Fed was worried about the very rise in yields that its own words had caused, and the yield fell sharply that day. The first cut was announced in December, a small one of $10 billion a month, and more cuts followed at the meetings of 2014 until the purchases ended that October:
+By September the market expected the first cut in the purchases, and it did not come. The committee decided "to await more evidence that progress will be sustained before adjusting the pace of its purchases", and named the tightening of financial conditions of recent months as a risk to the economy.[^sept] The Fed was worried about the very rise in yields that its own words had caused, and the yield fell sharply that day. The first cut was announced in December, a small one of $10 billion a month, and more cuts followed at the meetings of 2014 until the purchases ended in October of that year:
 
 {% capture code_taper %}
 ```python
@@ -209,13 +209,13 @@ assets = assets * 1_000_000
 
 **In the year the purchases were cut to zero, the 10-year yield fell by almost a point.**
 
-That makes sense if a bond's price moves when the expected path of purchases changes. By January 2014 the whole path had been in the price for half a year, and each cut that came as announced added nothing new. Other things pulled yields down in 2014 too, such as lower inflation and falling yields in Europe, and the data can't separate them from the purchases.
+That makes sense if bond prices move when investors change their view of future purchases. By January 2014 the whole plan had been in the price for half a year, so a cut that came as announced told the market nothing new. Other things pulled yields down in 2014 too, such as lower inflation and falling yields in Europe, and the data can't separate them from the purchases.
 
 Low yields lasted long after the purchases ended. In the summer of 2020, when the pandemic closed much of the economy and the Fed bought bonds again, the 10-year yield fell to about half a percent. It climbed to almost 5% in the autumn of 2023, after the Fed had raised its rate quickly to fight the highest inflation in forty years. At the end of December 2025 it was 4.18%, well above anything the tantrum had reached.
 
 ## Then and Now: In 2021 the Fed Gave Fair Warning
 
-The Fed had a second go eight years later, and this time it prepared the ground. It had been buying $120 billion of bonds a month since the pandemic. In August 2021 its chairman Jerome Powell said at the central bankers' meeting at Jackson Hole that it "could be appropriate to start reducing the pace of asset purchases" before the end of the year.[^powell] The cuts started in November and were doubled in December:
+The Fed had to do the same thing again eight years later, and this time it prepared the ground. It had been buying $120 billion of bonds a month since the pandemic. In August 2021 its chairman Jerome Powell said at the central bankers' meeting at Jackson Hole that it "could be appropriate to start reducing the pace of asset purchases" before the end of the year.[^powell] The cuts in the purchases started in November and were doubled in December:
 
 {% capture code_then_now %}
 ```python
@@ -251,9 +251,9 @@ change = parts.loc["2021-12-31"] - parts.loc["2021-08-26"]
 
 **After the warning of 2021 the 10-year yield rose less than half as much as it had over the same span in 2013.**
 
-The rise also came from a different place. In 2021 the 2-year yield moved and the term premium fell. With prices rising fast, investors expected rate rises to come sooner, and they did not ask more for holding a long bond.
+The rise also came from a different place. In 2021 the 2-year yield rose and the term premium fell. With prices rising fast, investors expected rate rises to come sooner, and they did not demand a higher return for holding a long bond.
 
-I take from the two episodes that a bond market can absorb the end of a purchase programme that is announced well ahead, and reacts when it has to guess at it. To tell the two apart while it happens, I would watch the term premium next to the 2-year yield, since a jump in the premium while the 2-year yield stays put is the pattern of 2013. The comparison has a limit, because in 2021 the purchases were ended to fight inflation and in 2013 the recovery was the reason, so the two tapers did not meet the same market.
+I take from the two episodes that a bond market can absorb the end of a purchase programme that is announced well ahead, and that it reacts sharply when it has to guess about that end. To tell the two apart while it happens, I would watch the term premium next to the 2-year yield, since a jump in the premium while the 2-year yield moves much less is the pattern of 2013. The comparison has a limit, because in 2021 the Fed ended its purchases to fight inflation, while in 2013 the reason was the recovery. The two tapers did not meet the same market.
 
 [^testimony]: [Ben Bernanke, testimony to Congress, 22 May 2013](https://www.federalreserve.gov/newsevents/testimony/bernanke20130522a.htm){:target="_blank"}
 [^minutes]: [Federal Reserve, minutes of the meeting of 30 April and 1 May 2013](https://www.federalreserve.gov/monetarypolicy/fomcminutes20130501.htm){:target="_blank"}
