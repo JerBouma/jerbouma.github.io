@@ -58,7 +58,7 @@ def charts() -> tuple[dict, dict]:
     out["uaf-growth"] = {
         "type": "tabs",
         "title": "Revenue of Under Armour",
-        "subtitle": "Growth on the same quarter a year earlier, 2010 to 2019, and revenue by year",
+        "subtitle": "Growth on the same quarter a year earlier, 2010 to 2019, and revenue by year in billions of US dollars",
         "note": [
             "Growth compares each quarter's revenue with the same quarter a year earlier; each point is dated at the last day of its quarter. From the second quarter of 2010 to the third quarter of 2016 it was above 20% in 26 quarters in a row.",
             "In 2022 Under Armour moved the end of its fiscal year from 31 December to 31 March, so the yearly tab runs in calendar years to 2021 and then in years from April to March: 2024/25 is the year to 31 March 2025. The quarter from January to March 2022 is in none of them.",
@@ -88,7 +88,7 @@ def charts() -> tuple[dict, dict]:
         "subtitle": "Percent of revenue, calendar years 2008 to 2021",
         "note": [
             "Gross margin is revenue minus the cost of the goods sold, as a share of revenue. Operating margin is what is left after selling, marketing, staff and office costs as well.",
-            "2017 and 2018 include the costs of Under Armour's restructuring plans, and 2020 the write-downs and store closures of the pandemic year. The chart stops at 2021, the last calendar year before the company moved its fiscal year to end in March.",
+            "In this data operating income leaves out restructuring and impairment charges, which net income includes. In 2017 they were $124 million, and Under Armour reported operating income of $28 million, against $151 million here. The chart stops at 2021, the last calendar year before the company moved its fiscal year to end in March.",
         ],
         "source": SOURCE,
         "x": myears,
@@ -121,7 +121,7 @@ def charts() -> tuple[dict, dict]:
         "subtitle": "Closing prices of the class A shares",
         "note": [
             "The shorter tab sets both lines to 100 at the close of 31 December 2014, the longer one at the close of 18 November 2005, the first day of trading; it shows the close of each week on a log scale. Dividends are left out. Under Armour's prices are adjusted for the share split of April 2012 and for the class C shares that holders of class A shares received in April 2016.",
-            "On 4 November 2019 Under Armour also lowered its sales forecast for the year, on the same day that the federal investigation was reported.",
+            "The Wall Street Journal reported the federal investigation on Sunday 3 November 2019, so the marker is on Monday 4 November, when Under Armour also lowered its sales forecast for the year. The SEC announced its settlement with Under Armour on 3 May 2021.",
         ],
         "source": "Daily prices via Yahoo Finance",
         "tabs": [
@@ -131,7 +131,7 @@ def charts() -> tuple[dict, dict]:
                 {"x": "2015-09-17", "label": "Record"},
                 {"x": "2017-01-31", "label": "Streak ends"},
                 {"x": "2019-11-04", "label": "Probe reported"},
-                {"x": "2021-05-04", "label": "SEC settlement"},
+                {"x": "2021-05-03", "label": "SEC settlement"},
             ]},
             {"type": "line", "label": "2005 to 2025", "x": list(weekly.index), "log": True, "series": [
                 {"name": n, "data": values(weekly[n], 1)} for n in ["Under Armour", "S&P 500"]
