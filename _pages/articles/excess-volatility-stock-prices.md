@@ -30,7 +30,7 @@ cover:
 
 Between January 1929 and January 1932, in the stock market crash and the first years of the Great Depression, US shares lost about 60% of their value after inflation. The dividends their companies went on to pay in all the decades after it, valued at one constant rate, were worth about the same in 1932 as in 1929.
 
-Do stock prices move more than the dividends that follow can justify? On the longest US data they do: from 1871 to 1979 prices swung about four times as much as the value of the dividends that were actually paid afterwards, and over one to ten years they moved one and a half to two and a half times as much as dividends. That matters because a share price is meant to be the value of the cash shareholders will receive. Swings beyond what that cash explains must come from changes in the return investors ask for, or from mistakes. It does not mean that prices have nothing to do with value, or that the market is easy to beat. The well-known test behind the figure of four times turns out to be fragile, though, so it has to be read together with the simpler comparison of prices and dividends. I use Robert Shiller's monthly data on the S&P Composite and its dividends, from January 1871 to December 2025.
+Do stock prices move more than the dividends that follow can justify? On the long US data they do: from 1871 to 1979 prices swung about four times as much as the value of the dividends that were actually paid afterwards (1.8 times with the data to 2025), and over one to ten years they moved one and a half to two and a half times as much as dividends. That matters because a share price is meant to be the value of the cash shareholders will receive, so swings beyond what that cash explains must come from changes in the return investors ask for, or from mistakes. Excess volatility does not mean that prices have nothing to do with value, or that the market is easy to beat. The well-known test behind the first number turns out to be fragile, though, so the second one matters as much. I use Robert Shiller's monthly data on the S&P Composite and its dividends, from January 1871 to December 2025.
 
 ## A Price Should Swing Less Than What It Forecasts
 
@@ -56,15 +56,15 @@ price.index = price.index.year
 dividend = shiller["Real Dividend"].groupby(shiller.index.year).mean()
 
 
-def ex_post_rational_price(start, end):
+def ex_post_rational_price(start, end, terminal_multiple=1.0, cash=None):
     # Shiller (1981): divide both by the long-run growth trend of the price, discount at the
     # average dividend over the average price, and value the dividends after the end at the average price
-    p, d = price.loc[start:end], dividend.loc[start:end]
+    p, d = price.loc[start:end], (dividend if cash is None else cash).loc[start:end]
     t = np.arange(len(p))
     trend = np.exp(np.polyfit(t, np.log(p.values), 1)[0]) ** t
     p_detrended, d_detrended = p.values / trend, d.values / trend
     rate = d_detrended.mean() / p_detrended.mean()
-    p_star, value = np.empty(len(p)), p_detrended.mean()
+    p_star, value = np.empty(len(p)), p_detrended.mean() * terminal_multiple
     for i in range(len(p) - 1, -1, -1):
         value = (value + d_detrended[i]) / (1 + rate)
         p_star[i] = value
@@ -77,11 +77,17 @@ full = ex_post_rational_price(1871, 2025)
 
 print(paper.std()["Price"] / paper.std()["p*"], full.std()["Price"] / full.std()["p*"])
 print(price[1932] / price[1929] - 1)
+
+# sensitivity: half or twice the value after the last year, and a fixed share of earnings instead of dividends
+earnings = shiller["Real Earnings"].groupby(shiller.index.year).mean()
+payout = (dividend / earnings).loc[1871:1979].mean()
+for frame in [ex_post_rational_price(1871, 1979, 0.5), ex_post_rational_price(1871, 1979, 2.0), ex_post_rational_price(1871, 1979, cash=earnings * payout)]:
+    print(frame.std()["Price"] / frame.std()["p*"])
 ```
 {% endcapture %}
 {% include ft-chart.html id="exv-pstar" src="/assets/data/article-charts.json" label="US real share price and the value of later dividends, both against the price's long-run trend, 1871 to 2025" code=code_pstar mcp="Using Shiller's US stock market data, what were the real price and the real dividend of the S&P Composite in January of 1906, 1921, 1929 and 1932?" %}
 
-**From 1871 to 1979 the price swung about four times as much as p*.** Shiller wrote that prices were "five to thirteen times too high" in their volatility, with 5.6 times for this index. With the same method on the version of his data that runs to 2025 I get 3.8, because that version uses consumer prices to remove inflation instead of the wholesale prices he used.
+**From 1871 to 1979 the price swung about four times as much as p*.** Shiller wrote that prices were "five to thirteen times too high" in their volatility, with 5.6 times for this index. He removed inflation with wholesale prices. With the same method on the version of his data that runs to 2025, which uses consumer prices, I get 3.8.
 
 The crash of 1929 is the clearest case, and Shiller used it himself: the fall "could not be rationalized in terms of subsequent dividends". Real dividends did fall in the 1930s, but not for long enough to change the value of decades of dividends by much. The same goes for the slide from 1906 to 1921, years of war and high inflation, when the real price lost about two thirds and p* hardly moved.
 
@@ -123,11 +129,35 @@ for _ in range(5000):
 
 ratios = np.array(ratios)
 print(np.median(ratios), (ratios > 1).mean(), (ratios >= 3.84).mean())
+
+# the same test when dividends return to their trend and the price is the value of the dividends then expected
+rng_trend = np.random.default_rng(1979)
+rate_trend = 0.0462 + growth.mean()  # Shiller's discount rate for 1871 to 1979 plus trend growth
+horizon = np.arange(400)
+trend_ratios = []
+for _ in range(1000):
+    shocks = rng_trend.normal(0, growth.std(), 109)
+    gap = np.zeros(109)
+    for i in range(1, 109):
+        gap[i] = 0.9 * gap[i - 1] + shocks[i]
+    d = np.exp(growth.mean() * np.arange(109) + gap)
+    p = np.array([np.sum((1 + rate_trend) ** -(horizon + 1) * np.exp(growth.mean() * (i + horizon) + 0.9 ** horizon * gap[i])) for i in range(109)])
+    t = np.arange(109)
+    trend = np.exp(np.polyfit(t, np.log(p), 1)[0]) ** t
+    p_detrended, d_detrended = p / trend, d / trend
+    rate = d_detrended.mean() / p_detrended.mean()
+    p_star, value = np.empty(109), p_detrended.mean()
+    for i in range(108, -1, -1):
+        value = (value + d_detrended[i]) / (1 + rate)
+        p_star[i] = value
+    trend_ratios.append(p_detrended.std() / p_star.std())
+
+print(np.median(trend_ratios), np.max(trend_ratios))
 ```
 {% endcapture %}
-{% include ft-chart.html id="exv-random" src="/assets/data/article-charts.json" label="Shiller's test on 5,000 random histories with rational prices" code=code_random mcp="Using Shiller's US stock market data, what were the average and the standard deviation of the yearly growth of the real dividend of the S&P Composite from 1872 to 1979?" %}
+{% include ft-chart.html id="exv-random" src="/assets/data/article-charts.json" label="Shiller's test on 5,000 random histories with rational prices" code=code_random mcp="Using Shiller's US stock market data, take the monthly real dividend of the S&P Composite from January 1871 to December 1979 and average it per year. What were the average and the standard deviation of the yearly growth of that average from 1872 to 1979, measured as the change in its logarithm?" %}
 
-**Every one of the random histories broke Shiller's limit, which is that the price should swing no more than the value of later dividends. In a typical one the price swung almost three times as much.** In about one in twelve, the price swung as much as it did in the US, so in a world of wandering dividends the US result could simply be chance. If dividends do return to a trend, as Shiller assumed, a rational price stays well within the limit and the US result is far too large to be chance. Shiller's test, which compares the levels of the price and p*, can't tell those two worlds apart. That is why it needs a second test that doesn't depend on the trend.
+**Every one of the random histories broke Shiller's limit, and in a typical one the price swung almost three times as much as p*.** About one in twelve swung as much as the US price did, so in a world of wandering dividends the US result could simply be chance. If dividends do return to a trend, as Shiller assumed, a rational price usually stays near or below the limit, and none of 1,000 such histories came close to the US result. The level test can't tell those two worlds apart, which is why it needs a second test that doesn't depend on the trend.
 
 ## Prices Moved More Than Dividends, Most of All After 1980
 
@@ -240,17 +270,17 @@ p* needs a value for the dividends after the end of the data. For this Shiller t
 
 ### Dividends Are Not All the Cash
 
-Since the 1980s, US companies have returned a growing share of their cash through buybacks, and boards keep dividends smooth on purpose. Both make dividends calmer than the cash that reaches shareholders, which flatters the gap after 1980. For the years before 1980 I checked this by replacing dividends with a fixed share of earnings, which follows all the profit and not only what is paid out. The price then swings 4.0 times as much as p* from 1871 to 1979, about the same as with dividends, so before 1980 that choice does not change the result. Yearly earnings swing even more than prices, mostly because of losses in recessions, such as those of 2008 and 2009, that did not last.
+Since the 1980s, US companies have returned a growing share of their cash through buybacks, and boards keep dividends smooth on purpose. Both make dividends calmer than the cash that reaches shareholders, which flatters the gap after 1980. Swapping dividends for a fixed share of earnings, which captures all the profit and not only what is paid out, gives a gap of 4.0 times for 1871 to 1979. That is about the same as with dividends, so before 1980 the choice of payout measure does not change the result. Yearly earnings swing even more than prices, also before 1980, but over decades those swings largely cancel out.
 
 ### A Long Sample Is Still Few Independent Decades
 
-155 years sounds like a lot, but each value of p* depends on decades of dividends, so the data holds only a handful of decades that are really separate from each other. That is the reason the random histories spread so widely, and why the yearly and ten-year swings of prices against dividends are the stronger evidence here.
+155 years sounds like a lot, but a test about values that depend on decades of dividends has only about 15 separate decades to work with, ten of them before 1980. The same goes for the ten-year swings of prices against dividends. The yearly swings rest on far more observations, so they carry the most weight here, with the five- and ten-year ones pointing the same way.
 
 ## What This Means for a Valuation Model
 
-The textbook view holds: a share is worth the cash it will pay, and market prices are hard to beat. What the data adds is that most changes in prices are not news about that cash. Over one to ten years US prices moved one and a half to two and a half times as much as dividends, and the price-to-dividend ratio moved between about 10 and 37 before buybacks changed it. Most of a price move is a change in the return investors ask for, whether that comes from risk, sentiment or mistakes.
+The textbook view holds: a share is worth the cash it will pay, and market prices are hard to beat. What the data adds is that most changes in prices are not news about that cash. Over one to ten years US prices moved one and a half to two and a half times as much as dividends, and the price-to-dividend ratio moved between about 10 and 37 before buybacks changed it. Most of a price move is a change in what investors pay for each dollar of dividends. Research since Shiller, and the dividend yield data, suggest that later returns, much more than later dividends, made up for those changes.
 
-For a valuation model that means the discount rate does most of the work. A model that holds the discount rate fixed and only updates cash flows will explain little of what prices do, and a fall in the market should not be read as a forecast of lower dividends. **Treat a large move in the price of the whole market as a change in the expected return first, and as news about cash flows second.** Over a decade that change mattered: after a high price compared with dividends, returns were lower. As a forecast it has its limits, though, and since the late 1980s a forecast built on the dividend yield did worse than simply assuming the average return.
+For a valuation model that means the discount rate does most of the work, whatever moves it. A model that holds the discount rate fixed and only updates cash flows will explain little of what prices do, and a fall in the market should not be read as a forecast of lower dividends. **Treat a large move in the price of the whole market as a change in the expected return first, and as news about cash flows second.** Over a decade that change mattered: after a high price compared with dividends, returns were lower. As a forecast it has its limits, though, and since the late 1980s a forecast built on the dividend yield did worse than simply assuming the average return.
 
 What would weaken the finding is a long stretch in which prices and payouts move together, with a price-to-dividend ratio that stays flat while dividends rise and fall. The series to watch is how much more prices swing than total payouts, dividends plus buybacks.
 
@@ -259,11 +289,11 @@ What would weaken the finding is a long stretch in which prices and payouts move
 
 ### Data and method
 
-**Source:** Robert Shiller's [US stock market data](http://www.econ.yale.edu/~shiller/data.htm){:target="_blank"}: the monthly S&P Composite price, its dividends and earnings over the past twelve months, the consumer price index and the long-term government bond yield, from January 1871 to December 2025. The dividends and earnings for the last months of 2025 are Shiller's estimates.
+**Source:** Robert Shiller's [US stock market data](http://www.econ.yale.edu/~shiller/data.htm){:target="_blank"}: the monthly S&P Composite price, its dividends and earnings over the past twelve months, the consumer price index and the long-term government bond yield, from January 1871 to December 2025. 
 
 **How the series are built:** prices, dividends and earnings are in real terms, deflated with the consumer price index. For p* I use the price in January and the average of the monthly real dividend in each year, as Shiller did with yearly data. The swings of prices against dividends use December values of the real price and the twelve-month real dividend.
 
-**What I did to it:** p* follows Shiller (1981): price and dividends are divided by the exponential trend of the price fitted over the sample, the discount rate is the average detrended dividend over the average detrended price (4.6% a year for 1871 to 1979, on top of trend growth of about 1.4%), and the value after the last year is the average detrended price. Swings are standard deviations around the trend. The interest-rate version replaces the constant rate with the real long-term rate (the bond yield minus the average inflation of the ten years before) plus a constant, from 1881. The random histories draw yearly real dividend growth from a normal distribution with the mean (1.2%) and standard deviation (10.1%) of 1872 to 1979; in about 8.7% of them the ratio reached the US value of 3.84. The swings over five and ten years use overlapping windows.
+**What I did to it:** p* follows Shiller (1981): price and dividends are divided by the exponential trend of the price fitted over the sample, the discount rate is the average detrended dividend over the average detrended price (4.6% a year for 1871 to 1979, on top of trend growth of about 1.4%), and the value after the last year is the average detrended price. Swings are standard deviations around the trend. The interest-rate version replaces the constant rate with the real long-term rate (the bond yield minus the average inflation of the ten years before) plus a constant, from 1881. The random histories draw yearly real dividend growth from a normal distribution with the mean (1.2%) and standard deviation (10.1%) of 1872 to 1979; in about 8.7% of them the ratio reached the US value of 3.84. In the 1,000 histories where dividends return to their trend (90% of the gap to the trend left after a year) and the price is the present value of expected dividends, the median ratio is 0.89 and the highest 2.2. The swings over five and ten years use overlapping windows.
 
 **Limits:** the index changed from a broad Cowles index to the S&P 500, so the dividends belong to a changing portfolio. Dividends before 1926 are yearly figures spread over the months. The real long-term rate is a rough proxy, because investors' expected inflation is not observed. No taxes or buybacks are included, and the price-to-dividend ratio after 1980 is lifted by the shift to buybacks.
 

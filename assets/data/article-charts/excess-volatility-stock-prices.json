@@ -8,7 +8,7 @@
      "label": "1871 to 1979",
      "type": "line",
      "title": "US share prices and the value of the dividends that followed",
-     "subtitle": "real price in January and p*, both divided by the long-run growth trend of the price, average price = 100, 1871 to 1979",
+     "subtitle": "against the long-run trend of the price, average price = 100, 1871 to 1979",
      "x": [
       "1871",
       "1872",
@@ -363,7 +363,7 @@
      "label": "1871 to 2025",
      "type": "line",
      "title": "US share prices and the value of the dividends that followed",
-     "subtitle": "real price in January and p*, both divided by the long-run growth trend of the price, average price = 100, 1871 to 2025",
+     "subtitle": "against the long-run trend of the price, average price = 100, 1871 to 2025",
      "x": [
       "1871",
       "1872",
@@ -855,7 +855,7 @@
    ],
    "source": "Robert Shiller, US stock market data (S&P Composite); data to 31 December 2025",
    "note": [
-    "p* is the value in each January of the dividends the S&P Composite actually paid in the years after it, discounted at one constant rate. As in Shiller (1981), price and dividends are first divided by the long-run growth trend of the price, the discount rate is the average dividend over the average price (4.6% a year on top of that trend from 1871 to 1979, 3.8% from 1871 to 2025), and the dividends after the last year are valued at the average detrended price.",
+    "The price is the real S&P Composite price in January. p* is the value in each January of the dividends the S&P Composite actually paid in the years after it, discounted at one constant rate. As in Shiller (1981), price and dividends are first divided by the long-run growth trend of the price, the discount rate is the average dividend over the average price (4.6% a year on top of that trend from 1871 to 1979, 3.8% from 1871 to 2025), and the dividends after the last year are valued at the average detrended price.",
     "Shiller deflated with wholesale prices and found price swings 5.6 times those of p* for 1871 to 1979; with consumer prices, as in his current data, the same method gives 3.8. From about 2000 on, half or more of p* is the value assumed for the dividends after 2025, so its last decades say little.",
     "January figures miss both the 1929 peak and the 1932 low."
    ]
@@ -863,7 +863,7 @@
   "exv-swings": {
    "type": "bar",
    "title": "How much more US share prices moved than dividends",
-   "subtitle": "standard deviation of the change in the real price divided by that of the real dividend, December to December, over one, five and ten years",
+   "subtitle": "price swings divided by dividend swings, after inflation, 1871 to 2025",
    "x": [
     "One year",
     "Five years",
@@ -890,14 +890,14 @@
    "format": "multiple",
    "source": "Robert Shiller, US stock market data (S&P Composite); data to 31 December 2025",
    "note": [
-    "A value of 1 means prices moved as much as dividends, which is what a constant required return and dividends that wander without returning to a trend would give: the price then stays a fixed multiple of the dividend. Changes are in logarithms of the real price and the real dividend (twelve-month dividends) in December, with overlapping five- and ten-year windows.",
+    "Each bar is the standard deviation of the change in the logarithm of the real price, December to December, divided by that of the real twelve-month dividend, over one, five and ten years. A value of 1 means prices moved as much as dividends, which is what a constant required return and dividends that wander without returning to a trend would give: the price then stays a fixed multiple of the dividend. Changes are in logarithms of the real price and the real dividend (twelve-month dividends) in December, with overlapping five- and ten-year windows.",
     "Over 1871 to 2025 as a whole the ratio is 1.55 over one year, 1.52 over five and 1.79 over ten."
    ]
   },
   "exv-ratio": {
    "type": "line",
    "title": "Price-to-dividend ratio of US shares",
-   "subtitle": "S&P Composite price in December divided by the dividends of the past twelve months, 1871 to 2025",
+   "subtitle": "December price over twelve-month dividends, 1871 to 2025",
    "x": [
     "1871",
     "1872",
@@ -1237,7 +1237,7 @@
   "exv-rates": {
    "type": "line",
    "title": "US share prices and the value of later dividends at changing interest rates",
-   "subtitle": "real price in January, p* at a constant rate and p* at the real long-term interest rate plus a constant premium, all divided by the long-run growth trend of the price, average price = 100, 1881 to 1979",
+   "subtitle": "against the long-run trend of the price, average price = 100, 1881 to 1979",
    "x": [
     "1881",
     "1882",
@@ -1663,14 +1663,15 @@
    ],
    "source": "Robert Shiller, US stock market data (S&P Composite); data to 31 December 2025",
    "note": [
-    "The real long-term interest rate is Shiller's long-term government bond yield in January minus the average consumer price inflation of the ten years before, a rough stand-in for the inflation investors expected. A constant premium brings its average to the constant rate, so both versions of p* discount at the same rate on average. The data starts in 1881 because the inflation average needs ten years.",
+    "p* at interest rates discounts with the real long-term interest rate plus a constant premium. The real long-term interest rate is Shiller's long-term government bond yield in January minus the average consumer price inflation of the ten years before, a rough stand-in for the inflation investors expected. A constant premium brings its average to the constant rate, so both versions of p* discount at the same rate on average. The data starts in 1881 because the inflation average needs ten years.",
     "Over 1881 to 1979 the price swung 5.1 times as much as p* at a constant rate and 2.0 times as much as p* at interest rates. The correlation of the price with p* fell from 0.52 to -0.34."
    ]
   },
   "exv-random": {
    "type": "bar",
-   "title": "Shiller's test on 5,000 random histories with rational prices",
-   "subtitle": "share of histories by price swings divided by p* swings over 109 years, when the price is always the same multiple of a dividend that follows a random walk",
+   "cards": false,
+   "title": "Shiller's test on random histories with rational prices",
+   "subtitle": "share of 5,000 histories of 109 years, by price swings divided by p* swings",
    "x": [
     "Below 1",
     "1 to 2",
@@ -1702,7 +1703,8 @@
    "source": "Simulation calibrated to Robert Shiller, US stock market data, 1871 to 1979",
    "note": [
     "Each history draws 109 years of yearly real dividend growth with the average (1.2%) and volatility (10.1%) of the S&P Composite from 1872 to 1979. The price is always the dividend divided by 4.5%, which is what a constant required return gives when dividends follow a random walk, so it never moves more than the news justifies. Each history then goes through the same detrending and p* calculation as the real data.",
-    "All 5,000 histories came out above 1, the bound Shiller tested, and 8.7% of them reached the US value of 3.8."
+    "All 5,000 histories came out above 1, the bound Shiller tested, and 8.7% of them reached the US value of 3.8.",
+    "When dividends instead return to their trend (each year 90% of the gap to the trend is still there) and the price is the value of the dividends investors then expect, the same test gives a median of 0.9, and the highest of 1,000 histories reached 2.2, far below the US value."
    ]
   }
  }
