@@ -204,7 +204,7 @@ The smaller swings come from the timing. A spread plan starts with a twelfth of 
 
 ## Record Highs Were No Reason to Wait
 
-A common reason to spread a purchase is that the market looks high, either because it stands at a record or because shares look expensive against earnings. Neither was a good reason to wait:
+A common reason to spread a purchase is that the market looks high, either because it stands at a record or because shares look expensive against earnings. In neither case did the lump sum become less likely to win:
 
 {% capture code_start %}
 ```python

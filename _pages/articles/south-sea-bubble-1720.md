@@ -30,7 +30,7 @@ What was that deal, why did so many people want a piece of it, and who was left 
 
 ## A Long War Left Britain With a Debt It Could Not Shake
 
-Britain had fought the War of the Spanish Succession from 1701 to 1714, against France and Spain, over who would sit on the Spanish throne. It paid for most of it by borrowing, often at high rates and in long annuities. These paid the lender a fixed sum every year for decades, and the government could not pay them off early when rates came down. The South Sea Company was founded in 1711 as one answer. People who had lent to the government handed in their claims and received shares in a company with the right to trade with Spanish South America. That trade never brought in much, and the company's income was mostly the interest the government paid it. This is the debt the state was left with after the war:
+Britain had fought the War of the Spanish Succession from 1701 to 1714, against France and Spain, over who would sit on the Spanish throne. It paid for most of it by borrowing, often at high rates and in long annuities. These paid the lender a fixed sum every year for decades, and the government could not pay them off early when rates came down. The South Sea Company was founded in 1711 as one answer. People who had lent to the government handed in their claims and received shares in a company with the right to trade with Spanish South America. That trade never brought in much, and the company's income was mostly the interest the government paid it. When the war ended, the debt was far larger than when it began:
 
 {% capture code_debt %}
 ```python
@@ -154,7 +154,7 @@ The South Sea Company had no bank of its own behind it. The Bank of England was 
 
 Parliament had acted once before the crash. In June 1720 it passed what became known as the Bubble Act, which forbade raising money for a joint-stock company without a royal charter or an act of Parliament. It is often read as a move against the smaller ventures that competed with the South Sea Company for investors' money.[^harris] After the crash the mood in the country was furious. Petitions poured into the House of Commons in the spring of 1721, a committee of the Commons looked into fraud by the directors and bribes to ministers, and John Aislabie, the Chancellor of the Exchequer, was expelled from the House and sent to the Tower of London. The directors' estates were confiscated to compensate the victims, although they did not raise nearly enough.[^velde2025]
 
-Walpole, by then back in charge of the Treasury, tried to save what the scheme had done for the public finances. Parliament let the company off most of the payment it had promised the state, after a close vote, but the annuities that had been swapped for shares stayed swapped, at the lower rate. This is what the government paid to borrow for the long term in those years, next to the rate at which the Bank of England lent:
+Walpole, by then back in charge of the Treasury, tried to save what the scheme had done for the public finances. Parliament let the company off most of the payment it had promised the state, after a close vote, but the annuities that had been swapped for shares stayed swapped, at the lower rate. The public finances came out of it better than the shareholders did:
 
 {% capture code_yields %}
 ```python

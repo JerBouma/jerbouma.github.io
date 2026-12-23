@@ -31,7 +31,7 @@ Four months later he was out of a job, and a year after that the US government h
 
 In 2007 Citigroup was the largest bank in the United States, with offices in more than a hundred countries. Next to lending money it packaged American mortgages, many of them given to people who could barely afford them, into bonds that it sold to investors. Such a package was cut into slices. The lowest slice took the first losses and the highest one, called 'super senior', would only lose money if nearly everything below it was gone.
 
-Citigroup kept many of those highest slices for itself. Others it had sold to investors, with the promise to buy them back if nobody else would. Within the bank these holdings were seen as about as safe as it gets. The head of trading kept telling Prince that they were ["never going to lose a penny"](https://www.govinfo.gov/content/pkg/GPO-FCIC/pdf/GPO-FCIC.pdf#page=293){:target="_blank"} on them.
+Citigroup kept many of those highest slices for itself. Others it had sold to investors, with the promise to buy them back if nobody else would. Within the bank all of this was seen as about as safe as it gets. The head of trading kept telling Prince that they were ["never going to lose a penny"](https://www.govinfo.gov/content/pkg/GPO-FCIC/pdf/GPO-FCIC.pdf#page=293){:target="_blank"} on it.
 
 Then house prices fell all over the country, which hadn't happened since the 1930s. In October 2007 Citigroup told analysts that it had $13 billion in risky mortgages. Three weeks later [it turned out to be $55 billion](https://www.govinfo.gov/content/pkg/GPO-FCIC/pdf/GPO-FCIC.pdf#page=294){:target="_blank"}, and Prince resigned. Investors had begun to walk away long before the bank needed help:
 
@@ -56,9 +56,9 @@ rebased = months.loc["2006-12":] / months.loc["2006-12"] * 100
 
 ## "We Will Not Pull a Lehman"
 
-In September 2008 the investment bank Lehman Brothers went bankrupt and panic spread through the financial system. Citigroup saw a way out. Wachovia, another large bank, was about to fail, and it had what Citigroup lacked: the savings of millions of ordinary Americans, which tend to stay where they are. The two had a deal within a weekend. A few days later Wells Fargo came by with [seven times as much](https://www.govinfo.gov/content/pkg/GPO-FCIC/pdf/GPO-FCIC.pdf#page=399){:target="_blank"} as Citigroup had offered, and Wachovia went with Wells Fargo. The lost deal raised an awkward question.
+In September 2008 the investment bank Lehman Brothers went bankrupt and panic spread through the financial system. Citigroup saw a way out. Wachovia, another large bank, was about to fail, and it had what Citigroup lacked: the savings of millions of ordinary Americans, which tend to stay where they are. The two had a deal within a weekend. A few days later Wells Fargo came by with [seven times as much](https://www.govinfo.gov/content/pkg/GPO-FCIC/pdf/GPO-FCIC.pdf#page=399){:target="_blank"} as Citigroup had offered, and Wachovia went with Wells Fargo.
 
-"If we needed it and didn't get it, what did that imply for the strength of the firm going forward?" a vice chairman of Citigroup [said about it later](https://www.govinfo.gov/content/pkg/GPO-FCIC/pdf/GPO-FCIC.pdf#page=408){:target="_blank"}. Everybody else asked the same question. Each time the share price dropped, more companies and other banks wondered if their money was safe there, and some took it out to be sure. You can see where that led:
+"If we needed it and didn't get it, what did that imply for the strength of the firm going forward?" a vice chairman of Citigroup [said about Wachovia later](https://www.govinfo.gov/content/pkg/GPO-FCIC/pdf/GPO-FCIC.pdf#page=408){:target="_blank"}. Everybody else asked the same question. Each time the share price dropped, more companies and other banks wondered if their money was safe there, and some took it out to be sure. You can see where that led:
 
 {% capture code_weeks %}
 ```python

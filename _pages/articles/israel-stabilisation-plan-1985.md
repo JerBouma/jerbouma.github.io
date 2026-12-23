@@ -30,7 +30,7 @@ In the summer of 1984 Israelis voted in an election that neither of the two larg
 
 Inflation in Israel had gone up in steps since the 1970s, and after each step it stayed where it was. A price rise in one month came back as a wage rise a few months later, and that wage rise came back in prices again. Indexation, this tying of wages and savings to prices, made very high inflation easier to live with, which also made it harder to stop.
 
-The banks had their own part in it. For years they bought their own shares to keep the price rising, and the government tacitly accepted this, because the money helped it finance its deficits. In 1983 people sold their bank shares and moved into deposits in foreign currency faster than the banks could buy the shares back. In October the Tel Aviv Stock Exchange closed for eighteen days, and when it opened again the state had promised to stand behind the shareholders.[^banks] In 1984 inflation went up another step. This is how high inflation climbed, year by year and in the months around the plan:
+The banks had their own part in it. For years they bought their own shares to keep the price rising, and the government tacitly accepted this, because the money helped it finance its deficits. In 1983 people sold their bank shares and moved into deposits in foreign currency faster than the banks could buy the shares back. In October the Tel Aviv Stock Exchange closed for eighteen days, and when it opened again the state had promised to stand behind the shareholders.[^banks] In 1984 inflation went up another step. Inflation had climbed for more than a decade, and the plan broke it within months:
 
 {% capture code_inflation %}
 ```python
@@ -68,7 +68,7 @@ At that pace money lost much of its value within weeks, and anyone who could kep
 
 ## A New Government Cut the Budget
 
-Behind all of this was a government that spent far more than it raised, and a central bank that printed part of the difference. Peres gathered a team of economists led by Michael Bruno, and he took their plan through his cabinet in a meeting that went on through the night.[^peres] It started on 1 July 1985. It cut spending, the subsidies on food and other basic goods among them, and it took away the central bank's room to print money for the budget. This is how far the deficit fell, and what happened to spending, revenue and debt:
+Behind all of this was a government that spent far more than it raised, and a central bank that printed part of the difference. Peres gathered a team of economists led by Michael Bruno, and he took their plan through his cabinet in a meeting that went on through the night.[^peres] It started on 1 July 1985. It cut spending, the subsidies on food and other basic goods among them, and it took away the central bank's room to print money for the budget. The deficit fell at once, and the debt started to shrink against the economy:
 
 {% capture code_budget %}
 ```python
@@ -99,7 +99,7 @@ All of that came from spending, which fell by about a quarter of GDP, more than 
 
 ## A Fixed Dollar and a Deal With the Unions
 
-A budget cut takes months to show, and the plan needed prices to stop rising at once. Israel imports much of what it uses, so many other prices depended on the price of a dollar, and everyone could follow it every day. On the first day of the plan the shekel was devalued once more, which means it was made cheaper against the dollar, and from then on the rate was held. In September one new shekel replaced a thousand old ones. This is what happened to the price of a dollar in new shekels, day by day:
+A budget cut takes months to show, and the plan needed prices to stop rising at once. Israel imports much of what it uses, so many other prices depended on the price of a dollar, and everyone could follow it every day. On the first day of the plan the shekel was devalued once more, which means it was made cheaper against the dollar, and from then on the rate was held. In September one new shekel replaced a thousand old ones. Until that day the shekel had been losing value month after month:
 
 {% capture code_shekel %}
 ```python
@@ -170,13 +170,13 @@ growth_during = economy["Growth"].loc["1985":"1987"].mean()
 
 Bruno, who became governor of the Bank of Israel in 1986, wrote with Sylvia Piterman after two years that inflation had come down "at no visible unemployment cost".[^bruno] Next to that, the current account, the balance of what a country earns and spends abroad, turned from a deficit into a surplus in 1985.
 
-My reading is that there was no recession because prices did not have to be forced down one at a time. Very high inflation that runs on indexation is mostly everyone following everyone else, and once the budget, the dollar and wages stopped together there was little left to push prices up. The data shows the timing and can't prove that.
+My reading is that there was no recession because businesses did not have to be forced, one by one, to stop raising their prices. Very high inflation that runs on indexation is mostly everyone following everyone else, and once the budget, the dollar and wages stopped together there was little left to push prices up. The data shows the timing and can't prove that.
 
 ## Ordinary High Inflation for Another Ten Years
 
 **The plan ended very high inflation, but bringing it down to single digits took another decade.**
 
-After the first two years inflation settled at just under a fifth a year, and growth slowed at the end of the 1980s. In 1995 inflation came in under 10% for the first time since 1970. From the early 2000s it stayed low, with a few years in which prices even fell. In 2025 consumer prices rose 3.0%, and in December 2025 they were 2.6% higher than a year before.
+After the first two years inflation settled at just under a fifth a year, and growth slowed at the end of the 1980s. In 1995 inflation came in under 10% for the first time since 1970. From the early 2000s it stayed low, with a few years in which prices even fell. In December 2025 consumer prices were 2.6% higher than a year before.
 
 ## Then and Now: Mexico Copied the Recipe and Went Further
 
@@ -224,7 +224,7 @@ mexican_current_account = economics.get_current_account_balance_to_gdp_ratio()["
 
 **Mexico brought inflation down much further, from 132% in 1987 to 7% by 1994.**
 
-It did so by holding the peso nearly still for years, and that is also what ended the plan. Mexican prices rose much more than the price of a dollar, the country bought more abroad than it sold, and in December 1994 the peso was let go. In [the crisis that followed the devaluation of the peso](/articles/tequila-crisis-1994), inflation jumped back up in 1995. Israel ran into the same gap between prices and the dollar after eighteen months and gave way to it, with one devaluation after another. Its inflation took longer to get below 10%, but it never jumped back the way Mexico's did.
+It did so by letting the peso slip only slowly, and that is also what ended the plan. Mexican prices rose much more than the price of a dollar, the country bought more abroad than it sold, and in December 1994 the peso was let go. In [the crisis that followed the devaluation of the peso](/articles/tequila-crisis-1994), inflation jumped back up in 1995. Israel ran into the same gap between prices and the dollar after eighteen months and gave way to it, with one devaluation after another. Its inflation took longer to get below 10%, but it never jumped back the way Mexico's did.
 
 For anyone who looks at a country that stops inflation with a fixed exchange rate, the first months say little, because the fixed rate works at once in almost every case. After that there are three things to watch: the budget deficit, the current account, and how far prices have risen since the rate was fixed compared with the rate itself. Israel cut its deficit in half within a year, and it had emergency aid from the United States behind it. Where only the exchange rate holds prices down, the other two show how long that can last.
 
