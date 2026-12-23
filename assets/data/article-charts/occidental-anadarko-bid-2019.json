@@ -60,13 +60,7 @@
     }
    ],
    "stack": true,
-   "format": "number",
-   "markers": [
-    {
-     "x": "2019",
-     "label": "Anadarko"
-    }
-   ]
+   "format": "number"
   },
   "oxa-price": {
    "type": "tabs",

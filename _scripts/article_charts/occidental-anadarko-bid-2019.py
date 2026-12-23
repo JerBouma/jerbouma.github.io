@@ -78,7 +78,6 @@ def charts() -> tuple[dict, dict]:
         ],
         "stack": True,
         "format": "number",
-        "markers": [{"x": "2019", "label": "Anadarko"}],
     }
     facts["total debt bn"] = debt.round(2).to_dict()
     facts["preferred bn"] = pref.round(2).to_dict()
