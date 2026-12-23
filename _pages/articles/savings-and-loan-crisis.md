@@ -121,7 +121,7 @@ at_the_end_of_1986 = value.loc["1986-12"]
 
 **By the autumn of 1981 the remaining payments on that loan were worth only about half of what the borrower still owed.**
 
-None of this showed in the accounts, where a loan stays on the books at the amount owed on it. Valued at what a buyer would pay, the industry's mortgages were worth far less than its books said, and according to the Federal Reserve's history of the episode the fall in value essentially wiped out the industry's net worth, which is what is left after subtracting its debts. This kind of loss can heal, though. When rates come down the old loans regain their value, and borrowers who sell their house repay in full. A lender that owes more than it owns only on paper has to be kept open long enough for that to happen.
+None of this showed in the accounts, where a loan stays on the books at the amount owed on it. Valued at what a buyer would pay, the industry's mortgages were worth far less than its books said, and according to the Federal Reserve's history of the episode the fall in value essentially wiped out the industry's net worth, which is what is left of everything it owns after subtracting its debts. This kind of loss can heal, though. When rates come down the old loans regain their value, and borrowers who sell their house repay in full. A lender that is insolvent, meaning it owes more than it owns, but only on paper, has to be kept open long enough for that to happen.
 
 ## Washington Chose to Wait
 
@@ -165,7 +165,7 @@ real_fall_1989_1993 = houses.loc["1993Q1", "After inflation"] / houses.loc["1989
 
 By then the insurance fund was itself out of money. In August 1989 Congress abolished it and set up the Resolution Trust Corporation, paid for by taxpayers, to close or sell the thrifts that were left. It closed its doors at the end of 1995. Over the ten years to the end of 1995 the closures cost about $153 billion, and taxpayers paid most of it.[^fdic]
 
-The data can't tell how much of that bill goes back to the rates of 1981 and how much to the lending that came after. They do show the order. The rate loss came first. The losses on new lending came later, at lenders that had none of their own money left to lose. That the second followed from the first is my reading; the data shows the timing, not the cause.
+The data can't tell how much of that bill goes back to the rates of 1981 and how much to the lending that came after. It does show the order. The rate loss came first. The losses on new lending came later, at lenders that had none of their own money left to lose. That the second followed from the first is my reading; the data shows the timing, not the cause.
 
 ## Then and Now: Old Mortgages Paid Less Than Short Money Again in 2023
 

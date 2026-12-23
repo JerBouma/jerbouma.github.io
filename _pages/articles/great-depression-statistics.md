@@ -138,7 +138,7 @@ first_below_1929 = unemployment[(unemployment.index > "1929") & (unemployment < 
 
 **At the bottom one in four Americans who wanted a job could not find one, where in 1929 it had been about one in thirty.**
 
-Jobs came back far more slowly than output. In 1937, when output per person was almost back at its old level, the unemployment rate was still well above anything seen before the crash, and the new recession pushed it up again. By then more people were looking for work and each worker produced more, so making as much as in 1929 no longer needed all of them. The rate only fell below its level of 1929 in 1943, when the country was at war and millions of men were in the armed forces.
+Jobs came back far more slowly than output. In 1937, when output per person was almost back at its old level, the unemployment rate was still well above anything seen before the crash, and the new recession pushed it up again. By then there were more people who wanted to work, and each worker produced more, so making as much as in 1929 no longer needed all of them. The rate only fell below its level of 1929 in 1943, when the country was at war and millions of men were in the armed forces.
 
 ## Leaving Gold Opened the Way Out
 
@@ -171,7 +171,7 @@ prices = prices / prices.loc["1929"] * 100
 
 **The sooner a country left gold, the sooner its output began to grow again.**
 
-Britain, first to leave, saw its output per person fall by less than a tenth and was above its level of 1929 again by 1934. The Netherlands, which held on longest, kept falling for seven years, to almost a third below its level of 1929 at the low, a deeper fall than the American one. Prices explain why. As long as a country defended the fixed value of its currency in gold, its prices kept falling and the deflation that did so much damage in the United States went on. A fixed exchange rate that is held too long tends to end with a break of some kind, which is also [how Mexico's peg to the dollar ended in December 1994](/articles/tequila-crisis-1994).
+Britain, first to leave, saw its output per person fall by less than a tenth and was above its level of 1929 again by 1934. The Netherlands, which held on longest, kept falling for seven years, to almost a third below its level of 1929 at the low, a deeper fall than the American one. Prices explain why. As long as a country defended the fixed value of its currency in gold, its prices tended to fall, and the deflation that did so much damage in the United States went on. A fixed exchange rate that is held too long tends to end with a break of some kind, which is also [how Mexico's peg to the dollar ended in December 1994](/articles/tequila-crisis-1994).
 
 Four countries do not prove this. Britain also came into the depression with more unemployment and less of a boom behind it than the United States. The pattern is the same one Barry Eichengreen and Jeffrey Sachs found when they compared the European countries of the 1930s, where those that devalued early recovered early.[^es]
 
