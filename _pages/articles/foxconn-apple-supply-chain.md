@@ -4,8 +4,8 @@ seo_title: "Foxconn and Apple: Margins of the iPhone Assembler, 2007 to 2020"
 date: 2032-10-26 15:00:00 +0200
 last_modified_at: 2033-06-21
 permalink: /articles/foxconn-apple-supply-chain
-excerpt: "Foxconn's revenue roughly tripled between 2007 and 2020 as it built the iPhone, while its operating margin fell from about 5.5% to about 2%. Apple kept a quarter to a third of its sales as operating profit."
-description: "Foxconn's margins against Apple's, 2007 to 2020: how the iPhone assembler tripled its revenue on a thinner margin, its share price, and Quanta with Nvidia."
+excerpt: "Foxconn's revenue roughly tripled between 2007 and 2020 as it built the iPhone, while its operating margin fell from about 5.5% to about 2%. Apple kept about a fifth to a third of its sales as operating profit."
+description: "Foxconn's margins against Apple's, 2007 to 2020: how the iPhone assembler tripled its revenue on a thinner margin, what its shares did, and how Quanta compares with Nvidia."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -26,13 +26,13 @@ cover:
 
 On 29 June 2007 the first iPhone went on sale in the United States. Apple had designed it in California, but the phones in the shops were put together in Shenzhen, in southern China, by Hon Hai Precision Industry, a Taiwanese company that trades as Foxconn. Foxconn already built iPods, game consoles and computer parts for many of the best-known brands in electronics, and the iPhone soon became one of the biggest jobs in its factories.
 
-Both companies grew enormously on the back of that phone. Which of them kept the money? Foxconn's revenue roughly tripled between 2007 and 2020, but out of every 100 Taiwan dollars it sold it kept about 5.5 as operating profit in 2007 and about 2 in 2020. Apple kept between a fifth and a third of its sales as operating profit over the same years. The company that owns the design, the software and the brand can choose who builds its product, and the one that builds it competes for that work on price. The figures are the yearly accounts of Foxconn and Apple for 2003 to 2025, and their share prices from the day the iPhone went on sale to the end of 2025.
+Both companies grew enormously on the back of that phone. Which of them kept the money? Foxconn's revenue roughly tripled between 2007 and 2020, but out of every 100 Taiwan dollars of sales it kept about 5.5 as operating profit in 2007 and about 2 in 2020. Operating profit is what a company earns from its business before interest and tax. Apple kept between a fifth and a third of its sales as operating profit over the same years. The company that owns the design, the software and the brand can choose who builds its product, and the one that builds it competes for that work on price. The figures are the yearly accounts of Foxconn and Apple for 2003 to 2025, and their share prices from the day the iPhone went on sale to the end of 2025.
 
 ## Sales Tripled, Operating Profit Did Not
 
 Foxconn won its customers on cost and on speed, with campuses in China that housed hundreds of thousands of workers. The iPhone added a product that sold more every year, and one analyst in Taipei estimated that in 2012 work for Apple made up around 40% of Foxconn's business.[^share]
 
-Revenue kept climbing year after year, while operating profit moved far less:
+Revenue climbed almost every year, while operating profit moved far less:
 
 {% capture code_growth %}
 ```python
@@ -51,13 +51,13 @@ growth = growth / growth.loc["2007"] * 100
 {% endcapture %}
 {% include ft-chart.html id="fox-growth" src="/assets/data/article-charts.json" label="Revenue and operating profit of Foxconn, 2007 set to 100, 2003 to 2020" code=code_growth mcp="What were the yearly revenue and operating income of Hon Hai Precision Industry (2317.TW) in Taiwan dollars (TWD) from 2003 to 2020, from FinancialModelingPrep?" %}
 
-Operating profit is what a company earns from its business before interest and tax. **Between 2007 and 2020 Foxconn's revenue grew to about three times its size, and its operating profit by about a fifth.** Profit did catch up for a while, and by 2016 it was almost twice as high as in 2007, but it fell back from 2017, the first full year in which Foxconn's accounts included Sharp, the Japanese maker of screens and televisions it had taken over.
+**Between 2007 and 2020 Foxconn's revenue grew to about three times its size, and its operating profit by about a fifth.** Profit did catch up for a while, and by 2016 it was almost twice as high as in 2007, but it fell back from 2017, the first full year in which Foxconn's accounts included Sharp, the Japanese maker of screens and televisions it had taken over.
 
-Part of the thin margin is in how an assembler books its sales. The chips, screens and other parts that go into a phone pass through Foxconn's revenue, and its own work is a small fee on top of that large bill of parts. That keeps the margin low even when the business is doing well, but it doesn't explain why the margin got thinner as the work grew.
+Part of the reason the margin, the share of sales kept as profit, is so thin lies in how an assembler books its sales. The chips, screens and other parts that go into a phone pass through Foxconn's revenue, and its own work is a small fee on top of that large bill of parts. That keeps the margin low even when the business is doing well, but it doesn't explain why the margin got thinner as the work grew.
 
 ## Apple Kept a Third, Foxconn Under Three Percent
 
-The gross margin, what is left of sales after the cost of the goods sold, shows the two sides of the deal most plainly. Foxconn kept fewer than 10 of every 100 dollars of sales after paying for parts and labour, and Apple around 40. The operating margin, after running costs as well, tells the same story:
+The gross margin, what is left of sales after the cost of the goods sold, shows the two sides of the deal most plainly. From 2007 to 2020 Foxconn kept fewer than 10 of every 100 dollars of sales after paying for parts and labour, and Apple around 40. The operating margin, after running costs as well, tells the same story:
 
 {% capture code_margins %}
 ```python
@@ -78,17 +78,17 @@ gross_margin = gross_margin.loc[:, "2003":"2025"].T
 
 In the year to September 2012, when the iPhone 4S and iPhone 5 sold in record numbers, Apple's operating margin reached 35%. Foxconn's was below 3% that year, about half of what it had been before the iPhone. Apple could set the terms because Foxconn needed the volume more than Apple needed Foxconn, and other assemblers in Taiwan and China could build the same phone. My reading is that most of the value of each phone sat in what Apple owned, the design, the software, the App Store and the brand, and very little in putting it together. The accounts show the margins, not the contracts behind them, so I can't split Foxconn's margin into work for Apple and work for everyone else.
 
-Foxconn has since found work that pays a little better. In 2025 its revenue was about 8 trillion Taiwan dollars, almost five times that of 2007, and its operating margin 3.2%, against 32% at Apple. In the last months of that year servers for cloud companies and artificial intelligence brought in more revenue than phones and other consumer electronics for the first time.[^fy25]
+Foxconn has since found work that pays a little better. In 2025 its revenue was almost five times that of 2007, and its operating margin 3.2%, against 32% at Apple. In the last months of that year servers for cloud companies and for artificial intelligence brought in more revenue than phones and other consumer electronics for the first time.[^fy25]
 
 ## The Pay Rises of 2010
 
-In the first half of 2010 about ten young workers at Foxconn's largest campus, in Shenzhen, took their own lives. The deaths drew attention around the world to the long hours in the factories that made most of the world's phones and computers. Foxconn raised the pay of its production workers in Shenzhen by 30% in June 2010, and a week later announced a second rise, to 2,000 yuan a month, two thirds more than they earned after the first one.[^pay]
+In the first half of 2010 about ten young workers at Foxconn's largest campus, in Shenzhen, took their own lives. The deaths drew worldwide attention to the long hours in the factories that made most of the world's phones and computers. Foxconn raised the pay of its production workers in Shenzhen by 30% in June 2010, and a week later announced a second rise, to 2,000 yuan a month, two thirds more than they earned after the first one.[^pay]
 
-The margin fell again in 2010 and 2011, to less than 3%. The pay rises were only one part of it: Foxconn's margin had already fallen sharply in 2008, in the year of the financial crisis, when companies in Taiwan began to book employee bonuses as a cost. Wages across coastal China were rising too, and Foxconn moved much of its work inland, to cities such as Zhengzhou and Chengdu, where labour was cheaper. What the accounts do show is who carried the higher costs, as Apple's margin rose in those same two years while Foxconn's fell.
+The margin fell again in 2010 and 2011, to less than 3%. The pay rises were only one part of it: Foxconn's margin had already fallen sharply in 2008, the year of the financial crisis and also the year in which companies in Taiwan began to book employee bonuses as a cost. Wages across coastal China were rising too, and Foxconn moved much of its work inland, to cities such as Zhengzhou and Chengdu, where labour was cheaper. The accounts do show who carried the higher costs: Apple's margin rose in 2010 and 2011 while Foxconn's fell.
 
 ## The Shares Ended 2020 Below Where They Started
 
-From the day the iPhone went on sale, the two share prices went their own way:
+From the day the iPhone went on sale, the two share prices went their separate ways:
 
 {% capture code_price %}
 ```python
@@ -108,7 +108,7 @@ to_2020 = rebased.loc[:"2020-12-31"]
 {% endcapture %}
 {% include ft-chart.html id="fox-price" src="/assets/data/article-charts.json" label="Share prices of Foxconn and Apple against the TAIEX, 29 June 2007 set to 100, 2007 to 2020 and 2007 to 2025" code=code_price mcp="What were the closing prices of Hon Hai Precision Industry (2317.TW), Apple (AAPL) and the TAIEX (^TWII) on 29 June 2007, 31 December 2020 and 31 December 2025, from FinancialModelingPrep?" %}
 
-**At the end of 2020 Foxconn's share price was about a fifth below where it stood on the day the iPhone went on sale, while Apple's had risen thirtyfold.** The Taiwanese stock market as a whole, measured by the TAIEX, rose by about two thirds over the same years. Foxconn paid out much of its profit as dividends, and with those added back a shareholder still made only about 13% in thirteen and a half years. The market seemed to value it as a company with a lot of revenue and little room to raise its prices.
+**At the end of 2020 Foxconn's share price was about a fifth below where it stood on the day the iPhone went on sale, while Apple's had risen thirtyfold.** The Taiwanese stock market as a whole, measured by the TAIEX, rose by about two thirds over the same years. Foxconn paid out much of its profit as dividends, and with those added back a shareholder still made only about 13% in thirteen and a half years. Investors seemed to value Foxconn as a company with a lot of revenue and little room to raise its prices.
 
 It took a different kind of work to change that. Foxconn's shares reached a record in October 2025, as its server business grew, and ended that year at about twice their level of June 2007.
 
@@ -133,7 +133,7 @@ operating_margin = operating_margin.loc[:, "2019":"2024"].T
 {% endcapture %}
 {% include ft-chart.html id="fox-then-now" src="/assets/data/article-charts.json" label="Operating margins of Nvidia and Quanta Computer, 2019 to 2024" code=code_then_now mcp="What were the yearly operating margins of Nvidia (NVDA) and Quanta Computer (2382.TW) from 2019 to 2024, with Nvidia's fiscal year to January 2025 shown as 2024?" %}
 
-**In the year to January 2025 Nvidia kept 62% of its revenue as operating profit, and Quanta kept 4.4% in 2024.** The relationship isn't quite the same as Apple and Foxconn. Quanta sells its servers to the cloud companies and buys the chips from Nvidia, so Nvidia is its supplier rather than its customer. Quanta's margin also rose during the boom, from less than 2% in 2019, and in 2025 its revenue grew by half again. Even so, the split looks much like the one with the iPhone, as the company that owns the part nobody else can make keeps most of the profit, and the one that assembles it earns a few percent on a far larger flow of money. For an assembler I would watch the gross margin more than the revenue, how much of its sales go to one customer, and whether that customer could move its orders to a rival.
+**In the year to January 2025 Nvidia kept 62% of its revenue as operating profit, and Quanta kept 4.4% in 2024.** The relationship isn't quite the same as the one between Apple and Foxconn. Quanta sells its servers to the cloud companies and buys the chips from Nvidia, so Nvidia is its supplier rather than its customer. Quanta's margin also rose during the boom, from less than 2% in 2019, and in 2025 its revenue grew by another half. Even so, the split looks much like the one with the iPhone, as the company that owns the part nobody else can make keeps most of the profit, and the one that assembles it earns a few percent on a far larger flow of money. For an assembler I would watch the gross margin more than the revenue, how much of its sales go to one customer, and whether that customer could move its orders to a rival.
 
 [^share]: [International Business Times, "Analyst Suggests Foxconn Sales Dip Could Reflect Badly on iPhone Sales", 10 April 2013](https://www.ibtimes.co.uk/foxconn-sales-drop-reflect-badly-apple-iphone-455689){:target="_blank"}
 [^fy25]: [Hon Hai Technology Group (Foxconn), results for 2025 and the fourth quarter of 2025, 16 March 2026](https://www.foxconn.com/en-us/press-center/press-releases/latest-news/1978){:target="_blank"}

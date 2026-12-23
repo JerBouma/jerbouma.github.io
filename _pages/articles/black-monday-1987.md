@@ -4,7 +4,7 @@ date: 2032-11-02 15:00:00 +0100
 last_modified_at: 2030-08-13
 permalink: /articles/black-monday-1987
 excerpt: "On one Monday in October 1987 American shares lost a fifth of their value. Less than two years later they were at a record again."
-description: "What happened on Black Monday 1987, in daily data: the S&P 500 fell 20.5% on 19 October, 19.4 times a normal day, and set a record again within two years."
+description: "What happened on Black Monday 1987, in daily data: the S&P 500 fell 20.5% on 19 October, 19.4 times the size of a normal day's move, and set a record again within two years."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -23,7 +23,7 @@ cover:
   license: "https://creativecommons.org/publicdomain/zero/1.0/"
 ---
 
-In the summer of 1987 Wall Street had been rising for five years. Pension funds had brought new money into shares, tax breaks on debt for takeovers had lifted the price of any company that might be bought, and a new kind of computer trading told large investors they could limit their losses if the market turned.[^carlson] On Monday 19 October 1987 the market turned, and the S&P 500 had the worst day in its history.
+In the summer of 1987 Wall Street had been rising for five years. Pension funds had brought new money into shares, tax breaks on the debt used for takeovers had lifted the price of any company that might be bought, and a new kind of computer trading promised large investors that they could limit their losses if the market turned.[^carlson] On Monday 19 October 1987 the market turned, and the S&P 500 had the worst day in its history.
 
 What happened that day, and why did it do so little lasting harm? I follow the episode with the daily closes of the S&P 500 from the late 1920s, the closes of five other stock markets and Robert Shiller's monthly data on the earnings of American companies.
 
@@ -76,7 +76,7 @@ The selling began on a Wednesday in the middle of October. A committee of the Ho
 
 ## Selling That Fed on Itself
 
-The new computer trading was called portfolio insurance. A fund that bought it followed a model that cut the share of stocks in its portfolio as prices fell and raised it as they rose, mostly by selling or buying futures on the stock index in Chicago rather than the shares themselves. For one investor it worked like a floor under the losses. A week before the crash the Wall Street Journal had printed the worry that, in a falling market, this strategy "could snowball into a stunning rout for stocks".[^carlson] The three days of losses had left the models with plenty still to sell when the market opened on Monday:
+The new computer trading was called portfolio insurance. A fund that bought it followed a model that cut the share of stocks in its portfolio as prices fell and raised it as they rose, mostly by selling or buying futures on the stock index in Chicago rather than the shares themselves. For a single investor this could work like a floor under the losses. The worry was about many investors doing it at once, and a week before the crash the Wall Street Journal had printed it: in a falling market, this strategy "could snowball into a stunning rout for stocks".[^carlson] The three days of losses had left the models with plenty still to sell when the market opened on Monday:
 
 {% capture code_day %}
 ```python
@@ -115,7 +115,7 @@ after = (change.loc["1987-10-19":"1987-12-31"].abs() >= 0.03).sum()
 
 **Nothing in the history of the index comes close to that Monday.** A fall is easiest to judge next to the size of an ordinary day, which is what volatility measures: how far the index usually moves from one day to the next. By that yardstick Black Monday was almost twice as extreme as the next worst day since 1929, and far beyond what the bell curve that most risk models start from allows. That is [why a risk measure built on volatility alone understates days like these](/articles/risk-exposure-major-indices).
 
-Inside the exchange the system broke down. Many specialists, the traders who had to keep a market in each stock, did not open their shares during the first hour because there were so many more sellers than buyers. Trades were reported more than an hour late, so investors did not know whether their orders had gone through. One large institution sold shares in thirteen blocks of just under $100 million each over the day.[^carlson] Many of the largest sellers ran portfolio insurance, which is why the official reports pointed to it for the speed of the fall. The closes show that speed, but not who sold.
+Inside the exchange the system broke down. Many specialists, the traders who had to keep a market in each stock, did not start trading in their shares during the first hour because there were so many more sellers than buyers. Trades were reported more than an hour late, so investors did not know whether their orders had gone through. One large institution sold shares in thirteen blocks of just under $100 million each over the day.[^carlson] Many of the largest sellers ran portfolio insurance, which is why the official reports pointed to it for the speed of the fall. The daily closing prices show that speed, but not who sold.
 
 ## The Crash Went Round the World
 
@@ -159,13 +159,13 @@ rebased = rebased.loc["1987-10-01":"1987-12-31"].ffill()
 {% endcapture %}
 {% include ft-chart.html id="bm-world" src="/assets/data/article-charts.json" label="Share indices of the United States, the United Kingdom, Japan, Hong Kong, Australia and Canada from October to December 1987, with the last close before 19 October 1987 at 100" code=code_world mcp="What were the daily closes of the FTSE 100 (^FTSE), the Nikkei 225 (^N225), the Hang Seng (^HSI) and the All Ordinaries (^AORD) from 15 October to 30 October 1987, and how far did each fall between its close of 16 October 1987 and its lowest close before the end of 1987?" %}
 
-**Hong Kong and Australia lost about half of their value, more than twice as much as New York.** London had published no index on the Friday before, the day of the great storm in the south of England, and it fell more than a tenth on the Monday and again on the Tuesday. The Hong Kong exchange shut for the rest of the week, and when it opened again its index lost a third in one day.
+**Hong Kong and Australia lost about half of their value, more than twice as much as New York.** Because of the great storm in the south of England, London had published no index on the Friday before. Its index then fell more than a tenth on the Monday and again on the Tuesday. The Hong Kong exchange shut for the rest of the week, and when it opened again its index lost a third in one day.
 
-The way back was even more uneven than the fall. Tokyo was above its level before the crash within six months, while Hong Kong took until 1991 and Australia until the end of 1993. A selling strategy used in New York does not explain losses of half in markets that hardly knew it. My reading is that portfolio insurance explains the speed of the fall in New York, and that its size had a wider cause that index closes alone can't name.
+The way back was even more uneven than the fall. Tokyo was above its level before the crash within six months, while Hong Kong took until 1991 and Australia until the end of 1993. A selling strategy used in New York does not explain losses of half in markets that hardly knew it. My reading is that portfolio insurance explains the speed of the fall in New York, but that the size of the fall had a wider cause, one that index closes alone can't name.
 
 ## The Fed Kept the Money Flowing
 
-Before the markets opened on the Tuesday, the Federal Reserve put out one sentence. Alan Greenspan had been its chairman for barely two months, and the statement said the Fed affirmed "its readiness to serve as a source of liquidity to support the economic and financial system".[^fedhistory] Next to that, the New York Fed telephoned the heads of the large banks and urged them to keep lending to brokers, who needed cash to settle the losses of the day before. Citicorp's lending to securities firms rose to several times its usual level that day.[^carlson] Trading stayed chaotic, and index futures and options in Chicago stopped for about an hour around midday, and in the afternoon one company after another announced it would buy back its own shares. How the prices came back, and what happened to the profits underneath them:
+Before the markets opened on the Tuesday, the Federal Reserve put out one sentence. Alan Greenspan had been its chairman for barely two months, and the statement said the Fed affirmed "its readiness to serve as a source of liquidity to support the economic and financial system".[^fedhistory] Next to that, the New York Fed telephoned the heads of the large banks and urged them to keep lending to brokers, who needed cash to settle the losses of the day before. Citicorp's lending to securities firms rose to several times its usual level that day.[^carlson] Trading stayed chaotic. Index futures and options in Chicago stopped for about an hour around midday, and in the afternoon one company after another announced that it would buy back its own shares. How the prices came back, and what happened to the profits underneath them:
 
 {% capture code_recovery %}
 ```python
@@ -221,7 +221,7 @@ falls = pd.DataFrame(falls)
 
 **The companies behind the index earned more in the year of the crash than the year before, and more again the year after.** Their profits rose by about a fifth in 1987 and by more than a third in 1988. What fell was the price investors were willing to pay for those profits, which went from about 21 times earnings in August to about 14 by December. Once that adjustment was made, rising profits were enough to carry the index up again, and it set a new record in the summer of 1989.
 
-The crash was not followed by a recession or by a banking crisis.[^fedhistory] What the Fed's statement and phone calls were worth can't be read from share prices, so I leave the credit for that open.
+The crash was not followed by a recession or by a banking crisis.[^fedhistory] What the Fed's statement and phone calls were worth can't be read from share prices, so I leave open how much credit they deserve.
 
 ## Then and Now: The First Test of the Circuit Breakers
 
@@ -278,9 +278,9 @@ since_1987 = since_1987.groupby(since_1987.index.str[:7]).last()
 {% endcapture %}
 {% include ft-chart.html id="bm-then-now" src="/assets/data/article-charts.json" label="The S&P 500 around its falls of 19 October 1987 and 27 October 1997, from 20 trading days before to 61 trading days after, with the close before each fall at 100, and its month-end close from January 1987 to December 2025" code=code_then_now mcp="How unusual was the daily move of the S&P 500 (^GSPC) on 27 October 1997 in units of its trailing one-year volatility, what was its close on 24, 27 and 28 October 1997, on which date did it first close above its close of 7 October 1997, and what were its closes on 16 October 1987 and 31 December 2025?" %}
 
-**The fall of 1997 was about a third the size of Black Monday, and it was made good in about six weeks.** The halts did not work out as their designers had planned. Their thresholds were set in points, and by 1997 the Dow had more than tripled, so they now kicked in after a much smaller fall. Trading stopped for half an hour in the afternoon, a second threshold ended the session early, and the next day the index bounced back.[^sec] From the spring of 1998 the thresholds were set as percentages of the index.
+**The fall of 1997 was about a third the size of Black Monday, and the index was at a record again about six weeks later.** The halts did not work out as their designers had planned. Their thresholds were set in points, and by 1997 the Dow had more than tripled, so they now kicked in after a much smaller fall. Trading stopped for half an hour in the afternoon, a second threshold ended the session early, and the next day the index bounced back.[^sec] From the spring of 1998 the thresholds were set as percentages of the index.
 
-Shares in 1997 were in fact far more expensive next to their past profits than they had been in 1987, and the profits of the following year fell. So neither valuation nor earnings explain the quick recovery of 1997, and a single day, however large, says little about what follows. After a day like that I would look first at whether the selling fed on itself, then at what profits did the next year and at whether banks kept lending to the firms that had to pay for the losses. In 1987 the first went as badly as it ever has, and the other two held. Two episodes are a small sample, and that is my reading of them.
+Shares in 1997 were in fact far more expensive next to their past profits than they had been in 1987, and the profits of the following year fell. So neither valuation nor earnings explain the quick recovery of 1997, and a single day, however large, says little about what follows. After a day like that I would look first at whether the selling fed on itself, then at how profits fared the next year and at whether banks kept lending to the firms that had to pay for the losses. In 1987 the first went as badly as it ever has, while profits and bank lending held up. Two episodes are a small sample, and that is my reading of them.
 
 At the end of December 2025 the S&P 500 stood about 24 times higher than on the Friday before Black Monday, in prices alone and without dividends.
 

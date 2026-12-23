@@ -28,7 +28,7 @@ In 1907 the United States had the largest economy in the world, and it had no ce
 
 ## A Failed Corner Started a Run
 
-In the middle of October two speculators, F. Augustus Heinze and Charles Morse, tried to corner the shares of United Copper: to buy up so much of them that those who had sold the shares short would have to buy from them at any price. The attempt failed, and depositors grew nervous about every bank the two men were connected to. Charles Barney, the president of the Knickerbocker Trust Company, was known to do business with Morse. When that came out, depositors started to queue for their money, and the bank that cleared the Knickerbocker's cheques said it would stop doing so. On 22 October 1907, after depositors had taken out nearly $8 million, the trust closed.
+In the middle of October two speculators, F. Augustus Heinze and Charles Morse, tried to corner the shares of United Copper: to buy up so much of them that those who had sold them short, betting on a fall with borrowed shares, would have to buy from them at any price. The attempt failed, and depositors grew nervous about every bank the two men were connected to. Charles Barney, the president of the Knickerbocker Trust Company, was known to do business with Morse. When that came out, depositors started to queue for their money, and the bank that cleared the Knickerbocker's cheques said it would stop doing so. On 22 October 1907, after depositors had taken out nearly $8 million, the trust closed.
 
 The stock exchange felt it at once. Brokers borrowed from day to day to carry their shares, and within days the rate on those loans went as high as 100% a year. The S&P Composite, the index of the shares listed in New York, from 1905 to 1909:
 
@@ -70,7 +70,7 @@ dividends_fall = shiller["Dividend"].loc["1908-12"] / shiller["Dividend"].loc["1
 
 **By the time the first depositors queued, share prices had already lost about a quarter of their value.**
 
-October was still the worst month for shares in the four decades of data before the First World War. But the slide had started a year earlier, in the autumn of 1906, and there had been a sharp break in March 1907. The second tab shows that the profits of the companies in the index kept rising until the end of 1906, so prices started falling while business was still good. I would not call that a bubble that burst. Something else was squeezing the market, and it had to do with the price of money.
+October 1907 was still the worst month for shares in the four decades of data before the First World War. But the slide had started a year earlier, in the autumn of 1906, and there had been a sharp break in March 1907. The second tab shows that the profits of the companies in the index kept rising until the end of 1906, so prices started falling while business was still good. I would not call that a bubble that burst. Something else was squeezing the market, and it had to do with the price of money.
 
 ## An Earthquake Drained London's Gold
 
@@ -107,7 +107,7 @@ That earlier panic had begun with the failure of the banking house Jay Cooke & C
 
 ## Banks Failed From Italy to Chile
 
-New York was not the only place where banks got into trouble that year. The Global Macro Database marks a year as a banking crisis for a country when the research behind it dates runs, failures or rescues across that country's banking system. Counted by year:
+New York was not the only place where banks got into trouble that year. The Global Macro Database marks a year as a banking crisis for a country when the research behind it finds runs on banks, failures or rescues across that country's banking system in that year. Counted by year:
 
 {% capture code_crises %}
 ```python
@@ -129,7 +129,7 @@ countries_1914 = list(crises.columns[crises.loc["1914"] > 0])
 {% endcapture %}
 {% include ft-chart.html id="p07-crises" src="/assets/data/article-charts.json" label="The number of countries with a banking crisis in each year from 1850 to 1913" code=code_crises mcp="Which countries had a banking crisis in each year from 1850 to 1913 according to the Global Macro Database, and how many were there in 1907?" %}
 
-**Only 1890, when the London bank Barings nearly collapsed over its loans in Argentina, had seen as many countries in a banking crisis at once.**
+**Of all the years since 1850, only 1890, when the London bank Barings nearly collapsed over its loans in Argentina, had seen as many countries in a banking crisis at once.**
 
 The list for 1907 runs from Italy, Sweden and the Netherlands to Japan, Egypt and Chile, and Jon Moen and Ellis Tallman, who wrote the Federal Reserve's history of the panic, call it the first worldwide financial crisis of the twentieth century. With money dear in every financial centre, a bank that lived on short-term funds was exposed wherever it stood.
 
@@ -137,13 +137,13 @@ The list for 1907 runs from Italy, Sweden and the Netherlands to Japan, Egypt an
 
 In New York the weak spot was the trust companies. They took deposits much like banks did, but they kept far less cash in the vault, about a twentieth of their deposits against a quarter at the national banks.[^fedessay] Most of them were also not members of the New York Clearing House, the association through which the banks of the city helped each other in a panic. When the Knickerbocker asked for help, the Clearing House turned it away because it was not a member. J.P. Morgan, the most powerful banker in the country, refused as well, because nobody could tell him in time whether the trust was solvent.
 
-After it closed, the run moved on to the Trust Company of America and went on for two weeks. This time Morgan stepped in. He collected cash from banks and large companies and had it lent where it was needed, including to the brokers on the stock exchange. Late in October the banks of the Clearing House also limited how much cash their depositors could take out, which slowed the run but meant that for a time people could not get all of their own money in cash.
+After the Knickerbocker closed, the run moved on to the Trust Company of America and went on for two weeks. This time Morgan stepped in. He collected cash from banks and large companies and had it lent where it was needed, including to the brokers on the stock exchange. Late in October the banks of the Clearing House also limited how much cash their depositors could take out, which slowed the run but meant that for a time people could not get all of their own money in cash.
 
 **The run stopped, but by December the trust companies had lost more than a third of their deposits, while the deposits of the national banks in the city grew.**
 
 ## Factories Paid the Bill in 1908
 
-By the end of the year the panic was over, and its cost came after that. Real GDP per person, which is what a country produces in a year after inflation and divided by its population, in four countries against its level of 1907:
+By the end of the year the panic was over, but the cost was still to come. Real GDP per person is what a country produces in a year, adjusted for inflation and divided by its population. For four countries, against its level of 1907:
 
 {% capture code_output %}
 ```python
@@ -184,9 +184,9 @@ unemployment = economics.get_unemployment_rate(countries=["United States"], peri
 
 **In 1908 Americans produced about an eighth less per person than the year before, the largest fall in any year between 1871 and the Great Depression.**
 
-Unemployment almost tripled. Canada and Britain also had a bad year, while Germany, which had no banking crisis in 1907, kept growing. The second tab has what I think is the mechanism. People and banks held on to notes and coin, so cash in the United States went up while deposits went down, and a bank that is hoarding cash calls in loans and makes no new ones. That is my reading of how six weeks in New York reached factories in the rest of the country. The data shows the two moving together and can't prove that one caused the other, and the year of dear money before the panic will have done part of the damage.
+Unemployment almost tripled. Canada and Britain also had a bad year, while Germany, which had no banking crisis in 1907, kept growing. The second tab shows what I think is the mechanism. People and banks held on to notes and coin, so cash in the United States went up while deposits went down, and a bank that is hoarding cash calls in loans and makes no new ones. That is my reading of how six weeks in New York reached factories in the rest of the country. The data shows the two moving together and can't prove that one caused the other, and the year of dear money before the panic will have done part of the damage.
 
-The recovery is harder to read. In this data output per person was still a little below its level of 1907 in 1913, while Moen and Tallman write that the real economy recovered in little over a year, and other estimates of output for these years fall less and come back sooner. The third tab follows American output per person up to 2025. Only one year since fell further than 1908, and that was 1932, the worst year of the Great Depression. In 2025 Americans produced about nine times as much per person as they had in 1907.
+The recovery is harder to read. In this data, output per person in 1913 was still a little below its level of 1907. Moen and Tallman, however, write that the real economy recovered in little over a year, and other estimates of output for these years fall less and come back sooner. The third tab follows American output per person up to 2025. Since 1908, output per person has fallen further in only one year, 1932, the worst year of the Great Depression. In 2025 Americans produced about nine times as much per person as they had in 1907.
 
 ## Then and Now: In 1914 the Banks Held and Output Still Fell
 
@@ -231,11 +231,11 @@ unemployment = economics.get_unemployment_rate(countries=["United States"], peri
 
 **In 1914 fourteen countries had a banking crisis, Britain, Germany and France among them, and the United States was not one of them.**
 
-American deposits kept growing in 1914, where they had shrunk in 1908. Margaret Jacobson and Ellis Tallman describe 1914 as a banking panic that was avoided, and they give the credit to temporary credit that reached a wide range of financial firms.[^jacobson]
+American deposits kept growing in 1914, whereas they had shrunk in 1908. Margaret Jacobson and Ellis Tallman describe 1914 as a banking panic that was avoided, and they put that down to temporary credit that reached a wide range of financial firms.[^jacobson]
 
 The second tab is less comfortable. Output per person fell by almost a tenth in 1914, not far short of 1908, and unemployment rose to about where it had been then. Keeping the banks open did not keep the economy going. The outbreak of a war in Europe was a shock of its own, and emergency currency does nothing about that.
 
-So I would be careful with the lesson usually drawn from 1907, that a lender in a panic would have prevented the slump. The two episodes show that such a lender protects deposits. For the rest I would watch what came before the panic: how far short-term rates had risen, and how much of the system's deposits sat with firms that had no claim on help. The comparison rests on two years of output estimated long afterwards, and a revision of a few percent in 1908 or 1914 would change how close the two falls are. It would not turn either year into growth.
+So I would be careful with the lesson usually drawn from 1907, that a central bank lending to banks in a panic would have prevented the slump. The two episodes show that such lending protects deposits. Beyond that, I would watch what came before the panic: how far short-term rates had risen, and how much of the system's deposits sat with firms that had no claim on help. The comparison rests on two years of output estimated long afterwards, and a revision of a few percent in 1908 or 1914 would change how close the two falls are. It would not turn either year into growth.
 
 [^fedessay]: [Jon Moen and Ellis Tallman, The Panic of 1907, Federal Reserve History](https://www.federalreservehistory.org/essays/panic-of-1907){:target="_blank"}
 [^odell]: [Kerry Odell and Marc Weidenmier, Real Shock, Monetary Aftershock, Journal of Economic History, 2004](https://doi.org/10.1017/S0022050704043062){:target="_blank"}
