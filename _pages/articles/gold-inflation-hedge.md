@@ -36,7 +36,7 @@ Over the long run gold did keep its value, as the textbooks say: an ounce bought
 
 ## One Great Decade, Then Twenty Years Behind Prices
 
-Roy Jastram's The Golden Constant (1977), the best known study of the question, found that gold held its purchasing power in England over four centuries, but that it was [a poor hedge against major inflation](https://www.lbma.org.uk/alchemist/issue-56/jastrams-golden-constant){:target="_blank"}, because it was money or tied to money and lost value along with it. Since 1971 the market sets the price, so the question can be asked again, decade by decade:
+Roy Jastram's The Golden Constant (1977), the best known study of the question, found that gold held its purchasing power in England over four centuries, but that it was [a poor hedge against major inflation](https://www.lbma.org.uk/alchemist/issue-56/jastrams-golden-constant){:target="_blank"}, because it was money or tied to money and lost value along with it. Since 1971 the market has set the price, so the question can be asked again, decade by decade:
 
 {% capture code_decades %}
 ```python
@@ -90,9 +90,9 @@ without_2025 = per_year(real["Gold"], "1980-12", "2024-12")
 
 The other strong decade doesn't fit either. In the 2000s gold made about 12% a year after inflation, while prices rose only slowly. If gold followed inflation, the 2000s and the 1980s would have swapped places.
 
-The years since 2020 only look like protection. In the three years to December 2023 US prices rose by almost a fifth and gold lost purchasing power. Its gains came in 2024 and 2025, when inflation was back at around 3%, and whether that was a late answer to the inflation the data can't show.
+The years since 2020 only look like protection. In the three years to December 2023 US prices rose by almost a fifth and gold lost purchasing power. Its gains came in 2024 and 2025, when inflation was back at around 3%, and the data can't show whether that was a late answer to the earlier inflation.
 
-Next to that, what cash paid changed completely. In the 1980s money kept at the short-term interest rate earned about 5% a year after inflation, without any of the swings of gold, where in the 1970s it had lost value. This is also how I read [the peak of 1980](/articles/gold-peak-1980).
+Next to that, what cash earned changed completely. In the 1980s money kept at the short-term interest rate earned about 5% a year after inflation, without any of the swings of gold, whereas in the 1970s it had lost value. That change is also how I read [the peak of 1980](/articles/gold-peak-1980).
 
 ## After 1980 High Inflation Came With Losses on Gold
 
@@ -143,9 +143,9 @@ by_level, by_direction = pd.DataFrame(by_level), pd.DataFrame(by_direction)
 
 **After 1980 gold lost about 6% of its purchasing power in the average year with inflation above 4%, where before 1980 it had gained more than a quarter in such years.** In the years of low inflation after 1980 it did better, with an average gain of about 5% after inflation.
 
-In the 1970s the direction of inflation was what mattered. While inflation was high and still rising, gold gained almost half in a year, and once inflation started to come down, gold lost money. After 1980 even that link was gone.
+In the 1970s it mattered which way inflation was going. While inflation was high and still rising, gold gained almost half over 12 months on average, and when it was high but falling, gold lost money. After 1980 the gain was gone, and gold lost money on average in both cases.
 
-Economists at the Chicago Fed offer an explanation in [What Drives Gold Prices?](https://www.chicagofed.org/publications/chicago-fed-letter/2021/464){:target="_blank"} (2021). From 1971 to 2019 the gold price after inflation went up with the inflation people expected and down with the interest rate after inflation. In the 1970s both pushed it up, as people came to expect more and more inflation and interest rates didn't keep up. Gold reacts to what people expect and to what central banks do about it, and a high inflation figure on its own says little about either.
+Economists at the Chicago Fed offer an explanation in [What Drives Gold Prices?](https://www.chicagofed.org/publications/chicago-fed-letter/2021/464){:target="_blank"} (2021). From 1971 to 2019 the gold price after inflation rose when people expected more inflation, and fell when the interest rate after inflation (what a saver earns once rising prices are taken off) went up. In the 1970s both pushed it up, as people came to expect more and more inflation and interest rates didn't keep up. Gold reacts to what people expect and to what central banks do about it, and a high inflation figure on its own says little about either.
 
 ## Waiting Longer Barely Helped
 
@@ -197,9 +197,9 @@ real_part = real_change.cov(nominal_change) / nominal_change.var()
 {% endcapture %}
 {% include ft-chart.html id="ghi-horizon" src="/assets/data/article-charts.json" label="Share of holding periods of 1 to 30 years in which gold, shares, government bonds and cash beat US inflation" code=code_horizon mcp="Using the World Bank commodity prices deflated with United States consumer prices and an end date of 31 December 2025, what was the gold price in January 1980, January 1990, January 2000, January 2010 and January 2020?" %}
 
-**Gold beat inflation in about half of all periods of one year, and in less than two thirds of the periods of 20 years.** Shares and government bonds beat it over every 20 years in the data, and even cash did so more often than gold. The worst 20 years for gold ended in January 2000 and left about a fifth of its purchasing power.
+**Gold beat inflation in about half of all periods of one year, and in less than two thirds of the periods of 20 years.** Shares and government bonds beat inflation over every period of 20 years in the data, and even cash did so more often than gold. The worst 20 years for gold ended in January 2000 and left a holder with about a fifth of the purchasing power they started with.
 
-The reason is how much the price moves. Almost all of the yearly change in the dollar price of gold comes from its price after inflation, and very little from inflation itself. Claude Erb and Campbell Harvey put it well in [The Golden Dilemma](https://people.duke.edu/~charvey/Research/Published_Papers/P113_The_golden_dilemma.pdf){:target="_blank"} (2013): "An investment in gold is a bet on the future evolution of the real price of gold, whether or not an investor is aware of the bet."
+The reason is how much the price moves. Almost all of the yearly ups and downs in the dollar price of gold come from changes in its price after inflation, and very little from inflation itself. Claude Erb and Campbell Harvey put it well in [The Golden Dilemma](https://people.duke.edu/~charvey/Research/Published_Papers/P113_The_golden_dilemma.pdf){:target="_blank"} (2013): "An investment in gold is a bet on the future evolution of the real price of gold, whether or not an investor is aware of the bet."
 
 ## The Price Paid Mattered More Than Inflation
 
@@ -285,23 +285,23 @@ correlation = countries["Consumer prices"].corr(countries["Gold after inflation"
 {% endcapture %}
 {% include ft-chart.html id="ghi-countries" src="/assets/data/article-charts.json" label="Average yearly change of consumer prices and of the gold price in local currency in 30 countries, 1980 to 2025" code=code_countries mcp="Using the World Bank commodity prices converted to Japanese yen, what was the 12-month average of the gold price in yen in December 1980 and in December 2025, and how did consumer prices in Japan change between 1980 and 2025?" %}
 
-**In all 30 countries gold roughly kept up with local prices or beat them, whether inflation was low, as in Japan, or very high, as in Turkey.** In the middle country gold made about 2% a year after inflation, and the countries with more inflation did neither better nor worse. The dates pull in opposite directions: 1980 is an unkind year to start from, with gold close to its peak, and 2025 is a kind one to end with.
+**In all 30 countries gold roughly kept up with local prices or beat them, whether inflation was low, as in Japan, or very high, as in Turkey.** In the country in the middle of the ranking, gold made about 2% a year after inflation, and the countries with more inflation did neither better nor worse. The dates pull in opposite directions: 1980 is an unkind year to start from, with gold close to its peak, and 2025 is a kind one to end with.
 
-This has little to do with gold itself. Over 45 years a currency loses value abroad at about the rate at which it loses value at home, so anything that kept its value in dollars, dollar cash with interest included, kept up with Turkish inflation too. For someone whose own currency is the risk that is worth a lot, and it explains why the belief is so persistent. It does nothing against the inflation of the dollar itself.
+This has little to do with gold itself. Over 45 years a currency loses value abroad at about the rate at which it loses value at home, so anything that kept its value in dollars, dollar cash with interest included, kept up with Turkish inflation too. For someone whose main risk is their own currency, that is worth a lot, and it explains why the belief is so persistent. None of this helps against inflation of the dollar itself.
 
 ## The 1970s Carry Most of the Return
 
-The first trap is the starting date. Since August 1971 gold made almost 5% a year after inflation, but the starting price had been held down for decades at a fixed $35 an ounce, and Americans have only been free to own gold [since 1974](https://www.federalreservehistory.org/essays/gold-reserve-act){:target="_blank"}. Bought at the end of 1980, after the big rise, gold made less than 2% a year.
+The first trap in reading these returns is the starting date. Since August 1971 gold has made almost 5% a year after inflation, but the starting price had been held down for decades at a fixed $35 an ounce, and Americans have only been free to own gold [since 1974](https://www.federalreservehistory.org/essays/gold-reserve-act){:target="_blank"}. Bought at the end of 1980, after the big rise, gold made less than 2% a year.
 
 The last year counts for a lot too: without 2025 that return falls below 1% a year.
 
 The next trap is the cost of holding it. All of these returns are price changes, with nothing taken off for storage, insurance or the fee of a fund. With a cost of 0.5% a year, which is my assumption, the return from 1980 to 2024 is nearly gone.
 
-The last one works in favour of gold. The years of high inflation since 1980 come from only nine separate stretches. Gold gained in the five short ones, and the average loss rests on the four long ones. The last of them, from 2021 to 2023, is also the hardest to explain with interest rates, because cash earned less than inflation all through it and gold still lost money.
+The last trap works in favour of gold. The years of high inflation since 1980 come from only nine separate stretches. Gold gained in the five short ones, and the average loss rests on the four long ones. The last of them, from 2021 to 2023, is also the hardest to explain with interest rates, because cash earned less than inflation all through it and gold still lost money.
 
 ## What This Means for a Gold Allocation
 
-Gold can have a place in a portfolio, but a risk model shouldn't count it as an inflation hedge. Its price swung more than shares did, while the price index it is supposed to follow hardly moves, so for a pension fund or insurer with obligations linked to inflation it adds far more risk than it takes away. Shares are [no hedge within the year](/articles/stocks-during-inflation) either, though they did beat inflation over every 15 years since 1971.
+Gold can have a place in a portfolio, but a risk model shouldn't count it as an inflation hedge. Its price has swung more than share prices have, while the price index it is supposed to follow moves very little, so for a pension fund or insurer with obligations linked to inflation it adds far more risk than it takes away. Shares are [no hedge within the year](/articles/stocks-during-inflation) either, though they did beat inflation over every period of 15 years since 1971.
 
 For a stress test I would keep two kinds of inflation apart. In a scenario like the 1970s, where people stop believing that inflation will come down, gold gets a large positive return. In one where they expect the central bank to bring it down, gold gets a loss, and the years since 1980 looked more like that one.
 
