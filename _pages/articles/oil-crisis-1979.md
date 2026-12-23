@@ -105,7 +105,7 @@ Even then the price stayed that high for only a few months before it fell again 
 
 ## Japan Had Learned From the First Time
 
-Of the rich countries Japan had been hurt the most by the first oil crisis, according to its own Ministry of Finance. This time it came through with the least damage. Inflation in four large economies, through both oil shocks:
+Of the rich countries Japan had been hurt the most by the first oil crisis and the least by the second, according to its own Ministry of Finance. The ministry was looking at the economy as a whole, and on prices Germany did better the second time, with a lower peak in inflation. Inflation in four large economies, through both oil shocks:
 
 {% capture code_inflation %}
 ```python
