@@ -30,7 +30,7 @@ cover:
 ---
 Take the 30 companies of the Dow Jones Industrial Average as it stood at the start of 2016. Sort them every month on their price-to-earnings ratio into five groups of six, and hold each group for a month. Over the next ten years the cheapest group returned 13.8% a year and the most expensive 13.0%. The group in the middle did better than both, at 18.3%.
 
-So did cheap stocks beat expensive ones? Over decades of data and thousands of companies they have, which is the value premium that Eugene Fama and Kenneth French documented. On this list of 30 over ten years the gap was small and could simply be chance, which is what a portfolio sort shows more often than not, and why it pays to build one carefully before trusting a ratio. With the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, the sort, the test of the gap and a comparison of ratios are each one method call. Below are four worked examples on the Dow 30 with monthly returns from February 2016 to December 2025, and a section on the choices that can turn the answer around.
+So did cheap stocks beat expensive ones? Over decades of data and thousands of companies they have, which is the value premium that Eugene Fama and Kenneth French documented. On this list of 30 over ten years the gap was small and could simply be chance. That is what a portfolio sort shows more often than not, which is why it pays to build one carefully before trusting a ratio. With the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, the sort, the test of the gap and a comparison of ratios are each one method call. Below are four worked examples on the Dow 30 with monthly returns from February 2016 to December 2025, and a section on the choices that can turn the answer around.
 
 <div class="ca-strip">
   <div><strong>30 stocks</strong><span>the Dow Jones Industrial Average of January 2016</span></div>
@@ -146,7 +146,7 @@ With six companies per group, one company with a great or a terrible year moves 
 
 <div class="ca-q"><span class="ca-q__avatar"><i class="fas fa-user" aria-hidden="true"></i></span><p>In each calendar year from 2016 to 2025, what did the cheapest and the most expensive P/E fifth of the January 2016 Dow return?<span class="ca-q__tool">Finance Toolkit · valuation · get_factor_portfolios</span></p></div>
 
-Ten years together can hide long stretches in which one side won. To add up the monthly returns per calendar year:
+Ten years together can hide long stretches in which one side won. To compound the monthly returns per calendar year:
 
 ```python
 (1 + returns).groupby(returns.index.year).prod() - 1
@@ -174,7 +174,7 @@ cheapest_and_most_expensive = per_calendar_year[["Quantile 1", "Quantile 5"]]
 {% endcapture %}
 {% include ft-chart.html id="vsort-years" src="/assets/data/article-charts.json" label="Return of the cheapest and the most expensive fifth by P/E" code=code_years mcp="For the 30 Dow stocks of January 2016 (AAPL, AXP, BA, CAT, CSCO, CVX, DD, DIS, GE, GS, HD, IBM, INTC, JNJ, JPM, KO, MCD, MMM, MRK, MSFT, NKE, PFE, PG, TRV, UNH, RTX, V, VZ, WMT, XOM), sorted into five groups on P/E every month and point in time, what did the cheapest and the most expensive group return in each calendar year from 2016 to 2025?" %}
 
-The two years that stand out are 2020 and 2022. In 2020, the year of the pandemic, when technology shares rose and oil companies fell, the expensive group gained 29% and the cheap one 7%. In 2022, when the Federal Reserve raised interest rates at the fastest pace in decades to bring inflation down, it was the other way around: the expensive group lost 21% and the cheap one about nothing. Higher rates hit the shares whose value lies furthest in the future hardest.
+The two years that stand out are 2020 and 2022. In 2020, the year of the pandemic, when technology shares rose and oil companies fell, the expensive group gained 29% and the cheap one 7%. In 2022, when the Federal Reserve raised interest rates at the fastest pace in decades to bring inflation down, it was the other way around: the expensive group lost 21% and the cheap one about nothing. Higher rates hit hardest the shares whose value rests on profits far in the future.
 
 In both years the gap came more from what happened in the economy than from anything the ratio knew about the companies, so a value sort on a handful of stocks is largely a bet on what kind of year it will be.
 
@@ -184,7 +184,7 @@ In both years the gap came more from what happened in the economy than from anyt
 
 <div class="ca-q"><span class="ca-q__avatar"><i class="fas fa-user" aria-hidden="true"></i></span><p>For the January 2016 Dow sorted into five P/E groups from 2016 to 2025, is the return of the most expensive group minus the cheapest different from zero? Show it for equal and value weights, for sorting once a year, and for P/B.<span class="ca-q__tool">Finance Toolkit · valuation · get_factor_portfolios</span></p></div>
 
-With `detail="statistics"` the same call gives, per group and for the gap, the average return, how far it lies from zero given how much it moves from month to month, and the turnover. The test allows for months that are related to each other. With `weighting="value"` the groups are weighted by market value, and with `holding_period=12` a sort is held for a year. To get the statistics for each version:
+With `detail="statistics"` the same call gives, per group and for the gap, the average return, how far it lies from zero given how much it moves from month to month, and the turnover, the share of each group that is replaced at a sort. The test allows for months that are related to each other. With `weighting="value"` the groups are weighted by market value, and with `holding_period=12` a sort is held for a year. To get the statistics for each version:
 
 ```python
 toolkit.ratios.get_factor_portfolios(metric="get_price_to_earnings_ratio", detail="statistics")
@@ -222,9 +222,9 @@ monotonicity = toolkit.ratios.get_factor_portfolios(metric="get_price_to_earning
 {% endcapture %}
 {% include ft-chart.html id="vsort-chance" src="/assets/data/article-charts.json" label="The most expensive minus the cheapest fifth" code=code_chance mcp="For the 30 Dow stocks of January 2016 (AAPL, AXP, BA, CAT, CSCO, CVX, DD, DIS, GE, GS, HD, IBM, INTC, JNJ, JPM, KO, MCD, MMM, MRK, MSFT, NKE, PFE, PG, TRV, UNH, RTX, V, VZ, WMT, XOM), point in time from January 2016 to December 2025: give the statistics of the top minus bottom spread of five P/E groups with equal weights, with value weights and held for 12 months, and of five P/B groups, and test whether the returns rise or fall across the groups." %}
 
-On P/E with equal weights the cheapest group was ahead by 1.8 points a year on average. The band of what the data can't rule out runs from about 12 points a year in favour of cheap stocks to 9 in favour of expensive ones. Weighting by market value or holding the sort for a year moves the estimate by a couple of points either way, and P/B gives about the same picture. None of the four differs from zero by more than chance would easily produce. The test of whether the returns rise or fall steadily from the cheapest group to the most expensive finds no such pattern either.
+On P/E with equal weights, the average monthly gap works out to 1.8 points a year in favour of the cheapest group, more than the compounded returns above suggest. The band of what the data can't rule out runs from about 12 points a year in favour of cheap stocks to 9 in favour of expensive ones. Weighting by market value or holding the sort for a year moves the estimate by a few points, and with the yearly sort the expensive group comes out slightly ahead, as it does on P/B. None of the four differs from zero by more than chance would easily produce. The test of whether the returns rise or fall steadily from the cheapest group to the most expensive finds no such pattern either.
 
-Holding the sort for a year about halves the turnover, the share of each group that has to be bought and sold, and the gap stays within the same wide band. **Ten years of 30 stocks can't tell a value premium of a few points a year from no premium at all.** Fama and French's result rests on thousands of companies over decades, so this test can't overturn it, and they found the premium itself smaller from 1991 on.
+Holding the sort for a year about halves the turnover, and the gap stays within the same wide band. **Ten years of 30 stocks can't tell a value premium of a few points a year from no premium at all.** Fama and French's result rests on thousands of companies over decades, so this test can't overturn it, and they found the premium itself smaller from 1991 on.
 
 <div class="ca-take"><p>Always test the gap, since an average of a few points a year on a small list is usually within what chance gives.</p></div>
 
@@ -232,13 +232,13 @@ Holding the sort for a year about halves the turnover, the share of each group t
 
 <div class="ca-q"><span class="ca-q__avatar"><i class="fas fa-user" aria-hidden="true"></i></span><p>Which valuation ratios ranked the return of the next twelve months best for the 30 Dow stocks of January 2016, from 2016 to 2025, point in time?<span class="ca-q__tool">Finance Toolkit · valuation · get_factor_analysis</span></p></div>
 
-A sort tests one ratio at a time. The factor analysis tests many at once with the information coefficient: each month, the rank correlation between a ratio and the return that follows. Above zero means the companies with a high value of the ratio went on to do better, below zero those with a low value. An average of 0.05 is already considered useful in practice. To get it for the valuation ratios:
+A sort tests one ratio at a time. The factor analysis tests many at once with the information coefficient: each month, the rank correlation between a ratio and the return that follows. A rank correlation measures how well the order of the companies on the ratio matches the order of their returns. Above zero means the companies with a high value of the ratio went on to do better, below zero those with a low value. An average of 0.05 is already considered useful in practice. To get it for the valuation ratios:
 
 ```python
 toolkit.ratios.get_factor_analysis(metrics="valuation")
 ```
 
-The price multiples hardly ranked the next year at all, and the dividend measures did, the other way around:
+The price multiples hardly ranked the next year's returns at all, while the dividend measures did, but in the opposite direction:
 
 {% capture code_ratios %}
 ```python
@@ -259,7 +259,7 @@ factor_analysis = toolkit.ratios.get_factor_analysis(metrics="valuation")
 
 P/E, P/B, price to sales and the rest sit within 0.05 of zero. Their rank told you little about which companies would do well the next year. The dividend yield and the payout ratio stand out at about -0.11 and -0.12, which means the companies that paid out the most went on to do worse, in about seven of every ten months for the yield.
 
-That is the one result in this article that is too consistent to be chance on its face. Still, the twelve-month windows overlap, so neighbouring months share most of their returns and the result looks surer than ten years can make it. My reading is that over this decade a high payout often went with a company that had few places to invest its cash, while the market rewarded the ones that did. The data shows the ranking but can't tell me the reason.
+On its face, that is the one result in this article too consistent to be chance. Still, the twelve-month windows overlap, so neighbouring months share most of their returns and the result looks surer than ten years can make it. My reading is that over this decade a high payout often went with a company that had few places to invest its cash, while the market rewarded the ones that did. The data shows the ranking but can't tell me the reason.
 
 <div class="ca-take"><p>Compare ratios before you sort on one, since the factor analysis shows in one table which ratios ranked returns at all.</p></div>
 
@@ -267,16 +267,16 @@ That is the one result in this article that is too consistent to be chance on it
 
 A sort looks like a clean experiment, and three choices in how it is set up can change its answer.
 
-The list of stocks is the largest one. Run the same sort on the Dow as it stands at the end of 2025, and the most expensive fifth returns 22.0% a year against 16.6% for the cheapest, a lead of about 5 points instead of a small deficit. Nvidia, Amazon and Salesforce joined the index during those ten years, after their shares had risen far, and all three sat in the most expensive group in about four of every five months. **A list picked today holds the companies that did well, so sort on the list you could have picked at the start.** This is survivorship bias, and it works for any index or watchlist.
+The most important of them is the list of stocks. Run the same sort on the Dow as it stands at the end of 2025, and the most expensive fifth returns 22.0% a year against 16.6% for the cheapest, a lead of about 5 points instead of a small deficit. Nvidia, Amazon and Salesforce joined the index during those ten years, after their shares had risen far, and all three sat in the most expensive group in about four of every five months. **A list picked today holds the companies that did well, so sort on the list you could have picked at the start.** This is survivorship bias, and it works for any index or watchlist.
 
 Next to that, a company with a loss has a negative P/E and ends up in the cheapest group. In early 2025 that was Boeing, after the strike and the losses of 2024, and from March Intel as well. Sorted on the earnings yield, earnings divided by price, a loss lands at the expensive end instead, and the cheapest fifth returned 9.7% a year instead of 13.8%. The loss-makers had lifted the cheap group in some years.
 
-The timing of the statements matters less here than you might expect. Without `point_in_time=True`, the sort uses a year's figures from the end of the fiscal year, weeks before they were published, and the average gap moves from 1.8 to 2.4 points a year in favour of the cheap group. For annual statements and a monthly sort the effect is small, but with quarterly data or a ratio that moves on earnings news it grows, and it always flatters a strategy.
+The timing of the statements matters less here than you might expect. Without `point_in_time=True`, the sort uses a year's figures from the day the fiscal year ends, weeks before they were published, and the average gap moves from 1.8 to 2.4 points a year in favour of the cheap group. For annual statements and a monthly sort the effect is small, but with quarterly data or a ratio that moves on earnings news it grows, and it always flatters a strategy.
 
 ## Tips for Portfolio Sorts
 
 <div class="ca-cards ca-cards--3">
-  <div><i class="ca-icon fas fa-users" aria-hidden="true"></i><p class="ca-card-title">More stocks</p><p>The same calls work for hundreds of tickers. Twenty or more is the least for a factor analysis, and more stocks narrow the band around the gap.</p></div>
+  <div><i class="ca-icon fas fa-users" aria-hidden="true"></i><p class="ca-card-title">More stocks</p><p>The same calls work for hundreds of tickers. A factor analysis needs at least twenty, and more stocks narrow the band around the gap.</p></div>
   <div><i class="ca-icon fas fa-list-check" aria-hidden="true"></i><p class="ca-card-title">Which stocks where</p><p><code>detail="weights"</code> lists every company in every group per month, to check what drives a group's return.</p></div>
   <div><i class="ca-icon fas fa-shuffle" aria-hidden="true"></i><p class="ca-card-title">Turnover</p><p><code>detail="turnover"</code> gives the share of each group that is replaced at every sort, the basis for estimating trading costs.</p></div>
   <div><i class="ca-icon fas fa-industry" aria-hidden="true"></i><p class="ca-card-title">Within sectors</p><p><code>group="sector"</code> with <code>binning="group"</code> in the factor analysis ranks companies within their own sector, so a sort doesn't become a bet on banks against software.</p></div>
