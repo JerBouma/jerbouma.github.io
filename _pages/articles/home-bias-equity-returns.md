@@ -13,7 +13,7 @@ collection: article
 tags: [Risk & Derivatives, Tested on Data]
 share: true
 series: ideas
-standfirst: "Most people own far more shares of their own country than its size in the world explains. Theory says they carry risk they aren't paid for, and fifty years of returns show that this holds for the risk far more than for the return."
+standfirst: "Most people own far more shares of their own country than its size in the world explains. Theory says this adds risk without adding return. Fifty years of returns back the part about risk far more clearly than the part about return."
 key_points:
   - "From 1975 to 2025 most of fifteen stock markets returned less than an equal mix of all of them, but the few that did better could not be picked in advance."
   - "With 30% of the money abroad the swings were smaller for investors in every one of the fifteen countries, and no one lost money over twenty years in the mix."
@@ -38,7 +38,7 @@ This preference for shares from your own country is known as home bias. It matte
 
 In the simplest theory everyone holds the same portfolio of shares, the whole world, with each country at its size. Kenneth French and James Poterba estimated what investors really held in [Investor Diversification and International Equity Markets](https://economics.mit.edu/sites/default/files/publications/2006858.pdf){:target="_blank"} (1991). Americans had 94% of their shares at home at the end of 1989 and the British 82%.
 
-They then turned the question around. What would these investors have to believe for such a portfolio to make sense? Americans would have to expect clearly more from US shares than from Japanese ones, and the Japanese clearly more from Japanese shares than from American ones. They can't both be right. The authors concluded that staying home was "the result of investor choices, rather than institutional constraints".
+French and Poterba then turned the question around. What would these investors have to believe for such a portfolio to make sense? Americans would have to expect clearly more from US shares than from Japanese ones, and the Japanese clearly more from Japanese shares than from American ones. They can't both be right. The authors concluded that staying home was "the result of investor choices, rather than institutional constraints".
 
 The habit weakened after that. Pension funds held about two thirds of their shares in domestic companies in 2000 and less than 40% in 2020, according to figures of the Thinking Ahead Institute [quoted by MSCI](https://www.msci.com/research-and-insights/quick-take/did-home-bias-help){:target="_blank"}.
 
@@ -100,7 +100,7 @@ The gap between any single country and the mix could simply be chance, even afte
 
 ## A Little Abroad Lowered the Risk in Every Country
 
-Risk is where theory makes its real promise. Markets don't rise and fall in step, so part of the swings cancels out when you hold several of them. I measure the swings by volatility, the usual size of the ups and downs over a year, in the currency each investor lives in. For most countries the whole step abroad made them smaller:
+Risk is where theory makes its real promise. Markets don't rise and fall in step, so part of the swings cancels out when you hold several of them. I measure the swings by volatility, the usual size of the ups and downs over a year, in the currency each investor lives in. For most countries, moving from the own market to the mix made them smaller:
 
 {% capture code_risk %}
 ```python
@@ -160,15 +160,15 @@ foreign_currency = pd.DataFrame({c: (1 + currency.mean(axis=1)) / (1 + currency[
 {% endcapture %}
 {% include ft-chart.html id="hmb-risk" src="/assets/data/article-charts.json" label="Volatility per year of the own stock market and of an equal mix for investors in fifteen countries, and volatility by the share of the portfolio held abroad, January 1975 to December 2025" code=code_risk mcp="Using the monthly country returns of Kenneth French in local currency and in US dollars, what was the volatility per year of the stock markets of the United States, Japan, Switzerland, Germany and Sweden from January 1975 to December 2025, and what was that of an equal mix of fifteen developed markets seen in the currency of each of these countries?" %}
 
-**On average the volatility fell by about a fifth, from 19% at home to 15.5% with the mix.** In the United States, Japan and Switzerland, though, the mix was the bumpier choice.
+**On average the volatility fell by about a fifth, from 19% at home to 15.5% with the mix.** In the United States, Japan and Switzerland, though, the mix swung more than the own market.
 
-For those three it is a matter of how much. With 30% abroad the swings were smaller in all fifteen countries, these three included. The first steps abroad do most of the work, and beyond 70% abroad the average country gained almost nothing more.
+For those three it depends on how much goes abroad. With 30% abroad the swings were smaller in all fifteen countries, these three included. The first steps abroad do most of the work, and beyond 70% abroad the average country gained almost nothing more.
 
-Why those three? Their own markets were among the calmer ones to begin with. Next to that, the Swiss franc and the yen tend to rise in months in which shares fall. An investor in Zurich then loses on foreign shares and again on the foreign currency. An Australian had the opposite, because the Australian dollar tends to fall with the stock market and that softens the blow.
+Why those three? Their own markets were among the calmer ones to begin with. Next to that, the Swiss franc and the yen tend to rise in months in which shares fall. An investor in Zurich then loses on foreign shares and again on the foreign currency. For an Australian it works the other way: the Australian dollar tends to fall with the stock market, and that softens the blow.
 
 ## Only at Home Did Twenty Years End in a Loss
 
-Volatility is an abstract number for someone saving for a pension. What a saver wants to know is how bad the worst twenty years could get, and here home and the mix were furthest apart:
+Volatility is an abstract number for someone saving for a pension. What a saver wants to know is how bad the worst twenty years could get, and here the difference between home and the mix was large:
 
 {% capture code_twenty %}
 ```python
@@ -211,9 +211,9 @@ value_in_yen = (1 + japan).cumprod() * 100
 {% endcapture %}
 {% include ft-chart.html id="hmb-twenty" src="/assets/data/article-charts.json" label="Lowest return per year over any twenty years in the own stock market and in an equal mix for fifteen countries, and the value in yen of Japanese shares and of the mix from December 1989 to December 2025" code=code_twenty mcp="Using the monthly country returns of Kenneth French, what were 100 yen in Japanese shares at the end of December 1989 worth at the end of December 2025 with dividends, and what were 100 yen in an equal mix of fifteen developed markets worth, seen in yen?" %}
 
-**In its worst twenty years at home a Japanese investor lost about 4% a year.** Italian shares also ended slightly lower than they started, in the twenty years to March 2020, when the pandemic reached Europe. With the mix no investor in any of the fifteen countries lost money over twenty years.
+**In the worst twenty years at home a Japanese investor lost about 4% a year.** Italian shares also ended slightly lower than they started, in the twenty years to March 2020, when the pandemic reached Europe. With the mix no investor in any of the fifteen countries lost money over twenty years.
 
-For the Japanese investor of 1989 the gap was largest. Every 100 yen in Japanese shares at the end of that year had become about 250 yen by the end of 2025, dividends included, and in the mix about 2,300 yen. That comparison starts at the top of a bubble, but that was also the moment at which the Japanese were most at home. Their market had just had fifteen very good years, and I can imagine that nobody in Tokyo felt a need to look elsewhere.
+For the Japanese investor of 1989 the gap was largest. Every 100 yen in Japanese shares at the end of that year had become about 250 yen by the end of 2025, dividends included, and in the mix about 2,300 yen. That comparison starts at the top of a bubble, which was also a time when the Japanese kept almost all their shares at home. Their market had just had fifteen very good years, and I can imagine that nobody in Tokyo felt a need to look elsewhere.
 
 The mix didn't help everyone. In five countries, the US and Switzerland among them, the worst twenty years in the mix were worse than the worst twenty at home. But none of those five came close to a loss.
 
@@ -248,13 +248,13 @@ until_2009 = [(1 + r.loc[:"2009"]).prod() ** (12 / len(r.loc[:"2009"])) - 1 for 
 {% endcapture %}
 {% include ft-chart.html id="hmb-us" src="/assets/data/article-charts.json" label="Return per year of US shares minus that of the rest of the developed world over the past ten years, December 1984 to December 2025" code=code_us mcp="Using the monthly returns of Kenneth French in US dollars, what did the US stock market and the index of developed markets outside the US return per year from January 1975 to December 2009, and from January 2010 to December 2025?" %}
 
-Until 2009 the two were close. **Nearly the whole American lead dates from 2010 to 2025, when US shares returned about twice as much a year as the others.** Those years started after the financial crisis and ended with the rise of the large technology companies.
+Taken over 1975 to 2009 as a whole, the two returned about the same. **Nearly the whole American lead dates from 2010 to 2025, when US shares returned about twice as much a year as the others.** Those years started after the financial crisis and ended with the rise of the large technology companies.
 
-An American who looked back over ten years in late 1987 had done clearly worse at home. One who looked back at the end of 1998, during the dot-com boom, had done far better. Both would have been tempted to expect more of the same, and for both it turned around within about ten years. Over the full fifty years the American lead could still be chance.
+An American who looked back over ten years in late 1987 had done clearly worse at home. One who looked back at the end of 1998, during the dot-com boom, had done far better. Both would have been tempted to expect more of the same, and for both the picture turned around within about ten years. Over the full fifty years the American lead could still be chance.
 
 ## Which Mix You Compare With Changes the Answer
 
-The first trap is the mix itself. An equal share for Norway and the United States isn't how the world looks, and few investors could hold it on a large scale. So I ran the test again with half in the US and half in the other markets by size, and then once more over a much longer period:
+The first trap is the mix itself. Giving Norway and the United States an equal share isn't how the world looks, and few investors could invest large sums that way. So I ran the test again with half in the US and half in the other markets by size, and then once more over a much longer period:
 
 {% capture code_checks %}
 ```python
@@ -325,9 +325,9 @@ The third is what isn't measured. Costs and taxes on foreign shares are left out
 
 ## What This Means for an Equity Allocation
 
-I would treat the weight of the own market as a risk decision. A higher expected return for your own country needs a reason, and "it did better over the last ten years" was a poor one in 1989 and in 1998. Without such a reason, the case for going abroad rests on avoiding the outcome of a single country, and fifty years of data support that well.
+I would treat the share held in the own market as a risk decision. A higher expected return for your own country needs a reason, and "it did better over the last ten years" was a poor one in 1989 and in 1998. Without such a reason, the case for going abroad rests on avoiding the outcome of a single country, and fifty years of data support that well.
 
-In a risk model the size of the step matters as much as the direction. The first part of the money abroad took away most of the volatility and the last part hardly any, and for a Swiss or American investor the last part added some. Exchange rates are the reason to look at this per currency, above all for a pension fund that pays out in its own.
+In a risk model the size of the step matters as much as the direction. The first part of the money moved abroad did most to lower the volatility and the last part hardly anything. For a Swiss or American investor the last part even added some. Exchange rates are the reason to look at this per currency, above all for a pension fund that pays out in its own.
 
 For a review of an allocation I would put three numbers next to each other: the share held at home, the share of that country in the world market, and the extra return the home market has to earn to justify the gap. The last one is the question French and Poterba asked, and writing it down usually makes clear whether someone really believes it.
 
