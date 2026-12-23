@@ -674,7 +674,7 @@
    "title": "Output per person, cash and deposits",
    "subtitle": "Yearly, 1900 to 1913, 1907 = 100: real GDP per person in four countries, and cash and deposits in the United States; the third tab runs American output per person to 2025",
    "note": [
-    "Real GDP per person of these years is an estimate made long afterwards. Other reconstructions of American output put the fall of 1908 lower than the 12.6% shown here, so read it as the size of the shock and not to the decimal.",
+    "Real GDP per person of these years is an estimate made long afterwards. Other reconstructions of American output show a smaller fall in 1908 than the 12.6% shown here, so read it as the size of the shock and not to the decimal.",
     "Cash is M0, notes and coin including what banks hold in reserve. Deposits are M2 less M0.",
     "In the third tab, 2025 is the latest full year in the database. Between 1909 and 2025 only 1932, the worst year of the Great Depression, fell more than 1908, by 13.5%. In 2025 American output per person was 9.0 times its level of 1907."
    ],
