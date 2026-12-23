@@ -134,7 +134,7 @@ def main():
                 "source": NBER,
                 "note": [
                     "For each year of age, the expansions that had lasted at least that long, and the share of them that ended within the next twelve months; an expansion counts once for every year of a band it lived through. The expansion that began after the trough of April 2020 counts as not ended for the five full years it had lasted by December 2025.",
-                    f"Before 1945 only one expansion, from 1938 to 1945, lasted longer than five years. Rudebusch (2016) tested whether the chance of ending rose with age: before the Second World War it did, and after it a flat line could not be ruled out.",
+                    f"Before 1945 only one expansion, from 1938 to 1945, lasted longer than five years. Rudebusch (2016) tested whether the chance of ending rose with age: before the Second World War it did, and after it a flat line could not be ruled out. After 1945 the chance was 28% for expansions of three to five years and 24% for those older than five years.",
                 ],
             },
             {
