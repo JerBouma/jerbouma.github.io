@@ -4,7 +4,7 @@ seo_title: "Okun's Law Tested: US Growth and Unemployment Since 1961"
 date: 2029-10-02 15:00:00 +0200
 last_modified_at: 2027-10-07
 permalink: /articles/okuns-law-growth-unemployment
-excerpt: "In the 2010s US unemployment fell every year on modest growth, where Arthur Okun's equation of 1962 said it should rise. His link between growth and jobs still holds, but the growth it takes to keep unemployment steady fell from about 4% a year to about 2.4%."
+excerpt: "From 2011 to 2019 US unemployment fell every year on modest growth, where Arthur Okun's equation of 1962 said it should rise. His link between growth and jobs still holds, but the growth it takes to keep unemployment steady fell from about 4% a year to about 2.4%."
 description: "Okun's law tested on US data since 1961 and twenty countries. The growth that keeps unemployment steady fell from about 4% to 2.4%, and 2020 broke the rule."
 layout: single
 classes: wide-sidebar article-document
@@ -17,7 +17,7 @@ standfirst: "A growth forecast says little about jobs without a rule that links 
 key_points:
   - "Okun's equation of 1962 worked well for the two decades after it, on years he never saw."
   - "The growth that keeps US unemployment steady fell from about 4% a year before 1984 to about 2.4% since, mainly because the number of people looking for work grows more slowly."
-  - "In 2020 job support schemes kept unemployment in Europe far below what the rule gave, while in the United States it rose by more."
+  - "In 2020 job support schemes kept unemployment in Europe far below what the rule gave, while in the United States it rose by more than the rule gave."
 cover:
   image: /assets/images/articles/okuns-law-growth-unemployment/cover.jpg
   alt: "Painting of a dark iron rolling mill full of workers, some pushing a glowing bar of iron through the rollers while others wash themselves or eat at the side."
@@ -28,7 +28,7 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-From 2011 to 2019 the American economy grew by about 2.4% a year, and unemployment went down every single year, from almost 10% to under 4%. With the equation that Arthur Okun published in 1962 it should have gone up in each of those years.
+From 2011 to 2019 the American economy grew by about 2.4% a year, and unemployment went down every single year, from almost 10% to under 4%. According to the equation that Arthur Okun published in 1962, it should have gone up in each of those years.
 
 Does that mean Okun's law is wrong? No, the main idea holds: when an economy grows faster, unemployment falls, and in a recession it rises. What changed is the growth an economy needs just to keep unemployment where it is. In the United States that was about 4% a year before 1984 and about 2.4% since, leaving out the pandemic years.
 
@@ -36,7 +36,7 @@ Every scenario that goes from growth to jobs, and from jobs to defaults or house
 
 ## Okun's Equation Held for Two Decades After He Wrote It
 
-Okun worked for the Council of Economic Advisers and wanted to know how much the economy could produce with [unemployment at 4%](https://web.archive.org/web/20090816053208/http://cowles.econ.yale.edu/P/cp/p01b/p0190.pdf){:target="_blank"}. He compared growth and unemployment from 1947 to 1960 and found that without growth, unemployment rises, because more people come looking for work and each worker produces more every year. Every point of growth took 0.3 points off it, so at 4% growth a year unemployment stayed where it was. His line, drawn through years he had not seen:
+Okun worked for the Council of Economic Advisers and wanted to know how much the economy could produce with [unemployment at 4%](https://web.archive.org/web/20090816053208/http://cowles.econ.yale.edu/P/cp/p01b/p0190.pdf){:target="_blank"}. He compared growth and unemployment from 1947 to 1960 and found that without growth, unemployment rises, because more people come looking for work and each worker produces more every year. Every point of growth took 0.3 points off that rise, so at 4% growth a year unemployment stayed where it was. His line held up for two decades on years he had not seen:
 
 {% capture code_us %}
 ```python
@@ -68,11 +68,11 @@ turned_around = np.polyfit(early["Change"], early["Growth"], 1)[0]
 {% endcapture %}
 {% include ft-chart.html id="okl-us" src="/assets/data/article-charts.json" label="Growth and the change in unemployment in the United States, 1961 to 2025" code=code_us mcp="What were the yearly growth of real GDP and the yearly unemployment rate in the United States from 1960 to 2025?" %}
 
-**From 1961 to 1983 his equation missed the yearly change in unemployment by only about a third of a point, as well as a line fitted to those years afterwards.** After 1984 faster growth still came with falling unemployment, but most years lie below his line: unemployment did better than the same growth would have given in Okun's time, and the typical miss doubled.
+**From 1961 to 1983 his equation missed the yearly change in unemployment by only about a third of a point on average, which is as close as a line fitted to those years afterwards.** After 1984 faster growth still came with falling unemployment, but most years lie below his line: unemployment did better than his equation gave for the same growth, and the typical miss doubled.
 
 ## Unemployment Holds Steady at Much Lower Growth
 
-The rule has two parts: how strongly unemployment reacts to growth, and how much growth it takes before unemployment starts to fall. The second one moved, measured over the twenty years up to each year:
+The rule has two parts: how strongly unemployment reacts to growth, and how much growth it takes before unemployment starts to fall. The second part is the one that moved, seen over the twenty years up to each year:
 
 {% capture code_steady %}
 ```python
@@ -108,15 +108,15 @@ nine_years = parts.loc[2011:2019].mean()
 {% endcapture %}
 {% include ft-chart.html id="okl-steady" src="/assets/data/article-charts.json" label="Growth that keeps US unemployment unchanged, 1980 to 2025" code=code_steady mcp="What does Okun's law give for the United States on yearly data from 1961 to 2025 with a rolling window of 20 years, with the coefficient and the potential growth for every year?" %}
 
-**The growth that keeps unemployment steady has fallen step by step since Okun's time, to little more than half of the 4% a year he found.** The fall is too large to be chance.
+**The growth that keeps unemployment steady has fallen step by step since Okun's time, to about half of the 4% a year he found.** The fall is too large to be chance.
 
-Growth comes from more jobs and from more output per job. Output per job grew at roughly the same pace in both periods, but the number of jobs grew by 2.6% a year in the twenty years to 1980 and by less than 1% in the twenty years to 2025. With fewer new people looking for work, the economy needs fewer new jobs to give them one.
+Growth comes from more jobs and from more output per job. In the twenty years to 1980 the number of jobs grew by 2.6% a year, and in the twenty years to 2025 by less than 1%, while output per job grew at roughly the same pace in both. With fewer new people looking for work, the economy needs to add fewer jobs, and so to grow less, to keep unemployment where it is.
 
 The data also seems to say that unemployment now reacts about twice as strongly to growth as it used to. I wouldn't build on that, as it comes almost entirely from 2009 and the pandemic years.
 
 ## An Updated Rule Misses by Less
 
-Someone who used the rule all this time would have refitted it along the way, every year on the twenty years before it. Given the growth that actually happened, here is how both versions did:
+Someone who used the rule all this time would have updated it along the way, each year using the twenty years before it. Given the growth that actually happened, here is how both versions did:
 
 {% capture code_forecast %}
 ```python
@@ -146,13 +146,13 @@ no_change = compared["Actual"].abs().mean()
 {% endcapture %}
 {% include ft-chart.html id="okl-forecast" src="/assets/data/article-charts.json" label="Change in US unemployment and two versions of Okun's rule, 1981 to 2025" code=code_forecast mcp="What were the yearly growth of real GDP and the yearly unemployment rate in the United States from 1980 to 2025, and what does Okun's law with a rolling window of 20 years give for each year?" %}
 
-**Since 1981 the updated rule missed by about half a point of unemployment a year, a quarter less than Okun's own equation.** Simply assuming that unemployment won't change at all would have missed by about 0.8 points, so the rule adds something, but less than the neat line in a textbook suggests.
+**Since 1981 the updated rule has missed by about half a point of unemployment a year on average, a quarter less than Okun's own equation.** Simply assuming that unemployment won't change at all would have missed by about 0.8 points, so the rule adds something, but less than the neat line in a textbook suggests.
 
-Neither version saw the 2010s coming, when unemployment fell by almost 6 points where Okun's equation gave a rise. Output per job grew at about half its usual pace in those years, so modest growth still created many jobs. That is my reading, and the rule can't see it, as it knows growth and nothing else.
+Neither version saw the 2010s coming, when unemployment fell by almost 6 points while Okun's equation had it rising. Output per job grew at about half its usual pace in those years, so modest growth still created many jobs. That is my reading, and the rule can't see it, as it knows growth and nothing else.
 
 ## Spain's Unemployment Reacts Most and Japan's Least
 
-In every country faster growth comes with falling unemployment, but by very different amounts. How much unemployment falls for one point of extra growth, in twenty countries:
+In every country faster growth comes with falling unemployment, but by very different amounts. Here is how much unemployment falls for one point of extra growth in twenty countries:
 
 {% capture code_countries %}
 ```python
@@ -177,13 +177,13 @@ median = reaction.median()
 {% endcapture %}
 {% include ft-chart.html id="okl-countries" src="/assets/data/article-charts.json" label="Fall in unemployment per point of growth in twenty countries" code=code_countries mcp="What does Okun's law give on yearly data from 1980 to 2019 for the United States, Canada, the United Kingdom, Germany, France, Italy, Spain, the Netherlands, Belgium, Sweden, Norway, Denmark, Finland, Switzerland, Austria, Ireland, Portugal, Japan, Australia and New Zealand?" %}
 
-**A point of extra growth took almost a full point off unemployment in Spain and hardly anything in Japan.** In the typical country it was a little over a quarter of a point. Laurence Ball, Daniel Leigh and Prakash Loungani did this before me and called the law ["a strong and stable relationship in most countries"](https://ideas.repec.org/p/nbr/nberwo/18668.html){:target="_blank"}. For Spain they point at its many [temporary contracts](https://www.imf.org/en/publications/wp/issues/2016/12/31/okun-s-law-fit-at-50-40236){:target="_blank"}, and for Japan at the tradition of lifetime employment.
+**A point of extra growth took almost a full point off unemployment in Spain and hardly anything in Japan.** In the typical country it was a little over a quarter of a point. Laurence Ball, Daniel Leigh and Prakash Loungani did this before me and called the law ["a strong and stable relationship in most countries"](https://ideas.repec.org/p/nbr/nberwo/18668.html){:target="_blank"}. For Spain they point to its many [temporary contracts](https://www.imf.org/en/publications/wp/issues/2016/12/31/okun-s-law-fit-at-50-40236){:target="_blank"}, and for Japan to the tradition of lifetime employment.
 
-Using one number for several countries therefore doesn't work. A recession that costs many Americans their job can leave unemployment in Japan nearly unchanged, while output is lost there as well.
+Using one number for several countries therefore doesn't work. A recession that puts many Americans out of work can leave unemployment in Japan nearly unchanged, even though Japan loses output too.
 
 ## The Pandemic Broke the Rule in Both Directions
 
-In 2020 output fell sharply almost everywhere. What each country's own rule from 1980 to 2019 gave for that fall, against what happened to unemployment:
+In 2020 output fell sharply almost everywhere. Each country's own rule, based on 1980 to 2019, said how much unemployment should change after such a fall, and the outcomes were often far off:
 
 {% capture code_2020 %}
 ```python
@@ -211,17 +211,17 @@ compared = pd.DataFrame({
 
 **In Spain the rule gave a rise in unemployment of almost 12 points, and the actual rise was just over 1.** Governments paid firms to keep their staff at home, and by May 2020 such schemes supported [about 50 million jobs](https://blogs.lse.ac.uk/covid19/2020/08/05/its-time-to-target-job-retention-schemes-to-save-jobs-that-will-still-be-viable){:target="_blank"} in the OECD countries. The United States went the other way: unemployment rose by more than twice what its own rule gave.
 
-A rule fitted through that year learns the wrong lesson. Adding the years from 2020 roughly halves Spain's number, which says something about the furlough schemes and little about the next ordinary recession. I would leave 2020 and 2021 out.
+A rule that includes that year in its data learns the wrong lesson. Adding the years from 2020 roughly halves how strongly Spain's unemployment reacts to growth, which says something about the job support schemes and little about the next ordinary recession. I would leave 2020 and 2021 out.
 
-Many people also remember the rule the other way round, as Okun put it, with a point of unemployment costing about 3% of output. Asked directly, the data gives closer to 2%, as a loose link between two figures can't simply be flipped. Next to that, GDP is revised for years. American output per person in the year to the end of 2008 was first reported as down by less than 2%, and later by [almost 4%](https://www.frbsf.org/research-and-insights/publications/economic-letter/2014/04/okun-law-deviation-unemployment-recession/){:target="_blank"}, so part of the 'broken' law of those years was a first estimate that looked too good.
+Many people also remember the rule the other way round, as Okun put it, with a point of unemployment costing about 3% of output. Measured directly, as the output that goes with a point of unemployment, the data gives closer to 2%. A loose link between two figures can't simply be turned around. Next to that, GDP is revised for years. American output per person in the year to the end of 2008 was first reported as down by less than 2%, and later by [almost 4%](https://www.frbsf.org/research-and-insights/publications/economic-letter/2014/04/okun-law-deviation-unemployment-recession/){:target="_blank"}, so part of the 'broken' law of those years was a first estimate that looked too good.
 
 ## What This Means for a Recession Scenario
 
-For a scenario I would fit the rule per country, on years up to 2019, and then check the growth at which it keeps unemployment flat, because that number does most of the work. With American data since 1984 a year without growth adds about a point of unemployment, while Okun's own equation would still have unemployment rising at 2% growth.
+For a scenario I would fit the rule per country, on years up to 2019, and then check how much growth it needs to keep unemployment flat, because that number does most of the work. With American data since 1984 a year without growth adds about a point of unemployment, while Okun's own equation would still have unemployment rising at 2% growth.
 
 I would also put a margin around it. A typical miss is half a point a year, and in a recession it can be far more: in 2009 unemployment rose by 3.5 points, where the updated rule gave 2. Whether unemployment then feeds through to prices is a separate question, for which [the Phillips curve](/articles/phillips-curve-unemployment-inflation) is the usual tool.
 
-In 2025 the American economy grew by about 2% and unemployment went up by a quarter of a point, in line with a rule that needs 2.4% to keep it flat. What I would watch is the number of people who want to work. The slower it grows, the less growth it takes to keep unemployment low, and the less a low unemployment rate says about how the economy is doing.
+In 2025 the American economy grew by about 2% and unemployment went up by a quarter of a point, in line with a rule that needs 2.4% to keep it flat. What I would watch is the number of people who want to work. The more slowly that number grows, the less growth it takes to keep unemployment low, and the less a low unemployment rate says about how the economy is doing.
 
 ### Data and method
 

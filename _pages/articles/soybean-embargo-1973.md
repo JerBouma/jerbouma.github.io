@@ -23,13 +23,13 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In the summer of 1973 Americans were angry about what they paid at the butcher. Prices had been under government control in one form or another since August 1971, when President Nixon froze wages and prices and cut the last link between the dollar and gold, and food was the part of the shopping bill that the rules did not manage to hold. Farmers who kept chickens, pigs and cattle blamed the cost of feed, and the most valuable part of that feed came from soybeans. On 27 June 1973 the United States, which grew most of the world's soybeans, stopped selling them abroad.
+In the summer of 1973 Americans were angry about what they paid at the butcher. Prices had been under government control in one form or another since August 1971, when President Nixon froze wages and prices and cut the last link between the dollar and gold. Food was the part of the shopping bill that the controls did not manage to hold down. Farmers who kept chickens, pigs and cattle blamed the price of feed, and the most valuable part of that feed came from soybeans. On 27 June 1973 the United States, which grew most of the world's soybeans, stopped selling them abroad.
 
 Why would the largest exporter of a crop turn its own customers away, and did it work? This is the story of a ban that lasted only days in its strictest form, and of a customer on the other side of the Pacific that decided never to depend on one supplier again.
 
 ## A Quiet Crop Became the Scarcest Thing on the Farm
 
-For more than a decade soybeans had been a dull market, with a price that hardly moved from one year to the next. Then three things came together around 1972. The Soviet Union bought American wheat, feed grains and soybeans on a scale nobody had expected, which I describe in [how the Soviet grain deal of 1972 tripled the price of wheat](/articles/soviet-grain-deal-1972). An El Niño off the coast of Peru ruined the anchovy catch that winter, and fish meal was the other large source of protein in animal feed. Next to that, the dollar had been devalued, which made American crops cheaper for anyone paying in yen or marks.[^seventies] The price of soybeans month by month, and next to wheat and maize:
+For more than a decade soybeans had been a dull market, with a price that hardly moved from one year to the next. Then three things came together around 1972. The Soviet Union bought American wheat, feed grains and soybeans on a scale nobody had expected, which I describe in [how the Soviet grain deal of 1972 tripled the price of wheat](/articles/soviet-grain-deal-1972). An El Niño, a warming of the sea off the coast of Peru, ruined the anchovy catch that winter, and fish meal was the other large source of protein in animal feed. Next to that, the dollar had been devalued, which made American crops cheaper for anyone paying in yen or marks.[^seventies] The price of soybeans month by month, and next to wheat and maize:
 
 {% capture code_prices %}
 ```python
@@ -60,7 +60,7 @@ Wheat and maize also became far more expensive, but they had their own peaks lat
 
 ## Shoppers Felt It at the Meat Counter
 
-The price of feed reached the American shopper through meat, eggs and milk. Nixon had won a second term the autumn before, and by the spring the Senate's Watergate hearings were on television. In the middle of June he went on television himself and froze almost all prices for up to 60 days. Raw farm products at the farm were left out, and so were rents. In the same speech he said he wanted the power to limit exports of food, because "we will not let foreign sales price meat and eggs off the American table".[^nixon] Food next to the other prices:
+The price of feed reached the American shopper through meat, eggs and milk. Nixon had won a second term the autumn before, and by the spring the Senate's Watergate hearings were on television. In the middle of June he went on television himself and froze almost all prices for up to 60 days. Raw farm products sold by farmers were left out, and so were rents. In the same speech he said he wanted the power to limit exports of food, because "we will not let foreign sales price meat and eggs off the American table".[^nixon] Food next to the other prices:
 
 {% capture code_food %}
 ```python
@@ -87,11 +87,11 @@ months_above_june_1973 = data.index[data["Food"] > data.loc["1973-06", "Food"]]
 {% endcapture %}
 {% include ft-chart.html id="soy-food" src="/assets/data/article-charts.json" label="Consumer price inflation in the United States for food, all items, and all items less food and energy, change on the same month a year earlier, January 1972 to December 1975" code=code_food mcp="What was the monthly year-on-year consumer price inflation in the United States for food, for all items and for all items less food and energy from January 1972 to December 1975, and in which month was food inflation highest?" %}
 
-**When the ban came, food prices were rising about four times as fast as the prices of everything else other than energy.**
+**When the ban came, food prices were rising about four times as fast as prices outside food and energy.**
 
-A year earlier the two had risen at about the same pace, so almost all of the extra inflation came from the grocery bill. The freeze made the problem worse for the farmer in the middle. He bought soybean meal at a free price and sold his pigs and chickens into a chain where prices were fixed. The ban on soybean exports was the attempt to bring that free price down.
+A year earlier the two had risen at about the same pace, so almost all of the extra inflation came from the grocery bill. The freeze made the problem worse for the farmer in the middle. He bought soybean meal at a free price and sold his pigs and chickens into a chain where prices were fixed. The ban on soybean exports was an attempt to bring that free price down.
 
-It was also put together in a hurry. Within a week the full embargo was lifted and replaced by a system of export licences, and a few days after that the licences were extended to dozens of other farm goods.[^frus] None of it held food prices. When the freeze ended later that summer, the rises that had been held back came through at once, and by the end of 1973 food cost about a fifth more than a year earlier.
+It was also put together in a hurry. Within a week the full embargo was lifted and replaced by a system of export licences, and a few days after that the licences were extended to dozens of other farm goods.[^frus] None of it held food prices down. When the freeze ended later that summer, the rises that had been held back came through at once, and by the end of 1973 food cost about a fifth more than a year earlier.
 
 ## The Feed Shortage Peaked After the Ban
 
@@ -121,9 +121,9 @@ meal_fall = meal["1973-09"] / meal["1973-07"] - 1
 
 **Soybean meal, the part that goes to the animals, became more expensive still in the month after the ban, and then lost almost two thirds of its price by September.**
 
-The beans themselves had already turned, and in July they cost almost a third less than in June. In an ordinary month the meal and oil from a tonne of beans sell for about what the tonne costs, with a little over for the crusher, but that July the products were worth far more than the beans. These are prices in Rotterdam, so they show what European buyers paid. I read the gap as a shortage of feed that was ready to use, more than of beans, in the weeks after the ban. That is my reading of two lines, and the data says nothing about who paid the difference.
+The beans themselves had already turned, and in July they cost almost a third less than in June. In an ordinary month the meal and oil from a tonne of beans sell for about what the tonne costs, with a little over for the crusher, but that July the products were worth far more than the beans. These are European prices, so they show what buyers there paid. I read the gap as a sign that, in the weeks after the ban, Europe was shorter of ready-made feed than of beans. That is my reading of two lines, and the data says nothing about who paid the difference.
 
-By September the gap was gone, and the reason was in the fields. The harvest of 1973 turned out larger than expected, and by the autumn the administration had ended the controls and reinstated the contracts.[^farmdoc] The ban and the fall in price happened in the same weeks, and these prices cannot say more than that. With a harvest of that size the price would probably have come down without a ban.
+By September the gap was gone, and the reason was in the fields. The harvest of 1973 turned out larger than expected, and by the autumn the administration had ended the controls and let the export contracts go ahead again.[^farmdoc] The ban and the fall in price happened in the same weeks, and these prices cannot say more than that. With a harvest of that size the price would probably have come down without a ban.
 
 ## Japan Went Looking for Another Supplier
 
@@ -163,13 +163,13 @@ share_of_june_1973 = data.loc["2025-12", "After inflation"] / data.loc["1973-06"
 
 In December 2025 soybeans cost $440 a tonne. That is less than in June 1973 even in dollars of the day, and after inflation it is about an eighth of the price at the time of the ban.
 
-Bigger harvests are one reason the price never came back. The other is that the buyers made sure of other sellers. Japan was the largest customer. It imported almost all the soybeans it used, for tofu, miso and soy sauce as much as for feed, and nine in ten came from American farmers.[^farmdoc] The day after the ban the embassy in Tokyo reported the Japanese government's "deep concern" and "increased talk in Japan of need to diversify sources of supply". Inside the White House, a member of the National Security Council staff warned Henry Kissinger in early July that Japan and Europe would "almost certainly take new measures to increase their self sufficiency and to develop new sources".[^frus]
+Bigger harvests are one reason the price, after inflation, never came back. The other is that the buyers made sure of other sellers. Japan was the largest customer. It imported almost all the soybeans it used, for tofu, miso and soy sauce as much as for feed, and nine in ten of those beans came from American farmers.[^farmdoc] The day after the ban the embassy in Tokyo reported the Japanese government's "deep concern" and "increased talk in Japan of need to diversify sources of supply". Inside the White House, a member of the National Security Council staff warned Henry Kissinger in early July that Japan and Europe would "almost certainly take new measures to increase their self sufficiency and to develop new sources".[^frus]
 
 Japan did. In 1974 it set up its international cooperation agency, which went on to invest in soybean farming in the Cerrado, the savannah of central Brazil, in a programme that ran for about twenty years. In 2013 Brazil shipped more soybeans than the United States for the first time.[^farmdoc] The embargo is one cause of that among several. Brazil had the land, and the summer of 1973 had shown what the crop could earn. But a few days without American soybeans gave Japan a very good reason to help.
 
 ## Then and Now: Indonesia Banned Its Palm Oil at the Top
 
-Almost fifty years later the same decision was taken in Jakarta. Indonesia is the largest producer and exporter of palm oil. After Russia invaded Ukraine in February 2022, the prices of all cooking oils went up, palm oil reached a record that spring, and cooking oil became expensive in Indonesian shops. In late April President Joko Widodo banned exports of cooking oil and its raw materials.[^ban] Less than four weeks later he announced that exports would open again, and named the 17 million people who work in the palm oil industry as one of the reasons.[^reopen] Both prices, counted in months from the month of the ban:
+Almost fifty years later the same decision was taken in Jakarta. Indonesia is the largest producer and exporter of palm oil. After Russia invaded Ukraine in February 2022, the prices of all cooking oils went up, palm oil reached a record that spring, and cooking oil became expensive in Indonesian shops. In late April President Joko Widodo banned exports of cooking oil and its raw materials.[^ban] Less than four weeks later he announced that exports would open again, and named the 17 million people who work in the palm oil industry as one of the reasons.[^reopen] Soybeans in 1973 and palm oil in 2022, counted in months from the month of each ban:
 
 {% capture code_bans %}
 ```python
@@ -202,7 +202,7 @@ fall_to_july_2022 = palm["2022-07"] / palm["2022-04"] - 1
 
 **Palm oil lost more than a third of its price in the three months after the ban, much like soybeans in 1973.**
 
-The two bans have their timing in common. Each came within weeks of the highest price, each was withdrawn soon after, and each was followed by a fall that it cannot take the credit for. Soybeans fell with a large harvest. Palm oil fell together with soybean oil and sunflower oil, which nobody had banned. A government that stops exports at the top gets the blame abroad for the shortage and little of the relief at home, because the relief was coming anyway.
+The two bans have their timing in common. Each came within weeks of the highest price, each was withdrawn soon after, and each was followed by a fall that it cannot take the credit for. Soybeans fell with a large harvest. Palm oil fell together with soybean oil and sunflower oil, which nobody had banned. A government that stops exports at the top gets the blame abroad for the shortage and earns little credit at home, because the relief was coming anyway.
 
 For a professional there are two things to watch when a food price runs up like this. The first is food inflation in the exporting country against the rest of its prices: once that gap gets wide, a government starts to weigh its own voters against its customers abroad. The second is where the importers put their money afterwards, which shows up years later and in other statistics than prices. The peak price of 1973 lasted one month, and the soybean fields that Japan helped to pay for in Brazil were planted over the twenty years after it.
 

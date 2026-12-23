@@ -1316,7 +1316,7 @@
    "note": [
     "The VIX is the 30-day volatility implied by S&P 500 option prices, annualised. Realised volatility is the square root of the average squared daily log return in the calendar month, times 252, with no mean taken off, as in a variance swap.",
     "On a daily basis, with the 21 trading days after each close, the VIX was above the volatility that followed on 86% of the 9,045 trading days from January 1990 to November 2025.",
-    "Daily, the VIX averaged 19.5 and the volatility that followed 15.4, a gap of 4.1 points. In variance (volatility squared, a VIX of 20 is 400 points) the gap was 112 points on an average day: 175 from 1990 to 1999, 95 to 97 in the two decades after, and 62 from 2020 to 2025. The realised variance was 72% of the VIX squared on average and 53% in the median."
+    "Daily, the VIX averaged 19.5 and the volatility that followed 15.4, a gap of 4.1 points. In variance (volatility squared; a VIX of 20 is 400 points) the gap was 112 points on an average day: 175 from 1990 to 1999, 95 to 97 in the two decades after, and 62 from 2020 to 2025. The realised variance was 72% of the VIX squared on average and 53% in the median."
    ],
    "source": "Cboe, VIX Index, and S&P Dow Jones Indices, S&P 500 (daily closes) via Yahoo Finance, data to 31 December 2025"
   },

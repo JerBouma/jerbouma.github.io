@@ -26,11 +26,11 @@ cover:
 
 On Friday 13 August 1971 Richard Nixon took fifteen advisers to Camp David, the presidential retreat in Maryland, for a weekend of talks. Among them were the Treasury Secretary John Connally, the chairman of the Federal Reserve Arthur Burns and a Treasury official called Paul Volcker, who would run the Fed himself later in the decade. On Sunday evening Nixon went on television and said he had directed Connally "to suspend temporarily the convertibility of the dollar into gold".[^speech] Until that evening a foreign central bank could hand in $35 and receive an ounce of gold. The suspension was never lifted.
 
-Since the end of the Second World War the money of the Western world had rested on that promise. The large currencies were fixed to the dollar, and the dollar was fixed to gold. What happened to exchange rates, to gold and to prices once the anchor was gone? Nobody designed what came next. It was what remained when the promise could no longer be kept.
+Since the end of the Second World War the money of the Western world had rested on that promise. The large currencies were fixed to the dollar, and the dollar was fixed to gold. What happened to exchange rates, to gold and to prices once that anchor was gone? Nobody had designed what came next. It was simply what remained when the promise could no longer be kept.
 
 ## A Promise Backed by Less Gold Every Year
 
-The rules were agreed at Bretton Woods, in New Hampshire, in 1944. Each country held its currency at a fixed rate to the dollar by buying and selling dollars, and the United States exchanged the dollars of foreign central banks for gold. Reserves are what a country holds for that purpose: gold, foreign currency and its claims on the International Monetary Fund. The reserves of the three largest economies in the system:
+The rules were agreed at Bretton Woods, in New Hampshire, in 1944. Each country held its currency at a fixed rate to the dollar by buying and selling dollars, and the United States exchanged the dollars of foreign central banks for gold. Reserves are what a country holds for that purpose, namely gold, foreign currency and its claims on the International Monetary Fund. The reserves of the three largest economies in the system:
 
 {% capture code_reserves %}
 ```python
@@ -57,13 +57,13 @@ current_account = current_account.loc["1960":"1975"]
 
 **In 1971 alone Japan's reserves tripled, while America's had shrunk by a quarter since 1960.**
 
-The dollars that left the United States through its spending, lending and investing abroad ended up at the central banks that had to buy them to hold their rates. Already by 1961 there were more dollars abroad than the American government had gold to pay for them,[^smithsonian] so the promise could only be kept as long as the holders did not all use it. In the summer of 1971 they started to. Traders sold dollars for D-marks and yen because a revaluation looked likely, and central banks turned dollars into American gold at a fast pace. Nixon blamed "international money speculators", but every dollar a central bank bought was one more claim on a shrinking stock of gold.
+Dollars left the United States through its spending, lending and investing abroad. Many ended up at foreign central banks, which had to buy them to hold their rates. Already by 1961 there were more dollars abroad than the American government could cover with its gold,[^smithsonian] so the promise could only be kept as long as the holders did not all use it. In the summer of 1971 they started to. Traders sold dollars for D-marks and yen because it looked likely that both would be revalued, meaning fixed at a higher value, and central banks turned dollars into American gold at a fast pace. Nixon blamed "international money speculators", but every dollar a central bank bought was one more claim on a shrinking stock of gold.
 
 A country with ordinary reserves loses a fixed rate when they run out, as [Mexico did in December 1994](/articles/tequila-crisis-1994). The country that issues the reserve currency loses it in another way, when the rest of the world holds more of that currency than it wants.
 
 ## Gold Already Had Two Prices
 
-From 1961 eight central banks sold gold together in London to keep the price there at the official level. After Britain devalued the pound in November 1967 and France left the group, the pool collapsed in March 1968, and from then on gold had two prices: one between central banks and one for everybody else. The two prices of gold, from the years when they were still the same:
+From 1961 eight central banks pooled their gold and sold it in London to keep the price there at the official level. France left this gold pool, and Britain devalued the pound in November 1967. In March 1968 the pool collapsed. From then on gold had two prices: one between central banks and one for everybody else. The two prices of gold, from the years when they were still the same:
 
 {% capture code_gold %}
 ```python
@@ -94,7 +94,7 @@ december_2025 = gold_to_2025["2025-12"], gold_to_2025["2025-12"] / 35
 
 **Three years before the speech, an ounce in London already cost more than the Treasury asked for it.**
 
-In the month of the speech gold cost about $43 in London. A central bank that could get an ounce for $35 in Washington had every reason to ask, and the Treasury had every reason to stop answering. After August 1971 the official price was a number in the books. It was raised twice, and nobody could buy at either level.
+In the month of the speech gold cost about $43 in London. A central bank that could get an ounce for $35 in Washington had every reason to ask for it, and the Treasury had every reason to stop saying yes. After August 1971 the official price was only a number in the books. It was raised twice, and nobody could buy at either level.
 
 Without the link, gold became what people bought when they doubted the dollar. At its peak in January 1980 the monthly price was close to twenty times the old $35. The rise was far larger than American inflation over those years. My reading is that a price held down for decades had catching up to do, and that the last year of the rise, when gold nearly tripled, looks more like a rush than a revaluation.
 
@@ -102,7 +102,7 @@ The rush did not last. Gold spent most of the 1980s and 1990s falling, and in 19
 
 ## A Deal at the Smithsonian That Lasted a Year
 
-The speech held more than the gold window. Nixon also put "an additional tax of 10 percent" on imports, meant to push the trading partners into raising the value of their currencies.[^irwin] D-marks and yen per dollar, with the spring of 1971 set to 100:
+The speech did more than close the gold window, the place where foreign central banks exchanged their dollars. Nixon also put "an additional tax of 10 percent" on imports, meant to push the trading partners into raising the value of their currencies.[^irwin] D-marks and yen per dollar, with the spring of 1971 set to 100:
 
 {% capture code_dollar %}
 ```python
@@ -134,7 +134,7 @@ The new rates held for little over a year. In February 1973, with the currency m
 
 ## Every Day Became a Day for Currency Risk
 
-Under fixed rates the D-mark moved within a narrow band, and a change came as one large step every few years. To see what floating meant from day to day, I took the change of each rate from one trading day to the next, without its sign, and averaged that per year:
+Under fixed rates the D-mark moved within a narrow band, and larger changes came as a single step every few years. To see what floating meant from day to day, I measured how far each rate moved from one trading day to the next, up or down, and averaged that per year:
 
 {% capture code_moves %}
 ```python
@@ -164,7 +164,7 @@ days_above_one_percent = (fixed > 0.01).sum(), (floating > 0.01).sum()
 
 **On an ordinary day the D-mark moved about fifteen times as much against the dollar as it had in the 1960s.**
 
-For a company or an investor this was the real change of regime. Before 1971 the exchange rate was the government's problem. After 1973 it was a risk in every invoice, every foreign order and every foreign bond, and somebody had to carry it or pay to hedge it. The movement did not fade as markets got used to floating either. The D-mark's most restless year in the chart is 1981, eight years after the float started.
+For a company or an investor this was the real change of regime. Before 1971 the exchange rate was the government's problem. After 1973 it was a risk in every invoice, every foreign order and every foreign bond, and somebody had to carry that risk or pay to insure against it. The movement did not fade as markets got used to floating either. The D-mark's most restless year in the chart is 1981, eight years after the float started.
 
 ## Inflation Became Each Country's Own Choice
 
@@ -201,11 +201,11 @@ real = (1 + nominal) * price_ratio - 1
 
 The freeze did slow inflation for a while, but by the end of 1974 it was in double digits, and it went higher still in 1980. My reading is that the freeze moved the timing of price rises and left their size alone. The data can't separate the end of the gold link from the oil crises and the monetary policy of those years.
 
-What the float did change is that inflation became a national choice, and Japan's prices rose faster still than American ones. Under fixed rates differences of that size end in a devaluation crisis every few years. With floating rates they went into the exchange rate a little every day. Prices explain only part of the dollar's fall, though. After the difference in inflation, a dollar still bought more than a third fewer German goods at the end of 1979 than in the week of the speech, which is the revaluation the United States had asked its partners for in 1971 and got from the market instead.
+What the float did change is that inflation became a national choice, and countries chose differently, with Japan's prices rising faster still than American ones. Under fixed rates, differences of that size end in a devaluation crisis every few years. With floating rates they fed into the exchange rate a little every day. Prices explain only part of the dollar's fall, though. Even after allowing for the difference in inflation, a dollar bought more than a third fewer German goods at the end of 1979 than in the week of the speech. That is the revaluation the United States had asked its partners for in 1971, and in the end it came from the market.
 
 ## Then and Now: China Chose Its Own Pace
 
-The position of Germany and Japan in 1971 came back three decades later. China held its currency fixed to the dollar, its exports grew quickly after [it joined the World Trade Organization](/articles/china-wto-accession), and its central bank bought the dollars that came in. The yuan, China's reserves and its current account:
+The position of Germany and Japan in 1971 came back three decades later. China held its currency fixed to the dollar, its exports grew quickly after [it joined the World Trade Organization](/articles/china-wto-accession), and its central bank bought the dollars that came in. The yuan, China's reserves and its current account, which sets what a country earns abroad against what it pays:
 
 {% capture code_yuan %}
 ```python
@@ -236,11 +236,11 @@ current_account = current_account.loc["2000":"2008"]
 
 **From the summer of 2005, China let the yuan rise against the dollar by about a sixth in three years.**
 
-The pressure looked familiar. China ran a large surplus and the United States a large deficit, and as in 1971 the country with the deficit wanted the country with the surplus to revalue. Members of Congress reached for the same tool as Nixon: early in 2005 a bill in the Senate proposed a duty on Chinese goods until China did.[^senate]
+The pressure looked familiar. China ran a large surplus on that balance and the United States a large deficit, and as in 1971 the country with the deficit wanted the country with the surplus to revalue. Members of Congress reached for the same tool as Nixon: early in 2005 a bill in the Senate proposed a duty on Chinese goods until China did.[^senate]
 
-The outcome differs in who kept control. In 1973 Germany and Japan gave up buying dollars and the market set the rate. China went on buying them and set the pace itself, a small step at a time, and in the summer of 2008 it held the yuan still again. That is why its reserves tripled while its currency rose. A managed exit costs reserves, and those were exactly what Germany and Japan were no longer willing to pile up.
+The difference lies in who kept control. In 1973 Germany and Japan gave up buying dollars and the market set the rate. China went on buying them and set the pace itself, a small step at a time, and in the summer of 2008 it held the yuan still again. That is why its reserves more than doubled while its currency rose. Leaving a fixed rate slowly means buying ever more dollars, and that is exactly what Germany and Japan were no longer willing to do.
 
-For someone who has to judge whether a fixed rate will hold, 1971 gives three things to look at, and none of them is the rate itself. The first is the reserves of the country that holds the peg, because a rate under pressure shows up there long before it shows in the rate. The second is a market price next to the official one, as gold in London was from 1968. The third is the difference in inflation, which sets how far a rate has to move in the end. Two episodes do not make a rule, and the second ends with the yuan fixed again.
+For anyone who has to judge whether a fixed rate will hold, 1971 gives three things to look at, and none of them is the rate itself. The first is the reserves of the country that holds the peg, because a rate under pressure shows up there long before it shows in the rate. The second is a market price next to the official one, as gold in London was from 1968. The third is the difference in inflation, which sets how far a rate has to move in the end. Two episodes do not make a rule, and the second ends with the yuan fixed again.
 
 [^speech]: [Richard Nixon, address to the nation on the new economic policy, 15 August 1971](https://www.presidency.ucsb.edu/documents/address-the-nation-outlining-new-economic-policy-the-challenge-peace){:target="_blank"}
 [^goldwindow]: [Federal Reserve History, Nixon ends convertibility of US dollars to gold](https://www.federalreservehistory.org/essays/gold-convertibility-ends){:target="_blank"}

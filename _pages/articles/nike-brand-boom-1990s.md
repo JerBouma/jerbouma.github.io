@@ -13,7 +13,7 @@ collection: article
 tags: [Fundamental Analysis, Company History]
 share: true
 series: company
-standfirst: "Phil Knight started out selling running shoes from the boot of his car at track meets in Oregon. It never made its own shoes, and in the 1980s and 1990s it found out how far a brand alone could carry a company, and how quickly the same brand could go out of fashion."
+standfirst: "Phil Knight started out selling running shoes from the boot of his car at track meets in Oregon. His company left the making of shoes to others, and in the 1980s and 1990s it found out how far a brand alone could carry a company, and how quickly the same brand could go out of fashion."
 cover:
   image: /assets/images/articles/nike-brand-boom-1990s/cover.jpg
   alt: "A basketball backboard and hoop on a court in front of a large block of flats in pastel blue, green, yellow and orange, with washing hanging from the windows and palm trees along the bottom."
@@ -26,13 +26,13 @@ cover:
 
 In the spring of 1987 Reebok's sales were still growing at a sprinter's pace. The Massachusetts company had made its name with a soft leather shoe for aerobics, the exercise classes that had filled with women earlier in the decade.[^reebok] Nike, the running shoe company from Oregon, had not taken aerobics seriously. By then Reebok sold more shoes in America than Nike did, and Nike's revenue for the year to May 1987 fell below $1 billion.
 
-How did a company that made no shoes of its own win that lead back and then grow to more than ten times its size? It put its money into the brand. It signed Michael Jordan, gave the shoes a slogan people remembered, and had them made by contract factories in Asia, so most of what it spent went into design and advertising. By fiscal 1998 its revenue was more than $9.5 billion. Then shoppers turned to other shoes, Asia fell into a crisis, and the shares lost more than half their value. For anyone reading the accounts of a brand company, the slump shows where to look first when fashion turns. The figures are Nike's yearly accounts from fiscal 1986 and its share price against the S&P 500 from the end of 1984.
+How did a company that made almost none of its own shoes win that lead back and then grow to more than ten times its size? It put its money into the brand. It signed Michael Jordan, gave the shoes a slogan people remembered, and had them made by contract factories in Asia, so most of what it spent went into design and advertising. By fiscal 1998, the year to May 1998, its revenue was more than $9.5 billion. Then shoppers turned to other shoes, Asia fell into a crisis, and the shares lost more than half their value. For anyone reading the accounts of a brand company, the slump shows where to look first when fashion turns. The figures are Nike's yearly accounts from fiscal 1986 and its share price against the S&P 500 from the end of 1984.
 
 ## Jordan and a Slogan Turned the Sales Around
 
 Phil Knight, a runner, and Bill Bowerman, his coach at the University of Oregon, started the business in 1964 by importing running shoes from Japan. They began selling shoes under the Nike name in 1972 and listed the company on the stock market in December 1980. The running boom of the 1970s carried it to the top of the American market. Then the aerobics boom passed it by, and in fiscal 1987 its sales fell by almost a fifth.
 
-Two decisions changed that. In 1984 Nike signed Michael Jordan, a rookie with the Chicago Bulls, and in the spring of 1985 it put a shoe with his name on sale. In 1988 its advertising agency, Wieden+Kennedy in Portland, came up with "Just Do It".[^jdi] The adverts sold the idea of being an athlete as much as the shoes, to people who would never play a game in them. The revenue showed it from the next year:
+Two decisions changed that. In 1984 Nike signed Michael Jordan, a rookie with the Chicago Bulls, and in the spring of 1985 it put a shoe with his name on sale. In 1988 its advertising agency, Wieden+Kennedy in Portland, came up with "Just Do It".[^jdi] The adverts sold the idea of being an athlete as much as the shoes, to people who would never play a game in them. Within a few years the sales had turned around:
 
 {% capture code_revenue %}
 ```python
@@ -84,13 +84,13 @@ operating_margin = income["Operating Income"] / income["Revenue"]
 {% endcapture %}
 {% include ft-chart.html id="nkb-margin" src="/assets/data/article-charts.json" label="Gross and operating margin of Nike, fiscal years 1986 to 2000 and 1986 to 2025" code=code_margin mcp="What were the gross margin and the operating margin of Nike (NKE) for each fiscal year from 1985 to 2025, from FinancialModelingPrep?" %}
 
-**Nike's gross margin rose from about a third of sales in fiscal 1987 to about 42% in fiscal 1997.** My reading is that people paid more for a shoe with the swoosh on it, while the factories were paid by the pair; the accounts show the margin, not the prices. A shoe company that owns its factories has to keep them busy in a bad year, and Nike could order less. It had much less say over how many of its shoes the shops still had on their shelves.
+**Nike's gross margin rose from about a third of sales in fiscal 1987 to about 42% in fiscal 1997.** My reading is that people paid more for a shoe with the swoosh on it, while the factories were paid by the pair; the accounts show the margin, not the prices. A shoe company that owns its factories has to keep them busy in a bad year, but Nike could simply order less. It had much less say over how many of its shoes the shops still had on their shelves.
 
 ## Shoppers Moved On, and the Shares Halved
 
 By the end of 1997 the young people who bought Nike's shoes were buying hiking boots and leather walking shoes instead, a change the shoe trade called the "brown shoe" trend. At the same time the Asian financial crisis hit the region Nike had counted on for its next stage of growth. Shops in Asia, and then in America and Europe, were left with too many Nikes, and they sold them off at a discount.[^brown]
 
-Nike reports its futures orders, the shoes and clothes that shops have ordered for delivery in the coming months, and at the end of May 1998 they were about a seventh lower than a year earlier.[^tenk] In fiscal 1998 its net income halved, and it cut jobs. The operating margin, what is left after advertising, staff and offices as well, fell from about 15% to about 9%.
+Nike reports its futures orders, which are the shoes and clothes that shops have ordered for delivery in the coming months. At the end of May 1998 they were about a seventh lower than a year earlier.[^tenk] In fiscal 1998 its net income halved, and it cut jobs. The operating margin, what is left of each dollar of sales once advertising, staff and offices are paid for too, fell from about 15% to about 9%.
 
 The share price had moved first:
 
@@ -110,7 +110,7 @@ to_2000 = rebased.loc[:"2000-12-31"]
 {% endcapture %}
 {% include ft-chart.html id="nkb-price" src="/assets/data/article-charts.json" label="Share price of Nike against the S&P 500 from 31 December 1984, to 2000 and to 2025" code=code_price mcp="What were the closing prices of Nike (NKE) and the S&P 500 (^GSPC) at the end of each year from 1984 to 2025, from Yahoo Finance?" %}
 
-**From its record on 13 February 1997 to its low in September 1998, Nike's share price fell by almost three fifths, while the S&P 500 rose by about a fifth.** Before that, the shares had risen about 77-fold from the end of 1984, when Nike was losing to Reebok, against about fivefold for the market. The price had assumed that the growth would go on, and it fell through 1997 and 1998 as the growth slowed and then stopped.
+**From its record on 13 February 1997 to its low in September 1998, Nike's share price fell by almost three fifths, while the S&P 500 rose by about a fifth.** Before that, the shares had risen about 77-fold from the end of 1984, when Nike was losing to Reebok, far more than the market. The price had assumed that the growth would go on, and it fell through 1997 and 1998 as the growth slowed and then stopped.
 
 The business itself held up better than the shares. Revenue dipped for one year, and by fiscal 2000 the gross margin was back at its old level. By the end of 2000 the shares were still about a quarter below their 1997 record.
 
@@ -118,7 +118,7 @@ The brand kept growing for a long time after that. In fiscal 2025, the year to M
 
 ## Then and Now: Crocs and Its One Shoe
 
-Crocs, from Colorado, sold a foam clog with holes in it, first meant for boating. It listed on the stock market on 8 February 2006, and for two years the clog was everywhere. Its revenue went from about $110 million in 2005 to almost $850 million in 2007. In 2008 shoppers had had enough, shops were left with clogs they couldn't sell, and Crocs wrote down the value of its own unsold stock. It made a loss of about $185 million that year.[^crocs]
+Crocs, from Colorado, sold a foam clog with holes in it, first meant for boating. The company listed on the stock market in February 2006, and for two years the clog was everywhere. Its revenue went from about $110 million in 2005 to almost $850 million in 2007. In 2008 shoppers had had enough, shops were left with clogs they couldn't sell, and Crocs wrote down the value of its own unsold stock. It made a loss of about $185 million that year.[^crocs]
 
 The shares rose fivefold and then lost almost everything:
 
@@ -146,7 +146,7 @@ crocs = income[["Revenue", "Net Income"]].loc["2005":"2009"] / 1e6
 
 **From its record on 31 October 2007 to its low in November 2008, Crocs' share price fell by about 99%.** Part of that was the financial crisis, but the S&P 500 lost about half in the same months. At the end of 2009 the shares were still well below their first-day price.
 
-Nike and Crocs both sold a brand made by other companies' factories, and both found out that shoppers can drop a brand much faster than a company can stop shipping it. A professional following such a company would watch its orders, its stock of unsold goods against its sales, and its gross margin as the first sign of discounting.
+Nike and Crocs both sold a brand, and both found out that shoppers can drop a brand much faster than a company can stop shipping it. A professional following such a company would watch its orders and how its stock of unsold goods compares with its sales, and would treat a falling gross margin as the first sign of discounting.
 
 [^reebok]: [Mark Clayton, "Sales of Reebok's fashionable sneakers still run at sprinter's pace", The Christian Science Monitor, 1 May 1987](https://proof.csmonitor.com/1987/0501/frebok.html){:target="_blank"}
 [^jdi]: [Sophie Peel, "1988: Just Do It", Willamette Week, 12 November 2024](https://www.wweek.com/culture/2024/11/12/1988-just-do-it/){:target="_blank"}

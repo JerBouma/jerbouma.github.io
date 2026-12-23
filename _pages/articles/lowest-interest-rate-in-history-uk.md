@@ -24,7 +24,7 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In the winter of 2008 and 2009 Britain was in recession. Lehman Brothers had failed in September, confidence in the world economy had collapsed with it, financial markets had stopped working properly and banks were lending far less. The Bank of England had been cutting its rate since October, meeting after meeting. On Thursday 5 March 2009 its Monetary Policy Committee voted unanimously to cut Bank Rate to 0.5%, and at the same meeting to start creating money to buy bonds.[^minutes]
+In the winter of 2008 and 2009 Britain was in recession. The American investment bank Lehman Brothers had failed in September and confidence in the world economy had collapsed with it. Financial markets had stopped working properly and banks were lending far less. The Bank of England had been cutting its rate since October, meeting after meeting. On Thursday 5 March 2009 its Monetary Policy Committee voted unanimously to cut Bank Rate to 0.5%, and at the same meeting to start creating money to buy bonds.[^minutes]
 
 The Bank was founded in 1694, and its rate had never been that low. What did such a record mean for the people who borrowed and saved at other rates, and how long would it last?
 
@@ -69,7 +69,7 @@ years_at_2_percent = bank_rate.loc[:2008][bank_rate.loc[:2008] == 0.02].index
 
 **Before 2009, no year had ended with the rate below 2%.**
 
-For more than a century, through most of the 1700s and into the 1820s, the rate was 5%. That was the most the usury laws allowed any lender to charge, so the Bank simply stayed at the limit. After that came the gold standard, under which the rate had one job: to protect the Bank's gold. It went up when gold left the country and down when it came back. A central bank that has promised a fixed value for its currency cannot also choose its interest rate freely, and holding on too long can end badly, as [Mexico found out with the peso in 1994](/articles/tequila-crisis-1994).
+For more than a century, through most of the 1700s and into the 1820s, the rate was 5%. That was the most the usury laws allowed any lender to charge, so the Bank simply stayed at the limit. After that came the gold standard, under which the rate had one job: to protect the Bank's gold. It went up when gold left the country and down when it came back. A central bank that has promised a fixed value for its currency cannot also choose its interest rate freely. Holding on to such a promise for too long can end badly, as [Mexico found out with the peso in 1994](/articles/tequila-crisis-1994).
 
 Britain left gold in September 1931, in the middle of the Great Depression. The next year the rate went to 2%, and it stayed there for almost two decades, through the Second World War and the years of rebuilding after it. That was the era of 'cheap money'.
 
@@ -108,11 +108,11 @@ fall_as_share = (calendar / calendar.shift(148) - 1).loc[["1977-05-16", "2009-03
 
 **In five months the rate went from 5% to 0.5%.**
 
-The November cut was the largest single step down in almost three decades, and each meeting after it brought another. By March the committee had to decide whether to go further. Its minutes give the reason for stopping. Banks and building societies could hardly cut what they paid on savings any more, while part of their lending was tied to Bank Rate by contract. A lower rate would squeeze their profits, and the committee feared that would do the economy more harm than good.[^minutes] So the rate stayed at 0.5%, and for more than seven years it did not move.
+The November cut was the largest single step down in almost three decades, and each meeting after it brought another. By March the committee had to decide whether to go further. Its minutes give the reason for stopping. Banks and building societies could hardly cut what they paid on savings any more, while the rate on part of their lending was tied to Bank Rate by contract. A lower Bank Rate would therefore squeeze their profits, and the committee feared that this would do the economy more harm than good.[^minutes] So the rate stayed at 0.5%, and for more than seven years it did not move.
 
 ## Lenders for Decades Did Not Believe It Would Last
 
-A record for one night's money does not make a record for longer loans. The government also borrows for decades, and for most of this history that meant consols, bonds that pay interest forever and are never repaid. Their yield shows what lenders expected over the long run. Both rates as yearly averages since the early 1700s:
+Bank Rate is a rate for very short loans, and a record low there does not mean a record low for long ones. The government also borrows for decades, and for most of this history that meant consols, bonds that pay interest forever and are never repaid. Their yield, the yearly return a lender gets at the market price, shows what lenders expected over the long run. Both rates as yearly averages since the early 1700s:
 
 {% capture code_yields %}
 ```python
@@ -142,15 +142,15 @@ fall_2007_to_2009 = rates.loc[2009] - rates.loc[2007]
 {% endcapture %}
 {% include ft-chart.html id="lir-yields" src="/assets/data/article-charts.json" label="Yearly average of Bank Rate and the long-term government bond yield in the United Kingdom, 1703 to 2016, and the gap between them" code=code_yields mcp="Using the Bank of England's millennium of macroeconomic data, what were the calendar year average of Bank Rate and the consols or long-term government bond yield in each year from 1703 to 2016, and in which years was the long-term yield furthest above Bank Rate?" %}
 
-**The long-term yield in 2009 was about 4.5%, twice its own low from the late Victorian era.**
+**The long-term yield in 2009 was about 4.5%, twice its low in the late Victorian era.**
 
-That made the gap between the two rates the unusual thing. Before 2009 the long yield had usually sat a little below Bank Rate. Now it was far above it, further than at any time since the early 1700s. Those lending to the government for twenty or thirty years did not expect 0.5% to be the rate they would get for long.
+That made the gap between the two rates the unusual thing. Before 2009 the long yield had usually sat a little below Bank Rate. Now it was far above it, further than at any time since the early 1700s. Those lending to the government for twenty or thirty years did not expect the rate to stay at 0.5% for long.
 
 Borrowers saw something similar. Mortgage rates also fell to a record low, but they came down by less than half as much as Bank Rate did, so most of the cut never reached people with a mortgage.
 
 ## After Inflation, Money Had Been Cheaper Before
 
-What a saver earns or a borrower pays also depends on how fast prices rise. The rate after inflation, also called the real rate, is Bank Rate minus the inflation of the same year. Per year from 1900 to 2016:
+What a saver earns or a borrower pays also depends on how fast prices rise. The rate after inflation, also called the real rate, is Bank Rate minus that year's rise in prices. Per year from 1900 to 2016:
 
 {% capture code_real %}
 ```python
@@ -180,13 +180,13 @@ average_1981_to_2008 = after_inflation.loc[1981:2008].mean()
 
 **In 2009 the rate was about one and a half points below inflation, and that was no record.**
 
-Both world wars and the inflation of the 1970s, when oil prices shot up and wages chased prices, were far worse for savers. In the First World War prices rose so fast that the rate was left twenty points behind them. And the 2% of the 'cheap money' years was, on average, more than four points below inflation, much cheaper money than anything after 2009. It just did not look like a record, because the rate itself was four times as high.
+Both world wars and the inflation of the 1970s, when oil prices shot up and wages chased prices, were far worse for savers. In the First World War prices rose so fast that the rate was left twenty points behind them. And from 1940 to 1951, during the war and the rebuilding after it, the 2% of the 'cheap money' years was on average more than four points below inflation. That was much cheaper money than in the years after 2009. It just did not look like a record, because the rate itself was four times as high.
 
-What stood out after 2009 was how long it lasted in peacetime. In the decades before the crisis, a saver had earned around four points a year above inflation on the Bank's rate. After 2009 it turned into a loss of more than a point and a half, year after year.
+What stood out after 2009 was how long it lasted in peacetime. In the decades before the crisis, a saver had earned around four points a year above inflation on the Bank's rate. From 2009 to 2016 it turned into an average loss of more than a point and a half a year.
 
 ## Out of Room on the Rate, the Bank Created Money
 
-With the rate at its floor, the Bank's other tool was the amount of money it created. The £75 billion it agreed to spend in March 2009 on buying assets, mostly government bonds, was the start of what became known as quantitative easing. It shows in the size of the Bank's balance sheet, here as a share of the economy from 1701 to 2016:
+With the rate at its floor, the Bank turned to its other tool, creating money. In March 2009 it agreed to spend £75 billion of new money on buying assets, mostly government bonds. That was the start of what became known as quantitative easing. It shows in the size of the Bank's balance sheet, everything the Bank owns, here as a share of the economy from 1701 to 2016:
 
 {% capture code_balance %}
 ```python
@@ -206,9 +206,9 @@ multiple_2013_against_2008 = balance.loc[2013] / balance.loc[2008]
 {% endcapture %}
 {% include ft-chart.html id="lir-balance" src="/assets/data/article-charts.json" label="Balance sheet of the Bank of England as a share of nominal GDP, 1701 to 2016" code=code_balance mcp="Using the Bank of England's millennium of macroeconomic data, how large was the Bank of England's balance sheet as a percentage of nominal GDP in each year from 1701 to 2016, and in which year was it largest?" %}
 
-**By 2013 the balance sheet was almost a quarter of the size of the British economy, the most in its history.**
+**By 2013 the balance sheet was almost a quarter of the size of the British economy, the most in records going back to 1701.**
 
-The previous high dated from the 1730s. The purchases were aimed at the long yield of the earlier section. The Bank's own study of the first round puts the fall in gilt yields around the announcements at just under one percentage point, with the largest reaction in March 2009, when the programme was first announced.[^qe] That estimate comes from the days around each announcement, and what yields would have done without the purchases cannot be read from a chart. My reading is that the two tools were one policy: the short rate could not go lower, so the Bank went after the long one instead.
+The previous high dated from the 1730s. The purchases were aimed at long-term yields. The Bank's own study of the first round puts the fall in gilt yields, the yields on government bonds, around the announcements at just under one percentage point, with the largest reaction in March 2009, when the programme was first announced.[^qe] That estimate comes from the days around each announcement, and what yields would have done without the purchases cannot be read from a chart. My reading is that the two tools were one policy: the short rate could not go lower, so the Bank went after the long one instead.
 
 ## Then and Now: Lower Still, Then Back Up
 
@@ -257,11 +257,11 @@ first_day, last_day, days = below_2_percent.index[0], below_2_percent.index[-1],
 
 **After more than thirteen years below the old floor of 2%, the rate went back above it in the autumn of 2022.**
 
-In 2009 the committee had treated 0.5% as the lowest it could go. Eleven years later a different committee went well below it, so that floor had been a judgement about the banks of that moment.
+In 2009 the committee had treated 0.5% as the lowest it could go. Eleven years later a different committee went well below it, so the 2009 floor had been a judgement about the state of the banks at that moment.
 
-The way back up followed prices. After the pandemic and the war in Ukraine, inflation in Britain rose to its highest since the early 1980s, and from the end of 2021 the Bank raised its rate fourteen times in a row, until the summer of 2023. Anyone who had bought long gilts near their low, on the idea that a rate near zero was the new normal, was sitting on a large loss by then. As inflation came down, the Bank cut four times in 2025, and in December 2025 Bank Rate stood at 3.75%, with the 10-year gilt yield above it, at about 4.5%.
+The way back up followed prices. After the pandemic and the war in Ukraine, inflation in Britain rose to its highest since the early 1980s, and from the end of 2021 the Bank raised its rate fourteen times in a row, until the summer of 2023. Bond prices fall when yields rise, so anyone who had bought long-term government bonds when yields were near their low, on the idea that a rate near zero was the new normal, was sitting on a large loss by then. As inflation came down, the Bank cut four times in 2025, and in December 2025 Bank Rate stood at 3.75%, with the 10-year gilt yield above it, at about 4.5%.
 
-So when a policy rate sits at a record, I would look at the rates around it: the long yield against the policy rate, the rate after inflation, and the size of the central bank's balance sheet. The three centuries before 2009 say that a rate well below 2% is rare. They cannot say it will stay rare, because for most of that time the rate served the usury laws, the gold reserve or a fixed exchange rate, and an inflation target is a different job.
+So when a central bank's rate is at a record low, I would look at what is happening around it: the long yield against that rate, the rate after inflation, and the size of the central bank's balance sheet. The three centuries before 2009 say that a rate well below 2% is rare. They cannot say it will stay rare, because for most of that time the rate served the usury laws, the gold reserve or a fixed exchange rate, and an inflation target is a different job.
 
 [^minutes]: [Bank of England, minutes of the Monetary Policy Committee meeting of 4 and 5 March 2009](https://www.bankofengland.co.uk/minutes/2009/monetary-policy-committee-march-2009){:target="_blank"}
 [^history]: [Bank of England, official Bank Rate history](https://www.bankofengland.co.uk/boeapps/database/Bank-Rate.asp){:target="_blank"}

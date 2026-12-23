@@ -26,11 +26,11 @@ cover:
 
 In the summer of 2008 a barrel of American crude oil cost more than $130, about four times as much as five years earlier. Airlines that bought their fuel at the market price saw their largest bill grow every month. Southwest Airlines had seen it coming years earlier: at the start of 2008 it had already fixed the price of more than 70% of the fuel it expected to burn that year, at about $51 a barrel.[^k2007]
 
-What did those hedges do for Southwest? From 2005 to 2008 they were worth most of what the airline earned, and in two of those years more than all of it. When oil fell by more than two thirds in the second half of 2008, the same contracts turned into losses, and billions of dollars that the banks had deposited with Southwest as security went back to them. A hedge fixes a price for a few years, so it shifts the cost of a price shock to a later date, which is worth knowing for any company that buys a commodity in bulk. The figures are Southwest's yearly and quarterly accounts from 2000 to 2025, its annual reports, and the World Bank's monthly oil price.
+What did those hedges do for Southwest? From 2005 to 2008 they were worth most of what the airline earned, and in two of those years more than all of it. When oil fell by more than two thirds in the second half of 2008, the same contracts turned into losses, and billions of dollars that the banks had deposited with Southwest as security went back to them. A hedge fixes a price for a few years, so it moves the cost of a price shock to a later date. That is worth knowing for any company that buys a commodity in bulk. The figures are Southwest's yearly and quarterly accounts from 2000 to 2025, its annual reports, and the World Bank's monthly oil price.
 
 ## Oil Rose Every Year From 2002 to 2008
 
-A fuel hedge is a contract with a bank or a trader that pays the airline when the price of oil rises above an agreed level, and costs it money when the price falls below it. Southwest bought them for several years ahead, also in the years after 9/11 when the large network airlines were losing money. Those contracts turned out to be cheap, because the yearly price of oil went up six times in a row:
+A fuel hedge is a contract with a bank or a trader that pays the airline when the price of oil rises above an agreed level, and costs it money when the price falls below it. Southwest bought such contracts several years ahead, even after 9/11, when the large airlines that fly through big hubs were losing money. Those contracts turned out to be cheap, because the average price of oil for the year went up six years in a row:
 
 {% capture code_oil %}
 ```python
@@ -48,11 +48,11 @@ wti = wti.loc["2000-01":"2009-12"]
 {% endcapture %}
 {% include ft-chart.html id="swh-oil" src="/assets/data/article-charts.json" label="Price of a barrel of WTI crude oil, monthly average, 2000 to 2009" code=code_oil mcp="What was the monthly price of WTI crude oil from 2000 to 2009 in the World Bank commodity price data?" %}
 
-**The average price of a barrel rose from about $26 in 2002 to about $100 in 2008.** Demand from China and other fast-growing economies rose quicker than new supply came on. For 2006 Southwest had more than 70% of its fuel fixed at about $36 a barrel,[^k2005] and for 2008 the same share at about $51, while the market price in 2008 averaged about twice that.
+**The average price of a barrel rose from about $26 in 2002 to about $100 in 2008.** Demand from China and other fast-growing economies rose faster than new supply came on. For 2006 Southwest had more than 70% of its fuel fixed at about $36 a barrel,[^k2005] and for 2008 the same share at about $51, while the market price in 2008 averaged about twice that.
 
 ## The Hedges Carried Most of the Profit
 
-A hedge that pays out shows up in the accounts as a lower fuel bill, so the profit looks better while the airline flies the same planes. Southwest's profit held up in these years even as oil kept rising:
+A hedge that pays out shows up in the accounts as a lower fuel bill, so the profit looks better while the airline flies the same planes. Southwest's profit held up through 2007 even as oil kept rising:
 
 {% capture code_net_income %}
 ```python
@@ -70,11 +70,11 @@ net_income.index = net_income.index.astype(str)
 {% endcapture %}
 {% include ft-chart.html id="swh-net-income" src="/assets/data/article-charts.json" label="Net income of Southwest Airlines, 2000 to 2009 and 2000 to 2025" code=code_net_income mcp="What was the net income of Southwest Airlines (LUV) in each year from 2000 to 2025, from FinancialModelingPrep?" %}
 
-**In 2005 the hedges lowered Southwest's fuel bill by $892 million, more than its whole profit before tax of $779 million.**[^k2005] In 2006 and 2007 they were worth about two thirds or more of it, and in 2008 the hedges added a net gain of about $1.1 billion to a profit before tax of less than $300 million.[^k2008] Without them Southwest would have lost money in 2005 and 2008, on these figures.
+**In 2005 the hedges lowered Southwest's fuel bill by $892 million, more than its whole profit before tax of $779 million.**[^k2005] In 2006 and 2007 they were worth about two thirds or more of the profit before tax. In 2008 their net gain was about $1.1 billion, while the profit before tax was less than $300 million.[^k2008] On these figures Southwest would have lost money in 2005 and 2008 without them.
 
 Southwest still flew at lower costs than the large network airlines, and it made money on flying in the years before oil took off. The hedges added something else on top: for a few years, next to running an airline, it held a large and very profitable position in oil, and that position was where much of its profit came from.
 
-Its profit grew far larger in the 2010s, when oil was cheap again, and fell after the pandemic. In 2025 Southwest earned about $0.44 billion on revenue of about $28 billion, a net margin of about 1.6%. By then it had also stopped buying new protection: in its annual report for 2024 it wrote that it did not intend to add new hedging positions, given the market, the higher cost of the contracts over time and the cost cuts it was making.[^k2024]
+Its profit grew far larger in the second half of the 2010s, when oil was much cheaper again, and fell after the pandemic. In 2025 Southwest earned about $0.44 billion, less than 2 cents on each dollar of revenue. By then it had also stopped buying new protection: in its annual report for 2024 it wrote that it did not intend to add new hedging positions, given the market, the higher cost of the contracts over time and the cost cuts it was making.[^k2024]
 
 ## When Oil Fell, the Hedges Turned Against It
 
@@ -96,13 +96,13 @@ net_income.index = net_income.index.astype(str)
 {% endcapture %}
 {% include ft-chart.html id="swh-quarters" src="/assets/data/article-charts.json" label="Net income of Southwest Airlines by quarter, 2006 to 2009" code=code_quarters mcp="What was the quarterly net income of Southwest Airlines (LUV) from the first quarter of 2006 to the fourth quarter of 2009, from FinancialModelingPrep?" %}
 
-**Southwest lost $120 million in the third quarter of 2008, and lost money again in the two quarters after it.**[^q3] The fuel it burned in those months was still cheaper thanks to the hedges. The contracts for 2009 and later, which had been bought at higher prices, about $66 a barrel for most of its fuel in 2009,[^q2] fell in value with every drop in oil.
+**Southwest lost $120 million in the third quarter of 2008, and lost money again in the two quarters after it.**[^q3] The fuel it burned in those months was still cheaper thanks to the hedges. But the contracts for 2009 and later had been bought at higher prices, about $66 a barrel for most of its fuel in 2009,[^q2] and they fell in value with every drop in oil.
 
-In the last months of 2008 Southwest decided to cut its position. It sold new contracts that offset the old ones, which fixed the losses it had already made, and for each year from 2009 to 2013 it kept hedges on only about a tenth of the fuel it expected to use.[^k2008] The same willingness to buy oil years ahead that had paid so well from 2005 now cost it money.
+In the last months of 2008 Southwest decided to cut its position. It sold new contracts that offset the old ones, which fixed the size of the losses it had already made, and for each year from 2009 to 2013 it kept hedges on only about a tenth of the fuel it expected to use.[^k2008] The same willingness to buy oil years ahead that had paid so well from 2005 now cost it money.
 
 ## The Cash Went Back to the Banks
 
-Hedge contracts come with collateral. When they gain value, the bank on the other side deposits cash with the airline as security, and when they lose value, the cash goes back. At the end of June 2008 Southwest held $4.4 billion of such deposits from its banks, and it could use that cash as it liked until it had to give it back:[^q2]
+Hedge contracts come with collateral, which is money or assets put up as security. When the contracts gain value, the bank on the other side deposits cash with the airline as security, and when they lose value, the cash goes back. At the end of June 2008 Southwest held $4.4 billion of such deposits from its banks, and it could use that cash as it liked until it had to give it back:[^q2]
 
 {% capture code_cash %}
 ```python
@@ -122,11 +122,11 @@ operations.index = operations.index.astype(str)
 
 **In 2008 Southwest's operations used about $1.5 billion of cash, after bringing in about $2.8 billion the year before.** The airline still made a profit that year. The difference was the deposits: at the end of 2008 Southwest held none at all, and had instead put $240 million of its own cash with one of its banks.[^k2008] In January 2009 it agreed to pledge 20 of its Boeing 737-700s as collateral instead of cash, so that a further fall in oil would not take more money out of the company.
 
-In the good years those deposits made Southwest's cash pile look larger than it was, as the money was in effect the banks'. It went back within a few months, while credit markets were closed to most companies. Southwest could still borrow, and took on about $1.4 billion of debt in 2008, net of repayments. An airline with more debt and the same hedges could have run short of cash because of a contract that was meant to protect it.
+In the good years those deposits made Southwest's cash pile look larger than it was, as the money was in effect the banks'. That money went back within a few months, at a time when credit markets were closed to most companies. Southwest could still borrow, and took on about $1.4 billion of debt in 2008, net of repayments. An airline with more debt and the same hedges could have run short of cash because of a contract that was meant to protect it.
 
 ## Then and Now: Cathay Pacific's Hedges Ran the Other Way
 
-Cathay Pacific, Hong Kong's main airline, went through the same thing a few years later. It had bought fuel hedges while oil traded far higher, and from the middle of 2014 to early 2016 the price of a barrel fell from about $105 to about $32. Cheaper fuel should have helped it, but its profit went the other way:
+Cathay Pacific, Hong Kong's main airline, went through something similar a few years later. It had bought fuel hedges when oil was far more expensive, and from the middle of 2014 to early 2016 the price of a barrel fell from about $105 to about $32. Cheaper fuel should have helped it, but by 2016 it was making a loss:
 
 {% capture code_then_now %}
 ```python
@@ -146,7 +146,7 @@ net_income.index = net_income.index.astype(str)
 
 **In 2016 Cathay Pacific lost HK$575 million, its first yearly loss since 2008, after fuel hedging losses of about HK$8.5 billion.**[^cathay] Those losses added more than 40% to what the fuel itself had cost, and the airline wrote that they came largely from hedges put in place when the fuel price was much higher. It lost money again in 2017 and returned to a profit in 2018.
 
-Southwest from 2005 and Cathay Pacific in 2016 held the same kind of contract, bought before a large move in the price of oil in opposite directions. In both cases the effect lasted until the contracts ran out. For an airline that hedges, I would look at the share of next year's fuel that is fixed, the price it is fixed at compared with the market, and how much cash the collateral terms could ask for if the price moves the wrong way. Southwest's reports gave all three, and in 2008 they explained more of its results than the number of passengers it flew.
+Southwest in 2005 and Cathay Pacific in 2016 held the same kind of contract. Each had bought it before a large move in the price of oil, but the price moved in opposite directions. In both cases the effect lasted until the contracts ran out. For an airline that hedges, I would look at the share of next year's fuel that is fixed, the price it is fixed at compared with the market, and how much cash the collateral terms could ask for if the price moves the wrong way. Southwest's reports gave all three, and in 2008 those three explained more of its results than the number of passengers it flew.
 
 [^k2005]: [Southwest Airlines, Annual report on Form 10-K for 2005, 1 February 2006](https://www.sec.gov/Archives/edgar/data/92380/000095013406001553/d32370e10vk.htm){:target="_blank"}
 [^k2007]: [Southwest Airlines, Annual report on Form 10-K for 2007, 4 February 2008](https://www.sec.gov/Archives/edgar/data/92380/000095013408001572/d53331e10vk.htm){:target="_blank"}

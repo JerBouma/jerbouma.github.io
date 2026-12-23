@@ -29,7 +29,7 @@ cover:
 ---
 When you ask Gemini for the return on equity of JPMorgan Chase, the number comes from training data that may be a year or more old, or from a web page that used its own definition and its own fiscal year. It gets harder with a figure that has to be calculated from daily prices, such as a market beta or a correlation between funds, where a model that works from memory tends to produce plausible-sounding mistakes.
 
-This can be solved by giving Gemini a tool that fetches the data and does the calculation. The [Model Context Protocol](https://modelcontextprotocol.io){:target="_blank"} (MCP) is the open standard for this, which Gemini supports, and I built the [Finance Toolkit MCP server](/projects/financetoolkit/mcp) on top of it, a free, hosted server that connects Gemini to financial statements, 80+ ratios, valuation models, risk and performance metrics, technical indicators and macro data for 60+ countries. Every calculation runs through the open-source [Finance Toolkit](/projects/financetoolkit), so the chat shows the same number you would get by running the code yourself.
+This can be solved by giving Gemini a tool that fetches the data and does the calculation. The [Model Context Protocol](https://modelcontextprotocol.io){:target="_blank"} (MCP) is the open standard for this, and Gemini supports it. I built the [Finance Toolkit MCP server](/projects/financetoolkit/mcp) on top of it, a free, hosted server that connects Gemini to financial statements, 80+ ratios, valuation models, risk and performance metrics, technical indicators and macro data for 60+ countries. Every calculation runs through the open-source [Finance Toolkit](/projects/financetoolkit), so the chat shows the same number you would get by running the code yourself.
 
 <div class="ca-strip">
   <div><strong>5 steps</strong><span>to add the server to Gemini as a custom app</span></div>
@@ -48,7 +48,7 @@ This can be solved by giving Gemini a tool that fetches the data and does the ca
 
 <div class="ca-cards">
   <div><i class="ca-icon fas fa-comments" aria-hidden="true"></i><p class="ca-card-title">A Google account with custom apps</p><p>Custom apps are added on gemini.google.com, under <strong>Settings &gt; Connected Apps</strong>, with <strong>History</strong> turned on. Once connected, the app is in the phone app as well.</p></div>
-  <div><i class="ca-icon fas fa-key" aria-hidden="true"></i><p class="ca-card-title">A Financial Modeling Prep key</p><p>Company data comes from <a href="/fmp" target="_blank">Financial Modeling Prep</a>. The free plan (250 requests a day, five years of US data) covers most of this article. Macro data needs no key.</p></div>
+  <div><i class="ca-icon fas fa-key" aria-hidden="true"></i><p class="ca-card-title">A Financial Modeling Prep key</p><p>Company data comes from <a href="/fmp" target="_blank">Financial Modeling Prep</a>. The free plan allows 250 requests a day and five years of US data, and several questions below go back further than that. Macro data needs no key.</p></div>
 </div>
 
 A custom app is connected in the Gemini web app. If the **Custom apps** section is missing from your settings, for example on a work or school account, the Gemini CLI further down connects the same server.
@@ -114,15 +114,15 @@ You don't have to name a tool or an indicator, as Gemini picks the right one whe
 
 <div class="ca-q"><span class="ca-q__avatar"><i class="fas fa-user" aria-hidden="true"></i></span><p>Compare the return on equity and the return on assets of JPMorgan Chase, Bank of America, Wells Fargo and Citigroup since 2020. Which bank earns the most on its equity?<span class="ca-q__tool">Finance Toolkit MCP · profitability</span></p></div>
 
-<div class="ca-nums"><span><b>16.9%</b>JPMorgan Chase ROE 2024</span><span><b>11.4%</b>Wells Fargo 2025</span><span><b>9.7%</b>Bank of America 2025</span><span><b>6.2%</b>Citigroup 2025</span></div>
+<div class="ca-nums"><span><b>15.7%</b>JPMorgan Chase ROE 2025</span><span><b>11.4%</b>Wells Fargo 2025</span><span><b>9.7%</b>Bank of America 2025</span><span><b>6.2%</b>Citigroup 2025</span></div>
 
-Return on equity is the net income per dollar of shareholders' equity. JPMorgan Chase is on top in every year:
+Return on equity is the net income per dollar of shareholders' equity, the money that belongs to the owners. JPMorgan Chase is on top in every year:
 
 {% include ft-chart.html id="gemft-banks" src="/assets/data/article-charts.json" label="Return on equity and return on assets of JPMorgan Chase, Bank of America, Wells Fargo and Citigroup" %}
 
-2021 is the only year in which all four banks earned more than 10% on their equity. Citigroup has been at the bottom since 2023, with 6.2% in 2025. The second tab shows the return on assets, which leaves the leverage out and gives the same order: 1.32% for JPMorgan Chase in 2025 against 0.52% for Citigroup.
+2021 is the only year in which all four banks earned more than 10% on their equity. Citigroup has been at the bottom since 2021, with 6.2% in 2025. The second tab shows the return on assets, which is the profit per dollar of everything the bank holds. It takes out the effect of borrowed money (leverage) and gives the same order: 1.32% for JPMorgan Chase in 2025 against 0.52% for Citigroup.
 
-<div class="ca-take"><p>The gap between JPMorgan Chase and Citigroup is as wide on assets as on equity, so leverage does not explain it.</p></div>
+<div class="ca-take"><p>The gap between JPMorgan Chase and Citigroup is as wide on assets as on equity, so borrowed money does not explain it.</p></div>
 
 ### Can Nike, Lululemon and Under Armour pay their short-term bills? {#sportswear-liquidity}
 
@@ -134,7 +134,7 @@ The current ratio divides what a company can turn into cash within a year by wha
 
 {% include ft-chart.html id="gemft-liquidity" src="/assets/data/article-charts.json" label="Current ratio and quick ratio of Nike, Lululemon and Under Armour" %}
 
-The quick ratio in the second tab leaves the inventory out, which matters for companies that sell clothing by the season. Under Armour's fell from 1.39 in 2023 to 0.59 in 2025, so without selling stock its liquid assets cover 59% of its short-term liabilities. Nike's current ratio came down as well, from 2.72 in 2020 to 1.96.
+The quick ratio in the second tab leaves the inventory (the unsold stock) out, which matters for companies that sell clothing by the season. Under Armour's fell from 1.39 in 2023 to 0.59 in 2025, so without selling stock, what it can quickly turn into cash covers 59% of the bills due within a year. Nike's current ratio came down as well, from 2.72 in 2020 to 1.96.
 
 <div class="ca-take"><p>A current ratio of 1.62 looks fine until the inventory is taken out. For a retailer or a clothing brand, ask for both ratios.</p></div>
 
@@ -148,9 +148,9 @@ The server takes the revenue line of the income statement and returns its change
 
 {% include ft-chart.html id="gemft-growth" src="/assets/data/article-charts.json" label="Revenue growth of Nvidia, AMD and Intel per fiscal year" %}
 
-Nvidia's revenue more than doubled in 2023 and again in 2024, after a 2022 in which it grew 0.2%. Intel's revenue fell 20.2% in 2022 and has not grown in a year since, although the decline shrank to 0.5% in 2025. AMD sits between the two, with one year of falling revenue in 2023.
+Nvidia's revenue more than doubled in 2023 and again in 2024, after a 2022 in which it grew 0.2%. Intel's revenue fell 20.2% in 2022 and has not grown in a year since, although the decline shrank to 0.5% in 2025. AMD had one year of falling revenue, in 2023.
 
-<div class="ca-take"><p>Three chipmakers in the same market grew by 65.5%, 34.3% and −0.5% in the same year. Nvidia's fiscal year ends in January, which the chart's Notes explain.</p></div>
+<div class="ca-take"><p>In 2025 revenue grew 65.5% at Nvidia and 34.3% at AMD, while it fell 0.5% at Intel, although all three make chips. Nvidia's fiscal year ends in January, which the chart's Notes explain.</p></div>
 
 ### What do Pfizer, Merck and AbbVie generate in cash for their price? {#free-cash-flow-yield}
 
@@ -158,7 +158,7 @@ Nvidia's revenue more than doubled in 2023 and again in 2024, after a 2022 in wh
 
 <div class="ca-nums"><span><b>6.4%</b>Pfizer 2025</span><span><b>4.7%</b>Merck 2025</span><span><b>4.4%</b>AbbVie 2025</span></div>
 
-The free cash flow yield is the cash left after investments, divided by the market value of the company. AbbVie's line is the one with a clear direction:
+The free cash flow yield is the cash a company has left after its investments, divided by its market value. AbbVie's line is the one with a clear direction:
 
 {% include ft-chart.html id="gemft-fcf-yield" src="/assets/data/article-charts.json" label="Free cash flow yield of Pfizer, Merck and AbbVie" %}
 
@@ -172,7 +172,7 @@ AbbVie's yield fell in every year, from 9.4% in 2020 to 4.4% in 2025. Pfizer dro
 
 <div class="ca-nums"><span><b>0.69</b>MACD line on December 10</span><span><b>1.81</b>signal line</span><span><b>10.44</b>high of the year, May 29</span></div>
 
-The MACD line is the 12-day average of the price minus the 26-day average, and the signal line is the 9-day average of that difference. The right-hand side of the chart is where to look:
+The MACD is a common gauge of momentum, the speed at which a price is moving. The MACD line is the 12-day average of the price minus the 26-day average, and the signal line is the 9-day average of that difference. The right-hand side of the chart is where to look:
 
 {% include ft-chart.html id="gemft-macd" src="/assets/data/article-charts.json" label="Apple's MACD line and signal line in 2026" %}
 
@@ -186,7 +186,7 @@ On December 10 the MACD line stood at 0.69, below its signal line of 1.81 and fa
 
 <div class="ca-nums"><span><b>0.08</b>shares and Treasuries</span><span><b>0.12</b>shares and gold</span><span><b>−0.23</b>Treasuries and oil</span></div>
 
-A correlation of 1 means two assets always move together, and 0 means the one says nothing about the other. Each cell is one pair of funds:
+A correlation of 1 means two assets always move together, and 0 means that one says nothing about the other. Each cell is one pair of funds:
 
 {% include ft-chart.html id="gemft-correlation" src="/assets/data/article-charts.json" label="Correlation of the weekly returns of SPY, TLT, GLD and USO" %}
 
@@ -200,7 +200,7 @@ No pair comes above 0.18 or below −0.23. Long-dated Treasuries had a correlati
 
 <div class="ca-nums"><span><b>2.23</b>Tesla 2025</span><span><b>1.13</b>Caterpillar 2025</span><span><b>0.14</b>Procter &amp; Gamble 2025</span></div>
 
-A beta of 1 means a share moves one for one with the market, and a beta of 2 that it moves twice as much. The three lines never cross after 2020:
+A beta of 1 means a share moves one for one with the market, and a beta of 2 means it moves twice as much. The three lines never cross after 2020:
 
 {% include ft-chart.html id="gemft-beta" src="/assets/data/article-charts.json" label="Yearly market beta of Tesla, Caterpillar and Procter & Gamble" %}
 
@@ -214,7 +214,7 @@ Tesla's beta was 1.28 in 2020 and has been above 2 since 2023. Procter & Gamble 
 
 <div class="ca-nums"><span><b>+0.15</b>10-year minus 2-year, December 2026</span><span><b>+0.57</b>10-year minus 3-month</span><span><b>25 months</b>below zero, 2022 to 2024</span></div>
 
-The curve is inverted when a short maturity yields more than a long one, which shows as a spread below zero. Both spreads are back above it:
+The yield curve compares the interest rates on government debt of different lengths. It is inverted when a short loan pays more than a long one, which shows as a spread (the long rate minus the short one) below zero. Both spreads are back above it:
 
 {% include ft-chart.html id="gemft-curve" src="/assets/data/article-charts.json" label="US Treasury yield spreads, 10-year minus 2-year and 10-year minus 3-month" %}
 
@@ -242,11 +242,11 @@ US growth stayed between 2.0% and 3.4% over the whole period. Germany's economy 
 
 <div class="ca-nums"><span><b>96.3</b>United States, November 2026</span><span><b>98.8</b>Germany</span><span><b>98.3</b>United Kingdom</span><span><b>92.3</b>UK low, September 2022</span></div>
 
-The OECD puts each country's household survey on one scale, with 100 as the long-term average. The deepest point in the chart is British:
+The OECD, an organisation of mostly rich countries, puts each country's household survey on one scale, with 100 as the long-term average. The deepest point in the chart is British:
 
 {% include ft-chart.html id="gemft-confidence" src="/assets/data/article-charts.json" label="Consumer confidence in the United States, Germany and the United Kingdom since 2019" %}
 
-UK confidence fell to 92.3 in September 2022, the month in which Germany's also reached its low of 96.5. Both have recovered since and still sit below 100. The United States went the other way, with its lowest reading in the chart, 96.1, in May 2026. That is below anything it showed in 2020 or 2022, and November was hardly higher at 96.3.
+UK confidence fell to 92.3 in September 2022, the month in which Germany's also reached its low of 96.5. Both have recovered since, and in November 2026 both were below 100. The United States went the other way, with its lowest reading in the chart, 96.1, in May 2026. That is below anything it showed in 2020 or 2022, and November was hardly higher at 96.3.
 
 <div class="ca-take"><p>American households are the least confident of the three, while the GDP chart above has their economy growing the fastest.</p></div>
 

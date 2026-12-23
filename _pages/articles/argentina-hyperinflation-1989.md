@@ -24,11 +24,11 @@ cover:
   license: "https://creativecommons.org/licenses/by-sa/4.0/"
 ---
 
-In the winter of 1989 prices in Argentina changed from one week to the next. At the end of May shops were looted in several cities, and early in July the president handed power to his successor months before his term was over. That month the price level almost tripled. Argentina had stopped its inflation twice in the four years before, both times with a new plan that seemed to work. This is the story of why both failed, and of the third plan that held. I follow prices and the dollar per month with data from the Bank for International Settlements, and yearly inflation, base money and output per person with the Global Macro Database, from 1970 to 1998.
+In the winter of 1989 prices in Argentina changed from one week to the next. At the end of May shops were looted in several cities, and early in July the president handed power to his successor months before his term was over. That month the price level almost tripled. Argentina had stopped its inflation twice in the four years before, both times with a new plan that seemed to work. This is the story of why both failed, and of the third plan that held. I follow prices and the dollar month by month with data from the Bank for International Settlements, and yearly inflation, base money and output per person with the Global Macro Database, from 1970 to 1998.
 
 ## A Country That Had Learned to Live With Inflation
 
-The hyperinflation of 1989 came at the end of a long run. In the early 1970s prices in Argentina rose by more than a third a year, which was high for the time but still something people could plan around. That changed in 1975, when the government of Isabel Perón devalued the peso and raised the prices of fuel, transport and electricity in one go, a shock known as the Rodrigazo after the economy minister, Celestino Rodrigo. How fast prices rose each year, from the early 1970s to well after the hyperinflation:
+The hyperinflation of 1989 came at the end of a long run. In the early 1970s prices in Argentina rose by more than a third a year on average, which was high for the time but still something people could plan around. That changed in 1975, when the government of Isabel Perón devalued the peso and raised the prices of fuel, transport and electricity in one go, a shock known as the Rodrigazo after the economy minister, Celestino Rodrigo. How fast prices rose each year, from the early 1970s to well after the hyperinflation:
 
 {% capture code_inflation %}
 ```python
@@ -66,9 +66,9 @@ after_the_peg = after_the_peg.loc["1992":"2025"]
 
 **From 1975 to 1991 prices more than doubled in every year but one.**
 
-Governments kept replacing the currency with a new one with fewer zeros. The peso argentino of 1983 replaced the old peso, the austral of 1985 replaced the peso argentino, and the peso of 1992 replaced the austral. By 1991 thirteen zeros had been taken off the currency since 1969.[^bn] The second tab shows what that adds up to: something that cost one peso in 1974 cost billions of them by 1991, counted as if the zeros had never been removed.
+Governments kept replacing the currency with a new one with fewer zeros. The peso argentino of 1983 replaced the old peso, the austral of 1985 replaced the peso argentino, and the peso of 1992 replaced the austral. Counting an earlier change in 1970, these reforms had taken thirteen zeros off the currency by 1992.[^bn][^bcra] Taken together, that means something that cost one peso in 1974 cost billions of them by 1991, counted as if the zeros had never been removed.
 
-The last tab follows the same yearly figure after the hyperinflation. Prices hardly moved in the late 1990s. Inflation returned after the peg ended in 2002 and climbed through the 2010s, and in 2023 and 2024 it was above 100% again, for the first time since 1991. Even then no month came close to the rates of 1989. In 2025 prices rose about 43%.
+Once the hyperinflation was over, prices hardly moved in the late 1990s. Inflation returned after the peg ended in 2002 and climbed through the 2010s, and in 2023 and 2024 it was above 100% again, for the first time since 1991. Even then no month came close to the rates of 1989. In 2025 prices rose about 43%.
 
 ## Two Plans Stopped Prices for a While
 
@@ -112,7 +112,7 @@ highest_after_the_peg = plans["Convertibility, April 1991"].loc[1:].max()
 
 **Both plans brought inflation down within weeks, and neither could keep it there.**
 
-The Austral plan worked for about two years. The freeze was loosened in 1986, prices crept up, and by the middle of 1987 monthly inflation was above 10% again. The Primavera plan held for about half a year. What both had left alone was the central bank. It kept creating money for the government's deficit and, according to the literature on these years, for much of the high interest that banks paid on deposits. The frozen prices were sitting on top of money that kept growing.
+The Austral plan worked for about two years. The freeze was loosened in 1986, prices crept up, and by the middle of 1987 monthly inflation was above 10% again. The Primavera plan held for about half a year. What both plans had left alone was the central bank. It kept creating money for the government's deficit and, according to economists who have studied these years, also to cover much of the high interest that banks paid on deposits. The frozen prices were sitting on top of money that kept growing.
 
 ## The Winter of 1989
 
@@ -141,7 +141,7 @@ year_before_the_peg = prices.loc["1991-03"] / prices.loc["1990-03"] - 1
 
 **In July 1989 the price level almost tripled in a single month.**
 
-Economists call it a hyperinflation when prices rise more than 50% in a month, a line drawn by Phillip Cagan in the 1950s. Argentina crossed it in two bursts of three months. The first ended after Menem's government devalued and then held the dollar steady, and by October monthly inflation was down to a few percent. That calm lasted only a few months. At the end of December, with prices rising fast again, the government announced what became known as the Bonex plan: time deposits above a million australes were swapped for government bonds that would be repaid only ten years later.[^bonex] It ended the high interest the central bank had been paying for, at the expense of the savers. After a second burst in early 1990, the worst of it was over, though prices still rose almost fourfold in the following year.
+Economists call it a hyperinflation when prices rise more than 50% in a month, a line drawn by Phillip Cagan in the 1950s. Argentina crossed it in two bursts of three months. The first ended after Menem's government devalued and then held the dollar steady, and by October monthly inflation was down to a few percent. That calm lasted only a few months. At the end of December, with prices rising fast again, the government announced what became known as the Bonex plan: time deposits (savings put away for a fixed term) above a million australes were swapped for government bonds that would be repaid only ten years later.[^bonex] It ended the high interest the central bank had been paying for, at the expense of the savers. After a second burst in early 1990, the worst of it was over, though prices still rose almost fourfold in the following year.
 
 ## Money Nobody Wanted to Keep
 
@@ -180,15 +180,15 @@ rise_to_1994 = real_base_money.loc["1994"] / real_base_money.loc["1990"] - 1
 
 **The faster the central bank printed, the less of its money people were willing to hold.**
 
-In 1989 base money grew more than fiftyfold, and the second tab shows how people answered. Those who expect prices to rise by half within a month spend their pay the day they get it or change it into dollars. The buying power that households and banks kept in australes, which is what base money divided by prices measures, fell by more than half between 1985 and 1990. With less of its money held, every new batch the central bank printed pushed prices up faster, and the government got less out of the printing press each year and had to run it harder.
+In 1989 base money grew more than fiftyfold, and people tried to get rid of it as fast as they could. Someone who expects prices to rise by half within a month spends their pay the day they get it, or changes it into dollars. Divided by prices, base money shows how much buying power households and banks kept in australes. This is called real base money, and it fell by more than half between 1985 and 1990. With less of its money held, every new batch the central bank printed pushed prices up faster, and the government got less out of the printing press each year and had to run it harder.
 
 ## A Law That Tied the Peso to the Dollar
 
-Domingo Cavallo became minister of economy early in 1991, and within two months Congress passed the Convertibility law. From April a dollar cost 10,000 australes, the central bank had to sell dollars at that rate to anyone who asked, and its reserves had to be worth at least the whole of the base money.[^law] In practice the central bank could no longer create money to lend to the government. A year later the austral made way for a new peso, worth one dollar. The third line in the chart of the plans is this one: in its first months it looks much like the Austral plan of 1985, and after that no month went above about 3%.
+Domingo Cavallo became minister of economy early in 1991, and within two months Congress passed the Convertibility law. From April a dollar cost 10,000 australes, the central bank had to sell dollars at that rate to anyone who asked, and its reserves, the dollars and other foreign money it holds, had to be worth at least the whole of the base money.[^law] In practice the central bank could no longer create money to lend to the government. A year later the austral made way for a new peso, worth one dollar. In the first months of the Convertibility plan inflation came down much as it had under the Austral plan of 1985, but after April 1991 no month went above about 3%.
 
 **The earlier plans had fixed the price of the dollar, and this one also took away the printing press.**
 
-My reading is that this was the difference that counted, and the money in those years supports it. On the second tab of the money chart, real base money rises again from 1991. Every new peso was issued against a dollar someone brought to the central bank, so fast money growth now meant people coming back to the currency.
+My reading is that this was the difference that counted, and the money in those years supports it. Real base money rose again from 1991. Every new peso was issued against a dollar someone brought to the central bank, so fast money growth now meant people coming back to the currency.
 
 ## A Lost Decade for Living Standards
 
@@ -217,13 +217,13 @@ back_above_1980 = level.loc["1981":][level.loc["1981":] > 100].index[0]
 
 **In 1990 output per person was about a fifth lower than in 1980.**
 
-Not all of that loss belongs to inflation. Like the rest of Latin America, Argentina lost access to foreign loans in 1982, when Mexico could no longer pay its debts, and it paid interest on a large foreign debt for the rest of the decade. The data can't separate the two, and they fed each other, because that interest was one of the bills the central bank ended up paying.
+Not all of that loss was due to inflation. Like the rest of Latin America, Argentina lost access to foreign loans in 1982, when Mexico could no longer pay its debts, and it paid interest on a large foreign debt for the rest of the decade. The data can't separate the effect of the debt from that of inflation, and the two fed each other, because that interest was one of the bills the central bank ended up paying.
 
-The recovery after 1991 was fast, and by 1994 output per person was back above its level of 1980. Then [Mexico's devaluation of December 1994 spread to other emerging markets](/articles/tequila-crisis-1994) and money left Argentina. With every peso backed by a dollar, dollars that left made the money supply smaller, and the economy shrank in 1995. Stable prices came with a rule that passed a foreign shock straight on to the economy at home.
+The recovery after 1991 was fast, and by 1994 output per person was back above its level of 1980. Then [Mexico's devaluation of December 1994 spread to other emerging markets](/articles/tequila-crisis-1994) and money left Argentina. Because every peso was backed by a dollar, each dollar that left the country took money out of the economy, which shrank in 1995. Stable prices came with a rule that passed a foreign shock straight on to the economy at home.
 
 ## Then and Now: Brazil Took the Same Road in 1994
 
-Three years later Brazil was where Argentina had been, with prices rising by close to half in a month. On 1 July 1994 it introduced a new currency, the real, with a dollar rate it managed closely.[^real] How prices in both countries behaved in the months after each plan:
+Three years later it was Brazil's turn to fight very high inflation, with prices rising by close to half in a month. On 1 July 1994 it introduced a new currency, the real, with a dollar rate it managed closely.[^real] How prices in both countries behaved in the months after each plan:
 
 {% capture code_then_now %}
 ```python
@@ -266,11 +266,12 @@ brazil_last_year = prices["Brazil"].loc["1998-12"] / prices["Brazil"].loc["1997-
 
 **Brazil's prices came down as quickly as Argentina's had, to about 2% a month within a year.**
 
-The second tab shows where the two plans differed. Argentina's peso didn't move at all, while Brazil let the real slide a little each month. In both countries prices at home kept rising for years after the rate was fixed, because inflation comes down over months and not in a day, so both currencies became expensive compared with the rest of the world. Both pegs ended that way. Brazil devalued the real sharply in January 1999, and Argentina gave up one peso for one dollar in January 2002, in the middle of a default.
+The two plans differed in how they treated the exchange rate. Argentina's peso hardly moved against the dollar, while Brazil's real first gained against it and from 1995 slid a little at a time. In both countries prices at home kept rising for years after the rate was fixed, because inflation comes down over months and not in a day, so both currencies became expensive compared with the rest of the world. In the end both pegs broke. Brazil devalued the real sharply in January 1999, and Argentina gave up its rate of one peso to the dollar in January 2002, in the middle of a default.
 
-For anyone who looks at a country that has just fixed its exchange rate to stop inflation, the monthly price index says least, because every plan in this article brought it down within a quarter. The series to watch are the growth of base money next to the central bank's reserves, which shows whether the bank has stopped paying for the budget, and real base money, which rises when people trust the currency again. After that comes the slower one: how much prices at home have risen since the rate was fixed, which is what the peg costs the exporters.
+For anyone who looks at a country that has just fixed its exchange rate to stop inflation, the monthly price index tells you the least, because every plan in this article brought monthly inflation down within three months. It is better to watch how fast base money grows compared with the central bank's reserves. That shows whether the bank has stopped paying for the budget. Real base money is worth watching too, because it rises when people trust the currency again. A slower measure comes after that: how much prices at home have risen since the rate was fixed, which is the price exporters pay for the peg.
 
 [^bn]: [Francisco Buera and Juan Pablo Nicolini, The Monetary and Fiscal History of Argentina, 1960-2017, Federal Reserve Bank of Minneapolis Staff Report 580](https://www.minneapolisfed.org/research/staff-reports/the-monetary-and-fiscal-history-of-argentina-1960-2017){:target="_blank"}
+[^bcra]: [Banco Central de la República Argentina, Billetes y monedas, emisiones anteriores](https://www.bcra.gob.ar/billetes-y-monedas-emisiones-anteriores/){:target="_blank"}
 [^riots]: [Human Rights Watch, World Report 1989: Argentina](https://www.hrw.org/legacy/reports/1989/WR89/Argentin.htm){:target="_blank"}
 [^bonex]: [Chequeado, ¿Qué fue el Plan Bonex?](https://chequeado.com/el-explicador/que-fue-el-plan-bonex/){:target="_blank"}
 [^law]: [Ley 23.928 de Convertibilidad del Austral, 27 March 1991](http://servicios.infoleg.gob.ar/infolegInternet/anexos/0-4999/328/norma.htm){:target="_blank"}

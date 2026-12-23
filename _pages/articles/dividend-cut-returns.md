@@ -4,7 +4,7 @@ seo_title: "Dividend Cuts and Share Prices Tested on the S&P 500 Since 1996"
 date: 2031-07-15 15:00:00 +0200
 last_modified_at: 2028-05-11
 permalink: /articles/dividend-cut-returns
-excerpt: "Among S&P 500 companies that cut their dividend, the typical one had fallen about a third behind the average member in the year before. The news cost about 3% more, and after that the shares did about as well as other stocks that had fallen as far."
+excerpt: "Among S&P 500 companies that cut their dividend, the typical one had fallen about a third behind the average company in the index in the year before. The news cost about 3% more, and after that the shares did about as well as other stocks that had fallen as far."
 description: "Dividend cuts tested on the S&P 500 from 1996 to 2025: most of the fall came before the cut, the news cost about 3%, and no further slide followed."
 layout: single
 classes: wide-sidebar article-document
@@ -17,7 +17,7 @@ standfirst: "Boards hate cutting the dividend, so when they do, investors read i
 key_points:
   - "Members of the S&P 500 rarely cut their dividend, and more than a third of the cuts since 1996 came in the financial crisis of 2008 and 2009."
   - "By the time the board cut, the typical company had already fallen about a third behind the average member of the index. The cut itself cost about 3% more in the days around the news."
-  - "In the year after the cut, the shares did about as well as other stocks that had fallen as far, so there was no further slide to trade on."
+  - "In the year after the cut, the shares did about as well as other stocks that had fallen as far, so taken together there was no further slide to trade on."
 cover:
   image: /assets/images/articles/dividend-cut-returns/cover.jpg
   alt: "A painting of a sandy road curving past a row of willow trees that have been cut back to thick stumps with short new shoots, green grass on the left and a brick wall on the right."
@@ -28,15 +28,15 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-On 22 February 2023 Intel cut its quarterly dividend by about two-thirds to keep cash for investment.[^intel] Its shares fell further than the rest of the S&P 500 on the news. Most of the damage had been done before that: over the year before, Intel had already fallen more than a third behind the average member.
+On 22 February 2023 Intel cut its quarterly dividend by about two-thirds to keep cash for investment.[^intel] Its shares fell further than the rest of the S&P 500 on the news. Most of the damage had been done before that: over the year before, Intel had already fallen more than a third behind the average company in the index.
 
-How do shares react to a dividend cut? In the S&P 500 from 1996 to 2025 the story was mostly the same as Intel's. By the time the board cut, the typical company had already fallen about a third behind the average member. The news cost about 3% more, and after that the shares did about as well as other stocks that had fallen as far. For anyone who holds a stock for its income, that means the market had usually seen the cut coming.
+How do shares react to a dividend cut? In the S&P 500 from 1996 to 2025 the story was mostly the same as Intel's. By the time the board cut, the typical company had already fallen about a third behind the average company in the index. The news cost about 3% more, and after that the shares did about as well as other stocks that had fallen as far. For anyone who holds a stock for its income, that means the market had usually seen the cut coming.
 
-The textbook view is that a dividend cut is bad news. Boards are slow to change the dividend and very reluctant to lower it, so a cut tells investors that management expects lower earnings for some time. The data agrees with that. The open question is whether the market takes the news in at once or keeps marking the shares down for months afterwards. I tested it on the cuts of 10% or more by members of the S&P 500 from 1996 to 2025, including the companies that later left the index.
+The textbook view is that a dividend cut is bad news. Boards are slow to change the dividend and very reluctant to lower it, so a cut tells investors that management expects lower earnings for some time. The data agrees with that. The open question is whether the market takes the news in at once or keeps marking the shares down for months afterwards. I tested it on the cuts of 10% or more by members of the S&P 500, meaning companies in the index at the time, from 1996 to 2025, including the companies that later left the index.
 
 ## Boards Cut Only When They Have To
 
-John Lintner interviewed the managers of large American companies in the 1950s about how they set their dividends. They had a long-run share of earnings in mind, moved towards it slowly and raised the dividend only when they were sure they would not have to lower it again. Because of that, cuts are rare and investors notice them. Richard Pettit was one of the first to measure how share prices respond to dividend announcements, in 1972.[^pettit]
+John Lintner interviewed the managers of large American companies in the 1950s about how they set their dividends. They had in mind a share of earnings that they wanted to pay out over the long run, moved towards it slowly and raised the dividend only when they were sure they would not have to lower it again. Because of that, cuts are rare and investors notice them. In 1972 Richard Pettit was one of the first to measure how share prices respond to dividend announcements.[^pettit]
 
 The cuts came in waves, and two of them stand out:
 
@@ -131,7 +131,7 @@ count = cuts.groupby(cuts["Date"].dt.year).size().reindex(range(1996, 2026), fil
 
 **Cuts were rare, and more than a third of them came in the financial crisis of 2008 and 2009.** Banks such as Bank of America, Citigroup and Wells Fargo cut their dividends to a few cents to keep capital, and industrial companies such as General Electric followed. The second wave came in 2020, while the pandemic closed shops and grounded planes. In most years before 2008, fewer than five members cut.
 
-Companies that stopped paying altogether, such as Boeing, Ford and Disney in the spring of 2020, are not in these counts. The data has no date on which a dividend that never came was announced, so those cases can't be measured the same way.
+Companies that stopped paying altogether, such as Boeing, Ford and Disney in the spring of 2020, are not in these counts. When a company stops paying, the data has no new dividend and so no date for the announcement, which means those cases can't be measured the same way.
 
 ## Most of the Fall Came Before the Cut
 
@@ -268,7 +268,7 @@ The announcement still moved the price. In the three days around it, cutting com
 
 ## After the Cut, No Further Slide
 
-Roni Michaely, Richard Thaler and Kent Womack found in 1995 that the shares of companies that stopped their dividend kept falling for a year after the announcement, a drift larger than [the one that follows earnings surprises](/articles/post-earnings-announcement-drift).[^mtw] If that held for cuts in large companies, a cut would be a reason to sell even after the first fall.
+Roni Michaely, Richard Thaler and Kent Womack found in 1995 that the shares of companies that stopped their dividend kept falling for a year after the announcement, a slow slide larger than [the one that follows earnings surprises](/articles/post-earnings-announcement-drift).[^mtw] If that held for cuts in large companies, a cut would be a reason to sell even after the first fall.
 
 Cutting companies were mostly the losers of the year before, and such stocks behave differently from the average stock for a while. So I compared each one with the members that had fallen about as far over the year before, starting two days after the cut was declared:
 
@@ -389,13 +389,13 @@ after = pd.DataFrame({"Average cut": against_peers.mean(), "Median cut": against
 {% endcapture %}
 {% include ft-chart.html id="dvc-after" src="/assets/data/article-charts.json" label="Cumulative return of S&P 500 companies in the year after a dividend cut minus that of companies with a similar fall, 1996 to 2024" code=code_after mcp="For the S&P 500 members at each month-end from 1996 to 2025, including companies that left the index later, find the dividend cuts of 10 percent or more declared while the company was a member, one per company in twelve months. For each cut from 1996 to 2024, give the cumulative return with dividends over the 250 trading days starting two days after the declaration minus that of the members in the same fifth of returns over the year before, and the average and the median of that difference for every day." %}
 
-**In the year after the cut, cutting companies did about as well as other stocks that had fallen as far.** On average they trailed them by about 3 points, a gap that could simply be chance. There was none of the steady year-long decline that Michaely, Thaler and Womack found after dividends were stopped.
+**In the year after the cut, cutting companies did about as well as other stocks that had fallen as far.** On average they trailed them by about 3 points, a gap that could simply be chance. There was none of the steady year-long decline that Michaely, Thaler and Womack found after dividends were stopped. On average, companies that cut by less than half trailed similar stocks by about 9 points, while those that cut by half or more kept pace. The middle company did about the same in both groups, though, so I see this as weak evidence that the size of the cut matters.
 
-Holding every member that had cut in the past year, rebuilt each month, gives the same answer once the usual differences between stocks, such as their size, are allowed for.
+A portfolio that held every member that had cut in the past year, rebuilt each month, gives the same answer once the usual differences between stocks, such as their size, are allowed for.
 
 ## Where It Misleads: Crash Years Make Cuts Look Like Bargains
 
-Measured against the average member instead of similar stocks, the result looks very different. In the year after the cut, cutting companies beat the average member by about 11 points, which looks like a reason to buy them. It depends almost entirely on when the cuts happened:
+Measured against the average member instead of similar stocks, the result looks very different. In the year after the cut, cutting companies beat the average member by about 11 points, which looks like a reason to buy them. That gain depends almost entirely on when the cuts happened:
 
 {% capture code_years %}
 ```python
@@ -509,11 +509,11 @@ without_crises = pd.DataFrame(rows).query("Year not in [2008, 2009, 2020]")["Aft
 {% endcapture %}
 {% include ft-chart.html id="dvc-years" src="/assets/data/article-charts.json" label="Return of S&P 500 companies in the year after a dividend cut minus that of the average member, by year of the cut, 1996 to 2024" code=code_years mcp="For the S&P 500 members at each month-end from 1996 to 2025, including companies that left the index later, find the dividend cuts of 10 percent or more declared while the company was a member, one per company in twelve months. For each cut from 1996 to 2024, take the return with dividends over the 250 trading days starting two days after the declaration minus that of the equally weighted average member, and average it by year of the cut." %}
 
-**The gain comes from the crash years: without the cuts of 2008, 2009 and 2020 it disappears.** Most of the 2009 cuts came in the first three months of the year, close to the low of March 2009, after which the stocks that had fallen hardest rose the most. The cuts of 2020 came mostly in April and May, weeks after the low of the pandemic sell-off. In both years the rebound lifted every stock that had fallen hard, whether it cut its dividend or not, which is why the comparison with similar stocks shows nothing extra.
+**The gain comes from the crash years: without the cuts of 2008, 2009 and 2020 it disappears.** Most of the 2009 cuts came in the first three months of the year, close to the low of March 2009, after which the stocks that had fallen hardest rose the most. The cuts of 2020 came mostly in April and May, weeks after the low of the pandemic sell-off. In 2009 and 2020 the rebound lifted every stock that had fallen hard, whether it cut its dividend or not, which is why the comparison with similar stocks shows nothing extra.
 
 Without those three years, cutting companies trailed the average member a little in the year after, a gap that could be chance, and the reaction to the news stays at about 3%.
 
-There is also the date itself. The test measures from the day the board declared the lower dividend, and sometimes the news came earlier. Pfizer said in January 2009, together with its takeover of Wyeth, that it would halve its dividend, weeks before the board declared the lower amount.[^pfizer] I set that date and two others by hand. Where the data still gives a later date than the real announcement, part of the reaction comes before it, so the 3% is if anything too small.
+The date can mislead as well. The test measures from the day the board declared the lower dividend, and sometimes the news came earlier. Pfizer said in January 2009, when it announced its takeover of Wyeth, that it would halve its dividend, weeks before the board declared the lower amount.[^pfizer] I set that date and two others by hand. Where the data still gives a later date than the real announcement, part of the reaction falls before the days I measure, so the 3% is if anything too small.
 
 ## What This Means for a Dividend Cut
 

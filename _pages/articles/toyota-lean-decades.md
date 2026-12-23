@@ -4,7 +4,7 @@ seo_title: "Toyota's Rise to the Largest Carmaker: Margins and Shares"
 date: 2029-08-07 15:00:00 +0200
 last_modified_at: 2028-06-13
 permalink: /articles/toyota-lean-decades
-excerpt: "Through the 2000s Toyota kept about 9 yen of every 100 in sales as operating profit, while Ford kept less than 2 cents of each dollar. In 2008 Toyota passed General Motors as the largest carmaker, in the year it made its first operating loss since 1938."
+excerpt: "From 2001 to 2007 Toyota kept about 9 yen of every 100 in sales as operating profit, while Ford kept less than 2 cents of each dollar. In 2008 Toyota passed General Motors as the largest carmaker, in the year it made its first operating loss since 1938."
 description: "How Toyota became the largest carmaker: lean production, margins against Ford and GM from 1989, revenue almost doubled in seven years, and the 2008 loss."
 layout: single
 classes: wide-sidebar article-document
@@ -13,7 +13,7 @@ collection: article
 tags: [Fundamental Analysis, Company History]
 share: true
 series: company
-standfirst: "For most of the 20th century General Motors was the largest carmaker in the world. Toyota took that place from it with a way of running a factory that Detroit had been shown up close and never managed to copy."
+standfirst: "For most of the 20th century General Motors was the largest carmaker in the world. Toyota took that place from it with a way of running a factory that Detroit had seen up close and never managed to copy."
 cover:
   image: /assets/images/articles/toyota-lean-decades/cover.jpg
   alt: "A large museum hall seen from above, with machines and car bodies along a blue floor and a red car body hanging in a white assembly frame on the right."
@@ -26,19 +26,19 @@ cover:
 
 On 21 January 2009 General Motors said it had sold 8.35 million cars and trucks around the world in 2008. Toyota had sold 8.97 million, and for the first time in 77 years GM was no longer the largest carmaker in the world.[^gm] Neither company made much of it. GM was living on a government loan by then, and a month earlier Toyota had told investors that it expected its first operating loss since 1938.[^loss]
 
-How did a company from Aichi, which had sold its first cars in America in the late 1950s, end up ahead of GM? Through the 2000s Toyota earned far more on every car it sold than Ford and GM did, and it used that money to build factories around the world while Detroit was cutting. The figures here are Toyota's accounts from 1989, those of Ford and General Motors, and the share prices of Toyota and Ford in New York from 1990.
+How did a company from Aichi in Japan, which had sold its first cars in America in the late 1950s, end up ahead of GM? From 2001 to 2007 Toyota kept far more of its sales as profit than Ford did, and it used that money to build factories around the world while Detroit was cutting. The figures here are Toyota's accounts from 1989, those of Ford and General Motors, and the share prices of Toyota and Ford in New York from 1990.
 
 ## The Factory Detroit Came to Study
 
-Toyota's advantage was in the way it made cars. Taiichi Ohno, its production chief after the war, built a system in which parts arrived at the line only when they were needed, so that there was hardly any stock lying around, and any worker could stop the line when something went wrong. Mistakes got fixed where they happened, which is cheaper than fixing them at the end of the line or after a customer finds them.
+Toyota's advantage was in the way it made cars. Taiichi Ohno, its production chief after the war, built a system in which parts arrived at the line only when they were needed, so that hardly any stock was lying around. Any worker could also stop the line when something went wrong. Mistakes got fixed where they happened, which is cheaper than fixing them at the end of the line or after a customer finds them.
 
-GM saw the system from the inside. In 1984 the two companies opened a joint factory in Fremont, California, called NUMMI, in a plant GM had closed two years earlier. Toyota ran the floor, largely with the workers GM had laid off, and within a few years it was building cars of far higher quality than GM's other plants.[^nummi] Researchers at MIT studied car factories around the world and, in a book of 1990, called Toyota's way of working lean production, a name that stuck. GM did not manage to bring it to the rest of its plants, and the 1990s gave it little reason to try.
+GM saw the system from the inside. In 1984 the two companies opened a joint factory in Fremont, California, called NUMMI, in a plant GM had closed two years earlier. Toyota ran the floor, largely with the workers GM had laid off, and within a few years the plant was building cars of far higher quality than GM's other plants.[^nummi] Researchers at MIT studied car factories around the world and, in a 1990 book, called Toyota's way of working lean production. The name stuck. GM did not manage to bring it to the rest of its plants, and the 1990s gave it little reason to try.
 
 ## A Strong Yen Ate the Margin
 
-The early 1990s were Toyota's hardest years before the financial crisis. Japan's stock and property bubble burst in 1990, and its home market stopped growing. The yen rose year after year, and in the spring of 1995 a dollar bought fewer than 80 yen, so every car Toyota built in Japan and sold in America earned it fewer yen.
+The early 1990s were Toyota's hardest years before the financial crisis. Japan's stock and property bubble burst in 1990, and its home market stopped growing. The yen grew stronger year after year, and in the spring of 1995 a dollar bought fewer than 80 yen, so every car Toyota built in Japan and sold in America earned it fewer yen.
 
-The operating margin is the share of sales left as profit after the cost of making and selling the cars and running the company, before interest and tax. Toyota's fell to its lowest in the years the yen climbed:
+The operating margin is the share of sales left as profit after the cost of making and selling the cars and running the company, before interest and tax. In the years the yen climbed, Toyota's fell to its lowest level before the financial crisis:
 
 {% capture code_margin %}
 ```python
@@ -72,11 +72,11 @@ margin = margin.loc["1989":"2025"]
 
 **In the first half of the 1990s Toyota kept about 2 yen of every 100 in sales as operating profit, and Ford earned far more on its sales than Toyota did.** Lean production did not protect Toyota from its currency. Ford, on the other hand, had the American boom in pickups and sport utility vehicles behind it, and those were the most profitable cars on the road.
 
-Toyota's answer was to build where it sold. It had opened its first large American plant, in Georgetown, Kentucky, in 1988, and in the 1990s it added more factories in North America and Europe. A car made in Kentucky and sold in Ohio earns the same dollars whatever the yen does. Next to that, Toyota moved up the price ladder: Lexus, the luxury brand it launched in America in 1989, sold cars at German prices that were made with Toyota's costs.
+Toyota's answer was to build where it sold. It had opened its first large American plant, in Georgetown, Kentucky, in 1988, and in the 1990s it added more factories in North America and Europe. A car made in Kentucky and sold in Ohio earns the same dollars whatever the yen does. Next to that, Toyota moved up the price ladder: Lexus, the luxury brand it launched in America in 1989, sold cars made at Toyota's costs for German prices.
 
 ## Twice the Sales in Seven Years
 
-From 2001 the lines crossed. Ford's profits went in a war of discounts with GM, and later in the decade rising petrol prices turned buyers away from its large trucks. GM carried the pension and health care costs of hundreds of thousands of retired workers. Toyota had small cars that used little fuel, the Prius hybrid that it first sold in Japan at the end of 1997, and the money to keep building:
+From 2001 the tables turned, and Toyota's margin rose above Ford's. A price war of discounts with GM ate Ford's profits, and later in the decade rising petrol prices turned buyers away from its large trucks. GM carried the pension and health care costs of hundreds of thousands of retired workers. Toyota had small cars that used little fuel, the Prius hybrid that it first sold in Japan at the end of 1997, and the money to keep building:
 
 {% capture code_revenue %}
 ```python
@@ -100,9 +100,9 @@ revenue = income["Revenue"].loc["1989":"2024"] / 1e12
 {% endcapture %}
 {% include ft-chart.html id="tld-revenue" src="/assets/data/article-charts.json" label="Revenue of Toyota in trillions of yen per fiscal year from April to March, 1989 to 2010 and 1989 to 2024" code=code_revenue mcp="What was the revenue of Toyota (7203.T) in yen in each fiscal year from 1989 to 2024?" %}
 
-**Toyota's revenue almost doubled in seven years, from about ¥13 trillion in the year to March 2001 to ¥26 trillion in the year to March 2008.** Over those years it kept close to 9 yen of every 100 in sales as operating profit, while Ford kept less than 2 cents of each dollar and lost money in four of those years. A company that earns that much more on each car can pay for new plants, new models and its dealers out of its own pocket, and Toyota did all three.
+**Toyota's revenue almost doubled in seven years, from about ¥13 trillion in the year to March 2001 to ¥26 trillion in the year to March 2008.** Over those years it kept close to 9 yen of every 100 in sales as operating profit, while Ford kept less than 2 cents of each dollar and made a net loss in four of those years. A company that keeps that much more of its sales can pay for new plants, new models and its dealers out of its own pocket, and Toyota did all three.
 
-In the first three months of 2007 Toyota sold more cars than GM for the first time, and it finished that year just a few thousand vehicles behind. The full year came in 2008. Ford had borrowed against its factories two years earlier to get through the downturn it saw coming, a story told in [How Ford Avoided a Bailout](/articles/ford-2006-loan).
+In the first three months of 2007 Toyota sold more cars than GM for the first time, and it finished that year just a few thousand vehicles behind. The first full year ahead came in 2008. Ford had borrowed against its factories two years earlier to get through the downturn it saw coming, a story told in [How Ford Avoided a Bailout](/articles/ford-2006-loan).
 
 ## The Crown Came With a Loss
 
@@ -135,7 +135,7 @@ price = close / close.loc["1989-12-29"] * 100
 {% endcapture %}
 {% include ft-chart.html id="tld-price" src="/assets/data/article-charts.json" label="Daily closing price of Toyota and Ford in New York and the S&P 500 with 29 December 1989 set to 100, 1990 to 2010 and 1990 to 2025" code=code_price mcp="What were the closing prices of Toyota (TM), Ford (F) and the S&P 500 (^GSPC) on 29 December 1989, 4 January 2007, 31 December 2008, 31 December 2010 and 31 December 2025?" %}
 
-**At its peak in January 2007 a Toyota share was worth almost four times its price at the end of 1989, while Ford's was back where it had started.** Even so, Toyota had only kept pace with the S&P 500 over those years, and by March 2009 the crisis had taken more than half of its value. In November 2008 Ford's shares were worth less than a fifth of their price at the end of 1989.
+**At its peak before the financial crisis, in January 2007, a Toyota share was worth almost four times its price at the end of 1989, while Ford's was back where it had started.** Even so, Toyota had only kept pace with the S&P 500 over those years, and by March 2009 the crisis had taken more than half of its value. In November 2008 Ford's shares were worth less than a fifth of their price at the end of 1989.
 
 Being the largest carmaker did not make Toyota a great share to own. On 31 December 2025 it was worth about six times its price at the end of 1989, while the S&P 500 had risen about nineteen times.
 
@@ -173,7 +173,7 @@ money = money.loc["2019":"2025"]
 
 **BYD's revenue went from about $18 billion in 2019 to $108 billion in 2024, past Tesla's $98 billion.**[^byd] About a fifth of that came from making phones and parts for other companies, though, and on cars alone BYD was still behind Tesla that year.[^fortune] Its lead also came just as the market turned against it, as Toyota's had. A price war among China's carmakers cut BYD's net income by about a fifth in 2025, and Tesla's fell further.
 
-Becoming the largest is a measure of volume, and both companies show it says little about what a business earns. The margin is what told Toyota's story first: it rose years before the sales figures and fell the moment the market turned. In a carmaker I would watch the operating margin against its rivals, and whether the money it earns goes into plants for a market that keeps growing or one that might not.
+Being the largest is a matter of size, and both companies show that it says little about what a business earns. The margin told Toyota's story first, as it rose years before the sales figures and fell the moment the market turned. At a carmaker I would watch how the operating margin compares with that of its rivals, and whether the money it earns goes into plants for a market that keeps growing or one that might not.
 
 [^gm]: [NBC News, "General Motors fell behind Toyota in 2008", 21 January 2009](https://www.nbcnews.com/news/amp/wbna28771215){:target="_blank"}
 [^loss]: [PBS NewsHour, "Toyota Projects First Operating Loss in 71 Years", 22 December 2008](https://www.pbs.org/newshour/economy/business-july-dec08-toyota_12-22){:target="_blank"}
@@ -183,7 +183,7 @@ Becoming the largest is a measure of volume, and both companies show it says lit
 
 ### Data and method
 
-**Source:** the annual accounts of Toyota (ticker 7203.T) from the fiscal year that started in April 1989, of Ford (F) from 1985 and of General Motors (GM) from 2008, the accounts of BYD (BYDDY) and Tesla (TSLA) from 2019, and the daily share prices of Toyota (TM) and Ford in New York and the S&P 500 (^GSPC) from 1989, are from FinancialModelingPrep. The 2008 sales race follows NBC News of 21 January 2009, Toyota's loss warning PBS NewsHour of 22 December 2008, NUMMI This American Life, and BYD's revenue against Tesla's CNBC and Fortune of 25 March 2025.
+**Source:** the annual accounts of Toyota (ticker 7203.T) from the fiscal year that started in April 1989, of Ford (F) from 1985 and of General Motors (GM) from 2008, the accounts of BYD (BYDDY) and Tesla (TSLA) from 2019, and the daily share prices of Toyota (TM) and Ford in New York and the S&P 500 (^GSPC) from 1989. All of these are from FinancialModelingPrep. The 2008 sales race follows NBC News of 21 January 2009, Toyota's loss warning PBS NewsHour of 22 December 2008, NUMMI This American Life, and BYD's revenue against Tesla's CNBC and Fortune of 25 March 2025.
 
 **How the series is built:** Toyota's fiscal year runs from 1 April to 31 March and is shown under the year in which it starts, so 2008 is April 2008 to March 2009; Ford, GM, BYD and Tesla report calendar years. Operating margin is operating income as a share of revenue; revenue and operating income include each company's lending arm. Toyota's figures are in yen. BYD's are converted from yuan to dollars at the exchange rates of each year. Toyota's share price is its American depositary share in New York, in dollars, which moves with both its Tokyo price and the yen. Prices are adjusted for splits and leave out dividends; the S&P 500 is a price index.
 

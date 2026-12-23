@@ -88,7 +88,7 @@ def charts() -> tuple[dict, dict]:
     out["n18-revenue"] = {
         "type": "tabs",
         "title": "Nvidia's revenue, net income and gross margin",
-        "subtitle": "Billions of dollars per quarter and gross profit as a share of revenue, quarters to April 2017 to January 2020",
+        "subtitle": "Billions of dollars per quarter and gross profit as a share of revenue, quarters ending April 2017 to January 2020",
         "note": [
             "Nvidia's quarters end on the last Sunday of April, July, October and January. The months on the axis are those end dates.",
             "The cost of sales includes a charge of $57 million for older products in the quarter to October 2018 and write-downs of about $128 million in the quarter to January 2019. Net income in the quarter to October 2018 was helped by a tax benefit.",
@@ -125,7 +125,7 @@ def charts() -> tuple[dict, dict]:
     out["n18-inventory"] = {
         "type": "tabs",
         "title": "Nvidia's inventory and days of inventory",
-        "subtitle": "Billions of dollars at the end of each quarter, and days of sales at cost; quarters to April 2017 to January 2020, and to January 2026 in the third tab",
+        "subtitle": "Billions of dollars at the end of each quarter, and days of sales at cost; quarters ending April 2017 to January 2020, and to January 2026 in the third tab",
         "note": [
             "Days of inventory is the average of the inventory at the start and the end of the quarter, divided by the cost of sales of that quarter and multiplied by the number of days.",
             "This is Nvidia's own inventory. Cards that were already sold to card makers and shops are not on its balance sheet. A part of the rise in 2018 comes from the start of production of the Turing chips.",

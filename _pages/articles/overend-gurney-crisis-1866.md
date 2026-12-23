@@ -23,11 +23,11 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-At half past three on a Thursday afternoon in May 1866, a notice went up on the door of Overend, Gurney and Company in Lombard Street, the street of banks in the City of London. The house had suspended payment. It was the largest discount house in London, and the next morning the street outside was full of people who wanted to know whether their own bank would still open. The whole City waited for one answer, which was what the Bank of England would do. This is the story of that answer, and of why central banks are still measured against it.
+At half past three on a Thursday afternoon in May 1866, a notice went up on the door of Overend, Gurney and Company in Lombard Street, the street of banks in the City of London. The house had suspended payment. It was the largest discount house in London, a firm that borrowed spare money from banks and lent it to merchants, and the next morning the street outside was full of people who wanted to know whether their own bank would still open. The whole City waited for one answer, which was what the Bank of England would do. This is the story of that answer, and of why central banks are still measured against it.
 
 ## A Safe Business Turned to Long Loans
 
-Overend Gurney made its name with bills of exchange, the short-term promises to pay that merchants used among each other. It bought those bills at a discount with money that banks left with it and could ask back at any moment, and by the 1850s it held as much of that money as its three main rivals together. That is a safe business for as long as the bills are short and good. From 1859 a new generation of partners lent the same deposits for years to shipping lines, ironworks, railways and plantations, at a time when the whole country was building. Real investment and share prices, both against their level of 1860:
+Overend Gurney made its name with bills of exchange, the short-term promises to pay that merchants used among each other. It bought those bills at a discount, for a little less than they would later pay out, with money that banks left with it and could ask back at any moment. By the 1850s it held as much of that money as its three main rivals together. That is a safe business for as long as the bills fall due soon and are paid. From 1859 a new generation of partners lent the same deposits out for years at a time, to shipping lines, ironworks, railways and plantations, while the whole country was building. Investment and share prices both climbed in the years after 1860:
 
 {% capture code_boom %}
 ```python
@@ -59,15 +59,15 @@ balance_sheet_to_gdp = 20 / millennium["Nominal UK GDP at market prices (£mn)"]
 
 **Britain was building at a pace it had rarely seen, and investment rose by half in five years.**
 
-Much of it went into railways and ships, and a good part was paid for by new finance companies, which could be set up with limited liability from 1862. Overend Gurney lent in the same boom with less care than most. By 1866 its balance sheet was about £20 million, close to a fiftieth of everything Britain produced in a year, and many of its long loans were worth only a fraction of what it had lent.[^demise]
+Much of it went into railways and ships, and a good part was paid for by new finance companies. From 1862 these could be set up with limited liability, so that their owners could lose no more than they had agreed to put in. Overend Gurney lent in the same boom with less care than most. By 1866 its balance sheet was about £20 million, close to a fiftieth of everything Britain produced in a year, and many of its long loans were worth only a fraction of what it had lent.[^demise]
 
 The partners kept that to themselves. In the summer of 1865 they sold the business to the public as a limited company, with shares on which buyers paid only part of the price and could be asked for the rest later. The prospectus said nothing about the bad loans, although the firm was already insolvent by several million pounds, and for some months the shares traded well above what buyers had paid.
 
 ## The Bank of England Said No, Then Lent to Everyone Else
 
-Money was already dear in the spring of 1866. Cotton prices had fallen, a war in Central Europe was expected, and the Bank of England had raised its rate twice in the first days of May. Then a court ruled that Overend Gurney could not collect a debt from the Mid-Wales Railway, depositors ran, and the partners asked the Bank for help. A committee under the former governor Kirkman Hodgson looked at the books, and the Bank refused.
+Borrowing was already expensive in the spring of 1866. Cotton prices had fallen, a war in Central Europe was expected, and the Bank of England had raised its rate twice in the first days of May. Then a court ruled that Overend Gurney could not collect a debt from the Mid-Wales Railway, depositors ran, and the partners asked the Bank for help. A committee under the former governor Kirkman Hodgson looked at the books, and the Bank refused.
 
-The panic of the next day, Friday 11 May, was about everyone else. Banks called in their money from the other discount houses, and those could only find cash by taking their bills to the Bank. That evening the governor wrote to the Chancellor of the Exchequer, William Gladstone, that the Bank had lent more than £4 million during the day, 'an unprecedented sum to lend in one day', and that its reserve was running low.[^letter] Gladstone answered the same night. The Bank could issue notes beyond the limit of the Bank Charter Act of 1844, the law that tied the number of banknotes to the Bank's gold, as long as it charged no less than 10%. That was far above what the Bank usually charged:
+The panic of the next day, Friday 11 May, was about everyone else. Banks called in their money from the other discount houses, and those could only find cash by taking their bills to the Bank. That evening the governor wrote to the Chancellor of the Exchequer, William Gladstone, that the Bank had lent more than £4 million during the day, 'an unprecedented sum to lend in one day', and that its reserve, the notes and coin it had left to lend, was running low.[^letter] Gladstone answered the same night. The Bank could issue notes beyond the limit of the Bank Charter Act of 1844, the law that tied the number of banknotes to the Bank's gold, as long as it charged no less than 10%. That was far above what the Bank usually charged:
 
 {% capture code_rate %}
 ```python
@@ -98,11 +98,11 @@ gap = (data["Corporate bonds"] - data["Consols"]) * 100
 
 **The Bank's rate stayed at 10% until the middle of August.**
 
-It had charged that much only once before, in the panic of 1857.[^bankrate] At that price nobody borrowed who did not have to, and those who had to were not turned away. The Bank never printed the extra notes that Gladstone's letter allowed, because it was enough that everyone knew it could. Lenders kept their trust in the government, whose bonds hardly moved, and asked more from companies for a year or two.
+It had charged that much only once before, in the panic of 1857.[^bankrate] At that price nobody borrowed who did not have to, and those who had to were not turned away. The Bank never printed the extra notes that Gladstone's letter allowed, because it was enough that everyone knew it could. Investors kept their trust in the government, whose bonds hardly moved, but they asked more from companies for a year or two.
 
 ## The City Paid for It in the Years After
 
-The panic was over within days, and its cost came over the next two years. Several banks and finance companies failed in its wake, and those that survived lent less. Broad money, which is the notes and coin held by the public together with the deposits at banks, shows how much credit went with them:
+The panic was over within days, but its cost came over the next two years. Several banks and finance companies failed in its wake, and those that survived lent less. Credit shrank with them, as broad money, the notes and coin held by the public together with the deposits at banks, shows:
 
 {% capture code_after %}
 ```python
@@ -134,13 +134,13 @@ data = data.loc["1860":"1875"]
 
 **The money in people's pockets and bank accounts shrank by about a tenth in two years, and still the economy kept growing.**
 
-Deposits shrink like that when banks fail or when the others call in their loans. Investment fell back from its peak and unemployment rose, and share prices were back above their level of 1865 by 1869. The Bank of England's own account calls the damage limited, partly because Overend Gurney had lent to few productive firms. Its shareholders did far worse than the country. The liquidators asked them for the unpaid part of every share, and they lost the court case in which they claimed that the prospectus had been a fraud.
+Deposits shrink like that when banks fail or when the others call in their loans. Investment fell back from its peak and unemployment rose. By 1869 share prices were back above their level of 1865. The Bank of England's own account calls the damage limited, partly because Overend Gurney had lent to few productive firms. Its shareholders did far worse than the country. The liquidators asked them for the unpaid part of every share, and when they went to court claiming that the prospectus had been a fraud, they lost.
 
 ## Bagehot Turned the Bank's Choice Into a Rule
 
 In May 1866 the Bank had acted without a stated policy. A few months later the governor, Henry Holland, told its shareholders that 'we would not flinch from the duty which we conceived was imposed upon us of supporting the banking community'. Walter Bagehot, the editor of The Economist, wrote that the Bank had now accepted that duty for the next panic too. Thomson Hankey, a director and former governor, called this 'the most mischievous doctrine ever broached in the monetary or Banking world', because banks that can count on help will take more risk.[^debate]
 
-Bagehot answered him in 'Lombard Street' in 1873, with two rules for a panic. Loans 'should only be made at a very high rate of interest', and at that rate they should be made 'on all good banking securities, and as largely as the public ask for them'.[^bagehot] The high rate keeps away those who do not really need the money. Lending on everything that counts as good security in ordinary times tells sound firms that they will not be turned away, and an insolvent house like Overend Gurney gets nothing. Whether banking became safer afterwards can be checked against the years that the Global Macro Database marks as a banking crisis in Britain:
+Bagehot answered him in 'Lombard Street' in 1873, with two rules for a panic. Loans 'should only be made at a very high rate of interest', and at that rate they should be made 'on all good banking securities, and as largely as the public ask for them'.[^bagehot] Security is what the borrower pledges and the lender keeps if the loan is not repaid. The high rate keeps away those who do not really need the money. Lending on everything that counts as good security in ordinary times tells sound firms that they will not be turned away, and an insolvent house like Overend Gurney gets nothing. To see whether banking became safer afterwards, you can look at the years that the Global Macro Database, a collection of historical economic data, marks as a banking crisis in Britain:
 
 {% capture code_crises %}
 ```python
@@ -158,13 +158,13 @@ running_count = crises["United Kingdom"].cumsum()
 {% endcapture %}
 {% include ft-chart.html id="og-crises" src="/assets/data/article-charts.json" label="The running count of the years marked as a banking crisis in the United Kingdom, 1800 to 2016" code=code_crises mcp="Which years between 1800 and 2016 are marked as a banking crisis in the United Kingdom according to the Global Macro Database?" %}
 
-**Before 1866 a banking crisis came about once a decade, and in the half century after it far less often.**
+**Before 1866 a banking crisis came about once a decade, and in the half century after it less often.**
 
-The database has 1878, when the City of Glasgow Bank failed, 1890, when Baring Brothers was carried by a guarantee fund that the Bank organised, and 1914, when the First World War broke out. Neither of the first two came with a run on the London money market like that of 1866. A note of caution is due here. Economic historians give other reasons for the calmer decades: British banks merged into a few large ones with many branches, and after 1866 investors were wary of bank shares on which more money could be called up. The data shows the timing and not the cause.
+After 1866 the database marks 1878, when the City of Glasgow Bank failed, 1890, when Baring Brothers was rescued by a guarantee fund that the Bank organised, and 1914, when the First World War broke out. Neither of the first two came with a run on the London money market like that of 1866. A note of caution is due here. Economic historians give other reasons for the calmer decades: British banks merged into a few large ones with many branches, and after 1866 investors were wary of bank shares on which more money could be called up. The data shows the timing and not the cause.
 
 ## Then and Now: In 2008 the Bank Printed and Cut
 
-In September 2007 depositors queued outside the branches of Northern Rock, a mortgage bank that could no longer borrow from other banks, and a year later the whole banking system needed help. This time the Bank of England followed one half of Bagehot's rule and reversed the other, in what it lent and at what price:
+In September 2007 depositors queued outside the branches of Northern Rock, a mortgage bank that could no longer borrow from other banks, and a year later the whole banking system needed help. This time the Bank of England kept the half of Bagehot's rule about lending freely and turned the half about a high price on its head:
 
 {% capture code_then_now %}
 ```python
@@ -207,13 +207,13 @@ december_2025 = calendar.loc["2025-12-31"]
 {% endcapture %}
 {% include ft-chart.html id="og-2008" src="/assets/data/article-charts.json" label="The balance sheet of the Bank of England as a share of GDP and the yearly average of Bank Rate, by years from 1866 and from 2008, and Bank Rate from 2003 to 2025" code=code_then_now mcp="What were the Bank of England's balance sheet as a share of nominal GDP and the calendar year average of Bank Rate in each year from 1861 to 1874 and from 2003 to 2016 according to the Bank of England's millennium of macroeconomic data, and what was the daily central bank policy rate of the United Kingdom from 1 January 2003 to 31 December 2025 according to the Bank for International Settlements?" %}
 
-**After 2008 the Bank's balance sheet grew to several times its old size, where in 1866 it hardly changed.**
+**After 2008 the Bank's balance sheet grew to several times its old size, while in 1866 it hardly changed.**
 
-In 2008 the Bank created the money that it lent, and from March 2009 it also bought government bonds with newly created reserves. In 1866 it lent out of the reserve it already had, so the panic changed what it held and not how much. The rate moved the other way: 10% in 1866, and half a percent after the cuts of that winter. My reading is that the gold standard explains the difference. In 1866 a banknote was a claim on gold, so the Bank needed a high rate to draw gold to London and protect its reserve while it lent. In 2008 nothing limited the reserves it could create, and the economy was shrinking, where in 1866 it had kept growing.
+The balance sheet counts everything the Bank owns, including the loans it has made. In 2008 the Bank created the money that it lent, and from March 2009 it also bought government bonds with newly created money. In 1866 it lent out of the reserve it already had, so the panic changed what it held and not how much. The price went the opposite way: 10% in 1866, against half a percent after the cuts of the winter of 2008 and 2009. My reading is that the gold standard explains the difference. In 1866 a banknote was a claim on gold, so the Bank needed a high rate to draw gold to London and protect its reserve while it lent. In 2008 no gold limited how much money it could create, and the economy was shrinking, while in 1866 it had kept growing.
 
 Bank Rate stayed at 1% or less for more than a decade after that. When prices rose quickly after the pandemic and the war in Ukraine, the Bank raised it to above 5% by the summer of 2023, and it cut again as inflation came down. In December 2025 Bank Rate stood at 3.75%.
 
-What stayed from 1866 is the lending on good security and the refusal. A lender of last resort carries those who can repay when given time and leaves the insolvent to fail, and the same reasoning works between countries, as when [loans from the United States and the IMF kept Mexico paying in the Tequila crisis of 1994](/articles/tequila-crisis-1994). So when banks are in trouble I would look at two things: the size of the central bank's balance sheet, which says how much it lends, and its rate, which says at what price. The rule has one weak spot that neither episode tests well. It assumes that sound and insolvent firms can be told apart within days, as the committee at Overend Gurney managed in a single day.
+What has survived from 1866 is lending against good security and refusing those who cannot repay. A lender of last resort, a central bank that lends when nobody else will, carries those who can repay when given time and leaves the insolvent to fail, and the same reasoning works between countries, as when [loans from the United States and the IMF kept Mexico paying in the Tequila crisis of 1994](/articles/tequila-crisis-1994). So when banks are in trouble I would look at two things: the size of the central bank's balance sheet, which says how much it lends, and its rate, which says at what price. The rule has one weak spot that neither episode tests well. It assumes that sound and insolvent firms can be told apart within days, as the committee at Overend Gurney managed in a single day.
 
 [^demise]: [Bank of England Quarterly Bulletin 2016 Q2, "The demise of Overend Gurney"](https://www.bankofengland.co.uk/quarterly-bulletin/2016/q2/the-demise-of-overend-gurney){:target="_blank"}
 [^letter]: [Bank of England, the letters with Gladstone of 11 May 1866, in "The demise of Overend Gurney"](https://www.bankofengland.co.uk/quarterly-bulletin/2016/q2/the-demise-of-overend-gurney){:target="_blank"}

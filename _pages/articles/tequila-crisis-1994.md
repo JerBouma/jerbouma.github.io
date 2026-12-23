@@ -2,7 +2,7 @@
 title: "Tequila Crisis 1994: How the Peso Lost Half Its Value"
 seo_title: "Tequila Crisis 1994: Mexico's Peso Devaluation Explained"
 date: 2026-12-15 15:00:00 +0100
-last_modified_at: 2026-12-13
+last_modified_at: 2026-12-23
 permalink: /articles/tequila-crisis-1994
 excerpt: "In December 1994 Mexico tried to make its currency a little cheaper. Within days it had lost control of the peso, and ordinary Mexicans paid for it in the years after."
 description: "The Tequila crisis of 1994 in Mexico: the peso lost 54% of its value in 80 days, reserves fell to $6.4 billion, inflation reached 52% and real GDP fell 10.4%."
@@ -32,7 +32,7 @@ Less than three months later the peso collapsed, and at the end of January some 
 
 On New Year's Day 1994, the day the trade agreement took effect, an armed group calling itself the Zapatistas took over towns in Chiapas, a poor state in the far south.[^harvard] In March Luis Donaldo Colosio, the ruling party's candidate for president, was shot dead at a public rally. Foreign investors became nervous.
 
-That was a problem, because the country depended on them. Mexico bought far more abroad than it sold, and foreign investors lent it the difference. The government also promised to keep the peso within a narrow band against the dollar, which had helped to bring inflation down. However, Mexican prices still rose faster than American ones, so Mexican goods became more and more expensive for foreigners while imports looked cheap. By 1994 the deficit was large, the peso had become expensive and the reserves were running out:
+That was a problem, because the country depended on them. Mexico bought far more abroad than it sold, and foreign investors lent it the difference. The government also promised to keep the peso within a narrow band against the dollar, which had helped to bring inflation down. However, Mexican prices still rose faster than American ones, so Mexican goods became more and more expensive for foreigners while imports looked cheap. By 1994 the gap between what it bought and sold abroad was large, the peso had become expensive and the central bank's reserves of foreign currency were running out:
 
 {% capture code_setup %}
 ```python
@@ -56,9 +56,9 @@ policy_rate = policy_rate.loc["1994-01-01":"1994-12-31"].dropna()
 {% endcapture %}
 {% include ft-chart.html id="tq-setup" src="/assets/data/article-charts.json" label="Mexico's current account balance, real effective exchange rate and total reserves, 1988 to 2000" code=code_setup mcp="Using the Global Macro Database and the World Bank, what were the current account balance as a share of GDP, the real effective exchange rate and the total reserves of Mexico in each year from 1988 to 2000?" %}
 
-**By 1994 Mexico was borrowing about 5% of everything it produced from abroad each year.**
+**By 1994 Mexico was borrowing from abroad, each year, about 5% of the value of everything it produced.**
 
-Next to that, American interest rates were going up, which gave investors a good reason to take their money home. To keep them in, the government replaced its ordinary peso bills with tesobonos, which were paid out in pesos but followed the value of the dollar. Anyone who held them was protected if the peso fell, and the government carried that risk instead. By November they made up half of the debt outstanding, up from a very small part in February.
+Next to that, American interest rates were going up, which gave foreign investors a good reason to take their money home. To keep them in, the government replaced its ordinary short-term peso debt with tesobonos, which were paid out in pesos but followed the value of the dollar. Anyone who held them was protected if the peso fell, and the government carried that risk instead. At the start of 1994 they were about 4% of the government's debt raised at home, and by the end of the year they made up most of it.[^bis]
 
 Some economists said openly that the peso was too expensive. Rudiger Dornbusch of MIT warned that spring of "great damage" if it was not devalued. In November the outgoing and incoming presidents, Carlos Salinas and Ernesto Zedillo, discussed it for hours at Salinas's home, but Aspe was firmly against it and nothing was done. Outsiders could not see how little foreign currency the central bank had left, and that included the IMF.
 
@@ -66,7 +66,7 @@ Some economists said openly that the peso was too expensive. Rudiger Dornbusch o
 
 Zedillo had been president for less than three weeks when the Zapatistas came out of hiding again, on Monday 19 December. Share prices fell and the peso came under pressure at once. His new finance minister, Jaime Serra Puche, had made his name negotiating the trade agreement and had little experience with financial markets.
 
-Serra could not act on his own. Since the late 1980s the government had worked with employers and unions in a pact against inflation, and it had promised not to touch the exchange rate without asking them first. So he called them together that same evening. According to the IMF's history of the crisis, he proposed to let the peso float freely, both groups refused, and they settled on a devaluation of 15% for the next morning. The peso held until the devaluation and then went on falling for months, even after the American rescue package:
+Serra could not act on his own. Since the late 1980s the government had worked with employers and unions in a pact against inflation, and it had promised not to touch the exchange rate without asking them first. So he called them together that same evening. According to the IMF's history of the crisis, he proposed to let the peso float freely, both groups refused, and they settled on a devaluation of 15% for the next morning. The new rate did not hold, and the peso went on falling for months, even after the Americans had come to the rescue:
 
 {% capture code_peso %}
 ```python
@@ -88,11 +88,11 @@ value_lost = 1 - peso.loc["1994-12-19"] / peso
 
 A devaluation of 15% told everyone that the promise could be broken, without convincing anyone that this would be the last time. The central bank kept selling dollars to hold the new line, and on Thursday the government gave up and let the peso go. Much of the money that left in those days seems to have belonged to Mexicans, and the IMF's historian thinks that people who had heard about the plan on Monday evening were probably among the first to move. Serra was replaced before the year was over.
 
-Jeffrey Sachs, Aaron Tornell and Andrés Velasco argue that the panic fed on itself.[^sachs] Each investor ran because the others were running, and that could only happen because the reserves were already low and the short-term dollar debt was high. I find that convincing, although yearly figures like the ones above can't prove it.
+The economists Jeffrey Sachs, Aaron Tornell and Andrés Velasco argue that the panic fed on itself.[^sachs] Each investor ran because the others were running, and that could only happen because the reserves were already low and the short-term dollar debt was high. I find that convincing, although yearly figures like the ones above can't prove it.
 
 ## A Rescue Put Together in One Night
 
-In January the question was no longer what the peso was worth. Tesobonos were falling due all year, the peso cost of paying them back went up with every fall of the currency, and few investors wanted to lend Mexico the money again. Washington feared that a Mexican default would bring down other countries too. Some emerging markets were already being dragged along, which the press called the 'tequila effect'.
+In January the worry had moved on from the value of the peso to whether Mexico could pay its debts. Tesobonos were falling due all year, the cost in pesos of paying them back went up every time the currency fell, and few investors wanted to lend Mexico the money again. Washington feared that a Mexican default would bring down other countries too. Some emerging markets were already being dragged along, which the press called the 'tequila effect'.
 
 President Clinton first asked Congress to guarantee loans to Mexico. Too few of its members were willing to support it, and critics called it a bailout of speculators. On the evening of 30 January the Speaker of the House, Newt Gingrich, telephoned the White House to say that the plan would not pass.
 
@@ -100,7 +100,7 @@ What followed is described hour by hour in the IMF's history. Around midnight Cl
 
 **Before lunch Washington could announce a package of about $50 billion.**
 
-Several European countries were angry about the way it was done, and some abstained when the IMF's loan was approved.[^loan] They also had a point of principle, since the money made sure that investors who had taken a risk on Mexico were paid in full. In return for its loan the United States had Mexico's oil income pass through an account in New York as security. Mexico paid the Americans back more than three years early.[^repay]
+Several European countries were angry about the way it was done, and some abstained when the IMF's loan was approved.[^loan] They also objected on principle, since the money made sure that investors who had taken a risk on Mexico were paid in full. In return for its loan the United States had Mexico's oil income pass through an account in New York as security. Mexico paid the Americans back more than three years early.[^repay]
 
 ## Ordinary Mexicans Got the Bill
 
@@ -129,7 +129,7 @@ The higher prices also ate away the advantage of a cheap currency. By 2000 Mexic
 
 ## Selling to the United States Pulled Mexico Out
 
-The first half of 1995 was the worst of it. Companies let people go, and unemployment nearly doubled by the summer. The economy shrank and unemployment rose, and only what Mexico sold to the United States kept growing:
+The first half of 1995 was the worst of it. Companies let people go, and unemployment nearly doubled by the summer. While the economy shrank, what Mexico sold abroad kept growing:
 
 {% capture code_gdp %}
 ```python
@@ -154,11 +154,11 @@ exports_to_gdp = economics.get_exports_to_gdp_ratio(countries=["Mexico"])
 
 **The economy shrank by a tenth in half a year, and by the end of 1996 it had made up the loss.**
 
-The help came from abroad. The cheap peso made Mexican products attractive at a time when the American economy was doing well, and the trade agreement kept the border open to them. The figures can't tell which of these did the most. The recovery also says little about the families with a loan they couldn't pay, since they don't show up in a figure for the whole economy.
+The help came from abroad. The cheap peso made Mexican products attractive at a time when the American economy was doing well, and the trade agreement kept the border open to them. The figures can't tell which of these did the most. The recovery also says little about the families with a loan they couldn't pay, since those families don't show up in a figure for the whole economy.
 
 ## Then and Now: Thailand Fell Into the Same Trap
 
-Two and a half years later it was Thailand's turn. It too was a fast-growing economy with a currency held steady against the dollar, which had made it look safe for banks and companies to borrow abroad. In July 1997, after months of pressure, it let the baht go, and the trouble spread to Indonesia and South Korea. The baht went down the same road, though not as far:
+Two and a half years later it was Thailand's turn. It too was a fast-growing economy with a currency held steady against the dollar, which had made it look safe for banks and companies to borrow abroad. In July 1997, after months of pressure, it let the baht go, and the trouble spread to Indonesia and South Korea. The baht went down the same road, but it did not stay down there:
 
 {% capture code_then_now %}
 ```python
@@ -184,12 +184,13 @@ inflation = economics.get_inflation_rate(countries=["Mexico", "Thailand"], perio
 
 **At their worst the two currencies had fallen almost equally far, but only the baht won part of it back.**
 
-I think the difference lies largely in what happened to prices. Inflation in Thailand stayed far lower than it had been in Mexico, so the baht could recover, while the peso had to stay weak only to make up for prices that had risen so much.
+I think the difference lies largely in what happened to prices. Inflation in Thailand stayed far lower than it had been in Mexico, so the baht could recover, while the peso had to stay weak just to make up for prices that had risen so much.
 
 For a country that fixes its currency I would look first at how much foreign currency it has left compared with the debts that fall due soon. Next to that, it matters how much it borrows abroad each year and whether its prices rise faster than those of its neighbours, because that is how Mexico came to depend on its lenders. Mexico itself never went back to a band. When the [oil price collapsed in 2014](/articles/oil-price-crash-2014), the peso fell a long way again, but this time there was no promise to defend.
 
 [^imf]: [IMF, history of the Mexican crisis (chapter 10)](https://www.imf.org/external/pubs/ft/history/2012/pdf/c10.pdf){:target="_blank"}
 [^harvard]: [Harvard Dash, study of the Mexican crisis](https://dash.harvard.edu/server/api/core/bitstreams/7312037c-a566-6bd4-e053-0100007fdf3b/content){:target="_blank"}
+[^bis]: [BIS Quarterly Review, on Mexico's government bond market, 2005](https://www.bis.org/publications/reducing-financial-vulnerability-development-domestic-government-bond-market-mexico.pdf){:target="_blank"}
 [^sachs]: [Sachs, Tornell and Velasco, The Mexican Peso Crisis: Sudden Death or Death Foretold? (NBER)](https://www.nber.org/papers/w5563){:target="_blank"}
 [^loan]: [IMF, press release on the loan to Mexico, 1995](https://www.imf.org/external/np/sec/pr/1995/pr9510.htm){:target="_blank"}
 [^repay]: [White House, fact sheet on Mexico's repayment, January 1997](https://clintonwhitehouse6.archives.gov/1997/01/1997-01-15-fact-sheet-on-mexico-debt-repayment.html){:target="_blank"}

@@ -34,9 +34,9 @@ What did that insurance cost? About 2 percentage points of return a year, 8.9% a
 
 ## At Model Prices the Puts Cost About 2 Points a Year
 
-A put on the S&P 500 is the right to sell the index at a set price, the strike, until the put expires. Holding the shares and buying a put on them is a protective put: below the strike every further fall of the index is paid back by the put. Fischer Black and Myron Scholes gave the price of such an option in 1973,[^bs] and in 1982 Robert Merton, Myron Scholes and Mathew Gladstein simulated what portfolios that combine shares with puts would have returned.[^msg]
+A put on the S&P 500 is the right to sell the index at a set price, the strike, when the put expires. Holding the shares and buying a put on them is a protective put: the put pays back any further fall of the index below the strike. Fischer Black and Myron Scholes published a formula for the price of such an option in 1973,[^bs] and in 1982 Robert Merton, Myron Scholes and Mathew Gladstein simulated what portfolios that combine shares with puts would have returned.[^msg]
 
-Theory sets the expectation. A fairly priced put lowers the risk of the portfolio and its expected return with it, like holding fewer shares does. Whoever sells the put carries the crash risk and wants to be paid for it, so the buyer may pay a little more than the fair price on top. Here the portfolio buys a one-month put 5% below the index at each monthly expiry, priced at the VIX, the volatility that S&P 500 options price in for the coming 30 days, and pays for it out of the portfolio. Over 36 years the two portfolios drifted far apart:
+Here the portfolio buys a one-month put with its strike 5% below the index every month and pays for it out of the portfolio. I price it with the Black-Scholes formula, using the VIX, which measures how much S&P 500 options expect the index to swing over the next 30 days. A fairly priced put lowers both the risk and the expected return, much like holding fewer shares does, and over 36 years the portfolio with puts fell far behind:
 
 {% capture code_growth %}
 ```python
@@ -84,13 +84,11 @@ print((1 + returns).prod() ** (12 / len(returns)) - 1)
 {% endcapture %}
 {% include ft-chart.html id="ppt-growth" src="/assets/data/article-charts.json" label="Growth of 1 dollar in the S&P 500 with and without a monthly put 5% below the index, 1990 to 2025" code=code_growth mcp="Using the daily closes of the S&P 500 ^GSPC, the S&P 500 total return index ^SP500TR, the VIX ^VIX and the 13-week Treasury bill rate ^IRX from January 1990 to December 2025, price a one-month put with a strike at 0.95 times the S&P 500 with Black-Scholes at the VIX on each monthly option expiry. What would 1 dollar have grown to with dividends, with and without buying these puts each month?" %}
 
-**With the puts $1 grew to about $21, against about $42 without them: 8.9% a year against 10.9%.** The portfolio with puts was also calmer. Its volatility, how widely the monthly return swings around its average, was about 13% a year against about 17% for the index alone.
-
-This is the trade the textbook describes: less risk and less return. Whether 2 points a year was a fair price for that, or too much, depends on what the same reduction in risk would have cost another way, which the comparison with shares and Treasury bills further on answers.
+**With the puts, $1 grew to about $21, against about $42 without them, or about 9% a year against 11%.** In exchange the portfolio was calmer, and its monthly returns swung about a quarter less widely. That is the trade the textbook describes, less risk for less return. Whether 2 points a year was a fair price depends on what the same lower risk would have cost another way, which I come back to below.
 
 ## About Two Thirds of the Premiums Came Back
 
-Insurance costs the premiums minus what the policy pays out. In the average year the puts cost about 7% of the value of the index, and they paid out about 4.5%. The payouts came in bursts:
+The net cost of the insurance is the premiums paid for the puts minus what the puts paid out. The payouts came in a few bursts:
 
 {% capture code_cost %}
 ```python
@@ -137,7 +135,7 @@ The missing third is what sellers of puts earn. The VIX was higher than the vola
 
 ## Protection Cost Most Right After a Fall
 
-The premium is not fixed. A put's price rises with the volatility the market expects, and that expectation jumps once a fall has started:
+A put's price rises with the swings the market expects, and that expectation jumps once a fall has started:
 
 {% capture code_price %}
 ```python
@@ -176,13 +174,11 @@ print(price.loc["2008-09":"2008-11"], price.loc["2020-02":"2020-03"])
 {% endcapture %}
 {% include ft-chart.html id="ppt-price" src="/assets/data/article-charts.json" label="Price of a one-month put 5% below the S&P 500 on each monthly purchase date, 1990 to 2025" code=code_price mcp="Using the daily closes of the S&P 500 ^GSPC, the VIX ^VIX and the 13-week Treasury bill rate ^IRX, price a one-month put with a strike at 0.95 times the S&P 500 with Black-Scholes at the VIX on each monthly option expiry from September to November 2008 and from February to March 2020. What did each put cost as a share of the index?" %}
 
-**A month of protection usually cost about 0.4% of the portfolio, and after the fall of October 2008 it cost more than 6%.** In September 2008, the week Lehman Brothers failed, the next month's put still cost about 1.5%. A month later, with the index already far lower, it cost four times as much. The same happened in 2020: about 0.3% in February, before the pandemic hit the markets, and about 5% a month later.
-
-Protection bought in calm markets was cheap, and protection bought once a fall was under way was priced for more of the same. A hedge that is only switched on after the first bad weeks therefore pays the highest price of the whole cycle.
+**A month of protection usually cost about 0.4% of the portfolio, and in October 2008, in the middle of the crash, it cost more than 6%.** The price jumped again in March 2020, to about 5%, after the first weeks of the pandemic. Protection bought in a calm market was cheap, so an investor who only buys protection after the first bad weeks pays the highest price of the whole cycle.
 
 ## Sudden Crashes Were Covered, Slow Ones Much Less
 
-How well the insurance worked depended on the speed of the fall. A drawdown, the fall from the previous high, shows it:
+How well the insurance worked depended on how fast the market fell. The drawdown, how far the portfolio stood below its previous high, shows it:
 
 {% capture code_drawdown %}
 ```python
@@ -238,7 +234,7 @@ The slow falls are another matter. In 2022, when the Federal Reserve raised rate
 
 ## Holding Fewer Shares Did as Well or Better
 
-The first trap is the comparison. Set against the index alone, any hedge looks expensive, because part of the lost return is simply the lower risk. The fair benchmark is a portfolio with the same risk bought another way. Holding about three quarters in the S&P 500 and a quarter in Treasury bills gives monthly returns that swing as widely as those of the portfolio with puts:
+Set against the index alone, any hedge looks expensive, because part of the return it gives up is simply the price of taking less risk. A fair comparison is a portfolio with the same risk bought another way. A portfolio with about three quarters in the S&P 500 and a quarter in Treasury bills swings as widely as the one with puts:
 
 {% capture code_check %}
 ```python
@@ -301,7 +297,7 @@ The third trap is the calendar. With so few payouts, the day the puts are bought
 
 ## What This Means for a Hedging Budget
 
-The textbook holds up. The puts lowered the risk of the portfolio, cut its largest fall from about 48% to about 39%, and cost return in exchange, about 2 points a year at prices set by the VIX and about 3 points at traded prices. Insurance against falls in the stock market is real, and so is its price.
+The textbook holds up. The puts lowered the risk of the portfolio and cost return in exchange, about 2 points a year at the prices the VIX set and more at the prices traded puts fetched. Insurance against falls in the stock market is real, and so is its price.
 
 For a professional the comparison that matters is with the cheaper way to the same risk. At model prices a monthly put did about as well as simply holding fewer shares, and at traded prices about a point and a half a year worse. The puts earned their keep in falls that came within a month, such as the autumn of 2008 and early 2020. In the long slide of 2000 to 2002 a smaller share of equities did about as well, and in the year of rate rises in 2022 better. So a hedging budget is best set against what a lower equity weight would cost, priced at traded prices rather than at the VIX, and fixed in advance, since protection bought after a fall began cost many times what it cost in a calm month. Next to that, a backtest of monthly puts depends on the day they are bought, which is worth checking before a result is quoted.
 
@@ -315,7 +311,7 @@ For a professional the comparison that matters is with the cheaper way to the sa
 
 **Source:** daily closes of the S&P 500 (^GSPC) and the S&P 500 Total Return index (^SP500TR) from S&P Dow Jones Indices, the Cboe Volatility Index (^VIX) and the 13-week Treasury bill rate (^IRX), all via Yahoo Finance, January 1990 to December 2025, and Cboe's S&P 500 5% Put Protection Index (PPUT) over the same dates.
 
-**How the series is built:** on the last trading day on or before the third Friday of each month, from 19 January 1990, the portfolio holds the S&P 500 with dividends and buys a European put on the index that expires on the next such day, with a strike 5% below the index. The put is valued with the Black-Scholes formula at the VIX, the 13-week Treasury bill rate (as a continuously compounded rate) and the dividend yield of the past year (the total return index against the price index), and paid for out of the portfolio. At expiry the put pays what the index ended below its strike. The last put expires on 19 December 2025, so the backtest covers 431 months.
+**How the series is built:** on the last trading day on or before the third Friday of each month, from 19 January 1990, the portfolio holds the S&P 500 with dividends and buys a European put on the index that expires on the next such day, with a strike 5% below the index. The put is valued with the Black-Scholes formula at the VIX, the 13-week Treasury bill rate (as a continuously compounded rate) and the dividend yield of the past year (the total return index against the price index), and paid for out of the portfolio. At expiry the put pays the amount by which the index ended below its strike. The last put expires on 19 December 2025, so the backtest covers 431 months.
 
 **What I did to it:** the VIX and the bill rate are carried forward over days on which only the stock market traded. Returns per year are compounded over the 431 months. The mix of shares and bills holds 76% in the total return index and 24% in Treasury bills, rebalanced at each expiry, the share that gives it the same volatility of monthly returns as the portfolio with puts. The Cboe index is read on the same expiry dates, and its monthly returns move almost one for one with the backtest (a correlation of 0.99). The checks rerun the backtest with the VIX 2 points higher and lower, and with the puts bought on the last trading day of each month.
 

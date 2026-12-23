@@ -34,9 +34,9 @@ Did money in shares really double at the pace the rule gives? Over the long run 
 
 ## US Shares Doubled at Just the Pace the Rule Gives
 
-Pacioli gave the rule in his Summa de arithmetica without any explanation.[^pacioli] In Giovanni Vacca's translation: "you hold the rule 72 in mind, which always you will divide by the interest".[^vacca] Why it works was shown much later: the exact number is 69, and 72 is a little higher because interest is added once a year. It is also easy to divide by many numbers, which is probably why it stuck.
+Pacioli gave the rule in his Summa de arithmetica without any explanation.[^pacioli] In Giovanni Vacca's translation: "you hold the rule 72 in mind, which always you will divide by the interest".[^vacca] Why it works was shown much later. If interest were added continuously, the number to use would be about 69. Interest is usually added once a year, which calls for a slightly higher number. 72 is also easy to divide by many numbers, which is probably why it stuck.
 
-The rate that matters for shares is the return after inflation with dividends put back in, because that is what turns into buying power. For US shares it was 7.1% a year since 1871, and they kept close to the pace the rule gives for it:
+The rate that matters for shares is the return after inflation with dividends put back in, because that shows how much more your money can buy. For US shares it has been 7.1% a year since 1871, and they kept close to the pace the rule gives for that rate:
 
 {% capture code_growth %}
 ```python
@@ -72,7 +72,7 @@ average_years_between = years_between_doublings.mean()
 
 **Over 155 years US shares doubled 15 times after inflation, about once every ten years, which is just what the rule gives.** A dollar of 1871 grew to the buying power of about $40,000.
 
-The doublings didn't come at an even pace. Two took less than three years, in the boom of the late 1920s and in the late 1990s, while the longest took 21 years, from 1965 to 1987, through the inflation of the 1970s. Over the whole history the fast and the slow ones evened out to the rule.
+The doublings didn't come at an even pace. Two took less than three years, one in the boom of the late 1920s and one in the late 1990s. The longest took 21 years, from 1965 to 1987, through the inflation of the 1970s. Over the whole history the fast and the slow ones evened out to the rule.
 
 ## A Single Doubling Could Take a Year or 24
 
@@ -118,11 +118,11 @@ median_wait_by_valuation = wait[known].groupby(fifths).median()
 
 **For half of the start months the money doubled within about 8 years, but the slowest wait was 24 years.** On average the wait was 10 years, as the rule says. The typical wait was shorter because shares often doubled quickly in a recovery, while a few very long waits pulled the average up.
 
-The long waits began at the top of a market: just before the 1929 crash, in the early 1960s before a decade and a half of inflation and weak returns, and at the end of 1999, the peak of the dot-com boom. The fastest began in the summer of 1932, at the bottom of the Great Depression, when shares doubled within a year. A common way to tell whether shares are expensive is Shiller's cyclically adjusted price-to-earnings ratio, the price against ten years of earnings. In the most expensive fifth of start months by that measure the typical wait was about 19 years, four times as long as in the cheapest fifth.
+The long waits began at the top of a market: just before the 1929 crash, in the early 1960s before a decade and a half of inflation and weak returns, and at the end of 1999, the peak of the dot-com boom. The fastest began in the summer of 1932, at the bottom of the Great Depression, when shares doubled within a year. A common way to tell whether shares are expensive is Shiller's cyclically adjusted price-to-earnings ratio, which compares the price with the average earnings of the past ten years. I split the start months into five equal groups by this measure. In the most expensive group the typical wait was about 19 years, four times as long as in the cheapest.
 
 ## Without Dividends a Doubling Took Far Longer
 
-Many charts of the stock market show the price alone. After inflation the price of US shares grew 2.7% a year, at which the rule gives a doubling only every 27 years. The dividends that were put back in made the difference:
+Many charts of the stock market show the price alone. After inflation the price of US shares grew 2.7% a year. At that rate the rule gives a doubling only every 27 years. The dividends that were put back in made the difference:
 
 {% capture code_dividends %}
 ```python
@@ -169,7 +169,7 @@ So most of the compounding in US shares came from reinvested dividends. A projec
 
 ## Since 1940 Prices Doubled About Every 19 Years
 
-The rule works the other way around too: at a given rate of inflation it says how long it takes for a dollar to buy half as much. Prices were not much higher in 1940 than in 1871, after rising in the First World War and falling back in the 1920s and 1930s. From then on they rose almost every year:
+The rule also works for prices: at a given rate of inflation it says how long it takes for a dollar to buy half as much. Prices were not much higher in 1940 than in 1871, after rising in the First World War and falling back in the 1920s and 1930s. From then on they rose almost every year:
 
 {% capture code_prices %}
 ```python
@@ -215,15 +215,15 @@ doublings = {"After inflation": np.log2(shiller["Real Total Return Price"].iloc[
 
 **From 1940 to 2025 US consumer prices rose 3.8% a year, so they doubled about every 19 years.** The 1970s were far faster. With two oil shocks and loose monetary policy, prices that a household paid at the start of 1973 had doubled before the end of 1980.
 
-Inflation also changes what a doubling is worth. Before inflation US shares doubled 20 times since 1871, but about five of those doublings only kept up with prices. A projection in nominal terms can be fine, as long as it is clear that each of its doublings buys less.
+Inflation also changes what a doubling is worth. Before inflation US shares doubled 20 times since 1871, but about five of those doublings only kept up with prices. A projection that leaves inflation in can be fine, as long as it is clear that each doubled sum buys less than the number suggests.
 
 ## The Wrong Rate Makes the Rule Too Hopeful
 
 The rule is only as good as the rate that goes into it, and three easy choices make that rate too high.
 
-The first is the average year. At the return of the average calendar year the rule gives a doubling two years sooner than shares actually managed. A year of minus 50% followed by one of plus 50% averages zero but leaves you with 25% less, which is why the [average year overstates growth](/articles/volatility-drag-leveraged-etf) whenever returns swing.
+The first is the average year. If you take the simple average of the yearly returns, the rule gives a doubling two years sooner than shares actually managed. A year of minus 50% followed by one of plus 50% averages zero, but leaves you with 25% less, which is why the [average year overstates growth](/articles/volatility-drag-leveraged-etf) whenever returns swing.
 
-The second is costs. A cost of 1% a year made each doubling take almost 12 years instead of 10.
+The second is costs. With a cost of 1% a year, each doubling took almost 12 years instead of 10.
 
 The third is the country. The US history is the one most projections are built on, and it was one of the best. Across 16 countries since 1870 the same test gave quite different answers:
 
@@ -271,11 +271,11 @@ average_year, compounded = calendar_years.mean(), (1 + calendar_years).prod() **
 
 ## What This Means for a Long-Term Projection
 
-Pacioli's arithmetic holds up. With the right rate, the rule of 72 described the long-run growth of US shares almost exactly. That rate is the compounded one, after inflation and costs, with dividends put back in, and getting it wrong mattered far more than the small gap between 72 and the exact formula.
+Pacioli's arithmetic holds up. With the right rate, the rule of 72 described the long-run growth of US shares almost exactly. That rate is the compounded one, meaning the steady yearly rate that gives the same end result. It should be taken after inflation and costs, with dividends put back in. Getting it wrong mattered far more than the small gap between 72 and the exact formula.
 
-For a single investment the rule gives the average wait, not the likely one. In a projection I would show the range next to the average, and I would look at the valuation at the start, because the most expensive starts waited about four times as long as the cheapest ones.
+For a single investment the rule gives the average wait, and your own wait can be far shorter or longer. In a projection I would show the range next to the average, and I would look at the valuation at the start, because the most expensive starts waited about four times as long as the cheapest ones.
 
-The history is also one country's, and a fortunate one, so a projection outside the United States, or one that allows for the US doing less well, should not borrow the US rate. None of this says shares failed to grow: in every one of the 16 countries they ended the period worth more after inflation than they started.
+The US history is also that of one country, and a fortunate one. A projection for another country, or one that allows for the US doing less well, should not borrow the US rate. None of this means that shares failed to grow elsewhere. In each of the 16 countries they ended the period worth more after inflation than at the start.
 
 [^pacioli]: [Luca Pacioli, Summa de arithmetica, geometria, proportioni et proportionalita, Venice (1494), folio 181, number 44, scan of the Smithsonian Libraries copy](https://archive.org/details/summadearithmeti00paci){:target="_blank"}
 [^vacca]: [Giovanni Vacca, A Napierian logarithm before Napier, in Napier Tercentenary Memorial Volume, Royal Society of Edinburgh (1915), with the translation of Pacioli's rule](https://mathshistory.st-andrews.ac.uk/Extras/Pacioli_logarithm/){:target="_blank"}

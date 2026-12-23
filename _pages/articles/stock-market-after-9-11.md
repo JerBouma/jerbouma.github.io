@@ -4,7 +4,7 @@ seo_title: "Stock Market After 9/11: How Far It Fell and When It Recovered"
 date: 2032-06-08 15:00:00 +0200
 last_modified_at: 2030-05-07
 permalink: /articles/stock-market-after-9-11
-excerpt: "Wall Street stayed shut for four days after the attacks of 11 September 2001, and when it opened again the fall was over within a month, inside a much longer decline."
+excerpt: "Wall Street stayed shut for four trading days after the attacks of 11 September 2001, and when it opened again the fall was over within a month, inside a much longer decline."
 description: "The stock market after 9/11: the Dow fell 7.1% on 17 September 2001 and the S&P 500 11.6% in five sessions. It recovered in 19 sessions, while the Fed cut rates to 1.75%."
 layout: single
 classes: wide-sidebar article-document
@@ -13,7 +13,7 @@ collection: article
 tags: [Macroeconomics, History]
 share: true
 series: history
-standfirst: "For four days after the attacks of 11 September 2001 the American stock exchanges stayed closed, while the rest of the world kept trading and the economy was already weakening. What happened when they opened again?"
+standfirst: "For four trading days after the attacks of 11 September 2001 the American stock exchanges stayed closed, while the rest of the world kept trading and the economy was already weakening. What happened when they opened again?"
 cover:
   image: /assets/images/articles/stock-market-after-9-11/cover.jpg
   alt: "The stone front of the New York Stock Exchange with its six tall columns lit in red, white and blue as an American flag, seen from Wall Street, with a decorated tree and people behind barriers in the street below."
@@ -30,7 +30,7 @@ The exchanges did not open that day, nor for the rest of the week. When they did
 
 ## Europe Was Trading When the Towers Were Hit
 
-When the first aeroplane struck it was early afternoon in Europe, and the exchanges there were open. Traders in London and Frankfurt watched the news on their screens while New York stayed dark, and they had to put a price on it straight away:
+When the first aeroplane struck, it was early afternoon in Europe, and the exchanges there were open. Traders in London and Frankfurt watched the news on their screens while New York stayed dark, and they had to put a price on the news straight away:
 
 {% capture code_europe %}
 ```python
@@ -58,13 +58,13 @@ dollar_indexed = dollar / dollar.loc["2001-09-10"] * 100
 
 **London closed the day almost 6% lower and Frankfurt more than 8%, four trading days before New York could react at all.**
 
-The currency market never closed either, and investors moved out of the currency of the country that had been attacked. The dollar lost most against the Swiss franc, the traditional refuge in Europe, and against the yen. By the end of October the dollar bought more euros and yen than before the attacks.
+The currency market never closed either, and investors moved out of the currency of the country that had been attacked. The dollar fell furthest against the Swiss franc, the traditional refuge in Europe, followed by the yen. By the end of October the dollar bought about as many euros as before the attacks, and slightly more yen.
 
 ## The Fed Kept the Money Moving
 
-In the first days the danger was in the plumbing of the financial system more than in share prices. Banks and brokers in lower Manhattan had been forced out of their offices or lost their phone and data lines, and could not send the payments they owed. The banks waiting for that money then could not pay others in turn. The Federal Reserve stepped in as lender, and on the day after the attacks it lent more than two hundred times as much through its discount window as on an ordinary day in the month before.[^ferguson] It also set up swap lines with the European Central Bank and the Bank of England, so that banks abroad could get hold of dollars. A central bank can do this in the currency it issues, which is what [Mexico could not do when its dollar reserves ran out in 1994](/articles/tequila-crisis-1994).
+In the first days the danger was in the plumbing of the financial system more than in share prices. Banks and brokers in lower Manhattan had been forced out of their offices or lost their phone and data lines, and could not send the payments they owed. The banks waiting for that money then could not pay others in turn. The Federal Reserve stepped in as lender, and on the day after the attacks it lent more than two hundred times as much through its discount window as on an ordinary day in the month before.[^ferguson] It also set up swap lines with the European Central Bank and the Bank of England, so that banks abroad could get hold of dollars. A central bank can lend like this in the currency it issues. That is what [Mexico could not do when its dollar reserves ran out in 1994](/articles/tequila-crisis-1994).
 
-On the morning the markets reopened, the Fed cut its target rate by half a percentage point, and the European Central Bank did the same that day, 'in concert' with it.[^fed][^ecb] The Fed had already cut seven times that year because the economy was weakening, and its last two cuts before the attacks had been a quarter of a point each. The attacks made it move faster again:
+On the morning the markets reopened, the Fed cut its target rate, the interest rate it steers, by half a percentage point, and the European Central Bank did the same that day, 'in concert' with it.[^fed][^ecb] The Fed had already cut seven times that year because the economy was weakening, and its last two cuts before the attacks had been a quarter of a point each. The attacks made it move faster again:
 
 {% capture code_rates %}
 ```python
@@ -91,11 +91,11 @@ stress = stress["Financial Stress Index"]
 
 **By December the Fed's rate was half of what it had been on the day before the attacks.**
 
-The European Central Bank and the Bank of England cut too, though by less. Next to that, the strain in markets faded over the same weeks. The Financial Stress Index of the Office of Financial Research combines yield spreads, volatility and funding costs into one number, with zero as the average. It reached its highest level of 2001 at the end of the week the markets reopened and was back below its level of 10 September by early November. Whether the central banks caused that, or the news simply stopped getting worse, can't be read from the series, because both happened in the same weeks.
+The European Central Bank and the Bank of England cut too, though by less. Next to that, the strain in markets faded over the same weeks. The Financial Stress Index of the Office of Financial Research combines yield spreads (the extra interest riskier borrowers pay), volatility and funding costs into one number, with zero as the average. It reached its highest level of 2001 at the end of the week the markets reopened and was back below its level of 10 September by early November. The data can't tell whether the central banks caused that or the news simply stopped getting worse, because both happened in the same weeks.
 
 ## Wall Street Reopened to Its Worst Week in Years
 
-Bond and futures trading came back on the Thursday, and on Monday 17 September all American securities markets resumed trading, 'without incident' as the chairman of the Securities and Exchange Commission told the Senate that week.[^sec] The selling started straight away. The Dow Jones Industrial Average lost more points that day than on any day before it, and prices kept falling for the rest of the week:
+Bond and futures trading came back on Thursday 13 September, and on Monday 17 September all American securities markets resumed trading, 'without incident' as the chairman of the Securities and Exchange Commission told the Senate that week.[^sec] The selling started straight away. The Dow Jones Industrial Average lost more points that day than on any day before it, and prices kept falling for the rest of the week:
 
 {% capture code_reopening %}
 ```python
@@ -125,15 +125,15 @@ sessions = {ticker: len(reopened.loc[:day]) for ticker, day in back.items()}
 {% endcapture %}
 {% include ft-chart.html id="s11-reopening" src="/assets/data/article-charts.json" label="S&P 500 and Dow Jones Industrial Average, daily, 1 August to 31 December 2001, 10 September 2001 = 100, and the VIX" code=code_reopening mcp="What were the daily closes of the S&P 500 (^GSPC), the Dow Jones Industrial Average (^DJI) and the VIX (^VIX) from 4 September to 12 November 2001, how far did each index fall from 10 September to 21 September, and on which day did each first close above its level of 10 September again?" %}
 
-**After one week the S&P 500 was about an eighth below its level of the day before the attacks.**
+**After one week the S&P 500, the index of large American companies, was about an eighth below its level of the day before the attacks.**
 
-For the S&P 500, the index of the large American companies, it was the largest fall over five trading days since August 1998, the month in which Russia defaulted on its debt. The VIX, which measures how much movement option prices expect over the next month and is often called the fear gauge, reached its highest level of the year in that same week.
+It was the index's largest fall over five trading days since August 1998, the month in which Russia defaulted on its debt. The VIX, which measures how much movement option prices expect over the next month and is often called the fear gauge, reached its highest level of the year in that same week.
 
-Then the selling stopped as quickly as it had started. Within a month the S&P 500 was back above its close of 10 September, and the VIX had calmed even sooner. The Dow, which holds 30 companies and has Boeing among them, took until early November.
+Then the selling stopped as quickly as it had started. Within a month the S&P 500 was back above its close of 10 September, and the VIX had first dropped below its level of that day even sooner. The Dow, which holds only 30 companies, Boeing among them, took until early November.
 
 ## Airlines Lost What Defence Contractors Gained
 
-An index of 500 companies hides how differently the attacks hit them. American airspace had been closed to civilian flights for days, and nobody knew how many passengers would get back on an aeroplane. Defence companies, on the other hand, could expect the government to spend more on its military. Investors made that split on the first morning:
+An index of 500 companies hides how differently the attacks hit them. American airspace had been closed to civilian flights for days, and nobody knew how many passengers would get back on an aeroplane. Defence companies, on the other hand, could expect the government to spend more on its military. Investors drew that line on the first morning:
 
 {% capture code_sectors %}
 ```python
@@ -158,15 +158,15 @@ defence_first_day = first_day[["LMT", "NOC", "GD"]].mean()
 {% endcapture %}
 {% include ft-chart.html id="s11-sectors" src="/assets/data/article-charts.json" label="Share prices of Southwest Airlines, Alaska Air, Boeing, Lockheed Martin, Northrop Grumman and General Dynamics, daily, 1 August to 31 December 2001, 10 September 2001 = 100" code=code_sectors mcp="What were the daily closing prices of Southwest Airlines (LUV), Alaska Air (ALK), Boeing (BA), Lockheed Martin (LMT), Northrop Grumman (NOC) and General Dynamics (GD) from 10 September to 31 December 2001, and how much did each change on 17 September and by 31 December compared with 10 September?" %}
 
-**On the first day of trading the two airlines lost about a quarter of their value, while the three defence contractors rose by more than a tenth.**
+**On the first day of trading the two airlines lost about a quarter of their value, while the three defence contractors rose by more than a tenth on average.**
 
-Boeing, which builds the aircraft the airlines order, fell almost as hard as its customers. The market did not get all of it right, though. Southwest Airlines ended the year above its price of 10 September, while Boeing was still below it, and the defence contractors kept their gains.
+Boeing, which builds the aircraft the airlines order, fell sharply too, though less than its customers. Not all of that first reaction lasted. Southwest Airlines ended the year above its price of 10 September, while Boeing was still below it. All three defence contractors were still above theirs.
 
 Congress moved fast for the airlines. Eleven days after the attacks the President signed a law that gave them up to $15 billion in compensation and loan guarantees.[^congress]
 
 ## The Bear Market Had Started Long Before
 
-A month is a short time, and the autumn of 2001 felt like a terrible one for shareholders because of what came before and after it. The S&P 500 had set its record in March 2000, at the height of the internet bubble, and by the day before the attacks it had already lost more than a quarter of that. The economy was in trouble too:
+The fall after the attacks was over within a month, yet the autumn of 2001 felt terrible for shareholders because of what came before and after it. The S&P 500 had set its record in March 2000, at the height of the internet bubble, and by the day before the attacks it had already lost more than a quarter of its value. The economy was in trouble too:
 
 {% capture code_bear %}
 ```python
@@ -202,13 +202,13 @@ growth = economics.get_gross_domestic_product_growth(countries=["United States"]
 
 **The rebound lasted until the new year, and then the old fall resumed.**
 
-Unemployment had been rising since the end of 2000, and output had shrunk in the first quarter of 2001. It shrank again in the quarter of the attacks and grew a little in the quarter after, while more people lost their jobs into the winter. After the collapse of Enron at the end of 2001, a string of accounting scandals in 2002, WorldCom the largest, hit confidence in what companies reported, and share prices fell further. By October 2002 the index was about half below its record, and well below its low of September 2001.
+Unemployment had been rising since the end of 2000, and output had shrunk in the first quarter of 2001. It shrank again in the quarter of the attacks and grew a little in the quarter after, while more people lost their jobs into the winter. After the collapse of Enron at the end of 2001, a string of accounting scandals in 2002, with WorldCom the largest, hit confidence in what companies reported, and share prices fell further. By October 2002 the index had lost about half its value since the record, and well below its low of September 2001.
 
-Over the longer run the index did make it back. It passed its record of 2000 in 2007, lost it again in the financial crisis of 2008 and stayed above it only from 2013. In December 2025 it closed the year at about 6,850, more than six times its close of the day before the attacks, without counting dividends.
+Over the longer run the index did make it back. It passed its record of 2000 in 2007, lost it again in the financial crisis of 2008 and stayed above it only from 2013. At the end of December 2025 it stood at more than six times its close of the day before the attacks, without counting dividends.
 
 ## Then and Now: Madrid and London Kept Trading
 
-Two later attacks on European capitals give the same test with the exchange open. In March 2004 bombs exploded on commuter trains in Madrid, and in July 2005 on the London Underground and a bus. Both exchanges stayed open through the day:
+Two later attacks on European capitals offer the same test, but with the exchange open. In March 2004 bombs exploded on commuter trains in Madrid, and in July 2005 on the London Underground and a bus. Both exchanges stayed open through the day:
 
 {% capture code_later %}
 ```python
@@ -248,9 +248,9 @@ back = {name: int((series.iloc[1:] >= 100).idxmax()) for name, series in by_sess
 
 **Each later attack moved prices less than the one in New York, and London had made up its loss by the next day.**
 
-Madrid needed about a month, the same time as New York in 2001, and something else rode along there. The low came the day after a general election in which the government lost power, so part of that fall belongs to politics. My reading is that investors had learned from 2001 that such an attack does little to the profits of most companies, but three episodes can't prove that.
+Madrid needed about a month, the same time as New York in 2001, but something else played a part there. The market's lowest point came the day after a general election in which the government lost power, so part of that fall belongs to politics. My reading is that investors had learned from 2001 that such an attack does little to the profits of most companies, but three episodes can't prove that.
 
-What I would watch after a shock of this kind is therefore what it does to earnings and to credit. The gap between the industries that lose and those that gain shows on the first day where the damage is. Measures of financial stress and the central bank's lending show whether the payment system holds. The level of the index a month later mostly reflects the trend it was already on, which in 2001 pointed down and in 2005 pointed up. A caution belongs with that. In none of these three attacks was the damage to the economy itself large, and after Pearl Harbor in 1941, which drew the United States into four years of war, the index needed about ten months to get back.
+What I would watch after a shock of this kind is therefore what it does to earnings and to credit. On the first day, the gap between the industries that lose and those that gain shows where the damage is. Measures of financial stress and the central bank's lending show whether the payment system holds. The level of the index a month later mostly reflects the trend it was already on, which in 2001 pointed down and in 2005 pointed up. A caution belongs with that. None of these three attacks did much damage to the economy itself. After Pearl Harbor in 1941, which drew the United States into four years of war, the index needed about ten months to get back.
 
 [^ferguson]: [Roger Ferguson, September 11, the Federal Reserve, and the Financial System, 5 February 2003](https://www.federalreserve.gov/boarddocs/speeches/2003/20030205/default.htm){:target="_blank"}
 [^fed]: [Federal Reserve, statement of 17 September 2001](https://www.federalreserve.gov/boarddocs/press/general/2001/20010917/){:target="_blank"}

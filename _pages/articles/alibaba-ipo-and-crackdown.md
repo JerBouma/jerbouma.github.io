@@ -4,7 +4,7 @@ seo_title: "Alibaba's 2014 IPO and the 2020 Crackdown: Share Price and Revenue"
 date: 2032-08-24 15:00:00 +0200
 last_modified_at: 2033-04-19
 permalink: /articles/alibaba-ipo-and-crackdown
-excerpt: "Alibaba listed in New York in 2014 in the largest share sale the world had seen. By October 2020 its shares were worth almost five times the offer price; two years of pressure from Beijing later, they had lost four fifths of that and were back below it."
+excerpt: "Alibaba listed in New York in 2014 in the largest share sale the world had seen. By October 2020 its shares were worth almost five times the offer price. After two years of pressure from Beijing they had lost four fifths of their value and were back below that price."
 description: "Alibaba's 2014 IPO at $68 and China's 2020 crackdown: the share price against the S&P 500, revenue growth, the record fine and the buybacks, to 2025."
 layout: single
 classes: wide-sidebar article-document
@@ -30,9 +30,9 @@ What did those buyers end up with? Six years later, in October 2020, their share
 
 ## Hong Kong Said No, New York Said Yes
 
-Jack Ma founded Alibaba in his flat in Hangzhou in 1999. By 2014 its sites Taobao and Tmall were where most of China shopped online, and the company wanted to list close to home, in Hong Kong. Alibaba wanted a group of its own managers, the Alibaba Partnership, to nominate most of its board, even though they owned only a small part of the shares. Hong Kong's rules treat all shareholders alike, and in September 2013 the talks with its regulators broke down over this point.[^hk] New York had no such objection.
+Jack Ma founded Alibaba in his flat in Hangzhou in 1999. By 2014 its sites Taobao and Tmall were where most of China shopped online, and the company wanted to list close to home, in Hong Kong. But it also wanted a group of its own managers, the Alibaba Partnership, to nominate most of its board, even though they owned only a small part of the shares. Hong Kong's rules treat all shareholders alike, and in September 2013 the talks with its regulators broke down over this point.[^hk] New York had no such objection.
 
-Buyers in New York also did not get shares in the Chinese businesses themselves. China limits foreign ownership of internet companies, so investors bought shares in a holding company on the Cayman Islands, which controls the businesses in China through contracts. That made the investors depend on the goodwill of Chinese regulators from the first day, which few of them worried about at the time. What they were paying for was growth, and for six years Alibaba delivered it:
+Buyers in New York also did not get shares in the Chinese businesses themselves. China limits foreign ownership of internet companies, so investors bought shares in a holding company on the Cayman Islands, which controls the businesses in China through contracts. That made the investors depend on the goodwill of Chinese regulators from the first day, something few of them worried about at the time. What they were paying for was growth, and for six years Alibaba delivered it:
 
 {% capture code_revenue %}
 ```python
@@ -58,11 +58,11 @@ growth = revenue.pct_change().loc["FY2016":]
 
 ## A Speech in Shanghai, Then the Regulators
 
-Three days earlier, on 24 October 2020, Jack Ma had spoken at a financial summit on the Bund in Shanghai. With senior officials in the room, he called China's financial rules outdated and said they held back new ideas. At that moment Ant Group, the payments and lending company behind Alipay, of which Alibaba owned a third, was about to list in Shanghai and Hong Kong in what would have been the largest share sale ever. On 3 November, the day after Ma and Ant's managers were called in by the regulators, the Shanghai exchange stopped the listing.[^ant]
+Three days earlier, on 24 October 2020, Jack Ma had spoken at a financial summit on the Bund in Shanghai. With senior officials in the room, he called China's financial rules outdated and said they held back new ideas. At that moment Ant Group was about to list in Shanghai and Hong Kong, in what would have been the largest share sale ever. Ant is the payments and lending company behind Alipay, and Alibaba owned a third of it. On 3 November, the day after Ma and Ant's managers were called in by the regulators, the Shanghai exchange stopped the listing.[^ant]
 
-Next the regulators turned to Alibaba itself. On 24 December China's market regulator opened an investigation into whether Alibaba had abused its position, by forcing merchants to sell on its sites and nowhere else, a practice known in China as "choosing one from two".[^probe] In April 2021 the regulator fined it 18.2 billion yuan, about $2.8 billion, or 4% of what Alibaba had sold in China in 2019.[^fine] No company in China had been fined more for breaking its competition rules.
+Next the regulators turned to Alibaba itself. On 24 December China's market regulator opened an investigation into whether Alibaba had abused its position, by forcing merchants to sell on its sites and nowhere else, a practice known in China as "choosing one from two".[^probe] In April 2021 the regulator fined it 18.2 billion yuan, about $2.8 billion, or 4% of what Alibaba had sold in China in 2019.[^fine] No company had paid a larger fine under China's competition rules.
 
-The fine did not end the fall:
+The fine did not stop the shares from falling:
 
 {% capture code_price %}
 ```python
@@ -88,7 +88,7 @@ In 2021 the pressure spread from Alibaba to the rest of China's internet compani
 
 ## Growth Stopped and the Cash Went Back to Shareholders
 
-The growth did slow, and quickly. Alibaba's revenue rose by 41% in the year to March 2021, which already included the first months of the crackdown, and by 2% two years later. Rivals such as Pinduoduo and Douyin were taking shoppers from Taobao, and without its exclusive deals Alibaba had fewer ways to keep merchants to itself. With less room to grow, the cash went somewhere else:
+The growth did slow, and quickly. Alibaba's revenue rose by 41% in the year to March 2021, which already included the first months of the crackdown, and by 2% two years later. Rivals such as Pinduoduo and Douyin were taking shoppers from Taobao, and without its exclusive deals Alibaba had fewer ways to keep merchants to itself. With less room to grow, Alibaba found another use for its cash:
 
 {% capture code_cash %}
 ```python
@@ -110,7 +110,7 @@ dividends = -cash_flow["Common Dividends Paid"].loc["FY2015":"FY2025"] / 1e9
 {% endcapture %}
 {% include ft-chart.html id="bab-cash" src="/assets/data/article-charts.json" label="Free cash flow, buybacks and dividends of Alibaba in billions of yuan, fiscal years to March 2015 to 2025" code=code_cash mcp="What were the free cash flow, common stock purchased and common dividends paid of Alibaba (BABA) in Chinese yuan (currency CNY), for each fiscal year ending in March from 2015 to 2025 (shown as 2014 to 2024), from FinancialModelingPrep?" %}
 
-**From the year to March 2022 to the year to March 2025, Alibaba handed about three quarters of its free cash flow back to its shareholders, mostly by buying back its own shares.** Free cash flow is the cash the business brings in after what it spends on buildings and equipment. Before the crackdown almost all of it stayed in the company, to pay for new businesses. After it, Alibaba bought back so many shares that their number fell by about 13%, and in January 2024 it paid its first dividend.
+**In the four years to March 2025, Alibaba handed about three quarters of its free cash flow back to its shareholders, mostly by buying back its own shares.** Free cash flow is the cash the business brings in after what it spends on buildings and equipment. Before the crackdown almost all of it stayed in the company, to pay for new businesses. After it, Alibaba bought back so many shares that their number fell by about 13%, and in January 2024 it paid its first dividend.
 
 Companies tend to do this when they expect to grow more slowly, and the old pace did not come back. In the year to March 2025 Alibaba's revenue was about 1 trillion yuan, 6% more than a year earlier. At the end of 2025 its shares closed at $147, about twice the offer price, after a strong rise during that year. Over the same years the S&P 500 had more than tripled.
 
@@ -137,7 +137,7 @@ rebased = close / close.iloc[0] * 100
 {% endcapture %}
 {% include ft-chart.html id="bab-then-now" src="/assets/data/article-charts.json" label="Share price of New Oriental Education against the S&P 500, 31 December 2020 set to 100, to 31 May 2024" code=code_then_now mcp="What were the closing prices of New Oriental Education (EDU) and the S&P 500 (^GSPC) on 31 December 2020, 16 February 2021, 22 and 26 July 2021, 14 March 2022 and 31 May 2024, from FinancialModelingPrep?" %}
 
-**By March 2022 New Oriental's shares had lost about 96% from their high of February 2021.** It closed its school-subject classes and moved into other courses and other businesses, and its revenue fell by about 30% in two years before it grew back to its old level in the year to May 2024. Its shares recovered far less: at the end of May 2024 they were still well over half below where they had started 2021.
+**By March 2022 New Oriental's shares had lost about 96% from their high of February 2021.** It closed its school-subject classes and moved into other courses and other businesses, and its revenue fell by about 30% in two years before growing back to its old level in the year to May 2024. Its shares recovered far less: at the end of May 2024 they were still well over half below where they had started 2021.
 
 For a company in this position, the figures I would watch are how much of its revenue comes from a business that regulators are looking at, and what it does with its cash once growth slows. Alibaba's buyers of 2014 had still about doubled their money by the end of 2025. Those who bought at the peak of October 2020 were still more than half down.
 

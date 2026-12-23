@@ -211,7 +211,7 @@ def charts() -> tuple[dict, dict]:
         "note": [
             "The yield against its past 30 years is the logarithm of the dividend yield minus its average over the 360 months up to each month. The CAPE earnings yield is the inverse of CAPE, on the logarithm.",
             "Each forecast is fitted only on the decades that had ended, and the average is that of the same decades. The averages differ a little because the yield against its past starts in 1901 and CAPE in 1881.",
-            f"On squared misses the out-of-sample R-squared is {check['oos'].iloc[0]:.1%} for the dividend yield, {check['oos'].iloc[1]:.1%} for the yield against its past and {check['oos'].iloc[2]:.1%} for the CAPE earnings yield. Below zero, the average forecast better.",
+            f"On squared misses the out-of-sample R-squared is {check['oos'].iloc[0]:.1%} for the dividend yield, {check['oos'].iloc[1]:.1%} for the yield against its past and {check['oos'].iloc[2]:.1%} for the CAPE earnings yield. Below zero means the average was the better forecast.",
             "The months from 1988 to 2015 hold fewer than three separate decades.",
         ],
         "source": SOURCE,

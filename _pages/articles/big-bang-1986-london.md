@@ -23,13 +23,13 @@ cover:
   license: "https://creativecommons.org/licenses/by-sa/4.0/"
 ---
 
-In the early 1980s the London Stock Exchange still worked much as it had for generations. Its members were partnerships of British brokers and jobbers, and the two never mixed: brokers took orders from clients, jobbers stood on the trading floor and made the prices, and every broker charged the same minimum commission. Since the end of exchange controls in 1979, British investors had been free to buy shares abroad. Next to that, the Office of Fair Trading had taken the exchange's rulebook, fixed commissions included, to the Restrictive Practices Court.
+In the early 1980s the London Stock Exchange still worked much as it had for generations. Its members were partnerships of British brokers and jobbers, and the two never mixed: brokers took orders from clients, jobbers stood on the trading floor and made the prices, and every broker charged the same minimum commission. Since 1979, when exchange controls (the limits on moving money abroad) came to an end, British investors had been free to buy shares abroad. Next to that, the Office of Fair Trading had taken the exchange's rulebook, fixed commissions included, to the Restrictive Practices Court, which judged agreements that limited competition.
 
 The way out was a deal. In July 1983 Cecil Parkinson, Secretary of State for Trade and Industry in Margaret Thatcher's government, told the House of Commons that the case would be dropped if the exchange took apart its minimum commissions by the end of 1986.[^hansard] The exchange chose to make the largest changes on a single day, Monday 27 October 1986, which the City soon called Big Bang. It changed who owned the firms of the City of London and how they worked. Whether it also made British shares worth more is a different question, and the one I follow here.
 
 ## A Closed Club Opened Its Doors
 
-The three years in between were spent getting ready. From March 1986 an outsider could own a member firm outright, and British, American and European banks bought brokers and jobbers in the run-up. Of just over 200 member firms, more than half became part of a larger group, often one with far more capital than the old partnerships had ever had.[^boe1987] On Big Bang itself the fixed commissions went, a firm could act as broker and price-maker at the same time, and prices were shown on a new screen system instead of being made face to face on the floor. The stock market went through all this calmly, before and on the day:
+The three years from that deal to Big Bang were spent getting ready. From March 1986 an outsider could own a member firm outright, and British, American and European banks bought brokers and jobbers in the run-up. Of just over 200 member firms, more than half became part of a larger group, often one with far more capital than the old partnerships had ever had.[^boe1987] On Big Bang itself the fixed commissions went, a firm could act as broker and market maker at the same time (quoting its own buying and selling prices, as the jobbers had done), and prices were shown on a new screen system instead of being made face to face on the floor. The stock market went through all this calmly, before and on the day:
 
 {% capture code_day %}
 ```python
@@ -59,13 +59,15 @@ around = change.loc["1986-10-01":"1986-11-28"]
 
 **On the first day of the new rules, share prices hardly noticed.**
 
-The firms noticed far more. The new screen system had trouble handling the demand at first, but dealers trusted it enough to leave the floor for their own offices, where they dealt by telephone with the prices in front of them. More than twice as many firms started making prices in shares as there had been jobbers, and by December perhaps 95% of the business was done away from the floor, much faster than anyone had expected.[^boe1987] For a large institutional order the commission roughly halved, and in the last two months of the year trading was about a fifth higher than earlier in 1986. For a small investor buying £1,000 of shares, the commission mostly stayed where it was.
+The firms noticed far more. The new screen system had trouble handling the demand at first, but dealers trusted it enough to leave the floor for their own offices, where they dealt by telephone with the prices in front of them. More than twice as many firms became market makers as there had been jobbers, and by December perhaps 95% of the business was done away from the floor, a much faster move than anyone had expected.[^boe1987]
+
+Trading also became cheaper for the big players. For a large institutional order the commission roughly halved, while a small investor buying £1,000 of shares mostly paid the same as before. In the last two months of the year trading was about a fifth higher than earlier in 1986.
 
 The rules for the people doing the dealing changed as well. The Financial Services Act of November 1986 was the largest overhaul of the law on investment business in over forty years, and most of its powers went to a new Securities and Investments Board.[^boe1987]
 
 ## A Storm, Then a Crash
 
-The first months under the new rules were good ones. Share prices rose by about half from the eve of Big Bang to a record in the summer of 1987. Then a hurricane-force storm swept the south of England in the night before Friday 16 October 1987, and it kept most of the London markets shut that day.[^boe1988] Wall Street fell sharply on that Friday, so London had a lot to catch up on when it opened again on Monday 19 October, Black Monday. Later that day New York, worried by rising interest rates and a weaker dollar, lost almost a quarter in one session. The months that followed in London:
+The first months under the new rules were good ones. Share prices rose by about half from the eve of Big Bang to a record in the summer of 1987. Then a hurricane-force storm swept the south of England on the night before Friday 16 October 1987, and it kept most of the London markets shut that day.[^boe1988] Wall Street fell sharply on that Friday, so London had a lot to catch up on when it opened again on Monday 19 October, Black Monday. Later that day New York, where investors feared rising interest rates and a weaker dollar, lost about a fifth in one session. The months that followed in London:
 
 {% capture code_crash %}
 ```python
@@ -100,9 +102,9 @@ autumn = autumn / autumn.loc["1987-10-16"] * 100
 
 **In two days London lost more than a fifth of its value, and by November every gain since Big Bang was gone.**
 
-It was the first real test of the new way of dealing. The Bank of England later found that the exchange stayed open throughout and that the market makers took on the selling of their customers, but also that their prices were missing for long stretches and that some were "tardy in answering telephones".[^boe1988] Market makers now dealt with their own money, and within days they quoted for only half the amounts of the week before. London also fell further than New York in those weeks, and at the end of the year it was about twice as far below its level of mid-October.
+It was the first real test of the new way of dealing. The Bank of England later found that the exchange stayed open throughout and that the market makers bought what their customers were selling, but also that the market makers' prices were missing for long stretches and that some were "tardy in answering telephones".[^boe1988] Market makers dealt with their own money, and within days the amounts they were willing to trade at their quoted prices had halved compared with the week before. London also fell further than New York in those weeks, and at the end of the year it was about twice as far below its mid-October level as New York was.
 
-The index got back to its record only at the start of 1990, more than two years later. That is how long a [drawdown can last](/articles/risk-exposure-major-indices) even in a decade that ends well.
+The index got back to its record only at the start of 1990, more than two years after setting it. That is how long a [drawdown can last](/articles/risk-exposure-major-indices), a fall from a peak that lasts until prices are back there, even in a decade that ends well.
 
 ## New York Did Better Without a Big Bang
 
@@ -152,11 +154,11 @@ since = since.loc[["1986-10-24"] + list(month_ends)]
 {% endcapture %}
 {% include ft-chart.html id="bb-decade" src="/assets/data/article-charts.json" label="The FTSE 100 and the S&P 500 from 24 October 1986 to 25 October 1996, with 24 October 1986 at 100, their change per calendar year, and both to December 2025" code=code_decade mcp="Using Yahoo Finance data, what was the close of the FTSE 100 (^FTSE) and of the S&P 500 (^GSPC) on 24 October 1986, 25 October 1996 and 31 December 2025, and how much did each index rise from 24 October 1986 to each of the two later dates?" %}
 
-**Ten years on, London's shares were worth about two and a half times as much, and New York's almost three times.**
+**Ten years on, London's shares were worth about two and a half times as much as before Big Bang, and New York's almost three times.**
 
-So it was a good decade for British shares and a somewhat better one for American shares. Both indices leave out dividends and each is in its own currency, so the gap says little about which investor ended up richer. What it does say is that the reform did not make British share prices rise faster than those of a market that changed nothing.
+So it was a good decade for British shares and a somewhat better one for American shares. Both indices leave out dividends and each is in its own currency, so the gap says little about which investor ended up richer. What it does say is that the reform did not make British share prices rise faster than those of a market without such a reform.
 
-The gap grew much wider after that. The FTSE 100 took until 2015 to get back above its peak of the last days of 1999, the height of the internet bubble, while American shares went on to far higher records. In December 2025 the FTSE 100 stood at a little over six times its level before Big Bang, and the S&P 500 at almost 29 times its level.
+The gap grew much wider after that. The FTSE 100 took until 2015 to get back above its peak of the last days of 1999, the height of the internet bubble, while American shares went on to far higher records. In December 2025 the FTSE 100 stood at a little over six times its level before Big Bang, and the S&P 500 at almost 29 times its own.
 
 ## The Rise Had Started a Decade Earlier
 
@@ -196,13 +198,13 @@ rates = millennium.loc["1975":"2000", ["Bank Rate", "Consols / long-term governm
 
 **After inflation, British shares rose much faster in the ten years before Big Bang than in the ten years after it.**
 
-The years before had the wind behind them. In 1976 Britain had to borrow from the International Monetary Fund and inflation was running at about 16%. By 1986 it was close to 3%, and the yield on long-term government bonds had come down with it, which raises what investors are willing to pay for a pound of profit. After 1986 that went into reverse for a while: the Bank of England raised its rate to almost 15% by the end of 1989 to fight inflation that came back, and only in the 1990s did rates fall again.
+The years before had the wind at their backs. In 1976 Britain had to borrow from the International Monetary Fund and inflation was running at about 16%. By 1986 inflation was close to 3%, and the yield on long-term government bonds had come down too. A lower yield raises what investors are willing to pay for a pound of profit. After 1986 this went into reverse for a while: inflation came back, the Bank of England raised its rate to almost 15% by the end of 1989 to fight it, and only in the 1990s did rates fall again.
 
 The starting point flatters the earlier decade, though. In the crash of 1973 and 1974, when the oil embargo and a banking crisis hit Britain at once, shares lost about three quarters of their value after inflation, so much of the rise up to 1986 was a recovery. Whichever year the comparison starts in, the line does not bend upwards at Big Bang.
 
 ## Then and Now: Tokyo Borrowed the Name
 
-Ten years after London, Japan tried the same. In November 1996 Prime Minister Ryutaro Hashimoto told his ministers to take on the reform of the financial system as one of the most important tasks of his cabinet, and a few days later the finance ministry set 2001 as the date to finish it.[^mof] It soon became known as Japan's Big Bang. The two markets in the ten years after each reform:
+Ten years after London, Japan tried the same. In November 1996 Prime Minister Ryutaro Hashimoto told his ministers to treat reform of the financial system as one of the most important tasks of his cabinet, and a few days later the finance ministry set 2001 as the date to finish it.[^mof] It soon became known as Japan's Big Bang. The two markets in the ten years after each reform:
 
 {% capture code_then_now %}
 ```python
@@ -243,9 +245,9 @@ lowest = nikkei.loc["1996-11-08":"2006-11-08"].agg(["min", "idxmin"])
 
 **Ten years after its Big Bang, the Nikkei 225 was almost a quarter lower than before it.**
 
-On the way it had lost nearly two thirds, in the spring of 2003. The two reforms were much alike and the share prices after them were not. London's came in the middle of a long rise in profits and a fall in inflation. Tokyo's came seven years after the bursting of Japan's bubble in shares and property, with banks full of bad loans and the index at about half its peak of 1989. The fall in Tokyo is no more a verdict on Japan's reform than the rise in London is on Britain's.
+At its low, in the spring of 2003, it was down nearly two thirds. The two reforms were much alike, but what share prices did after them was very different. London's reform came in the middle of a long rise in profits and a fall in inflation. Tokyo's came seven years after the bursting of Japan's bubble in shares and property, with banks full of bad loans and the index at about half its peak of 1989. The fall in Tokyo is no more a verdict on Japan's reform than the rise in London is on Britain's.
 
-That is my reading of two episodes, and two is a small sample. What I take from them is to judge a market reform where it works: the cost of a trade, the turnover and who owns the dealing firms, which in London all changed within weeks. For the level of share prices I would keep watching what moved them before and after: profits, inflation and the yield on long-term bonds. I would have to change my mind if a market that deregulated pulled clearly ahead of a similar one that changed nothing.
+That is my reading of two episodes, and two is a small sample. What I take from them is to judge a market reform where it works: the cost of a trade, the turnover and who owns the dealing firms. In London all three had changed by the end of 1986. For the level of share prices I would keep watching what moved them before and after: profits, inflation and the yield on long-term bonds. I would have to change my mind if a market that deregulated pulled clearly ahead of a similar one that changed nothing.
 
 [^hansard]: [House of Commons, statement on the Stock Exchange by Cecil Parkinson, 27 July 1983](https://api.parliament.uk/historic-hansard/commons/1983/jul/27/stock-exchange){:target="_blank"}
 [^boe1987]: [Bank of England, Change in the Stock Exchange and regulation of the City, February 1987](https://www.bankofengland.co.uk/-/media/boe/files/quarterly-bulletin/1987/change-in-the-stock-exchange-and-regulation-of-the-city.pdf){:target="_blank"}

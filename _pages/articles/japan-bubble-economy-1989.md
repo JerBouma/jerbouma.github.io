@@ -23,9 +23,9 @@ cover:
   license: "https://creativecommons.org/licenses/by/4.0/"
 ---
 
-In the autumn of 1985 the five largest economies met at the Plaza Hotel in New York and agreed to bring the dollar down. The yen rose so fast after it that Japan's exporters, the companies the country's growth had been built on, went into a slump. To help them the Bank of Japan made money cheap, and banks lent it to companies and households, who put it into shares and land, often with land as the security for the loan.
+In the autumn of 1985 the five largest economies met at the Plaza Hotel in New York and agreed to bring the dollar down. The yen rose so fast after it that Japan's exporters, the companies the country's growth had been built on, went into a slump. To help them, the Bank of Japan made money cheap. Banks lent it to companies and households, who put it into shares and land, often using land as the security for the loan.
 
-On Friday 29 December 1989, the last trading day of the year, the Nikkei 225, an index of 225 large companies listed in Tokyo, closed at a record. How long would it take to get back there, and why? The answer has as much to do with debt, land and the prices in the shops as with shares. I follow the episode with the daily closes of the Nikkei 225, the OECD's house price index for Japan, and the policy rate, the credit figures and the consumer prices of the same years.
+On Friday 29 December 1989, the last trading day of the year, the Nikkei 225, an index of 225 large companies listed in Tokyo, closed at a record. How long would it take to get back there, and why? The answer has as much to do with debt, land and the prices in the shops as with shares. I follow the episode with the daily closes of the Nikkei 225 and the OECD's house price index for Japan. Next to that, I look at the central bank's interest rate, at borrowing and at consumer prices.
 
 ## Cheap Money After the Plaza Accord
 
@@ -64,13 +64,13 @@ credit_gap = credit_gap.loc["1980Q1":"1999Q4"]
 
 **In a little over four years the Nikkei 225 tripled.**
 
-Credit grew with it. The credit-to-GDP gap measures how far the debt of households and companies, as a share of the economy, lies above its own long-term trend. Japan's gap rose so far that for almost five years it was above the level at which the Basel III rules, written after the crisis of 2008, ask banks for the largest extra capital buffer.[^bis]
+Credit grew with it. The credit-to-GDP gap measures how far the debt of households and companies, as a share of the economy, lies above its own long-term trend. Japan's gap rose so far that for almost five years it was above the level at which the Basel III rules, written after the crisis of 2008, ask banks to hold the largest extra capital buffer, more funding from shareholders that can absorb losses.[^bis]
 
-Consumer prices gave no warning. Inflation stayed low through the boom, which is one reason the central bank saw little need to raise its rate. Economists of the Bank of Japan later counted the gains on shares and land in those four years at about four and a half times Japan's yearly GDP.[^okina]
+Consumer prices gave no warning. Inflation stayed low through the boom, which is one reason the central bank saw little need to raise its rate. Economists of the Bank of Japan later estimated that the gains on shares and land from 1986 to 1989 came to about four and a half times what Japan's whole economy produced in a year.[^okina]
 
 ## The Brake Came Late and Hard
 
-In May 1989 the Bank of Japan started to raise its rate, and it kept going after the stock market turned, until the summer of 1990. In the spring of 1990 the Ministry of Finance also told banks to keep their lending to property firms from growing faster than the rest of their lending.[^okina] The index fell, recovered a little and fell again, for almost twenty years:
+In May 1989 the Bank of Japan started to raise its rate, and it kept going after the stock market turned, until the summer of 1990. In the spring of 1990 the Ministry of Finance also told banks to keep their lending to property firms from growing faster than the rest of their lending.[^okina] For almost twenty years the index fell, recovered a little and fell again:
 
 {% capture code_fall %}
 ```python
@@ -102,7 +102,7 @@ down_years = (per_year.loc["1990":"2012"] < 0).sum()
 
 **At its low, in March 2009, the index was more than four fifths below its record.**
 
-The fall came in steps. The first one, in 1990, took off almost half. Between the steps there were years that looked like a recovery, such as 1999, when technology shares rose around the world, and 2005. Each time the index went on to a lower low, the last one in the global financial crisis of 2008 and 2009. For a shareholder it meant one rally after another that turned out to be a false start, and how long a [fall from a record lasts says more about its risk than how much prices swing from day to day](/articles/risk-exposure-major-indices).
+The fall came in steps. The first one, in 1990, at one point took off almost half. Between the steps there were years that looked like a recovery, such as 1999, when technology shares rose around the world, and 2005. Each time the index went on to a lower low, the last one in the global financial crisis of 2008 and 2009. For a shareholder it meant one rally after another that turned out to be a false start. How long a [fall from a record lasts says more about its risk than how much prices swing from day to day](/articles/risk-exposure-major-indices).
 
 ## Land Went On Falling
 
@@ -140,11 +140,11 @@ price_to_income.index = price_to_income.index.astype(str)
 
 The national average hides how far prices went in the cities. The Bank of Japan's economists found that commercial land in the six largest cities had almost quadrupled before its peak in 1990, and that it had lost about four fifths of its value by 1999.
 
-For the banks this was worse than the fall in shares. A price that goes down a little every quarter for so long never gives a clear moment at which waiting for a recovery stops making sense, so a bad loan could be carried for another year instead of written off. That is my reading of why Japan's banks took so long to clean up, and the price data can't prove it.
+For the banks this was worse than the fall in shares. When a price goes down a little every quarter for so long, there is never a clear moment at which waiting for a recovery stops making sense. A bank could therefore keep a bad loan on its books for another year instead of writing it off. That is my reading of why Japan's banks took so long to clean up, and the price data can't prove it.
 
 ## Prices in the Shops Stood Still
 
-After most bubbles the debts shrink over the years, because wages and prices keep rising while the amount owed stays the same. In Japan that did not happen:
+After most bubbles debts become easier to carry over the years, because wages and prices keep rising while the amount owed stays the same. In Japan that did not happen:
 
 {% capture code_inflation %}
 ```python
@@ -178,7 +178,7 @@ highest_since_1995 = policy_rate.loc["1995-09":].max()
 
 The central bank ran out of room early. It had cut its rate to 0.5% by 1995 and kept it at or below that level for almost three decades, and from 2016 it even charged banks for part of the money they kept with it.
 
-With prices flat, a debt taken on in 1989 weighed as much twenty years later as on the day it was signed, while the land or shares bought with it had lost half or more of their value. Companies and households answered by paying down what they owed rather than borrowing more, and by the end of the 1990s credit was about as far below its trend as it had been above it at the peak.
+With prices almost flat, a debt taken on in 1989 weighed nearly as much twenty years later as on the day it was signed, while the land or shares bought with it had lost about half their value or more. Companies and households answered by paying down what they owed rather than borrowing more, and by the end of the 1990s credit was about as far below its trend as it had been above it at the peak.
 
 ## Back at the Record in 2024
 
@@ -225,7 +225,7 @@ after_consumer_prices = nominal / consumer_prices
 
 **On 22 February 2024 the Nikkei 225 closed above its record of 1989 for the first time, 34 years after it was set.**
 
-Over the same years the S&P 500 of large American companies had risen to more than fourteen times its level of 1989. Two things change how those 34 years should be read. The Nikkei 225 is a price index, so an investor who reinvested the dividends was back at the starting value years earlier, and the data here doesn't show when. Consumer prices work the other way. They were about a quarter higher in 2024 than in 1989, so after inflation the index ended that year below its old record.
+Over the same years the S&P 500, an index of large American companies, had risen to more than fourteen times its level of 1989. Two things change how those 34 years should be read. The Nikkei 225 is a price index, so an investor who reinvested the dividends was back at the starting value years earlier, and the data here doesn't show when. Consumer prices work in the opposite direction. They were about a quarter higher in 2024 than in 1989, so after inflation the index ended that year below its old record.
 
 The rise went on in 2025. In December 2025 the Nikkei 225 ended the year at about 50,300, almost 30% above the record of 1989.
 
@@ -283,7 +283,7 @@ nasdaq_back = nasdaq[(nasdaq.index > "2000-03-10") & (nasdaq > nasdaq_record)].i
 
 It lost most of its value within a year, in the global financial crisis, and the boom of 2015 ended short of the old high. China's economy grew much faster after 2007 than Japan's did after 1989, and that was not enough to bring the index back. What the two records share is how they were reached: prices rose so fast that the profits of the following years could not support them. That last part is my reading, since neither chart shows profits.
 
-For anyone who has to judge how long a loss can last, Japan points at three series. The first is credit against its trend, which was far above the warning level for years before the peak. The second is the price of the collateral, because land went on falling long after shares had their first rallies. The third is inflation, which decides whether debts shrink by themselves. A fall without much credit or property behind it can be over sooner. The Nasdaq Composite lost more than three quarters of its value after the internet bubble of 2000 and was back at its record after 15 years.
+For anyone who has to judge how long a loss can last, Japan points to three things to watch. The first is credit against its trend, which was far above the warning level for years before the peak. The second is the price of the collateral, because land went on falling long after shares had their first rallies. The third is inflation, which decides whether debts shrink by themselves. A fall without much credit or property behind it can be over sooner. The Nasdaq Composite lost more than three quarters of its value after the internet bubble of 2000 and was back at its record after 15 years.
 
 
 [^bis]: [Mathias Drehmann and Kostas Tsatsaronis, The credit-to-GDP gap and countercyclical capital buffers, BIS Quarterly Review, March 2014](https://www.bis.org/publ/qtrpdf/r_qt1403g.htm){:target="_blank"}

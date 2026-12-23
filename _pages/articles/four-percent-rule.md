@@ -4,8 +4,8 @@ seo_title: "4% Rule History: Withdrawal Rates, 1871 to 2025"
 date: 2028-12-12 15:00:00 +0100
 last_modified_at: 2027-07-01
 permalink: /articles/four-percent-rule
-excerpt: "Taking 4% a year, raised with inflation, lasted 30 years in almost every period of US history. Every plan that ran out of money started in the late 1960s, when inflation took off."
-description: "The 4% rule tested on US data from 1871 to 2025: it lasted 30 years in almost every start, failed only for retirements that began in the late 1960s, and failed more often abroad."
+excerpt: "Taking 4% a year, raised with inflation, lasted 30 years in almost every period of US history. Every plan that ran out of money started between 1964 and 1969, and high inflation did the damage."
+description: "The 4% rule tested on US data from 1871 to 2025: it lasted 30 years in almost every start, failed only for retirements that began between 1964 and 1969, and failed more often abroad."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -15,7 +15,7 @@ share: true
 series: ideas
 standfirst: "The best-known number in retirement planning rests on one country and, for its worst case, on one decade. Inflation did the damage, and a crash on its own didn't."
 key_points:
-  - "With half in US shares and half in bonds, taking 4% in the first year and raising it with inflation lasted 30 years in about 96 of every 100 starting months since 1871. Every failure started in the late 1960s."
+  - "With half in US shares and half in bonds, taking 4% in the first year and raising it with inflation lasted 30 years in about 96 of every 100 starting months since 1871. Every failure started between 1964 and 1969."
   - "Rising prices broke those plans, because they raised the withdrawals and hurt the bonds at the same time. What happens in the first ten years of a retirement decides most of the outcome."
   - "Across 16 markets the rule held in only about two of every three starting years. In the United States, costs of 1% a year made about one plan in seven fail."
 cover:
@@ -30,9 +30,9 @@ cover:
 
 A retiree who started in May 1965 and took 4% a year from a portfolio of US shares and bonds ran out of money after 24 years. Someone who did the same in September 1929, right before the crash, was still paid after 30 years and had a third of the money left.
 
-How much can be taken from a portfolio each year without running out? In the United States, taking 4% in the first year and raising that amount with inflation lasted 30 years in almost every period since 1871. The plans that failed all started in the late 1960s, and what broke them was a decade of rising prices. The number matters to anyone who pays an income out of invested money, because read the other way it says how much capital that income needs. I use Robert Shiller's monthly US data from January 1871 to December 2025 and the yearly returns of 16 markets from 1871 to 2020, where that database ends. The test shows what these plans would have paid in the past, before taxes and, except where I say so, before costs. It can't give the odds for the next 30 years.
+How much can be taken from a portfolio each year without running out? In the United States, taking 4% in the first year and raising that amount with inflation lasted 30 years in almost every period since 1871. The plans that failed all started between 1964 and 1969, and what broke them was a decade of rising prices. The number matters to anyone who pays an income out of invested money, because read the other way it says how much capital that income needs. I use Robert Shiller's monthly US data from January 1871 to December 2025 and the yearly returns of 16 markets from 1871 to 2020, where that database ends. The test shows what these plans would have paid in the past, before taxes and, except where I say so, before costs. It can't give the odds for the next 30 years.
 
-## Every Failure Started in the Late 1960s
+## Every Failure Started Between 1964 and 1969
 
 The rule comes from William Bengen, a financial planner, in [Determining Withdrawal Rates Using Historical Data](https://www.financialplanningassociation.org/sites/default/files/2021-04/MAR04%20Determining%20Withdrawal%20Rates%20Using%20Historical%20Data.pdf){:target="_blank"} (Journal of Financial Planning, 1994). He went through US returns from 1926 with half in shares and half in intermediate-term government bonds. A first withdrawal of 4%, followed by the same amount plus inflation, "should be safe", he wrote, because "in no past case has it caused a portfolio to be exhausted before 33 years". The 4% applies to the starting value only. After that the portfolio can double or halve and the withdrawal just follows prices.
 
@@ -107,7 +107,7 @@ The best-known follow-up, the Trinity study of Philip Cooley, Carl Hubbard and D
 
 ## Inflation Did More Damage Than the Crash
 
-Why did 1965 fail and 1929 survive? Shares don't explain it: in both plans they had lost between an eighth and a sixth of their value after inflation ten years after the start. The other half of the portfolio and the size of the withdrawals do:
+Why did 1965 fail and 1929 survive? The shares don't explain it. Ten years after the start they had lost between an eighth and a sixth of their value after inflation, in both plans. The explanation lies in the other half of the portfolio and in the size of the withdrawals:
 
 {% capture code_plans %}
 ```python
@@ -169,9 +169,9 @@ in_reverse = highest_rate(may_1965[:, ::-1])
 {% endcapture %}
 {% include ft-chart.html id="fpr-plans" src="/assets/data/article-charts.json" label="Balance after inflation and yearly withdrawal of a 4 percent plan started in September 1929, May 1965 and January 2000" code=code_plans mcp="Using Robert Shiller's US stock market data, what were the real total return price and the consumer price index in September 1929, September 1939, May 1965 and May 1975?" %}
 
-**Fifteen years in, the 1965 retiree was taking out about two and a half times as many dollars as at the start, while the 1929 retiree was taking out about the same.** Prices fell in the 1930s, so the withdrawals shrank while the portfolio was at its lowest, and falling interest rates lifted the bonds. After 1965 inflation rose for more than a decade, interest rates rose with it and the bonds lost money after inflation. Both halves of the portfolio shrank while the bill grew. Bengen saw this as well: it is "not a deflationary period like the Depression that is to be truly feared".
+**Fifteen years in, the 1965 retiree was taking out about two and a half times as many dollars as at the start, while the 1929 retiree was taking out about the same.** Prices fell in the early 1930s, so in the years after the crash the withdrawals shrank just when the shares were down, and falling interest rates lifted the bonds. After 1965 inflation rose for more than a decade, interest rates rose with it and the bonds lost money after inflation. Both halves of the portfolio shrank while the bill grew. Bengen saw this as well: it is "not a deflationary period like the Depression that is to be truly feared".
 
-The order of the returns matters as much as their average. Over 30 years the 1965 and 1929 portfolios earned about the same each year after inflation. Had the 1965 returns come in reverse order, with the good 1980s and 1990s first, the same portfolio could have paid about twice as much. Across all starting months, the returns of the first ten years decided most of the difference, and those of the last twenty almost none of it. A portfolio drained early has little left to grow when the good years come. [US shares rarely lost money over twenty years](/articles/time-diversification), but that is for someone who leaves the money alone. A retiree takes some out every year, also when prices are low.
+The order of the returns matters as much as their average. Over 30 years the 1965 and 1929 portfolios earned about the same each year after inflation. Had the 1965 returns come in reverse order, with the good 1980s and 1990s first, the same portfolio could have paid about twice as much. Across all starting months, the returns of the first ten years decided most of the difference between a good and a bad start, and those of the last twenty almost none of it. A portfolio drained early has little left to grow when the good years come. [US shares rarely lost money over twenty years](/articles/time-diversification), but that is for someone who leaves the money alone. A retiree takes some out every year, also when prices are low.
 
 The plan that started in January 2000, close to the peak of the dot-com boom, is the hard test since Bengen's article. Its shares did worse in the first ten years than in the other two plans, but inflation was low and the bonds did well. After 25 withdrawals it still had about 70% of the starting amount left after inflation.
 
@@ -230,13 +230,13 @@ without_1960s = half[~half.index.str[:4].isin([str(year) for year in range(1964,
 {% endcapture %}
 {% include ft-chart.html id="fpr-mix" src="/assets/data/article-charts.json" label="Share of 30-year plans that lasted by first withdrawal, for portfolios with 25, 50 and 75 percent in US shares, 1871 to 2025" code=code_mix mcp="Using Robert Shiller's US stock market data, what were the real total return price and the long interest rate in May of each year from 1965 to 1975?" %}
 
-**Anywhere between half and three quarters in shares, 4% lasted in almost every starting month.** Bengen advised that same range, and the longer record agrees. With only a quarter in shares the plan failed far more often, about one start in six. With nothing but shares 4% lasted about as often as with half, but the worst start moves to September 1929 and its lowest rate falls to about 3%. So holding bonds next to shares did help in the worst case, even with the bond losses after 1965.
+**With anywhere between half and three quarters in shares, 4% lasted in almost every starting month.** Bengen advised that same range, and the longer record agrees. With only a quarter in shares the plan failed far more often, about one start in six. With nothing but shares 4% lasted about as often as with half, but the worst start becomes September 1929, when the highest rate that lasted was only about 3%. So holding bonds next to shares did help in the worst case, even with the bond losses after 1965.
 
 The first withdrawal matters far more than the mix. With half in shares, a first withdrawal of 5% lasted in only about seven of every ten starting months, and 6% in half of them. One percentage point looks small on paper, but at 4% it is a quarter more spending, every year, from the same money.
 
 ## 4% Failed at Some Point in Every Market
 
-All of this is one country, and one with an unusually good century behind it. Wade Pfau made that point in [An International Perspective on Safe Withdrawal Rates](https://www.financialplanningassociation.org/sites/default/files/2021-10/DEC10%20JFP%20Pfau%20PDF.pdf){:target="_blank"} (Journal of Financial Planning, 2010), where an even split between shares and bonds at 4% failed at some point in all 17 countries he studied. The same check on other data, for 16 markets with their own shares, bonds and inflation, shows how lucky the American record was:
+All of this is one country, and one with an unusually good century behind it. Wade Pfau made that point in [An International Perspective on Safe Withdrawal Rates](https://www.financialplanningassociation.org/sites/default/files/2021-10/DEC10%20JFP%20Pfau%20PDF.pdf){:target="_blank"} (Journal of Financial Planning, 2010). With an even split between shares and bonds, 4% failed at some point in all 17 countries he studied. The same check on other data, for 16 markets with their own shares, bonds and inflation, shows how lucky the American record was:
 
 {% capture code_markets %}
 ```python
@@ -279,15 +279,15 @@ The US record looks more solid than it is. The starting months overlap, so 155 y
 
 The plan also pays no costs. A yearly cost of 1% of the portfolio, for funds and advice together, made about one 4% plan in seven run out of money. A retirement of 40 years instead of 30 had about the same effect.
 
-The last assumption is the bond. I use a ten-year bond, and Bengen used shorter ones, which lose less when interest rates rise. With a two-year bond 4% never failed at all, which probably explains most of the gap between his 33 years and my 24. It also shows how thin the margin is: the same rule passes or fails on the maturity of half the portfolio.
+The last assumption is the bond. I use a ten-year bond, and Bengen used shorter ones, which lose less when interest rates rise. With a two-year bond 4% never failed at all. That probably explains most of the gap between the shortest time Bengen found for a 4% plan to run out of money, 33 years, and mine of 24. It also shows how thin the margin is: the same rule passes or fails on the maturity of the bonds, which is the number of years until they are paid back.
 
 ## What This Means for a Retirement Income Plan
 
-The 4% rule describes the worst American case before costs, rounded up a little. As a starting point for how much capital an income needs, it holds up reasonably well. As a promise it doesn't, since costs of 1% or a history like that of most other countries is enough to break it. A plan that has to survive the 1960s after those costs needs about 31 times the yearly income instead of 25.
+The 4% rule describes the worst American case before costs, rounded up a little. As a starting point for how much capital an income needs, it holds up reasonably well. As a promise it doesn't, since either costs of 1% or a history like that of most other countries is enough to break it. A plan with those costs that also has to survive the 1960s needs about 31 times the yearly income instead of 25.
 
-In most periods the rule was also too careful. The typical 4% plan ended its 30 years with as much money as it started with, after inflation. One simple change would have made it safe in every starting month: skip the inflation raise after a year in which the portfolio lost money. The price is a lower income, as in the typical plan the last withdrawal was worth about a quarter less than with the full raises.
+In most periods the rule was also too careful. The typical 4% plan ended its 30 years with as much money as it started with, after inflation. One simple change would have made it safe in every starting month: skip the inflation raise after a year in which the portfolio lost money. The price is a lower income, because in the typical plan the last withdrawal was worth about a quarter less than it would have been with all the raises.
 
-The price of shares at the start gives some warning. Shiller's cyclically adjusted P/E (CAPE) compares share prices with ten years of average earnings, and every failure started when it was in its most expensive fifth. The signal isn't precise, though. Starts in the early 1990s were just as expensive and still did well, in line with [what CAPE says about the next ten years](/articles/cape-ratio-predictive-power).
+The price of shares at the start gives some warning. Shiller's cyclically adjusted P/E (CAPE) compares share prices with ten years of average earnings, and every failure started when shares were in their most expensive fifth on this measure. The signal isn't precise, though. Starts in the early 1990s were just as expensive and still did well, in line with [what CAPE says about the next ten years](/articles/cape-ratio-predictive-power).
 
 For anyone who follows such a plan, the first ten years are the ones to watch, and inflation deserves as much attention as share prices. The number to follow is the withdrawal as a share of what is left in the portfolio. In the May 1965 plan it doubled in ten years, with 20 years still to go, and the cause was visible in the price index long before the money ran out.
 

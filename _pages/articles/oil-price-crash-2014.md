@@ -2,7 +2,7 @@
 title: "The 2014 Oil Price Crash: Why Brent Fell 72%"
 seo_title: "Oil Price Crash 2014 Explained: Why Brent Fell 72%"
 date: 2026-11-29 09:00:00 +0100
-last_modified_at: 2026-12-14
+last_modified_at: 2026-12-23
 permalink: /articles/oil-price-crash-2014
 excerpt: "In the autumn of 2014 the world had more oil than it needed, and the one country that used to step in decided to leave the price alone."
 description: "The 2014 oil price crash explained: Brent fell 72% from June 2014 to January 2016 as US shale grew and OPEC refused to cut, with World Bank and BIS data."
@@ -30,7 +30,7 @@ Over the next two years the price collapsed, and there was no world recession to
 
 ## OPEC Met in Vienna and Left the Price Alone
 
-The price was already sliding when the oil ministers of OPEC, the group of exporting countries led by Saudi Arabia, met in Vienna at the end of November 2014. In its own statement the group described an "extremely well-supplied market".[^s1] Venezuela and Iran, which needed the money for their state budgets, asked for a cut in production. Saudi Arabia and the other rich Gulf states refused, and after five hours they had won. The Saudi minister, Ali al-Naimi, came out smiling and spoke of "a great decision", while Venezuela's Rafael Ramírez left visibly angry. The price kept falling for more than a year:
+The price was already sliding when the oil ministers of OPEC, the group of exporting countries led by Saudi Arabia, met in Vienna at the end of November 2014. In its own statement the group described an "extremely well-supplied market".[^s1] Venezuela and Iran, which needed the money for their state budgets, asked for a cut in production. Saudi Arabia and the other rich Gulf states refused, and after five hours they had won. The Saudi minister, Ali al-Naimi, came out smiling and spoke of "a great decision", while Venezuela's Rafael Ramírez left visibly angry. The price of Brent, the North Sea oil that is the usual yardstick for the world market, kept falling for more than a year:
 
 {% capture code_brent %}
 ```python
@@ -54,7 +54,7 @@ Saudi Arabia had long been the country that pumped less when there was too much 
 
 ## Copper and Aluminium Told a Different Story
 
-Oil can become cheaper because the world needs less of it, or because there is more of it. One way to tell the two apart is to look at metals such as copper and aluminium, which go into buildings, cars and machines. When factories and builders slow down, the metals fall as well. That is what happened in 2008, when the financial crisis pushed much of the world into a recession. In 2008 oil and the metals fell together, and in 2014 the metals fell far less than oil:
+Oil can become cheaper because the world needs less of it, or because there is more of it. One way to tell the two apart is to look at metals such as copper and aluminium, which go into buildings, cars and machines. When factories and builders slow down, the metals fall as well. That is what happened in 2008, when the financial crisis pushed much of the world into a recession. Oil and the metals fell together then, but in 2014 the metals fell far less than oil:
 
 {% capture code_commodities %}
 ```python
@@ -81,13 +81,13 @@ fall_2008 = (prices.loc["2008-12"] / prices.loc["2008-07"] - 1) * 100
 
 **This time copper lost about a third, less than half of what oil lost.**
 
-In 2008 all three had lost more than half of their value within months. The smaller fall of the metals after 2014 points to the oil market itself, and that is also where the World Bank ends up. Its economists put the first part of the fall mainly down to supply, with booming American production, the new course of OPEC and fading worries about wars in oil countries.[^s3] Demand became a larger part of it from the middle of 2015, when growth disappointed in China and elsewhere. The metals fit that reading, but they can't prove how much each of these counted for.
+In 2008 all three had lost more than half of their value within months. The smaller fall of the metals after 2014 points to the oil market itself, and that is also where the World Bank ends up. Its economists put the first part of the fall mainly down to supply, with booming American production, the new course of OPEC and fading worries about wars in oil countries.[^s3] Demand became a larger part of it from the middle of 2015, when growth disappointed in China and elsewhere. The metals fit that reading, but they can't prove how much supply and demand each counted for.
 
 ## Shale Oil Found Its Way Out
 
-Drilling sideways through the rock and then breaking it open with water under high pressure, which is known as fracking, had turned places that were of little use before into oil fields. In 2014 American production grew by more barrels than in any year since 1900, mostly in North Dakota, Texas and New Mexico.[^s4]
+Fracking, which means drilling sideways through the rock and then breaking it open with water under high pressure, had turned places that were of little use before into oil fields. In 2014 American production grew by more barrels than in any year since 1900, mostly in North Dakota, Texas and New Mexico.[^s4]
 
-Getting the oil out was harder. The pipelines at Cushing in Oklahoma, the storage hub where the American price is set, could not carry it all away. Selling it abroad was mostly forbidden, under a law that Congress had passed in 1975 in the wake of the Arab oil embargo. So the oil piled up at home. American oil sold at a discount to the rest of the world's for years, and the gap closed once the ban ended:
+Getting the oil out was harder. The pipelines at Cushing in Oklahoma, the storage hub where the American price is set, could not carry it all away. Selling it abroad was mostly forbidden, under a law that Congress had passed in 1975 in the wake of the Arab oil embargo. So the oil piled up at home, and for years American producers had to sell it at a discount:
 
 {% capture code_spread %}
 ```python
@@ -107,13 +107,13 @@ average_2016_2017 = spread.loc["2016":"2017"].mean()
 
 **From 2011 to 2013 American oil sold for about $15 a barrel less than Brent, and a few years later the gap was almost gone.**
 
-Trapped oil still counts in a world market, since American refineries that use cheap oil from home buy less from abroad, and the barrels they no longer need have to find another buyer. New pipelines to the coast then cleared much of the backlog, and in December 2015 Congress ended the export ban.
+Even oil that can't leave the country matters to the world market. American refineries that use cheap oil from home buy less from abroad, and the barrels they no longer need have to find another buyer. New pipelines to the coast cleared much of the backlog, and in December 2015 Congress ended the export ban.
 
 For the towns in North Dakota the low price was painful. The small town of Crosby had bought land along the highway for the companies that were going to come, and at the start of 2015 a single building stood there under the new streetlights. "It's like a street to nowhere," the editor of the local newspaper said. The whole oil region lost thousands of jobs in the first half of that year, and by the autumn rents had come down sharply in some places.[^s5] The oil itself kept flowing, partly because the rigs that stayed had become more productive.
 
 ## Russians Rushed to the Shops to Save Their Money
 
-A country that sells oil gets fewer dollars when the price drops, and its currency usually feels it. Russia was in a worse position than most, as it was also under Western sanctions over Ukraine. The rouble and the tenge lost more than half of their value against the dollar, while the Saudi riyal, tied to the dollar, did not move:
+A country that sells oil gets fewer dollars when the price drops, and its currency usually feels it. Russia was in a worse position than most, as it was also under Western sanctions over Ukraine. The Russian rouble and the tenge of neighbouring Kazakhstan lost more than half of their value against the dollar, while the Saudi riyal, tied to the dollar, did not move:
 
 {% capture code_currencies %}
 ```python
@@ -137,11 +137,11 @@ fx = fx / fx.loc["2014-06-01":"2014-06-30"].mean() * 100
 
 The worst of the panic came in the middle of December 2014. The Bank of Russia raised its interest rate to 17% in the middle of the night, and the rouble still collapsed during the day that followed. People with savings went to the shops to turn their roubles into something that would keep its value. An Ikea in Moscow was packed with customers for fitted kitchens on a weekday afternoon, and one shopper had just bought a washing machine that had gone up by about a quarter in price. Apple stopped its online sales in Russia because it no longer knew what to charge.
 
-Kazakhstan, Russia's neighbour, held on to its exchange rate until August 2015 and then had to let go, after which its currency fell almost as far. Norway, Canada and Mexico saw theirs weaken as well, although part of that was the dollar, which was rising against nearly everything. Saudi Arabia kept the riyal fixed to the dollar and fell back on its savings to make up for the lost income.
+Kazakhstan held on to its exchange rate until August 2015 and then had to let go, after which its currency fell almost as far. Norway, Canada and Mexico saw theirs weaken as well, although part of that was the dollar, which was rising against nearly everything. Saudi Arabia kept the riyal fixed to the dollar and fell back on its savings to make up for the lost income.
 
 ## The Savings Ran Down Before the Price Came Back
 
-Oil had crashed before. In 1986 it was Saudi Arabia as well that set it off, when it was fed up with pumping less so that other countries could sell more at a good price. In 2008 demand fell away in the financial crisis, and OPEC answered with large cuts within months:
+Oil had crashed before. Saudi Arabia also set off the crash of 1986, when it was fed up with pumping less so that other countries could sell more at a good price. In 2008 demand fell away in the financial crisis, and OPEC answered with large cuts within months:
 
 {% capture code_crashes %}
 ```python
@@ -167,7 +167,7 @@ months_at_half_or_less = (crashes <= 50).sum()
 
 **After 2014 Brent spent almost two and a half years at half its peak price or less, against less than a year in each of the earlier crashes.**
 
-Waiting turned out to be expensive, also for the country that had chosen it. Saudi Arabia had a record budget deficit in 2015, and in September 2016 it cut the salaries of its ministers by a fifth and scaled back the extras of other civil servants.[^s6] Meanwhile the shale companies had learned to make money at a lower price than before.
+Waiting turned out to be expensive, even for the country that had chosen it. Saudi Arabia had a record budget deficit in 2015, and in September 2016 it cut the salaries of its ministers by a fifth and scaled back the extras of other civil servants.[^s6] Meanwhile the shale companies had learned to make money at a lower price than before.
 
 At the end of November 2016 the ministers were back in Vienna, with a new Saudi minister at the table. Khalid al-Falih said his country was prepared to take "a big hit" to get a deal done, and it dropped its demand that its rival Iran should cut as well.[^s7] OPEC agreed to its first cut since 2008, and in December Russia and other producers from outside the group joined it.
 

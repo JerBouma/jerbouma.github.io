@@ -4,7 +4,7 @@ seo_title: "Commodity Seasonality: Harvest and Heating, Tested Since 1960"
 date: 2032-04-13 15:00:00 +0200
 last_modified_at: 2028-08-10
 permalink: /articles/commodity-seasonality
-excerpt: "From 1960 to 2025 US grain was cheapest at the harvest and about 6% dearer in its peak month, and European gas was dearest in the autumn. Funds that held futures earned little of that season, because the futures price already had it in."
+excerpt: "From 1960 to 2025 US grain was cheapest at the harvest and about 5% to 6% dearer in its peak month, and European gas was dearest in the autumn. Funds that held futures earned little of that season, because the futures price already included it."
 description: "Commodity seasonality tested on World Bank prices from 1960 to 2025: the harvest in maize, wheat and soybeans, winter in natural gas, and why futures did not pay."
 layout: single
 classes: wide-sidebar article-document
@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "Grain is cheap when the harvest comes in and gas is dear when the heating goes on. I checked how large those seasons were in commodity prices since 1960, and whether anyone who held futures got paid for them."
 key_points:
-  - "Maize, wheat and soybeans were cheapest at their harvest and about 6% dearer in their peak month. That is small, but it came back year after year."
+  - "Maize, wheat and soybeans were cheapest at their harvest and about 5% to 6% dearer in their peak month. That is small, but it came back year after year."
   - "European gas was about a third dearer in the autumn than in the spring once it traded at a market price. Oil and gold, which have no harvest or heating season, showed no season beyond chance."
-  - "Holding futures did not earn the season: the futures price already had it in. From 2010 the corn price rose about 10% from the harvest to the next summer, a fund holding corn futures about 3%."
+  - "Holding futures did not earn the season: the futures price already included it. From 2010 the corn price rose about 10% from the harvest to the next summer, a fund holding corn futures about 3%."
 cover:
   image: /assets/images/articles/commodity-seasonality/cover.jpg
   alt: "Oil painting of a yellow wheat field under a large pale sun, with a single reaper cutting the grain in the middle and blue hills behind."
@@ -28,9 +28,9 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In the average year from 1960 to 2025, a ton of US maize cost about 6% more in June than in September, when the new harvest starts to come in.
+In the average year from 1960 to 2025, a ton of US maize (corn) cost about 6% more in June than in September, when the new harvest starts to come in.
 
-Do commodity prices really follow the seasons, and can anyone earn that? They do follow them where you would expect it: grain was cheapest at the harvest and European gas dearest in the autumn. Holding futures did not earn it, however: the futures market knew the calendar too, so a fund holding futures kept little of the seasonal rise. For anyone who reads monthly commodity prices, the season is mostly something to take out of the data before reading it as news. I use the World Bank's monthly commodity prices from 1960 to 2025.
+Do commodity prices really follow the seasons, and can anyone make money from it? They do follow them where you would expect it: grain was cheapest at the harvest and European gas dearest in the autumn. Holding futures, contracts to buy at a later date for a price agreed today, did not earn it, however: the futures market knew the calendar too, so a fund holding futures kept little of the seasonal rise. For anyone who reads monthly commodity prices, the season is mostly something to take out of the data before reading it as news. I use the World Bank's monthly commodity prices from 1960 to 2025.
 
 ## Grains Were Cheapest at the Harvest
 
@@ -58,9 +58,9 @@ seasonal = np.exp(gap.groupby(gap.index.month).mean()) - 1
 {% endcapture %}
 {% include ft-chart.html id="cms-grains" src="/assets/data/article-charts.json" label="Average price of US maize, wheat and soybeans in each calendar month, 1960 to 2025" code=code_grains mcp="Using the World Bank's monthly commodity prices, what were the prices of maize, US hard red winter wheat and soybeans in each month of 2024 and 2025?" %}
 
-**Each crop was cheapest right after its harvest and about 5% to 6% dearer in its peak month.** Maize and soybeans, harvested in the autumn, were cheapest in September and October. Wheat, cut in early summer, was cheapest in July.
+**Each crop was cheapest at its harvest and about 5% to 6% dearer in its peak month.** Maize and soybeans, harvested in the autumn, were cheapest in September and October. Wheat, cut in early summer, was cheapest in July.
 
-That is not much: in a typical month these prices rose or fell by about as much. But the pattern came back year after year, so regularly that it is too large to be chance.
+That is not much: in a typical month these prices rose or fell by about as much. But the pattern came back year after year, so regularly that chance is not a likely explanation.
 
 ## Winter Gas Got Dearer Once Europe Had a Market Price
 
@@ -91,7 +91,7 @@ united_states = np.exp(gap["Natural gas US"].groupby(gap.index.month).mean()) - 
 {% endcapture %}
 {% include ft-chart.html id="cms-gas" src="/assets/data/article-charts.json" label="Average natural gas price in each calendar month, in Europe and the United States" code=code_gas mcp="Using the World Bank's monthly commodity prices, what were the prices of natural gas in Europe and in the United States in each month of 2024 and 2025?" %}
 
-**Once it traded on the hub, European gas was about a third dearer in October than in May.** Under the oil-linked contracts there was hardly a season, which makes sense: a price tied to oil had no reason to follow the weather. The energy crisis of 2021 and 2022, when Russia cut its supply, doesn't explain the hub season either, as it stays close to a third without those two years.
+**Once it traded on the hub, European gas was about a third dearer in the autumn than in the spring.** Under the oil-linked contracts there was hardly a season, which makes sense: a price tied to oil had no reason to follow the weather. The hub season is not only the work of the energy crisis of 2021 and 2022, when Russia cut its supply: without those two years it stays close to a third.
 
 The US price at Henry Hub was also dearer in winter, by about 13%, but it often moved that much in a single month, so this season could simply be chance. A cold or warm winter and the shale boom after 2008 moved the price far more than the calendar did.
 
@@ -128,7 +128,7 @@ Next to that, oil and gold are a check on the method. Had they shown a season as
 
 ## The Harvest Held Up for Maize, Less for Wheat and Soybeans
 
-A pattern found over 66 years can rest on a few decades in it. Futures markets grew, storage got cheaper and South America became a second harvest for soybeans and maize, with its crops coming in during the northern spring. So I split the years in two halves, before and after 1993:
+A pattern found over 66 years can come from just a few of those decades. Futures markets grew, storage got cheaper and South America added a second harvest of soybeans and maize, which comes in during the northern spring. So I split the years in two halves, before and after 1993:
 
 {% capture code_halves %}
 ```python
@@ -157,11 +157,11 @@ swing_second = (1 + seasonal_second).max() / (1 + seasonal_second).min() - 1
 {% endcapture %}
 {% include ft-chart.html id="cms-halves" src="/assets/data/article-charts.json" label="Gap between the dearest and cheapest calendar month of US grain prices, 1960 to 1992 and 1993 to 2025" code=code_halves mcp="Using the World Bank's monthly commodity prices, what were the prices of maize, US hard red winter wheat and soybeans in each month of 1991 and 1992?" %}
 
-**Maize's gap between its dearest and cheapest month was about 6% in the first half and 8% in the second.** For wheat and soybeans the gap fell from about 6% and 7% to about 4%, and in the recent half it could be chance. My reading is that the second harvest in the south evens out the year for soybeans, while maize still depends mostly on the US crop, but the data can't prove that.
+**Maize's gap between its dearest and cheapest month was about 6% in the earlier period and 8% in the later one.** For wheat and soybeans the gap fell from about 6% and 7% to about 4%, and in the later period it could be chance. My reading is that the second harvest in the south evens out the year for soybeans, while maize still depends mostly on the US crop, but the data can't prove that.
 
 ## A Fund Holding Futures Did Not Earn the Season
 
-The trap is to read the season as a return. A price that rises every year from the harvest to the next summer looks like money left on the table. But the futures market knows the calendar too. At harvest a contract for delivery next July already costs more than grain delivered now, by about the cost of storing it, so whoever buys the future pays for the season up front. Fama and French found these seasonal swings in the gap between spot and futures prices.[^ff]
+The trap is to read the season as a return. A price that rises every year from the harvest to the next summer looks like money left on the table. But the futures market knows the calendar too. At harvest a contract for delivery next July already costs more than grain delivered now, by about the cost of storing it, so whoever buys the futures contract pays for the season up front. Fama and French found these seasonal swings in the gap between the spot price, for delivery now, and futures prices.[^ff]
 
 Funds that hold futures have only traded since 2007 for gas and 2010 for corn, and over the same seasons they kept little of what the spot price gained:
 
@@ -216,7 +216,7 @@ With about 15 years per fund the averages are rough, but the fund trailed the sp
 
 ## What This Means for Reading Commodity Prices
 
-The textbook view holds on both counts. Commodity prices follow the seasons where the theory of storage says they should: grain around its harvest, and gas around the heating season once it has a market price of its own. Oil and gold showed nothing beyond chance. And a pattern that predictable did not hand out a free return, because it was already in the futures price.
+The data agrees with the textbook on both points. Commodity prices follow the seasons where the theory of storage says they should: grain around its harvest, and gas around the heating season once it has a market price of its own. Oil and gold showed nothing beyond chance. And a pattern that predictable did not hand out a free return, because it was already in the futures price.
 
 For a professional, the season is a way of reading data rather than a trade. A fall in the maize price in September or a rise in gas in October is partly the calendar, and taking the season out, as statistics offices do with consumer prices, avoids reading it as news. For a company that buys grain or gas, the season is the price of storage: it can store and earn it, or buy forward and pay it. The sizes to keep in mind are a few percent for the grains, often less than one month's move, and about a third for European gas.
 
@@ -230,7 +230,7 @@ For a professional, the season is a way of reading data rather than a trade. A f
 
 **How the series is built.** Each World Bank price is the average of the month, in US dollars. The European gas price is an average import border price, mostly under oil-linked contracts, until March 2015 (with a spot component from April 2010), and the Dutch TTF hub price from April 2015. The soybean series changed its basis several times, from a Rotterdam price to a US Gulf price in 2025. Henry Hub was a regulated wellhead price that hardly moved within a year until the late 1980s, so the US gas series starts in 1991. Oil starts in 1980, gold in 1974 and copper in 1964, the first years their prices moved from month to month.
 
-**What I did to it.** For each price I took the log, subtracted a centred 12-month moving average (the classical 2x12 ratio-to-moving-average method), averaged the result per calendar month and turned it back into a percentage, so that a trend or inflation doesn't show as a season. The last and first six months of each series have no centred average and drop out. To test whether the calendar months differ by more than chance, I ran an analysis of variance on the monthly log price changes by calendar month. The p-values are in the chart notes (maize below 0.0001, wheat 0.004, soybeans 0.002, Henry Hub 0.09, TTF 0.017, Brent 0.19, gold 0.20). For the funds I averaged the daily adjusted closes per month, so the fund and the World Bank price cover the same days, and compared the September-October average with the next May-June (maize) and the March-April average with the December-January one (gas).
+**What I did to it.** For each price I took the log, subtracted a centred 12-month moving average (the classical 2x12 ratio-to-moving-average method), averaged the result per calendar month and turned it back into a percentage, so that a trend or inflation doesn't show as a season. The first and last six months of each series have no centred average and drop out. To test whether the calendar months differ by more than chance, I ran an analysis of variance on the monthly log price changes by calendar month. The p-values are in the chart notes (maize below 0.0001, wheat 0.004, soybeans 0.002, Henry Hub 0.09, TTF 0.017, Brent 0.19, gold 0.20). For the funds I averaged the daily adjusted closes per month, so the fund and the World Bank price cover the same days, and compared the September-October average with the next May-June (maize) and the March-April average with the December-January one (gas).
 
 **Limits.** Monthly averages smooth the price within each month, so the season is measured on averages and not on the price on a given day. The spot prices are export or hub prices, not what a farmer or a household paid. The fund test covers 15 and 17 seasons of one fund each, and a fund's return includes its fees and the interest on its cash, besides the futures. With about 13 commodities looked at, one or two could show a season by chance, so I keep to those where storage gives a reason to expect one, or none.
 

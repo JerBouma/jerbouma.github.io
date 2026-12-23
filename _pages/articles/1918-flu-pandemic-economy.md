@@ -24,7 +24,7 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-The United States had been at war since the spring of 1917, and by 1918 its factories, shipyards and mines were working flat out to supply the army in France. A new influenza had already passed through army camps that spring, and in the autumn it came back far deadlier. It spread across the country within weeks, and it killed young adults, the people who did the work, as often as the old and the very young. By the time it had run its course, the Centers for Disease Control and Prevention put the toll at about 675,000 Americans.[^cdc]
+The United States had been at war since the spring of 1917, and by 1918 its factories, shipyards and mines were working flat out to supply the army in France. A new influenza had already passed through army camps that spring, and in the autumn it came back far deadlier. It spread across the country within weeks, and it killed young adults, the people who did the work, as often as the old and the very young. By the time it had run its course, about 675,000 Americans had died, by the estimate of the Centers for Disease Control and Prevention.[^cdc]
 
 A disaster on that scale should show up in the economic figures. In the United States it is surprisingly hard to find, while in India it is plain to see. The difference between the two says a lot about how a pandemic costs an economy money, and I follow it with Robert Shiller's monthly share prices and the Global Macro Database, from the years before the war to 2020.
 
@@ -56,9 +56,9 @@ earnings = shiller["Earnings"].loc["1916-01":"1921-12"]
 {% endcapture %}
 {% include ft-chart.html id="flu-stocks" src="/assets/data/article-charts.json" label="Share prices in the United States, monthly, January 1916 to December 1921, before and after inflation, and the earnings per share of the S&P Composite" code=code_stocks mcp="In Robert Shiller's US stock market data, what were the price, the earnings and the consumer price index of the S&P Composite for each month from January 1916 to December 1921, and how much higher was the price in November 1918 than in September 1918?" %}
 
-**Share prices were higher when the autumn wave ended than when it began.** They rose about 7% between September and November, and part of that rise was only inflation. The large falls in those years have other causes. The deepest came in 1917, the year the United States entered the war and taxed company profits to pay for it, when the index lost about a third.
+**Share prices were higher when the autumn wave ended than when it began.** They rose about 7% between September and November, and part of that rise was only inflation. The large falls in those years have other causes. The deepest ran from late 1916 to the end of 1917, the year the United States entered the war and taxed company profits to pay for it. The index lost about a third.
 
-The obvious reason why investors looked past the flu is the war itself. The Armistice was signed on 11 November 1918, in the middle of the autumn wave, and the end of the fighting mattered more for profits than an illness that passed through a city in a few weeks. That is my reading, and monthly prices can't separate the two. Robert Barro, José Ursúa and Joanna Weng did find a cost when they looked across many countries: where more people died of the flu, shares earned less after inflation.[^barro]
+The obvious reason why investors looked past the flu is the war itself. The Armistice was signed on 11 November 1918, in the middle of the autumn wave, and the end of the fighting mattered more for profits than an illness that passed through a city in a few weeks. That is my reading, and monthly prices can't separate the two. Robert Barro, José Ursúa and Joanna Weng did find a cost when they looked across many countries: where more people died of the flu, the return on shares after inflation was lower.[^barro]
 
 ## The Factories Kept Running
 
@@ -85,7 +85,7 @@ unemployment = unemployment["United States"].loc["1910":"1923"]
 
 **American output grew about 9% in 1918, and hardly anyone who wanted work was without it.** A year hides a lot, though, and the monthly record does show the flu. The National Bureau of Economic Research dates a recession from the late summer of 1918 to the following spring, which covers the autumn and winter waves.[^nber] François Velde went through the weekly and monthly series that survive, such as industrial output, retail sales and business failures, and found a recession that was short and moderate. Factory output dropped and was back within months, shops were hardly touched, and he puts most of the downturn on the end of the war rather than on the flu.[^velde]
 
-The reason is in what was closed and for how long. Howard Markel and his co-authors went through the records of American cities, and most of them closed schools and banned gatherings at the same time, usually for about four weeks.[^markel] Nobody proposed to close the factories, since the country was at war. So the flu took workers away for the days or weeks they were ill, and some of them for good, but it did not stop production. With so many young workers dead, the ones who were left became scarcer, and scarce labour pushes wages up. It is the same mechanism, on a far smaller scale, as [the rise of English wages after the Black Death](/articles/black-death-economic-effects).
+The reason is in what was closed and for how long. Howard Markel and his co-authors went through the records of American cities, and most of them closed schools and banned gatherings at the same time, usually for about four weeks.[^markel] Nobody proposed to close the factories, since the country was at war. So the flu took workers away for the days or weeks they were ill, and some of them for good, but it did not stop production. With so many young workers dead, labour became scarcer, and scarce labour pushes wages up. It is the same mechanism, on a far smaller scale, as [the rise of English wages after the Black Death](/articles/black-death-economic-effects).
 
 ## The Slump Came With the Peace
 
@@ -110,13 +110,13 @@ lowest = inflation.idxmin(), inflation.min()
 {% endcapture %}
 {% include ft-chart.html id="flu-prices" src="/assets/data/article-charts.json" label="Consumer price inflation in the United States, monthly, January 1914 to December 1922, change on the same month a year before" code=code_prices mcp="In Robert Shiller's US stock market data, what was the consumer price index for each month from January 1913 to December 1922, and in which months was its change on a year before the highest and the lowest?" %}
 
-**Prices had been rising fast for years, and in 1921 they fell almost as fast.** Inflation was a product of the war. It had been high since 1916, long before the autumn wave, and by the summer of 1920 prices were about twice what they had been before the war began. The Federal Reserve had kept its rates low to help the Treasury sell its war loans. Once those were placed it raised them, and the Federal Reserve Bank of New York's discount rate reached its highest level of those years in June 1920, the month in which inflation peaked.[^fed]
+**Prices had been rising fast for years, and in 1921 they fell sharply.** Inflation was a product of the war. It had been high since 1916, long before the autumn wave, and by the summer of 1920 prices were about twice what they had been before the war began. The Federal Reserve had kept its rates low to help the Treasury sell its war loans. Once those were placed it raised them, and the Federal Reserve Bank of New York's discount rate reached its highest level of those years in June 1920, the month in which inflation peaked.[^fed]
 
-What followed is the slump people remember. Output fell for two years, unemployment rose to more than one in ten workers, and share prices gave back their gains of 1919 and more. None of this needs the flu to explain it, and Britain went through the same sequence of inflation, higher rates and falling prices in the same years. A caution belongs here, because the data shows the order of events and no more: the worst of the flu was over by the spring of 1919, and what a pandemic does to an economy years later is not something yearly figures can rule out.
+What followed is the slump people remember. Output fell for two years, unemployment rose to more than one in ten workers, and share prices gave back their gains of 1919 and more. None of this needs the flu to explain it, and Britain went through the same sequence of inflation, higher rates and falling prices in the same years. A caution belongs here, because the data shows only the order of events. The worst of the flu was over by the spring of 1919, but yearly figures can't rule out that a pandemic still hurts an economy years later.
 
 ## Where the Flu Did Cost Output
 
-Barro and his co-authors also estimate how many people died in each country. In India, a far larger share of the population died than in the United States, more than in any other large country:
+Barro and his co-authors also estimate how many people died in each country. In India a far larger share of the population died than in the United States. India's share was also higher than that of any other large country:
 
 {% capture code_countries %}
 ```python
@@ -144,11 +144,11 @@ average_1918 = gdp[neutral].pct_change().loc["1918"].mean()
 
 **India's output fell by about a tenth in 1918, and came back the next year.** No fighting took place there, and most people worked on the land, where nobody could take over the work of the sick at harvest time. It is not a clean test, because the monsoon of 1918 failed as well and a yearly figure can't tell the two apart.
 
-The countries that stayed out of the war, such as Sweden, Switzerland and Spain, look like a second test and turn out to be a poor one. Their output fell in 1918, but it had already fallen in 1917, before the flu, when the blockade and the submarine war cut their trade. Barro and his co-authors use the different death rates of many countries to separate the flu from the war, and find that the pandemic lowered output per person in the typical country by about 6%. Next to that estimate the United States got off lightly.
+The countries that stayed out of the war, such as Sweden, Switzerland and Spain, look like another way to test what the flu did, because they had no fighting of their own, but they turn out to be a poor one. Their output fell in 1918, but it had already fallen in 1917, before the flu, when the blockade and the submarine war cut their trade. Barro and his co-authors use the different death rates of many countries to separate the flu from the war, and find that the pandemic lowered output per person in the typical country by about 6%. Compared with that estimate, the United States got off lightly.
 
 ## Then and Now: Fewer Deaths, More Closed Doors
 
-The next pandemic of that size reached the United States in early 2020. This time the toll was far lower: the share of Americans who died of Covid-19 that year was a sixth of the 1918 rate.[^covid] Yet people were told to stay home for months, and offices, shops and restaurants closed:
+The next great pandemic reached the United States in early 2020. This time the toll was far lower: the share of Americans who died of Covid-19 that year was a sixth of the 1918 rate.[^covid] Yet people were told to stay home for months, and offices, shops and restaurants closed:
 
 {% capture code_2020 %}
 ```python
@@ -178,7 +178,7 @@ march_on_february = price["2020-03"] / price["2020-02"] - 1
 {% endcapture %}
 {% include ft-chart.html id="flu-2020" src="/assets/data/article-charts.json" label="Change in real GDP of the United States, yearly, 2015 to 2021 and 2015 to 2025, the unemployment rate, and the S&P Composite, monthly, January 2019 to December 2021" code=code_2020 mcp="What was the yearly growth of the real GDP of the United States from 2015 to 2025 according to the Global Macro Database, what was the unemployment rate in those years, and what was the monthly price of the S&P Composite in Robert Shiller's data from January 2019 to December 2021?" %}
 
-**The pandemic that killed far fewer people cost far more output in its first year.** American output fell about 2% in 2020, and unemployment jumped within weeks, something the closed schools of 1918 never caused. Share prices fell sharply in March and were back above their February level by the summer.
+**The pandemic that killed far fewer people cost far more output in its first year.** American output fell about 2% in 2020, and unemployment jumped within weeks, which the closures of 1918 never caused. Share prices fell sharply in March and were back above their February level by the summer.
 
 Output made up the loss within a year and kept growing after that, and by 2025 the American economy was about 15% larger than in 2019.
 

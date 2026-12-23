@@ -32,7 +32,7 @@ How did a bank built on looking after the savings of rich families end up there,
 
 UBS in its current form was born in 1998, when Union Bank of Switzerland and Swiss Bank Corporation merged. It had the largest business in the world in managing the money of rich clients, and next to that an investment bank that wanted to compete with the largest banks of Wall Street. In the years up to 2007 the investment bank grew quickly, above all in bonds built from American mortgages. In 2005 UBS even set up a hedge fund of its own inside the bank, Dillon Read Capital Management, which put much of its money into the same kind of securities.
 
-The bank's balance sheet grew far faster than the capital of its shareholders. One way to see this is to divide the total assets by the equity, which says how many francs of loans, securities and derivatives stand on each franc of the shareholders' own money:
+The bank's balance sheet grew far faster than the capital of its shareholders. One way to see this is to divide the total assets by the equity, the shareholders' money in the bank. The result says how many francs of loans, securities and derivatives stand on each franc of that money:
 
 {% capture code_leverage %}
 ```python
@@ -54,9 +54,9 @@ leverage = (balance["Total Assets"] / balance["Total Equity"]).loc["1999":"2012"
 
 ## The Losses Came From the Securities It Thought Safe
 
-The first trouble came in the spring of 2007, when UBS closed Dillon Read Capital Management after losses on American subprime mortgages, the loans to borrowers with a weak credit record. In October it warned of a loss for the third quarter, and in December it raised 13 billion francs from GIC, the Singapore government's investment company, and an investor from the Middle East.[^gic] On 1 April 2008 its chairman Marcel Ospel announced that he would step down.[^ospel]
+The first trouble came in the spring of 2007, when UBS closed Dillon Read Capital Management after losses on American subprime mortgages, the loans to borrowers with a weak credit record. In October it warned of a loss for the third quarter, and in December it raised 13 billion francs from GIC, the Singapore government's investment company, and an investor from the Middle East.[^gic] On 1 April 2008 its chairman, Marcel Ospel, announced that he would step down.[^ospel]
 
-About half of the write-downs came from what bankers called super senior positions. These were the top slices of bonds built from pools of American mortgages, the part that would be paid first and that carried a AAA rating. UBS made such bonds and sold the lower slices to investors, but it kept the top slices on its own books, because they were seen as virtually risk-free and still paid a little more than the bank's own cost of borrowing. The Swiss banking regulator, which checked UBS's own report on the losses, found that UBS did not see the size of these risks until August 2007, and that its write-downs were far higher than those of most other banks.[^ebk] When American house prices fell, buyers for such bonds disappeared, and the bank's profit went with them:
+About half of the write-downs came from what bankers called super senior positions. These were the top slices of bonds built from pools of American mortgages, the part that would be paid first and that carried a AAA rating, the highest there is. UBS made such bonds and sold the lower slices to investors, but it kept the top slices on its own books, because they were seen as virtually risk-free and still paid a little more than the bank's own cost of borrowing. The Swiss banking regulator, which checked UBS's own report on the losses, found that UBS did not see the size of these risks until August 2007, and that its write-downs were far higher than those of most other banks.[^ebk] When American house prices fell, buyers for such bonds disappeared, and the bank's profit went with them:
 
 {% capture code_income %}
 ```python
@@ -105,15 +105,15 @@ to_2009 = rebased.loc[:"2009-12-31"]
 {% endcapture %}
 {% include ft-chart.html id="ubs-price" src="/assets/data/article-charts.json" label="Share price of UBS against the SMI with its record close of 1 June 2007 set to 100, 2007 to 2009 and 2007 to 2025" code=code_price mcp="What were the closing prices of UBS (UBSG.SW) and the SMI (^SSMI) on 1 June 2007, 9 March 2009 and at the end of each year from 2007 to 2025, from Yahoo Finance?" %}
 
-**From its record of 80 francs on 1 June 2007 to its low on 9 March 2009, the UBS share lost about 89% of its value, while the SMI lost about 55%.** The whole Swiss market fell hard in the crisis, but UBS fell much further. Next to that, every step of the repair brought new shares, and the number of UBS shares almost doubled from 2006 to 2010. A shareholder who held on through it all owned a smaller part of a bank that had lost most of its profit.
+**From its record of 80 francs on 1 June 2007 to its low on 9 March 2009, the UBS share lost about 89% of its value, while the SMI lost about 55%.** The whole Swiss market fell hard in the crisis, but UBS fell much further. Next to that, every step of the repair brought new shares, and the number of UBS shares almost doubled from 2006 to 2010. A shareholder who held on through it all ended up owning a smaller part of a bank that earned much less than before.
 
-The bank came back slowly, and in a different shape. From 2012 it cut back its investment bank and turned to managing wealth, the business it had been known for, and in 2023 it took over Credit Suisse, its old rival in Zurich. In 2025 UBS earned about $7.8 billion, in the dollars it has reported in since 2018. At the end of 2025 its share price was about 37 francs, more than four times its low of 2009 but still more than half below the record of 2007. The SMI stood about 39% above its level of June 2007.
+The bank came back slowly, and in a different shape. From 2012 it cut back its investment bank and turned to managing wealth, the business it had been known for, and in 2023 it took over Credit Suisse, its old rival in Zurich. In 2025 UBS earned about $7.8 billion (it has reported in dollars since 2018). At the end of 2025 its share price was still less than half the record of 2007, while the SMI stood well above its level of June 2007.
 
 ## Then and Now: First Republic Bank
 
-First Republic Bank in San Francisco also lived on rich clients. It lent them mortgages on their homes and held their deposits, and at the end of 2022 about two thirds of those deposits were above the $250,000 that American deposit insurance covers. When [Silicon Valley Bank failed](/articles/silicon-valley-bank-collapse-2023) on 10 March 2023, those clients feared the same at First Republic and moved their money. A week later eleven large American banks put $30 billion of deposits into First Republic to calm things down. It held out for a few weeks, but its results of 24 April showed how much it had lost, and a second run followed.[^oig]
+First Republic Bank in San Francisco also lived on rich clients. It lent them mortgages on their homes and held their deposits, and at the end of 2022 about two thirds of those deposits were above the $250,000 that American deposit insurance covers. When [Silicon Valley Bank failed](/articles/silicon-valley-bank-collapse-2023) on 10 March 2023, First Republic's clients feared the same would happen to their bank and moved their money. A week later eleven large American banks put $30 billion of deposits into First Republic to calm things down. It held out for a few weeks, but its results of 24 April showed how much it had lost, and a second run followed.[^oig]
 
-First Republic against the S&P 500, to its last day on the New York Stock Exchange:
+Within two months almost nothing was left of its shares:
 
 {% capture code_then_now %}
 ```python

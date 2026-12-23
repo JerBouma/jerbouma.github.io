@@ -27,7 +27,7 @@ The 1920s had been good years for the United States. Factories turned out cars a
 
 ## An Economy That Shrank for Four Years
 
-In the years after the crash businesses cut back, farmers got less for their crops and every year was worse than the one before, until the spring of 1933, when Franklin Roosevelt took office in the middle of a run on the banks. A simple way to measure how much poorer the country became is output per person: everything the economy produced, at constant prices, divided by the population. How that measure moved through the depression and the war, and how far it has come since:
+In the years after the crash businesses cut back and farmers got less for their crops. Every year was worse than the one before, until the spring of 1933, when Franklin Roosevelt took office in the middle of a run on the banks. A simple way to measure how much poorer the country became is output per person: everything the economy produced, at constant prices, divided by the population. How that measure moved through the depression and the war, and how far it has come since:
 
 {% capture code_output %}
 ```python
@@ -110,9 +110,9 @@ money = money / money.loc["1929"] * 100
 
 **Prices fell for three and a half years, and debts did not fall with them.**
 
-By the spring of 1933 consumer prices were more than a quarter below the autumn of the crash. To pay a fixed debt, people had to give up far more of what they earned than they had planned to, so they cut their spending, which pushed prices and incomes down again. Interest rates were no help, because a rate of a few percent on a loan is a heavy burden when every dollar is worth more each year.
+By the spring of 1933 consumer prices were more than a quarter below their level in the autumn of the crash. To pay a fixed debt, people had to give up far more of what they earned than they had planned to, so they cut their spending, which pushed prices and incomes down again. Interest rates were no help, because a rate of a few percent on a loan is a heavy burden when every dollar is worth more each year.
 
-The fall in prices had a cause in the banks. The money supply, the cash and bank deposits held by the public, shrank by about a third, even though the central bank added to the money it created itself. The difference was the banks. Thousands of them failed in a series of panics, depositors who were afraid of losing their savings took them out as cash, and the banks that survived held on to every reserve they had.[^fed] The Federal Reserve did not stop it, so the amount the public could spend kept shrinking all the same.
+One cause of the falling prices lay with the banks. The money supply, the cash and bank deposits held by the public, shrank by about a third, even though the central bank added to the money it created itself. The banks explain the gap between the two. Thousands of them failed in a series of panics. Depositors who were afraid of losing their savings took their money out as cash, and the banks that survived held on to every reserve they had.[^fed] The Federal Reserve did not stop it, so the amount of money the public could spend kept shrinking.
 
 ## One Worker in Four Was Out of a Job
 
@@ -138,11 +138,11 @@ first_below_1929 = unemployment[(unemployment.index > "1929") & (unemployment < 
 
 **At the bottom one in four Americans who wanted a job could not find one, where in 1929 it had been about one in thirty.**
 
-Jobs came back far more slowly than output. In 1937, when output per person was almost back at its old level, the unemployment rate was still well above anything seen before the crash, and the new recession pushed it up again. By then the labour force had grown and each worker produced more, so making as much as in 1929 took fewer people than there were looking for work. The rate only fell below its level of 1929 in 1943, when the country was at war and millions of men were in the armed forces.
+Jobs came back far more slowly than output. In 1937, when output per person was almost back at its old level, the unemployment rate was still well above anything seen before the crash, and the new recession pushed it up again. By then there were more people who wanted to work, and each worker produced more, so making as much as in 1929 no longer needed all of them. The rate only fell below its level of 1929 in 1943, when the country was at war and millions of men were in the armed forces.
 
 ## Leaving Gold Opened the Way Out
 
-The depression reached every industrial country, but how hard it hit each one followed its currency. Under the gold standard a currency was worth a fixed amount of gold. A country that lost gold had to let its money supply shrink and its prices and wages fall, and it could not lower interest rates on its own. The United Kingdom gave up gold in September 1931, after a run on the pound.[^panics] The United States followed in the spring of 1933, when Roosevelt stopped the conversion of dollars into gold.[^gold] France and the Netherlands held on until the autumn of 1936. How output and prices moved in the four countries:
+The depression reached every industrial country, but how hard it hit each one had much to do with its currency. Under the gold standard a currency was worth a fixed amount of gold. A country that lost gold had to let its money supply shrink and its prices and wages fall, and it could not lower interest rates on its own. The United Kingdom gave up gold in September 1931, after a run on the pound.[^panics] The United States followed in the spring of 1933, when Roosevelt stopped the conversion of dollars into gold.[^gold] France and the Netherlands held on until the autumn of 1936. How output and prices moved in the four countries:
 
 {% capture code_world %}
 ```python
@@ -171,7 +171,7 @@ prices = prices / prices.loc["1929"] * 100
 
 **The sooner a country left gold, the sooner its output began to grow again.**
 
-Britain, first to leave, saw its output per person fall by less than a tenth and was above its level of 1929 again by 1934. The Netherlands, which held on longest, kept falling for seven years and ended almost a third below it, a deeper fall than the American one. Prices explain why. As long as a country defended its gold parity, its prices kept falling and the deflation that did so much damage in the United States went on. A fixed exchange rate that is held too long tends to end with a break of some kind, which is also [how Mexico's peg to the dollar ended in December 1994](/articles/tequila-crisis-1994).
+Britain, first to leave, saw its output per person fall by less than a tenth and was above its level of 1929 again by 1934. The Netherlands, which held on longest, kept falling for seven years, to almost a third below its level of 1929 at the low, a deeper fall than the American one. Prices explain why. As long as a country defended the fixed value of its currency in gold, its prices tended to fall, and the deflation that did so much damage in the United States went on. A fixed exchange rate that is held too long tends to end with a break of some kind, which is also [how Mexico's peg to the dollar ended in December 1994](/articles/tequila-crisis-1994).
 
 Four countries do not prove this. Britain also came into the depression with more unemployment and less of a boom behind it than the United States. The pattern is the same one Barry Eichengreen and Jeffrey Sachs found when they compared the European countries of the 1930s, where those that devalued early recovered early.[^es]
 
@@ -218,9 +218,9 @@ after = pd.DataFrame(after)
 
 **After 2008 the fall in output was far smaller, and prices and the money supply kept rising.**
 
-Output per person fell a few percent and was back at its old level by 2013. Prices fell in only one year and then by very little. The money held by the public grew instead of shrinking, because there was no gold parity to defend, deposits were insured and the central bank bought assets on a large scale. Bank failures, which in the early 1930s had dragged the money supply down with them, did not do so this time. Unemployment still took about a decade to get back to where it had been before the crisis, so on jobs the two episodes are less different than on output.
+Output per person fell a few percent and was back at its old level by 2013. Prices fell in only one year and then by very little. The money held by the public grew instead of shrinking, because there was no fixed value in gold to defend, deposits were insured and the central bank bought assets on a large scale. Bank failures, which in the early 1930s had dragged the money supply down with them, did not do so this time. Unemployment still took about a decade to get back to where it had been before the crisis, so on jobs the two episodes are less different than on output.
 
-My reading is that the price level decides which of the two a downturn becomes. With prices stable, a fall in output is made good in a few years. When prices and incomes in dollars fall by a quarter, every debt grows and the fall feeds itself. That rests on two episodes in one country and four countries in the 1930s, which is a small sample. Still, in a downturn that starts with failing banks I would watch the money held by the public and the price level more than share prices or the first fall in output. Deposits that shrink while the central bank adds money, and consumer prices that fall for a second year in a row, are the signs of 1930.
+My reading is that what happens to prices decides which of these two paths a downturn takes. With prices stable, a fall in output is made good in a few years. When prices fall by a quarter and incomes in dollars fall with them, every debt grows and the fall feeds itself. That rests on two episodes in one country and four countries in the 1930s, which is a small sample. Still, in a downturn that starts with failing banks I would watch the money held by the public and the price level more than share prices or the first fall in output. Deposits that shrink while the central bank adds money, and consumer prices that fall for a second year in a row, are the signs of the early 1930s.
 
 [^r1937]: [Federal Reserve History, "Recession of 1937–38"](https://www.federalreservehistory.org/essays/recession-of-1937-38){:target="_blank"}
 [^fed]: [Federal Reserve History, "The Great Depression"](https://www.federalreservehistory.org/essays/great-depression){:target="_blank"}

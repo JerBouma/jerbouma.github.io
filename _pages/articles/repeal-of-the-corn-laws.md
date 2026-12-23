@@ -24,13 +24,13 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In 1845 a new disease spoiled much of the potato crop in Ireland and across Europe, and in Ireland, where the poor depended on the potato, it was the start of a famine. For years the Anti-Corn Law League had argued that the duties on foreign grain kept bread dear for the sake of the landowners, and now the Conservative prime minister, Robert Peel, whose own party stood for those duties, came round to the same view. In the summer of 1846 Parliament repealed the Corn Laws. This is the story of what free trade in grain did for the British worker it was meant to help.
+In 1845 a new disease spoiled much of the potato crop in Ireland and across Europe. In Ireland, where the poor depended on the potato, it was the start of a famine. For years the Anti-Corn Law League had argued that the duties on foreign grain kept bread dear for the sake of the landowners. Now the Conservative prime minister, Robert Peel, whose own party stood for those duties, came round to the same view. In the summer of 1846 Parliament repealed the Corn Laws, as the laws setting those duties were known. This is the story of what free trade in grain did for the British worker it was meant to help.
 
 ## Foreign Wheat Kept Out at the Ports
 
 The Corn Law of 1815 was passed in the year of Waterloo, when the wars with France ended and the price of wheat had started to fall. It kept foreign wheat out of the country until the home price was very high, and English farmers still went through twenty years of hard times.[^curtler] The historian C. R. Fay later called it the one serious break in centuries of corn-law policy, and it met protests from the start.[^sharp] In 1828 a sliding scale took its place, with a duty that went down as the price of wheat went up.
 
-When prices rose again at the end of the 1830s, a group of Manchester merchants and manufacturers founded the League, led by Richard Cobden and John Bright. Their promise was cheap bread, and next to that a bigger market for their cloth: a country that could sell its grain in Britain would have the money to buy British goods. After the famine began Peel gave in. The duties were cut at once, and from 1849 only a small fixed duty of a shilling a quarter was left, which was dropped in 1869.
+When prices rose again at the end of the 1830s, a group of Manchester merchants and manufacturers founded the League, led by Richard Cobden and John Bright. Their promise was cheap bread, and next to that a bigger market for their cloth: a country that could sell its grain in Britain would have the money to buy British goods. After the famine began Peel gave in. The duties were cut at once, and from 1849 only a small fixed duty of a shilling on each quarter of wheat, an old measure of grain, was left, which was dropped in 1869.
 
 In the shops, the change the League had promised was slow to come:
 
@@ -59,13 +59,13 @@ below_base = below_base[below_base < 100]
 
 **A generation after repeal, the British household paid more for its basket than before it.**
 
-Consumer prices in the late 1860s were about a seventh higher than in the five years before 1846, and a quarter of wheat cost almost to the penny what it had cost then. For a few years it looked as if the League had been right, since wheat was cheap around 1851. Then the Crimean War of the mid-1850s, in which Britain and France fought Russia, cut off Russian grain, and by the middle of the 1850s wheat was dearer than in any year of the 1840s.
+Consumer prices in the late 1860s were about a seventh higher than in the five years before 1846, and a quarter of wheat cost almost to the penny what it had cost then. For a few years it looked as if the League had been right, since wheat was cheap around 1851. Then the Crimean War, in which Britain and France fought Russia, cut off Russian grain, and by the middle of the 1850s wheat was dearer than in any year of the 1840s.
 
 ## Why Bread Stayed Dear
 
-**The law had been worked around for years, and abroad there was little cheap grain to take its place.**
+**The law had been worked around for years, and there was little cheap grain abroad to bring in.**
 
-The Corn Laws had protected less than their tables of duties suggest. Foreign wheat could be landed and kept in bonded warehouses, where no duty was paid, and merchants released it when the duty was at its lowest. The economic historian Paul Sharp shows that in one stretch of 1838 nearly all the wheat that came out of bond paid only the lowest duty of a shilling.[^sharp] Removing a law that had already been worked around could only lower the price so far.
+The Corn Laws had protected less than their tables of duties suggest. Foreign wheat could be landed and kept in bonded warehouses, where no duty was due until it was taken out, and merchants released it when the duty was at its lowest. The economic historian Paul Sharp shows that in one stretch of 1838 nearly all the wheat that came out of bond paid only the lowest duty of a shilling.[^sharp] Removing a law that had already been worked around could only lower the price so far.
 
 Next to that, there was no large store of cheap grain abroad waiting to come in. Until 1846, according to the agricultural historian W. H. R. Curtler, Germany supplied more than half of the wheat Britain imported and the United States hardly any.[^curtler] The countries that would later send Britain most of its wheat were hardly in the trade yet.
 
@@ -107,15 +107,15 @@ share_2025 = share.loc["2025"]
 
 **In the 25 years after repeal the volume of goods Britain imported tripled.**
 
-In the same years the population grew by about six million, so imports per head more than doubled. Seen that way, a price that held still is a result in itself. Many more people ate it, from the same English fields. What the price would have been with the ports closed cannot be read from the data, but my reading is that it would have been a good deal higher.
+In the same years the population grew by about six million, so imports per head more than doubled. Seen that way, a price that held still is a result in itself. Far more people now had to be fed from the same English fields. What the price would have been with the ports closed cannot be read from the data, but my reading is that it would have been a good deal higher.
 
-Exports grew even faster, which was the other half of the League's argument. A note of caution is due here, though. Trade was growing quickly before 1846 as well, and the railways and the steamship were at work in the same decades, so the repeal accounts for part of the tripling and the data cannot say which part. A country opening up and trade answering long before prices do is a pattern that returned much later, when [China joined the WTO](/articles/china-wto-accession).
+Exports grew even faster, which was the other half of the League's argument. A note of caution is due here, though. Trade was growing quickly before 1846 as well, and the railways and the steamship were at work in the same decades, so the repeal accounts for part of the tripling and the data cannot say which part. Much later, trade again responded to an opening long before prices did, when [China joined the WTO](/articles/china-wto-accession).
 
 Britain stayed an open economy after that. Before repeal imports were worth about 15% of everything the country earned, and by the late 1860s almost twice that. The share dropped back in the 1930s, when the depression came and Britain gave up free trade, and in 2025 imports were 32% of GDP, not far from the level the Victorians reached within a generation of 1846.
 
 ## Some of the Gain Went Abroad
 
-Opening a market as large as Britain's also changed what the rest of the world could ask for its goods. The terms of trade, export prices divided by import prices, say how much a country gets for what it sells. In the years after repeal Britain had to pay more for the things it bought, while its own goods did not get dearer:
+Opening a market as large as Britain's also changed what the rest of the world could ask for its goods. The terms of trade, export prices divided by import prices, say how much a country can buy abroad with what it sells. By the late 1850s Britain was paying more for what it bought, while its own goods had not become dearer:
 
 {% capture code_terms %}
 ```python
@@ -141,7 +141,7 @@ late_1860s = terms.loc["1866":"1870"].mean()
 
 **By the late 1850s a given amount of British exports paid for about an eighth less in imports than before repeal.**
 
-This is what trade theory expects of a large buyer. Part of a duty is paid by the foreign seller, who accepts a lower price to get into the market. Take the duty away and that seller can ask more, so the gain is shared with farmers abroad. The higher import prices of the 1850s fit that, although the data cannot prove it, and war played its part as well, since the American Civil War of the 1860s made cotton far dearer.
+This is what trade theory expects of a large buyer. Part of a duty is paid by the foreign seller, who accepts a lower price to get into the market. Take the duty away and that seller can ask more, so the gain is shared with farmers abroad. The higher import prices of the 1850s fit that, although the data cannot prove it. War played its part as well: the Crimean War in the 1850s, and in the 1860s the American Civil War, which made cotton far dearer.
 
 ## The Worker Gained Through Pay
 
@@ -171,13 +171,13 @@ late_1860s = wages.loc["1866":"1870"].mean()
 
 **The real wage, which is pay divided by prices, rose about an eighth in the 25 years after repeal, and all of that came from higher pay.**
 
-Earnings per head rose by about a third, and higher prices took part of that back. For a few years around 1850, when prices were low, the real wage went the way the League had said it would, but by the middle of the 1850s that gain was gone. What lasted came in the 1860s, with pay rising in an economy that sold far more abroad.
+Earnings per head rose by about a third, and higher prices took part of that back. For a few years around 1850, low prices lifted the real wage, as the League had said they would, but by the middle of the 1850s that gain was gone. The gain that lasted came in the 1860s, with pay rising in an economy that sold far more abroad.
 
 The repeal is often credited with the higher living standards of the Victorian worker, and the data doesn't contradict that. The route went through jobs and pay in the export industries, though, which is slower and less certain than a lower price in the shop.
 
 ## Then and Now: Cheap Bread Came From America
 
-It came a generation late and for a different reason. In 1873 a financial crash in Vienna and New York came at the start of two decades of falling prices across Europe and America. In the same years railways opened up the American prairies and steamships carried their grain across the Atlantic at an ever lower cost. Prices fell and wages bought more:
+Cheap bread came a generation late, and for a different reason. In 1873 a financial crash in Vienna and New York came at the start of two decades of falling prices across Europe and America. In the same years railways opened up the American prairies and steamships carried their grain across the Atlantic at an ever lower cost. Prices fell and wages bought more:
 
 {% capture code_then_now %}
 ```python
@@ -210,7 +210,7 @@ change = later.loc["1896"] / 100 - 1
 
 **Between 1873 and 1896 the price of what Britain imported fell by two fifths, and the real wage rose by the same share.**
 
-This time nearly all of the gain came from lower prices, since pay hardly rose. The economic historian Kevin O'Rourke, who studied this "grain invasion", finds that cheaper transport closed much of the gap between American and British grain prices, and that the cheap grain raised real wages in Britain and lowered rents across Europe.[^orourke] Other European countries put up duties to protect their farmers. Britain kept the choice it had made in 1846, and wheat came in free until the Wheat Act of 1932, apart from a short duty during the Boer War.[^sharp] The cost fell on the land: Curtler puts the loss of British farmers' capital in these years at between 30% and 50%.[^curtler]
+This time nearly all of the gain came from lower prices, since pay hardly rose. The economic historian Kevin O'Rourke, who studied this "grain invasion", finds that cheaper transport closed much of the gap between American and British grain prices, and that the cheap grain raised real wages in Britain and lowered rents across Europe.[^orourke] Other European countries put up duties to protect their farmers. Britain kept the choice it had made in 1846, and wheat came in duty-free until the Wheat Act of 1932, apart from a short duty during the Boer War.[^sharp] The cost fell on the land: Curtler puts the loss of British farmers' capital in these years at between 30% and 50%.[^curtler]
 
 The two episodes belong together. The repeal decided that foreign grain could come in, and it took a fall in shipping costs thirty years later for there to be enough of it to move the price. When a country removes a tariff, I would watch the volume of trade first, then the terms of trade, which show how much of the gain goes abroad, and then whether a rise in the real wage comes from pay or from prices. Whether the price in the shop follows depends on how much the rest of the world can supply, and on what it costs to bring it in.
 

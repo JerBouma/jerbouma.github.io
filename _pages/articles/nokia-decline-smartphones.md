@@ -25,11 +25,13 @@ cover:
 
 In 2007 the Finnish company Nokia was the largest maker of mobile phones in the world. Its phones were the cheap, sturdy handsets that millions of people in Asia and Africa bought as their first phone, and also many of the expensive models that business people carried. That summer Apple, a computer company, started selling the first iPhone in the United States, a phone with a touch screen and hardly any buttons.
 
-For the next three years Nokia kept selling more phones than anyone, about one in every three sold in the world in 2010. Yet by 2012 its phone business was making a loss, and a year later it was sold. How does a market leader lose while it is still selling more than ever? I follow that question through the reports of Nokia's phone division from 2006 to 2013, next to its share price and its yearly statements.
+For the next three years Nokia kept selling more phones than anyone, about one in every three sold in the world in 2010. Yet by 2012 its phone business was making a loss, and a year later it was sold. How does a market leader lose while it is still selling more phones than anyone? I follow that question through the reports of Nokia's phone division from 2006 to 2013, next to its share price and its yearly statements.
 
 ## A Memo About a Burning Platform
 
-The moment most people remember came in February 2011. Stephen Elop, who had come over from Microsoft to become chief executive the previous autumn and was neither Finnish nor raised inside the company, wrote to his staff about a man on an oil platform in the North Sea. The man woke to an explosion, saw the platform on fire and jumped into the sea, which he survived. Nokia, Elop wrote, was standing on such a platform: "The first iPhone shipped in 2007, and we still don't have a product that is close to their experience."[^memo] The memo leaked to the press, and on 11 February Nokia announced that its smartphones would from then on run on Microsoft's Windows Phone. Its shares lost about a seventh of their value that day. How the shares had done since 2007, next to the Euro Stoxx 50, the index of the largest companies in the euro area:
+The moment most people remember came in February 2011. Stephen Elop had come over from Microsoft the previous autumn to become chief executive, and was neither Finnish nor raised inside the company. He now wrote to his staff about a man on an oil platform in the North Sea. The man woke to an explosion, saw the platform on fire, jumped into the sea and survived. Nokia, Elop wrote, was standing on such a platform: "The first iPhone shipped in 2007, and we still don't have a product that is close to their experience."[^memo]
+
+The memo leaked to the press, and on 11 February Nokia announced that its smartphones would from then on run on Microsoft's Windows Phone. Its shares lost about a seventh of their value that day. Set against the Euro Stoxx 50, the index of the largest companies in the euro area, the shares had been struggling for much longer:
 
 {% capture code_price %}
 ```python
@@ -66,15 +68,15 @@ part_from_earnings = np.log(earnings_2010 / earnings_2007) / np.log(nokia["2010-
 {% endcapture %}
 {% include ft-chart.html id="nok-price" src="/assets/data/article-charts.json" label="Share price of Nokia and the Euro Stoxx 50, closing prices with 7 November 2007 set to 100, weekly from January 2007 to April 2014, daily for 2011 and weekly from 2007 to December 2025" code=code_price mcp="What were the closing prices of Nokia in Helsinki (NOKIA.HE) on 7 November 2007, 10 February 2011, 11 February 2011, 18 July 2012, 2 September 2013, 3 September 2013 and 30 December 2025, where did the Euro Stoxx 50 (^STOXX50E) close on 7 November 2007 and 30 December 2025, and what were Nokia's net income and diluted weighted average shares in 2007 and 2010 and its revenue in 2025?" %}
 
-**By the day of that announcement, three quarters of the fall in Nokia's shares had already happened.**
+**By the day of that announcement, three quarters of the fall from the high of 2007 to the low of 2012 had already happened.**
 
-The financial crisis of 2008 was part of it, since share prices fell everywhere, but Nokia fell much further than the market. Nor were investors simply paying less for the same profit, as they did for [Netflix in 2022](/articles/netflix-subscriber-loss-2022). Nokia's earnings per share fell sharply from 2007 to 2010, and the lower earnings explain most of what happened to the share price in those years.
+The financial crisis of 2008 was part of it, since share prices fell everywhere, but Nokia fell much further than the market. Investors were also not simply paying less for the same profit, as they did for [Netflix in 2022](/articles/netflix-subscriber-loss-2022). Nokia's earnings per share fell sharply from 2007 to 2010, and the lower earnings explain most of what happened to the share price in those years.
 
 The shares never came back. In December 2025 they were about 80% below their level of November 2007, while the Euro Stoxx 50 stood about a third higher. By then Nokia mainly made the equipment that mobile networks run on.
 
-## Nokia Kept Selling More Phones
+## Nokia Sold More Phones in 2010 Than in 2007
 
-The problem Elop described was older than his time at Nokia, but it didn't show in the number that phone makers liked to report, the phones they sold. Nokia's phones per year and what each one brought in:
+The problem Elop described was older than his time at Nokia, but it didn't show in the number that phone makers liked to report, the phones they sold. What each phone brought in told a different story:
 
 {% capture code_units %}
 ```python
@@ -102,11 +104,11 @@ part_from_price = np.log(phones.loc[2012, "price"] / phones.loc[2010, "price"]) 
 
 **In 2010 Nokia sold slightly more phones than in 2007 and received about a quarter less for each one.**
 
-A falling average price isn't bad news by itself. Nokia sold hundreds of millions of simple phones in Asia and Africa, where the number of people with a mobile phone grew fast in those years, and those markets had been pulling the average down since before the iPhone. As long as the phones also became cheaper to make, that was fine: in 2007 the average price fell and the profit of the phone division still rose by more than half. After that the costs no longer came down as fast as the prices, and more and more of the expensive phones, the ones that earned the most on each sale, were made by others. Over those three years the division's profit more than halved.
+A falling average price isn't bad news by itself. Nokia sold hundreds of millions of simple phones in Asia and Africa, where the number of people with a mobile phone grew fast in those years, and those markets had been pulling the average down since before the iPhone. As long as the phones also became cheaper to make, that was fine: in 2007 the average price fell and the profit of the phone division still rose by more than half. After that the costs no longer came down as fast as the prices, and more and more of the expensive phones, the ones that earned the most on each sale, were made by others. From 2007 to 2010 the division's profit more than halved.
 
 ## Squeezed From Above and Below
 
-Nokia wasn't late to the smartphone. It had sold them for years before the iPhone, on its own software called Symbian, and in 2007 it estimated that about half of all smartphones sold in the world were its own.[^nokia2007] Apple started far behind it:
+Nokia wasn't late to the smartphone. It had sold smartphones for years before the iPhone, running its own software, Symbian, and in 2007 it estimated that about half of all smartphones sold in the world were its own.[^nokia2007] Apple started far behind it:
 
 {% capture code_smartphones %}
 ```python
@@ -130,13 +132,13 @@ price_change = price_2010 / price_2009 - 1
 
 **Nokia's best smartphone year was 2010, and in that year the average price of its smartphones fell by a fifth.**
 
-It sold more smartphones than ever, far more than Apple, so on volumes it was winning. At the top of the market Apple was taking over: of all phones that cost more than $300, Elop wrote, Apple sold a quarter in 2008 and 61% in 2010. Next to that, Google's Android, which other phone makers such as Samsung and HTC could use without building their own software, was filling the rest. "Android came on the scene just over 2 years ago," the memo went on, "and this week they took our leadership position in smartphone volumes." Nokia's growth was in the cheaper part of the market, where it earned the least on each phone.
+That year Nokia sold more smartphones than ever, far more than Apple, so on volumes it was winning. At the top of the market Apple was taking over: of all phones that cost more than $300, Elop wrote, Apple sold a quarter in 2008 and 61% in 2010. Next to that, Google's Android, which other phone makers such as Samsung and HTC could use without building their own software, was filling the rest of the market. "Android came on the scene just over 2 years ago," the memo went on, "and this week they took our leadership position in smartphone volumes." Nokia's growth was in the cheaper part of the market, where it earned the least on each phone.
 
-The move to Windows Phone meant the end of Symbian, and buyers turned away from it. Nokia had hoped to sell about 150 million more Symbian phones while it moved over, but few people wanted a phone whose software had been given an end date, and the shops and operators that sold them had less patience for it too. In 2011 and 2012 together Nokia sold fewer smartphones than that, its new Windows phones included. Whether another choice, such as Android, would have ended better can't be read from these numbers.
+The move to Windows Phone meant the end of Symbian, and buyers turned away from Symbian. Nokia had hoped to sell about 150 million more Symbian phones while it moved over to Windows, but few people wanted a phone whose software had been given an end date, and the shops and mobile operators that sold them lost patience with it too. In 2011 and 2012 together Nokia sold fewer smartphones than that, its new Windows phones included. Whether another choice, such as Android, would have ended better can't be read from these numbers.
 
 ## Two Years That Took the Profit
 
-From 2011 the number of phones joined the price on the way down, and in the accounts of the phone division it went quickly:
+From 2011 Nokia sold fewer phones as well as cheaper ones, and the phone division went downhill quickly:
 
 {% capture code_division %}
 ```python
@@ -193,11 +195,11 @@ cash_and_debt = balance[["Cash and Short Term Investments", "Total Debt"]]
 
 Together with the dividends, it paid its shareholders more in those six years than its free cash flow, the cash left over after running the business and investing in it. In 2007 and 2008, the last two years with buybacks, the shares traded far above where they would stand a few years later.
 
-I wouldn't conclude that this money would have saved the phones. The division spent around €3 billion a year on research and development, so it wasn't short of money to build a better smartphone. What the buybacks do show is how sure the company was of its position. They stopped in 2009, and for 2012 there was no dividend at all. What helped Nokia through the bad years was that it had kept more cash than debt, so it never ran short of money while the phones were losing it.
+I wouldn't conclude that this money would have saved the phones. The division spent around €3 billion a year on research and development, so it wasn't short of money to build a better smartphone. What the buybacks do show is how sure the company was of its position. The buybacks stopped in 2009, and Nokia paid no dividend at all on its 2012 results. What helped Nokia through the bad years was that it had kept more cash than debt, so it never ran short of money while the phone business was making losses.
 
-## Then and Now: Fossil Kept Its Margin and Lost Its Sales
+## Then and Now: Fossil Lost Two Thirds of Its Sales
 
-Fossil is a much smaller company that met the same competitor a few years later. It makes fashion watches, under its own name and for brands such as Michael Kors, and in April 2015 the Apple Watch went on sale. What happened to Fossil from that day, next to the S&P 500:
+Fossil is a much smaller company that ran into the same competitor, Apple, a few years later. It makes fashion watches, under its own name and for brands such as Michael Kors, and in April 2015 the Apple Watch went on sale. From that day Fossil went a very different way from the S&P 500:
 
 {% capture code_then_now %}
 ```python
@@ -224,9 +226,9 @@ gross_margin = income["Gross Profit"] / income["Revenue"]
 
 Like Nokia, it turned to somebody else's software, in this case Google's Wear OS, to build smartwatches of its own, and in 2020 they made up about an eighth of its sales.[^fossil10k] In January 2024 it gave up on them and went back to traditional watches.[^fossil]
 
-The warning came through a different number, though. Fossil's gross margin, what is left of each dollar of sales after the cost of making the watches, hardly moved, which suggests that it held its prices and lost buyers. Nokia kept its buyers for three years and gave up the price. At both companies revenue fell years before the first operating loss, but revenue alone doesn't say which of the two was happening.
+At Fossil it is harder to tell what happened. Its gross margin, what is left of each dollar of sales after the cost of making the watches, fell from 57% in 2014 to below 50% in 2017, and was 52% in 2024. The figures used here don't split its sales into the number of watches and their price, so they can't say how much was down to cheaper watches and how much to lost buyers. Nokia did publish its phone numbers, which show that it kept its buyers for three years, but at a much lower average price. At both companies revenue fell years before the first operating loss, but revenue alone doesn't say whether a company is losing on price or losing buyers.
 
-So for a hardware company whose market is being redrawn by a new product, I would split revenue into units and average price every year, and do that for the most expensive products separately. A falling average price with a steady margin is a company moving into cheaper markets, as Nokia did up to 2007. When the price and the margin fall together, as they did at Nokia in 2009 and 2010, the leader is losing its best-paying customers, whatever its market share says. A company that recovers its margin at the lower price would prove that reading wrong.
+So for a hardware company whose market is being redrawn by a new product, I would split revenue into units and average price every year, and do that for the most expensive products separately. A falling average price with a steady margin means a company is moving into cheaper markets, as Nokia did up to 2007. When the price and the margin fall together, as they did at Nokia from 2007 to 2010, the leader is losing its best-paying customers, whatever its market share says. A company that recovers its margin at the lower price would prove that reading wrong.
 
 [^memo]: [Engadget, Stephen Elop's "burning platform" memo, 8 February 2011](https://www.engadget.com/2011/02/08/nokia-ceo-stephen-elop-rallies-troops-in-brutally-honest-burnin/){:target="_blank"}
 [^nokia2007]: [Nokia, annual report on Form 20-F for 2007](https://www.sec.gov/Archives/edgar/data/924613/000095012308003172/u54931e20vf.htm){:target="_blank"}

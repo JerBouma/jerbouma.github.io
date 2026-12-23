@@ -24,7 +24,7 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In September 1992 the currency system of Western Europe was coming apart. Finland had just let its markka go, the British pound was days away from being forced out of the European exchange rate mechanism, and investors were selling Swedish kronor as fast as they could. Sweden had promised to keep the krona fixed, and its central bank, the Riksbank, meant to keep that promise. In the middle of the month it set the rate at which it lent to Swedish banks overnight at 500% a year.
+In September 1992 the currency system of Western Europe was coming apart. Finland had just stopped holding its markka at a fixed value. The British pound was days away from being forced out of the European exchange rate mechanism, the arrangement that kept currencies close to one another, and investors were selling Swedish kronor as fast as they could. Sweden had promised to keep the krona fixed, and its central bank, the Riksbank, meant to keep that promise. In the middle of the month it set the rate at which it lent to Swedish banks overnight at 500% a year.
 
 Why would a central bank charge its own banks that much, at a moment when those same banks were losing money on property and needed the state to stand behind them? The answer starts seven years earlier, and not only in Sweden. Finland and Norway went through the same sequence in the same years: banks set free to lend, a boom in property, banks that failed and a currency that could not be held. I follow the three countries from 1980 to 1999 with the Bank for International Settlements' data on credit, interest rates and exchange rates, the OECD's house prices and unemployment rates, and the Global Macro Database.
 
@@ -63,7 +63,7 @@ Much of the money went into property. Rising prices made the property behind eac
 
 ## House Prices Turned and the Banks Followed
 
-The banks lost most on offices and shops, and house prices went the same way. They turned in the same order in which credit had been set free, first in Norway, then in Finland and last in Sweden:
+The banks lost most on offices and shops, and house prices fell too. They turned first in Norway, then in Finland and last in Sweden:
 
 {% capture code_houses %}
 ```python
@@ -105,7 +105,7 @@ The banks failed one after another. In Norway the trouble started with a regiona
 
 ## Sweden Defended the Krona at Any Price
 
-All three currencies were tied to the ecu, the basket of European currencies that came before the euro. A fixed rate only holds as long as investors believe it will, and in 1992 they had reasons to doubt it. Unemployment was rising, the banks needed money from the state, and interest rates in Germany were high after reunification, which pulled money towards the D-mark. Holding the krona meant paying more than Germany, and in the autumn far more:
+All three currencies were tied to the ecu, the basket of European currencies that came before the euro. A fixed rate only holds as long as investors believe it will, and in 1992 they had reasons to doubt it. Unemployment was rising, the banks needed money from the state, and interest rates in Germany were high after reunification, which pulled money towards the D-mark, the German mark. Keeping the krona fixed meant offering higher interest rates than Germany, and in the autumn far higher ones:
 
 {% capture code_rate %}
 ```python
@@ -130,9 +130,9 @@ short_rates = short_rates[["Sweden", "Finland", "Norway"]].loc["1990-01":"1994-1
 {% endcapture %}
 {% include ft-chart.html id="nbc-rate" src="/assets/data/article-charts.json" label="Marginal rate of Sveriges Riksbank on each day from July to December 1992, and the three-month money market rates of Sweden, Finland and Norway from 1990 to 1994" code=code_rate mcp="What was the central bank policy rate of Sweden on each day from 1 July 1992 to 31 December 1992 according to the BIS, and on which days did it change?" %}
 
-Finland gave up first and let the markka float early in September. The selling moved to the krona the same day, and the Riksbank pushed its marginal rate, the rate at which banks borrow from it for one night, from 16% to 75% in two steps. A week later, on the day Britain left the exchange rate mechanism, the Riksbank said that 75% "was inadequate to halt the outflow of currency" and went to 500%.[^riksbank]
+Finland gave up first and early in September let the markka float, which means the market now set its price. The selling moved to the krona the same day, and the Riksbank pushed its marginal rate, the rate at which banks borrow from it for one night, from 16% to 75% in two steps. The pressure eased for a few days and the rate came down to 20%. A week after the jump to 75%, on the day Britain left the exchange rate mechanism, the selling was back. The Riksbank raised the rate to 75% again in the morning, said that afternoon that this "was inadequate to halt the outflow of currency" and went to 500%.[^riksbank]
 
-**The rate was meant to frighten off the speculators, and it hit the banks the government was trying to save.** Someone who borrowed kronor for a few days to sell them, expecting a devaluation of a tenth, could still come out ahead even at 500% a year. So the rate only worked for as long as it convinced people that the devaluation wasn't coming, and for a few weeks it did. After an emergency package from the government the rate came down step by step through October, while banks and property companies that funded themselves for short periods paid the price in the meantime. A week after the 500%, the government promised that the state would stand behind the depositors and other creditors of every Swedish bank.[^jonung] A central bank defending its currency with high rates while its banks are failing is working against itself, and [Mexico found the same in its peso crisis of 1994](/articles/tequila-crisis-1994), where the central bank ran out of dollars instead.
+**The rate was meant to frighten off the speculators, and it hit the banks the government was trying to save.** Someone who borrowed kronor for a few days to sell them, expecting a devaluation of a tenth, could still come out ahead even at 500% a year. So the rate only worked for as long as it convinced people that the devaluation wasn't coming, and for a few weeks it did. After an emergency package from the government the rate came down step by step through October, while banks and property companies that funded themselves for short periods paid the price in the meantime. A week after the 500%, the government promised that the state would stand behind the depositors and other creditors of every Swedish bank.[^jonung] A central bank defending its currency with high rates while its banks are failing is working against itself, and [Mexico found the same in its peso crisis of 1994](/articles/tequila-crisis-1994), although there the defence ended because the central bank ran out of dollars.
 
 ## In November the Krona Let Go
 
@@ -180,9 +180,9 @@ change_since_peg = krona.loc["2025-12-31"] / krona.loc["1992-11-19"] - 1
 
 **Overnight a D-mark cost an eighth more in kronor, and the krona kept falling for more than two years.** Finland had already been through it twice, with a devaluation in November 1991 and the float that set off the September attack. Finnish companies that had borrowed in D-marks or dollars saw their debts grow every time the markka fell, without taking out a single new loan. Norway's krone lost the least of the three.
 
-The floats ended the conflict between the two aims. With no exchange rate left to defend, the Riksbank could cut its rate, and by early 1993 it was below 10%. A cheaper krona also made Swedish exports easier to sell. How much of the recovery came from that is my reading: the data shows that rates fell after the floats and that output turned up in 1994, but it can't separate the currency from the recovery in the rest of Europe.
+The floats ended the conflict between defending the currency and keeping the banks alive. With no exchange rate left to defend, the Riksbank could cut its rate, and by early 1993 the three-month market rate was below 10%. A cheaper krona also made Swedish exports easier to sell. How much of the recovery came from that is my reading: the data shows that rates fell after the floats and that output turned up in 1994, but it can't separate the currency from the recovery in the rest of Europe.
 
-The krona never went back to its old price. The D-mark went into the euro in 1999 at a fixed rate, so the comparison runs on through the euro, and its strongest moment since the float came in the spring of 2000. In December 2025 a D-mark's worth of euros cost about 5.5 kronor, almost half as much again as on the last day of the peg.
+The krona never went back to its old price. The D-mark became part of the euro in 1999 at a fixed rate, so the comparison can carry on through the euro. The krona's strongest moment since the float came in the spring of 2000. In December 2025 a D-mark's worth of euros cost about 5.5 kronor, almost half as much again as on the last day of the peg.
 
 ## The Recession Cost More Than the Banks
 
@@ -265,7 +265,7 @@ debt = debt["Spain"].loc["2000":"2016"]
 
 What Spain could not copy was the float. It used the euro, so the adjustment had to come through wages and jobs instead, and at the worst more than a quarter of the Spanish workforce was unemployed. I would not put the whole difference with Finland down to the currency, because Spanish unemployment was high before the boom as well, but the series show no quick recovery like the one that followed the floats of 1992.
 
-For anyone who wants to see the next one coming, I would watch credit against GDP, house prices after inflation and how the country's exchange rate is set. Finland shows that the credit ratio alone isn't enough, because its credit rose least before the peak and its house prices rose most. In these four cases the countries that could let their currency go did so within two years of the first bank rescue, and the one that could not was still far from full employment nine years after its house prices peaked.
+For anyone who wants to see the next one coming, I would watch credit against GDP, house prices after inflation and how the country's exchange rate is set. Finland shows that the credit ratio alone isn't enough, because its credit rose least before the peak and its house prices rose most. In these four cases the countries that could let their currency go did so within two years of having to rescue a large bank, and the one that could not was still far from full employment nine years after its house prices peaked.
 
 [^norges]: [Thorvald Grung Moe, Jon A. Solheim and Bent Vale (eds.), The Norwegian Banking Crisis, Norges Bank Occasional Papers No. 33, 2004](https://www.norges-bank.no/contentassets/ed5dd397dce345338046a22c7e07f959/hele_heftet.pdf){:target="_blank"}
 [^finland]: [Bank of Finland, Research Discussion Paper 7/1994, on the deregulation of Finnish bank lending](https://www.econstor.eu/bitstream/10419/211695/1/bof-rdp1994-007.pdf){:target="_blank"}
@@ -283,7 +283,7 @@ For anyone who wants to see the next one coming, I would watch credit against GD
 
 **What I did to it:** I rebased house prices to the average of the four quarters of 1985 and real GDP to 1990. For the price of a D-mark I divided each currency's dollar rate by the D-mark's dollar rate on the same day. The BIS shows the D-mark and the markka before 1999 in euros, so I first multiplied them by the fixed conversion rates of 1.95583 D-mark and 5.94573 markka per euro. Falls in house prices run from the highest quarter between 1986 and 1992 to the lowest quarter after it. The long tab of the krona takes the last day of each month.
 
-**Limits:** house prices stand in for commercial property, where the banks lost most and prices fell further. The BIS series shows each step of the Riksbank's rate a day after it was announced, so the 500% of 16 September 1992 appears on 17 and 18 September. Chronologies date banking crises differently: the database starts Finland's in 1990, a year before the takeover of Skopbank, and Norway's in 1987, four years before the state's bank fund. Unemployment rates are the OECD's monthly series, which differ a little from yearly national figures. The dates of the bank rescues, the fiscal costs and the deregulation steps come from the papers listed under Sources and not from the series.
+**Limits:** house prices stand in for commercial property, where the banks lost most and prices fell further. The BIS series shows each step of the Riksbank's rate a day after it was announced, so the 500% of 16 September 1992 appears on 17 and 18 September. The 24% of 8 September and the 75% of the morning of 16 September were each replaced within a day, and the series doesn't show them. Chronologies date banking crises differently: the database starts Finland's in 1990, a year before the takeover of Skopbank, and Norway's in 1987, four years before the state's bank fund. Unemployment rates are the OECD's monthly series, which differ a little from yearly national figures. The dates of the bank rescues, the fiscal costs and the deregulation steps come from the papers listed under Sources and not from the series.
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which reads all of these datasets directly ([Economics docs](/projects/financetoolkit/docs/economics)). The Python button on each chart shows the code and the MCP button a question that returns the same data.
 

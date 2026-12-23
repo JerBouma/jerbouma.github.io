@@ -13,7 +13,7 @@ collection: article
 tags: [Fundamental Analysis, Company History]
 share: true
 series: company
-standfirst: "For ten years Moderna had spent money on a technology that had never produced an approved medicine. Then a virus gave it one customer after another, all at once, and the question became what to do with the money."
+standfirst: "For ten years Moderna had spent money on a technology that had never produced an approved medicine. Then a virus brought it customers from all over the world, all at once, and the question became what to do with the money."
 cover:
   image: /assets/images/articles/moderna-covid-vaccine/cover.jpg
   alt: "Syringes with blue and orange caps lie on a white paper sheet on a table, ready for a vaccination session."
@@ -30,7 +30,7 @@ What does a company do with a windfall it knows will not last? Moderna earned ab
 
 ## From No Product to $18 Billion a Year
 
-Before the pandemic Moderna's revenue came from research grants and from partners such as Merck and AstraZeneca, who paid for joint work on medicines that were years away from approval. In 2019 that was about $60 million, and the company lost more than eight times as much. Then the US government paid up to $1.5 billion in August 2020 for its first 100 million doses, months before anyone knew whether the vaccine worked.[^ows] Once it did, the orders turned into sales:
+Before the pandemic Moderna's revenue came from research grants and from partners such as Merck and AstraZeneca, who paid for joint work on medicines that were years away from approval. In 2019 that revenue was about $60 million, and the company lost more than eight times as much. Then the US government paid up to $1.5 billion in August 2020 for its first 100 million doses, months before anyone knew whether the vaccine worked.[^ows] Once it did, the orders turned into sales:
 
 {% capture code_revenue %}
 ```python
@@ -56,7 +56,7 @@ The third year was far less certain. By 2023 most people in rich countries had b
 
 ## The Margin Went With the Orders
 
-Gross margin is the share of revenue left after the cost of making what was sold. A vaccine made in bulk for governments that pay in advance has a high one, and in 2021 Moderna kept about 85 cents of every dollar of sales. Within two years it kept less than a third:
+Gross margin is the share of revenue left after the cost of making what was sold. A vaccine made in bulk for governments that pay in advance has a high one, and in 2021 Moderna kept about 85 cents of every dollar of sales. Two years later it kept less than a third:
 
 {% capture code_profit %}
 ```python
@@ -76,7 +76,7 @@ gross_margin = income.loc["Gross Profit"].astype(float) / income.loc["Revenue"].
 
 **Moderna earned about $20 billion in 2021 and 2022, almost ten times what it had lost from 2016 to 2020.** The margin fell because the factories had been built and contracted for pandemic volumes. When the orders shrank, Moderna was left with doses nobody would buy and with plants it no longer needed. In the third quarter of 2023 alone it wrote off $1.3 billion of vaccine it could no longer sell, and paid half a billion dollars to end its contracts with outside manufacturers.[^q3]
 
-That quarter was its worst, a loss of $3.6 billion, and 2023 as a whole lost about $4.7 billion. The losses went on after the write-offs were done, at about $3.6 billion in 2024 and $2.8 billion in 2025, because the costs that remained were mostly research, which did not shrink with the sales.
+That quarter, with a loss of $3.6 billion, was its worst. The losses went on in 2024 and 2025, after the big write-offs, because the costs that remained were mostly research, which did not shrink with the sales.
 
 ## It Spent the Money on Research and Its Own Shares
 
@@ -103,11 +103,13 @@ cash_and_investments = (balance.loc["Cash and Short Term Investments"].astype(fl
 
 **Over 2021 to 2025 Moderna spent about $18 billion on research, almost as much as it had earned in its two good years.** Research spending rose from about $2 billion in 2021 to almost $5 billion in 2023, the year sales collapsed. That was a deliberate choice. Moderna bet that its technology could make many more medicines, and the vaccine money gave it the chance to prove that.
 
-The buybacks came to about $5 billion between 2021 and 2023, most of it in 2022, a year in which the shares never closed below $117. At the end of 2025 they were $29. The number of shares hardly changed either, because Moderna kept issuing new ones to its staff. Cash and investments peaked at about $18 billion at the end of 2022, and by the end of 2025 less than half of it was left.
+The buybacks came to about $5 billion between 2021 and 2023, most of it in 2022, a year in which the share price never closed below $117. At the end of 2025 it was $29. The buybacks hardly reduced the number of shares, because Moderna kept issuing new ones to its staff.
+
+Cash and investments peaked at about $18 billion at the end of 2022, and by the end of 2025 less than half of it was left.
 
 ## The Shares Gave Back Almost All of It
 
-The share price moved with the vaccine at every step. It rose fivefold in 2020, as the trial results came in, and kept rising through the summer of 2021 as the orders for boosters grew. At its record on 9 August 2021 a Moderna share was worth about 26 times its first day's close, and the company close to $200 billion:
+The share price moved with the vaccine at every step. It rose fivefold in 2020, as the trial results came in, and kept rising through the summer of 2021 as the orders for boosters grew. At its record on 9 August 2021 a Moderna share was worth about 26 times what it was at the close of its first day, and the company was worth close to $200 billion:
 
 {% capture code_price %}
 ```python
@@ -127,13 +129,13 @@ to_2021 = rebased.loc[:"2021-12-31"]
 {% endcapture %}
 {% include ft-chart.html id="mrn-price" src="/assets/data/article-charts.json" label="Share price of Moderna against the S&P 500, 7 December 2018 = 100, 2018 to 2021 and 2018 to 2025" code=code_price mcp="What were the closing prices of Moderna (MRNA) and the S&P 500 (^GSPC) on 7 December 2018, 18 December 2020, 9 August 2021, 30 December 2022 and 31 December 2025, from FinancialModelingPrep?" %}
 
-**From its record to the end of 2025 Moderna's share price fell by about 94%.** Investors had priced in far more than two good years. They paid for a company that would keep selling a vaccine every year and follow it with others. Each set of results that showed lower orders took a piece of that away, and by the end of 2025 little was left of what the pandemic had added.
+**From its record to the end of 2025 Moderna's share price fell by about 94%.** Investors had priced in far more than two good years. They had paid for a company that would keep selling a vaccine every year and follow it with others. Each set of results that showed lower orders took a piece of that away, and by the end of 2025 little was left of what the pandemic had added.
 
 In 2025 Moderna had revenue of about $1.9 billion and a loss of $2.8 billion. On 31 December 2025 a share closed at $29.49, about one and a half times its first day's close, which valued the company at about $11.5 billion. The S&P 500 had more than doubled since that first day. My reading is that the price of 2021 assumed the vaccine money would keep coming, although the data shows the timing and not the cause.
 
 ## Then and Now: ZIM Paid Its Windfall Out
 
-The pandemic gave a second kind of company a windfall it knew would not last. When people stuck at home bought goods instead of services, the ports jammed and the price of shipping a container from Asia rose many times over. ZIM, an Israeli container line, listed in New York at $15 a share in January 2021, right at the start of it.[^zimipo] Unlike Moderna, it paid most of the money straight back to its shareholders. In March 2022 alone it declared a dividend of $17 a share, more than its listing price:[^zim21]
+The pandemic gave a second kind of company a windfall it knew would not last. When people stuck at home bought goods instead of services, the ports jammed and the price of shipping a container from Asia rose many times over. ZIM, an Israeli container line, listed in New York at $15 a share in January 2021, right at the start of it.[^zimipo] Unlike Moderna, it paid much of the money straight back to its shareholders. In March 2022 alone it declared a dividend of $17 a share, more than its listing price:[^zim21]
 
 {% capture code_then_now %}
 ```python
@@ -151,7 +153,7 @@ dividends_paid = -toolkit.get_cash_flow_statement().loc["Dividends Paid"].astype
 
 **ZIM earned about $9 billion in 2021 and 2022 and paid out about half of it, $38 a share by April 2023.** Then freight rates fell back, and in 2023 ZIM lost about $2.7 billion, most of it a write-down of about $2 billion on the value of its assets.[^zim23] At the end of 2023 its shares closed below $10. A shareholder from the listing had seen the price fall by a third, but had received more than twice the listing price in cash.
 
-Moderna kept its windfall to look for its next product. ZIM, a shipping line with no new product to look for, handed most of its windfall back. Both knew the money was a one-off. When a company reports a boom like this, the series I would watch is its cash flow statement, which shows where the windfall goes, set against the revenue that is left once the orders stop.
+Moderna kept its windfall to look for its next product. ZIM, a shipping line with no new product to look for, handed about half of its windfall back. Both knew the money was a one-off. When a company reports a boom like this, I would watch its cash flow statement, which shows where the windfall goes, and compare that with the revenue that is left once the orders stop.
 
 [^eua]: [Moderna, "Moderna Announces FDA Authorization of Moderna COVID-19 Vaccine in U.S.", 18 December 2020 (exhibit 99.1, filed with the SEC)](https://www.sec.gov/Archives/edgar/data/1682852/000119312520322279/d20652dex991.htm){:target="_blank"}
 [^ows]: [Moderna, "Moderna Announces Supply Agreement with U.S. Government for Initial 100 Million Doses of mRNA Vaccine Against COVID-19 (mRNA-1273)", 11 August 2020 (exhibit 99.1, filed with the SEC)](https://www.sec.gov/Archives/edgar/data/1682852/000119312520216923/d45471dex991.htm){:target="_blank"}

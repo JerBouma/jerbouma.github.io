@@ -28,15 +28,17 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-Between 1932 and 2025 the US stock market returned about 9% a year more than Treasury bills. That is the textbook reward for carrying the risk of owning shares. The capital asset pricing model (CAPM) goes a step further and says that within the market, a share that moves more with the market should earn more, and by how much.
+Between 1932 and 2025 the US stock market returned about 9% a year more than Treasury bills, which are short-term loans to the government with next to no risk. That is the textbook reward for carrying the risk of owning shares. The capital asset pricing model (CAPM) goes a step further. It says that a share which moves more with the market should earn more than other shares, and it says by how much.
 
-Do high-beta stocks earn more? They do, but only a little. I sorted US industries into five groups by how much they move with the market. The model put the group that moves most more than five percentage points a year above the group that moves least, and in the data the difference was about one point, which could simply be chance. Most estimates of a company's cost of equity and most measurements of a fund manager's alpha use the CAPM, so both are off when the reward for beta is smaller than the model assumes.
+How much a share moves with the market is called its beta. So do high-beta stocks earn more? They do, but only a little. I sorted US industries into five groups by their beta. According to the model, the group with the highest beta should have earned more than five percentage points a year more than the group with the lowest. In the data the difference was about one point, which could simply be chance.
+
+This matters because the CAPM is used for most estimates of a company's cost of equity, the return its shareholders expect. It is also used to measure a fund manager's alpha, the return above what the model gives. Both are off when the reward for beta is smaller than the model assumes.
 
 None of this says that risk goes unrewarded, because the market as a whole did pay for it. What I test is whether the industries that move more with the market earn more than the industries that move less. For this I use the daily returns of Kenneth French's 49 US industry portfolios and of his market factor from July 1926 to December 2025, and his five factors from July 1963.
 
 ## The Model Put the Groups Far Apart and the Data Close Together
 
-The model comes from William Sharpe's [Capital Asset Prices: A Theory of Market Equilibrium under Conditions of Risk](https://doi.org/10.1111/j.1540-6261.1964.tb02865.x){:target="_blank"}, published in the Journal of Finance in September 1964, and from an article by [John Lintner](https://doi.org/10.2307/1924119){:target="_blank"} in February 1965. Its measure of risk is beta, which is how far a share moves for every 1% the market moves. Any other risk can be diversified away, so in the model the market pays for beta only, and the expected return of a share above the risk-free rate is its beta times that of the market.
+The model comes from William Sharpe's [Capital Asset Prices: A Theory of Market Equilibrium under Conditions of Risk](https://doi.org/10.1111/j.1540-6261.1964.tb02865.x){:target="_blank"}, published in the Journal of Finance in September 1964, and from an article by [John Lintner](https://doi.org/10.2307/1924119){:target="_blank"} in February 1965. Its measure of risk is beta, which is how far a share typically moves when the market moves 1%. Any other risk can be diversified away by holding many shares, so in the model investors are only paid for beta. The return a share is expected to earn above the risk-free rate is then its beta times what the market earns above that rate.
 
 To test this I sorted the industries at the end of every year on their beta over the five years before, put them into five groups and held each group through the next year. If the model is right, each step up in beta comes with a clear step up in return:
 
@@ -100,7 +102,7 @@ reward_for_beta, return_at_zero = np.polyfit(table["Beta after"], table["Return"
 
 ## The Lowest-Beta Group Beat the Model
 
-A portfolio's alpha is what it earned above the return the CAPM gives for its beta, and in the model it is zero for every portfolio. Fischer Black, Michael Jensen and Myron Scholes tested that in 1972 on shares of the New York Stock Exchange and found a positive alpha for low-beta portfolios and a negative one for high-beta portfolios. Eugene Fama and Kenneth French describe those early tests in [The Capital Asset Pricing Model: Theory and Evidence](https://doi.org/10.1257/0895330042162430){:target="_blank"} (2004). The industries show the same pattern:
+In the model, the alpha of every portfolio is zero: none earns more or less than its beta implies. Fischer Black, Michael Jensen and Myron Scholes tested that in 1972 on shares of the New York Stock Exchange and found a positive alpha for low-beta portfolios and a negative one for high-beta portfolios. Eugene Fama and Kenneth French describe those early tests in [The Capital Asset Pricing Model: Theory and Evidence](https://doi.org/10.1257/0895330042162430){:target="_blank"} (2004). The industries show the same pattern:
 
 {% capture code_alpha %}
 ```python
@@ -162,7 +164,7 @@ lowest_minus_highest = capm(groups["Lowest beta"] - groups["Highest beta"], mark
 {% endcapture %}
 {% include ft-chart.html id="cb-alpha" src="/assets/data/article-charts.json" label="CAPM alpha per year of five groups of US industries sorted on beta, with its 95 percent interval, 1932 to 2025" code=code_alpha mcp="Using Kenneth French's 49 industry portfolios and his market factor, what was the CAPM alpha per year and the beta of the industries Util, Food, Chips and Banks between 1932 and 2025 as one period?" %}
 
-**The lowest-beta group earned 2.7 percentage points a year more than the CAPM gives for its beta, a gap too large to be chance.** The highest-beta group earned less than the model gives, by an amount that could simply be chance. In terms of measuring performance, this means that a manager who only held the low-beta industries would have shown a positive alpha for 94 years without picking a single share.
+**The lowest-beta group earned 2.7 percentage points a year more than the CAPM gives for its beta, a gap too large to be chance.** The highest-beta group earned less than the model gives, by an amount that could simply be chance. When it comes to measuring performance, this means that a manager who only held the low-beta industries would have shown a positive alpha over the 94 years without picking a single share.
 
 ## In Falling Months the Highest-Beta Group Lost Twice as Much
 
@@ -226,7 +228,7 @@ months.loc["Market"] = [market[fell].mean(), market[rose].mean(), market[worst_t
 
 ## The Low-Beta Group Ended With Almost Three Times as Much
 
-An average return also flatters a portfolio that swings a lot, because a loss of 50% needs a gain of 100% to make up for it. What counts for an investor is what a dollar grew into, with every return reinvested:
+An average yearly return also flatters a portfolio that swings a lot, because a loss of 50% needs a gain of 100% to make up for it. What counts for an investor is what a dollar grew into, with every return reinvested:
 
 {% capture code_growth %}
 ```python
@@ -281,13 +283,13 @@ sharpe_ratio = groups.mean() * 12 / (groups.std() * np.sqrt(12))
 {% endcapture %}
 {% include ft-chart.html id="cb-growth" src="/assets/data/article-charts.json" label="Value of one dollar in the fifth of US industries with the lowest beta and in the fifth with the highest, 1931 to 2025, and the volatility of the five groups" code=code_growth mcp="Using Kenneth French's 49 industry portfolios (value-weighted), what were the volatility per year, the maximum drawdown and the compound growth rate per year of the industries Util and Chips between 1932 and 2025?" %}
 
-**One dollar from the end of 1931 grew to about $61,000 in the lowest-beta group and to about $23,000 in the highest.** The highest group had the higher average return, but it swung far more, and at its worst it had lost more than three quarters of its value, against less than half for the lowest group. Both groups hold only shares, so this compares riskier with less risky shares and says nothing about shares against a savings account.
+**One dollar from the end of 1931 grew to about $61,000 in the lowest-beta group and to about $23,000 in the highest.** The highest-beta group had the higher average return, but it swung far more, and at its worst it had lost more than three quarters of its value, against less than half for the lowest group. Both groups hold only shares, so this compares riskier with less risky shares and says nothing about shares against a savings account.
 
-Fischer Black gave an explanation in [Capital Market Equilibrium with Restricted Borrowing](https://doi.org/10.1086/295472){:target="_blank"} (1972). The model assumes that everyone can borrow at the risk-free rate. An investor who cannot, and wants more than the market's return, has to buy high-beta shares instead, which pushes up their price and lowers their return. Andrea Frazzini and Lasse Pedersen built on that idea in [Betting Against Beta](https://doi.org/10.1016/j.jfineco.2013.10.005){:target="_blank"} (2014). That explanation comes from the literature, because the data here shows that high beta was not rewarded much but can't show why.
+Fischer Black gave an explanation in [Capital Market Equilibrium with Restricted Borrowing](https://doi.org/10.1086/295472){:target="_blank"} (1972). The model assumes that everyone can borrow at the risk-free rate. An investor who cannot, and wants more than the market's return, has to buy high-beta shares instead, which pushes up their price and lowers their return. Andrea Frazzini and Lasse Pedersen built on that idea in [Betting Against Beta](https://doi.org/10.1016/j.jfineco.2013.10.005){:target="_blank"} (2014). I take that explanation from the literature, because my data shows that high beta was not rewarded much but can't show why.
 
 ## Beta Paid Before 1965 and Not for Decades After
 
-The result depends on the period, so as a check I split the 94 years in three: the years before Sharpe's and Lintner's articles were out, the 28 years after and the years since 1993. In each period I measured the extra return for one more unit of beta, which in the model equals the return of the market itself:
+The result depends on the period, so as a check I split the 94 years into three: the years before Sharpe's and Lintner's articles were out, the 28 years after that and the years since 1993. In each period I measured how much extra return came with one more unit of beta. In the model, that equals what the market itself earns above Treasury bills:
 
 {% capture code_periods %}
 ```python
@@ -361,17 +363,17 @@ other_portfolios = pd.DataFrame(other_portfolios).T
 {% endcapture %}
 {% include ft-chart.html id="cb-periods" src="/assets/data/article-charts.json" label="Return per year for one unit of beta across five groups of US industries in three periods, and the CAPM alpha of four Fama/French factor portfolios, 1963 to 2025" code=code_periods mcp="Using Kenneth French's monthly US factor returns, what were the average return per year, the beta against the market and the CAPM alpha per year of the size factor SMB, the value factor HML, the profitability factor RMW and the investment factor CMA between July 1963 and December 2025?" %}
 
-**Between 1932 and 1964 one unit of beta earned about half of what the market returned.** Between 1965 and 1992 a higher beta came with a lower return, and Fama and French found no relation between beta and return in roughly those years in [The Cross-Section of Expected Stock Returns](https://doi.org/10.1111/j.1540-6261.1992.tb04398.x){:target="_blank"} (1992). Since 1993 beta was rewarded again, but by less than half of the market's return. So the small full-period reward leans on the years before 1965, and in no period was it as large as the model says. Share returns vary so much that the reward in any single period could simply be chance.
+**Between 1932 and 1964 one unit of beta earned about half of what the market returned.** Between 1965 and 1992 a higher beta came with a lower return, and Fama and French found no relation between beta and return in roughly those years in [The Cross-Section of Expected Stock Returns](https://doi.org/10.1111/j.1540-6261.1992.tb04398.x){:target="_blank"} (1992). Since 1993 beta has been rewarded again, but with less than half of what the market earned. So the small reward over the 94 years as a whole leans on the years before 1965, and in no period was it as large as the model says. Share returns vary so much that the reward in any single period could simply be chance.
 
-Next to that, I use industries instead of single shares. An industry is already a diversified portfolio, so its beta stays closer to one than that of a single share, and Fama and French showed in [Industry Costs of Equity](https://doi.org/10.1016/S0304-405X(96)00896-3){:target="_blank"} (1997) that industry betas are hard to pin down and move over time. A wider range of betas would test the model harder, and for that the returns of every listed and delisted share are needed.
+Next to that, I use industries instead of single shares. An industry is already a diversified portfolio, so its beta stays closer to one than that of a single share, and Fama and French showed in [Industry Costs of Equity](https://doi.org/10.1016/S0304-405X(96)00896-3){:target="_blank"} (1997) that industry betas are hard to pin down and move over time. A wider range of betas would test the model harder, but that needs the returns of every share, including those that have since left the stock exchange.
 
-Beta is also not the only place where the CAPM misses. Since July 1963, portfolios that buy cheap shares, profitable companies or companies that invest little, and sell the opposite kind, each earned about 4 percentage points a year more than the model gives, too large to be chance.
+Beta is also not the only place where the CAPM misses. Since July 1963, three other portfolios have also beaten the model. They buy cheap shares, profitable companies or companies that invest little, and sell the opposite kind. Each earned about 4 percentage points a year more than the model gives, which is too large to be chance.
 
 ## What This Means for a Cost of Equity
 
-A cost of equity from the CAPM asks more than five percentage points a year more from a high-beta business than from a low-beta one, while over 94 years investors received about one point more. On this evidence, a hurdle rate or a valuation that takes the model at its word sets the bar too high for high-beta businesses and too low for low-beta ones. [The long-run return of US shares](/articles/us-stock-market-returns-since-1871) is a better anchor for the overall level than for the differences between them.
+A cost of equity from the CAPM asks far more from a high-beta business than from a low-beta one. For the groups in this test the gap is more than five percentage points a year, while over 94 years investors received about one point more. On this evidence, anyone who takes the model at its word sets the bar too high for high-beta businesses and too low for low-beta ones, for example in the minimum return a new project has to earn. [The long-run return of US shares](/articles/us-stock-market-returns-since-1871) is a better anchor for the overall level than for the differences between them.
 
-When it comes to performance measurement, an alpha against the CAPM rewards a low beta, so a low-beta mandate should be compared with a low-beta benchmark before any of its alpha is called skill. Beta is still useful as a measure of risk, because the high-beta industries lost about twice as much when the market fell.
+For performance measurement, an alpha against the CAPM flatters a low beta. So a fund that is meant to hold low-beta shares should be compared with a low-beta benchmark before any of its alpha is called skill. Beta is still useful as a measure of risk, because the high-beta industries lost about twice as much when the market fell.
 
 What I will keep an eye on is the reward for beta next to the return of the market. A period in which the two come close would be the first one in this data in which the model fits. The test covers one country, 49 industries and 94 years, so it can't say whether the reward stays this small.
 

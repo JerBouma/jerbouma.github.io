@@ -7559,7 +7559,7 @@
    "subtitle": "Part of the 10-year Treasury yield that pays for the risk of holding it, month ends from June 1961 to December 2025, and the difference that buyers until December 2015 later earned over bills",
    "note": [
     "The estimates are furthest apart in October 2008, with 3.4% in the New York Fed's model and 1.2% in the Board's. In December 2025 they were 0.7% and 0.6%.",
-    "The New York Fed's estimate goes with 33% of the differences in what buyers earned from 1961, and 8% from 1990, where the Board's estimate has 24%. The estimates are made with the data of the whole period, which buyers at the time didn't have."
+    "The New York Fed's estimate accounts for 33% of the differences in what buyers earned from 1961, and for 8% from 1990, against 24% for the Board's estimate. The estimates are made with the data of the whole period, which buyers at the time didn't have."
    ],
    "source": "Federal Reserve Bank of New York (Adrian-Crump-Moench) and Federal Reserve Board (Kim-Wright), data to 31 December 2025",
    "tabs": [

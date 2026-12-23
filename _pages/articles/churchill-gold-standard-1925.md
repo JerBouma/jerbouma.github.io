@@ -4,7 +4,7 @@ seo_title: "Churchill's Return to the Gold Standard in 1925 at $4.86"
 date: 2031-05-27 15:00:00 +0200
 last_modified_at: 2029-08-28
 permalink: /articles/churchill-gold-standard-1925
-excerpt: "In 1925 Winston Churchill put the pound back on gold at its pre-war rate. Prices and pay were meant to fit the new rate, and for six years the jobs of British workers paid for the gap."
+excerpt: "In 1925 Winston Churchill put the pound back on gold at its pre-war rate. Prices and pay were meant to fall to fit that rate, and for six years British workers paid for the gap with their jobs."
 description: "Churchill's return to the gold standard in 1925 at $4.86: British prices stood 9.7% too high, unemployment averaged 7.5% and Bank Rate cost 5.8% after inflation."
 layout: single
 classes: wide-sidebar article-document
@@ -62,7 +62,7 @@ average_2025 = dollars_to_2025.loc["2025"]
 {% endcapture %}
 {% include ft-chart.html id="g25-pound" src="/assets/data/article-charts.json" label="US dollars per pound, yearly from 1913 to 1938 and from 1913 to 2025, and the pound against a basket of currencies, 1913 to 1938" code=code_pound mcp="In the Bank of England's millennium of macroeconomic data, what were the dollar exchange rate of the pound and the nominal effective exchange rate index in each year from 1913 to 1938, and by how much did both change between 1924 and 1926? And what was the yearly average of US dollars per pound from 1913 to 2025, and in 2025?" %}
 
-**The return made the pound about a tenth dearer than it had been the year before.**
+**The return left the pound about a tenth dearer in 1926 than it had been in 1924.**
 
 Against other currencies the rise was even larger. France and Belgium had let their currencies fall far below their pre-war rates, so British exporters met competitors who had become cheaper while they themselves became dearer.
 
@@ -94,7 +94,7 @@ gap = prices["United Kingdom"] / prices["United States"] - 1
 
 **At the old rate British goods had become about a tenth dearer than American ones, close to what the pound had just gained.**
 
-So the return to gold asked British prices to come down by that much against American ones, and that is the argument John Maynard Keynes made in the summer of 1925, in a pamphlet with a pointed title: The Economic Consequences of Mr. Churchill. Three years later the gap had hardly closed. American prices were falling too, so Britain needed its prices to fall faster than prices in a country where they were already going down.
+So the return to gold asked British prices to come down by that much against American ones, which is the argument John Maynard Keynes made in the summer of 1925, in a pamphlet with a pointed title: The Economic Consequences of Mr. Churchill. Three years later the gap had hardly closed. American prices were falling too, so Britain needed its prices to fall faster than prices in a country where they were already going down.
 
 ## Pay Would Not Follow Prices Down
 
@@ -165,11 +165,11 @@ output_and_exports = output_and_exports / output_and_exports.loc["1913"] * 100
 
 The missing jobs were in the industries that sold abroad. Output at home grew a little, but at the end of the decade Britain still exported less than it had before the war. The old export trades of coal, cotton and shipbuilding were hit hardest, and with them the towns in the north of England, Scotland and South Wales that lived on them.
 
-A note of caution is due here. Unemployment was already high in 1924, before the return, and higher still in 1921, after the short boom that followed the war had collapsed. Those export industries had lost markets during the war, and the pound had been rising since 1920. The rate of 1925 kept in place a problem it had not started alone, and how much of the unemployment belongs to the exchange rate can't be read from these series.
+A note of caution is due here. Unemployment was already high in 1924, before the return, and higher still in 1921, after the short boom that followed the war had collapsed. Those export industries had lost markets during the war, and the pound had been rising since 1920. The rate of 1925 had not started the problem on its own, but it kept it in place, and how much of the unemployment belongs to the exchange rate can't be read from these series.
 
 ## Gold Kept Money Dear Until It Broke
 
-A central bank on gold sets its interest rate to keep gold in the country, whatever the economy at home looks like. Bank Rate, the rate at which the Bank of England lent to the London money market, next to inflation:
+A central bank on the gold standard sets its interest rate to keep gold in the country, whatever the economy at home looks like. Bank Rate, the rate at which the Bank of England lent to the London money market, next to inflation:
 
 {% capture code_rate %}
 ```python
@@ -215,7 +215,7 @@ British unemployment came down from its peak in 1932, and output grew quickly in
 
 ## Then and Now: Latvia Cut Its Costs to Keep Its Peg
 
-In 2008 Latvia was where Britain had been in 1925. Its currency, the lats, was tied to the euro at a fixed rate, and wages had risen fast in the boom of the years before. When the financial crisis reached the country that autumn, the government borrowed from the IMF and the European Union and chose to keep the peg, which the IMF's arrangement named as its aim.[^imf] Latvia's labour costs and output through the crisis:
+In 2008 Latvia was where Britain had been in 1925. Its currency, the lats, was tied to the euro at a fixed rate, and wages had risen fast in the boom of the years before. When the financial crisis reached the country that autumn, the government borrowed from the IMF and the European Union and chose to keep that fixed rate, or peg, which the IMF's arrangement named as its aim.[^imf] Latvia's unit labour costs, the wage bill for each unit it produced, and its output through the crisis:
 
 {% capture code_latvia %}
 ```python
@@ -245,7 +245,7 @@ unemployment = unemployment.loc["2005Q1":"2014Q4", "Latvia"]
 {% endcapture %}
 {% include ft-chart.html id="g25-latvia" src="/assets/data/article-charts.json" label="Unit labour costs, real GDP and the unemployment rate of Latvia, quarterly from 2005 to 2014" code=code_latvia mcp="What were the quarterly unit labour costs, real GDP growth and unemployment rate of Latvia from the first quarter of 2005 to the fourth quarter of 2014, by how much did unit labour costs fall between the third quarter of 2008 and the fourth quarter of 2009, and what was the highest quarterly unemployment rate?" %}
 
-**Latvia cut its labour costs by about a quarter within five quarters, where Britain's pay had barely moved in six years.**
+**Latvia cut the labour cost of what it produced by about a quarter within five quarters, while pay in Britain had barely moved in six years.**
 
 The peg held, and Latvia adopted the euro at the same rate in 2014. The bill came faster and it was larger. Output fell hard, and at the worst point one worker in five had no job, more than Britain saw at any time in the 1920s.
 

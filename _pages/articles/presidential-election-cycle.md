@@ -32,7 +32,7 @@ From 1928 to 2025 the S&P 500 did best in the third year of an American presiden
 
 Do stocks follow the four-year cycle of American politics? In the S&P 500's own history they seem to, but returns swing so much from year to year that the gap could simply be chance. In the 56 years before 1928 there was no such gap, and a trading rule built on the cycle stopped beating the market once it was published.
 
-That is close to what the textbook predicts. Election dates are known decades in advance, so in an efficient market a pattern this well known should be traded away, and the return on shares goes to those who stay invested. This article tests only the calendar of the four-year term, not which party governs or what it does. I use the S&P 500's yearly closing prices from 1928, Robert Shiller's monthly stock market data from 1871, Kenneth French's daily US market returns from 1926 and eleven other stock indices from 1993, all to December 2025.
+That is close to what the textbook predicts. Election dates are known decades in advance, so in an efficient market, where prices already reflect what everyone knows, investors trading on a pattern this well known should make it disappear, and the return on shares goes to those who stay invested. This article tests only the calendar of the four-year term, not which party governs or what it does. I use the S&P 500's yearly closing prices from 1928, Robert Shiller's monthly stock market data from 1871, Kenneth French's daily US market returns from 1926 and eleven other stock indices from 1993, all to December 2025.
 
 ## The Year Before an Election Did Best
 
@@ -66,7 +66,7 @@ effect = seasonality_model.get_calendar_effect(pd.Series(returns.values, index=d
 
 **From 1928 to 2025 the S&P 500 rose about 14% a year on average in the year before an election, and about 6% in the other years.** The midterm year, halfway through the term, was the weakest. Almost half of the midterm years were losses, among them 1974, the year of the oil crisis and Watergate, 2002, at the end of the dot-com crash, and 2022, when inflation and rising interest rates hit stocks and bonds together.
 
-The gap looks wide, but there are only 24 pre-election years in this history, and a single year can swing by twenty points either way. A statistical test puts the gap just below the usual bar for a real effect, so it could still be chance. After Allvine and O'Neill's paper the pre-election year stayed ahead by about as much, though 11 terms are too few to say the pattern survived its publication.
+The gap looks wide, but there are only 24 pre-election years in this history, and a single year can swing by twenty points either way. A statistical test puts the gap just below the usual bar for a real effect, so it could still be chance. After Allvine and O'Neill's paper the pre-election year stayed ahead of the other years by about as much, though 11 terms are too few to say the pattern survived its publication.
 
 ## Before 1928 the Cycle Was Missing
 
@@ -144,7 +144,7 @@ summary = pd.DataFrame({
 
 **The rule beat the market in the years the paper studied and fell behind it in the years after.** From 1960 to 1978 it returned more than five percentage points a year more than holding the market. From 1978 to 2024 it returned more than three points a year less.
 
-The difference lies in the two years the rule sits out. In the paper's own years they were bad for stocks, so bills did better, and after 1978 they were good ones. Over the whole 98 years to October 2024 the rule fell behind buying and holding by about one and a half points a year before costs. It also held stocks only half of the time and so carried less risk, which makes a lower return what a textbook would expect.
+The difference lies in the two years the rule sits out. In the paper's own years they were bad for stocks, so bills did better, and after 1978 they were good ones. Over the whole 98 years to October 2024 the rule fell behind buying and holding by about one and a half points a year before costs. It also held stocks only half of the time so it took less risk, and a textbook would expect a lower return for that.
 
 ## A Few Crises Decide the Ranking
 
@@ -179,13 +179,13 @@ by_market = recent.groupby(term).mean().T
 
 **The ranking of the four years rests on a few crashes and booms.** Take away the three best pre-election years, the recoveries of 1935 and 1975 and the start of the late-1990s boom in 1995, and their average falls from about 14% to about 11%. A statistical test that asks whether the four years of the term differ at all finds nothing that chance could not explain.
 
-Markets outside the US show where those years come from. From 1993 to 2025 the midterm year averaged a loss in ten of twelve stock markets, from London and Frankfurt to Tokyo. American politics hardly sets the course of the German market, so this looks like a few world bear markets that happened to fall in the same years of the US term: 2002 and 2022 were midterm years, and 2008, the year of the financial crisis, an election year. With eight or nine of each year of the term, three world crises are enough to make a cycle.
+Markets outside the US show where those years come from. From 1993 to 2025 the midterm year averaged a loss in ten of twelve stock markets, from London and Frankfurt to Tokyo. American politics hardly sets the course of the German market, so this looks like a few world bear markets that happened to fall in the same years of the US term. Two of them, in 2002 and 2022, came in midterm years, and 2008, the year of the financial crisis, was an election year. With eight or nine of each year of the term, three world crises are enough to make a cycle.
 
 ## What This Means for a Market Outlook
 
-The year before an election was the best one for the S&P 500 since 1928, but the gap was missing before 1928, could still be chance, and the trading rule built on it beat the market only in the years its authors studied.
+Since 1928 the year before an election has been the best one for the S&P 500, but the gap was missing before 1928, could still be chance, and the trading rule built on it beat the market only in the years its authors studied.
 
-For a professional the cycle is a weak prior at best and no reason to change an equity allocation, because staying invested paid better than following the calendar. A forecast that leans on the year of the term should show what is left of it without the few crises that happened to fall in midterm years. Next to that, it is worth watching whether the cycle keeps showing up outside the US: as long as Frankfurt and Tokyo follow it as closely as New York, it says more about the dates of world bear markets than about American politics.
+For a professional the cycle is a weak starting point for a forecast at best and no reason to change an equity allocation, because staying invested paid better than following the calendar. A forecast that leans on the year of the term should show what is left of it without the few crises that happened to fall in midterm years. Next to that, it is worth watching whether the cycle keeps showing up outside the US: as long as Frankfurt and Tokyo follow it as closely as New York, it says more about the dates of world bear markets than about American politics.
 
 ### Data and method
 

@@ -26,11 +26,11 @@ cover:
 
 In the spring of 2013 Apple was in an odd position. It made a very large profit but no longer grew as fast as investors expected, and its shares had lost more than two fifths of their value since their record in September 2012. On 23 April it told shareholders it would hand them $100 billion by the end of 2015, most of it by buying back its own shares, and its board raised the amount it could spend on them from $10 billion to $60 billion.[^10k13] A week later Apple, which owed nothing at that point, sold $17 billion of bonds.
 
-Why would a company with well over $100 billion in cash and investments borrow money to buy back shares? The cash was mostly abroad, and bringing it home would have cost US tax. What followed went far beyond the first plan: from fiscal 2013 to 2025 Apple spent about $816 billion on its own shares, and the number of shares fell by more than two fifths. That matters for anyone who reads earnings per share, because a falling share count makes them grow faster than the profit itself. The figures here are Apple's yearly accounts for its fiscal years from 2010 to 2025 and its share price from the day before the plan, set against the S&P 500.
+Why would a company with well over $100 billion in cash and investments borrow money to buy back shares? The cash was mostly abroad, and bringing it home would have cost US tax. What followed went far beyond the first plan: from fiscal 2013 to 2025 Apple spent about $816 billion on its own shares, and the number of shares fell by more than two fifths. That matters for anyone who reads earnings per share, the profit divided by the number of shares, because it grows faster than the profit itself when the share count falls. The figures here are Apple's yearly accounts for its fiscal years from 2010 to 2025 and its share price from the day before the plan, set against the S&P 500.
 
 ## The Cash Was Abroad, So Apple Borrowed
 
-Most of Apple's cash was earned outside the United States and stayed there. At the end of September 2013 its foreign subsidiaries held $111 billion of the $147 billion Apple had in cash and investments.[^10k13] Under the US tax rules of the time, that money was taxed when it was brought home, so Apple left it where it was. Borrowing in the United States, at the low interest rates that followed the financial crisis, was cheaper than paying that tax. The pile abroad kept growing while the debt at home grew next to it:
+Most of Apple's cash was earned outside the United States and stayed there. At the end of September 2013 its foreign subsidiaries held $111 billion of the $147 billion Apple had in cash and investments.[^10k13] Under the US tax rules of the time, that money was taxed when it was brought home, so Apple left it where it was. Borrowing in the United States, at the low interest rates that followed the financial crisis, was cheaper than paying that tax. So the pile abroad kept growing, and the debt at home grew next to it:
 
 {% capture code_cash %}
 ```python
@@ -51,7 +51,7 @@ net_cash = cash - debt
 
 **By September 2017 Apple owed about $116 billion and held about $269 billion.** In four years it had gone from no debt at all to more than $100 billion, without ever needing the money. In December 2017 the tax law changed: money held abroad was taxed once, wherever it was kept, and could then be brought home without more US tax. A month later Apple said it expected to pay about $38 billion of that tax.[^tax]
 
-From then on the cash pile shrank instead of the debt. In February 2018 Apple's finance chief said the company was aiming to become "approximately net cash neutral over time", which means holding about as much cash as it owed.[^neutral] At the end of fiscal 2025 Apple held about $34 billion more in cash and investments than it owed, down from a peak of about $153 billion in 2017.
+From then on the cash pile started to shrink, while the debt stayed high for years. In February 2018 Apple's finance chief said the company was aiming to become "approximately net cash neutral over time", which means holding about as much cash as it owed.[^neutral] At the end of fiscal 2025 Apple held about $34 billion more in cash and investments than it owed, down from a peak of about $153 billion in 2017.
 
 ## Apple Paid Out Everything It Made
 
@@ -73,13 +73,13 @@ free_cash_flow = cash_flow["Free Cash Flow"].loc["2012":"2025"] / 1e9
 {% endcapture %}
 {% include ft-chart.html id="abb-return" src="/assets/data/article-charts.json" label="Buybacks and dividends of Apple against its free cash flow per fiscal year, 2012 to 2023 and 2012 to 2025, in billions of dollars" code=code_return mcp="What were the common stock purchased, dividends paid and free cash flow of Apple (AAPL) in each fiscal year from 2012 to 2025?" %}
 
-**From fiscal 2013 to 2025 Apple paid out about $990 billion in buybacks and dividends, a little more than the $976 billion of free cash flow it made in those years.** About four fifths of it went into buying shares. Before the tax law the payouts stayed below free cash flow, and the borrowed money went onto the pile. After it Apple paid out more than it made in most years, and the difference came out of the cash pile.
+**From fiscal 2013 to 2025 Apple paid out about $990 billion in buybacks and dividends, a little more than the $976 billion of free cash flow it made in those years.** About four fifths of it went into buying shares. Before the tax law the payouts stayed below free cash flow in every year but one, and the borrowed money went onto the pile. After it Apple paid out more than it made in most years, and the difference came out of the cash pile.
 
-In fiscal 2025 Apple bought back about $91 billion of its shares and paid about $15 billion in dividends, against about $99 billion of free cash flow. A company that hands out everything it makes keeps nothing for a bad year or a large purchase. Apple could do it because its sales were steady and because it still held more cash than it owed.
+In fiscal 2025 Apple bought back about $91 billion of its shares and paid about $15 billion in dividends, while its free cash flow was about $99 billion. A company that hands out everything it makes keeps nothing for a bad year or a large purchase. Apple could do it because its sales were steady and because it still held more cash than it owed.
 
 ## Two Fifths of the Shares Are Gone
 
-A buyback takes shares off the market. The profit is then split over fewer shares, so each remaining share gets a larger part of it. Earnings per share, the profit for the year divided by the number of shares, then grows faster than the profit itself:
+A buyback takes shares off the market. The profit is then split over fewer shares, so each remaining share gets a larger part of it. Earnings per share then grows faster than the profit itself:
 
 {% capture code_shares %}
 ```python
@@ -98,9 +98,9 @@ eps = (income["EPS Diluted"] / income.loc["2013", "EPS Diluted"] * 100).loc["201
 {% endcapture %}
 {% include ft-chart.html id="abb-shares" src="/assets/data/article-charts.json" label="Diluted shares of Apple per fiscal year, 2012 to 2025, and its net income and earnings per share with fiscal 2013 = 100" code=code_shares mcp="What were the weighted average diluted shares, net income and diluted earnings per share of Apple (AAPL) in each fiscal year from 2012 to 2025?" %}
 
-**Between fiscal 2012 and 2023 the number of Apple shares fell by about two fifths, and from fiscal 2013 to 2023 its earnings per share grew more than four times while its profit grew about two and a half times.** The gap between those two lines is the buybacks. By fiscal 2025 the share count was about 43% lower than in 2012.
+**Between fiscal 2012 and 2023 the number of Apple shares fell by about two fifths.** From fiscal 2013 to 2023 Apple's earnings per share became more than four times as high, while its profit became about two and a half times as high. The difference comes from the buybacks. By fiscal 2025 the share count was about 43% lower than in 2012.
 
-The buybacks did not create that extra value by themselves. A shareholder who sold shares to Apple got the cash, and one who kept them owned a larger part of the same company. Whether the ones who stayed came out ahead depends on the price Apple paid. In 2013 that price was low compared with Apple's profit, and in later years it was much higher.
+That higher figure per share is not new value in itself. A shareholder who sold shares to Apple got the cash, and one who kept them owned a larger part of the same company. Whether the ones who stayed came out ahead depends on the price Apple paid. In 2013 that price was low compared with Apple's profit, and in later years it was much higher.
 
 ## The Shares Beat the Market by Far
 
@@ -121,9 +121,9 @@ rebased = close / close.iloc[0] * 100
 {% endcapture %}
 {% include ft-chart.html id="abb-price" src="/assets/data/article-charts.json" label="Share price of Apple against the S&P 500, 22 April 2013 to 29 December 2023 and to 31 December 2025" code=code_price mcp="What were the closing prices of Apple (AAPL) and the S&P 500 (^GSPC) on 22 April 2013, 29 December 2023 and 31 December 2025, from Yahoo Finance?" %}
 
-**At the end of 2023 a share of Apple was worth about 13 times its price on the day before the plan, while the S&P 500 had about tripled.** Earnings per share explain only part of that. They grew a little more than four times, so most of the rise came from investors paying far more for each dollar of Apple's profit than they did in the gloomy spring of 2013. My reading is that the steady payouts helped that change, but the data shows the timing, not the cause.
+**At the end of 2023 a share of Apple was worth about 13 times its price on the day before the plan, while the S&P 500 had about tripled.** Earnings per share explain only part of that. They became a little more than four times as high, so most of the rise came from investors paying far more for each dollar of Apple's profit than they did in the gloomy spring of 2013. My reading is that the steady payouts helped that change, but the data shows the timing, not the cause.
 
-At the end of 2025 the shares stood at about 19 times their price of 22 April 2013, against about four and a half times for the S&P 500, both without dividends. Apple's revenue in fiscal 2025 was $416 billion and its profit $112 billion, about three times the profit of fiscal 2013. Apple had been [the company that nearly ran out of cash in 1997](/articles/apple-turnaround-1997). After [the iPhone](/articles/apple-iphone-2007) it became the one that had too much of it, and the buybacks were how it gave the cash back.
+At the end of 2025 the shares stood at about 19 times their price of 22 April 2013, against about four and a half times for the S&P 500, both without dividends. In fiscal 2025 Apple's profit was about three times that of fiscal 2013. Apple had once been [the company that nearly ran out of cash in 1997](/articles/apple-turnaround-1997). After [the iPhone](/articles/apple-iphone-2007) it became the one that had too much of it, and the buybacks were how it gave the cash back.
 
 ## Then and Now: Lowe's Borrowed Without a Pile of Cash
 
@@ -152,7 +152,7 @@ rebased = close / close.iloc[0] * 100
 {% endcapture %}
 {% include ft-chart.html id="abb-lowes" src="/assets/data/article-charts.json" label="Diluted shares, debt and equity of Lowe's per fiscal year, 2017 to 2025, and its share price against the S&P 500 from 29 June 2018 to 31 December 2025" code=code_lowes mcp="What were the weighted average diluted shares, total debt, total shareholder equity and common stock purchased of Lowe's (LOW) in each fiscal year from 2017 to 2025?" %}
 
-**Between fiscal 2018 and 2025 Lowe's cut its share count by almost a third, while its debt rose from about $16 billion to $45 billion.** Its buybacks peaked during the home improvement boom of the pandemic years, at about $14 billion in fiscal 2022. In fiscal 2025, the year to January 2026, they almost stopped. In August 2025 Lowe's agreed to buy Foundation Building Materials, a supplier to builders, for $8.8 billion in cash, paid for with new debt.[^fbm] From the end of June 2018 to the end of 2025 its shares rose about as much as the S&P 500.
+**Between fiscal 2018 and 2025 Lowe's cut its share count by almost a third, while its debt rose from about $16 billion to $45 billion.** Its buybacks peaked during the home improvement boom of the pandemic years, and in fiscal 2025, the year to January 2026, they almost stopped. In August 2025 Lowe's agreed to buy Foundation Building Materials, a supplier to builders, for $8.8 billion in cash, paid for with new debt.[^fbm] From the end of June 2018 to the end of 2025 its shares rose about as much as the S&P 500.
 
 Both companies shrank their share count by borrowing. Apple borrowed against a pile of cash it could not bring home cheaply, and could have paid its debt back at any time. Lowe's borrowed against its future profit, and once it wanted to buy a company the buybacks had to wait. For a company that buys back its own shares, a professional would follow buybacks and dividends against free cash flow, the debt net of cash, the share count, and the price paid for each share compared with the profit behind it.
 

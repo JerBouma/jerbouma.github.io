@@ -33,7 +33,7 @@ Until then Toyota had a reputation that other carmakers could only envy. Every w
 
 The floor mats came first, in the autumn of 2009. Then, in January 2010, there was a second problem that had nothing to do with mats: some pedals could stick when you pressed them, or come back slowly. Toyota recalled 2.3 million cars in the United States for it, and five days later it [stopped selling eight models](https://www.nbcnews.com/id/wbna35086922){:target="_blank"} there, including the Camry and the Corolla, and shut down production lines. A dealer couldn't sell you the most popular car in the country.
 
-It got worse in the first week of February. The US transport secretary, Ray LaHood, [told owners to stop driving their cars](https://www.npr.org/2010/02/03/123327167/lahood-backs-off-stop-driving-toyotas-remark){:target="_blank"}, and took it back the same day. In Japan there were complaints about the brakes of the new Prius. This is what investors did with it, next to Honda, which sells to the same customers:
+It got worse in the first week of February. The US transport secretary, Ray LaHood, [told owners to stop driving their cars](https://www.npr.org/2010/02/03/123327167/lahood-backs-off-stop-driving-toyotas-remark){:target="_blank"}, and took it back the same day. In Japan there were complaints about the brakes of the new Prius. This is how investors reacted to all of this, with Honda, which sells to the same customers, next to Toyota:
 
 {% capture code_days %}
 ```python
@@ -91,7 +91,7 @@ revenue_years = years["Revenue"]
 {% endcapture %}
 {% include ft-chart.html id="toy-profit" src="/assets/data/article-charts.json" label="Toyota's net income in billions of yen, per quarter from 2008 to 2011 and per fiscal year from the year to March 2006 to the year to March 2026" code=code_profit mcp="What was the quarterly net income of Toyota (7203.T) in yen from the first quarter of 2008 to the fourth quarter of 2011?" %}
 
-**Even in the first three months of 2010 Toyota made a profit.** The deep losses in the chart are from a year earlier. In the financial crisis people put off buying a new car altogether, and that hurt far more than a recall. After it Toyota had cut its costs so hard that it could absorb the repairs.
+**Even in the first three months of 2010 Toyota made a profit.** The deep losses in the chart are from a year earlier. In the financial crisis people put off buying a new car altogether, and that hurt far more than a recall. After the crisis Toyota had cut its costs so hard that it could absorb the repairs.
 
 It didn't get away with it entirely. Americans bought many more cars in 2010 than in 2009, but Toyota sold about as many [as the year before](https://pressroom.toyota.com/toyota-reports-december-and-2010-sales/){:target="_blank"}. The customers who came back to the market that year went to other brands.
 
@@ -99,7 +99,7 @@ It didn't get away with it entirely. Americans bought many more cars in 2010 tha
 
 Many people suspected that there was more to it, a fault in the electronics that Toyota didn't want to admit. The US government asked engineers of NASA to look for one. They [found no electronic cause](https://www.transportation.gov/briefing-room/us-department-transportation-releases-results-nhtsa-nasa-study-unintended-acceleration){:target="_blank"}, which left the mats and the sticking pedals. A jury in Oklahoma later [did hold Toyota liable](https://www.insurancejournal.com/news/national/2013/10/28/309378.htm){:target="_blank"} for a fatal crash in which the lawyers of the victims had blamed the electronics. Toyota disagreed with the verdict and settled.
 
-That was not the end of it. In 2009 Toyota had said in public that the floor mat recall took away the cause of the problem. Its own tests showed that other models had the same weakness, and people inside the company had just kept the sticking pedals from the regulator. Toyota [admitted this in 2014](https://www.justice.gov/sites/default/files/opa/legacy/2014/03/19/toyota-def-pros-agr.pdf){:target="_blank"}, as part of a deal in which the US government put off a criminal case. It paid $1.2 billion, at that time [the largest penalty of its kind](https://spectrum.ieee.org/us-fines-toyota-12-billion-and-defers-criminal-prosecution-for-misleading-public-and-regulator-on-safety-issues-){:target="_blank"} for a carmaker. A year earlier it had already settled with owners, who said that their cars had become worth less. Both in yen, next to the repairs:
+That was not the end of it. In 2009 Toyota had said in public that the floor mat recall took away the cause of the problem. Its own tests had shown that other models had the same weakness, and people inside the company had hidden the problem of the sticking pedals from the regulator. Toyota [admitted this in 2014](https://www.justice.gov/sites/default/files/opa/legacy/2014/03/19/toyota-def-pros-agr.pdf){:target="_blank"}, as part of a deal in which the US government put off a criminal case. It paid $1.2 billion, at that time [the largest penalty of its kind](https://spectrum.ieee.org/us-fines-toyota-12-billion-and-defers-criminal-prosecution-for-misleading-public-and-regulator-on-safety-issues-){:target="_blank"} for a carmaker. A year earlier it had already settled with owners, who said that their cars had become worth less. Here are both in yen, next to the repairs:
 
 {% capture code_bill %}
 ```python
@@ -127,7 +127,7 @@ net_income = income["Net Income"]
 
 **For every yen that went into repairing these cars, about two went to the government and to the owners.** Eric Holder, the US attorney general, had a warning for other carmakers when he announced the deal: a recall may damage a company's reputation, "[but deceiving your customers makes that damage far more lasting](https://spectrum.ieee.org/us-fines-toyota-12-billion-and-defers-criminal-prosecution-for-misleading-public-and-regulator-on-safety-issues-){:target="_blank"}".
 
-You can see in the second tab that recalls also remained more expensive. Toyota had become quicker to call cars back, and it began to set money aside for that with every car it sold. That isn't a bad outcome for its customers.
+Recalls also remained more expensive in the years after. Toyota had become quicker to call cars back, and it began to set money aside for that with every car it sold. That isn't a bad outcome for its customers.
 
 ## The Yen Did More Damage Than the Recall
 
@@ -179,9 +179,9 @@ back = later[later >= 100].index[0]
 {% endcapture %}
 {% include ft-chart.html id="toy-price" src="/assets/data/article-charts.json" label="Share prices of Toyota and Honda in Tokyo and the Nikkei 225 with 21 January 2010 set to 100, to December 2013 and to December 2025" code=code_price mcp="What were the closing prices of Toyota (7203.T), Honda (7267.T) and the Nikkei 225 (^N225) on 21 January 2010, 24 November 2011, 4 January 2013 and 30 December 2025?" %}
 
-**Toyota was back at its old price in the first days of 2013.** Japan had just elected Shinzo Abe, who wanted a weaker yen and got one. The whole market rose, and with it Toyota and Honda, between which there was no gap any more.
+**Toyota was back at its old price in the first days of 2013.** Japan had just elected Shinzo Abe, who wanted a weaker yen and got one. The whole market rose, and Toyota and Honda rose with it. By then there was no longer a gap between the two.
 
-The second tab goes on to the end of 2025. Toyota's shares were then worth four times as much as before the recall, somewhat behind the Nikkei and far ahead of Honda. In the year to March 2026 the company made a profit of ¥3.8 trillion, against ¥0.2 trillion in the year of the recall.
+At the end of 2025 Toyota's shares were worth four times as much as before the recall, somewhat behind the Nikkei and far ahead of Honda. In the year to March 2026 the company made a profit of ¥3.8 trillion, against ¥0.2 trillion in the year of the recall.
 
 ## Then and Now: General Motors Knew About Its Switch
 
@@ -210,7 +210,7 @@ earnings_per_share = income["EPS Diluted"]
 {% endcapture %}
 {% include ft-chart.html id="toy-then-now" src="/assets/data/article-charts.json" label="General Motors' share price and the S&P 500 with 12 February 2014 set to 100, to December 2015 and to December 2025, and its diluted earnings per share from 2012 to 2016" code=code_then_now mcp="What were the closing prices of General Motors (GM) and the S&P 500 (^GSPC) on 12 February 2014, 15 October 2014, 31 December 2015 and 31 December 2025?" %}
 
-GM had a hard year on the stock market, and its earnings per share fell as it recalled tens of millions of cars for all kinds of problems. They were back above their old level a year later. GM got the same kind of deal from the same prosecutors in 2015, and it settled with victims and shareholders as well. **In 2015 the legal side of the ignition switch cost GM [$1.6 billion](https://www.sec.gov/Archives/edgar/data/1467858/000146785816000255/gm201510k.htm){:target="_blank"}, for one small part.** At the end of 2025 its shares were at more than twice their price from before the recall, and the S&P 500 had done a lot better.
+GM had a hard year on the stock market, and its earnings per share fell as it recalled tens of millions of cars for all kinds of problems. They were back above their old level a year later, helped by a large tax benefit. GM got the same kind of deal from the same prosecutors in 2015, and it settled with victims and shareholders as well. **In 2015 the legal side of the ignition switch cost GM [$1.6 billion](https://www.sec.gov/Archives/edgar/data/1467858/000146785816000255/gm201510k.htm){:target="_blank"}, for one small part.** At the end of 2025 its shares were at more than twice their price from before the recall, and the S&P 500 had done a lot better.
 
 These are two companies, both large enough to pay. For a smaller one the same bill could have been the end. When a recall is in the news, the number of cars says little about what it will cost. Volkswagen found that out as well in 2015, when [its diesel cars turned out to cheat on tests](/articles/volkswagen-dieselgate-2015). I would look for when the company first knew, and whether what it told people at that moment was true.
 

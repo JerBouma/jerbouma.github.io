@@ -28,7 +28,7 @@ In the first half of 1994 prices in Brazil rose by something like 40% a month. A
 
 ## A Country That Learned to Live With Inflation
 
-Rising prices were nothing new in Brazil. From the 1950s onwards consumer prices went up by more than a tenth almost every year, and in the 1980s it got far worse. Inflation per year, on a log scale:
+Rising prices were nothing new in Brazil. From the 1950s onwards consumer prices went up by more than a tenth almost every year, and in the 1980s things got far worse. Inflation per year, on a log scale:
 
 {% capture code_inflation %}
 ```python
@@ -90,15 +90,15 @@ above_10_from_1987 = (monthly.loc["1987-01":"1994-06"] > 0.10).sum()
 
 **The Cruzado plan of 1986 held inflation down for nine months, and none of the four plans after it lasted more than three.**
 
-The Cruzado plan froze prices and replaced the cruzeiro with a new currency, the cruzado, and for most of 1986 it seemed to work. By the end of the year inflation was back. The plans that followed, in 1987, 1989, 1990 and 1991, each held for a shorter time. The harshest was the Collor plan of 1990, when the new president blocked most of the money in Brazilians' bank accounts for a year and a half.[^ayres]
+The Cruzado plan froze prices and replaced the cruzeiro with a new currency, the cruzado, and for most of 1986 it seemed to work. By the end of the year inflation was back. None of the plans that followed, in 1987, 1989, 1990 and 1991, held for anywhere near as long. The harshest was the Collor plan of 1990, when the new president blocked most of the money in Brazilians' bank accounts for a year and a half.[^ayres]
 
 Each freeze failed for much the same reason. On the day it starts, some prices and wages have just been raised and others were due to go up the week after, so it locks in winners and losers. The losers push to catch up as soon as the freeze is loosened, and shops learn to raise their prices early, before the next one comes. Next to that, the government kept spending more than it took in, so nothing underneath had changed.
 
 ## A Currency You Could Count In but Not Pay With
 
-In May 1993 Fernando Henrique Cardoso, a sociologist, became minister of finance. He brought in a group of economists, among them Pérsio Arida and André Lara Resende, who had argued years before that the way out of inertia was a second, indexed currency next to the old one. Their plan started with the budget, with a fund written into the constitution that freed part of the revenue it had earmarked. Then, on 1 March 1994, came the *unidade real de valor*, the URV.
+In May 1993 Fernando Henrique Cardoso, a sociologist, became minister of finance. He brought in a group of economists, among them Pérsio Arida and André Lara Resende, who had argued years before that the way out of inertia was a second, indexed currency next to the old one. Their plan started with the budget: a fund written into the constitution freed part of the tax revenue that had been earmarked for fixed purposes. Then, on 1 March 1994, came the *unidade real de valor*, the URV.
 
-The URV was a unit you could count in but not pay with. Its value in cruzeiros reais, the currency of the day, was set every day and kept close to one dollar. Wages were converted into URV at their average buying power over the four months before, and new contracts of more than a month had to be written in it.[^urv] Shops showed prices in both units, while people kept paying in the old money at the rate of the day. Seen from the old money, the URV climbed almost every day for four months:
+The URV was a unit you could count in but not pay with. Its value in cruzeiros reais, the currency of the day, was set every day and kept close to one dollar. Wages were converted into URV at their average buying power over the four months before, and new contracts of more than a month had to be written in it.[^urv] Shops showed prices in both units, while people kept paying in the old money at the rate of the day. Seen from the old money, the URV climbed for four months, and the price of a dollar climbed with it almost every day:
 
 {% capture code_urv %}
 ```python
@@ -126,13 +126,13 @@ first_year = monthly.loc["1994-08":"1995-07"].mean()
 {% endcapture %}
 {% include ft-chart.html id="brl-urv" src="/assets/data/article-charts.json" label="Price of a US dollar in cruzeiros reais per day, 3 January to 30 June 1994, and consumer price inflation in Brazil per month, January 1993 to December 1995" code=code_urv mcp="How much did the monthly consumer price index of Brazil from the Bank for International Settlements rise in each month of 1994, and what was the average monthly rise from August 1994 to July 1995?" %}
 
-**On 1 July 1994 the URV became the real, and within two months inflation fell from almost half in a single month to below 2%.**
+**On 1 July 1994 the URV became the real, and within two months monthly inflation fell from almost 50% to below 2%.**
 
-Everything quoted in URV stood still over those months. By the end of June most of the economy was already counting in a stable unit, so swapping the cash in people's pockets was only the last step. No price was frozen. The difference with the five earlier plans is that wages had gone into the new unit at their own average and prices had months to line up with it, so nobody started the new currency with a wage or a price to catch up on. That is my reading and the usual one in the literature. The data shows the drop and that it held, but it can't show why.
+In URV terms, prices stood still over those months. By the end of June most of the economy was already counting in a stable unit, so swapping the cash in people's pockets was only the last step. No price was frozen. The difference with the five earlier plans is that wages had gone into the new unit at their recent average and prices had months to line up with it. As a result, nobody entered the new currency with a wage or a price that still had to catch up. That is my reading and the usual one in the literature. The data shows the drop and that it held, but it can't show why.
 
 ## Holding On to the Dollar Until 1999
 
-A new currency needs something to hold it in place, and the real got the dollar. At first the central bank let the real be worth even more than a dollar. After [Mexico's devaluation of December 1994](/articles/tequila-crisis-1994) scared investors away from Latin America, it moved to a band and let the real slide a little each month.[^franco] For four years it moved only slowly, until the start of 1999:
+A new currency needs something to hold it in place, and the real got the dollar. At first the central bank let the real be worth even more than a dollar. After [Mexico's devaluation of December 1994](/articles/tequila-crisis-1994) scared investors away from Latin America, it moved to a band, a range within which the real was allowed to trade, and let the real slide a little each month.[^franco] For four years the real then moved only slowly, until the start of 1999:
 
 {% capture code_real %}
 ```python
@@ -165,15 +165,15 @@ prices_since_the_real = prices.loc["1998-12"] / prices.loc["1994-07"] - 1
 {% endcapture %}
 {% include ft-chart.html id="brl-real" src="/assets/data/article-charts.json" label="Price of a US dollar in reais per day, 1 July 1994 to 31 December 1999, and the policy rate of the central bank of Brazil next to consumer price inflation over 12 months, January 1996 to December 1999" code=code_real mcp="What was the exchange rate of the Brazilian real per US dollar on each day from 11 January 1999 to 5 March 1999 according to the Bank for International Settlements, and on which day was it highest?" %}
 
-**Holding the rate cost very high interest, year after year.**
+**Holding up the exchange rate took very high interest rates, year after year.**
 
 Prices in Brazil were still rising faster than in America, so the country slowly became expensive for the rest of the world. To keep money coming in, the central bank kept its rate far above inflation, and it raised it further each time a crisis abroad scared investors, as in 1997, when the Asian currencies collapsed. After Russia defaulted on its debt in the summer of 1998, money left Brazil faster than a loan from the International Monetary Fund could replace it. In January 1999 the band was given up, and in seven weeks the real lost almost half of its value against the dollar.
 
-In the Brazil of the 1980s a fall like this would have been in every wage and price within months. This time inflation over twelve months stayed below a tenth. My reading is that the end of monthly indexation is why: the law behind the real no longer allowed contracts to be adjusted for inflation more than once a year.[^lei9069] A weak economy and a very high policy rate held prices down as well. From the middle of 1999 the central bank steered on an inflation target, with the real left to float.[^target]
+In the Brazil of the 1980s a fall like this would have been in every wage and price within months. This time inflation over twelve months stayed below a tenth. My reading is that this is because monthly indexation had ended: the law behind the real no longer allowed contracts to be adjusted for inflation more than once a year.[^lei9069] A weak economy and a very high policy rate held prices down as well. From the middle of 1999 the central bank steered by an inflation target, with the real left to float.[^target]
 
 ## Growth Came Back With Stable Prices
 
-Most countries pay for the end of a high inflation with a recession, and in its first years Brazil did not:
+Most countries pay for the end of a high inflation with a recession, but Brazil did not in the first years of the real:
 
 {% capture code_output %}
 ```python
@@ -200,7 +200,7 @@ since_1995 = gdp_per_person.loc["1999"] / gdp_per_person.loc["1995"] - 1
 
 That came after a decade of foreign debt problems and failed plans, in which output per person had gone backwards. When prices stop rising by 40% a month, a wage keeps its value until the end of the month, and people without an indexed bank account gained most from that. They started to buy, and spending rose quickly in the second half of 1994.
 
-The years after show the cost of the exchange rate. From 1996 to 1999 output per person hardly grew at all. The data can't split that between the interest rates that defended the real and the shocks from Asia and Russia, but the first were the answer to the second for as long as the rate had to hold.
+The years after show the cost of the exchange rate. From 1996 to 1999 output per person hardly grew at all. The data can't say how much of that was due to the high interest rates that defended the real and how much to the shocks from Asia and Russia. The two are hard to separate anyway, because high rates were the answer to those shocks for as long as the exchange rate had to hold.
 
 ## Then and Now: Two More Falls of the Real
 
@@ -248,7 +248,7 @@ peak_2022 = twelve_months.loc["2020":"2025"].agg(["max", "idxmax"])
 
 Each time the central bank raised its rate and kept it high until prices calmed down, which is what the inflation target asked of it. After the pandemic inflation rose again, as it did in most of the world, and the bank raised its rate once more. In December 2025 inflation over twelve months was 4.3%, with the policy rate at 15%.
 
-For anyone who looks at a country after a stabilisation, the first year says little, because a freeze and a new currency both bring inflation down fast. The real test comes with the first large fall of the currency. The series to watch then is inflation over twelve months next to the size of the fall, and how long it takes to come back down. If contracts start to follow last month's prices again, that is where it would show first.
+For anyone who looks at a country that has just brought down high inflation, the first year says little, because a freeze and a new currency both bring inflation down fast. The real test comes with the first large fall of the currency. The series to watch then is inflation over twelve months next to the size of the fall, and how long it takes to come back down. If contracts start to follow last month's prices again, that is where it would show first.
 
 [^arida]: [Pérsio Arida and André Lara-Resende, Inertial Inflation and Monetary Reform in Brazil, PUC-Rio, 1985](https://www.econ.puc-rio.br/api/uploads/adm/trabalhos/files/td85.pdf){:target="_blank"}
 [^ayres]: [Ayres, Garcia, Guillen and Kehoe, The Monetary and Fiscal History of Brazil, 1960-2016, Federal Reserve Bank of Minneapolis, 2018](https://www.minneapolisfed.org/research/staff-reports/the-monetary-and-fiscal-history-of-brazil-1960-2016){:target="_blank"}

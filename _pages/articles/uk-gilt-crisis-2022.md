@@ -5,7 +5,7 @@ date: 2029-07-03 15:00:00 +0200
 last_modified_at: 2028-05-23
 permalink: /articles/uk-gilt-crisis-2022
 excerpt: "A budget of tax cuts in September 2022 shook the market for British government bonds, and the investors caught out worst were the pension funds that held the safest ones."
-description: "The UK gilt crisis of 2022 explained: the 20-year yield rose 1.17 points in four days after the mini-budget and fell 0.85 points when the Bank of England stepped in."
+description: "The UK gilt crisis of 2022 explained: the 20-year yield rose 1.17 points in four days around the mini-budget and fell 0.85 points when the Bank of England stepped in."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -28,7 +28,7 @@ In the first week of September 2022 Britain got a new prime minister, Liz Truss,
 
 ## A Budget Without a Forecast
 
-On the day before the budget the Bank of England raised its rate again and decided to start selling the gilts it had bought in earlier years. The next day, a Friday, Kwarteng presented what the government called The Growth Plan and what everybody else soon called the mini-budget. It cut taxes by about £45 billion a year, the top rate of income tax included, and it came without the usual forecast from the Office for Budget Responsibility, the independent body that checks whether the sums add up. The Institute for Fiscal Studies called it "the biggest package of tax cuts in 50 years".[^ifs] Investors were left to work out how it would be paid for, and the gilt market gave its answer:
+On the day before the budget the Bank of England raised its interest rate, known as Bank Rate, again and decided to start selling the gilts it had bought in earlier years. The next day, a Friday, Kwarteng presented what the government called The Growth Plan and what everybody else soon called the mini-budget. It cut taxes by about £45 billion a year, including the top rate of income tax, and it came without the usual forecast from the Office for Budget Responsibility, the independent body that checks whether the sums add up. The Institute for Fiscal Studies called it "the biggest package of tax cuts in 50 years".[^ifs] Investors were left to work out how it would be paid for, and the gilt market gave its answer:
 
 {% capture code_yields %}
 ```python
@@ -56,11 +56,11 @@ rise = ten_year.loc["2022-09-27"] - ten_year.loc["2022-09-21"]
 
 **Within four trading days the 20-year yield rose by more than a full percentage point.**
 
-A gilt's yield is the return a buyer locks in, and it rises when the price of the bond falls. Yields had been going up all year, in America and Europe as well, as central banks everywhere raised rates against inflation. What was different after the budget was that British yields rose far faster than the rest, and less than half of the rise in the 10-year yield went along with markets abroad. The largest four-day rise before it came in September 1992, the week the pound was forced out of the European exchange rate mechanism.
+A gilt's yield is the return a buyer locks in, and it rises when the price of the bond falls. Yields had been going up all year, in America and Europe as well, as central banks everywhere raised rates against inflation. What was different after the budget was that British yields rose far faster than the rest. The 10-year yield in the United States and the euro area rose too, but by less than half as much as the British one. The largest four-day rise before it came in September 1992, the week the pound was forced out of the European exchange rate mechanism.
 
 ## Pension Funds Had Borrowed Against Their Gilts
 
-The bonds that moved most were the ones British pension funds own. A pension scheme that has promised its members an income for decades ahead hedges those promises with long-dated gilts and with index-linked gilts, which pay a return on top of inflation. Many schemes did this through liability-driven investment funds, or LDI funds, which use the gilts they buy as collateral to borrow cash and buy more gilts. That way a scheme could hedge more than the money it put in, and the Bank of England put the amount invested in this way at over a trillion pounds.[^fsr]
+The bonds that moved most were the ones British pension funds own. A pension scheme that has promised its members an income for decades ahead protects itself against changes in interest rates and inflation, which is known as hedging. It does that with long-dated gilts, which are repaid many years from now, and with index-linked gilts, which pay a return on top of inflation. Many schemes did this through liability-driven investment funds, or LDI funds, which use the gilts they buy as collateral, a pledge to the lender, to borrow cash and buy more gilts. That way a scheme could hedge more than the money it put in, and the Bank of England put the amount invested in this way at over a trillion pounds.[^fsr]
 
 The borrowing is what turned a fall in prices into a scramble for cash. When yields rise the gilts are worth less, the lender asks for more collateral, and a fund that can't get money from its pension schemes in time has to sell gilts, which pushes yields up further and starts the next round. The selling showed most clearly in the gilts that pension funds own more of than anyone else:
 
@@ -93,7 +93,7 @@ change = yields.loc["2022-09-27"] - yields.loc["2022-09-21"]
 
 **Index-linked gilts were hit hardest, which a budget of tax cuts can't explain.**
 
-The gap between the two kinds of gilt is the inflation at which they pay the same, and it fell by about half a point in those four days, as if investors had suddenly come to expect less inflation for twenty years. My reading is that the gap fell because index-linked gilts were being sold by holders who had no choice, in a market where pension funds are the main owners and few others stand ready to buy. The yields show the timing and can't prove the cause, but the Bank's own account points the same way. On the evening of the fourth day several fund managers told the Bank that "multiple LDI funds were likely to fall into negative net asset value" and would have to start winding up the next morning.[^cunliffe] What the funds needed to sell came to at least £50 billion of long-term gilts, in a market where about £12 billion of them changed hands on a normal day. Their stress tests had not allowed for a move this large.
+The gap between the yields of the two kinds of gilt is the rate of inflation at which both pay the same. That gap fell by about half a point in those four days, as if investors had suddenly come to expect less inflation over the next twenty years. My reading is that the gap fell because index-linked gilts were being sold by holders who had no choice, in a market where pension funds are the main owners and few others stand ready to buy. The yields show the timing and can't prove the cause, but the Bank's own account points the same way. On the evening of the fourth day several fund managers told the Bank that "multiple LDI funds were likely to fall into negative net asset value" and would have to start winding up the next morning.[^cunliffe] The funds needed to sell at least £50 billion of long-term gilts, in a market where about £12 billion of them changed hands on a normal day. Their stress tests had not allowed for a move this large.
 
 ## The Pound Fell Together With the Bonds
 
@@ -132,7 +132,7 @@ Part of that was the dollar, which rose against almost every currency in 2022 as
 
 ## The Bank of England Stepped In
 
-On the Wednesday morning after the budget the Bank announced that it would buy long-dated gilts until the middle of October, because "were dysfunction in this market to continue or worsen, there would be a material risk to UK financial stability".[^boe] It also postponed the gilt sales it had decided on only six days before. A central bank that was raising rates against inflation was buying bonds again, which is why the announcement came with an end date. One way to compare days across the years is to set each day's move against the size of an ordinary daily move over the year before. The market's reply, measured that way:
+On the Wednesday morning after the budget the Bank announced that it would buy long-dated gilts until the middle of October, because "were dysfunction in this market to continue or worsen, there would be a material risk to UK financial stability".[^boe] It also postponed the gilt sales it had decided on only six days before. A central bank that was raising rates against inflation was buying bonds again, which is why the announcement came with an end date. To compare days from different years, each day's move can be divided by the size of an ordinary daily move in the year before it. Measured that way, this was the market's reply:
 
 {% capture code_moves %}
 ```python
@@ -162,7 +162,7 @@ largest_per_year = change.abs().groupby(change.index.str[:4]).max()
 
 **That Wednesday the 20-year yield fell about eleven times as far as on an ordinary day, the largest daily move since 1985.**
 
-Nothing in the record came close, not the day in March 2009 after the Bank first announced it would buy gilts during the financial crisis, and not the day in May 1997 when the new Labour government handed the setting of interest rates to the Bank. In most of the forty years before 2022 the largest move in a whole year had stayed below a quarter of a point. Anyone who had sized a position or a collateral buffer on that history was prepared for a different market than the one of September 2022.
+Nothing in the record came close, not the day in March 2009 after the Bank first announced it would buy gilts during the financial crisis, and not the day in May 1997 when the new Labour government handed the setting of interest rates to the Bank. In most years from 1985 to 2021, even the largest daily move of the year had stayed below a quarter of a point. Anyone who had based the size of a position or of a collateral buffer on that history was prepared for a very different market from the one of September 2022.
 
 ## The Higher Rates Never Came
 
@@ -191,9 +191,9 @@ rates = pd.DataFrame({"Two-year swap rate": swap, "Bank Rate": bank_rate}).dropn
 {% endcapture %}
 {% include ft-chart.html id="gilt-bank-rate" src="/assets/data/article-charts.json" label="Bank Rate and the two-year overnight index swap rate from August to December 2022" code=code_bank_rate mcp="What was the 2-year spot rate on the Bank of England overnight index swap curve on each day from 1 August 2022 to 30 December 2022, and what was the Bank of England policy rate according to the BIS on the same days?" %}
 
-**In the days after the budget the market priced in a Bank Rate far above anything the Bank went on to set.**
+**In the days after the budget the market priced in a higher Bank Rate than the Bank ever went on to set.**
 
-That expectation was the other half of the rise in gilt yields, next to the forced selling. Bank Rate did go up, to a peak of 5.25% in the summer of 2023, but the rates priced in during that week never came.
+Next to the forced selling, that expectation was the other half of the rise in gilt yields. Bank Rate did go up, to a peak of 5.25% in the summer of 2023, but the rates priced in during that week never came.
 
 In the end the Bank bought far less than it had offered, a little over £19 billion.[^unwind] The end date did weigh on the market. A few days before the last purchase yields jumped again, index-linked ones the most, and the Bank widened the scheme to index-linked gilts. It still stopped on the day it had said it would.
 
@@ -227,11 +227,11 @@ largest_later = change.loc["2023-01-03":"2025-12-31"].abs().max()
 
 **The yield went higher than in 2022, slowly enough for the market to carry it.**
 
-The 2022 high was passed in the autumn of 2023. Yields rose sharply again over six weeks around the turn of 2025, and the Bank's Financial Policy Committee recorded that markets had stayed orderly, with no sign that pension funds or other investors outside the banks had made the move worse.[^fpc2025] By early September 2025 the 20-year yield was at its highest since 1998, a little over 5.7%. In December 2025 it stood at 5.2%, and since the start of 2023 it had not moved as much as a quarter of a point on any single day.
+The 2022 high was passed in the autumn of 2023. Yields rose sharply again over six weeks around the turn of 2025, and the Bank's Financial Policy Committee recorded that markets had stayed orderly, with no sign that pension funds or other investors outside the banks had made the move worse.[^fpc2025] By early September 2025 the 20-year yield was at its highest since 1998, a little over 5.7%. In December 2025 it stood at 5.2%. From the start of 2023 to the end of 2025 it did not move by as much as a quarter of a point on any single day.
 
-Next to that, the funds hold far more collateral. In March 2023 the committee judged that they should be able to withstand a rise in yields of at least 2.5 percentage points, where their stress tests had assumed one point before.[^fpc2023]
+Next to that, the funds hold far more collateral. In March 2023 the committee judged that they should be able to withstand a rise in yields of at least 2.5 percentage points, while their earlier stress tests had assumed one point.[^fpc2023]
 
-The damage in 2022 came from how fast yields moved compared with the cash that leveraged holders could raise in a few days. For a bond market I would therefore watch how far long yields move in a day compared with an ordinary day, and the gap between ordinary and index-linked yields, which narrowed sharply when holders were forced to sell. The new buffer is sized on 2022, and a faster move, or one that starts with holders the rule does not cover, would test the market again.
+The damage in 2022 came from how fast yields moved compared with the cash that leveraged holders could raise in a few days. In a bond market I would therefore watch how far long yields move in a day compared with an ordinary day. I would also watch the gap between ordinary and index-linked yields, which narrowed sharply when holders were forced to sell. The new buffer is based on 2022, and a faster move, or one that starts with holders the rule does not cover, would test the market again.
 
 [^ifs]: [Institute for Fiscal Studies, response to the mini-budget, 23 September 2022](https://ifs.org.uk/articles/mini-budget-response){:target="_blank"}
 [^fsr]: [Bank of England, Financial Stability Report, December 2022](https://www.bankofengland.co.uk/financial-stability-report/2022/december-2022){:target="_blank"}

@@ -26,7 +26,7 @@ cover:
 
 On 27 March 2000 Cisco Systems was briefly the most valuable company in the world, worth about $555 billion.[^value] It made the routers and switches that move data between computers, and in the years of the dot-com boom every phone company, internet start-up and large office wanted more of them than it could get. Cisco sold them as fast as it could make them, and it bought parts for the orders it expected to come next.
 
-Most of those orders never came. A year after the record Cisco wrote off about $2.2 billion of parts and equipment it no longer expected to use, and cut about 8,500 jobs. Its sales recovered within a few years and kept growing for two decades, yet its share price only passed the record of March 2000 in December 2025. The figures here are Cisco's accounts from fiscal 1996 and its share price from 1995, set against the S&P 500.
+Most of those orders never came. A year after the record Cisco wrote off about $2.2 billion of parts and equipment it no longer expected to use, and cut about 8,500 jobs. Its sales recovered within a few years and kept growing for two decades, yet its share price only passed the record of March 2000 in December 2025. I use Cisco's accounts from fiscal 1996 (its financial year ends in late July) and its share price from 1995, set against the S&P 500.
 
 ## Cisco Became the Most Valuable Company
 
@@ -59,7 +59,7 @@ back = close.loc["2000-03-28":, "CSCO"].gt(close.loc["2000-03-27", "CSCO"]).idxm
 
 ## Orders Ran Ahead of Demand
 
-Through 1999 and 2000 the parts Cisco needed, such as chips and optical components, were in short supply. To be sure of getting parts, Cisco built up stocks of the ones that took longest to deliver and signed long contracts with its suppliers and the factories that assembled its products.[^annual] Everyone in the chain did the same. "Procurement needs 100 of a part, but they know if they ask for 100, they'll get 80," the chief executive of Solectron, one of those contract manufacturers, told CIO magazine. "So they ask for 120 to get 100."[^cio]
+Through 1999 and 2000 the parts Cisco needed, such as chips and optical components, were in short supply. To be sure of getting them, Cisco built up stocks of the ones that took longest to deliver and signed long contracts with its suppliers and the factories that assembled its products.[^annual] Everyone in the chain did the same. "Procurement needs 100 of a part, but they know if they ask for 100, they'll get 80," the chief executive of Solectron, one of those contract manufacturers, told CIO magazine. "So they ask for 120 to get 100."[^cio]
 
 Each of those extra orders looked like more demand. In the summer of 2000 Cisco's sales were still rising every quarter, and so were its stocks of parts and equipment:
 
@@ -82,13 +82,13 @@ quarters = pd.DataFrame({"Revenue": income["Revenue"], "Inventory": balance["Inv
 {% endcapture %}
 {% include ft-chart.html id="csc-quarters" src="/assets/data/article-charts.json" label="Quarterly revenue and inventory of Cisco, quarters ended April 1998 to October 2003" code=code_quarters mcp="What were the quarterly revenue and inventory of Cisco (CSCO) from 1998 to 2003?" %}
 
-**In the year to January 2001 Cisco's inventory more than tripled, to about $2.5 billion.** By then its buyers were falling away. Many of them were new telephone companies and internet firms that had lived on borrowed money and the stock market, and when both dried up they stopped buying, or went bust. Large companies cut their spending on equipment, and the old phone companies did too.[^cio] In the quarter to April 2001 Cisco's sales fell by almost a third from the quarter before.
+**In the year to January 2001 Cisco's inventory, its stock of parts and equipment, more than tripled to about $2.5 billion.** By then its buyers were falling away. Many of them were new telephone companies and internet firms that had lived on money borrowed or raised on the stock market, and when both sources dried up they stopped buying, or went bust. Large companies cut their spending on equipment, and the old phone companies did too.[^cio] In the quarter to April 2001 Cisco's sales fell by almost a third from the quarter before.
 
-On 16 April 2001 Cisco told investors what that meant. Demand had "consistently exceeded expectations through most of calendar 2000, so Cisco increased inventory and capacity," its finance chief said. About 8,500 people would lose their jobs, among them 2,500 temporary and contract workers, and the excess inventory would be written off.[^april] In May it reported a loss of about $2.7 billion for the quarter, almost all of it from the write-down of about $2.2 billion and the cost of the job cuts.[^may] "We never built models to anticipate something of this magnitude," Chambers said.[^cio] By the day of the warning the share price was almost four fifths below its record.
+On 16 April 2001 Cisco told investors what that meant. Demand had "consistently exceeded expectations through most of calendar 2000, so Cisco increased inventory and capacity," its finance chief said. Jobs would be cut and the excess inventory written off.[^april] In May it reported a loss of about $2.7 billion for the quarter, almost all of it from the write-down of about $2.2 billion and the cost of the job cuts.[^may] "We never built models to anticipate something of this magnitude," Chambers said.[^cio] By the day of that April warning the share price was already almost four fifths below its record.
 
 ## Sales Grew Again, the Price Took 25 Years
 
-The business itself came through it well. Cisco had almost no debt and billions in cash, and after a year of falling sales its profits came back:
+The business itself came through the crash well. Cisco had almost no debt and billions in cash, and after a year of falling sales its profits came back:
 
 {% capture code_years %}
 ```python
@@ -110,15 +110,15 @@ eps = income["Net Income"] / income["Weighted Average Shares Diluted"]
 {% endcapture %}
 {% include ft-chart.html id="csc-years" src="/assets/data/article-charts.json" label="Revenue and net income of Cisco, fiscal 1996 to 2005 and 1996 to 2025" code=code_years mcp="What were the revenue and net income of Cisco (CSCO) in each fiscal year from 1996 to 2025?" %}
 
-The fiscal year to July 2001 ended with a loss of about $1 billion, and sales fell by about a sixth the year after. From there they grew again. The share price kept falling for another year and a half, with the rest of the technology market, and in October 2002 it stood almost 90% below the record. The S&P 500 had lost about half.
+The fiscal year to July 2001 ended with a loss of about $1 billion, and sales fell by about a sixth the year after. They stayed at that level for another year and then grew again. After the April 2001 warning the share price kept falling for another year and a half, along with the rest of the technology market. In October 2002 it stood almost 90% below the record, while the S&P 500 had lost about half.
 
-**In fiscal 2025 Cisco sold about three times as much as in fiscal 2000 and earned almost four times as much, and its share price was about where it had been in March 2000.** The price first closed above the record of March 2000 on 10 December 2025, more than 25 years later, and ended the year just below it, at about 30 times the earnings of fiscal 2025. Cisco had paid a dividend from 2011, and a shareholder who reinvested it got back to the record in August 2021. Over the same 25 years the S&P 500 rose to about four and a half times its level of the record day.
+**Cisco sold about three times as much in fiscal 2025 as in fiscal 2000 and earned almost four times as much, yet at the end of 2025 its share price was about where it had been in March 2000.** The price first closed above that record on 10 December 2025, more than 25 years later, and ended the year just below it. A shareholder who reinvested the dividends, which Cisco paid from 2011, got back there some four years sooner. The S&P 500, meanwhile, ended 2025 at about four and a half times its level of that day in March 2000.
 
-Cisco's market value in December 2025 was about $300 billion, little more than half of what it had been at the record, because it had bought back about two fifths of its shares. All of the growth in profit went to filling in the gap between what investors had paid in 2000 and what the business turned out to earn. The same happened, more briefly, to [the Nasdaq as a whole after the dot-com bubble](/articles/dot-com-bubble-2000), and Amazon went through a version of it with a fall of more than 90% ([Amazon after the dot-com crash](/articles/amazon-dot-com-crash)).
+The company as a whole was still worth far less than at the peak. Its market value in December 2025 was about $300 billion, little more than half of what it had been at the record. The share price was almost the same, but Cisco had bought back about two fifths of its shares. All that growth in profit had gone into closing the gap between what investors paid in 2000 and what the business turned out to earn. The same happened, more briefly, to [the Nasdaq as a whole after the dot-com bubble](/articles/dot-com-bubble-2000), and Amazon went through its own version, with a fall of more than 90% ([Amazon after the dot-com crash](/articles/amazon-dot-com-crash)).
 
 ## Then and Now: Micron After the Chip Shortage
 
-Micron, which makes memory chips for computers, phones and servers, went through the same mechanism two decades later. During the chip shortage of 2021 its customers bought all the memory they could get, and in 2022 they stopped buying while they used up what they had. Micron's shares closed at a record on 14 January 2022 and lost half by September. In March 2023 it wrote down $1.43 billion of inventory and reported a quarterly loss, with its chief executive saying only that "customer inventories are getting better":[^micron]
+Micron, which makes memory chips for computers, phones and servers, went through the same cycle two decades later. During the chip shortage of 2021 its customers bought all the memory they could get, and in 2022 they stopped buying while they used up what they had. Micron's shares closed at a record on 14 January 2022 and had lost half their value by September. In March 2023 it wrote down $1.43 billion of inventory and reported a loss for the quarter. Its chief executive said only that "customer inventories are getting better":[^micron]
 
 {% capture code_then_now %}
 ```python
@@ -143,7 +143,7 @@ years = pd.DataFrame({"Revenue": income["Revenue"], "Net income": income["Net In
 {% endcapture %}
 {% include ft-chart.html id="csc-then-now" src="/assets/data/article-charts.json" label="Share price of Micron and the S&P 500, 14 January 2022 = 100, 2021 to 2025, and its revenue and net income, fiscal 2020 to 2025" code=code_then_now mcp="What were the closing prices of Micron (MU) and the S&P 500 (^GSPC) on 14 January 2022, 26 September 2022, 7 March 2024 and 31 December 2025, and the revenue and net income of Micron in each fiscal year from 2020 to 2025?" %}
 
-**Micron's sales halved in the fiscal year to August 2023, and it lost almost $6 billion.** The difference with Cisco was the price paid at the top. Micron's shares had never been priced for decades of fast growth, and with orders for memory in servers for artificial intelligence coming in they were back above the record of January 2022 in March 2024. At the end of 2025 they were almost three times that record.
+**Micron's sales halved in the fiscal year to August 2023, and it lost almost $6 billion.** The difference from Cisco was the price paid at the top. Micron's shares had never been priced for decades of fast growth. Orders then came in for memory for the servers that run artificial intelligence, and in March 2024 the shares were back above their record of January 2022. At the end of 2025 they were almost three times that record.
 
 Both companies bought parts and built more while their customers were queueing, which is what a business is supposed to do. In both cases the warning showed in the balance sheet before it showed in sales, with inventory rising faster than revenue while every customer said it wanted more. That gap between inventory and sales is the series I would watch. Whether the write-down that follows costs shareholders two years or twenty-five depends mostly on what the share price had assumed before it.
 

@@ -731,8 +731,14 @@ $$
 - The Benchmark Reaction is the benchmark's return between the same dates, and the Abnormal Reaction is the Reaction minus the Benchmark Reaction (a market-adjusted return). Both need the Toolkit's `benchmark_ticker`.
 
 $$
-\text{The Analyst Optimism is} \;\frac{\frac{\text{estimate} - \text{reported}}{P \;\text{and the Forecast Error} \;\left|\text{estimate} - \text{reported}\right|}}{P},\;\; \text{with } P \text{ the share price at the close before day 0 (Frankel and Lee, 1998)}.\;\; \text{A positive optimism is a consensus that was too high};\;\; \text{scaled by the price, both compare across companies}.\;\; P \text{ is the close as traded, as the EPS of that day is: the dividend-adjusted close falls with every later dividend}.\;\; \text{It is taken in the currency and unit of the EPS, which FinancialModelingPrep publishes in dollars for a listing in dollars and in the currency the company reports in for any other listing (pounds or dollars for a London share quoted in pence), so both measures are the same with any currency of the Toolkit}.\;\; \text{A company that changed the currency it reports in has each announcement taken in the currency of the period it reports on}
+\text{Analyst Optimism} = \frac{\text{estimate} - \text{reported}}{P}
 $$
+
+$$
+\text{Forecast Error} = \frac{\left|\text{estimate} - \text{reported}\right|}{P}
+$$
+
+Where P is the share price at the close before day 0 (Frankel and Lee, 1998). A positive optimism is a consensus that was too high. Scaled by the price, both compare across companies. P is the close as traded, as the EPS of that day is, because the dividend-adjusted close falls with every later dividend. It is taken in the currency and unit of the EPS, which FinancialModelingPrep publishes in dollars for a listing in dollars and in the currency the company reports in for any other listing (pounds or dollars for a London share quoted in pence), so both measures are the same with any currency of the Toolkit. A company that changed the currency it reports in has each announcement taken in the currency of the period it reports on.
 
 - The Surprise Streak counts the announcements in a row that beat (+1, +2, ...) or missed (-1, -2, ...) the consensus, the earnings streak of Loh and Warachka (2012), who find that investors underreact to a streak of surprises of the same sign.
 

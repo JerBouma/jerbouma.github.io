@@ -26,11 +26,11 @@ cover:
 
 Six years after the Soviet Union broke up, Russia was about to have its first year of economic growth since the switch to a market economy. Inflation had come down, Russian shares and government bills drew investors from home and abroad, and by the summer of 1997 the central bank held more foreign currency than ever before.
 
-Underneath, the state was short of money. Large companies paid their taxes and energy bills late, in goods or not at all, and the government covered the gap by selling treasury bills, known by their Russian initials as GKOs, that ran for a few months and had to be sold again and again.[^kpu] A year later it stopped paying on those bills and the rouble collapsed. How does a government end up defaulting on debt in its own currency, which it could in principle simply print? I follow the episode with the exchange rates and policy rates of the Bank for International Settlements, the World Bank's commodity prices and reserve figures, the OECD's share prices and the yearly series of the Global Macro Database.
+Underneath, the state was short of money. Large companies paid their taxes and energy bills late, in goods or not at all. The government covered the gap by selling treasury bills, known by their Russian initials as GKOs. These ran for only a few months, so new ones had to be sold again and again.[^kpu] In the summer of 1998 the government stopped paying on these bills and the rouble collapsed. How does a government end up defaulting on debt in its own currency, which it could in principle simply print? I follow the episode with the exchange rates and policy rates of the Bank for International Settlements, the World Bank's commodity prices and reserve figures, the OECD's share prices and the yearly series of the Global Macro Database.
 
 ## Trouble Came From Asia and the Oil Market
 
-The first tremor came in October 1997 from the other side of the world. The Asian currency crisis, which had started in Thailand that summer, left Korean and Brazilian investors short of cash at home, and they began to sell their Russian bills. In the same weeks an IMF mission left Moscow without approving its review of Russia's programme, because the government collected too little tax. To calm the market, the Bank of Russia promised that from January 1998 the rouble would stay within 15% of 6.2 per dollar.[^kpu] Then the price of what Russia sold most of began to slide:
+The first tremor came in October 1997 from the other side of the world. The Asian currency crisis, which had started in Thailand that summer, left Korean and Brazilian investors short of cash at home, so they began to sell their Russian bills. In the same weeks a team from the International Monetary Fund (IMF) left Moscow without approving Russia's progress on its loan programme, because the government collected too little tax. To calm the market, the Bank of Russia promised that from January 1998 the rouble would stay within 15% of 6.2 per dollar.[^kpu] Then the price of Russia's biggest export, oil, began to slide:
 
 {% capture code_oil %}
 ```python
@@ -58,7 +58,7 @@ Fuels made up almost half of Russia's main exports, and oil and metals brought i
 
 ## Moscow Raised the Price of a Rouble
 
-In January investors began to complain that reform had stalled, and in March President Boris Yeltsin dismissed his prime minister, Viktor Chernomyrdin. Parliament only accepted his successor, Sergei Kiriyenko, at the third vote a month later. In May the crisis in Indonesia turned political, and for the third time in seven months investors headed for the exit. Each time, the Bank of Russia made it more expensive to borrow roubles, so that holding them would pay:
+In January investors began to complain that reform had stalled, and in March President Boris Yeltsin dismissed his prime minister, Viktor Chernomyrdin. Parliament only accepted his successor, Sergei Kiriyenko, at the third vote a month later. In May the crisis in Indonesia turned political, and for the third time in seven months investors headed for the exit. Each time, the Bank of Russia, the central bank, raised its interest rate, so that holding roubles would pay:
 
 {% capture code_defence %}
 ```python
@@ -86,13 +86,13 @@ share_fall = shares.loc["1998-08"] / shares.loc["1997-10"] - 1
 {% endcapture %}
 {% include ft-chart.html id="ru-defence" src="/assets/data/article-charts.json" label="Refinancing rate of the Bank of Russia from October 1997 to December 1998, and Russian share prices from September 1997 to December 1999" code=code_defence mcp="What was the central bank policy rate of Russia on each day from 1 October 1997 to 31 December 1998 according to the BIS, and how did the monthly OECD share price index of Russia move from September 1997 to December 1999 when October 1997 is set to 100?" %}
 
-**A rate of 150% held the rouble for a few more weeks, and by August Russian shares had lost three quarters of their value.**
+**In May the bank raised its rate to 150% to hold the rouble, and by August Russian shares had lost three quarters of their value since October 1997.**
 
-The government's own borrowing cost rose with it. The interest it had to offer on its bills climbed to a level it could not keep up, since it had to sell new ones every week to repay the old. It tried to swap them for dollar bonds that ran for years, and in July the IMF, the World Bank and Japan put together an emergency package. The IMF's part was about $11 billion, but its first payment was cut because parliament stalled on the tax measures that came with it.[^imf] In the weeks that followed investors kept taking their money out, and the central bank spent its reserves defending the band. My reading is that the help was small next to the bills coming due, although these series can't show that.
+The government's own borrowing cost rose too. It had to sell new bills every week to repay the old ones, and the interest it had to offer on them climbed higher than it could afford. It tried to swap the bills for dollar bonds that ran for years, and in July the IMF, the World Bank and Japan put together an emergency package. The IMF's part was about $11 billion, but its first payment was cut because parliament stalled on the tax measures that were a condition of the loan.[^imf] In the weeks that followed investors kept taking their money out, and the central bank spent its reserves defending the band, the range within which it had promised to keep the rouble. My reading is that the help was small next to the bills coming due, although the data I use can't show that.
 
 ## In August the Band Broke
 
-On Monday 17 August 1998 the government and the Bank of Russia gave up. The rouble bills and bonds falling due before the end of 1999 would be swapped for new paper and trading in them stopped, the band was widened, and Russian banks and companies got 90 days in which they did not have to repay their loans from abroad. Within a week Kiriyenko was dismissed, and early in September the central bank stopped defending the rouble altogether.[^kpu] The rouble, held in its band all year, gave way within weeks:
+On Monday 17 August 1998 the government and the Bank of Russia gave up. Trading in the rouble bills and bonds that fell due before the end of 1999 stopped, and they were to be swapped for new ones. The band was widened, and Russian banks and companies got 90 days in which they did not have to repay their loans from abroad. Within a week Kiriyenko was dismissed, and early in September the central bank stopped defending the rouble altogether.[^kpu] The rouble, held in its band all year, gave way within weeks:
 
 {% capture code_rouble %}
 ```python
@@ -124,15 +124,15 @@ month_end = to_2025.groupby(to_2025.index.str[:7]).last()
 {% endcapture %}
 {% include ft-chart.html id="ru-rouble" src="/assets/data/article-charts.json" label="Russian roubles per US dollar in 1998, from 1995 to 1999 and from 1995 to 2025" code=code_rouble mcp="What was the daily exchange rate of the Russian rouble against the US dollar in the BIS data from 3 January 1995 to 31 December 2025, how much of its dollar value did a rouble lose between 14 August 1998 and 31 December 1998, and how many roubles did a dollar cost on 31 December 2025?" %}
 
-**By the end of 1998 a rouble bought less than a third of what it had bought in the summer.**
+**By the end of 1998 a rouble bought less than a third of the dollars it had bought in the summer.**
 
-Anyone who earned roubles and owed dollars now owed far more. Many of the large Moscow banks were in that position, since they held government bills and had promised dollars to foreign banks, and within weeks the central bank tried to take two of them under its own management.
+Anyone who earned roubles and owed dollars now owed far more. Many of the large Moscow banks were in that position, since they held government bills and owed dollars to foreign banks, and within weeks the central bank tried to take two of them under its own management.
 
 The rouble never went back. It fell again when oil collapsed in 2014, and again after Russia invaded Ukraine in 2022. On 31 December 2025 a dollar cost about 78 roubles, against about 6 in the summer of 1998.
 
 ## The Fall of the Rouble Swelled the Debt
 
-The default itself was on rouble debt, nearly a third of it in foreign hands. Russia also owed dollars, to foreign governments, the IMF and the buyers of its new dollar bonds. Against the size of the economy, the government's debt jumped within a single year:
+The default itself was on debt in roubles, nearly a third of it held by foreigners. Russia also owed dollars, to foreign governments, the IMF and the buyers of its new dollar bonds. Against the size of the economy, the government's debt jumped within a single year:
 
 {% capture code_debt %}
 ```python
@@ -167,13 +167,13 @@ import_cover.index = import_cover.index.astype(str)
 
 **Government debt went from about half of GDP to well above the whole of it in one year.**
 
-New loans that year explain only a small part of it. Every dollar the government owed abroad now counted for three times as many roubles, while the economy measured in roubles grew only a little. The series doesn't split the debt by currency, so I can't measure this part, but the size fits.
+New loans that year explain only a small part of it. Every dollar the government owed abroad now counted for three times as many roubles, while the economy measured in roubles grew only a little. The data doesn't split the debt by currency, so I can't measure how much of the jump came from the exchange rate, but the size of the jump fits.
 
-Russia could have printed the roubles to pay its bills, but it had stopped financing itself that way in 1995 to bring inflation down,[^kpu] and my reading is that printing in 1998 would have broken the band just as surely. Before the devaluation a debt of about half of GDP had looked moderate. The weak points were how soon the rouble part fell due and how much the dollar part would grow once the rate gave way. [Mexico had been through the same sequence in 1994](/articles/tequila-crisis-1994), with short-term government paper, a fixed rate and reserves that ran out first.
+Russia could have printed the roubles to pay its bills, but it had stopped financing itself that way in 1995 to bring inflation down,[^kpu] and my reading is that printing in 1998 would have broken the band just as surely. Before the devaluation a debt of about half of GDP had looked moderate. The weak points were how soon the rouble debt fell due, and how much the dollar debt would grow in roubles once the exchange rate gave way. [Mexico had been through the same sequence in 1994](/articles/tequila-crisis-1994), with short-term government paper, a fixed rate and reserves that ran out first.
 
 ## Russian Factories Filled the Gap
 
-Shops raised their prices within weeks of the devaluation, and a year later the economy turned:
+Shops raised their prices within weeks of the rouble's fall, but in 1999 the economy turned:
 
 {% capture code_after %}
 ```python
@@ -201,11 +201,11 @@ current_account = current_account.loc["1995":"2003"]
 
 **Inflation reached 85% in 1999, and by 2000 output per person was already higher than before the crisis.**
 
-The cheap rouble made goods from abroad too expensive for most Russians, and Russian producers took their place. Next to that, oil turned: by the end of 1999 a barrel of Brent cost more than twice as much as a year before. Russia began to earn far more abroad than it spent, and its debt ratio fell almost as quickly as it had risen. Holders of the frozen bills did not share in that recovery. The foreign ones are estimated to have received about 5 cents on the dollar in the end.[^kpu]
+The cheap rouble made goods from abroad too expensive for most Russians, and Russian producers took their place. Next to that, oil turned: by the end of 1999 a barrel of Brent cost more than twice as much as a year before. Russia began to earn far more abroad than it spent. Within two years its debt, measured against the size of the economy, was back to about where it had been before the crisis. Holders of the frozen bills did not share in that recovery. The foreign ones are estimated to have received about 5 cents on the dollar in the end.[^kpu]
 
 ## Then and Now: In 2014 Oil Fell Further and Russia Did Not Default
 
-Sixteen years later the oil price fell even further than in 1998, and the rouble was [not the only oil exporter's currency to fall](/articles/oil-price-crash-2014). This time it was allowed to go from the start:
+Sixteen years later the oil price fell even further than in 1998, and the rouble was [not the only oil exporter's currency to fall](/articles/oil-price-crash-2014). This time the Bank of Russia gave way much sooner. It let the band for the rouble shift as it sold dollars, and in November 2014 it dropped the band and let the rouble float.[^cbr] Oil, the rouble, reserves and debt around those years:
 
 {% capture code_then_now %}
 ```python
@@ -245,15 +245,16 @@ crisis_years = [str(year) for year, flag in crisis.items() if flag == 1]
 {% endcapture %}
 {% include ft-chart.html id="ru-then-now" src="/assets/data/article-charts.json" label="Brent and the dollar value of the rouble from 2014 to 2016, Russia's reserves in months of imports from 1994 to 2016 and its government debt from 1992 to 2016" code=code_then_now mcp="How did the monthly average Brent crude oil price of the World Bank and the monthly average BIS exchange rate of the Russian rouble against the US dollar move from January 2014 to December 2016, how many months of imports did the reserves of Russia cover at the end of each year from 1994 to 2016, and what was its government debt as a share of GDP in each year from 1992 to 2016?" %}
 
-**When oil fell in 2014, Russia had reserves for about ten months of imports, five times the cover it had in 1997.**
+**Going into 2014, the year oil fell, Russia had reserves for about ten months of imports, five times the cover it had in 1997.**
 
 Its debt was small as well, about an eighth of GDP. The Bank of Russia raised its rate sharply in December 2014, the rouble lost more than half of its dollar value, and the government kept paying. The Global Macro Database marks one year as a sovereign debt crisis for Russia, and it is 1998.
 
-In 1998 a falling oil price met a fixed exchange rate, reserves of two months of imports and debt that had to be sold again every few months. In 2014 none of those three were there. For a commodity exporter I would therefore watch the reserves in months of imports, the share of government debt that falls due within a year, and how much of it is owed in foreign currency.
+In 1998 a falling oil price met a fixed exchange rate, reserves of two months of imports and debt that had to be sold again every few months. In 2014 oil fell too, but Russia had none of the other three. For a commodity exporter I would therefore watch the reserves in months of imports, the share of government debt that falls due within a year, and how much of it is owed in foreign currency.
 
 [^kpu]: [Homi Kharas, Brian Pinto and Sergei Ulatov, An Analysis of Russia's 1998 Meltdown (Brookings Papers on Economic Activity, 2001)](https://www.brookings.edu/articles/an-analysis-of-russias-1998-meltdown-fundamentals-and-market-signals/){:target="_blank"}
 [^chiodo]: [Abbigail Chiodo and Michael Owyang, A Case Study of a Currency Crisis: The Russian Default of 1998 (Federal Reserve Bank of St. Louis Review, 2002)](https://ideas.repec.org/a/fip/fedlrv/y2002inovp7-18nv.84no.6.html){:target="_blank"}
 [^imf]: [International Monetary Fund, press release 98/31 of 20 July 1998](https://www.imf.org/en/News/Articles/2015/09/14/01/49/pr9831){:target="_blank"}
+[^cbr]: [Bank of Russia, history of its monetary and exchange rate policy](https://www.cbr.ru/eng/dkp/about_inflation/history/){:target="_blank"}
 
 ### Data and method
 

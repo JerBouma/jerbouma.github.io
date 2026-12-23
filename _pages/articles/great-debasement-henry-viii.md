@@ -30,7 +30,7 @@ This is the story of what happened when the king decided to make more coins out 
 
 ## A King Who Paid His Wars at the Mint
 
-English silver coin had been sterling, 92.5% silver, for centuries, and people trusted a shilling to hold the silver it was supposed to. In 1544 the mint started to put less silver in each coin, and it kept cutting. After Henry died in 1547 his son Edward VI, a boy of nine, became king, and the men who ruled in his name carried on until the coins held only a quarter silver.[^mint] Somebody who brought old coin or silver to the mint got back more coins than before, each with less silver in it, and the Crown kept the rest. The face value of all the coin in England, counted as a shilling is a shilling whatever it is made of:
+English silver coin had been sterling, 92.5% silver, for centuries, and people trusted a shilling to hold the silver it was supposed to. In 1544 the mint started to put less silver in each coin, and it kept cutting. After Henry died in 1547 his son Edward VI, a boy of nine, became king, and the men who ruled in his name carried on until the coins held only a quarter silver.[^mint] Somebody who brought old coin or silver to the mint got back more coins than before, each with less silver in it, and the Crown kept the rest. The face value of all the coin in England, with a shilling counted as a shilling whatever it was made of:
 
 {% capture code_coin %}
 ```python
@@ -60,7 +60,7 @@ coin_per_head = coin_per_head.loc["1530":"1570"]
 
 **In seven years the coin in England went from about one million pounds to about two million.**
 
-For the Crown it worked like a tax that needed no vote. The historian C. E. Challis counted the mints' profit over those years at more than all the coin in England had been worth when it started, and it paid for over a third of what the wars cost.[^munro] The new coins were so thin on silver that the copper underneath wore through on the highest point of the king's portrait, which earned Henry the nickname Old Coppernose. Next to that, the extra coins did not stay in the treasury. They went out as pay for soldiers and sailors and as payment to the merchants who supplied them, and from there into the rest of the country.
+For the Crown it worked like a tax that needed no vote. The historian C. E. Challis put the mints' profit over those years at more than all the coin in England had been worth before the debasement, and that profit paid for over a third of what the wars cost.[^munro] The new coins were so thin on silver that the copper underneath wore through on the highest point of the king's portrait, which earned Henry the nickname Old Coppernose. Next to that, the extra coins did not stay in the treasury. They went out as pay for soldiers and sailors and as payment to the merchants who supplied them, and from there into the rest of the country.
 
 ## Prices Went Up and Stayed Up
 
@@ -102,13 +102,13 @@ inflation = data["Consumer price inflation"].loc["1530":"1570"]
 
 **In the 1550s the same basket cost almost three quarters more than in the ten years before the debasement.**
 
-The path was far from smooth, because a basket that is mostly food follows the harvest, and some of the worst years came after failed harvests and not after new coin. People at the time still knew where to look. "A Discourse of the Common Weal of this Realm of England", written in 1549, a year of risings in Norfolk and the West Country, and usually attributed to Sir Thomas Smith, named the debasing of the coin as the chief cause of the dearth.[^discourse] The government came round to that view. In 1551 it cut the face value of the shilling in two steps to half of what it had been, and prices fell back for a couple of years.
+The path was far from smooth, because a basket that is mostly food follows the harvest, and some of the worst years came after failed harvests and not after new coin. Still, people at the time knew where to look. "A Discourse of the Common Weal of this Realm of England", written in 1549, a year of risings in Norfolk and the West Country, and usually attributed to Sir Thomas Smith, named the debasing of the coin as the chief cause of the dearth, as high prices were then called.[^discourse] The government came round to that view. In 1551 it cut the face value of the shilling in two steps to half of what it had been, and prices fell back for a couple of years.
 
-They never fell back to where they had been before 1544. The higher level stayed, and later centuries built on top of it, very slowly at first and fast in the twentieth century. In 2025 consumer prices in the United Kingdom were more than 700 times their level of the ten years before Henry's first debased coins.
+However, prices never fell all the way back to where they had been before 1544. The higher level stayed, and later centuries built on top of it, very slowly at first and fast in the twentieth century. In 2025 consumer prices in the United Kingdom were more than 700 times their level of the ten years before Henry's first debased coins.
 
 ## Prices Followed the Number of Coins
 
-If prices had moved with the silver in a coin alone, they could have more than tripled. They rose far less, and the reason is in what money does. The stock of coin times the number of times it is spent in a year, its velocity, pays for everything the economy produces at the prices of the day. If output and velocity stay about the same, more coins can only mean higher prices. Coin, real output and the price of everything produced:
+If prices had followed only the amount of silver in each coin, they could have more than tripled. They rose far less, and the reason lies in how money works. All the coin in the country, multiplied by the number of times each coin is spent in a year (its velocity), pays for everything the economy produces at the prices of the day. If output and velocity stay about the same, more coins can only mean higher prices. Coin, real output and the price of everything produced:
 
 {% capture code_quantity %}
 ```python
@@ -147,13 +147,13 @@ share_of_output = 1.285 / data["Nominal GDP of England at market prices"].loc["1
 
 **Prices rose with the number of coins people held, and the mint had not quite doubled that number.**
 
-From the ten years before the debasement to the 1550s, the coin stock grew by about two thirds and prices almost as much, while output hardly grew and velocity ended close to where it started. Part of the new coin never stayed in England. Good old coins were melted or sent abroad, where they were worth more than their face value at home. The merchant Thomas Gresham, who handled the Crown's loans in Antwerp, wrote to Elizabeth I in 1558 that the debasement "was the occasion that all your fine gold was conveyed out of this your realm".[^gresham] Bad money driving out good was later named Gresham's law after him.
+In the 1550s the coin stock was about two thirds larger than in the ten years before the debasement, and the price of everything produced had risen almost as much, while output hardly grew and velocity ended close to where it started. Part of the new coin never stayed in England. Good old coins were melted or sent abroad, where they were worth more than their face value at home. The merchant Thomas Gresham, who handled the Crown's loans in Antwerp, wrote to Elizabeth I in 1558 that the debasement "was the occasion that all your fine gold was conveyed out of this your realm".[^gresham] Bad money driving out good was later named Gresham's law after him.
 
-The new coin also took a few years to reach prices. Money that went to soldiers and suppliers had to be spent on through the rest of the economy, and in the last years of the debasement prices still lagged behind the coin. When Elizabeth called in the base coin in 1560 and had it struck again as sterling, the coin stock shrank by about 15% within a year. Prices did not follow it down, because the coin that was left changed hands faster.
+The new coin also took a few years to reach prices. Money paid to soldiers and suppliers first had to be spent, and spent again, across the rest of the economy, and in the last years of the debasement prices still lagged behind the coin. When Elizabeth called in the base coin in 1560 and had it struck again as sterling, the coin stock shrank by about 15% within a year. Prices did not follow it down, because the coin that was left changed hands faster.
 
 ## The People on a Day Wage Paid for It
 
-The Crown gained, but somebody had to pay, and that was mostly the people who lived off a wage. The real wage is the day wage of a labourer divided by the price of the basket, so it says what a day of work bought. The second tab splits it into pay and prices:
+The Crown gained, but somebody had to pay, and that was mostly the people who lived off a wage. The real wage is the day wage of a labourer divided by the price of the basket, so it says what a day of work bought, and it moves with both pay and prices:
 
 {% capture code_wages %}
 ```python
@@ -181,11 +181,11 @@ index = index.loc["1530":"1570"]
 
 **A day of work bought almost a fifth less in the 1550s than before the debasement.**
 
-Pay did rise, but it came late. Employers raised wages only once prices had already climbed, and in the meantime a labourer's family paid more for bread with the same number of coins. The worst year was 1556, after a failed harvest on top of the higher prices, when a day of work bought less than at any time since 1370, the decades in which [the Black Death made labour scarce and doubled English real wages](/articles/black-death-economic-effects). The data cannot separate the coin from the harvest in that year.
+Pay did rise, but it came late. Employers raised wages only once prices had already climbed, and in the meantime a labourer's family paid more for bread with the same number of coins. The worst year was 1556, after two failed harvests on top of the higher prices, when a day of work bought less than at any time since 1370, in the decades when [the Black Death made labour scarce and doubled English real wages](/articles/black-death-economic-effects). The data cannot separate the coin from the harvest in that year.
 
-Wage earners made up most of the loss in the 1560s, as pay caught up. Anybody with an income fixed in money did not. A landlord on a long lease or a lender who was repaid after the debasement got the agreed number of pounds, and each pound bought not much more than half of what it had. The Crown was the largest debtor and the largest buyer in the country, so it gained on both sides.
+In the 1560s wage earners won back most of what they had lost, as pay caught up. Anybody with an income fixed in money did not. A landlord on a long lease or a lender who was repaid after the debasement got the agreed number of pounds, and each pound bought not much more than half of what it had. The Crown was the largest debtor and the largest buyer in the country, so it gained on both sides.
 
-## Then and Now: In 1696 England Took Coin Away and Prices Stayed
+## Then and Now: In 1696 England Took Coin Away and Prices Held at First
 
 A century and a half later England did the opposite. By 1695 the old hand-struck silver coins had been clipped at the edges for decades and held far less silver than their face value said. In 1696 Parliament called them in to be struck again at the full standard, with Isaac Newton newly arrived at the mint, and this time the state carried the loss.[^recoinage] Coin and consumer prices around the recoinage:
 
@@ -217,11 +217,11 @@ index = index.loc["1690":"1705"]
 {% endcapture %}
 {% include ft-chart.html id="gd-then-now" src="/assets/data/article-charts.json" label="Coin in circulation, consumer prices and the velocity of coin in England, 1690 to 1705" code=code_then_now mcp="Using the Bank of England's millennium of macroeconomic data, how did coin in circulation and the consumer price index of England change from 1690 to 1705, as an index with 1695 at 100, and what was nominal GDP of England divided by coin in circulation in each year?" %}
 
-**More than a quarter of the coin disappeared in two years, and prices still ended a little higher.**
+**More than a quarter of the coin disappeared in two years, and prices were still a little higher at the end of them.**
 
-So putting more coin into the economy had raised prices, while taking a large part of it away did not bring them down. My reading is that the two operations differ in who held the money and what they did with it. Henry spent every new coin on soldiers, ships and supplies, so it arrived in the economy as extra spending. In 1696 people handed in their coin and had to wait for the mint, and in the meantime they paid each other with credit and paper. The Bank of England had opened two years earlier, and the government issued Exchequer bills that passed from hand to hand like money.[^bills] Neither is in the coin stock. The data shows what happened in both periods, and the cause is my interpretation.
+So putting more coin into the economy had raised prices, while taking a large part of it away did not bring them down in the first years. Prices did fall from 1700, after part of the coin had come back, and from 1701 to 1705 they were well below their level of 1695. My reading is that the two operations differ in who held the money and what they did with it. Henry spent every new coin on soldiers, ships and supplies, so it arrived in the economy as extra spending. In 1696 people handed in their coin and had to wait for the mint, and in the meantime they paid each other with credit and paper. The Bank of England had opened two years earlier, and the government issued Exchequer bills that passed from hand to hand like money.[^bills] None of that credit or paper is in the coin stock. The data shows what happened in both periods, and the cause is my interpretation.
 
-For anyone who looks at a state that pays its bills with new money, the route the money takes says more than the amount created. The series to follow are the money stock at face value, the spending it pays for and velocity, because prices only move once the new money is spent. And what Henry's new money did to the price level was permanent: it was never undone, although the silver was back in the coin ten years after the last debased coins were struck.
+For anyone who looks at a state that pays its bills with new money, the route the money takes says more than the amount created. The series to follow are the money stock at face value, the spending it pays for and velocity, because prices only move once the new money is spent. And what Henry's new money did to the price level was never undone, although the silver was back in the coin ten years after the last debased coins were struck.
 
 [^mint]: [The Royal Mint, debasement and Tudor coinage](https://www.royalmint.com/collect/coin-history-and-tradition/debasement-and-tudor-coinage/){:target="_blank"}
 [^munro]: [John Munro, The Coinages and Monetary Policies of Henry VIII, summarising Challis (University of Toronto working paper 417)](https://www.economics.utoronto.ca/public/workingPapers/tecipa-417.pdf){:target="_blank"}
@@ -236,9 +236,9 @@ For anyone who looks at a state that pays its bills with new money, the route th
 
 **How the series is built:** coin in circulation is the estimate of Nuno Palma, the face value of the gold and silver coin in the country, built from mint output and benchmark counts. The consumer price index follows a basket of food, fuel and clothing, and the real consumption wage divides the day wage of labourers by it. Real GDP is rebuilt per sector from manorial, tithe, trade and probate records. Population is interpolated between benchmark years before 1541.
 
-**What I did to it:** I indexed every series to its average of 1534 to 1543, the ten years before the first debased coins were issued, and compared it with averages of ten years, because single years move with the harvest. Coin per head is the coin stock divided by the population of England, in shillings of which 20 made a pound. Velocity is nominal GDP divided by the coin in circulation. To bring the price index to 2025, I continued the value of 2016 with the yearly changes of the Global Macro Database. For the recoinage I set 1695 to 100. The silver content of the coinage, the profit of the mints and the cost of the wars are quoted from Munro's summary of Challis. None of them is in the dataset.
+**What I did to it:** I indexed every series to its average of 1534 to 1543, the ten years before the first debased coins were issued, and compared averages over ten years, because single years move with the harvest. Coin per head is the coin stock divided by the population of England, in shillings, 20 of which made a pound. Velocity is nominal GDP divided by the coin in circulation. To bring the price index to 2025, I continued the value of 2016 with the yearly changes of the Global Macro Database. For the recoinage I set 1695 to 100. The silver content of the coinage, the profit of the mints and the cost of the wars are quoted from Munro's summary of Challis. None of them is in the dataset.
 
-**Limits:** all figures are reconstructions, and the coin stock is the weakest of them. It leaves out credit, which shows up here as higher velocity. The real wage is that of a labourer paid by the day and assumes the same number of working days in every year. The harvest moves prices by 20% or more in single years, so the effect of the coin can only be read from averages. Measured from the single year 1543, prices in 1551 were 68% higher. The coin series stays near £2.0 million in 1552, so it does not show the crying down of the shilling in 1551.
+**Limits:** all figures are reconstructions, and the coin stock is the weakest of them. It leaves out credit, which shows up here as higher velocity. The real wage is that of a labourer paid by the day and assumes the same number of working days in every year. The harvest moves prices by 20% or more in single years, so the effect of the coin can only be read from averages. Measured from the single year 1543, prices in 1551 were 68% higher. The coin series stays near £2.0 million in 1552, so it does not show the cut in the face value of the shilling in 1551.
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which reads this dataset directly ([Economics docs](/projects/financetoolkit/docs/economics)). The Python button on each chart shows the code and the MCP button a question that returns the same data.
 

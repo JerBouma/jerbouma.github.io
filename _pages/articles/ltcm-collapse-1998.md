@@ -24,11 +24,13 @@ cover:
   license: "https://creativecommons.org/licenses/by-sa/4.0/"
 ---
 
-In the summer of 1998 the American economy was in its eighth year of growth, and the crisis that had run through Thailand, Indonesia and South Korea the year before seemed to have passed Wall Street by. In Greenwich, Connecticut, a hedge fund called Long-Term Capital Management (LTCM) was one of the most admired names in finance. It was started in 1994 by John Meriwether, who had run the bond arbitrage desk at Salomon Brothers, and among its partners were Myron Scholes and Robert Merton, who received the Nobel prize in economics in 1997 for their work on pricing options. In 1995 and 1996 it earned its investors more than 40% a year, and at the end of 1997 it even handed part of the money back to its outside investors.[^mcd] Within a few weeks that fund came close to failing, and the Federal Reserve came to see that as everyone's problem.
+In the summer of 1998 the American economy was in its eighth year of growth, and the crisis that had run through Thailand, Indonesia and South Korea the year before seemed to have passed Wall Street by. In Greenwich, Connecticut, a hedge fund called Long-Term Capital Management (LTCM) was one of the most admired names in finance. It was started in 1994 by John Meriwether, who had run the bond arbitrage desk at Salomon Brothers, and among its partners were Myron Scholes and Robert Merton, who received the Nobel prize in economics in 1997 for their work on pricing options.
+
+In 1995 and 1996 the fund earned its investors more than 40% a year, and at the end of 1997 it even handed part of the money back to its outside investors.[^mcd] In 1998 it took only a few weeks to bring that fund close to failure, and the Federal Reserve came to see that as everyone's problem.
 
 ## A Default in Moscow Shook Markets Far Away
 
-On 17 August 1998 Russia devalued the rouble and stopped paying on its domestic government debt. Investors who lost money there, many of them on borrowed money, had to raise cash and sold whatever they could sell elsewhere, much as they had done [after Mexico's devaluation of December 1994](/articles/tequila-crisis-1994). The S&P 500, the index of the large American companies, the VIX and the rouble from July to December 1998:
+On 17 August 1998 Russia devalued the rouble and stopped paying on its domestic government debt. Investors who lost money there, many of them on borrowed money, had to raise cash and sold whatever they could sell elsewhere, much as they had done [after Mexico's devaluation of December 1994](/articles/tequila-crisis-1994). Within weeks the S&P 500, the index of large American companies, was falling fast, and investors braced for more:
 
 {% capture code_sp500 %}
 ```python
@@ -59,13 +61,13 @@ rouble = economics.get_exchange_rates(countries=["Russia"], period="daily")
 
 **Within six weeks of its record in July the S&P 500 had lost almost a fifth of its value.**
 
-Russia's economy was small next to the American one, and share prices had started to slip before the default. What spread was the selling. A fund that lost on Russian bonds and had to give its lenders more collateral sold its Brazilian bonds, its mortgage securities or its shares, whichever found a buyer, and pushed down prices in markets that had nothing to do with Russia.
+Russia's economy was small next to the American one, and share prices had started to slip before the default. What spread was the selling. A fund that lost on Russian bonds had to give its lenders more collateral, meaning assets pledged against its loans. To raise it, the fund sold whatever found a buyer, such as Brazilian bonds, mortgage securities or shares, and that pushed down prices in markets that had nothing to do with Russia.
 
-The VIX, read from what investors pay for options that protect them, measures how much the index is expected to swing over the next month. By the end of August it had nearly tripled, and it stayed high into October.
+The VIX measures how much investors expect the index to swing over the next month, based on what they pay for options that protect them. By the end of August it had nearly tripled, and it stayed high into October.
 
 ## The Fund Bet That Small Gaps Would Close
 
-LTCM did not bet on whether share prices or interest rates would rise or fall. Most of its positions came in pairs. It bought a bond that looked cheap, usually one that was harder to trade or carried some risk of default, and sold a similar bond that looked expensive, usually a government bond that everyone wanted. It made money when the gap between the two narrowed. The extra yield on corporate bonds and the gap between old and new Treasury bonds in 1998:
+LTCM did not bet on whether share prices or interest rates would rise or fall. Most of its positions came in pairs. It bought a bond that looked cheap, usually one that was harder to trade or carried some risk of default, and sold a similar bond that looked expensive, usually a government bond that everyone wanted. It made money when the gap between the two narrowed. In 1998 the gaps between corporate and government bonds, and between old and new government bonds, moved the wrong way:
 
 {% capture code_spreads %}
 ```python
@@ -100,23 +102,23 @@ december_2025 = baa_monthly.loc["2025-12"]
 
 **When investors fled to the safest government bonds, the gaps the fund had bet on grew wider instead of smaller.**
 
-The extra yield on Baa corporate bonds, the lowest grade that still counts as investment grade, over a 10-year Treasury bond widened by about a full percentage point between July and October. Corporate bond yields hardly changed. Treasury yields fell sharply, because investors wanted the safest paper they could find. For a fund that owned the corporate bond and had sold the Treasury bond against it, every bit of that fall in Treasury yields was a loss.
+Baa is the lowest grade of corporate bond that still counts as investment grade. Between July and October the extra yield on these bonds over a 10-year Treasury bond widened by about a full percentage point. Corporate bond yields hardly changed. Treasury yields fell sharply, because investors wanted the safest paper they could find. For a fund that owned the corporate bond and had sold the Treasury bond short against it, every rise in the Treasury bond's price, which is what a falling yield means, was a loss.
 
 Inside the Treasury market the newest 30-year bond was the one everyone traded, and older bonds usually paid a little more. Buying the older bond and selling the newest one was among the fund's best-known trades. By the middle of October the older bonds paid about four times their usual extra yield.
 
-The Baa spread widened again in later crises, most of all late in 2008 during the financial crisis and again for a few weeks in March 2020. In December 2025 it averaged about 1.75 percentage points, close to the 1.7 it stood at in July 1998.
+This extra yield widened again in later crises, most of all late in 2008 during the financial crisis and again for a few weeks in March 2020. In December 2025 it averaged about 1.75 percentage points, close to the 1.7 it stood at in July 1998.
 
 ## Borrowed Money Left No Room for Error
 
-Each of these gaps was small, so the fund borrowed heavily to make them worth having. By the end of August it held more than 25 dollars of bonds, shares and other assets for every dollar of the capital it had started the year with.[^pwg] At that ratio a loss of 4% on the assets is enough to wipe out the capital, and most of its trades went wrong at the same time.
+Each of these gaps was small, so the fund borrowed heavily to make them worth betting on. By the end of August it held more than 25 dollars of bonds, shares and other assets for every dollar of the capital it had started the year with.[^pwg] At that ratio a loss of 4% on the assets is enough to wipe out the capital. And most of its trades went wrong at the same time.
 
 **In August alone the fund lost almost half of the capital it had left.**
 
-That loss raised the leverage by itself, because the assets were still there and much of the capital was not. The banks that lent to the fund and traded with it asked for more collateral, and every sale it made to meet them pushed the prices of its own positions further against it. Early in September the partners wrote to their investors that the fund had lost more than half of its value that year and that they were looking for new capital.[^mcd]
+That loss raised the leverage, the ratio of assets to capital, without the fund doing anything, because the assets were still there and much of the capital was not. The banks that lent to the fund and traded with it asked for more collateral, and every sale it made to meet them pushed the prices of its own positions further against it. Early in September the partners wrote to their investors that the fund had lost more than half of its value that year and that they were looking for new capital.[^mcd]
 
 ## Days the Risk Models Had Called Almost Impossible
 
-The fund's risk models were built on how much its positions had moved in the past. Volatility is the size of an ordinary daily move, here over the year before each day, and a day of 3 is three times as large as a normal one. The S&P 500 and the yen from July to October 1998, measured that way:
+The fund's risk models were built on how much its positions had moved in the past. Volatility is the size of an ordinary daily move, measured here over the year before each day. A day that scores 3 saw a move three times as large as an ordinary one. Measured that way, the S&P 500 and the yen had some extraordinary days between July and October 1998:
 
 {% capture code_sigma %}
 ```python
@@ -144,15 +146,17 @@ yen_sigma = yen_moves["Volatility Multiple"].loc["1998-07-01":"1998-10-30"]
 {% endcapture %}
 {% include ft-chart.html id="ltcm-sigma" src="/assets/data/article-charts.json" label="Each day's change in the S&P 500 and the yen per dollar, in units of a typical day's move, 1 July to 30 October 1998" code=code_sigma mcp="How large were the daily moves of the S&P 500 (^GSPC) and of the yen per dollar between 1 July and 30 October 1998, each divided by the standard deviation of the 252 daily changes before it, with data from 1990, and which was the largest one-day fall of the S&P 500 since 1990?" %}
 
-**The worst day, the last day of August, was almost six times as large as an ordinary move of the year before.**
+**On the worst day for shares, the last day of August, the fall was almost six times as large as an ordinary move in the year before.**
 
-One such day can be bad luck. In these weeks they came in a cluster, falls and rises alike, where in the calm years before they had been rare, so a model fed with those years put almost no weight on a stretch like this one.
+One such day can be bad luck. In these weeks they came in a cluster, falls and rises alike. In the calm years before, such days had been rare, so a model fed with those years put almost no weight on a stretch like this one.
 
-The large days also came in several markets at once, where the fund had counted on its positions moving independently. Early in October the dollar lost more than a tenth of its value against the yen in two days, the largest falls against the yen in the data since 1990, and Treasury yields jumped back up within the same week. My reading is that investors who had borrowed cheaply in yen to buy higher-yielding assets elsewhere were all getting out together. That fits the timing, but prices can't prove who was selling.
+The large days also came in several markets at once, even though the fund had counted on its positions moving independently. Early in October the dollar lost more than a tenth of its value against the yen in two days, the largest falls against the yen in the data since 1990, and Treasury yields jumped back up within the same week. My reading is that investors who had borrowed cheaply in yen to buy higher-yielding assets elsewhere were all getting out together. That fits the timing, but prices can't prove who was selling.
 
 ## Fourteen Firms Met at the New York Fed
 
-By the middle of September LTCM could no longer meet its lenders, who were also on the other side of thousands of its contracts. The New York Fed feared that in a default each of them would rush to close out its contracts and sell the collateral at once, in markets already too thin for it, and called the largest creditors together.[^mcd] On the morning of 23 September an outside investor group's offer to buy the fund lapsed, and later that day 14 banks and securities firms agreed to put in new capital in return for 90% of it.[^pwg] Alan Greenspan, the chairman of the Federal Reserve, told Congress a week later that if the failure had made markets seize up, "substantial damage could have been inflicted on many market participants, including some not directly involved with the firm".[^greenspan] The federal funds target, the Fed's main interest rate, and the shares of three of those creditors:
+By the middle of September LTCM could no longer meet its lenders' demands, and those lenders were also the other party to thousands of its contracts. The New York Fed feared that in a default each of them would rush to close out its contracts and sell the collateral at once, in markets that already had too few buyers, and called the largest creditors together.[^mcd] On the morning of 23 September an outside investor group's offer to buy the fund lapsed, and later that day 14 banks and securities firms agreed to put in new capital in return for 90% of it.[^pwg]
+
+Alan Greenspan, the chairman of the Federal Reserve, told Congress a week later that if the failure had made markets seize up, "substantial damage could have been inflicted on many market participants, including some not directly involved with the firm".[^greenspan] In the weeks that followed, the Fed lowered its main interest rate, the federal funds target, and shares in three of those creditors fell for another two weeks before they recovered:
 
 {% capture code_rescue %}
 ```python
@@ -181,15 +185,15 @@ year_end = indexed.loc["1998-12-31"] / 100 - 1
 
 **The Federal Reserve cut its interest rate three times in two months, once between its scheduled meetings.**
 
-The rescue did not end the selling straight away. Two weeks later share prices were back near their August low, and two of the three banks were worth less than half their July price. Investors could not see how much each bank had lent to funds like LTCM, so they marked all of them down.
+The rescue did not end the selling straight away. Two weeks later share prices were back near their August low, and shares in two of the three banks were worth less than half their July price. Investors could not see how much each bank had lent to funds like LTCM, so they marked all of them down.
 
 The turn came with the second cut in the middle of October, and by late November the S&P 500 was back at a record. Whether the rescue or the cheaper money did that can't be read from the data, because they came within three weeks of each other.
 
-No public money went into the fund.[^mcd] The 14 firms paid with their own money, and the loss stayed with the partners and the earlier investors, who were left with a tenth of it. Greenspan still granted in the same testimony that "the issue of moral hazard arises" whenever public involvement softens private losses.[^greenspan] When a central bank helps arrange the way out, lenders may expect the same for the next large borrower and ask less of it.
+No public money went into the fund.[^mcd] The 14 firms paid with their own money, and the loss stayed with the partners and the earlier investors, who were left with a tenth of the fund. Even so, Greenspan granted in the same testimony that "the issue of moral hazard arises" whenever public involvement softens private losses.[^greenspan] When a central bank helps arrange the way out, lenders may expect the same for the next large borrower and demand less of it.
 
 ## Then and Now: Archegos Failed and Nobody Stepped In
 
-In March 2021 another lightly supervised investor on borrowed money failed. Archegos Capital Management was the family office of Bill Hwang, which invested his own fortune. It held exposure to a handful of companies several times larger than its capital, through contracts with several banks.[^sec] When those shares fell it could not meet the margin calls, and the banks sold. Two of its holdings, two of its lenders and the S&P 500 that spring:
+In March 2021 another lightly supervised investor that relied on borrowed money failed. Archegos Capital Management was the family office of Bill Hwang, which invested his own fortune. Through contracts with several banks, it had bets on a handful of companies worth several times its own capital.[^sec] When those shares fell it could not meet the banks' margin calls, their demands for more collateral, and the banks sold. The shares Archegos held and the banks that had lent to it felt the blow that spring:
 
 {% capture code_archegos %}
 ```python
@@ -214,13 +218,13 @@ sigma = moves["Volatility Multiple"].loc["2021-03-22":"2021-04-30"]
 {% endcapture %}
 {% include ft-chart.html id="ltcm-archegos" src="/assets/data/article-charts.json" label="Daily share prices of ViacomCBS, Discovery, Credit Suisse and Nomura, and the S&P 500, 1 February to 30 April 2021, 22 March 2021 = 100" code=code_archegos mcp="What were the daily closing prices of ViacomCBS (VIAC), Discovery (DISCA), Credit Suisse (CS), Nomura (NMR) and the S&P 500 (^GSPC) from 22 March to 30 April 2021, and how much did each change between 22 and 26 March and between 22 March and 30 April?" %}
 
-**Within a week the two shares Archegos held lost roughly half their value, while the S&P 500 closed at a record.**
+**Within a week two of the shares Archegos held lost roughly half their value, while the S&P 500 closed at a record.**
 
 Credit Suisse, one of its lenders, lost about $5.5 billion on it.[^cs] The wider market barely noticed, and there was no meeting at the New York Fed and no rate cut.
 
-The leverage and the blind spot were the same as in 1998: each lender knew its own part and nobody knew the whole. Where the positions sat was different. Archegos owned a few shares, so its selling hit those shares and the banks that financed them. LTCM was in government bonds, swaps, mortgages and options in many countries, markets that other investors on borrowed money relied on too. My reading is that this is why one failure needed 14 firms and three rate cuts and the other none, although two cases can't prove it.
+The leverage and the blind spot were the same as in 1998: each lender knew its own part and nobody knew the whole. The difference was in where the positions sat. Archegos owned a few shares, so its selling hit those shares and the banks that financed them. LTCM was in government bonds, swaps, mortgages and options in many countries, markets that other investors on borrowed money relied on too. My reading is that this is why one failure was followed by a rescue by 14 firms and three rate cuts and the other by neither, although two cases can't prove it.
 
-For a repeat of 1998 I would watch the gaps between assets that should trade alike, such as old and new government bonds, because they widen when investors on borrowed money are forced out, and unusually large days in several markets within a few weeks. The leverage itself no price series shows. In both episodes it sat in contracts with the banks and was known in full only after the fund had failed.
+To spot a repeat of 1998, I would watch for unusually large days in several markets within a few weeks, and for widening gaps between assets that should trade alike, such as old and new government bonds. Those gaps widen when investors on borrowed money are forced out. No price series shows the leverage itself. In both episodes it sat in contracts with the banks, and its full size was known only after the fund had failed.
 
 [^mcd]: [William McDonough, statement before the House Committee on Banking and Financial Services, 1 October 1998](https://www.newyorkfed.org/newsevents/speeches/1998/mcd981001){:target="_blank"}
 [^greenspan]: [Alan Greenspan, testimony on private-sector refinancing of LTCM, 1 October 1998](https://www.federalreserve.gov/boarddocs/testimony/1998/19981001.htm){:target="_blank"}

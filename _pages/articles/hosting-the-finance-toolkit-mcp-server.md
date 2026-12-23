@@ -2,7 +2,7 @@
 title: How I Host the Finance Toolkit MCP Server on a Mini PC
 seo_title: "Self-Hosting an MCP Server on a Mini PC"
 date: 2026-09-28
-last_modified_at: 2026-12-12
+last_modified_at: 2026-12-23
 permalink: /articles/hosting-the-finance-toolkit-mcp-server
 excerpt: "The hosted Finance Toolkit MCP server runs on a Mini PC at home instead of in a cloud data center, inside a small Linux container managed by Proxmox, and all its traffic comes in through Cloudflare. This article walks through how that setup fits together and why it works well for an MCP server."
 description: "How the free Finance Toolkit MCP server is self-hosted on a Mini PC with Proxmox, an LXC container, Docker and Cloudflare, and what it takes to do the same."
@@ -28,15 +28,15 @@ cover:
 ---
 When people connect Claude, ChatGPT or Cursor to `https://financetoolkit.jeroenbouma.com/mcp`, they usually assume it runs on a cloud platform somewhere. However, the [Finance Toolkit MCP server](/projects/financetoolkit/mcp) runs on a Mini PC at my home, inside a Linux container managed by [Proxmox](https://www.proxmox.com/en/products/proxmox-virtual-environment/overview){:target="_blank"}, and [Cloudflare](https://www.cloudflare.com){:target="_blank"} handles everything between that container and the internet.
 
-That may sound like a hobby setup for a public service, but it suits an MCP server really well. The server needs little compute and holds no user data, and Cloudflare already provides what a public endpoint does require (TLS, protection against abuse, a stable address) for free. This article explains how the pieces fit together and what to think about if you want to host an MCP server of your own.
+That may sound like a hobby setup for a public service, but it suits an MCP server really well. The server needs little compute and holds no user data, and Cloudflare already provides for free what a public endpoint does require: TLS (the encryption behind HTTPS), protection against abuse and a stable address. This article explains how the pieces fit together and what to think about if you want to host an MCP server of your own.
 
-**The code side of the server (the router pattern behind its 22 categorical tools, the OAuth 2.1 flow and how API keys are handled) is covered under [How It Works](/projects/financetoolkit/mcp#how-it-works) on the server's page. This article is about where and how it runs.**
+**The code side of the server (the router pattern behind its 33 categorical tools, the OAuth 2.1 login flow and how API keys are handled) is covered under [How It Works](/projects/financetoolkit/mcp#how-it-works) on the server's page. This article is about where and how it runs.**
 
 ## Why Not a Cloud Platform?
 
 For this workload, running it myself has four advantages over a cloud platform, even though the server would run fine on any of them.
 
-First, the workload is small. The server does not run a language model, because the assistant on the user's side does the reasoning. It only fetches data from [Financial Modeling Prep](/fmp){:target="_blank"} and the OECD and runs pandas calculations on it, like the [worked questions in Introducing the Finance Toolkit MCP Server](/articles/introducing-the-finance-toolkit-mcp-server). That is a few hundred milliseconds of CPU per tool call, which any modern Mini PC handles easily.
+First, the workload is small. The server does not run a language model, because the assistant on the user's side does the reasoning. It only fetches data from [Financial Modeling Prep](/fmp){:target="_blank"} and the OECD and runs pandas calculations on it, like the [worked questions in Introducing the Finance Toolkit MCP Server](/articles/introducing-the-finance-toolkit-mcp-server). Each tool call takes a few hundred milliseconds of CPU, which any modern Mini PC handles easily.
 
 Next to that, the cost is predictable. A Mini PC draws only a few watts when idle and already runs other services anyway, whereas a free tool that gets popular on a pay-per-use platform can turn into a bill you did not plan for.
 
@@ -53,7 +53,7 @@ A request from an assistant to the server passes through four layers, and only t
 | Layer | What it does |
 |:---|:---|
 | **Cloudflare** | Public DNS for `financetoolkit.jeroenbouma.com`, TLS certificates, caching rules, firewall and rate limiting. The only thing the internet talks to. |
-| **Proxmox VE** | The hypervisor on the Mini PC. Runs several isolated containers and virtual machines side by side, each with its own resources. |
+| **Proxmox VE** | The hypervisor (the software that runs virtual machines and containers) on the Mini PC. Runs several isolated containers and virtual machines side by side, each with its own resources. |
 | **LXC container** | A lightweight Linux container dedicated to the MCP server, so it shares nothing with the other services on the machine. |
 | **Finance Toolkit MCP** | The server itself, running the `streamable-http` transport on port 8000 behind Cloudflare. |
 
@@ -90,11 +90,11 @@ volumes:
 
 Three settings do most of the work:
 
-- **`MCP_TRANSPORT=streamable-http`** turns the server from a local stdio process into a web service. It also switches on the OAuth routes and the middleware that requires a valid token on `/mcp`.
-- **`FT_MCP_SECRET_KEY`** is the secret used to sign every OAuth token. It belongs in an environment file on the host, never in the repository. If it changes, every issued token becomes invalid and users have to log in again, so it is set once and left alone.
+- **`MCP_TRANSPORT=streamable-http`** turns the server from a local program that only your own computer talks to (stdio) into a web service. It also switches on the OAuth routes and the middleware that requires a valid token on `/mcp`.
+- **`FT_MCP_SECRET_KEY`** is the secret used to sign every OAuth token. It belongs in an environment file on the host, never in the repository. If it changes, every issued token becomes invalid and users have to log in again, so I set it once and leave it alone.
 - **The `/health` endpoint** gives Docker a way to check that the server still answers requests, which a running process doesn't guarantee. `restart: unless-stopped` brings it back after a crash or a reboot of the Mini PC.
 
-In hosted mode, caching is also off by default, which is on purpose. Locally, the server caches downloaded data in a small SQLite database because there is only one user. On a shared server, that cache could serve one user's data, fetched with their own paid FMP plan, to someone else. That is why the hosted server fetches everything live, per request, with the caller's own key.
+Caching is also off by default in hosted mode, on purpose. Locally, the server caches downloaded data in a small SQLite database because there is only one user. On a shared server, that cache could serve one user's data, fetched with their own paid FMP plan, to someone else. That is why the hosted server fetches everything live, per request, with the caller's own key.
 
 You can run this image on any machine with Docker and have your own copy of the server in a few minutes:
 
@@ -132,7 +132,7 @@ cf-cache-status: DYNAMIC
 
 Cloudflare also takes care of several things that I would otherwise have to arrange myself:
 
-- **TLS.** Cloudflare terminates HTTPS with a certificate it renews itself. MCP clients require HTTPS for remote servers and for OAuth, so without it nothing connects.
+- **TLS.** Cloudflare handles the HTTPS connection with a certificate it renews itself. MCP clients require HTTPS for remote servers and for OAuth, so without it nothing connects.
 - **No open ports at home.** With a [Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/){:target="_blank"}, a small `cloudflared` agent next to the service opens an outbound connection to Cloudflare, and Cloudflare sends traffic back through it. Nothing on the home router needs to be forwarded, and the home IP address is never published.
 - **Protection.** Cloudflare's firewall and rate limiting stop floods and obvious abuse before they reach the Mini PC, which has far less capacity than Cloudflare's edge.
 - **No caching of answers.** Every MCP call is personal (it runs with the caller's own API key), so nothing on `/mcp` may be cached. Cloudflare leaves these requests alone and passes them straight through, which is what the `cf-cache-status: DYNAMIC` header above confirms.
@@ -161,7 +161,7 @@ The client then opens the login page, the user enters their FMP key once, and fr
 
 A public service on home hardware needs some upkeep:
 
-- **Health checks at every layer.** A restart policy brings the server back when `/health` stops answering, Proxmox can start the container automatically when the Mini PC boots, and an external uptime check on the public `/health` URL catches anything broken between Cloudflare and the container.
+- **Health checks at every layer.** Docker marks the container as unhealthy when `/health` stops answering, the restart policy brings the server back after a crash, Proxmox can start the container automatically when the Mini PC boots, and an external uptime check on the public `/health` URL catches anything broken between Cloudflare and the container.
 - **Updates in a copy first.** Proxmox makes it cheap to clone the container, try a new Finance Toolkit release there and only then swap it in. A snapshot keeps the switch reversible.
 - **Secrets outside the image.** The signing secret stays in an environment file, so the image itself can be rebuilt from the public repository at any time.
 - **Accept that it is not a data center.** A power cut or an internet outage at home takes the server down. For a free tool that is an acceptable risk, and anyone who needs guaranteed availability can run the [local server](/projects/financetoolkit/mcp#local-clients) or the Docker image on their own infrastructure.

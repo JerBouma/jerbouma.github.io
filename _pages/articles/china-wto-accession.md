@@ -2,7 +2,7 @@
 title: "China's WTO Entry: How Exports Rose to 36% of GDP"
 seo_title: "China WTO Accession Economic Impact: Exports to 36% of GDP"
 date: 2026-12-09 07:00:00 +0100
-last_modified_at: 2026-12-14
+last_modified_at: 2026-12-23
 permalink: /articles/china-wto-accession
 excerpt: "China spent almost fifteen years getting into the World Trade Organization. Once it was in, its factories changed trade for everyone else."
 description: "China's WTO accession and its economic impact: exports rose from 22% to 36% of GDP in five years, the surplus reached 10% of GDP and reserves $3.9 trillion."
@@ -55,7 +55,7 @@ That is close to Germany, a country that has lived off its exports for decades, 
 
 ## Factories Could Finally Plan Ahead
 
-Clinton was right about the American tariffs. The United States already charged China the same low rates as most other countries, and that did not change. What did change is that the low rates had been granted for one year at a time, with an often bitter debate in Washington before each renewal. Without it, the tariffs would have jumped to a far higher level. A few weeks after China joined, the low rates became permanent.
+Clinton was right about the American tariffs. The United States already charged China the same low rates as most other countries, and that did not change. What did change is that the low rates had been granted for one year at a time, with an often bitter debate in Washington before each renewal. Without a renewal, the tariffs would have jumped to a far higher level. A few weeks after China joined, the low rates became permanent.
 
 For someone about to build a factory, that makes a great difference. A production line takes years to earn back its cost, and nobody likes to build one for a market that could close next year. The economists Kyle Handley and Nuno Limão estimate that taking away this threat explains over a third of the growth in China's exports to the United States in the first half of the 2000s.[^s4] China's sales abroad grew, and so did its share of everything the world sold:
 
@@ -78,11 +78,11 @@ china_share = exports["China"] / world
 
 **China sold more abroad than Germany by 2008, and more than the United States by 2013.**
 
-You could see it in Shenzhen, next to Hong Kong, a fishing village around 1980 that had grown into a city of millions with miles of factories. Walmart ran its worldwide buying from there. The people on the production lines had mostly come from the countryside, and by the middle of the decade the factories around the Pearl River could not find enough of them, mainly because the pay was so low.
+You could see it in Shenzhen, next to Hong Kong. Around 1980 it was a fishing village, and it had since grown into a city of millions with miles of factories. Walmart ran its worldwide buying from there. The people on the production lines had mostly come from the countryside, and by the middle of the decade the factories around the Pearl River could not find enough of them, mainly because the pay was so low.
 
 American shoppers got cheaper goods, and American towns that made the same goods paid for it. David Autor, David Dorn and Gordon Hanson looked at those places and found more unemployment, lower wages and higher spending on disability and other benefits.[^s5] They put about a quarter of the decline in American factory jobs up to 2007 down to imports from China.
 
-China carried out many other reforms in these years, and it might have become a large exporter without the WTO as well. That membership sped things up is my reading, which the research supports for the trade with the United States.
+China carried out many other reforms in these years, and it might have become a large exporter without the WTO as well. My reading is that membership sped things up, and for the trade with the United States the research supports that.
 
 ## China Earned Far More Than It Spent
 
@@ -108,7 +108,7 @@ Then came the financial crisis of 2008, and customers in the United States and E
 
 ## The Central Bank Bought Dollars to Hold the Yuan Down
 
-A surplus like this tends to correct itself. Foreigners need yuan to pay for Chinese goods, the yuan becomes more expensive, and the goods with it. China did not let that happen. The central bank kept the yuan at practically the same rate to the dollar for years, and to do so it had to buy the dollars that came in. The dollars it bought piled up as reserves, while the rate to the dollar hardly moved:
+A surplus like this tends to correct itself. Foreigners need yuan to pay for Chinese goods, the yuan becomes more expensive, and so do the goods. China did not let that happen. The central bank kept the yuan at practically the same rate to the dollar for years, and to do so it had to buy the dollars that came in. Those dollars piled up in its reserves, while the rate to the dollar hardly moved:
 
 {% capture code_reserves %}
 ```python
@@ -130,11 +130,11 @@ yuan = yuan.loc["1993-01-01":"2015-12-31"].dropna()
 
 That was far more than Japan, which had been the largest holder before, and a large part of it sat in American government bonds. In that way the money Americans spent on Chinese goods partly came back to them as a loan.
 
-In Washington many politicians saw the cheap yuan as unfair, and in 2005 Congress was considering a special tariff on Chinese imports if nothing changed. That July, China let go of the fixed rate and allowed the yuan to rise by about 2%. Senator Charles Schumer, one of the loudest critics, called it a welcome "first baby step".[^s7] The yuan did keep climbing slowly in the years after, which you can see in the second tab as a falling line. The reserves went on growing even when the trade surplus had shrunk, since money also came in from foreign companies that built in China and from investors who bet on a stronger yuan.
+In Washington many politicians saw the cheap yuan as unfair, and in 2005 Congress was considering a special tariff on Chinese imports if nothing changed. That July, China let go of the fixed rate and allowed the yuan to rise by about 2%. Senator Charles Schumer, one of the loudest critics, called it a welcome "first baby step".[^s7] The yuan did keep climbing slowly in the years after. The reserves went on growing even after the surplus had shrunk, since money also came in from foreign companies that built in China and from investors who bet on a stronger yuan.
 
 ## Then and Now: Vietnam Took the Same Road
 
-Bac Ninh, just north of Hanoi, was known for its rice fields and its folk songs. Around 2008 Samsung built a phone factory there, and it became one of the busiest industrial areas of Vietnam. The country had joined the WTO in January 2007, five years after China. Vietnam's exports grew in the same way, only later:
+Bac Ninh, just north of Hanoi, was known for its rice fields and its folk songs. Around 2008 Samsung built a phone factory there, and it became one of the busiest industrial areas of Vietnam. The country had joined the WTO in January 2007, five years after China. Vietnam already exported a lot for its size, and in the years after joining that share climbed much further:
 
 {% capture code_then_now %}
 ```python
@@ -152,7 +152,7 @@ exports_to_gdp = economics.get_exports_to_gdp_ratio(countries=["Vietnam", "China
 
 The share is so much higher than China's ever was because a phone assembled in Vietnam counts in full as an export, including the screens and chips that were imported to make it.
 
-To follow a country on this road, I would start with its exports to GDP and then look at the current account, which tells you whether it spends what it earns. If the surplus keeps growing while the currency hardly moves, the central bank is probably buying dollars. In China's case that led to trouble with its largest customer, although one country is not enough to call it a rule.
+To follow a country on this road, I would start with its exports as a share of GDP and then look at the current account, which tells you whether it spends what it earns. If the surplus keeps growing while the currency hardly moves, the central bank is probably buying dollars. In China's case that led to trouble with its largest customer, although one country is not enough to call it a rule.
 
 
 

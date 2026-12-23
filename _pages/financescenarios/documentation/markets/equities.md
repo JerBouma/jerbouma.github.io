@@ -278,7 +278,7 @@ When plotted, the median and 5-95% band of each:
 
 {% include ft-chart.html id="markets-equity-index" src="/assets/data/financescenarios-guides/markets.json" label="Median and 5-95% band of the value of 100 invested in US, European and emerging-market stocks over five years" %}
 
-The same arrays give the deepest fall from a peak that each scenario goes through, the drawdown an investor has to sit out on the way. To compute it per market:
+The same arrays give each scenario's deepest fall from a peak, the maximum drawdown of the [risk metrics](/projects/financescenarios/docs/portfolio/risk). To compute it per market:
 
 ```python
 import numpy as np

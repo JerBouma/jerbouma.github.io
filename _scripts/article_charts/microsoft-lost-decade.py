@@ -98,7 +98,7 @@ def charts() -> tuple[dict, dict]:
         "subtitle": "Weekly closing prices, 27 December 1999 = 100, March 1998 to December 2016 and, in the third tab, to December 2025",
         "note": [
             "Each point is the last close of a week. The lines are set to 100 on 27 December 1999, Microsoft's highest close before 2016. The daily prices of Microsoft in the source start in February 1998.",
-            "The first tab leaves dividends out of both lines, and the S&P 500 is a price index. The second tab adds Microsoft's dividends back in, as if each one had been reinvested in the shares on the day it was paid, including the special dividend of $3 a share of November 2004.",
+            "The first tab leaves dividends out of both lines, and the S&P 500 is a price index. The second tab adds Microsoft's dividends back in, as if each one had been reinvested in the shares on the first day they traded without it, including the special dividend of $3 a share, paid in December 2004.",
             "The third tab runs the lines of the first tab on to 31 December 2025, again without dividends. It uses the closing prices of Yahoo Finance.",
         ],
         "source": NASDAQ_AND_YAHOO,

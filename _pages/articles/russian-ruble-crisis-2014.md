@@ -26,7 +26,7 @@ cover:
 
 Russia began 2014 as the host of the Winter Olympics in Sochi. Oil sold for more than $100 a barrel, and the central bank was preparing to let the rouble move more freely against other currencies. Within weeks of the Games Russia had annexed Crimea, and as the fighting in eastern Ukraine went on, the United States and Europe answered with sanctions. In the second half of the year the oil price started to fall as well.
 
-In the middle of December the Bank of Russia raised its interest rate to 17% overnight, a step that would normally stop a currency in its tracks, and that same day the rouble had its worst day in years. Why did the rate rise not work at first, and who paid for the fall in the end?
+In the middle of December the Bank of Russia raised its interest rate to 17% overnight, a step that would normally stop a currency's fall in its tracks. Yet that same day the rouble had its worst day in years. Why did the rate rise not work at first, and who paid for the fall in the end?
 
 ## The Rouble Slid All Autumn and Broke in December
 
@@ -62,7 +62,7 @@ around_december = rouble.loc["2014-11-03":"2015-01-30"]
 
 **In less than a year a rouble lost more than half of its value in dollars.**
 
-For Russians it meant that anything priced abroad, from a holiday to a foreign car, cost close to twice as many roubles as a year before. In the middle of December so many savers took their deposits out that the banks ran short of cash, a short-lived run that the International Monetary Fund describes in its report on the year.[^imf]
+For Russians it meant that anything priced abroad, from a holiday to a foreign car, cost far more roubles than a year before. In the middle of December so many savers took their deposits out that the banks ran short of cash, a short-lived run that the International Monetary Fund describes in its report on the year.[^imf]
 
 The roubles of early 2014 never came back. Even at its strongest in the following years a dollar cost about 50 roubles, and in December 2025 it cost about 78, more than twice the 33 of the end of 2013.
 
@@ -99,15 +99,15 @@ indexed = barrel.loc["2014-01":"2016-12"] / barrel.loc["2014-06"] * 100
 {% endcapture %}
 {% include ft-chart.html id="rbl-oil" src="/assets/data/article-charts.json" label="Price of a barrel of Brent in US dollars and in roubles from 2014 to 2016, and in roubles per barrel from 2012 to 2016" code=code_oil mcp="What was the monthly average price of Brent crude oil in the World Bank commodity data from January 2014 to December 2016, and what was that price in roubles when it is multiplied by the monthly average BIS exchange rate of the Russian rouble against the US dollar, with June 2014 set to 100?" %}
 
-**Paid for in roubles, a barrel lost only about a fifth of its value, where in dollars it lost more than half.**
+**Between June 2014 and January 2015 a barrel lost only about a fifth of its value in roubles, and more than half in dollars.**
 
 For an oil exporter that gap is what a floating currency is for. The Russian state taxes oil that is sold for dollars and pays its wages and pensions in roubles, so a cheaper rouble kept the budget much closer to whole than the dollar price suggests. Someone still had to carry the loss. It landed on everyone who bought imported goods with roubles, and it arrived as higher prices in the shops.
 
-How much of the fall oil explains is less clear than the chart makes it look. Christian Dreger and his co-authors relate "the bulk of the depreciation" to the oil price and find that sanctions mainly made the rouble more volatile.[^dreger] The chart shows only that the two moved together, and oil doesn't explain why the collapse came in the middle of December.
+How much of the fall oil explains is less clear than the chart makes it look. Christian Dreger and his co-authors link "the bulk of the depreciation", the fall of the rouble, to the oil price and find that sanctions mainly made the rouble more volatile.[^dreger] The chart shows only that the two moved together, and oil doesn't explain why the collapse came in the middle of December.
 
 ## Sanctions Shut the Door to Foreign Lenders
 
-The other half of the story is debt. Russian banks and companies owed foreign lenders about $730 billion at the end of 2013.[^imf] In July 2014, in response to what it called Russia's attempts to destabilise eastern Ukraine, the US Treasury barred Americans from lending for more than 90 days to Gazprombank, VEB, Rosneft and Novatek.[^treasury] Europe followed, and within a year no large state-owned Russian bank or energy company could borrow in the West for longer than a month. Whatever fell due had to be repaid in dollars, and a large part of it fell due in December. What the central bank had in reserve to meet that demand for dollars:
+The other half of the story is debt. Russian banks and companies owed foreign lenders about $730 billion at the end of 2013.[^imf] In July 2014, in response to what it called Russia's attempts to destabilise eastern Ukraine, the US Treasury barred Americans from lending for more than 90 days to Gazprombank, VEB, Rosneft and Novatek.[^treasury] Europe followed, and within a year no large state-owned Russian bank or energy company could borrow in the West for longer than a month. Loans that reached their end date now had to be repaid in dollars instead of being replaced by new ones, and a large part fell due in December. What the central bank had in reserve to meet that demand for dollars:
 
 {% capture code_reserves %}
 ```python
@@ -134,9 +134,9 @@ import_cover = import_cover.loc["2008":"2018"]
 
 **In November the central bank stopped spending its reserves on the rouble and let the market set the price.**
 
-Until then the Bank of Russia had kept the rouble within a band against a basket of dollars and euros, and sold foreign currency whenever it touched the edge. Money was leaving the country faster than at any time since the end of the 1990s, and over the year the reserves fell by about a quarter. On 10 November the bank announced that it had "abolished the exchange rate policy mechanism".[^band] From then on the price of a dollar was set by whoever needed dollars that day.
+Until then the Bank of Russia had kept the rouble within a band, a set range against a basket (a fixed mix) of dollars and euros, and sold foreign currency whenever it touched the edge. Money was leaving the country faster than at any time since the end of the 1990s, and over the year the reserves fell by about a quarter. On 10 November the bank announced that it had "abolished the exchange rate policy mechanism".[^band] From then on the price of a dollar was set by whoever needed dollars that day.
 
-That decision protected what was left of the reserves. The price was paid in the exchange rate, by every company with a dollar loan to repay in December, no lender abroad willing to roll it over and a central bank that had just stepped out of the market.
+That decision protected what was left of the reserves, and the exchange rate paid the price. Companies with dollar loans to repay in December had to find those dollars in a market the central bank had just stepped out of, with no lender abroad willing to renew the loans.
 
 ## A Rate Rise in the Middle of the Night
 
@@ -178,9 +178,9 @@ key_rate = key_rate.loc["2014-01-01":"2017-12-29"]
 
 **The rate rise alone did not stop the fall.**
 
-A higher rate makes it more attractive to hold roubles, but it does nothing about a falling oil price or a dollar loan that can't be refinanced. The IMF notes that the jump came with "a temporary drying up of liquidity in the interbank market", which eased once the other measures were announced.[^imf] The central bank lent banks dollars for longer and against more kinds of collateral. The government told five large state-owned exporters to bring their foreign assets back to where they had been in early October, which meant selling dollars, and it set money aside for the capital of the banks. Within a week a dollar was cheaper than it had been before the worst day. My reading is that the dollar loans and the exporters' sales did more for the exchange rate than the interest rate did, but the daily series can't separate them.
+A higher rate makes it more attractive to hold roubles, but it does nothing about a falling oil price or a dollar loan that can't be replaced by a new one. The IMF notes that the jump came with "a temporary drying up of liquidity in the interbank market", meaning that banks briefly had trouble borrowing from each other. This eased once the other measures were announced.[^imf] The central bank lent banks dollars for longer periods and accepted more kinds of assets as security. The government told five large state-owned exporters to bring their foreign assets back to the level of early October, which meant selling dollars. It also set money aside to strengthen the capital of the banks. Within a week a dollar was cheaper than it had been before the worst day. My reading is that the dollar loans and the exporters' sales did more for the exchange rate than the interest rate did, but the daily series can't separate them.
 
-Then the bank accepted what central banks usually fight. Prices rose quickly through the winter, pushed up by the cheaper rouble and by Russia's own ban on food imports from the countries that had imposed sanctions, which it had introduced that August. By the spring of 2015 consumer prices were about a sixth higher than a year before, and the bank was already cutting its rate. The IMF's staff saw the rise as a one-off effect and supported the cuts. It took a year and a half before the rate was back where it had been before the night of the increase, and by the end of 2017 inflation was lower than it had been before the crisis.
+Then the bank accepted what central banks usually fight, a jump in inflation. Prices rose quickly through the winter, pushed up by the cheaper rouble and by Russia's own ban on food imports from the countries that had imposed sanctions, which it had introduced that August. By the spring of 2015 consumer prices were about a sixth higher than a year before, and the bank was already cutting its rate. The IMF's staff saw the jump in prices as a one-off effect and supported the cuts. It took a year and a half before the rate was back where it had been before the night of the increase, and by the end of 2017 inflation was lower than it had been before the crisis.
 
 ## A Mild Recession for a Currency That Halved
 
@@ -227,7 +227,7 @@ debt_to_gdp.index = debt_to_gdp.index.astype(str)
 
 **Output per person fell about 2% in 2015, and by 2018 it was back above its level of 2014.**
 
-Share prices show the same split as the oil price. A Russian investor counting in roubles had lost almost nothing by the end of 2014, while in dollars the same shares were worth about two fifths less. Companies with dollar income and rouble costs were worth as many roubles as before and far fewer dollars. Abroad the cheaper rouble did the adjusting, as imports became expensive and fell and the surplus on the current account grew.
+Share prices show the same split as the oil price. Between June and the end of 2014 a Russian investor counting in roubles lost almost nothing, while in dollars the same shares lost about two fifths of their value. Companies with dollar income and rouble costs were worth as many roubles as before and far fewer dollars. Abroad the cheaper rouble did the adjusting, as imports became expensive and fell and the surplus on the current account (what the country earns abroad minus what it spends there) grew.
 
 The banks came through as well, and the IMF's verdict was that "a banking crisis was avoided".[^imf] That is a different ending from [1998, when Russia defended its exchange rate and ended up defaulting on its debt](/articles/russia-1998-default). In 2014 the exchange rate took the loss instead.
 
@@ -263,11 +263,11 @@ steps = key_rate[key_rate.diff() != 0]
 
 **This time the rouble was back at its pre-war level by early April.**
 
-The central bank raised its rate to 20%, to bring deposit rates "to levels needed to compensate for the increased depreciation and inflation risks".[^cbr2022] The interest rate was the smaller part of the recovery. In the same days a decree made exporters sell 80% of their foreign currency earnings and limited what could be moved abroad, as the Bank of Finland's institute for emerging economies describes.[^bofit] In 2014 there had been no such limits. Oil helped too, since it was rising in the spring of 2022 where it had been falling all through the second half of 2014.
+The central bank raised its rate to 20%. The aim was to bring deposit rates "to levels needed to compensate for the increased depreciation and inflation risks".[^cbr2022] The interest rate was the smaller part of the recovery. In the same days a decree made exporters sell 80% of their foreign currency earnings and limited what could be moved abroad, as the Bank of Finland's institute for emerging economies describes.[^bofit] In 2014 there had been no such limits. Oil helped too, since it was rising in the spring of 2022 where it had been falling all through the second half of 2014.
 
-That makes the two exchange rates hard to compare. The rate of 2014 was a price at which money could leave the country, and it showed what the fall in oil and the closed credit lines had cost. The rate of 2022 was set by the few who were still allowed to trade, and my reading is that the strong rouble of that summer mostly shows how few dollars were needed for imports and for moving money abroad, which the exchange rate alone can't confirm.
+That makes the two exchange rates hard to compare. The exchange rate of 2014 was a price at which money could leave the country, and it showed what the fall in oil and the closed credit lines had cost. The exchange rate of 2022 was set by the few who were still allowed to trade, and my reading is that the strong rouble of that summer mostly shows how few dollars were needed for imports and for moving money abroad, although the exchange rate alone can't confirm that.
 
-For an oil exporter with a floating currency I would therefore watch the oil price in its own currency, which shows how much of the loss the exchange rate is taking over from the budget. Next to that I would set the foreign debt of banks and companies that falls due within a year against the reserves, and look at the policy rate minus inflation, which shows whether the central bank is defending the currency or letting the price rises pass. Russia's government owed only about 15% of GDP at the end of 2014, which told very little about that December, because the debt that mattered was owed by companies.
+For an oil exporter with a floating currency I would therefore watch the oil price in its own currency, which shows how much of the loss the exchange rate is taking over from the budget. Next to that I would set the foreign debt of banks and companies that falls due within a year against the reserves, and look at the policy rate minus inflation, which shows whether the central bank is defending the currency or letting the price rises pass. Russia's government had debts of only about 15% of GDP at the end of 2014, which told very little about that December, because the debt that mattered was owed by companies.
 
 
 [^imf]: [International Monetary Fund, Russian Federation: 2015 Article IV Consultation, August 2015](https://www.imf.org/external/pubs/ft/scr/2015/cr15211.pdf){:target="_blank"}

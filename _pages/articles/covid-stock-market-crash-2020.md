@@ -4,7 +4,7 @@ date: 2027-08-24 15:00:00 +0200
 last_modified_at: 2027-04-13
 permalink: /articles/covid-stock-market-crash-2020
 excerpt: "In early 2020 a new virus closed much of the world and share prices lost a third in five weeks. By the end of that summer they were at a record again, with millions still out of work."
-description: "The Covid stock market crash of 2020 in daily data: the S&P 500 lost 33.9% in 23 trading days, faster than in 1929 or 1987, and set a new record 126 days after the old one."
+description: "The Covid stock market crash of 2020 in daily data: the S&P 500 lost 33.9% in 23 trading days, faster than in 1929 or 1987, and set a new record 126 trading days after the old one."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -55,11 +55,11 @@ rise = close.loc["2020-08-18"] / close.loc["2020-03-23"] - 1
 
 **In five weeks share prices lost a third of their value.**
 
-The bad news came from every side at once. Italy locked down the whole country, the World Health Organization called the outbreak a pandemic, and Russia and Saudi Arabia started a [price war over oil](/articles/oil-price-crash-2014) in the same days.[^who] Flights were cancelled, restaurants closed their doors and American states told people to stay home. Nobody could say how long it would last or how many companies would still be there at the end of it, and in that situation many investors simply wanted cash.
+The bad news came from every side at once. Italy locked down the whole country, the World Health Organization called the outbreak a pandemic, and Russia and Saudi Arabia started a [price war over oil](/articles/oil-price-crash-2014) in those same days.[^who] Flights were cancelled, restaurants closed their doors and American states told people to stay home. Nobody could say how long it would last or how many companies would still be there at the end of it, and in that situation many investors simply wanted cash.
 
 ## Crashes Usually Take Their Time
 
-Large falls are part of the history of the stock market, but most of them build up over a year or more, such as the one after the internet bubble or the one during the financial crisis of 2008. The three fastest since the late 1920s are the crash of 1929, which opened the Great Depression, the crash of 1987 and this one:
+Large falls are part of the history of the stock market, but most of them build up over a year or more. The fall after the internet bubble and the one during the financial crisis of 2008 are examples. Measured by how quickly the index first lost 30%, the three fastest since the late 1920s are the crash of 1929, which opened the Great Depression, the crash of 1987 and this one:
 
 {% capture code_speed %}
 ```python
@@ -176,7 +176,7 @@ highest_before = unemployment.loc[:"2020-02"].agg(["max", "idxmax"])
 
 **Within two months unemployment went from about 3.5% to almost 15%.**
 
-Nothing in this series comes close to it, the financial crisis included. Shops, hotels, restaurants and airlines let people go almost at once, since they had no customers and did not know when those would return.
+Nothing in this series comes close to that jump, the financial crisis included. Shops, hotels, restaurants and airlines let people go almost at once, since they had no customers and did not know when those would return.
 
 ## Help From Washington Turned the Market
 
@@ -205,11 +205,11 @@ change_2021 = shiller.loc["2021-12"] / shiller.loc["2019-12"] - 1
 
 **Profits fell by about a third in 2020, and share prices still ended the year higher.**
 
-Investors saw the lost year as temporary, a gap that would close once the shops opened again, and they turned out to be right. Low interest rates helped as well, because when savings and bonds pay close to nothing, shares look more attractive and profits that lie years ahead count for more. I read the timing of the turn as a sign that the measures caused it, although prices alone can't prove that.
+Investors saw the lost year as temporary, a gap that would close once the shops opened again, and they turned out to be right. Low interest rates helped as well, because when savings and bonds pay close to nothing, shares look more attractive and profits that lie years ahead count for more. I read the timing of the turn as a sign that the help from Washington caused it, although prices alone can't prove that.
 
 ## Then and Now: In 2022 Nobody Came to the Rescue
 
-Two years later the market had another large fall. The economy had reopened, people were spending again, and prices in the shops rose faster than they had in forty years, made worse by the war in Ukraine and its effect on energy. This time the central bank raised its rate to slow things down. Both falls up to their next record:
+Two years later the market had another large fall. The economy had reopened, people were spending again, and prices in the shops rose faster than they had in forty years, made worse by the war in Ukraine and its effect on energy. This time the central bank raised its rate to bring those price rises down. Both falls, each followed up to the next record:
 
 {% capture code_then_now %}
 ```python
@@ -254,7 +254,7 @@ days_of_4_percent = (changes.abs() >= 0.04).sum()
 
 **The fall of 2022 was the smaller one, and it still took four times as long to make good.**
 
-There were few dramatic days this time. Prices ground lower over most of a year, and help was not on the way, since high inflation was the very problem the central bank was trying to solve. So when share prices fall, I would look at what interest rates are doing before I look at the size of the first days. These are two episodes that differ in more than that, so I would not call it a law.
+There were few dramatic days this time. Share prices ground lower over most of a year, and help was not on the way, since high inflation was the very problem the central bank was trying to solve. So when share prices fall, I would look at what interest rates are doing before I look at the size of the first daily losses. The two episodes differ in more than interest rates, though, so I would not call it a law.
 
 
 [^italy]: [CNBC on the outbreak in Italy, 24 February 2020](https://www.cnbc.com/2020/02/24/italy-stocks-plummet-as-coronavirus-prompts-shutdown.html){:target="_blank"}

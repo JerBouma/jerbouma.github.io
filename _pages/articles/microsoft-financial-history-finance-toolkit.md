@@ -1,7 +1,7 @@
 ---
 title: How Microsoft Has Changed Since Its IPO
 date: 2026-06-14
-last_modified_at: 2026-12-12
+last_modified_at: 2026-12-22
 permalink: /articles/microsoft-financial-history-finance-toolkit
 excerpt: "Microsoft's revenue went from $198 million in 1986 to $282 billion in 2025. Under Steve Ballmer it nearly quadrupled while shareholders lost money, and forty years of financials show a different business under each chief executive."
 description: "Microsoft's financial history from its 1986 IPO to 2025: revenue growth by CEO era, margins, the balance sheet, free cash flow, ROE versus ROIC and valuation."
@@ -30,11 +30,11 @@ updates:
 
 Microsoft went public on March 13, 1986 ([Wikipedia](https://en.wikipedia.org/wiki/History_of_Microsoft){:target="_blank"}). In the fiscal year that ended that June, its revenue was $198 million. In fiscal 2025 it was $282 billion, about 1,400 times as much, and a share bought at the IPO had risen more than 5,000-fold by the end of 2025.
 
-How did the company underneath that record change? The financials show a different business under each chief executive. Under Bill Gates revenue grew 40% a year. Under Steve Ballmer it nearly quadrupled while shareholders lost money over 14 years, and under Satya Nadella Microsoft became a cloud company that spends almost a quarter of its revenue on capital expenditure. The name and the ticker stayed the same all that time, so it is easy to miss how much the growth and the return on capital changed. I use Microsoft's annual financial statements for fiscal 1986 to 2025 and its share price up to the end of 2025, both as collected by FinancialModelingPrep.
+How did the company underneath that record change? The financials show a different business under each chief executive. Under Bill Gates revenue grew 40% a year. Under Steve Ballmer it nearly quadrupled while shareholders lost money over 14 years, and under Satya Nadella Microsoft became a cloud company that spends almost a quarter of its revenue on capital expenditure. The name and the ticker stayed the same all that time, so it is easy to miss how much the growth and the return on capital changed. I use Microsoft's annual financial statements for fiscal 1986 to 2025 and its share price up to the end of 2025, both collected from FinancialModelingPrep.
 
 ## Ballmer and Nadella Grew Revenue at the Same Pace
 
-I split the forty years by CEO, with Gates until 2000, Ballmer from 2000 to 2014 and Nadella since. On a log scale the slope of a line is its growth rate, so a company growing at a steady pace draws a straight line.
+I split the forty years by chief executive (CEO), with Gates until 2000, Ballmer from 2000 to 2014 and Nadella since. On a log scale the slope of a line is its growth rate, so a company growing at a steady pace draws a straight line.
 
 Revenue and net income per fiscal year, on a log scale, where the slope flattens after 2000 and then hardly changes:
 
@@ -75,7 +75,7 @@ growth = pd.DataFrame(
 {% endcapture %}
 {% include ft-chart.html id="msft-revenue" src="/assets/data/article-charts.json" label="Microsoft revenue and net income" code=code_revenue mcp="What were Microsoft's revenue and net income in every fiscal year from 1986 to 2025?" %}
 
-The steep part of the line is the Gates era, when Windows and Office rode the spread of the PC. Microsoft was a licensing business, where another copy cost next to nothing once the software was written. After 2000 the line flattens, and from then on revenue grew at about 10% to 11% a year under both of his successors.
+The steep part of the line is the Gates era, when Windows and Office rode the spread of the PC. Microsoft was a licensing business: once the software was written, another copy cost next to nothing. After 2000 the line flattens, and from then on revenue grew at about 10% to 11% a year under both of his successors.
 
 Growth per year in each CEO era, where the shareholder return breaks away from revenue:
 
@@ -112,7 +112,7 @@ net_margin_2018_at_2017_tax_rate = tax.loc["Income Before Tax Profit Margin", "2
 
 Gross margin peaked at 92% in 1996, which is about what you would expect from a company that sells pure software. The move into hardware (Xbox, Surface), services and cloud infrastructure brought real direct costs with it, such as data centres and the power to run them. The gross margin bottomed at 64% in 2016 and has stayed below 70% since, so the cloud company runs on a structurally lower gross margin than the licensing company did.
 
-Net margin reached 41% in 2000, sat lower for most of the next two decades and was back at 36% in 2025. The two sharp dips are one-off charges: the $7.5 billion impairment of the phone business bought from Nokia in 2015 (as the 2015 Annual Report states it), and in 2018 a tax charge from the US tax reform of late 2017. Leaving those aside, the recovery comes from operating leverage. Revenue tripled between 2015 and 2025 while operating expenses grew much more slowly, so more of each extra dollar of cloud and subscription revenue was left as profit.
+Net margin reached 41% in 2000, sat lower for most of the next two decades and was back at 36% in 2025. The two sharp dips are one-off charges: the $7.5 billion impairment of the phone business bought from Nokia in 2015 (as the 2015 Annual Report states it), and in 2018 a tax charge from the US tax reform of late 2017. Leaving those aside, the recovery comes from operating leverage, which means that sales grow faster than the cost of running the company. Revenue tripled between 2015 and 2025 while operating expenses grew much more slowly, so more of each extra dollar of cloud and subscription revenue was left as profit.
 
 ## Goodwill Went From $3 Billion to $120 Billion
 
@@ -133,13 +133,13 @@ balance_sheet = balance_sheet.loc[["Cash and Short Term Investments", "Long Term
 {% endcapture %}
 {% include ft-chart.html id="msft-balance" src="/assets/data/article-charts.json" label="Microsoft cash, debt and goodwill" code=code_balance mcp="How did Microsoft's cash and short-term investments, long-term debt and goodwill change in every fiscal year from 1995 to 2025?" %}
 
-For its first two decades Microsoft built rather than bought, and it carried no long-term debt to speak of. Cash piled up to $61 billion in 2004, until a special dividend in fiscal 2005 took it down to $38 billion. The first debt arrived in 2009. Microsoft did not need the money, but borrowing at low rates to fund buybacks was cheaper than bringing cash held abroad back to the US and paying tax on it. Long-term debt peaked at $76 billion in 2017 and was down to $40 billion by 2025.
+For its first two decades Microsoft built rather than bought, and it carried no long-term debt to speak of. Cash piled up to $61 billion in 2004, until a special dividend in fiscal 2005 took it down by more than a third. The first debt arrived in 2009. Microsoft did not need the money. However, to fund share buybacks, borrowing at low rates was cheaper than bringing cash held abroad back to the US and paying tax on it. Long-term debt peaked at $76 billion in 2017 and had almost halved by 2025.
 
-**Goodwill went from $3.3 billion in 2005 to $120 billion in 2025, and most of it came under Nadella.** LinkedIn ($26 billion), Nuance ($20 billion) and Activision Blizzard ($69 billion) were the largest deals ([Wikipedia](https://en.wikipedia.org/wiki/List_of_mergers_and_acquisitions_by_Microsoft){:target="_blank"}), and each shows up as a step in the line. Activision alone accounts for the jump in fiscal 2024, which is also the main reason the cash balance fell from its 2020 level.
+**Goodwill went from $3.3 billion in 2005 to $120 billion in 2025, and most of it came under Nadella.** LinkedIn ($26 billion), Nuance ($20 billion) and Activision Blizzard ($69 billion) were the largest deals ([Wikipedia](https://en.wikipedia.org/wiki/List_of_mergers_and_acquisitions_by_Microsoft){:target="_blank"}), and each shows up as a step in the line. Activision alone accounts for the jump in goodwill in fiscal 2024, and paying for it is also the main reason the cash balance fell from its 2020 level.
 
 ## Capital Spending Rose From 6% to 23% of Revenue
 
-Microsoft's free cash flow is still growing, but a much smaller share of its operating cash is now left over. Free cash flow is the cash from operations minus capital expenditure, the money left after maintaining and expanding the asset base. It is harder to flatter than earnings, and it is what pays for dividends and buybacks.
+Microsoft produces far more free cash flow than it did ten years ago, but a much smaller share of its operating cash is now left over. Free cash flow is the cash from operations minus capital expenditure, the money left after maintaining and expanding the asset base. It is harder to flatter than earnings, and it is what pays for dividends and buybacks.
 
 Operating cash flow, capital expenditure and free cash flow at five-year intervals, where capital expenditure grows fastest after 2015:
 
@@ -158,13 +158,13 @@ cash_flow = cash_flow.loc[["Operating Cash Flow", "Capital Expenditure", "Free C
 
 Microsoft generated $72 billion in free cash flow in fiscal 2025. It comes from subscription and consumption revenue that grows without a matching rise in costs, and from customers who rarely leave once their work runs on Microsoft's software. That is my reading of it, since the cash flow statement shows how much cash came in and says nothing about why.
 
-The spending changed more than the cash coming in. Capital expenditure rose more than tenfold between 2015 and 2025, most of it on data centres for Azure and AI services, the same demand that [let NVIDIA overtake Intel among the large US chipmakers](/articles/semiconductor-sector-analysis-finance-toolkit), and went from 6% of revenue to 23%. Operating cash flow has grown fast enough to absorb it, but in 2015 about 80% of operating cash flow was left as free cash flow, and in 2025 only 53%. Whether this spending earns a return close to the old software business is the main capital allocation question for Microsoft, and the free cash flow line is where it shows first.
+The spending changed more than the cash coming in. Capital expenditure rose more than tenfold between 2015 and 2025 and went from 6% of revenue to 23%. Most of it went into data centres for Azure and AI services, the same demand that [let NVIDIA overtake Intel among the large US chipmakers](/articles/semiconductor-sector-analysis-finance-toolkit). Operating cash flow has grown fast enough to absorb it, but in 2015 about 80% of operating cash flow was left as free cash flow, and in 2025 only 53%. Whether this spending earns a return close to the old software business is the main capital allocation question for Microsoft, and the free cash flow line is where it shows first.
 
-The 23% understates the build-out, since part of Microsoft's data centre capacity comes through finance leases, which the cash flow statement leaves out of capital expenditure because no cash is paid up front. Microsoft counts them in its own figure: in the last quarter of fiscal 2025 it put capital expenditure at $24.2 billion, including $6.5 billion of finance leases, while cash paid for property and equipment was $17.1 billion ([earnings call](https://www.microsoft.com/en-us/investor/events/fy-2025/earnings-fy-2025-q4){:target="_blank"}). The lease repayments are reported under financing activities, so the usual free cash flow, operating cash flow minus capital expenditure, never counts most of that spending.
+The 23% understates the build-out, since part of Microsoft's data centre capacity comes through finance leases. These are long leases that work much like buying on credit. No cash is paid up front, so the cash flow statement leaves them out of capital expenditure. Microsoft does count them in its own figure: in the last quarter of fiscal 2025 it put capital expenditure at $24.2 billion, including $6.5 billion of finance leases, while cash paid for property and equipment was $17.1 billion ([earnings call](https://www.microsoft.com/en-us/investor/events/fy-2025/earnings-fy-2025-q4){:target="_blank"}). The lease repayments are reported under financing activities, so the usual free cash flow, operating cash flow minus capital expenditure, never counts most of that spending.
 
 ## Financing Lifted ROE and Inflation Lifted Growth
 
-A forty-year record of one company can mislead in a few ways, and the return on equity is a good example. Return on equity (ROE) and return on assets (ROA) divide net income by shareholders' equity and by total assets. Return on invested capital (ROIC) divides operating income after tax by all the capital in the business, debt plus equity. The gap between ROE and ROIC gives a rough idea of how much of the return to shareholders comes from the way the company is financed.
+A forty-year record of one company can mislead in a few ways, and the return on shareholders' money is a good example. Return on equity (ROE) and return on assets (ROA) divide net income by shareholders' equity and by total assets. Return on invested capital (ROIC) divides operating income after tax by all the capital in the business, debt plus equity. The gap between ROE and ROIC gives a rough idea of how much of the return on equity comes from the way the company is financed.
 
 Return on equity, assets and invested capital per fiscal year, with ROE pulling away from the other two after 2014:
 
@@ -183,13 +183,13 @@ returns = profitability_ratios.loc[["Return on Equity", "Return on Assets", "Ret
 
 In the early years the three lines sit close together. With no debt, an ROE of 38% in 1990 meant the business itself was that profitable, and ROIC was 35%. That changed after 2014. Debt more than tripled between 2014 and 2019 while buybacks and dividends kept the equity base from growing much, and ROE pulled away from ROIC.
 
-**In 2019 ROE was 42% and ROIC 22%, a gap of 21 percentage points that came from the way Microsoft was financed.** Since then Microsoft has paid down debt and its equity has grown with retained earnings, and by 2025 the gap had narrowed to 7.5 percentage points.
+**In 2019 ROE was 42% and ROIC 22%, a gap of about 21 percentage points that came from the way Microsoft was financed.** Since then Microsoft has paid down debt and its equity has grown with retained earnings, and by 2025 the gap had narrowed to 7.5 percentage points.
 
 That leaves an ROIC of 26% in 2025, which is high for a company of this size but below the 35% or more of 1990 to 1992. Return on assets fell as well, from 31% in 1990 to 18% in 2025, because data centres and acquisitions made the asset base much heavier than that of a software company.
 
 Single years with a one-off charge can mislead as well. In fiscal 2018 Microsoft paid 55% of its pre-tax profit in tax, against 15% the year before, because of the charge from the US tax reform. At the 2017 tax rate its net margin would have been 28% instead of 15%.
 
-The charge also reaches ratios that look unrelated. ROIC taxes operating income at that same 55% rate, so it drops to 9% in 2018, and the price-to-earnings ratio in the next chart jumps to 48 at the end of that year because the earnings fell. The Nokia write-down does the same to 2015, and any average or median over these years carries both. Fiscal 2019 errs the other way, since its tax rate of 10% flatters both ROE and ROIC in the year their gap was widest.
+The charge also reaches ratios that look unrelated. ROIC taxes operating income at that same 55% rate, so it drops to 9% in 2018. Because earnings fell, the price-to-earnings ratio in the next chart jumps to 48 at the end of that year. The Nokia write-down does the same to 2015, and any average or median over these years carries both. Fiscal 2019 errs the other way, since its tax rate of 10% flatters both ROE and ROIC in the year their gap was widest.
 
 Inflation also plays a part, since a dollar of revenue in 1986 bought far more than one in 2025. Deflated by the US consumer price index, the 1,400-fold rise in revenue becomes about 490-fold in 2025 dollars, and the 40% a year under Gates becomes 36%.
 
@@ -214,7 +214,7 @@ valuation = valuation_ratios.loc[["Price-to-Earnings", "Price-to-Free-Cash-Flow"
 {% endcapture %}
 {% include ft-chart.html id="msft-valuation" src="/assets/data/article-charts.json" label="Microsoft price-to-earnings and price-to-free-cash-flow ratios" code=code_valuation mcp="What were Microsoft's price-to-earnings and price-to-free-cash-flow ratios in every year from 1989 to 2025?" %}
 
-At the end of 2025 the shares traded at 35.5 times earnings, close to their median of 33 since 1989. The price-to-free-cash-flow ratio of 50 is far above its median of 28 and the highest since 1999. The gap between the two ratios comes from the capital spending shown earlier, which has left free cash flow behind earnings. The price-to-free-cash-flow ratio can come down because free cash flow catches up once the spending starts to pay off, or because the share price falls.
+At the end of 2025 the shares traded at 35.5 times earnings, close to their median of 33 since 1989. The price-to-free-cash-flow ratio of 50 is far above its median of 28 and the highest since 1999. The gap between the two ratios comes from the capital spending shown earlier, which has left free cash flow behind earnings. The price-to-free-cash-flow ratio can come down in two ways: free cash flow catches up once the spending starts to pay off, or the share price falls.
 
 Beta measures how much the stock moves with the S&P 500 (1 means in line). The return versus the S&P 500 is the stock's return in the year minus that of the index, in percentage points:
 
@@ -223,7 +223,7 @@ Beta measures how much the stock moves with the S&P 500 (1 means in line). The r
 | Beta | 1.15 | 1.16 | 1.28 | 1.17 | 1.19 | 0.88 |
 | Return vs S&P 500 | +24 | +24 | -10 | +32 | -12 | -2 |
 
-For most of the Nadella era the stock moved slightly more than the market. In 2025 its beta fell to 0.88, so the market treated it more like a defensive holding than before. Microsoft beat the index in three of these six years, by the most in 2023 (32 points), and lagged it in 2022 and 2024 while the business kept growing.
+For most of the Nadella era the stock moved slightly more than the market. In 2025 its beta fell to 0.88, so the market treated it more like a defensive holding than before. Microsoft beat the index in three of these six years, by the most in 2023 (32 points), and lagged it in 2022, 2024 and, slightly, 2025, while the business kept growing.
 
 From here I would watch three ratios from the charts above: capital expenditure as a share of revenue, the share of operating cash flow left as free cash flow, and ROIC. As with any company history, they describe what has happened and what the price assumes, and they are no forecast of the share price. As the Ballmer years show, a long record of growth says little on its own about the return to shareholders, which also depends on the price paid at the start, and at 50 times free cash flow that price is high by Microsoft's own standards.
 

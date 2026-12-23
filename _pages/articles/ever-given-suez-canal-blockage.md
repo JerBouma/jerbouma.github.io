@@ -24,7 +24,7 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In March 2021 the world was a year into the pandemic. People who could not travel or eat out spent their money on goods instead, and ships and ports had trouble keeping up. Many of those goods came from Asia to Europe through the Suez Canal in Egypt, the short route that the container trade has relied on ever more since it grew so quickly [after China joined the WTO in 2001](/articles/china-wto-accession). On a windy Tuesday morning that month, a single ship closed it. This is the story of what six days without the canal did to world trade, and of why a far longer disruption a few years later played out so differently.
+In March 2021 the world was a year into the pandemic. People who could not travel or eat out spent their money on goods instead, and ships and ports had trouble keeping up. Many of those goods came from Asia to Europe through the Suez Canal in Egypt, a shortcut that container shipping has relied on more and more since the trade grew so quickly [after China joined the WTO in 2001](/articles/china-wto-accession). On a windy Tuesday morning that month, a single ship closed it. This is the story of what six days without the canal did to world trade, and of why a far longer disruption a few years later played out so differently.
 
 ## A Giant Ship Ran Aground in a Dust Storm
 
@@ -54,11 +54,11 @@ catching_up = transits.loc["2021-03-30":"2021-04-11", "Total"].mean()
 
 **Within two days the traffic through the canal had all but stopped.**
 
-On an ordinary day of that winter about 55 ships went through, and on the worst day it was two. Behind the Ever Given the queue grew at both ends of the canal: tankers with oil and gas from the Middle East for Europe, bulk carriers, and container ships with the furniture, clothes and supermarket goods that China sends to Europe through the canal.[^freed] Every day the ship stayed put, the owners of those cargoes had to decide whether to keep waiting or to send their ship the long way around Africa.
+On an ordinary day of that winter about 55 ships went through the canal, and on the worst day only two did. Meanwhile a queue grew at both ends of the canal: tankers with oil and gas from the Middle East for Europe, bulk carriers, and container ships with the furniture, clothes and supermarket goods that China sends to Europe through the canal.[^freed] Every day the ship stayed put, the owners of those cargoes had to decide whether to keep waiting or to send their ship the long way around Africa.
 
 ## Tugs, Dredgers and a High Tide Set It Free
 
-Unloading the ship's containers one by one would have taken far longer, so the salvage teams tried without it. Dredgers sucked sand and mud from under the bow, tugboats pushed and pulled for five days, and on Monday 29 March, helped by the peak of the high tide, they wrenched the ship free.[^freed] By then hundreds of ships were waiting, and dozens had already set off around the Cape of Good Hope, a detour of some two weeks. A count of ships treats a small feeder and a 400-metre container ship alike, so the better measure of what waited is the cargo, which PortWatch estimates for every ship from its capacity and how deep it lies in the water. The cargo per day, and in the other tabs the running shortfall in tonnes and in ships since the ship ran aground:
+Unloading the ship's containers one by one would have taken far longer, so the salvage teams tried without it. Dredgers sucked sand and mud from under the bow, tugboats pushed and pulled for five days, and on Monday 29 March, helped by the peak of the high tide, they wrenched the ship free.[^freed] By then hundreds of ships were waiting, and dozens had already set off around the Cape of Good Hope, a detour of some two weeks. A count of ships treats a small vessel and a 400-metre container ship alike, so the better measure of what waited is the cargo, which PortWatch estimates for every ship from its capacity and how deep it lies in the water. The cargo per day, and in the other tabs how far the canal fell behind a normal stretch, in tonnes and in ships, after the Ever Given ran aground:
 
 {% capture code_backlog %}
 ```python
@@ -91,11 +91,11 @@ by_type = pd.Series({kind: shortfall(ships[kind]).loc["2021-03-29"] for kind in 
 
 **Close to six days of cargo was held up, and eleven days after the ship came free all of it had passed.**
 
-Once the canal reopened it ran far above its usual pace, with about a third more ships a day than normal for almost two weeks, and some of the busiest days in the data. The container ships went first and the tankers and bulk carriers followed. The cargo caught up a little before the number of ships did, which means that the ships let through in those days were larger or fuller than usual.
+Once the canal reopened it ran far above its usual pace, with about a third more ships a day than normal for almost two weeks, and some of the busiest days in the data. The container ships went first and the tankers and bulk carriers followed. The cargo had caught up while the number of ships was still short, which means that the ships let through in those days were larger or fuller than usual.
 
 ## A Headline Figure for Goods That Were Only Late
 
-While the ship was still stuck, a figure went around the news that the blockage held up $9.6 billion of trade a day. It came from Lloyd's List, the shipping journal, which itself called its numbers rough calculations.[^lloyds] Whatever the exact value was, those goods all reached their buyers, only later than planned, which cost their owners charter, fuel and missed deliveries, a cost that the ship counts can't measure. Most trade statistics are monthly, and there the episode is even harder to find. The average number of ships per day in each month, for the canal and for the route around the Cape:
+While the ship was still stuck, a figure went around the news that the blockage held up $9.6 billion of trade a day. It came from Lloyd's List, the shipping journal, which itself called its numbers rough calculations.[^lloyds] Whatever the exact value was, those goods all reached their buyers, only later than planned. The delay cost their owners extra ship hire, fuel and missed deliveries, which the ship counts can't measure. Most trade statistics are monthly, and there the episode is even harder to find. The average number of ships per day in each month, for the canal and for the route around the Cape:
 
 {% capture code_monthly %}
 ```python
@@ -123,7 +123,7 @@ A weak March and a strong April cancel each other out, and someone who reads onl
 
 ## The Real Strain Was Already in the Ports
 
-The ship counts show that the cargo got through. They can't show what happened when it arrived, a week late and all at once, in ports that were busy to begin with. The Global Supply Chain Pressure Index of the Federal Reserve Bank of New York measures that wider strain. It combines the cost of shipping by sea and air with the delivery times, backlogs and stocks that manufacturers report, expressed in standard deviations from its average. The index around the blockage, and since 1998 in the second tab:
+The ship counts show that the cargo got through. They can't show what happened when it arrived, a week late and all at once, in ports that were busy to begin with. The Global Supply Chain Pressure Index of the Federal Reserve Bank of New York measures that wider strain. It combines the cost of shipping by sea and air with the delivery times, backlogs and stocks that manufacturers report. It is expressed in standard deviations, a measure of how far a month lies from the long-run average, so zero is normal and a higher number means more strain. The index around the blockage, and since 1998 in the second tab:
 
 {% capture code_pressure %}
 ```python
@@ -145,7 +145,7 @@ peak = pressure.idxmax(), pressure.max()
 
 **In the month before the Ever Given ran aground, supply chains were already under more strain than in any month before 2020.**
 
-The previous high had come in the spring of 2011, after the earthquake and tsunami in Japan disrupted its factories and the suppliers around them. In 2021 the index kept rising after the blockage and only peaked at the end of the year, at more than twice its level of the month before the Ever Given ran aground. Some of the rise in the spring may well be the Ever Given's, because a week of delayed ships reached European ports in the same few days. But the index had been climbing since the autumn of 2020 and went on climbing for months after the queue at the canal was gone, and the spring of 2021 looks like the months around it. That is my reading, as a monthly index of 27 series can't separate one week at one canal from everything else that went on in 2021.
+The previous high had come in the spring of 2011, after the earthquake and tsunami in Japan disrupted its factories and the suppliers around them. In 2021 the index kept rising after the blockage and only peaked at the end of the year, at more than twice its level of the month before the Ever Given ran aground. Some of the rise in the spring may well be the Ever Given's, because a week's worth of delayed ships reached European ports within a few days. But the index had been climbing since the autumn of 2020 and went on climbing for months after the queue at the canal was gone, and the spring of 2021 looks like the months around it. That is only my reading, because a monthly index built from 27 series can't separate one week at one canal from everything else that went on in 2021.
 
 ## Then and Now: In 2024 the Ships Stayed Away for a Year
 
@@ -180,11 +180,11 @@ pressure = pressure.loc["2023-01":"2024-12"]
 
 **In 2024 the canal lost nearly half of its ships, and this time there was no queue to make up.**
 
-The ships had taken the long way round, so nothing was waiting at either end, and the Cape route carried about three quarters more ships than the year before. Most of them did not come back. In December 2025 the canal still handled little more than half the ships of 2023, and the route around Africa was still far busier than before the attacks. Over 2024 as a whole the canal missed about 12,400 ships, against a shortfall of 270 at the worst moment of the Ever Given's six days.
+The ships had taken the long way round, so nothing was waiting at either end, and the Cape route carried about three quarters more ships than the year before. Most of them did not come back. In December 2025 the canal still handled little more than half the ships of 2023, and the route around Africa was still far busier than before the attacks. Over 2024 as a whole the canal missed about 12,400 ships. At the worst moment of the Ever Given's six days, it was 270 ships behind.
 
-Yet the pressure index stayed close to its long-run average through 2024, where in 2021 it had been at a record. My reading is that the state of the system counted for more than the size of the disruption. In 2021 demand for goods was high and ports and ships were full, so there was no room to absorb a week's delay. In 2024 there were enough ships to sail the longer route. The data shows both outcomes, but it can't prove that explanation.
+Yet the pressure index stayed close to its long-run average through 2024, whereas in 2021 it had reached a record. My reading is that the state of the system counted for more than the size of the disruption. In 2021 demand for goods was high and ports and ships were full, so there was no room to absorb a week's delay. In 2024 there were enough ships to sail the longer route. The data shows both outcomes, but it can't prove that explanation.
 
-For a disruption at a chokepoint I would watch the daily transits, which show within days whether ships are waiting or leaving, and the count on the other route, which shows which of the two it is. Next to that, the pressure index from before the event gives an idea of how much slack there is to absorb it.
+For a disruption at a chokepoint, a narrow passage that many ships depend on, I would watch the daily ship counts, which show within days whether ships are waiting or leaving, and the count on the other route, which shows which of the two it is. Next to that, the pressure index from before the event gives an idea of how much slack there is to absorb it.
 
 [^aground]: [Al Jazeera, live coverage of the Suez Canal blockage, 25 March 2021](https://www.aljazeera.com/economy/2021/3/25/suez-canal-still-blocked-causing-massive-shipping-jam-live){:target="_blank"}
 [^freed]: [PBS NewsHour (Associated Press), "Giant container ship that blocked Suez Canal is set free", 29 March 2021](https://www.pbs.org/newshour/world/giant-container-ship-that-blocked-suez-canal-is-set-free){:target="_blank"}

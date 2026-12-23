@@ -30,7 +30,7 @@ What was that deal, why did so many people want a piece of it, and who was left 
 
 ## A Long War Left Britain With a Debt It Could Not Shake
 
-Britain had fought the War of the Spanish Succession from 1701 to 1714, against France and Spain, over who would sit on the Spanish throne. It paid for most of it by borrowing, often at high rates and in long annuities that the government could not pay off early when rates came down. The South Sea Company was founded in 1711 as one answer. Holders of government paper handed it in and received shares in a company with the right to trade with Spanish South America. That trade never brought in much, and the company's income was mostly the interest the government paid it. The debt the state was left with after the war:
+Britain had fought the War of the Spanish Succession from 1701 to 1714, against France and Spain, over who would sit on the Spanish throne. It paid for most of it by borrowing, often at high rates and in long annuities. These paid the lender a fixed sum every year for decades, and the government could not pay them off early when rates came down. The South Sea Company was founded in 1711 as one answer. People who had lent to the government handed in their claims and received shares in a company with the right to trade with Spanish South America. That trade never brought in much, and the company's income was mostly the interest the government paid it. When the war ended, the debt was far larger than when it began:
 
 {% capture code_debt %}
 ```python
@@ -57,13 +57,13 @@ share_of_debt = 31 / debt["Public debt"].loc["1719"]
 
 **By 1719 Britain owed more than three times what it had owed in 1700.**
 
-The ministers who ran the Treasury, Robert Walpole among them, spent the years after the war looking for ways to make that burden lighter. The problem was the expensive annuities, which ran for decades and could only be swapped for something cheaper if their owners agreed.[^velde2025] In 1720 the South Sea Company offered to do exactly that for more than half of all the debt. It would persuade the owners to trade their annuities for South Sea shares, the government would pay the company a lower rate than it had paid them, and the company would pay the state several million pounds for the privilege. The Bank of England made a rival bid, and the bidding war pushed the company to promise even more.
+The ministers who ran the Treasury, Robert Walpole among them, spent the years after the war looking for ways to make that burden lighter. The problem was these expensive annuities, which could only be swapped for something cheaper if their owners agreed.[^velde2025] In 1720 the South Sea Company offered to do exactly that for more than half of all the debt. It would persuade the owners to trade their annuities for South Sea shares, the government would pay the company a lower rate than it had paid them, and the company would pay the state several million pounds for the privilege. The Bank of England made a rival bid, and the bidding war pushed the company to promise even more.
 
 Everything depended on the share price. The company had to give every annuity owner a certain value in shares, so the higher the price, the fewer shares it needed to hand over and the more it had left to sell for cash. The directors did all they could to push it up. They sold new shares against a small first payment, and they lent buyers money with South Sea shares as security, so that the same money went round again.
 
 ## All of London Bought, and Most of It Lost
 
-The price went from about £130 early in the year to the point where the company sold its last new shares at £1,000 in the summer.[^velde2025] It pulled the Bank of England and the East India Company up with it, and dozens of smaller ventures appeared to catch some of the same enthusiasm. Then, in August, the price started to slide, and in September it fell hard:
+The price went from about £130 early in the year to £1,000 in the summer, when the company sold its last new shares.[^velde2025] The rise pulled the Bank of England and the East India Company up with it, and dozens of smaller ventures appeared to catch some of the same enthusiasm. Then, in August, the price started to slide, and in September it fell hard:
 
 {% capture code_shares %}
 ```python
@@ -148,13 +148,13 @@ index = (prices / prices.loc["1717"] * 100).loc["1715":"1725"]
 
 **In France the cost of living rose by about two-fifths in 1720, against about 5% in Britain.**
 
-The South Sea Company had no bank of its own behind it. The Bank of England was its rival, and when it was asked for help it pulled out rather than lend without limit. So in Britain the bubble stayed inside the share market, and in France it reached the price of bread. Law's system collapsed before the year was out, Law left the country, and in 1721 French prices fell back by about a quarter. That is my reading of the gap. The yearly price data shows the timing, and a single harvest can move these indices a long way, which is why the comparison with Britain and the Netherlands, which shared much of the same weather, says more than the French figure alone.
+The South Sea Company had no bank of its own behind it. The Bank of England was its rival, and when it was asked for help it pulled out rather than lend without limit. So in Britain the bubble stayed inside the share market, and in France it reached the price of bread. That is how I read the gap between the two countries. Law's system collapsed before the year was out, Law left the country, and in 1721 French prices fell back by about a quarter. The yearly price data shows the timing. A single harvest can move these indices a long way, which is why the comparison with Britain and the Netherlands, which shared much of the same weather, says more than the French figure alone.
 
 ## Parliament Punished the Directors and Kept the Savings
 
 Parliament had acted once before the crash. In June 1720 it passed what became known as the Bubble Act, which forbade raising money for a joint-stock company without a royal charter or an act of Parliament. It is often read as a move against the smaller ventures that competed with the South Sea Company for investors' money.[^harris] After the crash the mood in the country was furious. Petitions poured into the House of Commons in the spring of 1721, a committee of the Commons looked into fraud by the directors and bribes to ministers, and John Aislabie, the Chancellor of the Exchequer, was expelled from the House and sent to the Tower of London. The directors' estates were confiscated to compensate the victims, although they did not raise nearly enough.[^velde2025]
 
-Walpole, by then back in charge of the Treasury, tried to save what the scheme had done for the public finances. Parliament let the company off most of the payment it had promised the state, after a close vote, but the annuities that had been swapped for shares stayed swapped, at the lower rate. What the government paid when it borrowed for the long term in those years, next to the rate at which the Bank of England lent:
+Walpole, by then back in charge of the Treasury, tried to save what the scheme had done for the public finances. Parliament let the company off most of the payment it had promised the state, after a close vote, but the annuities that had been swapped for shares stayed swapped, at the lower rate. The public finances came out of it better than the shareholders did:
 
 {% capture code_yields %}
 ```python
@@ -178,11 +178,11 @@ chart = rates[["Long-term yield", "Bank Rate"]].loc["1703":"1740"]
 {% endcapture %}
 {% include ft-chart.html id="ssb-yields" src="/assets/data/article-charts.json" label="Yield on long-term government debt and Bank Rate in Britain, per year, 1703 to 1740" code=code_yields mcp="What were the yield on long-term government bonds, Bank Rate and the public sector debt of the United Kingdom in each year from 1719 to 1726 according to the Bank of England's millennium of macroeconomic data?" %}
 
-**The government paid more to borrow for one year, and from 1722 it borrowed more cheaply than before the bubble.**
+**For one year the government paid more to borrow, and from 1722 it borrowed more cheaply than before the bubble.**
 
 A lender to the British state in 1722 saw a government that owed about as much as before, at a lower rate. The other outcome is a state that loses its lenders as well, as in [Mexico's peso crisis of December 1994](/articles/tequila-crisis-1994).
 
-The Bubble Act stayed in force for more than a century, until it was repealed in 1825. That fits the long flat stretch in British share prices after 1722, although the yearly data can't show how much of that was the act.
+The Bubble Act stayed in force for more than a century, until it was repealed in 1825. That fits the long flat stretch in British share prices after 1722, although the yearly data can't show how much of that was due to the Act.
 
 ## Then and Now: The Railways Left Something Behind
 
@@ -223,9 +223,9 @@ back = later[later > data["Share prices"].loc["1846"]].index[0]
 {% endcapture %}
 {% include ft-chart.html id="ssb-then-now" src="/assets/data/article-charts.json" label="Index of share prices in Britain by years since 1719 and since 1842, with the first year at 100, and the yield on long-term government debt in the same years" code=code_then_now mcp="What were the index of share prices and the yield on long-term government bonds in the Bank of England's millennium of macroeconomic data in each year from 1842 to 1852, how much did share prices rise between 1842 and 1846 and fall between 1846 and 1849, and how does that compare with 1719 to 1729?" %}
 
-**The railway boom lifted share prices by about three-fifths and gave back only a part of it.** Within five years prices were above the peak again, where the level of 1720 had taken 120 years. The government's cost of borrowing rose a little and was back where it started within a few years.
+**The railway boom lifted share prices by about three-fifths and gave back only about half of that rise.** Within five years prices were above the peak again, whereas getting back to the level of 1720 had taken 120 years. The government's cost of borrowing rose a little and was back where it started within a few years.
 
-The two indices are not built the same way, and railway shares alone fell much further than the broad index. But the difference in kind is real as well. The money raised in the 1840s was spent on track and stations that kept earning after their first shareholders had lost. The South Sea Company had raised its money against government debt that already existed, and when the price fell there was nothing new underneath it.
+The two indices are not built the same way, and railway shares alone fell much further than the broad index. Still, there is also a real difference in kind. The money raised in the 1840s was spent on track and stations that kept earning after their first shareholders had lost. The South Sea Company had raised its money against government debt that already existed, and when the price fell there was nothing new underneath it.
 
 Two episodes prove little. Together with Paris in 1720, they do suggest that the damage a share bubble does outside the share market depends on who is left with the loss, and on whether money is printed to keep the price up. For anyone looking at a boom that is tied to public debt, the series to watch next to the share price are the yield on long-term government debt and consumer prices. As long as those two stay calm while shares fall, the loss is staying with the shareholders.
 

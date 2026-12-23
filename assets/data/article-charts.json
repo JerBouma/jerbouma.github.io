@@ -3398,8 +3398,7 @@
       "2022",
       "2023",
       "2024",
-      "2025",
-      "2026"
+      "2025"
      ],
      "format": "percent",
      "series": [
@@ -3411,9 +3410,8 @@
         0.047,
         0.08,
         0.0412,
-        0.0299,
-        0.0185,
-        0.0205
+        0.0295,
+        0.0263
        ]
       },
       {
@@ -3424,9 +3422,8 @@
         0.0314,
         0.0687,
         0.0595,
-        0.0237,
-        0.0203,
-        0.0195
+        0.0226,
+        0.0217
        ]
       },
       {
@@ -3437,9 +3434,8 @@
         0.0164,
         0.0522,
         0.0488,
-        0.0231,
-        0.0164,
-        0.0177
+        0.02,
+        0.0094
        ]
       },
       {
@@ -3450,9 +3446,8 @@
         0.0187,
         0.082,
         0.0562,
-        0.0127,
-        0.0214,
-        0.02
+        0.0098,
+        0.0153
        ]
       },
       {
@@ -3463,15 +3458,14 @@
         0.0268,
         0.1,
         0.0384,
-        0.0317,
-        0.0234,
-        0.02
+        0.0335,
+        0.032
        ]
       }
      ]
     },
     {
-     "label": "Policy rate (annual average)",
+     "label": "Policy rate (year-end)",
      "type": "line",
      "title": "",
      "x": [
@@ -3494,19 +3488,19 @@
         0.0438,
         0.0538,
         0.0438,
-        0.0426
+        0.0362
        ]
       },
       {
        "name": "ECB (deposit rate)",
        "data": [
-        -0.0045,
         -0.005,
         -0.005,
-        0.0044,
-        0.0362,
-        0.0381,
-        0.0288
+        -0.005,
+        0.02,
+        0.04,
+        0.03,
+        0.02
        ]
       }
      ]
@@ -3534,20 +3528,20 @@
         -0.0458,
         -0.0362,
         0.0126,
-        0.0139,
-        0.0241
+        0.0143,
+        0.0099
        ]
       },
       {
        "name": "Germany",
        "data": [
-        -0.018,
+        -0.0185,
         -0.0101,
         -0.0364,
-        -0.0643,
-        -0.0233,
-        0.0144,
-        0.0085
+        -0.0487,
+        -0.0195,
+        0.0074,
+        -0.0017
        ]
       }
      ]
@@ -7730,7 +7724,7 @@
   },
   "fdb-sp500-tr": {
    "type": "line",
-   "title": "100 invested in January 2016",
+   "title": "100 invested on January 8, 2016",
    "x": [
     "2016-01-08",
     "2016-01-15",
@@ -15125,38 +15119,42 @@
   },
   "mcpi-chips-growth": {
    "type": "hbar",
-   "title": "Growth of $1 since the end of 2015",
+   "title": "Growth of $1 since the start of 2015",
    "x": [
     "NVDA",
     "AMD",
     "AVGO",
-    "AMAT",
     "TSM",
     "ASML",
+    "AMAT",
     "TXN",
-    "QCOM",
     "S&P 500 (SPY)",
+    "QCOM",
     "INTC"
    ],
    "series": [
     {
      "name": "Growth of $1",
      "data": [
-      286.29,
-      211.12,
-      31.95,
-      28.02,
-      23.87,
-      21.51,
-      7.03,
-      4.73,
-      4.54,
-      3.78
+      280.45,
+      176.82,
+      51.1,
+      20.46,
+      14.09,
+      13.85,
+      7.54,
+      4.32,
+      3.04,
+      2.04
      ]
     }
    ],
    "format": "multiple",
-   "highlight": 8
+   "highlight": 7,
+   "source": "Finance Toolkit, share prices from FinancialModelingPrep, closes to 22 December 2026",
+   "note": [
+    "Each line is the cumulative return from the first trading day of 2015 (2 January 2015) to the close of 22 December 2026, with dividends included. A dollar at the start of 2015 is worth $280 in Nvidia's shares and $4.32 in the S&P 500 (SPY)."
+   ]
   },
   "mcpi-chips-value": {
    "type": "scatter",
@@ -15169,52 +15167,57 @@
    "points": [
     {
      "name": "NVDA",
-     "x": 34.24,
+     "x": 34.147,
      "y": 0.667
     },
     {
      "name": "AMD",
-     "x": 52.15,
+     "x": 51.604,
      "y": 1.6433
     },
     {
      "name": "AVGO",
-     "x": 50.19,
+     "x": 53.789,
      "y": 2.8624
     },
     {
      "name": "TSM",
-     "x": 17.91,
-     "y": 0.5671,
+     "x": 17.894,
+     "y": 0.5149,
      "pos": "left"
     },
     {
      "name": "ASML",
-     "x": 28.02,
-     "y": 0.445
+     "x": 29.011,
+     "y": 0.3463
     },
     {
      "name": "AMAT",
-     "x": 23.69,
+     "x": 21.012,
      "y": 0.0064,
      "pos": "bottom"
     },
     {
      "name": "QCOM",
-     "x": 13.94,
+     "x": 13.675,
      "y": -0.4413
     },
     {
      "name": "TXN",
-     "x": 20.94,
+     "x": 21.055,
      "y": 0.0483,
      "pos": "left"
     },
     {
      "name": "INTC",
-     "x": 23.56,
-     "y": -0.9875
+     "x": 19.515,
+     "y": 0.9866
     }
+   ],
+   "source": "Finance Toolkit, statements and share prices from FinancialModelingPrep, retrieved 23 December 2026",
+   "note": [
+    "Share prices are the close on or before each company's fiscal 2025 year end, not the current price. Year ends range from 2 November 2025 for Broadcom to 25 January 2026 for Nvidia.",
+    "EPS growth is fiscal 2025 against fiscal 2024, divided by the size of the 2024 figure, so a shrinking loss counts as growth. Intel's loss per share fell from $4.38 to $0.06, which gives +98.7%."
    ]
   },
   "mcpi-chips-multiples": {
@@ -15235,33 +15238,38 @@
     {
      "name": "P/E",
      "data": [
-      38.0,
-      80.8,
-      72.2,
-      28.2,
-      36.8,
-      29.6,
-      33.6,
-      31.3,
+      38.3,
+      81.1,
+      77.6,
+      28.8,
+      38.2,
+      26.4,
+      33.7,
+      31.9,
       null
      ]
     },
     {
      "name": "EV/EBITDA",
      "data": [
-      34.2,
-      52.1,
-      50.2,
+      34.1,
+      51.6,
+      53.8,
       17.9,
-      28.0,
-      23.7,
-      13.9,
-      20.9,
-      23.6
+      29.0,
+      21.0,
+      13.7,
+      21.1,
+      19.5
      ]
     }
    ],
-   "format": "multiple"
+   "format": "multiple",
+   "source": "Finance Toolkit, statements and share prices from FinancialModelingPrep, retrieved 23 December 2026",
+   "note": [
+    "Share prices are the close on or before each company's fiscal 2025 year end, as in the chart above. Intel's year ended on 27 December 2025, so its price is the close of 26 December 2025.",
+    "Intel's P/E is left empty. Its loss of $0.06 per share gives a P/E of -614, which says nothing about its value."
+   ]
   },
   "mcpi-chips-margin": {
    "type": "line",
@@ -15291,7 +15299,7 @@
       0.4953,
       0.4263,
       0.4568,
-      0.5082
+      0.5083
      ]
     },
     {
@@ -15307,7 +15315,7 @@
     {
      "name": "ASML",
      "data": [
-      0.3512,
+      0.3627,
       0.307,
       0.3281,
       0.3192,
@@ -15335,7 +15343,11 @@
      ]
     }
    ],
-   "format": "percent"
+   "format": "percent",
+   "source": "Finance Toolkit, income statements from FinancialModelingPrep, fiscal 2021 to 2025",
+   "note": [
+    "Operating income divided by revenue. Fiscal years are aligned to the calendar year they mostly fall in, and the statements of ASML and TSMC are converted to US dollars, as in the other charts."
+   ]
   },
   "mcpi-eu-rsi": {
    "type": "line",
@@ -17530,6 +17542,7 @@
   "axon-ft-profit": {
    "type": "line",
    "title": "Gross and operating margin, ROE and ROIC, 2021 to 2025",
+   "note": ["ROE here divides by the average equity of the year, and ROIC by the average equity plus debt. FMP's ROE uses equity at the end of the year and FMP calculates ROIC its own way, so its 2025 figures in the key metrics chart (3.9% and −1.1%) differ."],
    "x": [
     "2021",
     "2022",

@@ -23,11 +23,11 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-For years cocoa was one of the quieter things to follow on a commodity screen. A kilogram of beans cost about two dollars, give or take a little, and the chocolate makers that buy most of the world's crop planned their prices and promotions around that. The largest supplier by far is Côte d'Ivoire, where the government sells the harvest forward and tells farmers at the start of each season what they will be paid. This is the story of what one poor harvest there did to the price of a crop that grows in so few places, and of who ended up paying for it.
+For years cocoa was one of the quieter things to follow on a commodity screen. A kilogram of beans cost somewhere between two and three dollars, and the chocolate makers that buy most of the world's crop planned their prices and promotions around that. The largest supplier by far is Côte d'Ivoire, where the government sells the harvest in advance and tells farmers at the start of each season what they will be paid. This is the story of what one poor harvest there did to the price of a crop that grows in so few places, and of who ended up paying for it.
 
 ## One Wet Season in West Africa
 
-The trouble started with the weather. Heavy rains linked to El Niño, the warming of the Pacific that upsets weather far beyond it, fell on the cocoa regions of Côte d'Ivoire, and the World Bank's commodity economists put the shortfall in the harvest down to them.[^rains] Disease spread in the wet orchards as well, and by the spring of 2024 the Ivorian authorities had sold far less of the main crop forward than in a usual year.[^ivory] Over 2023 the price crept up, and early in 2024 it passed the record set in the summer of 1977, the peak of the last great cocoa boom, after which it climbed far faster. The monthly average price of cocoa since 2020:
+The trouble started with the weather. Heavy rains linked to El Niño, the warming of the Pacific that upsets weather far beyond it, fell on the cocoa regions of Côte d'Ivoire, and the World Bank's commodity economists put the shortfall in the harvest down to them.[^rains] Disease spread in the wet orchards as well, and by the spring of 2024 the Ivorian authorities had sold far less of the main crop in advance than in a usual year.[^ivory] Over 2023 the price crept up, and early in 2024 it passed the record set in the summer of 1977, the peak of the last great cocoa boom, after which it climbed far faster. The monthly average price of cocoa since 2020:
 
 {% capture code_price %}
 ```python
@@ -57,11 +57,11 @@ record_before_2023 = cocoa.loc[:"2022-12", "Cocoa"].agg(["idxmax", "max"])
 
 **In little more than two years cocoa became about four times as expensive.**
 
-The factories that grind beans into cocoa butter and powder did not cut back at the same pace, because the chocolate in the shops had been planned and sold long before. So the world used more cocoa than it grew, and the difference came out of the warehouses. By the end of the season the stocks held against a year's grinding were the thinnest the International Cocoa Organization had seen in 45 years.[^icco-aug] With so little left to draw on, the price had to rise until somebody used less, and people who make chocolate do not use less quickly. The climb came in two waves: one in the spring of 2024 that more than doubled the price in a few months, and a second one in the autumn that ran to the high of January 2025.
+The world harvest of the season from October 2023 to September 2024 was about 13% smaller than the one before. The factories that grind beans into cocoa butter and powder did not cut back as fast, because the chocolate in the shops had been planned and sold long before. So the world used more cocoa than it grew, and the difference came out of the warehouses. By the end of the season the stocks, measured against the beans ground in a year, were the thinnest the International Cocoa Organization had seen in 45 years.[^icco-aug] With so little left to draw on, the price had to rise until somebody used less, and people who make chocolate do not use less quickly. The climb came in two waves: one in the spring of 2024 that more than doubled the price in a few months, and a second one in the autumn that ran to the high of January 2025.
 
 ## A Rise That Belonged to Cocoa Alone
 
-A price that rises this much raises the question whether it was really about cocoa, or about something wider, such as a weak dollar or money flowing into farm commodities in general. Coffee and sugar are the natural comparison: tropical crops, traded on the same exchanges and bought by the same food companies. All three, each against its own average of 2022:
+After a rise this large, the question is whether it was really about cocoa, or about something wider, such as a weak dollar or money flowing into farm commodities in general. Coffee and sugar are the natural comparison: tropical crops, traded on the same exchanges and bought by the same food companies. All three, each against its own average of 2022:
 
 {% capture code_softs %}
 ```python
@@ -85,13 +85,13 @@ december_2025 = index.loc["2025-12"]
 
 **Coffee and sugar, bought by the same food companies, did not follow.**
 
-Sugar ended up cheaper than it had been before cocoa began to rise. Coffee did climb to a record of its own, but more than a year later and to a much smaller degree, with problems in its own growing regions. That points back to how cocoa is grown. A young cocoa tree needs several years before it carries a full crop, so a high price cannot bring new beans within a season the way it can for wheat or maize.
+Sugar ended up cheaper than it had been before cocoa began to rise. Coffee did climb to a record of its own, with problems in its growing regions. But it rose above its level of 2022 more than a year after cocoa had, and by much less. That points back to how cocoa is grown. A young cocoa tree needs several years before it carries a full crop, so a high price cannot bring new beans within a season the way it can for wheat or maize.
 
-Next to that, the farmers in the largest producing country did not see the world price. In April 2024, with the price in London and New York already near four times its old level, the government of Côte d'Ivoire raised the farm gate price for the smaller mid-season crop by half, to a level its minister called the highest in the history of the sector.[^ivory] A farmer paid half more has far less reason to plant new trees or spend on fertiliser than one paid four times as much. That is my reading of why the market price had to do all the work, although the data here only shows prices and says nothing about what farmers planted.
+Next to that, the farmers in the largest producing country did not see the world price. In April 2024, with the price in London and New York already near four times its old level, the government of Côte d'Ivoire raised the farm gate price, what farmers are paid for their beans, by half for the smaller mid-season crop, to a level its minister called the highest in the history of the sector.[^ivory] A farmer paid half more has far less reason to plant new trees or spend on fertiliser than one paid four times as much. That is my reading of why the market price had to do all the work, although the data here only shows prices and says nothing about what farmers planted.
 
 ## The Bill Reached the Chocolate Makers a Year Late
 
-Chocolate makers buy their beans months ahead and hedge them with futures contracts, so a jump in the bean price shows up in their accounts late. The measure to watch is the gross margin: what is left of each dollar of sales after paying for the ingredients and making the product. It shows how much of a higher cost a company passed on to its customers. Three companies with different places in the chain:
+Chocolate makers buy their beans months ahead and protect themselves against price swings with futures contracts, agreements to buy or sell later at a price fixed now, so a jump in the bean price shows up in their accounts late. The measure to watch is the gross margin: what is left of each dollar of sales after paying for the ingredients and making the product. It shows how much of a higher cost a company passed on to its customers. Three companies with different places in the chain:
 
 {% capture code_margins %}
 ```python
@@ -122,11 +122,11 @@ hershey_growth = hershey["2025"] / hershey["2023"] - 1
 
 In 2024, the year of the spike, the margins of Hershey and Mondelez went up, which surprised me at first. The beans in that year's chocolate had been bought at the old prices, and the futures the companies held gained in value as the market rose. The cost arrived in 2025, when the price of cocoa was already falling. Hershey named higher commodity costs first among the reasons for its weaker year, next to tariffs and lower volumes.[^hershey]
 
-Barry Callebaut, the Swiss company that grinds beans and sells chocolate to food makers, shows another way to sit in the chain. It sells at prices that follow the cost of cocoa, so its revenue rose by about three quarters in two years while its gross profit hardly changed. Its margin fell as well, without the company earning less on what it sold, because the same profit was divided by a much larger revenue. A falling margin meant a squeezed company at Hershey and a higher pass-through price at Barry Callebaut, and the chart alone does not tell the two apart.
+Barry Callebaut, the Swiss company that grinds beans and sells chocolate to food makers, shows another way to sit in the chain. It sells at prices that follow the cost of cocoa, so its revenue rose by about three quarters in two years while its gross profit hardly changed. Its margin fell as well, without the company earning less on what it sold, because the same profit was divided by a much larger revenue. So a falling margin meant a squeeze at Hershey, while at Barry Callebaut it mostly reflected higher cocoa costs passed on in its prices. The margin alone does not tell the two apart.
 
 ## Then and Now: The Boom of 1977 Ended in Decades of Cheap Cocoa
 
-The record of January 2025 is a record in dollars of the day, and a dollar of 1977 bought far more than a dollar of 2025. The two highs, corrected for US consumer prices and counted in months from their highest month:
+The record of January 2025 does not allow for inflation, and a dollar of 1977 bought far more than a dollar of 2025. The two highs, corrected for US consumer prices and counted in months from their highest month:
 
 {% capture code_1977 %}
 ```python
@@ -168,7 +168,7 @@ Both rises looked alike on the way up. On the way down this one went faster. Aft
 
 What happened after 1977 is worth keeping in mind. The high prices of the 1970s brought new planting, and for more than two decades the real price fell with few breaks, until by 2000 it was a small fraction of its old level. Producers had agreed on an international cocoa agreement with a buffer stock that was meant to hold the price up, and its money ran out once the price fell and it had to buy up the surplus,[^winton] much like the stock [that failed in tin in 1985](/articles/tin-crisis-1985). At these prices I would expect cocoa to be planted in more places again, as it was then.
 
-For anyone who follows a crop like this, a few series carry most of the story. The stocks against a year's grinding announced the shortage before the price doubled. The gap between the farm gate price and the world price decides how fast growers respond, and the margins of the buyers show the cost, a year late. The comparison with 1977 rests on new supply arriving as it did then, so it would not hold if the trees planted at these prices fail to bear.
+For anyone who follows a crop like this, a few series carry most of the story. The stocks against a year's grinding show how short the market is, although the 45-year low was the figure for the end of the season in September 2024, after the price had more than doubled. The gap between the farm gate price and the world price decides how fast growers respond, and the margins of the buyers show the cost, a year late. The comparison with 1977 assumes that new supply arrives as it did then. If the trees planted at these prices fail to bear, it will not hold.
 
 [^rains]: [World Bank Data Blog, "Beverage prices surge amid supply shortfalls", 11 March 2024](https://blogs.worldbank.org/en/opendata/beverage-prices-surge-amid-supply-shortfalls){:target="_blank"}
 [^ivory]: [allAfrica, the farm gate price of Côte d'Ivoire for the mid-season crop, 2 April 2024 (in French)](https://fr.allafrica.com/stories/202404020510.html){:target="_blank"}

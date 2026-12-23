@@ -26,7 +26,7 @@ cover:
 
 At the start of the 1980s the American economy was anything but calm. Two oil shocks in the 1970s had pushed inflation into double digits, and in October 1979 Paul Volcker, the new chairman of the Federal Reserve, announced that the central bank would hold back the supply of money until prices stopped racing ahead.[^volcker] Interest rates rose to levels that few borrowers had ever seen, and the economy fell into two recessions in three years.
 
-Then, from about 1984, the economy settled down. In 2000 two economists, Margaret McConnell and Gabriel Perez-Quiros, showed that this was a lasting break.[^mpq] Four years later Ben Bernanke, then a governor of the Federal Reserve, gave a speech about what by then was called the Great Moderation, and asked where it had come from.
+Then, from about 1984, the economy settled down. In 2000 two economists, Margaret McConnell and Gabriel Perez-Quiros, showed that this was a lasting change.[^mpq] Four years later Ben Bernanke, then a governor of the Federal Reserve, gave a speech about what by then was called the Great Moderation, and asked where it had come from.
 
 ## Steadier Quarters After 1984
 
@@ -59,11 +59,11 @@ rolling = growth.rolling(20).std().loc["1954Q4":"2007Q4"]
 
 **After 1984 a typical quarter moved less than half as far from the average as before.**
 
-Average growth stayed about the same, and the gain was in how evenly the economy grew. In the decades after the war a strong quarter was often followed by a weak one, and the oil shocks of the 1970s added sharp falls of their own. After 1984 the quarters looked much more alike. It went unnoticed for so long because a quiet spell looks like luck until it has lasted long enough to test.
+Average growth stayed about the same, and the gain was in how evenly the economy grew. In the decades after the war a strong quarter was often followed by a weak one, and the oil shocks of the 1970s added sharp falls of their own. After 1984 the quarters looked much more alike. The change went unnoticed for a long time because a quiet spell looks like luck until it has lasted long enough to test.
 
 ## Fewer Slumps and Fewer Spurts
 
-A calmer economy mostly meant fewer and milder recessions. Each recession shows up as a dip in growth on a year earlier:
+A calmer economy mostly meant fewer and milder recessions. Each recession shows up as a dip in growth compared with a year earlier:
 
 {% capture code_recessions %}
 ```python
@@ -99,11 +99,11 @@ expansion_deviations = expansion.loc["1950Q1":"1983Q4"].std(), expansion.loc["19
 
 **From 1950 to 1983 the United States was in recession for almost a fifth of the time, and from 1984 to 2007 for about one month in eighteen.**
 
-Seven recessions before 1984 became two after it. The first came in 1990, the summer Iraq invaded Kuwait and the price of oil jumped. The second came in 2001, after the internet bubble burst. Both were short, and neither pushed output far below where it had been a year earlier. Between them the economy grew for ten years without a break, the longest expansion since the Second World War. Next to that, the fastest quarters disappeared, so the calm worked on both sides of the average.
+There were seven recessions from 1950 to 1983 and only two from 1984 to 2007. The first came in 1990, the summer Iraq invaded Kuwait and the price of oil jumped. The second came in 2001, after the internet bubble burst. Both were short, and neither pushed output far below where it had been a year earlier. Between them the economy grew for ten years without a break, at that point the longest expansion since the Second World War. Next to that, the very fast quarters disappeared too, so the calm worked on both sides of the average.
 
 ## Volcker's Squeeze Held
 
-Prices went the same way as output. That set the period apart from the years before it, when bringing inflation down had cost a recession. How fast prices rose from the 1950s until the calm ended:
+Inflation calmed down as well. That set the period apart from the years before it, when bringing inflation down had cost a recession. How fast prices rose from the 1950s until the calm ended:
 
 {% capture code_inflation %}
 ```python
@@ -134,7 +134,7 @@ rolling = inflation.rolling(60).std().loc["1960-12":"2007-12"]
 
 In March 1980 prices were rising by almost 15% a year. After Volcker's squeeze inflation came down to a few percent, and it never came near that peak again.
 
-For anyone who lends money for many years, that steadiness mattered more than the level itself. A lender who can count on inflation staying in a narrow band asks less extra interest for the risk of being wrong, and during the Great Moderation the yield on a 10-year government bond fell to about a third of its level of 1984.
+For anyone who lends money for many years, that steadiness mattered more than the level itself. A lender who can count on inflation staying in a narrow band asks less extra interest for the risk of being wrong. During the Great Moderation the yield on a 10-year government bond, the return for lending to the government for ten years, fell to about a third of its level of 1984.
 
 ## Other Countries Calmed Too, and Nobody Agreed Why
 
@@ -170,9 +170,11 @@ rolling = growth.rolling(20).std().loc["1966Q2":"2007Q4", ["United Kingdom", "Au
 
 **In Britain, Canada and Australia growth calmed down in the same years.**
 
-Britain and Australia saw their swings roughly halve, much like the United States. Japan fits less well. Its economy swung a little less after 1984 too, but around a far lower average, since growth slowed sharply after its bubble in property and shares burst at the start of the 1990s, and output fell much more often than before.
+Britain and Australia saw their swings roughly halve, much like the United States. Japan fits less well. Its swings also became a little smaller after 1984, but around a far lower average. Growth slowed sharply after its bubble in property and shares burst at the start of the 1990s, and output fell much more often than before.
 
-That it happened in several countries at once narrows down the explanations. In his speech Bernanke listed three.[^bernanke] The first is that the economy itself had changed, with firms that managed their stocks of goods better, which is what McConnell and Perez-Quiros pointed to, and with more of the economy in services and less in manufacturing. The second is better monetary policy. Richard Clarida, Jordi Galí and Mark Gertler estimated that from 1979 the Federal Reserve raised its interest rate by more than any rise in inflation, where before it had done less and let inflation run.[^cgg] Bernanke leaned towards this one. The third is plain luck. James Stock and Mark Watson found that the shocks hitting the economy, from oil prices and productivity, had simply become smaller, and they gave luck most of the credit.[^sw] How five central banks responded to one later rise in prices is compared in [one inflation shock and five policy responses](/articles/macroeconomic-indicators-finance-toolkit). The data here show when the swings shrank, but they can't divide the credit, and the economists who built models for it never agreed.
+That it happened in several countries at once narrows down the explanations. In his speech Bernanke listed three.[^bernanke] The first is that the economy itself had changed. Firms managed their inventories, the goods they keep in stock, better, which is what McConnell and Perez-Quiros pointed to, and more of the economy was in services and less in manufacturing.
+
+The second is better monetary policy, the way the central bank sets interest rates. Richard Clarida, Jordi Galí and Mark Gertler estimated that from 1979 the Federal Reserve met a rise in inflation with an even larger rise in its interest rate. Before then it had raised the rate by less and let inflation run.[^cgg] Bernanke leaned towards this one. The third is plain luck. James Stock and Mark Watson found that the shocks hitting the economy, from oil prices and productivity, had simply become smaller, and they gave luck most of the credit.[^sw] How five central banks responded to one later rise in prices is compared in [one inflation shock and five policy responses](/articles/macroeconomic-indicators-finance-toolkit). The data here show when the swings shrank. They can't say how much of the credit each explanation deserves, and the economists who built models for it never agreed.
 
 ## Investors and Households Took the Calm at Its Word
 
@@ -210,11 +212,11 @@ household_debt = household_debt.loc["1950Q1":"2007Q4"]
 {% endcapture %}
 {% include ft-chart.html id="gm-markets" src="/assets/data/article-charts.json" label="Standard deviation of the monthly change of the S&P Composite over 60 months from 1954 to 2007, and US household debt as a share of GDP from 1950 to 2007" code=code_markets mcp="What was the BIS credit to households as a share of GDP of the United States in the fourth quarter of 1983 and the fourth quarter of 2007, and in Robert Shiller's US stock market data what is the standard deviation of the monthly change of the S&P Composite price over January 1950 to December 1983 and over January 1984 to December 2007?" %}
 
-**Share prices swung as much after 1984 as before, and investors paid ever more for them.**
+**Share prices swung as much after 1984 as before, and investors paid far more for them.**
 
-The crash of October 1987, the largest one-day fall in the history of the American stock market, fell right in the middle of the calm, and the fall after the internet bubble burst in 2000 was as deep as the bear market of 1973 and 1974. So the risk an investor in shares carried did not shrink with the risk in the economy, while the price investors paid for that risk went up. In 1984 the index stood at about ten times the average profits of the decade before, and by 2007 that multiple had risen more than two and a half times. Steadier profits and lower interest rates can justify part of that. My reading is that it also left less room for disappointment, although the data can't prove it.
+The crash of October 1987, the largest one-day fall in the history of the American stock market, came right in the middle of the calm. The fall after the internet bubble burst in 2000 was as deep as the long slide in share prices of 1973 and 1974. So the risk an investor in shares carried did not shrink with the risk in the economy, while the price investors paid for shares went up. In 1984 share prices stood at about ten times the average yearly profits of the decade before. By 2007 that multiple was more than two and a half times as high. Steadier profits and lower interest rates can justify part of that. My reading is that the high price also left less room for disappointment, although the data can't prove it.
 
-Households drew their own conclusion from the calm. Their debt went from about half of a year's GDP in 1983 to almost all of it in 2007. Hyman Minsky had argued since the 1970s that stability invites exactly this, because income that looks dependable gets borrowed against. The debt reached its highest point at the end of 2007, and the recession that followed started the next month.
+Households drew their own conclusion from the calm. Their debt went from about half of a year's GDP, the value of everything the country produces, in 1983 to almost a full year's GDP in 2007. The economist Hyman Minsky had argued since the 1970s that stability invites exactly this, because income that looks dependable gets borrowed against. The debt reached its highest point at the end of 2007, and the recession that followed started the next month.
 
 ## Then and Now: The Calm Came Back After 2008
 
@@ -246,11 +248,11 @@ end_of_2025 = rolling.loc["2025Q4"]
 
 **The calmest five years in the whole series came right before the largest fall.**
 
-The fall at the end of 2008, when the collapse of Lehman Brothers set off a run on money market funds, was the deepest in fifty years. The decade after it had no recession at all. Then, in the spring of 2020, the economy was shut down to stop the coronavirus, and output fell by about 8% in a single quarter, the largest fall since the series starts in 1947, before it bounced back almost as much in the next.
+The fall at the end of 2008, when the collapse of Lehman Brothers set off a run on money market funds as investors rushed to take their money out, was the deepest in fifty years. The decade after it had no recession at all. Then, in the spring of 2020, the economy was shut down to stop the coronavirus, and output fell by about 8% in a single quarter, the largest fall since the series started in 1947. Output then bounced back almost as much in the next quarter.
 
-Once those two quarters of 2020 dropped out of the five-year window, the measure fell back as quickly as it had jumped. In the fourth quarter of 2025 it was 0.5%, about as calm as in the Great Moderation itself.
+Those two quarters kept the standard deviation over the previous five years high until early 2025. Once they dropped out of that window, it fell back as quickly as it had jumped. In the fourth quarter of 2025 it was 0.5%, about as calm as in the Great Moderation itself.
 
-For anyone who uses past swings as a measure of risk, two things follow. A long calm says nothing certain about what comes next, as 2008 and 2020 both showed. And while a calm lasts, the signs are in what people build on it. Before 2007 that was household debt, and at the end of 2019 share prices were again high against profits. I would watch debt and valuations during a calm more closely than growth itself, because they show what people have come to rely on. A note of caution is due here: these series show that debt and prices rose during the calm, and they can't show that the calm caused it.
+For anyone who uses past swings as a measure of risk, two things follow. A long calm says nothing certain about what comes next, as 2008 and 2020 both showed. And while a calm lasts, the warning signs are in what people build on it. Before 2007 that was household debt, and at the end of 2019 share prices were again high against profits. During a calm I would watch debt and share prices against profits more closely than growth itself, because they show what people have come to rely on. A note of caution is due here: these series show that debt and prices rose during the calm, and they can't show that the calm caused it.
 
 [^volcker]: [Federal Reserve History, Volcker's announcement of anti-inflation measures, October 1979](https://www.federalreservehistory.org/essays/anti-inflation-measures){:target="_blank"}
 [^mpq]: [Margaret McConnell and Gabriel Perez-Quiros, American Economic Review, 2000](https://ideas.repec.org/a/aea/aecrev/v90y2000i5p1464-1476.html){:target="_blank"}

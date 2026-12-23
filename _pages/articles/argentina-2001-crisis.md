@@ -24,7 +24,7 @@ cover:
   license: "https://creativecommons.org/licenses/by-sa/2.5/"
 ---
 
-In the first days of December 2001, Argentines could no longer take their own savings out of the bank. The government had limited withdrawals to $250 a week per account, to stop a run that had already taken a fifth of all deposits out of the banks that year.[^ieo] Argentines called it the corralito, the little pen. Within three weeks there were deaths in the streets, the president had resigned and a new one announced that Argentina would stop paying its foreign debt.
+In the first days of December 2001, Argentines could no longer freely take their own savings out of the bank. The government had limited withdrawals to $250 a week per account, to stop a run that had already taken a fifth of all deposits out of the banks that year.[^ieo] Argentines called it the corralito, the little pen. Within three weeks there were deaths in the streets, the president had resigned and a new one announced that Argentina would stop paying its foreign debt.
 
 For ten years before that, a peso had been worth exactly one dollar by law. This is the story of how that promise ended, and of why the same weakness came back long after the peg was gone.
 
@@ -98,7 +98,7 @@ value_lost = 1 - real.loc["1999-01-12"] / real.loc["1999-01-29"]
 
 **Without an exchange rate to move, the adjustment came through jobs and incomes.**
 
-A country with its own currency would have let it fall. Under the peg the only way to become cheaper again was for prices and wages to come down, and they do that slowly and painfully. The economy shrank in every year from 1999 to 2002, and by the end of it output per person was about a fifth lower than in 1998. Argentina had been through a smaller version of this after [Mexico's devaluation of 1994 spread to other emerging markets](/articles/tequila-crisis-1994), but then growth had come back within a year. This time it stayed away for four years, and in 2002 more than one in five people who wanted to work had no job.
+A country with its own currency would have let it fall. Under the peg the only way to become cheaper again was for prices and wages to come down, and that happens slowly and painfully. The economy shrank in every year from 1999 to 2002, and by the end of those years output per person was about a fifth lower than in 1998. Argentina had been through a smaller version of this after [Mexico's devaluation of 1994 spread to other emerging markets](/articles/tequila-crisis-1994), but then growth had come back within a year. This time it stayed away for four years, and in 2002 more than one in five people who wanted to work had no job.
 
 ## Lenders and Savers Lost Faith
 
@@ -137,9 +137,9 @@ reserves_per_peso = together["Reserves"] / together["Broad money"]
 {% endcapture %}
 {% include ft-chart.html id="arg-debt" src="/assets/data/article-charts.json" label="Government debt and budget balance of Argentina as a percentage of GDP from 1991 to 2001, and reserves next to broad money" code=code_debt mcp="What were the government debt and the government budget balance of Argentina as a share of GDP in the Global Macro Database in each year from 1991 to 2001, and what were its total reserves including gold according to the World Bank and its M3 money supply in those years?" %}
 
-By itself the debt did not look alarming compared with that of many rich countries. What made it dangerous was the currency it was owed in. **The government owed nine-tenths of its debt in dollars while it collected its taxes in pesos.**[^lessons] At one peso per dollar that made no difference. At any other exchange rate the debt would be a different and much larger number, and lenders knew it, so the interest Argentina had to pay climbed through 2001.
+By itself the debt did not look alarming compared with that of many rich countries. What made it dangerous was the currency it was owed in. **The government owed nine-tenths of its debt in dollars while it collected its taxes in pesos.**[^lessons] At one peso per dollar that made no difference. With a weaker peso the debt would be a much larger number, and lenders knew it, so the interest Argentina had to pay climbed through 2001.
 
-In March of that year Cavallo came back as economy minister, the man who had built the peg ten years earlier. He brought in emergency taxes, swapped maturing bonds for longer ones and promised a budget without a deficit, while the IMF raised its loans twice.[^ieo] None of it stopped the savers. The reserves were there to back the cash in circulation, while the deposits in the banks were several times larger, so not every saver could be paid in dollars at the same time. Over 2001 the reserves fell by about two fifths.
+In March of that year Cavallo came back as economy minister, the man who had built the peg ten years earlier. He brought in emergency taxes, swapped maturing bonds for longer ones and promised a budget without a deficit, while the IMF twice raised the amount it lent.[^ieo] None of it stopped the savers. The reserves were there to back the cash in circulation, but the deposits in the banks were several times larger. Not every saver could be paid in dollars at the same time. Over 2001 the reserves fell by about two fifths.
 
 ## The Corralito and the End of the Peg
 
@@ -179,13 +179,13 @@ at_new_rate = debt_ratio.loc["2001"] * (0.1 + 0.9 * peso.loc["2002-12-30"])
 
 **By the middle of 2002 a peso had lost three quarters of its value in dollars.**
 
-Prices in the shops followed at a distance, and rose by about 40% during 2002. That was far less than the dollar, because with so many people out of work shops and employers could not pass the whole devaluation on. That gap between prices and the currency was exactly the fall in costs the peg had made impossible, and it came in months instead of years.
+Prices in the shops followed at a distance, and rose by about 40% during 2002. That was far less than the rise in the price of a dollar, because so many people were out of work that shops and employers could not pass the whole devaluation on. The gap made Argentina much cheaper compared with other countries. This was the fall in costs that the peg had made impossible, and it came in months instead of years.
 
-The banks were left with the same mismatch as the government. They had taken deposits and made loans in dollars, and in February 2002 the government turned dollar loans into pesos at one for one and dollar deposits at 1.40. Borrowers were spared, savers lost a large part of their dollars, and the IMF later wrote that the measure "merely shifted the burden of the devaluation to the banking system".[^lessons] From the banks it moved on to the taxpayer, who paid for the bonds that compensated them.
+The banks were left with the same mismatch as the government. They had taken deposits and made loans in dollars, and in February 2002 the government turned dollar loans into pesos at one for one and dollar deposits at 1.40. Borrowers were spared, savers lost a large part of their dollars, and the IMF later wrote that the measure "merely shifted the burden of the devaluation to the banking system".[^lessons] From the banks the burden moved on to the taxpayer, who paid for the bonds that compensated them.
 
 ## Recovery, and a Bill for the Creditors
 
-Once the peso had fallen, the economy turned quickly. Exports became competitive again, imports had collapsed, and Argentina sold more to the world than it bought. The debt was another matter. Most of it was in dollars, so when the peso fell, the debt measured against an economy counted in pesos about tripled. For the creditors and for the country it took years to settle:
+Once the peso had fallen, the economy turned quickly. Exports became competitive again and imports collapsed, so Argentina sold more to the world than it bought. The debt was another matter. Most of it was in dollars, so when the peso fell, the debt measured against an economy counted in pesos about tripled. It took years to settle, for the creditors and for the country:
 
 {% capture code_after %}
 ```python
@@ -260,9 +260,9 @@ peso_to_2025.index = peso_to_2025.index.strftime("%Y-%m")
 
 **In 2018 a peso lost half its value in dollars and the government's debt rose by half against the size of the economy.**
 
-No budget deficit can do that in a single year. The IMF's own look back at the programme describes an exchange rate that "continued to depreciate, increasing inflation and the peso value of public debt".[^imf2021] The programme went off track in August 2019, and in 2020 the government restructured its foreign bonds once more. My reading is that the currency of the debt mattered more in both episodes than the exchange rate regime, though two crises in one country can't settle that.
+A budget deficit alone could not raise the debt that much in a single year. The IMF's own look back at the programme describes an exchange rate that "continued to depreciate, increasing inflation and the peso value of public debt".[^imf2021] The programme went off track in August 2019, and in 2020 the government restructured its foreign bonds once more. My reading is that the currency of the debt mattered more in both episodes than the exchange rate regime, though two crises in one country can't settle that.
 
-The fall did not stop there. In December 2023, days after Javier Milei became president, his new economy minister announced a package that more than doubled the official price of a dollar overnight.[^imf2023] In December 2025 a dollar cost about 1,460 pesos. For a government that borrows in a currency it does not print, I would therefore look at its debt at more than one exchange rate. Next to that come the reserves against the deposits that can leave, which told far more about December 2001 than the reserves against the cash in circulation did.
+The fall did not stop there. In December 2023, days after Javier Milei became president, his new economy minister announced a package that more than doubled the official price of a dollar overnight.[^imf2023] In December 2025 a dollar cost about 1,460 pesos. For a government that borrows in a currency it does not print, I would therefore look at its debt at more than one exchange rate. Next to that, I would compare the reserves with the deposits that can leave. In December 2001 that told far more than comparing them with the cash in circulation.
 
 [^wb]: [Augusto de la Torre, Eduardo Levy Yeyati and Sergio Schmukler, Living and Dying with Hard Pegs, World Bank, 2003](https://ideas.repec.org/p/wbk/wbrwps/2980.html){:target="_blank"}
 [^ieo]: [Independent Evaluation Office of the IMF, The IMF and Argentina, 1991-2001, 2004](https://www.imf.org/external/np/ieo/2004/arg/eng/pdf/report.pdf){:target="_blank"}

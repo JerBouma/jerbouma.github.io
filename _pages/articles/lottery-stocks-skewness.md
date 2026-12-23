@@ -5,7 +5,7 @@ date: 2031-03-11 15:00:00 +0100
 last_modified_at: 2028-03-30
 permalink: /articles/lottery-stocks-skewness
 excerpt: "From 1990 to 2025, the S&P 500 members with the biggest one-day jumps earned about the same as the calmest ones, while their value swung almost twice as much. For the market risk they carried, they fell behind."
-description: "Lottery stocks tested on S&P 500 members from 1990 to 2025: the shares with the largest daily jump of the month earned no more than the calmest, with almost twice the swings."
+description: "Lottery stocks tested on S&P 500 members from 1990 to 2025: the shares with the largest daily jump of the month earned about the same as the calmest, with almost twice the swings."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -16,7 +16,7 @@ series: ideas
 standfirst: "Behavioural finance says investors overpay for shares that might double, the way people overpay for lottery tickets. I sorted the members of the S&P 500 on their largest one-day jump every month from 1990 to 2025 to see what those long shots earned."
 key_points:
   - "From 1990 to 2025, the S&P 500 members with the biggest one-day jumps earned about the same as the calmest members, close to 13% against 12% a year, while their value swung almost twice as much."
-  - "The jumpy shares also moved more with the market, so they should have earned more. From 2010 they fell about five and a half points a year behind what that market risk explains."
+  - "The jumpy shares also moved more with the market, so they should have earned more. From 2010, once that market risk is taken into account, they fell about five and a half points a year behind the calmest members."
   - "The jumpy shares were mostly smaller, less profitable members whose shares had fallen over the past year. Once those traits are taken into account, the gap is gone."
 cover:
   image: /assets/images/articles/lottery-stocks-skewness/cover.jpg
@@ -28,7 +28,7 @@ cover:
   license: "https://creativecommons.org/publicdomain/zero/1.0/"
 ---
 
-From 1990 to 2025, one dollar in the S&P 500 members with the biggest one-day jumps of the month grew to $77. The same dollar in the members with the smallest jumps grew to $63. The long shots came out ahead, but their value swung almost twice as much on the way, and at their worst they lost 70%.
+From 1990 to 2025, one dollar in the S&P 500 members with the biggest one-day jumps of the month grew to $77. The same dollar in the members with the smallest jumps grew to $63. The long shots came out ahead, because a small difference in yearly return adds up over 36 years, but their value swung almost twice as much on the way, and at their worst they lost 70%.
 
 Do investors overpay for shares that might shoot up? Among the 500 largest US companies they did, but by less than the research suggests. The jumpiest shares earned about what the calmest did, while they carried far more risk. That matters for anyone who screens shares or judges a manager by return alone, because a portfolio full of exciting names can look fine on return and still be a poor deal for its risk.
 
@@ -36,9 +36,9 @@ The textbook claim that risk is rewarded holds here: shares as a whole earned mo
 
 ## The Jumpiest Shares Earned No More Than the Calmest
 
-Nicholas Barberis and Ming Huang showed in 2008 that investors who give too much weight to unlikely outcomes will pay too much for a share with a long right tail, so that "a positively skewed security can be 'overpriced' and can earn a negative average excess return".[^barberis] Skewness measures that tail: a share with positive skewness has rare large gains and many small losses, like a lottery ticket. Alok Kumar found in 2009 that individual investors prefer such stocks, and that those stocks underperform.[^kumar]
+Nicholas Barberis and Ming Huang showed in 2008 that investors who give too much weight to unlikely outcomes will pay too much for a share with a small chance of a very large gain, so that "a positively skewed security can be 'overpriced' and can earn a negative average excess return".[^barberis] Skewness measures that chance: a share with positive skewness has rare large gains and many small losses, like a lottery ticket. Alok Kumar found in 2009 that individual investors prefer such stocks, and that those stocks underperform.[^kumar]
 
-Turan Bali, Nusret Cakici and Robert Whitelaw turned this into a simple test in 2011. Every month they sorted US stocks on MAX, their largest daily return of the month, and found that the tenth with the smallest jumps beat the tenth with the largest by more than 1% a month in the month after.[^bali] I did the same with the S&P 500 members, in fifths. In the months after the sort, the jumpiest and the calmest group earned about the same:
+Turan Bali, Nusret Cakici and Robert Whitelaw turned this into a simple test in 2011. Every month they sorted US stocks on MAX, their largest daily return of the month, and found that the tenth with the smallest jumps beat the tenth with the largest by more than 1% on average in the month after.[^bali] I did the same with the S&P 500 members, in fifths. In the months after the sort, the jumpiest and the calmest group earned about the same:
 
 {% capture code_fifths %}
 ```python
@@ -115,11 +115,11 @@ worst_fall = (wealth / wealth.cummax() - 1).min()
 
 **Over 36 years the fifth with the largest daily jumps earned about the same as the calmest fifth, close to 13% against 12% a year.** Volatility, which measures how much a group's value swings from month to month, was almost twice as high for the jumpy shares. In the financial crisis of 2007 to 2009 they lost 70% of their value, the calmest fifth 44%.
 
-So on return alone the S&P 500 shows no sign of the gap the paper found. Theory doesn't promise a reward for every swing, though, because much of the swing of a single share disappears in a spread portfolio. The test that counts is the market risk each group carried.
+So on return alone the S&P 500 shows no sign of the gap that Bali and his co-authors found. Theory doesn't promise a reward for every swing, though, because much of the swing of a single share disappears when you hold many shares together. What counts is the market risk each group carried.
 
 ## The Long Shots Won in Bubbles and Rebounds
 
-A flat average hides a series of large swings. Year by year, the jumpiest fifth was often far ahead of the calmest one or far behind it:
+Similar averages hide large differences along the way. Year by year, the jumpiest fifth was often far ahead of the calmest one or far behind it:
 
 {% capture code_growth %}
 ```python
@@ -199,7 +199,7 @@ Holding the jumpiest shares was a bet on a few years of speculation and sharp re
 
 ## For Their Market Risk, Long Shots Fell Behind
 
-The capital asset pricing model (CAPM) says a share should earn more the more it moves with the market, and beta measures how much it does: a share with a beta of 1.3 rises or falls about 1.3% when the market moves 1%. What a group earns beyond what its beta explains is called its alpha. I start this test in 2010, the first year in which the data has prices for at least four in five members, and from then on the alpha fell from the calmest group towards the jumpiest:
+The capital asset pricing model (CAPM) says a share should earn more the more it moves with the market, and beta measures how much it does: a share with a beta of 1.3 rises or falls about 1.3% when the market moves 1%. What a group earns beyond what its beta explains is called its alpha. I start this test in 2010, the first year in which the data has prices for at least four in five members, and from then on the alpha was lower for the jumpier groups:
 
 {% capture code_alpha %}
 ```python
@@ -284,7 +284,7 @@ capm = pd.DataFrame(capm).T
 
 **From 2010 to 2025 the jumpiest fifth fell about five and a half points a year behind the calmest fifth, once their market risk is taken into account.** The jumpy shares moved almost twice as much with the market as the calm ones, so they should have earned clearly more, and they didn't. A gap of this size is unlikely to be chance, though only just.
 
-The textbook still holds. Across the whole market, risk was paid, but between shares the reward for beta has been smaller than the CAPM predicts since its first tests, as the [test of the CAPM](/articles/capm-beta-test) and the [low-volatility anomaly](/articles/low-volatility-anomaly) show. The lottery idea is one explanation for why.
+The textbook still holds. Across the whole market, risk was paid, but from one share to another the reward for a higher beta has been smaller than the CAPM predicts, ever since its first tests, as the [test of the CAPM](/articles/capm-beta-test) and the [low-volatility anomaly](/articles/low-volatility-anomaly) show. The lottery idea is one explanation for why.
 
 ## The Ticket Paid Off One Month in Twenty
 
@@ -447,7 +447,7 @@ members_with_prices = pd.Series({m: (days.loc[m, [n for n in members[m] if n in 
 {% endcapture %}
 {% include ft-chart.html id="lsk-coverage" src="/assets/data/article-charts.json" label="Share of S&P 500 members at each month-end with daily prices in the data, 1989 to 2025" code=code_coverage mcp="Which companies were members of the S&P 500 on 31 December 1989, and which of them were no longer members by 31 December 2025?" %}
 
-**Before 2010 the companies that survived in the data beat the market by 3 to 5 points a year in every fifth, which is why the test against market risk starts in 2010.** The missing companies include those that failed, and I would expect more of them among the jumpiest shares, so the numbers for the full period may flatter the long shots. That is my reading, and the data can't show it.
+**Before 2010 the companies that survived in the data beat the market by 3 to 5 points a year in every fifth, which is why the test against market risk starts in 2010.** The missing companies include those that failed, and I would expect more of them among the jumpiest shares, so the numbers for the full period may flatter the long shots. That is my reading, and the data can't prove it.
 
 ## Profitability and Momentum Explain the Gap
 
@@ -541,13 +541,13 @@ checks = {
 {% endcapture %}
 {% include ft-chart.html id="lsk-checks" src="/assets/data/article-charts.json" label="Alpha a year of the jumpiest minus the calmest fifth of S&P 500 members in four tests, 2010 to 2025" code=code_checks mcp="Get Kenneth French's monthly US market, size, value, profitability, investment and momentum factor returns and the risk-free rate from January 2010 to December 2025." %}
 
-**Measured against those factors, the jumpiest shares were the smaller and less profitable members of the index, and those whose shares had fallen over the past year.** Profitability and momentum explain most of the gap. Sorting on skewness itself, the measure the theory is about, gave almost nothing, probably because one month of daily returns is a noisy guess of the skewness to come, while the largest day is what a buyer actually sees.
+**The factors also show that the jumpiest shares were the smaller and less profitable members of the index, and those whose shares had fallen over the past year.** Profitability and momentum explain most of the gap. Sorting on skewness itself, the measure the theory is about, gave almost nothing, probably because one month of daily returns is a noisy guess of the skewness to come, while the largest day is what a buyer actually sees.
 
 ## What This Means for a Stock Screen
 
 The basic rule stands, as investors were paid for market risk overall. Among the largest US companies, the shares with the biggest one-day jumps earned about the same as the steadiest ones and fell behind for the market risk they carried. Bali, Cakici and Whitelaw found a far larger gap among all US stocks, including the many small companies the S&P 500 leaves out.
 
-For a screen, I would read a high MAX as a warning about risk. It points to shares that cost more in market risk than they paid back, and to a portfolio that will rise and fall with speculative years such as 1999. It adds little once profitability and momentum are in the model. Such a portfolio is also costly to hold, because most of the jumpiest names change every month. A manager who holds them should be judged on return for the market risk taken as well as on return.
+For a screen, I would read a high MAX as a warning about risk. It points to shares whose returns did not make up for their market risk, and to a portfolio that will rise and fall with speculative years such as 1999. MAX adds little once profitability and momentum are in the model. Such a portfolio is also costly to hold, because most of the jumpiest names change every month. A manager who holds them should be judged on the return earned for the market risk taken, and not on return alone.
 
 [^barberis]: [Nicholas Barberis and Ming Huang, Stocks as Lotteries: The Implications of Probability Weighting for Security Prices, American Economic Review, 2008](https://doi.org/10.1257/aer.98.5.2066){:target="_blank"}
 [^kumar]: [Alok Kumar, Who Gambles in the Stock Market?, Journal of Finance, 2009](https://doi.org/10.1111/j.1540-6261.2009.01483.x){:target="_blank"}

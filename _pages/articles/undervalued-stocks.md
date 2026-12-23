@@ -2,7 +2,7 @@
 title: How to Screen for Undervalued Stocks Without Value Traps
 seo_title: "Screening for Undervalued Stocks and Value Traps"
 date: 2026-06-14
-last_modified_at: 2026-12-12
+last_modified_at: 2026-12-22
 permalink: /articles/screening-undervalued-stocks-finance-toolkit
 excerpt: "Merck traded at 14.5 times its fiscal 2025 earnings and Walmart at 40.8 times, yet Merck earned more on its capital. Screening 15 large caps on price first and quality second leaves three names that are both cheap and profitable."
 description: "A two-pass stock screen of 15 large caps on P/E, EV/EBITDA, ROIC and gross margin in fiscal 2025 that separates cheap stocks from value traps."
@@ -29,11 +29,11 @@ cover:
 
 At the end of 2025, Merck traded at 14.5 times its fiscal 2025 earnings and Walmart at 40.8 times, which makes Merck the bargain on the multiple alone. Yet Merck also earned more on its capital, with a return on invested capital (ROIC) of 21.7% against 13.6% for Walmart.
 
-So how do you tell a stock that is cheap from one that is cheap for a reason? In a screen of 15 large caps, asking two valuation multiples to agree and then requiring an ROIC above 10% leaves three names: Merck, Johnson & Johnson and Pfizer. The second step matters because stocks often get cheap when investors expect earnings to fall, and a screen on price alone fills up with those value traps. The 15 companies cover technology, healthcare, consumer staples, financials and energy, with ratios from their filings and share prices for fiscal 2025. The result is a watchlist for further research, and none of it is investment advice.
+So how do you tell a stock that is cheap from one that is cheap for a reason? In a screen of 15 large caps, asking two valuation multiples to agree and then requiring an ROIC above 10% leaves three names: Merck, Johnson & Johnson and Pfizer. The second step matters because stocks often get cheap when investors expect earnings to fall. A stock that looks cheap for that reason, and then stays cheap or falls further, is called a value trap, and a screen on price alone fills up with them. The 15 companies cover technology, healthcare, consumer staples, financials and energy, with ratios from their filings and share prices for fiscal 2025. The result is a watchlist for further research, and none of it is investment advice.
 
 ## The Multiples Run From 14 to 41 Times Earnings
 
-A sort on a single multiple puts the wrong names at the top, so the first pass looks at four valuation ratios. The price-to-earnings ratio (P/E) divides the share price by earnings per share. EV/EBITDA divides enterprise value, which is market cap plus net debt, by operating earnings before depreciation and amortisation, so it compares companies however they are financed. Price to free cash flow (P/FCF) and price to book (P/B) are cross-checks that accounting choices move less easily.
+A sort on a single multiple puts the wrong names at the top, so the first pass looks at four valuation ratios. The price-to-earnings ratio (P/E) divides the share price by earnings per share. EV/EBITDA divides enterprise value, which is market cap plus net debt, by operating earnings before depreciation and amortisation, so it compares companies however they are financed. Price to free cash flow (P/FCF) and price to book (P/B) are cross-checks that accounting choices move less easily. The first sets the share price against the cash left after investment, the second against the equity on the balance sheet.
 
 The four ratios for all 15 companies in fiscal 2025, sorted by P/E, with the negative values at the cheap end:
 
@@ -55,7 +55,7 @@ The four ratios for all 15 companies in fiscal 2025, sorted by P/E, with the neg
 | AAPL | 36.4 | 41.3 | 55.3 | 28.6 |
 | WMT | 40.8 | 59.9 | 9.0 | 21.7 |
 
-Bank of America and Merck are the cheapest on earnings at about 14 times, and Walmart the most expensive at about 41. Intel tops the sort only because a small net loss turns its P/E negative, at -626.1, a number that means nothing, which is also why the [comparison of NVIDIA and Intel](/articles/semiconductor-sector-analysis-finance-toolkit) leaves it out of its P/E chart. Bank of America's EV/EBITDA is negative for another reason: the cash on its balance sheet is larger than its market cap plus debt, so its enterprise value drops below zero. **Sorted on one multiple, the list starts with a loss-maker and a bank with a negative enterprise value.**
+Bank of America and Merck are the cheapest on earnings at about 14 times, and Walmart the most expensive at about 41. Intel tops the sort only because a small net loss turns its P/E negative, at -626.1, a number that means nothing. That is also why the [comparison of NVIDIA and Intel](/articles/semiconductor-sector-analysis-finance-toolkit) leaves Intel out of its P/E chart. Bank of America's EV/EBITDA is negative for another reason: the cash on its balance sheet is larger than its market cap plus debt, so its enterprise value drops below zero. **Sorted on one multiple, the list starts with a loss-maker and a bank with a negative enterprise value.**
 
 Coca-Cola trades at 56.9 times free cash flow on a P/E of 23.0, but its 2025 free cash flow of $5.3 billion is after a one-off payment of $6.1 billion for fairlife, the dairy business it bought in 2020 ([Coca-Cola's 2025 results](https://investors.coca-colacompany.com/news-events/press-releases/detail/1151/coca-cola-reports-fourth-quarter-and-full-year-2025-results){:target="_blank"}). Without that payment its free cash flow was $11.4 billion, which puts the multiple at about 26. Apple's price to book of 55.3 comes from years of buybacks that left it with little book equity, and P/B works best for asset-heavy businesses such as banks and energy companies. JPMorgan's negative P/FCF says little about its value, since a bank's cash flow moves with its loan book and trading positions.
 
@@ -159,7 +159,7 @@ variants = {
 {% endcapture %}
 {% include ft-chart.html id="screen-final" src="/assets/data/article-charts.json" label="ROIC against EV/EBITDA for all 15 stocks, fiscal 2025" code=code_screen_final mcp="Compare the fiscal 2025 return on invested capital and EV/EBITDA of AAPL, MSFT, INTC, IBM, JNJ, PFE, MRK, KO, WMT, JPM, BAC, XOM, CVX, META and GOOGL. Which ones earn more than 10 percent on invested capital while trading below 20 times earnings and 18 times EBITDA?" %}
 
-Seven other stocks, from Apple to Meta, also earn more than 10% on their capital. They trade at a median of 22.3 times EBITDA, against 10.2 for Merck, Johnson & Johnson and Pfizer. **The shortlist trades at about half the EBITDA multiple of the other high-return stocks.**
+Seven other stocks, among them Apple and Meta, also earn more than 10% on their capital. They trade at a median of 22.3 times EBITDA, against 10.2 for Merck, Johnson & Johnson and Pfizer. **The shortlist trades at about half the EBITDA multiple of the other high-return stocks.**
 
 Meta comes closest to joining them, since at 16.7 times EBITDA it sits in the same corner as the shortlist, but its P/E of 28.1 kept it out of the first pass. Chevron and Exxon Mobil are about as cheap as Pfizer on EBITDA, but earn 5.1% and 7.9% on their capital.
 
@@ -178,11 +178,11 @@ The three cutoffs are round numbers I picked, and the shortlist leans on them mo
 | ROIC above 12% | MRK, JNJ | PFE drops |
 | Three-year average ROIC | JNJ, MRK, XOM | PFE drops, XOM joins |
 
-Looser thresholds add nothing because the next names in line fail on another measure, or just miss the new one. Chevron is cheap on EBITDA but trades at 23.0 times earnings, IBM would pass a looser EV/EBITDA limit but trades at 26.5 times earnings, and Exxon Mobil stays just under an 8% ROIC floor at 7.9%.
+Looser thresholds add nothing because the next names in line fail on another measure, or still just miss the looser one. Chevron is cheap on EBITDA but trades at 23.0 times earnings, IBM would pass a looser EV/EBITDA limit but trades at 26.5 times earnings, and Exxon Mobil stays just under an 8% ROIC floor at 7.9%.
 
 Tightening by the same notch takes at least one name off every time. With a P/E limit of 18 only Merck is left, an EV/EBITDA limit of 16 drops Johnson & Johnson at 16.0, and an ROIC floor of 12% drops Pfizer. **Merck is the only name that passes in every variant.**
 
-Using a single year also means the screen sees only the end of each trend. On ROIC averaged over 2023 to 2025, Pfizer drops out at 7.9% because its 2023 collapse is still in the average, and Exxon Mobil comes in at 10.2% on the strength of its earlier years. Merck stays in at 14.8%, even with its 2023 charge included. Which version is right depends on whether you see the bad year as a one-off, and the screen can't decide that for you.
+Using a single year also means the screen sees only where each trend ended. On ROIC averaged over 2023 to 2025, Pfizer drops out at 7.9% because its 2023 collapse is still in the average, and Exxon Mobil comes in at 10.2% on the strength of its earlier years. Merck stays in at 14.8%, even with its 2023 charge included. Which version is right depends on whether you see the bad year as a one-off, and the screen can't decide that for you.
 
 Next to that, the universe is small and picked by hand. With 15 names, a single company can move the medians in the previous section, and in a wider universe more stocks would sit close to each cutoff. The fiscal years also end in different months. Every multiple uses the share price of December 31, 2025, so Microsoft's P/E sets that price against earnings for a year that ended in June, and Walmart's against a year that ended a month after it, in January 2026.
 
@@ -190,7 +190,7 @@ Next to that, the universe is small and picked by hand. With 15 names, a single 
 
 The screen took 15 stocks down to three, and the reasons why the others dropped out are quite useful as well. Intel fell out on collapsed earnings, Chevron and Exxon Mobil on profits and returns that fell after the 2022 commodity peak, the banks on metrics that don't fit them, and most of technology and consumer staples on price.
 
-A single year can't show whether a low multiple is new or normal for the company. Since 2022, Merck's multiple has fallen while its return held, and Pfizer's return fell while its multiple did not:
+A single year can't show whether a low multiple is new or normal for the company. Since 2022, Merck's multiple has fallen while its return on capital held up, whereas Pfizer's return fell while its multiple did not:
 
 | Company and metric | 2022 | 2023 | 2024 | 2025 |
 |---|---|---|---|---|
@@ -205,9 +205,9 @@ Merck's 10.2 times EBITDA in 2025 is the lowest of its four years, while its ROI
 
 Pfizer traded at about the same EBITDA multiple in 2025 as in 2022, 8.2 against 7.1, on an ROIC that fell from 28.1% to 11.2%. Its enterprise value fell along with its EBITDA, so on its own history it is no cheaper than in 2022, when it earned far more on its capital.
 
-The screen can't tell you whether the market's reasons for the low multiples are right. A trailing ROIC says nothing about Merck's revenue after Keytruda loses patent protection, and the same goes for the outcome of Johnson & Johnson's litigation or whether Pfizer's recovery continues. For that you have to look into pipelines, debt maturities and capital allocation.
+The screen can't tell you whether the market's reasons for the low multiples are right. A trailing ROIC, based on the year behind us, says nothing about Merck's revenue after Keytruda loses patent protection. Nor does it say how Johnson & Johnson's litigation will end or whether Pfizer's recovery continues. For that you have to look into pipelines, debt maturities and capital allocation.
 
-The two series in the watchlist table are the ones to follow for each name, to see whether the return on capital holds as the patent and litigation questions play out and whether the multiple moves with it. The screen illustrates a method and is not investment advice. What it does well is take 12 names off the desk quickly, for reasons you can check, which leaves the research time for the three that are both cheap and profitable.
+The two measures in the table above are the ones to follow for each name, to see whether the return on capital holds as the patent and litigation questions play out and whether the multiple moves with it. The screen illustrates a method and is not investment advice. What it does well is take 12 names off the desk quickly, for reasons you can check, which leaves the research time for the three that are both cheap and profitable.
 
 ### Data and method
 

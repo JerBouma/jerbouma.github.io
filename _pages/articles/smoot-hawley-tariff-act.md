@@ -107,7 +107,7 @@ in_2025 = share.loc["2025"]
 
 **By 1932 trade was a smaller part of the American economy than in any year since at least 1900.**
 
-Had trade only followed the economy down, its share would have stayed where it was. Instead exports went from almost 6% of GDP to just over 3%, and that part did not come back when the economy recovered. In 1934 Congress gave the president the power to lower duties in agreements with other countries one by one,[^cfr] which slowly began to undo the act. Even so, apart from the years of aid to Europe after the war, exports stayed below their share of 1929 until the early 1970s. For about forty years the United States traded less with the rest of the world, and the tariff of 1930 stands at the start of that period, next to the depression and the war.
+Had trade only followed the economy down, its share would have stayed where it was. Instead exports went from almost 6% of GDP to just over 3%, and that part did not come back when the economy recovered. In 1934 Congress gave the president the power to lower duties in agreements with other countries one by one,[^cfr] which slowly began to undo the act. Even so, apart from the years of aid to Europe after the war, exports stayed below their share of 1929 until the early 1970s. The tariff of 1930 stands at the start of that period of about forty years, next to the depression and the war.
 
 After that, trade became a far larger part of the American economy. In 2025 exports were about 11% of GDP, almost twice their share of 1929, and imports about 14%.
 
@@ -151,11 +151,11 @@ index = (data / data.loc["1929"] * 100).loc["1925":"1940"]
 
 **Prices in the United States fell by about a quarter in four years.**
 
-That makes the effect of the act hard to read from its text. Douglas Irwin, an economist who has studied the tariff in detail, estimated that the higher rates of 1930 cut American imports by a few percent on their own, and that falling prices working on the fixed duties cut them by somewhat more. Of the fall in the amount of goods the country imported in the two years after the act, he puts nearly a quarter on the two together.[^irwin] These are estimates from a model, since yearly figures show how far trade fell but can't split that into its causes.
+That makes the effect of the act hard to read from its text. Douglas Irwin, an economist who has studied the tariff in detail, estimated that the higher rates of 1930 cut American imports by a few percent on their own, and that falling prices working on the fixed duties cut them by somewhat more. Together, the two explain nearly a quarter of the fall in the amount of goods the country imported in the two years after the act, by his estimate.[^irwin] These are estimates from a model, since yearly figures show how far trade fell but can't split that into its causes.
 
 ## The Rest of the World Answered
 
-One country's imports are another country's exports, so the fall spread. Angry at what they saw as an American attack on their exports, governments raised their own duties against American goods and others and set quotas on how much could come in.[^cfr] After the pound left gold in 1931, currencies moved against each other as well. Even Britain, which had stood for free trade for most of a century, introduced a general tariff of its own in 1932.[^britain] Countries that were run very differently lost their exports almost in step:
+One country's imports are another country's exports, so the fall spread. Angry at what they saw as an American attack on their exports, governments raised their own duties against American goods and others and set quotas on how much could come in.[^cfr] In 1931 Britain stopped exchanging pounds for gold at a fixed rate, the pound fell, and currencies started to move against each other as well. Britain, which had stood for free trade for most of a century, even introduced a general tariff of its own in 1932.[^britain] Countries that were run very differently lost their exports almost in step:
 
 {% capture code_world %}
 ```python
@@ -194,7 +194,7 @@ That points to causes they shared: falling incomes, falling prices and a growing
 
 ## Then and Now: In 2009 Trade Fell and Came Back
 
-There is a later episode in which incomes fell and tariffs did not rise. In the financial crisis of 2008, when banks stopped lending to each other and to their customers, trade around the world dropped within months, and Congress passed no tariff act. The two falls side by side, each from the year before it started:
+There is a later episode in which incomes fell and tariffs did not rise. In the financial crisis of 2008, when banks stopped lending to each other and to their customers, trade around the world dropped within months, and Congress passed no tariff act. Here are the two falls side by side, each measured from the year before it started:
 
 {% capture code_then_now %}
 ```python
@@ -235,7 +235,7 @@ share_of_gdp = data["Exports to GDP"].loc["2008":"2011"]
 
 **The fall after 1929 took until after the war to undo, and the fall of 2009 about two years.**
 
-Both episodes start alike, with trade falling much more than the economy. This time prices hardly fell, so no duty grew heavier on its own, and trade recovered as soon as incomes did.
+Both episodes start alike, with trade falling much more than the economy. In 2009, however, prices hardly fell, so no duty grew heavier on its own, and trade recovered as soon as incomes did.
 
 Two episodes prove little, and the depression of the 1930s was far deeper than the recession of 2009. But they point the same way as the work of Irwin and Madsen: a fall in income takes trade down quickly and trade returns when income does, while barriers keep it down for much longer. Taking barriers away works the other way, as [China's exports after it joined the WTO in 2001](/articles/china-wto-accession) showed. In 2025 the United States raised its duties again, to the highest average level since the 1930s.[^yale] For anyone who follows what that does, the series to watch is trade as a share of GDP, because trade in dollars also moves with incomes and prices. Next to that, I would follow the price level wherever duties are fixed amounts, and what the trading partners do with their own duties in the year after.
 

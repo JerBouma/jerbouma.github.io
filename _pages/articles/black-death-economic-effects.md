@@ -2,7 +2,7 @@
 title: "The Black Death's Economic Effects on English Wages"
 seo_title: "The Black Death's Economic Effects on Wages"
 date: 2026-11-17
-last_modified_at: 2026-12-14
+last_modified_at: 2026-12-23
 permalink: /articles/black-death-economic-effects
 excerpt: "In 1348 the plague reached England and emptied its villages. The workers who survived could suddenly ask for more, and their king tried to forbid it."
 description: "Economic effects of the Black Death in England: population fell 46% in three years and real wages doubled, from the Bank of England's data since 1086."
@@ -29,7 +29,7 @@ What happened next was a catastrophe for nearly everyone who lived through it. I
 
 ## A Ship Brought the Plague to Dorset
 
-According to a chronicle kept by the friars of Lynn, a sailor had caught it in Gascony and brought it along on a ship that came into the port of Melcombe in Dorset that June. From there it went to Bristol and reached London in the autumn. People fell ill and were often dead within days. Gloucester closed itself off from the people of Bristol, and in January the king's parliament was called off because it was too dangerous to gather. Within three years England had lost close to half of its people, and in 1361 the plague came back:
+According to a chronicle kept by the friars of Lynn, a sailor had caught the disease in Gascony and brought it along on a ship that came into the port of Melcombe in Dorset that June. From there it went to Bristol and reached London in the autumn. People fell ill and were often dead within days. Gloucester closed itself off from the people of Bristol, and in January the king's parliament was called off because it was too dangerous to gather. Within three years England had lost close to half of its people, and in 1361 the plague came back:
 
 {% capture code_population %}
 ```python
@@ -46,7 +46,7 @@ population = population.loc["1300":"1500"] / 1000  # in millions
 
 **In three years England lost almost half of its people.**
 
-Plague came back in 1361, and chroniclers called that outbreak the mortality of children, because it took so many of the young. The historian Philip Slavin even argues that this second wave did more lasting damage to the population than the first.[^s2] A country that keeps losing its children can't grow back, and a century later there were even fewer people in England.
+Chroniclers called the outbreak of 1361 the mortality of children, because it took so many of the young. The historian Philip Slavin even argues that this second wave did more lasting damage to the population than the first.[^s2] A country that keeps losing its children can't grow back, and a century later there were even fewer people in England.
 
 ## The Sheep Had No Shepherds
 
@@ -86,7 +86,9 @@ wages = wages.loc["1300":"1550"]
 
 **A century after the plague, a day's work bought about twice as much as before it.**
 
-The food changed as well. On manors that fed their workers during the harvest, the meal had once been mostly bread, made of barley or rye, with some cheese. By the fifteenth century it had turned into wheat bread, beef and a good deal of ale. That each new outbreak pushed pay up further, by thinning out the workforce again, is my reading. The data shows the timing and can't prove the cause.
+The food changed as well. On manors that fed their workers during the harvest, the meal had once been mostly bread, made of barley or rye, with some cheese. By the fifteenth century it had turned into wheat bread, beef and a good deal of ale.
+
+My reading is that each new outbreak of plague pushed pay up further, by thinning out the workforce again. The data shows the timing but can't prove the cause.
 
 ## The King Ordered Pay Back to the Old Level
 
@@ -110,15 +112,15 @@ data = data.loc["1330":"1450"]
 {% endcapture %}
 {% include ft-chart.html id="bd-pay-prices" src="/assets/data/article-charts.json" label="Earnings per head and consumer prices in England, 1330 to 1450" code=code_pay_prices mcp="Compare earnings per head and the consumer price index of England from 1330 to 1450 in the Bank of England's millennium of macroeconomic data, both as an index with the average of 1340 to 1347 at 100." %}
 
-**Pay more than doubled in the end, while prices came out only a little higher.**
+**Pay more than doubled in the end, while prices ended up only a little higher.**
 
 Knighton writes that the labourers were "so arrogant and hostile that they paid no heed to the King's mandate", and that whoever wanted them had to give them what they asked or lose the harvest.[^s5] The king fined abbots and knights who paid too much and locked up workers, many of whom fled into the woods. It didn't work, since no landowner could do without people at harvest time, whatever the law said. At Farnham in Surrey a carpenter who was paid three pence before the plague got five some twenty years later.
 
-The anger over those laws was one of the grievances behind the Peasants' Revolt of 1381, next to a new poll tax, when a crowd led by Wat Tyler marched on London and demanded of the young Richard II that no one in England should be a serf any longer. Tyler was killed in front of the king and the revolt collapsed, but pay did not go back to where the law wanted it.
+The anger over those laws was one of the grievances behind the Peasants' Revolt of 1381, next to a new poll tax. A crowd led by Wat Tyler marched on London and demanded of the young Richard II that no one in England should be a serf any longer. Tyler was killed in front of the king and the revolt collapsed, but pay did not go back to where the law wanted it.
 
 ## Workers Took Part of the Gain as Rest
 
-The ordinance also complains about people who would rather "beg in idleness, than by labor to get their living". For a labourer who could earn a year's living in fewer days than his father, it made sense to stop earlier. They did stop earlier: by 1400 a week of work was about a quarter shorter than before the plague, while pay for an hour had more than doubled:
+The ordinance also complains about people who would rather "beg in idleness, than by labor to get their living". For a labourer who could earn a year's living in fewer days than his father, it made sense to stop earlier. And that is what happened: the working week grew shorter after the plague, and by 1400 pay for an hour had more than doubled:
 
 {% capture code_hours %}
 ```python
@@ -145,11 +147,11 @@ pay = pay.loc["1330":"1450"]
 
 **By 1380 the working week was about a fifth shorter than in the year the plague arrived.**
 
-Hours had already been falling since the famine, and after the plague they stayed low for generations. With fewer hours and better pay, an hour of work gained even more in value than a day of it.
+Hours had already been falling since the famine, and after the plague they stayed low for generations. With fewer hours and better pay, the value of an hour's work rose even more than that of a day's work.
 
 ## Land Became Cheap and Villages Emptied
 
-Much of the rest of the economy simply shrank. Whole villages were left empty, many of them for good, Knighton thought. Total output fell with the people, but each person who was left produced more:
+Much of the rest of the economy simply shrank. Knighton thought that whole villages had been left empty, many of them for good. Total output fell with the people, but each person who was left produced more:
 
 {% capture code_output %}
 ```python
@@ -173,11 +175,11 @@ data = data.loc["1330":"1450"]
 
 **By the early fifteenth century England as a whole produced far less, and each person in it over a third more.**
 
-The people who were left could give up the poorest soil and work the good fields. Land had become cheap, and a farmer with some ambition could take over the fields of neighbours who had died. Some of it was fenced off for sheep, which need far fewer hands than grain. That helps to explain why exports, mostly wool and woollen cloth, held up much better than the number of people. With more and better land to work each worker also brought in more, which is how employers could afford the higher pay.
+The people who were left could give up the poorest soil and work the good fields. Land had become cheap, and a farmer with some ambition could take over the fields of neighbours who had died. Some of it was fenced off for sheep, which need far fewer hands than grain. That helps to explain why exports, mostly wool and woollen cloth, held up much better than the number of people. With more and better land to work, each worker also produced more, which is how employers could afford the higher pay.
 
 ## The Dead Left Their Silver Behind
 
-The plague took people and left their money, so the same coins were now shared among far fewer hands. By 1400 there was several times as much coin per person as before the plague, and even the total had grown:
+The plague took people and left their money, so the same coins were shared among far fewer hands. By 1400 there was several times as much coin per person as before the plague, and even the total had grown:
 
 {% capture code_coin %}
 ```python
@@ -255,7 +257,7 @@ data = data.loc["1905":"1925"]
 
 Once again part of the gain was taken as time off. After the war the eight-hour day spread quickly, and more than four million British workers got shorter days.[^s7] The shortage itself was over by 1921, when a deep slump put many of them out of work, yet the shorter week stayed.
 
-A factory can replace people with machines more easily than a medieval farm could, but the mechanism is the same. When workers are scarce I would look at unemployment, at hours and at labour's share of income together, because pay alone shows only part of what they gain. In [five large economies after 2022](/articles/macroeconomic-indicators-finance-toolkit) unemployment held up well, even while central banks were raising interest rates.
+A factory can replace people with machines more easily than a medieval farm could, but the mechanism is the same. When workers are scarce I would look at unemployment, at hours and at labour's share of income together, because pay alone shows only part of what they gain. In [five large economies after 2022](/articles/macroeconomic-indicators-finance-toolkit) the job market held up well, even while central banks were raising interest rates.
 
 
 
@@ -273,7 +275,7 @@ A factory can replace people with machines more easily than a medieval farm coul
 
 **How the series is built:** population is estimated for benchmark years and interpolated between them. Earnings and the real wage are based on daily wage rates of English labourers for the early centuries and on earnings in the UK for the modern period, and hours before 1770 on Humphries and Weisdorf (2016). Exports are mostly wool and woollen cloth, in 2013 prices, and coin is an end-of-year estimate in pounds of the time.
 
-**What I did to it:** I indexed most series to the average of 1340 to 1347 and averaged the noisy ones over periods. Real pay per hour is earnings per head divided by weekly hours and by the consumer price index. Real GDP and exports are divided by population, and for coin per person I converted coin from millions of pounds and population from thousands before dividing. For the plague waves I compared the average real wage of the ten years after the first plague year with the ten years before, and the baseline does this for every year from 1260 to 1690. The windows overlap: the ten years after 1361 include the wave of 1369.
+**What I did to it:** I indexed most series to the average of 1340 to 1347 and averaged the noisy ones over periods. Real pay per hour is earnings per head divided by weekly hours and by the consumer price index. Real GDP and exports are divided by population, and for coin per person I converted coin from millions of pounds and population from thousands before dividing. For the plague waves I compared the average real wage of the ten years after the first plague year with the ten years before, and as a baseline I did the same for every year from 1260 to 1690. The windows overlap: the ten years after 1361 include the wave of 1369.
 
 **Limits:** the figures are reconstructions, and the hours series is tentative. The real wage tracks particular groups of workers and one basket of goods. The plague figures cover England only, while the plague hit all of Europe. The plague-wave comparison rests on four waves, and with five-year windows instead of ten the 1369 wave shows a fall of 3.1%. The dataset is no longer updated and ends in 2016.
 

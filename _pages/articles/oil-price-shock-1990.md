@@ -24,11 +24,11 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In the summer of 1990 Iraq had come out of eight years of war with Iran deeply in debt, much of it to its neighbours in the Gulf. Saddam Hussein asked them to cancel those debts, and when they did not, he accused Kuwait of pumping more oil than its OPEC quota allowed and keeping the price, and with it Iraq's income, too low. On 2 August 1990 his army crossed the border and overran Kuwait within hours.[^state] This is the story of what that did to oil, to shares and to an American economy that was already losing speed.
+In the summer of 1990 Iraq was still deeply in debt from eight years of war with Iran, and much of that money was owed to its neighbours in the Gulf. Saddam Hussein, Iraq's leader, asked them to cancel those debts. They did not, and he accused Kuwait of pumping more oil than it was allowed under its quota in OPEC, the group of oil-exporting countries. That, he said, kept the price too low, and with it Iraq's income. On 2 August 1990 his army crossed the border and overran Kuwait within hours.[^state] This is the story of what that did to oil, to shares and to an American economy that was already losing speed.
 
 ## The Embargo Shut In Iraq's and Kuwait's Oil
 
-Within days the United Nations Security Council banned all trade with Iraq and with the Kuwait it now occupied. Together they had produced nearly a tenth of the world's oil, and there were fears at the time that the fighting would spread into Saudi Arabia, the largest producer in OPEC.[^hamilton] The World Bank's average price of the main crude oils, in US dollars per barrel:
+Within days the United Nations Security Council banned all trade with Iraq and with the Kuwait it now occupied. Together they had produced nearly a tenth of the world's oil, and there were fears at the time that the fighting would spread into Saudi Arabia, the largest producer in OPEC.[^hamilton] The price of crude oil, averaged by the World Bank over its main types, reacted at once:
 
 {% capture code_price %}
 ```python
@@ -63,13 +63,13 @@ oil_to_2025 = oil_to_2025.loc["1989-01":"2025-12"]
 
 **By October a barrel cost twice as much as in July.**
 
-Unlike in the 1970s, Americans did not queue at petrol stations this time, and the worry showed in the price instead. The relief came from Saudi Arabia. It had kept a lot of its oil fields idle through the 1980s, and by November it had used that capacity to bring world production back to where it stood before the invasion.[^hamilton] By February 1991 the price was back at its level of the summer. The shock was also smaller than it looked. Adjusted for the rise in American consumer prices, the peak of 1990 was less than half of the one that followed [the Iranian revolution of 1979](/articles/oil-crisis-1979).
+Americans did not queue at petrol stations as they had in the 1970s, and the worry showed in the price instead. The relief came from Saudi Arabia. It had kept a lot of its oil fields idle through the 1980s, and by November it had used that capacity to bring world production back to where it stood before the invasion.[^hamilton] By February 1991 the price was back close to where it had been before the invasion. The shock was also smaller than it looked. Adjusted for the rise in American consumer prices, the peak of 1990 was less than half of the one that followed [the Iranian revolution of 1979](/articles/oil-crisis-1979).
 
 Oil did not stay that cheap for good. In the summer of 2008, when demand from fast-growing economies such as China ran into supply that had stopped growing, the monthly average went above $130 a barrel. In December 2025 it was about $61.
 
 ## Wall Street Waited for a War
 
-Investors had no idea whether the crisis would end in a deal, a short war or a long one that set the oil fields of the Gulf on fire. The S&P 500, the index of the largest American companies, in 1990 and 1991:
+Investors had no idea whether the crisis would end in a deal, a short war or a long one that set the oil fields of the Gulf on fire. On Wall Street, the S&P 500, the index of the largest American companies, slid from the middle of July into October:
 
 {% capture code_shares %}
 ```python
@@ -96,15 +96,15 @@ sp500 = sp500.loc["1990-01-02":"1991-12-31"]
 {% endcapture %}
 {% include ft-chart.html id="o90-shares" src="/assets/data/article-charts.json" label="S&P 500 from 1990 to 1991, and its distance below its highest close" code=code_shares mcp="What were the daily closes of the S&P 500 (^GSPC) from 2 January 1990 to 31 December 1991, how far did the index fall between its close of 16 July 1990 and its close of 11 October 1990, and on which date did it first close above the level of 16 July 1990 again?" %}
 
-**Through the summer and autumn shares lost almost a fifth of their value, a little short of what Wall Street calls a bear market.**
+**Through the summer and autumn shares lost almost a fifth of their value, a little short of the fall of a fifth that Wall Street calls a bear market.**
 
-The index had set a record in the middle of July, so part of the fall came before the invasion, but most of it followed. The low came in October, in the same days as the highest oil price. In the months that followed the United States gathered a coalition of more than thirty countries, and the UN gave Iraq a deadline to leave Kuwait. When the deadline passed, the air war began on the evening of 16 January 1991, after the New York market had closed.[^state]
+The index had set a record in the middle of July, so part of the fall came before the invasion, but most of it followed. The low came in October, at about the same time as the highest oil price. In the months that followed the United States gathered a coalition of more than thirty countries, and the UN gave Iraq a deadline to leave Kuwait. When the deadline passed, the air war began on the evening of 16 January 1991, after the New York market had closed.[^state]
 
-The next day shares had their best day of those two years, and the price of American crude oil fell by about a third in a single session.[^eia] I read both moves as the end of months of uncertainty about how much oil the war would cost, although the prices themselves don't say why they moved. The ground war lasted four days and ended at the end of February, and by then the index had already passed its record of the previous summer.
+The next day shares had their best day of those two years, and the price of American crude oil fell by about a third in a single day.[^eia] I read both moves as the end of months of uncertainty about how much oil the war would cost, although the prices themselves don't say why they moved. The ground war lasted four days and ended at the end of February, and by then the index had already passed its record of the previous summer.
 
 ## The Economy Had Started to Slow Before the Invasion
 
-The oil shock is often given as the cause of the American recession of 1990 and 1991, and the timing only partly supports that. The National Bureau of Economic Research, which dates the American business cycle, puts the turning point in July 1990, the month before the invasion, and the end of the recession in the spring of 1991.[^nber] Jobs, unemployment and GDP growth, with the recession months in a second colour:
+The oil shock is often given as the cause of the American recession of 1990 and 1991, and the timing only partly supports that. The National Bureau of Economic Research, which dates the American business cycle, puts the peak, after which the recession began, in July 1990, the month before the invasion. It puts the end of the recession in the spring of 1991.[^nber] Jobs, unemployment and the growth of GDP, the economy's total output, show how the downturn unfolded:
 
 {% capture code_economy %}
 ```python
@@ -140,13 +140,13 @@ fall = (1 + growth.loc["1990Q4"]) * (1 + growth.loc["1991Q1"]) - 1
 
 **Employers had stopped adding jobs two months before Iraq invaded.**
 
-Growth had slowed to almost nothing by the summer, so the oil price hit an economy that was close to standing still. What the shock added shows in the two quarters after it, the only ones in these four years in which the economy shrank. How much of that belongs to oil I can't tell from these series. Hamilton counts the episode among the oil shocks that were followed by a recession, and he dates the recession from the same month as the Bureau.[^hamilton]
+Growth had slowed to almost nothing by the summer, so the oil price hit an economy that was close to standing still. What the shock added can be seen in the two quarters after it, the only ones in these four years in which the economy shrank. I can't tell from these figures how much of that was due to oil. The economist James Hamilton counts the episode among the oil shocks that were followed by a recession, and he dates the recession from the same month as the Bureau.[^hamilton]
 
 For the people who lost their jobs, the recession lasted far longer than its official dates. Employers kept cutting after the economy had started to grow again, and by the spring of 1991 about 1.6 million jobs were gone. Unemployment kept rising until the summer of 1992, more than a year after the recession had officially ended.
 
 ## The Fed Looked Through the Price of Petrol
 
-A dearer barrel reaches shoppers within weeks, through petrol and heating oil. American consumer price inflation, its energy part and the interest rates of those years:
+More expensive oil reaches shoppers within weeks, through petrol and heating oil. Inflation, the rise in consumer prices over a year, soon picked up:
 
 {% capture code_inflation %}
 ```python
@@ -176,15 +176,15 @@ ten_year.index = ten_year.index.astype(str)
 {% endcapture %}
 {% include ft-chart.html id="o90-inflation" src="/assets/data/article-charts.json" label="US consumer price inflation, energy inflation, the federal funds target and the 10-year Treasury yield, 1989 to 1991" code=code_inflation mcp="What was US consumer price inflation for all items, for core and for energy in each month from January 1989 to December 1991, and what were the daily US central bank policy rate and the 10-year US Treasury par yield from 2 January 1990 to 31 December 1991?" %}
 
-**Almost all of the extra inflation came from energy, and inflation without it hardly moved.**
+**Almost all of the extra inflation came from energy, and inflation without food and energy hardly moved.**
 
 That left the Federal Reserve, the American central bank, in an awkward spot, with prices rising and jobs falling at the same time. Raising its rate would have fought the inflation and deepened the downturn. It had just made a small cut in July and then left its rate alone while the oil price climbed. Once the price had peaked in October it started to cut again, step by step through 1991.
 
-Bond investors were less sure in the first weeks. The yield on 10-year Treasury bonds rose by about 0.7 percentage points within a month of the invasion, at the same time as shares fell, because the same shock that hurt companies also raised the inflation investors expected. By the end of the year the yield was below where it had been before the invasion.
+Bond investors were more worried in the first weeks. The yield on 10-year US government bonds, the interest rate investors earn on them, rose by about three quarters of a percentage point within a month of the invasion, at the same time as shares fell, because the same shock that hurt companies also raised the inflation investors expected. By the end of the year the yield was below where it had been before the invasion.
 
 ## Then and Now: In 2003 the Market Saw the War Coming
 
-Twelve years later the United States went to war with Iraq again, this time after months of open preparation. The oil price of 2002 and 2003, and the S&P 500 around the first air strikes of both wars:
+Twelve years later the United States went to war with Iraq again, this time after months of open preparation. Once again the oil price climbed before the war, and shares fell:
 
 {% capture code_then_now %}
 ```python
@@ -219,9 +219,9 @@ paths = pd.DataFrame({"Around 16 January 1991": around("1991-01-16"), "Around 19
 
 **In both wars the oil price peaked before the bombing started, and it fell once the fighting began.**
 
-In early 2003 the price had been pushed up by a general strike in Venezuela, which cut that country's output sharply for two months, and by the coming war.[^hamilton] When the bombing began in March, the price fell back within weeks, much as it had in 1991. Shares made their low about a week before the war began, and they rose less in the months that followed than they had in 1991. Hamilton lists twelve oil price episodes after the Second World War, and 2003 is the only one that was not followed by an American recession.
+In early 2003 the price had been pushed up by the coming war and by a general strike in Venezuela, which cut that country's oil output sharply for two months.[^hamilton] When the bombing began in March, the price fell back within weeks, much as it had in 1991. Shares made their low about a week before the war began, and they rose less in the months that followed than they had in 1991. Hamilton lists twelve oil price episodes after the Second World War, and 2003 is the only one that was not followed by an American recession.
 
-For a shock of this kind I would watch whether other producers have idle capacity to replace what is lost, since that is what kept the high prices of 1990 to a few months. Next to that, I would look at the oil price in real terms, the gap between headline and core inflation, and whether jobs were already falling before the shock arrived.
+For a shock of this kind I would watch whether other producers have idle capacity to replace what is lost, since that is what limited the high prices of 1990 to a few months. Next to that, I would look at the oil price after adjusting for inflation, at the gap between headline inflation, which covers all prices, and core inflation, which leaves out food and energy, and at whether jobs were already falling before the shock arrived.
 
 [^state]: [US Office of the Historian, "The Gulf War, 1991"](https://history.state.gov/milestones/1989-1992/gulf-war){:target="_blank"}
 [^hamilton]: [James D. Hamilton, "Historical Oil Shocks" (NBER Working Paper 16790, 2011)](https://econweb.ucsd.edu/~jhamilto/oil_history.pdf){:target="_blank"}

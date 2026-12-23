@@ -2,7 +2,7 @@
 title: How to Connect Claude to Live Financial Data for Stock Analysis
 seo_title: "Connect Claude to Live Financial Data"
 date: 2026-09-11
-last_modified_at: 2026-12-20
+last_modified_at: 2026-12-23
 permalink: /articles/connect-claude-to-financial-data
 excerpt: "Claude cannot see today's prices or the latest financial statements on its own. With the free, hosted Finance Toolkit MCP server you connect Claude to live financial data and 1400+ analysis methods in about a minute, straight from Claude's connector directory and without installing anything."
 description: "Connect Claude to live financial data in a minute with the free Finance Toolkit MCP server: stock analysis, ratios, technical indicators and macro data."
@@ -13,7 +13,7 @@ collection: article
 series: howto
 tags: [MCP Server, Finance How-to]
 share: true
-standfirst: "Asked for a return on invested capital from memory, a language model tends to give a plausible-sounding mistake. Connected to a server that does the calculation, Claude can give you the actual number."
+standfirst: "Ask a language model for a return on invested capital from memory and the answer tends to sound plausible and be wrong. Connected to a server that does the calculation, Claude can give you the actual number."
 key_points:
   - "One click in Claude's connector directory connects Claude to 1400+ financial methods in a minute, with nothing to install."
   - "Ten worked questions show what comes back, such as Apple's return on invested capital of 62.0% in 2025 against 25.8% for Microsoft."
@@ -29,10 +29,12 @@ cover:
 updates:
   - date: 2026-11-19
     note: "Corrected the maximum drawdowns of Berkshire Hathaway, Visa, Costco and the S&P 500, which covered a shorter window than the VaR and CVaR, to January 2020 onwards; Berkshire now has the smallest fall and Visa the deepest. Also said that alpha here is the return above the S&P 500, not adjusted for beta, and recalculated the ROIC of Apple and Microsoft with the Finance Toolkit's current definition: 62.0% and 25.8% in 2025, instead of 70.38% and 30.64%."
+  - date: 2026-12-23
+    note: "Corrected the inflation and rates chart. The policy rates are year-end values, not annual averages, and the euro area line now shows the ECB deposit rate. Inflation for 2024 and 2025 was updated and the incomplete year 2026 removed. The US real rate for 2025 is now about 1.0% instead of 2.4%, and the ECB's, measured against German inflation, is slightly below zero instead of 0.9%."
 ---
-Ask Claude *"what is Apple's operating margin this year?"* and it either explains politely that it has no access to live data, or it gives a confident number from its training data that may be a year or more out of date. Language models are quite good at reasoning about numbers, but they don't have the data themselves. When you ask for a return on invested capital from memory, they tend to produce plausible-sounding mistakes.
+Ask Claude *"what is Apple's operating margin this year?"* and it either explains politely that it has no access to live data, or it gives a confident number from its training data that may be a year or more out of date. Language models are quite good at reasoning about numbers, but they don't have the data themselves. A return on invested capital produced from memory, for example, tends to be a plausible-sounding mistake.
 
-This can be solved by giving Claude a tool that fetches and computes the numbers for it. The [Model Context Protocol](https://modelcontextprotocol.io){:target="_blank"} (MCP) is the open standard Anthropic built for this, and I built the [Finance Toolkit MCP server](/projects/financetoolkit/mcp) on top of it, a free, hosted server that connects Claude to financial statements, 80+ ratios, valuation models, risk and performance metrics, technical indicators and macro data for 60+ countries. Every calculation runs through the open-source [Finance Toolkit](/projects/financetoolkit), so Claude reports the same number you would get by running the code yourself.
+This can be solved by giving Claude a tool that fetches and computes the numbers for it. The [Model Context Protocol](https://modelcontextprotocol.io){:target="_blank"} (MCP) is the open standard Anthropic built for this, and I built the [Finance Toolkit MCP server](/projects/financetoolkit/mcp) on top of it. It is a free, hosted server that connects Claude to financial statements, 80+ ratios, valuation models, risk and performance metrics, technical indicators and macro data for 60+ countries. Every calculation runs through the open-source [Finance Toolkit](/projects/financetoolkit), so Claude reports the same number you would get by running the code yourself.
 
 <div class="ca-strip">
   <div><strong>1 minute</strong><span>to connect Claude from its connector directory</span></div>
@@ -72,7 +74,7 @@ Microsoft's margins stay above Apple's by a wide and steady gap:
 
 {% include ft-chart.html id="claude-margins" src="/assets/data/article-charts.json" label="Margins of Apple and Microsoft" %}
 
-So on margins the answer is Microsoft. Claude then also checks capital efficiency without being asked, where Apple comes out ahead with a return on invested capital of 62.0% in 2025 against 25.8% for Microsoft.
+So on margins the answer is Microsoft. Without being asked, Claude also checks the return on invested capital, which is the profit earned on the money put into the business. Here Apple comes out ahead, with 62.0% in 2025 against 25.8% for Microsoft.
 
 <div class="ca-take"><p>Microsoft earns more per dollar of revenue and Apple earns more per dollar of capital, which you would miss by looking at only one of the two.</p></div>
 
@@ -82,11 +84,11 @@ So on margins the answer is Microsoft. Claude then also checks capital efficienc
 
 <div class="ca-nums"><span><b>43.2% vs 42.6%</b>ROE 2025</span><span><b>27% vs 9%</b>net margin</span><span><b>0.47 vs 0.91</b>asset turnover</span></div>
 
-Return on equity is almost the same for both, and the DuPont components behind it are far apart:
+A DuPont analysis splits return on equity, the profit per dollar of shareholders' money, into three parts: net margin (profit per dollar of sales), asset turnover (sales per dollar of assets) and the equity multiplier (assets per dollar of equity). In 2025 Coca-Cola and PepsiCo ended up with almost the same return on equity, with three very different parts behind it:
 
 {% include ft-chart.html id="claude-dupont" src="/assets/data/article-charts.json" label="DuPont analysis of Coca-Cola and PepsiCo" %}
 
-Coca-Cola mostly sells concentrate and leaves the capital-heavy bottling to partners, so it keeps 27 cents of every dollar as profit. PepsiCo owns its snack factories and distribution, which means thinner margins, but it turns its assets over twice as fast and uses more leverage (an equity multiplier of 5.3 versus 3.4). Switch between the tabs to see each component.
+Coca-Cola mostly sells concentrate and leaves the capital-heavy bottling to partners, so it keeps 27 cents of every dollar as profit. PepsiCo owns its snack factories and distribution, which means thinner margins, but it turns its assets over almost twice as fast and uses more leverage (an equity multiplier of 5.3 versus 3.4). Switch between the tabs to see each part.
 
 <div class="ca-take"><p>Coca-Cola gets to a similar return on equity through its margin, PepsiCo through volume and leverage.</p></div>
 
@@ -94,7 +96,7 @@ Coca-Cola mostly sells concentrate and leaves the capital-heavy bottling to part
 
 <div class="ca-q"><span class="ca-q__avatar"><i class="fas fa-user" aria-hidden="true"></i></span><p>What is the intrinsic value of Nvidia based on a discounted cash flow, and how does it compare to the current share price?<span class="ca-q__tool">Finance Toolkit MCP · models · intrinsic valuation</span></p></div>
 
-A DCF is only as good as its growth assumption, so Claude runs it at four growth rates (10% cost of capital, 3% terminal growth, five years):
+A discounted cash flow (DCF) values a company at what its future cash is worth today, so it is only as good as the growth it assumes. Claude therefore runs it at four growth rates (10% cost of capital, 3% terminal growth, five years):
 
 {% include ft-chart.html id="claude-dcf" src="/assets/data/article-charts.json" label="Nvidia DCF value per share at different growth rates" %}
 
@@ -106,13 +108,13 @@ A DCF is only as good as its growth assumption, so Claude runs it at four growth
 
 <div class="ca-nums"><span><b>0.79</b>Ford Z-Score</span><span><b>1.25</b>GM Z-Score</span><span><b>0.86</b>Stellantis Z-Score</span><span><b>2 / 9</b>Stellantis Piotroski</span></div>
 
-All three carmakers ended 2025 below 1.8, the classic distress threshold for the Z-Score:
+The Altman Z-Score combines five ratios into one number for the risk of bankruptcy, and the Piotroski F-Score counts how many of nine tests of financial strength a company passes. All three carmakers ended 2025 below 1.8, the classic distress threshold for the Z-Score:
 
 {% include ft-chart.html id="claude-distress" src="/assets/data/article-charts.json" label="Altman Z-Score and Piotroski F-Score of Ford, GM and Stellantis" %}
 
 Stellantis moved the most, from 2.27 in 2023 to 0.86 in 2025. However, a good answer also mentions that Ford and GM run large car-finance arms, whose loan books inflate liabilities and push the score down structurally.
 
-<div class="ca-take"><p>The trend within each company says more here than the gap between them, and Stellantis is the one that deteriorated.</p></div>
+<div class="ca-take"><p>The trend within each company says more here than the gap between them, and Stellantis deteriorated the most.</p></div>
 
 ### Is the semiconductor sector overbought? {#semiconductors-overbought}
 
@@ -120,7 +122,7 @@ Stellantis moved the most, from 2.27 in 2023 to 0.86 in 2025. However, a good an
 
 <div class="ca-nums"><span><b>71.4</b>AMD</span><span><b>71.6</b>TSMC</span><span><b>61.3</b>Nvidia</span><span><b>62.6</b>ASML</span></div>
 
-Watch AMD's line, which stayed above the usual overbought line of 70 for most of April to July:
+The Relative Strength Index (RSI) compares recent price gains with recent losses, and a share with a reading above 70 is usually called overbought. Watch AMD's line, which stayed above 70 from late April to mid-July:
 
 {% include ft-chart.html id="claude-rsi" src="/assets/data/article-charts.json" label="Weekly RSI of NVDA, AMD, TSM and ASML in 2026" %}
 
@@ -134,11 +136,11 @@ That made AMD the outlier of the year, with a peak of 84.6 in May. Nvidia never 
 
 <div class="ca-nums"><span><b>April 9</b>death cross</span><span><b>$347.58</b>50-day average</span><span><b>$393.18</b>200-day average</span></div>
 
-The crossing to look for is in April, when the short average fell below the long one:
+A death cross is when the 50-day average price falls below the 200-day average, and a golden cross is the opposite. The crossing to look for is in April, when the short average fell below the long one:
 
 {% include ft-chart.html id="claude-tesla" src="/assets/data/article-charts.json" label="Tesla with its 10-week and 40-week moving averages" %}
 
-That death cross came on April 9, 2026, and there has been no golden cross since. The gap kept widening after the July drop to around $311. The price has recovered to about $371, above the short average but still below the long one.
+That death cross came on April 9, 2026, and there has been no golden cross since. The gap widened again after the July drop to around $311. The price has recovered to about $371, above the short average but still below the long one.
 
 <div class="ca-take"><p>Tesla had a death cross in April and the trend has not turned since.</p></div>
 
@@ -148,7 +150,7 @@ That death cross came on April 9, 2026, and there has been no golden cross since
 
 <div class="ca-nums"><span><b>+168%</b>Meta above the S&P 500, 2023</span><span><b>+48%</b>Alphabet above the S&P 500, 2025</span><span><b>1.03</b>Alphabet beta 2025</span></div>
 
-All three did badly on every measure in 2022, and the lead changed hands in the years after:
+The Sharpe and Sortino ratios measure return per unit of risk, and beta measures how strongly a share moves with the market. All three did badly in 2022, and the lead changed hands in the years after:
 
 {% include ft-chart.html id="claude-performance" src="/assets/data/article-charts.json" label="Sharpe ratio, Sortino ratio, beta and alpha of Amazon, Alphabet and Meta" %}
 
@@ -160,11 +162,11 @@ Meta led in 2023, after its "year of efficiency", and Alphabet in 2025, with the
 
 <div class="ca-q"><span class="ca-q__avatar"><i class="fas fa-user" aria-hidden="true"></i></span><p>What is the 95% Value at Risk and the maximum drawdown of Berkshire Hathaway, Visa and Costco since 2020?<span class="ca-q__tool">Finance Toolkit MCP · risk · VaR, CVaR, maximum drawdown</span></p></div>
 
-Berkshire looks safest on daily risk and on the worst fall since 2020, and Visa riskiest on both:
+Value at Risk (VaR) is the daily loss that is exceeded on only one day in twenty, CVaR is the average loss on those days and the maximum drawdown is the largest fall from a peak. Berkshire looks safest on daily risk and on the worst fall since 2020, and Visa riskiest on both:
 
 {% include ft-chart.html id="claude-risk" src="/assets/data/article-charts.json" label="Value at Risk, CVaR and maximum drawdown of Berkshire Hathaway, Visa and Costco" %}
 
-Berkshire has the calmest days, with a daily VaR of −1.83%, close to the S&P 500's −1.76%, and the smallest fall since 2020: −29.6%, against −33.7% for the market. Visa has the fattest daily tail (CVaR −3.93%) and the deepest fall, −36.4%. Both bottomed with the market on March 23, 2020. Costco's worst fall came two years later, −31.4% from April to May 2022.
+Berkshire has the calmest days, with a daily VaR of −1.83%, close to the S&P 500's −1.76%, and the smallest fall since 2020: −29.6%, against −33.7% for the market. Visa loses the most on its bad days (CVaR −3.93%) and had the deepest fall, −36.4%. The falls of both Berkshire and Visa bottomed with the market on March 23, 2020. Costco's worst fall came two years later, −31.4% from April to May 2022.
 
 <div class="ca-take"><p>Daily risk ranks these three the same way as their worst fall, but only the drawdown tells you when it happened, which for Costco was in 2022 and not in the 2020 crash. It is therefore worth asking for both.</p></div>
 
@@ -172,11 +174,11 @@ Berkshire has the calmest days, with a daily VaR of −1.83%, close to the S&P 5
 
 <div class="ca-q"><span class="ca-q__avatar"><i class="fas fa-user" aria-hidden="true"></i></span><p>Show me the unemployment rate for the United States, Germany and Japan since 2010.<span class="ca-q__tool">Finance Toolkit MCP · jobs · unemployment rate</span></p></div>
 
-The US line swings the most, while Germany's barely moves, even in 2020:
+The US line swings the most, while Germany's rose only slightly in 2020:
 
 {% include ft-chart.html id="claude-unemployment" src="/assets/data/article-charts.json" label="Unemployment rate of the United States, Germany and Japan since 2010" %}
 
-US unemployment fell from 9.6% in 2010 to 3.7% in 2019, jumped to 8.1% in 2020 and was back at 3.6% two years later. It has risen to 4.4% since, while Japan has been flat at about 2.5% for years.
+US unemployment fell from 9.6% in 2010 to 3.7% in 2019, jumped to 8.1% in 2020 and was back at 3.6% two years later. By 2025 it had risen to 4.4%, while Japan has been flat at about 2.5% for years.
 
 <div class="ca-take"><p>Germany barely moved in 2020 (3.6%) because its short-time work scheme kept people employed while hours were cut.</p></div>
 
@@ -184,15 +186,15 @@ US unemployment fell from 9.6% in 2010 to 3.7% in 2019, jumped to 8.1% in 2020 a
 
 <div class="ca-q"><span class="ca-q__avatar"><i class="fas fa-user" aria-hidden="true"></i></span><p>Compare inflation and central bank interest rates in the Eurozone and the United States over the last few years.<span class="ca-q__tool">Finance Toolkit MCP · macroeconomics, rates</span></p></div>
 
-<div class="ca-nums"><span><b>8.0%</b>US inflation 2022</span><span><b>6.9%</b>Germany 2022</span><span><b>5.38%</b>Fed rate 2023 avg</span></div>
+<div class="ca-nums"><span><b>8.0%</b>US inflation 2022</span><span><b>6.9%</b>Germany 2022</span><span><b>5.38%</b>Fed rate, end of 2023</span></div>
 
-The Federal Reserve raised rates earlier and further, which shows best in the third tab, the real policy rate:
+The Federal Reserve raised rates earlier and further, which shows best in the third tab, the real policy rate (the central bank's rate minus inflation):
 
 {% include ft-chart.html id="claude-rates" src="/assets/data/article-charts.json" label="Inflation, policy rates and real policy rates in the US and the Eurozone" %}
 
-The real policy rate is the policy rate minus inflation, with German inflation standing in for the euro area against the ECB's rate, and the policy rates are annual averages.
+For the euro area, German inflation stands in and is set against the ECB's rate. The policy rates are those in force at the end of each year.
 
-<div class="ca-take"><p>The US real rate turned positive in 2023. The ECB's, measured against German inflation, only did so in 2024, after −2.3% in 2023.</p></div>
+<div class="ca-take"><p>The US real rate turned positive in 2023. The ECB's, measured against German inflation, only did so in 2024, after about −2% in 2023, and was slightly below zero again in 2025.</p></div>
 
 Every answer maps to a documented Finance Toolkit method, so you can look up exactly how a number was calculated in the [documentation](/projects/financetoolkit/docs). The [Playground](/projects/mcp-chat?server=ft) has the full conversations for many more questions.
 

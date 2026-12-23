@@ -24,7 +24,7 @@ cover:
   license: "https://creativecommons.org/publicdomain/zero/1.0/"
 ---
 
-On Thursday 1 May 1997 Labour won a landslide and ended eighteen years of Conservative government. The country it took over had low inflation for the first time in a generation, but the people who lent to the government for ten years still charged as if that might not last. On the Tuesday after the bank holiday weekend, early in the morning, the new Chancellor of the Exchequer, Gordon Brown, sent the Governor of the Bank of England a letter that took the setting of interest rates out of his own hands.
+On Thursday 1 May 1997 Labour won a landslide and ended eighteen years of Conservative government. The country it took over had low inflation for the first time in a generation, but the people who lent to the government for ten years still charged interest as if that might not last. On the Tuesday after the bank holiday weekend, early in the morning, the new Chancellor of the Exchequer, Gordon Brown, sent the Governor of the Bank of England a letter that handed the setting of interest rates to the Bank.
 
 What can a change of rules do when inflation is already where you want it? The gilt market, where the British government borrows, gave a first answer that same day, and a fuller one over the years after.
 
@@ -32,7 +32,7 @@ What can a change of rules do when inflation is already where you want it? The g
 
 Until then the Chancellor decided interest rates himself, after a monthly meeting with the Governor. Brown's letter brought the May meeting forward to eight o'clock on Tuesday 6 May and said it would be the last of its kind. Labour's manifesto had promised monetary policy "free from short-term political manipulation", and from then on the Bank would set rates to meet an inflation target that the government kept for itself. The government kept a power to give the Bank instructions in "extreme economic circumstances", and the Bank's role of selling gilts and managing the government's debt moved to the Treasury.[^letter] Rates went up a quarter point at that same meeting.
 
-How much inflation lenders expected can be read from two kinds of gilts. A conventional gilt pays a fixed rate, an index-linked gilt pays a rate on top of inflation, and the inflation at which both earn the same is called implied inflation. The gilt market had made up its mind by the close:
+How much inflation lenders expected can be read from two kinds of gilts, as British government bonds are called. A conventional gilt pays a fixed rate, an index-linked gilt pays a rate on top of inflation, and the inflation at which both earn the same is called implied inflation. The gilt market had made up its mind by the close:
 
 {% capture code_day %}
 ```python
@@ -70,11 +70,11 @@ largest_falls = daily_change.sort_values().head(5)
 
 **In one day lenders lowered the inflation they expected over the next ten years by more than a quarter of a point, the largest one-day fall between 1993 and 2007.**
 
-The real yield, what an index-linked gilt pays on top of inflation, hardly moved. Almost the whole fall in the yield of a ten-year gilt that day came from lower expected inflation. The change was also largest for the years furthest away: at twenty years implied inflation fell about twice as much as at five. News about the economy tends to move the next year or two, so this looks like lenders reacting to the new rules. A note of caution is due here, since a new government came with more news that week than this letter alone, and one day can't pull those apart.
+The real yield, what an index-linked gilt pays on top of inflation, hardly moved. Almost the whole fall in the yield of a ten-year gilt that day came from lower expected inflation. The change was also largest for the years furthest away: at twenty years implied inflation fell about twice as much as at five. News about the economy tends to move the next year or two, so this looks like lenders reacting to the new rules. A note of caution is due here, since a new government came with more news that week than this letter alone, and the move of a single day can't separate the two.
 
 ## Inflation Had Come Down Five Years Earlier
 
-The Bank did not inherit a crisis. Britain had lived with high inflation through the 1970s and 1980s, and the turn came in 1992. On 16 September of that year, Black Wednesday, the pound was forced out of the European Exchange Rate Mechanism, the system that tied it to the other European currencies. Three weeks later the Chancellor at the time, Norman Lamont, set the country's first inflation target, a range of 1% to 4% a year.[^target] The decades of high prices, and how quickly they gave way:
+The Bank did not inherit a crisis. Britain had lived with high inflation through the 1970s and 1980s, and the turn came in 1992. On 16 September of that year, Black Wednesday, the pound was forced out of the European Exchange Rate Mechanism, the system that tied it to the other European currencies. Three weeks later the Chancellor at the time, Norman Lamont, set the country's first inflation target, a range of 1% to 4% a year.[^target] After two decades of high inflation, prices soon rose far more slowly:
 
 {% capture code_inflation %}
 ```python
@@ -113,7 +113,7 @@ Inflation stayed low in the ten years after independence as well, at about 1.6% 
 
 ## Britain Caught Up With Germany
 
-Yields fell in most countries in the late 1990s, so the British yield alone proves little. The comparison that helps is with Germany, whose central bank, the Bundesbank, had for decades set rates without instructions from the government. In a newsletter of the Federal Reserve Bank of San Francisco, the economist Carl Walsh wrote that September that "the immediate verdict of the financial markets" was that the British reform would lower inflation.[^walsh] Over the next two years the premium for lending to Britain all but disappeared:
+Yields fell in most countries in the late 1990s, so a lower British yield by itself proves little. The comparison that helps is with Germany, whose central bank, the Bundesbank, had for decades set rates without instructions from the government. In a newsletter of the Federal Reserve Bank of San Francisco, the economist Carl Walsh wrote that September that "the immediate verdict of the financial markets" was that the British reform would lower inflation.[^walsh] Over the next two and a half years the extra interest that Britain paid over Germany all but disappeared:
 
 {% capture code_spread %}
 ```python
@@ -138,11 +138,11 @@ after = yields["Gap"].loc["1998-06":"2007-12"].mean()
 
 **In the spring of 1997 Britain paid almost two points a year more than Germany to borrow for ten years, and by the end of 1999 the difference was about a quarter of a point.**
 
-Part of that fall was shared. German yields came down over the same months, and about a third of the drop in British yields was Britain's own. For a government that keeps refinancing a large debt, a lower long rate on every new gilt is worth far more than the quarter points by which the Bank moves its own rate. After 1999 the comparison is less clean, because German rates became those of the [euro area](/articles/euro-introduction-1999).
+Much of the fall in British yields was shared. Between April 1997 and the end of 1998 German yields came down too, and about a third of the drop in British yields was Britain's own. For a government that keeps refinancing a large debt, a lower long-term rate on every new gilt is worth far more than the quarter points by which the Bank moves its own rate. From 1999 the comparison is less clean, because German rates became those of the [euro area](/articles/euro-introduction-1999).
 
 ## The Promise Became Law
 
-The letter was turned into law with the Bank of England Act, which came into force in June 1998.[^act] It set up the Monetary Policy Committee, nine people with one vote each: the Governor, his two deputies, two others from the Bank and four outside experts appointed by the Chancellor. When inflation ended up more than a point away from the target, the Governor had to explain why in an open letter. The change in what lenders asked for turned out to last:
+The Bank of England Act, which came into force in June 1998, turned the letter into law.[^act] It set up the Monetary Policy Committee, nine people with one vote each: the Governor, his two deputies, two others from the Bank and four outside experts appointed by the Chancellor. If inflation ended up more than a point away from the target, the Governor had to explain why in an open letter. The change in what lenders asked for turned out to last:
 
 {% capture code_implied %}
 ```python
@@ -182,13 +182,13 @@ at_the_end = priced.loc["2025-12"]
 
 **Under the target of 1992 lenders still asked to be paid for about 4.4% inflation a year, and after the Act came into force that fell to about 2.75%.**
 
-For almost five years inflation had run at a little over 2%, and lenders kept charging for around two points more, which is the gap that independence closed. Apparently a target set by a Chancellor, who could change it or miss it in the run-up to an election, was not enough for someone tying up money for ten years, least of all so soon after a government had dropped its promise on the pound. Once the decision sat with a committee that had to explain itself in public, the price of that doubt mostly went away.
+Inflation had run at a little over 2% for almost five years under that target, while lenders kept charging for around two points more. Independence narrowed that gap. Apparently a target set by a Chancellor, who could change it or miss it in the run-up to an election, was not enough for someone tying up money for ten years, least of all so soon after a government had dropped its promise on the pound. Once the decision sat with a committee that had to explain itself in public, the price of that doubt came down.
 
 Since the financial crisis of 2008 the inflation priced in for ten years has averaged a little more, about 3%, and in December 2025 it stood just under 3%, with consumer price inflation at 3.4%.
 
 ## Then and Now: Inflation Returned and Lenders Stayed Calm
 
-The hardest test came after the pandemic. Economies reopened, people started spending again, and after Russia invaded Ukraine in 2022 the price of energy shot up. Consumer price inflation in Britain went from almost nothing at the end of 2020 to 11.1% in October 2022, the highest since the monthly series starts in 1989. What lenders made of it:
+The hardest test came after the pandemic. Economies reopened, people started spending again, and after Russia invaded Ukraine in 2022 the price of energy shot up. Consumer price inflation in Britain went from almost nothing at the end of 2020 to 11.1% in October 2022, the highest since the monthly series started in 1989. What lenders made of it:
 
 {% capture code_then_now %}
 ```python
@@ -219,15 +219,22 @@ in_1990 = implied.loc["1990-04"], inflation.loc["1990-04"]
 
 # the gap with Germany at the start and the end
 gap_start_and_end = gap.loc[["2020-12", "2024-12"]]
+
+# the rise in the 10-year real yield and implied inflation of both countries since December 2020
+rises = {}
+for name, curve in (("Real yield", economics.get_real_yield_curve), ("Implied inflation", economics.get_breakeven_inflation_expectations)):
+    data = curve(countries=["United Kingdom", "Germany"], period="monthly").xs("10Y", axis=1, level=1)
+    data.index = data.index.astype(str)
+    rises[name] = data.loc["2024-12"] - data.loc["2020-12"]
 ```
 {% endcapture %}
 {% include ft-chart.html id="boe-then-now" src="/assets/data/article-charts.json" label="Consumer price inflation, implied inflation over 10 years and the 10-year yield gap with Germany for the United Kingdom, 2019 to 2024" code=code_then_now mcp="What was the monthly consumer price inflation of the United Kingdom from January 2019 to December 2024, and what was the implied inflation of 10-year UK gilts at the end of each of those months according to the Bank of England's implied inflation curve?" %}
 
-**With inflation above 11%, the inflation lenders priced in for the next ten years rose by only about a point.**
+**Inflation rose above 11%, but the inflation lenders priced in for the next ten years never rose by more than about a point.**
 
-In the previous spell of high inflation lenders had acted very differently. In 1990, the year Britain joined the Exchange Rate Mechanism to get inflation under control, consumer prices rose a little over 6% and the gilt market priced in more than 8% for the decade ahead, more than inflation itself.
+In the previous spell of high inflation lenders had acted very differently. In 1990 Britain joined the Exchange Rate Mechanism to get inflation under control. In April of that year consumer prices were a little over 6% higher than a year before, and the gilt market priced in more than 8% for the decade ahead, more than inflation itself.
 
-The yield gap with Germany tells another story. By the end of 2024 Britain again paid more than two points over Germany, a wider gap than in the spring of 1997. This time the difference was in the real yield, which moved with Bank Rate, with how much debt the government had to sell and with the sell-off of gilts that followed the budget of unfunded tax cuts in September 2022. So I would judge a central bank's credibility on the inflation priced in for long maturities, and see the level of yields or the gap with another country as a poor stand-in for it. These are two episodes that differ in more ways than one, so I would not call it a law. A year like 1990, in which the ten-year number follows inflation up, is the sign that it has stopped holding.
+The yield gap with Germany tells another story. By the end of 2024 Britain again paid more than two points over Germany, a wider gap than in the spring of 1997. At the end of 2020 the gap had been about one point. It widened because of the real yield. Between the end of 2020 and the end of 2024 it rose by about four points on ten-year index-linked gilts and by about two on their German equivalents, while the inflation lenders priced in rose by less in Britain than in Germany. The British real yield moved with the Bank's own interest rate (Bank Rate), with how much debt the government had to sell and with the sell-off of gilts that followed the budget of unfunded tax cuts in September 2022. So I would judge a central bank's credibility on the inflation priced in for long maturities, and see the level of yields or the gap with another country as a poor stand-in for it. These are two episodes that differ in more ways than one, so I would not call it a law. A year like 1990, in which the inflation priced in for ten years follows actual inflation up, would be the sign that this credibility is gone.
 
 [^letter]: [HM Treasury, Gordon Brown's letter to the Governor on the new monetary policy framework, May 1997](https://www.dmo.gov.uk/media/bbyht2vt/hmt060597b.pdf){:target="_blank"}
 [^target]: [Luca Benati, "The inflation-targeting framework from an historical perspective", Bank of England Quarterly Bulletin, Summer 2005](https://www.bankofengland.co.uk/-/media/boe/files/quarterly-bulletin/2005/the-inflation-targeting-framework-from-an-historical-perspective.pdf){:target="_blank"}
@@ -236,9 +243,9 @@ The yield gap with Germany tells another story. By the end of 2024 Britain again
 
 ### Data and method
 
-**Source:** the Bank of England's [yield curve archive](https://www.bankofengland.co.uk/statistics/yield-curves){:target="_blank"} for the real and implied inflation spot curves of gilts (daily, from 1985) and the nominal par yield of 10-year gilts, ending on 31 December 2025 for implied inflation in the long chart and on 31 December 2024 elsewhere. Yearly consumer price inflation from 1970 to 2016 comes from the Bank's "[A millennium of macroeconomic data for the UK](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}" (version 3.1), monthly CPI inflation from 1989 from the Office for National Statistics, and the monthly 10-year yields of the United Kingdom and Germany from the OECD's financial market statistics.
+**Source:** the Bank of England's [yield curve archive](https://www.bankofengland.co.uk/statistics/yield-curves){:target="_blank"} for the real and implied inflation spot curves of gilts (daily, from 1985) and the nominal par yield of 10-year gilts, ending on 31 December 2025 for implied inflation in the long chart and on 31 December 2024 elsewhere. Yearly consumer price inflation from 1970 to 2016 comes from the Bank's "[A millennium of macroeconomic data for the UK](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}" (version 3.1), monthly CPI inflation from 1989 from the Office for National Statistics, the German 10-year real yield and implied inflation of 2020 and 2024 from the Deutsche Bundesbank's inflation-linked federal securities, and the monthly 10-year yields of the United Kingdom and Germany from the OECD's financial market statistics.
 
-**How the series is built:** the Bank fits a curve through the prices of index-linked gilts for the real yield and takes the difference with its curve of conventional gilts as implied inflation, both as spot rates. Index-linked gilts pay the Retail Prices Index. The OECD yields are monthly averages of daily rates.
+**How the series is built:** the Bank fits a curve through the prices of index-linked gilts for the real yield and takes the difference with its curve of conventional gilts as implied inflation, both as spot rates. Index-linked gilts pay the Retail Prices Index, while German inflation-linked bonds pay euro area consumer prices. The OECD yields are monthly averages of daily rates.
 
 **What I did to it:** I took the 10-year point of each curve, per day around the announcement and on the last trading day of the month for the long charts. The change on 6 May 1997 is measured against Friday 2 May, because Monday 5 May was a bank holiday, and the "normal day" is the standard deviation of the daily change from January 1993 to 2 May 1997. The periods are October 1992 to April 1997 for the first target, June 1998 to December 2007 for the years after the Bank of England Act came into force, and January 2008 to December 2025 for the years since. The gap with Germany is the British yield minus the German one.
 

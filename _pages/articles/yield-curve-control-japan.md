@@ -24,13 +24,13 @@ cover:
   license: "https://creativecommons.org/publicdomain/zero/1.0/"
 ---
 
-For most of the years since its bubble burst in the early 1990s, Japan lived with low growth and prices that hardly rose or even fell. In 2013 the Bank of Japan set out to change that by buying government bonds on a large scale, and in early 2016 it went a step further and started to charge banks for part of the money they kept with it. Neither brought inflation to the 2% the Bank was aiming for.[^assessment] In September 2016 it tried something new. It named the yield it wanted on the 10-year government bond.[^framework]
+For most of the years since its bubble burst in the early 1990s, Japan lived with low growth and prices that hardly rose or even fell. In 2013 the Bank of Japan set out to change that by buying government bonds on a large scale, and in early 2016 it went a step further and started to charge banks for part of the money they kept with it. Neither brought inflation to the 2% the Bank was aiming for.[^assessment] In September 2016 it tried something new. A bond's yield is the yearly return an investor earns by buying it and holding it, and the more investors pay for the bond, the lower that yield is. The Bank named the yield it wanted on the 10-year government bond.[^framework]
 
 That raises two questions. How does a central bank hold a price in one of the largest bond markets in the world, and what does it cost to do so? This is the story of the six years in which that promise held with surprisingly little effort, and of the year in which the bill arrived.
 
 ## Long Rates Fell Further Than the Bank Wanted
 
-In the autumn of 2014 the Bank raised its yearly purchases by more than half. Investors who wanted a safe return had fewer and fewer places left to find one, and over the first half of 2016 they bid up the longest bonds until they paid almost nothing:
+In the autumn of 2014 the Bank raised its yearly bond purchases by more than half. Investors who wanted a safe return had fewer and fewer places left to find one, and over the first half of 2016 they bid up the prices of the longest bonds until these paid almost nothing:
 
 {% capture code_curve %}
 ```python
@@ -64,7 +64,7 @@ So when the Bank named its level for the 10-year yield, "around zero", it set it
 
 ## A Promise to Buy at One Price
 
-Under the new policy, known as yield curve control, the Bank set two rates. The first was the negative rate it had introduced in January. The second was the 10-year yield. To hold it, the Bank offered to buy 10-year bonds at a yield it named itself, in whatever amount the market wanted to sell. Over the next six years, while borrowing costs elsewhere went down in the pandemic and up again after it, the Japanese yield barely moved:
+Under the new policy, known as yield curve control (the yield curve is the line of yields from short loans to long ones), the Bank set two rates. The first was the negative rate it had introduced in January. The second was the 10-year yield. To hold it, the Bank offered to buy 10-year bonds at a yield it named itself, in whatever amount the market wanted to sell. Over the next six years, while borrowing costs elsewhere went down in the pandemic and up again after it, the Japanese yield barely moved:
 
 {% capture code_yield %}
 ```python
@@ -106,11 +106,11 @@ us_low_and_high = united_states.loc["2016-09-21":"2022-12-19"].agg(["min", "idxm
 
 The Bank widened the room around zero twice along the way, and the yield used most of that room in both directions. In the summer of 2019, when yields fell around the world, the Bank let the Japanese yield slip below its range for a while. In 2022 the yield sat at the top of its range for weeks on end, held there by the Bank's offer to buy.
 
-That mattered well beyond the bond market. The 10-year government yield is the rate from which mortgages, corporate bonds and bank loans in a country are priced. By fixing it, the Bank kept Japanese borrowing costs where they were while they rose by several percentage points elsewhere.
+That mattered well beyond the bond market. The 10-year government yield is the rate from which mortgages, corporate bonds and bank loans in a country are priced. By fixing it, the Bank kept borrowing costs in Japan low while they rose by several percentage points elsewhere.
 
 ## Once Believed, the Promise Cost Little
 
-What changed was who set what. Up to September 2016 the Bank fixed an amount and the market found the price. After it, the Bank fixed the price and the amount became whatever investors offered. When investors believe a price will hold, few of them bother to sell at it, and the central bank has little to buy:
+The new policy changed who set what. Up to September 2016 the Bank fixed an amount and the market found the price. After it, the Bank fixed the price and the amount became whatever investors offered. When investors believe a price will hold, few of them bother to sell at it, and the central bank has little to buy:
 
 {% capture code_balance %}
 ```python
@@ -145,13 +145,13 @@ largest_monthly_rises = assets.diff().sort_values().tail(3)
 {% endcapture %}
 {% include ft-chart.html id="ycc-balance" src="/assets/data/article-charts.json" label="Total assets of the Bank of Japan and their change over twelve months, end of month, January 2012 to December 2024, trillions of yen" code=code_balance mcp="What were the total assets of the Bank of Japan at the end of each year from 2013 to 2024, from the central bank balance sheet data, and by how much did they change in each year?" %}
 
-**In its first three years the yield target needed less than half the bond buying of the three years before.**
+**In the first three years of the yield target, the Bank's balance sheet grew by less than half as much a year as in the three years before.**
 
-The Bank's statement of 2016 kept its old yearly amount as a guide, but it no longer had to reach it. Its balance sheet kept growing all the same, because it never sold what it had bought. By the end of 2023 the Bank owned more than a full year of Japan's economic output, against about four fifths when the target began. A yield target makes each year cheaper for as long as it is believed, but the pile of bonds at the central bank goes on rising for as long as it lasts.
+The Bank's statement of 2016 kept its old yearly amount as a guide, but it no longer had to reach it. Its balance sheet kept growing all the same, because it never sold what it had bought. By the end of 2023 the Bank's assets were worth more than a full year of Japan's economic output, against about four fifths when the target began. A yield target makes each year cheaper for as long as it is believed, but the pile of bonds at the central bank goes on rising for as long as it lasts.
 
 ## In 2022 the Pressure Moved to the Yen
 
-The test came from abroad. In 2022 inflation rose across the rich world after the pandemic and the war in Ukraine, and the Federal Reserve and other central banks raised their rates quickly. Japan [held its own rate below zero through the whole inflation shock](/articles/macroeconomic-indicators-finance-toolkit). With one 10-year yield fixed and the other free to rise, the gap between them widened, and the currency followed it:
+The test came from abroad. In 2022 inflation rose across the rich world after the pandemic and the war in Ukraine, and the Federal Reserve and other central banks raised their rates quickly. Japan [held its own rate below zero through the whole inflation shock](/articles/macroeconomic-indicators-finance-toolkit). With the Japanese 10-year yield fixed and the American one free to rise, the gap between them widened, and the currency followed it:
 
 {% capture code_yen %}
 ```python
@@ -202,13 +202,13 @@ highest = inflation.loc["2016-09":"2024-12"].agg(["max", "idxmax"])
 
 **In under ten months the yen lost almost a quarter of its value against the dollar, and it had not been that weak in more than thirty years.**
 
-Nearly all of the wider gap came from the American side. An investor could borrow yen at almost nothing and hold dollars at a much higher yield, and the more the US yield rose, the more that trade paid. The gap and the yen moved almost step for step through the year. Both were rising, which by itself makes two series look linked, so this shows the timing and leaves the cause open.
+Nearly all of the wider gap came from the American side. An investor could borrow yen at almost nothing and hold dollars at a much higher yield, and the more the US yield rose, the more that trade paid. The gap and the yen moved almost step for step through the year. Both were rising, and two series that rise at the same time can look linked even when they aren't. So this shows the timing and leaves the cause open.
 
 For people in Japan the weak yen showed up in the shops. The country buys most of its energy abroad, and from the spring of 2022 inflation rose above the Bank's target for the first time in years. In September the Ministry of Finance sold dollars to buy yen, for the first time in 24 years.[^mof] So in the same weeks the government was spending its reserves to support the yen while the central bank was creating yen to hold the bond.
 
 ## The Bank Let Go One Step at a Time
 
-It raised the limit twice, each time to a level above where the market was pushing, and dropped the target once it no longer held anything back. By late 2022 the bond market around the cap had started to bend:
+The Bank of Japan raised its limit twice, each time to a level above where the market stood, and dropped the target once it no longer held anything back. The first move came late in 2022, when the bond market around the limit had started to bend:
 
 {% capture code_exit %}
 ```python
@@ -267,15 +267,15 @@ rise_in_january_2023 = assets.loc["2023-01"] - assets.loc["2022-12"]
 
 **Just before Christmas 2022 the Bank raised its limit, and the yield jumped by the most in one day in almost twenty years.**
 
-The reason it gave was that the bond market had stopped working properly, in particular the relationship between yields on bonds of different maturities.[^dec2022] The Bank was setting the price of bonds around ten years and the market was setting the rest, so bonds just shorter than ten years paid more than the 10-year bond itself. That made the curve of little use as the reference for corporate bonds and loans, which was the point of having a 10-year yield in the first place. Investors tested the new limit straight away, and in January 2023 the Bank's balance sheet grew by more than in any month since the series begins in 1998.
+The reason the Bank gave was that the bond market had stopped working properly, in particular the relationship between yields on bonds of different maturities.[^dec2022] The Bank was setting the price of bonds around ten years and the market was setting the rest, so bonds just shorter than ten years paid more than the 10-year bond itself. That made the yield curve of little use as the reference for corporate bonds and loans, which was the point of having a 10-year yield in the first place. Investors tested the new limit straight away, and in January 2023 the Bank's balance sheet grew by more than in any month since the series begins in 1998.
 
 In the summer of 2023 the Bank moved its limit to 1.0%.[^jul2023] The yield came close to 1.0% that autumn but never reached it. In March 2024 the Bank dropped the target together with the negative rate, and the yield hardly reacted, because there was nothing left for the limit to hold back.[^mar2024]
 
-After that the Bank raised its rate step by step, in the summer of 2024, early in 2025 and again just before Christmas 2025, and the 10-year yield went up with it. In December 2025 it ended the year at just over 2%, its highest level in almost 27 years.
+After that the Bank raised its rate step by step, in the summer of 2024, early in 2025 and again just before Christmas 2025, and the 10-year yield went up with it. It ended 2025 at just over 2%, its highest level in almost 27 years.
 
 ## Then and Now: Australia's Target Went in a Week
 
-One other central bank tried a yield target in these years, and its exit shows what the Bank of Japan avoided. In March 2020, as the pandemic closed down much of the economy, the Reserve Bank of Australia set a target for the 3-year government bond yield at the same level as its own rate, and later lowered both to 0.1%. The target was there to back up a forecast, that the Bank's rate would not rise for about three years. It held for a year and a half, until one figure changed the market's mind:
+One other central bank tried a yield target in these years, and its exit shows what the Bank of Japan avoided. In March 2020, as the pandemic closed down much of the economy, the Reserve Bank of Australia set a target for the 3-year government bond yield at the same level as its own rate, and later lowered both to 0.1%. The target was there to back up a forecast that the Reserve Bank's own rate would not rise for about three years. It held for a year and a half, until one figure changed the market's mind:
 
 {% capture code_then_now %}
 ```python
@@ -319,9 +319,9 @@ first_rise = cash_rate.loc["2021-11-03":][cash_rate.loc["2021-11-03":] > 0.001].
 
 The target applied to one bond, which matured in April 2024. When inflation came in higher than expected, the market concluded that rates would rise well before then, and the yield on that bond rose far above the target. The Reserve Bank did not buy, and it dropped the target a few days later. Its own review called the exit "disorderly" and wrote that it "caused some reputational damage to the Bank".[^rba]
 
-The two targets were built differently. Australia's was tied to a date and a forecast, so once the forecast was no longer believed there was nothing to adjust. Japan's was a level, and a level can be moved. The Bank of Japan moved it twice before the market forced it, and when it finally let go, the limit stood above the yield.
+The two targets were built differently. Australia's was tied to a date and a forecast, so once the forecast was no longer believed there was nothing to adjust. Japan's was a level, and a level can be moved. The Bank of Japan moved it twice before the market could break it, and when it finally let go, the limit stood above the yield.
 
-Both targets held with little buying for as long as inflation stayed below what the central bank aimed for, and neither survived inflation for long. So for a capped bond market I would watch the yields of the maturities next to the capped one, where the dent shows first, next to how much the central bank buys each month and the exchange rate. Japan's six quiet years say little about whether such a cap can hold, because inflation did not test it until 2022. When it did, the cost showed up in the yen before it showed up in the bond.
+Both targets held with little buying for as long as inflation stayed below what the central bank aimed for, and neither survived inflation for long. So for a capped bond market I would watch the yields of the maturities next to the capped one, where the strain shows first, together with how much the central bank buys each month and the exchange rate. Japan's six quiet years say little about whether such a cap can hold, because inflation did not test it until 2022. When it did, the cost showed up in the yen before it showed up in the bond.
 
 [^framework]: [Bank of Japan, New Framework for Strengthening Monetary Easing, 21 September 2016](https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2016/k160921a.pdf){:target="_blank"}
 [^assessment]: [Bank of Japan, Comprehensive Assessment, 21 September 2016](https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2016/k160921b.pdf){:target="_blank"}

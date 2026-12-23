@@ -13,9 +13,9 @@ collection: article
 tags: [Risk & Derivatives, Tested on Data]
 share: true
 series: ideas
-standfirst: "Whoever buys shares abroad also buys the currency. A famous paper called getting rid of that risk a free lunch, and whether it was depends on where you live."
+standfirst: "Whoever buys shares abroad also buys the currency. A famous paper called getting rid of that risk a free lunch, and whether that holds depends on where you live."
 key_points:
-  - "Over 46 years a currency hedge hardly changed what foreign shares returned, about 11% a year either way. In none of the nine countries is the difference more than chance."
+  - "Over 46 years a currency hedge hardly changed what foreign shares returned, about 11% a year either way. In each of the nine countries the difference could simply be chance."
   - "The hedge made foreign shares calmer for most investors. In Australia and Canada it didn't help, because their own currency tends to fall when shares fall, which softens the loss."
   - "For foreign government bonds the hedge is the clearer case: it nearly halved their swings on average and lowered them in all nine countries."
 cover:
@@ -32,7 +32,7 @@ During the financial crisis, from the end of October 2007 to February 2009, a Ja
 
 Does it pay to hedge that away? For most investors a hedge did what theory promises: foreign shares became calmer and returned about the same. The exceptions are Australians and Canadians, whose own currency tends to fall when shares fall and so already softens the loss.
 
-Everyone with money abroad makes this choice, also by doing nothing. Spreading money over countries is a good idea either way, and the question here is only what to do with the currencies that come with it. I test it for investors in nine countries who each hold the other eight stock markets in equal parts, with the country returns in Kenneth French's library and interest rates from the OECD and the Bank for International Settlements (BIS), from 1980 to 2025.
+Everyone with money abroad makes this choice, even by doing nothing. Spreading money over countries is a good idea either way, and the question here is only what to do with the currencies that come with it. I test it for investors in nine countries, each of whom holds the stock markets of the other eight in equal parts. The country returns come from Kenneth French's library and the interest rates from the OECD and the Bank for International Settlements (BIS), from 1980 to 2025.
 
 ## The Hedge Cost Little on Average and Much More in Japan
 
@@ -106,11 +106,11 @@ result = pd.DataFrame(result).T
 
 **On average foreign shares returned about 11% a year, with or without a hedge.** Some investors did a little better with it and some a little worse, and in each of the nine countries the difference could simply be chance, even after 46 years.
 
-Japan paid the most, almost 2 percentage points a year. The price of the contract follows from [the difference between the two interest rates](/articles/forward-premium-puzzle), so an investor with low rates at home, as in Japan, pays that gap, and one with high rates, as in Australia, usually receives it. For the Japanese the gap came to about 3 points a year, while the foreign currencies fell against the yen by less than half of that. Nobody could have known in 1980 that Japan would end up with the largest bill.
+Japanese investors paid the most for the hedge, almost 2 percentage points a year. The price of the contract follows from [the difference between the two interest rates](/articles/forward-premium-puzzle), so an investor with low rates at home, as in Japan, pays that gap, and one with high rates, as in Australia, usually receives it. For the Japanese the gap came to about 3 percentage points a year, while the foreign currencies fell against the yen by less than half of that. Nobody could have known in 1980 that Japan would end up with the largest bill.
 
 ## Most Investors Had a Calmer Ride
 
-If the currency risk earns nothing, the gain of removing it should show up as less risk. Volatility measures that risk: it is the usual size of the swings in a year. Without a hedge, the yen made foreign shares the bumpiest ride for a Japanese investor, and the Australian dollar the calmest for an Australian:
+If holding a foreign currency earns nothing, the benefit of removing it should show up as less risk. Volatility measures that risk: it is the usual size of the swings in a year. Without a hedge, foreign shares were the bumpiest ride for a Japanese investor, who counts in yen, and the calmest for an Australian, who counts in Australian dollars:
 
 {% capture code_risk %}
 ```python
@@ -183,7 +183,7 @@ by_share["Average of 9 countries"] = by_share[countries].mean(axis=1)
 {% endcapture %}
 {% include ft-chart.html id="chr-risk" src="/assets/data/article-charts.json" label="Volatility per year of foreign shares with and without a currency hedge for investors in nine countries, January 1980 to December 2025, from 2000, and by the share that is hedged" code=code_risk mcp="Using the monthly country returns of Kenneth French and short-term interest rates, what was the volatility per year from January 1980 to December 2025 of an equal mix of foreign stock markets for investors in the United States, Japan, Switzerland and Australia, with and without a currency hedge renewed every month?" %}
 
-**On average the hedge took about an eighth off the swings of foreign shares.** It helped most for the Japanese, the Swiss and the Americans. These are also the three countries where [a spread over foreign markets was bumpier than staying at home](/articles/home-bias-equity-returns) as long as the currency came along. With a hedge the foreign shares were calmer than the home market in all three.
+**On average the hedge took about an eighth off the swings of foreign shares.** It helped the Japanese, the Swiss and the Americans most. In an earlier test these were also the three countries where [a spread over foreign markets was bumpier than staying at home](/articles/home-bias-equity-returns) as long as the currency came along. With a hedge the foreign shares were calmer than the home market in all three.
 
 For Australians and Canadians the hedge made almost no difference, and since 2000 it made the ride clearly bumpier for Australians.
 
@@ -260,11 +260,11 @@ loss = pd.DataFrame({
 
 John Campbell, Karine Serfaty-de Medeiros and Luis Viceira found the same for 1975 to 2005 in [Global Currency Hedging](https://econpapers.repec.org/RePEc:nbr:nberwo:13088){:target="_blank"}. The US dollar, the euro and the Swiss franc moved against world stock markets, which in their view makes them attractive to cautious investors even at a low return.
 
-In the crisis of 2007 to 2009 all nine investors lost about half with a hedge, because they held nearly the same shares. The gap between the Japanese and the Australian investor from the opening came from the currency.
+In the crisis of 2007 to 2009 all nine investors lost about half with a hedge, because they held nearly the same shares. So the gap between the Japanese and the Australian investor at the start of this article came from the currency.
 
 ## Foreign Bonds Are the Clearer Case
 
-Shares swing so much by themselves that the exchange rate is only part of their risk. Government bonds are far calmer, so for them the currency becomes most of it. Ten-year government bonds can be followed from 1990, and for them the choice was much easier:
+Shares swing so much by themselves that the exchange rate is only part of their risk. Government bonds are far calmer, so the currency makes up most of their risk. Ten-year government bonds can be followed from 1990, and for them the choice was much easier:
 
 {% capture code_bonds %}
 ```python
@@ -331,7 +331,7 @@ average = risk.mean()
 
 **A hedge nearly halved the swings of foreign government bonds, and it lowered them in all nine countries.** Without it, foreign bonds swung more than the investor's own bonds. With it they swung less on average, which is the gain you would expect from spreading over eight countries.
 
-Campbell and his co-authors also end up close to a full hedge for bonds. Someone who buys foreign bonds for safety and leaves the currency open mostly owns a currency position.
+Campbell and his co-authors also arrive at an almost full hedge for bonds. Someone who buys foreign bonds for safety and leaves the currency open mostly holds a currency position.
 
 ## A Hedge Can Look Like a Mistake for Ten Years
 
@@ -405,19 +405,19 @@ calmer_over_ten_years = (spread.loc[1] < spread.loc[0]).sum()
 {% endcapture %}
 {% include ft-chart.html id="chr-ten" src="/assets/data/article-charts.json" label="What a currency hedge added per year over the past ten years for a US and a Japanese investor, and the gains and losses on the forward contracts over twelve months, to December 2025" code=code_ten mcp="What were the exchange rate of the Swedish krona per US dollar at the end of each month from August 1992 to August 1993, and the short-term interest rates of Sweden and the United States in the same months?" %}
 
-**An American who looked back in early 1995 had lost about 8 percentage points a year to the hedge over the previous ten years.** Those ten years began at the peak of the dollar, shortly before [the Plaza Accord of 1985](/articles/plaza-accord-1985), in which five governments agreed to bring it down. Over the ten years to 2022, after a long rise of the dollar, the hedge added about 5 points a year. The long-run result for an American comes down to a few swings like these, so 46 years hold less evidence than it seems.
+**An American who looked back in early 1995 had lost about 8 percentage points a year to the hedge over the previous ten years.** Those ten years began at the peak of the dollar, shortly before [the Plaza Accord of 1985](/articles/plaza-accord-1985), in which five governments agreed to bring it down. Over the ten years to late 2022, after a long rise of the dollar, the hedge added about 5 points a year. The long-run result for an American comes down to a few swings like these, so 46 years hold less evidence than it seems.
 
-A hedge also needs cash. The contracts are settled in money, while the gain on the shares is only on paper. After Sweden [let the krona go in November 1992](/articles/nordic-banking-crisis-1990s), a Swedish investor had to pay about a third of the value of the foreign shares on the contracts within a year. The shares were worth more in kronor by then, but a fund without enough cash had to sell some of them to pay the bank.
+A hedge also needs cash. The contracts are settled in money, while the gain on the shares is only on paper. After Sweden [let the krona go in November 1992](/articles/nordic-banking-crisis-1990s), a Swedish investor had to pay out on the contracts, within a year, about a third of what the foreign shares were worth. The shares were worth more in kronor by then, but a fund without enough cash had to sell some of them to pay the bank.
 
-Kenneth Froot argued in [Currency Hedging over Long Horizons](https://ideas.repec.org/p/nbr/nberwo/4355.html){:target="_blank"} (1993) that a hedge lowers risk over months but not over many years. Here the gain also gets smaller over longer periods, but with fewer than five separate decades in the data I wouldn't put much weight on that.
+Kenneth Froot argued in [Currency Hedging over Long Horizons](https://ideas.repec.org/p/nbr/nberwo/4355.html){:target="_blank"} (1993) that a hedge lowers risk over months but not over many years. Here the calming effect also gets smaller over longer periods, but with fewer than five separate decades in the data I wouldn't put much weight on that.
 
 ## What This Means for a Hedge Ratio
 
-I would start with the home currency and the liabilities, and only then look at the foreign markets. A pension fund that pays out in yen or Swiss francs has a currency that tends to rise in the worst months, so leaving the currency open adds to its losses when it can least afford them. A fund in Australian dollars has the opposite, and a full hedge takes away something useful.
+I would start with the home currency and the liabilities (what has to be paid out), and only then look at the foreign markets. A pension fund that pays out in yen or Swiss francs has a currency that tends to rise in the worst months, so leaving the currency open adds to its losses when it can least afford them. A fund in Australian dollars is in the opposite position: its currency tends to fall in those months, so a full hedge takes away something useful.
 
 For the expected return of a hedge I would assume zero, before costs. The interest gap is known in advance and can be large, but the past doesn't show reliably how much of it the exchange rate gives back. A policy that only works if the hedge earns something is a currency bet and should be treated as one.
 
-In a risk model I would let each currency move with shares the way it did in bad months, instead of using one average figure for all of them. Next to that I would stress-test the cash, because a loss of about a third of the value on the contracts within a year is what Swedish investors faced in 1993. How often the hedge is settled, and what can be sold to pay for it, matters as much then as the hedge ratio itself.
+In a risk model I would let each currency move with shares the way it did in bad months, instead of using one average figure for all months. Next to that I would stress-test the cash, because Swedish investors in 1993 faced a bill on the contracts of about a third of the value of their foreign shares within a year. How often the hedge is settled, and what can be sold to pay for it, then matter as much as the hedge ratio, the share of the currency risk that is hedged.
 
 ### Data and method
 
