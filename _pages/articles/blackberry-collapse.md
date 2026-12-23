@@ -24,15 +24,15 @@ cover:
   license: "https://creativecommons.org/licenses/by/4.0/"
 ---
 
-On 28 September 2016, BlackBerry said it would stop designing its own phones. Other companies could put its name on theirs and pay a fee for it, and BlackBerry itself would sell software to keep phones, cars and company networks secure.[^hardware] Its devices had been so hard to put down that people called them CrackBerries. At the end of 2009 about two in five smartphone users in the United States had a BlackBerry, more than any other make.[^comscore]
+On 28 September 2016, BlackBerry said it would stop designing its own phones. Other companies could make phones with its name on them and pay a fee for that, and BlackBerry itself would sell software to keep phones, cars and company networks secure.[^hardware] Its devices had been so hard to put down that people called them CrackBerries. At the end of 2009 about two in five smartphone users in the United States had a BlackBerry, more than any other make.[^comscore]
 
-How does a company go from the phone everyone in business carried to no phone at all? It did not happen when Apple showed the iPhone in January 2007: BlackBerry's best year came four years later, and its shares tripled in the year and a half after that day. Then the sales fell by more than nine tenths in six years. For anyone who reads company accounts it shows how long the figures can look fine while a product falls behind: the margin went first, the sales later. The figures are the company's yearly accounts for the fiscal years to February 2004 to 2026 and its share price from the day before the iPhone to the end of 2016.
+How does a company go from the phone everyone in business carried to no phone at all? It did not happen the moment Apple showed the iPhone in January 2007: BlackBerry's best year came four years later, and its shares tripled in the year and a half after that day. Then the sales fell by more than nine tenths in six years. The story shows anyone who reads company accounts how long the figures can look fine while a product falls behind: the margin went first, the sales later. I use the company's yearly accounts for the fiscal years ending in February 2004 to February 2026, and its share price from the day before the iPhone to the end of 2016.
 
 ## A Phone Built for Email
 
 Research In Motion, as the company was called until 2013, was founded in 1984 in Waterloo, Ontario, by Mike Lazaridis, an engineering student. In 1999 it brought out the BlackBerry: a pager with a small keyboard that received email the moment it was sent. Jim Balsillie, a business graduate who had joined in 1992 and ran the company together with Lazaridis, sold it to banks, law firms and governments. They liked that the messages were encrypted and that their IT department could control every device from one server in their own office.
 
-The phone got a screen, a trackball and a camera over the years, but the idea stayed the same: email first, with a keyboard you could type on with your thumbs. By the middle of the 2000s it was the phone of Wall Street and Washington, and so important to its users that a patent case nearly switched it off. A small Virginia company, NTP, claimed that the BlackBerry used its patents, and a court in Richmond was weighing an order that could have shut down the service in the United States. In March 2006 RIM paid $612.5 million to settle.[^ntp]
+The phone got a screen, a trackball and a camera over the years, but the idea stayed the same: email first, with a keyboard you could type on with your thumbs. By the middle of the 2000s it was the phone of Wall Street and Washington, where people relied on it, and then a patent case nearly switched it off. A small Virginia company, NTP, claimed that the BlackBerry used its patents, and a court in Richmond was weighing an order that could have shut down the service in the United States. In March 2006 RIM paid $612.5 million to settle.[^ntp]
 
 ## Sales Kept Rising After the iPhone
 
@@ -60,11 +60,11 @@ net_income = income["Net Income"].loc["2004":"2017"] / 1e9
 
 **Revenue went from $6 billion in the year to February 2008 to almost $20 billion in the year to February 2011, the best year the company ever had.** Net income more than doubled over the same years, to $3.4 billion. On those figures RIM looked like a company that was winning, at a time when the iPhone had been on sale for more than three years.
 
-The fall came quickly once it started. Revenue was down to under $7 billion in the year to February 2014, when the company lost $5.9 billion, and in the year to February 2017 it was $1.3 billion. In its fiscal year to February 2026 BlackBerry had revenue of about $550 million, less than 3% of its best year, and a small profit of $53 million.
+The fall came quickly once it started. Revenue was down to under $7 billion in the year to February 2014, when the company lost $5.9 billion. By the year to February 2026, BlackBerry's revenue was less than 3% of what it had been in its best year, and the company made only a small profit.
 
 ## The Margin Went First
 
-The gross margin is the share of revenue left after the direct cost of what was sold. It says something about pricing power: a company that sells a product people want badly can charge well above what it costs to make. BlackBerry's margin was the first figure in its accounts to show that this was no longer the case:
+The gross margin is the share of revenue left after the direct cost of what was sold. It says something about pricing power: a company that sells a product people want badly can charge well above what it costs to make. BlackBerry's margin was the first figure in its accounts to show that it was losing that power:
 
 {% capture code_margin %}
 ```python
@@ -84,13 +84,15 @@ gross_margin = (income["Gross Profit"] / income["Revenue"]).loc["2004":"2026"]
 
 **BlackBerry kept about 55% of its revenue after the cost of sales in the year to February 2006, and 31% in the year to February 2013.** In the year to February 2011, its best year for sales, it was already down to 44%. To keep selling against the iPhone and the phones that ran Google's Android, RIM cut prices, moved to cheaper models and sold more of them in countries where people paid less for a phone. The growth in revenue hid a business that earned less on every device.
 
-Its new products did not help either. The PlayBook tablet of 2011 sold poorly, and an outage that autumn left millions of users without email for about three days. In January 2012 Lazaridis and Balsillie stepped down as chief executives, after months of calls from shareholders for new leaders, and Thorsten Heins, a former Siemens manager who had been running its operations, took over.[^ceos] His answer was a new system, BlackBerry 10, with touchscreen phones of its own. It came out in January 2013, when the company also took the name of its phone, but it did not win the customers back. In September 2013 BlackBerry warned that it would take a charge of close to $1 billion on unsold phones, most of them the new Z10, and cut 4,500 jobs, about 40% of its staff.[^writedown] That charge pushed the gross margin of the year to February 2014 just below zero.
+Its new products did not help either. The PlayBook tablet of 2011 sold poorly, and an outage that autumn left millions of users without email for about three days. 
 
-Once BlackBerry stopped making phones, the margin went to about three quarters of revenue, the level of a software company. The revenue it applied to was a fraction of what it had been.
+In January 2012 Lazaridis and Balsillie stepped down as chief executives, after months of calls from shareholders for new leaders, and Thorsten Heins, a former Siemens manager who had been running its operations, took over.[^ceos] His answer was a new system, BlackBerry 10, with touchscreen phones of its own. It came out in January 2013, when the company also renamed itself BlackBerry, after its phone, but it did not win the customers back. In September 2013 BlackBerry warned that it would book a loss of close to $1 billion on unsold phones, most of them the new Z10, and cut 4,500 jobs, about 40% of its staff.[^writedown] That loss pushed the gross margin of the year to February 2014 just below zero.
+
+Once BlackBerry stopped making phones, the margin rose to between about two thirds and three quarters of revenue, the level of a software company. It was earned on a fraction of the old revenue, though.
 
 ## The Shares Lost 95% From Their Record
 
-Investors were slower to change their minds than customers. For a year and a half after the iPhone, they paid more and more for RIM's shares:
+Investors weren't worried at first either. For a year and a half after the iPhone, they paid more and more for RIM's shares:
 
 {% capture code_price %}
 ```python
@@ -107,13 +109,13 @@ rebased = close / close.iloc[0] * 100
 {% endcapture %}
 {% include ft-chart.html id="bby-price" src="/assets/data/article-charts.json" label="Share price of BlackBerry against the S&P 500, 8 January 2007 to 30 December 2016" code=code_price mcp="What were the closing prices of BlackBerry (BB) and the S&P 500 (^GSPC) at the end of each year from 2007 to 2016, set to 100 on 8 January 2007, from Yahoo Finance?" %}
 
-**From their record of 19 June 2008 to the end of 2016, BlackBerry's shares lost about 95% of their value.** On the record day they were worth more than three times as much as the day before the iPhone. The financial crisis took them down with the market that autumn, but in 2009 and 2010 they recovered a good part of it, while the sales were still rising. The large fall came in 2011, the year revenue turned.
+**From their record of 19 June 2008 to the end of 2016, BlackBerry's shares lost about 95% of their value.** On the record day they were worth more than three times as much as the day before the iPhone. The financial crisis took them down with the market that autumn, but in 2009 they recovered a good part of that fall, while the sales were still rising. The large fall came in 2011, the year revenue turned.
 
-There was one more attempt to rescue the company. In September 2013 Fairfax Financial, a Canadian insurer that was already a large shareholder, offered to buy it for $9 a share, about $4.7 billion. In November it gave up the plan, and instead it lent the company $1 billion together with other investors. Heins left, and John Chen, who had run the software company Sybase, took over.[^fairfax] It was Chen who took BlackBerry out of phones in 2016. At the end of 2025 the share price was $3.79, about 97% below its record.
+There was one more attempt to rescue the company. In September 2013 Fairfax Financial, a Canadian insurer that was already a large shareholder, offered to buy it for $9 a share, about $4.7 billion. In November it gave up the plan and, together with other investors, lent the company $1 billion instead. Heins left, and John Chen, who had run the software company Sybase, took over.[^fairfax] It was Chen who took BlackBerry out of phones in 2016. At the end of 2025 the shares were still about 97% below their record.
 
 ## Then and Now: Chegg After ChatGPT
 
-Chegg, an American company that sells students answers to their homework questions and help with their studies by subscription, did very well during the pandemic. On 30 November 2022 OpenAI made ChatGPT free for anyone to use, and students found out quickly that it could answer the same questions. On the evening of 1 May 2023 Chegg said that ChatGPT was slowing the growth in new customers, and the next day its shares fell by almost half:[^chegg]
+Chegg is an American company that sells students a subscription for answers to their homework questions and help with their studies. It did very well during the pandemic. On 30 November 2022 OpenAI made ChatGPT free for anyone to use, and students found out quickly that it could answer the same questions. On the evening of 1 May 2023 Chegg said that ChatGPT was slowing the growth in new customers, and the next day its shares fell by almost half:[^chegg]
 
 {% capture code_chegg %}
 ```python
@@ -135,9 +137,9 @@ results = income[["Revenue", "Operating Income"]].loc["2019":"2025"] / 1e6
 {% endcapture %}
 {% include ft-chart.html id="bby-chegg" src="/assets/data/article-charts.json" label="Share price of Chegg against the S&P 500 from 29 November 2022 to 31 December 2025, and its revenue and operating income per year, 2019 to 2025" code=code_chegg mcp="What were the closing prices of Chegg (CHGG) and the S&P 500 (^GSPC) at the end of each year from 2022 to 2025, set to 100 on 29 November 2022, and the revenue and operating income of Chegg in each year from 2019 to 2025?" %}
 
-**By the end of 2025 Chegg's shares had lost about 97% of their value since the day before ChatGPT went public, while the S&P 500 rose by almost three quarters.** Its revenue had halved, from $767 million in 2022 to $377 million in 2025.
+**By the end of 2025 Chegg's shares had lost about 97% of their value since the day before ChatGPT went public, while the S&P 500 rose by almost three quarters.** Its revenue had halved since 2022.
 
-In both stories a new product did the main job of the old one well enough, at a price the old one could not match: the iPhone did email and the web, and ChatGPT did homework answers for free. Chegg's shares fell much faster than BlackBerry's did. Both companies showed the first sign in their own figures before the sales fell: at BlackBerry the gross margin, at Chegg the number of new subscribers. For a company whose product meets a new kind of rival, a professional would watch the margin per unit sold, the growth in new customers next to total revenue, and how much of the revenue comes from customers who signed up years before.
+In both stories a new product did the main job of the old one well enough, at a price the old one could not match: the iPhone handled email and the web, and ChatGPT answered homework questions for free. Chegg's shares fell much faster than BlackBerry's did. Both companies showed the first sign in their own figures before the sales fell sharply: at BlackBerry the gross margin, at Chegg the number of new subscribers. For a company whose product meets a new kind of rival, a professional would watch the margin per unit sold, the growth in new customers next to total revenue, and how much of the revenue comes from customers who signed up years before.
 
 [^hardware]: [Global News (Canadian Press), "BlackBerry to end internal hardware development in strategic shift for tech company", 28 September 2016](https://globalnews.ca/news/2968782/blackberry-to-end-internal-hardware-development-in-strategic-shift-for-tech-company/){:target="_blank"}
 [^comscore]: [comScore, "comScore Reports December 2009 U.S. Mobile Subscriber Market Share", 2010](https://www.comscore.com/Insights/Press-Releases/2010/2/comScore-Reports-December-2009-U.S.-Mobile-Subscriber-Market-Share){:target="_blank"}
