@@ -117,7 +117,7 @@ Coffee in Paraná never came back to its old size. Its farmers turned to soybean
 
 The International Coffee Agreement, between the countries that grow coffee and those that buy it, could not do much either. Since the 1960s it had held the price within a range with export quotas, which limit how much each country may sell abroad. In the early 1970s its members could not agree on the quotas, and they suspended them from October 1972. The agreement of 1976 kept the quotas suspended while the price was high. They came back in October 1980, once the price had fallen.[^ico]
 
-They were suspended once more in 1986, when a drought in Brazil sent the price up again, and they ended for good in July 1989, [much as the tin agreement had failed a few years before](/articles/tin-crisis-1985). By the end of 1989 the real price of arabica was about a tenth of its high of 1977.
+The quotas were suspended once more in 1986, when a drought in Brazil sent the price up again, and they ended for good in July 1989, [much as the tin agreement had failed a few years before](/articles/tin-crisis-1985). By the end of 1989 the real price of arabica was about a tenth of its high of 1977.
 
 ## Then and Now: The Frost of 2021 Did Not Repeat 1977
 
