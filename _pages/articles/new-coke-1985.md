@@ -77,17 +77,17 @@ average_volume_first_quarter = volume.loc["1985-01-02":"1985-03-29"].mean()
 
 **Ten weeks after the announcement Coca-Cola's shares were about 12% behind the index.**
 
-The day of the announcement itself was nothing special, as the shares had days like that more often. The gap grew in the weeks after it, when the market kept rising and Coca-Cola did not. PepsiCo's shares did very well in the same weeks. Part of that may be the customers New Coke sent its way, although a share price carries everything else that happens at a company as well.
+The day of the announcement itself was nothing special, since the shares had fallen that much on other days as well. The gap grew in the weeks after it, when the market kept rising and Coca-Cola did not. PepsiCo's shares did very well in the same weeks. Part of that may be the customers New Coke sent its way, although a share price carries everything else that happens at a company as well.
 
-Meanwhile the company's telephones kept ringing. By June it received 1,500 calls a day, several times the usual number, and one letter was addressed to "Chief Dodo, The Coca-Cola Company".[^coke] A woman wrote to the bottler in Roanoke, Virginia, that there were only two things in her life, God and Coca-Cola, and that one of them had now been taken away from her.[^fizzle] People filled their basements with the old drink, and some rented vans to carry it home.
+Meanwhile the company's telephones kept ringing. By June the company was receiving 1,500 calls a day, several times the usual number, and one letter was addressed to "Chief Dodo, The Coca-Cola Company".[^coke] A woman wrote to the bottler in Roanoke, Virginia, that there were only two things in her life, God and Coca-Cola, and that one of them had now been taken away from her.[^fizzle] People filled their basements with the old drink, and some rented vans to carry it home.
 
-In Seattle a retired real estate investor, Gay Mullins, set up the Old Cola Drinkers of America, with buttons, T-shirts and a telephone line of its own. He also threatened to go to court. In two blind tests he turned out to prefer the new one, which suggests that the protest had little to do with the taste itself.[^fizzle]
+In Seattle a retired real estate investor, Gay Mullins, set up the Old Cola Drinkers of America, with buttons, T-shirts and a telephone line of its own. He also threatened to go to court. In two blind tests he turned out to prefer the new drink, which suggests that the protest had little to do with the taste itself.[^fizzle]
 
 ## A Soap Opera Was Interrupted for the News
 
-The people who noticed the anger most were the bottlers, the local companies that put the drink in bottles and sold it to shops. They complained to Brian Dyson, who ran Coca-Cola in the United States. He took it to Donald Keough, the company's president, and Keough and Goizueta decided to bring the old drink back.
+The people who noticed the anger most were the bottlers, the local companies that put the drink in bottles and sold it to shops. They complained to Brian Dyson, who ran Coca-Cola in the United States. Dyson took the matter to Donald Keough, the company's president, and Keough and Goizueta decided to bring the old drink back.
 
-On a Wednesday afternoon in July the television channel ABC broke into the soap opera General Hospital to report it. In the Senate, David Pryor of Arkansas spoke of "a very meaningful moment in the history of America". A day later the company confirmed it at a press conference, where Keough said that all its research had missed the "deep and abiding emotional attachment" people had to the original.[^time] The share prices over a longer period, and both shares divided by the index in the second and third tabs:
+On a Wednesday afternoon in July the television channel ABC broke into the soap opera General Hospital with the news. In the Senate, David Pryor of Arkansas spoke of "a very meaningful moment in the history of America". A day later the company confirmed it at a press conference, where Keough said that all its research had missed the "deep and abiding emotional attachment" people had to the original.[^time] The share prices over a longer period, and both shares divided by the index in the second and third tabs:
 
 {% capture code_years %}
 ```python
@@ -127,15 +127,15 @@ highest_month_end = month_ends["KO"].agg(["max", "idxmax"])
 
 **In the four trading days up to that press conference Coca-Cola's shares rose by more than a tenth.**
 
-The rise had started two days before the broadcast. Investors may have heard something or may have guessed it, and the prices can't tell which of the two it was. It also wasn't the end of it, because the shares slipped back again during the summer. It took until November before they had caught up with the index, about seven months after the announcement.
+The rise had started two days before the broadcast. Investors may have heard something or may have guessed it, and the prices can't tell which of the two it was. The return of the old drink didn't settle matters, because the shares slipped back again during the summer. It took until November, about seven months after the announcement, before they had caught up with the index.
 
 Some people suspected that the whole thing had been planned to make everyone love the old drink again. Keough's answer was that the company was "not that dumb" and also "not that smart".[^ebsco]
 
-In the years after, New Coke can no longer be found in the share price. The shares pulled far ahead of the index in the 1990s and lost most of that lead again later on. In December 2025 they were 24% ahead of the S&P 500, measured from the day before the announcement in 1985.
+In the years after, there is no trace of New Coke left in the share price. The shares pulled far ahead of the index in the 1990s and lost most of that lead again later on. In December 2025 they were 24% ahead of the S&P 500, measured from the day before the announcement in 1985.
 
 ## The Old Drink Came Back Under a New Name
 
-For a while the two were sold next to each other, the original as Coca-Cola Classic. Sales had started to fall in June, but with both on the shelf the company went on to sell more than it had before the change. New Coke was later renamed Coke II and disappeared in the early 2000s. If the episode had done lasting damage, the year after should show it in the accounts. Revenue and operating income, which is the profit before interest and tax, per year:
+For a while the two drinks were sold side by side, the original under the name Coca-Cola Classic. Sales had started to fall in June, but with both on the shelf the company went on to sell more than it had before the change. New Coke was later renamed Coke II and disappeared in the early 2000s. If the episode had done lasting damage, the year after should show it in the accounts. Revenue and operating income, which is the profit before interest and tax, per year:
 
 {% capture code_accounts %}
 ```python
@@ -157,13 +157,13 @@ operating_margin = income.loc["Operating Income"] / income.loc["Revenue"]
 
 That is the growth of a whole group, and Coca-Cola was more than one drink. It also owned bottlers and an entertainment business at the time, and both left the accounts in the next two years, which is why revenue drops in 1987. How the drink itself sold can't be read from these figures. They do show that the group kept growing in the year after, in contrast to [Apple in 1997](/articles/apple-turnaround-1997), which had to halve its costs after a heavy loss.
 
-Why was there so little damage? My reading is that this is because the change could be undone. The company had the recipe, the bottlers and the space in the shops, and the people who were angry were the ones who wanted to buy. The figures fit that explanation, but they don't prove it.
+Why was there so little damage? I think the reason is that the change could be undone. The company had the recipe, the bottlers and the space in the shops, and the people who were angry still wanted to buy. The figures fit that explanation, but they don't prove it.
 
 ## Then and Now: Sonos Could Not Put the Old App Back
 
 In May 2024 Sonos, the maker of wireless speakers, released a completely new version of its app. Its customers need that app to control the speakers they have at home. After the launch they ran into missing features and performance problems, and like the Coca-Cola drinkers some of them asked for the old one back.
 
-The chief executive, Patrick Spence, had hoped to give it to them. However, the app works together with software on the speakers and on the company's own servers, and that had changed too. After testing it, he wrote that bringing the old app back "would make the problems worse, not better".[^macrumors] So Sonos had to repair the new one, update by update. Its share price against the S&P 500, and its revenue per quarter in the second tab:
+The chief executive, Patrick Spence, had hoped to give it to them. However, the app works together with software on the speakers and on the company's own servers, and that software had changed too. After testing it, he wrote that bringing the old app back "would make the problems worse, not better".[^macrumors] So Sonos had to repair the new app, update by update. Its share price against the S&P 500, and its revenue per quarter in the second tab:
 
 {% capture code_then_now %}
 ```python
@@ -191,9 +191,9 @@ change_on_a_year_earlier = revenue.pct_change(4)
 
 **Eight months after the release Sonos's shares were about a fifth lower, while the market had gone up.**
 
-On the day of that closing price Spence stepped down. In those eight months the shares never got back to where they had been on the eve of the release.
+Spence stepped down on 13 January 2025, the day of that last closing price. In those eight months the shares never got back to where they had been on the eve of the release.
 
-With Sonos the problems did reach the accounts. The company lowered its expectations for the year because of the app, and expected up to $30 million in costs to repair it and to help customers.[^sonos] Revenue in the second half of 2024 was lower than a year earlier as well. Some of that was already going on, because sales had also been falling before the new app came out.
+With Sonos the problems did reach the accounts. The company lowered its expectations for the year because of the app, and expected up to $30 million in costs to repair it and to help customers.[^sonos] Revenue in the second half of 2024 was lower than a year earlier as well. Part of that decline was not new, because sales had also been falling before the new app came out.
 
 When a company replaces something its customers were content with, I would therefore first ask whether the old version can come back, and how long that would take. A good test result doesn't answer that, as New Coke shows. These are two very different companies, so I would not make it a rule.
 
@@ -207,7 +207,7 @@ When a company replaces something its customers were content with, I would there
 
 ### Data and method
 
-**Source:** the daily closing prices of Coca-Cola, PepsiCo and the S&P 500 from 3 January 1984 to 31 December 1987 and of Sonos and the S&P 500 from 2 January 2024 to 13 January 2025, the annual income statements of Coca-Cola for 1985 to 1989 and the quarterly income statements of Sonos for 2023 and 2024, all from FinancialModelingPrep. The month-end closes of Coca-Cola, PepsiCo and the S&P 500 from 1984 to 2025 are from Yahoo Finance. The dates of the announcement and of the return, the taste tests, the 15 years of slipping share and the number of calls come from The Coca-Cola Company's own history of New Coke. The changes in the group come from the annual reports for 1993 of Coca-Cola Enterprises and The Coca-Cola Company, and the facts about Sonos from its filings with the Securities and Exchange Commission, all listed under Further reading. The rest of the story, such as the protest, the role of the bottlers and the way the news came out, comes from *Time*, EBSCO, the *Atlanta Journal-Constitution* and the other sources linked in the text.
+**Source:** the daily closing prices of Coca-Cola, PepsiCo and the S&P 500 from 3 January 1984 to 31 December 1987 and of Sonos and the S&P 500 from 2 January 2024 to 13 January 2025, the annual income statements of Coca-Cola for 1985 to 1989 and the quarterly income statements of Sonos for 2023 and 2024, all from FinancialModelingPrep. The month-end closes of Coca-Cola, PepsiCo and the S&P 500 from 1984 to 2025 are from Yahoo Finance. The dates of the announcement and of the return, the taste tests, the 15 years of a slipping lead and the number of calls come from The Coca-Cola Company's own history of New Coke. The changes in the group come from the annual reports for 1993 of Coca-Cola Enterprises and The Coca-Cola Company, and the facts about Sonos from its filings with the Securities and Exchange Commission, all listed under Further reading. The rest of the story, such as the protest, the role of the bottlers and the way the news came out, comes from *Time*, EBSCO, the *Atlanta Journal-Constitution* and the other sources linked in the text.
 
 **How the series is built:** the share prices are adjusted for later share splits and rounded to the cent, and they leave out dividends. The S&P 500 is the price index, also without dividends. Coca-Cola's statements in this dataset start in 1985. Sonos closes its fiscal year around the end of September, and its quarters are shown by calendar quarter.
 
