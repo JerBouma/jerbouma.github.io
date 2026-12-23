@@ -4382,7 +4382,7 @@
     "The weight in shares is set at each month end: 15% divided by the market's realised volatility in the month just ended, capped at 1.5, with the rest in (or borrowed at) the one-month Treasury bill rate. No trading costs.",
     "The weight averaged 1.17 and changed by about 2.3 times the portfolio a year in total.",
     "Sharpe ratio (return above bills per unit of volatility) 0.56 for the portfolio against 0.45 for the market, and growth of 11.6% a year against 10.2%. From 2017 to 2025 both had a Sharpe ratio of 0.70. The original rule of Moreira and Muir, sized by last month's variance without a cap (up to 15 times the capital), had 0.51 against 0.55 for the market over 1950 to 2025 and 0.53 against 0.80 from 2017 to 2025.",
-    "September 1987 had a volatility of 17.4%, so the portfolio held about its full weight in October 1987 and lost 23.0%, against 22.6% for the market. In March 2020 it held 0.63 times the market and lost 7.6% against 13.2%."
+    "September 1987 had a volatility of 14.7%, so the portfolio held about its full weight in October 1987 and lost 23.0%, against 22.6% for the market. In March 2020 it held 0.63 times the market and lost 7.6% against 13.2%."
    ],
    "source": "Kenneth French Data Library, Fama/French research factors (daily), data to 31 December 2025",
    "tabs": [
