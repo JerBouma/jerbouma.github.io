@@ -28,15 +28,15 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-At the end of 2006 Ford's Altman Z-Score was deep in what Altman called the distress zone. In the two years that followed, while the financial crisis took hold, its shares lost 84% of their value. General Motors and Chrysler went bankrupt in 2009, and Ford came through without the federal rescue loans its two rivals took.
+At the end of 2006 Ford's Altman Z-Score, a number that warns of financial trouble, was deep in what Altman called the distress zone. In the two years that followed, while the financial crisis took hold, its shares were at one point down 84%. General Motors and Chrysler went bankrupt in 2009, and Ford came through without the federal rescue loans its two rivals took.
 
-Did the Z-score pick out the large companies that later collapsed? It put them in the right order: in the S&P 500 from 1990 to 2025, companies in the distress zone saw their shares collapse about four times as often as companies in the safe zone. But nearly all of the companies it warned about came through, and many collapses came from companies with a good score. For a credit analyst that makes it a useful first sort and a poor list of names to avoid.
+Did the Z-Score pick out the large companies that later collapsed? It put them in the right order: in the S&P 500 from 1990 to 2025, companies in the distress zone saw their shares collapse about four times as often as companies in the safe zone. But nearly all of the companies it warned about came through, and many collapses came from companies with a good score. For a credit analyst that makes it a useful first sort and a poor list of names to avoid.
 
 The textbook claim is that a low score means a higher risk of failure, and the data agrees with it. Many famous failures, such as Enron and WorldCom, are missing from the data, so I can't count bankruptcies. Instead, a collapse here is a fall in the share price of 80% or more within two years of the score. I tested it on the members of the S&P 500 from 1990 onwards, including the companies that later left the index, without banks, insurers, real estate and utilities.
 
 ## A Falling Share Price Lowers the Score
 
-Edward Altman built the score in 1968 from 66 US manufacturers, half of which had gone bankrupt.[^altman] He combined five ratios from their accounts into the one number that best separated the failed companies from the others. Four of them come from the accounts, such as retained earnings and sales against total assets. The fifth is the market value of the shares against the company's debts. A low score puts a company in the distress zone, a high one in the safe zone, and the range in between is the grey zone.
+Edward Altman built the score in 1968 from 66 US manufacturers, half of which had gone bankrupt.[^altman] He combined five ratios into the one number that best separated the failed companies from the others. Four of them come from the accounts, such as the profits kept in the business and the sales, both compared with total assets. The fifth is the market value of the shares against the company's debts. A low score puts a company in the distress zone, a high one in the safe zone, and the range in between is the grey zone.
 
 In a normal year about one in six large companies sat in the distress zone, and more after a market fall:
 
@@ -218,7 +218,7 @@ by_tenth = tested.groupby(pd.qcut(tested["Z"], 10, labels=False))["Collapse"].me
 {% endcapture %}
 {% include ft-chart.html id="alz-collapse" src="/assets/data/article-charts.json" label="Share of S&P 500 companies whose shares fell 80 percent or more within two years, by Altman Z-Score zone and tenth, fiscal years 1990 to 2022" code=code_collapse mcp="For the S&P 500 members from 1990 to 2022, including companies that left the index later and leaving out financial companies, real estate and utilities, take the Altman Z-Score with zone=true on the yearly accounts. From 1 May of the next year, check whether the total return of each company fell 80 percent or more at any point in the next two years, and give the share of companies that did per zone and per tenth of the score." %}
 
-**In the distress zone about 4 in 100 companies lost 80% or more of their value within two years, against about 1 in 100 in the safe zone.** The grey zone sat in between, as Altman's cut-offs would predict. Only the very highest scores broke the pattern, because they include technology companies whose high share prices lifted their score just before the dot-com crash of 2000.
+**In the distress zone about 4 in 100 companies lost 80% or more of their value within two years, against about 1 in 100 in the safe zone.** The grey zone sat in between, as Altman's cut-offs would predict. At the very top the pattern breaks: the highest scores collapsed more often than those just below them, because they include technology companies whose high share prices lifted their score just before the dot-com crash of 2000.
 
 ## Most Warnings Were False Alarms
 
@@ -407,9 +407,9 @@ spread = paid.groupby("Zone", observed=True)["Return"].std()
 {% endcapture %}
 {% include ft-chart.html id="alz-returns" src="/assets/data/article-charts.json" label="Return in the year after the Altman Z-Score by zone against the average S&P 500 member, and the spread of those returns, fiscal years 1990 to 2023" code=code_returns mcp="For the S&P 500 members from 1990 to 2023, including companies that left the index later and leaving out financial companies, real estate and utilities, take the Altman Z-Score with zone=true on the yearly accounts. Give per zone the average total return over the year from 1 May of the next year, the return of the equally weighted average member over the same year, and the standard deviation of the returns." %}
 
-**Companies in the distress zone earned about the same as the average member in the year after, with far wider swings.** Their returns were spread about a third wider than those in the safe zone, and their small lead over the safe zone could simply be chance.
+**Companies in the distress zone earned about the same as the average member in the year after, with far wider swings.** Their returns were spread about a third more widely than those in the safe zone, and their small lead over the safe zone could simply be chance.
 
-That doesn't overturn the link between risk and return. The risk investors are paid for is the fall of the whole market, which they can't spread away. Whether one company fails is mostly its own story, and a portfolio of many companies absorbs it.
+That doesn't overturn the link between risk and return. Investors are paid for the risk that the whole market falls, which they can't spread away. Whether one company fails depends mostly on that company, and a portfolio of many companies can absorb it.
 
 ## Where It Misleads: The Score Was Built for Factories
 
@@ -508,9 +508,9 @@ The third trap is the crash years, which could carry the whole result. They don'
 
 ## What This Means for a Credit Screen
 
-For large US companies from 1990 to 2025, the Altman Z-Score sorted risk in the right order. A company in the distress zone was about four times as likely to see its shares collapse within two years as one in the safe zone. That fits Altman's claim, decades after he made it and on the largest companies in the US market.
+For large US companies from 1990 to 2025, the Altman Z-Score sorted companies in the right order of risk. A company in the distress zone was about four times as likely to see its shares collapse within two years as one in the safe zone. That fits Altman's claim, even decades after he made it and for the largest companies in the US market.
 
-As a list of names to sell or to avoid lending to, it was weak. Nearly all companies in the distress zone came through, and the collapses bunched in market crashes that the score could not time. My reading is that it works best as a first sort, read per sector and next to the share price and the economy, with the companies it flags then checked on cash flow, debt maturities and the dividend. By the time a board cuts the dividend, [most of the fall in the share price has usually happened](/articles/dividend-cut-returns). And investors in large companies were not paid extra for holding the ones with low scores.
+As a list of names to sell or to avoid lending to, it was weak. Nearly all companies in the distress zone came through, and the collapses bunched in market crashes that the score could not time. My reading is that it works best as a first sort, read per sector and next to the share price and the economy. The companies it flags then need a check on cash flow, debt maturities and the dividend. By the time a board cuts the dividend, [most of the fall in the share price has usually happened](/articles/dividend-cut-returns). And investors in large companies were not paid extra for holding the ones with low scores.
 
 [^altman]: [Altman, E. I. (1968). Financial Ratios, Discriminant Analysis and the Prediction of Corporate Bankruptcy. Journal of Finance, 23(4), 589-609](https://doi.org/10.1111/j.1540-6261.1968.tb00843.x){:target="_blank"}
 [^dichev]: [Dichev, I. D. (1998). Is the Risk of Bankruptcy a Systematic Risk? Journal of Finance, 53(3), 1131-1147](https://doi.org/10.1111/0022-1082.00046){:target="_blank"}
