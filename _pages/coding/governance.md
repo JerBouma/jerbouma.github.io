@@ -11,7 +11,7 @@ sidebar:
   nav: "modelling"
 ---
 
-Take the share-picking model from the business case. It scores companies on profitability and debt, the fund buys more of those that score well, and on past years that added 1.0% a year before costs. Before a euro of client money follows that score, someone has to decide the model is fit for the purpose, and after launch someone has to keep checking that it still is. That work is governance. It happens while the model is built, and an agent can keep its answers up to date in the repository next to the code.
+Take the share-picking model from the [business case](/modelling/agentic-financial-models#is-a-model-worth-building). It scores companies on profitability and debt, the fund buys more of those that score well, and on past years that added 1.0% a year before costs. Before a euro of client money follows that score, someone has to decide the model is fit for the purpose, and after launch someone has to keep checking that it still is. That work is governance. It happens while the model is built, and an agent can keep its answers up to date in the repository next to the code.
 
 ## The Nine-Item Checklist
 

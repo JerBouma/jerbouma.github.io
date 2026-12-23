@@ -1,0 +1,13 @@
+name: Tests
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+      - run: uv sync
+      - run: uv run ruff check
+      - run: uv run pytest -n auto --timeout=60

@@ -427,85 +427,26 @@
 
 .mf-steps {
   list-style: none;
-  margin: 1.2em 0 1.8em;
-  padding: 0;
-  counter-reset: none;
+  margin: 1em 0 1.6em !important;
+  padding: 0 !important;
+  border-block: 1px solid var(--card-border);
 
-  &__step {
-    position: relative;
-    display: flex;
-    gap: 14px;
-    padding-bottom: 14px;
-    margin: 0;
-    &:not(:last-child)::before {
-      content: "";
-      position: absolute;
-      left: 15px;
-      top: 34px;
-      bottom: 2px;
-      width: 2px;
-      background: color-mix(in srgb, var(--c) 35%, transparent);
-    }
+  &__step { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 12px; margin: 0 !important; padding: 9px 0;
+    & + & { border-top: 1px solid var(--card-border); }
   }
-  &__num {
-    flex: none;
-    display: grid;
-    place-items: center;
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    border: 1px solid color-mix(in srgb, var(--c) 65%, transparent);
-    background: color-mix(in srgb, var(--c) 24%, var(--card-bg));
-    color: var(--c);
-    font-weight: 700;
-    font-size: 0.85rem;
+  &__who { display: flex; align-items: flex-start; gap: 7px;
+    em { padding-top: 2px; color: var(--c); font-size: 0.68rem; font-style: normal; font-weight: 700; letter-spacing: 0.05em; line-height: 1.5; text-transform: uppercase; }
   }
-  &__body {
-    flex: 1;
-    min-width: 0;
-    padding: 11px 14px 12px;
-    border-radius: 12px;
-    border: 1px solid color-mix(in srgb, var(--c) 40%, transparent);
-    background: linear-gradient(165deg, color-mix(in srgb, var(--c) 12%, var(--card-bg)), color-mix(in srgb, var(--c) 3%, var(--card-bg)));
-    p { margin: 0.35em 0 0; font-size: 0.95rem; line-height: 1.5; }
+  &__num { display: grid; flex: none; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: color-mix(in srgb, var(--c) 22%, transparent); color: var(--c); font-size: 0.72rem; font-weight: 700; }
+  &__body p { margin: 0 !important; font-size: 0.86rem; line-height: 1.5; }
+  &__body strong { color: var(--text-primary); }
+  .mf-steps__prompt { margin-top: 5px !important; padding-left: 10px; border-left: 2px solid var(--c); color: var(--text-primary); font-size: 0.82rem; font-style: italic; }
+  .mf-steps__check { display: flex; gap: 6px; margin-top: 4px !important; color: var(--text-muted); font-size: 0.8rem;
+    i { margin-top: 4px; color: #22c55e; font-size: 0.7rem; }
   }
-  &__title {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    strong { color: var(--text-primary); font-size: 1rem; }
-    em {
-      font-style: normal;
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      padding: 1px 8px;
-      border-radius: 999px;
-      color: var(--c);
-      border: 1px solid color-mix(in srgb, var(--c) 55%, transparent);
-    }
-  }
-  &__prompt {
-    display: flex;
-    gap: 9px;
-    align-items: flex-start;
-    margin: 9px 0 0;
-    padding: 8px 11px;
-    border-radius: 9px;
-    border-left: 3px solid #f97316;
-    background: color-mix(in srgb, #f97316 9%, var(--card-bg));
-    color: var(--text-primary);
-    font-size: 0.9rem;
-    line-height: 1.45;
-    i { color: #f97316; margin-top: 3px; font-size: 0.8rem; }
-  }
-  &__check {
-    display: flex;
-    gap: 9px;
-    align-items: flex-start;
-    color: var(--text-secondary);
-    i { color: #22c55e; margin-top: 4px; font-size: 0.8rem; }
+
+  @media (max-width: 600px) {
+    &__step { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   }
 }
 
@@ -973,7 +914,6 @@
 }
 
 // the check is the line to read first in a step
-.mf-steps__check { margin-top: 8px !important; padding: 7px 10px; border-radius: 8px; border: 1px dashed color-mix(in srgb, var(--c) 55%, transparent); color: var(--text-primary) !important; }
 
 :root[data-theme="light"] {
 }
@@ -1022,7 +962,7 @@ html:not([data-theme="light"]) {
 :root[data-theme="light"] {
   .mf-pick__bar button[aria-pressed="true"], .mn .is-current .mn__num, .page__content .mf-files__name b, .page__content .mf-platform__num { background: #0369a1; border-color: #0369a1; color: #fff; }
   .page__content {
-    .mf-cards__badge, .mf-steps__num, .mf-steps__title em, .mf-grid2__cell em, .mf-tree__a b, .mf-rows__n, .mf-platform__lane em, .mf-lab__result b {
+    .mf-cards__badge, .mf-steps__num, .mf-steps__who em, .mf-grid2__cell em, .mf-tree__a b, .mf-rows__n, .mf-platform__lane em, .mf-lab__result b {
       color: color-mix(in srgb, var(--c, var(--accent-color)) 42%, var(--text-primary));
     }
     .mf-code summary { color: #0369a1; }
@@ -1341,45 +1281,34 @@ html:not([data-theme="light"]) {
   }
 }
 
-// where each building block acts during one task (mf-lanes)
+// where each building block comes in during one task (mf-lanes)
 .mf-lanes {
   display: block;
-  margin: 1.4em 0 1.8em;
-  padding: 20px;
-  border: 1px solid var(--card-border);
-  border-radius: 18px;
-  background: radial-gradient(ellipse at 0% 0%, rgba(56, 189, 248, 0.14), transparent 55%), radial-gradient(ellipse at 100% 100%, rgba(167, 139, 250, 0.14), transparent 55%);
+  margin: 1.2em 0 1.6em;
   font-style: normal;
 
-  figcaption { margin: 0 0 14px; text-align: left; color: var(--text-primary); font-size: 1.1rem; font-weight: 700;
-    small { display: block; color: var(--text-muted); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; }
+  figcaption { margin: 0 0 10px; text-align: left; color: var(--text-primary); font-size: 0.95rem; font-weight: 700;
+    small { margin-right: 8px; color: var(--text-muted); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; }
   }
-  &__moments, &__lane { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
-  &__moments { margin: 0 0 10px !important; padding: 0 0 10px !important; list-style: none; border-bottom: 3px solid var(--accent-color);
-    li { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 0 !important; color: var(--text-primary); font-size: 0.76rem; font-weight: 600; text-align: center; line-height: 1.25; }
-    b { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--accent-color); color: #0f172a; }
-  }
-  &__lane { margin-bottom: 6px;
-    a { display: flex; flex-direction: column; gap: 3px; padding: 10px 12px; border: 1px solid var(--p); border-radius: 12px; background: color-mix(in srgb, var(--p) 16%, transparent); color: var(--text-secondary) !important; font-size: 0.74rem; line-height: 1.4; text-decoration: none !important; }
-    a:hover { background: color-mix(in srgb, var(--p) 28%, transparent); }
-    strong { color: var(--text-primary); font-size: 0.86rem; i { color: var(--p); margin-right: 4px; } }
-    em { color: var(--p); font-size: 0.66rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; font-style: normal; }
-    &.is-1 { --p: #38bdf8; }
+  ol { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin: 0 !important; padding: 0 !important; list-style: none; }
+  li { display: flex; flex-direction: column; gap: 6px; margin: 0 !important; --p: #38bdf8;
     &.is-2 { --p: #a78bfa; }
     &.is-3 { --p: #2dd4bf; }
     &.is-4 { --p: #22c55e; }
     &.is-5 { --p: #f97316; }
+    &.is-6 { --p: #94a3b8; }
   }
-
-  @media (prefers-reduced-motion: no-preference) {
-    &__lane a { animation: mf-answer 0.5s ease both; animation-delay: var(--d); }
+  small { display: flex; align-items: center; gap: 5px; padding-bottom: 5px; border-bottom: 2px solid var(--p); color: var(--text-primary); font-size: 0.72rem; font-weight: 600; white-space: nowrap;
+    b { color: var(--p); }
   }
+  a, div { display: flex; flex: 1; flex-direction: column; gap: 2px; padding: 8px; border-radius: 10px; background: color-mix(in srgb, var(--p) 14%, transparent); color: var(--text-secondary) !important; font-size: 0.72rem; line-height: 1.35; text-decoration: none !important;
+    i { color: var(--p); }
+    strong { color: var(--text-primary); font-size: 0.8rem; }
+  }
+  a:hover { background: color-mix(in srgb, var(--p) 28%, transparent); }
 
-  // on a phone the lanes stack, each as wide as the screen
   @media (max-width: 760px) {
-    padding: 12px;
-    &__moments { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    &__lane a { grid-column: 1 / -1 !important; }
+    ol { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 6px; }
   }
 }
 

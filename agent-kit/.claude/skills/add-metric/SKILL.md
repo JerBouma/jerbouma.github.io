@@ -1,5 +1,5 @@
 ---
-name: add-financial-metric
+name: add-metric
 description: Add a new financial ratio, indicator or model to the codebase, including the model function, controller method, test and documentation. Use when asked to add, implement or calculate a new metric.
 ---
 

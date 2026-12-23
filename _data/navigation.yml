@@ -22,8 +22,6 @@ main:
     sublinks:
       - title: Getting Started
         url: /modelling/getting-started
-      - title: The Business Case
-        url: /modelling/business-case
       - title: Structure your Model
         url: /modelling/structure-your-model
       - title: Setting up your Project
@@ -4247,16 +4245,11 @@ modelling:
         url: /modelling/getting-started#what-the-agent-does
       - title: "AI or Logic"
         url: /modelling/getting-started#ai-or-logic
-  - title: "The Business Case"
-    url: /modelling/business-case
-    children:
-      - title: "A Worked Example"
-        url: /modelling/business-case#a-worked-example
   - title: "Structure your Model"
     url: /modelling/structure-your-model
     children:
-      - title: "The Folder Structure"
-        url: /modelling/structure-your-model#the-folder-structure
+      - title: "Orchestration, Logic and Visualisation"
+        url: /modelling/structure-your-model#separating-orchestration-logic-and-visualisation
       - title: "Testing and Review"
         url: /modelling/structure-your-model#testing-and-review
   - title: "Setting up your Project"
@@ -4277,8 +4270,8 @@ modelling:
     children:
       - title: "How a Language Model Works"
         url: /modelling/agentic-financial-models#how-a-language-model-works
-      - title: "The Finance Database and the Finance Toolkit"
-        url: /modelling/agentic-financial-models#the-finance-database-and-the-finance-toolkit
+      - title: "Is a Model Worth Building?"
+        url: /modelling/agentic-financial-models#is-a-model-worth-building
       - title: "A Factor Model"
         url: /modelling/agentic-financial-models#a-factor-model-where-does-a-return-come-from
       - title: "Interest Rate Hedging"

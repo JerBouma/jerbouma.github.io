@@ -37,7 +37,7 @@ The biggest step is from the second stage to the third. For the share-picking mo
 
 ## The Journey of a Model
 
-The chapters follow the share-picking model from idea to production: whether it is worth building, how the code is structured and set up, what the models look like and who signs off. One rule runs through all of them: what has one right answer goes into Python code, which returns the same number every time, and the agent gets the rest, such as reading filings, choosing a method and explaining a result.
+The chapters follow the share-picking model from idea to production: how the code is structured and set up, whether a model is worth building, what the models look like and who signs off. One rule runs through all of them: what has one right answer goes into Python code, which returns the same number every time, and the agent gets the rest, such as reading filings, choosing a method and explaining a result.
 
 Start at the beginning, or jump to the question you have right now.
 
@@ -53,17 +53,8 @@ Start at the beginning, or jump to the question you have right now.
     </a>
   </li>
   <li class="mi-stop">
-    <a href="/modelling/business-case">
-      <span class="mi-stop__num" aria-hidden="true">2</span>
-      <span class="mi-stop__q">Is the model worth building?</span>
-      <strong class="mi-stop__title">The Business Case <i class="fas fa-arrow-right" aria-hidden="true"></i></strong>
-      <span class="mi-stop__text">What the model is worth at its actual accuracy, and how accurate it has to be to pay off.</span>
-      <span class="mi-stop__tilt"><b>In the example</b> If half of the backtest repeats, the model is worth EUR 5.5 million a year after all costs.</span>
-    </a>
-  </li>
-  <li class="mi-stop">
     <a href="/modelling/structure-your-model">
-      <span class="mi-stop__num" aria-hidden="true">3</span>
+      <span class="mi-stop__num" aria-hidden="true">2</span>
       <span class="mi-stop__q">How should a model be designed?</span>
       <strong class="mi-stop__title">Structure your Model <i class="fas fa-arrow-right" aria-hidden="true"></i></strong>
       <span class="mi-stop__text">Data, calculations and checks each get their own place, so you can review what the agent writes.</span>
@@ -72,7 +63,7 @@ Start at the beginning, or jump to the question you have right now.
   </li>
   <li class="mi-stop">
     <a href="/modelling/setting-up-your-project">
-      <span class="mi-stop__num" aria-hidden="true">4</span>
+      <span class="mi-stop__num" aria-hidden="true">3</span>
       <span class="mi-stop__q">How do I set up the agent?</span>
       <strong class="mi-stop__title">Setting up your Project <i class="fas fa-arrow-right" aria-hidden="true"></i></strong>
       <span class="mi-stop__text">Instruction files, rules, skills, hooks and MCP servers.</span>
@@ -81,16 +72,16 @@ Start at the beginning, or jump to the question you have right now.
   </li>
   <li class="mi-stop">
     <a href="/modelling/agentic-financial-models">
-      <span class="mi-stop__num" aria-hidden="true">5</span>
+      <span class="mi-stop__num" aria-hidden="true">4</span>
       <span class="mi-stop__q">How does it work end to end?</span>
       <strong class="mi-stop__title">Agentic Financial Models <i class="fas fa-arrow-right" aria-hidden="true"></i></strong>
-      <span class="mi-stop__text">A factor model, an interest rate hedge and an ALM scenario analysis, built step by step.</span>
-      <span class="mi-stop__tilt"><b>In the example</b> A factor model shows how much of a return was already market, size or value.</span>
+      <span class="mi-stop__text">Whether a model is worth building, then a factor model, an interest rate hedge and an ALM scenario analysis.</span>
+      <span class="mi-stop__tilt"><b>In the example</b> If half of the backtest repeats, the model is worth EUR 5.5 million a year after all costs.</span>
     </a>
   </li>
   <li class="mi-stop">
     <a href="/modelling/governance">
-      <span class="mi-stop__num" aria-hidden="true">6</span>
+      <span class="mi-stop__num" aria-hidden="true">5</span>
       <span class="mi-stop__q">What gets it into production?</span>
       <strong class="mi-stop__title">Governance <i class="fas fa-arrow-right" aria-hidden="true"></i></strong>
       <span class="mi-stop__text">Who signs off, what goes on the model card and what you monitor.</span>

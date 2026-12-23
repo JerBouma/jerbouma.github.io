@@ -260,7 +260,7 @@
             : s.data,
         // dots: markers only, for a level that jumps (the Parabolic SAR)
         // a dashed line is a level to compare with (e.g. the realized volatility), drawn without points
-        showSymbol: s.dots || (!many && !isBar && !s.dashed),
+        showSymbol: s.dots || (!many && !isBar && !s.dashed && spec.symbols !== false),
         symbolSize: s.dots ? 3 : 6,
         showAllSymbol: s.dots ? true : 'auto',
         smooth: false,

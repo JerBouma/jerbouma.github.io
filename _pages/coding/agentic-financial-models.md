@@ -1,13 +1,14 @@
 ---
 title: Agentic Financial Models
 seo_title: "Building Financial Models with AI Agents"
-excerpt: "Three worked agentic models, a factor model, an interest rate hedge and an ALM scenario analysis: how to approach each one, what the agent does, what stays in code and where Azure, Databricks or GitHub come in."
+excerpt: "Whether a model is worth building, then three worked agentic models, a factor model, an interest rate hedge and an ALM scenario analysis: how to approach each one, what the agent does, what stays in code and where Azure, Databricks or GitHub come in."
 description: "Building financial models with AI agents: a factor model, an interest rate hedge and an ALM scenario analysis, built in Python on top of tested logic."
 permalink: /modelling/agentic-financial-models
 redirect_from:
   - /modelling/designing-ai-models
   - /modelling/designing-financial-models
   - /modelling/financial-models
+  - /modelling/business-case
 guide_published: 2026-12-20
 classes: wide-sidebar
 author_profile: false
@@ -15,7 +16,7 @@ sidebar:
   nav: "modelling"
 ---
 
-The three models in this chapter are a factor model that explains where a return comes from, a hedging model that removes a risk, and an ALM scenario analysis that shows what happens to a balance sheet. Each one is plain code for the numbers, with an agent on top that calls the code and explains the result. The agent never calculates.
+This chapter first asks what a model has to achieve to be worth building, and then works through three of them: a factor model that explains where a return comes from, a hedging model that removes a risk, and an ALM scenario analysis that shows what happens to a balance sheet. Each of the three is plain code for the numbers, with an agent on top that calls the code and explains the result. The agent never calculates.
 
 An answer from any of them is judged on three properties:
 
@@ -29,13 +30,38 @@ A language model works on text that has been turned into {% include tip.html t="
 
 Models also read charts and tables, but a table is still text to them, so check its figures against the source.
 
-## The Finance Database and the Finance Toolkit
+## Is a Model Worth Building? {#is-a-model-worth-building}
 
-Two of my open-source projects, the {% include tip.html t="finance-database" %} and the {% include tip.html t="finance-toolkit" %}, form most of the logic in these models. Both work as a Python package and as an {% include tip.html t="mcp" %} server ([database](/projects/financedatabase/mcp), [toolkit](/projects/financetoolkit/mcp)), which is how an agent calls them:
+A model is worth what it changes in a decision. A model that nobody acts on is worth nothing, while a plain one that stops a recurring loss can be worth a lot. So before you ask an agent to build anything, put a number on what the model has to achieve. Teams often skip this step, although it is the cheapest one to get right, and an agent will just as readily build a model for a question nobody needs answered.
 
-{% include mf-cards.html cols="2" tone="data" items="database~Finance Database~Which instruments are in play: 300,000+ stocks, ETFs and indices, plus currencies and cryptocurrencies, filtered by country, sector, industry, exchange, market cap and ETF category. For the fund this filter is the investable universe, so write the rule down: a universe that changes between runs changes the backtest.|calculator~Finance Toolkit~What the numbers are: 1400+ metrics from statements, prices and macroeconomic data, such as ratios, WACC, the Altman Z-Score, performance and risk measures, technical indicators, options, bonds and economic data per country." %}
+A model produces a number, a person or a rule acts on it, and only the result of that action is measured in money. A credit score is worth something only to the lender who changes the loan terms because of it. The chain is short enough to write down before any code exists:
 
-Other libraries fill the gaps: {% include tip.html t="quantlib" %} for fixed income and derivatives, {% include tip.html t="statsmodels" %} for econometrics, {% include tip.html t="pyportfolioopt" %} for portfolio optimisation and {% include tip.html t="scipy" %} for optimisation and statistics. The agent should reach them through code you can read, because a number from a library you have never opened is still a number you have to defend.
+{% include mf-cards.html cols="3" tone="logic" items="1~The model gives a score or a forecast~|2~Someone acts on it, or does not~|3~The outcome is a gain or a loss~" %}
+
+Price the decision before you build. The number to find is the break-even, the point where what the model adds only just pays for what it costs, and it is also what you check the model against once it runs.
+
+Take the share-picking model that this guide follows. A fund of EUR 2 billion wants to know whether a model can pick better shares than the market, and whether it is worth building. The model gives each company a score for how profitable it is and how much debt it carries, and the fund buys more of the shares that score highest. On past years this would have earned 1.0% a year more than the market. That is a starting point and not yet a result: the model was tuned on those same years, and the future rarely repeats them in full.
+
+The figures in the table are assumptions, so replace them with your own before you trust the outcome:
+
+| Assumption | Value |
+|---|---|
+| Extra return on past data | 1.0% a year |
+| Share of it that repeats | 50% |
+| Extra trading costs | 0.15% a year of the fund |
+| Running costs, for data, team and review | EUR 1.5 million a year |
+
+Past results flatter a model, so the share that repeats is the assumption to look at first. The grid shows what is left after costs when none, part or all of the 1.0% comes back, for the EUR 2 billion fund and for a smaller and a larger one:
+
+{% include mf-haircut.html %}
+
+For the EUR 2 billion fund the break-even sits at 22.5%, so up to 77.5% of the past result can fail to repeat before the costs win. At EUR 500 million it is 45%, because the running costs do not shrink with the fund. The gap between EUR 5.5 million and EUR 15.5 million is what the doubt about the past result is worth. A model with a small edge, low turnover and a modest cost base can be worth more than a flashier one that trades heavily.
+
+**Most of the business case depends on how much of the past result repeats.**
+
+The agent reads and drafts: it finds the fees and trading costs in your own documents, writes the cost table and its code and explains the result. The prices and the decision stay with you, and the calculation stays in code so you can rerun it the day a price changes.
+
+The same table says what to measure once the model runs: the share that repeats, because a live model is where you find out whether the past result was too kind. [Governance](/modelling/governance) covers how to check it. A backtest also leaves a second question open, which is how much of the extra return comes from drivers that are already known. The factor model below answers that one.
 
 ## A Factor Model: Where Does a Return Come From?
 
@@ -144,19 +170,26 @@ for name, shift in scenarios.items():
     print(f"{name:18} {result({}, shift):8.2f} {result(one_swap, shift):8.2f} {result(four_swaps, shift):8.2f}")
 credit = [result(h, credit=0.01) for h in ({}, one_swap, four_swaps)]
 print(f"{'Spreads +100bp':18} {credit[0]:8.2f} {credit[1]:8.2f} {credit[2]:8.2f}")
+
+# Where on the curve the risk sits: one point of the curve at a time, in EUR thousand per basis point
+years = [1, 2, 3, 5, 7, 10, 15, 20, 30]
+exposure = []
+for year in years:
+    bump = move(years, [0.01 if y == year else 0 for y in years])
+    loss = book() - book(bump)
+    swaps = [{}, one_swap, four_swaps]
+    exposure.append([1000 * (loss - sum(n * (payer_swap(m, bump) - payer_swap(m)) for m, n in h.items())) for h in swaps])
 ```
 {% endcapture %}
 {% include ft-chart.html id="model-hedge" src="/assets/data/modelling-charts.json" label="Result of the hedge in twelve scenarios" code=code_hedge %}
 
 With one swap, a rise at only the short end still costs EUR 6.6 million and a rise around 7 years gains 6.2 million. Four swaps keep every rate scenario within EUR 0.7 million. Neither helps against wider credit spreads, which cost 10 million either way.
 
-Across parallel moves of any size both hedges stay close to zero:
+Across parallel moves both hedges stay close to zero. Bumping one point of the curve at a time shows where positions are still open:
 
-{% include ft-chart.html id="model-hedge-curve" src="/assets/data/modelling-charts.json" label="Result of the hedge for parallel moves of the curve" %}
+{% include ft-chart.html id="model-hedge-keys" src="/assets/data/modelling-charts.json" label="Sensitivity of the book per point of the curve" code=code_hedge %}
 
-The difference shows up per maturity. One swap removes the total and leaves offsetting positions along the curve, while four swaps leave nothing at any of the four maturities:
-
-{% include ft-chart.html id="model-hedge-keys" src="/assets/data/modelling-charts.json" label="Sensitivity of the book per key rate" %}
+One swap turns the exposure at 10 years into a large opposite position and leaves 2 to 7 and 15 to 30 years much as they were. Four swaps cancel out around each of their own maturities, but single points in between stay open in opposite directions, so a kink in the curve would still be felt.
 
 **A hedge covers only the moves it was sized on, so the list of scenarios is part of the request.**
 

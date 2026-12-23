@@ -37,7 +37,7 @@ For the share-picking model the first gate alone can stop the project, if the fu
 
 Before choosing any tooling, decide what the agent should do at all.
 
-Ask a language model the same question about a share twice and you can get two different numbers. In December 2026 I asked Claude Sonnet 5.5 five questions about funds and shares, 20 times each. Pick one and look at how the answers move from one try to the next:
+Ask a language model the same question about a share twice and you can get two different numbers. In December 2026 I asked Claude Sonnet 5.5 questions about funds and shares, 20 times each. Pick one and look at how the answers move from one try to the next:
 
 {% include mf-runs.html %}
 
@@ -53,6 +53,6 @@ The two sides then meet in a single question. Ask to compare the large Dutch ban
 
 {% include mf-flow.html nodes="you~user~You ask~Compare the large Dutch banks|agent~robot~Agent chooses~Which tools, which measures|data~database~Screen~Finds the banks|logic~calculator~Calculate~Calculates the ratios|agent~robot~Agent explains~What the numbers mean" legend="you~You|agent~AI agent|data~Finance Database|logic~Finance Toolkit" %}
 
-When the agent writes code, tests and your review check it. When it runs the analysis, the numbers come from the tools. Before building any of this, check that the model is worth it, which [The Business Case](/modelling/business-case) does.
+When the agent writes code, tests and your review check it. When it runs the analysis, the numbers come from the tools. Before building any of this, check that the model is worth it, which [Is a Model Worth Building?](/modelling/agentic-financial-models#is-a-model-worth-building) works through.
 
 {% include tips-script.html %}

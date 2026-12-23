@@ -16,11 +16,9 @@ sidebar:
 
 A model is built in the order of the standard {% include tip.html t="crispdm" label="data project process" %}, from the business question to the deployment, and work flows back when an evaluation shows that the question was wrong or the data does not hold what the decision needs. This chapter is about the model step, where the agent writes most of its code.
 
-{% include mf-flow.html nodes="you~coins~Question~Business case|data~database~Data~What there is|logic~sitemap~Model~This chapter|test~list-check~Evaluation~Does it work?|agent~gauge-high~Deployment~In use" %}
+## Separating Orchestration, Logic and Visualisation
 
-## The Folder Structure
-
-An agent writes whatever the project allows, so the first decision is the frame its code has to fit in. I keep one folder per topic. Each folder has a single controller and, next to it, the model files it uses, named after what they cover: `profitability_model.py`, `solvency_model.py`. That is the {% include tip.html t="mvc" label="Model, View, Controller" %} pattern with one rule on top: higher files may call lower ones and never the other way round. The [Finance Toolkit](/projects/financetoolkit) is organised this way. A folder that grows is split by subtopic, each with its own controller, and collecting data gets its own files inside the topic, so a provider that renames a field never touches a ratio. Here is the share-picking model as one such folder, with three made-up companies. Follow the request through it:
+An agent writes whatever the project allows, so the first decision is which code orchestrates, which calculates and which draws. I keep one folder per topic. A single controller orchestrates: it fetches the data and calls the others. The logic sits next to it in model files, named after what they cover: `profitability_model.py`, `solvency_model.py`. That is the {% include tip.html t="mvc" label="Model, View, Controller" %} pattern with one rule on top: higher files may call lower ones and never the other way round. The [Finance Toolkit](/projects/financetoolkit) is organised this way. A folder that grows is split by subtopic, each with its own controller, and collecting data gets its own files inside the topic, so a provider that renames a field never touches a ratio. Here is the share-picking model as one such folder, with three made-up companies. Follow the request through it:
 
 {% include mf-mvc.html %}
 
@@ -30,7 +28,83 @@ Every run records the code version, the input, the valuation date and a run id, 
 
 ## Testing and Review
 
-The tests follow the same folders, with one test file for each model file and one for the controller. They answer two questions. Recorded results show whether any number has changed since last time. Whether it was right in the first place is checked against a value you worked out independently, such as a hand calculation, an annual report, a textbook or a second library, because a test that records whatever the function returns only shows that the code agrees with itself. Never let an agent rewrite recorded results to make a test pass. When the agent runs the analysis itself you need an evaluation instead, covered in [Testing an Agent](/modelling/governance#testing-an-agent).
+I use [pytest](https://docs.pytest.org){: target="_blank"}, set up the way the Finance Toolkit does it. The tests follow the same folders, with one test file for each model file and one for the controller:
+
+{% include mf-files.html lines="0~tests/~~|1~conftest.py~Shared setup: no network, and the recorder|1~datasets/~Saved statements, a fixed input for the controller tests|1~score/~~|2~test_profitability_model.py~One per model file|2~test_score_controller.py~The whole flow on the saved statements|2~csv/~The recorded results, committed with the code" %}
+
+Two things are set up once, in `conftest.py`. Every test runs offline, so a provider that is down or has restated a figure cannot change the outcome. And a `recorder` fixture writes a result to a CSV file and compares every later run with it:
+
+```python
+import socket
+
+import pandas as pd
+import pytest
+
+
+def pytest_addoption(parser):
+    parser.addoption("--rewrite-expected", action="store_true")
+
+
+@pytest.fixture(autouse=True)
+def no_network(monkeypatch):
+    def refuse(*args, **kwargs):
+        raise RuntimeError("Tests run offline, on saved data")
+
+    monkeypatch.setattr(socket.socket, "connect", refuse)
+
+
+@pytest.fixture
+def recorder(request):
+    folder = request.path.parent / "csv" / request.path.stem
+    path = folder / f"{request.node.name}.csv"
+
+    def check(result):
+        if request.config.getoption("--rewrite-expected"):
+            folder.mkdir(parents=True, exist_ok=True)
+            result.to_csv(path)
+
+        recorded = pd.read_csv(path, index_col=0).squeeze("columns")
+        pd.testing.assert_series_equal(result, recorded, check_names=False)
+
+    return check
+```
+
+Each function then gets two kinds of test. A recorded one shows whether any number has changed. A second one, on a few numbers small enough to work out by hand, shows whether the number is right:
+
+```python
+import pandas as pd
+import pytest
+
+from score import profitability_model
+
+
+def test_get_return_on_equity(recorder):
+    # Has any number changed since it was recorded?
+    recorder(
+        profitability_model.get_return_on_equity(
+            net_income=pd.Series({"A": 12, "B": 30, "C": 5}),
+            opening_equity=pd.Series({"A": 80, "B": 90, "C": 100}),
+            closing_equity=pd.Series({"A": 120, "B": 110, "C": 100}),
+        )
+    )
+
+
+def test_return_on_equity_uses_average_equity():
+    # Is it right? Worked out by hand: 12 / ((80 + 120) / 2)
+    result = profitability_model.get_return_on_equity(12, 80, 120)
+
+    assert result == pytest.approx(0.12)
+```
+
+The second one is what catches a wrong formula, because a recording only shows that the code agrees with itself. Check the value against a hand calculation, an annual report or a second library before you record it, and check that a new test fails without your change.
+
+```bash
+uv run pytest                                   # after every change
+uv run pytest -n auto --timeout=60              # on every pull request (pytest-xdist, pytest-timeout)
+uv run pytest -k return_on_equity --rewrite-expected   # only when that result is meant to change
+```
+
+After a rewrite, read the diff of the CSV files and make sure you can explain every changed line. A column that was filled and is now empty is a real warning. Never let an agent rewrite recorded results to make a test pass. The data provider gets its own live tests on a schedule, apart from these, so an outage there does not fail your change. When the agent runs the analysis itself you need an evaluation instead, covered in [Testing an Agent](/modelling/governance#testing-an-agent).
 
 <span id="reviewing-ai-written-code"></span>Tests catch what you thought of in advance, and a review catches the rest. Take a company that earns 12 and whose equity grew from 80 to 120 over the year. Dividing by the closing equity gives a return of 10%, and dividing by the average of 100 gives 12%. Both versions run and both pass a test written from their own output, and only a reader who knows that income is earned over a year picks the second.
 

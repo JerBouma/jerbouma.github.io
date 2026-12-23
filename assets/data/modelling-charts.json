@@ -485,8 +485,19 @@
    ]
   },
   "model-hedge": {
-   "type": "bar",
+   "type": "heatmap",
+   "title": "The hedge in twelve scenarios",
+   "subtitle": "Gain or loss on the EUR 500 million portfolio in twelve scenarios, EUR million",
+   "source": "Illustrative portfolio on the ECB euro area curve of 31 December 2025, via the Finance Toolkit",
+   "note": [
+    "Twelve government and corporate bonds of 2 to 30 years with annual coupons. Each cash flow is discounted on the curve plus the spread of its bond, and every scenario is a full repricing."
+   ],
    "x": [
+    "No hedge",
+    "One 10-year swap",
+    "Four swaps"
+   ],
+   "y": [
     "Rates -200bp",
     "Rates -100bp",
     "Rates -50bp",
@@ -500,204 +511,138 @@
     "7 year +100bp",
     "Spreads +100bp"
    ],
+   "values": [
+    [
+     77.29,
+     1.39,
+     -0.16
+    ],
+    [
+     36.3,
+     0.29,
+     -0.03
+    ],
+    [
+     17.61,
+     0.07,
+     -0.01
+    ],
+    [
+     -16.63,
+     0.05,
+     0.0
+    ],
+    [
+     -32.34,
+     0.2,
+     0.0
+    ],
+    [
+     -61.31,
+     0.67,
+     0.03
+    ],
+    [
+     -16.61,
+     -0.96,
+     -0.12
+    ],
+    [
+     -24.51,
+     1.21,
+     0.04
+    ],
+    [
+     -8.91,
+     -6.63,
+     -0.01
+    ],
+    [
+     -4.92,
+     -4.92,
+     -0.22
+    ],
+    [
+     -14.64,
+     6.23,
+     0.66
+    ],
+    [
+     -10.02,
+     -10.02,
+     -10.02
+    ]
+   ],
+   "min": -40,
+   "max": 40,
+   "digits": 1,
    "format": "number",
-   "series": [
-    {
-     "name": "No hedge",
-     "data": [
-      77.29,
-      36.3,
-      17.61,
-      -16.63,
-      -32.34,
-      -61.31,
-      -16.61,
-      -24.51,
-      -8.91,
-      -4.92,
-      -14.64,
-      -10.02
-     ]
-    },
-    {
-     "name": "One 10-year swap",
-     "data": [
-      1.39,
-      0.29,
-      0.07,
-      0.05,
-      0.2,
-      0.67,
-      -0.96,
-      1.21,
-      -6.63,
-      -4.92,
-      6.23,
-      -10.02
-     ]
-    },
-    {
-     "name": "Four swaps",
-     "data": [
-      -0.16,
-      -0.03,
-      -0.01,
-      0.0,
-      0.0,
-      0.03,
-      -0.12,
-      0.04,
-      -0.01,
-      -0.22,
-      0.66,
-      -10.02
-     ]
-    }
-   ],
-   "subtitle": "Gain or loss on the EUR 500 million portfolio in twelve scenarios, EUR million",
-   "title": "The hedge in twelve scenarios",
-   "source": "Illustrative portfolio on the ECB euro area curve of 31 December 2025, via the Finance Toolkit",
-   "note": [
-    "Twelve government and corporate bonds of 2 to 30 years with annual coupons. Each cash flow is discounted on the curve plus the spread of its bond, and every scenario is a full repricing."
-   ]
-  },
-  "model-hedge-curve": {
-   "type": "line",
-   "x": [
-    "-200",
-    "-175",
-    "-150",
-    "-125",
-    "-100",
-    "-75",
-    "-50",
-    "-25",
-    "0",
-    "+25",
-    "+50",
-    "+75",
-    "+100",
-    "+125",
-    "+150",
-    "+175",
-    "+200"
-   ],
-   "format": "number",
-   "series": [
-    {
-     "name": "No hedge",
-     "data": [
-      77.29,
-      66.56,
-      56.16,
-      46.08,
-      36.3,
-      26.82,
-      17.61,
-      8.68,
-      0.0,
-      -8.43,
-      -16.63,
-      -24.59,
-      -32.34,
-      -39.88,
-      -47.22,
-      -54.36,
-      -61.31
-     ]
-    },
-    {
-     "name": "One 10-year swap",
-     "data": [
-      1.39,
-      1.02,
-      0.72,
-      0.48,
-      0.29,
-      0.16,
-      0.07,
-      0.02,
-      0.0,
-      0.01,
-      0.05,
-      0.12,
-      0.2,
-      0.3,
-      0.41,
-      0.54,
-      0.67
-     ]
-    },
-    {
-     "name": "Four swaps",
-     "data": [
-      -0.16,
-      -0.11,
-      -0.07,
-      -0.04,
-      -0.03,
-      -0.01,
-      -0.01,
-      -0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.01,
-      0.02,
-      0.03
-     ]
-    }
-   ],
-   "subtitle": "Gain or loss when the whole curve moves, by size of the move in basis points, EUR million",
-   "title": "The hedge when the whole curve moves",
-   "source": "Illustrative portfolio on the ECB euro area curve of 31 December 2025, via the Finance Toolkit"
+   "height": 560
   },
   "model-hedge-keys": {
    "type": "bar",
+   "title": "Where on the curve the risk sits",
+   "subtitle": "Loss when one point of the curve rises by one basis point, EUR thousand",
+   "source": "Illustrative portfolio on the ECB euro area curve of 31 December 2025, via the Finance Toolkit",
+   "note": [
+    "The swaps are valued on the same government curve, which leaves out the difference between swap and government rates. A positive key rate figure is a loss when that rate rises."
+   ],
    "x": [
+    "1 year",
     "2 year",
+    "3 year",
     "5 year",
+    "7 year",
     "10 year",
+    "15 year",
+    "20 year",
     "30 year"
    ],
    "format": "number",
+   "height": 460,
    "series": [
     {
      "name": "No hedge",
      "data": [
-      29.4,
-      97.8,
-      161.4,
-      53.4
+      1.7,
+      10.7,
+      25.6,
+      51.4,
+      63.0,
+      82.9,
+      48.3,
+      34.1,
+      24.2
      ]
     },
     {
      "name": "One 10-year swap",
      "data": [
-      21.7,
-      73.2,
-      -148.2,
-      53.4
+      0.4,
+      8.2,
+      19.7,
+      40.2,
+      44.1,
+      -219.1,
+      48.3,
+      34.1,
+      24.2
      ]
     },
     {
      "name": "Four swaps",
      "data": [
-      0.0,
-      0.0,
-      0.0,
-      0.0
+      0.2,
+      -13.5,
+      19.9,
+      -37.7,
+      51.7,
+      -63.3,
+      41.4,
+      23.0,
+      -21.9
      ]
     }
-   ],
-   "subtitle": "Loss when one part of the curve rises by one basis point, EUR thousand",
-   "title": "Where on the curve the risk sits",
-   "source": "Illustrative portfolio on the ECB euro area curve of 31 December 2025, via the Finance Toolkit",
-   "note": [
-    "The swaps are valued on the same government curve, which leaves out the difference between swap and government rates. A positive key rate figure is a loss when that rate rises."
    ]
   },
   "model-alm": {
@@ -762,103 +707,95 @@
    ]
   },
   "model-alm-equity": {
-   "type": "line",
+   "type": "heatmap",
+   "title": "Falling rates and falling equities together",
+   "subtitle": "Funding ratio without a hedge, by move of rates in basis points and fall in equities. Red is below 100%.",
+   "source": "Illustrative pension fund on the ECB euro area curve of 31 December 2025, via the Finance Toolkit",
    "x": [
     "-200",
-    "-175",
     "-150",
-    "-125",
     "-100",
-    "-75",
     "-50",
-    "-25",
     "0",
-    "+25",
     "+50",
-    "+75",
     "+100",
-    "+125",
     "+150",
-    "+175",
     "+200"
    ],
-   "format": "percent",
-   "series": [
-    {
-     "name": "Equities flat",
-     "data": [
-      0.9343,
-      0.9778,
-      1.0223,
-      1.0678,
-      1.1144,
-      1.1619,
-      1.2103,
-      1.2597,
-      1.31,
-      1.3612,
-      1.4133,
-      1.4663,
-      1.5202,
-      1.5748,
-      1.6304,
-      1.6867,
-      1.7439
-     ]
-    },
-    {
-     "name": "Equities -20%",
-     "data": [
-      0.876,
-      0.916,
-      0.9568,
-      0.9986,
-      1.0412,
-      1.0847,
-      1.129,
-      1.1741,
-      1.22,
-      1.2667,
-      1.3142,
-      1.3624,
-      1.4114,
-      1.4611,
-      1.5115,
-      1.5627,
-      1.6145
-     ]
-    },
-    {
-     "name": "Equities -40%",
-     "data": [
-      0.8177,
-      0.8541,
-      0.8913,
-      0.9293,
-      0.968,
-      1.0075,
-      1.0476,
-      1.0885,
-      1.13,
-      1.1722,
-      1.215,
-      1.2585,
-      1.3026,
-      1.3474,
-      1.3927,
-      1.4386,
-      1.4851
-     ]
-    }
+   "y": [
+    "Equities flat",
+    "Equities -10%",
+    "Equities -20%",
+    "Equities -30%",
+    "Equities -40%"
    ],
-   "subtitle": "Funding ratio without a hedge, by move of the curve in basis points and fall in equities",
-   "title": "Falling rates and falling equities together",
-   "source": "Illustrative pension fund on the ECB euro area curve of 31 December 2025, via the Finance Toolkit",
-   "zones": [
-    {
-     "to": 1,
-     "tone": "bad"
-    }
+   "values": [
+    [
+     0.9343,
+     1.0223,
+     1.1144,
+     1.2103,
+     1.31,
+     1.4133,
+     1.5202,
+     1.6304,
+     1.7439
+    ],
+    [
+     0.9052,
+     0.9895,
+     1.0778,
+     1.1696,
+     1.265,
+     1.3638,
+     1.4658,
+     1.571,
+     1.6792
+    ],
+    [
+     0.876,
+     0.9568,
+     1.0412,
+     1.129,
+     1.22,
+     1.3142,
+     1.4114,
+     1.5115,
+     1.6145
+    ],
+    [
+     0.8468,
+     0.9241,
+     1.0046,
+     1.0883,
+     1.175,
+     1.2646,
+     1.357,
+     1.4521,
+     1.5498
+    ],
+    [
+     0.8177,
+     0.8913,
+     0.968,
+     1.0476,
+     1.13,
+     1.215,
+     1.3026,
+     1.3927,
+     1.4851
+    ]
+   ],
+   "format": "percent",
+   "min": 0.8,
+   "max": 1.2,
+   "height": 380,
+   "colors": [
+    "#e11d74",
+    "#a8336b",
+    "#334155",
+    "#1d6f99",
+    "#0ea5e9"
    ]
   },
   "model-alm-hedge": {
@@ -984,7 +921,7 @@
    ]
   },
   "model-alm-cash": {
-   "type": "bar",
+   "type": "line",
    "x": [
     "1",
     "2",
@@ -1112,7 +1049,9 @@
       25.5,
       24.7,
       23.9
-     ]
+     ],
+     "area": true,
+     "color": "#38bdf8"
     },
     {
      "name": "Bond coupons and repayments",
@@ -1147,42 +1086,46 @@
       13.0,
       11.9,
       10.7,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0
-     ]
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "area": true,
+     "color": "#f97316"
     }
    ],
    "subtitle": "Payments per year from now, EUR million",
    "title": "Pensions and bond payments per year",
-   "source": "Illustrative pension fund on the ECB euro area curve of 31 December 2025, via the Finance Toolkit"
+   "source": "Illustrative pension fund on the ECB euro area curve of 31 December 2025, via the Finance Toolkit",
+   "height": 460,
+   "symbols": false
   }
  }
 }

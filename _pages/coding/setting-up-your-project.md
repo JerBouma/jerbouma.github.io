@@ -13,9 +13,17 @@ redirect_from:
   - /modelling/working-with-ai
 ---
 
+{% include tip.html t="skill" label="Skills" %} and other instructions only help when there is a project for them to sit in, so start from an empty one. It has the folders, the test setup and the agent's instructions already in place, which saves the agent from inventing its own layout on every task:
+
+<a class="mf-host" href="/assets/files/financial-modelling-agent-kit.zip" download><i class="fas fa-download" aria-hidden="true"></i><span><strong>Download the empty project</strong>Folders, tests, instructions, rules, skills, hooks and MCP, ready for your model</span><em>Zip <i class="fas fa-download" aria-hidden="true"></i></em></a>
+
+{% include mf-files.html lines="0~AGENTS.md~The instruction file|0~.claude/rules/~Rules per part of the project|0~.claude/skills/~How to do recurring jobs|0~.claude/settings.json~Hooks|0~.mcp.json~Finance Toolkit MCP server|0~model/example/~One topic: controller, model and view|0~tests/~Recorded and hand-checked tests|0~pyproject.toml~Packages and test settings|0~.github/workflows/~The checks on every pull request" %}
+
+Unzip it, run `git init`, `uv sync` and `uv run pytest`, and fill in the name of your model in `AGENTS.md`. The rest of this chapter goes through the parts.
+
 Every setup needs something to run the code (Python, with [uv](https://docs.astral.sh/uv/){: target="_blank"} to manage the packages), something that remembers every change (a Git repository) and something that writes (Claude Code, Codex or GitHub Copilot). Whichever agent you choose, pick one that shows every change as a diff and asks before it runs commands. A good first task for the share-picking model is small: one function that ranks companies on return on equity, with a test on five made-up companies whose answers you worked out by hand. To follow what the agent writes, a few hours on the free Kaggle courses [Python](https://www.kaggle.com/learn/python){: target="_blank"} and [Pandas](https://www.kaggle.com/learn/pandas){: target="_blank"} is enough.
 
-An agent needs to know the layout, the commands and the habits of your project without being told again in every prompt. Ask one to add a factor to the score without that, and it can easily put the data download inside the scoring function, because that is the shortest route to a number. Five building blocks stop it: an instruction file, rules, {% include tip.html t="skill" label="skills" %}, {% include tip.html t="hook" label="hooks" %} and {% include tip.html t="mcp" label="MCP" %} servers.
+An agent needs to know the layout, the commands and the habits of your project without being told again in every prompt. Ask one to add a factor to the score without that, and it can easily put the data download inside the scoring function, because that is the shortest route to a number. Besides the folders, five building blocks stop it: an instruction file, rules, {% include tip.html t="skill" label="skills" %}, {% include tip.html t="hook" label="hooks" %} and {% include tip.html t="mcp" label="MCP" %} servers.
 
 This is where they come in during a single task:
 
@@ -72,7 +80,7 @@ This is where your domain knowledge goes. Without the last line, an agent asked 
 
 ## Skills
 
-A rule says what is true, and a skill says how to do a job, step by step. The agent sees only its short description until a task matches, so describe what it does and when, in the words you would use to ask for it. In Claude Code a skill is a folder in `.claude/skills/`, and this one is `add-metric/SKILL.md`:
+A rule says what is true, and a skill says how to do a job, step by step. The agent sees only its short description until a task matches, so describe what it does and when, in the words you would use to ask for it. In Claude Code a skill is a folder in `.claude/skills/`, and the skeleton has a fuller version of this one in `add-metric/SKILL.md`:
 
 ```markdown
 ---

@@ -1,0 +1,12 @@
+[project]
+name = "my-model"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = ["pandas"]
+
+[dependency-groups]
+dev = ["pytest", "pytest-timeout", "pytest-xdist", "ruff"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
