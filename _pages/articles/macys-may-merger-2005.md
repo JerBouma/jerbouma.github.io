@@ -26,11 +26,11 @@ cover:
 
 On Saturday 9 September 2006 about a hundred people marched outside Marshall Field's on State Street in Chicago, carrying signs and the store's green shopping bags. The store had just been renamed Macy's. One shopper said she would cut up her Field's credit card.[^field] Across the country about 400 other stores were taking the same name, among them Filene's in Boston, Kaufmann's in Pittsburgh, Famous-Barr in St. Louis, Hecht's in Washington and Foley's in Houston, each of them the main department store in its city for most of a century.
 
-Can buying your largest rival save a kind of store that shoppers are slowly leaving? Federated Department Stores, the owner of Macy's and Bloomingdale's, bought the May Department Stores Company in 2005 and became by far the largest department store chain in America. Its revenue jumped, but it never grew much after that: in the year to January 2026 Macy's took in less than in its first full year with May, and at the end of 2025 its shares were about a third below where they stood on the day the deal closed. For anyone reading the accounts of a merger, it shows how long the effect of a deal can stay in the figures after the revenue has been added. The figures are Macy's yearly accounts from 1992 and its share price against the S&P 500 from 2005 to 2025.
+Can buying your largest rival save a kind of store that shoppers are slowly leaving? Federated Department Stores, the owner of Macy's and Bloomingdale's, bought the May Department Stores Company in 2005 and became by far the largest department store chain in America. Its revenue jumped, but it never grew much after that. In the year to January 2026 Macy's took in less than in its first full year with May, and at the end of 2025 its shares were about a third below where they stood on the day the deal closed. The accounts also show how long the effect of a deal can stay in a company's figures after the extra revenue has arrived. The figures are Macy's yearly accounts from 1992 and its share price against the S&P 500 from 2005 to 2025.
 
 ## Federated Grew by Buying Its Rivals
 
-Federated was itself put together from old city stores: Lazarus in Columbus, Abraham & Straus in Brooklyn and Bloomingdale's in New York. In 1988 the Canadian property developer Robert Campeau bought it with borrowed money, and less than two years later, unable to pay the interest, Federated filed for bankruptcy. It came out in February 1992 with new shares on the stock exchange and much less debt.
+Federated was itself put together from old city stores: Lazarus in Columbus, Abraham & Straus in Brooklyn and Bloomingdale's in New York. In 1988 the Canadian property developer Robert Campeau bought it with borrowed money, and less than two years later, unable to pay the interest, Federated filed for bankruptcy. It came out of bankruptcy in February 1992 with new shares on the stock exchange and much less debt.
 
 Its next deal was R.H. Macy & Co., the owner of the store on Herald Square in New York, which had gone bankrupt after a buyout of its own. Federated took it over in December 1994 and made Macy's its main name. Then, on 28 February 2005, it agreed to buy May for about $11 billion, or about $17 billion with May's debt.[^may] May owned most of the old downtown stores that Federated did not, from Marshall Field's to Robinsons-May in California, and the deal closed at the end of August 2005.
 
@@ -56,9 +56,9 @@ revenue = income["Revenue"].loc["1992":"2025"] / 1e9
 
 ## One Name for 400 Stores, and a Write-Down for Most of the Price
 
-The case for the deal rested on costs. One company could buy from suppliers in larger volumes, run one set of warehouses, one credit card and one advertising budget, and close the stores that sat in the same malls. Putting one national name on all of them was part of the same idea: Macy's could advertise its Thanksgiving Day Parade and its sales across the country at once. Federated sold about 65 stores where it now had two in the same place, sold Lord & Taylor and May's bridal shops, and in June 2007 renamed itself Macy's, Inc.[^name]
+The case for the deal rested on costs. One company could buy from suppliers in larger volumes, run one set of warehouses, one credit card and one advertising budget, and close the stores that sat in the same malls. Putting one national name on all of them was part of the same idea: Macy's could advertise its Thanksgiving Day Parade and its sales across the country at once. Where it now had two stores in the same place, Federated sold one, about 65 in all. It also sold Lord & Taylor and May's bridal shops, and in June 2007 renamed itself Macy's, Inc.[^name]
 
-What it paid above the value of May's stores and stock went onto the balance sheet as goodwill, the part of a purchase price that stands for future profits. In the financial crisis that followed, Macy's shares fell so far that the price paid for May could no longer be defended. At the end of fiscal 2008 it wrote off about $5.4 billion of goodwill and reported a net loss of about $4.8 billion:[^10k]
+What Federated paid above the value of May's stores and the goods in them went onto the balance sheet as goodwill, the part of a purchase price that stands for future profits. In the financial crisis that followed, Macy's shares fell so far that the price paid for May could no longer be defended. At the end of its 2008 financial year it wrote off about $5.4 billion of goodwill and reported a net loss of about $4.8 billion:[^10k]
 
 {% capture code_goodwill %}
 ```python
@@ -105,7 +105,7 @@ to_2015 = rebased.loc[:"2015-12-31"]
 
 **At their record in July 2015, Macy's shares were about twice their level of August 2005, well ahead of the S&P 500.** That same month the activist investor Starboard Value argued that the land and buildings under Macy's stores were worth more than the shares, and that the company should put them into a separate property company.[^starboard] Investors were starting to value the buildings more than the shops inside them.
 
-Sales fell again from 2015, as shoppers bought more of their clothes online and visited malls less often. In August 2016 Macy's said it would close about 100 of its stores. In the spring of 2020 the pandemic shut every one of them for weeks, and the shares fell to about an eighth of their level of 2005. By the end of 2025 they were about a third below it, while the S&P 500 had risen more than five times without counting dividends.
+Sales fell again from 2015, as shoppers bought more of their clothes online and visited malls less often. In August 2016 Macy's said it would close about 100 of its stores. In the spring of 2020 the pandemic shut all of its stores for weeks, and the shares fell to about an eighth of their level of 2005. By the end of 2025 they were about a third below it, while the S&P 500 stood at more than five times its 2005 level, without counting dividends.
 
 ## A Smaller Chain on a Thin Margin
 
@@ -157,11 +157,11 @@ operating_margin = (income["Operating Income"] / income["Revenue"]).loc["2015":"
 ```
 {% endcapture %}
 
-Without a buyer, the shares were left with the business:
+Without a buyer, the shares depended on how the business itself did:
 
 {% include ft-chart.html id="mcy-kohls" src="/assets/data/article-charts.json" label="Kohl's share price against the S&P 500, 30 June 2022 to 31 December 2025, and its operating margin, fiscal years 2015 to 2025" code=code_kohls mcp="What were the closing prices of Kohl's (KSS) and the S&P 500 (^GSPC) at the end of each year from 2022 to 2025, and Kohl's operating margin, operating income divided by revenue, for fiscal 2015 to 2025?" %}
 
-**From the day before the talks ended to the end of 2025, Kohl's shares lost about two fifths of their value, while the S&P 500 rose by about four fifths.** Its revenue fell in every year from 2021, and its operating margin went from 6% to 8% in the years before the pandemic to about 3% in 2025.
+**From the day before the talks ended to the end of 2025, Kohl's shares lost about two fifths of their value, while the S&P 500 rose by about four fifths.** Its revenue fell in every year after 2021. Its operating margin, between about 6% and 8% in the years before the pandemic, was about 3% in 2025.
 
 Both companies drew investors who looked at their stores as property, and in both cases the bids came to nothing once financing got harder and sales kept falling. For a retailer in that position, a professional would watch sales at stores open for more than a year, the operating margin after write-downs are taken out, and how much of its value depends on the buildings rather than the business inside them.
 
