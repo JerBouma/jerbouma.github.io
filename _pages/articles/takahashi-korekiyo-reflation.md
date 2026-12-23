@@ -24,7 +24,7 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-At the end of 1931 Japan was two years into a deep slump. Prices had fallen for two years and farmers could not pay back what they had borrowed. Since the autumn, money had also been leaving the country week after week. On 13 December the government fell, and Takahashi Korekiyo, a man of 77 who had held the post four times before, became finance minister again. On his first day he stopped the export of gold.
+At the end of 1931 Japan was two years into a deep slump. Prices had fallen steeply for two years and farmers could not pay back what they had borrowed. Since the autumn, money had also been leaving the country week after week. On 13 December the government fell, and Takahashi Korekiyo, a man of 77 who had held the post four times before, became finance minister again. On his first day he stopped the export of gold.
 
 What followed is one of the few stories of the Great Depression in which a country got out early, and also one with a dark ending. Takahashi let the currency fall, cut interest rates and had the central bank lend to the government, all within his first year. What did each of those steps do, and what happened when the man who controlled them was gone? I follow prices, the yen, output, debt and money in Japan from 1925 to 1940 with the yearly series of the Global Macro Database.
 

@@ -25,7 +25,7 @@ cover:
 
 In 1754 Britain and France both claimed the upper Ohio valley, the land west of the American colonies. A force of colonial troops under a young lieutenant colonel, George Washington, tried to push the French out and was beaten.[^war] The Duke of Newcastle, who led the British government, wanted a quick strike in return. Within two years the quarrel had grown into a war that was fought in North America, Europe, the Caribbean and India. It became known as the Seven Years' War.
 
-Britain came out of it as the winner. Its armies conquered Canada in 1759, and the Treaty of Paris of 1763 gave Britain all French land east of the Mississippi as well as Spanish Florida.[^war] The war had also been enormously expensive, and most of it was paid with borrowed money. This is the story of how Britain raised that money, what lenders asked for it and why the bill ended in a quarrel with its own colonies. I follow it in the yearly series of the Bank of England's millennium dataset from 1740 to 1785, and the government's revenue and spending from the Global Macro Database.
+Britain came out of it as the winner. Its armies conquered Canada in 1759, and the Treaty of Paris of 1763 gave Britain all French land east of the Mississippi as well as Spanish Florida.[^war] The war had also been enormously expensive, and most of it was paid with borrowed money. This is the story of how Britain raised that money, what lenders asked for it and why the bill ended in a quarrel with its own colonies. I follow it in the yearly series of the Bank of England's millennium dataset from 1740 to 1783, and the government's revenue and spending from the Global Macro Database.
 
 ## Britain Went to War Already in Debt
 
