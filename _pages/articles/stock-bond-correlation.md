@@ -5,7 +5,7 @@ date: 2029-01-23 15:00:00 +0100
 last_modified_at: 2027-07-15
 permalink: /articles/stock-bond-correlation
 excerpt: "From 2000 to 2021 US government bonds tended to rise when shares fell. From the mid-1960s to 1999, and again since 2022, they mostly fell with them. Low inflation explains part of that, but before 1914 it was not enough."
-description: "Stock-bond correlation history: US shares and government bonds mostly moved together, apart from 2000 to 2021, and since 2022 they do so again. What inflation and real yields explain of it."
+description: "Stock-bond correlation history: US shares and government bonds mostly moved together, with 2000 to 2021 the main exception, and since 2022 they do so again. What inflation and real yields explain of it."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -30,13 +30,15 @@ cover:
 
 In the worst fifth of months for US shares between 2000 and 2021, ten-year government bonds gained 1.4% on average. From the mid-1960s to 1999, and again since 2022, they lost money in such months.
 
-Why did bonds protect shares in some decades and not in others? Inflation is part of the answer. When prices had risen by less than 2% over the past year, shares and bonds tended to move in opposite directions, and when they rose by more than about 3% they moved together. But low inflation did not turn bonds into a hedge before 1914, when most large economies were on the gold standard.
+Why did bonds protect shares in some decades and not in others? Inflation is part of the answer. When prices had risen by less than 2% over the past year, shares and bonds tended to move in opposite directions, and when they had risen by more than about 3% they moved together. But low inflation did not turn bonds into a hedge before 1914, when most large economies were on the gold standard.
 
 Adding bonds made a portfolio of shares calmer in all of these periods, because bonds move far less than shares do. My question is whether bonds also gained when shares fell, which is what a balanced portfolio and the risk models behind it count on. I use Robert Shiller's US data from 1871 to 2025, OECD data for eleven markets from 1971 and the yearly returns of 16 markets from 1871 to 2020.
 
 ## Shares and Bonds Moved Together Far More Often Than Apart
 
-Whether bonds rise when shares fall is measured by the correlation of their returns. A correlation of 1 means the two move in step, 0 means they move independently, and a negative number means that one tends to rise when the other falls. On paper it can go either way. The price of a share and the price of a bond are both future payments discounted at an interest rate, so a higher rate should hurt both. Robert Shiller and Andrea Beltratti found in [Stock Prices and Bond Yields](https://ideas.repec.org/a/eee/moneco/v30y1992i1p25-46.html){:target="_blank"} (1992), on yearly data from 1871 to 1989, that share prices fell even more than their model said they should when long-term rates went up. News about growth works the other way, because it is good for the profits of companies and bad for a bond with fixed coupons. Which of the two is stronger decides the sign, and it changed more than once:
+Whether bonds rise when shares fall is measured by the correlation of their returns. A correlation of 1 means the two move in step, 0 means they move independently, and a negative number means that one tends to rise when the other falls.
+
+In theory the correlation can be positive or negative. A share and a bond are both worth what their future payments are worth today, and that value falls when the interest rate rises, so a higher rate should hurt both. Robert Shiller and Andrea Beltratti found in [Stock Prices and Bond Yields](https://ideas.repec.org/a/eee/moneco/v30y1992i1p25-46.html){:target="_blank"} (1992), on yearly data from 1871 to 1989, that share prices fell even more than their model said they should when long-term rates went up. News about economic growth works the other way, because good news helps the profits of companies and hurts a bond, whose interest payments, the coupons, are fixed. Which of the two is stronger decides the sign, and it changed more than once:
 
 {% capture code_history %}
 ```python
@@ -97,11 +99,11 @@ mix = {
 
 In 2024 and 2025 alone the correlation was slightly below zero again. Two years are too short to call that another change, because a figure this close to zero could simply be chance.
 
-The yearly returns go back to 1872, and for most of that record shares and bonds had a weak tendency to move together. The negative correlation that many risk models were built on in the 2010s, at its most negative around 2015, was the exception.
+The yearly returns go back to 1872, and for most of that record shares and bonds had a weak tendency to move together. The negative correlation that many risk models were built on in the 2010s was one of the exceptions. Measured on five years of monthly returns, it was at its most negative in early 2015.
 
 ## The Bond Rose in Bad Months From 2000 to 2021 and Fell Since
 
-A correlation covers all months, and a hedge has to work in the bad ones. So I took the fifth of months with the lowest return on shares in each period, and the bond did very different things in them:
+A hedge is something that gains when the rest of a portfolio loses, so it has to work in the bad months, while a correlation covers all months. So I took the fifth of months with the lowest return on shares in each period, and the bond did very different things in them:
 
 {% capture code_falls %}
 ```python
@@ -149,11 +151,11 @@ results = pd.DataFrame(results).T
 
 **From 2000 to 2021 the bond gained 1.4% on average in the worst months for shares, and it rose in more than eight of every ten of them.** That is more than three times what it earned in an ordinary month, so it worked like an insurance policy that also paid its owner in quiet months.
 
-From the mid-1960s to 1999 the bond lost a little in the worst months, but far less than shares did, so it was a poor hedge and still a decent diversifier. Since 2022 it lost money in seven of the ten worst months for shares.
+From the mid-1960s to 1999 the bond lost a little in the worst months, but far less than shares did, so it was a poor hedge, although holding it still spread the risk. Since 2022 it has lost money in seven of the ten worst months for shares.
 
 ## Inflation Separated the Decades
 
-The bad years for the hedge and the years of high inflation look like the same years, and in [the years in which a 60/40 portfolio lost on both legs](/articles/sixty-forty-portfolio) they mostly were. To test it I put every month in a group by the inflation of the 12 months before it:
+The years in which the hedge failed seem to be the years of high inflation. For [the years in which a 60/40 portfolio lost on both legs](/articles/sixty-forty-portfolio), when shares and bonds both fell, that was mostly true. To test the idea I put every month in a group by the inflation of the 12 months before it:
 
 {% capture code_inflation %}
 ```python
@@ -219,15 +221,15 @@ volatility = rolling.corr(monthly["inflation"].rolling(60).std()) ** 2
 {% endcapture %}
 {% include ft-chart.html id="sbc-inflation" src="/assets/data/article-charts.json" label="Correlation between the monthly returns of US shares and bonds by rate of inflation, 1953 to 2025" code=code_inflation mcp="Using Robert Shiller's US stock market data, what was the average 12-month change in the consumer price index from 1976 to 1980, from 2011 to 2015 and from 2021 to 2025?" %}
 
-**With inflation below 2% shares and bonds moved in opposite directions, and with inflation between 4% and 6% they moved together.** The switch came at about 2% to 3%, and inflation above 6% did not make them move together more closely. Inflation is only part of the story, though, because across periods of five years it explains about a third of the differences.
+**With inflation below 2% shares and bonds moved in opposite directions, and with inflation between 4% and 6% they moved together.** The switch came at about 2% to 3%, and inflation above 6% did not make them move together more closely. Inflation is only part of the story, though, because across periods of five years it explains about a third of the differences in correlation.
 
 Six economists at AQR offer a fuller explanation in [A Changing Stock-Bond Correlation](https://www.aqr.com/insights/research/journal-article/a-changing-stock-bond-correlation){:target="_blank"} (2023). Shares and bonds react in opposite directions to news about growth and in the same direction to news about inflation. So in their model what matters is which kind of news is larger, more than the level of inflation itself.
 
-John Campbell, Carolin Pflueger and Luis Viceira add in [Macroeconomic Drivers of Bond and Equity Risks](https://doi.org/10.1086/707766){:target="_blank"} (2020) that what inflation stands for changed around 2001. Before that, higher inflation came with a weak economy, which is bad for shares and bonds. After it, higher inflation came with a strong economy, which is bad for bonds only.
+John Campbell, Carolin Pflueger and Luis Viceira add in [Macroeconomic Drivers of Bond and Equity Risks](https://doi.org/10.1086/707766){:target="_blank"} (2020) that what high inflation signals changed around 2001. Before that, higher inflation came with a weak economy, which is bad for shares and bonds. After it, higher inflation came with a strong economy, which is bad for bonds only.
 
 ## In 2022 the Real Yield Took Over
 
-That story can be checked from 2003 on, because inflation-linked Treasury bonds split the ten-year yield into two parts. The real yield is what a bond pays after inflation, and expected inflation is the rest, the inflation that the bond market expects. Shares followed a different part before and after 2022:
+That story can be checked from 2003 on, because inflation-linked Treasury bonds split the ten-year yield into two parts. The real yield is what a bond pays after inflation, and the rest is expected inflation, the rate of inflation that the bond market counts on. Shares followed a different part before and after 2022:
 
 {% capture code_parts %}
 ```python
@@ -269,7 +271,7 @@ sensitivity = pd.DataFrame({
 
 In 2022 the bond market did not expect the high inflation to last, so the rise in yields came from the real yield. A higher real yield makes every future payment worth less, so shares and bonds fell together. The real yield did most of its rising before the end of 2023, and the link has become weaker since.
 
-My reading is that a hedge fails when interest rates are the news, and works when interest rates respond to other news. The figures show which part of the yield moved and leave the cause open.
+My reading is that a hedge fails when a change in interest rates is itself the news, and works when rates are only reacting to other news. The figures show which part of the yield moved and leave the cause open.
 
 ## Low Inflation Was Not Enough Before 1914
 
@@ -333,15 +335,15 @@ The years since 2022 do fit the rule, but almost all of their months with low in
 
 The second trap is how often you measure. With daily closes, shares and bonds hardly moved together from 2022 to 2025, and with month-end closes they moved together strongly. A risk model that runs on daily returns therefore saw much less of the change than the owner of the portfolio did.
 
-The third is the size of the sample. Four years of monthly returns are enough to say that shares and bonds moved together from 2022 to 2025, and too few to say how closely. The break dates are also mine, chosen with the chart in front of me, and that makes the periods look cleaner than they were for someone who lived through them.
+The third trap is the size of the sample. Four years of monthly returns are enough to say that shares and bonds moved together from 2022 to 2025, and too few to say how closely. The dates that separate the periods are also my own choice, made with the chart in front of me, and that makes the periods look cleaner than they were for someone who lived through them.
 
 ## What This Means for a Bond Allocation
 
-With the correlation of 1966 to 1999 instead of that of 2000 to 2021, and nothing else changed, a portfolio of 60% shares and 40% bonds would have had about a fifth more risk. A stress test of a balanced portfolio should include that, because a model that estimates the correlation on five or ten years of data only picks up the change after the losses.
+Take a portfolio of 60% shares and 40% bonds, with both moving as much as they did from 2000 to 2021. With the correlation of 1966 to 1999 instead of their own, and nothing else changed, its risk, measured as how much its value swings, would have been about a fifth higher. A stress test of a balanced portfolio should include that, because a model that estimates the correlation on five or ten years of data only picks up the change after the losses.
 
-The recent past is a reasonable guide most of the time. In four out of five months since 1958, the sign over the past five years was also the sign over the next five. The misses came in the years before the sign changed, in the early 1960s, around 2000 and at the end of the 2010s, which is when a warning would have been worth something. A bond allocation is easier to defend if it doesn't need the negative sign. Bonds lowered the risk of a portfolio from 1966 to 1999 too, only less, and they paid for a large part of it in coupons.
+The recent past is a reasonable guide most of the time. In four out of five months since 1958, the sign over the past five years was also the sign over the next five. The misses came in the years before the sign changed, in the early 1960s, around 2000 and at the end of the 2010s, which is when a warning would have been worth something. Holding bonds is easier to defend if the case doesn't depend on a negative correlation. Bonds lowered the risk of a portfolio from 1966 to 1999 too, only by less, and paid high coupons while doing so.
 
-I would watch two things. One is inflation, with 2% to 3% as the range in which the sign has changed in the United States. The other is how shares respond to the real yield, because the change of 2022 came from there. In 2024 and 2025 inflation was inside that range and shares hardly moved with the real yield. Both fit the weaker link of those two years, but neither predicts the next change. A long period of low inflation in which shares and bonds still move together, as they did before 1914, would show that the years from 2000 to 2021 were the exception.
+I would watch two things. One is inflation, with 2% to 3% as the range in which the sign has changed in the United States. The other is how shares respond to the real yield, because the change of 2022 came from there. In 2024 and 2025 inflation was inside that range and shares hardly moved with the real yield. Together they fit the weak correlation of those two years, but neither tells you when it will change next. A long period of low inflation in which shares and bonds still move together, as they did before 1914, would show that the years from 2000 to 2021 were an exception.
 
 ### Data and method
 
