@@ -36,8 +36,22 @@ function isShare(p) {
   return all.every((v) => v >= 0 && v <= 1) && Math.max(...all) > 0.9;
 }
 
+// the cells of the dashboards, from the manifest
+const manifestFile = path.join(site, "assets/images/medium/manifest.json");
+const manifest = fs.existsSync(manifestFile) ? JSON.parse(fs.readFileSync(manifestFile, "utf8")) : [];
+const cells = Object.assign({}, ...manifest.map((m) => m.cells || {}));
+
+function specOf(id) {
+  if (!id.endsWith("-grid")) return data[id];
+  const charts = (cells[id.slice(0, -5)] || []).map((c) => data[c]).filter(Boolean);
+  if (!charts.length) return null;
+  return { type: "tabs", tabs: charts.flatMap((c) => (c.type === "tabs"
+    ? c.tabs.map((t) => ({ source: c.source, ...t, label: `${c.title}: ${t.label}` }))
+    : [{ ...c, label: c.title }])) };
+}
+
 function panelsOf(id) {
-  const spec = data[id];
+  const spec = specOf(id);
   if (!spec) throw new Error("no chart " + id);
   const list = spec.type === "tabs" ? spec.tabs : [spec];
   const w = words[id] || {};
@@ -65,6 +79,13 @@ function levelsOf(spec) {
   return `<p class="ph-legend">${spec.hlines.map((h, i) => `<span><b class="${i === spec.hlines.length - 1 ? "hot" : ""}"></b>${esc(h.label || "")}</span>`).join("")}</p>`;
 }
 
+// the events marked on a chart, numbered in the order they happened
+function eventsOf(spec) {
+  if (!spec.markers) return "";
+  const when = (x) => /^\d{4}-\d{2}/.test(x) ? `${["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][x.slice(5, 7) - 1]} ${x.slice(0, 4)}` : x;
+  return `<p class="ph-legend">${spec.markers.map((m, i) => `<span><em>${i + 1}</em>${esc(m.label || "")}, ${esc(when(String(m.x)))}</span>`).join("")}</p>`;
+}
+
 function legendOf(spec) {
   if (!["line", "bar"].includes(spec.type) && !(spec.type === "hbar" && spec.stack)) return "";
   const series = spec.series.map((s, i) => ({ ...s, color: s.color || PALETTE[i % PALETTE.length] }))
@@ -74,11 +95,17 @@ function legendOf(spec) {
 }
 
 function pageFor(id) {
-  const spec = data[id], w = words[id] || {}, panels = panelsOf(id);
+  const spec = specOf(id), w = words[id] || {}, panels = panelsOf(id);
   const legends = panels.map((p) => legendOf(p.spec));
   const shared = legends.every((l) => l === legends[0]);
-  const subtitle = w.subtitle || spec.subtitle || panels[0].spec.subtitle || "";
-  const source = w.source || spec.source || panels[0].spec.source || "";
+  const unique = (list) => [...new Set(list.filter(Boolean))];
+  // tabs with their own subtitles keep them under their panel title
+  const subs = unique(panels.map((p) => p.spec.subtitle));
+  const subtitle = w.subtitle || spec.subtitle || (subs.length === 1 ? subs[0] : "");
+  const own = (p) => !w.subtitle && p.spec.subtitle && p.spec.subtitle !== subtitle ? `<p class="ph-note">${esc(p.spec.subtitle)}</p>` : "";
+  const source = w.source || spec.source || unique(panels.map((p) => p.spec.source)).join("; ");
+  const events = panels.map((p) => eventsOf(p.spec));
+  const sameEvents = events.every((e) => e === events[0]);
   return `<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8">
 <meta name="viewport" content="width=${WIDTH}">
 <link rel="stylesheet" href="/assets/css/main.css">
@@ -95,17 +122,19 @@ function pageFor(id) {
   .ph-legend i { display: inline-block; width: 10px; height: 8px; border-radius: 2px; margin-right: 4px; }
   .ph-legend b { display: inline-block; width: 14px; border-top: 2px dashed #64748b; vertical-align: middle; margin-right: 4px; }
   .ph-legend b.hot { border-top: 2px solid #f97316; }
+  .ph-legend em { display: inline-block; min-width: 14px; height: 14px; line-height: 14px; border-radius: 7px; background: #334155; color: #fff; font-style: normal; font-size: 11px; font-weight: 700; text-align: center; margin-right: 4px; }
   .ph-panel { font-size: 11.5px; font-weight: 700; color: #1e293b; margin-top: 8px !important; }
+  .ph-note { font-size: 11px; color: #475569; margin-top: 2px !important; }
   .ph-source { font-size: 9px; color: #64748b; margin-top: 4px !important; }
   #card .ft-chart { border: 0 !important; padding: 0 !important; margin: 0 !important; background: none !important; box-shadow: none !important; min-height: 0 !important; width: auto !important; }
   #card .ft-chart__head, #card .ft-chart__title, #card .ft-chart__subtitle, #card .ft-chart__source, #card .ft-chart__legend { display: none !important; }
   #card .ft-chart__canvas { width: ${WIDTH - 20}px !important; min-height: 0 !important; }
 </style></head><body>
 <div id="card">
-<p class="ph-title">${esc(w.title || spec.title || panels[0].spec.title)}</p>
+${w.title || spec.title || panels[0].spec.title ? `<p class="ph-title">${esc(w.title || spec.title || panels[0].spec.title)}</p>` : ""}
 ${subtitle ? `<p class="ph-sub">${esc(subtitle)}</p>` : ""}
-${shared ? legends[0] : ""}
-${panels.map((p, i) => `${p.title ? `<p class="ph-panel">${esc(p.title)}</p>` : ""}${shared ? "" : legends[i]}${levelsOf(p.spec)}
+${shared ? legends[0] : ""}${sameEvents ? events[0] : ""}
+${panels.map((p, i) => `${p.title ? `<p class="ph-panel">${esc(p.title)}</p>` : ""}${own(p)}${shared ? "" : legends[i]}${levelsOf(p.spec)}${sameEvents ? "" : events[i]}
 <div class="ft-chart" data-chart="${id}__${i}" data-src="/__phone/data/${id}.json"></div>`).join("\n")}
 ${source ? `<p class="ph-source">Source: ${esc(source)}</p>` : ""}
 </div>
@@ -179,6 +208,23 @@ function adapt(cfg) {
         if (cfg.stagger) { a.axisLabel.interval = 0; a.axisLabel.hideOverlap = false; a.axisLabel.formatter = (v, i) => (i % 2 ? "\n" : "") + v; }
         if (cfg.every) { a.axisLabel.interval = cfg.every - 1; a.axisLabel.hideOverlap = false; }
       }
+      const cat = xs[0];
+      if (cat && cat.type === "category" && !cfg.labels[k] && !cfg.every && !cfg.stagger && !cfg.flip && o.series.every((s) => s.type === "bar")
+        && !cat.data.every((v) => /^(\d{4}(-\d{2}){0,2}|\d{4}s?)$/.test(v))) {
+        const room = Math.floor(280 / cat.data.length / 6);
+        // words on at most two lines, or null when they don't fit
+        const wrap = (v) => {
+          const range = String(v).match(/^(\d{4}) to (\d{4})$/);
+          const lines = range ? [range[1], "–" + range[2]] : String(v).split(/\s+/).reduce((out, word) => {
+            const last = out[out.length - 1];
+            if (last !== undefined && last.length + word.length + 1 <= room) out[out.length - 1] = last + " " + word; else out.push(word);
+            return out;
+          }, []);
+          return lines.length <= 2 && lines.every((l) => l.length <= room) ? lines.join("\n") : null;
+        };
+        if (cat.data.every((v) => wrap(v) !== null)) { cat.axisLabel.formatter = wrap; cat.axisLabel.interval = 0; cat.axisLabel.hideOverlap = false; }
+        else if (cat.data.length <= 30) el.ftFlip = cat.data.length * Math.max(20, o.series.length * 11) + 50;
+      }
       // long amounts on the value axis: $10,000,000 reads as $10M
       for (const a of ys) {
         const f = a.type !== "category" && a.axisLabel.formatter;
@@ -215,7 +261,7 @@ function adapt(cfg) {
         o.grid.right = 48;
       }
       // horizontal bars for many long category names
-      if (cfg.flip && xs[0].type === "category") {
+      if ((cfg.flip || el.ftFlip) && xs[0].type === "category") {
         const cat = xs[0], value = ys[0];
         cat.inverse = true;
         cat.axisLabel = { color: cat.axisLabel.color, fontSize: 11, interval: 0, };
@@ -225,6 +271,22 @@ function adapt(cfg) {
         o.grid.right = 14;
       }
       for (const s of o.series) if (s.markLine) for (const m of s.markLine.data) if (m.yAxis !== undefined) m.label = { show: false };
+      // event markers: no sideways names
+      for (const s of o.series) {
+        if (!s.markLine) continue;
+        const events = s.markLine.data.filter((m) => m.xAxis !== undefined);
+        if (!events.length) continue;
+        const dates = xs[0].data || [];
+        let last = -Infinity, level = 0;
+        events.forEach((m, i) => {
+          const at = dates.indexOf(m.xAxis);
+          level = at - last < dates.length * 0.06 ? level + 1 : 0;
+          last = at;
+          m.label = { show: true, formatter: String(i + 1), position: "end", rotate: 0, distance: 2 + level * 16, align: "center", verticalAlign: "bottom",
+            color: "#fff", fontSize: 11, fontWeight: 700, backgroundColor: "#334155", borderRadius: 7, padding: [2, 4, 1, 4] };
+        });
+        o.grid.top = 36;
+      }
       bigger(o);
       return set.apply(null, arguments);
     };
@@ -237,7 +299,7 @@ function adapt(cfg) {
 function inspect(limits) {
   const problems = [], card = document.getElementById("card");
   let smallest = 99;
-  for (const el of card.querySelectorAll("p, span")) {
+  for (const el of card.querySelectorAll("p, span, em")) {
     if (el.closest(".ft-chart")) continue;
     const size = parseFloat(getComputedStyle(el).fontSize);
     const min = el.classList.contains("ph-source") ? limits.source : limits.text;
@@ -247,7 +309,7 @@ function inspect(limits) {
     if (r.right > limits.width + 0.5 || el.scrollWidth > el.clientWidth + 1) problems.push(`text outside the image: ${el.textContent.slice(0, 40)}`);
   }
   const title = card.querySelector(".ph-title");
-  if (title.offsetHeight > 2 * 16 * 1.2 + 2) problems.push("title longer than two lines");
+  if (title && title.offsetHeight > 2 * 16 * 1.2 + 2) problems.push("title longer than two lines");
   [...card.querySelectorAll(".ft-chart")].forEach((box, k) => {
     const el = box.querySelector("[_echarts_instance_]");
     if (!el) { problems.push(`panel ${k + 1}: not drawn`); return; }
@@ -353,8 +415,10 @@ const server = http.createServer((req, res) => {
         await document.fonts.ready;
         const card = document.getElementById("card"), boxes = [...card.querySelectorAll(".ft-chart__canvas")];
         const rest = card.getBoundingClientRect().height - boxes.reduce((a, b) => a + b.offsetHeight, 0);
-        const each = Math.floor(Math.max(flip ? 200 : 130, Math.min(250, (max - rest) / boxes.length)));
+        const share = Math.floor(Math.max(flip ? 200 : 130, Math.min(250, (max - rest) / boxes.length)));
         for (const b of boxes) {
+          // horizontal bars take the room their rows need
+          const each = Math.max(share, b.ftFlip || 0);
           b.style.height = each + "px";
           const inst = window.echarts.getInstanceByDom(b);
           inst.resize();
@@ -366,17 +430,16 @@ const server = http.createServer((req, res) => {
             if (type === "log" && steps() > 5) inst.setOption({ [dim]: { interval: Math.ceil(steps() / 5) } });
           });
         }
-        return each;
       }, { max, flip: !!(words[id] || {}).flip });
-      const limit = MAX_HEIGHT[panels.length] || panels.length * MAX_HEIGHT[2] / 2;
+      const limit = MAX_HEIGHT[panels.length] || panels.length * 700 / 3;
       await fit(limit);
       await page.waitForTimeout(300);
       const result = await page.evaluate(inspect, { text: MIN_TEXT, source: MIN_SOURCE, line: MIN_LINE, width: WIDTH });
       const plotted = await page.evaluate(() => [...document.querySelectorAll("#card [_echarts_instance_]")].map((el) =>
         window.echarts.getInstanceByDom(el).getOption().series.map((s) => ({ name: s.name, data: s.data.map((d) => (d && typeof d === "object" && "value" in d ? d.value : d)) }))));
       result.problems.push(...checkData(plotted, panels), ...errors);
-      if (panels.length > 2) result.problems.push(`${panels.length} panels`);
-      else if (result.height > MAX_HEIGHT[panels.length] + 1) result.problems.push(`${Math.round(result.height * 3)} px high, more than ${Math.round(MAX_HEIGHT[panels.length] * 3)}`);
+      const long = await page.evaluate(() => [...document.querySelectorAll(".ft-chart__canvas")].some((b) => b.ftFlip));
+      if (!long && panels.length <= 2 && result.height > MAX_HEIGHT[panels.length] + 1) result.problems.push(`${Math.round(result.height * 3)} px high, more than ${Math.round(MAX_HEIGHT[panels.length] * 3)}`);
       const file = path.join(out, `${id}.png`);
       await (await page.$("#card")).screenshot({ path: file, timeout: 120000 });
       report.push({ id, panels: panels.length, height: Math.round(result.height * 3), smallest: Math.round(result.smallest * 30) / 10, bytes: fs.statSync(file).size, problems: result.problems });
