@@ -214,7 +214,7 @@ Delta and United were in the distress zone in every year as well, scoring like a
 
 <div class="ca-q"><span class="ca-q__avatar"><i class="fas fa-user" aria-hidden="true"></i></span><p>Give the Ohlson O-Score and the Zmijewski score, each as a probability of bankruptcy, for Spirit Airlines, Delta and United for each fiscal year from 2014 to 2024.<span class="ca-q__tool">Finance Toolkit · distress_models · get_ohlson_o_score, get_zmijewski_score</span></p></div>
 
-The Z-Score isn't the only model of its kind. James Ohlson's O-Score of 1980 uses nine measures of size, debt, the ability to pay short-term bills and profit, and Mark Zmijewski's score of 1984 only three. Both turn the result into a probability of bankruptcy, which makes them easier to compare than a score with cut-offs. They are in the same `models` module:
+The Z-Score isn't the only model of its kind. James Ohlson's O-Score of 1980 uses nine measures of size, debt, profit and the ability to pay short-term bills, and Mark Zmijewski's score of 1984 only three. Both turn the result into a probability of bankruptcy, which makes them easier to compare than a score with cut-offs. They are in the same `models` module:
 
 ```python
 airlines.models.get_ohlson_o_score()
@@ -266,7 +266,7 @@ book_value = apple.models.get_altman_z_score(method="private", zone=True)
 
 With the book value of its equity, Apple's score in 2025 is 2.3, in the grey zone, and it has been grey in every year since 2015. **The same company lands far in the safe zone or in the grey zone, depending on one input.** Neither says Apple is in trouble, as it earns a large profit on its assets every year. It does show that the safe zone of the original score says as much about how the market values a company as about its accounts. Coca-Cola shows the same thing: safe in every year with its share price, grey in every year with its book equity.
 
-Next to that, none of the versions works for banks and insurers. Debt is the raw material of their business, and working capital and sales mean something else on their balance sheets, so the Toolkit warns when one of the tickers is a bank, insurer or lender.
+Next to that, none of the versions works for banks and insurers. Taking on debt is part of their business, and working capital and sales mean something else on their balance sheets, so the Toolkit warns when one of the tickers is a bank, insurer or lender.
 
 ## Tips for Checking Financial Health
 

@@ -153,7 +153,7 @@ rates = rates.loc["1993-01-01":"1995-12-31"]
 
 **Investors went from expecting too little to expecting too much.**
 
-By May the 2-year yield was far above the Fed's rate, and it stayed far above it for the rest of the year. Near Christmas it was close to 8%, as if the Fed would keep going for a long time. In fact there was one more increase to come, early in 1995, which took the rate to 6%. That summer the Fed was already cutting. Part of the gap may have been extra interest that investors asked for taking a risk after such a bad year. The yield alone can't show how much was that and how much was the increases they expected.
+By May the 2-year yield was far above the Fed's rate, and it remained higher for the rest of the year. Near Christmas it was close to 8%, as if the Fed would keep going for a long time. In fact there was one more increase to come, early in 1995, which took the rate to 6%. That summer the Fed was already cutting. Part of the gap may have been extra interest that investors asked for taking a risk after such a bad year. The yield alone can't show how much was that and how much was the increases they expected.
 
 The economy came through it rather well. Growth slowed in 1995, inflation stayed low and unemployment kept falling, which is why the episode is remembered as a 'soft landing'.
 

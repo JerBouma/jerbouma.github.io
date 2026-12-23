@@ -75,7 +75,7 @@ Why so calm? Patten and Nance (1998) found that the shares of other oil companie
 
 ## The Bill Arrived Over the Summer
 
-The clean-up of the beaches went on for months, and in July Exxon told its shareholders what that did to the accounts: most of the profit of the second quarter was gone.[^q2] Early the next year, in the same week that a grand jury charged the company with crimes over the spill, it set aside more money for it. The profit of Exxon before and after:
+The clean-up of the beaches went on for months, and in July Exxon told its shareholders what that did to the accounts: most of the profit of the second quarter was gone.[^q2] Early the next year, in the same week that a grand jury charged the company with crimes over the spill, Exxon set aside more money for the spill. The profit of Exxon before and after:
 
 {% capture code_profit %}
 ```python
@@ -180,7 +180,7 @@ income = income.loc[["Revenue", "Operating Income", "Net Income"], "2016":"2020"
 
 **Vale's shares needed about a year to get back to where they had been, where Exxon's had needed a month.**
 
-The human loss was of another order, and so was the threat to the business. It was also not the first time. Little more than three years earlier a dam of a company that Vale owned together with BHP had collapsed in the same state, and Vale's chief executive had taken the job with a vow that it would never happen again.[^vale] He left within weeks and was later charged with homicide. Where Exxon had still made a good profit in the year of the spill, Vale made a loss. And it took two years before the company signed a settlement with the state.
+The human loss was of another order, and so was the threat to the business. Nor was it the first time. Little more than three years earlier a dam of a company that Vale owned together with BHP had collapsed in the same state, and Vale's chief executive had taken the job with a vow that it would never happen again.[^vale] He left within weeks and was later charged with homicide. Where Exxon had still made a good profit in the year of the spill, Vale made a loss. And it took two years before the company signed a settlement with the state.
 
 After a disaster like this I would put the first estimate of the costs next to a normal year's profit, and look at what the board does with the dividend. For Exxon and for Vale, those two things said a lot within a few months. The courts are another matter, as the fishermen of Cordova found out. A share price can tell you what investors think a disaster will cost the company. It says very little about what the same disaster costs the people who live next to it.
 

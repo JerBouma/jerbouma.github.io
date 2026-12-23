@@ -368,7 +368,7 @@ print(yields.round(4))
 
 **The picks for 2009 included Citigroup, Bank of America and General Electric, which all cut their dividends early that year.** Their yields were high because their prices had collapsed, and the payments behind those yields were about to shrink. In 2009 the dogs returned about 15 percentage points less than all members.
 
-Small choices in how the rule is built also move the result. Price histories book some one-off payments as dividends, such as Altria's spin-off of Kraft Foods in 2007, when Kraft became a separate company and its shares went to Altria's shareholders. I leave these out. Counting them, or holding the five highest yields instead of ten, changes the yearly return since 2010 by about half a point to a point, which is as much as the lead the rule is meant to deliver.
+Small choices in how the rule is built also move the result. Price histories book some one-off payments as dividends, such as Altria's spin-off of Kraft Foods in 2007 (a spin-off hands the shares of a subsidiary to the parent's own shareholders). I leave these out. Counting them, or holding the five highest yields instead of ten, changes the yearly return since 2010 by about half a point to a point, which is as much as the lead the rule is meant to deliver.
 
 Taxes work against the rule as well. The dogs pay larger dividends than the average member, and the tax on that extra income costs a few tenths of a point a year. Next to that, the rule replaced about two of its ten shares each year, with the trading costs and taxed gains that come with it. All returns here are before tax and trading costs.
 
