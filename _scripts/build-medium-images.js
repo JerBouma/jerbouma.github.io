@@ -1,4 +1,4 @@
-// Renders the chart images of the Medium versions (_plugins/medium_versions.rb,
+// Renders the chart images of the Medium versions that build-phone-images.js left (_plugins/medium_versions.rb,
 // shown on /m7r4) from the built site: every chart listed in
 // _site/assets/images/medium/manifest.json becomes
 // _site/assets/images/medium/<chart id>.png in the light theme. A chart with tabs
@@ -176,6 +176,8 @@ async function composeTabs(p, el, id, tabs, context) {
       }
     }
     for (const job of jobs) {
+      // already drawn in the phone layout (build-phone-images.js)
+      if (job.names.every((n) => fs.existsSync(path.join(out, n)))) continue;
       if (job.key && cache.get(job.key, out, job.names)) continue;
       for (let attempt = 1; attempt <= 2; attempt++) {
         let p;
@@ -238,7 +240,7 @@ async function composeTabs(p, el, id, tabs, context) {
   if (pageFile) {
     let missing = 0;
     const html = fs.readFileSync(pageFile, "utf8").replace(
-      /<figure><img src="[^"]*\/assets\/images\/medium\/([^"]+\.png)" alt="([^"]*)"[^>]*><\/figure>/g,
+      /<figure><img src="[^"]*\/assets\/images\/medium\/([^"?]+\.png)(?:\?[^"]*)?" alt="([^"]*)"[^>]*><\/figure>/g,
       (m, file, alt) => {
         if (fs.existsSync(path.join(out, file))) return m;
         missing++;

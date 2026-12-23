@@ -51,7 +51,7 @@
   "dv-bonds": {
     "title": "Shares and bonds in bad years for shares",
     "subtitle": "Return after inflation in the 24 years since 1872 in which US shares lost over 10%",
-    "labelEvery": 4
+    "rows": 2
   },
   "dv-classes": {
     "title": "When shares fell, what made money?",

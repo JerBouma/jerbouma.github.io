@@ -30,6 +30,8 @@ module MediumVersions
   module_function
 
   IMAGES = "/assets/images/medium".freeze
+  # added to every chart image's address, so a new layout isn't served from a cache
+  VERSION = "?v=2".freeze
 
   # Medium's preview subtitle takes at most 140 characters: the longest of a
   # medium_subtitle, the standfirst and the excerpt that fits, else the longest
@@ -215,6 +217,7 @@ module MediumVersions
     notes = []
     charts = []
     grids = []
+    cells = {}
     # the code behind a chart (captured for its Python button) stays on the site
     text.gsub!(/\{%-?\s*capture\s+\w+\s*-?%\}.*?\{%-?\s*endcapture\s*-?%\}\n*/m, "")
     # "Reproduce it" points to the chart buttons, which only exist on the site
@@ -235,7 +238,8 @@ module MediumVersions
       next "" if found.empty?
 
       grids << found[0][0]
-      figure("#{url}#{IMAGES}/#{found[0][0]}-grid.png", found.map(&:last).join("; "))
+      cells[found[0][0]] = found.map(&:first)
+      figure("#{url}#{IMAGES}/#{found[0][0]}-grid.png#{VERSION}", found.map(&:last).join("; "))
     end
     text.gsub!(/\{%\s*include ft-chart\.html\s+id="([^"]+)"[^%]*?label="([^"]*)"(?:(?!%\}).)*%\}/m) do
       id, label = Regexp.last_match(1), Regexp.last_match(2)
@@ -244,10 +248,10 @@ module MediumVersions
         # Medium has no tabs to click: all tabs sit in one image, as panels next to each other
         tabs = spec["tabs"]
         charts << { "id" => id, "tabs" => tabs.length }
-        figure("#{url}#{IMAGES}/#{id}.png", "#{label}: #{tabs.map { |tab| tab['label'] }.join(', ')}")
+        figure("#{url}#{IMAGES}/#{id}.png#{VERSION}", "#{label}: #{tabs.map { |tab| tab['label'] }.join(', ')}")
       else
         charts << { "id" => id, "tabs" => 0 }
-        figure("#{url}#{IMAGES}/#{id}.png", label)
+        figure("#{url}#{IMAGES}/#{id}.png#{VERSION}", label)
       end
     end
     tables = text.scan(/^\s*\|.*\|\s*$/).length.positive?
@@ -272,7 +276,7 @@ module MediumVersions
     end
     closing = "*The sources and the data and method of this article are in [the original on jeroenbouma.com](#{original}), where the charts are interactive.*"
     body = [*head, text.gsub(/\n{3,}/, "\n\n").strip, "---", closing].join("\n\n")
-    [body, notes, charts, grids]
+    [body, notes, charts, grids, cells]
   end
 
   # An unlisted page with only the charts of a scheduled article, so the deploy can draw
@@ -306,7 +310,7 @@ module MediumVersions
       manifest = []
       site.data["medium_articles"] = (live + upcoming).map do |page|
         is_upcoming = upcoming.include?(page)
-        body, notes, charts, grids = MediumVersions.medium(page, site, url)
+        body, notes, charts, grids, cells = MediumVersions.medium(page, site, url)
         slug = File.basename(page.url.sub(/\.html\z/, ""))
         if is_upcoming
           # the article itself isn't built yet: its charts are drawn from a page with only them
@@ -316,7 +320,7 @@ module MediumVersions
           path = page.url.sub(%r{/\z}, "/index.html")
           path += ".html" unless File.extname(path) == ".html"
         end
-        manifest << { "page" => path, "charts" => charts, "grids" => grids } if charts.any? || grids.any?
+        manifest << { "page" => path, "charts" => charts, "grids" => grids, "cells" => cells } if charts.any? || grids.any?
         tags = (page.data["tags"] || []).map { |t| t.split(/\s*&\s*/) }.flatten
         {
           "id" => slug,
