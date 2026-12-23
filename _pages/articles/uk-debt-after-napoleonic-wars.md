@@ -140,7 +140,7 @@ data = data.loc["1790":"1913"]
 
 They could be satisfied with that because money kept its value. Prices went up and down with harvests and trade, but on the eve of the First World War they were somewhat lower than at the time of Waterloo.
 
-The state did pay less interest over time, and it was careful about how. When it could borrow more cheaply, it gave the holders of an expensive bond a choice between a lower rate and their money back. In 1822 this offer went to more than 100,000 holders of bonds that paid 5%, half of whom held only small amounts. They had two weeks to object, which some members of Parliament thought far too short. Hardly anyone did, and those who refused were paid off.[^conversion]
+The state did pay less interest over time, and it was careful about how. When it could borrow more cheaply, it gave the holders of an expensive bond a choice between a lower rate and their money back. In 1822 this offer went to more than 100,000 holders of bonds that paid 5%, half of whom held only small amounts. They had two weeks to object, which some members of Parliament thought far too short. Hardly anyone did.[^conversion] Those who refused were paid off.
 
 The last great round of such offers came in 1888. The Chancellor, George Goschen, told Parliament that the bondholders thought their bonds were too large a sum for any government to repay. In his words, their answer was "we smile at you; we defy you".[^goschen] He offered them a lower rate as well, and in 1903 the rate went down once more. Nobody could call it a default, since the bonds had always allowed the state to repay them.
 
