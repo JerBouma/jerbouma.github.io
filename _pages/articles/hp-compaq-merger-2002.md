@@ -26,7 +26,7 @@ cover:
 
 On the evening of 3 September 2001, Labor Day in the United States, Hewlett-Packard said it would buy Compaq Computer. Compaq's shareholders would get 0.6325 of an HP share for each of theirs, about $25 billion at that day's prices, and the two companies together would sell more personal computers than anyone else. Carly Fiorina, HP's chief executive since 1999, would run the combined company. When the market opened the next morning, HP's shares fell by almost a fifth.
 
-Did the deal work? HP got the size it wanted: its sales almost doubled within four years. But the part of each sale left after the direct costs shrank and never came back. It also took a new chief executive and almost four years before the shares pulled ahead of the market for good. For anyone who reads company accounts, the deal shows what can happen when two companies with thin margins merge: more revenue, an even thinner margin and a long wait for the savings. The figures are HP's yearly accounts from 1998 to 2025 and its share price from the last close before the deal to the end of 2007.
+Did the deal work? HP got the size it wanted: its sales almost doubled within four years. But the part of each sale left after the direct costs shrank and never came back. It also took a new chief executive and almost four years before the shares pulled ahead of the market for good. For anyone who reads company accounts, the deal shows what can happen when two companies merge in a low-margin business: more revenue, a thinner margin and a long wait for the savings. The figures are HP's yearly accounts from 1998 to 2025 and its share price from the last close before the deal to the end of 2007.
 
 ## A Founder's Son Took the Board to a Vote
 
@@ -58,7 +58,7 @@ net_income = income["Net Income"].loc["1998":"2007"] / 1e9
 
 **HP's revenue went from $45 billion in the year to October 2001 to $73 billion two years later, and in between it made a loss.** The loss of 2002 came from the cost of the merger itself: thousands of jobs cut, factories and offices closed, and two product lines of servers, PCs and handhelds folded into one. Most of the extra revenue was simply Compaq's, added to HP's. The test of the deal was what HP would earn on it.
 
-HP went on to sell more than IBM, and in 2015 it split in two: Hewlett Packard Enterprise took the servers, storage and services, and HP Inc. kept the PCs and printers. In its fiscal year to October 2025, HP Inc. had revenue of $55 billion, almost all of it from printers and PCs, the combination Walter Hewlett had warned about.
+HP went on to sell more than IBM, and in 2015 it split in two: Hewlett Packard Enterprise took the servers, storage and services, and HP Inc. kept the PCs and printers. In its fiscal year to October 2025, HP Inc. had revenue of $55 billion, almost all of it from printers and PCs.
 
 ## The Gross Margin Never Came Back
 

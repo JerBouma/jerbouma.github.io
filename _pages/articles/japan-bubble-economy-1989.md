@@ -64,7 +64,7 @@ credit_gap = credit_gap.loc["1980Q1":"1999Q4"]
 
 **In a little over four years the Nikkei 225 tripled.**
 
-Credit grew with it. The credit-to-GDP gap measures how far the debt of households and companies, as a share of the economy, lies above its own long-term trend. Japan's gap rose so far that for almost five years it was above the level at which the Basel III rules, written after the crisis of 2008, ask banks to set aside the largest extra capital buffer, money of their own to absorb losses.[^bis]
+Credit grew with it. The credit-to-GDP gap measures how far the debt of households and companies, as a share of the economy, lies above its own long-term trend. Japan's gap rose so far that for almost five years it was above the level at which the Basel III rules, written after the crisis of 2008, ask banks to hold the largest extra capital buffer, more funding from shareholders that can absorb losses.[^bis]
 
 Consumer prices gave no warning. Inflation stayed low through the boom, which is one reason the central bank saw little need to raise its rate. Economists of the Bank of Japan later estimated that the gains on shares and land from 1986 to 1989 came to about four and a half times what Japan's whole economy produced in a year.[^okina]
 
