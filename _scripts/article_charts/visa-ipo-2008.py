@@ -68,7 +68,7 @@ def charts() -> tuple[dict, dict]:
     facts["rebased"] = {d: rebased.loc[d].round(1).to_dict() for d in ["2008-09-12", "2008-12-31", "2009-03-09", "2009-12-31", "2010-12-31", "2012-12-31", "2025-12-31"]}
     facts["V close 2008-12-31 actual $"] = round(float(visa.loc["2008-12-31"] * 4), 2)
     facts["V close 2025-12-31 $"] = round(float(visa.loc["2025-12-31"]), 2)
-    short = rebased.loc[:"2009-12-31"]
+    short = rebased.loc[:"2012-12-31"]
     monthly = close.groupby(close.index.to_period("M")).last()
     monthly.index = monthly.index.strftime("%Y-%m")
     mrebased = monthly / close.loc["2008-03-19"] * 100
@@ -77,14 +77,14 @@ def charts() -> tuple[dict, dict]:
         "title": "Share price of Visa against the S&P 500 and the KBW Bank Index",
         "subtitle": "Closing prices, 19 March 2008 = 100",
         "note": [
-            "All lines are set to 100 on 19 March 2008, Visa's first day of trading, when it closed at $56.50 against an offering price of $44. The first tab shows daily closes to 31 December 2009, the second month-end closes to 31 December 2025. Dividends are left out.",
+            "All lines are set to 100 on 19 March 2008, Visa's first day of trading, when it closed at $56.50 against an offering price of $44. The first tab shows daily closes to 31 December 2012, the second month-end closes to 31 December 2025. Dividends are left out.",
             "The KBW Bank Index follows 24 large US banks. Visa's prices are adjusted for its four-for-one share split of March 2015.",
         ],
         "source": PRICE_SOURCE,
         "tabs": [
-            {"type": "line", "label": "2008 to 2009", "x": list(short.index), "series": [
+            {"type": "line", "label": "2008 to 2012", "x": list(short.index), "series": [
                 {"name": n, "data": values(short[n], 1)} for n in names
-            ], "format": "number", "markers": [{"x": "2008-09-15", "label": "Lehman"}]},
+            ], "format": "number", "markers": [{"x": "2008-09-15", "label": "Lehman"}, {"x": "2010-12-16", "label": "Debit fee proposal"}, {"x": "2011-06-29", "label": "Final rule"}]},
             {"type": "line", "label": "2008 to 2025", "x": list(mrebased.index), "series": [
                 {"name": n, "data": values(mrebased[n], 1)} for n in names
             ], "format": "number", "log": True, "markers": [{"x": "2008-09", "label": "Lehman"}]},
@@ -132,17 +132,17 @@ def charts() -> tuple[dict, dict]:
         "subtitle": "Operating income as a percentage of revenue, years to 30 September",
         "note": [
             "Without litigation provisions adds back the provisions in Visa's annual reports: $1.47 billion in fiscal 2008, mostly for the Discover settlement, and $4.1 billion in fiscal 2012 for the merchants' interchange class action. The amounts in 2009 to 2011 are small. These cases fall under the retrospective responsibility plan, which pays them from the escrow account funded by the listing, at the expense of the shares the former bank owners still held.",
-            "The long tab is the margin as reported. It also dips in fiscal 2016, when Visa booked a loss of $1.9 billion on buying Visa Europe, and in fiscal 2025, with a litigation provision of $2.5 billion for cases outside that plan.",
+            "The debit fee cap took effect on 1 October 2011, the first day of fiscal 2012. The long tab is the margin as reported. It also dips in fiscal 2016, when Visa booked a loss of $1.9 billion on buying Visa Europe, and in fiscal 2025, with a litigation provision of $2.5 billion for cases outside that plan.",
         ],
         "source": SOURCE,
         "tabs": [
             {"type": "line", "label": "2008 to 2012", "x": first, "series": [
                 {"name": "Reported", "data": values(margin[first] / 100, 4)},
                 {"name": "Without litigation provisions", "data": values(without / 100, 4)},
-            ], "format": "percent", "markers": [{"x": "2011", "label": "Debit fee cap"}]},
+            ], "format": "percent", "markers": [{"x": "2012", "label": "Merchants' case"}]},
             {"type": "line", "label": "2008 to 2025", "x": years, "series": [
                 {"name": "Reported", "data": values(margin / 100, 4)},
-            ], "format": "percent", "markers": [{"x": "2011", "label": "Debit fee cap"}, {"x": "2016", "label": "Visa Europe"}]},
+            ], "format": "percent", "markers": [{"x": "2012", "label": "Merchants' case"}, {"x": "2016", "label": "Visa Europe"}]},
         ],
     }
 
