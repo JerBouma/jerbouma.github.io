@@ -4,7 +4,7 @@ seo_title: "Accruals Anomaly Tested on S&P 500 Companies Since 1990"
 date: 2031-10-07 15:00:00 +0200
 last_modified_at: 2028-06-08
 permalink: /articles/accruals-anomaly
-excerpt: "On accounts up to 2001, S&P 500 companies with the least profit not backed by cash beat those with the most by about 8 percentage points a year. From 2002 the gap was gone."
+excerpt: "On accounts up to 2001, S&P 500 companies with the lowest accruals (profit not yet backed by cash) beat those with the highest by about 8 percentage points a year. From 2002 the gap was gone."
 description: "Sloan's accruals anomaly tested on S&P 500 companies from 1990 to 2025: low-accrual companies beat high-accrual ones by about 8 points a year until 2001, and not after."
 layout: single
 classes: wide-sidebar article-document
@@ -30,7 +30,7 @@ cover:
 
 In July 1996, the accounting professor Richard Sloan published a simple test. He sorted US companies every year by how much of their profit was booked before any cash had come in. Then he bought the shares of the tenth with the least and sold those of the tenth with the most, betting against them. From 1962 to 1991 that earned 10.4% a year, and it made money in almost every one of those years.[^sloan]
 
-That finding became known as the accruals anomaly, and it rests on an idea every analyst learns early, that profit backed by cash is worth more than profit that only exists on paper. I tested whether it held for the largest US companies, and whether it lasted once everyone could read about it. On accounts up to 2001, companies with the least of such profit beat those with the most by about 8 percentage points a year. From the accounts of 2002, the year after Enron's collapse, the gap was gone.
+That finding became known as the accruals anomaly, and it rests on an idea every analyst learns early, that profit backed by cash is worth more than profit that only exists on paper. I tested whether it held for the largest US companies, and whether it lasted once everyone could read about it. On accounts up to 2001 it did: the companies with the least profit on paper only beat those with the most by about 8 percentage points a year. From the accounts of 2002, the year after Enron's collapse, the gap was gone.
 
 I used the members of the S&P 500 from 1990 onwards, including the companies that later left the index. Like Sloan, I left out banks and insurers, and real estate companies as well. The test covers large companies and their share prices, before trading costs.
 
@@ -517,7 +517,7 @@ checks = {
 
 The textbook view that profit backed by cash is worth more than profit on paper holds in this data, though for large companies only just: high accruals made a fall in profit the next year a little more likely. As a source of extra return in the S&P 500, the accruals anomaly worked for about the first dozen years of the data and then disappeared, the way a well-known, published pattern is expected to.
 
-My reading is that for a portfolio of large companies, accruals belong with the questions an analyst asks of the accounts, next to the [Piotroski F-Score](/articles/piotroski-f-score-test) and the Beneish M-Score. I would not use them to expect a higher or lower return. When a company's profit runs far ahead of its cash flow, that is a reason to look at the receivables, the inventory and the one-off items behind it. What would change this conclusion is the gap coming back for several years in a row.
+My reading is that for a portfolio of large companies, accruals belong with the questions an analyst asks of the accounts, next to the [Piotroski F-Score](/articles/piotroski-f-score-test) and the Beneish M-Score. I would not use accruals to predict returns. When a company's profit runs far ahead of its cash flow, that is a reason to look at the receivables, the inventory and the one-off items behind it. What would change this conclusion is the gap coming back for several years in a row.
 
 [^sloan]: [Sloan, R. G. (1996). Do Stock Prices Fully Reflect Information in Accruals and Cash Flows about Future Earnings? The Accounting Review, 71(3), 289-315](https://doi.org/10.2308/tar-9608042309){:target="_blank"}
 [^mclean]: [McLean, R. D., and Pontiff, J. (2016). Does Academic Research Destroy Stock Return Predictability? Journal of Finance, 71(1), 5-32](https://doi.org/10.1111/jofi.12365){:target="_blank"}
