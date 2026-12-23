@@ -124,7 +124,7 @@ def charts() -> tuple[dict, dict]:
     rebased = px / px.iloc[0] * 100
     events = [
         {"x": "2008-06-19", "label": "Record"},
-        {"x": "2012-01-23", "label": "Founders out"},
+        {"x": "2012-01-23", "label": "CEOs step down"},
         {"x": "2013-11-04", "label": "Sale dropped"},
         {"x": "2016-09-28", "label": "Phones end"},
     ]
@@ -134,7 +134,7 @@ def charts() -> tuple[dict, dict]:
         "subtitle": "Daily close, 8 January 2007 = 100, to 30 December 2016, log scale",
         "note": [
             "Both lines start at the close of 8 January 2007, the day before Apple showed the iPhone. The scale is logarithmic, so an equal distance up or down is an equal percentage change.",
-            "The shares were listed as RIMM on Nasdaq until February 2013 and as BBRY until 2016; Yahoo Finance gives the whole history under BB. Prices are adjusted for the three-for-one split of August 2007. Neither line includes dividends; BlackBerry paid none.",
+            "The shares were listed as RIMM on Nasdaq until February 2013 and as BBRY until October 2017; Yahoo Finance gives the whole history under BB. Prices are adjusted for the three-for-one split of August 2007. Neither line includes dividends; BlackBerry paid none.",
         ],
         "source": "Daily prices via Yahoo Finance",
         "x": list(rebased.index),
