@@ -26,7 +26,7 @@ cover:
 
 In the summer of 2015 China's economy was the second largest in the world and its currency was one of the calmest. For ten years the People's Bank of China had let the yuan rise against the dollar in small, careful steps, and traders had come to treat its rate almost as a given. By that summer the Shanghai stock market had boomed and then crashed, and the government was trying hard to hold it up. Then, on a Tuesday morning in August, the central bank announced a small technical change to the way it set the yuan's daily rate.
 
-The yuan fell by less than 2% that day, a move that would go unnoticed in most currencies. Yet within two weeks share prices around the world were falling hard and investors were asking what China knew about its own economy that they did not. This is the story of why such a small step caused so much worry, what it cost China to keep the fall slow, and why markets shrugged off the yuan's next sharp fall, four years later, within days.
+The yuan fell by less than 2% that day, a move that would go unnoticed in most currencies. Yet within two weeks share prices around the world were falling hard and investors were asking what China knew about its own economy that they did not. This is the story of why such a small step caused so much worry, what it cost China to keep the fall slow, and why the yuan's next sharp fall, four years later, worried markets far less.
 
 ## A Currency That Hardly Moved
 
@@ -259,7 +259,7 @@ paths = pd.DataFrame({"Around 11 August 2015": around("2015-08-10"), "Around 5 A
 
 The fall of that day was a little smaller than the one of 2015, and the S&P 500 lost 3%, its worst day of the year. The US Treasury named China a currency manipulator the same evening.[^treasury]
 
-**This time the S&P 500 was back above where it had stood before the fall within four trading days, where in 2015 that had taken about three months.** The size of the move can't explain the difference. In 2015 nobody outside the central bank knew what the new rule meant or how far the yuan would be allowed to go, and the Chinese stock market was falling at the same time. In 2019 the rule had been in use for four years and the cause, the tariffs, was public.
+**This time the S&P 500 first got back above where it had stood before the fall within four trading days, where in 2015 that had taken about three months.** The size of the move can't explain the difference. In 2015 nobody outside the central bank knew what the new rule meant or how far the yuan would be allowed to go, and the Chinese stock market was falling at the same time. In 2019 the rule had been in use for four years and the cause, the tariffs, was public.
 
 The yuan has moved in both directions since. It was strongest early in 2022 and weakest in April 2025, when the United States and China raised their tariffs on each other's goods once more. At the end of 2025 a dollar still bought about 13% more yuan than on the day before the devaluation of 2015.
 
