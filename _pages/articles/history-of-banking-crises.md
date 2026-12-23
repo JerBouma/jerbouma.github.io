@@ -4,7 +4,7 @@ seo_title: "History of Banking Crises: 277 Crises in 68 Countries Since 1800"
 date: 2031-03-25 15:00:00 +0100
 last_modified_at: 2029-07-17
 permalink: /articles/history-of-banking-crises
-excerpt: "For two centuries banks failed in waves, often in many countries at once, and for one generation after the Great Depression they did not fail at all."
+excerpt: "For two centuries banks failed in waves, often in many countries at once, and for one generation after the Great Depression there were no banking crises at all."
 description: "A history of banking crises since 1800: 277 crises in 68 countries, a record 17 in 2008, none between 1940 and 1970, and how often currency crises and defaults came along."
 layout: single
 classes: wide-sidebar article-document
@@ -26,11 +26,11 @@ cover:
 
 In the autumn of 1857 a crowd of men in top hats pushed along a New York pavement towards the door of the Seamen's Savings Bank to take their savings out. Harper's Weekly drew the scene for its readers. Banks in Britain got into trouble the same year, and scenes like it came back again and again over the next century and a half, often in many countries at once.
 
-How often does a banking system fail, and why do the failures come in waves? To find out I follow the crisis dates of the Global Macro Database, which records for every country and every year whether a banking crisis started, from 1800 to 2024. The dates show waves around wars and great crashes, and one long stretch after the Great Depression in which nothing happened at all. My reading is that how often banks fail has a lot to do with how free they are to lend and to move money across borders.
+How often does a banking system fail, and why do the failures come in waves? To find out I follow the crisis dates of the Global Macro Database, which records for every country and every year whether a banking crisis started, from 1800 to 2024. The dates show waves around wars and great crashes, and one long stretch after the Great Depression in which no banking crisis started at all. My reading is that how often banks fail has a lot to do with how free they are to lend and to move money across borders.
 
 ## Wars and Crashes Took Many Countries Down at Once
 
-A systemic banking crisis is a year in which depositors run on the banks, several banks fail or the government has to step in with a large rescue to prevent that. Each one is counted once, in the year it started, and I keep the 68 countries the dataset follows all the way from 1800. In most years a crisis started in one or two of them, or in none, and a few years stand far above the rest:
+A systemic banking crisis is a year in which depositors run on the banks, several banks fail or the government has to step in with a large rescue to prevent that. Each one is counted once, in the year it started, and I look at the 68 countries the dataset follows all the way from 1800. In most years a crisis started in one or two of them, or in none, and a few years stand far above the rest:
 
 {% capture code_share %}
 ```python
@@ -60,9 +60,9 @@ for first, last in [("1800", "1869"), ("1870", "1913"), ("1914", "1939"), ("1940
 
 **In 2008 a banking crisis started in a quarter of the 68 countries, more than in any other year since 1800.**
 
-Each of the high points has an event behind it that a reader will know. In the summer of 1914 the First World War broke out, the stock exchanges from London to New York closed for months, and banks in country after country got into trouble at the same moment. In 1931, in the middle of the Great Depression, the failure of the Creditanstalt, Austria's largest bank, started runs that spread through Germany, the rest of Europe and Latin America, on top of the waves of panics that had already gone through American banks since the autumn of 1930.[^panics] In 2008 it was the bankruptcy of the investment bank Lehman Brothers in September that turned a crisis in American mortgages into a global one.[^lehman]
+Each of the high points has a well-known event behind it. In the summer of 1914 the First World War broke out, the stock exchanges from London to New York closed for months, and banks in country after country got into trouble at the same moment. In 1931, in the middle of the Great Depression, the failure of the Creditanstalt, Austria's largest bank, started runs that spread through Germany, the rest of Europe and Latin America, on top of the waves of panics that had already gone through American banks since the autumn of 1930.[^panics] In 2008 it was the bankruptcy of the investment bank Lehman Brothers in September that turned a crisis in American mortgages into a global one.[^lehman]
 
-In each of them banks in many countries depended on each other and on the same markets, so the trouble did not stay where it began. Between the waves, crises came one country at a time, and the long-run average of one crisis per country every half century or so hides how unevenly they were spread.
+In all three, banks in many countries depended on each other and on the same markets, so the trouble did not stay where it began. Between the waves, crises came one country at a time, and the long-run average of one crisis per country every half century or so hides how unevenly they were spread.
 
 ## The Old Financial Centres Failed Most Often
 
@@ -100,9 +100,9 @@ without_a_crisis = (since_1970 == 0).sum()
 
 For most of the nineteenth century the United States had a great many small banks and nobody to fall back on when depositors lost their nerve. A panic came about once every ten years, and after the crisis of 1907 Congress finally created the Federal Reserve to act as a lender of last resort.[^fedact] It did not prevent the bank panics of the early 1930s, and federal deposit insurance only came with the Banking Act of 1933.[^glass] The next American crisis in this record came half a century later, in the 1980s, when the savings and loan banks got into trouble.
 
-Britain followed the same path earlier. Most of its crises fall in the nineteenth century, the decades in which the Bank of England learned to lend freely to sound banks in a panic, as Walter Bagehot urged it to do in 1873. After 1914 Britain had no banking crisis until 1973.
+Britain went down the same road earlier. Most of its crises fall in the nineteenth century, when the Bank of England learned to lend freely to sound banks in a panic, as Walter Bagehot urged it to do in 1873. After 1914 Britain had no banking crisis until 1973.
 
-Most countries are far below these numbers, with three crises in 225 years for the typical one. That partly reflects history, since a country without a banking system can't have a banking crisis, and a country with old and well-documented banks has more of them on record. Next to that, the count says nothing about how deep a crisis went. South Korea has just one on record, that of 1997, and it was a severe one.
+Most countries are far below these numbers, with three crises in 225 years for the typical one. The differences partly reflect history, since a country without a banking system can't have a banking crisis, and a country with old and well-documented banks has more of them on record. Next to that, the count says nothing about how deep a crisis went. South Korea has just one on record, that of 1997, and it was a severe one.
 
 ## After the Depression the Banks Went Quiet
 
@@ -162,11 +162,11 @@ baseline_currency, baseline_default = near_currency.values.mean(), near_default.
 {% endcapture %}
 {% include ft-chart.html id="bc-kinds" src="/assets/data/article-charts.json" label="Banking crises, currency crises and sovereign defaults started per decade in 68 countries, 1800 to 2009, and the share of banking crises with a currency crisis or default within a year" code=code_kinds mcp="Using the banking crisis, currency crisis and sovereign debt crisis series of the Global Macro Database, how many crises of each kind started between 1940 and 1969 in the United Kingdom, France, Argentina, Brazil, Chile and Mexico?" %}
 
-**For three decades no banking crisis started anywhere in these countries, while currencies collapsed more often than in any other period.**
+**For three decades no banking crisis started anywhere in these countries, while currencies kept collapsing, almost as often as in the 1930s.**
 
 There were about 130 currency crises in those years, so the economies were far from calm. The banks, however, worked under rules that left them little room. In the United States the Banking Act of 1933 separated commercial from investment banking and let the Federal Reserve cap the interest banks could pay on deposits, and most other countries limited what banks could lend and what money could leave the country.[^glass] Reinhart and Rogoff see in those restrictions the main reason for the calm, and that is my reading too, but the data shows the timing and not the cause.
 
-The calm ended in the 1970s, after the fixed exchange rates agreed at Bretton Woods broke down and the controls were taken apart one country at a time. The 1980s and 1990s had more banking crises than any two decades before them. In that later period a banking crisis came more often with a currency crisis than it had under the gold standard, as in Mexico, where [the devaluation of the peso in December 1994](/articles/tequila-crisis-1994) fell between a banking crisis and a currency crisis. Over the whole record, though, three in four banking crises came without a currency crisis or a default nearby, so banks mostly failed on their own.
+The calm ended in the 1970s, after the fixed exchange rates agreed at Bretton Woods broke down and the controls were taken apart one country at a time. The 1980s and 1990s had more banking crises than any two decades before them. Between 1970 and 2016 a banking crisis came with a currency crisis more often than it had under the gold standard. In Mexico, for example, both came around [the devaluation of the peso in December 1994](/articles/tequila-crisis-1994). Over the whole record, though, three in four banking crises came without a currency crisis or a default within a year of them, so banks mostly failed on their own.
 
 ## Then and Now: A Second Calm After 2008
 
@@ -206,11 +206,11 @@ to_2025 = banking_long.loc["1970":"2025"].sum(axis=1)
 
 **In the 16 years after 2008 a banking crisis started seven times in the 68 countries, against more than a hundred in the 39 years before.**
 
-Both quiet periods follow a wave that hit a fifth or more of the countries in a single year, and both follow new rules. After the 1930s those were deposit insurance and the controls on banks and capital. After 2008 they were mainly the capital and liquidity rules of Basel III, agreed by the central banks and supervisors of the largest economies in 2010.[^basel] The second calm is half as long as the first, though, it has had a few crises in it, and money moved freely across borders during it, which it did not between 1940 and 1970.
+Both quiet periods follow a wave that hit a fifth or more of the countries in a single year, and both follow new rules. After the 1930s the new rules were deposit insurance and the controls on banks and capital. After 2008 they were mainly the capital and liquidity rules of Basel III, agreed by the central banks and supervisors of the largest economies in 2010.[^basel] The second calm is about half as long as the first, though, it has had a few crises in it, and money moved freely across borders during it, which it did not between 1940 and 1970.
 
-A chronology like this one is written afterwards, and whether a crisis counts as systemic is a judgement. The failures of Silicon Valley Bank and Credit Suisse in the spring of 2023 did not make it into this record for the United States or Switzerland. The last crisis in it is that of Sri Lanka in 2023, after the country's economy had collapsed the year before. In 2024 and 2025, the last two years of the record, no banking crisis started in any of the 155 countries it follows up to the end of 2025.
+A list of crises like this one is drawn up afterwards, and whether a crisis counts as systemic is a judgement. The failures of Silicon Valley Bank and Credit Suisse in the spring of 2023 did not make it into this record for the United States or Switzerland. The last crisis in it is that of Sri Lanka in 2023, after the country's economy had collapsed the year before. In 2024 and 2025, the last two years of the record, no banking crisis started in any of the 155 countries it follows up to the end of 2025.
 
-For anyone who wants to know whether the second calm holds, the crisis dates themselves come too late. Schularick and Taylor found that fast growth of bank lending in the years before is one of the best warning signs of a financial crisis, so bank credit next to the size of the economy is the series I would watch, together with the rules on how much capital banks must hold.
+For anyone who wants to know whether the second calm holds, the crisis dates themselves come too late. Moritz Schularick and Alan Taylor found that fast growth of bank lending in the years before is one of the best warning signs of a financial crisis, so bank credit next to the size of the economy is the series I would watch, together with the rules on how much capital banks must hold.
 
 [^panics]: [Federal Reserve History, Banking Panics of 1930-31](https://www.federalreservehistory.org/essays/banking-panics-1930-31){:target="_blank"}
 [^lehman]: [Federal Reserve History, The Great Recession and Its Aftermath](https://www.federalreservehistory.org/essays/great-recession-and-its-aftermath){:target="_blank"}
