@@ -26,13 +26,13 @@ cover:
 
 At the end of June 1914 a young Bosnian Serb shot the heir to the Austro-Hungarian throne in Sarajevo. Within a month Austria-Hungary had declared war on Serbia, Russia was mobilising to defend it, and the great powers of Europe were being pulled in one after another. As the crisis grew, the stock exchanges of the Continent shut their doors, and on the morning of Friday 31 July the two largest in the world, in London and New York, did the same.
 
-Neither of them would trade shares again that summer, or that autumn. This is the story of why they closed, how money and trade got through the months without them, and why the investors of the two cities came out of it in such different places. I follow it with Robert Shiller's monthly share prices, the Bank of England's long-run dataset and the Global Macro Database, and set it next to the days Wall Street was shut in September 2001.
+Neither of them would trade shares again that summer, or that autumn. This is the story of why they closed, how money and trade got through the months without them, and why the investors of the two cities came out of it in such different places. To follow it I use Robert Shiller's monthly share prices, the Bank of England's long-run data and the Global Macro Database, and I compare it with the days Wall Street was shut in September 2001.
 
 ## London Closed to Save Its Own Members
 
-London's trouble was credit. Members of the Stock Exchange had bought securities for clients on the Continent with money borrowed from London banks. When the bourses of Europe shut, those clients could neither sell nor send money, the banks called in their loans, and the only way to repay them was to sell in London at whatever price was offered. The committee of the Stock Exchange closed it that Friday morning, for the first time in its history, to stop its own members from failing.[^roberts]
+London's trouble was credit. Members of the Stock Exchange had bought securities for clients on the Continent with money borrowed from London banks. When the stock exchanges of Europe shut, those clients could neither sell nor send money. The banks then demanded their loans back, and the only way for the members to repay them was to sell securities in London at whatever price was offered. The committee of the Stock Exchange closed it that Friday morning, for the first time in its history, to stop its own members from failing.[^roberts]
 
-The Bank of England raised its rate the same day and again on the Saturday, to 10%, to hold on to its gold. The government then answered with money and time. It added three days to the bank holiday of the first Monday in August, put off the payment of debts with a moratorium that ran into the autumn, and had the Treasury issue its own £1 notes, so that people who wanted cash could get it. How much money there was in the United Kingdom, counted as notes and coin plus the balances banks keep at the Bank of England:
+The Bank of England raised its main interest rate the same day and again on the Saturday, to 10%, to hold on to its gold. The government then answered with money and time. It added three days to the bank holiday of the first Monday in August and allowed debts to be paid later, a so-called moratorium that ran into the autumn. It also had the Treasury issue its own £1 notes, so that people who wanted cash could get it. The amount of money in the United Kingdom jumped that year, counted as notes and coin plus the balances banks keep at the Bank of England:
 
 {% capture code_london_money %}
 ```python
@@ -53,17 +53,17 @@ growth_before = (money.loc["1913", "Monetary base"] / money.loc["1908", "Monetar
 {% endcapture %}
 {% include ft-chart.html id="x14-london-money" src="/assets/data/article-charts.json" label="Monetary base and notes and coin in circulation in the United Kingdom, yearly, 1908 to 1920, and the balance sheet of the Bank of England as a share of GDP" code=code_london_money mcp="In the Bank of England's millennium of macroeconomic data, what were the monetary base, the notes and coin in circulation and the Bank of England balance sheet as a share of GDP in the United Kingdom for each year from 1908 to 1920?" %}
 
-**In a single year that money grew by about two fifths, after years in which it had grown slowly.**
+**In a single year that money grew by about two fifths, far faster than in the years before.**
 
-Most of that rise is the rescue. The banks reopened without a run, the Bank cut its rate again within days, and the government promised to carry any loss the Bank made on the bills of exchange it took over from the City. By late November the Bank held about £120 million of them.[^bills] For the Stock Exchange this was not enough. The loans against securities were still outstanding, and the exchange stayed shut for the rest of 1914.
+Most of that rise came from the rescue. The banks reopened without savers rushing to take their money out, and the Bank cut its rate again within days. The government also promised to carry any loss the Bank made on the bills of exchange it took over from the City, London's financial district. These bills were short-term promises to pay, used to finance trade, and by late November the Bank held about £120 million of them.[^bills] For the Stock Exchange this was not enough. The loans against securities were still outstanding, and the exchange stayed shut for the rest of 1914.
 
 ## New York Closed to Keep Its Gold
 
-New York closed for a different reason. The United States was a debtor country in 1914, and foreigners held billions of dollars of American railway shares and bonds.[^silber] At the end of July they were selling them, changing the dollars into gold and shipping it home. A country that owes abroad and has to pay in something it cannot print can run out of it, which is the same problem as [Mexico's reserves running out in the Tequila crisis of 1994](/articles/tequila-crisis-1994).
+New York closed for a different reason. The United States owed money to the rest of the world in 1914, and foreigners held billions of dollars of American railway shares and bonds.[^silber] At the end of July those foreigners were selling, changing the dollars into gold and shipping it home. A country that owes abroad and has to pay in something it cannot print, such as gold, can run out of it, which is the same problem as [Mexico's reserves running out in the Tequila crisis of 1994](/articles/tequila-crisis-1994).
 
-By that Friday morning every other large exchange was shut. Opening would have made New York 'the only market in which a world panic could vent itself', as the president of the exchange, H. G. S. Noble, wrote a year later, and its governors kept the doors closed.[^noble] Next to that, Treasury Secretary William McAdoo had emergency currency issued to the banks, and the Federal Reserve Banks, created by law the year before, opened for business in the middle of November.
+By that Friday morning every other large exchange was shut. Opening would have made New York 'the only market in which a world panic could vent itself', as the president of the exchange, H. G. S. Noble, wrote a year later. To avoid that, its governors kept the doors closed.[^noble] Next to that, Treasury Secretary William McAdoo had emergency currency issued to the banks, and the Federal Reserve Banks, created by law the year before, opened for business in the middle of November.
 
-Brokers did not stop dealing altogether. A market formed in New Street, just behind the exchange, where shares changed hands below their July prices.[^newstreet] The exchange itself came back in steps from late November, first for bonds and then for shares, at minimum prices it kept until the spring. Share prices in New York before and after the closure, with the months without trading left empty:
+Brokers did not stop dealing altogether. A market formed in New Street, just behind the exchange, where shares changed hands below their July prices.[^newstreet] The exchange itself came back in steps from late November, first for bonds and then for shares, with minimum prices below which nobody could deal. It kept those until the spring. Share prices in New York before and after the closure, with the months without trading left empty:
 
 {% capture code_new_york %}
 ```python
@@ -90,9 +90,9 @@ traded.loc["1914-08":"1914-11"] = None
 {% endcapture %}
 {% include ft-chart.html id="x14-new-york" src="/assets/data/article-charts.json" label="Share prices in New York, monthly, January 1913 to December 1916 and to December 2025, without the four months in which the exchange was closed" code=code_new_york mcp="In Robert Shiller's US stock market data, what was the monthly price of the S&P Composite from January 1913 to December 1916, how much lower was December 1914 than July 1914, and what was the price in December 2025?" %}
 
-**When trading resumed, prices were only a little lower than in July, and a year later they were almost a quarter higher.**
+**When trading resumed, prices were only a little lower than in July, and a year later they were almost a quarter higher than in July.**
 
-The prices of July were not high ones. The market had been sliding for almost two years before the war, so the exchange closed on a weak market and reopened close to where it had stopped. On the long chart the closure is a gap of a few months in a record of more than a century. In December 2025 the index averaged close to 900 times its level of July 1914, in the dollars of each day and before dividends.
+The prices of July were not high ones. The market had been sliding for almost two years before the war, so the exchange closed on a weak market and reopened close to where it had stopped. Seen over more than a century, the closure is only a gap of a few months. In December 2025 share prices averaged close to 900 times their level of July 1914, without any correction for inflation and leaving out dividends.
 
 ## The War Made America the Supplier of Europe
 
@@ -129,13 +129,13 @@ earnings = shiller["Earnings"].loc["1913-01":"1916-12"]
 
 **Within two years the American trade surplus was about ten times as large as in 1914.**
 
-The gold that had left in the summer started to come back. William Silber dates the turn to 11 November 1914, when the pound fell far enough against the dollar that shipping gold out of New York no longer paid, a month before the exchange reopened. For shareholders the war orders became profits, and the earnings of the companies in the index nearly tripled between the end of 1914 and the end of 1916.
+The gold that had left in the summer started to come back. William Silber dates the turn to 11 November 1914, a month before the exchange reopened. By then the pound had fallen so far against the dollar that it no longer paid to ship gold out of New York. For shareholders the war orders became profits, and the earnings of the companies in the index nearly tripled between the end of 1914 and the end of 1916.
 
 Nobody could have known that on 31 July. My reading is that the closure bought New York the months in which this became visible. The prices alone can't prove it, because there is no record of what an open market would have done.
 
 ## London Reopened Into a Country Paying for a War
 
-London opened again in the first days of January 1915, in a country that had been at war for five months, and under rules agreed with the Treasury.[^rules] Deals were for cash, the minimum prices could not be lowered without the Treasury's consent, and nobody could deal in a new issue the Treasury had not approved. The government needed the country's savings for itself. Share prices in London and New York at the end of each year, both set to 100 at the end of 1913:
+London opened again in the first days of January 1915, in a country that had been at war for five months, and under rules agreed with the Treasury.[^rules] Deals had to be settled at once, London's minimum prices could not be lowered without the Treasury's consent, and nobody could deal in newly issued securities the Treasury had not approved. The government needed the country's savings for itself. Share prices in London and New York at the end of each year, both set to 100 at the end of 1913:
 
 {% capture code_reopening %}
 ```python
@@ -168,13 +168,13 @@ debt = millennium["UK Public sector debt (as a % of nominal GDP: measure 1)"].lo
 
 **By the end of 1915 London shares had lost about a quarter of their value, while those in New York had gained almost a fifth.**
 
-Britain paid for the war largely with borrowing, and by the end of it the public debt was larger than a year's output of the whole economy. The yield on government bonds rose as the new borrowing piled up, which lowered the price of the bonds people already held. London shares were back at their pre-war level in pounds by the end of 1918, but prices in the shops had more than doubled by then, so in what they could buy, half was gone.
+Britain paid for the war largely with borrowing, and by the end of it the public debt was larger than a year's output of the whole economy. The yield on government bonds, the return investors earn on them, rose as the new borrowing piled up, which lowered the price of the bonds people already held. London shares were back at their pre-war level in pounds by the end of 1918, but prices in the shops had more than doubled by then, so in what they could buy, the shares had lost half their value.
 
-The two exchanges closed on the same day for about as long, and their investors ended up in opposite places. So the closure explains little of what came after, and the war explains most of it: one economy sold to it and the other paid for it.
+The two exchanges closed on the same day for about the same length of time, and their investors ended up in opposite places. So the closure explains little of what came after. The war explains most of it, because one economy earned money by selling to the countries at war and the other had to pay for the fighting.
 
 ## Then and Now: In 2001 the Selling Waited Four Days
 
-On the morning of 11 September 2001 the New York Stock Exchange did not open, after the attacks on the World Trade Center a few streets away. It stayed shut for the rest of the week and reopened the following Monday.[^sec] The S&P 500 per day from August to October 2001:
+On the morning of 11 September 2001 the New York Stock Exchange did not open, after the attacks on the World Trade Center a few streets away. It stayed shut for the rest of the week and reopened the following Monday.[^sec] The S&P 500 day by day from August to October 2001:
 
 {% capture code_2001 %}
 ```python
@@ -200,9 +200,9 @@ sessions = len(close.loc["2001-09-17":back])
 
 **Over the first week of trading the index lost more than a tenth of its value.**
 
-Nothing about the outlook for companies had improved while the exchange was closed, so the selling that could not happen during those days happened right after it. The closure gave time to repair what was damaged around the exchange, and it left the price where the news put it. About a month later the index was back where it had been before the attacks.
+Nothing about the outlook for companies had improved while the exchange was closed, so the selling that could not happen during those days happened right after it. The closure gave time to repair what was damaged around the exchange, but the price still ended up where the news put it. About a month later the index was back where it had been before the attacks.
 
-Set next to 1914, that gives a simple test for a closed market. The closure delays the selling for as long as it lasts, and prices afterwards follow whatever happened to the reason for selling. In New York in 1914 the reason went away, in London it got worse, and in 2001 it was unchanged. What I would watch during a closure is therefore what keeps trading, such as the exchange rate and the unofficial market in the street outside. A note of caution is due here. These are three episodes, and in the first one the war that closed the market also decided the outcome.
+Set next to 1914, that gives a simple test for a closed market. The closure delays the selling for as long as it lasts, and what prices do afterwards depends on what has happened to the reason for selling. In New York in 1914 the reason went away, in London it got worse, and in 2001 it was unchanged. During a closure I would therefore watch what keeps trading, such as the exchange rate and the unofficial market in the street outside. A note of caution is due here. These are three episodes, and in the first one the war that closed the market also decided the outcome.
 
 [^roberts]: [Richard Roberts, "The Great Financial Crisis of 1914", LBMA Alchemist, issue 73](https://www.lbma.org.uk/alchemist/issue-73/the-great-financial-crisis-of-1914){:target="_blank"}
 [^bills]: [Hansard, written answer on bills held by the Bank of England, 23 November 1914](https://api.parliament.uk/historic-hansard/written_answers/1914/nov/23/german-and-austrian-bills-held-by){:target="_blank"}
