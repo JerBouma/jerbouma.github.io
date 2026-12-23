@@ -24,9 +24,9 @@ cover:
   license: "https://creativecommons.org/publicdomain/zero/1.0/"
 ---
 
-In August 2019 Germany could borrow money for thirty years and pay back less than it had received. On 7 August the yield on its government bonds, the return a buyer gets by holding one to the end, was below zero for every term from one year to thirty. Whoever lent to the German state on those terms and held the bond to the end knew from the first day that the money coming back would be less than the money paid in.
+In August 2019 Germany could borrow money for thirty years and pay back less than it had received. On 7 August every yield on its government bonds, from one year to thirty, was below zero. Whoever lent to the German state on those terms and held the bond to the end knew from the first day that the money coming back would be less than the money paid in.
 
-For most of history that would have sounded absurd, since a lender who would get back less than they lent could simply keep the cash and lose nothing. Yet for close to eight years it was normal in large parts of Europe and in Japan, first for banks that left money at the central bank and later for investors in government bonds. This is the story of how a charge on overnight money spread to loans of thirty years, why lenders went along with it, and what happened to them when prices started to rise again. I follow it from 2011 to 2022 with the policy rates of the central banks involved, the 10-year yields of 46 countries and the daily German yield curve.
+For most of history that would have sounded absurd, since a lender who expects nothing back can also keep cash and lose nothing. Yet for close to eight years it was normal in large parts of Europe and in Japan, first for banks that left money at the central bank and later for investors in government bonds. This is the story of how a charge on overnight money spread to loans of thirty years, why lenders went along with it, and what happened to them when prices started to rise again. I follow it from 2011 to 2022 with the policy rates of the central banks involved, the 10-year yields of 46 countries and the daily German yield curve.
 
 ## Central Banks Started to Charge for Deposits
 
@@ -81,7 +81,7 @@ Why didn't the banks simply take their money out in banknotes? For a bank with b
 
 ## The Charge Spread to Ten-Year Loans
 
-A charge on money left overnight is still a long way from paying to lend to a government for ten years. That came in steps over the next few years, first in Switzerland and then in Japan and Germany:
+A charge on money left overnight says little yet about lending to a government for ten years. That came in steps over the next few years, first in Switzerland and then in Japan and Germany:
 
 {% capture code_yields %}
 ```python
@@ -120,7 +120,7 @@ Switzerland went furthest and stayed below zero longest, close to six years in a
 
 ## Germany Was Paid to Borrow
 
-In Germany the negative yields started with the shortest loans, and the first of them came from fear. Late in 2011, with the debt crisis at its height, investors were willing to pay for a one-year German bond because it was the safest place for euros they could find. The longer maturities, meaning loans that run for more years, followed one by one over the next eight years, the 30-year bond last of all:
+In Germany the negative yields started at the short end, and the first of them came from fear. Late in 2011, with the debt crisis at its height, investors were willing to pay for a one-year German bond because it was the safest place for euros they could find. The longer maturities followed one by one over the next eight years, the 30-year bond last of all:
 
 {% capture code_curve %}
 ```python
@@ -153,7 +153,7 @@ days = whole_curve.sum()
 
 **The lowest point came in March 2020, when the pandemic reached Europe and lenders to Germany accepted a loss of close to 1% a year for ten years.**
 
-The German government did borrow at these yields. In August 2019 it sold a new 30-year bond that paid no interest at all, and buyers paid about 104 for every 100 they will get back in 2050.[^auction] After that the yields moved up and down around zero, and those on the longest loans were below it on and off until the end of 2021.
+The German government did borrow at these yields. In August 2019 it sold a new 30-year bond that paid no interest at all, and buyers paid about 104 for every 100 they will get back in 2050.[^auction] The whole curve went back and forth around zero after that, and the long end stayed below it on and off until the end of 2021.
 
 ## Why Lenders Accepted a Loss
 
@@ -207,7 +207,7 @@ There is a simple way to see why. A long-term yield is roughly the short-term ra
 
 As long as yields kept falling there was a second reason, because the price of a bond rises when yields fall. A buyer in early 2014 earned close to a fifth in a single year. Near the bottom that stopped working, and most purchases at a negative yield showed a loss a year later.
 
-Other buyers did not choose on return at all. In January 2015 the European Central Bank started to buy government bonds every month, whatever they yielded.[^qe] Insurers, pension funds and banks also hold safe bonds against what they owe and to meet rules that require them to have assets they can easily sell. The data shows the yields and not who held the bonds, so how much each group counted is my reading and not something this data settles.
+Other buyers did not choose on return at all. In January 2015 the European Central Bank started to buy government bonds every month, whatever they yielded.[^qe] Insurers, pension funds and banks also hold safe bonds against what they owe and to meet the rules on liquidity. The data shows the yields and not who held the bonds, so how much each group counted is my reading and not something this data settles.
 
 ## Rising Prices Brought It to an End
 
@@ -249,9 +249,9 @@ price_paid = np.exp(-curve.loc["2020-03-09", "10Y"] * 10) * 100
 
 **By October 2022 consumer prices in the euro area were more than a tenth higher than a year before.**
 
-The market moved before the central banks did. In Germany the longest loans were the first to go back above zero, and by the summer of 2022 even the one-year yield was positive. The European Central Bank raised its deposit rate to zero that July, Denmark and Switzerland followed in September, and the Bank of Japan was the last of the five, in March 2024.
+The market moved before the central banks did. The German curve came back above zero from the long end, and by the summer of 2022 even the one-year yield was positive. The European Central Bank raised its deposit rate to zero that July, Denmark and Switzerland followed in September, and the Bank of Japan was the last of the five, in March 2024.
 
-For the lenders this was expensive. A buyer who lent to Germany for ten years on the day of the lowest yield, in March 2020, had lost almost a quarter of the bond's value by the end of 2022. Held until 2030, the bond loses only the 8% the buyer accepted at the start. The rest was the price of having to sell, or to value the bond at market prices, after rates had risen.
+For the lenders this was expensive. A buyer who lent to Germany for ten years on the day of the lowest yield, in March 2020, had lost almost a quarter of the bond's value by the end of 2022. Held until 2030 the loss is the 8% agreed at the start. The rest was the price of having to sell, or to value the bond at market prices, after rates had risen.
 
 ## Then and Now: Switzerland Went Back to Zero
 
@@ -291,11 +291,11 @@ inflation = prices.pct_change(12).loc["2022-01":"2025-12"]
 
 **In June 2025 the Swiss policy rate was cut back to 0%, and money market rates dipped just below it.**
 
-Swiss prices never rose as fast as those in the euro area, and the bank stopped raising its rate in the summer of 2023. Then inflation faded, and in May 2025 prices were slightly lower than a year before. The bank cut its rate in six steps, the last one to zero.[^snb25] The ingredients were the same as in 2014: prices that hardly rose and a currency that investors buy in uncertain times. A strong franc makes imports cheaper and pushes inflation lower still. In December 2025 the rate was 0% and prices were 0.2% higher than a year before. Whether the bank goes below zero again is something this data can't tell.
+Swiss prices never rose as fast as those in the euro area, and the bank stopped raising its rate in the summer of 2023. Then inflation faded, and in May 2025 prices were slightly lower than a year before. The bank cut its rate in six steps, the last one to zero.[^snb25] The ingredients were the same as in 2014: prices that hardly rose and a currency that investors buy in uncertain times, which makes imports cheaper and inflation lower still. In December 2025 the rate was 0% and prices were 0.2% higher than a year before. Whether the bank goes below zero again is something two years of data can't tell.
 
 Germany ended up far from that. In December 2025 its 10-year yield averaged about 2.8%, about as high as at any time since 2011.
 
-To see the next episode coming, I would compare the yields on the shortest loans with the policy rate. In Germany the one-year yield was below zero more than two years before the deposit rate was, and in Switzerland the three-month rate went below a policy rate of 0% within a month. After that it is a matter of counting how many maturities follow, because a rise in yields costs the most in the longest bonds, and those were the last to go below zero.
+For anyone who wants to see the next episode coming, I would watch the short end of the curve against the policy rate. In Germany the one-year yield was below zero more than two years before the deposit rate was, and in Switzerland the three-month rate went below a policy rate of 0% within a month. After that it is a matter of counting how many maturities follow, because a rise in yields costs the most in the longest bonds, and those were the last to go below zero.
 
 [^dn]: [Danmarks Nationalbank, interest rate change of July 2012](https://www.nationalbanken.dk/media/wm2n0ae3/dnn201216563.pdf){:target="_blank"}
 [^snb]: [Swiss National Bank, introduction of negative interest rates, 18 December 2014](https://www.snb.ch/en/publications/communication/press-releases/2014/pre_20141218){:target="_blank"}

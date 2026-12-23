@@ -26,7 +26,7 @@ cover:
 
 On 21 May 2002 Mickey Drexler said he would retire as chief executive of Gap Inc. He had joined in 1983, when Gap was a chain of jeans shops, and made it one of the best-known clothing brands in America, with Banana Republic above it and Old Navy, opened in 1994, below it. The next day Gap's shares fell by about a seventh. Sales at its stores open for at least a year had been falling for more than two years.[^drexler] Almost exactly a year before, a Spanish company that few American shoppers had heard of had sold its first shares on the Madrid stock exchange: Inditex, the owner of Zara.
 
-What happens to a retailer that plans its clothes months ahead when a rival can get a new design into its shops within weeks? In Gap's case the revenue stopped growing. It took in about $15 billion in 2002 and about the same in 2025, while Inditex passed it in 2008 and ended up about three times its size. For anyone reading a retailer's accounts, the speed of its supply chain matters because it affects how much is sold at full price, and that shows up in the margin, the part of each sale kept as profit. The figures are Gap's yearly accounts from 1985, Inditex's from 2004, and both companies' share prices from Inditex's first day of trading in May 2001 to the end of 2025.
+What happens to a retailer that plans its clothes months ahead when a rival can get a new design into its shops within weeks? In Gap's case the revenue stopped growing. It took in about $15 billion in 2002 and about the same in 2025, while Inditex passed it in 2008 and ended up about three times its size. For anyone reading a retailer's accounts, the speed of its supply chain shows up in how much it sells at full price, and from there in its margin. The figures are Gap's yearly accounts from 1985, Inditex's from 2004, and both companies' share prices from Inditex's first day of trading in May 2001 to the end of 2025.
 
 ## Gap Grew Twentyfold, Then Stopped
 
@@ -54,7 +54,7 @@ The board brought in Paul Pressler from Disney in September 2002. He cut costs a
 
 ## Zara Made Less, Closer to Home
 
-Amancio Ortega opened the first Zara in A Coruña in 1975. His company's designers in Arteixo, just outside the city, watched what sold in the shops each day and made small batches of each design. About half of its clothes came from factories in Spain, Portugal, Morocco and other countries close to its warehouses, and new designs reached the shops twice a week.[^proximity] A style that didn't sell was dropped, and one that did was made again within weeks. Gap, like most clothing chains, bought most of its clothes from factories in Asia, ordered months before they reached the stores.
+Amancio Ortega opened the first Zara in A Coruña in 1975. At his company the designers in Arteixo, near A Coruña, watched what sold in the shops each day and made small batches of each design. About half of its clothes came from factories in Spain, Portugal, Morocco and other countries close to its warehouses, and new designs reached the shops twice a week.[^proximity] A style that didn't sell was dropped, and one that did was made again within weeks. Gap, like most clothing chains, bought most of its clothes from factories in Asia, ordered months before they reached the stores.
 
 Year after year, Inditex's sales closed in on Gap's:
 
@@ -106,7 +106,7 @@ operating_margin = (operating / revenue).loc["2004":"2025"]
 {% endcapture %}
 {% include ft-chart.html id="gif-margin" src="/assets/data/article-charts.json" label="Operating margin of Gap and Inditex, fiscal years 2004 to 2025" code=code_margin mcp="What was the operating margin, operating income divided by revenue, of Gap (GAP) and Inditex (ITX.MC) in each fiscal year from 2004 to 2025, from FinancialModelingPrep?" %}
 
-**From 2004 to 2019 Inditex kept about 17 cents of every euro of sales as operating profit, and Gap about 10 cents of every dollar.** A chain that makes more of what is already selling has less left over at the end of a season, so fewer clothes end up on the sale rail at a third off. That is my reading of the difference between the two margins: the accounts show the margins, not how many clothes each company sold at a discount.
+**From 2004 to 2019 Inditex kept about 17 cents of every euro of sales as operating profit, and Gap about 10 cents of every dollar.** A chain that makes more of what is already selling has less left over at the end of a season, so fewer clothes end up on the sale rail at a third off. That is my reading of the gap between the two margins: the accounts show the margins, not how many clothes each company sold at a discount.
 
 The pandemic shut the shops of both companies in the spring of 2020, and both margins fell. Inditex's came back above its old level. In fiscal 2025, the year to January 2026, Gap had revenue of about $15 billion and an operating margin of about 7%, while Inditex had revenue of about €40 billion, about $45 billion, and a margin of about 20%.
 
@@ -161,13 +161,13 @@ operating_margin = (income["Operating Income"] / income["Revenue"]).loc["2010":"
 ```
 {% endcapture %}
 
-For about three years after that report the shares mostly kept up with the Stockholm market, and from the summer of 2021 they fell behind:
+The shares never caught up with the Stockholm market after that report:
 
 {% include ft-chart.html id="gif-hm" src="/assets/data/article-charts.json" label="H&M's share price against the OMX Stockholm from 26 March 2018 to 30 December 2025, and its unsold stock and operating margin, fiscal years 2010 to 2025" code=code_hm mcp="What were the closing prices of H&M (HM-B.ST) and the OMX Stockholm All-Share index (^OMX) at the end of each year from 2018 to 2025, and H&M's inventory and operating income as a share of revenue for fiscal 2010 to 2025?" %}
 
-**From the day before that report to the end of 2025, H&M's shares rose by about half, while the Stockholm market almost doubled.** Behind that was a slow change in H&M's accounts. H&M's unsold stock at the end of the year grew from about a tenth of its yearly sales in 2010 to about a fifth in 2020, and its operating margin fell from more than 20% to single figures. In 2025 the margin was about 8%.
+**From the day before that report to the end of 2025, H&M's shares rose by about half, while the Stockholm market almost doubled.** Behind it was a slow change in the accounts. H&M's unsold stock at the end of the year grew from about a tenth of its yearly sales in 2010 to about a fifth in 2020, and its operating margin fell from more than 20% to single figures. In 2025 the margin was about 8%.
 
-All three companies sell clothes that go out of fashion within months, and the slower ones have to decide further ahead how much of each to make. Anyone following a clothing retailer can watch its stock of unsold goods compared with its sales, sales at stores open for more than a year, and its gross margin (what is left of sales after paying for the goods), which falls when it has to discount.
+All three companies sell clothes that go out of fashion within months, and the slower ones have to decide further ahead how much of each to make. For a clothing retailer, a professional would watch its stock of unsold goods against its sales, its gross margin as a sign of discounting, and sales at stores open for more than a year.
 
 [^drexler]: ["Gap shares drop after CEO resigns", The Irish Times, 22 May 2002](https://www.irishtimes.com/news/gap-shares-drop-after-ceo-resigns-1.424181){:target="_blank"}
 [^proximity]: [Fiona McCann, "How to win the retail race in style", The Irish Times, 16 August 2008](https://www.irishtimes.com/news/how-to-win-the-retail-race-in-style-1.931251){:target="_blank"}
@@ -182,7 +182,7 @@ All three companies sell clothes that go out of fashion within months, and the s
 
 **What I did to it:** Inditex's revenue is converted to dollars at the average daily euro-dollar rate of each fiscal year, February to January. The share prices are set to 100 at the close of 24 May 2001 (Gap, Inditex and the S&P 500, each in its own currency) and 26 March 2018 (H&M and the OMX Stockholm). The long price charts show the last close of each week; the numbers in the text come from daily closes. Gap's revenue was $0.65 billion in 1985, $13.67 billion in 2000, $14.45 billion in 2002, a high of $16.67 billion in 2021 and $15.37 billion in 2025. Inditex's revenue was $15.22 billion in 2008 against Gap's $14.53 billion, and €39.86 billion or $45.52 billion in 2025. The operating margin averaged 17.2% for Inditex and 10.2% for Gap from 2004 to 2019, and was 20.2% and 7.3% in 2025. Gap closed at $32.30 on 24 May 2001, $13.55 on 22 May 2002 (42.0), $7.22 on 20 March 2020 (22.4) and $25.60 on 31 December 2025 (79.3), 51.6% below its record close of $52.88 on 3 February 2000. Inditex ended 2025 at 1,561.5 and the S&P 500 at 529.4. H&M ended 2025 at 146.0 and the OMX Stockholm at 192.6; H&M's unsold stock was 10.6% of revenue in 2010 and 20.4% in 2020, and its operating margin 22.7% in 2010 and 8.1% in 2025.
 
-**Limits:** none of the price lines includes dividends, and Inditex paid out a large share of its profit, so its line falls furthest short of what a shareholder earned. The three share prices are each in their own currency, so the comparison of Inditex with Gap mixes in the move of the euro against the dollar. The data has no store counts, markdowns or sales at stores open for more than a year, so those come from the sources.
+**Limits:** none of the price lines includes dividends, and Inditex paid out a large share of its profit, so its line understates what a shareholder earned most. The three share prices are each in their own currency, so the comparison of Inditex with Gap mixes in the move of the euro against the dollar. The data has no store counts, markdowns or sales at stores open for more than a year, so those come from the sources.
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library ([financial statements docs](/projects/financetoolkit/docs/toolkit)). The Python button on each chart shows the code, and the MCP button has a question that returns the same data.
 

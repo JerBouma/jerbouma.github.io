@@ -24,7 +24,7 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In September 1992 the currency system of Western Europe was coming apart. Finland had just stopped holding its markka at a fixed value, the British pound was days away from being forced out of the European exchange rate mechanism, the arrangement that kept currencies close to one another, and investors were selling Swedish kronor as fast as they could. Sweden had promised to keep the krona fixed, and its central bank, the Riksbank, meant to keep that promise. In the middle of the month it set the rate at which it lent to Swedish banks overnight at 500% a year.
+In September 1992 the currency system of Western Europe was coming apart. Finland had just let its markka go, the British pound was days away from being forced out of the European exchange rate mechanism, and investors were selling Swedish kronor as fast as they could. Sweden had promised to keep the krona fixed, and its central bank, the Riksbank, meant to keep that promise. In the middle of the month it set the rate at which it lent to Swedish banks overnight at 500% a year.
 
 Why would a central bank charge its own banks that much, at a moment when those same banks were losing money on property and needed the state to stand behind them? The answer starts seven years earlier, and not only in Sweden. Finland and Norway went through the same sequence in the same years: banks set free to lend, a boom in property, banks that failed and a currency that could not be held. I follow the three countries from 1980 to 1999 with the Bank for International Settlements' data on credit, interest rates and exchange rates, the OECD's house prices and unemployment rates, and the Global Macro Database.
 
@@ -63,7 +63,7 @@ Much of the money went into property. Rising prices made the property behind eac
 
 ## House Prices Turned and the Banks Followed
 
-The banks lost most on offices and shops, and house prices fell too. They turned first in Norway, then in Finland and last in Sweden:
+The banks lost most on offices and shops, and house prices went the same way. They turned in the same order in which credit had been set free, first in Norway, then in Finland and last in Sweden:
 
 {% capture code_houses %}
 ```python
@@ -105,7 +105,7 @@ The banks failed one after another. In Norway the trouble started with a regiona
 
 ## Sweden Defended the Krona at Any Price
 
-All three currencies were tied to the ecu, the basket of European currencies that came before the euro. A fixed rate only holds as long as investors believe it will, and in 1992 they had reasons to doubt it. Unemployment was rising, the banks needed money from the state, and interest rates in Germany were high after reunification, which pulled money towards the D-mark, the German mark. Keeping the krona fixed meant offering higher interest rates than Germany, and in the autumn far higher ones:
+All three currencies were tied to the ecu, the basket of European currencies that came before the euro. A fixed rate only holds as long as investors believe it will, and in 1992 they had reasons to doubt it. Unemployment was rising, the banks needed money from the state, and interest rates in Germany were high after reunification, which pulled money towards the D-mark. Holding the krona meant paying more than Germany, and in the autumn far more:
 
 {% capture code_rate %}
 ```python
@@ -130,9 +130,9 @@ short_rates = short_rates[["Sweden", "Finland", "Norway"]].loc["1990-01":"1994-1
 {% endcapture %}
 {% include ft-chart.html id="nbc-rate" src="/assets/data/article-charts.json" label="Marginal rate of Sveriges Riksbank on each day from July to December 1992, and the three-month money market rates of Sweden, Finland and Norway from 1990 to 1994" code=code_rate mcp="What was the central bank policy rate of Sweden on each day from 1 July 1992 to 31 December 1992 according to the BIS, and on which days did it change?" %}
 
-Finland gave up first and early in September let the markka float, which means the market now set its price. The selling moved to the krona the same day, and the Riksbank pushed its marginal rate, the rate at which banks borrow from it for one night, from 16% to 75% in two steps. A week later, on the day Britain left the exchange rate mechanism, the Riksbank said that 75% "was inadequate to halt the outflow of currency" and went to 500%.[^riksbank]
+Finland gave up first and let the markka float early in September. The selling moved to the krona the same day, and the Riksbank pushed its marginal rate, the rate at which banks borrow from it for one night, from 16% to 75% in two steps. A week later, on the day Britain left the exchange rate mechanism, the Riksbank said that 75% "was inadequate to halt the outflow of currency" and went to 500%.[^riksbank]
 
-**The rate was meant to frighten off the speculators, and it hit the banks the government was trying to save.** Someone who borrowed kronor for a few days to sell them, expecting a devaluation of a tenth, could still come out ahead even at 500% a year. So the rate only worked for as long as it convinced people that the devaluation wasn't coming, and for a few weeks it did. After an emergency package from the government the rate came down step by step through October, while banks and property companies that funded themselves for short periods paid the price in the meantime. A week after the 500%, the government promised that the state would stand behind the depositors and other creditors of every Swedish bank.[^jonung] A central bank defending its currency with high rates while its banks are failing is working against itself, and [Mexico found the same in its peso crisis of 1994](/articles/tequila-crisis-1994), where the limit was the central bank's supply of dollars.
+**The rate was meant to frighten off the speculators, and it hit the banks the government was trying to save.** Someone who borrowed kronor for a few days to sell them, expecting a devaluation of a tenth, could still come out ahead even at 500% a year. So the rate only worked for as long as it convinced people that the devaluation wasn't coming, and for a few weeks it did. After an emergency package from the government the rate came down step by step through October, while banks and property companies that funded themselves for short periods paid the price in the meantime. A week after the 500%, the government promised that the state would stand behind the depositors and other creditors of every Swedish bank.[^jonung] A central bank defending its currency with high rates while its banks are failing is working against itself, and [Mexico found the same in its peso crisis of 1994](/articles/tequila-crisis-1994), where the central bank ran out of dollars instead.
 
 ## In November the Krona Let Go
 
@@ -180,9 +180,9 @@ change_since_peg = krona.loc["2025-12-31"] / krona.loc["1992-11-19"] - 1
 
 **Overnight a D-mark cost an eighth more in kronor, and the krona kept falling for more than two years.** Finland had already been through it twice, with a devaluation in November 1991 and the float that set off the September attack. Finnish companies that had borrowed in D-marks or dollars saw their debts grow every time the markka fell, without taking out a single new loan. Norway's krone lost the least of the three.
 
-The floats ended the conflict between defending the currency and keeping the banks alive. With no exchange rate left to defend, the Riksbank could cut its rate, and by early 1993 the three-month market rate was below 10%. A cheaper krona also made Swedish exports easier to sell. How much of the recovery came from that is my reading: the data shows that rates fell after the floats and that output turned up in 1994, but it can't separate the currency from the recovery in the rest of Europe.
+The floats ended the conflict between the two aims. With no exchange rate left to defend, the Riksbank could cut its rate, and by early 1993 it was below 10%. A cheaper krona also made Swedish exports easier to sell. How much of the recovery came from that is my reading: the data shows that rates fell after the floats and that output turned up in 1994, but it can't separate the currency from the recovery in the rest of Europe.
 
-The krona never went back to its old price. The D-mark became part of the euro in 1999 at a fixed rate, so the comparison can carry on through the euro. The krona's strongest moment since the float came in the spring of 2000. In December 2025 a D-mark's worth of euros cost about 5.5 kronor, almost half as much again as on the last day of the peg.
+The krona never went back to its old price. The D-mark went into the euro in 1999 at a fixed rate, so the comparison runs on through the euro, and its strongest moment since the float came in the spring of 2000. In December 2025 a D-mark's worth of euros cost about 5.5 kronor, almost half as much again as on the last day of the peg.
 
 ## The Recession Cost More Than the Banks
 

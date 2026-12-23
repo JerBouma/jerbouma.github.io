@@ -206,7 +206,7 @@ multiple_2013_against_2008 = balance.loc[2013] / balance.loc[2008]
 {% endcapture %}
 {% include ft-chart.html id="lir-balance" src="/assets/data/article-charts.json" label="Balance sheet of the Bank of England as a share of nominal GDP, 1701 to 2016" code=code_balance mcp="Using the Bank of England's millennium of macroeconomic data, how large was the Bank of England's balance sheet as a percentage of nominal GDP in each year from 1701 to 2016, and in which year was it largest?" %}
 
-**By 2013 the balance sheet was almost a quarter of the size of the British economy, the most since the records begin in 1701.**
+**By 2013 the balance sheet was almost a quarter of the size of the British economy, the most in records going back to 1701.**
 
 The previous high dated from the 1730s. The purchases were aimed at long-term yields. The Bank's own study of the first round puts the fall in gilt yields, the yields on government bonds, around the announcements at just under one percentage point, with the largest reaction in March 2009, when the programme was first announced.[^qe] That estimate comes from the days around each announcement, and what yields would have done without the purchases cannot be read from a chart. My reading is that the two tools were one policy: the short rate could not go lower, so the Bank went after the long one instead.
 
@@ -257,11 +257,11 @@ first_day, last_day, days = below_2_percent.index[0], below_2_percent.index[-1],
 
 **After more than thirteen years below the old floor of 2%, the rate went back above it in the autumn of 2022.**
 
-In 2009 the committee had treated 0.5% as the lowest it could go. Eleven years on, a differently composed committee went well below it, so the 2009 floor had been a judgement about the state of the banks at that moment.
+In 2009 the committee had treated 0.5% as the lowest it could go. Eleven years later a different committee went well below it, so the 2009 floor had been a judgement about the state of the banks at that moment.
 
 The way back up followed prices. After the pandemic and the war in Ukraine, inflation in Britain rose to its highest since the early 1980s, and from the end of 2021 the Bank raised its rate fourteen times in a row, until the summer of 2023. Bond prices fall when yields rise, so anyone who had bought long-term government bonds when yields were near their low, on the idea that a rate near zero was the new normal, was sitting on a large loss by then. As inflation came down, the Bank cut four times in 2025, and in December 2025 Bank Rate stood at 3.75%, with the 10-year gilt yield above it, at about 4.5%.
 
-So when the rate a central bank sets sits at a record, I would look at what is around it: the long yield against the policy rate, the rate after inflation, and the size of the central bank's balance sheet. The three centuries before 2009 say that a rate well below 2% is rare. They cannot say it will stay rare, because for most of that time the rate served the usury laws, the gold reserve or a fixed exchange rate, and an inflation target is a different job.
+So when a central bank's rate is at a record low, I would look at what is happening around it: the long yield against that rate, the rate after inflation, and the size of the central bank's balance sheet. The three centuries before 2009 say that a rate well below 2% is rare. They cannot say it will stay rare, because for most of that time the rate served the usury laws, the gold reserve or a fixed exchange rate, and an inflation target is a different job.
 
 [^minutes]: [Bank of England, minutes of the Monetary Policy Committee meeting of 4 and 5 March 2009](https://www.bankofengland.co.uk/minutes/2009/monetary-policy-committee-march-2009){:target="_blank"}
 [^history]: [Bank of England, official Bank Rate history](https://www.bankofengland.co.uk/boeapps/database/Bank-Rate.asp){:target="_blank"}

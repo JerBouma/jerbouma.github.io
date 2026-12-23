@@ -4,7 +4,7 @@ seo_title: "Wells Fargo Fake Accounts Scandal and the Fed's Asset Cap"
 date: 2030-12-03 15:00:00 +0100
 last_modified_at: 2031-10-28
 permalink: /articles/wells-fargo-fake-accounts
-excerpt: "The fines for Wells Fargo's fake accounts were small next to its profit. The Federal Reserve's cap on its size was not: it kept the bank at about $1.95 trillion for seven years while JPMorgan grew by more than half."
+excerpt: "The fines for Wells Fargo's fake accounts were small next to its profit. The Federal Reserve's cap on its size was not: it kept the bank at about $1.95 trillion for seven years while JPMorgan grew by three quarters."
 description: "How Wells Fargo's fake accounts scandal of 2016 and the Fed's asset cap of 2018 to 2025 hit its size, profit and share price against JPMorgan and the S&P 500."
 layout: single
 classes: wide-sidebar article-document
@@ -26,7 +26,7 @@ cover:
 
 On 8 September 2016 three regulators fined Wells Fargo $185 million. Its branch staff had opened about 1.5 million deposit accounts and applied for about 565,000 credit cards in the names of customers who had never asked for them, often moving the customers' own money into the new accounts to make them look real.[^cfpb] The bank had already fired about 5,300 employees over it. Wells Fargo had built its name on selling each customer as many products as it could, and part of those sales had simply been made up.
 
-What does a scandal like that cost a bank? The fines were small next to its profit, and so were the refunds. The real price came a year and a half later, when the Federal Reserve forbade Wells Fargo to grow any larger until it had fixed the way it was run. That took more than seven years, and in that time its largest rival, JPMorgan, grew by more than half while Wells Fargo stood still. For anyone who reads a bank's accounts, the story shows how the largest cost of misconduct can be growth that never happens. No single year's profit or loss shows that. The figures are Wells Fargo's yearly accounts from 2010 to 2025, the quarterly balance sheets of Wells Fargo and JPMorgan from 2015 to 2025, and their share prices from 2016.
+What does a scandal like that cost a bank? The fines were small next to its profit, and so were the refunds. The real price came a year and a half later, when the Federal Reserve forbade Wells Fargo to grow any larger until it had fixed the way it was run. That took more than seven years, and in that time its largest rival, JPMorgan, grew by three quarters while Wells Fargo stood still. For anyone who reads a bank's accounts, the story shows how the largest cost of misconduct can be growth that never happens. No single year's profit or loss shows that. The figures are Wells Fargo's yearly accounts from 2010 to 2025, the quarterly balance sheets of Wells Fargo and JPMorgan from 2015 to 2025, and their share prices from 2016.
 
 ## The Fines Were Small Next to the Profit
 
