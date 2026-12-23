@@ -240,7 +240,7 @@ Single forecasts were much further off than this average, and from 1960 the mode
 
 The first trap is the required return. I used 7% because that is what shares returned, but part of that came from the rise in prices that the model leaves out. With the 6% that dividends and their growth delivered, the price of December 2025 needs about a percentage point less growth, which is still above anything on record.
 
-The second is that companies also pay their shareholders by buying back shares. With [net share retirement included](/articles/buyback-yield-history), which means buybacks minus newly issued shares, the payout at the end of 2025 was about half as large again as the dividend alone. Put into the formula, that lowers the growth needed by only half a percentage point. The growth then also has to be that of all payouts together, which is harder to reach than growth per share.
+The second is that companies also pay their shareholders by buying back shares. With [net share retirement included](/articles/buyback-yield-history), which means the shares that companies retired, through buybacks or takeovers paid in cash, minus the new shares they sold, the payout at the end of 2025 was about half as large again as the dividend alone. Put into the formula, that lowers the growth needed by only half a percentage point. The growth then also has to be that of all payouts together, which is harder to reach than growth per share.
 
 The third is mixing figures with and without inflation. A required return of 7% after inflation with dividend growth that includes inflation makes every share look cheap. With inflation of 2.5% the mistake almost doubles the value of a dollar of dividend, from $19 to about $36.
 

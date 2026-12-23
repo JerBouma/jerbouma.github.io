@@ -24,7 +24,7 @@ cover:
   license: "https://creativecommons.org/licenses/by-sa/4.0/"
 ---
 
-On 3 February 2022 shares in Meta Platforms fell by about a quarter in one day. The evening before, the company had said that Facebook had fewer daily users than in the quarter before, for the first time in its history. It also said that Apple's new privacy rules would cost it about $10 billion of advertising in the coming year, and that the business building its headsets and the metaverse had lost more than $10 billion in 2021.[^q4-2021] More than $230 billion of market value was gone by the close, the largest loss for any listed company in a single day up to then.[^cbs]
+On 3 February 2022 shares in Meta Platforms fell by about a quarter in one day. The evening before, the company had said that Facebook had fewer daily users than in the quarter before, for the first time in its history. It also said that Apple's new privacy rules would cost it billions of dollars of advertising in the coming year, and that the business building its headsets and the metaverse had lost more than $10 billion in 2021.[^q4-2021] More than $230 billion of market value was gone by the close, the largest loss for any listed company in a single day up to then.[^cbs]
 
 What happens when a company that earns a fortune from one business decides to spend a good part of it on the next one, before anyone knows whether that next one will exist? For Meta, 2022 was the year its revenue stood still while its costs kept rising, and by November its shares had lost about three quarters of their value since the record of September 2021. Then the company cut its staff by a fifth, and in 2023 the shares almost tripled. The figures here are Meta's accounts from 2017 and its share price from the end of 2020, set against the S&P 500.
 
@@ -110,7 +110,7 @@ years = pd.DataFrame({
 
 ## The Year of Efficiency
 
-Meta changed course in November 2022. Zuckerberg wrote to his staff that he had expected the growth of the pandemic years to last, that he had been wrong, and that about 11,000 people, some 13% of the company, would lose their jobs.[^layoffs] In February 2023 he called the new year the "year of efficiency": fewer layers of managers, fewer projects, and $40 billion more for share buybacks.[^efficiency] The shares rose by almost a quarter that day. In March another 10,000 jobs went:
+Meta changed course in November 2022. Zuckerberg wrote to his staff that he had expected the growth of the pandemic years to last, that he had been wrong, and that about 11,000 people would lose their jobs.[^layoffs] In February 2023 he called the new year the "year of efficiency": fewer layers of managers, fewer projects, and tens of billions of dollars more for share buybacks.[^efficiency] The shares rose by almost a quarter that day. In March another 10,000 jobs went:
 
 {% capture code_efficiency %}
 ```python
@@ -162,7 +162,7 @@ price = close / close.iloc[0] * 100
 {% endcapture %}
 {% include ft-chart.html id="mvs-then-now" src="/assets/data/article-charts.json" label="Share price of Ford against the S&P 500, 22 March 2023 to 31 December 2025, and its net income, 2021 to 2025" code=code_then_now mcp="What were the net income and operating income of Ford (F) in each year from 2021 to 2025, and its closing price and that of the S&P 500 (^GSPC) on 22 March 2023 and 31 December 2025?" %}
 
-**From the day before Ford first showed the losses of Model e to the end of 2025, its shares rose by about 14%, while the S&P 500 rose by about 74%.** There was no year of efficiency to follow. In December 2025 Ford gave up on most of its large electric cars, including the fully electric F-150 pickup, and said it would take about $19.5 billion of one-off charges. A large part of them fell in the last quarter of 2025, which turned the year into Ford's first net loss since 2022.[^ford-charges]
+**From the day before Ford first showed the losses of Model e to the end of 2025, its shares rose by about 14%, while the S&P 500 rose by about 74%.** There was no year of efficiency to follow. In December 2025 Ford gave up on most of its large electric cars, including the fully electric F-150 pickup, and said it would take about $19.5 billion of charges. A large part of them fell in the last quarter of 2025, which turned the year into Ford's first net loss since 2022.[^ford-charges]
 
 Both companies began to show what a bet on the future cost, next to the results of the business that paid for it, so investors could follow both every quarter. Meta kept its bet and cut everything around it. Ford's revenue kept growing too, but a carmaker keeps only a few cents of every dollar of sales, against more than a third at Meta. So the same kind of loss weighed far more heavily on Ford, and in the end it gave up most of its bet. As I read it, the profit of the business that had to carry the loss mattered more than the size of the loss itself. The data shows how the shares moved, not why. A professional watching such a company would put the loss of the new segment next to the profit of the old one, year by year, and see which of the two grows faster.
 
