@@ -28,7 +28,7 @@ In the summer of 2011 Netflix was still best known for its red envelopes. Custom
 
 ## A Price Rise Announced in July
 
-Until then one plan had covered both ways to watch. Netflix split it in two, one for streaming and one for DVDs, and charged the same price for each, so a customer who wanted to keep both now paid 60% more.[^prices] New customers paid the new prices straight away and existing ones from September. Netflix later admitted that it had hardly explained why. Films and series for streaming were getting more expensive, while the DVDs cost about the same as before.[^october] From the day after the July announcement, Netflix's shares and the wider stock market went very different ways:
+Until then one plan had covered both ways to watch. Netflix split it in two, one for streaming and one for DVDs, and charged the same price for each, so a customer who wanted to keep both now paid 60% more.[^prices] New customers paid the new prices straight away and existing ones from September. Netflix later admitted that it had hardly explained why. Films and series for streaming were getting more expensive, while the DVDs cost about the same as before.[^october] In the months after the announcement, Netflix's shares fell much further than the wider stock market:
 
 {% capture code_price %}
 ```python
@@ -180,7 +180,7 @@ The shares needed more than two years to get back above their level of July 2011
 
 ## Then and Now: Unity Took Back Its Fee
 
-Unity makes the software that many other companies use to build their games. In September 2023 it announced a Runtime Fee: from January 2024, developers above a certain size would pay up to 20 cents for each new installation of their game, on top of their subscription.[^unity] The reaction was so strong that Unity's own annual report later described a boycott and customers holding back on new contracts and renewals. Here is how the shares did from the day of the announcement to the end of 2024, next to the S&P 500:
+Unity makes the software that many other companies use to build their games. In September 2023 it announced a Runtime Fee: from January 2024, developers above a certain size would pay up to 20 cents for each new installation of their game, on top of their subscription.[^unity] The reaction was so strong that Unity's own annual report later described a boycott and customers holding back on new contracts and renewals. The shares fell straight away, and by the end of 2024 they were far behind the S&P 500:
 
 {% capture code_then_now %}
 ```python

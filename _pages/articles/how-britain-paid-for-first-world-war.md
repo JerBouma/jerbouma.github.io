@@ -146,7 +146,7 @@ inflation = data["Inflation"].loc["1900":"1930"]
 
 **By the last year of the war prices had doubled, and the amount of money in the country had grown just as fast.**
 
-Rising prices work like a tax that Parliament never has to vote on. It falls on everyone who holds money or is owed a fixed sum, such as savers and the holders of government bonds, whose interest bought less and less in the shops. Workers did better. With so many men in the army, hardly anyone was out of work and earnings rose with prices. It was a shortage of labour of the kind that [doubled English real wages after the Black Death](/articles/black-death-economic-effects).
+Rising prices work like a tax that Parliament never has to vote on. It falls on everyone who holds money or is owed a fixed sum, such as savers and the holders of government bonds, whose interest bought less and less in the shops. Workers did better. With so many men in the army, hardly anyone was out of work and earnings rose with prices. A shortage of labour of that kind had also [doubled English real wages after the Black Death](/articles/black-death-economic-effects).
 
 The data shows money and prices rising together, but it cannot say how much of the inflation came from the borrowing. Shipping losses and scarce imports pushed prices up as well.
 

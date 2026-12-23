@@ -28,7 +28,7 @@ cover:
   creator: "National Photo Company"
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
-At the end of 2022 Intel's shares yielded 5.5%, more than Coca-Cola, PepsiCo or Johnson & Johnson and second only to Verizon among the companies in this article. Two months later Intel cut its dividend by about two thirds, and from the end of 2024 it paid none at all. A shareholder who had bought it for the income ended up with nothing.
+At the end of 2022 Intel's shares yielded 5.5%, more than Coca-Cola, PepsiCo or Johnson & Johnson and second only to Verizon among the companies in this article. Two months later Intel cut its dividend by about two thirds, and from the end of 2024 it paid none at all. A shareholder who had bought it for the income ended up without any.
 
 The yield alone doesn't tell you which dividends a company can keep paying, and in Intel's case it pointed the wrong way, since it was high because the share price had fallen. Far more telling are how much of its profit and of its free cash flow (the cash left after investments) a company pays out, and whether the dividend has been growing. Intel's free cash flow had already turned negative in 2022. With the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, each of these is one method call for every company you hold. Below are four worked examples on six well-known US dividend payers, with their fiscal years from 2015 to 2025, and a section on the numbers that can mislead.
 
@@ -199,7 +199,7 @@ PepsiCo's dividend grew 6.9% a year over the five years, Verizon's 1.9%. At thos
 
 The yearly growth shows how steady those raises were: Verizon added about 2% every single year, and Coca-Cola slowed to about 2.5% a year from 2019 to 2021 before speeding up again. The dividends of 3M and Intel shrank over the five years because of their cuts.
 
-<div class="ca-take"><p>Compare the yield with the growth: a low yield that grows fast can pay more within a decade than a high one that hardly moves.</p></div>
+<div class="ca-take"><p>Compare the yield with the growth: a low yield that grows fast can pay more in the long run than a high one that hardly moves.</p></div>
 
 ### Did the numbers warn before a cut? {#cuts}
 
