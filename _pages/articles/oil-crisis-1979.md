@@ -30,7 +30,7 @@ Iran was one of the large oil producers, but it was far from the only one. Why d
 
 ## Buyers Feared the Next Shortage
 
-It was only five years since the embargo of 1973 and 1974, when oil shipments to the United States were cut off and the price quadrupled almost overnight. After that it had hardly moved for years. The average price of the main crude oils, in both episodes:
+It was only five years since the embargo of 1973 and 1974, when oil shipments to the United States were cut off and the price more than quadrupled within a few months. After that the price hardly moved for years. The average price of the main crude oils, in both episodes:
 
 {% capture code_price %}
 ```python
@@ -54,7 +54,7 @@ first_shock = oil.loc["1974-01"] / oil.loc["1973-09"]
 
 The missing barrels can't explain that on their own. The world economy was doing well and used a lot of oil, and according to the Federal Reserve's own history of the episode, buyers were afraid that more supply would be lost. So they bought oil to store it, and by doing that they pushed up the price they were worried about. Some members of OPEC, the group of oil exporting countries, made use of the panic and asked for more.[^csm]
 
-The fear was not unfounded either. In September 1980 Iraq invaded Iran, and two large exporters were at war with each other. The price had started to slip that summer and went up once more.
+The fear was not unfounded either. In September 1980 Iraq invaded Iran, which put two large exporters at war with each other, and a price that had started to slip that summer went up once more.
 
 ## Americans Lined Up for Petrol
 
@@ -101,7 +101,7 @@ real_change = real_by_year.loc["1978"] / real_by_year.loc["1974"] - 1
 
 **After inflation, oil did not get that expensive again until the spring of 2008, almost three decades later.**
 
-Even then it lasted only a few months, and the price fell again as the financial crisis spread. In December 2025 a barrel cost about $61. That sounds like a lot more than before the strikes in Iran, but with inflation taken out it was slightly less.
+Even then the price stayed that high for only a few months before it fell again as the financial crisis spread. In December 2025 a barrel cost about $61. That sounds like a lot more than before the strikes in Iran, but with inflation taken out it was slightly less.
 
 ## Japan Had Learned From the First Time
 
@@ -125,7 +125,7 @@ inflation = inflation.loc["1970":"1986"]
 
 **Japanese inflation had gone above 20% after the first shock, and after the second it stayed below 8%.**
 
-The ministry gives two reasons in its history of the period. The central bank raised its interest rate early, which it had learned from the first crisis. Next to that, companies invested in ways to use less energy, and workers held back their wage demands so that wages and prices would not chase each other upwards.
+The ministry gives two reasons in its history of the period. The central bank raised its interest rate early, a lesson from the first crisis. Next to that, companies and workers adjusted. Companies invested in ways to use less energy, and workers held back their wage demands so that wages and prices would not chase each other upwards.
 
 The United States and the United Kingdom went into 1979 with prices already rising much faster than in Japan or Germany, and the expensive oil came on top of that. I think this head start explains a good part of the difference, although the chart only shows that it was there.
 
@@ -162,7 +162,7 @@ real_rate = policy_by_year - inflation.loc["1977":"1984", "United States"]
 
 **By the summer of 1981 banks in the United States paid about 19% to borrow from each other overnight.**
 
-In 1979 such a loan had in effect been free, since prices rose about as fast as the interest on it. Now borrowing hurt. Farmers protested at the Fed's headquarters, and car dealers sent it coffins with the keys of the cars they could not sell. People who had saved for years to buy a house wrote to Volcker that they could no longer afford one.
+In 1979 such a loan had in effect been free, since prices rose about as fast as the interest on it. Now borrowing hurt. Farmers protested at the Fed's headquarters, and car dealers sent the Fed coffins with the keys of the cars they could not sell. People who had saved for years to buy a house wrote to Volcker that they could no longer afford one.
 
 Inflation did come down, at a high price. Almost one in ten American workers was without a job in 1982, and in the United Kingdom unemployment more than doubled in five years. The Fed's history blames the recession on the high interest rates and the oil price together, and I can't separate the two with these figures either.[^fedhist]
 
@@ -194,7 +194,7 @@ low_1986 = oil.loc["1986-07"], real.loc["1986-07"], real.loc["1978-10"]
 
 The Saudis had seen it coming. In 1979 they were already worried that such a high price would teach the world to save energy and send companies looking for oil elsewhere. Both happened. The world used less oil in the early 1980s, and more and more of it came from Mexico and the North Sea.
 
-To keep the price up, someone had to pump less, and that was mostly Saudi Arabia. Other exporters enjoyed the high price while the kingdom sold fewer and fewer barrels and lived off its savings. By 1985 the Saudis had, according to observers at the time, had enough of that role.[^csm] They opened the taps to win back customers, and by July 1986 oil was cheaper than before the revolution in Iran. Japan and Germany, which had gone into deficit when the price went up, had large surpluses again. The kingdom faced a similar choice decades later, which I described in [the 2014 oil price crash](/articles/oil-price-crash-2014).
+To keep the price up, someone had to pump less, and that was mostly Saudi Arabia. Other exporters enjoyed the high price while the kingdom sold fewer and fewer barrels and lived off its savings. According to observers at the time, the Saudis had had enough of that role by 1985.[^csm] They opened the taps to win back customers, and by July 1986 oil was cheaper than before the revolution in Iran. Japan and Germany, which had gone into deficit when the price went up, had large surpluses again. The kingdom faced a similar choice decades later, which I described in [the 2014 oil price crash](/articles/oil-price-crash-2014).
 
 ## Then and Now: In 1990 Others Filled the Gap
 
