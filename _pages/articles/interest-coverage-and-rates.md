@@ -32,7 +32,7 @@ In 2021 a US company with a Baa credit rating, the lowest rung of investment gra
 
 Do rising rates squeeze interest coverage, the number of times a company's operating profit pays its interest? The textbook says they do: higher rates raise the interest bill, and a company that only just covers its interest is closer to default, which means failing to pay what it owes. Over the decades the data agrees. Within a single round of rate hikes the squeeze comes slowly, because large companies mostly borrow at fixed rates for many years. After the rate hikes of 2022, the coverage of the S&P 500 stayed above its lows of the 2009 and 2020 recessions. I used the national accounts, the official figures for the whole economy, for all US non-financial companies from 1929 to 2025, and the yearly accounts of the S&P 500 members from 2008 to 2024.
 
-## Coverage Was Thinnest When Rates Were Highest
+## Coverage Was Thin When Rates Were High
 
 Credit analysts have long judged a borrower by this ratio. Benjamin Graham taught it at the New York Institute of Finance in 1946, using railroads, and warned that the ratio flatters a railroad that rents its equipment instead of borrowing to buy it.[^graham] The ratio divides operating profit before interest by the interest, so at a value of 1 the profit is just enough to pay the interest.
 

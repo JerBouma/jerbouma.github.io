@@ -24,13 +24,13 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-On 18 May 1998 the United States Justice Department and 20 states sued Microsoft in the federal court in Washington. Windows ran on almost every personal computer sold, and the government said Microsoft had used that hold to crush Netscape, whose browser people used to get onto the internet, and to "extend that monopoly to internet browsing software".[^doj] Microsoft had built its own browser, Internet Explorer, gave it away and tied it into Windows. Two years later Judge Thomas Penfield Jackson agreed with the government, and in June 2000 he ordered the company split in two.
+On 18 May 1998 the United States Justice Department and 20 states sued Microsoft in the federal court in Washington. Windows ran on almost every personal computer sold. The government said Microsoft had used that hold to crush Netscape, whose browser people used to get onto the internet, and to "extend that monopoly to internet browsing software".[^doj] Microsoft had built its own browser, Internet Explorer, gave it away and built it into Windows. Two years later Judge Thomas Penfield Jackson agreed with the government, and in June 2000 he ordered the company split in two.
 
-The break-up never happened. So what did four years in court do to Microsoft's business and to its shares? The business kept growing throughout. The shares had two very bad days in the spring of 2000, and by the time the appeals court threw out the break-up they were back where they had stood when it was ordered, though still about a third below their level of March 2000. For investors, a case like this is about what the company will be allowed to keep, and they put a price on that long before the courts decide. I follow it through Microsoft's share price from the eve of the filing to the end of 2002 and its accounts for the fiscal years to June 1995 to 2002.
+The break-up never happened. So what did four years in court do to Microsoft's business and to its shares? The business kept growing throughout. The shares had two very bad days in the spring of 2000, and by the time the appeals court threw out the break-up they were back where they had stood when it was ordered, though still about a third below their level of March 2000. For investors, a case like this is about what the company will be allowed to keep, and they put a price on that long before the courts decide. I follow the case through Microsoft's share price from the eve of the filing to the end of 2002, and through its accounts for the fiscal years 1995 to 2002, which each end in June.
 
 ## The Trial Did Not Stop the Shares
 
-The trial opened in October 1998. It became famous for Bill Gates' videotaped testimony, in which he quibbled over the meaning of words. In November 1999 Jackson published his findings of fact: Microsoft had a monopoly in operating systems for personal computers and had used it to harm competitors and consumers.[^case] Meanwhile the internet boom was running at full speed, and Microsoft's shares with it:
+The trial opened in October 1998. It became famous for Bill Gates' videotaped testimony, in which he quibbled over the meaning of words. In November 1999 Jackson published his findings of fact, his account of what had happened: Microsoft had a monopoly in operating systems for personal computers and had used it to harm competitors and consumers.[^case] Meanwhile the internet boom was running at full speed, and Microsoft's shares with it:
 
 {% capture code_trial %}
 ```python
@@ -71,13 +71,13 @@ daily_change = close.pct_change().loc[["2000-04-03", "2000-04-04", "2000-04-24",
 {% endcapture %}
 {% include ft-chart.html id="mat-spring" src="/assets/data/article-charts.json" label="Share price of Microsoft against the S&P 500 and the Nasdaq Composite, daily close with 31 March 2000 set to 100, April to June 2000" code=code_spring mcp="What were the daily closing prices of Microsoft (MSFT), the Nasdaq Composite (^IXIC) and the S&P 500 (^GSPC) from 31 March 2000 to 30 June 2000, rebased to 100 on 31 March 2000, and what were the daily changes on 3 April, 24 April and 7 June 2000, from FinancialModelingPrep?" %}
 
-**By 24 April Microsoft had lost more than a third of its value, against about a quarter for the Nasdaq.** That second blow came after Easter. Microsoft had reported its quarterly results the Thursday before, with its finance chief saying it remained "guarded about near-term growth" because companies were buying fewer computers.[^results] Over the long weekend, newspapers reported that the government would ask the judge to break the company up. On the Monday the shares lost about a sixth, their worst day of the whole case.
+**By 24 April Microsoft had lost more than a third of its value, against about a quarter for the Nasdaq.** The second big blow came after Easter. Microsoft had reported its quarterly results the Thursday before, with its finance chief saying it remained "guarded about near-term growth" because companies were buying fewer computers.[^results] Over the long weekend, newspapers reported that the government would ask the judge to break the company up. On the Monday the shares lost about a sixth, their worst day of the whole case.
 
 It is hard to pull the case apart from the market. The spring of 2000 was also when the internet bubble burst, and the Nasdaq, where Microsoft's shares traded, fell almost as fast in the first two weeks of April. What the two bad days show is the part that was Microsoft's own: it fell about twice as far as the Nasdaq on the first and more than three times as far on the second. When Jackson ordered the split on 7 June, into one company for Windows and one for Office and the rest of Microsoft's software,[^order] the shares barely moved, and the day after they fell further than the market. My reading is that investors had mostly priced it in by then.
 
 ## The Appeal Took the Break-Up off the Table
 
-Jackson put his order on hold while Microsoft appealed. The case went to the full appeals court in Washington, the same building as the trial court, which heard it in February 2001. On 28 June 2001 the seven judges agreed with Jackson that Microsoft had illegally kept its monopoly, but they threw out the break-up and took him off the case, because he had given interviews about it to reporters while it was still running. Microsoft said the ruling was "removing the breakup cloud from the company".[^appeal] The shares from the day of the order:
+Jackson put his order on hold while Microsoft appealed. The case went to the full appeals court in Washington, which sits in the same building as the trial court and heard it in February 2001. On 28 June 2001 the seven judges agreed with Jackson that Microsoft had illegally kept its monopoly, but they threw out the break-up and took him off the case, because he had given interviews about it to reporters while it was still running. Microsoft said the ruling was "removing the breakup cloud from the company".[^appeal] The shares from the day of the order:
 
 {% capture code_case %}
 ```python
@@ -96,13 +96,13 @@ whole_case = close.loc["1998-05-15":] / close.loc["1998-05-15"] * 100
 {% endcapture %}
 {% include ft-chart.html id="mat-case" src="/assets/data/article-charts.json" label="Share price of Microsoft against the S&P 500 and the Nasdaq Composite, daily close from the break-up order of 7 June 2000 and from 15 May 1998, to December 2002" code=code_case mcp="What were the daily closing prices of Microsoft (MSFT), the Nasdaq Composite (^IXIC) and the S&P 500 (^GSPC) from 7 June 2000 to 31 December 2002, rebased to 100 on 7 June 2000, and where did each stand on 31 December 2002 against its close of 15 May 1998, from FinancialModelingPrep?" %}
 
-**Between its low of December 2000 and the day of the appeal, Microsoft's share price rose by three quarters, while the Nasdaq kept falling.** Much of that climb came in January and April 2001, in the months around the hearing. On the day itself the shares rose about as much as the Nasdaq, and my reading is that investors had expected the outcome. In November 2001 the Justice Department settled. Microsoft agreed to rules on how it dealt with computer makers and to share technical information with rivals, and it stayed in one piece. Judge Colleen Kollar-Kotelly approved the settlement a year later.
+**Between its low of December 2000 and the day of the appeal, Microsoft's share price rose by three quarters, while the Nasdaq lost ground.** Much of that climb came in January and April 2001, in the months around the hearing. On the day itself the shares rose about as much as the Nasdaq, and my reading is that investors had expected the outcome. In November 2001 the Justice Department settled. Microsoft agreed to rules on how it dealt with computer makers and to share technical information with rivals, and it stayed in one piece. Judge Colleen Kollar-Kotelly approved the settlement a year later.
 
 From the eve of the filing to the end of 2002, Microsoft's shares were up about a sixth, while the S&P 500 had lost about a fifth and the Nasdaq more than a quarter (the second tab). The case may still have cost the shareholders something. It was fought during the largest technology boom and bust in decades, and nobody can say where the shares would have been without it.
 
 ## The Business Kept Growing Through the Case
 
-The case was about the way Microsoft sold Windows, and the court never touched the money it made from it. Its revenue, operating income, what is left after the costs of running the business, and net income for its fiscal years to June:
+The case was about the way Microsoft sold Windows, and the court never touched the money it made from it. Here are its revenue, its operating income (what is left after the costs of running the business) and its net income for each fiscal year to June:
 
 {% capture code_business %}
 ```python
@@ -120,13 +120,13 @@ operating_margin = business.loc["Operating Income"] / business.loc["Revenue"]
 {% endcapture %}
 {% include ft-chart.html id="mat-business" src="/assets/data/article-charts.json" label="Revenue, operating income and net income of Microsoft in billions of US dollars, per fiscal year to June, 1995 to 2002 and 1995 to 2025" code=code_business mcp="What were the revenue, operating income and net income of Microsoft (MSFT) in each fiscal year from 1995 to 2025, and what was its operating margin in 2000 and in 2025, from FinancialModelingPrep?" %}
 
-**Revenue nearly doubled between the fiscal years to June 1998 and 2002, and Microsoft kept more than 40 cents of operating income on every dollar of it.** Margins like that came from selling copies of software that cost almost nothing to make. The dip in net income in 2001 came from write-downs on the stakes Microsoft had bought in other companies during the boom, not from the case.
+**Revenue nearly doubled between the fiscal years to June 1998 and 2002, and Microsoft kept more than 40 cents of operating income on every dollar of it.** Margins like that came from selling copies of software that cost almost nothing to make. The dip in net income in 2001 came from write-downs: Microsoft cut the recorded value of the stakes it had bought in other companies during the boom. It did not come from the case.
 
 The settlement left that business whole. In the fiscal year to June 2025 Microsoft's revenue was about $280 billion, and it kept 46 cents of operating income on every dollar, close to the 48 cents of the year of the ruling (the second tab). By then Windows was a small part of the company, next to its cloud business and Office.
 
 ## Investors Paid Less for the Same Earnings
 
-If the business kept growing and the shares went sideways, something else had to give. That was the price-to-earnings ratio, the number of years of current earnings that investors pay for a share. Microsoft's at the end of each fiscal year:
+If the business kept growing and the shares went sideways, something else had to give. That was the price-to-earnings ratio, the number of years of current earnings that investors pay for a share. Here is Microsoft's at the end of each fiscal year:
 
 {% capture code_pe %}
 ```python
@@ -142,11 +142,11 @@ price_to_earnings = price_to_earnings.loc[:, "1996":"2002"]
 {% endcapture %}
 {% include ft-chart.html id="mat-pe" src="/assets/data/article-charts.json" label="Price-to-earnings ratio of Microsoft at the end of each fiscal year to June, 1996 to 2002" code=code_pe mcp="What was the price-to-earnings ratio of Microsoft (MSFT) at the end of each fiscal year from 1996 to 2002, from FinancialModelingPrep?" %}
 
-**In June 1998, a month after the case was filed, a Microsoft share cost 65 times its yearly earnings, and in June 2002 it cost 39 times.** The ratio held up through the trial and fell in the years after the ruling, which were also the years the bubble burst for every technology company. My reading is that the case was a small part of this. Investors in 1999 paid for growth that the next decade did not bring, and the ratio kept falling long after the settlement, as I describe in [Microsoft's lost decade](/articles/microsoft-lost-decade).
+**In June 1998, a month after the case was filed, a Microsoft share cost 65 times its yearly earnings, and in June 2002 it cost 39 times.** The ratio held up for most of the trial and was much lower two years after the ruling. By then the bubble had burst for every technology company. My reading is that the case was a small part of this. Investors in 1999 paid for growth that the next decade did not bring, and the ratio kept falling long after the settlement, as I describe in [Microsoft's lost decade](/articles/microsoft-lost-decade).
 
 ## Then and Now: Google Kept Chrome
 
-A quarter of a century later the same court in Washington heard the next great American monopoly case. It was the largest monopoly case in the United States since Microsoft's. In August 2024 Judge Amit Mehta ruled that Google had kept its search monopoly illegally, above all by paying Apple and others to make it the default search engine.[^google] The government asked him to order Google to sell its Chrome browser. Alphabet's share price from the last close before the ruling:
+A quarter of a century later the same court in Washington heard the largest American monopoly case since Microsoft's. In August 2024 Judge Amit Mehta ruled that Google had kept its search monopoly illegally, above all by paying Apple and others to make it the default search engine.[^google] The government asked him to order Google to sell its Chrome browser. Alphabet's share price from the last close before the ruling:
 
 {% capture code_then_now %}
 ```python
@@ -167,7 +167,7 @@ remedies_day = close.pct_change().loc["2025-09-03"]
 
 **When Mehta ruled in September 2025 that Google could keep Chrome, Alphabet's shares rose by 9% the next day.**[^remedies] He did order Google to share some of its search data with rivals and banned exclusive deals, much as the Microsoft settlement had set rules instead of splitting the company. By the end of 2025 Alphabet's shares were close to twice their level of the day before the first ruling.
 
-In both cases the court found a monopoly kept by illegal means and then left the company whole. Alphabet's shares jumped on the day the remedy was known, while Microsoft's moved with the market on the day of its appeal, after months in which the shares had already climbed. Either way, what the court might take away moved the price more than the finding that the law had been broken. In a case like this I would watch how the share does against its own market on the days the remedy becomes clearer, because that is where the case itself shows in the price.
+In both cases the court found a monopoly kept by illegal means and then left the company whole. Alphabet's shares jumped on the day the remedy was known, while Microsoft's moved with the market on the day of its appeal, after months in which the shares had already climbed. Either way, what the court might take away moved the price more than the finding that the law had been broken. In a case like this I would watch how the shares do against their own market on the days the remedy becomes clearer, because that is where the case itself shows in the price.
 
 [^doj]: [U.S. Department of Justice, "Justice Department Files Antitrust Suit Against Microsoft for Unlawfully Monopolizing Computer Software Markets", 18 May 1998](https://www.justice.gov/archive/atr/public/press_releases/1998/1764.htm){:target="_blank"}
 [^case]: [U.S. Department of Justice, U.S. v. Microsoft Corporation: findings of fact, conclusions of law, appeal and final judgment](https://www.justice.gov/atr/cases/ms_index.htm){:target="_blank"}

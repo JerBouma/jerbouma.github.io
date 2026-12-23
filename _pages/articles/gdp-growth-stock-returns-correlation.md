@@ -30,11 +30,11 @@ cover:
 
 In 2009, the year after the collapse of Lehman Brothers, US real GDP shrank by 2.6%, the largest fall since 1946, when wartime production wound down. The S&P 500 returned 27% that year, with dividends and after inflation.
 
-Does a growing economy mean a good year for shares? Taken year by year, it hardly does. Since 1950 a year's GDP growth said almost nothing about the stock market's return in that same year, while the growth of the next year said a lot. Shares look ahead, so by the time the growth shows up in the national accounts they have usually moved already. That matters for anyone who builds a return view on a GDP forecast. Over decades, shares and the economy did grow together, and this test is only about single years. I use US real GDP from 1929 and Robert Shiller's data on the S&P 500 with dividends, both to December 2025, quarterly GDP from 1947 and sixteen countries from 1950.
+Does a growing economy mean a good year for shares? Taken year by year, hardly. Since 1950 a year's GDP growth said almost nothing about the stock market's return in that same year, while the growth of the next year said a lot. Shares look ahead, so by the time the growth shows up in the national accounts, the official GDP figures, they have usually moved already. That matters for anyone who builds a return view on a GDP forecast. Over decades, shares and the economy did grow together, and this test is only about single years. I use US real GDP (output after inflation) from 1929 and Robert Shiller's data on the S&P 500 with dividends, both to December 2025. I also look at quarterly GDP from 1947 and at sixteen countries from 1950.
 
 ## Shares Rose in Most Years the Economy Shrank
 
-The textbook link runs through profits. A share is a claim on a company's future profits, and over the long run total profits broadly follow the economy, even though earnings per share grew more slowly than GDP, as I showed in [earnings growth against GDP growth](/articles/earnings-growth-vs-gdp-growth). Eugene Fama found in 1990 that a large part of the yearly swings in US share prices can be traced to what happened to production afterwards.[^fama] If prices look ahead, a weak year for the economy doesn't have to be a weak year for shares.
+The textbook link runs through profits. A share is a claim on a company's future profits, and over the long run total profits broadly follow the economy. Earnings per share did grow more slowly than GDP, as I showed in [earnings growth against GDP growth](/articles/earnings-growth-vs-gdp-growth). Eugene Fama found in 1990 that a large part of the yearly swings in US share prices can be traced to what happened to production afterwards.[^fama] If prices look ahead, a weak year for the economy doesn't have to be a weak year for shares.
 
 Most of the years in which the US economy shrank were good years for shares:
 
@@ -64,9 +64,9 @@ print("years:", len(shrank), "shares up:", (stock_return.loc[shrank.index] > 0).
 {% endcapture %}
 {% include ft-chart.html id="gyr-shrink" src="/assets/data/article-charts.json" label="Return of the S&P 500 after inflation in each year US real GDP fell, 1930 to 2025" code=code_shrink mcp="Using US real GDP from the Global Macro Database and Shiller's real total return price of the S&P 500, what was the S&P 500's return from December to December in each year from 1930 to 2025 in which US real GDP fell, with data to 31 December 2025?" %}
 
-**In the 18 years US real GDP shrank since 1930, the S&P 500 rose after inflation in twelve.** The best of those years came at the end of a downturn. In 1933, when Franklin Roosevelt took office and closed the banks to end the banking panic, the economy was still a little smaller than the year before and shares rose by half. In 2020, the year of the pandemic lockdowns, GDP fell and shares still returned 17%.
+**In the 18 years since 1930 in which US real GDP shrank, the S&P 500 rose after inflation in twelve.** The best of those years came at the end of a downturn. In 1933, when Franklin Roosevelt took office and closed the banks to end the banking panic, the economy was still a little smaller than the year before and shares rose by half. In 2020, the year of the pandemic lockdowns, GDP fell and shares still returned 17%.
 
-Some of the losing years came early in a downturn. In 1974, during the first oil crisis, shares lost about a third while the economy had barely begun to shrink, and in 1975, with GDP still a little lower, they rose by almost as much.
+Some of the losing years came early in a downturn. In 1974, during the first oil crisis, shares lost about a third while the economy had barely begun to shrink, and in 1975, with GDP still a little lower, they won back only part of that.
 
 ## The Same Year's Growth Said Little, the Next Year's Said More
 
@@ -141,7 +141,7 @@ for quarters in range(-4, 5):
 {% endcapture %}
 {% include ft-chart.html id="gyr-lead" src="/assets/data/article-charts.json" label="Correlation of quarterly S&P 500 returns with US GDP growth from four quarters earlier to four quarters later, 1947 to 2025" code=code_lead mcp="What is the correlation between the quarterly return of Shiller's real total return price of the S&P 500 and US quarterly real GDP growth from four quarters earlier to four quarters later, from 1947 to 2025, with data to 31 December 2025?" %}
 
-**Shares moved about three times as closely with the next quarter's GDP growth as with the same quarter's.** Growth two and three quarters later still showed some link. Growth that had already happened showed none, so a weak quarter that was already in the figures didn't push shares down further.
+**Shares moved about three times as closely with the next quarter's GDP growth as with the same quarter's.** Growth two and three quarters later still showed some link. Growth that had already happened showed no positive link, so a weak quarter that was already in the figures didn't push shares down further.
 
 That fits how the figures come out. The first estimate of a quarter's GDP is published about a month after the quarter ends and is revised for years after that. By then, investors have already seen company results, jobs reports and surveys for most of the period.
 
@@ -149,7 +149,7 @@ That fits how the figures come out. The first estimate of a quarter's GDP is pub
 
 The first trap is how the year is measured. GDP is the total over a whole year, while the stock return here runs from one December to the next. If I use the average share price of each year instead, measured the same way as GDP, shares and the same year's growth do move together, and the next year no longer comes out ahead. An average over the year reaches back into the months when shares were already pricing the growth, so it picks up part of the lead. The finding that a year's growth says little about that year's return therefore only holds for returns from one year end to the next. The quarterly data still show shares moving first.
 
-The second check is other countries. From 1950 to 2020 the same pattern showed up almost everywhere:
+A second check is whether other countries show the same. From 1950 to 2020 the same pattern showed up almost everywhere:
 
 {% capture code_countries %}
 ```python
@@ -182,13 +182,13 @@ print(pd.DataFrame(rows).T.sort_values("Next year", ascending=False).round(2))
 
 **In fifteen of sixteen countries, stock returns were more closely linked to the next year's growth than to the same year's.** Japan was the one exception. Before 1950 there was no consistent lead. Those were decades of wars, hyperinflation and rougher GDP estimates, so my reading is that the lead belongs to the post-war economy and its data, and may not hold in every period.
 
-The third trap is that growth is only one of the things shares price. In 2022 the US economy grew, yet the S&P 500 lost a fifth after inflation as the Federal Reserve raised interest rates at the fastest pace in four decades. In a year when inflation or interest rates move a lot, that can outweigh anything the growth figures say.
+The other trap is that growth is only one of the things shares price. In 2022 the US economy grew, yet the S&P 500 lost a fifth after inflation as the Federal Reserve raised interest rates at the fastest pace in four decades. In a year when inflation or interest rates move a lot, that can outweigh anything the growth figures say.
 
 ## What This Means for a Macro Forecast
 
 The textbook view holds up in the data, but its timing makes it hard to use. Shares price the economy that is still to come. Since 1950 a year's stock return had almost no link with that year's GDP growth and a strong one with the next year's, and the quarterly data put the lead at about a quarter. Other countries showed the same pattern after 1950.
 
-For a strategist that means a GDP forecast for the coming year is a weak base for a return forecast for the same year. By the time the growth is in the national accounts, shares have usually moved on it. What could help is a view on growth further out than the market has priced, which is far harder to have. Series that turn earlier than GDP, such as [the yield curve](/articles/yield-curve-inversion-recession), say more about the cycle than the GDP release does, and the jobless rate turns later still, [after shares have hit bottom](/articles/stock-market-and-unemployment). Over decades, the link between shares and the economy runs through profits and how much of the growth reaches existing shareholders, which is the question in [whether fast-growing countries had better stock markets](/articles/gdp-growth-stock-returns).
+For a strategist that means a GDP forecast for the coming year is a weak base for a return forecast for the same year. By the time the growth is in the national accounts, shares have usually moved on it. What could help is a view on growth further out than the market has priced, which is far harder to have. Series that turn earlier than GDP, such as [the yield curve](/articles/yield-curve-inversion-recession), say more about the cycle than the GDP release does. The jobless rate turns later still, [after shares have hit bottom](/articles/stock-market-and-unemployment). Over decades, the link between shares and the economy runs through profits and how much of the growth reaches existing shareholders, which is the question in [whether fast-growing countries had better stock markets](/articles/gdp-growth-stock-returns).
 
 [^fama]: [Eugene F. Fama, Stock Returns, Expected Returns, and Real Activity, Journal of Finance, 1990](https://doi.org/10.1111/j.1540-6261.1990.tb02428.x){:target="_blank"}
 

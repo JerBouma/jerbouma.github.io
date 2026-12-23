@@ -23,13 +23,13 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In the summer of 2015 the British government paid back the last of its consols, a loan it had never been obliged to repay. The stock went back to debt first issued in 1752, when George II was on the throne, and for all the years in between its holders had collected their interest from the Bank of England, as the crowd in the painting above is doing in the nineteenth century.[^repaid] Nobody had been promised their money back, only the interest, for as long as the government chose to pay it.
+In the summer of 2015 the British government paid back the last of its consols, a loan it had never been obliged to repay. The stock went back to debt first issued in 1752, when George II was on the throne, and for all the years in between its holders had collected their interest from the Bank of England, as the nineteenth-century crowd in the painting above is doing.[^repaid] Nobody had been promised their money back, only the interest, for as long as the government chose to pay it.
 
-What does it pay to lend to a government forever, and who loses when it goes wrong? A consol is the simplest long bond there is: a fixed amount of interest and nothing else, so its price shows what a change in interest rates or prices does to a promise that runs for decades. I follow it through the Bank of England's yearly data from the early 1700s to 2015, and then through the long British government bonds that took its place.
+What does it pay to lend to a government forever, and who loses when it goes wrong? A consol is the simplest long bond there is: a fixed amount of interest and nothing else, so its price shows what a change in interest rates or inflation does to a promise that runs for decades. I follow it through the Bank of England's yearly data from the early 1700s to 2015, and then through the long British government bonds that took its place.
 
 ## A Loan That Never Had to Be Repaid
 
-A consol, short for consolidated annuity, paid a fixed interest on its nominal amount every year. The government could buy it back at that nominal amount whenever it wished, but it never had to. Its yield is therefore simply the yearly interest divided by the price. The yield over three centuries, in which only the last part looks different:
+A consol, short for consolidated annuity, paid a fixed interest every year on its nominal amount, the sum printed on the stock. The government could buy it back at that nominal amount whenever it wished, but it never had to. Its yield is therefore simply the yearly interest divided by the price. The yield over three centuries, in which only the last part looks different:
 
 {% capture code_yield %}
 ```python
@@ -51,7 +51,7 @@ record = consols.idxmax(), consols.max()
 
 **For two and a half centuries, lending to Britain forever paid about 3.5% a year.**
 
-The line barely moves for most of that time. The early 1700s were dearer, while the government borrowed heavily for the War of the Spanish Succession, and the highest point of the long calm came in 1798, in the war with revolutionary France. Even then the yield stayed below 6%.
+The line barely moves for most of that time. Borrowing was dearer in the early 1700s, while the government borrowed heavily for the War of the Spanish Succession, and the highest point of the long calm came in 1798, in the war with revolutionary France. Even then the yield stayed below 6%.
 
 ## Wars Were Paid For by Selling Cheap
 
@@ -82,7 +82,7 @@ highest_price = price.idxmax(), price.max()
 
 Britain paid for its wars largely by borrowing, and every year of fighting brought new loans that buyers would only take at a lower price, as during the American War of Independence a few years earlier. A government that sells its stock at half the nominal amount promises to pay interest on roughly twice the money it receives. That is a simplification, since the loans of those years came in several forms, but it explains why the debt that Britain carried after the defeat of Napoleon in 1815 was so large on paper.
 
-In peace the price climbed back to about £100 by the middle of the nineteenth century, and there it met a ceiling. The government had the right to repay consols at £100, so nobody would pay much more than that. When the price did go above £100 in the 1880s, the chancellor George Goschen used that right. His conversion of 1888 replaced the 3% consols with a stock that paid less, and from 1903 that was the 2.5% Consolidated Stock which lasted until 2015. So the holder carried the full loss when interest rates rose, and the borrower took most of the gain when they fell.
+In peace the price climbed back to about £100 by the middle of the nineteenth century, and there it met a ceiling. The government had the right to repay consols at £100, so nobody would pay much more than that. When the price did go above £100 in the 1880s, the chancellor George Goschen used that right. His conversion of 1888 replaced the 3% consols with a stock that paid less. From 1903 it paid 2.5%, and as the 2.5% Consolidated Stock it lasted until 2015. So the holder carried the full loss when interest rates rose, and the borrower took most of the gain when they fell.
 
 ## Under the Gold Standard, a High Bank Rate Would Pass
 
@@ -159,7 +159,7 @@ loss_for_one_point = 2.5 / (consols[1946] + 0.01) / (2.5 / consols[1946]) - 1
 
 **A holder who bought in 1946 and put every interest payment back into consols had lost about four fifths of their buying power by 1974.**
 
-This time the cause was prices. Inflation in Britain picked up from the 1960s, and by 1974, a year after the oil price had quadrupled, the consol yield was higher than at any time in its history and £100 nominal sold for less than £20. The falls in the wars had been large too, but everybody could see why they happened, and the price came back once the fighting stopped. This one came in peacetime, from a rise in prices that a yield of just over 2.5% had left no room for.
+This time the cause was inflation. Inflation in Britain picked up from the 1960s, and by 1974, a year after the oil price had quadrupled, the consol yield was higher than at any time in its history and £100 nominal sold for less than £20. The falls in the wars had been large too, but everybody could see why they happened, and the price came back once the fighting stopped. This one came in peacetime, from a rise in prices that a yield of just over 2.5% had left no room for.
 
 The price of 1946 never returned while the stock was traded. What saved the patient holder was the interest: at a yield of 15% every pound of it bought almost six times as much stock as in 1946, and from the mid-1970s the value with interest reinvested started to rise. It took until 1998, more than half a century after the start, before that holder had the buying power of 1946 again. Someone who had spent the interest never got there.
 
@@ -236,11 +236,11 @@ end_of_2025 = close_2025.iloc[-1], close_2025.iloc[-1] / close_2025.max() - 1
 
 **From its high in the first weeks of the pandemic, the fund lost more than half of its price in three and a half years.**
 
-Then inflation returned, and the Bank of England raised its rate again and again. In the last days of September 2022 the selling of long gilts became so disorderly that the Bank stepped in to buy them for a while, to keep the problem from spreading through the financial system.[^boe] The price kept falling into 2023, and long gilts fell once more in 2025, when the fund set a new low early that September, about 60% below its high of March 2020. In December 2025 it closed the year at about £36, almost exactly where it had been at the low of October 2023.
+Inflation had returned, and the Bank of England raised its rate again and again. In the last days of September 2022 the selling of long gilts became so disorderly that the Bank stepped in to buy them for a while, to keep the problem from spreading through the financial system.[^boe] The price kept falling into 2023, and long gilts fell once more in 2025, when the fund set a new low early that September, about 60% below its high of March 2020. In December 2025 it closed the year at about £36, almost exactly where it had been at the low of October 2023.
 
-The mechanism is the one of 1946, and a government that borrows this way gets the other side of the deal. It never has to find the money to repay, which is what Mexico lacked in 1994 [when its dollar-linked bills fell due within months](/articles/tequila-crisis-1994), and the whole cost of a rise in rates or prices lands on the lender.
+The mechanism is the one of 1946. A government that borrows with consols gets the other side of the deal: it never has to find the money to repay. Money to repay is what Mexico lacked in 1994 [when its dollar-linked bills fell due within months](/articles/tequila-crisis-1994), With a consol, the whole cost of a rise in rates or prices lands on the lender.
 
-For a professional, the consol is a reason to set the yield of any long bond against the inflation that could come, because the price alone may never make good a loss. The £100 paid back in 2015 bought only a few percent of what the same money had bought in 1946.
+For a professional, the lesson of the consol is to weigh the yield of any long bond against the inflation that could come, because the price alone may never win back a loss. The £100 paid back in 2015 bought only a few percent of what the same money had bought in 1946.
 
 [^repaid]: [HM Treasury, repayment of £2.6 billion historical debt to be completed by government, 27 March 2015](https://www.gov.uk/government/news/repayment-of-26-billion-historical-debt-to-be-completed-by-government){:target="_blank"}
 [^first]: [HM Treasury, Chancellor to repay part of our First World War debt, 31 October 2014](https://www.gov.uk/government/news/chancellor-osborne-to-repay-part-of-our-first-world-war-debt){:target="_blank"}

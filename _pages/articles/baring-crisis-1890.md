@@ -92,7 +92,7 @@ output_per_person = data["Output per person"].loc["1880":"1900"]
 
 **In four years the government's debt went from a fifth of the economy to more than the whole of it.**
 
-New borrowing explains only part of that rise. Most of the debt was owed in pounds or in gold, and the economy that had to carry it earned paper pesos, so every fall of the peso made the same debt larger. That is my reading of the series, since the data shows the rise and not its parts. For the people of Argentina it meant a deep recession, and output per person fell by about a fifth in two years before it came back.
+New borrowing explains only part of that rise. From 1889 to 1891 the peso lost about half its value against the dollar, which was tied to gold, while the debt counted in dollars grew by a little over a quarter. Most of the debt was owed in pounds or in gold, and the economy that had to carry it earned paper pesos, so every fall of the peso made the same debt larger. For the people of Argentina it meant a deep recession, and output per person fell by about a fifth in two years before it came back.
 
 ## Lidderdale Had a Week to Decide
 
@@ -222,7 +222,7 @@ That is why I would look at two things when a bank or a borrower is in trouble: 
 
 ### Data and method
 
-**Source:** the British series are from the Bank of England's "[A millennium of macroeconomic data for the UK](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}" (Thomas and Dimsdale, version 3.1), yearly from 1870 to 1900. The imports, exports, government debt and real GDP per person of Argentina, yearly from 1880 to 1905, and its sovereign debt crises from 1800 to 2014 are from the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} (Müller, Xu, Lehbib and Chen, 2025). The FTSE 100 and the Nikkei 225 are daily closing prices from FinancialModelingPrep, from 4 January 1995 to 31 December 2025.
+**Source:** the British series are from the Bank of England's "[A millennium of macroeconomic data for the UK](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}" (Thomas and Dimsdale, version 3.1), yearly from 1870 to 1900. The imports, exports, government debt and real GDP per person of Argentina, yearly from 1880 to 1905, its sovereign debt crises from 1800 to 2014, and the exchange rate and debt behind the comparison in dollars for 1889 and 1891 are from the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} (Müller, Xu, Lehbib and Chen, 2025). The FTSE 100 and the Nikkei 225 are daily closing prices from FinancialModelingPrep, from 4 January 1995 to 31 December 2025.
 
 **How the series is built:** the millennium dataset gives one value per year. Its Bank Rate series used here is the average over the calendar year, and its share price index joins several historical indices of shares in London. The Global Macro Database combines historical sources into one series per country. Its crisis variable takes the dates of Laeven and Valencia from 1970 and those of Reinhart and Rogoff before that, and marks only the first year of a crisis.
 

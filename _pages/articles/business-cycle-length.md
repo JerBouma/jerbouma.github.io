@@ -30,7 +30,7 @@ cover:
 
 The US expansion that began in June 2009, at the end of the financial crisis, lasted until February 2020, when the pandemic reached America. At almost eleven years it is the longest in the record of the National Bureau of Economic Research, which starts in 1854. The shortest, after the First World War, lasted ten months.
 
-How long is a business cycle? There is no standard length. From one low point of the economy to the next, the 34 US cycles since 1854 lasted about five years on average, but some took two years and others almost eleven. After the Second World War the expansions grew much longer, and once one had run for three years its age said little about when it would end. That matters for anyone who builds a recession into a forecast or a stress test, because it says how often to expect one. The early dates were drawn in a different way from the later ones, which makes part of the change look larger than it was. I use the NBER's recession dates from 1854 to 2025 and the real GDP of nine economies from 1871 to 2025.
+How long is a business cycle? There is no standard length. From one low point of the economy to the next, the 34 US cycles since 1854 lasted about five years on average, but some took two years and others almost eleven. After the Second World War the expansions grew much longer, and once one had run for three years its age said little about when it would end. That matters for anyone who builds a recession into a forecast or a stress test, because it says how often to expect one. The early dates were drawn in a different way from the later ones, which makes part of the change look larger than it was. I use the NBER's recession dates from 1854 to 2025 and the real GDP (output adjusted for inflation) of nine economies from 1871 to 2025.
 
 ## Cycles Never Had a Fixed Length
 
@@ -99,7 +99,7 @@ print(recession.loc["1854-12":"1945-12"].mean(), recession.loc["1946-01":"2025-1
 {% endcapture %}
 {% include ft-chart.html id="bcl-share" src="/assets/data/article-charts.json" label="Share of the previous ten years the US spent in recession, 1864 to 2025" code=code_share mcp="Using the NBER recession indicator, what share of months was the United States in recession from December 1854 to December 1945, and from January 1946 to December 2025?" %}
 
-**Up to the end of 1945 the US was in recession about four months in ten, and after it about one month in eight.** The worst decade ended in the early 1880s and held most of the long slump of the 1870s. The calmest came after the mid-1980s, the years of the [Great Moderation](/articles/great-moderation), when the expansions of the 1980s and 1990s ran for about eight and ten years.
+**Up to the end of 1945 the US was in recession about four months in ten, and after it about one month in eight.** The worst ten years ended in the early 1880s and took in most of the long slump of the 1870s. The calmest ten years ran to 2019 and had no recession at all. The years after the mid-1980s, known as the [Great Moderation](/articles/great-moderation), were calm as well: the expansions of the 1980s and 1990s ran for about eight and ten years.
 
 Why the change came is less clear than the change itself. Glenn Rudebusch of the San Francisco Fed points to policy after the war, starting with the Employment Act of 1946, which made the government responsible for keeping employment high.[^rudebusch] Others point to an economy that moved from farms and factories to services, or to deposit insurance, which ended the bank runs that turned many early slowdowns into recessions. The dates show when the change came, but not which of these caused it.
 
@@ -143,7 +143,7 @@ for name, group, extra in [("Before 1945", lengths[lengths.index < pd.Period("19
 {% endcapture %}
 {% include ft-chart.html id="bcl-age" src="/assets/data/article-charts.json" label="Chance that a US expansion ended within the next year, by its age, before and after 1945" code=code_age mcp="Using the NBER recession indicator, how many months did each US expansion last from 1854 to 2025, counted from the month after a trough to the next peak?" %}
 
-**After 1945, an expansion of three years or more ended within the next year about one time in four, however old it was.** Before the war, an expansion that had passed its first year ended within the next one about half the time, so post-war expansions were far less likely to end at every age.
+**After 1945, an expansion of three years or more ended within the next year about one time in four, however old it was.** Before the war, an expansion that had passed its first year ended within the next one about half the time, so once past their first year, post-war expansions were far less likely to end at every age.
 
 Rudebusch put it this way: "Like Peter Pan, recoveries appear to never grow old." His test found that before the war the chance of ending rose with age, and that after it there was no clear evidence that it did.[^rudebusch] With only twelve post-war expansions, that is as much as the record can say. The expansion that began in April 2020 had lasted almost six years by December 2025, a little longer than the post-war average.
 
@@ -151,9 +151,9 @@ Rudebusch put it this way: "Like Peter Pan, recoveries appear to never grow old.
 
 ### The Early Dates Count Slowdowns as Recessions
 
-The NBER published its first dates in 1929, so the early ones were drawn long after the events, from whatever data had survived.[^nber] Christina Romer showed in 1994 that those early turning points were drawn from data with the long-run growth removed, so a mere slowdown in a fast-growing economy could count as a recession. The later dates were not drawn that way.[^romer] Measuring both periods the same way, she found that recessions "have not become shorter, less severe, or less persistent" between the years before the First World War and those after the Second. "Expansions, however, have become longer."
+The NBER published its first dates in 1929, so the early ones were drawn long after the events, from whatever data had survived.[^nber] Christina Romer showed in 1994 that the data behind those early turning points had the long-run growth taken out of it, so a mere slowdown in a fast-growing economy could count as a recession. The later dates were not drawn that way.[^romer] Measuring both periods the same way, she found that recessions "have not become shorter, less severe, or less persistent" between the years before the First World War and those after the Second. "Expansions, however, have become longer."
 
-Output points the same way. In most of the years before 1914 that the NBER dates put largely in recession, US real GDP still grew. And across nine large economies, output fell about half as often after 1950 as before 1914:
+GDP figures point the same way. In most of the years before 1914 that the NBER dates put largely in recession, US real GDP still grew. And across nine large economies, output fell about half as often after 1950 as before 1914:
 
 {% capture code_gdp %}
 ```python
@@ -193,13 +193,13 @@ For the US alone the change is small, from about one year in six to one in eight
 
 The post-war averages rest on twelve cycles, and one short or long expansion moves them by months. The dates also count every recession the same, so the two months of the pandemic in 2020 weigh as much as the year and a half of the financial crisis.
 
-Next to that, the dates are known only long after the fact. The NBER announced its turning points from four months to almost two years after they happened.[^nber] A backtest that uses the dates as if they were known at the time looks ahead, and an expansion's age is only known for certain once the committee has said it ended.
+Next to that, the dates are known only long after the fact. The NBER announced its turning points from four months to almost two years after they happened.[^nber] A backtest that uses the dates as if they were known at the time relies on information nobody had yet, and an expansion's age is only known for certain once the committee has said it ended.
 
 ## What This Means for a Recession Assumption
 
 Recessions are a normal part of the economy, and nothing in the record says the cycle has gone away. Since 1945 the US has had one about every six years on average, and an expansion did not become more likely to end once it was older than three years.
 
-For a scenario set, a stress test or an asset-liability model, that argues for a recession probability per year that stays about the same as an expansion ages. **After the war, the age of an expansion said little about when it would end, so a warning has to come from the data itself.** The series that did give warnings, such as an [inverted yield curve](/articles/yield-curve-inversion-recession), came with false alarms of their own, and the dates that judge them come months late.
+For a scenario set, a stress test or an asset-liability model, that argues for a recession probability per year that stays about the same as an expansion ages. **After the war, the age of an expansion said little about when it would end, so a warning has to come from the data itself.** The indicators that did give warnings, such as an [inverted yield curve](/articles/yield-curve-inversion-recession), came with false alarms of their own, and the dates used to judge them come months late.
 
 What would change the finding is a run of expansions that end at about the same age, or the short expansions of before the war coming back. The series to watch is the NBER's own record of expansion lengths, keeping in mind how late it is published.
 

@@ -26,11 +26,11 @@ cover:
 
 In the last weeks of 1991 the Soviet Union was coming apart, and Boris Yeltsin's Russia was about to inherit its shops. They were mostly empty. Prices were still set by the state, and even after a large one-off increase in the spring of 1991 people held far more roubles than there were goods to buy, so they kept them in drawers and savings books and stood in line for whatever arrived. On 3 December Yeltsin signed a decree that from 2 January 1992 most prices would be set by supply and demand.[^decree] Only energy and a short list of basic goods and services kept a price set by the state. His deputy prime minister for the economy, Yegor Gaidar, an economist of 35, was to make it work.
 
-What happens when a country frees most of its prices on one day, with far more money around than goods? In Russia prices more than tripled in the first month, and then kept rising for four years, because the central bank went on printing money for the state factories. This is the story of those years: what the jump did to prices, to people's savings, to the rouble and to output. I follow it with the Global Macro Database, the OECD and the Bank for International Settlements, from 1985 to 2025.
+What happens when a country frees most of its prices on one day, with far more money around than goods? In Russia prices more than tripled in the first month, and then kept rising for four years, because the central bank went on printing money for the state factories. This is the story of what those years did to prices, to people's savings, to the rouble and to output. I follow it with the Global Macro Database, the OECD and the Bank for International Settlements, from 1985 to 2025.
 
 ## Prices Tripled in a Month and Kept Rising
 
-Economists called the extra money the monetary overhang. Freeing prices would let them rise until the roubles people held matched the goods in the shops, and then the shops would fill again. A second decree at the end of January allowed anyone to trade, which put people on the pavements selling whatever they had. David Lipton and Jeffrey Sachs, who advised the government, wrote that by the spring goods were flowing through the shops again rather than through the black market.[^lipton] The first jump was larger than nearly anyone had expected, and the rises that followed were not small either:
+Economists called the extra money the monetary overhang. Once prices were free, they would rise until the roubles people held matched the goods in the shops, and then the shops would fill again. A second decree at the end of January allowed anyone to trade, and people soon stood on the pavements selling whatever they had. David Lipton and Jeffrey Sachs, who advised the government, wrote that by the spring goods were flowing through the shops again rather than through the black market.[^lipton] The first jump was larger than nearly anyone had expected, and the rises that followed were not small either:
 
 {% capture code_prices %}
 ```python
@@ -55,15 +55,15 @@ to_2025 = inflation.loc["1985":"2025"]
 
 **On average, prices in 1992 were about 17 times as high as in 1991.**
 
-January alone brought a rise of about 245%.[^lipton] After that the monthly rises slowed to about a tenth by the summer, far more than most countries saw in a whole year. Then they picked up again in the autumn and stayed at about a fifth a month through most of 1993. A one-time jump should have stopped once the extra money had been soaked up, so something kept adding new roubles.
+January alone brought a rise of about 245%.[^lipton] After that the monthly rises slowed to about a tenth by the summer, far more than most countries saw in a whole year. Then they picked up again in the autumn and stayed at about a fifth a month through most of 1993. A one-time jump should have stopped once higher prices had soaked up the extra money, so something must have kept adding new roubles.
 
 The rises came down slowly over the following years. In 1996 prices still rose by close to half, and the next big rise came with the [default of 1998](/articles/russia-1998-default). In 2025 Russian prices rose by 8.7% on average.
 
 ## The Central Bank Kept the Money Coming
 
-Freeing prices was one half of the plan. The other half was to stop creating new money, and that half went wrong. The state factories had lost their customers and their subsidies at once, and instead of paying each other they simply ran up debts to their suppliers. Their managers and the parliament argued that the economy was short of money, and the central bank agreed. In July 1992 Viktor Gerashchenko, who had run the Soviet state bank, became its head. From July to September alone the new loans to banks and firms were larger than all the base money that had existed at the start of July.[^lipton]
+Freeing prices was one half of the plan. The other half was to stop creating new money, and that half went wrong. The state factories had lost their customers and their subsidies at once, and instead of paying each other they simply ran up debts to their suppliers. Their managers and the parliament argued that the economy was short of money, and the central bank agreed. In July 1992 Viktor Gerashchenko, who had run the Soviet state bank, became its head. From July to September alone, the new loans to banks and firms were larger than all the base money that had existed at the start of July.[^lipton] Base money is the money the central bank itself creates, as cash and as the reserves that banks hold with it.
 
-Those loans were also very cheap. The rate at which the central bank lent, its refinancing rate, against the rise in prices over the previous twelve months:
+Those loans were also very cheap. The central bank's lending rate, called the refinancing rate, for years stayed far below the rise in prices over the previous twelve months:
 
 {% capture code_rate %}
 ```python
@@ -93,11 +93,11 @@ yearly = yearly.loc["1992":"2000"]
 
 **Until late 1995 a loan from the central bank cost less than the rise in prices.**
 
-At the start of 1993 the bank lent at 80% a year while prices had risen more than ninefold over the year before. Whoever borrowed roubles and bought goods with them came out far ahead, and whoever held roubles paid for it. Lipton and Sachs warned in the autumn of 1992 that this credit put Russia at real risk of hyperinflation.[^lipton] Gaidar left the government in December 1992, and the loans went on. The rate only rose above inflation in November 1995, once the government had begun to borrow from investors and the central bank no longer paid for the budget.
+At the start of 1993 the bank lent at 80% a year, while prices had risen more than ninefold over the previous twelve months. Whoever borrowed roubles and bought goods with them came out far ahead, and whoever held roubles paid for it. Lipton and Sachs warned in the autumn of 1992 that this credit put Russia at real risk of hyperinflation.[^lipton] Gaidar left the government in December 1992, and the loans went on. The rate only rose above inflation in November 1995, once the government had begun to borrow from investors and the central bank no longer paid for the budget.
 
 ## Savings Were Gone Within Two Years
 
-For a Russian family in 1991 saving meant cash at home or a book at Sberbank, the state savings bank. There were no shares or funds to buy. Those savings had been built up over a working life with prices that did not move. What 1,000 roubles of 1991 bought in the years after:
+For a Russian family in 1991 saving meant cash at home or a book at Sberbank, the state savings bank. There were no shares or funds to buy. People had built up those savings over a working life in which prices hardly moved. This is what 1,000 roubles of 1991 could buy in the years after:
 
 {% capture code_savings %}
 ```python
@@ -120,13 +120,13 @@ buys = (1000 / level).loc["1988":"2000"]
 
 **By 1993, 1,000 roubles saved in 1991 bought what 6 roubles had bought in 1991.**
 
-Savings books paid interest, but far less than prices rose, so a deposit lost nearly as much as cash. By the government's own count, all the currency, the reserves of the banks and the household deposits at Sberbank together were worth about $8 billion at the market rate in September 1992, in a country of close to 150 million people.[^lipton]
+Savings books paid interest, but far less than the rise in prices, so a deposit lost nearly as much as cash. By the government's own count, all the currency, the reserves of the banks and the household deposits at Sberbank together were worth about $8 billion at the market rate in September 1992, in a country of close to 150 million people.[^lipton]
 
 This is also how the overhang disappeared. West Germany had cancelled most of its old money in the [currency reform of 1948](/articles/german-currency-reform-1948). In Russia nobody took the roubles away, and prices rose until they were worth almost nothing. In effect, the savings of households paid for the loans to the factories. It taught many Russians to keep what they saved in dollars, a habit that stayed long after the prices had calmed down.
 
 ## The Rouble Fell for Three Years, Then Held
 
-On 1 July 1992 the central bank brought the different rates of the rouble together into one official rate,[^lipton] and from then on anyone could follow the value of the currency on the exchange in Moscow. Roubles per dollar:
+On 1 July 1992 the central bank brought the different rates of the rouble together into one official rate,[^lipton] and from then on anyone could follow the value of the currency on the exchange in Moscow. It took more and more roubles to buy a dollar:
 
 {% capture code_rouble %}
 ```python
@@ -152,11 +152,11 @@ real_rate = real_rate.loc["1990":"2000"]
 
 The worst day came on 11 October 1994, when the rouble lost 27% in one day of trading before the central bank stepped in.[^rferl] Russians called it Black Tuesday. In 1995 the government changed course. It stopped asking the central bank to pay for the deficit, borrowed from investors instead, and in July 1995 it set a band within which the rouble could move against the dollar.[^band] Inflation came down to about 3% a month by the end of that year.
 
-Even so, the rouble fell less than Russian prices rose. In 1992 it had fallen so far that Russian goods were very cheap for foreigners, and by 1997 the rise in prices had made them about seven times as dear again, measured against the currencies and prices of Russia's trading partners. That dearer rouble and the borrowing that held it up were what gave way in the default of 1998.
+Still, Russian goods did not stay cheap for foreigners. In 1992 the rouble had fallen so far that they were very cheap. In the years after, prices in Russia rose much faster than the rouble fell, and by 1997 its goods were about seven times as dear as in 1992, compared with those of its trading partners. That dearer rouble, and the borrowing that held it up, gave way in the default of 1998.
 
 ## Output Fell for Seven Years
 
-The jump in prices was not the only shock of those years. Russia lost the rest of the Soviet Union as a market, the army stopped buying, and factories that had been built to supply a planned economy found that no one wanted what they made. Output per person, with 1989 at 100:
+The jump in prices was not the only shock of those years. Russia also lost the rest of the Soviet Union as a market, the army stopped buying, and factories that had been built to supply a planned economy found that no one wanted what they made. The fall in output per person was deep and long:
 
 {% capture code_output %}
 ```python
@@ -187,7 +187,7 @@ Unemployment rose slowly for such a fall, to about one in eight by 1999. Many fi
 
 ## Then and Now: Argentina Freed Its Prices in December 2023
 
-Three decades later another government took the same step. Javier Milei became president of Argentina on 10 December 2023, with monthly inflation above a tenth, price controls on many goods and an official exchange rate at which the peso was worth far more than on the street. Two days later his economy minister, Luis Caputo, announced that the official rate would go to 800 pesos to the dollar.[^batimes] On 20 December a decree scrapped the supply law under which the state had been able to set maximum prices.[^dnu] The International Monetary Fund expected the end of the price controls and the cheaper peso to push up prices at first, and noted that the government had committed to end the central bank's lending to the state.[^imf] Prices made one large jump and then slowed month by month:
+Three decades later another government took the same step. Javier Milei became president of Argentina on 10 December 2023, with monthly inflation above a tenth, price controls on many goods and an official exchange rate at which the peso was worth far more than on the street. Two days later his economy minister, Luis Caputo, announced that the official rate would go to 800 pesos to the dollar, which made the peso worth far less.[^batimes] On 20 December a decree scrapped the supply law under which the state had been able to set maximum prices.[^dnu] The International Monetary Fund expected the end of the price controls and the cheaper peso to push up prices at first, and noted that the government had committed to end the central bank's lending to the state.[^imf] Prices made one large jump and then slowed month by month:
 
 {% capture code_then_now %}
 ```python
@@ -211,7 +211,7 @@ peso = peso.loc["2023-01-01":"2025-12-31"]
 
 **Prices in Argentina rose by a quarter in December 2023, and by May 2024 the monthly rise was down to about 4%.**
 
-I think the difference with Russia lies in the second half of the plan. Argentina's government promised up front to stop paying for its budget with new money, and in the months after the jump the rises in prices kept getting smaller, where Russia's picked up again within a year. Over the whole of 2025 Argentine prices rose by about a third, a lot by most standards and very little next to the more than 200% of two years before. Russia's jump of January 1992 was followed by four years of high inflation, because the money kept coming.
+I think the difference with Russia lies in the second half of the plan. Argentina's government promised up front to stop paying for its budget with new money, and in the months after the jump the rises in prices kept getting smaller. In Russia they picked up again within a year. Over the whole of 2025 Argentine prices rose by about a third. That is a lot by most standards, but very little next to the more than 200% of two years before. Russia's jump of January 1992 was followed by four years of high inflation, because the money kept coming.
 
 The series to watch in such an episode is the monthly rise in prices in the months after the jump. If it falls back quickly, the jump was the one-time correction it was meant to be. If it stays high, as it did in Russia in 1992 and 1993, someone is still printing the money, and the central bank's lending is the place to look.
 

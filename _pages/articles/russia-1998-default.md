@@ -205,7 +205,7 @@ The cheap rouble made goods from abroad too expensive for most Russians, and Rus
 
 ## Then and Now: In 2014 Oil Fell Further and Russia Did Not Default
 
-Sixteen years later the oil price fell even further than in 1998, and the rouble was [not the only oil exporter's currency to fall](/articles/oil-price-crash-2014). This time it was allowed to go from the start:
+Sixteen years later the oil price fell even further than in 1998, and the rouble was [not the only oil exporter's currency to fall](/articles/oil-price-crash-2014). This time the Bank of Russia gave way much sooner. It let the band for the rouble shift as it sold dollars, and in November 2014 it dropped the band and let the rouble float.[^cbr] Oil, the rouble, reserves and debt around those years:
 
 {% capture code_then_now %}
 ```python
@@ -254,6 +254,7 @@ In 1998 a falling oil price met a fixed exchange rate, reserves of two months of
 [^kpu]: [Homi Kharas, Brian Pinto and Sergei Ulatov, An Analysis of Russia's 1998 Meltdown (Brookings Papers on Economic Activity, 2001)](https://www.brookings.edu/articles/an-analysis-of-russias-1998-meltdown-fundamentals-and-market-signals/){:target="_blank"}
 [^chiodo]: [Abbigail Chiodo and Michael Owyang, A Case Study of a Currency Crisis: The Russian Default of 1998 (Federal Reserve Bank of St. Louis Review, 2002)](https://ideas.repec.org/a/fip/fedlrv/y2002inovp7-18nv.84no.6.html){:target="_blank"}
 [^imf]: [International Monetary Fund, press release 98/31 of 20 July 1998](https://www.imf.org/en/News/Articles/2015/09/14/01/49/pr9831){:target="_blank"}
+[^cbr]: [Bank of Russia, history of its monetary and exchange rate policy](https://www.cbr.ru/eng/dkp/about_inflation/history/){:target="_blank"}
 
 ### Data and method
 

@@ -4,7 +4,7 @@ seo_title: "Compare ETFs in Python: Holdings, Costs and Overlap"
 date: 2028-01-04 15:00:00 +0100
 last_modified_at: 2028-01-04
 permalink: /articles/compare-etfs-holdings-costs-and-overlap
-excerpt: "VOO and VTI share 89% of their holdings, and a total market fund of 3,449 companies is as concentrated as about 59 equally weighted ones. Four worked examples in Python with the costs, holdings, sector weights and overlap of US stock ETFs."
+excerpt: "VOO and VTI share 89% of their holdings, and a total market fund of about 3,400 companies is as concentrated as about 59 equally weighted ones. Four worked examples in Python with the costs, holdings, sector weights and overlap of US stock ETFs."
 description: "Compare ETFs in Python: expense ratio and tracking difference, the largest holdings, sector weights and the overlap between two funds, for VOO, VTI, QQQ, SPY and SCHD."
 layout: single
 classes: wide-sidebar article-document
@@ -16,7 +16,7 @@ share: true
 standfirst: "Two ETFs with different names can hold mostly the same companies, and two that follow the same index can cost different amounts. In Python, what a fund costs, what it holds and how much it shares with another fund are each one method call."
 key_points:
   - "Over 2016 to 2025, SPY returned about 0.10% a year less than the S&P 500 with dividends, against 0.03% for IVV and VOO. That gap is close to what each fund charges."
-  - "VTI holds 3,449 companies, but its ten largest make up a third of it, and by weight it is as concentrated as about 59 equally weighted companies."
+  - "VTI holds about 3,400 companies, but its ten largest make up a third of it, and by weight it is as concentrated as about 59 equally weighted companies."
   - "VOO and VTI share 89% of their holdings, so owning both adds little. SCHD shares less than a tenth with either."
 image: /assets/images/articles/compare-etfs-holdings-costs-and-overlap/cover.jpg
 cover:
@@ -28,7 +28,7 @@ cover:
   creator: "Caravaggio"
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
-Vanguard's S&P 500 fund (VOO) and its total US stock market fund (VTI) look like two different choices. One holds about 500 companies and the other almost 3,500. Yet 89% of the two portfolios is the same, because the largest companies weigh so much in both that the extra 3,000 small ones hardly change the mix.
+Vanguard's S&P 500 fund (VOO) and its total US stock market fund (VTI) look like two different choices. One holds about 500 companies and the other about 3,400. Yet 89% of the two portfolios is the same, because the largest companies weigh so much in both that the extra 3,000 small ones hardly change the mix.
 
 How do you compare ETFs before you buy one, or before you add a second? The fund's name and its index say little about what you actually own. With the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, the cost, the holdings, the sector weights and the overlap between funds are each one method call for as many funds as you like. Below are four worked examples for US stock ETFs, followed by a section on where holdings data can give the wrong picture. The holdings are as published in December 2026, and the returns run to 31 December 2025.
 
@@ -177,7 +177,7 @@ concentration = toolkit.etf.get_concentration(merge_share_classes=True)
 {% endcapture %}
 {% include ft-chart.html id="etfhow-holdings" src="/assets/data/article-charts.json" label="The ten largest holdings" code=code_holdings mcp="What are the ten largest holdings of VOO, VTI and SCHD by weight, with the share classes of one company (such as GOOGL and GOOG) merged, and what are the number of holdings, the weight of the ten largest and the effective number of holdings of each fund?" %}
 
-VTI holds 3,449 companies and VOO 510, yet the ten largest make up a third or more of both. Apple alone is 7 to 8% of both. SCHD holds 99 companies in more even weights, led by Procter & Gamble at 4.8%.
+VTI holds about 3,400 companies and VOO 500, yet the ten largest make up a third or more of both. Apple alone is 7 to 8% of both. SCHD holds 99 companies in more even weights, led by Procter & Gamble at 4.8%.
 
 The concentration call measures the same thing with one number, the effective number of holdings: how many equally weighted companies would give the same concentration. For VTI it is about 59 and for VOO about 46. A fund of thousands of stocks weighted by market value is in practice a fund of its few dozen largest.
 

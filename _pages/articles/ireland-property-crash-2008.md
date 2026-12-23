@@ -127,7 +127,7 @@ private = private.loc["1995Q1":"2014Q4"]
 current_account = economics.get_current_account_balance_to_gdp_ratio(countries="Ireland")
 ```
 {% endcapture %}
-{% include ft-chart.html id="ie-credit" src="/assets/data/article-charts.json" label="Household debt as a percentage of GDP in Ireland, Spain and the United States from 2002 to 2014, and the debt of households and non-financial companies together from 1995 to 2014" code=code_credit mcp="What was total credit to households as a share of GDP in Ireland, Spain and the United States in each quarter from the first quarter of 2002 to the fourth quarter of 2014 according to the BIS, and what was total credit to the private non-financial sector in the same countries from the first quarter of 1995?" %}
+{% include ft-chart.html id="ie-credit" src="/assets/data/article-charts.json" label="Household debt as a percentage of GDP in Ireland, Spain and the United States from 2002 to 2014, and the debt of households and non-financial companies together from 1995 to 2014" code=code_credit mcp="What was total credit to households as a share of GDP in Ireland, Spain and the United States in each quarter from the first quarter of 2002 to the fourth quarter of 2014 according to the BIS, and what was total credit to the private non-financial sector in the same countries from the first quarter of 1995, and what was the current account balance of Ireland as a share of GDP in each year from 2005 to 2007 according to the Global Macro Database?" %}
 
 **In five years Irish households went from owing about half of a year's GDP to owing almost all of it.**
 
@@ -248,7 +248,7 @@ debt = debt.loc["2008Q1":"2024Q4"]
 current_account = economics.get_current_account_balance_to_gdp_ratio(countries="China")["China"]
 ```
 {% endcapture %}
-{% include ft-chart.html id="ie-then-now" src="/assets/data/article-charts.json" label="Prices of newly built homes in China from 2015 to 2024, fixed investment as a percentage of GDP from 2000 to 2024 and debt of households and companies as a percentage of GDP from 2008 to 2024" code=code_then_now mcp="How did the BIS residential property price index of China move from the first quarter of 2015 to the fourth quarter of 2024, in nominal terms and after inflation, in which quarter did it peak, what was gross fixed capital formation as a share of GDP in China from 2000 to 2024, and what was total credit to households and to the private non-financial sector as a share of GDP from the first quarter of 2008 to the fourth quarter of 2024?" %}
+{% include ft-chart.html id="ie-then-now" src="/assets/data/article-charts.json" label="Prices of newly built homes in China from 2015 to 2024, fixed investment as a percentage of GDP from 2000 to 2024 and debt of households and companies as a percentage of GDP from 2008 to 2024" code=code_then_now mcp="How did the BIS residential property price index of China move from the first quarter of 2015 to the fourth quarter of 2024, in nominal terms and after inflation, in which quarter did it peak, what was gross fixed capital formation as a share of GDP in China from 2000 to 2024, and what was total credit to households and to the private non-financial sector as a share of GDP from the first quarter of 2008 to the fourth quarter of 2024, and what was the current account balance of China as a share of GDP in each year from 2015 to 2024 according to the Global Macro Database?" %}
 
 **Three years after their peak, Chinese prices had fallen about a sixth, less than half as far as Irish prices in the same time.**
 

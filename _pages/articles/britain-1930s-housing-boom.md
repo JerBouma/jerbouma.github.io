@@ -24,13 +24,13 @@ cover:
   license: "https://creativecommons.org/licenses/by-sa/2.0/"
 ---
 
-In the summer of 1932 Britain was in the worst slump it had known. Unemployment was at its highest of the interwar years, the country had been forced off the gold standard the autumn before, and the government was trying to save money wherever it could. On 30 June the Bank of England cut Bank Rate to 2%, and on the same day the Chancellor of the Exchequer, Neville Chamberlain, asked the holders of the largest government loan, the 5% War Loan, to accept 3.5% instead.
+In the summer of 1932 Britain was in the worst slump it had known. Unemployment was at its highest of the interwar years, the country had been forced off the gold standard the autumn before, and the government was trying to save money wherever it could. On 30 June the Bank of England cut Bank Rate, its main interest rate, to 2%, and on the same day the Chancellor of the Exchequer, Neville Chamberlain, asked the holders of the largest government loan, the 5% War Loan, to accept interest of 3.5% instead.
 
-What followed was a burst of private house building. In England and Wales, private builders finished about 130,000 homes in the year to March 1932 and almost 290,000 in the year to March 1935.[^hansard37] Why did a country in a slump build so many houses? Money for a mortgage had become cheaper and easier to get, and land on the edge of the towns was cheap and could be built on with hardly any planning rules, so a new house came within reach of a clerk or a skilled worker on a steady wage. The data I use is the Bank of England's millennium dataset, by year from 1920 to 1940, with Bank Rate up to 2025.
+What followed was a burst of private house building. In England and Wales, private builders finished about 130,000 homes in the year to March 1932 and almost 290,000 in the year to March 1935.[^hansard37] Why did a country in a slump build so many houses? Money for a mortgage had become cheaper and easier to get. Land on the edge of the towns was also cheap, and it could be built on with hardly any planning rules. As a result, a new house came within reach of a clerk or a skilled worker on a steady wage. I use yearly figures from the Bank of England's millennium dataset for 1920 to 1940, with Bank Rate up to 2025.
 
 ## Money Became Cheap in the Summer of 1932
 
-Britain had raised Bank Rate in the summer of 1931 to defend the pound, and to 6% on the day in September when it gave up and left the gold standard, as I describe in [why Britain left the gold standard in 1931](/articles/britain-leaves-gold-standard-1931). Once the pound floated, there was no longer a reason to keep money dear. The War Loan conversion was meant to lower the interest the government paid on its debt, and to make it work, rates on all safe long-term lending had to come down with it:
+Britain had raised Bank Rate in the summer of 1931 to defend the pound, and raised it to 6% on the day in September when it gave up and left the gold standard, as I describe in [why Britain left the gold standard in 1931](/articles/britain-leaves-gold-standard-1931). Once the pound was free to float, there was no longer a reason to keep money expensive. Chamberlain's swap of the War Loan was meant to lower the interest the government paid on its debt, and to make it work, rates on all safe long-term lending had to come down with it:
 
 {% capture code_rates %}
 ```python
@@ -51,13 +51,13 @@ bank_rate = bank_rate.loc["1925":"2025"]
 {% endcapture %}
 {% include ft-chart.html id="h30-rates" src="/assets/data/article-charts.json" label="Bank Rate, the consol yield and the mortgage rate in Britain, yearly, 1925 to 1945, and Bank Rate 1925 to 2025" code=code_rates mcp="According to the Bank of England's millennium dataset, what were Bank Rate, the yield on consols and the mortgage rate in Britain in each year from 1925 to 1945, and what was the United Kingdom's central bank policy rate at the end of each year up to 2025?" %}
 
-**Bank Rate stayed at 2% for almost 20 years, from June 1932 to November 1951, apart from a few weeks at the start of the Second World War.**[^hansard57] The yield on consols, the government's undated bonds, fell from about 4.4% in 1931 to 2.9% in 1935. The building societies, which lent almost all mortgage money at the time, followed more slowly, because they also had to keep paying their savers enough. Their average mortgage rate went from about 5.9% to under 5% by 1936.
+**Bank Rate stayed at 2% for almost 20 years, from June 1932 to November 1951, apart from a few weeks at the start of the Second World War.**[^hansard57] The yield on consols, government bonds with no date for repayment, fell from about 4.4% in 1931 to 2.9% in 1935. The building societies, which lent almost all mortgage money at the time, followed more slowly, because they also had to keep paying their savers enough. Their average mortgage rate went from about 5.9% to under 5% by 1936.
 
 Bank Rate had been as low as 2% in a few quiet years of the nineteenth century, but never for this long, and it did not go lower until 2009. In December 2025 it was 3.75%.
 
 ## Building Societies Asked Less of Buyers
 
-Cheap money only builds houses if someone lends it to buyers. In the 1930s that was the building society, a mutual that took in savings and lent them out as mortgages. The societies had already been growing fast for a decade before 1932:
+Cheap money only builds houses if someone lends it to buyers. In the 1930s that was the building society, a lender owned by its members that took in savings and lent them out as mortgages. The societies had already been growing fast for a decade before 1932:
 
 {% capture code_credit %}
 ```python
@@ -73,7 +73,7 @@ mortgage_debt = mortgage_debt.loc["1920":"1940"]
 {% endcapture %}
 {% include ft-chart.html id="h30-credit" src="/assets/data/article-charts.json" label="Mortgage debt outstanding in Britain in millions of pounds, yearly, 1920 to 1940" code=code_credit mcp="According to the Bank of England's millennium dataset, what was the amount of secured credit outstanding in Britain in each year from 1920 to 1940?" %}
 
-**Mortgage debt almost doubled between 1931 and 1939, from about £340 million to £630 million.** That was slower growth than in the 1920s, when it had gone up almost four times in eight years, so cheap money did not start the lending boom. What it did was keep it going through the slump, at a lower rate. Stephen Broadberry found that the societies did this mostly by lending out more of the cash they held in reserve, rather than through a rush of new savings.[^broadberry] They also asked less of borrowers: deposits got smaller and loans ran for longer, and according to Nicholas Crafts that cut a buyer's weekly payments by about 15%.[^crafts]
+**Mortgage debt almost doubled between 1931 and 1939, from about £340 million to £630 million.** That was slower growth than in the 1920s, when it had grown to almost four times its size in eight years, so cheap money did not start the lending boom. What it did was keep it going through the slump, at a lower rate. The economic historian Stephen Broadberry found that the societies paid for this mostly by lending out more of the cash they held in reserve, rather than through a rush of new savings.[^broadberry] They also asked less of borrowers, as deposits got smaller and loans ran for longer. According to Nicholas Crafts, another economic historian, this cut a buyer's weekly payments by about 15%.[^crafts]
 
 The trick behind the smallest deposits was the builders' pool. The builder of an estate left a sum of money with the society, say £50 for every house, as extra security, and the society could then lend a buyer almost the full price. In a debate in February 1939 the Labour MP Ellen Wilkinson gave the example of a society "prepared to lend £395 on a £400 house".[^pool] If a buyer stopped paying, the pool covered the society's loss, so the society had little reason to look closely at the buyer or the house. Parliament put limits on the pool later that year.
 
@@ -102,9 +102,9 @@ prices_to_pay = prices_to_pay / prices_to_pay.loc["1931"] * 100
 {% endcapture %}
 {% include ft-chart.html id="h30-prices" src="/assets/data/article-charts.json" label="House prices in Britain after inflation and against pay, yearly, 1920 to 1940, 1931 = 100" code=code_prices mcp="Using the Bank of England's millennium dataset, what were the house price index, the consumer price index and earnings per head in Britain in each year from 1920 to 1940?" %}
 
-**By 1938 a house cost about a tenth less, measured against average pay, than in 1931.** Pay rose by about a tenth while house prices stayed where they were. Consumer prices fell in the early 1930s and went up again from 1935, which is why house prices after inflation first rose a little and then fell. Luke Samy, whose earlier index for London is the one the Bank of England uses, finds in a newer study of England that both house prices and rents fell through the boom.[^samy] That is what you would expect if builders were putting up houses faster than buyers and tenants came along.
+**By 1938 a house cost about a tenth less, measured against average pay, than in 1931.** Pay rose by about a tenth while house prices stayed where they were. Consumer prices fell in the early 1930s and went up again from 1935, which is why house prices after inflation first rose a little and then fell. The Bank of England's figures for house prices rest on an earlier index for London by Luke Samy. In a newer study of England, Samy finds that both house prices and rents fell through the boom.[^samy] That is what you would expect if builders were putting up houses faster than new buyers and tenants appeared.
 
-Builders could keep doing that because land was cheap and easy to get. Farmland had lost much of its value in the agricultural depression, and new arterial roads, bus routes and electric railways, such as the Metropolitan line's "Metro-land" north-west of London, opened up fields within commuting distance of the cities. Crafts points to the almost complete absence of planning rules, which meant builders had no reason to sit on land and wait. The Restriction of Ribbon Development Act of 1935 was aimed at the strings of houses that went up along every main road out of town.
+Builders could keep building at that pace because land was cheap and easy to get. Farmland had lost much of its value in the agricultural depression, and new main roads, bus routes and electric railways, such as the Metropolitan line's "Metro-land" north-west of London, opened up fields within commuting distance of the cities. Crafts points to the almost complete absence of planning rules, which meant builders had no reason to sit on land and wait. The Restriction of Ribbon Development Act of 1935 was aimed at the strings of houses that went up along every main road out of town.
 
 ## The Building Helped Pull Britain Out of the Slump
 
@@ -123,13 +123,13 @@ unemployment = unemployment.loc["1920":"1940"]
 {% endcapture %}
 {% include ft-chart.html id="h30-jobs" src="/assets/data/article-charts.json" label="Unemployment rate in Britain, yearly, 1920 to 1940" code=code_jobs mcp="According to the Bank of England's millennium dataset, what was the unemployment rate in Britain in each year from 1920 to 1940?" %}
 
-**Unemployment halved in five years, from about 15% in 1932 to under 8% in 1937.** Crafts puts the part of house building, directly and through everything it bought, at about a third of the growth of the economy between 1932 and 1934, and he gives most of the credit for the recovery to cheap money. Broadberry's estimate is lower. In his model cheap money explains about half of the first rise in spending on new houses. The rest has to come from other things, such as cheap land and the incomes of those who kept their jobs.
+**Unemployment halved in five years, from about 15% in 1932 to under 8% in 1937.** Crafts estimates that house building, including everything it bought, accounted for about a third of the economy's growth between 1932 and 1934. He gives most of the credit for the recovery to cheap money. Broadberry gives cheap money a smaller part. In his model it explains about half of the first rise in spending on new houses. The rest has to come from other things, such as cheap land and the incomes of those who kept their jobs.
 
 The recovery was very uneven. The new houses went up around London, the Midlands and the South East, where new industries such as cars and electrical goods were growing. In the old coal, steel and shipbuilding towns of Wales, Scotland and the North, unemployment stayed far higher, and few of the people there could have taken on a mortgage, whatever the rate.
 
 ## Then and Now: Cheap Money in 2009 Brought No Lending Boom
 
-In the financial crisis Bank Rate went below 2% for the first time, and on 5 March 2009 the Bank of England cut it to 0.5%.[^boe09] It stayed at that level or lower for more than nine years, and in March 2020 it went down to 0.1%, the [lowest interest rate in British history](/articles/lowest-interest-rate-in-history-uk). The two episodes, by years from the year before the cut:
+In the financial crisis Bank Rate went below 2% for the first time, and on 5 March 2009 the Bank of England cut it to 0.5%.[^boe09] It stayed at that level or lower for more than nine years, and in March 2020 it went down to 0.1%, the [lowest interest rate in British history](/articles/lowest-interest-rate-in-history-uk). The years after the cut of 2009 went very differently from the 1930s:
 
 {% capture code_then_now %}
 ```python
@@ -165,7 +165,7 @@ debt_path = pd.DataFrame(
 {% endcapture %}
 {% include ft-chart.html id="h30-then" src="/assets/data/article-charts.json" label="House prices against pay and mortgage debt after inflation in Britain, by years from 1931 and from 2008, the year before = 100" code=code_then_now mcp="According to the Bank of England's millennium dataset, what were the house price index, earnings per head, secured credit and the consumer price index in Britain in each year from 1931 to 1939 and from 2008 to 2016?" %}
 
-**By 1939 mortgage debt after inflation was almost 80% higher than in 1931, while in 2016 it was slightly lower than in 2008.** Banks that had lost heavily on loans in 2008 asked for large deposits again, the opposite of what the building societies did in the 1930s. House prices against pay went the other way too. After 1931 they rose a little and then fell for good; after 2008 they fell by about a tenth in four years and then climbed back, to above their level of 2008 by 2016.
+**By 1939 mortgage debt after inflation was almost 80% higher than in 1931, while in 2016 it was slightly lower than in 2008.** Banks that had lost heavily on loans in 2008 asked for large deposits again, the opposite of what the building societies did in the 1930s. House prices against pay behaved differently too. After 1931 they rose a little and then fell for good; after 2008 they fell by about a tenth in four years and then climbed back, to above their level of 2008 by 2016.
 
 The other difference is land. Since the Town and Country Planning Act of 1947 every new estate needs permission, and green belts were drawn around the cities to stop the kind of spread the 1930s had brought. Writing in 2013, Crafts expected that cheap money would "raise house prices rather than the construction of houses" for that reason. My reading is the same, but the data here shows the paths of prices and lending, not what caused them.
 

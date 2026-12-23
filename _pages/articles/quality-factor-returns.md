@@ -212,6 +212,8 @@ by_market = pd.DataFrame({
 
 **The factor earned 3.5% a year up to 2013 and 2.3% in the twelve years after.** The first number is too large to be chance. The second could simply be chance, and so could the drop between the two, so the data doesn't show that the premium, the extra return for holding profitable companies, has gone.
 
+The five groups from earlier point the other way. The most profitable fifth was on average 2.5% a year ahead of the least profitable one up to 2013, and 4.9% a year ahead after it. Twelve years is short and this wider gap could also be chance, but it shows that the answer depends on how you measure the premium.
+
 Europe saw a similar drop, while the rest of developed Asia hardly changed, and in Japan profitable companies never had a clear lead. The premium was also very uneven over time, with its best decade in the 2000s and nothing at all in the 1970s.
 
 ## A Quality Fund Only Matched the Index

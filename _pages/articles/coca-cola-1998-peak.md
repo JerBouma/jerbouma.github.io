@@ -4,8 +4,8 @@ seo_title: "Coca-Cola's 1998 Stock Peak: Valuation and the Lost Decade"
 date: 2029-10-30 15:00:00 +0100
 last_modified_at: 2028-08-08
 permalink: /articles/coca-cola-1998-peak
-excerpt: "In July 1998 investors paid about 53 times earnings for a Coca-Cola share. Its earnings per share more than doubled by 2012, and the share price still needed until October 2014 to pass that record."
-description: "Coca-Cola's 1998 stock peak at about 53 times earnings: the share price against the S&P 500, earnings per share from 1990 and why it took 16 years to recover."
+excerpt: "In July 1998 investors paid about 54 times earnings for a Coca-Cola share. Its earnings per share more than doubled by 2012, and the share price still needed until October 2014 to pass that record."
+description: "Coca-Cola's 1998 stock peak at about 54 times earnings: the share price against the S&P 500, earnings per share from 1990 and why it took 16 years to recover."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -59,7 +59,7 @@ back_with_dividends = with_dividends.loc["1998-07-15":].gt(with_dividends.loc["1
 
 **From the start of 1990 to the record of July 1998 Coca-Cola's share price rose about nine times, against a bit more than three times for the S&P 500.** Only part of that came from higher profits. The rest came from what investors were willing to pay for them.
 
-That willingness is measured by the price-to-earnings ratio: the share price divided by the profit per share of the last full year. At the end of 1990 it was about 23 for Coca-Cola. At the record of 1998 it was about 53. A buyer at that price would have needed 53 years of the 1997 profit to earn back what the share cost, and was counting on that profit to grow fast for a long time.
+That willingness is measured by the price-to-earnings ratio: the share price divided by the profit per share of the last full year. At the end of 1990 it was about 23 for Coca-Cola. At the record of 1998 it was about 54. A buyer at that price would have needed 54 years of the 1997 profit to earn back what the share cost, and was counting on that profit to grow fast for a long time.
 
 ## Everything Went Wrong at Once
 
@@ -120,7 +120,7 @@ pe_2025 = year_end["2025"] / eps["2025"]
 {% endcapture %}
 {% include ft-chart.html id="kop-eps" src="/assets/data/article-charts.json" label="Earnings per share and year-end share price of Coca-Cola, 1997 = 100, 1990 to 2012 and 1990 to 2025" code=code_eps mcp="What were the net income, diluted weighted average shares and last closing price of each year of Coca-Cola (KO) from 1990 to 2025?" %}
 
-**By 2012 Coca-Cola earned about 2.4 times as much per share as in 1997, and its share price was about where it had been at the end of 1997.** All of that growth in profit was cancelled out by a falling price-to-earnings ratio. At the record it had been about 53, and at the end of 2012 it was about 18. In March 2003, at its lowest, the share was worth less than half of its 1998 price.
+**By 2012 Coca-Cola earned about 2.4 times as much per share as in 1997, and its share price was about where it had been at the end of 1997.** All of that growth in profit was cancelled out by a falling price-to-earnings ratio. At the record it had been about 54, and at the end of 2012 it was about 18. In March 2003, at its lowest, the share was worth less than half of its 1998 price.
 
 The price passed the record of July 1998 on 8 October 2014, more than sixteen years later. Coca-Cola paid a dividend all that time, and a shareholder who put it back into the shares was back at the record value in March 2011, three and a half years sooner. Over the same sixteen years the S&P 500, without its dividends, ended about two thirds higher than in July 1998. Microsoft went through the same thing in the same years, with earnings that tripled and a share price that stood still ([Microsoft's lost decade](/articles/microsoft-lost-decade)).
 

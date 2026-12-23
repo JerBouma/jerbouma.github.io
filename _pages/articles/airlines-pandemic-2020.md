@@ -104,7 +104,7 @@ shares = shares.div(shares[shares.columns[0]], axis=0) * 100
 
 **By 2021 American had about 45% more shares than in 2019, and United about 30% more.** For the existing owners that is a lasting cost, because every dollar the airline earns later is split over more shares. Shares sold at the bottom are the most expensive way to raise money, because the company has to give away a larger part of itself for each dollar. American went into the crisis with the largest debts of the three, so it had the least choice.
 
-## The Revenue Came Back, the Share Prices Mostly Did Not
+## The Revenue Came Back, the Share Prices Lagged the Market
 
 The share prices turned well before the accounts did. The shares hit their low in the middle of May 2020 and recovered much of the loss within a year, as vaccines came closer and people started to book holidays again:
 

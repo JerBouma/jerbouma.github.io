@@ -57,7 +57,7 @@ revenue_yearly = income_yearly.loc["Revenue"].loc["2005":"2024"]
 {% endcapture %}
 {% include ft-chart.html id="uaf-growth" src="/assets/data/article-charts.json" label="Revenue growth of Under Armour by quarter, 2010 to 2019, and revenue by year, 2005 to the year to March 2025" code=code_growth mcp="What was the quarterly revenue of Under Armour (UAA) from 2008 to 2019 and its growth on the same quarter a year earlier, and its yearly revenue from 2005 to the fiscal year to March 2025, from the income statements of FinancialModelingPrep?" %}
 
-**After six years above 20%, Under Armour's growth halved in a single quarter at the end of 2016, and it only got back there in the rebound after the lockdowns of 2020.** In 2017 sales rose by 3%.
+**After six years above 20%, Under Armour's growth halved in a single quarter at the end of 2016, and it only got back above 20% in the rebound after the lockdowns of 2020.** In 2017 sales rose by 3%.
 
 Sales hardly grew after that. In the year to March 2025 its revenue was about $5.2 billion, a tenth lower than the year before and about where it had been in 2018.
 
@@ -90,7 +90,7 @@ operating_margin = (income.loc["Operating Income"] / income.loc["Revenue"]).loc[
 
 **Under Armour's operating margin fell from about 11% of revenue in 2014 to about 3% in 2017, even before the costs of its restructuring, and the company made its first loss since it listed.** The gross margin, what is left of each dollar of sales after the cost of the goods, slipped by almost four points. My reading of the rest is that the company's costs had been set for one still growing by a fifth a year, with shops of its own, sponsorship deals and staff. A restructuring plan to cut them cost about $124 million in 2017 on top, which is in the loss but not in this margin.
 
-The margin stayed low for three years, and in 2020 the pandemic closed shops and pushed the company to a loss of about $550 million. It recovered in 2021, as shops reopened, but it did not stay there.
+The margin stayed low for three years, and in 2020 the pandemic closed shops and pushed the company to a loss of about $550 million. It recovered in 2021, as shops reopened, but the recovery did not last.
 
 ## The Shares Fell Twice
 
@@ -117,11 +117,13 @@ rebased_full = close / close.iloc[0] * 100
 
 **By the end of January 2017 Under Armour's shares were almost 60% below their record, while the S&P 500 had risen.** Much of that came on two days: in October 2016, when the company first said growth would slow, and on the day the streak ended. The second fall came almost three years later. On Sunday 3 November 2019 The Wall Street Journal reported that the SEC and the Justice Department were looking into whether Under Armour had moved sales between quarters. On the next trading day the company also lowered its forecast for the year, and the shares fell by almost a fifth.[^wsj] Plank had already said he would hand the chief executive's job to Patrik Frisk at the start of 2020.
 
-The SEC settled with the company in May 2021: Under Armour paid $9 million without admitting or denying the findings.[^sec] The shareholders who had sued over the same years cost far more. In 2024 the company agreed to pay $434 million to settle their class action, which helped make the year to March 2025 a loss of about $200 million.[^settle] On 31 December 2025 the shares closed at about $5, a tenth of the 2015 record. A shareholder from the first day of trading still had about half as much again as they started with, while the S&P 500 had grown more than five times over in the same twenty years.
+The SEC settled with the company in May 2021: Under Armour paid $9 million without admitting or denying the findings.[^sec] Settling with shareholders who had sued over the same years cost far more. In 2024 the company agreed to pay $434 million to end their class action, which helped push it to a loss in the year to March 2025.[^settle]
+
+On 31 December 2025 the shares closed at a tenth of their 2015 record. A shareholder from the first day of trading still had about half as much again as they started with, while the S&P 500 had grown more than five times over in the same twenty years.
 
 ## Then and Now: Celsius and Its Distributor
 
-Celsius, an American energy drink company, had a growth story of its own. In 2022 it signed a distribution deal with PepsiCo, and in 2023 its revenue roughly doubled in every quarter. Celsius booked a sale when PepsiCo bought its drinks, and PepsiCo decided how many of them it wanted to hold. In the third quarter of 2024 PepsiCo decided to keep less Celsius in its warehouses, and Celsius's revenue fell by almost a third, even though, the company said, sales in shops had grown.[^celsius]
+Celsius, an American energy drink company, had a growth story of its own. In 2022 it signed a distribution deal with PepsiCo, and in every quarter of 2023 its revenue was roughly double that of a year earlier. Celsius booked a sale when PepsiCo bought its drinks, and PepsiCo decided how many of them it wanted to hold. In the third quarter of 2024 PepsiCo decided to keep less Celsius in its warehouses, and Celsius's revenue fell by almost a third, even though, the company said, sales in shops had grown.[^celsius]
 
 The shares had already turned before the numbers did:
 
@@ -140,7 +142,7 @@ rebased = close / close.iloc[0] * 100
 {% endcapture %}
 {% include ft-chart.html id="uaf-then-now" src="/assets/data/article-charts.json" label="Share price of Celsius against the S&P 500, 29 December 2023 = 100, 2024" code=code_then_now mcp="What were the daily closing prices of Celsius (CELH) and the S&P 500 (^GSPC) from 29 December 2023 to 31 December 2024, from Yahoo Finance, rebased to 100 on 29 December 2023?" %}
 
-**From its record in March 2024 to the end of that year, Celsius lost almost three quarters of its value, while the S&P 500 rose by almost a quarter over the year.** Investors had seen the slowdown in the first half, and the fall of revenue confirmed it.
+**From its record in March 2024 to the end of that year, Celsius lost almost three quarters of its value, while the S&P 500 kept rising.** Investors had seen the slowdown in the first half, and the fall of revenue confirmed it.
 
 In both cases revenue measured what the company shipped to the next link in the chain. Under Armour chose the timing itself and didn't tell investors, while at Celsius the distributor decided it, and the company said so when its sales fell. For a company that sells through wholesalers or distributors, I would read the growth in the accounts next to what the end customer buys: sales in shops where the company reports them, and the stock its customers hold.
 

@@ -3,7 +3,7 @@
   "gry-yield": {
    "type": "line",
    "title": "US 10-year real yield",
-   "subtitle": "yield of 10-year Treasury Inflation-Protected Securities, monthly average, January 2003 to December 2025",
+   "subtitle": "Yield of 10-year Treasury Inflation-Protected Securities, monthly average, January 2003 to December 2025",
    "x": [
     "2003-01",
     "2003-02",
@@ -1307,7 +1307,7 @@
   "gry-gap": {
    "type": "line",
    "title": "Gold price as a multiple of the price the real yield gave",
-   "subtitle": "gold price after inflation divided by the price from the 2003-2021 relationship with the 10-year real yield, monthly, January 2003 to December 2025",
+   "subtitle": "Gold price after inflation divided by the price from the 2003-2021 relationship with the 10-year real yield, monthly, January 2003 to December 2025",
    "x": [
     "2003-01",
     "2003-02",
@@ -1886,7 +1886,7 @@
   "gry-markets": {
    "type": "line",
    "title": "Correlation of the gold price and the 10-year real yield in three markets",
-   "subtitle": "correlation of monthly levels over the past five years, gold in local currency after inflation, December 1992 to December 2025",
+   "subtitle": "Correlation of monthly levels over the past five years, gold in local currency after inflation, December 1992 to December 2025",
    "x": [
     "1992-12",
     "1993-01",
@@ -3505,7 +3505,7 @@
   "gry-changes": {
    "type": "line",
    "title": "Correlation of monthly changes in the gold price and the US 10-year real yield",
-   "subtitle": "over the past three years, January 2006 to December 2025",
+   "subtitle": "Over the past three years, January 2006 to December 2025",
    "x": [
     "2006-01",
     "2006-02",

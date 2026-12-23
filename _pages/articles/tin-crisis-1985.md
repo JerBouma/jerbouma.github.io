@@ -23,7 +23,7 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In the autumn of 1985 much of the world's tin was traded in London, and its price was held up by a body of 22 governments. The International Tin Council had a buffer stock manager who bought tin on the London Metal Exchange whenever the price fell towards an agreed floor, and for three years he had kept it close to the same level. On 24 October 1985 the Council announced that he no longer had the resources to support the price, and tin trading in London stopped the same day.[^announce] This is the story of how the Council got there, why the money ran out when it did, and who was left with the bill.
+In the autumn of 1985 much of the world's tin was traded in London, and its price was held up by a body of 22 governments. The International Tin Council had a manager for its stock of tin, who bought on the London Metal Exchange whenever the price fell towards an agreed floor, and for three years he had kept it close to the same level. On 24 October 1985 the Council announced that he no longer had the resources to support the price, and tin trading in London stopped the same day.[^announce] This is the story of how the Council got there, why the money ran out when it did, and who was left with the bill.
 
 ## Governments Agreed to Hold the Price of Tin
 
@@ -55,7 +55,7 @@ real_december_2025_vs_october_1985 = real_tin.loc["2025-12", "Tin"] / real_tin.l
 
 **For three years the price barely moved, and within eight months of the announcement it had lost more than half.**
 
-A metal price does not sit that flat by itself, which is what makes the years before the fall the odd part of the story. The fall came in two steps. The first followed the suspension in October. The second came in March 1986, when the Minister for Trade, Alan Clark, told the House of Commons that the talks between the Council and the banks and brokers it owed money to had broken down without an agreement.[^talks]
+A metal price does not stay that flat by itself, so the odd part of the story is the years before the fall. The fall came in two steps. The first followed the suspension in October. The second came in March 1986, when the Minister for Trade, Alan Clark, told the House of Commons that the talks between the Council and the banks and brokers it owed money to had broken down without an agreement.[^talks]
 
 ## Copper Fell While Tin Did Not
 
@@ -83,13 +83,13 @@ after = index.loc["1986-01":"1990-12"].mean()
 {% endcapture %}
 {% include ft-chart.html id="tin-metals" src="/assets/data/article-charts.json" label="Monthly prices of tin, copper and aluminium corrected for US consumer prices, January 1970 to December 1990, with the average of 1960 to 1969 at 100" code=code_metals mcp="What were the monthly prices of tin, copper and aluminum from January 1970 to December 1990 according to the World Bank Pink Sheet in real terms, deflated with United States consumer prices and indexed to 100 at their average of 1960 to 1969?" %}
 
-**Tin was the only one of the three metals that a mine could sell for more, after inflation, than in the 1960s.**
+**When the support ended, tin was the only one of the three metals that a mine could still sell for more, after inflation, than in the 1960s.**
 
 In October 1985 tin stood about a fifth above its level of the 1960s, while copper was worth less than half of its own. Once the support was gone tin joined the other two within months, and over the second half of the 1980s it was worth about as little as copper, measured the same way.
 
 ## Brazil Dug While the Members Paid
 
-A price like that draws in new supply, and the agreement only bound its members. Miners in other countries were free to sell as much as they could dig at the price the Council was paying for. Brazil, which was not a member, went from a small producer at the start of the 1980s to the largest tin producer in the world by 1987, and by 1990 it mined about six times as much as in 1980. Over the same decade Malaysia, the largest producer in 1980, more than halved its output.[^unctad]
+A price like that draws in new supply, and the agreement only bound its members. Miners in other countries were free to sell as much as they could dig at the price the Council was holding up. Brazil, which was not a member, went from a small producer at the start of the 1980s to the largest tin producer in the world by 1987, and by 1990 it mined about six times as much as in 1980. Over the same decade Malaysia, the largest producer in 1980, more than halved its output.[^unctad]
 
 The members paid for the stock, and the newcomers got the price. Lord Brabazon of Tara, who answered for the government in the House of Lords a few weeks after the collapse, put the cause in a single sentence: "The crisis has arisen through the over-production of tin over the years."[^funding]
 
@@ -132,9 +132,9 @@ value_of_100000_tonnes = 100000 * prices.loc["1985-10", "Pounds"]
 {% endcapture %}
 {% include ft-chart.html id="tin-currencies" src="/assets/data/article-charts.json" label="Monthly tin price in US dollars, pounds and Malaysian ringgit, January 1984 to December 1986, with the average of 1984 at 100, and the price in pounds per tonne from January 1980 to December 1987" code=code_currencies mcp="What was the monthly tin price in US dollars per tonne from January 1984 to December 1986 according to the World Bank Pink Sheet, and what were the monthly average exchange rates of the pound and the Malaysian ringgit against the US dollar over the same months according to the BIS?" %}
 
-**While the Council was still buying, the tin it held was worth less every month in the currency it owed.**
+**While the Council was still buying, the tin it held lost value in the currency it owed.**
 
-Between March and October 1985 tin rose about a tenth in dollars and fell by about an eighth in pounds, and the whole difference is the exchange rate. For a miner in Malaysia, paid in ringgit, the support seemed to work, but the Council's debts were in pounds. Tin bought on credit is its own collateral, and a lender who sees the collateral lose an eighth of its value in seven months asks for cash or stops lending. I read this as the reason the money ran out in October and not a year later. The data shows the prices, though, and the Council's accounts were never published in a form that settles it. At the price of that month its stock was worth about as much as the commitments the minister named, so there was no room left for any further fall.
+Between March and October 1985 tin rose about a tenth in dollars and fell by about an eighth in pounds, and the whole difference is the exchange rate. For a miner in Malaysia, paid in ringgit, the support seemed to work, but the Council's debts were in pounds. When tin is bought on credit, the tin itself is the lender's collateral, and a lender who sees it lose an eighth of its value in seven months asks for cash or stops lending. I read this as the reason the money ran out in October and not a year later. The data only shows the prices, though, and the Council's accounts were never published in a form that settles it. At the price of October its stock was worth about as much as the commitments the minister named, so there was no room left for any further fall.
 
 ## Banks and Brokers Were Left Holding the Tin
 
@@ -181,7 +181,7 @@ low = arabica.loc["1989-06":].idxmin(), arabica.loc["1989-06":].min()
 
 The two agreements used different tools and ended alike. In both, the price had been held above what buyers and producers outside the scheme would settle on, and at its low in 1992 arabica coffee had fallen about as far as tin did after 1985. It is the same pattern as the oil price [when OPEC decided not to cut output in 2014](/articles/oil-price-crash-2014). When the coffee producers and OPEC stopped holding back their sales, it cost them income. Tin was different because the Council had borrowed, so its end also left banks and brokers with losses and the member states with a court case.
 
-The tin price itself took decades to get back. In December 2025 tin averaged about $41,000 a tonne. Corrected for US consumer prices that is about a tenth more than in October 1985, the last month the Council paid for, so the market did reach the Council's price in the end, on its own and four decades later.
+The tin price itself took decades to get back. In December 2025 tin averaged about $41,000 a tonne. Corrected for US consumer prices that is about a tenth more than in October 1985, the last month the Council paid for, so by then the market had reached the Council's price on its own. It first got there in late 2010, twenty-five years later.
 
 For anyone who has to judge a supported price, the history of tin points at three things to watch: the price against metals that have no support, the supply of producers outside the scheme, and the currency in which the supporter owes its money. In 1985 all three were in the statistics well before October.
 

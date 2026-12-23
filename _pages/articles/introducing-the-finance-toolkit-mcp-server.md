@@ -1,7 +1,7 @@
 ---
 title: Introducing the Finance Toolkit MCP Server
 date: 2026-06-12
-last_modified_at: 2026-12-22
+last_modified_at: 2026-12-23
 permalink: /articles/introducing-the-finance-toolkit-mcp-server
 excerpt: "The Finance Toolkit MCP server gives Claude, ChatGPT and other AI assistants 1400+ documented financial calculations at one hosted URL. Four worked questions cover semiconductor valuations, European sectors through the 2020 crash, Fama-French factors in South America and Asia's investment cycle."
 description: "The free, hosted Finance Toolkit MCP server gives Claude, ChatGPT and other AI assistants 1400+ auditable methods: ratios, risk, factor models and macro data."
@@ -96,7 +96,7 @@ The server returns the same numbers to every model. Smaller models pick the righ
 
 ## What You Can Ask
 
-Below are four questions an analyst or portfolio manager might ask, each answered through the hosted server. Every step lists the tool and indicator that were called, and every chart shows what those calls returned: prices up to October 13, 2026, financial statements up to fiscal 2025 and macroeconomic data up to 2025, retrieved on October 14, 2026. The "What the data shows" box is my reading of those numbers. Below each answer is the same calculation in Python.
+Below are four questions an analyst or portfolio manager might ask, each answered through the hosted server. Every step lists the tool and indicator that were called, and every chart shows what those calls returned: prices up to October 13, 2026, financial statements up to fiscal 2025 and macroeconomic data up to 2025, retrieved on October 14, 2026. The four chipmaker charts were rerun together on December 23, 2026, with prices up to December 22, 2026. The "What the data shows" box is my reading of those numbers. Below each answer is the same calculation in Python.
 
 <div class="ca-nav ca-nav--4">
   <a href="#semiconductors"><i class="fas fa-microchip" aria-hidden="true"></i>Chipmakers: priced for growth?</a>
@@ -112,16 +112,16 @@ Semiconductors are a good test for equity ratios, because growth rates differ wi
 <div class="mcp-show">
 <div class="ca-q"><span class="ca-q__avatar"><i class="fas fa-user" aria-hidden="true"></i></span><p>Compare NVDA, AMD, AVGO, TSM, ASML, AMAT, QCOM, TXN and INTC. How did the shares do since 2015, how fast did earnings grow last year, how profitable are they, and what does the market pay for them?</p></div>
 <div class="mcp-show__meta"><span><b>9</b> companies</span><span><b>5</b> tool calls</span><span><b>11</b> years of prices</span></div>
-<details class="mcp-show__trace"><summary><i class="fas fa-list-check" aria-hidden="true"></i> The steps behind the answer</summary><ol><li><code>performance</code><span>get_returns: yearly and cumulative, rebased to 1 at the end of 2015, with SPY for the S&amp;P 500</span></li><li><code>valuation</code><span>get_price_to_earnings_ratio, fiscal 2021 to 2025</span></li><li><code>valuation</code><span>get_ev_to_ebitda_ratio, fiscal 2021 to 2025</span></li><li><code>valuation</code><span>get_earnings_per_share with growth=true, fiscal 2021 to 2025</span></li><li><code>profitability</code><span>get_operating_margin, fiscal 2021 to 2025</span></li></ol></details>
+<details class="mcp-show__trace"><summary><i class="fas fa-list-check" aria-hidden="true"></i> The steps behind the answer</summary><ol><li><code>performance</code><span>get_returns: yearly and cumulative from 2 January 2015, with SPY for the S&amp;P 500</span></li><li><code>valuation</code><span>get_price_to_earnings_ratio, fiscal 2021 to 2025</span></li><li><code>valuation</code><span>get_ev_to_ebitda_ratio, fiscal 2021 to 2025</span></li><li><code>valuation</code><span>get_earnings_per_share with growth=true, fiscal 2021 to 2025</span></li><li><code>profitability</code><span>get_operating_margin, fiscal 2021 to 2025</span></li></ol></details>
 
 <div class="mcp-show__grid">
-<div class="mcp-show__cell">{% include ft-chart.html id="mcpi-chips-growth" src="/assets/data/article-charts.json" label="Growth of one dollar invested in nine chipmakers and the S&P 500 since the end of 2015" %}</div>
+<div class="mcp-show__cell">{% include ft-chart.html id="mcpi-chips-growth" src="/assets/data/article-charts.json" label="Growth of one dollar invested in nine chipmakers and the S&P 500 since the start of 2015" %}</div>
 <div class="mcp-show__cell">{% include ft-chart.html id="mcpi-chips-value" src="/assets/data/article-charts.json" label="Earnings per share growth against EV/EBITDA, fiscal 2025" %}</div>
 <div class="mcp-show__cell">{% include ft-chart.html id="mcpi-chips-multiples" src="/assets/data/article-charts.json" label="P/E and EV/EBITDA of nine chipmakers, fiscal 2025" %}</div>
 <div class="mcp-show__cell">{% include ft-chart.html id="mcpi-chips-margin" src="/assets/data/article-charts.json" label="Operating margin of six chipmakers, fiscal 2021 to 2025" %}</div>
 </div>
-<div class="mcp-show__verdict"><p class="mcp-show__label"><i class="fas fa-lightbulb" aria-hidden="true"></i> What the data shows</p><p>The differences within this one industry are very large. A dollar invested in Nvidia at the end of 2015 grew to $286, while a dollar in Intel grew to only $3.78. That made Intel the only one of the nine to trail the S&amp;P 500. On fiscal 2025 numbers, Nvidia trades at 34.2 times EBITDA, with earnings per share (EPS) up by two thirds. AMD and Broadcom are more expensive on EV/EBITDA, and their very fast EPS growth is partly a rebound from weak years. TSMC has a 50.8% operating margin, yet trades at only 17.9 times EBITDA. Only Qualcomm, whose earnings fell, is cheaper on that measure. Intel's P/E is not meaningful, because it comes from a very small loss.</p></div>
-<div class="ca-nums"><span><b>$286 vs $3.78</b>$1 since 2015, Nvidia vs Intel</span><span><b>34.2x</b>Nvidia EV/EBITDA, below AMD and Broadcom</span><span><b>50.8%</b>TSMC operating margin at 17.9x EBITDA</span></div>
+<div class="mcp-show__verdict"><p class="mcp-show__label"><i class="fas fa-lightbulb" aria-hidden="true"></i> What the data shows</p><p>The differences within this one industry are very large. A dollar invested in Nvidia at the start of 2015 grew to $280, while a dollar in Intel grew to only $2.04. Intel and Qualcomm are the only two of the nine that trailed the S&amp;P 500, which turned a dollar into $4.32. On fiscal 2025 numbers, Nvidia trades at 34.1 times EBITDA, with earnings per share (EPS) up by two thirds. AMD and Broadcom are more expensive on EV/EBITDA, and their very fast EPS growth is partly a rebound from weak years. TSMC has a 50.8% operating margin, yet trades at only 17.9 times EBITDA. Only Qualcomm, whose earnings fell, is cheaper on that measure. Intel's P/E is not meaningful, because it comes from a very small loss. Its EPS growth of 98.7% is measured from a loss too, so it only says that the loss per share shrank from $4.38 to $0.06.</p></div>
+<div class="ca-nums"><span><b>$280 vs $2.04</b>$1 since 2015, Nvidia vs Intel</span><span><b>34.1x</b>Nvidia EV/EBITDA, below AMD and Broadcom</span><span><b>50.8%</b>TSMC operating margin at 17.9x EBITDA</span></div>
 </div>
 
 Fiscal years are aligned to the calendar year they mostly fall in, so Nvidia's fiscal year to January 2026 shows as 2025, and ASML's and TSMC's statements are converted to US dollars to match their US listings. The server says both in the notes of its answer. In Python:

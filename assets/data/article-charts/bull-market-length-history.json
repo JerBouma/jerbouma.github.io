@@ -1,0 +1,577 @@
+{
+ "charts": {
+  "bul-each": {
+   "type": "tabs",
+   "title": "S&P 500 bull markets",
+   "source": "S&P Dow Jones Indices, S&P 500 daily closes via Yahoo Finance; data to 31 December 2025",
+   "note": [
+    "A bull market runs from the low of one bear market to the high of the next, where a bear market is a fall of 20% or more that ends once the index has risen 20% from its low. By that rule the S&P 500 had 26 bull markets that ended between 1928 and 2025, and one that began in October 2022 and had not ended by 31 December 2025; its bar runs to its highest close up to that date, 24 December 2025, and it is left out of the medians.",
+    "The 11 bull markets with a low before 1942 lasted a median 5 months and gained a median 37%; the 15 with a low from 1942 lasted a median 4.1 years and gained 96%. Counted from the first low, in November 1929, the index spent 77% of the trading days from 1928 to 2025 in a bull market; the rise into 1929 is left out because its low comes before the data starts.",
+    "The index is the price without dividends. Before March 1957, when the 500-stock index began, the series is its smaller predecessor."
+   ],
+   "tabs": [
+    {
+     "type": "bar",
+     "stack": true,
+     "label": "Years",
+     "title": "Length of each S&P 500 bull market",
+     "subtitle": "years from the low to the high close, by the year of the low, 1929 to 2025",
+     "x": [
+      "1929",
+      "1930",
+      "Jun 1931",
+      "Oct 1931",
+      "1932",
+      "Feb 1933",
+      "Oct 1933",
+      "1935",
+      "1938",
+      "1939",
+      "1940",
+      "1942",
+      "1947",
+      "1949",
+      "1957",
+      "1962",
+      "1966",
+      "1970",
+      "1974",
+      "1982",
+      "1987",
+      "2001",
+      "2002",
+      "2008",
+      "2009",
+      "2020",
+      "2022"
+     ],
+     "series": [
+      {
+       "name": "Lows before 1942",
+       "data": [
+        0.41,
+        0.19,
+        0.07,
+        0.1,
+        0.27,
+        0.39,
+        0.3,
+        1.99,
+        0.53,
+        0.54,
+        0.41,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+       ]
+      },
+      {
+       "name": "Lows from 1942",
+       "data": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        4.08,
+        1.08,
+        7.14,
+        4.14,
+        3.62,
+        2.15,
+        2.63,
+        6.15,
+        5.03,
+        12.3,
+        0.29,
+        5.21,
+        0.13,
+        10.95,
+        1.78,
+        null
+       ]
+      },
+      {
+       "name": "Not ended by 31 December 2025",
+       "data": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        3.2
+       ],
+       "color": "#94a3b8"
+      }
+     ],
+     "format": "number",
+     "source": "S&P Dow Jones Indices, S&P 500 daily closes via Yahoo Finance; data to 31 December 2025",
+     "note": [
+      "A bull market runs from the low of one bear market to the high of the next, where a bear market is a fall of 20% or more that ends once the index has risen 20% from its low. By that rule the S&P 500 had 26 bull markets that ended between 1928 and 2025, and one that began in October 2022 and had not ended by 31 December 2025; its bar runs to its highest close up to that date, 24 December 2025, and it is left out of the medians.",
+      "The 11 bull markets with a low before 1942 lasted a median 5 months and gained a median 37%; the 15 with a low from 1942 lasted a median 4.1 years and gained 96%. Counted from the first low, in November 1929, the index spent 77% of the trading days from 1928 to 2025 in a bull market; the rise into 1929 is left out because its low comes before the data starts.",
+      "The index is the price without dividends. Before March 1957, when the 500-stock index began, the series is its smaller predecessor."
+     ]
+    },
+    {
+     "type": "bar",
+     "stack": true,
+     "label": "Gain",
+     "title": "Gain of each S&P 500 bull market",
+     "subtitle": "% from the low to the high close, price index, by the year of the low, 1929 to 2025",
+     "x": [
+      "1929",
+      "1930",
+      "Jun 1931",
+      "Oct 1931",
+      "1932",
+      "Feb 1933",
+      "Oct 1933",
+      "1935",
+      "1938",
+      "1939",
+      "1940",
+      "1942",
+      "1947",
+      "1949",
+      "1957",
+      "1962",
+      "1966",
+      "1970",
+      "1974",
+      "1982",
+      "1987",
+      "2001",
+      "2002",
+      "2008",
+      "2009",
+      "2020",
+      "2022"
+     ],
+     "series": [
+      {
+       "name": "Lows before 1942",
+       "data": [
+        0.4677,
+        0.2583,
+        0.2582,
+        0.3061,
+        1.1159,
+        1.2061,
+        0.3728,
+        1.3164,
+        0.6365,
+        0.2678,
+        0.267,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+       ]
+      },
+      {
+       "name": "Lows from 1942",
+       "data": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        1.577,
+        0.2389,
+        2.6635,
+        0.8635,
+        0.7978,
+        0.4805,
+        0.7353,
+        1.2563,
+        2.2881,
+        5.8215,
+        0.214,
+        0.9621,
+        0.2422,
+        4.0052,
+        1.1438,
+        null
+       ]
+      },
+      {
+       "name": "Not ended by 31 December 2025",
+       "data": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        0.9379
+       ],
+       "color": "#94a3b8"
+      }
+     ],
+     "format": "percent",
+     "source": "S&P Dow Jones Indices, S&P 500 daily closes via Yahoo Finance; data to 31 December 2025",
+     "note": [
+      "A bull market runs from the low of one bear market to the high of the next, where a bear market is a fall of 20% or more that ends once the index has risen 20% from its low. By that rule the S&P 500 had 26 bull markets that ended between 1928 and 2025, and one that began in October 2022 and had not ended by 31 December 2025; its bar runs to its highest close up to that date, 24 December 2025, and it is left out of the medians.",
+      "The 11 bull markets with a low before 1942 lasted a median 5 months and gained a median 37%; the 15 with a low from 1942 lasted a median 4.1 years and gained 96%. Counted from the first low, in November 1929, the index spent 77% of the trading days from 1928 to 2025 in a bull market; the rise into 1929 is left out because its low comes before the data starts.",
+      "The index is the price without dividends. Before March 1957, when the 500-stock index began, the series is its smaller predecessor."
+     ]
+    }
+   ]
+  },
+  "bul-age": {
+   "type": "tabs",
+   "title": "Share of US bull markets that ended within the next year",
+   "source": "S&P Dow Jones Indices, S&P 500 daily closes via Yahoo Finance; data to 31 December 2025",
+   "note": [
+    "Each bar takes the bull markets that had lasted at least that many years from their low and counts the share whose high came within the following year. The bull market from October 2022 counts only at the ages it had fully passed by the end of 2025.",
+    "Bull markets behind each bar, daily from 1942: 16 at 0, 14 at 1, 12 at 2, 9 at 3, 8 at 4, 6 at 5, 4 at 6, 3 at 7. Monthly from 1871: 23 at 0, 19 at 1, 15 at 2, 10 at 3, 10 at 4, 7 at 5, 7 at 6, 5 at 7.",
+    "A logit of 'ended within the year' on the age finds no age effect that is clearly more than chance: the slope is 0.13 (p = 0.14) in the daily data from 1942 and 0.04 (p = 0.53) in the monthly data from 1871. Shiller's monthly prices are averages of daily closes, so they find fewer and longer bull markets."
+   ],
+   "tabs": [
+    {
+     "type": "bar",
+     "label": "S&P 500 daily, from 1942",
+     "title": "Share of US bull markets that ended within the next year",
+     "subtitle": "by years since the low, 16 S&P 500 bull markets with a low from 1942, 1942 to 2025",
+     "x": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7"
+     ],
+     "series": [
+      {
+       "name": "Ended within a year",
+       "data": [
+        0.125,
+        0.1429,
+        0.1667,
+        0.1111,
+        0.25,
+        0.3333,
+        0.25,
+        0.3333
+       ]
+      }
+     ],
+     "format": "percent",
+     "cards": false,
+     "xname": "Years since the low",
+     "source": "S&P Dow Jones Indices, S&P 500 daily closes via Yahoo Finance; data to 31 December 2025",
+     "note": [
+      "Each bar takes the bull markets that had lasted at least that many years from their low and counts the share whose high came within the following year. The bull market from October 2022 counts only at the ages it had fully passed by the end of 2025.",
+      "Bull markets behind each bar, daily from 1942: 16 at 0, 14 at 1, 12 at 2, 9 at 3, 8 at 4, 6 at 5, 4 at 6, 3 at 7. Monthly from 1871: 23 at 0, 19 at 1, 15 at 2, 10 at 3, 10 at 4, 7 at 5, 7 at 6, 5 at 7.",
+      "A logit of 'ended within the year' on the age finds no age effect that is clearly more than chance: the slope is 0.13 (p = 0.14) in the daily data from 1942 and 0.04 (p = 0.53) in the monthly data from 1871. Shiller's monthly prices are averages of daily closes, so they find fewer and longer bull markets."
+     ]
+    },
+    {
+     "type": "bar",
+     "label": "Monthly, from 1871",
+     "title": "Share of US bull markets that ended within the next year",
+     "subtitle": "by years since the low, 23 bull markets in Shiller's monthly prices, 1871 to 2025",
+     "x": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7"
+     ],
+     "series": [
+      {
+       "name": "Ended within a year",
+       "data": [
+        0.1739,
+        0.2105,
+        0.2667,
+        0.0,
+        0.3,
+        0.0,
+        0.2857,
+        0.0
+       ]
+      }
+     ],
+     "format": "percent",
+     "cards": false,
+     "xname": "Years since the low",
+     "source": "Robert Shiller, US stock market data (monthly averages of daily closes); data to 31 December 2025",
+     "note": [
+      "Each bar takes the bull markets that had lasted at least that many years from their low and counts the share whose high came within the following year. The bull market from October 2022 counts only at the ages it had fully passed by the end of 2025.",
+      "Bull markets behind each bar, daily from 1942: 16 at 0, 14 at 1, 12 at 2, 9 at 3, 8 at 4, 6 at 5, 4 at 6, 3 at 7. Monthly from 1871: 23 at 0, 19 at 1, 15 at 2, 10 at 3, 10 at 4, 7 at 5, 7 at 6, 5 at 7.",
+      "A logit of 'ended within the year' on the age finds no age effect that is clearly more than chance: the slope is 0.13 (p = 0.14) in the daily data from 1942 and 0.04 (p = 0.53) in the monthly data from 1871. Shiller's monthly prices are averages of daily closes, so they find fewer and longer bull markets."
+     ]
+    }
+   ]
+  },
+  "bul-line": {
+   "type": "bar",
+   "title": "Median length of S&P 500 bull markets by the size of fall that ends them",
+   "subtitle": "median years from the low to the high, bull markets with a low from 1942 that ended by 2025",
+   "x": [
+    "15%",
+    "19%",
+    "20%",
+    "25%",
+    "30%"
+   ],
+   "series": [
+    {
+     "name": "Median length in years",
+     "data": [
+      1.94,
+      2.61,
+      4.08,
+      5.59,
+      11.63
+     ]
+    }
+   ],
+   "format": "number",
+   "cards": false,
+   "xname": "Fall that ends a bull market",
+   "source": "S&P Dow Jones Indices, S&P 500 daily closes via Yahoo Finance; data to 31 December 2025",
+   "note": [
+    "The same rule as before with other lines: a bear market is a fall of that size from a high, over once the index has risen by the same size from its low. Bull markets with a low from 1942 that ended by 2025, and the longest of them, by line: 15%: 27, longest 7.8 years; 19%: 21, longest 7.8 years; 20%: 15, longest 12.3 years; 25%: 10, longest 12.5 years; 30%: 6, longest 26.6 years.",
+    "Falls between 19% and 20% from a high: September 1976 to March 1978, -19.4%; July 1990 to October 1990, -19.9%; July 1998 to August 1998, -19.3%; August 2002 to October 2002, -19.3%; April 2011 to October 2011, -19.4%; September 2018 to December 2018, -19.8%."
+   ]
+  },
+  "bul-real": {
+   "type": "tabs",
+   "title": "Bull markets in monthly US stock prices",
+   "source": "Robert Shiller, US stock market data (monthly averages of daily closes); data to 31 December 2025",
+   "note": [
+    "Shiller's price is the average of the daily closes in each month. The same 20% rule finds 23 bull markets in it from 1871 to 2025 and 26 after inflation (the price divided by the consumer price index); the last one of each had not ended by December 2025.",
+    "The bull markets that ended had a median length of 2.8 years in price and 2.9 years after inflation. The rise from December 1974 lasted until August 1987 in price; after inflation it ended in 1976, and two more bull markets followed before 1987."
+   ],
+   "tabs": [
+    {
+     "type": "bar",
+     "label": "Price",
+     "title": "Bull markets in monthly US stock prices",
+     "subtitle": "years from the low to the high of each bull market, monthly averages, by the year of the low, 1877 to 2025",
+     "x": [
+      "1877",
+      "1885",
+      "1890",
+      "1896",
+      "1903",
+      "1907",
+      "1914",
+      "1917",
+      "1921",
+      "1929",
+      "1932",
+      "1933",
+      "1935",
+      "1938",
+      "1942",
+      "1949",
+      "1962",
+      "1970",
+      "1974",
+      "1987",
+      "2003",
+      "2009",
+      "2022"
+     ],
+     "series": [
+      {
+       "name": "Years",
+       "data": [
+        4.0,
+        2.33,
+        1.67,
+        6.08,
+        2.92,
+        2.08,
+        1.92,
+        1.58,
+        8.08,
+        0.42,
+        0.25,
+        0.92,
+        1.92,
+        0.58,
+        4.08,
+        12.5,
+        6.5,
+        2.58,
+        12.67,
+        12.67,
+        4.67,
+        12.75,
+        3.17
+       ]
+      }
+     ],
+     "format": "number",
+     "cards": false,
+     "source": "Robert Shiller, US stock market data (monthly averages of daily closes); data to 31 December 2025",
+     "note": [
+      "Shiller's price is the average of the daily closes in each month. The same 20% rule finds 23 bull markets in it from 1871 to 2025 and 26 after inflation (the price divided by the consumer price index); the last one of each had not ended by December 2025.",
+      "The bull markets that ended had a median length of 2.8 years in price and 2.9 years after inflation. The rise from December 1974 lasted until August 1987 in price; after inflation it ended in 1976, and two more bull markets followed before 1987."
+     ]
+    },
+    {
+     "type": "bar",
+     "label": "After inflation",
+     "title": "Bull markets in monthly US stock prices after inflation",
+     "subtitle": "years from the low to the high of each bull market, monthly averages, by the year of the low, 1877 to 2025",
+     "x": [
+      "1877",
+      "1884",
+      "1890",
+      "1893",
+      "1903",
+      "1907",
+      "1914",
+      "1920",
+      "1929",
+      "1932",
+      "1933",
+      "1935",
+      "1938",
+      "1942",
+      "1949",
+      "1957",
+      "1962",
+      "1966",
+      "1970",
+      "1974",
+      "1980",
+      "1982",
+      "1987",
+      "2003",
+      "2009",
+      "2022"
+     ],
+     "series": [
+      {
+       "name": "Years",
+       "data": [
+        4.0,
+        2.42,
+        1.33,
+        7.92,
+        2.92,
+        3.58,
+        1.0,
+        8.75,
+        0.42,
+        0.25,
+        0.42,
+        1.92,
+        0.58,
+        3.92,
+        6.83,
+        4.0,
+        3.58,
+        2.17,
+        2.5,
+        1.75,
+        0.58,
+        5.08,
+        12.67,
+        4.67,
+        12.67,
+        3.17
+       ]
+      }
+     ],
+     "format": "number",
+     "cards": false,
+     "source": "Robert Shiller, US stock market data (monthly averages of daily closes); data to 31 December 2025",
+     "note": [
+      "Shiller's price is the average of the daily closes in each month. The same 20% rule finds 23 bull markets in it from 1871 to 2025 and 26 after inflation (the price divided by the consumer price index); the last one of each had not ended by December 2025.",
+      "The bull markets that ended had a median length of 2.8 years in price and 2.9 years after inflation. The rise from December 1974 lasted until August 1987 in price; after inflation it ended in 1976, and two more bull markets followed before 1987."
+     ]
+    }
+   ]
+  }
+ }
+}

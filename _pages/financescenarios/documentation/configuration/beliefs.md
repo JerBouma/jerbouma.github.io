@@ -20,7 +20,7 @@ Every number in a run is fitted on history unless you say otherwise. A belief is
 
 ## A Belief over the Fit {#expert-judgement}
 
-A fitted parameter is an estimate from one stretch of history; a long-run view is a judgement. The typical belief is the long-run level of rates or inflation: you set where it heads, and the data still sets how fast it gets there and how much it swings around it. Values are annualized decimals (0.035 is 3.5%, see [units](/projects/financescenarios/docs/units)). A fixed value, such as a long-run inflation rate of 3%, changes the calibration and needs `calibrate(config)` again; a path and a shock apply at simulation time, so they reuse a saved calibration.
+A fitted parameter is an estimate from one stretch of history; a long-run view is a judgement. The typical belief is the long-run level of rates or inflation: you set where it heads, and the data still sets how fast it gets there and how much it swings around it. Values are annualized decimals (0.035 is 3.5%, see [units](/projects/financescenarios/docs/units)), and a volatility belief has to be positive: zero or a negative value is refused. A fixed value, such as a long-run inflation rate of 3%, changes the calibration and needs `calibrate(config)` again; a path and a shock apply at simulation time, so they reuse a saved calibration.
 
 ## Paths
 

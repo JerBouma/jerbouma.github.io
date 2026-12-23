@@ -164,7 +164,7 @@ def main():
         "source": US_SOURCE,
         "note": [
             "Each point on the horizontal axis is the month the bonds were priced; the second line is what consumer prices did over the 10 or 5 years that followed, so the last 10-year window runs from December 2015 to December 2025. The CPI-U is the index TIPS pay, before seasonal adjustment. October 2025 was not published, so the window that ends in that month is missing.",
-            f"Over the 10-year windows the breakeven averaged {log['us10']['breakeven'] * 100:.1f}% and inflation {log['us10']['realised'] * 100:.1f}%; over the 5-year windows {log['us5']['breakeven'] * 100:.1f}% and {log['us5']['realised'] * 100:.1f}%. The windows overlap, so 17 years of starting months hold fewer than two decades that don't share any months; the statistics in the article allow for that (Newey-West standard errors, 5-year gap t = {log['us5']['t']:.1f}).",
+            f"Over the 10-year windows the breakeven averaged {log['us10']['breakeven'] * 100:.1f}% and inflation {log['us10']['realised'] * 100:.1f}%; over the 5-year windows {log['us5']['breakeven'] * 100:.1f}% and {log['us5']['realised'] * 100:.1f}%. The windows overlap, so the 17 years of starting months for the 10-year windows hold only two windows that don't share any months; the statistics in the article allow for that (Newey-West standard errors, 5-year gap t = {log['us5']['t']:.1f}).",
         ],
         "tabs": tabs,
     }
@@ -198,7 +198,7 @@ def main():
         ],
         "note": [
             f"Over all monthly windows from January 1999 to December 2015 the correlation between the breakeven and the inflation that followed was {log['score10']['corr']:.2f}. The average miss, ignoring its sign, was {log['score10']['mae_be'] * 100:.1f} percentage points for the breakeven, {log['score10']['mae_model'] * 100:.1f} for the Cleveland Fed's model of expected inflation, {log['score10']['mae_past'] * 100:.1f} for the inflation of the ten years before and {log['score10']['mae_flat2'] * 100:.1f} for a flat 2%.",
-            f"Regressing the inflation that followed on the breakeven gives a slope of {slope:.2f} (t = {slope_t:.1f} with Newey-West standard errors over 120 lags). With fewer than two decades that don't overlap, none of these forecasts can be ranked with confidence.",
+            f"Regressing the inflation that followed on the breakeven gives a slope of {slope:.2f} (t = {slope_t:.1f} with Newey-West standard errors over 120 lags). With only two ten-year periods that don't overlap, none of these forecasts can be ranked with confidence.",
         ],
     }
 

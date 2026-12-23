@@ -1,5 +1,5 @@
 ---
-title: "Boeing's 737 MAX Grounding: Five Years Without a Profit"
+title: "Boeing's 737 MAX Grounding: Six Years Without a Profit"
 seo_title: "Boeing 737 MAX Grounding: What It Did to Boeing's Finances"
 date: 2027-09-07 15:00:00 +0200
 last_modified_at: 2027-04-20

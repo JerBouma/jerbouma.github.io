@@ -30,7 +30,7 @@ What happens when a cigarette company borrows to buy into the product that is me
 
 ## A Third of Juul, Paid With Borrowed Money
 
-Americans had been smoking fewer cigarettes every year for decades. In 2019 alone Altria's cigarette shipments fell by about 7%, and the company kept its profit up by raising the price of a pack.[^tenk19] Juul looked like a way out. Its small pods of nicotine salts gave a hit close to that of a cigarette, and they came in flavours such as mango and crème brûlée. Next to the stake, Altria agreed to give Juul shelf space next to Marlboro in shops and to put Juul's inserts in its cigarette packs.
+Americans had been smoking fewer cigarettes every year for decades. In 2019 alone Altria's cigarette shipments fell by about 7%, and the company kept its profit up by raising the price of a pack.[^tenk19] Juul looked like a way out. Its small pods of nicotine salts gave a hit close to that of a cigarette, and they came in flavours such as mango and crème brûlée. As part of the deal, Altria also agreed to give Juul shelf space next to Marlboro in shops and to put Juul's printed inserts in its cigarette packs.
 
 The flavours were also the weak spot. Juul was very popular with teenagers, and a few months before the deal the head of the Food and Drug Administration had called vaping among young people an epidemic. Altria bought in anyway, with a loan:
 
@@ -54,7 +54,7 @@ total_debt = balance_sheet.loc["Total Debt", "2015":"2025"]
 
 In the summer of 2019 hospitals across the United States began to see young people with serious lung damage after vaping. The Centers for Disease Control and Prevention later linked most of these cases to vaping products with THC, the active part of cannabis, bought from informal sellers, and to an additive in them called vitamin E acetate.[^cdc] In the autumn of 2019 that wasn't known yet, and many people blamed vaping as a whole. In September the Trump administration said it would ban flavoured e-cigarettes, and on 25 September Juul's chief executive stepped down. His successor came from Altria, and Juul stopped its broadcast, print and digital advertising in the United States. On the same day Altria and Philip Morris International, which had been one company until 2008, called off talks about merging again.[^merger]
 
-Altria wrote down the stake twice, when it reported its results that autumn and again in January, by $8.6 billion in total. What that did to its profit:
+Altria wrote down the stake, lowering its value in the accounts and booking the difference as a loss. It did so twice, when it reported its results that autumn and again in January, by $8.6 billion in total. The loss showed up in its profit:
 
 {% capture code_profit %}
 ```python
@@ -71,11 +71,11 @@ net_income = income.loc["Net Income", "2018":"2025"]
 {% endcapture %}
 {% include ft-chart.html id="jul-profit" src="/assets/data/article-charts.json" label="Operating profit and net income of Altria, 2018 to 2025" code=code_profit mcp="What were the yearly operating income and net income of Altria (MO) from 2018 to 2025?" %}
 
-**In 2019 Altria made a net loss of $1.3 billion, its only yearly loss since at least 1985, while its operating profit rose to more than $10 billion.** No cash left the company for Juul in 2019, as it had been paid a year earlier, and the cigarette business brought in about $8 billion of cash, as it had in 2018. The write-down did mean that one year after the deal, Altria itself put the value of its stake at about a third of what it had paid.
+**In 2019 Altria made a net loss of $1.3 billion, its only yearly loss since at least 1985, while its operating profit, which leaves out the Juul loss, rose to more than $10 billion.** No cash left the company for Juul in 2019, as it had been paid a year earlier, and the cigarette business brought in about $8 billion of cash, as it had in 2018. The write-down did mean that one year after the deal, Altria itself put the value of its stake at about a third of what it had paid.
 
 ## Written Down to Almost Nothing
 
-In April 2020 the Federal Trade Commission filed a complaint to undo the deal, arguing that the stake and the agreements that came with it restrained competition in e-cigarettes.[^tenk23] Altria wrote down another $2.6 billion that year. In June 2022 the Food and Drug Administration ordered all of Juul's products off the American market. Within weeks the order was put on hold, but on the day the news broke Altria's shares fell 9%, one day after the government had also announced a plan to cut the nicotine in cigarettes. By the end of 2022 Altria valued the stake at $250 million.[^tenk22] On 3 March 2023 it handed its Juul shares back to the company in exchange for a licence to some of Juul's patents for heated tobacco, and in June the FTC dropped its case.
+In April 2020 the Federal Trade Commission filed a complaint to undo the deal, arguing that the stake and the agreements that came with it restrained competition in e-cigarettes.[^tenk23] Altria wrote down another $2.6 billion that year. In June 2022 the government announced a plan to cut the nicotine in cigarettes. A day later the news broke that the Food and Drug Administration would order all of Juul's products off the American market, and Altria's shares fell 9%. Within weeks the order was put on hold. By the end of 2022 Altria valued the stake at $250 million.[^tenk22] On 3 March 2023 it handed its Juul shares back to the company in exchange for a licence to some of Juul's patents for heated tobacco, and in June the FTC dropped its case.
 
 For the shareholders, the dividend softened the blow:
 
@@ -95,13 +95,15 @@ to_march_2023 = rebased.loc[:"2023-03-03"]
 {% endcapture %}
 {% include ft-chart.html id="jul-price" src="/assets/data/article-charts.json" label="Share price of Altria with dividends against Philip Morris International and the S&P 500, 19 December 2018 set to 100, to 3 March 2023 and to 31 December 2025" code=code_price mcp="What were the daily adjusted closing prices of Altria (MO), Philip Morris International (PM) and the SPDR S&P 500 ETF (SPY) from 19 December 2018 to 31 December 2025, rebased to 100 on 19 December 2018?" %}
 
-**From the day before the deal to the day Altria gave the shares back, its shares returned about 25% with dividends, against about 73% for both Philip Morris International and the S&P 500.** On price alone, Altria's shares were about 10% lower than before the deal. Juul was not the only weight on them: investors also worried about a ban on menthol cigarettes and the long decline of smoking, and the data can't say how much of the gap each one caused.
+**From the day before the deal to the day Altria gave back its Juul shares, Altria's own shares returned about 25% with dividends, against about 73% for both Philip Morris International and the S&P 500.** On price alone, Altria's shares were about 10% lower than before the deal. Juul was not the only weight on them: investors also worried about a ban on menthol cigarettes and the long decline of smoking, and the data can't say how much of the gap each one caused.
 
-In 2025 Altria's revenue was about $20 billion, about the same as in 2018, and its debt was still about $26 billion. Juul's products were authorised by the Food and Drug Administration in July 2025, more than two years after Altria had given up its stake.[^fda] Altria had tried again in 2023 by buying another e-cigarette maker, NJOY, for about $2.9 billion, and in 2025 it wrote down $2.1 billion of that business after a trade ruling on patents stopped the import and sale of NJOY's main device. Its shares ended 2025 about 12% above their price on the day before the Juul deal, or almost twice as high with dividends.
+In 2025 Altria's revenue was about $20 billion, about the same as in 2018, and its debt was still about $26 billion. Juul's products were authorised by the Food and Drug Administration in July 2025, more than two years after Altria had given up its stake.[^fda]
+
+Altria tried again in 2023 by buying another e-cigarette maker, NJOY, for about $2.9 billion, and in 2025 it wrote down $2.1 billion of that business after a trade ruling on patents stopped the import and sale of NJOY's main device. Altria's shares ended 2025 about 12% above their price on the day before the Juul deal, or almost twice as high with dividends.
 
 ## Then and Now: Amazon's Rivian Stake
 
-Amazon had a stake of its own that ended up deciding its bottom line. It invested in Rivian, a maker of electric pick-ups and delivery vans, in 2019. When Rivian listed its shares in November 2021, Amazon had to count its stake at market value, and as Rivian's shares soared and then fell through 2022, the swings went straight into Amazon's net income:
+Amazon also had a stake that for a while decided its bottom line. It invested in Rivian, a maker of electric pick-ups and delivery vans, in 2019. When Rivian listed its shares in November 2021, Amazon had to count its stake at market value. As Rivian's shares soared and then sank in 2022, the swings went straight into Amazon's net income:
 
 {% capture code_then_now %}
 ```python
@@ -118,7 +120,7 @@ net_income = income.loc["Net Income", "2018":"2023"]
 {% endcapture %}
 {% include ft-chart.html id="jul-then-now" src="/assets/data/article-charts.json" label="Operating profit and net income of Amazon, 2018 to 2023" code=code_then_now mcp="What were the yearly operating income and net income of Amazon (AMZN) from 2018 to 2023?" %}
 
-**In 2022 Amazon made a net loss of $2.7 billion, its first yearly loss since 2014, after a $12.7 billion loss on its Rivian shares.**[^amzn] Without that loss it would have made a pre-tax profit of about $7 billion, although its operating profit had also halved that year. The same stake had added $11.8 billion the year before, so most of the loss gave back an earlier gain, and in 2023 its net income was back above $30 billion. Altria's write-downs, by contrast, were on money it had already paid in cash, and borrowed to pay.
+**In 2022 Amazon made a net loss of $2.7 billion, its first yearly loss since 2014, after a $12.7 billion loss on its Rivian shares.**[^amzn] Without that loss it would have made a profit before tax of about $7 billion, although its operating profit had also halved that year. The same stake had added $11.8 billion the year before, so most of the loss gave back an earlier gain. In 2023 Amazon's net income was back above $30 billion. Altria's write-downs, by contrast, were of money it had borrowed and already paid out in cash.
 
 For a company that holds a large stake in another, I would look at how the stake was paid for and at the value the company itself gives it in the accounts each quarter. At Altria that value fell by about two thirds in the first year, long before the shares were handed back.
 

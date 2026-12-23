@@ -23,9 +23,9 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In 1754 Britain and France both claimed the upper Ohio valley, the land west of the American colonies. A force of colonial troops under a young lieutenant colonel, George Washington, tried to push the French out and was beaten.[^war] The Duke of Newcastle, who led the British government, wanted a quick strike in return. Within two years it had grown into a war that was fought in North America, in Europe, in the Caribbean and in India, which became known as the Seven Years' War.
+In 1754 Britain and France both claimed the upper Ohio valley, the land west of the American colonies. A force of colonial troops under a young lieutenant colonel, George Washington, tried to push the French out and was beaten.[^war] The Duke of Newcastle, who led the British government, wanted a quick strike in return. Within two years the quarrel had grown into a war that was fought in North America, Europe, the Caribbean and India. It became known as the Seven Years' War.
 
-Britain came out of it as the winner. Its armies conquered Canada in 1759, and the Treaty of Paris of 1763 gave Britain all French land east of the Mississippi as well as Spanish Florida.[^war] The war had also been enormously expensive, and most of it was paid with borrowed money. This is the story of how Britain raised that money, what lenders asked for it and why the bill ended in a quarrel with its own colonies. I follow it in the yearly series of the Bank of England's millennium dataset from 1740 to 1785, and the government's revenue and spending from the Global Macro Database.
+Britain came out of it as the winner. Its armies took Quebec in 1759, and the conquest of Canada was complete when Montreal surrendered in September 1760.[^amherst] The Treaty of Paris of 1763 gave Britain all French land east of the Mississippi as well as Spanish Florida.[^war] The war had also been enormously expensive, and most of it was paid with borrowed money. This is the story of how Britain raised that money, what lenders asked for it and why the bill ended in a quarrel with its own colonies. I follow it in the yearly series of the Bank of England's millennium dataset from 1740 to 1783, and the government's revenue and spending from the Global Macro Database.
 
 ## Britain Went to War Already in Debt
 
@@ -59,7 +59,7 @@ highest_ratio = data["Debt to GDP"].loc[1755:1765].idxmax(), data["Debt to GDP"]
 
 **By the end of the war the debt had almost doubled, and for the first time in this dataset Britain owed more than it produced in a year.**
 
-Each war of the century started from the level the last one had left behind. In peacetime the debt was carried: the interest was paid every year and only a little of the loans themselves was repaid. That only worked as long as people were willing to hold the debt.
+Each war of the century started from the level the last one had left behind. In peacetime Britain mostly just carried the debt: the interest was paid every year and only a little of the loans themselves was repaid. That only worked as long as people were willing to hold the debt.
 
 ## Taxes Rose, Spending Ran Far Ahead
 
@@ -101,11 +101,11 @@ spending_against_revenue_1761 = budget["Spending"][1761] / budget["Revenue"][176
 
 **About four fifths of what the war added to spending was paid with loans.**
 
-For a finance minister this had a logic to it. Paying for the war in cash would have meant more than doubling taxes within a few years. Borrowing spread the cost over the decades after the war, and taxes only had to cover the interest, as long as lenders kept lending.
+For a finance minister the borrowing made sense. Paying for the war in cash would have meant more than doubling taxes within a few years. Borrowing spread the cost over the decades after the war, and taxes only had to cover the interest, as long as lenders kept lending.
 
 ## Lenders Hardly Asked More
 
-Most of the debt was in consols, government loans without an end date that paid 3% a year on their face value. Their yield, the 3% divided by the price at which they traded, is what the government had to offer for new money. While it borrowed more each year, the rate it paid rose only a little:
+Most of the debt was in consols, government loans without an end date that paid 3% a year on their face value. Their yield is the £3 a year paid on every £100 of face value, divided by the price at which that £100 traded. It shows what the government had to offer for new money. While the government borrowed more each year, that rate rose only a little:
 
 {% capture code_yield %}
 ```python
@@ -142,13 +142,13 @@ price_change = average_before / highest[1] - 1
 
 **At the height of the borrowing, lenders asked about one percentage point more than before the war.**
 
-That is a small price for borrowing on this scale. Half a century earlier, in the War of the Spanish Succession, the same state had paid more than twice as much. By the 1750s lenders had seen the interest arrive on time through several wars, with a tax set aside by Parliament for each loan, and I describe elsewhere [how that arrangement began with the Bank of England's first loan](/articles/founding-of-the-bank-of-england). The data shows the low yield, and the record of paying is my reading of why.
+That is a small price for borrowing on this scale. Half a century earlier, in the War of the Spanish Succession, the same state had paid more than twice as much. By the 1750s lenders had seen the interest arrive on time through several wars, with a tax set aside by Parliament for each loan. I describe elsewhere [how that arrangement began with the Bank of England's first loan](/articles/founding-of-the-bank-of-england). The data shows the low yield, and the record of paying is my reading of why.
 
-For those who had lent before the war, the rise still hurt. A consol bought in the early 1750s had lost about a quarter of its market value by the last years of the fighting.
+For those who had lent before the war, the rise in the yield still hurt. A consol bought in the early 1750s had lost about a quarter of its market value by the last years of the fighting.
 
 ## The Peace Left a Bill for the Colonies
 
-The peace left the Treasury with a different problem. The interest on the debt had to be paid out of revenue, every year, so the weight of the debt is best measured against what the government received. Against that, the war had made the debt far heavier:
+The peace left the Treasury with a different problem. The interest on the debt had to be paid out of revenue, every year, so the weight of the debt is best measured against what the government received. Measured that way, the war had made the debt far heavier:
 
 {% capture code_burden %}
 ```python
@@ -210,9 +210,9 @@ This is where the colonies come in. The war in America had been fought partly to
 
 The Act was expected to raise £60,000 a year, about a sixth of what the army cost.[^lilly] It would never have paid the interest on the debt, and it was not meant to. Its aim was to keep one new cost of the peace off a budget that had very little room.
 
-In the colonies it was felt very differently. They elected no one to Parliament, and many colonists held that Englishmen could only be taxed by representatives of their own choosing.[^lilly] The Virginia House of Burgesses passed resolutions denying Parliament the right to tax the colonies, in Boston a crowd destroyed the house of the stamp distributor, and in the autumn delegates from nine colonies met to petition against it. Americans also stopped buying British goods, and with a recession on top of that, British merchants began to lobby for repeal.[^taxation] Parliament repealed the Act in the spring of 1766, within months of it taking effect, because that was easier than enforcing it.
+The colonies saw it very differently. They elected no one to Parliament, and many colonists held that Englishmen could only be taxed by representatives of their own choosing.[^lilly] The Virginia House of Burgesses passed resolutions denying Parliament the right to tax the colonies, and in Boston a crowd destroyed the house of the official who was to hand out the stamps. In the autumn delegates from nine colonies met to petition against it. Americans also stopped buying British goods, and with a recession on top of that, British merchants began to lobby for repeal.[^taxation] Parliament repealed the Act in the spring of 1766, within months of it taking effect, because that was easier than enforcing it.
 
-Two and a half centuries later the same measure looks very different. In 2025 the British debt was again about as large as a year's GDP, much as in 1763, but it came to about two and a half years of revenue, because the state collects a far larger share of the economy in taxes than it did then.
+Two and a half centuries later the same measure looks very different. In 2025 the British debt was again about as large as a year's GDP, much as in 1763, but that was only about two and a half years of revenue, because the state collects a far larger share of the economy in taxes than it did then.
 
 ## Then and Now: The Second War Cost More to Borrow For
 
@@ -260,18 +260,19 @@ highest_yield = data["Consol yield"].loc[1775:1783].idxmax(), data["Consol yield
 
 **This time lenders asked for more, and the yield went above 5%.**
 
-The state started this war from a higher debt, and my reading is that a war going badly added to what lenders asked. By its end the debt was worth about nineteen years of revenue, and the colonies whose contribution had started the quarrel were gone.
+The state started this war from a higher debt, and my reading is that a war going badly added to what lenders asked. By the end of the war the debt was worth about nineteen years of revenue, and the colonies whose contribution had started the quarrel were gone.
 
-Both wars point a professional to the same two series, the yield on the government's long debt while it borrows heavily and the debt measured against revenue. A small rise in the yield means lenders expect to be paid as before. Britain's yield said in 1763 that the debt could be carried. The debt against revenue said that somebody would have to pay more tax for it, and the fight over who that would be cost more than the first war had.
+For a professional, both wars point to the same two series: the yield on the government's long-term debt while it borrows heavily, and the debt compared with its revenue. A small rise in the yield means lenders still expect to be paid as before. In 1763 Britain's yield said that the debt could be carried. The debt compared with revenue said that somebody would have to pay more tax for it, and the fight over who that would be cost more than the Seven Years' War had.
 
 [^war]: [Office of the Historian, US Department of State, the French and Indian War](https://history.state.gov/milestones/1750-1775/french-indian-war){:target="_blank"}
+[^amherst]: [Dictionary of Canadian Biography, Jeffery Amherst](https://www.biographi.ca/en/bio/amherst_jeffery_4E.html){:target="_blank"}
 [^taxation]: [Office of the Historian, US Department of State, Parliamentary taxation of the colonies](https://history.state.gov/milestones/1750-1775/parliamentary-taxation){:target="_blank"}
 [^lilly]: [Lilly Library, Indiana University, the Stamp Act](https://collections.libraries.indiana.edu/lilly/exhibitions/exhibits/show/americanhistorydocs/stampact){:target="_blank"}
 [^stamp]: [Avalon Project, Yale Law School, the Stamp Act of 22 March 1765](https://avalon.law.yale.edu/18th_century/stamp_act_1765.asp){:target="_blank"}
 
 ### Data and method
 
-**Source:** the Bank of England's "[A millennium of macroeconomic data for the UK](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}" (version 3.1), yearly: the public sector debt and the debt as a share of nominal GDP from 1739 to 1783, public sector net borrowing and the yield on consols from 1750 to 1783, and nominal GDP for 1763 and 1775. The government's revenue and spending from 1750 to 1783, in pounds and as a share of GDP, are from the Global Macro Database, as are the revenue in pounds up to 2016 and the government debt and revenue as shares of GDP from 2017 to 2025. The dates and wording of the Stamp Act and its repeal are from the texts of the Acts at Yale's Avalon Project, the date of the Treaty of Paris from its text there, the £60,000 and £350,000 from the Lilly Library of Indiana University, and the course of the war and the colonial protests from the Office of the Historian of the US Department of State.
+**Source:** the Bank of England's "[A millennium of macroeconomic data for the UK](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}" (version 3.1), yearly: the public sector debt and the debt as a share of nominal GDP from 1739 to 1783, public sector net borrowing and the yield on consols from 1750 to 1783, and nominal GDP for 1763 and 1775. The government's revenue and spending from 1750 to 1783, in pounds and as a share of GDP, are from the Global Macro Database, as are the revenue in pounds up to 2016 and the government debt and revenue as shares of GDP from 2017 to 2025. The dates and wording of the Stamp Act and its repeal are from the texts of the Acts at Yale's Avalon Project, the date of the Treaty of Paris from its text there, the £60,000 and £350,000 from the Lilly Library of Indiana University, the course of the war and the colonial protests from the Office of the Historian of the US Department of State, and the surrender of Montreal from the Dictionary of Canadian Biography.
 
 **How the series is built:** the debt is counted at face value at the end of the year. The yield is that on the 3% perpetual annuities up to 1753 and on consols from 1756, as the average of the year. GDP before 1870 is reconstructed from output per sector. The debt ratio is the dataset's first measure, on the GDP of the United Kingdom within its borders of the time.
 

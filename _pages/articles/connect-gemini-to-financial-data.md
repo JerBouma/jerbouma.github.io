@@ -48,7 +48,7 @@ This can be solved by giving Gemini a tool that fetches the data and does the ca
 
 <div class="ca-cards">
   <div><i class="ca-icon fas fa-comments" aria-hidden="true"></i><p class="ca-card-title">A Google account with custom apps</p><p>Custom apps are added on gemini.google.com, under <strong>Settings &gt; Connected Apps</strong>, with <strong>History</strong> turned on. Once connected, the app is in the phone app as well.</p></div>
-  <div><i class="ca-icon fas fa-key" aria-hidden="true"></i><p class="ca-card-title">A Financial Modeling Prep key</p><p>Company data comes from <a href="/fmp" target="_blank">Financial Modeling Prep</a>. The free plan (250 requests a day, five years of US data) covers most of this article. Macro data needs no key.</p></div>
+  <div><i class="ca-icon fas fa-key" aria-hidden="true"></i><p class="ca-card-title">A Financial Modeling Prep key</p><p>Company data comes from <a href="/fmp" target="_blank">Financial Modeling Prep</a>. The free plan allows 250 requests a day and five years of US data, and several questions below go back further than that. Macro data needs no key.</p></div>
 </div>
 
 A custom app is connected in the Gemini web app. If the **Custom apps** section is missing from your settings, for example on a work or school account, the Gemini CLI further down connects the same server.
@@ -114,7 +114,7 @@ You don't have to name a tool or an indicator, as Gemini picks the right one whe
 
 <div class="ca-q"><span class="ca-q__avatar"><i class="fas fa-user" aria-hidden="true"></i></span><p>Compare the return on equity and the return on assets of JPMorgan Chase, Bank of America, Wells Fargo and Citigroup since 2020. Which bank earns the most on its equity?<span class="ca-q__tool">Finance Toolkit MCP · profitability</span></p></div>
 
-<div class="ca-nums"><span><b>16.9%</b>JPMorgan Chase ROE 2024</span><span><b>11.4%</b>Wells Fargo 2025</span><span><b>9.7%</b>Bank of America 2025</span><span><b>6.2%</b>Citigroup 2025</span></div>
+<div class="ca-nums"><span><b>15.7%</b>JPMorgan Chase ROE 2025</span><span><b>11.4%</b>Wells Fargo 2025</span><span><b>9.7%</b>Bank of America 2025</span><span><b>6.2%</b>Citigroup 2025</span></div>
 
 Return on equity is the net income per dollar of shareholders' equity, the money that belongs to the owners. JPMorgan Chase is on top in every year:
 

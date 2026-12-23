@@ -74,7 +74,7 @@ The financial crisis of 2008 was part of it, since share prices fell everywhere,
 
 The shares never came back. In December 2025 they were about 80% below their level of November 2007, while the Euro Stoxx 50 stood about a third higher. By then Nokia mainly made the equipment that mobile networks run on.
 
-## Nokia Kept Selling More Phones
+## Nokia Sold More Phones in 2010 Than in 2007
 
 The problem Elop described was older than his time at Nokia, but it didn't show in the number that phone makers liked to report, the phones they sold. What each phone brought in told a different story:
 
@@ -197,7 +197,7 @@ Together with the dividends, it paid its shareholders more in those six years th
 
 I wouldn't conclude that this money would have saved the phones. The division spent around €3 billion a year on research and development, so it wasn't short of money to build a better smartphone. What the buybacks do show is how sure the company was of its position. The buybacks stopped in 2009, and Nokia paid no dividend at all on its 2012 results. What helped Nokia through the bad years was that it had kept more cash than debt, so it never ran short of money while the phone business was making losses.
 
-## Then and Now: Fossil Kept Its Margin and Lost Its Sales
+## Then and Now: Fossil Lost Two Thirds of Its Sales
 
 Fossil is a much smaller company that ran into the same competitor, Apple, a few years later. It makes fashion watches, under its own name and for brands such as Michael Kors, and in April 2015 the Apple Watch went on sale. From that day Fossil went a very different way from the S&P 500:
 
@@ -226,9 +226,9 @@ gross_margin = income["Gross Profit"] / income["Revenue"]
 
 Like Nokia, it turned to somebody else's software, in this case Google's Wear OS, to build smartwatches of its own, and in 2020 they made up about an eighth of its sales.[^fossil10k] In January 2024 it gave up on them and went back to traditional watches.[^fossil]
 
-At Fossil the warning came through a different number, though. Fossil's gross margin, what is left of each dollar of sales after the cost of making the watches, hardly moved, which suggests that it held its prices and lost buyers. Nokia kept its buyers for three years and gave up on price. At both companies revenue fell years before the first operating loss, but revenue alone doesn't say which of the two was happening.
+At Fossil it is harder to tell what happened. Its gross margin, what is left of each dollar of sales after the cost of making the watches, fell from 57% in 2014 to below 50% in 2017, and was 52% in 2024. The figures used here don't split its sales into the number of watches and their price, so they can't say how much was down to cheaper watches and how much to lost buyers. Nokia did publish its phone numbers, which show that it kept its buyers for three years, but at a much lower average price. At both companies revenue fell years before the first operating loss, but revenue alone doesn't say whether a company is losing on price or losing buyers.
 
-So for a hardware company whose market is being redrawn by a new product, I would split revenue into units and average price every year, and do that for the most expensive products separately. A falling average price with a steady margin means a company is moving into cheaper markets, as Nokia did up to 2007. When the price and the margin fall together, as they did at Nokia in 2008 and 2009, the leader is losing its best-paying customers, whatever its market share says. A company that recovers its margin at the lower price would prove that reading wrong.
+So for a hardware company whose market is being redrawn by a new product, I would split revenue into units and average price every year, and do that for the most expensive products separately. A falling average price with a steady margin means a company is moving into cheaper markets, as Nokia did up to 2007. When the price and the margin fall together, as they did at Nokia from 2007 to 2010, the leader is losing its best-paying customers, whatever its market share says. A company that recovers its margin at the lower price would prove that reading wrong.
 
 [^memo]: [Engadget, Stephen Elop's "burning platform" memo, 8 February 2011](https://www.engadget.com/2011/02/08/nokia-ceo-stephen-elop-rallies-troops-in-brutally-honest-burnin/){:target="_blank"}
 [^nokia2007]: [Nokia, annual report on Form 20-F for 2007](https://www.sec.gov/Archives/edgar/data/924613/000095012308003172/u54931e20vf.htm){:target="_blank"}

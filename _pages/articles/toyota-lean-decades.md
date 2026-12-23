@@ -4,7 +4,7 @@ seo_title: "Toyota's Rise to the Largest Carmaker: Margins and Shares"
 date: 2029-08-07 15:00:00 +0200
 last_modified_at: 2028-06-13
 permalink: /articles/toyota-lean-decades
-excerpt: "Through the 2000s Toyota kept about 9 yen of every 100 in sales as operating profit, while Ford kept less than 2 cents of each dollar. In 2008 Toyota passed General Motors as the largest carmaker, in the year it made its first operating loss since 1938."
+excerpt: "From 2001 to 2007 Toyota kept about 9 yen of every 100 in sales as operating profit, while Ford kept less than 2 cents of each dollar. In 2008 Toyota passed General Motors as the largest carmaker, in the year it made its first operating loss since 1938."
 description: "How Toyota became the largest carmaker: lean production, margins against Ford and GM from 1989, revenue almost doubled in seven years, and the 2008 loss."
 layout: single
 classes: wide-sidebar article-document
@@ -26,7 +26,7 @@ cover:
 
 On 21 January 2009 General Motors said it had sold 8.35 million cars and trucks around the world in 2008. Toyota had sold 8.97 million, and for the first time in 77 years GM was no longer the largest carmaker in the world.[^gm] Neither company made much of it. GM was living on a government loan by then, and a month earlier Toyota had told investors that it expected its first operating loss since 1938.[^loss]
 
-How did a company from Aichi in Japan, which had sold its first cars in America in the late 1950s, end up ahead of GM? Through the 2000s Toyota earned far more on every car it sold than Ford and GM did, and it used that money to build factories around the world while Detroit was cutting. The figures here are Toyota's accounts from 1989, those of Ford and General Motors, and the share prices of Toyota and Ford in New York from 1990.
+How did a company from Aichi in Japan, which had sold its first cars in America in the late 1950s, end up ahead of GM? From 2001 to 2007 Toyota kept far more of its sales as profit than Ford did, and it used that money to build factories around the world while Detroit was cutting. The figures here are Toyota's accounts from 1989, those of Ford and General Motors, and the share prices of Toyota and Ford in New York from 1990.
 
 ## The Factory Detroit Came to Study
 
@@ -100,7 +100,7 @@ revenue = income["Revenue"].loc["1989":"2024"] / 1e12
 {% endcapture %}
 {% include ft-chart.html id="tld-revenue" src="/assets/data/article-charts.json" label="Revenue of Toyota in trillions of yen per fiscal year from April to March, 1989 to 2010 and 1989 to 2024" code=code_revenue mcp="What was the revenue of Toyota (7203.T) in yen in each fiscal year from 1989 to 2024?" %}
 
-**Toyota's revenue almost doubled in seven years, from about ¥13 trillion in the year to March 2001 to ¥26 trillion in the year to March 2008.** Over those years it kept close to 9 yen of every 100 in sales as operating profit, while Ford kept less than 2 cents of each dollar and made a net loss in four of those years. A company that earns that much more on each car can pay for new plants, new models and its dealers out of its own pocket, and Toyota did all three.
+**Toyota's revenue almost doubled in seven years, from about ¥13 trillion in the year to March 2001 to ¥26 trillion in the year to March 2008.** Over those years it kept close to 9 yen of every 100 in sales as operating profit, while Ford kept less than 2 cents of each dollar and made a net loss in four of those years. A company that keeps that much more of its sales can pay for new plants, new models and its dealers out of its own pocket, and Toyota did all three.
 
 In the first three months of 2007 Toyota sold more cars than GM for the first time, and it finished that year just a few thousand vehicles behind. The first full year ahead came in 2008. Ford had borrowed against its factories two years earlier to get through the downturn it saw coming, a story told in [How Ford Avoided a Bailout](/articles/ford-2006-loan).
 

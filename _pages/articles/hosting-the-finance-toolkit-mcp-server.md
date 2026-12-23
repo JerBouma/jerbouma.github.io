@@ -30,7 +30,7 @@ When people connect Claude, ChatGPT or Cursor to `https://financetoolkit.jeroenb
 
 That may sound like a hobby setup for a public service, but it suits an MCP server really well. The server needs little compute and holds no user data, and Cloudflare already provides for free what a public endpoint does require: TLS (the encryption behind HTTPS), protection against abuse and a stable address. This article explains how the pieces fit together and what to think about if you want to host an MCP server of your own.
 
-**The code side of the server (the router pattern behind its 22 categorical tools, the OAuth 2.1 login flow and how API keys are handled) is covered under [How It Works](/projects/financetoolkit/mcp#how-it-works) on the server's page. This article is about where and how it runs.**
+**The code side of the server (the router pattern behind its 33 categorical tools, the OAuth 2.1 login flow and how API keys are handled) is covered under [How It Works](/projects/financetoolkit/mcp#how-it-works) on the server's page. This article is about where and how it runs.**
 
 ## Why Not a Cloud Platform?
 
@@ -161,7 +161,7 @@ The client then opens the login page, the user enters their FMP key once, and fr
 
 A public service on home hardware needs some upkeep:
 
-- **Health checks at every layer.** A restart policy brings the server back when `/health` stops answering, Proxmox can start the container automatically when the Mini PC boots, and an external uptime check on the public `/health` URL catches anything broken between Cloudflare and the container.
+- **Health checks at every layer.** Docker marks the container as unhealthy when `/health` stops answering, the restart policy brings the server back after a crash, Proxmox can start the container automatically when the Mini PC boots, and an external uptime check on the public `/health` URL catches anything broken between Cloudflare and the container.
 - **Updates in a copy first.** Proxmox makes it cheap to clone the container, try a new Finance Toolkit release there and only then swap it in. A snapshot keeps the switch reversible.
 - **Secrets outside the image.** The signing secret stays in an environment file, so the image itself can be rebuilt from the public repository at any time.
 - **Accept that it is not a data center.** A power cut or an internet outage at home takes the server down. For a free tool that is an acceptable risk, and anyone who needs guaranteed availability can run the [local server](/projects/financetoolkit/mcp#local-clients) or the Docker image on their own infrastructure.

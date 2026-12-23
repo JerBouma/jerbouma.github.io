@@ -13,7 +13,7 @@ collection: article
 tags: [Fundamental Analysis, Company History]
 share: true
 series: company
-standfirst: "A farmer buys a new combine when crops pay well and keeps the old one running when they don't. Deere went through that twice in thirty years, with a very different outcome."
+standfirst: "A farmer buys a new combine when crops pay well and keeps the old one running when they don't. Deere went through that twice in thirty years, with very different results."
 cover:
   image: /assets/images/articles/deere-farm-cycle/cover.jpg
   alt: "A black and white photo of a combine harvester in a field of rye in Georgia in 1936, with a man on the machine and a group of farmers in hats standing beside it."
@@ -24,13 +24,13 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In fiscal 1986 Deere & Company, the maker of the green and yellow John Deere tractors, lost $229 million. American farmers were in the worst crisis since the 1930s. They had borrowed heavily in the 1970s to buy land at ever higher prices, and when interest rates went to record highs and crop prices fell, many could not pay. In Iowa farmland lost almost two thirds of its value from 1981 to 1987.[^land] Farmers who were fighting to keep their land did not buy new tractors, and two of Deere's oldest rivals, International Harvester and Allis-Chalmers, sold their farm machinery businesses in the middle of it.
+In its 1986 financial year, which ended around 31 October, Deere & Company, the maker of the green and yellow John Deere tractors, lost $229 million. American farmers were in the worst crisis since the 1930s. They had borrowed heavily in the 1970s to buy land at ever higher prices, and when interest rates went to record highs and crop prices fell, many could not pay. In Iowa farmland lost almost two thirds of its value from 1981 to 1987.[^land] Farmers who were fighting to keep their land did not buy new tractors, and two of Deere's oldest rivals, International Harvester and Allis-Chalmers, sold their farm machinery businesses during the crisis.
 
-Thirty years later the same thing seemed to happen again. After a boom driven by ethanol and a drought, crop prices halved between 2012 and 2016, and Deere's revenue fell by almost a third. Yet this time it stayed well in profit, and its shares hardly fell. What made the second bust so much milder than the first? Mostly the state the farmers were in when prices turned, as far as I can tell. The figures are Deere's accounts for fiscal 1985 to 2025, its share price from 1980 and the World Bank's prices of corn and soybeans.
+Thirty years later the same thing seemed to happen again. After a boom driven by ethanol and a drought, corn prices halved between 2012 and 2016, and Deere's revenue fell by almost a third. Yet this time Deere stayed well in profit, and its shares fell far less. What made the second bust so much milder than the first? As far as I can tell, it was mostly the state the farmers were in when prices turned. The figures are Deere's accounts for fiscal 1985 to 2025, its share price from 1980 and the World Bank's prices of corn and soybeans.
 
-## Crop Prices Halved, Twice
+## Corn Prices Halved, Twice
 
-What a farm earns depends mostly on the price of its crops, and in the American Midwest those are corn and soybeans. In the late 1970s those prices were high, and farmers expanded with borrowed money. Then the Federal Reserve raised interest rates to break inflation, in what became known as [the Volcker shock](/articles/volcker-shock-1979), and the dollar rose so much that American grain became expensive abroad. Exports fell, and crop prices fell with them:
+What a farm earns depends mostly on the price of its crops, and in the American Midwest those are corn and soybeans. In the late 1970s those prices were high, and farmers expanded with borrowed money. Then the Federal Reserve raised interest rates to break inflation, in what became known as [the Volcker shock](/articles/volcker-shock-1979). The dollar also rose so much that American grain became expensive abroad. Exports fell, and crop prices fell with them:
 
 {% capture code_crops %}
 ```python
@@ -45,9 +45,9 @@ crops = economics.get_commodity_prices(commodity=["Maize", "Soybeans"], deflate_
 {% endcapture %}
 {% include ft-chart.html id="jdf-crops" src="/assets/data/article-charts.json" label="Real prices of corn and soybeans, 1975 to 2016 and 1975 to 2025" code=code_crops mcp="What were the World Bank's monthly prices of maize and soybeans from January 1975 to December 2025, deflated with US consumer prices?" %}
 
-**After inflation, corn cost less than half as much in 1987 as in 1981.** The second boom came from two places at once. Laws of 2005 and 2007 required American fuel to contain more and more ethanol, most of it made from corn, while China bought ever more soybeans to feed its pigs. Then the drought of 2012 burnt the Midwest's harvest, and the season's average corn price reached $7.10 a bushel, the highest on record.[^ers] From there real corn prices halved again by 2016.
+**After inflation, corn cost less than half as much in 1987 as in 1981.** The second boom had two sources. Laws of 2005 and 2007 required American fuel to contain more and more ethanol, most of it made from corn, while China bought ever more soybeans to feed its pigs. Then the drought of 2012 burnt the Midwest's harvest, and the season's average corn price reached $7.10 a bushel, the highest on record.[^ers] By 2016 corn prices, after inflation, had halved again.
 
-So the two busts were about as deep. The farmers in them were not in the same place, and that shows in what they bought from Deere.
+So for corn the two busts were about equally deep. The farmers were not in the same position, though, and that showed in Deere's results.
 
 ## Farmers Stopped Buying Big Machines
 
@@ -72,9 +72,9 @@ construction = segments.loc["Construction & Forestry (CF)", "2012":"2016"]
 {% endcapture %}
 {% include ft-chart.html id="jdf-revenue" src="/assets/data/article-charts.json" label="Revenue of Deere & Company, fiscal 1985 to 2016 and 1985 to 2025, and sales by equipment segment, 2012 to 2016" code=code_revenue mcp="What was the yearly revenue of Deere (DE) from fiscal 1985 to 2025, and the revenue of its agriculture and turf and its construction and forestry segments from 2012 to 2016?" %}
 
-**From fiscal 2013 to 2016 Deere's sales of farm and lawn equipment fell by more than a third.** Its construction and forestry machines, which follow building rather than crops, fell by about a sixth. Net farm income in the United States, what all farms together earn after their costs, fell by close to half from its record of 2013 to 2016.[^crs] Deere saw it coming early: in August 2014 it cut its production of farm machines and laid off more than 600 workers at four factories.[^fortune] Two years later its annual report still warned that low crop prices "directly affect farm incomes, which could negatively affect sales of agricultural equipment."[^tenk16]
+**From fiscal 2013 to 2016 Deere's sales of farm and lawn equipment fell by more than a third.** Its construction and forestry machines, which follow building rather than crops, fell by about a sixth. Net farm income in the United States, what all farms together earn after their costs, fell by close to half between its record in 2013 and 2016.[^crs] Deere saw this coming early: in August 2014 it cut its production of farm machines and laid off more than 600 workers at four factories.[^fortune] Two years later its annual report still warned that low crop prices "directly affect farm incomes, which could negatively affect sales of agricultural equipment."[^tenk16]
 
-In the 1980s the fall in revenue was smaller in percentage terms, about an eighth from fiscal 1985 to 1986, but it came in the middle of the crisis, and the data only starts in 1985.
+In the 1980s the fall in revenue was smaller in percentage terms, about an eighth from fiscal 1985 to 1986. But my figures only start in 1985, in the middle of the crisis, so they miss the start of the fall.
 
 ## A Loss in 1986, a Profit in 2016
 
@@ -95,13 +95,13 @@ net_margin = net_income / income.loc["Revenue", "1985":"2025"]
 {% endcapture %}
 {% include ft-chart.html id="jdf-net" src="/assets/data/article-charts.json" label="Net margin and net income of Deere & Company, fiscal 1985 to 2016, and net margin 1985 to 2025" code=code_net mcp="What were the net income and the net profit margin of Deere (DE) in each fiscal year from 1985 to 2025?" %}
 
-**In fiscal 1986 Deere lost about 6.5 cents on every dollar of revenue; in fiscal 2016 it kept about 6 cents as profit.** Net income still fell by more than half from 2013 to 2016, because the factories, engineers and dealers stayed while the volume went. Even so, it never came close to a loss.
+**In fiscal 1986 Deere lost about 6.5 cents on every dollar of revenue; in fiscal 2016 it kept about 6 cents as profit.** Net income still fell by more than half from 2013 to 2016, because the costs of factories, engineers and dealers stayed while sales fell. Even so, Deere never came close to a loss.
 
-The data shows the difference but can't say why. My reading is that the second bust came after the best years American farms had ever had. Farmers went into it with cash and land that was worth more than before, and with interest rates close to zero, so they could wait and borrow. In the 1980s they went into the bust with debt at high rates, and the value of the land that secured that debt was falling, so many could not buy anything at all. Next to that, Deere was a bigger and broader company by 2016, with a construction business and its own bank, John Deere Financial, which lends to farmers and dealers.
+The data shows the difference but can't say why. My reading is that the second bust came after the best years American farms had ever had. Farmers went into it with cash and land that was worth more than before, and with interest rates close to zero, so they could wait and borrow. In the 1980s they went into it with debt at high interest rates, and the land that secured that debt was losing value, so many could not buy anything at all. Next to that, Deere was a bigger and broader company by 2016, with a construction business and its own bank, John Deere Financial, which lends to farmers and dealers.
 
-The cycle did not end there. Crop prices rose again in 2021 and 2022, the second time after Russia invaded Ukraine, and Deere had its best year ever in fiscal 2023, with revenue of about $60 billion. By fiscal 2025 revenue was down a quarter, to about $45 billion, and net income had halved to about $5 billion. That is still about 11 cents on every dollar of revenue, more than at the top of the boom of 2013.
+The cycle did not end there. Crop prices rose again in 2021, and once more in 2022 after Russia invaded Ukraine, and Deere had its best year ever in fiscal 2023, with revenue of about $60 billion. By fiscal 2025 revenue was down a quarter, to about $45 billion, and net income had halved to about $5 billion. That is still about 11 cents on every dollar of revenue, more than at the top of the boom of 2013.
 
-## The Shares Fell Only the First Time
+## The Shares Fell by More Than Half Only the First Time
 
 Investors read the two busts the same way the accounts did. In the 1980s Deere's shares lost more than half their value, while the S&P 500 went up:
 
@@ -121,9 +121,9 @@ to_2016 = rebased.loc[:"2016-12-30"]
 {% endcapture %}
 {% include ft-chart.html id="jdf-price" src="/assets/data/article-charts.json" label="Share price of Deere against the S&P 500, 2 January 1980 set to 100, 1980 to 2016 and 1980 to 2025" code=code_price mcp="What were the daily closing prices of Deere (DE) and the S&P 500 (^GSPC) from 2 January 1980 to 31 December 2025, rebased to 100 on 2 January 1980?" %}
 
-**From its high of December 1980 to its low of August 1986, Deere's share price fell by 56%.** Over the same years the S&P 500 rose by about 70%. In the second bust the shares dipped, to about a quarter below their high of 2011 at the start of 2016, but over the three years from the end of 2013 they still rose by about an eighth. Investors seem to have treated the slump as a pause in buying that the company could sit out.
+**From its high of December 1980 to its low of August 1986, Deere's share price fell by 56%.** Over the same years the S&P 500 rose by about 70%. In the second bust the shares dipped too, and at the start of 2016 they stood more than a quarter below their high of 2011. Still, over the three years from the end of 2013 they rose by about an eighth. Investors seem to have treated the slump as a pause in buying that the company could sit out.
 
-At the end of December 2025 a Deere share cost about $466, roughly four and a half times its price at the end of 2016, while the S&P 500 roughly tripled, both without dividends.
+At the end of December 2025 a Deere share cost about $466, roughly four and a half times its price at the end of 2016. The S&P 500 roughly tripled over the same years. Neither figure includes dividends.
 
 ## Then and Now: CNH Industrial After 2023
 
@@ -145,7 +145,7 @@ close = toolkit.get_historical_data()["Close"].loc["2022-01-03":"2025-12-31"]
 {% endcapture %}
 {% include ft-chart.html id="jdf-then-now" src="/assets/data/article-charts.json" label="Revenue and net income of CNH Industrial, 2022 to 2025, and its share price, 2022 to 2025" code=code_then_now mcp="What were the yearly revenue and net income of CNH Industrial (CNH) from 2022 to 2025, and its daily closing prices from 3 January 2022 to 31 December 2025?" %}
 
-**From 2023 to 2025 CNH's revenue fell by about a quarter and its net income by more than three quarters.** Its shares closed 2025 at about half their high of February 2023. As at Deere, the costs stayed when the orders went, but CNH started from a much thinner margin, so less of its profit was left.
+**From 2023 to 2025 CNH's revenue fell by about a quarter and its net income by more than three quarters.** Its shares closed 2025 at about half their high of February 2023. As at Deere, the costs stayed when the orders went, but CNH started from a much thinner margin than Deere had in 2023, earning less on each dollar of sales, so less of its profit was left.
 
 Both companies sell machines that farmers buy only when they expect several good years in a row. For a business like this I would watch crop prices, the farm income forecasts of the US Department of Agriculture, the value of farmland and the interest rate a farmer pays to borrow. The first two say when the orders will slow. The last two say how deep the slowdown can go.
 
