@@ -24,15 +24,15 @@ cover:
   license: "https://creativecommons.org/licenses/by/2.0/"
 ---
 
-On 6 April 2012 Bloomberg and the Wall Street Journal wrote about a trader in JPMorgan's London office whose bets on credit derivatives had grown so large that he was moving the market on his own. Other traders had a name for him: the London Whale. A week later Jamie Dimon, JPMorgan's chief executive, called the story "a complete tempest in a teapot". On 10 May he had to tell investors that the same trades had lost the bank at least $2 billion in six weeks, and that the strategy behind them had been "flawed, complex, poorly reviewed, poorly executed and poorly monitored".[^crs]
+On 6 April 2012 Bloomberg and the Wall Street Journal reported on a trader in JPMorgan's London office whose bets on credit derivatives, contracts that pay out when companies default, had grown so large that he was moving the market on his own. Other traders had a name for him: the London Whale. A week later Jamie Dimon, JPMorgan's chief executive, called the story "a complete tempest in a teapot". On 10 May he had to tell investors that the same trades had lost the bank at least $2 billion in six weeks, and that the strategy behind them had been "flawed, complex, poorly reviewed, poorly executed and poorly monitored".[^crs]
 
-How much does a trading loss of that size hurt a bank as large as JPMorgan? In the end the trades cost about $6.2 billion, and yet the bank's profit for the year hardly showed it. The damage showed somewhere else: in the share price, in fines, and in how far investors and regulators were willing to trust the bank's own risk figures. For anyone who reads a bank's accounts, it shows that a loss the profit can absorb can still be expensive. The figures are JPMorgan's quarterly and yearly accounts from 2005 to 2025 and its share price against the S&P 500 from 2012.
+How much does a trading loss of that size hurt a bank as large as JPMorgan? In the end the trades cost about $6.2 billion, and yet the bank's profit for the year hardly showed it. The damage showed elsewhere: in the share price, in fines, and in how far investors and regulators were willing to trust the bank's own risk figures. For anyone who reads a bank's accounts, the case shows that a loss the profit can absorb can still be expensive. The figures are JPMorgan's quarterly and yearly accounts from 2005 to 2025 and its share price against the S&P 500 from 2012.
 
 ## A Hedge That Turned Into a Bet
 
-The trades came from the Chief Investment Office, a unit that had nothing to do with serving clients. Its job was to invest the deposits JPMorgan did not lend out, several hundred billion dollars, mostly in safe bonds. Next to that it ran a smaller book of credit derivatives, contracts that pay out when companies default, which was supposed to protect the bank if the economy turned bad.
+The trades came from the Chief Investment Office, a unit that had nothing to do with serving clients. Its job was to invest the deposits JPMorgan did not lend out, several hundred billion dollars, mostly in safe bonds. Next to that it ran a smaller book of these credit derivatives, which was supposed to protect the bank if the economy turned bad.
 
-Over 2011 and early 2012 that book changed character. Instead of simply buying protection, the traders in London started to sell it on a large scale, mostly through an index of large American companies, and the positions grew until other banks and hedge funds could see them and trade against them. The Senate's investigation later found that the bank's risk limits were broken hundreds of times in early 2012, and that a new model introduced in January roughly halved the risk the book seemed to carry.[^psi] When the positions started to lose money, part of the losses was hidden by valuing them more kindly than the market did.
+Over 2011 and early 2012 that book changed character. Instead of simply buying protection, the traders in London started to sell it on a large scale, which means being paid to carry the loss if companies default. They did so mostly through an index of large American companies, and the positions grew until other banks and hedge funds could see them and trade against them. The Senate's investigation later found that the bank's risk limits were broken hundreds of times in early 2012, and that a new model introduced in January roughly halved the risk the book seemed to carry.[^psi] When the positions started to lose money, part of the losses was hidden by valuing them more kindly than the market did.
 
 **A unit that was meant to make the bank safer had become one of the largest traders in its own market.** Ina Drew, who had run the Chief Investment Office for years, left within days of the announcement in May. Bruno Iksil, the trader the press called the Whale, and his managers left later that year.
 
@@ -57,13 +57,13 @@ to_2013 = rebased.loc[:"2013-12-31"]
 {% endcapture %}
 {% include ft-chart.html id="jpw-price" src="/assets/data/article-charts.json" label="Share price of JPMorgan against the S&P 500 with 5 April 2012 set to 100, 2012 to 2013 and 2012 to 2025" code=code_price mcp="What were the closing prices of JPMorgan (JPM) and the S&P 500 (^GSPC) on 5 April 2012, 10 May 2012, 11 May 2012, 4 June 2012, 31 December 2012 and 31 December 2025, from Yahoo Finance?" %}
 
-**By early June 2012 JPMorgan's shares were about 30% below their level before the first reports, against less than a tenth for the S&P 500.** Part of that was Europe: the euro crisis was at its worst that spring and every bank share suffered. But the gap with the market opened on the day of the announcement, when investors started to wonder how big the loss would get and what else the bank's risk reports might have missed.
+**By early June 2012 JPMorgan's shares were about 30% below their level before the first reports, while the S&P 500 had lost less than a tenth.** Part of that was Europe: the euro crisis was at its worst that spring and every bank share suffered. But the gap with the market widened sharply the day after the announcement, as investors started to wonder how big the loss would get and what else the bank's risk reports might have missed.
 
-The shares only got back to their level of early April just before Christmas 2012, five months after the second-quarter results had put a number on the loss. Over the longer run the episode left little trace in the price. At the end of 2025 JPMorgan's shares were about seven times their level of April 2012, while the S&P 500 had grown about fivefold.
+The shares only got back to their level of early April just before Christmas 2012, five months after the second-quarter results had shown how large the loss was. Over the longer run the episode left little trace in the price. At the end of 2025 JPMorgan's shares were about seven times their level of April 2012, while the S&P 500 had grown about fivefold.
 
 ## A Profit Even in the Worst Quarter
 
-When JPMorgan reported its second quarter on 13 July 2012, the trades had lost $4.4 billion in that quarter alone and $5.8 billion in the first half of the year. The bank also restated its first quarter, because the traders had valued the positions higher than they were worth. Even so, the quarterly accounts barely dip:
+When JPMorgan reported its second quarter on 13 July 2012, the trades had lost $4.4 billion in that quarter alone and $5.8 billion in the first half of the year. The bank also restated its first quarter, because the traders had valued the positions higher than they were worth. Even so, the quarterly profit hardly shows it:
 
 {% capture code_quarters %}
 ```python
@@ -81,9 +81,9 @@ net_income = income["Net Income"].loc["2011Q1":"2013Q2"] / 1e9
 {% endcapture %}
 {% include ft-chart.html id="jpw-quarters" src="/assets/data/article-charts.json" label="Quarterly net income of JPMorgan, 2011 to mid-2013" code=code_quarters mcp="What was the quarterly net income of JPMorgan (JPM) from the first quarter of 2011 to the second quarter of 2013, from FinancialModelingPrep?" %}
 
-**In the quarter with the largest loss, JPMorgan still earned about $4.6 billion for its shareholders.** The rest of the bank was simply too big and too profitable for one portfolio to sink it. Part of the gap was also filled from the same office: the Chief Investment Office sold bonds from its large investment portfolio at a gain, and the bank released money it had set aside for bad loans as American borrowers repaid more of their debt.
+**In the quarter with the largest loss, JPMorgan still earned about $4.6 billion for its shareholders.** The rest of the bank was simply too big and too profitable for one portfolio to sink it. Gains elsewhere also made up part of the loss: the Chief Investment Office sold bonds from its large investment portfolio at a profit, and the bank released money it had set aside for bad loans as American borrowers repaid more of their debt.
 
-A bank with a smaller cushion would have reported a loss for the quarter, and investors would have had to judge its capital rather than its controls. At JPMorgan the trades cost a little more than one normal quarter's profit, and that was something the bank could carry.
+A bank with a smaller cushion would have reported a loss for the quarter, and investors would have had to ask whether it had enough capital, rather than how good its controls were. At JPMorgan the trades cost a little more than one normal quarter's profit, and that was something the bank could carry.
 
 ## The Regulators Sent Their Bill a Year Later
 
@@ -107,13 +107,13 @@ net_income = income["Net Income"].loc["2005":"2025"] / 1e9
 {% endcapture %}
 {% include ft-chart.html id="jpw-years" src="/assets/data/article-charts.json" label="Yearly net income of JPMorgan, 2005 to 2025" code=code_years mcp="What was the yearly net income of JPMorgan (JPM) from 2005 to 2025, from FinancialModelingPrep?" %}
 
-**In 2012, the year of the loss, JPMorgan earned about $20 billion for its shareholders, more than in any year before.** The dip in 2013 had little to do with the Whale: that year the bank set aside billions for lawsuits over mortgage securities sold before the financial crisis. The fines for the London trades were a small part of it.
+**In 2012, the year of the loss, JPMorgan earned about $20 billion for its shareholders, more than in any year before.** The dip in 2013 had little to do with the Whale: that year the bank set aside billions for lawsuits over mortgage securities sold before the financial crisis. The fines for the London trades were only a small part of that.
 
-The loss did shape how banks were watched. The Chief Investment Office was cut back, its credit derivatives were moved to the investment bank and wound down, and the case was used in Washington as an example of the kind of trading the Volcker rule, then still being written, should keep out of banks that hold insured deposits.[^crs] In 2025 JPMorgan earned about $56 billion for its shareholders, almost three times what it earned in 2012.
+The loss did shape how banks were watched. The Chief Investment Office was cut back, and its credit derivatives were moved to the investment bank and wound down. In Washington the case was used as an example of the kind of trading the Volcker rule, then still being written, should keep out of banks that hold insured deposits.[^crs] In 2025 JPMorgan earned about $56 billion for its shareholders, almost three times what it earned in 2012.
 
 ## Then and Now: Allianz and Its Structured Alpha Funds
 
-A hedge that turned into a bet came back eight years later at an insurer. Allianz Global Investors U.S., the American fund arm of the German insurer Allianz, ran a set of funds called Structured Alpha that sold options and told pension funds and other investors that they were protected against a market crash. The managers had quietly cut that protection back. When markets fell in March 2020 the funds lost more than $7 billion, and some were wound down.[^doj]
+Eight years later a hedge turned into a bet again, this time at an insurer. Allianz Global Investors U.S., the American fund arm of the German insurer Allianz, ran a set of funds called Structured Alpha that sold options and told pension funds and other investors that they were protected against a market crash. The managers had quietly cut that protection back. When markets fell in March 2020 the funds lost more than $7 billion, and some were wound down.[^doj]
 
 Allianz said on 1 August 2021 that the American investigations into the funds could cost it a great deal of money.[^allianz] Its shares in Frankfurt against the German market, from the last close before that notice:
 
@@ -133,7 +133,7 @@ rebased = close / close.loc["2021-07-30"] * 100
 {% endcapture %}
 {% include ft-chart.html id="jpw-then-now" src="/assets/data/article-charts.json" label="Share price of Allianz against the DAX with 30 July 2021 set to 100, 2021 to 2022" code=code_then_now mcp="What were the closing prices of Allianz (ALV.DE) and the DAX (^GDAXI) on 30 July 2021, 2 August 2021, 17 May 2022 and 30 December 2022, from Yahoo Finance?" %}
 
-**Allianz's shares fell almost 8% on the first trading day after the notice, while the DAX did not move.** On 17 May 2022 the American fund arm pleaded guilty to securities fraud, and Allianz agreed to pay about $6 billion in restitution, fines and penalties, close to what the London trades had cost JPMorgan.[^sec22] As at JPMorgan, the group's profit could take it: Allianz earned about €6.5 billion in 2021, only a little less than the year before, and by the end of 2022 its shares had done better than the German market. What it lost was a business, as its American fund arm was no longer allowed to advise American mutual funds for ten years.
+**Allianz's shares fell almost 8% on the first trading day after the notice, while the DAX hardly moved.** On 17 May 2022 the American fund arm pleaded guilty to securities fraud, and Allianz agreed to pay about $6 billion in restitution, fines and penalties, close to what the London trades had cost JPMorgan.[^sec22] As at JPMorgan, the group's profit could take the bill: Allianz earned about €6.5 billion in 2021, only a little less than the year before, and by the end of 2022 its shares had done better than the German market. What it lost was a business, as its American fund arm was no longer allowed to advise American mutual funds for ten years.
 
 For a large financial group with a trading or fund loss of this kind, the figures I would watch are the loss against a normal quarter's profit, the share price against its own market in the days after, and what the regulators decide. JPMorgan lost its money in the trades and Allianz paid most of its bill to the funds' investors, but in both cases the profit of the whole group was big enough to carry it.
 
