@@ -24,13 +24,13 @@ cover:
   license: "https://creativecommons.org/licenses/by-sa/3.0/"
 ---
 
-In the last week of 1999 TIME magazine named Jeff Bezos its Person of the Year.[^time] Five years earlier he had started Amazon in Seattle as a bookshop on the internet, and by then it sold far more than books to people who had only just started shopping online. On 10 December 1999 its shares closed at a record, although Amazon lost a lot of money every year.
+In the last week of 1999 TIME magazine named Jeff Bezos its Person of the Year.[^time] Five years earlier he had started Amazon in Seattle as a bookshop on the internet, and by then it was selling much more than books, to people who were only just getting used to shopping online. On 10 December 1999 its shares closed at a record, although Amazon lost a lot of money every year.
 
 When the internet bubble burst, Amazon's shares lost almost everything over the next two years, while the company kept selling more. How does a business that keeps growing come so close to being written off by the stock market, and what brought it back? I follow that question through Amazon's share price against the S&P 500 from 1999 to 2003 and its annual accounts from 1997, its first year on the stock market, to 2004.
 
 ## The Bubble Burst and Amazon Fell With It
 
-In March 2000 the Nasdaq Composite, the index of the exchange where most internet companies were listed, reached its peak and began to fall. For years investors had bought almost any company with '.com' in its name, on the promise that it would one day earn a lot of money. Now they started to ask when that day would come, and which of these companies would still have the cash to get there. Amazon had grown fast with borrowed money and was still losing a great deal of it. Amazon's share price and the S&P 500, both set to 100 at Amazon's record close:
+In March 2000 the Nasdaq Composite, the index of the exchange where most internet companies were listed, reached its peak and began to fall. For years investors had bought almost any company with '.com' in its name, on the promise that it would one day earn a lot of money. Now they started to ask when that day would come, and which of these companies would still have the cash to get there. Amazon had grown fast with borrowed money and was still losing a lot of money. Amazon's share price and the S&P 500, both set to 100 at Amazon's record close:
 
 {% capture code_price %}
 ```python
@@ -91,13 +91,13 @@ sales_per_share = income.loc["Revenue"] / income.loc["Weighted Average Shares"]
 
 **In the two years its shares collapsed, Amazon's sales nearly doubled.**
 
-The price-to-sales ratio, the market value of the shares divided by a year's revenue, shows where the fall came from. At the end of 1999 investors paid about 15 times a year's sales for Amazon, and two years later little more than one, so almost the whole fall of the shares came from that ratio. The price of 1999 only made sense if very fast growth carried on for many years, and in 2001, the year of the recession, growth slowed sharply instead.
+The price-to-sales ratio, the market value of the shares divided by a year's revenue, shows where the fall came from. At the end of 1999 investors paid about 15 times a year's sales for Amazon, and two years later little more than one, so the fall in the share price came from that collapsing ratio. The share price of 1999 only made sense if very fast growth carried on for many years, and in 2001, the year of the recession, growth slowed sharply instead.
 
-Next to that, the business itself got better. Amazon kept a larger part of each sale as gross profit in 2001 than in 1999, and its operating losses shrank quickly as a share of revenue. Part of the losses of those years were charges for the companies Amazon had bought at the height of the boom and for the restructuring, which the note to the chart lists. In 2002 it made an operating profit over a full year for the first time as a listed company, if a small one.
+Next to that, the business itself got better. Amazon kept a larger part of each sale as gross profit (what is left after paying for the goods) in 2001 than in 1999, and its operating losses shrank quickly as a share of revenue. Part of the losses of those years were charges related to the companies Amazon had bought at the height of the boom and to the restructuring. In 2002 Amazon made an operating profit over a full year for the first time as a listed company, if a small one.
 
 ## The Question Was Whether the Cash Would Last
 
-A company that loses money can only keep going as long as its cash does, and Amazon owed a lot. It had raised much of its money with bonds, most of them convertible notes that could be swapped for shares, and by the end of 2000 its debt was about twice its cash. Its cash from operations, its capital spending and the free cash flow left over, and in the second tab its cash against its debt:
+A company that loses money can only keep going as long as its cash lasts, and Amazon owed a lot. It had raised much of its money by borrowing through bonds, most of them convertible notes, which holders could swap for shares. By the end of 2000 its debt was about twice its cash. What came in from the business, what went out on buildings and equipment, and how its cash compared with its debt:
 
 {% capture code_cash %}
 ```python
@@ -119,15 +119,15 @@ interest = toolkit.get_income_statement().loc["Interest Expense", "1997":"2004"]
 
 **In 2002 Amazon's business began to bring in more cash than it spent.**
 
-Free cash flow is the cash from the business minus the money spent on buildings and equipment, a measure Amazon reported itself.[^fcf] Amazon spent far less on new buildings and equipment after 1999, and as its sales grew, so did the money it owed its suppliers, cash that stayed in the business until the bills were paid. In January 2002 Amazon reported a small net profit for the last quarter of 2001.[^q4] A year later it started paying back its debt.
+Free cash flow is the cash from the business minus the money spent on buildings and equipment, a measure Amazon reported itself.[^fcf] Amazon spent far less on new buildings and equipment after 1999. As its sales grew, so did the money it owed its suppliers, and that cash stayed in the business until the bills were paid. In January 2002 Amazon reported a small net profit for the last quarter of 2001.[^q4] A year later it started paying back its debt.
 
 My reading is that this is what turned the shares. Once the cash came in, the market no longer had to wonder whether Amazon would run out of money and have to raise more on whatever terms it could get. The data shows the timing, not what was in investors' minds.
 
-The shares had started to climb soon after their low, while the S&P 500 kept falling until the autumn of 2002. By the end of 2003 they were many times their low and still well below the record, and only in October 2009, almost ten years after they set it, did they close above it again. From there they went far higher, although they lost half their value in 2022, the year the Federal Reserve raised interest rates quickly to fight inflation. In December 2025 they stood at about 43 times their record close of 1999, against less than five times for the S&P 500 (the second tab of the first chart).
+The shares had started to climb soon after their low, while the S&P 500 kept falling until the autumn of 2002. By the end of 2003 they were many times their low and still well below the record, and only in October 2009, almost ten years after they set it, did they close above it again. From there they went far higher, although they lost half their value in 2022, the year the Federal Reserve raised interest rates quickly to fight inflation. In December 2025 they stood at about 43 times their record close of 1999, against less than five times for the S&P 500.
 
 ## Then and Now: Zoom Never Ran Short of Cash
 
-Twenty years later Zoom went through something that looked much the same. In 2020 the pandemic sent office work home and onto video calls, and in October that year Zoom's shares reached their record, before offices and schools opened again. Zoom and the S&P 500 to the end of 2023, and its revenue and free cash flow per fiscal year:
+Twenty years later Zoom went through something that looked much the same. In 2020 the pandemic sent office work home and onto video calls, and in October that year Zoom's shares reached their record, before offices and schools opened again. Zoom and the S&P 500 to the end of 2023, and Zoom's revenue and free cash flow per fiscal year:
 
 {% capture code_then_now %}
 ```python
@@ -152,7 +152,7 @@ free_cash_flow = toolkit.get_cash_flow_statement().loc["Free Cash Flow", "2019":
 
 **By the end of 2023 Zoom's shares had lost close to nine tenths of their value, while the S&P 500 had risen.**
 
-Its revenue still grew by about 70% over those years, and its free cash flow stayed above a billion dollars a year. As with Amazon, the price paid for each dollar of sales collapsed, and growth could not make up for it. However, what came after was quite different. Amazon's shares turned once its cash flow did, and its growth picked up again in 2002 and 2003. Zoom never had a cash problem to solve, and by its fiscal year to January 2024 its revenue was barely growing, so nothing in its accounts gave the market a reason to pay more. From these two cases, the series I would read together are free cash flow, the growth of revenue and the price-to-sales ratio against its own history. None of them says what the shares are worth.
+Over the three fiscal years to January 2024 Zoom's revenue still grew by about 70%, and its free cash flow stayed above a billion dollars a year. As with Amazon, the price paid for each dollar of sales collapsed, and growth could not make up for it. However, the story after that was quite different. Amazon's shares turned once its cash flow did, and its growth picked up again in 2002 and 2003. Zoom never had a cash problem to solve, and by its fiscal year to January 2024 its revenue was barely growing, so nothing in its accounts gave the market a reason to pay more. Based on these two cases, I would look at three things together: free cash flow, the growth of revenue and the price-to-sales ratio against its own history. None of them says what the shares are worth.
 
 [^time]: [TIME, Person of the Year 1999: Jeffrey Preston Bezos, 27 December 1999](https://content.time.com/time/subscriber/article/0,33009,992927,00.html){:target="_blank"}
 [^restructuring]: [Amazon, annual report on Form 10-K for 2001](https://www.sec.gov/Archives/edgar/data/1018724/000103221002000059/d10k405.htm){:target="_blank"}
@@ -165,9 +165,9 @@ Its revenue still grew by about 70% over those years, and its free cash flow sta
 
 **How the series is built:** the share prices are in dollars, adjusted for splits; neither company paid dividends in these years, and the S&P 500 is a price index. Amazon's fiscal year is the calendar year, and Zoom's ends on 31 January. Free cash flow is the cash from operations minus capital spending.
 
-**What I did to it:** the share prices are set to 100 on 10 December 1999 for Amazon and on 19 October 2020 for Zoom, and the charts show the last close of each week. The margins divide gross profit, operating income and net income by revenue. The split of the share price uses the price-to-sales ratio at the end of 1999 and 2001 and revenue per share over the weighted average number of shares of each year. Zoom's fiscal years are labelled by the year in which they end.
+**What I did to it:** the share prices are set to 100 on 10 December 1999 for Amazon and on 19 October 2020 for Zoom, and the charts show the last close of each week. The margins divide gross profit, operating income and net income by revenue. To split the fall in the share price into sales and valuation, I use the price-to-sales ratio at the end of 1999 and 2001 and revenue per share, based on the weighted average number of shares of each year. Zoom's fiscal years are labelled by the year in which they end.
 
-**Limits:** the daily prices of Amazon in the source start on 15 May 1997, its first day of trading, and its statements in 1997. Amazon's accounts for these years are as reported then, with the amortisation of goodwill that was dropped from 2002, so the operating losses of 1999 to 2001 include charges a later company would not show. The reason I give for the recovery of the shares is a reading the numbers can't test.
+**Limits:** the daily prices of Amazon in the source start on 15 May 1997, its first day of trading, and its statements start in 1997. Amazon's accounts for these years are as reported then, with a yearly write-off of goodwill (what it paid for companies above the value of their assets) that accounting rules dropped from 2002, so the operating losses of 1999 to 2001 include charges a later company would not show. The reason I give for the recovery of the shares is a reading the numbers can't test.
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library ([historical data and financial statements docs](/projects/financetoolkit/docs/toolkit), [price-to-sales ratio](/projects/financetoolkit/docs/ratios)). The Python button on each chart shows the code and the MCP button a question that returns the same data.
 
