@@ -160,7 +160,7 @@ def charts() -> tuple[dict, dict]:
         "subtitle": "Nine currencies against the US dollar, changes that end by December 2025; the theory predicts 1",
         "x": list(table), "format": "ratio", "cards": False,
         "series": [{"name": name, "data": values([table[h][name]["slope"] for h in table], 2)} for name in ("Since 1980", "Since 1990")],
-        "note": ["The first two horizons use three-month interest rates and the last two the yield on government bonds of about ten years. A five-year bond would fit the third horizon better. The year is that of the first starting month.",
+        "note": ["The first two horizons use three-month interest rates and the last two the yield on government bonds of about ten years. A five-year bond would fit the third horizon better. The first changes start at the end of December 1979 and of December 1989.",
                  "Bond yields start later for some countries: in January 1985 for Norway, December 1986 for Sweden and January 1989 for Japan.",
                  f"The standard errors for ten years are {table['10 years']['Since 1980']['error']:.2f} and {table['10 years']['Since 1990']['error']:.2f}. They are too small, as 46 years hold only four separate periods of ten years."],
         "source": "Bank for International Settlements, exchange rates and policy rates; OECD, three-month interbank rates and long-term government bond yields; data to 31 December 2025",
