@@ -156,7 +156,7 @@ sp500 = close["Benchmark"].loc["2021-11-09":] / close.loc["2021-11-08", "Benchma
 {% endcapture %}
 {% include ft-chart.html id="gmi-then-now" src="/assets/data/article-charts.json" label="Share price of Hertz against the S&P 500 with the listing price of $29 and the S&P 500 of 8 November 2021 set to 100, to 31 December 2025" code=code_then_now mcp="What were the closing prices of Hertz (HTZ) and the S&P 500 (^GSPC) on 8 and 9 November 2021 and at the end of each year from 2021 to 2025, from FinancialModelingPrep?" %}
 
-**At the end of 2025 Hertz shares stood at $5.14, more than 80% below the price at which they had listed, while the S&P 500 had risen by almost half.** A large order for electric cars turned into a loss when their resale value fell and repairs proved expensive, and in 2024 Hertz lost about $2.9 billion. As at GM, the price paid at the listing assumed that the good years would last.
+**At the end of 2025 Hertz shares stood at $5.14, more than 80% below the price at which they had listed, while the S&P 500 had risen by almost half.** A large order for electric cars turned into a loss when their resale value fell and repairs proved expensive, and in 2024 Hertz lost about $2.9 billion. The price paid at the listing had assumed that the good years would last.
 
 For a company that comes back to the stock market after bankruptcy, the figures I would watch are the share of the company that its sellers still hold, which tells how many shares are still to come, and profit across a full cycle rather than in the first good year. GM's investors of 2010 got a sound company, and the S&P 500 left them far behind all the same.
 
