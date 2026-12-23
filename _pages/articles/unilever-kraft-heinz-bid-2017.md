@@ -24,15 +24,15 @@ cover:
   license: "https://creativecommons.org/licenses/by/4.0/"
 ---
 
-On Friday 17 February 2017 Kraft Heinz said that it had made an offer for Unilever, the Anglo-Dutch maker of Dove soap, Knorr soups and Hellmann's mayonnaise. It offered $50 a share, partly in cash and partly in its own shares, which valued Unilever at about $143 billion. Unilever said that the offer "fundamentally undervalues" the company and that it saw "no merit, either financial or strategic" in it.[^offer] Two days later, on the Sunday, the two companies said that Kraft Heinz had withdrawn.[^withdraw]
+On Friday 17 February 2017 the American food company Kraft Heinz said that it had made an offer for Unilever, the Anglo-Dutch maker of Dove soap, Knorr soups and Hellmann's mayonnaise. It offered $50 for each Unilever share, partly in cash and partly in its own shares. That valued Unilever at about $143 billion. Unilever said that the offer "fundamentally undervalues" the company and that it saw "no merit, either financial or strategic" in it.[^offer] Two days later, on the Sunday, the two companies said that Kraft Heinz had withdrawn.[^withdraw]
 
-What does a bid that lasts a weekend do to the company that turns it down? For Unilever it meant two years of doing much of what the bidder had promised to do: a higher margin, the sale of a business that was shrinking and a payout to its shareholders far larger than the cash it brought in, partly paid for with borrowed money. Once a bidder has put a number on a company, its managers have to show that they can get there themselves, and that has a cost. The figures are Unilever's accounts from 2010 to 2025 and its share price from January 2017 to the end of 2025, next to those of Kraft Heinz and the FTSE 100.
+What does a bid that lasts a weekend do to the company that turns it down? For Unilever it meant two years of doing much of what the bidder would have done. It raised its margin (the share of its sales left as profit), sold a business that was shrinking and paid its shareholders far more than the cash it brought in, partly with borrowed money. Once a bidder has put a number on a company, its managers have to show that they can get there themselves, and that has a cost. I use Unilever's accounts from 2010 to 2025, and compare its share price from January 2017 to the end of 2025 with those of Kraft Heinz and the FTSE 100, the index of the largest companies listed in London.
 
 ## An Offer That Lasted a Weekend
 
 Unilever was formed in 1929, when the British soap maker Lever Brothers merged with the Dutch margarine maker Margarine Unie. It kept two parent companies, one in London and one in Rotterdam, and sold its products in almost every country in the world. Paul Polman, its chief executive since 2009, had stopped giving quarterly profit forecasts and spoke about running the company for the long term and for society as much as for its shareholders.
 
-Kraft Heinz was run very differently. It was formed in 2015 by Berkshire Hathaway, Warren Buffett's company, and 3G Capital, a Brazilian investment firm known for zero-based budgeting: every cost has to be justified again from zero each year. In 2016 Kraft Heinz kept about 21 cents of operating profit from every dollar of sales, Unilever about 15 cents. The bid was an offer to close that gap at Unilever, and investors believed some of it even after the bid was gone:
+Kraft Heinz was run very differently. It was formed in 2015 by Berkshire Hathaway, Warren Buffett's company, and 3G Capital, a Brazilian investment firm known for zero-based budgeting: every cost has to be justified again from zero each year. In 2016 Kraft Heinz kept about 21 cents of operating profit from every dollar of sales, Unilever about 15 cents. In effect the bid was an offer to close that gap at Unilever, and investors kept believing in part of it even after the bid was gone:
 
 {% capture code_bid %}
 ```python
@@ -51,15 +51,17 @@ rebased = rebased / rebased.loc["2017-02-16"] * 100
 {% endcapture %}
 {% include ft-chart.html id="ukh-bid" src="/assets/data/article-charts.json" label="Share price of Unilever against the FTSE 100, 16 February 2017 = 100, January to June 2017" code=code_bid mcp="What were the daily closing prices of Unilever (ULVR.L) and the FTSE 100 (^FTSE) from 3 January to 30 June 2017?" %}
 
-**Unilever's shares rose about 13% on the day of the offer, and by the end of June 2017 they were about a quarter higher than before it, while the FTSE 100 had hardly moved.** They gave back about half of that gain on the Monday after Kraft Heinz withdrew. Two days later Unilever said it would review its options, because "the events of the last week have highlighted the need to capture more quickly the value we see in Unilever",[^review] and the shares rose again.
+**Unilever's shares rose about 13% on the day of the offer, and by the end of June 2017 they were about a quarter higher than before it, while the FTSE 100 had hardly moved.** On the Monday after Kraft Heinz withdrew, the shares gave back about half of the first day's jump. Two days later Unilever said it would review its options, because "the events of the last week have highlighted the need to capture more quickly the value we see in Unilever",[^review] and the shares rose again.
 
 My reading is that investors no longer priced Unilever only on its own plans. They also priced what a buyer might do with it, and the chance that a buyer would come back. The data shows the timing, not what each investor was thinking.
 
 ## Unilever Promised the Bidder's Margin
 
-The review was finished on 6 April 2017. Unilever set itself a target of a 20% underlying operating margin by 2020, up from about 15% in 2016. It announced a buyback of €5 billion, raised its dividend by 12% and said it would sell its spreads business, the margarines such as Flora and Stork that had been at the start of the company. It would also review its structure of two parent companies.[^plan] In December 2017 it agreed to sell the spreads business to KKR, the American investment firm, for about €6.8 billion.[^kkr]
+The review was finished on 6 April 2017. Its main promise was a higher operating margin, which is what is left of each euro of sales after the costs of making, selling and running the business. Unilever set itself a target of 20% by 2020 for its 'underlying' margin, its own measure that leaves out restructuring costs. The margin in its accounts, which includes those costs, was about 15% in 2016.
 
-The operating margin is what is left of each euro of sales after the costs of making, selling and running the business. Unilever's own underlying measure leaves out restructuring costs, so it is higher than the reported margin. The reported margin moved in the right direction, but by less than the target:
+Unilever also announced a buyback of €5 billion, meaning it would buy its own shares from investors, raised its dividend by 12% and said it would sell its spreads business, the margarines such as Flora and Stork that went back to the start of the company. It would also review its structure of two parent companies.[^plan] In December 2017 it agreed to sell the spreads business to KKR, the American investment firm, for about €6.8 billion.[^kkr]
+
+Because it leaves those costs out, the underlying margin is higher than the one in the accounts, the reported margin. The reported margin moved in the right direction, but by less than the target asked:
 
 {% capture code_margin %}
 ```python
@@ -79,7 +81,7 @@ operating_margin = operating_margin.loc["2010":"2025"]
 
 **Unilever's reported operating margin rose from about 15% in 2016 to about 17% in 2019.** The jump in 2018 came from the gain on selling the spreads business and did not last. On its own underlying measure Unilever came close to 20%, but it did not reach it in 2020, the year the pandemic hit.
 
-Part of that was the nature of the business. A company that sells soap and stock cubes in almost every country has to keep spending on advertising and on its sales people to keep its brands on the shelves, and there is only so much cost to cut before sales suffer. In 2025, after it had demerged its ice cream business, Unilever's reported operating margin was about 18%.
+Part of the reason lay in the nature of the business. A company that sells soap and stock cubes in almost every country has to keep spending on advertising and on its sales staff to keep its brands on the shelves, and there is only so much cost to cut before sales suffer. In 2025, counted without the ice cream business that it split off that year, Unilever's reported operating margin was about 18%.
 
 ## Paid For With Borrowed Money
 
@@ -103,13 +105,13 @@ total_debt = balance_sheet.loc["Total Debt", "2012":"2025"] / 1e9
 {% endcapture %}
 {% include ft-chart.html id="ukh-cash" src="/assets/data/article-charts.json" label="Cash paid to shareholders and debt of Unilever in billions of euros, 2012 to 2025" code=code_cash mcp="What were the yearly dividends paid, share buybacks and total debt of Unilever (ULVR.L) from 2012 to 2025, in euros, from FinancialModelingPrep?" %}
 
-**In 2017 and 2018 Unilever paid its shareholders about €19.5 billion in dividends and buybacks, against about €12.4 billion of free cash flow.** The money from the spreads sale paid for part of it, and borrowing paid for the rest. Unilever's debt went from about €16 billion at the end of 2016 to about €25 billion two years later, and it never went back to where it was.
+**In 2017 and 2018 Unilever paid its shareholders about €19.5 billion in dividends and buybacks, against about €12.4 billion of free cash flow.** The money from the spreads sale paid for part of the difference, and borrowing paid for the rest. Unilever's debt went from about €16 billion at the end of 2016 to about €25 billion two years later, and it never went back to where it was.
 
-Next to that, the review of the two parent companies ran into trouble. In March 2018 Unilever proposed to keep only the Dutch one, with its head office in Rotterdam. British shareholders, who would have had to hold Dutch shares and drop out of the FTSE 100, opposed it, and in October 2018 Unilever dropped the plan.[^rotterdam]
+Next to that, the review of the two parent companies ran into trouble. In March 2018 Unilever proposed to keep only the Dutch one, with its head office in Rotterdam. British shareholders opposed it, because they would have had to hold Dutch shares and Unilever would have dropped out of the FTSE 100. In October 2018 Unilever dropped the plan.[^rotterdam]
 
 ## The Target Did Better Than the Bidder
 
-Kraft Heinz meanwhile found that cutting costs had a limit too. Its sales were not growing, and in February 2019 it wrote down the value of its Kraft and Oscar Mayer brands by $15.4 billion, cut its dividend and said that the US Securities and Exchange Commission was looking into its accounting. Its shares fell about 27% the next day. Two years after the offer, the two companies had gone opposite ways:
+Kraft Heinz meanwhile found that cutting costs had a limit too. Its sales were not growing, and in February 2019 it wrote down the value of its Kraft and Oscar Mayer brands by $15.4 billion, admitting in its accounts that they were worth that much less. It also cut its dividend and said that the US Securities and Exchange Commission, the financial regulator, was looking into its accounting. Its shares fell about 27% the next day. By then the two companies had gone opposite ways:
 
 {% capture code_price %}
 ```python
@@ -130,11 +132,13 @@ rebased = rebased / rebased.iloc[0] * 100
 
 **By the end of 2019 Unilever's shares were about 30% above their level before the offer, while those of Kraft Heinz had lost almost two thirds.** Had Unilever accepted, its shareholders would have been paid partly in Kraft Heinz shares. The data can't say how Unilever would have done under Kraft Heinz's owners, only that the bidder's own business did far worse than the company it had wanted to buy.
 
-The years after were less kind to Unilever. Polman stepped down at the end of 2018, Unilever moved to a single parent company in London in 2020, a large offer it made itself for a health products business of GSK was turned down in 2022, and in December 2025 it demerged its ice cream business. On 31 December 2025 Unilever's shares were about 36% above their level before the offer, almost exactly what the FTSE 100 had gained over the same years, or a few percent more counting the ice cream shares its shareholders received. Kraft Heinz's shares were about 72% lower. These are prices without dividends, which both companies paid every year.
+The years after were less kind to Unilever. Polman had stepped down at the end of 2018. Unilever moved to a single parent company in London in 2020, and in 2022 it made a large offer of its own, for a health products business of GSK, which was turned down. In December 2025 it split off its ice cream business into a separate company.
+
+On 31 December 2025 Unilever's shares were about 36% above their level before the offer, almost exactly what the FTSE 100 had gained over the same years. Counting the ice cream shares that its shareholders received, they had done a few percent better. Kraft Heinz's shares were about 72% lower. These prices leave out dividends, which both companies paid every year.
 
 ## Then and Now: Anglo American Kept Part of BHP's Premium
 
-Anglo American, the London-listed mining company, went through the same thing in 2024. On 25 April it confirmed that BHP, the largest mining company in the world, had made a takeover proposal. Anglo turned it down, and the higher proposals that followed. On 14 May, under that pressure, it set out a plan to sell or demerge De Beers, its diamond business, to demerge its platinum business and to sell its coal mines for steelmaking, while weighing its options for nickel.[^anglo] On 29 May BHP said that it would not make a firm offer.[^bhp] The shares followed much the same path as Unilever's:
+Anglo American, the London-listed mining company, went through the same thing in 2024. On 25 April it confirmed that BHP, the largest mining company in the world, had made a takeover proposal. Anglo turned it down, and did the same with the higher proposals that followed. On 14 May, under that pressure, it set out a plan of its own. It would sell De Beers, its diamond business, or split it off as a separate company. It would also split off its platinum business and sell the mines that produce coal for steelmaking, while it weighed what to do with nickel.[^anglo] On 29 May BHP said that it would not make a firm offer.[^bhp] The shares followed much the same path as Unilever's:
 
 {% capture code_then_now %}
 ```python
@@ -155,7 +159,7 @@ rebased = rebased / rebased.loc["2024-04-24"] * 100
 
 **Anglo American's shares rose about 16% on the day the approach became public, and at the end of 2024 they were still about 7% above their level before it.** The FTSE 100 was about 2% higher over the same months. As at Unilever, part of the gain stayed after the bidder had gone, and the company had committed itself to a plan that looked a lot like what the bidder wanted to do.
 
-For a company that has turned down a bid, I would watch its share price against the price before the bid, and how it pays for the promises it made to keep its shareholders on board. At Unilever that second part showed up on the balance sheet for years after the bidder was gone.
+After a company turns down a bid, I would watch how its share price compares with the price before the bid, and how it pays for the promises it made to keep its shareholders on board. At Unilever the cost of those promises showed up on the balance sheet for years after the bidder had gone.
 
 [^offer]: [Fortune, "Kraft Heinz says Unilever rejected its offer to merge", 17 February 2017](https://fortune.com/2017/02/17/kraft-heinz-says-unilever-rejected-its-offer-to-merge/){:target="_blank"}
 [^withdraw]: [Unilever and Kraft Heinz, joint statement of 19 February 2017, filed with the US Securities and Exchange Commission](https://www.sec.gov/Archives/edgar/data/217410/000165495417001206/a2457x.htm){:target="_blank"}
