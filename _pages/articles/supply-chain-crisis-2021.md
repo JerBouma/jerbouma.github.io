@@ -63,7 +63,7 @@ highest_since_2023 = pressure.loc["2023-02":].idxmax(), pressure.loc["2023-02":]
 
 **At the end of 2021 the strain was nearly three times as high as in the worst month before the pandemic.**
 
-That earlier high came in the spring of 2011, after the earthquake and tsunami in Japan stopped car and electronics plants, and it was gone within two months. The pandemic brought two separate rises. The first came in the spring of 2020, when lockdowns closed factories in China and then in Europe and North America. By the autumn of that year the index was back at an ordinary level. The second rise began early in 2021 and lasted well over a year, at a time when most factories had reopened. Something other than closed factories has to explain it.
+That earlier high came in the spring of 2011, after the earthquake and tsunami in Japan stopped car and electronics plants, and it was gone within two months. The pandemic brought two separate rises. The first came in the spring of 2020, when lockdowns closed factories in China and then in Europe and North America. By the autumn of that year the index was back at an ordinary level. The second rise began at the end of 2020 and lasted well over a year, at a time when most factories had reopened. Something other than closed factories has to explain it.
 
 ## Households Bought Things Instead of Trips
 

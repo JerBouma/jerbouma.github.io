@@ -76,7 +76,7 @@ Nothing like it happened again in peacetime. The highest inflation since then ca
 
 ## The War Had Left Behind Far More Money Than Goods
 
-The war was paid for largely with borrowed and newly created money, and the money supply (cash and money in bank accounts) grew much faster than the amount the economy produced. Dividing the money supply by output after inflation gives the amount of money for every unit of goods and services, and that ratio ran far ahead of prices until the controls went:
+The war was paid for largely with borrowed and newly created money, and the money supply (cash and money in bank accounts) grew much faster than the amount the economy produced. Dividing the money supply by output adjusted for inflation gives the amount of money for every unit of goods and services, and that ratio ran far ahead of prices until the controls went:
 
 {% capture code_money %}
 ```python

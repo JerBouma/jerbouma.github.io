@@ -29,7 +29,7 @@ Lisa Su, an engineer who had been AMD's chief operating officer, had taken over 
 
 ## AMD Was Running Out of Room
 
-AMD designs its chips and has other companies make most of them. It had debt from better years, about two billion dollars of it, and no profit to pay it from. Equity is what a company owns minus what it owes, and by 2015 AMD had none left:
+AMD designs its chips and has other companies make most of them. It had debt from better years, about two billion dollars of it, and no profit to pay it from. Equity is what a company owns minus what it owes, and after 2011 AMD's shrank quickly:
 
 {% capture code_balance %}
 ```python
