@@ -4,7 +4,7 @@ seo_title: "iPhone Revenue Share: How One Phone Took Over Apple, 2007 to 2015"
 date: 2030-04-16 15:00:00 +0200
 last_modified_at: 2030-11-26
 permalink: /articles/apple-iphone-2007
-excerpt: "Apple showed the iPhone in January 2007, when it was still a maker of computers and music players. Eight years later the phone brought in two thirds of Apple's revenue, which had grown twelvefold, and the operating margin had more than doubled."
+excerpt: "Apple showed the iPhone in January 2007, when it was still a maker of computers and music players. Less than nine years later the phone brought in two thirds of Apple's revenue, which had grown twelvefold, and the operating margin had more than doubled."
 description: "iPhone revenue share of Apple from 2007 to 2015: how one phone became two thirds of revenue, lifted the margins and drove the share price, with fiscal 2025 for comparison."
 layout: single
 classes: wide-sidebar article-document
@@ -13,7 +13,7 @@ collection: article
 tags: [Fundamental Analysis, Company History]
 share: true
 series: company
-standfirst: "Apple went into 2007 as a computer company that had found a second life with a music player. A phone that had to share its launch with two other products ended up paying for nearly everything."
+standfirst: "Apple went into 2007 as a computer company that had found a second life with a music player. A phone that Jobs first teased as three separate products ended up paying for nearly everything."
 cover:
   image: /assets/images/articles/apple-iphone-2007/cover.jpg
   alt: "Three white-fronted iPhones of the 2015 generation side by side on a brushed metal surface, the larger Plus model in the middle, their screens showing blurred wallpapers."
@@ -26,11 +26,11 @@ cover:
 
 On 9 January 2007 Steve Jobs walked on stage at the Macworld conference in San Francisco and said Apple would show three products that day: a widescreen iPod with touch controls, a mobile phone and a device for the internet. Then he told the audience that all three were one device, the iPhone.[^keynote] It would go on sale in the United States in June, at $499 or $599 and only through the carrier Cingular. The same morning Apple Computer dropped the word "Computer" from its name, and by the close its shares had risen by 8% on a day when the S&P 500 did not move.
 
-What did one phone do to a company that until then sold computers and music players? Within eight years Apple's revenue grew about twelvefold, and in the year to September 2015 the iPhone brought in two thirds of it. The company also kept far more of each dollar it sold. That brought a risk Apple had not had before: its results came to depend on how many people bought one new phone each autumn. The figures here are Apple's yearly accounts from 2000 to 2025 and its share price from the day before the launch, set against the S&P 500.
+What did one phone do to a company that until then sold computers and music players? In less than nine years Apple's revenue grew about twelvefold, and in the year to September 2015 the iPhone brought in two thirds of it. The company also kept far more of each dollar it sold. That brought a risk Apple had not had before: its results came to depend on how many people bought one new phone each autumn. The figures here are Apple's yearly accounts from 2000 to 2025 and its share price from the day before the launch, set against the S&P 500.
 
 ## The Phone Took Off Once It Cost $199
 
-The first iPhone went on sale on 29 June 2007, and people queued outside the shops for it. It was still an expensive phone that only worked on one network and could not run apps made by anyone other than Apple. Ten weeks after the launch Apple cut the price of the larger model from $599 to $399. After complaints from the people who had paid full price, Jobs offered each of them $100 to spend in Apple's stores.
+The first iPhone went on sale on 29 June 2007, and people queued outside the shops for it. It was still an expensive phone that only worked on one network and could not run apps made by anyone other than Apple. Ten weeks after the launch Apple cut the price of the larger model to $399. After complaints from the people who had paid full price, Jobs offered each of them $100 to spend in Apple's stores.
 
 The second model changed the deal. The iPhone 3G of July 2008 cost $199 with a two-year contract at AT&T, the name Cingular now went by. The carrier paid most of the price of the phone and earned it back through the monthly bills.[^3g] The day before it went on sale Apple opened the App Store, where other companies could sell programs for the phone.[^appstore] Apple's sales grew fast from then on, even through the recession of 2008 and 2009:
 
@@ -49,7 +49,7 @@ revenue = income["Revenue"].loc["2000":"2025"] / 1e9
 {% endcapture %}
 {% include ft-chart.html id="iph-revenue" src="/assets/data/article-charts.json" label="Revenue of Apple in billions of dollars per fiscal year, 2000 to 2015 and 2000 to 2025" code=code_revenue mcp="What was the yearly revenue of Apple (AAPL) in each fiscal year from 2000 to 2025?" %}
 
-**Apple's revenue grew about four and a half times in four years, from $24 billion in the year to September 2007 to $108 billion in the year to September 2011.** The Mac and the iPod still grew in those years, and the iPad was added in 2010, but the phone grew fastest. By 2011 it was already the largest thing Apple sold. Next to that, the phone made the other products easier to sell, because they all ran through the same iTunes account and later the same apps.
+**Apple's revenue grew to about four and a half times its size in four years, from $24 billion in the year to September 2007 to $108 billion in the year to September 2011.** The Mac and the iPod still grew in those years, and the iPad was added in 2010, but the phone grew fastest. By 2011 it was already the largest thing Apple sold. Next to that, the phone made the other products easier to sell, because they all ran through the same iTunes account and later the same apps.
 
 ## Two Thirds of the Company by 2015
 
@@ -97,13 +97,13 @@ operating_margin = (income["Operating Income"] / income["Revenue"]).loc["2000":"
 {% endcapture %}
 {% include ft-chart.html id="iph-margin" src="/assets/data/article-charts.json" label="Gross and operating margin of Apple, fiscal 2000 to 2015 and 2000 to 2025" code=code_margin mcp="What were the gross margin and operating margin of Apple (AAPL) in each fiscal year from 2000 to 2025?" %}
 
-**Apple's operating margin went from about 13% in the year before the iPhone to 35% in fiscal 2012.** My reading is that the carriers paid Apple a high price for each phone, while the cost of research and of the shops was spread over far more sales than before. Next to that, Apple bought parts and assembly in China in such numbers that it could set the terms. The data shows the margin, not the reasons for it.
+**Apple's operating margin went from about 13% in the year before the iPhone to 35% in fiscal 2012.** My reading is that the carriers paid Apple a high price for each phone, while the cost of research and of the shops was spread over far more sales than before. Next to that, Apple bought parts and assembly in China in such large numbers that it could set the terms. The data shows the margin, not the reasons for it.
 
-The profit piled up as cash. By September 2012 Apple held about $120 billion in cash and investments and had no debt, and in August of that year it paid its first dividend since 1995. The margin fell back in 2013 and stayed a little lower for some years, but in fiscal 2025 the gross margin was higher than at the 2012 peak, at 47%, helped by services that cost little to deliver.
+The profit piled up as cash. By September 2012 Apple held about $120 billion in cash and investments and had no debt, and in August of that year it paid its first dividend since 1995. Both margins fell back in 2013 and stayed lower for some years, but in fiscal 2025 the gross margin was higher than at the 2012 peak, at 47%, helped by services that cost little to deliver.
 
 ## The Shares Moved With Each New Phone
 
-Investors saw the change early. By the end of 2007, half a year after the launch, Apple's shares were worth more than twice their price on the day before Jobs showed the phone. The financial crisis took that back, and by January 2009 they had fallen by about 60% from their peak, more than the S&P 500 over the same months, even though Apple's sales kept growing. After that the shares followed the phone:
+Investors saw the change early. By the end of 2007, half a year after the phone went on sale, Apple's shares were worth more than twice their price on the day before Jobs showed the phone. The financial crisis wiped out that gain, and by January 2009 they had fallen by about 60% from their peak, more than the S&P 500 over the same months, even though Apple's sales kept growing. After that the shares followed the phone:
 
 {% capture code_price %}
 ```python
@@ -122,7 +122,7 @@ rebased = close / close.iloc[0] * 100
 
 **By September 2012, a week after the iPhone 5 was shown, a share of Apple was worth about eight times its price on the day before the first iPhone, while the S&P 500 was close to where it started.** Seven months later the shares were down by almost half. Revenue still grew in 2013, but much more slowly, and the margin fell for the first time since the launch. The same happened on a smaller scale in 2015 and 2016, when the shares lost about a third as iPhone sales stopped growing.
 
-Those drops did not last. At the end of 2025 a share of Apple was worth about 89 times its price of 8 January 2007, against nearly five times for the S&P 500, both without dividends. What had changed was the kind of risk. Apple's trouble in [its near-collapse of 1997](/articles/apple-turnaround-1997) came from computers that too few people wanted. After 2007 it came from one product that almost everybody wanted but nobody had to replace every year. [Nokia](/articles/nokia-decline-smartphones) found out from the other side what that phone did to the market.
+Those drops did not last. At the end of 2025 a share of Apple was worth about 89 times its price of 8 January 2007, against nearly five times for the S&P 500, both without dividends. What had changed was the kind of risk. Apple's trouble in [its near-collapse of 1997](/articles/apple-turnaround-1997) came from computers that too few people wanted. After 2007 it came from one product that almost everybody wanted but nobody had to replace every year. [Nokia](/articles/nokia-decline-smartphones), on the losing side, found out what that phone did to the market.
 
 ## Then and Now: AbbVie Knew When Its Humira Would End
 

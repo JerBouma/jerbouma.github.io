@@ -24,7 +24,7 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In the middle of the nineteenth century most British families rented their home from a private landlord, and towns were spreading out along new railway lines. A house was something you lived in, and for a long time it was a poor way to build wealth. That would change within one lifetime, and it changed what a whole country expects from the place it lives in.
+In the middle of the nineteenth century most British families rented their home from a private landlord, and towns were spreading out along new railway lines. A house was something you lived in, and for a long time it was a poor way to build wealth. That changed within one lifetime, and with it what a whole country expects from its homes.
 
 I follow the story with the Bank of England's collection of long-run British data, which has a house price index from 1845 to 2016, next to consumer prices, pay and mortgage rates from the same source.[^boe] What did a house gain over those years, when did that start, and what paid for it?
 
@@ -60,11 +60,11 @@ For almost a century after 1845 the price of a house in money hardly moved. Rail
 
 **After inflation, a house in 1960 cost what it had cost in 1845, and over the next half-century it became seven times as expensive.**
 
-Katharina Knoll, Moritz Schularick and Thomas Steger found the same shape in 14 countries, and in their account most of the rise after the Second World War went into the price of land. Building land near the cities stopped growing as fast as people's incomes. The British data shows when that happened, but on its own it can't prove why.
+Katharina Knoll, Moritz Schularick and Thomas Steger found the same pattern in 14 countries, and in their account most of the rise after the Second World War came from the price of land. Building land near the cities stopped growing as fast as people's incomes. The British data shows when that happened, but on its own it can't prove why.
 
 ## Pay Kept Ahead Until the Late 1990s
 
-For a buyer the price of a house next to their pay matters more than its price next to the shops. House prices divided by earnings per head since 1845, next to both in money:
+For a buyer the price of a house next to their pay matters more than its price next to prices in the shops. House prices divided by earnings per head since 1845, next to both in money:
 
 {% capture code_earnings %}
 ```python
@@ -90,7 +90,7 @@ earnings_1996_to_2007 = data["Earnings per head"].loc["2007"] / data["Earnings p
 {% endcapture %}
 {% include ft-chart.html id="hp-earnings" src="/assets/data/article-charts.json" label="House prices divided by earnings per head in the United Kingdom, 1845 to 2016" code=code_earnings mcp="Using the Bank of England's millennium of macroeconomic data, how did the house price index of the United Kingdom divided by earnings per head change from 1845 to 2016, as an index with 1845 at 100?" %}
 
-Over the whole period pay rose even faster than houses. Most of that happened before 1920, a large part of it in the First World War, when wages shot up and house prices barely followed. After that the ratio settled down and stayed in a narrow band from the 1950s to the mid-1990s. A family of 1996 needed about as many years of pay for a house as one of 1960, even though the real price had nearly tripled in between, because their real income had grown as much.
+Over the whole period pay rose even faster than house prices. Most of that happened before 1920, a large part of it in the First World War, when wages shot up and house prices barely followed. After that the ratio stopped falling, and from the 1950s to the mid-1990s it went up and down without a lasting trend. A family of 1996 needed about as many years of pay for a house as one of 1960, even though the real price had nearly tripled in between, because their real income had grown as much.
 
 **From the mid-1990s to the eve of the financial crisis, the price of a house against pay nearly doubled.**
 
@@ -123,11 +123,11 @@ change_1989_to_2016 = interest.loc["2016"] / interest.loc["1989"] - 1
 {% endcapture %}
 {% include ft-chart.html id="hp-mortgage" src="/assets/data/article-charts.json" label="Mortgage rates in the United Kingdom and the interest on the price of a house against earnings per head, 1853 to 2016" code=code_mortgage mcp="What were mortgage rates in the United Kingdom from 1853 to 2016 according to the Bank of England's millennium of macroeconomic data, and how did the house price index divided by earnings per head and multiplied by the mortgage rate change over those years?" %}
 
-The inflation of the 1970s ended a century of steady rates. Lenders had to charge double-digit interest to keep up with rising prices, and at the end of the boom of the late 1980s, when interest rates were raised to cool an overheating economy, the average mortgage rate reached 15% in 1990. After Britain left the European exchange rate mechanism in 1992 rates came down, and after the financial crisis they fell to the lowest of the whole series.
+The inflation of the 1970s ended a century of steady rates. Lenders had to charge double-digit interest to keep up with rising prices. At the end of the boom of the late 1980s interest rates were raised to cool an overheating economy, and in 1990 the average mortgage rate reached 15%. After Britain left the European exchange rate mechanism in 1992 rates came down, and after the financial crisis they fell to the lowest of the whole series.
 
 **A buyer in 2016 paid more years of pay for a house than one in 1989, but about three quarters less of each year's pay in interest.**
 
-My reading is that the two belong together. When the rate falls, a buyer can carry a larger loan for the same monthly payment, and with a limited number of houses that money ends up in the price. That also means the comparison flatters 2016. The measure leaves out the deposit and the repayment of the loan, and both grow with the price whatever the rate is.
+My reading is that the higher price and the lower rate belong together. When the rate falls, a buyer can carry a larger loan for the same monthly payment, and with a limited number of houses that money ends up in the price. That also means the comparison flatters 2016. The measure leaves out the deposit and the repayment of the loan, and both grow with the price whatever the rate is.
 
 ## Inflation Hid the Falls From Owners
 
@@ -164,7 +164,7 @@ After the Second World War real house prices fell by more than a fifth four time
 
 **In money the worst fall after the war was 13%, in the financial crisis that began with the run on Northern Rock in 2007.**
 
-The early 1990s were the exception people remember, with owners whose loans were larger than what their house was worth. For the rest, an owner who looked at asking prices in the street saw a market that hardly ever went down. The fall before 1918 was of another kind, a long slide in money as well, but this part of the index covers London only, so I would take its size as an indication.[^samy]
+The early 1990s are the exception people remember, when owners found that their loans were larger than what their house was worth. For the rest, an owner who looked at asking prices in the street saw a market that hardly ever went down. The fall before 1918 was of another kind, a long slide in money as well, but this part of the index covers London only, so I would take its size as an indication.[^samy]
 
 ## Then and Now: After 2022 Inflation Did the Work Again
 
@@ -198,11 +198,11 @@ bank_rate_to_2024 = bank_rate.loc[:"2024-12"]
 {% endcapture %}
 {% include ft-chart.html id="hp-then-now" src="/assets/data/article-charts.json" label="House prices in the United Kingdom in money and after inflation, 2016 to 2025, and Bank Rate, 2016 to 2024" code=code_then_now mcp="How did nominal and inflation-adjusted house prices in the United Kingdom change per quarter from the fourth quarter of 2016 to the fourth quarter of 2025 according to the OECD, as an index with the first quarter of 2022 at 100, and what was the Bank of England's policy rate at the end of each month from December 2016 to December 2025?" %}
 
-In money, prices gave up only a little in 2023 and then rose again. After inflation they lost about a tenth from their high of early 2022 to their low two years later. That is less than half of the falls of 1989 and 2007, and asking prices held while prices in the shops did the work.
+In money, prices gave up only a little in 2023 and then rose again. After inflation they lost about a tenth between early 2022 and early 2024. That is less than half as deep as the falls that began in 1989 and 2007, and this time too rising prices in the shops did the work.
 
 **In the fourth quarter of 2025 house prices were 7.5% higher in money than at the start of 2022, and about 10% lower after inflation.** By December 2025 the Bank had cut Bank Rate back to 3.75%.
 
-Set against 172 years, the rise after 1960 is the exception, and much of it rests on a mortgage rate that fell from 15% to below 3%. From there a rate has no such room to fall again. For anyone who has to assume a growth rate for house prices over decades, in a mortgage book or a retirement plan built on the home, the series to watch are house prices against earnings and the mortgage rate together, as the interest measure above does. What would break the pattern of quiet real falls is a period without inflation, because then a fall of a fifth has to show up in the price itself, as it did before 1914.
+Set against 172 years, the rise after 1960 is the exception, and much of it rests on a mortgage rate that fell from 15% to below 3%. From there, the rate has no room to fall that far again. For anyone who has to assume a growth rate for house prices over decades, in a mortgage book or a retirement plan built on the home, the series to watch are house prices against earnings and the mortgage rate together, as the interest measure above does. What would break the pattern of quiet real falls is a period without inflation, because then a fall of a fifth has to show up in the price itself, as it did before 1914.
 
 [^boe]: [Bank of England, A millennium of macroeconomic data for the UK](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}
 [^kss]: [Knoll, Schularick and Steger, No Price Like Home: Global House Prices, 1870-2012, American Economic Review, 2017](https://www.aeaweb.org/articles?id=10.1257/aer.20150501){:target="_blank"}
@@ -215,7 +215,7 @@ Set against 172 years, the rise after 1960 is the exception, and much of it rest
 
 **How the series is built:** the house price index is a splice of several sources. From 1845 to 1894 an index of building costs stands in for house prices. From 1895 to 1938 it follows Luke Samy's index for London, the years 1939 to 1942 are interpolated, and from 1943 it follows national indices, ending with the official UK House Price Index. The mortgage rate is the midpoint of the Halifax Building Society's range of rates up to 1922 and published averages of lenders' rates after it.
 
-**What I did to it:** I divided the house price index by the consumer price index for real house prices and by earnings per head for the price against earnings, and set 1845 to 100 for each. The seven times is the real index of 2016 divided by that of 1960, and the 3.5% a year spreads it over 56 years. The interest measure is the price against earnings multiplied by the mortgage rate, with 1853 at 100. A fall is the distance from the highest earlier year. For the last section I set the first quarter of 2022 to 100 and took Bank Rate at the end of each month. The first tab of that chart is the original period to the fourth quarter of 2024, the second runs the same index to the fourth quarter of 2025.
+**What I did to it:** I divided the house price index by the consumer price index for real house prices and by earnings per head for the price against earnings, and set 1845 to 100 for each. The seven times is the real index of 2016 divided by that of 1960. The interest measure is the price against earnings multiplied by the mortgage rate, with 1853 at 100. A fall is the distance from the highest earlier year. For the last section I set the first quarter of 2022 to 100 and took Bank Rate at the end of each month. The first tab of that chart is the original period to the fourth quarter of 2024, the second runs the same index to the fourth quarter of 2025.
 
 **Limits:** before 1895 the index follows what it cost to build a house and says nothing about land. With 1895 as the start instead of 1845, real house prices in 1960 stood 3.2% higher, so the long flat period doesn't depend on those years. The index doesn't correct for quality before the modern indices, and a house of 2016 is larger and better equipped than one of 1845. Earnings per head are those of one person, and many households of 2016 bought with two incomes. The OECD index is a different series from the Bank of England's and the two aren't joined.
 
