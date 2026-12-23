@@ -59,7 +59,7 @@ It was not a smooth ride. The first wave came in the years around the oil embarg
 
 ## Savings Lost Value in the Bank
 
-Gold pays no interest, and keeping it safe costs money. In normal times that is a good reason to leave it alone, because a savings account or a short-term government bond does pay something. The 1970s were not normal times. The interest rate set by the Federal Reserve, the American central bank, is shown next to inflation below, with the difference between the two in the second tab:
+Gold pays no interest, and keeping it safe costs money. In normal times that is a good reason to leave it alone, because a savings account or a short-term government bond does pay something. The 1970s were not normal times. The interest rate set by the Federal Reserve, the American central bank, next to inflation, with the difference between the two in the second tab:
 
 {% capture code_rates %}
 ```python

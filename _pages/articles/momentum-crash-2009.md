@@ -326,7 +326,7 @@ large_after, small_after = large.loc["1990-01":].mean() * 12, small.loc["1990-01
 
 **In the 19 years after the sample of Jegadeesh and Titman, momentum paid about 11% a year, more than in the sample itself.** The two authors came back to it in [2001](https://doi.org/10.1111/0022-1082.00342){:target="_blank"} and found that the profits had continued in the 1990s. From 2009 to 2025 momentum earned close to nothing, and the small loss in those years could simply be chance.
 
-Taken together, the 36 years since the sample paid less than the sample itself, but the gap could simply be chance, so the data can't say whether it weakened once it was known. The break at the end of 2008 looks clear, but I put the split there knowing that the crash came next, so it says little about what to expect. Among large companies, where most of the money in a momentum fund goes, it also paid less after the sample than during it.
+Taken together, momentum paid less in the 36 years since the sample than in the sample itself, but the gap could simply be chance, so the data can't say whether momentum weakened once it was known. The break at the end of 2008 looks clear, but I put the split there knowing that the crash came next, so it says little about what to expect. Among large companies, where most of the money in a momentum fund goes, it also paid less after the sample than during it.
 
 ## Five Months Take a Third Off the Long-Run Return
 
@@ -400,7 +400,7 @@ Next to that, nobody could earn exactly these returns, since the portfolio is fo
 
 Few patterns can match the record of momentum, which paid about 5.6% a year over 99 years in the United States and paid outside it as well. Its risk is harder to put in one number. Volatility describes the ordinary months and says nothing about losing two thirds in two months, so anyone deciding how much loss to allow for when holding momentum has to start from those episodes.
 
-How much momentum depends on the market also changes. In most months the portfolio hardly moves with the market. After a two-year fall it becomes a bet against it, and an investor who holds momentum next to other investments is then betting against the recovery, whether they meant to or not.
+How closely momentum follows the market also changes. In most months the portfolio hardly moves with the market. After a two-year fall it becomes a bet against it, and an investor who holds momentum next to other investments is then betting against the recovery, whether they meant to or not.
 
 Two signs gave a warning before 1932 and before 2009: a market that had fallen for two years, and swings of momentum itself that had grown very large. Neither says when the market turns, though. In almost half of the months after a two-year fall the market fell again and momentum did well, so stepping aside has its own price.
 

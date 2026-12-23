@@ -192,7 +192,7 @@ balance_sheet = boeing.get_balance_sheet_statement(show_columns=["Total Debt", "
 {% endcapture %}
 {% include ft-chart.html id="pyfund-boeing" src="/assets/data/article-charts.json" label="Total debt, cash and total equity of Boeing" code=code_boeing mcp="Give Boeing's total debt, cash and cash equivalents and total equity at each fiscal year end from 2021 to 2025." %}
 
-Boeing's equity was below zero for four of these five years, at its lowest −$17.2 billion at the end of 2023. Years of share buybacks had already eaten into it. Then, in 2019, two crashes led to the grounding of the 737 MAX, which kept the plane out of the sky for almost two years, and the pandemic followed. The losses of those years pushed equity below zero. After a large share sale in late 2024, equity was back above zero by the end of 2025, at $5.5 billion, while debt was about $54 billion in both 2024 and 2025.
+Boeing's equity was below zero for four of these five years, at its lowest −$17.2 billion at the end of 2023. Years of share buybacks had already eaten into it. Then the 737 MAX was grounded in 2019 after two crashes and stayed out of the sky for almost two years, and the pandemic followed. The losses of those years pushed equity below zero. After a large share sale in late 2024, equity was back above zero by the end of 2025, at $5.5 billion, while debt was about $54 billion in both 2024 and 2025.
 
 <div class="ca-take"><p>Debt hardly moved, so Boeing's balance sheet recovered on the equity side, with new money from shareholders.</p></div>
 
