@@ -1014,7 +1014,7 @@
    "source": "Federal Reserve Board, Treasury and TIPS zero-coupon yield curves (Gürkaynak, Sack and Wright); U.S. Bureau of Labor Statistics, CPI-U; data to 31 December 2025",
    "note": [
     "Each point on the horizontal axis is the month the bonds were priced; the second line is what consumer prices did over the 10 or 5 years that followed, so the last 10-year window runs from December 2015 to December 2025. The CPI-U is the index TIPS pay, before seasonal adjustment. October 2025 was not published, so the window that ends in that month is missing.",
-    "Over the 10-year windows the breakeven averaged 2.2% and inflation 2.2%; over the 5-year windows 1.8% and 2.5%. The windows overlap, so 17 years of starting months hold fewer than two decades that don't share any months; the statistics in the article allow for that (Newey-West standard errors, 5-year gap t = 1.8)."
+    "Over the 10-year windows the breakeven averaged 2.2% and inflation 2.2%; over the 5-year windows 1.8% and 2.5%. The windows overlap, so the 17 years of starting months for the 10-year windows hold only two windows that don't share any months; the statistics in the article allow for that (Newey-West standard errors, 5-year gap t = 1.8)."
    ],
    "tabs": [
     {
@@ -2570,7 +2570,7 @@
    ],
    "note": [
     "Over all monthly windows from January 1999 to December 2015 the correlation between the breakeven and the inflation that followed was -0.28. The average miss, ignoring its sign, was 0.6 percentage points for the breakeven, 0.6 for the Cleveland Fed's model of expected inflation, 0.5 for the inflation of the ten years before and 0.4 for a flat 2%.",
-    "Regressing the inflation that followed on the breakeven gives a slope of -0.32 (t = -2.2 with Newey-West standard errors over 120 lags). With fewer than two decades that don't overlap, none of these forecasts can be ranked with confidence."
+    "Regressing the inflation that followed on the breakeven gives a slope of -0.32 (t = -2.2 with Newey-West standard errors over 120 lags). With only two ten-year periods that don't overlap, none of these forecasts can be ranked with confidence."
    ]
   },
   "tbe-uk": {

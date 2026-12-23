@@ -13,7 +13,7 @@ collection: article
 tags: [Macroeconomics, History]
 share: true
 series: history
-standfirst: "In 1990 Britain tied the pound to the German D-mark to bring its inflation down. Two years later the country was in a recession, and the market stopped believing in the promise."
+standfirst: "In 1990 Britain tied the pound to the German D-mark to bring its inflation down. Two years later the economy had still not recovered from a recession, and the market stopped believing in the promise."
 cover:
   image: /assets/images/articles/black-wednesday-1992/cover.jpg
   alt: "Colour photograph of Threadneedle Street in the City of London in July 1993, with the Bank of England on the left, the portico of the Royal Exchange on the right, a double-decker bus and office towers behind."
@@ -170,7 +170,7 @@ currencies = currencies / currencies.loc["1992-09-11"] * 100
 
 **Once it was let go, the pound lost about a sixth of its value against the D-mark in five months.**
 
-The government had already announced that it would borrow billions in foreign currency to support the pound, and on the Wednesday the Bank's account speaks of "massive intervention".[^boe] The other defence was the interest rate, and the market did not believe in it. Few in the money market thought a large rise likely, the Bank wrote, "because it would have been so contrary to domestic needs as to be unsustainable".[^boe] A country in recession was not going to live with rates of 15%, so the rises did not lift the pound from its floor, and the next morning the rate was back where it had started.
+The government had already announced that it would borrow billions in foreign currency to support the pound, and on the Wednesday the Bank's account speaks of "massive intervention".[^boe] The other defence was the interest rate, and the market did not believe in it. Few in the money market thought a large rise likely, the Bank wrote, "because it would have been so contrary to domestic needs as to be unsustainable".[^boe] A country that had not yet recovered from a recession was not going to live with rates of 15%, so the rises did not lift the pound from its floor, and the next morning the rate was back where it had started.
 
 Britain was not alone. The lira left the mechanism the next day and Spain devalued the peseta. Sweden, which was defending its own peg that week, raised its overnight rate to 500% and let the krona go two months later. The French franc came under attack as well, but held.
 
