@@ -128,7 +128,7 @@ first_year = monthly.loc["1994-08":"1995-07"].mean()
 
 **On 1 July 1994 the URV became the real, and within two months monthly inflation fell from almost 50% to below 2%.**
 
-In URV terms, prices stood still over those months. By the end of June most of the economy was already counting in a stable unit, so swapping the cash in people's pockets was only the last step. No price was frozen. The difference with the five earlier plans is that wages had gone into the new unit at their recent average and prices had months to line up with it. As a result, nobody began with the new currency while still waiting to catch up on a wage or a price. That is my reading and the usual one in the literature. The data shows the drop and that it held, but it can't show why.
+In URV terms, prices stood still over those months. By the end of June most of the economy was already counting in a stable unit, so swapping the cash in people's pockets was only the last step. No price was frozen. The difference with the five earlier plans is that wages had gone into the new unit at their recent average and prices had months to line up with it. As a result, nobody entered the new currency with a wage or a price that still had to catch up. That is my reading and the usual one in the literature. The data shows the drop and that it held, but it can't show why.
 
 ## Holding On to the Dollar Until 1999
 

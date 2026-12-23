@@ -26,7 +26,7 @@ cover:
 
 On 17 December 1996 the US Food and Drug Administration approved Lipitor, a pill that lowers the cholesterol in the blood. It had been found in the laboratories of Warner-Lambert, a company better known for its chewing gum and mouthwash, and Warner-Lambert signed a deal with Pfizer to sell the drug together, using Pfizer's far larger sales force. Within four years Lipitor was the second best-selling medicine of any kind in the world, and Pfizer wanted all of it.[^ar00]
 
-How does a company prepare for the day its largest product loses its patent, when everyone knows that day years in advance? Pfizer had about a decade to get ready for the end of Lipitor's US patent in November 2011, and its sales did fall sharply when copies arrived. Its shareholders, however, did not wait for that day. The share price peaked in 1999 and had lost about two thirds of its value by the end of 2010, while Pfizer was selling far more than in 1999. The figures come from Pfizer's accounts from 1998 and its share price from the day of the approval, both up to 2025.
+How does a company prepare for the day its largest product loses its patent, when everyone knows that day years in advance? Pfizer had about a decade to get ready for the end of Lipitor's US patent in November 2011, and its sales did fall sharply when copies arrived. Its shareholders, however, did not wait for that day. The share price reached a high in 1999 and had lost about two thirds of its value by the end of 2010, while Pfizer was selling far more than in 1999. The figures come from Pfizer's accounts from 1998 and its share price from the day of the approval, both up to 2025.
 
 ## Pfizer Bought the Company to Own the Pill
 
@@ -72,7 +72,7 @@ to_2012 = rebased.loc[:"2012-12-31"]
 {% endcapture %}
 {% include ft-chart.html id="pfl-price" src="/assets/data/article-charts.json" label="Share price of Pfizer against the S&P 500, 17 December 1996 = 100, 1996 to 2012 and 1996 to 2025" code=code_price mcp="What were the closing prices of Pfizer (PFE) and the S&P 500 (^GSPC) on 17 December 1996, 12 April 1999, 31 December 2010, 30 November 2011, 31 December 2012 and 31 December 2025, from FinancialModelingPrep?" %}
 
-**From its record close in April 1999 to the end of 2010, Pfizer's share price fell by about two thirds, while the S&P 500 lost less than a tenth.** Over the same years Pfizer's revenue more than doubled. A share price is a bet on what a company will earn over the next ten or twenty years, and the further investors looked ahead, the more clearly they saw the hole that Lipitor would leave. Next to that, the high prices investors paid for large drug companies at the end of the 1990s did not last, so part of the fall had little to do with Pfizer itself.
+**From its high in April 1999 to the end of 2010, Pfizer's share price fell by about two thirds, while the S&P 500 lost less than a tenth.** Over the same years Pfizer's revenue more than doubled. A share price is a bet on what a company will earn over the next ten or twenty years, and the further investors looked ahead, the more clearly they saw the hole that Lipitor would leave. Next to that, the high prices investors paid for large drug companies at the end of the 1990s did not last, so part of the fall had little to do with Pfizer itself.
 
 That is also why the day itself was quiet. From the end of the patent on 30 November 2011 to the end of 2012, Pfizer's shares rose by about a quarter, more than the market. My reading is that the bad news had been in the price for years, although the data shows the timing and not the cause.
 
@@ -80,7 +80,7 @@ That is also why the day itself was quiet. From the end of the patent on 30 Nove
 
 Pfizer's own laboratories did not find a new Lipitor. So in January 2009, in the middle of the financial crisis, it agreed to buy Wyeth, a maker of medicines, vaccines and baby food, for about $68 billion in cash and shares.[^wyeth] It borrowed for the cash part, and its debt almost tripled in a year. The deal was completed in October 2009 and brought in Wyeth's best sellers, among them Prevnar, a vaccine against pneumonia for babies, and Enbrel, a treatment for rheumatoid arthritis.
 
-The revenue that Wyeth added came just in time. Pfizer's revenue reached about $65 billion in 2010, the year before the patent ended. When copies of Lipitor arrived in the United States at the end of 2011, the drug's sales fell by more than half in a single year, from $9.6 billion in 2011 to $3.9 billion in 2012.[^ar12] Pfizer's total revenue fell by about a sixth from 2011 to 2013, far less than the loss of its largest product alone would suggest.
+The revenue that Wyeth added came just in time. Pfizer's revenue reached about $65 billion in 2010, the year before the patent ended. When copies of Lipitor arrived in the United States at the end of 2011, the drug's sales fell by more than half in a single year, from $9.6 billion in 2011 to $3.9 billion in 2012.[^ar12] Pfizer's total revenue fell by about a sixth from 2011 to 2013, a far smaller fall than Lipitor's own.
 
 ## Profit Held Up Because Research Was Cut
 
