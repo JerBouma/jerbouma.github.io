@@ -28,11 +28,11 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-At the end of 2025 the shares of American companies outside finance were worth 2.25 times what those companies own, after subtracting their debts. What they own is counted at what it would cost to buy it again today. The ratio is called Tobin's Q, after the economist James Tobin, and in 1982 it was below a third.
+At the end of 2025 the shares of American companies outside finance were worth 2.25 times their net worth, which is everything those companies own minus their debts. What they own is counted at what it would cost to buy it again today. The ratio is called Tobin's Q, after the economist James Tobin, and in 1982 it was below a third.
 
-Should it return to 1? Until 2009 it always did, and up to 2001 shares bought at a high Q earned far less over the next ten years than shares bought at a low one. Since the summer of 2009 it has stayed above 1. Companies still invest more when Q is high, only less than they used to.
+A Q of 1 means the shares are worth exactly the net worth. Should Q return there? Until 2009 a Q above 1 always came back down, and up to 2001 shares bought at a high Q earned far less over the next ten years than shares bought at a low one. Since the summer of 2009 it has stayed above 1. Companies still invest more when Q is high, only less than they used to.
 
-The idea matters because it values a stock market without looking at profits or interest rates. If a company costs more on the stock exchange than it would cost to build, somebody should start building. I test that on the balance sheet of all US nonfinancial companies from the end of 1951 to the end of 2025.
+The idea matters because it values a stock market without looking at profits or interest rates. If a company costs more on the stock exchange than it would cost to build, somebody should start building. I test that on the combined balance sheet of all US nonfinancial companies from the end of 1951 to the end of 2025.
 
 ## Q Is Close to Its Highest Since 1951
 
@@ -59,13 +59,13 @@ average_to_2001, average_from_2002 = q.loc[:"2001Q4"].mean(), q.loc["2002Q1":].m
 {% endcapture %}
 {% include ft-chart.html id="tbq-level" src="/assets/data/article-charts.json" label="Tobin's Q of US nonfinancial companies, 1951 to 2025" code=code_level mcp="What was the aggregate Tobin's Q ratio of US nonfinancial companies in the second quarter of 1982, the first quarter of 2000, the first quarter of 2009 and the fourth quarter of 2025, for shares against net worth and with debt included?" %}
 
-**Q was lowest in 1982, at about 0.3, and close to its highest at the end of 2025, at 2.25.** An investor in 1982 could buy all these companies for less than a third of what their possessions would cost, net of debt.
+**Q was lowest in 1982, at about 0.3, and close to its highest at the end of 2025, at 2.25.** An investor in 1982 could have bought all these companies for less than a third of what their possessions would cost, net of debt.
 
-The 1 comes from the theory: in an economy that grows steadily, Tobin wrote, normal investment is 'compatible with q = 1'. He didn't say a stock market has to be there all the time, and up to 2001 Q was mostly below it. Stephen Wright found the same in data back to 1900, a ['systematic tendency'](https://ideas.repec.org/a/bla/revinw/v50y2004i4p561-584.html){:target="_blank"} for Q to stay below 1.
+The benchmark of 1 comes from the theory: in an economy that grows steadily, Tobin wrote, normal investment is 'compatible with q = 1'. He didn't say a stock market has to be there all the time, and up to 2001 Q was mostly below it. Stephen Wright found the same in data back to 1900, a ['systematic tendency'](https://ideas.repec.org/a/bla/revinw/v50y2004i4p561-584.html){:target="_blank"} for Q to stay below 1.
 
 ## A High Q Came Down Because Companies Grew
 
-Q can go back to 1 in two ways: share prices can fall, or the assets can grow. Tobin was mostly interested in the second. When a factory is worth more than it costs, it pays to build another, and every new one brings the ratio down a little. What happened to both in the ten years after a low and a high Q:
+Q can go back to 1 in two ways: share prices can fall, or the assets can grow. Tobin was mostly interested in the second. When the market values a factory at more than it costs to build, it pays to build another, and every new one brings the ratio down a little. To see which of the two happened, I follow share values and net worth over the ten years after a Q below and above 1:
 
 {% capture code_moves %}
 ```python
@@ -92,7 +92,7 @@ up_to_2001 = next_ten_years.loc[:"2001Q4"].groupby(start < 1).mean()
 {% endcapture %}
 {% include ft-chart.html id="tbq-moves" src="/assets/data/article-charts.json" label="Change in share value and net worth in the ten years after a low and a high Tobin's Q" code=code_moves mcp="What were the market value of equity, the net worth and the consumer price index for US nonfinancial companies in the corporate balance sheet at the end of 1968, 1978, 1982 and 1992?" %}
 
-**Up to 2001, after a Q above 1, net worth almost doubled over the next ten years after inflation, while the value of the shares rose by less than a tenth.** So high readings disappeared because the companies grew into their share price. After a low Q it was the other way around, and the shares more than doubled.
+**Up to 2001, when Q started above 1, net worth almost doubled over the next ten years after inflation, while the value of the shares rose by less than a tenth.** So high readings disappeared because the companies grew into their share price. After a Q below 1 it was the other way around: the shares more than doubled, while net worth grew much less.
 
 Not all of that growth is new factories, as net worth also rises when land gets more expensive, but buildings, equipment and software alone point the same way. From 2002 the pattern broke: the shares grew faster than the assets, so Q moved further above 1.
 
@@ -132,9 +132,9 @@ gap = (rates["Net Investment"] - implied).loc["2002Q1":]
 
 **Up to 2001 companies added about 3.5% to their capital each year, and from 2002 only about 2.3%, even though Q was far higher.** Investment still rises and falls with Q, but since 2002 it has always stayed below what the old link with Q would have given.
 
-Germán Gutiérrez and Thomas Philippon found the same break in the early 2000s in their study ['Investmentless Growth'](https://www.brookings.edu/articles/investment-less-growth-an-empirical-investigation/){:target="_blank"}. They put about a third of it down to intangible assets, and the rest to less competition and to shareholders who would rather see the cash paid out. A company without rivals can stay worth more than its assets for a long time, because nobody builds the second factory.
+Germán Gutiérrez and Thomas Philippon found the same break in the early 2000s in their study ['Investmentless Growth'](https://www.brookings.edu/articles/investment-less-growth-an-empirical-investigation/){:target="_blank"}. They put about a third of it down to intangible assets, and the rest to less competition and to shareholders who would rather see the cash paid out. A company without rivals can stay worth more than its assets cost for a long time, because nobody builds the second factory.
 
-A note of caution is due here. Spending itself hardly changed. What went up is the part that wears out, because software ages much faster than a building, so companies have to spend more just to stay where they are.
+A note of caution is due here. Total spending, before wear and tear, hardly changed. What went up is the amount that wears out each year, because software ages much faster than a building, so companies have to spend more just to stay where they are.
 
 ## Up to 2001 a Low Q Meant a Good Decade
 
@@ -185,13 +185,13 @@ average_miss, average_miss_from_1990 = misses.abs().mean(), misses.loc["1990Q1":
 
 **Up to 2001 shares returned almost 10% a year after a Q below 1, and less than 1% a year after a Q above it.** Andrew Smithers and the same Stephen Wright used Q in their book *Valuing Wall Street* to warn of a fall in 2000. In the ten years from the end of 1999 shares lost about 3% a year.
 
-For starts from 2002 to 2015 the two groups earned about the same. Those years hold only about two separate ten-year periods, so that could simply be chance, and CAPE, the share price against ten years of average earnings, still separated good starts from bad ones.
+For starts from 2002 to 2015, shares returned about the same after a Q below 1 as after a Q above it. Those years hold only about two separate ten-year periods, so that could simply be chance. CAPE, the share price against the average earnings of the past ten years, did still separate good starts from bad ones.
 
-As a forecast made with only what was known at the time, Q did better than CAPE, as Matthew Harney and Edward Tower found in a [study from 2003](https://scholars.duke.edu/publication/644895){:target="_blank"}. Since 1990, though, the plain average of earlier decades beat both, as it did for [market value against GDP](/articles/buffett-indicator-market-cap-to-gdp).
+Used as a forecast, with only what was known at the time, Q did better than CAPE, as Matthew Harney and Edward Tower found in a [study from 2003](https://scholars.duke.edu/publication/644895){:target="_blank"}. Since 1990, though, simply taking the average return of earlier decades beat both, as it did for [market value against GDP](/articles/buffett-indicator-market-cap-to-gdp).
 
 ## Missing Assets Explain Only a Small Part
 
-The easiest explanation for a high Q is that assets are missing from the count. The national accounts include software and research, but not a brand or the training of staff, and a company like Coca-Cola is worth far more than its bottling equipment. As a rough allowance, I count the intellectual property on the books three times:
+The easiest explanation for a high Q is that assets are missing from the count. The national accounts include software and research, but not a brand or the training of staff, and a company like Coca-Cola is worth far more than its bottling equipment. As a rough allowance for what is missing, I count the intellectual property on the books three times:
 
 {% capture code_missing %}
 ```python
@@ -219,17 +219,19 @@ times_intellectual_property = missing / intellectual_property["2025Q4"]
 {% endcapture %}
 {% include ft-chart.html id="tbq-missing" src="/assets/data/article-charts.json" label="Tobin's Q of US nonfinancial companies with intellectual property counted once and three times, 1951 to 2025" code=code_missing mcp="What were the market value of equity, the net worth, the intellectual property products and the fixed assets of US nonfinancial companies in the corporate balance sheet at the end of 1951, 2001 and 2025?" %}
 
-**Even with three times as much intellectual property, Q at the end of 2025 would still be about 1.8.** The gap between the value of the shares and net worth was about ten times all the intellectual property on the books, so to bring Q to 1 the accounts would have to miss ten times what they count.
+**Even with three times as much intellectual property, Q at the end of 2025 would still be about 1.8.** The gap between the value of the shares and net worth was about ten times all the intellectual property on the books, so to bring Q to 1 the accounts would have to be missing assets worth ten times the intellectual property they do count.
 
-Intangible assets do help the theory: when Ryan Peters and Lucian Taylor [add them to the capital of each company](https://econpapers.repec.org/RePEc:eee:jfinec:v:123:y:2017:i:2:p:251-272){:target="_blank"}, Q explains investment better. The rest of the 2.25 comes from high profits on the same assets or a high price for those profits, and Q doesn't tell you which. With debts added to both sides, closer to Tobin's own description, the level is lower, but it crosses 1 at the same moments.
+Intangible assets do help the theory: when Ryan Peters and Lucian Taylor [add them to the capital of each company](https://econpapers.repec.org/RePEc:eee:jfinec:v:123:y:2017:i:2:p:251-272){:target="_blank"}, Q explains investment better. What missing assets don't explain comes from high profits on the same assets or a high price for those profits, and Q doesn't tell you which.
+
+Adding the debts to both sides of the ratio, which is closer to Tobin's own description, gives a lower level, but this version crosses 1 at the same moments.
 
 ## What This Means for a Valuation
 
-I wouldn't use a Q above 1 as a signal that share prices have to fall. Up to 2001 high readings mostly went away over ten years because companies grew. An investor in those decades lost time more than money, with a return close to zero after inflation.
+I wouldn't use a Q above 1 as a signal that share prices have to fall. Up to 2001 high readings mostly went away over ten years because companies grew. An investor who bought at a high Q in those decades lost time more than money, with a return close to zero after inflation.
 
-At the end of 2025 growth alone wouldn't be enough. If net worth almost doubled again in ten years, as it did after the high readings up to 2001, and the shares didn't rise at all after inflation, Q would still be about 1.2. Anyone who expects a return to 1 is therefore expecting lower share prices, or far more investment than companies have made since 2002.
+At the end of 2025 growth alone wouldn't be enough. If net worth almost doubled again in ten years, as it did after the high readings up to 2001, and the shares didn't rise at all after inflation, Q would still be about 1.2. Anyone who expects Q to be back at 1 within ten years is therefore expecting lower share prices, or far more investment than companies have made since 2002.
 
-The question is why nobody builds the second factory. If new companies can't compete with the existing ones, a high Q lasts as long as their position does, which makes net investment the series to watch. If it goes back above 4% of the capital stock, as in the late 1960s and around 2000, competition for those profits is on its way and Tobin would get the adjustment he described. What a measure based on profits says about the same years is in [the test of CAPE as a forecast](/articles/cape-ratio-predictive-power).
+The question is why nobody builds the second factory. If new companies can't compete with the existing ones, a high Q lasts as long as their position does, which makes net investment the series to watch. If it goes back above 4% of the capital stock, as in the late 1960s and around 2000, competition for those profits is on its way and Tobin would get the adjustment he described. For what a measure based on profits says about the same years, see [the test of CAPE as a forecast](/articles/cape-ratio-predictive-power).
 
 ### Data and method
 
