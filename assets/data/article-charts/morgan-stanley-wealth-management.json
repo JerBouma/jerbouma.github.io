@@ -11937,7 +11937,7 @@
    "subtitle": "Change from the year before and billions of US dollars, 2015 to 2025",
    "note": [
     "Net revenues per segment as reported, before the small eliminations between segments. Institutional Securities is investment banking and trading; Wealth Management is the brokers, E*TRADE from October 2020 and the bank deposits of their clients; Investment Management runs funds, with Eaton Vance from March 2021.",
-    "The segment figures in this data start in 2015. In 2022 wealth revenue held up because higher interest on clients' cash made up for lower trading by clients, while the fees charged on client assets fell by 1%."
+    "The segment figures in this data start in 2015. In 2022 the fees charged on client assets fell by 1%, while higher interest rates lifted net interest income and losses on investments held for employees' deferred pay cut transactional revenue."
    ],
    "source": "Company filings via FinancialModelingPrep",
    "tabs": [
@@ -12269,7 +12269,7 @@
    "title": "UBS after its retreat from fixed income",
    "subtitle": "Share price in Swiss francs, 26 October 2012 = 100, and return on equity per year, to 2019",
    "note": [
-    "The share price tab sets both lines to 100 on 26 October 2012, the last trading day before UBS shares jumped on reports of the plan, when UBS closed at CHF 12.23. UBS Group replaced UBS AG as the listed company in a one-for-one share exchange in late 2014; the series runs through it. Dividends are left out.",
+    "The share price tab sets both lines to 100 on 26 October 2012, the last trading day before the shares jumped, when UBS closed at CHF 12.23. UBS Group replaced UBS AG as the listed company in a one-for-one share exchange in late 2014; the series runs through it. Dividends are left out.",
     "Return on equity is net income for shareholders divided by the average shareholders' equity of the year. UBS reported in Swiss francs up to 2017 and in US dollars from 2018; a ratio is not affected by the currency."
    ],
    "source": "Daily prices via Yahoo Finance; company filings via FinancialModelingPrep",
