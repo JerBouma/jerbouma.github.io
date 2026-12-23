@@ -187,7 +187,7 @@ december_2025 = since_1970.loc["2025-12"] / since_1970.loc["1980-01"] - 1
 
 Even someone who bought in January 1979, before the Hunts' largest purchases, had lost about three quarters of the money by then.
 
-So the price fell much further than it would have by only undoing the corner. The corner explains the height of the peak. The two decades after it had their own causes, among them the high interest rates of the early 1980s, and prices alone can't separate them.
+So the price fell much further than the end of the corner alone would explain. The corner explains the height of the peak. The two decades after it had their own causes, among them the high interest rates of the early 1980s, and prices alone can't separate them.
 
 ## Then and Now: In 2011 the Exchange Ended the Run Again
 

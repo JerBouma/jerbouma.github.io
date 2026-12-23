@@ -50,7 +50,7 @@ leverage = (balance["Total Assets"] / balance["Total Equity"]).loc["2006":"2019"
 {% endcapture %}
 {% include ft-chart.html id="dbk-leverage" src="/assets/data/article-charts.json" label="Total assets of Deutsche Bank per euro of equity at the end of each year, 2006 to 2019" code=code_leverage mcp="What were the total assets and total equity of Deutsche Bank (DBK.DE) at the end of each year from 2006 to 2019, from FinancialModelingPrep?" %}
 
-**At the end of 2008 Deutsche Bank held about 69 euros of assets for each euro of equity.** A fall of less than 1.5% in the value of its assets would have wiped out its shareholders. Part of that came from derivatives, contracts whose value follows something else, which swelled in value in the crisis. The accounts show them in full on both sides of the balance sheet, but the equity behind them was thin either way.
+**At the end of 2008 Deutsche Bank held about 69 euros of assets for each euro of equity.** A fall of less than 1.5% in the value of its assets would have wiped out its shareholders. Part of that high ratio came from derivatives, contracts whose value depends on the price of something else. Their value swelled in the crisis, and the accounts show them in full on both sides of the balance sheet, but the equity behind them was thin either way.
 
 The bank lost almost 4 billion euros in 2008. Unlike Commerzbank, the second largest German bank, it took no capital from the German state, and in 2009 it was back in profit. For a while it looked like one of the winners of the crisis, the bank that had come through [the collapse of Lehman Brothers](/articles/lehman-brothers-2008-financial-crisis) on its own.
 

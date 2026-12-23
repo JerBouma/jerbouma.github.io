@@ -13,11 +13,11 @@ collection: article
 tags: [Risk & Derivatives, Tested on Data]
 share: true
 series: ideas
-standfirst: "The Basel rules of 2016 made banks switch from Value at Risk to Expected Shortfall, the average loss on the worst days, to set their capital for market risk. I tested on 36 years of the S&P 500 what that changed."
+standfirst: "Under the Basel rules of 2016, banks set their capital for market risk with Expected Shortfall, the average loss on the worst days, instead of Value at Risk. I tested on 36 years of the S&P 500 what that changed."
 key_points:
   - "On the very bad days of the S&P 500 from 1990 to 2025, the loss was close to what Expected Shortfall had said. On the days the loss passed the 99% Value at Risk, it was about a third larger than that estimate."
   - "Built from the past year, as banks do, the new measure came out about the same size as the old one. The Basel Committee chose its level for that."
-  - "In a crisis it still failed: in the autumn of 2008 the index had 18 days beyond the model's cut-off for a very bad day, where about two were expected."
+  - "In a crisis it still failed: in the autumn of 2008 the index had 18 days beyond the threshold for a very bad day, where about two were expected."
 cover:
   image: /assets/images/articles/expected-shortfall-vs-value-at-risk/cover.jpg
   alt: "Painting of the Horseshoe Falls at Niagara seen from just above the edge, with green water curving over the drop, white spray below, a rainbow in the mist and a dark sky with clouds."
@@ -260,7 +260,7 @@ times_as_large = test["Worst 250 days so far"].mean() / test["Past 250 days"].me
 
 The Basel rules deal with the slowness in another way. Banks have to set Expected Shortfall using the most stressful 12 months for their current positions, looking back to at least 2007.[^mar] For an index I took the worst year in the data before each day, which until 2008 was the year of the crash of October 1987, when the S&P 500 lost a fifth of its value in one day. The index fell further than that estimate on only six days in 36 years, but the estimate was on average almost three times as large as the one from the past year.
 
-The rules also kept Value at Risk for checking the models. Tilmann Gneiting showed in 2011 that Expected Shortfall is hard to check against what happened on its own. So banks' trading desks are still backtested, which means comparing forecasts with outcomes, on their Value at Risk.[^mar] Expected Shortfall sets the capital, and Value at Risk checks the model.
+The rules also kept Value at Risk for checking the models. Tilmann Gneiting showed in 2011 that Expected Shortfall is hard to check on its own against the losses that followed. Banks' trading desks are therefore still backtested on their Value at Risk, which means that their forecasts are compared with what happened.[^mar] Expected Shortfall sets the capital, and Value at Risk checks the model.
 
 ## What This Means for a Risk Limit
 
