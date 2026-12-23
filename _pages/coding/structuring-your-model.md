@@ -28,35 +28,13 @@ Every run records the code version, the input, the valuation date and a run id, 
 
 ## Testing and Review
 
-I use [pytest](https://docs.pytest.org){: target="_blank"}, set up the way the Finance Toolkit does it. The tests follow the same folders as the code, with one test file for each model file and one for the controller:
+A test is a question about your model with the answer written down, which the computer asks again after every change. You write it once, and I use [pytest](https://docs.pytest.org){: target="_blank"} to run them. An agent can change many files in a minute and you will not reread them all, but the tests run in seconds and tell you which number moved. Each kind protects you from something else:
 
-{% include mf-files.html lines="0~tests/~~|1~conftest.py~Shared setup: no network, and the recorder|1~datasets/~Saved statements, a fixed input for the controller tests|1~score/~~|2~test_profitability_model.py~One per model file|2~test_score_controller.py~The whole flow on the saved statements|2~csv/~The recorded results, committed with the code" %}
+{% include mf-cards.html cols="2" tone="you" items="calculator~A wrong formula~A few figures small enough to work out by hand, such as an income of 12 on an average equity of 100, have to give 12%.|clock-rotate-left~A silent change~Results are saved and every later run is compared with them, so a change you did not ask for shows up.|route~A broken chain~Each part can be right while the whole is wrong, so one test runs from saved statements to the finished table.|satellite-dish~A source that changed~A scheduled check asks whether the data provider still answers, apart from the other tests." %}
 
-Four kinds of test each answer their own question:
+The first matters most, because a saved result only shows that the model still does what it did before. Tests are also what lets you change things: an agent can rewrite a whole part and you know within a minute whether the answers held. When a result changes on purpose, read the difference and make sure you can explain it.
 
-{% include mf-cards.html cols="2" tone="you" items="calculator~Worked by hand~Is the number right? A few figures small enough to check on paper, such as an income of 12 on an average equity of 100.|clock-rotate-left~Recorded~Has any number changed? The result is saved to a CSV file and every later run is compared with it.|route~Controller~Does the whole flow work? Saved statements go in, and the finished table has to come out.|satellite-dish~Live source~Does the provider still answer? Run on a schedule and kept apart, so an outage does not fail your change." %}
-
-The first is the one that catches a wrong formula, because a recording only shows that the code agrees with itself. Every test runs offline on saved data, so a restated figure cannot change the outcome. When a recorded result changes on purpose, read the difference in the CSV file and make sure you can explain every line.
-
-These rules are a job with fixed steps, so they belong in a skill. The agent loads it when a task calls for tests, and it lives next to the code in `.claude/skills/write-model-tests/SKILL.md`:
-
-```markdown
----
-name: write-model-tests
-description: Write or update tests for model functions. Use when adding tests,
-  when a function has none, or when a test fails after a change.
----
-
-1. Mirror the folders: `model/<topic>/x.py` is tested in `tests/<topic>/test_x.py`.
-2. Use small inputs, with a zero or a missing value where it matters.
-3. Work out one value by hand and assert it.
-4. Record the full result with the `recorder` fixture.
-5. When a recorded test fails, report the old and new value and why.
-   Never rewrite a recording to make a test pass.
-6. Run the changed test file, then the whole suite.
-```
-
-The [project skeleton](/modelling/setting-up-your-project) has this skill, the shared setup and an example test ready to use. When the agent runs the analysis itself you need an evaluation instead, covered in [Testing an Agent](/modelling/governance#testing-an-agent).
+A skill tells the agent how to write these tests, and [Setting up your Project](/modelling/setting-up-your-project#skills) shows it. When the agent runs the analysis itself you need an evaluation instead, covered in [Testing an Agent](/modelling/governance#testing-an-agent).
 
 <span id="reviewing-ai-written-code"></span>Tests catch what you thought of in advance, and a review catches the rest. Take a company that earns 12 and whose equity grew from 80 to 120 over the year. Dividing by the closing equity gives a return of 10%, and dividing by the average of 100 gives 12%. Both versions run and both pass a test written from their own output, and only a reader who knows that income is earned over a year picks the second.
 

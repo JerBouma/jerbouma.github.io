@@ -18,6 +18,8 @@ noticing. Optimize for that over cleverness or brevity.
 - Run all tests: `uv run pytest`
 - Run one test file: `uv run pytest tests/<topic>/test_<topic>_model.py`
 - Lint and format: `uv run ruff check --fix && uv run ruff format`
+- Types: `uv run mypy`
+- Vulnerable packages: `uv run pip-audit`
 
 Run the tests and the linters before you consider a task done.
 

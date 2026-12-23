@@ -37,7 +37,7 @@ The biggest step is from the second stage to the third. For the share-picking mo
 
 ## The Journey of a Model
 
-The chapters follow the share-picking model from idea to production: how the code is structured and set up, what it needs in production, whether a model is worth building, what the models look like and who signs off. One rule runs through all of them: what has one right answer goes into Python code, which returns the same number every time, and the agent gets the rest, such as reading filings, choosing a method and explaining a result.
+The chapters follow the share-picking model from idea to production: how the code is structured and set up, whether a model is worth building, what the models look like, what they need in production and who signs off. One rule runs through all of them: what has one right answer goes into Python code, which returns the same number every time, and the agent gets the rest, such as reading filings, choosing a method and explaining a result.
 
 Start at the beginning, or jump to the question you have right now.
 
@@ -71,17 +71,8 @@ Start at the beginning, or jump to the question you have right now.
     </a>
   </li>
   <li class="mi-stop">
-    <a href="/modelling/production">
-      <span class="mi-stop__num" aria-hidden="true">4</span>
-      <span class="mi-stop__q">What has to be around it?</span>
-      <strong class="mi-stop__title">From Project to Production <i class="fas fa-arrow-right" aria-hidden="true"></i></strong>
-      <span class="mi-stop__text">Data, releases, scheduled jobs, the agent, access rights, monitoring and an app.</span>
-      <span class="mi-stop__tilt"><b>In the example</b> The score runs as a job, and the app shows which run a ranking came from.</span>
-    </a>
-  </li>
-  <li class="mi-stop">
     <a href="/modelling/agentic-financial-models">
-      <span class="mi-stop__num" aria-hidden="true">5</span>
+      <span class="mi-stop__num" aria-hidden="true">4</span>
       <span class="mi-stop__q">How does it work end to end?</span>
       <strong class="mi-stop__title">Agentic Financial Models <i class="fas fa-arrow-right" aria-hidden="true"></i></strong>
       <span class="mi-stop__text">Whether a model is worth building, then a factor model, an interest rate hedge and an ALM scenario analysis.</span>
@@ -89,9 +80,18 @@ Start at the beginning, or jump to the question you have right now.
     </a>
   </li>
   <li class="mi-stop">
+    <a href="/modelling/production">
+      <span class="mi-stop__num" aria-hidden="true">5</span>
+      <span class="mi-stop__q">What does it take to run it for others?</span>
+      <strong class="mi-stop__title">From Project to Production <i class="fas fa-arrow-right" aria-hidden="true"></i></strong>
+      <span class="mi-stop__text">Access, data, CI/CD, scheduled runs, agents and apps, and monitoring.</span>
+      <span class="mi-stop__tilt"><b>In the example</b> The score runs as a job, and the app shows which run a ranking came from.</span>
+    </a>
+  </li>
+  <li class="mi-stop">
     <a href="/modelling/governance">
       <span class="mi-stop__num" aria-hidden="true">6</span>
-      <span class="mi-stop__q">What gets it into production?</span>
+      <span class="mi-stop__q">What has to be signed off?</span>
       <strong class="mi-stop__title">Governance <i class="fas fa-arrow-right" aria-hidden="true"></i></strong>
       <span class="mi-stop__text">Who signs off, what goes on the model card and what you monitor.</span>
       <span class="mi-stop__tilt"><b>In the example</b> Month by month, the scores show sooner than the return whether the model still works.</span>

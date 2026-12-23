@@ -5,8 +5,18 @@ requires-python = ">=3.12"
 dependencies = ["pandas"]
 
 [dependency-groups]
-dev = ["pytest", "pytest-timeout", "pytest-xdist", "ruff"]
+dev = ["mypy", "pandas-stubs", "pip-audit", "pytest", "pytest-timeout", "pytest-xdist", "ruff"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
+
+[tool.ruff.lint]
+# Errors, imports, likely bugs and security checks (S)
+select = ["E", "F", "I", "B", "UP", "S"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]
+
+[tool.mypy]
+files = ["model", "run.py"]

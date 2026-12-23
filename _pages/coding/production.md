@@ -1,8 +1,8 @@
 ---
 title: From Project to Production
 seo_title: "Azure and Databricks for Financial Models"
-excerpt: "What a model needs around it before people can rely on it: data engineering, releases, scheduled jobs, a place for the agent, access rights, monitoring and an app, on Azure, Databricks or GitHub alone."
-description: "Putting a financial model into production: data engineering, CI/CD, containers, scheduled jobs, agent hosting, authorization and monitoring on Azure, Databricks or GitHub."
+excerpt: "The building blocks of a financial model in production: access, data in bronze, silver and gold, the model, CI/CD, scheduled runs, agents and apps, and monitoring."
+description: "Putting a financial model into production: medallion data layers, CI/CD with tests and security checks, scheduled runs, access and monitoring."
 permalink: /modelling/production
 guide_published: 2026-12-23
 classes: wide-sidebar
@@ -11,55 +11,71 @@ sidebar:
   nav: "modelling"
 ---
 
-This chapter takes the project to production on Azure, Databricks or GitHub. A project on your own machine answers you, on the day you run it. In production it answers other people, on data that changes every day, while you are not watching. One rule keeps that manageable: the calculations live in one tested package, and everything else calls it. A scheduled job, an agent and an app must give the same number for the same input, so none of them calculates anything itself.
+A model on your laptop answers you. In production it answers other people, and they act on the answer. Sooner or later one of them asks about the ranking of 31 March: which data was it made of, which version of the model made it, who could change either and can you make it again? Each block in this chapter exists because one of these questions, or the daily running of the model, depends on it:
 
-{% include mf-arch.html %}
+{% include mf-tower.html items="key~Access and setup~Who may do what, and where it runs~#access-and-setup|database~Data~From raw delivery to a table the model trusts~#data-engineering|cube~The model~One tested package and its settings~#the-model|code-branch~CI/CD~Every change is checked before it goes live~#cicd|clock~Runs~The model runs on its own and records what it did~#scheduled-jobs|robot~Agents and apps~How people reach the answers~#agents-and-apps|gauge-high~Monitoring and recovery~You hear it when something is wrong~#monitoring-and-recovery" %}
 
-Below, each part comes with its product on {% include tip.html t="azure" label="Azure" %}, on {% include tip.html t="databricks" %} and on GitHub alone. The product is an example of the role, and the role is what you design for. The first two combine: Azure Databricks signs people in with Microsoft Entra ID and reads Azure Data Lake Storage through Unity Catalog, so a firm often takes storage and identity from the first column and jobs and tables from the second.
+Read the figure from the bottom up, as each block rests on the ones below it. Building goes differently: take one source, one formula and one result through all seven first, and widen from there.
+
+## Access and Setup
+
+Every person and every program gets its own identity, with only the rights its work needs. A scheduled job that runs under a colleague's account stops working the day that colleague leaves. Passwords and keys live in a vault or in the platform, never in the code.
+
+{% include mf-cards.html items="user~People~Read results. They do not change production by hand.|gear~Jobs and pipelines~Write the data and release new versions.|robot~Agents and apps~Read only, and never more than the person who is asking may see." %}
+
+Describe the storage, rights and schedules in files too, which is called infrastructure as code. A change then gets the same review as a change to the model, and you can build a second copy of the whole setup to test in.
 
 ## Data Engineering
 
-Keep the data in three layers. Raw data is stored as it arrived and never changes, so everything after it can be rebuilt. The cleaned layer has fixed columns and types, and the ready layer is what the model reads. Check ranges, duplicates and missing values on the way in and on the way out, and record a manual correction as a row of data with a reason, an owner and an end date.
+Data moves through three layers, known as the medallion structure:
 
-{% include mf-stack.html azure="Azure Data Lake Storage" databricks="Delta Lake tables in Unity Catalog, filled by Lakeflow pipelines" github="Files or a local database, kept apart from the code" %}
+{% include mf-cards.html items="box-archive~Bronze~What arrived, exactly as it arrived, with its source and date. It is added to and never changed.|filter~Silver~Cleaned and checked: the same units and identifiers, no duplicates, every figure with the date it was published.|bullseye~Gold~Ready for one purpose, such as the input of the model or the scores it produced." %}
 
-## Releases and Containers
+Because bronze keeps the original, the other two can always be rebuilt. Between the layers sit checks that ask whether everything arrived, whether it is today's data and whether the figures make sense. When one fails, decide up front whether the run stops or the row is set aside and reported. A row that disappears without a message is the dangerous case, because the ranking still looks fine.
 
-A change goes through fixed stages: check, build, development, acceptance, approval and production. Build the package once and promote exactly that build, with a different configuration per stage, so what was tested is what runs. A {% include tip.html t="container" label="container" %} is the usual way to ship it, because it carries Python and every package version with it. Going back means releasing an earlier build again.
+Financial figures also get restated, so record when each one became known:
 
-{% include mf-stack.html azure="Azure DevOps Pipelines or GitHub Actions, with the image in Azure Container Registry" databricks="Declarative Automation Bundles describe jobs and apps as files in the repository" github="GitHub Actions on every pull request, with a lock file for the versions" %}
+{% include mf-cards.html cols="2" style="figure" tone="data" items="~Published 1 February~Company B reports its equity. A ranking of 31 March uses this figure, also when you make it again in December.~100|~Restated 1 August~B corrects the figure. It is added as a new row and the old one stays.~90" %}
+
+Overwrite the 100 and the old ranking can no longer be explained, and a backtest uses knowledge nobody had at the time.
+
+## The Model
+
+This is the project from the earlier chapters, built into one package with a version number. Jobs, agents and apps all call that package, so the same input gives the same number everywhere. Settings that change the outcome, such as the weights of a score, are kept in a file and reviewed like code.
+
+## CI/CD
+
+{% include tip.html t="cicd" label="CI/CD" %} stands for continuous integration and continuous delivery. The first checks every change automatically, and the second moves the checked version to production. A change that fails a check goes no further:
+
+{% include mf-rows.html numbered="true" items="Code quality~The layout, the style rules and whether each function gets what it expects|Tests~The formulas, the whole flow and the output compared with the previous version|Security~No keys in the code, no known weaknesses in the packages, the code or the container|Build~One package, often inside a container, with a version that is never reused" %}
+
+That one build then moves through the environments. It is not built again, so what you tested is what runs:
+
+{% include mf-ladder.html items="code~Development~Free to break, with sample data|flask~Acceptance~Like production, with a fixed copy of real data|user-check~Approval~Someone other than the author agrees|rocket~Production~Only the pipeline can write here" %}
+
+A model needs one check that ordinary software does not have. All tests can pass while every score has moved, so the old and new version run on the same data and the approver sees the difference. With made-up figures:
+
+| Company | Old score | New score | Reason |
+|:--|--:|--:|:--|
+| A | 4 | 4 | |
+| C | 3 | 2 | Debt now counts |
+| B | 0 | 0 | |
+
+When a release turns out to be wrong, put the previous version back. A score that someone has already used cannot be taken back, so make a new run, mark the old one as replaced and tell the users.
 
 ## Scheduled Jobs
 
-Most financial models do not need a server that is always on. They need a job that starts when the new data is there, runs and stops. Store with every run the code version, the input, the settings, the valuation date and a run id, and never overwrite an earlier run. The agent and the app then quote a run, so a number can be traced months later.
+Most financial models do not need a server that is always on. A job starts when new data has arrived, runs and stops. It keeps a record with every result:
 
-{% include mf-stack.html azure="Azure Container Apps jobs, on a schedule or an event" databricks="Lakeflow Jobs" github="A workflow with a schedule trigger" %}
+{% include mf-rows.html tone="data" items="Run~31 December, first run|Data~Published up to 30 December|Model~Version 1.4|Companies~3 expected, 3 scored|Started by~The scheduled job" %}
 
-## Where the Agent Lives
+Running the same job twice should give one result, not two, and a new run never overwrites an earlier one. With that record the four questions from the start have an answer.
 
-First ask whether you need one. Steps that are always the same belong in a job, and you need an agent when the next step depends on what it finds. It then has three parts: a {% include tip.html t="llm" label="language model" %} behind an endpoint, tools that call your package (through {% include tip.html t="mcp" label="MCP" %} or functions) and the code that decides which tool comes next. Start with one agent and good tools.
+## Agents and Apps
 
-{% include mf-stack.html azure="Microsoft Foundry: the model catalog, and Foundry Agent Service to host the agent" databricks="Agent Bricks, with MCP servers as tools" github="Claude Code, Codex or GitHub Copilot on your machine, or a script that calls a model API" %}
+People reach the results through a report, an app or an agent. None of them calculates anything itself: they read a finished run or call the package.
 
-It helps to know what that language model does. It works on text that has been turned into {% include tip.html t="embedding" label="embeddings" %}, and it writes the most plausible next words, which are not checked facts. Reading text has four layers, and each costs more and is harder to check than the one before, so stop as early as the question allows:
-
-{% include mf-ladder.html items="magnifying-glass~Word search~Counts how often words occur~Easiest to check|list-check~Topic modelling~Groups documents by the words they share|sliders~Embeddings~Compares meaning, not words|comments~Generation~Writes an answer in prose~Hardest to check" %}
-
-## Authorization
-
-There are four identities: the person who asks, and the job, the agent and the app that run for them. Give each the smallest set of rights that works. The agent reads and does not write unless someone approves it, and it never sees more than the person asking it. An agent follows an instruction in a prompt most of the time, but it can never use a right it does not have.
-
-{% include mf-stack.html azure="Microsoft Entra ID, managed identities and Entra Agent ID, with secrets in Azure Key Vault" databricks="Access to tables and functions granted in Unity Catalog" github="Repository secrets, read as environment variables and never committed" %}
-
-## Evaluation and Monitoring
-
-Monitoring has to show that the model ran, with its failures, duration and cost, and that it is still right. For the second, watch for inputs that drift and keep a fixed set of questions with known answers that you run again at every change of model or prompt. A job can also succeed on yesterday's file, so check the date of the data too. [Governance](/modelling/governance) covers what to judge and who signs off.
-
-{% include mf-stack.html azure="Foundry evaluations and tracing, with Azure Monitor" databricks="MLflow tracing and evaluation" github="The evaluation set in the repository, run by a workflow" %}
-
-## The App
-
-An app is one more caller. Its first screen shows the answer, the date of the data, the run it came from and what changed. For the share-picking model that is little more than this, here with three made-up companies:
+An app shows the answer together with the date of the data and the run it came from:
 
 <figure class="mf-app" aria-label="Mock app screen with the ranking of three made-up companies">
   <header><strong>Share-picking score</strong><span>data to 30 Dec · run 2026-12-31-a</span></header>
@@ -67,42 +83,37 @@ An app is one more caller. Its first screen shows the answer, the date of the da
   <p>Ranking unchanged since the previous run.</p>
 </figure>
 
-Three choices matter more than the styling. When the data is old or a run has failed, the screen says so next to the last good result. Changing a setting starts a new run with its own id, so two screens with different numbers can be told apart. The agent's explanation sits beside the figures and never replaces them.
+An agent is worth it when the next step depends on what it finds, and steps that are always the same belong in a job. It consists of a {% include tip.html t="llm" label="language model" %}, tools that call your package (often through {% include tip.html t="mcp" label="MCP" %}) and the code that decides what happens next. The model writes plausible words and does not check them, so every figure it quotes has to come from a tool.
 
-{% include mf-stack.html azure="A web app in Azure Container Apps, behind Entra ID sign-in" databricks="Databricks Apps, for example with Streamlit, Dash or Gradio" github="A static page on GitHub Pages that the job rewrites" %}
+## Monitoring and Recovery
+
+A job that reports success can still be wrong, so watch more than that:
+
+{% include mf-cards.html cols="2" items="play~Did it run?~Failures and duration, and an alarm when a run never started.|calendar-check~Was the data good?~The date of the data, how many companies came in and how many were set aside.|gauge-high~Does it still make sense?~Scores that jump, or input outside what the model was made for.|clock-rotate-left~Can you get it back?~A copy of the original data, the code and the run records that you have restored at least once." %}
+
+Every alert needs a person who acts on it. An agent also gets a fixed set of questions with known answers, run again whenever the language model or the prompt changes. [Governance](/modelling/governance#testing-an-agent) covers this and who signs off.
+
+## Azure, Databricks and GitHub
+
+The blocks stay the same on every platform, only the names differ:
+
+| Block | {% include tip.html t="azure" label="Azure" %} | {% include tip.html t="databricks" %} | GitHub only |
+|:--|:--|:--|:--|
+| Access and setup | Entra ID, Key Vault | Unity Catalog | Repository secrets |
+| Data | Data Lake Storage | Delta tables, Lakeflow pipelines | Dated files |
+| CI/CD | Azure DevOps | Declarative Automation Bundles | GitHub Actions |
+| Runs | Container Apps jobs | Lakeflow Jobs | Scheduled workflow |
+| Agents and apps | Foundry, Container Apps | Agent Bricks, Databricks Apps | A static page |
+| Monitoring | Azure Monitor | MLflow | Workflow failure e-mails |
+
+The first two combine well: Azure Databricks signs people in with Entra ID and can keep its tables in the Data Lake. Databricks earns its place with a lot of data or several teams sharing tables. A score for three companies does not need it.
 
 ## The Same for a Hobby Project
 
-On your own the whole setup fits in one repository. The [project skeleton](/modelling/setting-up-your-project) comes with a workflow that runs the tests on every pull request, and a second one like this runs the model on a schedule and keeps each result:
+On your own, one repository on GitHub holds everything. The [project skeleton](/modelling/setting-up-your-project) comes with a workflow that checks each pull request and one that runs the model on a schedule.
 
-{% raw %}
-```yaml
-name: Run the model
-on:
-  schedule:
-    - cron: "0 6 * * 1-5" # weekdays, 06:00 UTC
-  workflow_dispatch:
-permissions:
-  contents: read
-jobs:
-  run:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v7
-      - run: uv sync
-      - run: uv run python run.py
-      - uses: actions/upload-artifact@v7
-        with:
-          name: results-${{ github.run_id }}
-          path: results/
-```
-{% endraw %}
+{% include mf-cards.html cols="2" items="check~Keep~Tests with one value worked out by hand, fixed package versions, secrets outside the code, the original data and a record of each run.|forward~Skip for now~Separate environments, a second approver, infrastructure as code, a data platform and containers." %}
 
-The Finance Toolkit uses the same two triggers: [unit_tests.yml](https://github.com/JerBouma/FinanceToolkit/blob/main/.github/workflows/unit_tests.yml){: target="_blank"} tests pull requests, and [live_sources.yml](https://github.com/JerBouma/FinanceToolkit/blob/main/.github/workflows/live_sources.yml){: target="_blank"} checks every Sunday that the data sources still answer.
-
-You can skip separate environments, a container registry and a data platform. Keep the tests, the pinned versions, the secrets outside the code and a record of every run. Know the limits: standard runners are [free for public repositories](https://docs.github.com/en/billing/concepts/product-billing/github-actions){: target="_blank"}, [scheduled runs](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule){: target="_blank"} can start late and stop after 60 days without activity in a public repository, and a [Pages site](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits){: target="_blank"} can be 1 GB at most. Data you pay for usually may not be republished, so check the licence before a public repository or page holds it.
-
-With these parts in place the project is ready for the models in the next chapter.
+Scheduled workflows on GitHub [can start late](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule){: target="_blank"} and are switched off after 60 days without activity in a public repository, so check the date of the last result. Once someone else relies on your score, or money moves because of it, add what you skipped.
 
 {% include tips-script.html %}

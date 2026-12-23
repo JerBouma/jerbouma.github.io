@@ -247,3 +247,6 @@ container:
   text: A package that holds an application together with Python, its libraries and settings, so it runs the same on every machine.
   url: https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/
   link: docs.docker.com
+cicd:
+  name: CI/CD
+  text: Continuous integration and continuous delivery. Every change is checked automatically, and the checked version is moved to production by a pipeline.

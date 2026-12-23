@@ -17,15 +17,9 @@ redirect_from:
 
 <a class="mf-host" href="/assets/files/financial-modelling-agent-kit.zip" download><i class="fas fa-download" aria-hidden="true"></i><span><strong>Download the empty project</strong>Folders, tests, instructions, rules, skills, hooks and MCP, ready for your model</span><em>Zip <i class="fas fa-download" aria-hidden="true"></i></em></a>
 
-{% include mf-files.html lines="0~model/~~|1~model_controller.py~The entry point, holds the topics|1~helpers.py~Shared by every topic|1~example/~One topic|2~example_controller.py~Picks the data and calls the rest|2~example_model.py~Calculations only|2~example_view.py~Shows a result|2~growth/~A sub-folder with the same three parts|3~growth_controller.py~One controller over its models|3~growth_model.py~~|3~compound_model.py~~|3~growth_view.py~~" %}
+It is made of four parts:
 
-The tests are the same tree again, so the test for a file is always in the same place:
-
-{% include mf-files.html lines="0~tests/~~|1~conftest.py~No network, saved input and the recorder|1~datasets/~The saved input|1~test_model_controller.py~~|1~example/~~|2~test_example_controller.py~~|2~test_example_model.py~~|2~test_example_view.py~~|2~csv/~The recorded results|2~growth/~~|3~test_growth_controller.py~~|3~test_growth_model.py~~|3~test_compound_model.py~~|3~test_growth_view.py~~|3~csv/~~" %}
-
-Around these two folders sits what steers the agent and runs the checks:
-
-{% include mf-files.html lines="0~AGENTS.md~The instruction file|0~.claude/rules/~Rules per part of the project|0~.claude/skills/~How to do recurring jobs|0~.claude/settings.json~Hooks|0~.mcp.json~Finance Toolkit MCP server|0~pyproject.toml~Packages and test settings|0~.github/workflows/~Tests on every pull request and a scheduled run" %}
+{% include mf-cards.html cols="2" items="diagram-project~The model~One folder per topic, each with a controller, a model and a view, and sub-folders when a topic grows.|vial~The tests~The same folders again, so every part of the model has its test in the matching place.|robot~The agent's instructions~What it reads before writing: an instruction file, rules, skills, hooks and the MCP connection.|shield-halved~The checks~What runs without you: the tests and checks on every change, and the model on a schedule." %}
 
 Unzip it, run `git init`, `uv sync` and `uv run pytest`, and fill in the name of your model in `AGENTS.md`. The rest of this chapter goes through the parts.
 
@@ -101,6 +95,24 @@ description: Adds a financial metric with its calculation, controller method and
 4. Run `uv run pytest` and report a failure instead of editing the test.
 ```
 
+Writing tests is such a job too. This skill keeps the agent from changing a recorded result to make a test pass:
+
+```markdown
+---
+name: write-model-tests
+description: Write or update tests for model functions. Use when adding tests,
+  when a function has none, or when a test fails after a change.
+---
+
+1. Mirror the folders: `model/<topic>/x.py` is tested in `tests/<topic>/test_x.py`.
+2. Use small inputs, with a zero or a missing value where it matters.
+3. Work out one value by hand and assert it.
+4. Record the full result with the `recorder` fixture.
+5. When a recorded test fails, report the old and new value and why.
+   Never rewrite a recording to make a test pass.
+6. Run the changed test file, then the whole suite.
+```
+
 Each step names a place and a check, so the agent cannot stop after writing the function. The last step matters most, because an agent told to make tests pass will edit the tests if that is the quickest way. Good candidates are the tasks you explain more than once. To write one, do the task with the agent, correct it until it is right and ask the agent to write down what it did.
 
 ## Hooks
@@ -171,6 +183,6 @@ It is one of many. There are hosted servers for documents, databases, project to
 
 Keys never go in this file, because it is committed with the project. Where a server needs one, the tool asks you to sign in or reads it from an environment variable. Only connect servers you trust, and be careful with servers that can change data as well as read it, because an agent that can write to a data source can also write the wrong figure into it.
 
-After each change, review the diff with the [checklist](/modelling/structure-your-model#reviewing-ai-written-code). The next chapter [takes the project into production](/modelling/production).
+After each change, review the diff with the [checklist](/modelling/structure-your-model#reviewing-ai-written-code). The next chapter puts the project to work on [three agentic financial models](/modelling/agentic-financial-models).
 
 {% include tips-script.html %}

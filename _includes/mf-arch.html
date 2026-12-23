@@ -1,9 +1,0 @@
-{%- comment -%} The architecture in one picture: data in, one package, three callers. {%- endcomment -%}
-<figure class="mf-arch" aria-label="Data flows into one tested package, which a scheduled job, an agent and an app call">
-  <div class="mf-arch__col"><small>Data</small><span>Raw</span><span>Cleaned</span><span>Ready</span></div>
-  <i class="fas fa-arrow-right" aria-hidden="true"></i>
-  <div class="mf-arch__core"><i class="fas fa-box" aria-hidden="true"></i><strong>One tested package</strong><em>built once, holds every calculation</em></div>
-  <i class="fas fa-arrow-left" aria-hidden="true"></i>
-  <div class="mf-arch__col"><small>Callers</small><span>Scheduled job</span><span>Agent</span><span>App</span></div>
-  <p><i class="fas fa-key" aria-hidden="true"></i> Each caller has its own identity &nbsp;·&nbsp; <i class="fas fa-gauge-high" aria-hidden="true"></i> every run is logged</p>
-</figure>
