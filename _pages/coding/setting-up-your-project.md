@@ -17,7 +17,15 @@ redirect_from:
 
 <a class="mf-host" href="/assets/files/financial-modelling-agent-kit.zip" download><i class="fas fa-download" aria-hidden="true"></i><span><strong>Download the empty project</strong>Folders, tests, instructions, rules, skills, hooks and MCP, ready for your model</span><em>Zip <i class="fas fa-download" aria-hidden="true"></i></em></a>
 
-{% include mf-files.html lines="0~AGENTS.md~The instruction file|0~.claude/rules/~Rules per part of the project|0~.claude/skills/~How to do recurring jobs|0~.claude/settings.json~Hooks|0~.mcp.json~Finance Toolkit MCP server|0~model/example/~One topic: controller, model and view|0~tests/~Recorded and hand-checked tests|0~pyproject.toml~Packages and test settings|0~.github/workflows/~The checks on every pull request" %}
+{% include mf-files.html lines="0~model/~~|1~model_controller.py~The entry point, holds the topics|1~helpers.py~Shared by every topic|1~example/~One topic|2~example_controller.py~Picks the data and calls the rest|2~example_model.py~Calculations only|2~example_view.py~Shows a result|2~growth/~A sub-folder with the same three parts|3~growth_controller.py~One controller over its models|3~growth_model.py~~|3~compound_model.py~~|3~growth_view.py~~" %}
+
+The tests are the same tree again, so the test for a file is always in the same place:
+
+{% include mf-files.html lines="0~tests/~~|1~conftest.py~No network, saved input and the recorder|1~datasets/~The saved input|1~test_model_controller.py~~|1~example/~~|2~test_example_controller.py~~|2~test_example_model.py~~|2~test_example_view.py~~|2~csv/~The recorded results|2~growth/~~|3~test_growth_controller.py~~|3~test_growth_model.py~~|3~test_compound_model.py~~|3~test_growth_view.py~~|3~csv/~~" %}
+
+Around these two folders sits what steers the agent and runs the checks:
+
+{% include mf-files.html lines="0~AGENTS.md~The instruction file|0~.claude/rules/~Rules per part of the project|0~.claude/skills/~How to do recurring jobs|0~.claude/settings.json~Hooks|0~.mcp.json~Finance Toolkit MCP server|0~pyproject.toml~Packages and test settings|0~.github/workflows/~Tests on every pull request and a scheduled run" %}
 
 Unzip it, run `git init`, `uv sync` and `uv run pytest`, and fill in the name of your model in `AGENTS.md`. The rest of this chapter goes through the parts.
 

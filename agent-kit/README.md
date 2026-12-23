@@ -7,7 +7,7 @@ guide.
 ## Getting started
 
 1. Unzip into an empty folder, run `git init` and then `uv sync`.
-2. Run `uv run pytest`. The example topic has two tests and both pass.
+2. Run `uv run pytest`. The example topic comes with its tests, and they all pass.
 3. Open `AGENTS.md` and replace every `<placeholder>` with your own project's details.
 4. Ask your agent for the first calculation of your model.
 
@@ -32,7 +32,7 @@ of rules.
 | `.claude/rules/model-layer.md` | Claude Code, for `*_model.py` files only |
 | `.claude/settings.json`, `.claude/hooks/` | Claude Code hooks: block `pip install`, format and lint every edit |
 | `.mcp.json` | Connects the Finance Toolkit MCP server |
-| `model/`, `tests/` | The folder structure with one example topic |
+| `model/`, `tests/` | One example topic with a controller, model, view and sub-folder, and the same tree in tests |
 | `run.py`, `.github/workflows/` | Runs the model on a schedule and tests every pull request |
 
 ## Skills

@@ -5,7 +5,7 @@ description: Write or update Pytest tests for financial model functions, with re
 
 # Writing model tests
 
-1. **Mirror the structure.** A function in `model/<topic>/<module>.py` is tested in
+1. **Mirror the structure**, sub-folders included. A function in `model/<topic>/<module>.py` is tested in
    `tests/<topic>/test_<module>.py`, in a function named `test_<function_name>`.
 2. **Use small inputs you can check by hand**, for example five periods of revenue and cost,
    including at least one edge case where it matters (a zero, a negative value or a `NaN`).

@@ -580,6 +580,9 @@ readers do not read off random characters that represent icons */
 .fa-money-bill-transfer {
   --fa: "\e528"; }
 
+.fa-satellite-dish {
+  --fa: "\f7c0"; }
+
 .fa-wrench {
   --fa: "\f0ad"; }
 
@@ -1129,7 +1132,7 @@ readers do not read off random characters that represent icons */
   font-style: normal;
   font-weight: 900;
   font-display: block;
-  src: url("fa-solid-900.woff2?v=0498c71cea") format("woff2"); }
+  src: url("fa-solid-900.woff2?v=29ade0e106") format("woff2"); }
 
 .fas,
 .fa-solid {
@@ -1145,7 +1148,7 @@ readers do not read off random characters that represent icons */
   font-family: 'Font Awesome 5 Free';
   font-display: block;
   font-weight: 900;
-  src: url("fa-solid-900.woff2?v=0498c71cea") format("woff2"); }
+  src: url("fa-solid-900.woff2?v=29ade0e106") format("woff2"); }
 
 @font-face {
   font-family: 'Font Awesome 5 Free';
@@ -1156,7 +1159,7 @@ readers do not read off random characters that represent icons */
 @font-face {
   font-family: 'FontAwesome';
   font-display: block;
-  src: url("fa-solid-900.woff2?v=0498c71cea") format("woff2"); }
+  src: url("fa-solid-900.woff2?v=29ade0e106") format("woff2"); }
 
 @font-face {
   font-family: 'FontAwesome';

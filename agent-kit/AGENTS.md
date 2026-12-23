@@ -34,9 +34,13 @@ The model follows a Model-View-Controller structure. Put code in the right layer
 - `model/<topic>/<topic>_view.py`: plots and tables. Takes results, returns figures.
 - `model/<topic>/<topic>_controller.py`: selects the right data, calls model
   functions and helpers, and returns the result. No calculations in the controller.
+- A topic that grows gets a sub-folder, such as `model/example/growth/`, with its own
+  controller, model and view. The topic's controller inherits the sub-folder's controller.
+- `model/model_controller.py` is the entry point that hands out the topics.
 - `model/helpers.py`: shared utilities (growth, data reading, error handling). Reuse these
   instead of writing a new version.
-- `tests/` mirrors `model/`. Every function has a test in the matching `test_<module>.py`.
+- `tests/` mirrors `model/`, sub-folders included: one `test_<module>.py` for each model,
+  controller and view. Saved input lives in `tests/datasets/`.
 
 If you are unsure where something belongs, ask before writing it.
 

@@ -28,83 +28,35 @@ Every run records the code version, the input, the valuation date and a run id, 
 
 ## Testing and Review
 
-I use [pytest](https://docs.pytest.org){: target="_blank"}, set up the way the Finance Toolkit does it. The tests follow the same folders, with one test file for each model file and one for the controller:
+I use [pytest](https://docs.pytest.org){: target="_blank"}, set up the way the Finance Toolkit does it. The tests follow the same folders as the code, with one test file for each model file and one for the controller:
 
 {% include mf-files.html lines="0~tests/~~|1~conftest.py~Shared setup: no network, and the recorder|1~datasets/~Saved statements, a fixed input for the controller tests|1~score/~~|2~test_profitability_model.py~One per model file|2~test_score_controller.py~The whole flow on the saved statements|2~csv/~The recorded results, committed with the code" %}
 
-Two things are set up once, in `conftest.py`. Every test runs offline, so a provider that is down or has restated a figure cannot change the outcome. And a `recorder` fixture writes a result to a CSV file and compares every later run with it:
+Four kinds of test each answer their own question:
 
-```python
-import socket
+{% include mf-cards.html cols="2" tone="you" items="calculator~Worked by hand~Is the number right? A few figures small enough to check on paper, such as an income of 12 on an average equity of 100.|clock-rotate-left~Recorded~Has any number changed? The result is saved to a CSV file and every later run is compared with it.|route~Controller~Does the whole flow work? Saved statements go in, and the finished table has to come out.|satellite-dish~Live source~Does the provider still answer? Run on a schedule and kept apart, so an outage does not fail your change." %}
 
-import pandas as pd
-import pytest
+The first is the one that catches a wrong formula, because a recording only shows that the code agrees with itself. Every test runs offline on saved data, so a restated figure cannot change the outcome. When a recorded result changes on purpose, read the difference in the CSV file and make sure you can explain every line.
 
+These rules are a job with fixed steps, so they belong in a skill. The agent loads it when a task calls for tests, and it lives next to the code in `.claude/skills/write-model-tests/SKILL.md`:
 
-def pytest_addoption(parser):
-    parser.addoption("--rewrite-expected", action="store_true")
+```markdown
+---
+name: write-model-tests
+description: Write or update tests for model functions. Use when adding tests,
+  when a function has none, or when a test fails after a change.
+---
 
-
-@pytest.fixture(autouse=True)
-def no_network(monkeypatch):
-    def refuse(*args, **kwargs):
-        raise RuntimeError("Tests run offline, on saved data")
-
-    monkeypatch.setattr(socket.socket, "connect", refuse)
-
-
-@pytest.fixture
-def recorder(request):
-    folder = request.path.parent / "csv" / request.path.stem
-    path = folder / f"{request.node.name}.csv"
-
-    def check(result):
-        if request.config.getoption("--rewrite-expected"):
-            folder.mkdir(parents=True, exist_ok=True)
-            result.to_csv(path)
-
-        recorded = pd.read_csv(path, index_col=0).squeeze("columns")
-        pd.testing.assert_series_equal(result, recorded, check_names=False)
-
-    return check
+1. Mirror the folders: `model/<topic>/x.py` is tested in `tests/<topic>/test_x.py`.
+2. Use small inputs, with a zero or a missing value where it matters.
+3. Work out one value by hand and assert it.
+4. Record the full result with the `recorder` fixture.
+5. When a recorded test fails, report the old and new value and why.
+   Never rewrite a recording to make a test pass.
+6. Run the changed test file, then the whole suite.
 ```
 
-Each function then gets two kinds of test. A recorded one shows whether any number has changed. A second one, on a few numbers small enough to work out by hand, shows whether the number is right:
-
-```python
-import pandas as pd
-import pytest
-
-from score import profitability_model
-
-
-def test_get_return_on_equity(recorder):
-    # Has any number changed since it was recorded?
-    recorder(
-        profitability_model.get_return_on_equity(
-            net_income=pd.Series({"A": 12, "B": 30, "C": 5}),
-            opening_equity=pd.Series({"A": 80, "B": 90, "C": 100}),
-            closing_equity=pd.Series({"A": 120, "B": 110, "C": 100}),
-        )
-    )
-
-
-def test_return_on_equity_uses_average_equity():
-    # Is it right? Worked out by hand: 12 / ((80 + 120) / 2)
-    result = profitability_model.get_return_on_equity(12, 80, 120)
-
-    assert result == pytest.approx(0.12)
-```
-
-The second one is what catches a wrong formula, because a recording only shows that the code agrees with itself. Check the value against a hand calculation, an annual report or a second library before you record it, and check that a new test fails without your change.
-
-```bash
-uv run pytest                                   # after every change
-uv run pytest -n auto --timeout=60              # on every pull request (pytest-xdist, pytest-timeout)
-uv run pytest -k return_on_equity --rewrite-expected   # only when that result is meant to change
-```
-
-After a rewrite, read the diff of the CSV files and make sure you can explain every changed line. A column that was filled and is now empty is a real warning. Never let an agent rewrite recorded results to make a test pass. The data provider gets its own live tests on a schedule, apart from these, so an outage there does not fail your change. When the agent runs the analysis itself you need an evaluation instead, covered in [Testing an Agent](/modelling/governance#testing-an-agent).
+The [project skeleton](/modelling/setting-up-your-project) has this skill, the shared setup and an example test ready to use. When the agent runs the analysis itself you need an evaluation instead, covered in [Testing an Agent](/modelling/governance#testing-an-agent).
 
 <span id="reviewing-ai-written-code"></span>Tests catch what you thought of in advance, and a review catches the rest. Take a company that earns 12 and whose equity grew from 80 to 120 over the year. Dividing by the closing equity gives a return of 10%, and dividing by the average of 100 gives 12%. Both versions run and both pass a test written from their own output, and only a reader who knows that income is earned over a year picks the second.
 

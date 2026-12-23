@@ -1,4 +1,5 @@
 import socket
+from pathlib import Path
 
 import pandas as pd
 import pytest
@@ -14,6 +15,13 @@ def no_network(monkeypatch):
         raise RuntimeError("Tests run offline, on saved data")
 
     monkeypatch.setattr(socket.socket, "connect", refuse)
+
+
+@pytest.fixture
+def example_data():
+    """Saved input for the controller tests, so they never depend on a provider."""
+    path = Path(__file__).parent / "datasets" / "example.csv"
+    return pd.read_csv(path, index_col="period")
 
 
 @pytest.fixture
