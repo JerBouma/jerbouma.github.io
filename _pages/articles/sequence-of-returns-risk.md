@@ -86,13 +86,13 @@ for start in ("1923-08", "1969-01"):
 {% endcapture %}
 {% include ft-chart.html id="sor-pair" src="/assets/data/article-charts.json" label="Balance of two US retirement plans that started in August 1923 and January 1969, with and without a yearly withdrawal of 4 percent" code=code_pair mcp="Using Robert Shiller's US stock market data, what were the real total return price of the S&P Composite, the long interest rate and the consumer price index in August of every year from 1923 to 1953, and in January of every year from 1969 to 1999?" %}
 
-**Without withdrawals both plans ended at about five times their starting value. With $4 a year taken out of every $100, one ended with $271 and the other ran out.** The 1923 retiree had a strong start: the money doubled in the first six years, so even the crash of 1929 and the Depression after it took a slice off a large balance. The 1969 retiree met the oil shock of 1973 and a decade of high inflation, which hurt shares and bonds at once, and after ten years less than half of the money was left. The good years of the 1980s and 1990s still came, but by then there was too little left for them to work on.
+**Without withdrawals both plans ended at about five times their starting value. With $4 a year taken out for every $100 at the start, one ended with $271 and the other ran out.** The 1923 retiree had a strong start: the money doubled in the first six years, so even the crash of 1929 and the Depression after it took a slice off a large balance. The 1969 retiree met the oil shock of 1973 and a decade of high inflation, which hurt shares and bonds at once, and after ten years less than half of the money was left. The good years of the 1980s and 1990s still came, but by then there was too little left for them to work on.
 
 ## Only the Order of Returns Broke 4% Plans
 
-Two retirements are an anecdote, so I ran the same plan from every starting month between 1871 and 1995, each for its full 30 years. Every plan gets a twin that earns exactly the same 30-year return, but evenly, the same amount every year. Without withdrawals the two end at the same value, so any difference between them comes from the order of the years and nothing else.
+Two retirements are an anecdote, so I ran the same plan from every starting month between 1871 and 1995, each for its full 30 years. Every plan gets a twin that earns exactly the same 30-year return, but evenly, the same percentage every year. Without withdrawals the two end at the same value, so any difference between them comes from the order of the years and nothing else.
 
-The more a retiree takes out each year, the more the order matters:
+The more a retiree takes out each year, the more plans run out, in either case:
 
 {% capture code_rates %}
 ```python
@@ -156,7 +156,7 @@ all_shares = ran_out(growth(1.0), 0.04).mean()
 {% endcapture %}
 {% include ft-chart.html id="sor-rates" src="/assets/data/article-charts.json" label="Share of 30-year US withdrawal plans that ran out of money, real order of returns against the same return every year, by withdrawal rate" code=code_rates mcp="Using Robert Shiller's US stock market data from 1871 to 2025, what were the real total return price of the S&P Composite and the long interest rate every December, and what compounded return per year after inflation did US shares earn over each 30-year period from one December to the December 30 years later?" %}
 
-**At 4% a year no plan with even returns ran out of money, and a small group in the real order did.** All of them started between 1964 and 1969 and met the inflation of the 1970s early on. So in US history the [4% rule](/articles/four-percent-rule) never failed because the average return was too low, only because the bad years came first. At 5% a year the order made a larger difference still, with about three plans in ten running out.
+**At 4% a year no plan with even returns ran out of money, and a small group in the real order did.** All of them started between 1964 and 1969 and met the inflation of the 1970s early on. So in US history the [4% rule](/articles/four-percent-rule) never failed because the average return was too low, only because the bad years came first. At 5% a year the order made a larger difference still, with about three plans in ten running out. A yearly fee works like a larger withdrawal, so at 4% costs make the order matter more.
 
 The order cuts both ways, though. Close to half of all plans ended with less than their even twin and the rest with more, because a strong start helps a retiree in the same way that a weak one hurts.
 
@@ -221,7 +221,7 @@ Over the whole record the real order was no worse than a random one, so US histo
 
 ## The Years Around Retirement Weigh Most
 
-A bad year does the most harm when the balance is largest, and for most savers that is the day they stop working. To see how much, take a saver who puts the same amount away for 30 years and then lives on the savings for 30 more, with every year earning the long-run US return of half shares and half bonds. Then replace one year with a loss as large as that of 1917, when the United States entered the First World War and prices rose by about a fifth, and move that bad year through the 60:
+A bad year does the most harm when the balance is largest, and for most savers that is the day they stop working. To see how much, take a saver who puts the same amount away for 30 years and then lives on the savings for 30 more, with every year earning the long-run US return of half shares and half bonds. Then replace one year with a loss as large as the one in 1917, when the United States entered the First World War and prices rose by about a fifth. Moving that bad year through all 60 years shows when it hurts most:
 
 {% capture code_zone %}
 ```python
@@ -275,7 +275,7 @@ This part is a calculation, not history, and real bad years rarely come alone. B
 
 ## The Order Hurt in Most Other Markets Too
 
-The US record is one country, and a lucky one. The Jordà-Schularick-Taylor Macrohistory Database has yearly returns on shares and government bonds for 16 rich countries, so the same test of the real order against even returns can be run for each of them:
+The US is only one country, and a lucky one. The Jordà-Schularick-Taylor Macrohistory Database has yearly returns on shares and government bonds for 16 rich countries, so the same test of the real order against even returns can be run for each of them:
 
 {% capture code_markets %}
 ```python
@@ -324,8 +324,6 @@ Where the average return itself was too low, the order hardly mattered. In Franc
 The random shuffle treats every year as independent of the others, and real markets were not like that: bad decades tended to follow expensive starts. Shiller's cyclically adjusted price-to-earnings ratio (CAPE) compares share prices with ten years of average earnings, so a high CAPE means shares are expensive. Every US plan that ran out started when CAPE was in its most expensive fifth. The 1923 plan began at a CAPE of about 7, the 1969 plan at about 21. **Part of what looks like bad luck in the order was a high price at the start**, in line with [what CAPE says about the next ten years](/articles/cape-ratio-predictive-power).
 
 The evidence is also thinner than it looks. Plans that start a month apart share almost all of their years, so the US record holds only five separate 30-year retirements, and its failures are really one episode, the 1970s, seen from many starting months.
-
-Costs make the order matter more, because a yearly fee works like a larger withdrawal.
 
 ## What This Means for a Retirement Income Plan
 
