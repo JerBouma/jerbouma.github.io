@@ -28,7 +28,7 @@ In the autumn of 2021 a European satellite passed over the bay outside Los Angel
 
 ## The Factories Reopened and the Queues Grew
 
-Economists at the Federal Reserve Bank of New York built a single measure of that strain early in 2022. It combines what it costs to ship goods by sea and air with the delivery times, backlogs and stocks that manufacturers report in seven large economies, from China and Japan to the euro area and the United States.[^gscpi] It is expressed in standard deviations, so zero is an ordinary month and one is a clearly strained one. The index since 1998:
+Economists at the Federal Reserve Bank of New York built a single measure of that strain early in 2022. It combines what it costs to ship goods by sea and air with the delivery times, backlogs and stocks that manufacturers report in seven large economies, from China and Japan to the euro area and the United States.[^gscpi] It is expressed in standard deviations, a measure of how far a month is from the average, so zero is an ordinary month and one is a clearly strained one. The index since 1998:
 
 {% capture code_pressure %}
 ```python
@@ -63,11 +63,11 @@ highest_since_2023 = pressure.loc["2023-02":].idxmax(), pressure.loc["2023-02":]
 
 **At the end of 2021 the strain was nearly three times as high as in the worst month before the pandemic.**
 
-That earlier high came in the spring of 2011, after the earthquake and tsunami in Japan stopped car and electronics plants, and it was gone within two months. The pandemic brought two rises, and they were not the same event. The first came in the spring of 2020, when lockdowns closed factories in China and then in Europe and North America. By the autumn of that year the index was back at an ordinary level. The second rise began early in 2021 and lasted well over a year, at a time when most factories had reopened. Something other than closed factories has to explain it.
+That earlier high came in the spring of 2011, after the earthquake and tsunami in Japan stopped car and electronics plants, and it was gone within two months. The pandemic brought two separate rises. The first came in the spring of 2020, when lockdowns closed factories in China and then in Europe and North America. By the autumn of that year the index was back at an ordinary level. The second rise began early in 2021 and lasted well over a year, at a time when most factories had reopened. Something other than closed factories has to explain it.
 
 ## Households Bought Things Instead of Trips
 
-What changed was what people spent their money on. Travel, restaurants, concerts and sports were closed off or felt unsafe. Next to that, the government's relief payments and wider unemployment benefits kept incomes up.[^cares] The money went to furniture, electronics, cars and home improvement. Retail sales adjusted for consumer prices show how much Americans bought, wherever it was made, and industrial production shows what American factories, mines and utilities made. Both against February 2020, the last month before the pandemic shut down much of the United States:
+What changed was what people spent their money on. Travel, restaurants, concerts and sports were closed off or felt unsafe. Next to that, the government's relief payments and wider unemployment benefits kept incomes up.[^cares] The money went to furniture, electronics, cars and home improvement. Retail sales adjusted for consumer prices show how much Americans bought, wherever it was made, and industrial production shows what American factories, mines and utilities made. The chart sets both against February 2020, the last month before the pandemic shut down much of the United States:
 
 {% capture code_demand %}
 ```python
@@ -132,7 +132,7 @@ end_2021 = index.loc["2021-12"]
 
 **By the end of 2021 tin cost twice as much as it had in 2019.**
 
-Copper and aluminium were about half as expensive again. In the months of 2020 in which mines, smelters and factories were closed, all three prices had fallen, and they rose when the buying came back, which points to demand more than to closed supply. Tin went on to the highest monthly price in the World Bank's data, which goes back to 1960. Of the three, it is the metal most tied to electronics, the goods households added most of in those years.
+Copper and aluminium were about half as expensive again. In the months of 2020 in which mines, smelters and factories were closed, all three prices had fallen, and they rose when the buying came back, which points to demand more than to closed mines and smelters. Tin went on to the highest monthly price in the World Bank's data, which goes back to 1960. Of the three, it is the metal most tied to electronics, one of the things households bought much more of in those years.
 
 ## The Shortage Reached the Shops
 
@@ -174,7 +174,7 @@ correlation = {lag: pressure.loc["2019-01":"2024-12"].corr(inflation["Goods"].sh
 
 Factories get more efficient faster than hairdressers and landlords do, so goods usually become dearer more slowly than services. In 2021 that turned around. By the end of the year goods cost about 12% more than a year before, and in the spring of 2022 goods inflation reached the highest level in the series. Some caution is due with that record, because petrol counts as a good, and the oil price rose after Russia invaded Ukraine in February 2022.
 
-How much of this was a shortage of supply and how much a surge in demand can't be read from two lines. Adam Shapiro of the Federal Reserve Bank of San Francisco sorted the categories of consumer spending by whether their prices and quantities moved together or apart, and found that supply explained about half of the rise in inflation up to the spring of 2022.[^shapiro] The pressure index itself is built with the part that follows demand taken out, so it can only tell part of the story of those prices.
+How much of this was a shortage of supply and how much a surge in demand can't be read from two lines. Adam Shapiro of the Federal Reserve Bank of San Francisco sorted the categories of consumer spending by whether their prices and quantities moved together (a sign of demand) or apart (a sign of supply), and found that supply explained about half of the rise in inflation up to the spring of 2022.[^shapiro] The pressure index itself is built with the part that follows demand taken out, so it can only tell part of the story of those prices.
 
 ## The Ports Cleared but Inflation Moved On
 
@@ -222,11 +222,11 @@ sales_2024 = sales.loc["2024-01":"2024-12"].mean() / sales.loc["2023-01":"2023-1
 
 **At the start of 2024 the Suez Canal carried about a third fewer ships than a year before and the Panama Canal two fifths fewer, and the prices of goods hardly reacted.**
 
-Two of the main routes of world trade were restricted in the same months, which had not happened in 2021, and deliveries took longer. Yet the pressure index stayed close to zero through 2024, and goods cost about the same as a year before. The difference was on the side of demand. Americans bought slightly less in 2024 than in 2023, so there were ships free to sail the longer routes. A disruption of supply raised prices in 2021 because it met demand that already exceeded what ships, ports and factories could handle.
+Two of the main routes of world trade were restricted in the same months, which had not happened in 2021, and deliveries took longer. Yet the pressure index never rose much above zero in 2024, and goods cost about the same as a year before. The difference was on the side of demand. Americans bought slightly less in 2024 than in 2023, so there were ships free to sail the longer routes. A disruption of supply raised prices in 2021 because it met demand that already exceeded what ships, ports and factories could handle.
 
 The pressure index stayed close to zero through most of 2025 and rose at the end of the year. In December 2025 it stood at 0.55, about half a standard deviation above an ordinary month and its highest since January 2023, but far below the strain of four years earlier.
 
-For the next episode I would watch real retail sales against their own trend next to the pressure index. The first says whether demand is running ahead, the second whether transport and factories are keeping up. The gap between goods and services inflation, which is negative in ordinary years, then shows whether the strain has reached the shops.
+For the next episode I would watch retail sales after inflation against their own trend, next to the pressure index. The first says whether demand is running ahead, the second whether transport and factories are keeping up. Goods inflation is usually lower than services inflation, so when it runs higher, that is a sign that the strain has reached the shops.
 
 [^ships]: [EU Space Programme, Copernicus image of the day, 14 October 2021](https://eu-space.europa.eu/components/earth-observation-copernicus/image-of-the-day/ships-queuing-enter-terminals-los-angeles-and-long-beach){:target="_blank"}
 [^gscpi]: [Benigno, di Giovanni, Groen and Noble, Liberty Street Economics, 4 January 2022](https://libertystreeteconomics.newyorkfed.org/2022/01/a-new-barometer-of-global-supply-chain-pressures/){:target="_blank"}

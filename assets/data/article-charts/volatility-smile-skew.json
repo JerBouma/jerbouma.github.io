@@ -1357,7 +1357,7 @@
    "note": [
     "The priced-in chance is Cboe's own translation of SKEW: a normal distribution with the risk-neutral skewness added in a Gram-Charlier expansion, the method behind Table 2 of Cboe's SKEW white paper. It is averaged over all days.",
     "A day counts when the S&P 500's log return over the next 30 calendar days fell short of its 1990 to 2025 average (0.7%) by more than two or three times the VIX scaled to 30 days. The last window starts on 1 December 2025.",
-    "The 145 days with a two-sigma fall are in 38 of the 432 months, so they count far fewer separate episodes."
+    "The 145 days with a two-sigma fall are in 38 of the 432 months, so there are far fewer separate episodes than days."
    ],
    "source": "Cboe, SKEW Index and VIX Index, and S&P Dow Jones Indices, S&P 500 (daily closes) via Yahoo Finance, data to 31 December 2025"
   },

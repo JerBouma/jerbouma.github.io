@@ -23,13 +23,13 @@ cover:
   license: "https://creativecommons.org/publicdomain/zero/1.0/"
 ---
 
-In the summer of 2015 few investors wanted anything to do with AMD. For decades it had been the smaller of the two American companies that design the processors inside most personal computers and servers, always in the shadow of Intel. Now its sales were falling fast, it had lost money for four years in a row, and in July a share cost less than two dollars, less than at any time since at least the late 1980s. It was far from obvious that the company would still be around a few years later.
+In the summer of 2015 few investors wanted anything to do with AMD. For decades it had been the smaller of the two American companies that design the processors inside most personal computers and servers, always in the shadow of Intel. Now its sales were falling fast, it was losing money for the fourth year in a row, and in July a share cost less than two dollars, less than at any time since at least the late 1980s. It was far from obvious that the company would still be around a few years later.
 
 Lisa Su, an engineer who had been AMD's chief operating officer, had taken over as chief executive the October before.[^su] Her first years were mostly about keeping the company alive. How did AMD get through those years, and what made its shares worth so much more? I follow the company through its accounts from 2010 to 2025, its share price and the market value of Intel.
 
 ## AMD Was Running Out of Room
 
-AMD designs its chips and has other companies make most of them. It had debt from better years, about two billion dollars of it, and no profit to pay it from. Equity is what a company owns minus what it owes, and year after year there was less of it:
+AMD designs its chips and has other companies make most of them. It had debt from better years, about two billion dollars of it, and no profit to pay it from. Equity is what a company owns minus what it owes, and by 2015 AMD had none left:
 
 {% capture code_balance %}
 ```python
@@ -48,7 +48,7 @@ health = balance[["Total Equity", "Cash and Short Term Investments", "Total Debt
 
 **At the end of 2015 AMD owed more than it owned.**
 
-What kept it going was a business that had little to do with personal computers. AMD makes the main chip inside both the PlayStation 4 and the Xbox One, and Sony and Microsoft each paid for more than a tenth of its sales in 2015.[^ar2015] A manager at AMD later recalled that the PlayStation chip had helped the company avoid bankruptcy.[^ps4] Next to that, its bonds were spread out well, with none of them due before 2019, so the lenders could not force the matter soon.
+What kept it going was a business that had little to do with personal computers. AMD makes the main chip inside both the PlayStation 4 and the Xbox One, and Sony and Microsoft each paid for more than a tenth of its sales in 2015.[^ar2015] A manager at AMD later recalled that the PlayStation chip had helped the company avoid bankruptcy.[^ps4] Next to that, its bonds were spread out well, with none of them due before 2019, so the lenders could not demand their money back soon.
 
 In 2016 AMD raised money wherever it could. It sold most of its factories for testing and packaging chips to a Chinese partner, licensed its technology to a Chinese joint venture, and in September sold new shares at six dollars each, using the money to pay off its most expensive debt.[^q3] That was painful for the shareholders, whose part of the company became smaller, but it took away the immediate danger. By the end of that year the equity was positive again.
 
@@ -81,9 +81,9 @@ without_charge = gross_margin.loc["2016", "AMD"] + 0.340 / amd.loc["2016", "Reve
 
 **AMD kept about a quarter of each dollar of sales in 2015, and almost half of it in 2021.**
 
-With Zen AMD again had chips that buyers would pay more for. It still took time to reach the bottom line, as 2018 was the first year since 2011 in which AMD made a net profit. Intel helped as well, as it was late with its new generations of chips and its own margin went into a long decline, a story of its own in [how Intel lost its lead in manufacturing](/articles/intel-manufacturing-decline). From 2022 AMD's margin was the higher of the two.
+With Zen, AMD again had chips that buyers would pay more for. It still took time for this to show up in profit, as 2018 was the first year since 2011 in which AMD made a net profit. Intel helped as well, as it was late with its new generations of chips and its own margin went into a long decline, a story of its own in [how Intel lost its lead in manufacturing](/articles/intel-manufacturing-decline). From 2022 AMD's margin was the higher of the two.
 
-By 2025 AMD sold more than twice as much as in 2021 and still kept almost half of every dollar after production costs. Its operating profit, however, was about the same as in 2021. AMD spent far more on research by then, and it writes off what it paid for the technology and customers of Xilinx, a maker of programmable chips that it bought in 2022, which alone cost it more than two billion dollars of profit that year.
+By 2025 AMD sold more than twice as much as in 2021 and still kept almost half of every dollar after production costs. Its operating profit, however, was about the same as in 2021. AMD spent far more on research by then, and it writes off what it paid for the technology and customers of Xilinx, a maker of programmable chips that it bought in 2022. In 2025 alone that write-off took more than two billion dollars off its profit.
 
 ## The Shares Moved Long Before the Profits
 
@@ -120,13 +120,13 @@ from_valuation = high / low
 
 The day before the first Ryzen went on sale, the shares were already worth more than nine times their low, while the company had not made a profit in five years. My reading is that the first part of the rise was about survival. Once the money of 2016 was in, it became much less likely that shareholders would be left with nothing, and for a share priced as if they might be, that is worth a great deal.
 
-After that, the price ran ahead of the business. By the autumn of 2021 each share had about twice the sales behind it that it had in 2015, as the new shares diluted the growth of the company as a whole. **The price-to-sales ratio, the market value divided by a year of sales, went from about a quarter to more than 13.** A margin that almost doubled can justify a higher price for a dollar of sales, but not one that is almost 50 times as high. Investors were paying for years of growth that had not happened yet.
+After that, the price ran ahead of the business. By the autumn of 2021 each share stood for about twice the sales it had in 2015. The company as a whole had grown much more, but that growth was now spread over many more shares. **The price-to-sales ratio, the market value divided by a year of sales, went from about a quarter to more than 13.** A margin that almost doubled can justify a higher price for a dollar of sales, but not one that is almost 50 times as high. Investors were paying for years of growth that had not happened yet.
 
-That left little room for disappointment. In 2022, a year of rising interest rates in which the whole market fell, AMD's shares lost almost two thirds of their value. In December 2025 they were about a third above their level of November 2021, which was a smaller gain than the S&P 500 made in those four years.
+That left little room for disappointment. In 2022, a year of rising interest rates in which the whole market fell, AMD's shares lost more than half of their value. In December 2025 they were about a third above their level of November 2021, which was a smaller gain than the S&P 500 made in those four years.
 
 ## AMD Passed Intel, at First on Paper
 
-For most of AMD's history Intel had been worth many times as much, about a hundred times in the autumn of 2015. Then the gap closed:
+For most of AMD's history Intel's market value, what all its shares together are worth, was many times AMD's, about a hundred times in the autumn of 2015. Then the gap closed:
 
 {% capture code_value %}
 ```python
@@ -152,7 +152,7 @@ The second time had nothing to do with new shares. At the end of July 2022 Intel
 
 ## Then and Now: Rolls-Royce Made Investors Wait
 
-Rolls-Royce, the British maker of aircraft engines, went through a crisis of its own a few years later. It is paid for the hours that its engines fly, and when the planes stayed on the ground in 2020 it lost £3.2 billion. Like AMD it ended up with negative equity and sold new shares to get through, many more than AMD, as their number more than quadrupled. Its shareholders needed patience after that rescue:
+Rolls-Royce, the British maker of aircraft engines, went through a crisis of its own a few years later. It is paid for the hours that its engines fly, and when the planes stayed on the ground in 2020 it lost £3.2 billion. Like AMD it had negative equity, in its case already before the pandemic, and it sold new shares to get through. It sold far more of them than AMD did, and its number of shares more than quadrupled. Its shareholders needed patience after that rescue:
 
 {% capture code_then_now %}
 ```python
@@ -180,7 +180,7 @@ from_valuation = price / from_sales
 {% endcapture %}
 {% include ft-chart.html id="amd-then-now" src="/assets/data/article-charts.json" label="Rolls-Royce's share price and the FTSE 100 with 4 January 2021 set to 100, to December 2025, and Rolls-Royce's gross margin and equity per year, 2017 to 2025" code=code_then_now mcp="What were the gross margin and the share price of Rolls-Royce (RR.L) at the end of each year from 2020 to 2025?" %}
 
-For two years there was little to see of a recovery. At the end of 2022 the shares were still below their level at the start of 2021. Then a new chief executive raised prices and cut costs, the operating margin doubled in 2023, and the shares tripled that year.[^rr] **From the end of 2022 to the end of 2025 the price of a Rolls-Royce share became twelve times as high, and as at AMD, most of that came from a higher valuation rather than from more sales per share.** The timing was different. At Rolls-Royce the shares rose together with the margin, while at AMD they rose long before it.
+For two years there was little to see of a recovery. At the end of 2022 the shares were still below their level at the start of 2021. Then a new chief executive raised prices and cut costs, the operating margin (the part of sales left as operating profit) doubled in 2023, and the shares tripled that year.[^rr] **From the end of 2022 to the end of 2025 the price of a Rolls-Royce share became twelve times as high, and as at AMD, most of that came from a higher valuation rather than from more sales per share.** The timing was different. At Rolls-Royce the shares rose together with the margin, while at AMD they rose long before it.
 
 I picked these two because I know how they ended, so they say nothing about the average company that owes more than it owns. Three economists, Campbell, Hilscher and Szilagyi, followed American companies in trouble from 1981 to 2003 and found that their shares returned very little on average. For a company like this I would first look at when its debt is due and how many new shares it needs, as that decides whether the old shareholders are still there for the recovery. After that comes the gross margin, which at both companies had to rise before the higher valuation could last.
 
