@@ -30,13 +30,13 @@ cover:
 
 Someone who put a lump sum into US shares in August 1931 had 40% less a year later. Spread over twelve monthly instalments, the same money was up 5%.
 
-Is it better to spread a purchase over time, which is called dollar-cost averaging, or to invest everything at once? Finance theory says at once: shares carry more risk than cash and earn more for it, so money that waits in cash misses part of that return. Spreading does lower the risk, but only because less of the money is in shares during the year. The data from 1871 to 2025 agrees with the theory.
+Is it better to spread a purchase over time, which is called dollar-cost averaging, or to invest everything at once? Finance theory says to invest at once: shares carry more risk than cash and earn more for it, so money that waits in cash misses part of that return. Spreading does lower the risk, but only because less of the money is in shares during the year. The data from 1871 to 2025 agrees with the theory.
 
-The question comes up whenever a large amount of cash arrives at once, from an inheritance to the move of a pension portfolio. The test covers only that case, one sum that is going into shares anyway. It says nothing against saving every month out of a salary, or against spreading money over different assets. I use Robert Shiller's monthly US stock market data from 1871 to 2025, with interest rates on short-term government bills as the return on cash, and the yearly returns of 16 markets from 1870 to 2020.
+The question comes up whenever a large amount of cash arrives at once, for example with an inheritance or when a pension portfolio is moved. The test covers only that case, one sum that is going into shares anyway. It says nothing against saving every month out of a salary, or against spreading money over different assets. I use Robert Shiller's monthly US stock market data from 1871 to 2025, with interest rates on short-term government bills as the return on cash, and the yearly returns of 16 markets from 1870 to 2020.
 
 ## The Lump Sum Won Two Times out of Three
 
-Burton Malkiel put the case for spreading in A Random Walk Down Wall Street: equal purchases reduce the risk "by insuring that the entire portfolio of stocks will not be purchased at temporarily inflated prices". George Constantinides quoted him in [A Note on the Suboptimality of Dollar-Cost Averaging as an Investment Policy](https://doi.org/10.2307/2330513){:target="_blank"} (Journal of Financial and Quantitative Analysis, 1979) and argued that the policy is suboptimal all the same. The test gives two investors the same cash on the same day. One buys shares with all of it, the other buys in twelve equal monthly instalments and earns interest on the cash that waits. Over a century and a half, the lump sum ended the year ahead far more often than behind:
+Burton Malkiel put the case for spreading in A Random Walk Down Wall Street: equal purchases reduce the risk "by insuring that the entire portfolio of stocks will not be purchased at temporarily inflated prices". George Constantinides quoted him in [A Note on the Suboptimality of Dollar-Cost Averaging as an Investment Policy](https://doi.org/10.2307/2330513){:target="_blank"} (Journal of Financial and Quantitative Analysis, 1979) and argued that spreading is still not the best an investor can do. The test gives two investors the same cash on the same day. One buys shares with all of it, the other buys in twelve equal monthly instalments and earns interest on the cash that waits. Over a century and a half, the lump sum ended the year ahead far more often than behind:
 
 {% capture code_gap %}
 ```python
@@ -81,13 +81,13 @@ when_ahead, when_behind = gap[gap > 0].mean(), gap[gap < 0].mean()
 {% endcapture %}
 {% include ft-chart.html id="dca-gap" src="/assets/data/article-charts.json" label="Difference in value after a year between a lump sum in US shares and twelve monthly instalments, by starting month, 1871 to 2024" code=code_gap mcp="Using Robert Shiller's US stock market data, what were the price and the dividend of the S&P Composite index in each month from August 1931 to August 1932?" %}
 
-**The lump sum was worth more after a year in about two of every three starting months.** When it was ahead, it was ahead by about 8% on average, and when it was behind, it was behind by about as much. Vanguard found much the same for global shares from 1976 to 2022 in [Cost averaging: Invest now or temporarily hold your cash?](https://corporate.vanguard.com/content/dam/corp/research/pdf/cost_averaging_invest_now_or_temporarily_hold_your_cash.pdf){:target="_blank"} (2023), with a lump sum against three monthly instalments.
+**The lump sum was worth more after a year in about two of every three starting months.** When it was ahead, it was ahead by about 8% on average, and when it was behind, it was behind by slightly less. Vanguard found much the same for global shares from 1976 to 2022 in [Cost averaging: Invest now or temporarily hold your cash?](https://corporate.vanguard.com/content/dam/corp/research/pdf/cost_averaging_invest_now_or_temporarily_hold_your_cash.pdf){:target="_blank"} (2023), with a lump sum against three monthly instalments.
 
-The best and worst starts sat close together. Spreading helped most from August 1931, in the middle of the Great Depression, and the lump sum helped most from March 1933, the month Franklin Roosevelt took office. An investor who was right to wait in 1931 would have paid for the same habit a year and a half later.
+The two most extreme starting months were close together. Spreading helped most from August 1931, in the middle of the Great Depression, and the lump sum helped most from March 1933, the month Franklin Roosevelt took office. An investor who was right to wait in 1931 would have paid for the same habit a year and a half later.
 
 ## A Longer Plan Costs More
 
-If the reason is that shares earned more than cash, then every extra month in cash should cost money, and a longer plan should lose more often:
+If the lump sum wins because shares earned more than cash, then every extra month in cash should cost money, and a longer plan should fall behind more often:
 
 {% capture code_length %}
 ```python
@@ -134,13 +134,13 @@ lengths = pd.DataFrame(lengths).T
 {% endcapture %}
 {% include ft-chart.html id="dca-length" src="/assets/data/article-charts.json" label="Share of starting months in which a lump sum beat averaging, and the average difference, for plans of 2 to 36 monthly instalments, 1871 to 2025" code=code_length mcp="Using the long-run asset returns of the Jorda-Schularick-Taylor Macrohistory Database (accept the non-commercial licence), what were the yearly returns on equity and on bills in the United States from 1990 to 2020?" %}
 
-**The longer the money was spread out, the more often the lump sum won, and the more it won by.** Against two monthly instalments the lump sum was ahead nearly six times in ten, by small amounts. Against three years of instalments it was ahead about two times in three, by almost a fifth of the money when it led.
+**The longer the money was spread out, the more often the lump sum won, and the more it won by.** Against two monthly instalments the lump sum was ahead nearly six times in ten, by small amounts. Against three years of instalments it was ahead about two times in three, by almost a fifth when it was ahead.
 
-The extra return of shares over cash explains nearly all of it. In a plan of twelve monthly instalments, on average a little under half of the money is still waiting in cash, because the first instalment is invested for the whole year and the last for only one month. That half misses the extra return of shares, and that alone gives about the cost the data shows, some 3.5 percentage points a year. The price of spreading is therefore the [equity risk premium](/articles/equity-risk-premium-history), the extra return shares earn over cash, on the part that waits.
+The extra return of shares over cash explains nearly all of this cost. In a plan of twelve monthly instalments, on average a little under half of the money is still waiting in cash, because the first instalment is invested for the whole year and the last for only one month. That part misses the extra return of shares, and this alone comes to about the gap in average return that the data shows, some 3.5 percentage points a year. The price of spreading is therefore the [equity risk premium](/articles/equity-risk-premium-history), the extra return shares earn over cash, on the part that waits.
 
 ## A Fixed Mix Did the Same With Less Risk
 
-Spreading did lower the risk. When the lump sum lost money over the year, spreading did better almost nine times in ten. But it did so by holding less in shares, so the fair comparison is an investor who holds less in shares from the first day: a little over half in shares and the rest in cash, the same as a twelve-month plan holds on average, kept that way for the year. That fixed mix ended up in much the same place with smaller swings:
+Spreading did lower the risk. When the lump sum lost money over the year, spreading did better almost nine times in ten. But it did so by holding less in shares, so the fair comparison is an investor who holds less in shares from the first day. That investor puts a little over half in shares and the rest in cash, which is what a twelve-month plan holds on average, and keeps it that way for the year. That fixed mix ended up in much the same place with smaller swings:
 
 {% capture code_risk %}
 ```python
@@ -200,11 +200,11 @@ mix_ahead = (year["mix"] > year["averaged"]).mean()
 
 **The fixed mix earned about the same as spreading, with a bit less risk.** Both returned a little over 7% a year on average, and the results of the fixed mix varied less from one starting month to the next. In its worst year it lost about two fifths, where spreading lost almost half.
 
-The reason is in the timing. A spread plan starts with a twelfth of the money in shares and ends with all of it, so the result leans on the last few months of the year. The fixed mix holds the same amount in shares on average, but evenly over the year. The difference between the two is small, close to a coin flip, so I wouldn't choose between them on this alone. What the numbers show is that the protection of spreading comes from the cash it holds.
+The smaller swings come from the timing. A spread plan starts with a twelfth of the money in shares and ends with all of it, so the result leans on the last few months of the year. The fixed mix holds the same amount in shares on average, but evenly over the year. The two ended close together, and which one came out ahead was nearly a coin flip, so I wouldn't choose between them on this alone. What the numbers show is that the protection of spreading comes from the cash it holds.
 
 ## Record Highs Were No Reason to Wait
 
-A common reason to spread a purchase is that the market looks high, either because it stands at a record or because shares look expensive against earnings. Neither changed the odds by much:
+A common reason to spread a purchase is that the market looks high, either because it stands at a record or because shares look expensive against earnings. Neither was a good reason to wait:
 
 {% capture code_start %}
 ```python
@@ -260,7 +260,7 @@ by_decade = ahead.groupby(ahead.index.str[:3] + "0s").mean()
 
 **Starting from a record high, the lump sum won a little more often than in other months.** A common measure of whether shares are expensive is Shiller's CAPE, the price against the average earnings of the past ten years. The lump sum won about seven times in ten both in the cheapest and in the most expensive fifth of months.
 
-Valuation did change the size of the gain. From an expensive market the lump sum won by less on average, which fits with [what CAPE says about the next ten years](/articles/cape-ratio-predictive-power), but even there it was ahead on average. The odds moved more from one decade to the next, from level in the 1930s to far better in the 1990s and 2010s.
+Valuation did change the size of the gain. From an expensive market the lump sum gained less on average, which fits with [what CAPE says about the next ten years](/articles/cape-ratio-predictive-power), but even there it came out ahead on average. The odds moved more from one decade to the next, from about even in the 1930s to far better in the 1990s and 2010s.
 
 ## The Lump Sum Led in Every Market
 
@@ -295,17 +295,17 @@ pooled = (gap.stack().dropna() > 0).mean()
 
 ## A Lower Average Cost Is Not a Higher Return
 
-The best-known argument for spreading is that equal amounts buy more shares when the price is low, so the average cost per share ends below the average price. That is true by arithmetic, and it held for every starting month in Shiller's data, yet spreading still lost two times in three. The average price is the wrong benchmark, since nobody was offered it. The lump sum paid the first price, which was lower more often than not. Simon Hayley works this out in [Dollar Cost Averaging: The Role of Cognitive Error](https://openaccess.city.ac.uk/id/eprint/6227/){:target="_blank"} (2015 version), where he calls it "a misleading comparison".
+The best-known argument for spreading is that equal amounts buy more shares when the price is low, so the average cost per share ends below the average price. That is true by arithmetic, and it held for every starting month in Shiller's data, yet spreading still lost two times in three. The average price is the wrong benchmark, since nobody was offered it. The lump sum paid the first price, and that was lower than the average cost more often than not. Simon Hayley works this out in [Dollar Cost Averaging: The Role of Cognitive Error](https://openaccess.city.ac.uk/id/eprint/6227/){:target="_blank"} (2015 version), where he calls it "a misleading comparison".
 
 The second trap is the interest on the cash. The Vanguard study above leaves it at zero, which makes waiting look worse than it is. With no interest on the waiting money, the lump sum would have won about seven times in ten instead of two in three. If cash paid about as much as shares are expected to earn, most of the cost of waiting would disappear.
 
-The third is the sample. The starting months overlap, so the record holds far fewer independent years than it seems, and Shiller's prices are monthly averages that no one could trade at. I checked the result with only January starts, with month-end prices since 1926 and without the crash and depression of 1929 to 1933, and the lump sum kept roughly the same two-in-three lead each time.
+The third is the sample. The one-year periods that follow the starting months overlap, so the record holds far fewer independent years than it seems, and Shiller's prices are monthly averages that no one could trade at. I checked the result with only January starts, with month-end prices since 1926 and without the crash and depression of 1929 to 1933, and the lump sum kept roughly the same two-in-three lead each time.
 
 ## What This Means for a Large Cash Inflow
 
-On this record, spreading a purchase over a year cost about 3.5 percentage points of return on average, and the lump sum came out ahead about two times in three. If the target mix of shares and cash is right, the data gives no support for getting there slowly. If going there in one day feels like too much, that says something about the target, and holding less in shares from the start gave about the same return as spreading with less risk.
+On this record, spreading a purchase over a year cost about 3.5 percentage points of return on average, and the lump sum came out ahead about two times in three. If the target mix of shares and cash is right, the data gives no support for getting there slowly. If getting there in one day feels like too much, that says something about the target, and holding less in shares from the start gave about the same return as spreading, with less risk.
 
-There is a fair argument on the other side. Meir Statman, in [Dollar-Cost Averaging Is Not Rational, but It Is Normal and Can Be Wise](https://financialplanningassociation.org/article/journal/OCT18-dollar-cost-averaging-not-rational-it-normal-and-can-be-wise){:target="_blank"} (Journal of Financial Planning, 2018), points to regret and self-control: a fixed schedule gets people into the market who would otherwise stay in cash. A client who sells everything after a start like August 1931 is worse off than one who spread the purchase and stayed. For an investment committee, my reading is that a schedule can be worth its price, as long as that price is written down next to it: roughly the extra return of shares over cash on the part that waits, which for twelve monthly instalments is a little under half of a year's premium.
+There is a fair argument on the other side. Meir Statman, in [Dollar-Cost Averaging Is Not Rational, but It Is Normal and Can Be Wise](https://financialplanningassociation.org/article/journal/OCT18-dollar-cost-averaging-not-rational-it-normal-and-can-be-wise){:target="_blank"} (Journal of Financial Planning, 2018), points to regret and self-control: a fixed schedule gets people into the market who would otherwise stay in cash. A client who sells everything after a start like August 1931 is worse off than one who spread the purchase and stayed. For an investment committee, my reading is that a schedule can be worth its price, as long as that price is written down next to it: roughly the extra return of shares over cash on the part that waits, which for twelve monthly instalments is a little under half of a year's extra return.
 
 Monthly saving out of a salary is a different case. That money is invested when it arrives, which makes every contribution a small lump sum. For a lump sum, the cost of spreading depends on how much more shares are expected to earn than cash, and if they were expected to earn no more, waiting would cost nothing.
 
