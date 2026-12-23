@@ -129,7 +129,7 @@ The recovery was very uneven. The new houses went up around London, the Midlands
 
 ## Then and Now: Cheap Money in 2009 Brought No Lending Boom
 
-In the financial crisis Bank Rate went below 2% for the first time, and on 5 March 2009 the Bank of England cut it to 0.5%.[^boe09] It stayed at that level or lower for more than nine years, and in March 2020 it went down to 0.1%, the [lowest interest rate in British history](/articles/lowest-interest-rate-in-history-uk). This time the years after the cut went very differently from the 1930s:
+In the financial crisis Bank Rate went below 2% for the first time, and on 5 March 2009 the Bank of England cut it to 0.5%.[^boe09] It stayed at that level or lower for more than nine years, and in March 2020 it went down to 0.1%, the [lowest interest rate in British history](/articles/lowest-interest-rate-in-history-uk). The years after the cut of 2009 went very differently from the 1930s:
 
 {% capture code_then_now %}
 ```python

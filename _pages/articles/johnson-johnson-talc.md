@@ -54,7 +54,7 @@ to_2023 = rebased.loc[:"2023-12-29"]
 
 ## The Texas Two-Step
 
-In October 2021 Johnson & Johnson tried to cap the bill itself. Using a Texas law that lets a company divide itself in two, it split its consumer business. All the talc claims went into a new subsidiary, LTL Management, together with a promise from Johnson & Johnson to pay what they would cost. Two days later LTL filed for bankruptcy in North Carolina. In bankruptcy every lawsuit stops, and the claims are settled through one plan and one trust. Johnson & Johnson set aside about $2 billion for that trust.[^tenk20]
+In October 2021 Johnson & Johnson tried to cap the bill. Using a Texas law that lets a company divide itself in two, it split its consumer business. All the talc claims went into a new subsidiary, LTL Management, together with a promise from Johnson & Johnson to pay what they would cost. Two days later LTL filed for bankruptcy in North Carolina. In bankruptcy every lawsuit stops, and the claims are settled through one plan and one trust. Johnson & Johnson set aside about $2 billion for that trust.[^tenk20]
 
 Lawyers called the move the Texas two-step, and the claimants fought it. In January 2023 an appeals court threw the case out: a company that could draw on the money of Johnson & Johnson was not in the financial distress that bankruptcy is meant for.[^ca3] In April 2023 LTL filed again with an offer of $8.9 billion, paid over 25 years, and the shares rose 4.5% the next day. In July 2023 a bankruptcy court dismissed that case too.[^tenk24] The cost of the offer stayed in the accounts all the same:
 
@@ -99,9 +99,9 @@ cash_from_operations = cash_flow.loc["Cash Flow from Operations", "2015":"2025"]
 
 **Cash from operations, the cash the business itself brought in, stayed between $21 billion and $25 billion a year through all of it.** In 2023, the year of the largest charge, pre-tax profit fell to about $15 billion, while the cash the business brought in was close to $23 billion, about the same as before. The dividend rose every year. The year 2025, on the other hand, looks better than it was: the release of the reserve lifted pre-tax profit to about $33 billion, of which about $7 billion was the reversal of earlier charges.
 
-In 2025 Johnson & Johnson's revenue was about $94 billion. Its shares reached a record in December 2025 and ended the year 43% higher than they started it, but over the eight years from January 2018 they had still risen less than health care shares as a group.
+In 2025 Johnson & Johnson's revenue was about $94 billion. Its shares reached a record in December 2025 and ended the year 43% higher than they started it, but over the eight years from January 2018 they had still risen less than health care shares as a group. My reading of the rise in 2025 is that investors were relieved that the company stopped spending years on a plan the courts would not accept, but the share price also rose on its new drugs, and the data can't separate the two.
 
-At the end of 2025 the talc reserve was about $3.4 billion, and the claims were back in the courts, where juries kept returning large verdicts, among them $966 million for one woman in Los Angeles in October 2025. In July 2026 the company offered $5.5 billion for the remaining ovarian cancer claims, on condition that at least 95% of them took part.[^offer] My reading of the rise in 2025 is that investors were relieved that the company stopped spending years on a plan the courts would not accept, but the share price also rose on its new drugs, and the data can't separate the two.
+At the end of 2025 the talc reserve was about $3.4 billion, and the claims were back in the courts, where juries kept returning large verdicts, among them $966 million for one woman in Los Angeles in October 2025. In July 2026 the company offered $5.5 billion for the remaining ovarian cancer claims, on condition that at least 95% of them took part.[^offer]
 
 ## Then and Now: Kenvue and the Talc Abroad
 

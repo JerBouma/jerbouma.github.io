@@ -75,7 +75,7 @@ net_income = income.loc["Net Income", "2018":"2025"]
 
 ## Written Down to Almost Nothing
 
-In April 2020 the Federal Trade Commission filed a complaint to undo the deal, arguing that the stake and the agreements that came with it restrained competition in e-cigarettes.[^tenk23] Altria wrote down another $2.6 billion that year. In June 2022 the government announced a plan to cut the nicotine in cigarettes. A day later the news broke that the Food and Drug Administration was ordering all of Juul's products off the American market, and Altria's shares fell 9%. Within weeks the order was put on hold. By the end of 2022 Altria valued the stake at $250 million.[^tenk22] On 3 March 2023 it handed its Juul shares back to the company in exchange for a licence to some of Juul's patents for heated tobacco, and in June the FTC dropped its case.
+In April 2020 the Federal Trade Commission filed a complaint to undo the deal, arguing that the stake and the agreements that came with it restrained competition in e-cigarettes.[^tenk23] Altria wrote down another $2.6 billion that year. In June 2022 the government announced a plan to cut the nicotine in cigarettes. A day later the news broke that the Food and Drug Administration would order all of Juul's products off the American market, and Altria's shares fell 9%. Within weeks the order was put on hold. By the end of 2022 Altria valued the stake at $250 million.[^tenk22] On 3 March 2023 it handed its Juul shares back to the company in exchange for a licence to some of Juul's patents for heated tobacco, and in June the FTC dropped its case.
 
 For the shareholders, the dividend softened the blow:
 
@@ -120,7 +120,7 @@ net_income = income.loc["Net Income", "2018":"2023"]
 {% endcapture %}
 {% include ft-chart.html id="jul-then-now" src="/assets/data/article-charts.json" label="Operating profit and net income of Amazon, 2018 to 2023" code=code_then_now mcp="What were the yearly operating income and net income of Amazon (AMZN) from 2018 to 2023?" %}
 
-**In 2022 Amazon made a net loss of $2.7 billion, its first yearly loss since 2014, after a $12.7 billion loss on its Rivian shares.**[^amzn] Without that loss it would have made a profit before tax of about $7 billion, although its operating profit had also halved that year. The same stake had added $11.8 billion the year before, so most of the loss gave back an earlier gain. In 2023 Amazon's net income was back above $30 billion. Altria's write-downs, by contrast, were of money it had already paid out in cash, and had borrowed to do so.
+**In 2022 Amazon made a net loss of $2.7 billion, its first yearly loss since 2014, after a $12.7 billion loss on its Rivian shares.**[^amzn] Without that loss it would have made a profit before tax of about $7 billion, although its operating profit had also halved that year. The same stake had added $11.8 billion the year before, so most of the loss gave back an earlier gain. In 2023 Amazon's net income was back above $30 billion. Altria's write-downs, by contrast, were of money it had borrowed and already paid out in cash.
 
 For a company that holds a large stake in another, I would look at how the stake was paid for and at the value the company itself gives it in the accounts each quarter. At Altria that value fell by about two thirds in the first year, long before the shares were handed back.
 

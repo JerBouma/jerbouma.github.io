@@ -222,7 +222,7 @@ The third is how few real tests there are. The US data has three large moves of 
 
 The textbook reason for the link held up: gold pays no income, and a higher real yield makes holding it more expensive. The data agrees month to month, before 2022 and after it, and that is how I would use it, as a sensitivity in a risk model: count on about 1% off the gold price for each tenth of a percentage point the real yield rises.
 
-What the real yield did not give is the level. A fair value for gold built on the real yield alone worked from about 2008 to 2021 and then missed by a factor of three to four once, as I read it, the buyers had changed. **For a gold allocation, the real yield helps explain gold's moves from month to month and says little about where its price belongs.** Its other textbook role, as a hedge against inflation, [held up mainly in the 1970s](/articles/gold-inflation-hedge), so neither link gives gold a fair value on its own.
+What the real yield did not give is the level. A fair value for gold built on the real yield alone worked from about 2008 to 2021 and then missed by a factor of three to four. My reading is that the buyers had changed. **For a gold allocation, the real yield helps explain gold's moves from month to month and says little about where its price belongs.** Its other textbook role, as a hedge against inflation, [held up mainly in the 1970s](/articles/gold-inflation-hedge), so neither link gives gold a fair value on its own.
 
 Next to the real yield, the series to watch are central bank gold purchases and the share of gold in their reserves. What would bring the old relationship back is a long stretch in which central banks stop buying and gold falls toward the price the real yield gives.
 
