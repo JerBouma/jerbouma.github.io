@@ -5,7 +5,7 @@ date: 2027-06-01 15:00:00 +0200
 last_modified_at: 2027-03-02
 permalink: /articles/price-revolution-16th-century
 excerpt: "In the sixteenth century everything in England became dearer, decade after decade. People blamed landlords, merchants and the king's mint, and labourers paid for it."
-description: "The price revolution of the 16th century in England: prices rose 5.4 times between 1500 and 1650, the coin stock 14 times, and the real wage of a labourer halved."
+description: "The price revolution of the 16th century in England: from the late 1400s to the 1640s prices rose 5.4 times, the coin stock 14 times, and a labourer's real wage halved."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false

@@ -256,6 +256,7 @@ realised = realised.groupby(realised.index.asfreq("M")).last().shift(1)
 both = pd.DataFrame({"momentum": momentum, "volatility": realised}).dropna()
 per_fifth = both.groupby(pd.qcut(both["volatility"], 5, labels=False))["momentum"].mean() * 12
 volatility_before_march_2009, median_volatility = realised["2009-03"], realised.median()
+volatility_before_july_1932 = realised["1932-07"]
 ```
 {% endcapture %}
 {% include ft-chart.html id="mom-states" src="/assets/data/article-charts.json" label="Average return per year of US momentum after a two-year fall in the market and in all other months, and the market beta of past winners and past losers in both states, January 1929 to December 2025" code=code_states mcp="Using Kenneth French's six US portfolios on size and prior return, what was the average return per year of past winners minus past losers from January 1929 to December 2025 in months after a two-year fall in the US market and in all other months?" %}
