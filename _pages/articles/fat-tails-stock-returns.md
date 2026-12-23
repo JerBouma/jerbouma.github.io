@@ -13,11 +13,11 @@ collection: article
 tags: [Risk & Derivatives, Tested on Data]
 share: true
 series: ideas
-standfirst: "Most risk models start from the bell curve. Benoit Mandelbrot argued in 1963 that markets break it. I tested by how much on 98 years of the S&P 500, and whether his alternative fits better."
+standfirst: "Most risk models start from the bell curve. Benoit Mandelbrot argued in 1963 that markets break it. I used 98 years of the S&P 500 to test by how much, and whether his alternative fits better."
 key_points:
-  - "The S&P 500 had about a hundred very large days from 1928 to 2025, moves the bell curve expects about once in 7,000 years of trading. Ordinary days fit the bell curve well."
-  - "Calm and wild years explain part of it, but even measured against the past year's swings, very large days came in every decade and in all 11 stock markets tested."
-  - "The tails are less extreme than Mandelbrot's own model said, and over a whole year returns came close to normal. A Value at Risk built on the bell curve was right for an ordinary bad day, but its one-in-a-hundred loss was exceeded twice as often as it should be."
+  - "The S&P 500 had about a hundred very large days from 1928 to 2025, and the bell curve expects one such day in about 7,000 years of trading. Ordinary days fit the bell curve well."
+  - "Calm and wild years explain part of that gap, but even measured against the past year's swings, very large days came in every decade and in all 11 stock markets tested."
+  - "Large moves are less extreme than in the model Mandelbrot proposed, and over a whole year returns came close to normal. A Value at Risk (a loss limit that should rarely be passed) built on the bell curve was right for an ordinary bad day, but its one-in-a-hundred loss was exceeded twice as often as it should be."
 cover:
   image: /assets/images/articles/fat-tails-stock-returns/cover.jpg
   alt: "Painting of lightning striking from dark storm clouds over the flat land outside Dordrecht, with its church tower and windmills on the horizon and cattle resting calmly in the foreground."
@@ -28,13 +28,13 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-From January 1928 to December 2025 the S&P 500 rose or fell by more than five standard deviations on 102 days. A standard deviation is the typical size of a day's move, about 1.2% for this index, so these were days of five times that or more. A normal distribution, the bell curve under most textbook risk models, expects one such day in about 7,000 years of trading.
+From January 1928 to December 2025 the S&P 500 rose or fell by more than five standard deviations on 102 days. A standard deviation is the typical size of a day's move, about 1.2% for this index, so these were days of five times that or more, often called five-sigma days. A normal distribution, the bell curve under most textbook risk models, expects one such day in about 7,000 years of trading.
 
-How fat are the tails of stock returns, and what do they do to a risk model? The bell curve is a fair guide to an ordinary bad day, but it makes the rare, very bad day look close to impossible. Part of the gap comes from years that were far wilder than others. Even when each day is measured against the swings of the year before it, the very large days remain thousands of times more common than the bell curve allows. The tails are less extreme than Mandelbrot's own model said, though, and over a whole year they almost disappear. I use the daily closes of the S&P 500 from 1928 to 2025 and of ten other stock markets from 2000 to 2025. This tests how large the moves of a single day can get. What stocks earn over the long run for that risk is a separate question.
+Fat tails means that very large moves come far more often than the bell curve expects. How fat are they in stock returns, and what does that do to a risk model? The bell curve is a fair guide to an ordinary bad day, but it makes the rare, very bad day look close to impossible. Part of the gap comes from years that were far wilder than others. Even when each day is measured against the swings of the year before it, the very large days remain thousands of times more common than the bell curve allows. Mandelbrot proposed a model of his own with even heavier tails. Stock returns are less extreme than that, though, and over a whole year the fat tails almost disappear. I use the daily closes of the S&P 500 from 1928 to 2025 and of ten other stock markets from 2000 to 2025. This tests how large the moves of a single day can get. What stocks earn over the long run for that risk is a separate question.
 
 ## Very Large Days Came Far More Often Than the Bell Curve Allows
 
-Benoit Mandelbrot made the case in [The Variation of Certain Speculative Prices](https://doi.org/10.1086/294632){:target="_blank"} (Journal of Business, 1963). Cotton prices, he showed, had far more large changes than a normal distribution allows. Eugene Fama found the same in the daily returns of the 30 Dow Jones stocks in [The Behavior of Stock-Market Prices](https://doi.org/10.1086/294743){:target="_blank"} (Journal of Business, 1965). The simplest test is to count the days with a very large move and set them against what the bell curve expects:
+Benoit Mandelbrot made the case for fat tails in [The Variation of Certain Speculative Prices](https://doi.org/10.1086/294632){:target="_blank"} (Journal of Business, 1963). Cotton prices, he showed, had far more large changes than a normal distribution allows. Eugene Fama found the same in the daily returns of the 30 Dow Jones stocks in [The Behavior of Stock-Market Prices](https://doi.org/10.1086/294743){:target="_blank"} (Journal of Business, 1965). The simplest test is to count the days with a very large move and set them against what the bell curve expects:
 
 {% capture code_tails %}
 ```python
@@ -71,9 +71,9 @@ excess_kurtosis = stats.kurtosis(sp500)
 
 **The S&P 500 moved more than five standard deviations on 102 days, where a normal distribution expects almost none.** For moves of two standard deviations the bell curve is about right, and further out the gap opens fast. The largest day was Black Monday, 19 October 1987, when the index fell by a fifth.
 
-The bell curve also gets the quiet days wrong. More than half of all days were very calm, against less than two fifths under a normal distribution, so there are more calm days as well as more extreme ones. The excess kurtosis sums this up in one number, which is zero for a normal distribution and was about 17 here.
+The bell curve also gets the quiet days wrong. More than half of all days were very calm, against less than two fifths under a normal distribution, so there are more calm days as well as more extreme ones. A number called excess kurtosis sums up how much more of both there is. It is zero for a normal distribution, and here it was about 17.
 
-A Student t distribution, a bell curve with fatter tails, has the opposite problem when it is fitted to all 98 years: it expects more extreme days than there were. One fixed distribution has to cover both the wild 1930s and the calm 1960s, and that points to where much of the fat tail comes from.
+A Student t distribution, a bell curve with fatter tails, has the opposite problem when it is fitted to all 98 years: it expects more extreme days than there were. One fixed distribution has to cover both the wild 1930s and the calm 1960s, which hints at where much of the fat tail comes from.
 
 ## Measured Against Its Own Year, Five-Sigma Days Came in Every Decade
 
@@ -108,15 +108,17 @@ five_sigma_days = {
 {% endcapture %}
 {% include ft-chart.html id="fat-decades" src="/assets/data/article-charts.json" label="Days with an S&P 500 move beyond five standard deviations per decade, against the whole period's and the past year's volatility, 1928 to 2025" code=code_decades mcp="What was the excess kurtosis of the daily returns of the S&P 500 ^GSPC in each year from 1928 to 2025?" %}
 
-**Against the past year's volatility, 61 days still moved more than five standard deviations, and every decade had at least three of them.** Against the whole period, more than half of the 102 fell in the 1930s alone. So part of the fat tail comes from volatility that comes in runs, with wild years following wild years. Most of it stays, though, because the bell curve still expects almost none of these days.
+**Against the past year's volatility, 61 days still moved more than five standard deviations, and every decade had at least three of them.** Measured against the whole period, more than half of the 102 days fell in the 1930s alone. So part of the fat tail comes from volatility that comes in runs, with wild years following wild years. Still, most of the fat tail remains, because the bell curve expects almost none of those 61 days either.
 
-The six years from 2020 to 2025 already had more of them than any full decade. Most came in the Covid crash of 2020, and three within a week in April 2025, when the US announced new import tariffs and then paused most of them.
+Measured against the past year, the six years from 2020 to 2025 already had more of these days than any full decade. Most came in the Covid crash of 2020, and three within a week in April 2025, when the US announced new import tariffs and then paused most of them.
 
-A GARCH model goes a step further and updates its estimate of volatility every day, from the size of the latest moves. Against its forecast, about a quarter of the 102 days still moved more than five standard deviations. Black Monday was one of them, a day that no estimate of volatility made the evening before saw coming.
+A GARCH model goes a step further and updates its estimate of volatility every day, from the size of the latest moves. Measured against its forecast, about a quarter of the 102 days still moved more than five standard deviations. Black Monday was one of them, and no estimate of volatility made the evening before saw it coming.
 
 ## The Tails Were Fat, but Not as Fat as Mandelbrot Thought
 
-Mandelbrot went further than fat tails. In the stable distributions he proposed, large moves are so common that the variance, and with it volatility, has no fixed value at all, so every model built on volatility and correlation would be unreliable. The tail index measures how quickly very large moves get rarer as they get larger: the smaller it is, the heavier the tail, and Mandelbrot's distributions need it below 2. His estimate for cotton was about 1.7. The Hill estimator, introduced by Bruce Hill in 1975, reads the tail index from the largest days alone, and for the S&P 500 it stayed above that limit:
+Mandelbrot went further than fat tails. In the stable distributions he proposed, large moves are so common that the variance (the square of the standard deviation), and with it volatility, has no fixed value at all. Every model built on volatility and correlation would then be unreliable.
+
+The tail index measures how quickly very large moves get rarer as they get larger. The smaller it is, the heavier the tail, and Mandelbrot's distributions need it below 2. His estimate for cotton was about 1.7. For the S&P 500 I used the Hill estimator, introduced by Bruce Hill in 1975, which reads the tail index from the largest days alone. It stayed above that limit:
 
 {% capture code_hill %}
 ```python
@@ -136,9 +138,9 @@ tail_index = pd.DataFrame({
 {% endcapture %}
 {% include ft-chart.html id="fat-hill" src="/assets/data/article-charts.json" label="Hill estimate of the tail index of the S&P 500's daily falls and rises against the number of largest days used, 1928 to 2025" code=code_hill mcp="What was the Hill tail index of the daily falls and of the daily rises of the S&P 500 ^GSPC from January 1928 to December 2025, using the 250 largest days?" %}
 
-**The tail index of the S&P 500's daily falls and rises was close to 3, above Mandelbrot's limit of 2.** That matches the "inverse cubic law" that Parameswaran Gopikrishnan, Martin Meyer, Luís Amaral and Eugene Stanley found in [Inverse Cubic Law for the Distribution of Stock Price Variations](https://doi.org/10.1007/s100510050292){:target="_blank"} (European Physical Journal B, 1998), a tail index of about 3 in every trade of US stocks in 1994 and 1995. So the tails are fat, but the variance exists and volatility is a meaningful number.
+**The tail index of the S&P 500's daily falls and rises was close to 3, above Mandelbrot's limit of 2.** That matches the "inverse cubic law" that Parameswaran Gopikrishnan, Martin Meyer, Luís Amaral and Eugene Stanley described in [Inverse Cubic Law for the Distribution of Stock Price Variations](https://doi.org/10.1007/s100510050292){:target="_blank"} (European Physical Journal B, 1998). They found a tail index of about 3 in the trade-by-trade prices of US stocks in 1994 and 1995. So the tails are fat, but the variance exists and volatility is a meaningful number.
 
-Longer horizons point the same way. In Mandelbrot's model yearly returns would be as fat-tailed as daily ones. They were not: moves of more than three standard deviations came far more often than the bell curve expects among days and months, but in none of the 98 years. The tails fade as the days add up, which is what a finite variance implies, but slowly, and a month is still far from normal. Next to that, 98 years is a short sample for counting rare years.
+Longer horizons point the same way. In Mandelbrot's model yearly returns would be as fat-tailed as daily ones. They were not. Among days and months, moves of more than three standard deviations came far more often than the bell curve expects, but among the 98 years there were none. The tails fade slowly as the days add up, which is what you would expect if the variance has a fixed value, and a month is still far from normal. Next to that, 98 years is a short sample for counting rare years.
 
 ## A Bell-Curve Value at Risk Was Exceeded Twice as Often as It Should Be
 
@@ -178,15 +180,15 @@ breaches = pd.DataFrame(breaches).T
 {% endcapture %}
 {% include ft-chart.html id="fat-var" src="/assets/data/article-charts.json" label="Breaches of a one-day Value at Risk of the S&P 500 at four confidence levels from 95 to 99.9 percent as a multiple of the expected number, normal, Student t and historical, 1928 to 2025" code=code_var mcp="Backtest the one-day gaussian Value at Risk at a 0.01 tail probability of the S&P 500 ^GSPC from January 1928 to December 2025: how many breaches were there against the number expected?" %}
 
-**At 99% the bell-curve Value at Risk was exceeded twice as often as it should be, and at 99.9% more than eight times as often.** At 95%, the loss expected on one day in twenty, it was right. The rarer the day a model is asked about, the worse the bell curve does. The breaches came in every decade, so no single crash drives the result.
+**At 99% the bell-curve Value at Risk was exceeded twice as often as it should be, and at 99.9% more than eight times as often.** At 95%, the loss that should be exceeded on one day in twenty, it was right. The rarer the loss you ask about, the worse the bell curve does. The breaches came in every decade, so no single crash drives the result.
 
-The Student t did best, exceeded less than one and a half times as often as it should be at every level from 99% to 99.9%. The past year's own worst days did better than the bell curve at 99% but poorly further out, because one year holds too few extreme days to say what a one-in-a-thousand day looks like.
+From 99% upwards the Student t did best. At every level up to 99.9% it was exceeded less than one and a half times as often as it should be. The past year's own worst days did better than the bell curve at 99% but poorly further out, because one year holds too few extreme days to say what a one-in-a-thousand day looks like.
 
 ## One Day Can Move the Kurtosis, and the Yardstick Moves the Count
 
 The first trap is the kurtosis itself. It gives the most extreme days a very large weight, so a single day can move it a lot: without Black Monday the S&P 500's excess kurtosis falls from about 17 to about 14. With a tail index near 3 the kurtosis may not even have a fixed value, which is why it jumps around from sample to sample. A count of days beyond a threshold, or the tail index, is a steadier guide.
 
-The second trap is the yardstick. Depending on the volatility a day is measured against, the same history has about a hundred five-sigma days or about a quarter of that. A headline that some day was "a 20-sigma event" says as much about the volatility it was measured against as about the day. For a risk model the past year's volatility is the fair yardstick, because that is what the model knew on the morning of the move.
+The second trap is the yardstick. Depending on the volatility a day is measured against, the same history has about a hundred five-sigma days against the whole period, or about a quarter of that against a GARCH forecast. A headline that some day was "a 20-sigma event" says as much about the volatility it was measured against as about the day. For a risk model the past year's volatility is the fair yardstick, because that is what the model knew on the morning of the move.
 
 The last check is whether this is an American quirk. I repeated the count in ten other stock markets from 2000 to 2025, against the past year's volatility:
 
@@ -221,15 +223,15 @@ by_market = pd.DataFrame(rows).T.sort_values("Five-sigma days", ascending=False)
 {% endcapture %}
 {% include ft-chart.html id="fat-markets" src="/assets/data/article-charts.json" label="Days beyond five standard deviations of the past year and excess kurtosis of daily returns in 11 stock markets, 2000 to 2025" code=code_markets mcp="What was the excess kurtosis of the daily returns of the S&P 500 ^GSPC, the FTSE 100 ^FTSE, the DAX ^GDAXI, the Nikkei 225 ^N225 and the Hang Seng ^HSI from January 2000 to December 2025?" %}
 
-**All 11 markets had at least nine five-sigma days from 2000 to 2025, where the bell curve expects almost none.** Their excess kurtosis was well above zero everywhere as well, so the fat tails are not a feature of the US or of one period. They also did not go away once Mandelbrot had published, as several market anomalies did. In the S&P 500 five-sigma days came less often after 1963 than before, but still more than a thousand times as often as the bell curve allows. My reading is that fat tails describe risk, which trading cannot remove the way it removes a mispricing.
+**All 11 markets had at least nine five-sigma days from 2000 to 2025, where the bell curve expects almost none.** Their excess kurtosis was well above zero everywhere as well, so the fat tails are not a feature of the US or of one period. Unlike several market anomalies (patterns that traders could profit from), they also did not go away after Mandelbrot published. In the S&P 500 five-sigma days came less often after 1963 than before, but still more than a thousand times as often as the bell curve allows. My reading is that fat tails describe risk, which trading cannot remove the way it removes a mispricing.
 
 ## What This Means for Tail Risk
 
-Over 98 years of the S&P 500, Mandelbrot was right that the bell curve fails in the tails: even measured against the past year's volatility, very large days came thousands of times as often as it allows. His own alternative went further than the data. The tail index was near 3, so volatility is a meaningful number, and over a whole year returns came close to normal.
+Over 98 years of the S&P 500, Mandelbrot was right that the bell curve fails in the tails: even measured against the past year's volatility, very large days came thousands of times as often as it allows. His own alternative went further than the data supports. The tail index was near 3, so volatility is a meaningful number, and over a whole year returns came close to normal.
 
-For a professional the practical reading is that the bell curve is a fair model of the ordinary bad day and a poor one of the rare day. Its 99% Value at Risk was exceeded twice as often as it should be. Two steps close most of that gap: measuring volatility over a recent window, or better with a GARCH model, and using a distribution with fatter tails, such as a Student t. Beyond the 99th percentile, the expected shortfall, the average loss on the days past the Value at Risk, says more about the loss than the Value at Risk itself.
+For a professional the practical reading is that the bell curve is a fair model of the ordinary bad day and a poor one of the rare day. Its 99% Value at Risk was exceeded twice as often as it should be. Two steps close most of that gap. The first is to measure volatility over a recent period, or better with a GARCH model. The second is to use a distribution with fatter tails, such as a Student t. Beyond 99%, the expected shortfall says more than the Value at Risk itself. It is the average loss on the days when the Value at Risk is exceeded.
 
-The series to watch is the count of days beyond four or five standard deviations of the past year, against what the risk model assumes. Black Monday shows the limit. Even against a GARCH forecast it was a move of more than nine standard deviations, and no distribution fitted to the past puts a reliable probability on the largest day that has not happened yet.
+The series to watch is the count of days beyond four or five standard deviations of the past year, against the number the risk model assumes. Black Monday shows the limit. Even against a GARCH forecast it was a move of more than nine standard deviations, and no distribution fitted to the past puts a reliable probability on the largest day that has not happened yet.
 
 ### Data and method
 
